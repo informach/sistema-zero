@@ -58,9 +58,50 @@ describe.each(levels)('Matemática do Visionário: %s', (level, drawings) => {
        S = { reviewed: parts, lacking: [] }
        return [semMarca, falta, reviewGap()]`,
     )
-    expect(semMarca).toContain('Falta marcar uma parte')
+    expect(semMarca).toContain('Falta responder')
     expect(falta).toContain('Editar minha ideia')
     expect(completa).toBe('')
+  })
+
+  test('toda pergunta de escrever começa por uma parte que a tela confere', async () => {
+    const cases = run<
+      { id: number; q: string; parts: string[]; wrong: [string, string][]; right: string[] }[]
+    >(
+      await scripts(level, drawings),
+      `win = review = false
+       return data.flatMap((d, k) => {
+         D = d
+         if (!openQ()) return []
+         S = initialBoard(k, true)
+         const waits = before(), ask = firstPart()
+         const answers = d.antes
+           ? d.antes.o.map((o, i) => [o, d.antes.e[i]])
+           : (d.scene.givenSteps
+               ? d.scene.givenSteps.map((_, i) => [i])
+               : [d.scene.cards.map((_, i) => i), d.scene.cards.map((_, i) => i).reverse()]
+             ).map((steps) => {
+               S = { ...S, steps }
+               return [String(steps), proofMiss()]
+             })
+         return [{
+           id: k,
+           q: waits ? ask : '',
+           parts: d.rubric,
+           wrong: answers.filter(([, miss]) => miss),
+           right: answers.filter(([, miss]) => !miss).map(([o]) => o),
+         }]
+       })`,
+    )
+    expect(cases.length).toBeGreaterThan(2)
+    for (const { id, q, parts, wrong, right } of cases) {
+      expect({ id, asks: q.length > 9, right: right.length }).toEqual({ id, asks: true, right: 1 })
+      expect({ id, wrong: wrong.length > 0 }).toEqual({ id, wrong: true })
+      for (const [answer, miss] of wrong)
+        expect({ id, answer, tells: miss.length > 15 }).toEqual({ id, answer, tells: true })
+      // Os critérios são perguntas que a pessoa responde com sim ou ainda não.
+      for (const part of parts)
+        expect({ id, part, asks: part.endsWith('?') }).toEqual({ id, part, asks: true })
+    }
   })
 
   test('o 1º erro mostra só o engano, e os seguintes trazem um passo novo', async () => {
@@ -212,7 +253,7 @@ test('Visionário Avançado pede o porquê em toda conta que substituiu uma perg
     await scripts('visionario-avancado', 'visionario-intermediario'),
     `return data.filter((d) => d.why)`,
   )
-  expect(cases).toHaveLength(76)
+  expect(cases).toHaveLength(78)
   for (const { kind, q, why, hints } of cases) {
     expect(['numeric', 'choice']).toContain(kind)
     expect(why).toMatch(/[?.]$/)

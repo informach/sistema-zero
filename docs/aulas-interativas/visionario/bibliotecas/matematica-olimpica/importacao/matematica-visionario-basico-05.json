@@ -17,7 +17,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 120",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "description": "Resolver, conferir e explicar um problema de contagem.",
         "objectives": [
           {
             "key": "objetivo",
@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 5 símbolos e 5 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares de símbolo e moldura existem?",
+                    "prompt": "De A até B há 4 estradas, e de B até C há 3. Há também 2 estradas diretas de A até C. De quantos jeitos dá para ir de A até C?",
                     "hints": [
-                      "Escolha um símbolo só. Quantas molduras ele pode usar?",
-                      "Cada símbolo forma 5 pares, e há 5 símbolos."
+                      "Conte primeiro as viagens que passam por B.",
+                      "Passando por B são 4 × 3 jeitos. Junte as estradas diretas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,241 +96,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 25.0,
+                      "value": 14,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 10,
-                          "feedback": "Você somou 5 e 5. Cada símbolo combina com todas as 5 molduras."
+                          "value": 9,
+                          "feedback": "Você somou todas as estradas. Cada uma das 4 combina com as 3."
                         },
                         {
-                          "value": 5,
-                          "feedback": "5 são os pares de um símbolo só. Conte os outros símbolos."
+                          "value": 12,
+                          "feedback": "12 conta só quem passa por B. Faltam as diretas."
                         },
                         {
-                          "value": 20,
-                          "feedback": "Faltou uma moldura para cada símbolo. O símbolo 1 pode usar a moldura 1."
+                          "value": 24,
+                          "feedback": "As diretas não passam por B: elas se somam, não multiplicam."
                         }
                       ],
-                      "explanation": "Cada um dos 5 símbolos usa 5 molduras: 5 × 5 = 25."
+                      "explanation": "Por B são 4 × 3 = 12 jeitos. Mais 2 diretas: 14."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Há 5 símbolos e 5 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 80.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [228.0, 80.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [286.0, 80.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [344.0, 80.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [402.0, 80.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 138.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [228.0, 138.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [286.0, 138.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [344.0, 138.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [402.0, 138.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 196.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [228.0, 196.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [286.0, 196.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [344.0, 196.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [402.0, 196.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 254.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [228.0, 254.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [286.0, 254.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [344.0, 254.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [402.0, 254.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 312.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [228.0, 312.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [286.0, 312.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [344.0, 312.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [402.0, 312.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [100, 400],
-                          "text": "Uma possibilidade por casa. Confira as regras.",
-                          "size": 24,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -399,7 +183,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 121",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "description": "Resolver, conferir e explicar um problema de contagem.",
         "objectives": [
           {
             "key": "objetivo",
@@ -467,10 +251,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 6 símbolos e 6 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares de símbolo e moldura existem?",
+                    "prompt": "Uma bandeira tem 3 faixas. Há 4 cores, e faixas vizinhas não podem ter a mesma cor. Quantas bandeiras existem?",
                     "hints": [
-                      "Escolha um símbolo só. Quantas molduras ele pode usar?",
-                      "Cada símbolo forma 6 pares, e há 6 símbolos."
+                      "Quantas cores servem para a 1ª faixa? E para a 2ª?",
+                      "Na 3ª faixa, a cor da 1ª pode voltar. Quantas cores servem?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -478,329 +262,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 36.0,
+                      "value": 36,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 24,
+                          "feedback": "A 1ª e a 3ª faixa não são vizinhas: elas podem ter a mesma cor."
+                        },
+                        {
+                          "value": 64,
+                          "feedback": "Você aceitou faixas vizinhas iguais."
+                        },
+                        {
                           "value": 12,
-                          "feedback": "Você somou 6 e 6. Cada símbolo combina com todas as 6 molduras."
-                        },
-                        {
-                          "value": 6,
-                          "feedback": "6 são os pares de um símbolo só. Conte os outros símbolos."
-                        },
-                        {
-                          "value": 30,
-                          "feedback": "Faltou uma moldura para cada símbolo. O símbolo 1 pode usar a moldura 1."
+                          "feedback": "12 conta só as duas primeiras faixas."
                         }
                       ],
-                      "explanation": "Cada um dos 6 símbolos usa 6 molduras: 6 × 6 = 36."
+                      "explanation": "A 1ª faixa tem 4 escolhas. A 2ª e a 3ª têm 3 cada, sem repetir a vizinha: 4 × 3 × 3 = 36."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Há 6 símbolos e 6 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 80.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 80.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 80.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [315.0, 80.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [363.33333333333337, 80.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [411.6666666666667, 80.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 128.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 128.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 128.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [315.0, 128.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [363.33333333333337, 128.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [411.6666666666667, 128.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 176.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 176.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 176.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [315.0, 176.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [363.33333333333337, 176.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [411.6666666666667, 176.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 225.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 225.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 225.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [315.0, 225.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [363.33333333333337, 225.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [411.6666666666667, 225.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 273.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 273.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 273.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [315.0, 273.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [363.33333333333337, 273.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [411.6666666666667, 273.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 321.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 321.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 321.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [315.0, 321.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [363.33333333333337, 321.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [411.6666666666667, 321.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [100, 400],
-                          "text": "Uma possibilidade por casa. Confira as regras.",
-                          "size": 24,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -869,7 +349,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 122",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "description": "Resolver, conferir e explicar um problema de posição e caminhos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -937,10 +417,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um caminho tem 2 passos para a direita e 2 para cima, sem voltar. Quantos passos ele tem ao todo?",
+                    "prompt": "Um caminho vai de (1, 2) até (5, 5), só para a direita e para cima, um passo por vez. Quantos passos ele tem?",
                     "hints": [
-                      "Trace um caminho no quadro. Cada seta é um passo.",
-                      "São 2 setas para a direita. Junte as 2 para cima."
+                      "Quantos passos para a direita leva do x = 1 ao x = 5?",
+                      "São 4 para a direita. E do y = 2 ao y = 5?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -948,19 +428,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 7,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "Esse é o número de caminhos diferentes. A pergunta é quantos passos tem um caminho."
+                          "value": 12,
+                          "feedback": "Você multiplicou 4 por 3. Os passos se somam."
                         },
                         {
-                          "value": 2,
-                          "feedback": "Faltou contar os 2 passos para cima."
+                          "value": 5,
+                          "feedback": "5 é a distância em linha reta. O caminho anda pela grade."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você somou as coordenadas do fim. O caminho não começa em (0, 0)."
                         }
                       ],
-                      "explanation": "2 + 2 = 4, em qualquer ordem."
+                      "explanation": "São 5 − 1 = 4 passos para a direita e 5 − 2 = 3 para cima: 4 + 3 = 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -1031,7 +515,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 123",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "description": "Resolver, conferir e explicar um problema de posição e caminhos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1099,10 +583,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um caminho tem 3 passos para a direita e 2 para cima, sem voltar. Quantos passos ele tem ao todo?",
+                    "prompt": "Um ponto começa em (3, 4), anda 5 para a esquerda e 6 para baixo. Qual é o y dele agora?",
                     "hints": [
-                      "Trace um caminho no quadro. Cada seta é um passo.",
-                      "São 3 setas para a direita. Junte as 2 para cima."
+                      "Andar para baixo muda o x ou o y?",
+                      "O y começa em 4 e diminui 6. Ele passa do zero?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1110,27 +594,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": -2,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 10,
-                          "feedback": "Esse é o número de caminhos diferentes. A pergunta é quantos passos tem um caminho."
-                        },
-                        {
-                          "value": 6,
-                          "feedback": "Você multiplicou 3 por 2. Os passos se juntam: 3 e mais 2."
-                        },
-                        {
-                          "value": 3,
-                          "feedback": "Faltou contar os 2 passos para cima."
-                        },
-                        {
                           "value": 2,
-                          "feedback": "Faltou contar os 3 passos para a direita."
+                          "feedback": "De 4, descer 6 passa do zero: o y fica negativo."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Para baixo, o y diminui."
+                        },
+                        {
+                          "value": -1,
+                          "feedback": "Você tirou 5 do 4. O 5 é para a esquerda e muda o x."
                         }
                       ],
-                      "explanation": "3 + 2 = 5, em qualquer ordem."
+                      "explanation": "O y vai de 4 para 4 − 6 = −2. O ponto termina em (−2, −2)."
                     },
                     "representationTools": "math-board"
                   }
@@ -1201,7 +681,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 124",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "description": "Resolver, conferir e explicar um problema de posição e caminhos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1269,10 +749,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um caminho tem 4 passos para a direita e 2 para cima, sem voltar. Quantos passos ele tem ao todo?",
+                    "prompt": "Na grade, quantos caminhos diferentes vão de (0, 0) até (3, 1), só para a direita e para cima?",
                     "hints": [
-                      "Trace um caminho no quadro. Cada seta é um passo.",
-                      "São 4 setas para a direita. Junte as 2 para cima."
+                      "Todo caminho sobe uma vez só. Em que lugares ele pode subir?",
+                      "Ele pode subir em x = 0, 1, 2 ou 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1280,27 +760,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 4,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 15,
-                          "feedback": "Esse é o número de caminhos diferentes. A pergunta é quantos passos tem um caminho."
-                        },
-                        {
-                          "value": 8,
-                          "feedback": "Você multiplicou 4 por 2. Os passos se juntam: 4 e mais 2."
-                        },
-                        {
-                          "value": 4,
-                          "feedback": "Faltou contar os 2 passos para cima."
+                          "value": 3,
+                          "feedback": "Subir logo no começo também vale."
                         },
                         {
                           "value": 2,
-                          "feedback": "Faltou contar os 4 passos para a direita."
+                          "feedback": "Além de subir no começo ou no fim, dá para subir no meio."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "4 passos com 2 escolhas dariam 8 ou mais, mas o fim tem de ser (3, 1)."
                         }
                       ],
-                      "explanation": "4 + 2 = 6, em qualquer ordem."
+                      "explanation": "O caminho sobe uma vez, em x = 0, 1, 2 ou 3. São 4 caminhos."
                     },
                     "representationTools": "math-board"
                   }
@@ -1371,7 +847,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 125",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "description": "Resolver, conferir e explicar um problema de áreas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1439,10 +915,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 3 linhas e 5 colunas de quadradinhos. Quantos quadradinhos ele tem ao todo?",
+                    "prompt": "Um terreno em L é um retângulo de 8 m por 6 m sem um canto de 3 m por 2 m. Qual é a área dele, em m²?",
                     "hints": [
-                      "No quadro, marque uma linha. Quantos quadradinhos ela tem?",
-                      "Cada linha tem 5 quadradinhos, e são 3 linhas."
+                      "Qual é a área do retângulo inteiro?",
+                      "São 48 m². Tire o canto que falta."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1450,110 +926,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15,
+                      "value": 42,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 16,
-                          "feedback": "Esse é o contorno do retângulo. A área conta os quadradinhos de dentro."
+                          "value": 48,
+                          "feedback": "48 m² é o retângulo inteiro. Falta tirar o canto."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Você somou 3 e 5. Cada uma das 3 linhas tem 5 quadradinhos."
+                          "value": 54,
+                          "feedback": "O canto não faz parte do terreno."
                         },
                         {
-                          "value": 5,
-                          "feedback": "5 são os quadradinhos de uma linha só."
-                        },
-                        {
-                          "value": 10,
-                          "feedback": "Faltou contar uma linha."
+                          "value": 28,
+                          "feedback": "28 é o contorno, em metros."
                         }
                       ],
-                      "explanation": "3 linhas de 5: 3 × 5 = 15 quadradinhos."
+                      "explanation": "O retângulo tem 8 × 6 = 48 m², e o canto, 3 × 2 = 6. Sobram 42 m²."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem 3 linhas e 3 colunas de quadradinhos unitários. Qual é a área?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "rect",
-                          "origin": [100, 70],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [165, 70],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [230, 70],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100, 135],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [165, 135],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [230, 135],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100, 200],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [165, 200],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [230, 200],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -1622,7 +1013,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 126",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "description": "Resolver, conferir e explicar um problema de áreas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1690,10 +1081,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 4 linhas e 6 colunas de quadradinhos. Quantos quadradinhos ele tem ao todo?",
+                    "prompt": "O lado de um quadrado aumentou 10%. Quantos por cento a área aumentou?",
                     "hints": [
-                      "No quadro, marque uma linha. Quantos quadradinhos ela tem?",
-                      "Cada linha tem 6 quadradinhos, e são 4 linhas."
+                      "Comece com lado 10. Qual é a área antes e depois?",
+                      "A área passou de 100 para 11 × 11."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1701,166 +1092,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 24,
+                      "value": 21,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 20,
-                          "feedback": "Esse é o contorno do retângulo. A área conta os quadradinhos de dentro."
-                        },
-                        {
                           "value": 10,
-                          "feedback": "Você somou 4 e 6. Cada uma das 4 linhas tem 6 quadradinhos."
+                          "feedback": "10% é só o lado. A área cresce nas duas direções."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 são os quadradinhos de uma linha só."
+                          "value": 20,
+                          "feedback": "Faltou o cantinho que cresce nas duas direções ao mesmo tempo."
                         },
                         {
-                          "value": 18,
-                          "feedback": "Faltou contar uma linha."
+                          "value": 121,
+                          "feedback": "121% é a área nova comparada com a antiga. O aumento é o que passou de 100%."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "100 é a área de antes, com lado 10."
                         }
                       ],
-                      "explanation": "4 linhas de 6: 4 × 6 = 24 quadradinhos."
+                      "explanation": "Com lado 10, a área é 100. Com lado 11, é 121. Aumentou 21%."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem 4 linhas e 4 colunas de quadradinhos unitários. Qual é a área?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "rect",
-                          "origin": [100, 70],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [165, 70],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [230, 70],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [295, 70],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100, 135],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [165, 135],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [230, 135],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [295, 135],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100, 200],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [165, 200],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [230, 200],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [295, 200],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100, 265],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [165, 265],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [230, 265],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [295, 265],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -1929,7 +1183,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 127",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "description": "Resolver, conferir e explicar um problema de áreas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1997,10 +1251,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 5 linhas e 7 colunas de quadradinhos. Quantos quadradinhos ele tem ao todo?",
+                    "prompt": "Um retângulo tem perímetro de 30 cm, e um lado é o dobro do outro. Qual é a área dele, em cm²?",
                     "hints": [
-                      "No quadro, marque uma linha. Quantos quadradinhos ela tem?",
-                      "Cada linha tem 7 quadradinhos, e são 5 linhas."
+                      "O contorno tem quantas partes iguais ao lado menor?",
+                      "São 6 partes que somam 30 cm. Quanto mede cada lado?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2008,238 +1262,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 35,
+                      "value": 50,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 24,
-                          "feedback": "Esse é o contorno do retângulo. A área conta os quadradinhos de dentro."
+                          "value": 5,
+                          "feedback": "5 cm é o lado menor. A pergunta é a área."
                         },
                         {
-                          "value": 12,
-                          "feedback": "Você somou 5 e 7. Cada uma das 5 linhas tem 7 quadradinhos."
+                          "value": 200,
+                          "feedback": "O contorno passa duas vezes por cada lado: são 6 partes, e não 3."
                         },
                         {
-                          "value": 7,
-                          "feedback": "7 são os quadradinhos de uma linha só."
-                        },
-                        {
-                          "value": 28,
-                          "feedback": "Faltou contar uma linha."
+                          "value": 15,
+                          "feedback": "15 cm é a soma de dois lados."
                         }
                       ],
-                      "explanation": "5 linhas de 7: 5 × 7 = 35 quadradinhos."
+                      "explanation": "O contorno tem 6 partes iguais: 30 ÷ 6 = 5. Os lados são 5 e 10, e a área é 50 cm²."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem 5 linhas e 5 colunas de quadradinhos unitários. Qual é a área?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 70.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [158.0, 70.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [216.0, 70.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [274.0, 70.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [332.0, 70.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 128.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [158.0, 128.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [216.0, 128.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [274.0, 128.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [332.0, 128.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 186.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [158.0, 186.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [216.0, 186.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [274.0, 186.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [332.0, 186.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 244.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [158.0, 244.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [216.0, 244.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [274.0, 244.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [332.0, 244.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 302.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [158.0, 302.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [216.0, 302.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [274.0, 302.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [332.0, 302.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -2308,7 +1349,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 128",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "description": "Resolver, conferir e explicar um problema de ladrilhos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2376,10 +1417,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 6 linhas e 8 colunas de quadradinhos. Quantos quadradinhos ele tem ao todo?",
+                    "prompt": "Hexágonos regulares se encaixam em volta de um ponto, sem deixar espaço. Quantos se encontram ali?",
                     "hints": [
-                      "No quadro, marque uma linha. Quantos quadradinhos ela tem?",
-                      "Cada linha tem 8 quadradinhos, e são 6 linhas."
+                      "Quanto mede cada ângulo de um hexágono regular?",
+                      "Cada ângulo tem 120°. Quantos completam 360°?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2387,326 +1428,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 48,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 28,
-                          "feedback": "Esse é o contorno do retângulo. A área conta os quadradinhos de dentro."
+                          "value": 6,
+                          "feedback": "6 é o número de lados do hexágono, ou de triângulos em volta de um ponto."
                         },
                         {
-                          "value": 14,
-                          "feedback": "Você somou 6 e 8. Cada uma das 6 linhas tem 8 quadradinhos."
+                          "value": 4,
+                          "feedback": "4 ângulos de 120° passam de 360°."
                         },
                         {
-                          "value": 8,
-                          "feedback": "8 são os quadradinhos de uma linha só."
-                        },
-                        {
-                          "value": 40,
-                          "feedback": "Faltou contar uma linha."
+                          "value": 2,
+                          "feedback": "Com 2, ainda sobra espaço."
                         }
                       ],
-                      "explanation": "6 linhas de 8: 6 × 8 = 48 quadradinhos."
+                      "explanation": "Cada ângulo do hexágono tem 120°, e 3 × 120 = 360. São 3 hexágonos."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem 6 linhas e 6 colunas de quadradinhos unitários. Qual é a área?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 70.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 70.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 70.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [245.0, 70.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [293.33333333333337, 70.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [341.6666666666667, 70.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 118.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 118.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 118.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [245.0, 118.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [293.33333333333337, 118.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [341.6666666666667, 118.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 166.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 166.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 166.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [245.0, 166.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [293.33333333333337, 166.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [341.6666666666667, 166.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 215.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 215.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 215.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [245.0, 215.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [293.33333333333337, 215.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [341.6666666666667, 215.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 263.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 263.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 263.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [245.0, 263.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [293.33333333333337, 263.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [341.6666666666667, 263.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 311.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 311.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 311.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [245.0, 311.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [293.33333333333337, 311.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [341.6666666666667, 311.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -2775,7 +1515,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 129",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "description": "Resolver, conferir e explicar um problema de transformações no plano.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2843,10 +1583,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O ponto (3, 3) anda três unidades para a direita. Qual é o novo x dele?",
+                    "prompt": "O ponto (3, 2) é refletido no eixo y. Qual é o x do novo ponto?",
                     "hints": [
-                      "O ponto começa com x = 3. No quadro, avance 3 unidades para a direita.",
-                      "Andar para a direita só muda o x: 3 e mais 3."
+                      "O eixo y é a linha em pé. O ponto passa para o outro lado dela.",
+                      "A distância até o eixo não muda. De que lado fica o novo ponto?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2854,73 +1594,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": -3,
                       "tolerance": 0,
                       "misreads": [
                         {
                           "value": 3,
-                          "feedback": "3 é a posição antes de andar."
+                          "feedback": "Com x = 3, o ponto não saiu do lugar. O espelho é a linha em pé."
                         },
                         {
-                          "value": 0,
-                          "feedback": "O ponto andou para a direita. Desse lado, o x aumenta."
+                          "value": 2,
+                          "feedback": "2 é o y, que não muda."
                         },
                         {
-                          "value": 9,
-                          "feedback": "Você somou também o y. Na horizontal, só o x muda."
+                          "value": -2,
+                          "feedback": "O −2 aparece no espelho do eixo x, e no y."
                         }
                       ],
-                      "explanation": "O y não muda. O x passa de 3 para 6."
+                      "explanation": "O espelho em pé troca o lado: o x vira −3, e o y continua 2."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "O ponto (3,3) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "line",
-                          "points": [[110, 355], [710, 355]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[110, 355], [110, 55]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [245, 250],
-                          "radius": 10,
-                          "color": "blue",
-                          "outline": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [255, 237],
-                          "text": "(3; 3)",
-                          "size": 24,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[245, 250], [380, 250]],
-                          "color": "amber",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [285, 410],
-                          "text": "Três unidades para a direita",
-                          "size": 28,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -2989,7 +1681,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 130",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "description": "Resolver, conferir e explicar um problema de transformações no plano.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3057,10 +1749,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O ponto (4, 4) anda três unidades para a direita. Qual é o novo x dele?",
+                    "prompt": "O ponto (4, 1) gira 90° em volta da origem, no sentido contrário ao do relógio. Qual é o x do novo ponto?",
                     "hints": [
-                      "O ponto começa com x = 4. No quadro, avance 3 unidades para a direita.",
-                      "Andar para a direita só muda o x: 4 e mais 3."
+                      "O ponto está à direita e um pouco acima. Depois de um quarto de volta, onde ele fica?",
+                      "Num giro de 90°, os números trocam de lugar, e um deles troca de sinal."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3068,77 +1760,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7.0,
+                      "value": -1,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 4,
-                          "feedback": "4 é a posição antes de andar."
-                        },
-                        {
-                          "value": 3,
-                          "feedback": "3 é quanto o ponto andou. Some à posição do começo."
-                        },
-                        {
                           "value": 1,
-                          "feedback": "O ponto andou para a direita. Desse lado, o x aumenta."
+                          "feedback": "O novo ponto fica à esquerda do eixo y."
                         },
                         {
-                          "value": 11,
-                          "feedback": "Você somou também o y. Na horizontal, só o x muda."
+                          "value": -4,
+                          "feedback": "O 4 vira o y. O x vem do 1."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é o x de antes do giro."
                         }
                       ],
-                      "explanation": "O y não muda. O x passa de 4 para 7."
+                      "explanation": "Girando 90° contra o relógio, (4, 1) vai para (−1, 4). O x é −1."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "O ponto (4,4) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "line",
-                          "points": [[110, 355], [710, 355]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[110, 355], [110, 55]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [290, 215],
-                          "radius": 10,
-                          "color": "blue",
-                          "outline": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [300, 202],
-                          "text": "(4; 4)",
-                          "size": 24,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[290, 215], [425, 215]],
-                          "color": "amber",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [285, 410],
-                          "text": "Três unidades para a direita",
-                          "size": 28,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -3207,7 +1847,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 131",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "description": "Resolver, conferir e explicar um problema de transformações no plano.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3275,10 +1915,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O ponto (5, 5) anda três unidades para a direita. Qual é o novo x dele?",
+                    "prompt": "O ponto (2, 5) gira 180° em volta da origem. Qual é o y do novo ponto?",
                     "hints": [
-                      "O ponto começa com x = 5. No quadro, avance 3 unidades para a direita.",
-                      "Andar para a direita só muda o x: 5 e mais 3."
+                      "Meia volta leva o ponto para o lado oposto da origem.",
+                      "Os dois números mudam de sinal."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3286,77 +1926,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": -5,
                       "tolerance": 0,
                       "misreads": [
                         {
                           "value": 5,
-                          "feedback": "5 é a posição antes de andar."
+                          "feedback": "Com y = 5, o ponto não desceu. Meia volta leva para baixo."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 é quanto o ponto andou. Some à posição do começo."
+                          "value": -2,
+                          "feedback": "−2 é o novo x."
                         },
                         {
                           "value": 2,
-                          "feedback": "O ponto andou para a direita. Desse lado, o x aumenta."
-                        },
-                        {
-                          "value": 13,
-                          "feedback": "Você somou também o y. Na horizontal, só o x muda."
+                          "feedback": "2 é o x de antes."
                         }
                       ],
-                      "explanation": "O y não muda. O x passa de 5 para 8."
+                      "explanation": "Em meia volta, os dois números trocam de sinal: (2, 5) vai para (−2, −5)."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "O ponto (5,5) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "line",
-                          "points": [[110, 355], [710, 355]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[110, 355], [110, 55]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [335, 180],
-                          "radius": 10,
-                          "color": "blue",
-                          "outline": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [345, 167],
-                          "text": "(5; 5)",
-                          "size": 24,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[335, 180], [470, 180]],
-                          "color": "amber",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [285, 410],
-                          "text": "Três unidades para a direita",
-                          "size": 28,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -3425,7 +2013,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 132",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "description": "Resolver, conferir e explicar um problema de transformações no plano.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3493,10 +2081,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O ponto (6, 6) anda três unidades para a direita. Qual é o novo x dele?",
+                    "prompt": "O ponto (2, 4) é ampliado 3 vezes a partir da origem. Qual é o y do novo ponto?",
                     "hints": [
-                      "O ponto começa com x = 6. No quadro, avance 3 unidades para a direita.",
-                      "Andar para a direita só muda o x: 6 e mais 3."
+                      "A distância até a origem fica 3 vezes maior.",
+                      "Os dois números são multiplicados por 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3504,73 +2092,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 7,
+                          "feedback": "Você somou 3. Ampliar 3 vezes é multiplicar."
+                        },
+                        {
                           "value": 6,
-                          "feedback": "6 é a posição antes de andar."
+                          "feedback": "6 é o novo x."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 é quanto o ponto andou. Some à posição do começo."
-                        },
-                        {
-                          "value": 15,
-                          "feedback": "Você somou também o y. Na horizontal, só o x muda."
+                          "value": 4,
+                          "feedback": "4 é o y de antes."
                         }
                       ],
-                      "explanation": "O y não muda. O x passa de 6 para 9."
+                      "explanation": "Ampliar 3 vezes multiplica os dois números: (2, 4) vai para (6, 12). Isso se chama homotetia."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "O ponto (6,6) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "line",
-                          "points": [[110, 355], [710, 355]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[110, 355], [110, 55]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [380, 145],
-                          "radius": 10,
-                          "color": "blue",
-                          "outline": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [390, 132],
-                          "text": "(6; 6)",
-                          "size": 24,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[380, 145], [515, 145]],
-                          "color": "amber",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [285, 410],
-                          "text": "Três unidades para a direita",
-                          "size": 28,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -3639,7 +2179,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 133",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "description": "Resolver, conferir e explicar um problema de volumes.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3707,10 +2247,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco cheio tem 3 cubinhos de comprimento, 2 de largura e 2 de altura. Quantos cubinhos há ao todo?",
+                    "prompt": "Um cubo de 3 por 3 por 3 cubinhos foi pintado por fora. Quantos cubinhos têm 3 faces pintadas?",
                     "hints": [
-                      "A camada de baixo tem 3 por 2 cubinhos. Quantos são?",
-                      "Uma camada tem 6 cubinhos. O bloco tem 2 camadas."
+                      "Em que lugar do cubo ficam os cubinhos com 3 faces à mostra?",
+                      "Eles ficam nos cantos. Quantos cantos tem um cubo?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3718,73 +2258,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 8,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 12,
+                          "feedback": "12 é o número de arestas. No meio delas, só 2 faces ficam à mostra."
+                        },
+                        {
                           "value": 6,
-                          "feedback": "6 são os cubinhos de uma camada. São duas camadas."
+                          "feedback": "6 é o número de faces. No centro delas, só 1 face fica à mostra."
                         },
                         {
-                          "value": 7,
-                          "feedback": "Você somou as medidas. O bloco é formado por camadas iguais."
-                        },
-                        {
-                          "value": 18,
-                          "feedback": "A largura é 2, e não igual ao comprimento."
+                          "value": 4,
+                          "feedback": "4 são os cantos de cima. Há mais 4 embaixo."
                         }
                       ],
-                      "explanation": "São 2 camadas de 6 cubinhos: 12."
+                      "explanation": "Só os cubinhos dos cantos mostram 3 faces. Um cubo tem 8 cantos."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um bloco tem 3 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "polygon",
-                          "points": [[180, 150], [460, 150], [560, 80], [280, 80]],
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "polygon",
-                          "points": [[180, 150], [460, 150], [460, 330], [180, 330]],
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "polygon",
-                          "points": [[460, 150], [560, 80], [560, 260], [460, 330]],
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [285, 390],
-                          "text": "3",
-                          "size": 31,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [575, 190],
-                          "text": "2",
-                          "size": 31,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [100, 250],
-                          "text": "2",
-                          "size": 31,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -3853,7 +2345,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 134",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "description": "Resolver, conferir e explicar um problema de volumes.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3921,10 +2413,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco cheio tem 4 cubinhos de comprimento, 2 de largura e 2 de altura. Quantos cubinhos há ao todo?",
+                    "prompt": "Um cubo de 3 por 3 por 3 cubinhos foi pintado por fora. Quantos cubinhos têm só 2 faces pintadas?",
                     "hints": [
-                      "A camada de baixo tem 4 por 2 cubinhos. Quantos são?",
-                      "Uma camada tem 8 cubinhos. O bloco tem 2 camadas."
+                      "Eles ficam nas arestas, entre dois cantos.",
+                      "Cada aresta tem 1 cubinho desses. Quantas arestas há?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3932,69 +2424,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 8,
-                          "feedback": "8 são os cubinhos de uma camada. São duas camadas."
+                          "value": 24,
+                          "feedback": "Cada aresta tem 3 cubinhos, mas os 2 cantos mostram 3 faces."
                         },
                         {
-                          "value": 32,
-                          "feedback": "A largura é 2, e não igual ao comprimento."
+                          "value": 8,
+                          "feedback": "8 são os cantos, com 3 faces."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Os cantos mostram 3 faces: eles não entram."
                         }
                       ],
-                      "explanation": "São 2 camadas de 8 cubinhos: 16."
+                      "explanation": "Em cada uma das 12 arestas sobra 1 cubinho entre os cantos: 12."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um bloco tem 4 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "polygon",
-                          "points": [[180, 150], [460, 150], [560, 80], [280, 80]],
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "polygon",
-                          "points": [[180, 150], [460, 150], [460, 330], [180, 330]],
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "polygon",
-                          "points": [[460, 150], [560, 80], [560, 260], [460, 330]],
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [285, 390],
-                          "text": "4",
-                          "size": 31,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [575, 190],
-                          "text": "2",
-                          "size": 31,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [100, 250],
-                          "text": "2",
-                          "size": 31,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -4063,7 +2511,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 135",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "description": "Resolver, conferir e explicar um problema de volumes.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4131,10 +2579,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco cheio tem 5 cubinhos de comprimento, 2 de largura e 2 de altura. Quantos cubinhos há ao todo?",
+                    "prompt": "Um cubo de 4 por 4 por 4 cubinhos foi pintado por fora. Quantos cubinhos têm só 2 faces pintadas?",
                     "hints": [
-                      "A camada de baixo tem 5 por 2 cubinhos. Quantos são?",
-                      "Uma camada tem 10 cubinhos. O bloco tem 2 camadas."
+                      "Quantos cubinhos há em cada aresta, sem os cantos?",
+                      "São 2 em cada aresta, e o cubo tem 12 arestas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4142,73 +2590,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 20.0,
+                      "value": 24,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 10,
-                          "feedback": "10 são os cubinhos de uma camada. São duas camadas."
+                          "value": 12,
+                          "feedback": "Agora cada aresta tem 2 cubinhos entre os cantos."
                         },
                         {
-                          "value": 9,
-                          "feedback": "Você somou as medidas. O bloco é formado por camadas iguais."
+                          "value": 48,
+                          "feedback": "Os cantos mostram 3 faces: eles não entram."
                         },
                         {
-                          "value": 50,
-                          "feedback": "A largura é 2, e não igual ao comprimento."
+                          "value": 8,
+                          "feedback": "8 são os cantos."
                         }
                       ],
-                      "explanation": "São 2 camadas de 10 cubinhos: 20."
+                      "explanation": "Cada aresta tem 4 − 2 = 2 cubinhos sem os cantos: 12 × 2 = 24."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um bloco tem 5 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "polygon",
-                          "points": [[180, 150], [460, 150], [560, 80], [280, 80]],
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "polygon",
-                          "points": [[180, 150], [460, 150], [460, 330], [180, 330]],
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "polygon",
-                          "points": [[460, 150], [560, 80], [560, 260], [460, 330]],
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [285, 390],
-                          "text": "5",
-                          "size": 31,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [575, 190],
-                          "text": "2",
-                          "size": 31,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [100, 250],
-                          "text": "2",
-                          "size": 31,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -4277,7 +2677,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 136",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "description": "Resolver, conferir e explicar um problema de volumes.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4345,10 +2745,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco cheio tem 6 cubinhos de comprimento, 2 de largura e 2 de altura. Quantos cubinhos há ao todo?",
+                    "prompt": "Um cubo de 4 por 4 por 4 cubinhos foi pintado por fora. Quantos cubinhos ficaram sem tinta?",
                     "hints": [
-                      "A camada de baixo tem 6 por 2 cubinhos. Quantos são?",
-                      "Uma camada tem 12 cubinhos. O bloco tem 2 camadas."
+                      "Tire a casca de fora. Que tamanho tem o cubo que sobra?",
+                      "Sai uma camada de cada lado: sobra 2 por 2 por 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4356,73 +2756,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 24.0,
+                      "value": 8,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 12,
-                          "feedback": "12 são os cubinhos de uma camada. São duas camadas."
+                          "value": 27,
+                          "feedback": "Sai uma camada de cada lado: de 4 sobram 2, e não 3."
                         },
                         {
-                          "value": 10,
-                          "feedback": "Você somou as medidas. O bloco é formado por camadas iguais."
+                          "value": 0,
+                          "feedback": "Há cubinhos escondidos por dentro."
                         },
                         {
-                          "value": 72,
-                          "feedback": "A largura é 2, e não igual ao comprimento."
+                          "value": 16,
+                          "feedback": "Confira a altura: a camada de cima e a de baixo também têm tinta."
                         }
                       ],
-                      "explanation": "São 2 camadas de 12 cubinhos: 24."
+                      "explanation": "Sem a casca, sobra um cubo de 2 por 2 por 2: 8 cubinhos."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um bloco tem 6 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "polygon",
-                          "points": [[180, 150], [460, 150], [560, 80], [280, 80]],
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "polygon",
-                          "points": [[180, 150], [460, 150], [460, 330], [180, 330]],
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "polygon",
-                          "points": [[460, 150], [560, 80], [560, 260], [460, 330]],
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [285, 390],
-                          "text": "6",
-                          "size": 31,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [575, 190],
-                          "text": "2",
-                          "size": 31,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [100, 250],
-                          "text": "2",
-                          "size": 31,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -4491,7 +2843,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 137",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "description": "Resolver, conferir e explicar um problema de conjuntos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4559,10 +2911,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo tem 6 pessoas. 2 usam só o aplicativo A, e todas as outras usam só o B. Quantas usam o B?",
+                    "prompt": "28 pessoas usam o aplicativo A ou o B. 17 usam o A e 15 usam o B. Quantas usam os dois?",
                     "hints": [
-                      "No quadro, marque as 2 pessoas que usam A. Quantas ficam sem marca?",
-                      "Comece com as 6 pessoas e tire as 2 que usam A."
+                      "Some 17 e 15. Dá mais que 28. Por quê?",
+                      "Quem usa os dois foi contado duas vezes. Quanto passou de 28?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4574,19 +2926,23 @@
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 32,
+                          "feedback": "32 é a soma. Quem usa os dois foi contado duas vezes."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 pessoas não usam o A."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 pessoas não usam o B."
+                        },
+                        {
                           "value": 2,
-                          "feedback": "2 usam A. A pergunta é quantos usam B."
-                        },
-                        {
-                          "value": 6,
-                          "feedback": "6 é o grupo inteiro. Tire quem usa A."
-                        },
-                        {
-                          "value": 8,
-                          "feedback": "Você somou 6 e 2. Quem usa A já está dentro do grupo de 6."
+                          "feedback": "2 é a diferença entre 17 e 15."
                         }
                       ],
-                      "explanation": "6 − 2 = 4."
+                      "explanation": "17 + 15 = 32, e só há 28 pessoas. As 4 a mais foram contadas duas vezes: usam os dois."
                     },
                     "representationTools": "math-board"
                   }
@@ -4657,7 +3013,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 138",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "description": "Resolver, conferir e explicar um problema de conjuntos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4725,10 +3081,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo tem 8 pessoas. 3 usam só o aplicativo A, e todas as outras usam só o B. Quantas usam o B?",
+                    "prompt": "Numa turma de 36 pessoas, 21 leem, 19 jogam e 9 fazem os dois. Quantas não fazem nenhum?",
                     "hints": [
-                      "No quadro, marque as 3 pessoas que usam A. Quantas ficam sem marca?",
-                      "Comece com as 8 pessoas e tire as 3 que usam A."
+                      "Quantas pessoas fazem pelo menos um dos dois?",
+                      "21 + 19 conta os 9 duas vezes. Tire uma vez e compare com 36."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4740,19 +3096,23 @@
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3,
-                          "feedback": "3 usam A. A pergunta é quantos usam B."
+                          "value": -4,
+                          "feedback": "Os 9 foram contados duas vezes em 21 + 19."
                         },
                         {
-                          "value": 8,
-                          "feedback": "8 é o grupo inteiro. Tire quem usa A."
+                          "value": 4,
+                          "feedback": "Os 9 foram contados duas vezes em 21 + 19."
                         },
                         {
-                          "value": 11,
-                          "feedback": "Você somou 8 e 3. Quem usa A já está dentro do grupo de 8."
+                          "value": 31,
+                          "feedback": "31 pessoas fazem pelo menos um. A pergunta é quem não faz nenhum."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "Você tirou os 9 duas vezes. Eles também fazem alguma coisa."
                         }
                       ],
-                      "explanation": "8 − 3 = 5."
+                      "explanation": "21 + 19 − 9 = 31 fazem pelo menos um. Não fazem nenhum: 36 − 31 = 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -4823,7 +3183,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 139",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "description": "Resolver, conferir e explicar um problema de conjuntos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4891,10 +3251,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo tem 10 pessoas. 6 usam só o aplicativo A, e todas as outras usam só o B. Quantas usam o B?",
+                    "prompt": "12 pessoas só leem, 8 só jogam, 3 fazem os dois e 2 não fazem nada. Quantos por cento dessas pessoas leem?",
                     "hints": [
-                      "No quadro, marque as 6 pessoas que usam A. Quantas ficam sem marca?",
-                      "Comece com as 10 pessoas e tire as 6 que usam A."
+                      "Quem faz os dois também lê. Quantas pessoas leem?",
+                      "São 15 pessoas que leem, num total de 25."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4902,23 +3262,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4,
+                      "value": 60,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 usam A. A pergunta é quantos usam B."
+                          "value": 48,
+                          "feedback": "Você contou só quem lê e não joga. Quem faz os dois também lê."
                         },
                         {
-                          "value": 10,
-                          "feedback": "10 é o grupo inteiro. Tire quem usa A."
+                          "value": 15,
+                          "feedback": "15 é o número de pessoas que leem. A pergunta quer a porcentagem."
                         },
                         {
-                          "value": 16,
-                          "feedback": "Você somou 10 e 6. Quem usa A já está dentro do grupo de 10."
+                          "value": 65.21739130434783,
+                          "feedback": "As 2 pessoas que não fazem nada também entram no total."
                         }
                       ],
-                      "explanation": "10 − 6 = 4."
+                      "explanation": "Leem 12 + 3 = 15 pessoas, de 25. 15 em 25 é o mesmo que 60 em 100: 60%."
                     },
                     "representationTools": "math-board"
                   }
@@ -4989,7 +3349,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 140",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "description": "Resolver, conferir e explicar um problema de conjuntos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5057,10 +3417,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo tem 12 pessoas. 5 usam só o aplicativo A, e todas as outras usam só o B. Quantas usam o B?",
+                    "prompt": "Três clubes têm 10, 8 e 7 pessoas. Três pessoas estão nos 3 clubes, e as outras, em um só. Quantas pessoas há ao todo?",
                     "hints": [
-                      "No quadro, marque as 5 pessoas que usam A. Quantas ficam sem marca?",
-                      "Comece com as 12 pessoas e tire as 5 que usam A."
+                      "Somando 10, 8 e 7, quantas vezes contamos as pessoas do meio?",
+                      "Elas foram contadas 3 vezes. Deixe só uma vez."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5068,23 +3428,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7,
+                      "value": 19,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 5,
-                          "feedback": "5 usam A. A pergunta é quantos usam B."
+                          "value": 25,
+                          "feedback": "25 conta 3 vezes as pessoas que estão nos três clubes."
                         },
                         {
-                          "value": 12,
-                          "feedback": "12 é o grupo inteiro. Tire quem usa A."
+                          "value": 22,
+                          "feedback": "Você tirou as 3 pessoas uma vez. Elas foram contadas 3 vezes."
                         },
                         {
-                          "value": 17,
-                          "feedback": "Você somou 12 e 5. Quem usa A já está dentro do grupo de 12."
+                          "value": 16,
+                          "feedback": "16 conta só quem está em um clube. Faltam as 3 do meio."
                         }
                       ],
-                      "explanation": "12 − 5 = 7."
+                      "explanation": "Em um clube só há 7 + 5 + 4 = 16 pessoas. Mais as 3 do meio: 19."
                     },
                     "representationTools": "math-board"
                   }
@@ -5155,7 +3515,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 141",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Resolver, conferir e explicar um problema de multiplicação em partes.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5223,34 +3583,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 3 caixas com 3 peças em cada uma. Quantas peças há ao todo?",
-                    "hints": [
-                      "Uma caixa tem 3 peças. Quantas há em 2 caixas?",
-                      "Some o 3 uma vez para cada uma das 3 caixas, ou faça 3 × 3."
-                    ],
+                    "prompt": "Quanto é 47 × 12? Separe o 12 em 10 + 2.",
+                    "hints": ["Quanto é 47 × 10?", "Some 47 × 10 com 47 × 2."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 564,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "Você somou 3 e 3. São 3 caixas, e cada uma tem 3 peças."
+                          "value": 470,
+                          "feedback": "470 é 47 × 10. Faltam 2 grupos de 47."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 é o que cabe em uma caixa só. São 3 caixas."
+                          "value": 141,
+                          "feedback": "Você fez 47 × 1 + 47 × 2. O 1 do 12 vale 10."
                         },
                         {
-                          "value": 12,
-                          "feedback": "Você contou uma caixa a mais."
+                          "value": 94,
+                          "feedback": "94 é 47 × 2. Faltam 10 grupos de 47."
                         }
                       ],
-                      "explanation": "3 caixas de 3 peças: 3 × 3 = 9."
+                      "explanation": "47 × 10 = 470 e 47 × 2 = 94. Juntos, 564."
                     },
                     "representationTools": "math-board"
                   }
@@ -5321,7 +3678,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 142",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Resolver, conferir e explicar um problema de multiplicação em partes.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5389,10 +3746,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 4 caixas com 4 peças em cada uma. Quantas peças há ao todo?",
+                    "prompt": "Cada ingresso custa R$ 18,50. Quantos reais custam 12 ingressos?",
                     "hints": [
-                      "Uma caixa tem 4 peças. Quantas há em 2 caixas?",
-                      "Some o 4 uma vez para cada uma das 4 caixas, ou faça 4 × 4."
+                      "Quanto custam 10 ingressos?",
+                      "Some o preço de 10 com o preço de 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5400,27 +3757,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 222,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 8,
-                          "feedback": "Você somou 4 e 4. São 4 caixas, e cada uma tem 4 peças."
+                          "value": 185,
+                          "feedback": "185 reais são 10 ingressos."
                         },
                         {
-                          "value": 4,
-                          "feedback": "4 é o que cabe em uma caixa só. São 4 caixas."
+                          "value": 216,
+                          "feedback": "Você esqueceu os 50 centavos de cada ingresso."
                         },
                         {
-                          "value": 12,
-                          "feedback": "Faltou contar uma caixa."
-                        },
-                        {
-                          "value": 20,
-                          "feedback": "Você contou uma caixa a mais."
+                          "value": 37,
+                          "feedback": "37 reais são 2 ingressos."
                         }
                       ],
-                      "explanation": "4 caixas de 4 peças: 4 × 4 = 16."
+                      "explanation": "10 ingressos custam 185 reais, e 2 custam 37. Ao todo, 185 + 37 = 222 reais."
                     },
                     "representationTools": "math-board"
                   }
@@ -5491,7 +3844,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 143",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Resolver, conferir e explicar um problema de estimativa.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5559,10 +3912,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 5 caixas com 5 peças em cada uma. Quantas peças há ao todo?",
+                    "prompt": "Uma foto tem 1.920 por 1.080 pontos. Quantos milhões de pontos são? Responda com uma casa depois da vírgula.",
                     "hints": [
-                      "Uma caixa tem 5 peças. Quantas há em 2 caixas?",
-                      "Some o 5 uma vez para cada uma das 5 caixas, ou faça 5 × 5."
+                      "Arredonde para estimar: 2.000 × 1.000. Quantos milhões são?",
+                      "1.920 × 1.080 dá pouco mais de 2 milhões. Que casa vem depois da vírgula?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5570,27 +3923,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 25.0,
-                      "tolerance": 0,
+                      "value": 2.1,
+                      "tolerance": 0.04,
                       "misreads": [
                         {
-                          "value": 10,
-                          "feedback": "Você somou 5 e 5. São 5 caixas, e cada uma tem 5 peças."
+                          "value": 2073600,
+                          "feedback": "Esse é o número de pontos. A pergunta quer em milhões."
                         },
                         {
-                          "value": 5,
-                          "feedback": "5 é o que cabe em uma caixa só. São 5 caixas."
+                          "value": 20.7,
+                          "feedback": "A vírgula ficou uma casa à direita. 2.000 × 1.000 são 2 milhões."
                         },
                         {
-                          "value": 20,
-                          "feedback": "Faltou contar uma caixa."
-                        },
-                        {
-                          "value": 30,
-                          "feedback": "Você contou uma caixa a mais."
+                          "value": 2,
+                          "feedback": "2 é a conta arredondada. Falta a casa depois da vírgula."
                         }
                       ],
-                      "explanation": "5 caixas de 5 peças: 5 × 5 = 25."
+                      "explanation": "1.920 × 1.080 = 2.073.600 pontos. São cerca de 2,1 milhões."
                     },
                     "representationTools": "math-board"
                   }
@@ -5661,7 +4010,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 144",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Resolver, conferir e explicar um problema de produtos notáveis.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5729,10 +4078,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 6 caixas com 6 peças em cada uma. Quantas peças há ao todo?",
+                    "prompt": "(x + 3)(x + 2) = x² + □x + 6. Que número vai no □?",
                     "hints": [
-                      "Uma caixa tem 6 peças. Quantas há em 2 caixas?",
-                      "Some o 6 uma vez para cada uma das 6 caixas, ou faça 6 × 6."
+                      "Quais partes da figura têm x só uma vez?",
+                      "Uma parte é 3x, e a outra é 2x. Junte as duas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5740,27 +4089,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 36.0,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 12,
-                          "feedback": "Você somou 6 e 6. São 6 caixas, e cada uma tem 6 peças."
-                        },
-                        {
                           "value": 6,
-                          "feedback": "6 é o que cabe em uma caixa só. São 6 caixas."
+                          "feedback": "6 é 3 × 2, a parte sem x."
                         },
                         {
-                          "value": 30,
-                          "feedback": "Faltou contar uma caixa."
+                          "value": 1,
+                          "feedback": "1 é 3 − 2. As duas partes com x se somam."
                         },
                         {
-                          "value": 42,
-                          "feedback": "Você contou uma caixa a mais."
+                          "value": 3,
+                          "feedback": "3x é só uma das partes com x."
                         }
                       ],
-                      "explanation": "6 caixas de 6 peças: 6 × 6 = 36."
+                      "explanation": "As partes com x são 3x e 2x. Juntas, 5x."
                     },
                     "representationTools": "math-board"
                   }
@@ -5831,7 +4176,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 145",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Resolver, conferir e explicar um problema de medidas e taxas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5899,45 +4244,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos centímetros há em 3 metros?",
+                    "prompt": "Um arquivo de 1,5 GB é baixado a 12 MB por segundo. Quantos segundos leva? Use 1 GB = 1.000 MB.",
                     "hints": [
-                      "Quantos centímetros há em 1 metro?",
-                      "1 metro são 100 centímetros. Some 100 uma vez para cada um dos 3 metros."
+                      "Quantos MB tem o arquivo inteiro?",
+                      "São 1.500 MB. Quantos grupos de 12 MB cabem neles?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 300.0,
+                      "value": 125,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 30,
-                          "feedback": "Você multiplicou por 10. Em 1 metro cabem 100 centímetros."
+                          "value": 0.125,
+                          "feedback": "Você dividiu 1,5 por 12. Passe os GB para MB antes."
                         },
                         {
-                          "value": 3000,
-                          "feedback": "Você multiplicou por 1.000. Em 1 metro cabem 100 centímetros."
+                          "value": 18000,
+                          "feedback": "Você multiplicou. Cada segundo baixa 12 MB: conte quantos grupos de 12 há."
                         },
                         {
-                          "value": 0.03,
-                          "feedback": "Você dividiu por 100. O centímetro é menor que o metro, então o número aumenta."
-                        },
-                        {
-                          "value": 103,
-                          "feedback": "Você somou 100. Cada metro tem 100 centímetros: multiplique."
-                        },
-                        {
-                          "value": 3,
-                          "feedback": "O número não muda sozinho: 1 metro já são 100 centímetros."
+                          "value": 18,
+                          "feedback": "1,5 GB são 1.500 MB, e não 1,5."
                         }
                       ],
-                      "explanation": "Cada metro tem 100 centímetros: 3 × 100 = 300."
+                      "explanation": "1,5 GB são 1.500 MB. A 12 MB por segundo, leva 1.500 ÷ 12 = 125 segundos."
                     },
                     "representationTools": "math-board"
                   }
@@ -6008,7 +4342,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 146",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Resolver, conferir e explicar um problema de medidas e taxas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6076,45 +4410,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos centímetros há em 4 metros?",
+                    "prompt": "Um carro anda a 72 km/h. Quantos metros ele anda em 1 segundo?",
                     "hints": [
-                      "Quantos centímetros há em 1 metro?",
-                      "1 metro são 100 centímetros. Some 100 uma vez para cada um dos 4 metros."
+                      "Quantos metros há em 72 km? E quantos segundos há em 1 hora?",
+                      "São 72.000 metros em 3.600 segundos. Quanto é em 1 segundo?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 400.0,
+                      "value": 20,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 40,
-                          "feedback": "Você multiplicou por 10. Em 1 metro cabem 100 centímetros."
+                          "value": 72,
+                          "feedback": "72 são quilômetros em uma hora. Mude os km e a hora."
                         },
                         {
-                          "value": 4000,
-                          "feedback": "Você multiplicou por 1.000. Em 1 metro cabem 100 centímetros."
+                          "value": 1200,
+                          "feedback": "1.200 metros é o que ele anda em 1 minuto."
                         },
                         {
-                          "value": 0.04,
-                          "feedback": "Você dividiu por 100. O centímetro é menor que o metro, então o número aumenta."
-                        },
-                        {
-                          "value": 104,
-                          "feedback": "Você somou 100. Cada metro tem 100 centímetros: multiplique."
-                        },
-                        {
-                          "value": 4,
-                          "feedback": "O número não muda sozinho: 1 metro já são 100 centímetros."
+                          "value": 259.2,
+                          "feedback": "Você multiplicou por 3,6. O número em metros por segundo é menor que o em km/h."
                         }
                       ],
-                      "explanation": "Cada metro tem 100 centímetros: 4 × 100 = 400."
+                      "explanation": "72 km são 72.000 metros, e 1 hora são 3.600 segundos. 72.000 ÷ 3.600 = 20 metros por segundo."
                     },
                     "representationTools": "math-board"
                   }
@@ -6185,7 +4508,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 147",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Resolver, conferir e explicar um problema de medidas e taxas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6253,45 +4576,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos centímetros há em 5 metros?",
+                    "prompt": "Uma cidade tem 90 mil habitantes em 45 km². Quantos habitantes há, em média, em cada km²?",
                     "hints": [
-                      "Quantos centímetros há em 1 metro?",
-                      "1 metro são 100 centímetros. Some 100 uma vez para cada um dos 5 metros."
+                      "Escreva 90 mil por inteiro.",
+                      "Reparta 90.000 pessoas em 45 partes iguais."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 500.0,
+                      "value": 2000,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 50,
-                          "feedback": "Você multiplicou por 10. Em 1 metro cabem 100 centímetros."
+                          "value": 2,
+                          "feedback": "São 90 mil, e não 90. Faltam três zeros."
                         },
                         {
-                          "value": 5000,
-                          "feedback": "Você multiplicou por 1.000. Em 1 metro cabem 100 centímetros."
+                          "value": 4050000,
+                          "feedback": "Você multiplicou. A pergunta é quanto cabe em 1 km²."
                         },
                         {
-                          "value": 0.05,
-                          "feedback": "Você dividiu por 100. O centímetro é menor que o metro, então o número aumenta."
-                        },
-                        {
-                          "value": 105,
-                          "feedback": "Você somou 100. Cada metro tem 100 centímetros: multiplique."
-                        },
-                        {
-                          "value": 5,
-                          "feedback": "O número não muda sozinho: 1 metro já são 100 centímetros."
+                          "value": 200,
+                          "feedback": "Confira os zeros: 45 × 200 dá só 9.000."
                         }
                       ],
-                      "explanation": "Cada metro tem 100 centímetros: 5 × 100 = 500."
+                      "explanation": "90.000 ÷ 45 = 2.000 habitantes por km². Essa é a densidade da cidade."
                     },
                     "representationTools": "math-board"
                   }
@@ -6362,7 +4674,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 148",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Resolver, conferir e explicar um problema de notação científica.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6430,45 +4742,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos centímetros há em 6 metros?",
+                    "prompt": "0,000008 = 8 × 10ⁿ. Qual é o valor de n?",
                     "hints": [
-                      "Quantos centímetros há em 1 metro?",
-                      "1 metro são 100 centímetros. Some 100 uma vez para cada um dos 6 metros."
+                      "Quantas casas a vírgula anda até ficar logo depois do 8?",
+                      "O número é menor que 1. O expoente é positivo ou negativo?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 600.0,
+                      "value": -6,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 60,
-                          "feedback": "Você multiplicou por 10. Em 1 metro cabem 100 centímetros."
-                        },
-                        {
-                          "value": 6000,
-                          "feedback": "Você multiplicou por 1.000. Em 1 metro cabem 100 centímetros."
-                        },
-                        {
-                          "value": 0.06,
-                          "feedback": "Você dividiu por 100. O centímetro é menor que o metro, então o número aumenta."
-                        },
-                        {
-                          "value": 106,
-                          "feedback": "Você somou 100. Cada metro tem 100 centímetros: multiplique."
-                        },
-                        {
                           "value": 6,
-                          "feedback": "O número não muda sozinho: 1 metro já são 100 centímetros."
+                          "feedback": "10⁶ aumenta o número. Aqui ele é menor que 1: o expoente é negativo."
+                        },
+                        {
+                          "value": -5,
+                          "feedback": "Conte de novo as casas: o 8 está na sexta."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Conte de novo as casas e veja o sinal: o número é menor que 1."
+                        },
+                        {
+                          "value": -7,
+                          "feedback": "Conte de novo as casas: o 8 está na sexta."
                         }
                       ],
-                      "explanation": "Cada metro tem 100 centímetros: 6 × 100 = 600."
+                      "explanation": "A vírgula anda 6 casas para a direita até o 8. Como o número é menor que 1, o expoente é −6."
                     },
                     "representationTools": "math-board"
                   }
@@ -6716,7 +5021,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 150",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Resolver, conferir e explicar um problema de calendário e divisão com resto.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6784,10 +5089,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 60 dias?",
+                    "prompt": "Hoje é segunda-feira. Que dia da semana foi há 100 dias?",
                     "hints": [
-                      "A cada 7 dias volta a ser segunda-feira. Quantas semanas inteiras cabem em 60 dias?",
-                      "Conte só os dias que sobram depois das semanas inteiras. Hoje é segunda: daqui a 1 dia é terça, daqui a 2 é quarta."
+                      "Quantas semanas inteiras cabem em 100 dias? Quantos dias sobram?",
+                      "São 14 semanas e sobram 2 dias. Volte 2 dias a partir de segunda-feira."
                     ],
                     "kind": "choice",
                     "config": {
@@ -6798,30 +5103,30 @@
                         },
                         {
                           "id": "o2",
-                          "label": "terça-feira"
+                          "label": "quarta-feira"
                         },
                         {
                           "id": "o3",
-                          "label": "quinta-feira"
+                          "label": "sábado"
                         },
                         {
                           "id": "o4",
-                          "label": "sexta-feira"
+                          "label": "domingo"
                         },
                         {
                           "id": "o5",
-                          "label": "sábado"
+                          "label": "sexta-feira"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "o4",
-                      "explanation": "60 = 8 × 7 + 4. Depois de 8 semanas é segunda de novo. Com mais 4 dias, chega a sexta-feira.",
+                      "answerId": "o3",
+                      "explanation": "100 = 14 × 7 + 2. Dois dias antes de segunda-feira é sábado.",
                       "feedbackByChoiceId": {
-                        "o1": "Em 56 dias, que são 8 semanas inteiras, volta a ser segunda. Falta contar os dias que sobram até 60.\n\n60 = 8 × 7 + 4. Depois de 8 semanas é segunda de novo. Com mais 4 dias, chega a sexta-feira.",
-                        "o2": "8 é o número de semanas inteiras. Para achar o dia, conte os dias que sobram.\n\n60 = 8 × 7 + 4. Depois de 8 semanas é segunda de novo. Com mais 4 dias, chega a sexta-feira.",
-                        "o3": "Faltou um dia. Hoje é segunda, então daqui a 1 dia já é terça.\n\n60 = 8 × 7 + 4. Depois de 8 semanas é segunda de novo. Com mais 4 dias, chega a sexta-feira.",
-                        "o5": "Passou um dia. Daqui a 1 dia é terça, não quarta. Conte de novo os dias que sobram.\n\n60 = 8 × 7 + 4. Depois de 8 semanas é segunda de novo. Com mais 4 dias, chega a sexta-feira."
+                        "o1": "100 não se divide por 7 sem sobra. Ainda faltam dias para voltar.",
+                        "o2": "Você andou para a frente. A pergunta volta no tempo.",
+                        "o4": "Sobram 2 dias, e não 1. Volte mais um.",
+                        "o5": "Você voltou 3 dias. Sobram só 2."
                       }
                     },
                     "representationTools": "math-board"
@@ -6893,7 +5198,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 151",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Resolver, conferir e explicar um problema de calendário e divisão com resto.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6961,44 +5266,44 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 100 dias?",
+                    "prompt": "Um ano de 365 dias começa numa quarta-feira. Em que dia da semana começa o ano seguinte?",
                     "hints": [
-                      "A cada 7 dias volta a ser segunda-feira. Quantas semanas inteiras cabem em 100 dias?",
-                      "Conte só os dias que sobram depois das semanas inteiras. Hoje é segunda: daqui a 1 dia é terça, daqui a 2 é quarta."
+                      "Quantas semanas inteiras cabem em 365 dias?",
+                      "São 52 semanas, que dão 364 dias. Sobra 1 dia."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "o1",
-                          "label": "segunda-feira"
-                        },
-                        {
-                          "id": "o2",
                           "label": "terça-feira"
                         },
                         {
-                          "id": "o3",
+                          "id": "o2",
                           "label": "quarta-feira"
                         },
                         {
-                          "id": "o4",
+                          "id": "o3",
                           "label": "quinta-feira"
                         },
                         {
-                          "id": "o5",
+                          "id": "o4",
                           "label": "sexta-feira"
+                        },
+                        {
+                          "id": "o5",
+                          "label": "domingo"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "o3",
-                      "explanation": "100 = 14 × 7 + 2. Depois de 14 semanas é segunda de novo. Com mais 2 dias, chega a quarta-feira.",
+                      "explanation": "365 = 52 × 7 + 1. O ano seguinte começa 1 dia da semana depois: quinta-feira.",
                       "feedbackByChoiceId": {
-                        "o1": "Em 98 dias, que são 14 semanas inteiras, volta a ser segunda. Falta contar os dias que sobram até 100.\n\n100 = 14 × 7 + 2. Depois de 14 semanas é segunda de novo. Com mais 2 dias, chega a quarta-feira.",
-                        "o2": "Faltou um dia. Hoje é segunda, então daqui a 1 dia já é terça.\n\n100 = 14 × 7 + 2. Depois de 14 semanas é segunda de novo. Com mais 2 dias, chega a quarta-feira.",
-                        "o4": "Passou um dia. Daqui a 1 dia é terça, não quarta. Conte de novo os dias que sobram.\n\n100 = 14 × 7 + 2. Depois de 14 semanas é segunda de novo. Com mais 2 dias, chega a quarta-feira.",
-                        "o5": "De segunda até sexta passam 4 dias. Quantos dias sobram de 100 depois das semanas inteiras?\n\n100 = 14 × 7 + 2. Depois de 14 semanas é segunda de novo. Com mais 2 dias, chega a quarta-feira."
+                        "o1": "O dia da semana avança, e não volta.",
+                        "o2": "365 não se divide por 7 sem sobra.",
+                        "o4": "Sobra só 1 dia depois das semanas inteiras.",
+                        "o5": "Conte os dias que sobram a partir de quarta-feira."
                       }
                     },
                     "representationTools": "math-board"
@@ -7247,7 +5552,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 153",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "description": "Resolver, conferir e explicar um problema de posição dos algarismos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7315,10 +5620,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 3 e 4 uma única vez?",
+                    "prompt": "Use 0, 3, 4 e 8, uma vez cada. Qual é o maior número ímpar de quatro algarismos?",
                     "hints": [
-                      "A centena é a casa que vale mais. Qual algarismo deve ficar nela?",
-                      "O 4 fica na centena. Agora escolha entre 3 e 0 para a dezena."
+                      "Que algarismo precisa ficar no fim para o número ser ímpar?",
+                      "Com o 3 no fim, ponha os outros do maior para o menor."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -7326,27 +5631,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 430.0,
+                      "value": 8403,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 403,
-                          "feedback": "O 4 na centena está certo. Na dezena cabe um algarismo maior que 0."
+                          "value": 8430,
+                          "feedback": "8.430 termina em 0, então é par."
                         },
                         {
-                          "value": 340,
-                          "feedback": "Comece pela casa que vale mais, a centena. Qual é o maior dos três algarismos?"
+                          "value": 8043,
+                          "feedback": "8.043 é ímpar, mas a casa das centenas pode ser maior que 0."
                         },
                         {
-                          "value": 304,
-                          "feedback": "Esse é o menor número de três algarismos. A pergunta pede o maior."
-                        },
-                        {
-                          "value": 43,
-                          "feedback": "Esse número tem só dois algarismos. Use também o 0."
+                          "value": 4803,
+                          "feedback": "4.803 é ímpar, mas o 8 vale mais na frente."
                         }
                       ],
-                      "explanation": "A centena recebe 4, a dezena recebe 3 e a unidade recebe 0: 430."
+                      "explanation": "Para ser ímpar, o número termina em 3. Os outros vão do maior para o menor: 8, 4 e 0. Fica 8.403."
                     },
                     "representationTools": "math-board"
                   }
@@ -7417,7 +5718,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 154",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "description": "Resolver, conferir e explicar um problema de posição dos algarismos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7485,10 +5786,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 4 e 5 uma única vez?",
+                    "prompt": "Use 0, 3, 5 e 8, uma vez cada. Qual é o menor múltiplo de 5 com quatro algarismos?",
                     "hints": [
-                      "A centena é a casa que vale mais. Qual algarismo deve ficar nela?",
-                      "O 5 fica na centena. Agora escolha entre 4 e 0 para a dezena."
+                      "Em que algarismos um múltiplo de 5 pode terminar?",
+                      "O menor começa em 3. Compare as opções que terminam em 0 e em 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -7496,27 +5797,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 540.0,
+                      "value": 3085,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 504,
-                          "feedback": "O 5 na centena está certo. Na dezena cabe um algarismo maior que 0."
+                          "value": 3580,
+                          "feedback": "3.580 é múltiplo de 5, mas a casa das centenas pode ser menor que 5."
                         },
                         {
-                          "value": 450,
-                          "feedback": "Comece pela casa que vale mais, a centena. Qual é o maior dos três algarismos?"
+                          "value": 3058,
+                          "feedback": "3.058 termina em 8. Não é múltiplo de 5."
                         },
                         {
-                          "value": 405,
-                          "feedback": "Esse é o menor número de três algarismos. A pergunta pede o maior."
+                          "value": 385,
+                          "feedback": "Com o zero na frente, sobra um número de três algarismos."
                         },
                         {
-                          "value": 54,
-                          "feedback": "Esse número tem só dois algarismos. Use também o 0."
+                          "value": 5380,
+                          "feedback": "5.380 é múltiplo de 5, mas o 3 na frente deixa o número menor."
                         }
                       ],
-                      "explanation": "A centena recebe 5, a dezena recebe 4 e a unidade recebe 0: 540."
+                      "explanation": "O menor começa em 3, porque o zero não pode ir na frente. Depois vem o 0. Para ser múltiplo de 5, termina em 5: 3.085."
                     },
                     "representationTools": "math-board"
                   }

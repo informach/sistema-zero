@@ -236,7 +236,7 @@ function enhance() {
         .join('') +
       '</div>',
   )
-  if (openQ() && !win && !review)
+  if (openQ() && !win && !review && !before())
     get('answer').insertAdjacentHTML(
       'beforeend',
       '<button class="oral" onclick="oralExplain()">Expliquei em voz alta</button>',
@@ -314,7 +314,7 @@ function sample() {
   return (
     '<div class="self"><div class="example"><b>Uma resposta possível</b><p>' +
     esc(D.e) +
-    '</p></div><b>A sua resposta tem isto?</b>' +
+    '</p></div><b>E a sua resposta?</b>' +
     stepCriteria()
       .map((t, i) => '<p>' + esc(t) + '</p>' + flex(criterion(i, t, true) + criterion(i, t, false)))
       .join('') +
@@ -329,7 +329,7 @@ function sample() {
 }
 function criterion(i, t, ok) {
   const on = !!S[ok ? 'reviewed' : 'lacking']?.includes(i),
-    label = ok ? 'Tem isto' : 'Falta isto'
+    label = ok ? 'Sim' : 'Ainda não'
   return btn(
     label,
     'markCriterion(this,' + i + ',' + ok + ')',
@@ -347,16 +347,15 @@ function markCriterion(el, i, ok) {
   save()
 }
 // Cada critério pede uma marca, e o que falta leva de volta à ideia: sem isso, "não sei" passava.
-const criterionName = (i) => '“' + stepCriteria()[i].replace(/[.;]$/, '') + '”.'
+const criterionName = (i) => '“' + stepCriteria()[i] + '”'
 function reviewGap() {
   const list = stepCriteria(),
     marked = [...(S.reviewed || []), ...(S.lacking || [])],
     open = list.findIndex((_, i) => !marked.includes(i))
-  if (open >= 0)
-    return 'Falta marcar uma parte: ' + criterionName(open) + ' A sua resposta tem isto?'
+  if (open >= 0) return 'Falta responder: ' + criterionName(open)
   if (!S.lacking?.length) return ''
   return (
-    'Ainda falta uma parte: ' +
+    'Falta uma parte: ' +
     criterionName(Math.min(...S.lacking)) +
     ' Toque em “' +
     (ans === 'Expliquei em voz alta' ? 'Explicar de novo' : 'Editar minha ideia') +
@@ -803,10 +802,33 @@ function mistake(feedback) {
       : 'Ainda não é ' + ans + '. ') + out.join(' ')
   )
 }
+// Toda pergunta aberta começa por uma parte que a tela confere. Só depois vem o texto.
+function firstPart() {
+  return before() ? D.antes.q : 'Agora explique com as suas palavras.'
+}
+function firstDone() {
+  return '<br><small class="reflect">✓ ' + esc(D.antes.q + ' ' + S.before) + '</small>'
+}
+function checkFirst() {
+  const k = options.indexOf(ans)
+  if (k < 0) {
+    get('answer').scrollIntoView({ block: 'nearest' })
+    return msg('Escolha uma resposta antes de conferir.')
+  }
+  if (D.antes.e[k]) return msg(mistake(D.antes.e[k]))
+  S.before = ans
+  ans = ''
+  save()
+  draw()
+  msg('Isso! Agora explique com as suas palavras.', 2)
+}
 function finishStage() {
   const { i, j } = D
   const active = get('board')
-  if (!win && !review && openQ()) get('written').placeholder = 'Minha ideia e como testei…'
+  if (get('written') && !review) {
+    get('written').placeholder = 'Minha ideia e como testei…'
+    get('instruction').insertAdjacentHTML('beforeend', firstDone())
+  }
   for (const b of active.querySelectorAll('button')) {
     if (b.classList.contains('on')) b.setAttribute('aria-pressed', 'true')
     if (b.closest('.lattice') && b.textContent === '·')
@@ -951,7 +973,7 @@ function mobileCheck() {
         : 'Continuar →'
       : review
         ? 'Revisei'
-        : openQ()
+        : openQ() && !before()
           ? 'Comparar'
           : 'Conferir'
   c.classList.toggle('jumpTo', !!jump)
@@ -1018,3 +1040,264 @@ window.addEventListener('resize', () => {
     mobileCheck()
   }
 })
+// —— Peças dos quadros das rodadas novas ——
+/** Os números da pergunta, na ordem. “1.000” é mil. */
+const lidos = (q = D.q) =>
+  D.ns ??
+  [...q.matchAll(/\d+(?:\.\d{3})*(?:,\d+)?/g)].map((m) =>
+    Number(m[0].replaceAll('.', '').replace(',', '.')),
+  )
+/** Linhas do quadro: [rótulo, valor] ou uma frase. */
+const linhas = (...L) =>
+  L.filter(Boolean)
+    .map((l) => (typeof l === 'string' ? noteV(l) : readout(l[0], l[1])))
+    .join('')
+/** O número que responde a pergunta só aparece depois do acerto. */
+const fecha = (v) => (win ? v : '?')
+/** O valor que o quadro oferece no botão “Usar”. */
+const oferece = (v) => '<span data-send="' + esc(v) + '"></span>'
+const milhar = (x) =>
+  Number(x).toLocaleString('pt-BR', { maximumFractionDigits: 6 }).replace('-', '−')
+function regua(k, nome, v, lo, hi, inc = 1) {
+  const vai = (d) => Number(Math.min(hi, Math.max(lo, v + d)).toFixed(6))
+  return row(
+    btn(
+      '−',
+      'edit({' + k + ':' + vai(-inc) + '})',
+      false,
+      (v <= lo ? 'disabled ' : '') + 'aria-label="Diminuir ' + nome + '"',
+    ),
+    num(k, nome, v, lo, hi, inc),
+    btn(
+      '+',
+      'edit({' + k + ':' + vai(inc) + '})',
+      false,
+      (v >= hi ? 'disabled ' : '') + 'aria-label="Aumentar ' + nome + '"',
+    ),
+  )
+}
+/** Um valor para mexer e o que muda com ele. */
+function testar(cap, nome, ini, lo, hi, ver, inc = 1, usar = true) {
+  const x = S.v ?? ini
+  return (
+    panel(cap, ver(x), regua('v', nome, x, lo, hi, inc)) + (usar && S.v != null ? oferece(x) : '')
+  )
+}
+function mudaCasa(i, d) {
+  const casas = [...S.casas]
+  casas[i] += d
+  edit({ casas })
+}
+/** Quantas escolhas em cada casa. O total só aparece depois do acerto. */
+function contaCasas(cap, nomes, max = 26, junta = ' × ', arte = '') {
+  const v = nomes.map((_, i) => S['c' + i] ?? 1),
+    total = junta === ' × ' ? v.reduce((a, b) => a * b, 1) : sum(v)
+  return panel(
+    cap,
+    arte + big(v.join(junta) + ' = ' + fecha(milhar(total))),
+    nomes.map((nome, i) => regua('c' + i, nome, v[i], 0, max)).join(''),
+  )
+}
+const emReais = (x) =>
+  'R$ ' +
+  x.toLocaleString('pt-BR', { minimumFractionDigits: x % 1 ? 2 : 0, maximumFractionDigits: 2 })
+/** Fita repartida: [tamanho, rótulo, cor]. */
+function fitaPartes(partes, y = 62, h = 58) {
+  const total = sum(partes.map((p) => p[0])) || 1
+  let x = 20
+  return partes
+    .map(([n, rotulo, cor], i) => {
+      const w = (360 * n) / total,
+        art = n
+          ? box(x, y, w, h, cor ?? [teal, blue, gold, pink][i % 4]) +
+            txt(x + w / 2, y + h + 20, rotulo)
+          : ''
+      x += w
+      return art
+    })
+    .join('')
+}
+/** Fila de bolinhas numeradas; as marcadas ficam cheias. */
+const filaDe = (n, marcadas = []) =>
+  row(
+    range(n)
+      .map(
+        (k) =>
+          '<span class="tokenV ' +
+          (marcadas.includes(k + 1) ? '' : 'dim') +
+          '">' +
+          (k + 1) +
+          '</span>',
+      )
+      .join(''),
+  )
+/** Reta com marcas: [valor, rótulo, cor]. */
+function retaDe(lo, hi, marcas, cada = 1) {
+  const X = (v) => 24 + (352 * (v - lo)) / (hi - lo)
+  return svg(
+    line(X(lo), 100, X(hi), 100, '#8594ad', 3) +
+      range(Math.floor((hi - lo) / cada) + 1)
+        .map(
+          (k) =>
+            line(X(lo + k * cada), 94, X(lo + k * cada), 106, '#8594ad', 2) +
+            txt(X(lo + k * cada), 128, milhar(lo + k * cada)),
+        )
+        .join('') +
+      marcas
+        .map(([v, r, c = pink], i) => point(X(v), 100, 8, c) + txt(X(v), i % 2 ? 60 : 78, r))
+        .join(''),
+  )
+}
+/** Tabela simples: a primeira linha é o cabeçalho. */
+const tabelaDe = (cabeca, corpo) =>
+  '<table class="freq"><thead><tr>' +
+  cabeca.map((c) => '<th>' + c + '</th>').join('') +
+  '</tr></thead><tbody>' +
+  corpo
+    .map(
+      (l) =>
+        '<tr>' +
+        l.map((c, i) => (i ? '<td>' + c + '</td>' : '<th>' + c + '</th>')).join('') +
+        '</tr>',
+    )
+    .join('') +
+  '</tbody></table>'
+/** Dois grupos que podem ter gente em comum. */
+function doisGrupos(a, b, so, ambos, sob, fora) {
+  return svg(
+    circle(150, 92, 66, blue) +
+      circle(250, 92, 66, pink) +
+      txt(118, 97, so) +
+      txt(200, 97, ambos) +
+      txt(282, 97, sob) +
+      txt(96, 18, a) +
+      txt(304, 18, b) +
+      (fora == null ? '' : txt(372, 180, fora)),
+  )
+}
+/** Toque na ficha para marcar ou desmarcar. */
+const marcar = (lista, k = 'marks') => row(lista.map((r, i) => select(k, i, r)).join(''))
+function poeCasa({ casa }) {
+  const k = S.sel ?? D.grade.findIndex((x) => !x)
+  edit({ sel: k, q: { ...S.q, [k]: casa } })
+}
+/** Grade com os eixos no meio (ou no canto, se `lo` for 0). */
+function gradeDe(lo, hi, arte) {
+  const u = 170 / (hi - lo),
+    X = (v) => 200 + (v - (lo + hi) / 2) * u,
+    Y = (v) => 95 - (v - (lo + hi) / 2) * u,
+    cada = hi - lo > 14 ? 3 : 1
+  return svg(
+    range(Math.floor((hi - lo) / cada) + 1)
+      .map(
+        (k) =>
+          line(X(lo + k * cada), Y(lo), X(lo + k * cada), Y(hi), '#dce2ee', 1) +
+          line(X(lo), Y(lo + k * cada), X(hi), Y(lo + k * cada), '#dce2ee', 1),
+      )
+      .join('') +
+      line(X(lo), Y(0), X(hi), Y(0), '#667393', 2) +
+      line(X(0), Y(lo), X(0), Y(hi), '#667393', 2) +
+      txt(X(hi) + 12, Y(0) + 4, 'x') +
+      txt(X(0) + 12, Y(hi) + 4, 'y') +
+      arte(X, Y),
+  )
+}
+/** Pessoas numa roda; as linhas ligam as `k` primeiras a todas as outras. */
+function rodaDe(n, k) {
+  const P = range(n).map((i) => [
+    200 + 125 * Math.sin((2 * Math.PI * i) / n),
+    95 - 78 * Math.cos((2 * Math.PI * i) / n),
+  ])
+  return svg(
+    P.map((a, i) =>
+      P.slice(i + 1)
+        .map((b, j) => (i < k ? line(a[0], a[1], b[0], b[1], i === k - 1 ? pink : blue, 2) : ''))
+        .join(''),
+    ).join('') + P.map((a, i) => point(a[0], a[1], 8, i < k ? pink : teal)).join(''),
+  )
+}
+/** Setor de um círculo, em graus, a partir do alto. */
+function setorDe(graus, x = 200, y = 92, r = 78, cor = gold) {
+  const f = ([g, q]) => [
+      x + q * Math.sin((g * Math.PI) / 180),
+      y - q * Math.cos((g * Math.PI) / 180),
+    ],
+    [u, v] = f([Math.min(359.9, graus), r])
+  return (
+    circle(x, y, r, blue) +
+    (graus > 0
+      ? '<path d="M' +
+        x +
+        ' ' +
+        y +
+        'L' +
+        x +
+        ' ' +
+        (y - r) +
+        'A' +
+        r +
+        ' ' +
+        r +
+        ' 0 ' +
+        (graus > 180 ? 1 : 0) +
+        ' 1 ' +
+        u +
+        ' ' +
+        v +
+        'Z" fill="' +
+        cor +
+        '"/>'
+      : '')
+  )
+}
+const mdc = (a, b) => (b ? mdc(b, a % b) : a)
+/** Mostra a conta uma linha por vez. A última só aparece depois do acerto. */
+function revela(cap, cabeca, corpo, arte = '', botoes = null) {
+  const k = S.k ?? 0,
+    fim = corpo.length - 1
+  return panel(
+    cap,
+    arte +
+      tabelaDe(
+        cabeca,
+        corpo.map(([nome, valor], i) => [nome, i > k ? '·' : i === fim ? fecha(valor) : valor]),
+      ),
+    botoes
+      ? toggleRow('k', botoes, k)
+      : row(
+          btn('← Voltar', 'edit({k:' + (k - 1) + '})', false, k ? '' : 'disabled'),
+          btn('Próxima linha', 'edit({k:' + (k + 1) + '})', false, k < fim ? '' : 'disabled'),
+        ),
+  )
+}
+const sobrescrito = (n) => [...String(n)].map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d] ?? '⁻').join('')
+/** Círculo com `n` pontos numerados e linhas entre os pares dados. */
+function relogioDe(n, pares = [], marcados = [], inicio = 0) {
+  const P = range(n).map((i) => [
+    200 + 78 * Math.sin((2 * Math.PI * i) / n),
+    95 - 78 * Math.cos((2 * Math.PI * i) / n),
+  ])
+  return svg(
+    circle(200, 95, 78, blue) +
+      pares.map(([a, b]) => line(P[a][0], P[a][1], P[b][0], P[b][1], pink, 3)).join('') +
+      P.map(
+        (p, i) =>
+          point(p[0], p[1], 11, marcados.includes(i) ? pink : '#dfe7f5') +
+          txt(p[0], p[1] + 4, i + inicio),
+      ).join(''),
+  )
+}
+/** Cada pessoa ligada às duas vizinhas e à da frente. Com número ímpar, uma fica sem par. */
+function tresCada(n) {
+  const P = range(n).map((i) => [
+      200 + 125 * Math.sin((2 * Math.PI * i) / n),
+      95 - 78 * Math.cos((2 * Math.PI * i) / n),
+    ]),
+    m = Math.floor(n / 2),
+    pares = [...P.map((_, i) => [i, (i + 1) % n]), ...range(m).map((i) => [i, i + m])]
+  return svg(
+    pares.map(([a, b]) => line(P[a][0], P[a][1], P[b][0], P[b][1], blue, 3)).join('') +
+      P.map((p, i) => point(p[0], p[1], 9, n % 2 && i === n - 1 ? pink : teal)).join(''),
+  )
+}
+// —— Fim das peças dos quadros das rodadas novas ——

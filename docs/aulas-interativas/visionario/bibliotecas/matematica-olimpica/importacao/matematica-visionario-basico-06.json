@@ -17,7 +17,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 155",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "description": "Resolver, conferir e explicar um problema de posição dos algarismos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 5 e 6 uma única vez?",
+                    "prompt": "Apague dois algarismos de 73924, sem mudar a ordem dos outros. Qual é o maior número que pode sobrar?",
                     "hints": [
-                      "A centena é a casa que vale mais. Qual algarismo deve ficar nela?",
-                      "O 6 fica na centena. Agora escolha entre 5 e 0 para a dezena."
+                      "O número que sobra tem três algarismos. Que algarismo grande pode ficar na frente?",
+                      "Depois do 9 há só dois algarismos. Isso basta para três?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,27 +96,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 650.0,
+                      "value": 924,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 605,
-                          "feedback": "O 6 na centena está certo. Na dezena cabe um algarismo maior que 0."
+                          "value": 739,
+                          "feedback": "O 739 começa com 7. Dá para começar com um algarismo maior."
                         },
                         {
-                          "value": 560,
-                          "feedback": "Comece pela casa que vale mais, a centena. Qual é o maior dos três algarismos?"
+                          "value": 794,
+                          "feedback": "O 794 começa com 7. Dá para começar com um algarismo maior."
                         },
                         {
-                          "value": 506,
-                          "feedback": "Esse é o menor número de três algarismos. A pergunta pede o maior."
-                        },
-                        {
-                          "value": 65,
-                          "feedback": "Esse número tem só dois algarismos. Use também o 0."
+                          "value": 974,
+                          "feedback": "No 974 a ordem mudou: em 73924, o 7 vem antes do 9."
                         }
                       ],
-                      "explanation": "A centena recebe 6, a dezena recebe 5 e a unidade recebe 0: 650."
+                      "explanation": "O maior algarismo que ainda deixa dois depois dele é o 9. Apagando o 7 e o 3, sobra 924."
                     },
                     "representationTools": "math-board"
                   }
@@ -187,7 +183,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 156",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "description": "Resolver, conferir e explicar um problema de produto máximo.",
         "objectives": [
           {
             "key": "objetivo",
@@ -255,10 +251,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 6 e 7 uma única vez?",
+                    "prompt": "Dois números inteiros e positivos somam 15. Qual é o maior produto que eles podem ter?",
                     "hints": [
-                      "A centena é a casa que vale mais. Qual algarismo deve ficar nela?",
-                      "O 7 fica na centena. Agora escolha entre 6 e 0 para a dezena."
+                      "Compare 1 × 14, 2 × 13 e 3 × 12. O que acontece com o produto?",
+                      "O produto cresce quando os números ficam mais próximos. Quais são os dois mais próximos?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -266,27 +262,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 760.0,
+                      "value": 56,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 706,
-                          "feedback": "O 7 na centena está certo. Na dezena cabe um algarismo maior que 0."
+                          "value": 54,
+                          "feedback": "54 é 6 × 9. Teste dois números mais próximos um do outro."
                         },
                         {
-                          "value": 670,
-                          "feedback": "Comece pela casa que vale mais, a centena. Qual é o maior dos três algarismos?"
+                          "value": 56.25,
+                          "feedback": "7,5 × 7,5 usa números que não são inteiros."
                         },
                         {
-                          "value": 607,
-                          "feedback": "Esse é o menor número de três algarismos. A pergunta pede o maior."
-                        },
-                        {
-                          "value": 76,
-                          "feedback": "Esse número tem só dois algarismos. Use também o 0."
+                          "value": 14,
+                          "feedback": "14 é 1 × 14. Teste outros pares que somam 15."
                         }
                       ],
-                      "explanation": "A centena recebe 7, a dezena recebe 6 e a unidade recebe 0: 760."
+                      "explanation": "O produto cresce quando os números se aproximam. Os inteiros mais próximos com soma 15 são 7 e 8: 7 × 8 = 56."
                     },
                     "representationTools": "math-board"
                   }
@@ -357,7 +349,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 157",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "description": "Resolver, conferir e explicar um problema de números decimais.",
         "objectives": [
           {
             "key": "objetivo",
@@ -425,10 +417,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 1237 + 2338? Monte a conta no quadro, coluna por coluna.",
+                    "prompt": "Uma encomenda pesa 3,75 kg. Outra pesa 1,8 kg. Quantos quilos as duas pesam juntas?",
                     "hints": [
-                      "Comece pelas unidades: 7 + 8 = 15. O que fica nas unidades e o que vai para as dezenas?",
-                      "Nas dezenas, some 3 + 3 e mais 1 que veio das unidades."
+                      "Escreva 1,8 com duas casas depois da vírgula.",
+                      "Some casa por casa: 3,75 + 1,80."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -436,23 +428,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3575.0,
+                      "value": 5.55,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3565,
-                          "feedback": "Nas unidades, 7 + 8 = 15. Faltou levar uma dezena para a coluna do lado."
+                          "value": 3.93,
+                          "feedback": "Você somou 0,18. O 1,8 tem 1 inteiro e 8 décimos."
                         },
                         {
-                          "value": 1101,
-                          "feedback": "Essa é a diferença entre os dois números. A pergunta é a soma."
+                          "value": 4.83,
+                          "feedback": "Você somou 75 e 8. O 8 está nos décimos: vale 80 centésimos."
                         },
                         {
-                          "value": 35615,
-                          "feedback": "Você escreveu o 15 inteiro na casa das unidades. Ali cabe só um algarismo."
+                          "value": 4.55,
+                          "feedback": "Os décimos passaram de 10. Falta levar 1 para os inteiros."
                         }
                       ],
-                      "explanation": "Unidades: 7 + 8 = 15, que são 1 dezena e 5 unidades. Somando as outras colunas, o total é 3575."
+                      "explanation": "1,8 é o mesmo que 1,80. Então 3,75 + 1,80 = 5,55 kg."
                     },
                     "representationTools": "math-board"
                   }
@@ -523,7 +515,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 158",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "description": "Resolver, conferir e explicar um problema de porcentagem.",
         "objectives": [
           {
             "key": "objetivo",
@@ -591,10 +583,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 1247 + 2348? Monte a conta no quadro, coluna por coluna.",
+                    "prompt": "Um fone custava R$ 80 e subiu 25%. Quantos reais ele custa agora?",
                     "hints": [
-                      "Comece pelas unidades: 7 + 8 = 15. O que fica nas unidades e o que vai para as dezenas?",
-                      "Nas dezenas, some 4 + 4 e mais 1 que veio das unidades."
+                      "25% é um quarto. Quanto é um quarto de 80?",
+                      "O preço antigo continua lá. Some o aumento a ele."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -602,23 +594,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3595.0,
+                      "value": 100,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3585,
-                          "feedback": "Nas unidades, 7 + 8 = 15. Faltou levar uma dezena para a coluna do lado."
+                          "value": 105,
+                          "feedback": "25% não são 25 reais. São 25 em cada 100."
                         },
                         {
-                          "value": 1101,
-                          "feedback": "Essa é a diferença entre os dois números. A pergunta é a soma."
+                          "value": 20,
+                          "feedback": "20 reais é só o aumento."
                         },
                         {
-                          "value": 35815,
-                          "feedback": "Você escreveu o 15 inteiro na casa das unidades. Ali cabe só um algarismo."
+                          "value": 60,
+                          "feedback": "60 reais seria o preço com desconto."
                         }
                       ],
-                      "explanation": "Unidades: 7 + 8 = 15, que são 1 dezena e 5 unidades. Somando as outras colunas, o total é 3595."
+                      "explanation": "25% de 80 é 20. O preço passou para 80 + 20 = 100 reais."
                     },
                     "representationTools": "math-board"
                   }
@@ -689,7 +681,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 159",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "description": "Resolver, conferir e explicar um problema de porcentagem.",
         "objectives": [
           {
             "key": "objetivo",
@@ -757,10 +749,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 1257 + 2358? Monte a conta no quadro, coluna por coluna.",
+                    "prompt": "Numa escola, 20% dos alunos iam de bicicleta. Agora são 25%. Quantos pontos percentuais a mais?",
                     "hints": [
-                      "Comece pelas unidades: 7 + 8 = 15. O que fica nas unidades e o que vai para as dezenas?",
-                      "Nas dezenas, some 5 + 5 e mais 1 que veio das unidades."
+                      "Ponto percentual é a diferença entre duas porcentagens.",
+                      "Pense em 100 alunos: antes eram 20, agora são 25."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -768,31 +760,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3615.0,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3605,
-                          "feedback": "Nas unidades, 7 + 8 = 15. Faltou levar uma dezena para a coluna do lado."
+                          "value": 25,
+                          "feedback": "25% é quanto o 20 cresceu. Em pontos percentuais, basta comparar as duas porcentagens."
                         },
                         {
-                          "value": 3515,
-                          "feedback": "Nas dezenas, 5 + 5 + 1 = 11. Faltou levar uma centena para a coluna do lado."
+                          "value": 45,
+                          "feedback": "Você somou as duas porcentagens."
                         },
                         {
-                          "value": 3505,
-                          "feedback": "Quando a coluna passa de 9, o 1 vai para a coluna do lado. Você deixou de levar esse 1."
-                        },
-                        {
-                          "value": 1101,
-                          "feedback": "Essa é a diferença entre os dois números. A pergunta é a soma."
-                        },
-                        {
-                          "value": 36015,
-                          "feedback": "Você escreveu o 15 inteiro na casa das unidades. Ali cabe só um algarismo."
+                          "value": 20,
+                          "feedback": "20 é a porcentagem de antes."
                         }
                       ],
-                      "explanation": "Unidades: 7 + 8 = 15, que são 1 dezena e 5 unidades. Somando as outras colunas, o total é 3615."
+                      "explanation": "Em cada 100 alunos, eram 20 e agora são 25. A diferença é de 25 − 20 = 5 pontos percentuais."
                     },
                     "representationTools": "math-board"
                   }
@@ -863,7 +847,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 160",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "description": "Resolver, conferir e explicar um problema de porcentagem.",
         "objectives": [
           {
             "key": "objetivo",
@@ -931,10 +915,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 1267 + 2368? Monte a conta no quadro, coluna por coluna.",
+                    "prompt": "O grupo da bicicleta tinha 20 alunos e agora tem 25. De quantos por cento foi o aumento?",
                     "hints": [
-                      "Comece pelas unidades: 7 + 8 = 15. O que fica nas unidades e o que vai para as dezenas?",
-                      "Nas dezenas, some 6 + 6 e mais 1 que veio das unidades."
+                      "Quantos alunos entraram no grupo?",
+                      "Entraram 5. Compare com os 20 de antes: 5 é que parte de 20?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -942,31 +926,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3635.0,
+                      "value": 25,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3625,
-                          "feedback": "Nas unidades, 7 + 8 = 15. Faltou levar uma dezena para a coluna do lado."
+                          "value": 5,
+                          "feedback": "5 é o número de alunos que entraram. A pergunta pede a porcentagem."
                         },
                         {
-                          "value": 3535,
-                          "feedback": "Nas dezenas, 6 + 6 + 1 = 13. Faltou levar uma centena para a coluna do lado."
+                          "value": 20,
+                          "feedback": "Você comparou 5 com 25. O começo era 20."
                         },
                         {
-                          "value": 3525,
-                          "feedback": "Quando a coluna passa de 9, o 1 vai para a coluna do lado. Você deixou de levar esse 1."
-                        },
-                        {
-                          "value": 1101,
-                          "feedback": "Essa é a diferença entre os dois números. A pergunta é a soma."
-                        },
-                        {
-                          "value": 36215,
-                          "feedback": "Você escreveu o 15 inteiro na casa das unidades. Ali cabe só um algarismo."
+                          "value": 125,
+                          "feedback": "125% é o grupo de agora comparado com o de antes. O aumento é só o que passou de 100%."
                         }
                       ],
-                      "explanation": "Unidades: 7 + 8 = 15, que são 1 dezena e 5 unidades. Somando as outras colunas, o total é 3635."
+                      "explanation": "Entraram 5 alunos. 5 é um quarto de 20, ou seja, 25%."
                     },
                     "representationTools": "math-board"
                   }
@@ -1037,7 +1013,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 161",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "description": "Resolver, conferir e explicar um problema de produtos notáveis.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1105,39 +1081,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 23 × 13? Separe o 13 em 10 + 3.",
-                    "hints": ["Quanto é 23 × 10?", "23 × 10 = 230. Agora calcule 23 × 3 e some."],
+                    "prompt": "(x + 4)² = x² + □x + 16. Que número vai no □?",
+                    "hints": [
+                      "(x + 4)² é (x + 4) vezes (x + 4). Olhe as quatro partes da figura.",
+                      "Duas partes medem 4 por x. Quanto dão juntas?"
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 299.0,
+                      "value": 8,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 233,
-                          "feedback": "Você multiplicou o 23 só por 10 e somou 3. O 3 também multiplica o 23."
+                          "value": 4,
+                          "feedback": "Há duas partes de 4x: uma deitada e outra em pé."
                         },
                         {
-                          "value": 230,
-                          "feedback": "Essa é só a parte 23 × 10. Falta 23 × 3."
+                          "value": 0,
+                          "feedback": "(x + 4)² não é só x² + 16. Teste x = 1: dá 25, e não 17."
                         },
                         {
-                          "value": 69,
-                          "feedback": "Essa é só a parte 23 × 3. Falta 23 × 10."
-                        },
-                        {
-                          "value": 36,
-                          "feedback": "Você somou os dois números. A conta é de multiplicar."
-                        },
-                        {
-                          "value": 209,
-                          "feedback": "Você multiplicou só dezena com dezena e unidade com unidade. Faltam os cruzamentos."
+                          "value": 16,
+                          "feedback": "16 é a parte sem x."
                         }
                       ],
-                      "explanation": "23 × 10 = 230 e 23 × 3 = 69. O total é 299."
+                      "explanation": "Há duas partes de 4x: juntas, 8x. Então (x + 4)² = x² + 8x + 16."
                     },
                     "representationTools": "math-board"
                   }
@@ -1208,7 +1179,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 162",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "description": "Resolver, conferir e explicar um problema de porcentagem.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1276,39 +1247,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 24 × 14? Separe o 14 em 10 + 4.",
-                    "hints": ["Quanto é 24 × 10?", "24 × 10 = 240. Agora calcule 24 × 4 e some."],
+                    "prompt": "Quanto é 15% de 260?",
+                    "hints": ["Quanto é 10% de 260?", "15% é 10% mais a metade disso."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 336.0,
+                      "value": 39,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 244,
-                          "feedback": "Você multiplicou o 24 só por 10 e somou 4. O 4 também multiplica o 24."
+                          "value": 26,
+                          "feedback": "26 é só 10%."
                         },
                         {
-                          "value": 240,
-                          "feedback": "Essa é só a parte 24 × 10. Falta 24 × 4."
+                          "value": 13,
+                          "feedback": "13 é só 5%."
                         },
                         {
-                          "value": 96,
-                          "feedback": "Essa é só a parte 24 × 4. Falta 24 × 10."
-                        },
-                        {
-                          "value": 38,
-                          "feedback": "Você somou os dois números. A conta é de multiplicar."
-                        },
-                        {
-                          "value": 216,
-                          "feedback": "Você multiplicou só dezena com dezena e unidade com unidade. Faltam os cruzamentos."
+                          "value": 245,
+                          "feedback": "15% não são 15 unidades. São 15 em cada 100."
                         }
                       ],
-                      "explanation": "24 × 10 = 240 e 24 × 4 = 96. O total é 336."
+                      "explanation": "10% de 260 é 26, e 5% é 13. Juntos, 26 + 13 = 39."
                     },
                     "representationTools": "math-board"
                   }
@@ -1379,7 +1342,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 163",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "description": "Resolver, conferir e explicar um problema de porcentagem.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1447,39 +1410,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 25 × 15? Separe o 15 em 10 + 5.",
-                    "hints": ["Quanto é 25 × 10?", "25 × 10 = 250. Agora calcule 25 × 5 e some."],
+                    "prompt": "Com 20% de desconto, uma mochila sai por R$ 240. Quantos reais ela custava antes?",
+                    "hints": [
+                      "Com 20% de desconto, a pessoa paga quantos por cento do preço?",
+                      "240 reais são 80% do preço antigo. Quanto são 10%?"
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 375.0,
+                      "value": 300,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 255,
-                          "feedback": "Você multiplicou o 25 só por 10 e somou 5. O 5 também multiplica o 25."
+                          "value": 288,
+                          "feedback": "Você somou 20% de 240. O desconto foi de 20% do preço antigo, que é maior."
                         },
                         {
-                          "value": 250,
-                          "feedback": "Essa é só a parte 25 × 10. Falta 25 × 5."
+                          "value": 260,
+                          "feedback": "20% não são 20 reais."
                         },
                         {
-                          "value": 125,
-                          "feedback": "Essa é só a parte 25 × 5. Falta 25 × 10."
-                        },
-                        {
-                          "value": 40,
-                          "feedback": "Você somou os dois números. A conta é de multiplicar."
-                        },
-                        {
-                          "value": 225,
-                          "feedback": "Você multiplicou só dezena com dezena e unidade com unidade. Faltam os cruzamentos."
+                          "value": 192,
+                          "feedback": "Você deu outro desconto. O preço antigo é maior que 240."
                         }
                       ],
-                      "explanation": "25 × 10 = 250 e 25 × 5 = 125. O total é 375."
+                      "explanation": "240 reais são 80% do preço. Então 10% são 30 reais, e o preço todo era 300."
                     },
                     "representationTools": "math-board"
                   }
@@ -1550,7 +1508,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 164",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "description": "Resolver, conferir e explicar um problema de porcentagem.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1618,39 +1576,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 26 × 16? Separe o 16 em 10 + 6.",
-                    "hints": ["Quanto é 26 × 10?", "26 × 10 = 260. Agora calcule 26 × 6 e some."],
+                    "prompt": "Uma ação valia R$ 200. Subiu 10% e depois caiu 10%. Quantos reais ela vale agora?",
+                    "hints": [
+                      "Quanto ela valia depois de subir?",
+                      "A queda é de 10% de 220. Quanto é isso?"
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 416.0,
+                      "value": 198,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 266,
-                          "feedback": "Você multiplicou o 26 só por 10 e somou 6. O 6 também multiplica o 26."
+                          "value": 200,
+                          "feedback": "A queda foi de 10% de 220, e não de 200."
                         },
                         {
-                          "value": 260,
-                          "feedback": "Essa é só a parte 26 × 10. Falta 26 × 6."
+                          "value": 220,
+                          "feedback": "220 é o valor depois da subida. Falta a queda."
                         },
                         {
-                          "value": 156,
-                          "feedback": "Essa é só a parte 26 × 6. Falta 26 × 10."
-                        },
-                        {
-                          "value": 42,
-                          "feedback": "Você somou os dois números. A conta é de multiplicar."
-                        },
-                        {
-                          "value": 236,
-                          "feedback": "Você multiplicou só dezena com dezena e unidade com unidade. Faltam os cruzamentos."
+                          "value": 180,
+                          "feedback": "Você tirou 10% de 200, sem contar a subida."
                         }
                       ],
-                      "explanation": "26 × 10 = 260 e 26 × 6 = 156. O total é 416."
+                      "explanation": "Depois de subir, valia 220. A queda foi de 10% de 220, que são 22: 220 − 22 = 198."
                     },
                     "representationTools": "math-board"
                   }
@@ -1899,7 +1852,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 166",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "description": "Resolver, conferir e explicar um problema de divisão com sobra.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1967,10 +1920,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos grupos completos de 7 cabem em 1084?",
+                    "prompt": "Um passeio leva 1.000 pessoas. Cada ônibus tem 44 lugares. Quantos ônibus são precisos?",
                     "hints": [
-                      "150 × 7 = 1.050. Quanto falta de 1.050 até 1.084?",
-                      "1.084 − 1.050 = 34. Quantos grupos de 7 ainda cabem em 34?"
+                      "Quantas pessoas cabem em 20 ônibus?",
+                      "Em 22 ônibus cabem 968 pessoas. Todas já têm lugar?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1978,35 +1931,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 154.0,
+                      "value": 23,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 é o que sobra. A pergunta é quantos grupos de 7 cabem."
+                          "value": 22,
+                          "feedback": "Com 22 ônibus cabem 968 pessoas. Ainda ficam 32 de fora."
                         },
                         {
-                          "value": 155,
-                          "feedback": "155 × 7 = 1.085, que passa de 1.084."
+                          "value": 24,
+                          "feedback": "Com 24 ônibus, um deles sai vazio."
                         },
                         {
-                          "value": 153,
-                          "feedback": "153 × 7 = 1.071. No que sobra ainda cabe mais um grupo de 7."
-                        },
-                        {
-                          "value": 154.9,
-                          "feedback": "A pergunta pede só o número inteiro de grupos, sem a parte depois da vírgula."
-                        },
-                        {
-                          "value": 154.86,
-                          "feedback": "A pergunta pede só o número inteiro de grupos, sem a parte depois da vírgula."
-                        },
-                        {
-                          "value": 154.857,
-                          "feedback": "A pergunta pede só o número inteiro de grupos, sem a parte depois da vírgula."
+                          "value": 22.7,
+                          "feedback": "Não existe 0,7 de ônibus."
                         }
                       ],
-                      "explanation": "1.084 = 7 × 154 + 6. O resto 6 é menor que 7."
+                      "explanation": "22 × 44 = 968, e ficam 32 pessoas de fora. Elas precisam de mais um: 23 ônibus."
                     },
                     "representationTools": "math-board"
                   }
@@ -2077,7 +2018,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 167",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "description": "Resolver, conferir e explicar um problema de divisão com sobra.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2145,10 +2086,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos grupos completos de 7 cabem em 1105?",
+                    "prompt": "1.000 figurinhas são divididas em partes iguais entre 7 pessoas. Quantas sobram?",
                     "hints": [
-                      "150 × 7 = 1.050. Quanto falta de 1.050 até 1.105?",
-                      "1.105 − 1.050 = 55. Quantos grupos de 7 ainda cabem em 55?"
+                      "Quantas figurinhas cada pessoa recebe, no máximo?",
+                      "Cada uma recebe 142. Quantas foram usadas?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2156,35 +2097,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 157.0,
+                      "value": 6,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 é o que sobra. A pergunta é quantos grupos de 7 cabem."
+                          "value": 142,
+                          "feedback": "142 é quanto cada pessoa recebe."
                         },
                         {
-                          "value": 158,
-                          "feedback": "158 × 7 = 1.106, que passa de 1.105."
+                          "value": 1,
+                          "feedback": "Sobrariam 1 se fossem 995. Refaça 7 × 142."
                         },
                         {
-                          "value": 156,
-                          "feedback": "156 × 7 = 1.092. No que sobra ainda cabe mais um grupo de 7."
-                        },
-                        {
-                          "value": 157.9,
-                          "feedback": "A pergunta pede só o número inteiro de grupos, sem a parte depois da vírgula."
-                        },
-                        {
-                          "value": 157.86,
-                          "feedback": "A pergunta pede só o número inteiro de grupos, sem a parte depois da vírgula."
-                        },
-                        {
-                          "value": 157.857,
-                          "feedback": "A pergunta pede só o número inteiro de grupos, sem a parte depois da vírgula."
+                          "value": 7,
+                          "feedback": "Com 7 sobrando, dá para entregar mais uma para cada pessoa."
                         }
                       ],
-                      "explanation": "1.105 = 7 × 157 + 6. O resto 6 é menor que 7."
+                      "explanation": "7 × 142 = 994. Sobram 1.000 − 994 = 6 figurinhas."
                     },
                     "representationTools": "math-board"
                   }
@@ -2255,7 +2184,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 168",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "description": "Resolver, conferir e explicar um problema de restos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2323,10 +2252,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos grupos completos de 7 cabem em 1126?",
+                    "prompt": "De 1 a 100, quantos números deixam resto 1 na divisão por 3?",
                     "hints": [
-                      "150 × 7 = 1.050. Quanto falta de 1.050 até 1.126?",
-                      "1.126 − 1.050 = 76. Quantos grupos de 7 ainda cabem em 76?"
+                      "Escreva os primeiros: 1, 4, 7, 10… De quanto em quanto eles andam?",
+                      "O 100 também está na lista. Quantos passos de 3 há do 1 ao 100?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2334,35 +2263,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 160.0,
+                      "value": 34,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 é o que sobra. A pergunta é quantos grupos de 7 cabem."
+                          "value": 33,
+                          "feedback": "33 é a quantidade de passos do 1 ao 100. Falta contar o primeiro número."
                         },
                         {
-                          "value": 161,
-                          "feedback": "161 × 7 = 1.127, que passa de 1.126."
+                          "value": 100,
+                          "feedback": "Só um em cada três números serve."
                         },
                         {
-                          "value": 159,
-                          "feedback": "159 × 7 = 1.113. No que sobra ainda cabe mais um grupo de 7."
-                        },
-                        {
-                          "value": 160.9,
-                          "feedback": "A pergunta pede só o número inteiro de grupos, sem a parte depois da vírgula."
-                        },
-                        {
-                          "value": 160.86,
-                          "feedback": "A pergunta pede só o número inteiro de grupos, sem a parte depois da vírgula."
-                        },
-                        {
-                          "value": 160.857,
-                          "feedback": "A pergunta pede só o número inteiro de grupos, sem a parte depois da vírgula."
+                          "value": 32,
+                          "feedback": "O 1 e o 100 também entram na conta."
                         }
                       ],
-                      "explanation": "1.126 = 7 × 160 + 6. O resto 6 é menor que 7."
+                      "explanation": "A lista é 1, 4, 7, …, 100. Do 1 ao 100 são 99 ÷ 3 = 33 passos, então há 33 + 1 = 34 números."
                     },
                     "representationTools": "math-board"
                   }
@@ -2433,7 +2350,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 169",
-        "description": "Resolver, conferir e explicar uma relação de quadrados magicos.",
+        "description": "Resolver, conferir e explicar um problema de quadrados mágicos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2501,10 +2418,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um quadrado mágico tem soma 18. Uma linha contém 8 e 1. Qual é o terceiro número?",
+                    "prompt": "Num quadrado mágico, cada linha, coluna e diagonal soma 15. O centro é 5, e um canto é 8. Que número fica no canto oposto?",
                     "hints": [
-                      "A linha tem três números, e a soma deles é 18. Quanto já dão 8 e 1?",
-                      "8 + 1 = 9. Quanto falta de 9 até 18?"
+                      "Os dois cantos opostos e o centro formam uma diagonal.",
+                      "Some o centro e o canto: 5 + 8. Quanto falta para 15?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2512,23 +2429,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 2,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 7,
+                          "feedback": "7 é 15 − 8. A diagonal também passa pelo centro."
+                        },
+                        {
                           "value": 10,
-                          "feedback": "Você tirou só o 8. Falta tirar o 1 também."
+                          "feedback": "10 é 15 − 5. Falta tirar o canto."
                         },
                         {
-                          "value": 17,
-                          "feedback": "Você tirou só o 1. Falta tirar o 8 também."
-                        },
-                        {
-                          "value": 27,
-                          "feedback": "Você somou tudo. A linha inteira, com o terceiro número, dá 18."
+                          "value": 13,
+                          "feedback": "13 é a soma do centro com o canto."
                         }
                       ],
-                      "explanation": "18 − 8 − 1 = 9."
+                      "explanation": "A diagonal soma 15: 8 + 5 + canto = 15. O canto é 15 − 13 = 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -2599,7 +2516,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 170",
-        "description": "Resolver, conferir e explicar uma relação de quadrados magicos.",
+        "description": "Resolver, conferir e explicar um problema de quadrados mágicos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2667,10 +2584,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um quadrado mágico tem soma 19. Uma linha contém 8 e 1. Qual é o terceiro número?",
+                    "prompt": "O centro de um quadrado mágico é 9. Quanto soma cada linha?",
                     "hints": [
-                      "A linha tem três números, e a soma deles é 19. Quanto já dão 8 e 1?",
-                      "8 + 1 = 9. Quanto falta de 9 até 19?"
+                      "No quadrado mágico de 1 a 9, o centro é 5 e cada linha soma 15. Que conta liga os dois?",
+                      "O centro é a média dos três números da linha do meio."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2678,27 +2595,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 27,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "9 é 8 + 1. Quanto falta para chegar a 19?"
-                        },
-                        {
-                          "value": 11,
-                          "feedback": "Você tirou só o 8. Falta tirar o 1 também."
-                        },
-                        {
                           "value": 18,
-                          "feedback": "Você tirou só o 1. Falta tirar o 8 também."
+                          "feedback": "18 é 2 × 9. Numa linha há três números."
                         },
                         {
-                          "value": 28,
-                          "feedback": "Você somou tudo. A linha inteira, com o terceiro número, dá 19."
+                          "value": 81,
+                          "feedback": "81 é a soma dos nove números do quadrado."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é só o centro."
                         }
                       ],
-                      "explanation": "19 − 8 − 1 = 10."
+                      "explanation": "Num quadrado mágico 3 por 3, a soma da linha é sempre 3 vezes o centro: 3 × 9 = 27."
                     },
                     "representationTools": "math-board"
                   }
@@ -2769,7 +2682,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 171",
-        "description": "Resolver, conferir e explicar uma relação de quadrados magicos.",
+        "description": "Resolver, conferir e explicar um problema de quadrados mágicos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2837,10 +2750,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um quadrado mágico tem soma 20. Uma linha contém 8 e 1. Qual é o terceiro número?",
+                    "prompt": "O centro de um quadrado mágico é 8. Na linha de cima estão 5, 12 e mais um número. Qual é ele?",
                     "hints": [
-                      "A linha tem três números, e a soma deles é 20. Quanto já dão 8 e 1?",
-                      "8 + 1 = 9. Quanto falta de 9 até 20?"
+                      "Quanto soma cada linha quando o centro é 8? A soma é 3 vezes o centro.",
+                      "Cada linha soma 24. Tire 5 e 12."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2848,27 +2761,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 11.0,
+                      "value": 7,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "9 é 8 + 1. Quanto falta para chegar a 20?"
+                          "value": 3,
+                          "feedback": "Você usou soma 20. A soma da linha é 3 vezes o centro."
                         },
                         {
-                          "value": 12,
-                          "feedback": "Você tirou só o 8. Falta tirar o 1 também."
+                          "value": 11,
+                          "feedback": "11 é o canto de baixo, do outro lado do 5."
                         },
                         {
-                          "value": 19,
-                          "feedback": "Você tirou só o 1. Falta tirar o 8 também."
-                        },
-                        {
-                          "value": 29,
-                          "feedback": "Você somou tudo. A linha inteira, com o terceiro número, dá 20."
+                          "value": 17,
+                          "feedback": "17 é 5 + 12. Falta comparar com a soma da linha."
                         }
                       ],
-                      "explanation": "20 − 8 − 1 = 11."
+                      "explanation": "Cada linha soma 3 × 8 = 24. Falta 24 − 5 − 12 = 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -2939,7 +2848,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 172",
-        "description": "Resolver, conferir e explicar uma relação de quadrados magicos.",
+        "description": "Resolver, conferir e explicar um problema de quadrados mágicos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3007,10 +2916,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um quadrado mágico tem soma 21. Uma linha contém 8 e 1. Qual é o terceiro número?",
+                    "prompt": "Num quadrado mágico, a linha de cima é 5, 12 e 7, e o centro é 8. Que número fica logo abaixo do 7?",
                     "hints": [
-                      "A linha tem três números, e a soma deles é 21. Quanto já dão 8 e 1?",
-                      "8 + 1 = 9. Quanto falta de 9 até 21?"
+                      "A linha de cima já dá a soma. Use a diagonal que começa no 5.",
+                      "A diagonal dá o canto de baixo, à direita. Depois some a coluna da direita."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3018,27 +2927,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 6,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 11,
+                          "feedback": "11 é o canto de baixo. A pergunta é a casa do meio."
+                        },
+                        {
                           "value": 9,
-                          "feedback": "9 é 8 + 1. Quanto falta para chegar a 21?"
+                          "feedback": "9 é o canto de baixo, à esquerda."
                         },
                         {
-                          "value": 13,
-                          "feedback": "Você tirou só o 8. Falta tirar o 1 também."
-                        },
-                        {
-                          "value": 20,
-                          "feedback": "Você tirou só o 1. Falta tirar o 8 também."
-                        },
-                        {
-                          "value": 30,
-                          "feedback": "Você somou tudo. A linha inteira, com o terceiro número, dá 21."
+                          "value": 17,
+                          "feedback": "17 é 24 − 7. A coluna tem mais um número."
                         }
                       ],
-                      "explanation": "21 − 8 − 1 = 12."
+                      "explanation": "A soma é 24. O canto oposto ao 5 é 24 − 5 − 8 = 11. Na coluna da direita: 24 − 7 − 11 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -3702,9 +3607,9 @@
                     "solution": {
                       "sampleResponse": "Sim. Uma fileira de cubos e duas fileiras iguais, uma atrás da outra, têm a mesma frente. A vista de cima mostra quantas fileiras há.",
                       "rubric": [
-                        "Disse que sim e deu um exemplo?",
-                        "As duas construções do exemplo têm a mesma frente?",
-                        "Disse que outra vista mostra a diferença?"
+                        "Você deu um exemplo com duas construções?",
+                        "As duas ficam iguais vistas de frente?",
+                        "Você disse de que outro lado dá para ver a diferença?"
                       ],
                       "explanation": "Sim. Uma fileira de cubos e duas fileiras iguais, uma atrás da outra, têm a mesma frente. A vista de cima mostra quantas fileiras há."
                     },

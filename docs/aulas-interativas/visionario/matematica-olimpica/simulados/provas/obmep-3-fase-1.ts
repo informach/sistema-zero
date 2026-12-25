@@ -15,6 +15,11 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
     {
       tema: 'Unidades e ordem de grandeza',
       aula: 36,
+      treino: {
+        nivel: 'intermediario',
+        jogo: 4,
+        caso: 'mo.visionario.medidas-unidades.intermediate.2',
+      },
       enunciado:
         'Um vídeo de 2 minutos ocupa 150 MB. Quantos GB ocupam 40 horas de vídeo na mesma qualidade? Use 1 GB = 1000 MB.',
       figura: {
@@ -57,6 +62,7 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
     {
       tema: 'Crescer por acréscimo ou por fator',
       aula: 7,
+      treino: { nivel: 'avancado', jogo: 10, caso: 'recorrencias-5#1' },
       enunciado:
         'Um aplicativo tem 1000 usuários. No plano B, o número cresce 20% ao mês sobre o total. Quantos usuários terá daqui a 3 meses?',
       figura: {
@@ -111,6 +117,7 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
     {
       tema: 'Média e mediana',
       aula: 28,
+      treino: { nivel: 'intermediario', jogo: 21, caso: 'mo.visionario.dados.intermediate.4' },
       enunciado: 'Cinco pessoas ganham 2, 2, 3, 3 e 20 mil reais. Quanto a média passa da mediana?',
       figura: {
         desenho: 'vf1-media-e-mediana',
@@ -158,6 +165,11 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
     {
       tema: 'Chance em duas etapas',
       aula: 20,
+      treino: {
+        nivel: 'intermediario',
+        jogo: 22,
+        caso: 'mo.visionario.condicional.intermediate.1',
+      },
       enunciado:
         'Numa turma, 60% fazem esporte. Destes, 50% tocam um instrumento; dos outros, 25%. Sorteando um aluno, qual é a chance de ele tocar?',
       figura: {
@@ -199,6 +211,7 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
     {
       tema: 'Área com o ângulo',
       aula: 14,
+      treino: { nivel: 'intermediario', jogo: 31, caso: 'trigonometria-4#1' },
       enunciado:
         'Um terreno triangular tem dois lados de 10 m e 12 m, que formam um ângulo de 30°. Qual é a área do terreno?',
       figura: {
@@ -239,6 +252,7 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
     {
       tema: 'Contar com uma condição',
       aula: 11,
+      treino: { nivel: 'intermediario', jogo: 18, caso: 'mo.visionario.contagem.intermediate.4' },
       enunciado:
         'Uma senha tem 4 dígitos diferentes, de 0 a 9, e termina em número par. Quantas senhas assim existem?',
       figura: {
@@ -280,6 +294,7 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
     {
       tema: 'Soma de uma progressão',
       aula: 3,
+      treino: { nivel: 'basico', jogo: 17, caso: 'recorrencias-recuperacao-1#1' },
       enunciado:
         'Uma arquibancada tem 20 filas. A 1ª tem 12 lugares e cada fila tem 3 lugares a mais que a anterior. Quantos lugares há ao todo?',
       figura: {
@@ -321,6 +336,7 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
     {
       tema: 'Escala de potências de 10',
       aula: 34,
+      treino: { nivel: 'intermediario', jogo: 7, caso: 'equacoes-em-4#1' },
       enunciado:
         'Numa escala, cada nível a mais significa 10 vezes mais energia. Um sinal de nível 7 tem quantas vezes a energia de um de nível 4?',
       figura: {
@@ -360,59 +376,49 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
       },
     },
     {
-      tema: 'O maior possível',
-      aula: 38,
+      tema: 'Chance contando pares',
+      aula: 12,
+      treino: { nivel: 'intermediario', jogo: 23, caso: 'probabilidade-em-2#3' },
       enunciado:
-        'Com 40 m de cerca, quer-se cercar um canteiro retangular encostado num muro, que fecha um dos lados. Qual é a maior área possível?',
+        'Escolhem-se ao acaso dois vértices diferentes de um hexágono regular. Qual é a chance de eles serem vizinhos?',
       figura: {
-        desenho: 'vf1-o-maior-possivel',
-        titulo: 'O maior possível',
-        descricao:
-          'Um muro em cima e uma cerca em três lados de um retângulo; os dois lados perpendiculares ao muro medem x.',
+        desenho: 'vf1-chance-contando-pares',
+        titulo: 'Chance contando pares',
+        descricao: 'Um hexágono regular com os seis vértices marcados.',
         valores: {},
       },
-      alternativas: ['100 m²', 'cerca de 178 m²', '200 m²', '400 m²', '192 m²'],
-      certa: 2,
+      alternativas: ['1/3', '2/5', '1/5', '3/5', '1/6'],
+      certa: 1,
       porques: {
-        '0': 'Cercou os quatro lados, sem usar o muro.',
-        '1': 'Fez os três lados iguais. Não é o melhor formato.',
-        '3': 'Usou 20 m para dois lados e 20 m para o terceiro: passa dos 40 m de cerca.',
-        '4': 'Parou em x = 8. Testando mais um pouco, a área ainda cresce.',
+        '0': 'Dividiu os 2 vizinhos pelos 6 vértices. O segundo vértice sai dos 5 que sobram.',
+        '2': 'Contou só um vizinho.',
+        '3': '3/5 é a chance de não serem vizinhos.',
+        '4': 'Contou como se o mesmo vértice pudesse sair duas vezes.',
       },
       tipos: {
         '0': 'relacao',
-        '1': 'testar',
-        '3': 'testar',
-        '4': 'testar',
+        '2': 'casos',
+        '3': 'pergunta',
+        '4': 'casos',
       },
-      comoPensar:
-        'Teste a largura x: x = 8 dá 8 × 24 = 192; x = 10 dá 10 × 20 = 200; x = 12 dá 12 × 16 = 192. O maior é 200, com x = 10.',
+      comoPensar: 'Fixe o primeiro vértice. Sobram 5, e 2 deles são vizinhos: 2/5.',
       outroCaminho: {
-        rotulo: 'em símbolos',
-        texto: 'A = x(40 − 2x) = −2(x − 10)² + 200: o máximo é 200, em x = 10.',
+        rotulo: 'contando pares',
+        texto: 'São C(6, 2) = 15 pares de vértices, e 6 deles são lados: 6/15 = 2/5.',
       },
       eSe: {
-        pergunta: 'E sem o muro, com cerca nos quatro lados?',
-        resposta: '100 m²: um quadrado de lado 10.',
+        pergunta: 'E num octógono?',
+        resposta: '2/7: dos 7 vértices que sobram, 2 são vizinhos.',
       },
       estimativa: {
-        faixas: ['menos de 150 m²', '150 a 300 m²', 'mais de 300 m²'],
+        faixas: ['menos de 1/4', '1/4 a 1/2', 'mais de 1/2'],
         certa: 1,
-      },
-      investigue: {
-        kind: 'fence-area',
-        label: 'largura (m)',
-        min: 1,
-        max: 19,
-        value: 8,
-        params: {
-          fence: 40,
-        },
       },
     },
     {
       tema: 'Garantir pelo pior caso',
       aula: 13,
+      treino: { nivel: 'basico', jogo: 8, caso: 'mo.visionario.gavetas.basic.2' },
       enunciado:
         'Uma escola tem 400 alunos. Qual é o maior número que se pode garantir de alunos fazendo aniversário num mesmo mês?',
       figura: {
@@ -453,6 +459,7 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
     {
       tema: 'Duas condições ao mesmo tempo',
       aula: 31,
+      treino: { nivel: 'basico', jogo: 12, caso: 'mo.visionario.sistemas.basic.2' },
       enunciado:
         'Uma loja vende camisetas a R$ 30 e bonés a R$ 20. Num dia vendeu 45 peças e faturou R$ 1150. Quantos bonés vendeu?',
       figura: {
@@ -493,6 +500,7 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
     {
       tema: 'Volume do cone',
       aula: 26,
+      treino: { nivel: 'intermediario', jogo: 33, caso: 'espaco-3#2' },
       enunciado:
         'Uma taça em forma de cone tem a mesma base e a mesma altura de um copo cilíndrico de 300 mL. Quantas taças cheias enchem o copo?',
       figura: {
@@ -532,68 +540,63 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
       },
     },
     {
-      tema: 'O que não muda',
-      aula: 22,
+      tema: 'Um contraexemplo',
+      aula: 23,
+      treino: { nivel: 'avancado', jogo: 15, caso: 'inducao-5#2' },
       enunciado:
-        'Num tabuleiro 8 × 8 tiram-se dois cantos opostos. Dá para cobrir o que sobra com dominós 2 × 1, sem sobrepor?',
+        'Júlio afirma: “n² + n + 41 é primo para todo n natural”. Qual destes valores de n mostra que ele está errado?',
       figura: {
-        desenho: 'vf1-o-que-nao-muda',
-        titulo: 'O que não muda',
+        desenho: 'vf1-um-contraexemplo',
+        titulo: 'Um contraexemplo',
         descricao:
-          'Um tabuleiro de xadrez 8 por 8 sem dois cantos opostos, e um dominó que cobre duas casas vizinhas.',
+          'A frase de Júlio e três testes: n igual a 1, 2 e 3 dão 43, 47 e 53, todos primos.',
         valores: {},
       },
-      alternativas: [
-        'Sim: são 62 casas, 31 dominós',
-        'Não: 62 não é múltiplo de 4',
-        'Não: sobram 32 casas de uma cor e 30 da outra',
-        'Sim, se os dominós puderem girar',
-        'Não: 62 é ímpar',
-      ],
-      certa: 2,
+      alternativas: ['40', '10', '20', '30', '39'],
+      certa: 0,
       porques: {
-        '0': 'Contar as casas não basta: o formato importa.',
-        '1': 'Cada dominó cobre 2 casas, não 4.',
-        '3': 'Girar não muda as cores que cada dominó cobre.',
-        '4': '62 é par.',
+        '1': 'Com n = 10 dá 151, que é primo.',
+        '2': 'Com n = 20 dá 461, que é primo.',
+        '3': 'Com n = 30 dá 971, que é primo.',
+        '4': 'Com n = 39 dá 1601, que é primo.',
       },
       tipos: {
-        '0': 'testar',
-        '1': 'relacao',
-        '3': 'relacao',
+        '1': 'testar',
+        '2': 'testar',
+        '3': 'testar',
         '4': 'testar',
       },
       comoPensar:
-        'Pinte como xadrez: os dois cantos opostos têm a mesma cor. Sobram 32 casas de uma cor e 30 da outra. Cada dominó cobre uma de cada cor; 31 dominós cobririam 31 e 31.',
+        'Teste n = 40: 1600 + 40 + 41 = 1681 = 41 × 41. Um caso basta para derrubar “para todo n”.',
       outroCaminho: {
-        rotulo: 'num tabuleiro pequeno',
-        texto:
-          'No 2 × 2 sem dois cantos opostos sobram duas casas que não se tocam: nenhum dominó cabe. A cor explica o mesmo no 8 × 8.',
+        rotulo: 'olhando a forma',
+        texto: 'Com n = 40: n² + n + 41 = 40 · 41 + 41 = 41 · 41. A forma já mostra o fator 41.',
       },
       eSe: {
-        pergunta: 'E se tirarmos dois cantos da mesma linha?',
-        resposta: 'Aí dá: as duas casas têm cores diferentes, e o resto se cobre linha por linha.',
+        pergunta: 'E n = 41 também derruba?',
+        resposta: 'Sim: 41² + 41 + 41 = 41 × 43.',
       },
     },
     {
       tema: 'Se, então',
       aula: 21,
+      treino: { nivel: 'intermediario', jogo: 16, caso: 'mo.visionario.logica.intermediate.1' },
       enunciado:
-        'Regra: “se tem convite, então tem senha”. Ana tem senha, Bia não tem convite, Caio não tem senha e Davi tem convite. Quem com certeza tem os dois?',
+        'Regra: “se tem convite, então tem senha”. Debinha tem senha, Dedé não tem convite, Helena não tem senha e Júlio tem convite. Quem com certeza tem os dois?',
       figura: {
         desenho: 'vf1-se-entao',
         titulo: 'Se, então',
         descricao:
-          'A regra “se tem convite, então tem senha” e quatro cartões: Ana tem senha, Bia sem convite, Caio sem senha, Davi tem convite.',
+          'A regra “se tem convite, então tem senha” e quatro cartões: Debinha tem senha, Dedé sem convite, Helena sem senha, Júlio tem convite.',
         valores: {},
       },
-      alternativas: ['Ana e Davi', 'Só a Ana', 'Ninguém', 'Só o Davi', 'Todos, menos o Caio'],
+      alternativas: ['Debinha e Júlio', 'Só Debinha', 'Ninguém', 'Só Júlio', 'Todos, menos Helena'],
       certa: 3,
       porques: {
         '0': 'Ter senha não garante ter convite: a regra só vai num sentido.',
         '1': 'A regra não diz nada sobre quem tem senha.',
-        '2': 'Davi tem convite: pela regra, tem senha.',
-        '4': 'Bia não tem convite, e a Ana pode não ter.',
+        '2': 'Júlio tem convite: pela regra, tem senha.',
+        '4': 'Dedé não tem convite, e Debinha pode não ter.',
       },
       tipos: {
         '0': 'relacao',
@@ -602,7 +605,7 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
         '4': 'relacao',
       },
       comoPensar:
-        'Teste cada um. Davi tem convite: pela regra, tem senha. Ana tem senha, mas pode não ter convite. Bia não tem convite. Caio, sem senha, também não tem convite.',
+        'Teste cada um. Júlio tem convite: pela regra, tem senha. Debinha tem senha, mas pode não ter convite. Dedé não tem convite. Helena, sem senha, também não tem convite.',
       outroCaminho: {
         rotulo: 'pela contrária que vale',
         texto:
@@ -610,12 +613,13 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
       },
       eSe: {
         pergunta: 'E se a regra fosse “tem convite se, e só se, tem senha”?',
-        resposta: 'Ana e Davi teriam os dois.',
+        resposta: 'Debinha e Júlio teriam os dois.',
       },
     },
     {
       tema: 'Juros sobre juros',
       aula: 9,
+      treino: { nivel: 'intermediario', jogo: 5, caso: 'recorrencias-3#7' },
       enunciado:
         'Uma dívida de R$ 1000 cresce 10% ao mês sobre o total. Em quantos meses ela passa a ser mais que o dobro do valor inicial?',
       figura: {
@@ -666,6 +670,7 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
     {
       tema: 'Raízes de um polinômio',
       aula: 8,
+      treino: { nivel: 'intermediario', jogo: 12, caso: 'mo.visionario.polinomio.intermediate.3' },
       enunciado:
         'Os números 2 e 3 são raízes do polinômio x³ − 6x² + ax + b. Qual é a terceira raiz?',
       figura: {
@@ -705,47 +710,61 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
       },
     },
     {
-      tema: 'Chance contando pares',
-      aula: 12,
+      tema: 'O maior possível',
+      aula: 38,
+      treino: { nivel: 'intermediario', jogo: 11, caso: 'funcoes-3#7' },
       enunciado:
-        'Escolhem-se ao acaso dois vértices diferentes de um hexágono regular. Qual é a chance de eles serem vizinhos?',
+        'Com 40 m de cerca, quer-se cercar um canteiro retangular encostado num muro, que fecha um dos lados. Qual é a maior área possível?',
       figura: {
-        desenho: 'vf1-chance-contando-pares',
-        titulo: 'Chance contando pares',
-        descricao: 'Um hexágono regular com os seis vértices marcados.',
+        desenho: 'vf1-o-maior-possivel',
+        titulo: 'O maior possível',
+        descricao:
+          'Um muro em cima e uma cerca em três lados de um retângulo; os dois lados perpendiculares ao muro medem x.',
         valores: {},
       },
-      alternativas: ['1/3', '2/5', '1/5', '3/5', '1/6'],
-      certa: 1,
+      alternativas: ['100 m²', 'cerca de 178 m²', '200 m²', '400 m²', '192 m²'],
+      certa: 2,
       porques: {
-        '0': 'Dividiu os 2 vizinhos pelos 6 vértices. O segundo vértice sai dos 5 que sobram.',
-        '2': 'Contou só um vizinho.',
-        '3': '3/5 é a chance de não serem vizinhos.',
-        '4': 'Contou como se o mesmo vértice pudesse sair duas vezes.',
+        '0': 'Cercou os quatro lados, sem usar o muro.',
+        '1': 'Fez os três lados iguais. Não é o melhor formato.',
+        '3': 'Usou 20 m para dois lados e 20 m para o terceiro: passa dos 40 m de cerca.',
+        '4': 'Parou em x = 8. Testando mais um pouco, a área ainda cresce.',
       },
       tipos: {
         '0': 'relacao',
-        '2': 'casos',
-        '3': 'pergunta',
-        '4': 'casos',
+        '1': 'testar',
+        '3': 'testar',
+        '4': 'testar',
       },
-      comoPensar: 'Fixe o primeiro vértice. Sobram 5, e 2 deles são vizinhos: 2/5.',
+      comoPensar:
+        'Teste a largura x: x = 8 dá 8 × 24 = 192; x = 10 dá 10 × 20 = 200; x = 12 dá 12 × 16 = 192. O maior é 200, com x = 10.',
       outroCaminho: {
-        rotulo: 'contando pares',
-        texto: 'São C(6, 2) = 15 pares de vértices, e 6 deles são lados: 6/15 = 2/5.',
+        rotulo: 'em símbolos',
+        texto: 'A = x(40 − 2x) = −2(x − 10)² + 200: o máximo é 200, em x = 10.',
       },
       eSe: {
-        pergunta: 'E num octógono?',
-        resposta: '2/7: dos 7 vértices que sobram, 2 são vizinhos.',
+        pergunta: 'E sem o muro, com cerca nos quatro lados?',
+        resposta: '100 m²: um quadrado de lado 10.',
       },
       estimativa: {
-        faixas: ['menos de 1/4', '1/4 a 1/2', 'mais de 1/2'],
+        faixas: ['menos de 150 m²', '150 a 300 m²', 'mais de 300 m²'],
         certa: 1,
+      },
+      investigue: {
+        kind: 'fence-area',
+        label: 'largura (m)',
+        min: 1,
+        max: 19,
+        value: 8,
+        params: {
+          fence: 40,
+        },
       },
     },
     {
       tema: 'Contar por tamanho',
       aula: 10,
+      treino: { nivel: 'avancado', jogo: 12, caso: 'inducao-3#1' },
       enunciado:
         'Numa malha de 5 por 5 quadradinhos, quantos quadrados de todos os tamanhos têm os lados sobre as linhas da malha?',
       figura: {
@@ -785,45 +804,58 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
       },
     },
     {
-      tema: 'Um contraexemplo',
-      aula: 23,
+      tema: 'O que não muda',
+      aula: 22,
+      treino: { nivel: 'avancado', jogo: 24, caso: 'argumentacao-em-3#4' },
       enunciado:
-        'Bruno afirma: “n² + n + 41 é primo para todo n natural”. Qual destes valores de n mostra que ele está errado?',
+        'Num tabuleiro 8 × 8 tiram-se dois cantos opostos. Dá para cobrir o que sobra com dominós 2 × 1, sem sobrepor?',
       figura: {
-        desenho: 'vf1-um-contraexemplo',
-        titulo: 'Um contraexemplo',
+        desenho: 'vf1-o-que-nao-muda',
+        titulo: 'O que não muda',
         descricao:
-          'A frase de Bruno e três testes: n igual a 1, 2 e 3 dão 43, 47 e 53, todos primos.',
+          'Um tabuleiro de xadrez 8 por 8 sem dois cantos opostos, e um dominó que cobre duas casas vizinhas.',
         valores: {},
       },
-      alternativas: ['40', '10', '20', '30', '39'],
-      certa: 0,
+      alternativas: [
+        'Sim: são 62 casas, 31 dominós',
+        'Não: 62 não é múltiplo de 4',
+        'Não: sobram 32 casas de uma cor e 30 da outra',
+        'Sim, se os dominós puderem girar',
+        'Não: 62 é ímpar',
+      ],
+      certa: 2,
       porques: {
-        '1': 'Com n = 10 dá 151, que é primo.',
-        '2': 'Com n = 20 dá 461, que é primo.',
-        '3': 'Com n = 30 dá 971, que é primo.',
-        '4': 'Com n = 39 dá 1601, que é primo.',
+        '0': 'Contar as casas não basta: o formato importa.',
+        '1': 'Cada dominó cobre 2 casas, não 4.',
+        '3': 'Girar não muda as cores que cada dominó cobre.',
+        '4': '62 é par.',
       },
       tipos: {
-        '1': 'testar',
-        '2': 'testar',
-        '3': 'testar',
+        '0': 'testar',
+        '1': 'relacao',
+        '3': 'relacao',
         '4': 'testar',
       },
       comoPensar:
-        'Teste n = 40: 1600 + 40 + 41 = 1681 = 41 × 41. Um caso basta para derrubar “para todo n”.',
+        'Pinte como xadrez: os dois cantos opostos têm a mesma cor. Sobram 32 casas de uma cor e 30 da outra. Cada dominó cobre uma de cada cor; 31 dominós cobririam 31 e 31.',
       outroCaminho: {
-        rotulo: 'olhando a forma',
-        texto: 'Com n = 40: n² + n + 41 = 40 · 41 + 41 = 41 · 41. A forma já mostra o fator 41.',
+        rotulo: 'num tabuleiro pequeno',
+        texto:
+          'No 2 × 2 sem dois cantos opostos sobram duas casas que não se tocam: nenhum dominó cabe. A cor explica o mesmo no 8 × 8.',
       },
       eSe: {
-        pergunta: 'E n = 41 também derruba?',
-        resposta: 'Sim: 41² + 41 + 41 = 41 × 43.',
+        pergunta: 'E se tirarmos dois cantos da mesma linha?',
+        resposta: 'Aí dá: as duas casas têm cores diferentes, e o resto se cobre linha por linha.',
       },
     },
     {
       tema: 'Período de um ciclo',
       aula: 19,
+      treino: {
+        nivel: 'intermediario',
+        jogo: 29,
+        caso: 'mo.visionario.trigonometria.intermediate.2',
+      },
       enunciado:
         'A altura de uma cadeira de roda-gigante é h(t) = 12 + 10 · sen(πt/15), com t em minutos. Quanto tempo dura uma volta?',
       figura: {

@@ -11,6 +11,11 @@
       "tema": "Unidades e ordem de grandeza",
       "aula": 36,
       "jogo": 5,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 4,
+        "caso": "mo.visionario.medidas-unidades.intermediate.2"
+      },
       "prompt": "Um vídeo de 2 minutos ocupa 150 MB. Quantos GB ocupam 40 horas de vídeo na mesma qualidade? Use 1 GB = 1000 MB.",
       "correctChoice": "C",
       "answer": "180 GB"
@@ -20,6 +25,11 @@
       "tema": "Crescer por acréscimo ou por fator",
       "aula": 7,
       "jogo": 11,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 10,
+        "caso": "recorrencias-5#1"
+      },
       "prompt": "Um aplicativo tem 1000 usuários. No plano B, o número cresce 20% ao mês sobre o total. Quantos usuários terá daqui a 3 meses?",
       "correctChoice": "A",
       "answer": "1728"
@@ -29,6 +39,11 @@
       "tema": "Média e mediana",
       "aula": 28,
       "jogo": 9,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 21,
+        "caso": "mo.visionario.dados.intermediate.4"
+      },
       "prompt": "Cinco pessoas ganham 2, 2, 3, 3 e 20 mil reais. Quanto a média passa da mediana?",
       "correctChoice": "D",
       "answer": "3 mil reais"
@@ -38,6 +53,11 @@
       "tema": "Chance em duas etapas",
       "aula": 20,
       "jogo": 9,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 22,
+        "caso": "mo.visionario.condicional.intermediate.1"
+      },
       "prompt": "Numa turma, 60% fazem esporte. Destes, 50% tocam um instrumento; dos outros, 25%. Sorteando um aluno, qual é a chance de ele tocar?",
       "correctChoice": "B",
       "answer": "40%"
@@ -47,6 +67,11 @@
       "tema": "Área com o ângulo",
       "aula": 14,
       "jogo": 20,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 31,
+        "caso": "trigonometria-4#1"
+      },
       "prompt": "Um terreno triangular tem dois lados de 10 m e 12 m, que formam um ângulo de 30°. Qual é a área do terreno?",
       "correctChoice": "E",
       "answer": "30 m²"
@@ -56,6 +81,11 @@
       "tema": "Contar com uma condição",
       "aula": 11,
       "jogo": 6,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 18,
+        "caso": "mo.visionario.contagem.intermediate.4"
+      },
       "prompt": "Uma senha tem 4 dígitos diferentes, de 0 a 9, e termina em número par. Quantas senhas assim existem?",
       "correctChoice": "B",
       "answer": "2520"
@@ -65,6 +95,11 @@
       "tema": "Soma de uma progressão",
       "aula": 3,
       "jogo": 16,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 17,
+        "caso": "recorrencias-recuperacao-1#1"
+      },
       "prompt": "Uma arquibancada tem 20 filas. A 1ª tem 12 lugares e cada fila tem 3 lugares a mais que a anterior. Quantos lugares há ao todo?",
       "correctChoice": "D",
       "answer": "810"
@@ -74,24 +109,39 @@
       "tema": "Escala de potências de 10",
       "aula": 34,
       "jogo": 13,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 7,
+        "caso": "equacoes-em-4#1"
+      },
       "prompt": "Numa escala, cada nível a mais significa 10 vezes mais energia. Um sinal de nível 7 tem quantas vezes a energia de um de nível 4?",
       "correctChoice": "A",
       "answer": "1000"
     },
     {
       "numero": 9,
-      "tema": "O maior possível",
-      "aula": 38,
-      "jogo": 1,
-      "prompt": "Com 40 m de cerca, quer-se cercar um canteiro retangular encostado num muro, que fecha um dos lados. Qual é a maior área possível?",
-      "correctChoice": "C",
-      "answer": "200 m²"
+      "tema": "Chance contando pares",
+      "aula": 12,
+      "jogo": 6,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 23,
+        "caso": "probabilidade-em-2#3"
+      },
+      "prompt": "Escolhem-se ao acaso dois vértices diferentes de um hexágono regular. Qual é a chance de eles serem vizinhos?",
+      "correctChoice": "B",
+      "answer": "2/5"
     },
     {
       "numero": 10,
       "tema": "Garantir pelo pior caso",
       "aula": 13,
       "jogo": 8,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 8,
+        "caso": "mo.visionario.gavetas.basic.2"
+      },
       "prompt": "Uma escola tem 400 alunos. Qual é o maior número que se pode garantir de alunos fazendo aniversário num mesmo mês?",
       "correctChoice": "E",
       "answer": "34"
@@ -101,6 +151,11 @@
       "tema": "Duas condições ao mesmo tempo",
       "aula": 31,
       "jogo": 12,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 12,
+        "caso": "mo.visionario.sistemas.basic.2"
+      },
       "prompt": "Uma loja vende camisetas a R$ 30 e bonés a R$ 20. Num dia vendeu 45 peças e faturou R$ 1150. Quantos bonés vendeu?",
       "correctChoice": "E",
       "answer": "20"
@@ -110,33 +165,53 @@
       "tema": "Volume do cone",
       "aula": 26,
       "jogo": 25,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 33,
+        "caso": "espaco-3#2"
+      },
       "prompt": "Uma taça em forma de cone tem a mesma base e a mesma altura de um copo cilíndrico de 300 mL. Quantas taças cheias enchem o copo?",
       "correctChoice": "A",
       "answer": "3"
     },
     {
       "numero": 13,
-      "tema": "O que não muda",
-      "aula": 22,
+      "tema": "Um contraexemplo",
+      "aula": 23,
       "jogo": 10,
-      "prompt": "Num tabuleiro 8 × 8 tiram-se dois cantos opostos. Dá para cobrir o que sobra com dominós 2 × 1, sem sobrepor?",
-      "correctChoice": "C",
-      "answer": "Não: sobram 32 casas de uma cor e 30 da outra"
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 15,
+        "caso": "inducao-5#2"
+      },
+      "prompt": "Júlio afirma: “n² + n + 41 é primo para todo n natural”. Qual destes valores de n mostra que ele está errado?",
+      "correctChoice": "A",
+      "answer": "40"
     },
     {
       "numero": 14,
       "tema": "Se, então",
       "aula": 21,
       "jogo": 10,
-      "prompt": "Regra: “se tem convite, então tem senha”. Ana tem senha, Bia não tem convite, Caio não tem senha e Davi tem convite. Quem com certeza tem os dois?",
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 16,
+        "caso": "mo.visionario.logica.intermediate.1"
+      },
+      "prompt": "Regra: “se tem convite, então tem senha”. Debinha tem senha, Dedé não tem convite, Helena não tem senha e Júlio tem convite. Quem com certeza tem os dois?",
       "correctChoice": "D",
-      "answer": "Só o Davi"
+      "answer": "Só Júlio"
     },
     {
       "numero": 15,
       "tema": "Juros sobre juros",
       "aula": 9,
       "jogo": 17,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 5,
+        "caso": "recorrencias-3#7"
+      },
       "prompt": "Uma dívida de R$ 1000 cresce 10% ao mês sobre o total. Em quantos meses ela passa a ser mais que o dobro do valor inicial?",
       "correctChoice": "B",
       "answer": "8"
@@ -146,42 +221,67 @@
       "tema": "Raízes de um polinômio",
       "aula": 8,
       "jogo": 14,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 12,
+        "caso": "mo.visionario.polinomio.intermediate.3"
+      },
       "prompt": "Os números 2 e 3 são raízes do polinômio x³ − 6x² + ax + b. Qual é a terceira raiz?",
       "correctChoice": "D",
       "answer": "1"
     },
     {
       "numero": 17,
-      "tema": "Chance contando pares",
-      "aula": 12,
-      "jogo": 6,
-      "prompt": "Escolhem-se ao acaso dois vértices diferentes de um hexágono regular. Qual é a chance de eles serem vizinhos?",
-      "correctChoice": "B",
-      "answer": "2/5"
+      "tema": "O maior possível",
+      "aula": 38,
+      "jogo": 1,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 11,
+        "caso": "funcoes-3#7"
+      },
+      "prompt": "Com 40 m de cerca, quer-se cercar um canteiro retangular encostado num muro, que fecha um dos lados. Qual é a maior área possível?",
+      "correctChoice": "C",
+      "answer": "200 m²"
     },
     {
       "numero": 18,
       "tema": "Contar por tamanho",
       "aula": 10,
       "jogo": 18,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 12,
+        "caso": "inducao-3#1"
+      },
       "prompt": "Numa malha de 5 por 5 quadradinhos, quantos quadrados de todos os tamanhos têm os lados sobre as linhas da malha?",
       "correctChoice": "E",
       "answer": "55"
     },
     {
       "numero": 19,
-      "tema": "Um contraexemplo",
-      "aula": 23,
+      "tema": "O que não muda",
+      "aula": 22,
       "jogo": 10,
-      "prompt": "Bruno afirma: “n² + n + 41 é primo para todo n natural”. Qual destes valores de n mostra que ele está errado?",
-      "correctChoice": "A",
-      "answer": "40"
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 24,
+        "caso": "argumentacao-em-3#4"
+      },
+      "prompt": "Num tabuleiro 8 × 8 tiram-se dois cantos opostos. Dá para cobrir o que sobra com dominós 2 × 1, sem sobrepor?",
+      "correctChoice": "C",
+      "answer": "Não: sobram 32 casas de uma cor e 30 da outra"
     },
     {
       "numero": 20,
       "tema": "Período de um ciclo",
       "aula": 19,
       "jogo": 23,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 29,
+        "caso": "mo.visionario.trigonometria.intermediate.2"
+      },
       "prompt": "A altura de uma cadeira de roda-gigante é h(t) = 12 + 10 · sen(πt/15), com t em minutos. Quanto tempo dura uma volta?",
       "correctChoice": "C",
       "answer": "30 minutos"

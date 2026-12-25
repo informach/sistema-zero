@@ -1257,38 +1257,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em g(x) = 5/(2x + 6), qual é o único valor de x que não pode entrar?",
+                    "prompt": "Quanto vale 8 elevado a 2/3?",
                     "hints": [
-                      "Não dá para dividir por zero. Que x faz a parte de baixo, 2x + 6, dar zero?",
-                      "2x + 6 = 0, então 2x = −6. Agora divida por 2."
+                      "O 3 de baixo pede a raiz cúbica. Que número vezes ele três vezes dá 8?",
+                      "A raiz cúbica de 8 é 2. O 2 de cima pede o quadrado."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": -3,
+                      "value": 4,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3,
-                          "feedback": "Com x = 3, embaixo fica 12, e a conta dá certo. Que x faz 2x + 6 dar zero?"
+                          "value": 5.333333333333333,
+                          "feedback": "Você multiplicou 8 por 2/3. O 2/3 é o expoente."
                         },
                         {
-                          "value": -6,
-                          "feedback": "Com x = −6, embaixo fica −6, e não zero. Falta dividir por 2."
+                          "value": 2,
+                          "feedback": "2 é a raiz cúbica. Falta elevar ao quadrado."
                         },
                         {
-                          "value": 0,
-                          "feedback": "Com x = 0, embaixo fica 6, e a conta dá certo."
+                          "value": 64,
+                          "feedback": "64 é 8². Falta tirar a raiz cúbica."
                         },
                         {
-                          "value": 6,
-                          "feedback": "Com x = 6, embaixo fica 18, e a conta dá certo."
+                          "value": 12,
+                          "feedback": "8 elevado a 3/2 passa de 22. Aqui o 3 é a raiz."
                         }
                       ],
-                      "explanation": "Com x = −3, 2 × (−3) + 6 = 0, e não dá para dividir por zero."
+                      "explanation": "A raiz cúbica de 8 é 2, e 2² = 4."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1318,38 +1318,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o menor valor que f(x) = (x + 4)² + 6 pode ter?",
+                    "prompt": "(√7 + 2)(√7 − 2) dá um número inteiro. Qual é ele?",
                     "hints": [
-                      "Um número ao quadrado nunca fica negativo. Qual é o menor valor que (x + 4)² pode ter?",
-                      "O menor valor de (x + 4)² é zero, quando x = −4. Quanto sobra na conta inteira?"
+                      "Multiplique as quatro partes. Duas delas são opostas.",
+                      "√7 × √7 = 7. E 2 × (−2)?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": -4,
-                          "feedback": "−4 é o x em que a conta fica menor. A pergunta é o valor da conta."
+                          "value": 5,
+                          "feedback": "2 × (−2) dá −4, e não −2."
                         },
                         {
-                          "value": 22,
-                          "feedback": "22 é o valor com x = 0. Há um x que dá menos."
+                          "value": 11,
+                          "feedback": "2 × (−2) é negativo."
                         },
                         {
-                          "value": 10,
-                          "feedback": "Você somou 4 e 6. Teste um x negativo no quadro."
+                          "value": 45,
+                          "feedback": "√7 × √7 é 7, e não 49."
                         },
                         {
-                          "value": 0,
-                          "feedback": "O quadrado pode dar zero, mas ainda sobra o + 6."
+                          "value": 14,
+                          "feedback": "As raízes se multiplicam: √7 × √7 = 7."
                         }
                       ],
-                      "explanation": "O quadrado vale no mínimo zero, em x = −4; o mínimo é 6."
+                      "explanation": "√7 × √7 = 7, e 2 × (−2) = −4. As outras partes se cortam: 7 − 4 = 3."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1467,38 +1467,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em g(x) = 5/(2x + 6), qual é o único valor de x que não pode entrar?",
+                    "prompt": "Quanto vale 8 elevado a 2/3?",
                     "hints": [
-                      "Não dá para dividir por zero. Que x faz a parte de baixo, 2x + 6, dar zero?",
-                      "2x + 6 = 0, então 2x = −6. Agora divida por 2."
+                      "O 3 de baixo pede a raiz cúbica. Que número vezes ele três vezes dá 8?",
+                      "A raiz cúbica de 8 é 2. O 2 de cima pede o quadrado."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": -3,
+                      "value": 4,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3,
-                          "feedback": "Com x = 3, embaixo fica 12, e a conta dá certo. Que x faz 2x + 6 dar zero?"
+                          "value": 5.333333333333333,
+                          "feedback": "Você multiplicou 8 por 2/3. O 2/3 é o expoente."
                         },
                         {
-                          "value": -6,
-                          "feedback": "Com x = −6, embaixo fica −6, e não zero. Falta dividir por 2."
+                          "value": 2,
+                          "feedback": "2 é a raiz cúbica. Falta elevar ao quadrado."
                         },
                         {
-                          "value": 0,
-                          "feedback": "Com x = 0, embaixo fica 6, e a conta dá certo."
+                          "value": 64,
+                          "feedback": "64 é 8². Falta tirar a raiz cúbica."
                         },
                         {
-                          "value": 6,
-                          "feedback": "Com x = 6, embaixo fica 18, e a conta dá certo."
+                          "value": 12,
+                          "feedback": "8 elevado a 3/2 passa de 22. Aqui o 3 é a raiz."
                         }
                       ],
-                      "explanation": "Com x = −3, 2 × (−3) + 6 = 0, e não dá para dividir por zero."
+                      "explanation": "A raiz cúbica de 8 é 2, e 2² = 4."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1528,38 +1528,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o menor valor que f(x) = (x + 4)² + 6 pode ter?",
+                    "prompt": "(√7 + 2)(√7 − 2) dá um número inteiro. Qual é ele?",
                     "hints": [
-                      "Um número ao quadrado nunca fica negativo. Qual é o menor valor que (x + 4)² pode ter?",
-                      "O menor valor de (x + 4)² é zero, quando x = −4. Quanto sobra na conta inteira?"
+                      "Multiplique as quatro partes. Duas delas são opostas.",
+                      "√7 × √7 = 7. E 2 × (−2)?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": -4,
-                          "feedback": "−4 é o x em que a conta fica menor. A pergunta é o valor da conta."
+                          "value": 5,
+                          "feedback": "2 × (−2) dá −4, e não −2."
                         },
                         {
-                          "value": 22,
-                          "feedback": "22 é o valor com x = 0. Há um x que dá menos."
+                          "value": 11,
+                          "feedback": "2 × (−2) é negativo."
                         },
                         {
-                          "value": 10,
-                          "feedback": "Você somou 4 e 6. Teste um x negativo no quadro."
+                          "value": 45,
+                          "feedback": "√7 × √7 é 7, e não 49."
                         },
                         {
-                          "value": 0,
-                          "feedback": "O quadrado pode dar zero, mas ainda sobra o + 6."
+                          "value": 14,
+                          "feedback": "As raízes se multiplicam: √7 × √7 = 7."
                         }
                       ],
-                      "explanation": "O quadrado vale no mínimo zero, em x = −4; o mínimo é 6."
+                      "explanation": "√7 × √7 = 7, e 2 × (−2) = −4. As outras partes se cortam: 7 − 4 = 3."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1855,38 +1855,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem ângulos de 47° e 68°. Quanto mede o terceiro, em graus?",
+                    "prompt": "Duas retas se cruzam. Dois ângulos vizinhos medem 2x + 10 e x + 20 graus. Quanto vale x?",
                     "hints": [
-                      "Os três ângulos somam 180°. Quanto já dão 47° e 68°?",
-                      "47° + 68° = 115°. Quanto falta para 180°?"
+                      "Dois ângulos vizinhos formam uma linha reta. Quanto somam?",
+                      "3x + 30 = 180."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 65,
+                      "value": 50,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 115,
-                          "feedback": "115° é a soma dos dois que você já tem. Quanto falta para 180°?"
+                          "value": 10,
+                          "feedback": "Ângulos iguais são os que ficam frente a frente. Estes são vizinhos."
                         },
                         {
-                          "value": 245,
-                          "feedback": "Você usou 360°. Os três ângulos de um triângulo somam 180°."
+                          "value": 110,
+                          "feedback": "110° é um dos ângulos. A pergunta é o x."
                         },
                         {
-                          "value": 133,
-                          "feedback": "Você tirou só o 47°. Falta tirar o 68°."
+                          "value": 60,
+                          "feedback": "Falta tirar os 30 antes de dividir."
                         },
                         {
-                          "value": 112,
-                          "feedback": "Você tirou só o 68°. Falta tirar o 47°."
+                          "value": 20,
+                          "feedback": "A soma dos vizinhos é 180°, e não 90°."
                         }
                       ],
-                      "explanation": "180 − 47 − 68 = 65."
+                      "explanation": "Os vizinhos somam 180°: 3x + 30 = 180, e x = 50."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2358,38 +2358,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem ângulos de 47° e 68°. Quanto mede o terceiro, em graus?",
+                    "prompt": "Duas retas se cruzam. Dois ângulos vizinhos medem 2x + 10 e x + 20 graus. Quanto vale x?",
                     "hints": [
-                      "Os três ângulos somam 180°. Quanto já dão 47° e 68°?",
-                      "47° + 68° = 115°. Quanto falta para 180°?"
+                      "Dois ângulos vizinhos formam uma linha reta. Quanto somam?",
+                      "3x + 30 = 180."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 65,
+                      "value": 50,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 115,
-                          "feedback": "115° é a soma dos dois que você já tem. Quanto falta para 180°?"
+                          "value": 10,
+                          "feedback": "Ângulos iguais são os que ficam frente a frente. Estes são vizinhos."
                         },
                         {
-                          "value": 245,
-                          "feedback": "Você usou 360°. Os três ângulos de um triângulo somam 180°."
+                          "value": 110,
+                          "feedback": "110° é um dos ângulos. A pergunta é o x."
                         },
                         {
-                          "value": 133,
-                          "feedback": "Você tirou só o 47°. Falta tirar o 68°."
+                          "value": 60,
+                          "feedback": "Falta tirar os 30 antes de dividir."
                         },
                         {
-                          "value": 112,
-                          "feedback": "Você tirou só o 68°. Falta tirar o 47°."
+                          "value": 20,
+                          "feedback": "A soma dos vizinhos é 180°, e não 90°."
                         }
                       ],
-                      "explanation": "180 − 47 − 68 = 65."
+                      "explanation": "Os vizinhos somam 180°: 3x + 30 = 180, e x = 50."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -12381,10 +12381,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dividindo 10 por 3, qual é o resto?",
+                    "prompt": "Dividindo 40 por 6, qual é o resto?",
                     "hints": [
-                      "Faça grupos de 3 até não dar mais. Quantas unidades ficam de fora?",
-                      "3 grupos de 3 usam 9. Compare com 10."
+                      "Forme grupos de 6. Quantos grupos completos cabem em 40?",
+                      "6 × 6 = 36. Quanto falta de 36 até 40?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -12392,27 +12392,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": 4,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3,
-                          "feedback": "3 é o número de grupos completos. O que sobrou fora dos grupos?"
+                          "value": 6,
+                          "feedback": "6 é o número de grupos. O resto é o que sobra."
                         },
                         {
                           "value": 2,
-                          "feedback": "Esse é o que falta para completar mais um grupo de 3."
+                          "feedback": "2 é o que falta para chegar a 42."
                         },
                         {
-                          "value": 4,
-                          "feedback": "Com 4 de fora ainda dá para fazer mais um grupo de 3."
-                        },
-                        {
-                          "value": 3.3333333333333335,
-                          "feedback": "Você continuou a divisão com vírgula. A pergunta é quantas unidades sobram."
+                          "value": 10,
+                          "feedback": "Com 10 sobrando, ainda cabe mais um grupo de 6."
                         }
                       ],
-                      "explanation": "10 = 3 × 3 + 1. O resto 1 é menor que 3."
+                      "explanation": "6 × 6 = 36, e 40 − 36 = 4. O resto é 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -12483,7 +12479,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 02",
-        "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
+        "description": "Resolver, conferir e explicar um problema de restos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -12551,10 +12547,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dividindo 19 por 4, qual é o resto?",
+                    "prompt": "São 10 horas agora. Que horas o relógio vai marcar daqui a 100 horas? Responda de 0 a 23.",
                     "hints": [
-                      "Faça grupos de 4 até não dar mais. Quantas unidades ficam de fora?",
-                      "4 grupos de 4 usam 16. Compare com 19."
+                      "Quantos dias inteiros cabem em 100 horas?",
+                      "Depois de 4 dias, são 10 horas de novo. Quantas horas ainda faltam?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -12562,27 +12558,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3,
+                      "value": 14,
                       "tolerance": 0,
                       "misreads": [
                         {
                           "value": 4,
-                          "feedback": "4 é o número de grupos completos. O que sobrou fora dos grupos?"
+                          "feedback": "4 é a sobra de 100 horas. Falta somar às 10 horas de agora."
                         },
                         {
-                          "value": 1,
-                          "feedback": "Esse é o que falta para completar mais um grupo de 4."
+                          "value": 2,
+                          "feedback": "Conte voltas de 24 horas, e não de 12."
                         },
                         {
-                          "value": 7,
-                          "feedback": "Com 7 de fora ainda dá para fazer mais um grupo de 4."
-                        },
-                        {
-                          "value": 4.75,
-                          "feedback": "Você continuou a divisão com vírgula. A pergunta é quantas unidades sobram."
+                          "value": 110,
+                          "feedback": "O relógio volta ao zero a cada 24 horas."
                         }
                       ],
-                      "explanation": "19 = 4 × 4 + 3. O resto 3 é menor que 4."
+                      "explanation": "100 = 4 × 24 + 4. Passam 4 dias e mais 4 horas: 10 + 4 = 14 horas."
                     },
                     "representationTools": "math-board"
                   }
@@ -12653,7 +12645,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 03",
-        "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
+        "description": "Resolver, conferir e explicar um problema de restos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -12721,10 +12713,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dividindo 30 por 5, qual é o resto?",
+                    "prompt": "Dividido por 12, um número deixa resto 5. Que resto ele deixa na divisão por 4?",
                     "hints": [
-                      "Faça grupos de 5 até não dar mais. Quantas unidades ficam de fora?",
-                      "6 grupos de 5 usam 30. Compare com 30."
+                      "Invente um número assim: 17, 29, 41… Divida por 4.",
+                      "Cada grupo de 12 forma grupos de 4 sem sobra. Só o 5 importa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -12732,23 +12724,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0,
+                      "value": 1,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 é o número de grupos completos. O que sobrou fora dos grupos?"
-                        },
-                        {
                           "value": 5,
-                          "feedback": "Se sobrassem 5, daria para fazer mais um grupo."
+                          "feedback": "Na divisão por 4, o resto é menor que 4."
                         },
                         {
-                          "value": 99,
-                          "feedback": "Você continuou a divisão com vírgula. A pergunta é quantas unidades sobram."
+                          "value": 0,
+                          "feedback": "Os grupos de 12 somem, mas o 5 ainda deixa sobra."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "5 = 4 + 1. A sobra não é 3."
                         }
                       ],
-                      "explanation": "30 = 6 × 5 + 0. Não sobra nada: o resto é 0."
+                      "explanation": "Os grupos de 12 são grupos de 4 sem sobra. O 5 é 4 + 1, então sobra 1."
                     },
                     "representationTools": "math-board"
                   }
@@ -12819,7 +12811,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 04",
-        "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
+        "description": "Resolver, conferir e explicar um problema de restos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -12887,10 +12879,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dividindo 40 por 6, qual é o resto?",
+                    "prompt": "Qual é o maior número de três algarismos que deixa resto 3 na divisão por 7?",
                     "hints": [
-                      "Faça grupos de 6 até não dar mais. Quantas unidades ficam de fora?",
-                      "6 grupos de 6 usam 36. Compare com 40."
+                      "Qual é o maior múltiplo de 7 com três algarismos?",
+                      "994 é múltiplo de 7. Some o resto pedido."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -12898,27 +12890,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4,
+                      "value": 997,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 é o número de grupos completos. O que sobrou fora dos grupos?"
+                          "value": 994,
+                          "feedback": "994 é múltiplo de 7: deixa resto 0."
                         },
                         {
-                          "value": 2,
-                          "feedback": "Esse é o que falta para completar mais um grupo de 6."
+                          "value": 999,
+                          "feedback": "999 deixa resto 5."
                         },
                         {
-                          "value": 10,
-                          "feedback": "Com 10 de fora ainda dá para fazer mais um grupo de 6."
-                        },
-                        {
-                          "value": 6.666666666666667,
-                          "feedback": "Você continuou a divisão com vírgula. A pergunta é quantas unidades sobram."
+                          "value": 990,
+                          "feedback": "990 deixa resto 3, mas há outro maior."
                         }
                       ],
-                      "explanation": "40 = 6 × 6 + 4. O resto 4 é menor que 6."
+                      "explanation": "994 é o maior múltiplo de 7 com três algarismos. Somando 3, dá 997."
                     },
                     "representationTools": "math-board"
                   }
@@ -12989,7 +12977,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 05",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Resolver, conferir e explicar um problema de gavetas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -13057,10 +13045,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "4 peças vão para 3 caixas. Em qualquer distribuição, sempre há uma caixa com pelo menos quantas peças?",
+                    "prompt": "7 livros vão para 3 prateleiras. Em qualquer arrumação, sempre há uma prateleira com pelo menos quantos livros?",
                     "hints": [
-                      "Ponha uma peça em cada uma das 3 caixas. Quantas peças sobram?",
-                      "Sobra uma peça, e todas as caixas já têm uma. Com quantas fica a caixa que receber essa peça?"
+                      "Tente pôr no máximo 2 livros em cada prateleira. Cabem todos?",
+                      "Com 2 em cada, cabem 6. E o 7º livro?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -13068,31 +13056,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 2,
+                          "feedback": "Com até 2 em cada, só cabem 6 livros. O 7º obriga uma a ter mais."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Pode acontecer, mas não é obrigatório."
+                        },
+                        {
                           "value": 1,
-                          "feedback": "Com uma peça em cada caixa cabem só 3. Onde entra a última?"
-                        },
-                        {
-                          "value": 4,
-                          "feedback": "Isso só acontece se todas forem para a mesma caixa. Tente espalhar as peças."
-                        },
-                        {
-                          "value": 3,
-                          "feedback": "Dá para evitar 3 na mesma caixa. Espalhe as peças o máximo que puder."
-                        },
-                        {
-                          "value": 0,
-                          "feedback": "Alguma caixa recebe peça. Tente espalhar todas no quadro."
-                        },
-                        {
-                          "value": 99,
-                          "feedback": "Peça não se parte. Conte peças inteiras."
+                          "feedback": "Com 1 em cada, cabem só 3 livros."
                         }
                       ],
-                      "explanation": "Com no máximo uma peça por caixa, só caberiam 3. A outra peça divide a caixa com alguém: sempre há uma caixa com pelo menos 2."
+                      "explanation": "Com 2 em cada prateleira cabem 6 livros. O 7º faz uma delas ter pelo menos 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -13163,7 +13143,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 06",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Resolver, conferir e explicar um problema de gavetas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -13231,10 +13211,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "5 peças vão para 4 caixas. Em qualquer distribuição, sempre há uma caixa com pelo menos quantas peças?",
+                    "prompt": "Num grupo de 25 pessoas, sempre há pelo menos quantas que fazem aniversário no mesmo mês?",
                     "hints": [
-                      "Ponha uma peça em cada uma das 4 caixas. Quantas peças sobram?",
-                      "Sobra uma peça, e todas as caixas já têm uma. Com quantas fica a caixa que receber essa peça?"
+                      "Quais são as gavetas aqui? São 12.",
+                      "Com 2 pessoas em cada mês, quantas cabem?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -13242,31 +13222,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 1,
-                          "feedback": "Com uma peça em cada caixa cabem só 4. Onde entra a última?"
+                          "value": 2,
+                          "feedback": "Com 2 em cada mês cabem 24 pessoas. E a 25ª?"
                         },
                         {
-                          "value": 5,
-                          "feedback": "Isso só acontece se todas forem para a mesma caixa. Tente espalhar as peças."
+                          "value": 12,
+                          "feedback": "12 é o número de meses."
                         },
                         {
-                          "value": 3,
-                          "feedback": "Dá para evitar 3 na mesma caixa. Espalhe as peças o máximo que puder."
-                        },
-                        {
-                          "value": 0,
-                          "feedback": "Alguma caixa recebe peça. Tente espalhar todas no quadro."
-                        },
-                        {
-                          "value": 1.25,
-                          "feedback": "Peça não se parte. Conte peças inteiras."
+                          "value": 13,
+                          "feedback": "13 é 25 − 12. Conte quantas pessoas cabem em cada mês."
                         }
                       ],
-                      "explanation": "Com no máximo uma peça por caixa, só caberiam 4. A outra peça divide a caixa com alguém: sempre há uma caixa com pelo menos 2."
+                      "explanation": "Com 2 pessoas em cada um dos 12 meses cabem 24. A 25ª faz um mês ter pelo menos 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -13337,7 +13309,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 07",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Resolver, conferir e explicar um problema de gavetas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -13405,10 +13377,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "6 peças vão para 5 caixas. Em qualquer distribuição, sempre há uma caixa com pelo menos quantas peças?",
+                    "prompt": "Há 5 caixas. Quantos livros garantem que alguma caixa tenha 3 ou mais?",
                     "hints": [
-                      "Ponha uma peça em cada uma das 5 caixas. Quantas peças sobram?",
-                      "Sobra uma peça, e todas as caixas já têm uma. Com quantas fica a caixa que receber essa peça?"
+                      "Qual é o maior número de livros sem nenhuma caixa com 3?",
+                      "Com 2 em cada caixa são 10 livros. E mais um?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -13416,31 +13388,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 11,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 1,
-                          "feedback": "Com uma peça em cada caixa cabem só 5. Onde entra a última?"
+                          "value": 15,
+                          "feedback": "15 enche todas com 3. Basta garantir uma."
                         },
                         {
-                          "value": 6,
-                          "feedback": "Isso só acontece se todas forem para a mesma caixa. Tente espalhar as peças."
+                          "value": 10,
+                          "feedback": "Com 10 livros, dá para pôr 2 em cada caixa."
                         },
                         {
                           "value": 3,
-                          "feedback": "Dá para evitar 3 na mesma caixa. Espalhe as peças o máximo que puder."
+                          "feedback": "Com 3 livros, cada um pode ir para uma caixa diferente."
                         },
                         {
-                          "value": 0,
-                          "feedback": "Alguma caixa recebe peça. Tente espalhar todas no quadro."
-                        },
-                        {
-                          "value": 99,
-                          "feedback": "Peça não se parte. Conte peças inteiras."
+                          "value": 7,
+                          "feedback": "Com 7, dá para espalhar sem chegar a 3 em nenhuma caixa."
                         }
                       ],
-                      "explanation": "Com no máximo uma peça por caixa, só caberiam 5. A outra peça divide a caixa com alguém: sempre há uma caixa com pelo menos 2."
+                      "explanation": "Com 10 livros ainda dá para pôr 2 em cada caixa. O 11º garante uma caixa com 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -13511,7 +13479,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 08",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Resolver, conferir e explicar um problema de gavetas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -13579,10 +13547,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "7 peças vão para 6 caixas. Em qualquer distribuição, sempre há uma caixa com pelo menos quantas peças?",
+                    "prompt": "30 alunos tiraram notas inteiras de 0 a 10. Sempre há pelo menos quantos com a mesma nota?",
                     "hints": [
-                      "Ponha uma peça em cada uma das 6 caixas. Quantas peças sobram?",
-                      "Sobra uma peça, e todas as caixas já têm uma. Com quantas fica a caixa que receber essa peça?"
+                      "Quantas notas diferentes há de 0 a 10?",
+                      "São 11 notas. Com 2 alunos em cada uma, quantos cabem?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -13590,31 +13558,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 1,
-                          "feedback": "Com uma peça em cada caixa cabem só 6. Onde entra a última?"
+                          "value": 2,
+                          "feedback": "Com 2 alunos em cada nota, cabem só 22."
                         },
                         {
-                          "value": 7,
-                          "feedback": "Isso só acontece se todas forem para a mesma caixa. Tente espalhar as peças."
+                          "value": 4,
+                          "feedback": "Com 3 em cada nota cabem 33. Dá para ninguém ter 4 colegas iguais."
                         },
                         {
-                          "value": 3,
-                          "feedback": "Dá para evitar 3 na mesma caixa. Espalhe as peças o máximo que puder."
-                        },
-                        {
-                          "value": 0,
-                          "feedback": "Alguma caixa recebe peça. Tente espalhar todas no quadro."
-                        },
-                        {
-                          "value": 99,
-                          "feedback": "Peça não se parte. Conte peças inteiras."
+                          "value": 11,
+                          "feedback": "11 é a quantidade de notas possíveis."
                         }
                       ],
-                      "explanation": "Com no máximo uma peça por caixa, só caberiam 6. A outra peça divide a caixa com alguém: sempre há uma caixa com pelo menos 2."
+                      "explanation": "De 0 a 10 são 11 notas. Com 2 em cada cabem 22 alunos, e são 30: alguma nota tem pelo menos 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -13863,7 +13823,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 10",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "description": "Resolver, conferir e explicar um problema de equações.",
         "objectives": [
           {
             "key": "objetivo",
@@ -13931,10 +13891,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Resolva 4x + 3 = 31. Quanto vale x?",
+                    "prompt": "Três números inteiros seguidos somam 72. Qual é o maior deles?",
                     "hints": [
-                      "Tire 3 dos dois lados. Quanto vale 4x?",
-                      "4x = 28. Que número, vezes 4, dá 28?"
+                      "O do meio é a média dos três. Quanto é 72 ÷ 3?",
+                      "O do meio é 24. Qual vem depois?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -13942,27 +13902,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7,
+                      "value": 25,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 28,
-                          "feedback": "28 é o valor de 4x. Falta dividir por 4."
-                        },
-                        {
                           "value": 24,
-                          "feedback": "4x é 4 vezes x. Para achar x, divida por 4 em vez de tirar 4."
+                          "feedback": "24 é o do meio."
                         },
                         {
-                          "value": 8.5,
-                          "feedback": "Você somou 3. Para desfazer + 3, tire 3 dos dois lados."
+                          "value": 23,
+                          "feedback": "23 é o menor."
                         },
                         {
-                          "value": 7.75,
-                          "feedback": "Você dividiu 31 por 4 sem tirar o 3 antes."
+                          "value": 26,
+                          "feedback": "Com 26 no fim, a soma dá 75."
                         }
                       ],
-                      "explanation": "Tirando 3: 4x = 28. Dividindo por 4: x = 7. Conferindo: 4 × 7 + 3 = 31."
+                      "explanation": "72 ÷ 3 = 24 é o do meio. Os números são 23, 24 e 25."
                     },
                     "representationTools": "math-board"
                   }
@@ -14033,7 +13989,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 11",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "description": "Resolver, conferir e explicar um problema de equações.",
         "objectives": [
           {
             "key": "objetivo",
@@ -14101,10 +14057,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Resolva 5x + 6 = 21. Quanto vale x?",
+                    "prompt": "5x − 8 = 2x + 13. Quanto vale x?",
                     "hints": [
-                      "Tire 6 dos dois lados. Quanto vale 5x?",
-                      "5x = 15. Que número, vezes 5, dá 15?"
+                      "Tire 2x dos dois lados.",
+                      "Fica 3x − 8 = 13. Some 8 dos dois lados."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -14112,27 +14068,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3,
+                      "value": 7,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 15,
-                          "feedback": "15 é o valor de 5x. Falta dividir por 5."
+                          "value": 1.6666666666666667,
+                          "feedback": "Você tirou 8 do 13. Para sumir com o −8, some 8."
                         },
                         {
-                          "value": 10,
-                          "feedback": "5x é 5 vezes x. Para achar x, divida por 5 em vez de tirar 5."
+                          "value": 3,
+                          "feedback": "Ao tirar 2x dos dois lados, sobram 3x, e não 7x."
                         },
                         {
-                          "value": 5.4,
-                          "feedback": "Você somou 6. Para desfazer + 6, tire 6 dos dois lados."
-                        },
-                        {
-                          "value": 4.2,
-                          "feedback": "Você dividiu 21 por 5 sem tirar o 6 antes."
+                          "value": 21,
+                          "feedback": "21 é o valor de 3x."
                         }
                       ],
-                      "explanation": "Tirando 6: 5x = 15. Dividindo por 5: x = 3. Conferindo: 5 × 3 + 6 = 21."
+                      "explanation": "Tirando 2x: 3x − 8 = 13. Somando 8: 3x = 21. Então x = 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -14203,7 +14155,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 12",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "description": "Resolver, conferir e explicar um problema de equações.",
         "objectives": [
           {
             "key": "objetivo",
@@ -14271,10 +14223,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Resolva 3x + 8 = 35. Quanto vale x?",
+                    "prompt": "x/3 + x/4 = 14. Quanto vale x?",
                     "hints": [
-                      "Tire 8 dos dois lados. Quanto vale 3x?",
-                      "3x = 27. Que número, vezes 3, dá 27?"
+                      "Multiplique tudo por 12, que serve para 3 e para 4.",
+                      "Fica 4x + 3x = 168."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -14282,35 +14234,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9,
+                      "value": 24,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 27,
-                          "feedback": "27 é o valor de 3x. Falta dividir por 3."
+                          "value": 98,
+                          "feedback": "x/3 + x/4 não é x/7. Confira com x = 98."
                         },
                         {
-                          "value": 24,
-                          "feedback": "3x é 3 vezes x. Para achar x, divida por 3 em vez de tirar 3."
+                          "value": 49,
+                          "feedback": "Os pedaços x/3 e x/4 têm tamanhos diferentes."
                         },
                         {
-                          "value": 14.333333333333334,
-                          "feedback": "Você somou 8. Para desfazer + 8, tire 8 dos dois lados."
-                        },
-                        {
-                          "value": 14.33,
-                          "feedback": "Você somou 8. Para desfazer + 8, tire 8 dos dois lados."
-                        },
-                        {
-                          "value": 11.666666666666666,
-                          "feedback": "Você dividiu 35 por 3 sem tirar o 8 antes."
-                        },
-                        {
-                          "value": 11.67,
-                          "feedback": "Você dividiu 35 por 3 sem tirar o 8 antes."
+                          "value": 168,
+                          "feedback": "168 é o valor de 7x."
                         }
                       ],
-                      "explanation": "Tirando 8: 3x = 27. Dividindo por 3: x = 9. Conferindo: 3 × 9 + 8 = 35."
+                      "explanation": "Multiplicando por 12: 4x + 3x = 168. Então 7x = 168 e x = 24."
                     },
                     "representationTools": "math-board"
                   }
@@ -14381,7 +14321,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 13",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "description": "Resolver, conferir e explicar um problema de potências e raízes.",
         "objectives": [
           {
             "key": "objetivo",
@@ -14449,10 +14389,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto vale 2 elevado a 3?",
+                    "prompt": "Um boato começa com 3 pessoas. A cada hora, dobra o número de pessoas que sabem. Quantas sabem depois de 5 horas?",
                     "hints": [
-                      "O 2 aparece 3 vezes na multiplicação. Quanto é 2 × 2?",
-                      "2 × 2 = 4. Continue dobrando até usar 3 fatores 2."
+                      "Quantas sabem depois de 1 hora? E depois de 2?",
+                      "Dobrar 5 vezes é multiplicar por 2 × 2 × 2 × 2 × 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -14460,31 +14400,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 96,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "Você fez 2 × 3. O expoente 3 diz quantas vezes o 2 aparece na multiplicação."
+                          "value": 30,
+                          "feedback": "Você fez 3 × 2 × 5. A cada hora o número dobra de novo."
                         },
                         {
-                          "value": 9,
-                          "feedback": "Você fez 3 × 3. Aqui o número que se repete é o 2."
+                          "value": 48,
+                          "feedback": "48 são as pessoas depois de 4 horas."
                         },
                         {
-                          "value": 4,
-                          "feedback": "Faltou um fator 2."
+                          "value": 32,
+                          "feedback": "32 é 2⁵. Falta contar que começou com 3."
                         },
                         {
-                          "value": 16,
-                          "feedback": "Você multiplicou por 2 uma vez a mais."
-                        },
-                        {
-                          "value": 5,
-                          "feedback": "Você somou 2 e 3. O expoente indica multiplicação."
+                          "value": 243,
+                          "feedback": "Você triplicou a cada hora."
                         }
                       ],
-                      "explanation": "2 × 2 × 2 = 8."
+                      "explanation": "Dobrar 5 vezes é multiplicar por 2⁵ = 32. 3 × 32 = 96 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -14555,7 +14491,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 14",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "description": "Resolver, conferir e explicar um problema de potências e raízes.",
         "objectives": [
           {
             "key": "objetivo",
@@ -14623,10 +14559,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto vale 2 elevado a 4?",
+                    "prompt": "Quanto é 2¹⁰ ÷ 2⁷?",
                     "hints": [
-                      "O 2 aparece 4 vezes na multiplicação. Quanto é 2 × 2?",
-                      "2 × 2 = 4. Continue dobrando até usar 4 fatores 2."
+                      "2¹⁰ são dez 2 multiplicados. Quantos se cortam com os de baixo?",
+                      "Sobram 10 − 7 = 3 fatores iguais a 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -14634,23 +14570,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 8,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 8,
-                          "feedback": "Você fez 2 × 4. O expoente 4 diz quantas vezes o 2 aparece na multiplicação."
-                        },
-                        {
-                          "value": 32,
-                          "feedback": "Você multiplicou por 2 uma vez a mais."
+                          "value": 3,
+                          "feedback": "3 é o expoente que sobra. Falta calcular 2³."
                         },
                         {
                           "value": 6,
-                          "feedback": "Você somou 2 e 4. O expoente indica multiplicação."
+                          "feedback": "2³ é 2 × 2 × 2, e não 2 × 3."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Só os expoentes são subtraídos. A base continua 2."
                         }
                       ],
-                      "explanation": "2 × 2 × 2 × 2 = 16."
+                      "explanation": "Cortando 7 pares, sobram três 2: 2 × 2 × 2 = 8."
                     },
                     "representationTools": "math-board"
                   }

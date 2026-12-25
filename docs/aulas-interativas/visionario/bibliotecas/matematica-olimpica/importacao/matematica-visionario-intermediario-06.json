@@ -17,7 +17,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 73",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "description": "Resolver, conferir e explicar um problema de média e mediana.",
         "objectives": [
           {
             "key": "objetivo",
@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 6, 8 e 13. Qual é a mediana?",
+                    "prompt": "Quatro salários são de R$ 2.000 e um é de R$ 22.000. Quanto a média passa da mediana, em reais?",
                     "hints": [
-                      "Ponha as medidas em ordem.",
-                      "A mediana deixa a mesma quantidade de medidas de cada lado."
+                      "Qual é o salário do meio?",
+                      "A mediana é 2.000. A média é 30.000 ÷ 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,27 +96,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 4000,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "9 é a média. A mediana é a medida do meio."
+                          "value": 6000,
+                          "feedback": "6.000 é a média. Falta tirar a mediana."
                         },
                         {
-                          "value": 7,
-                          "feedback": "7 é a diferença entre a maior e a menor."
+                          "value": 10000,
+                          "feedback": "São 5 salários, e não 2."
                         },
                         {
-                          "value": 27,
-                          "feedback": "27 é a soma das três."
+                          "value": 20000,
+                          "feedback": "20.000 é a diferença entre o maior e o menor."
                         },
                         {
-                          "value": 13,
-                          "feedback": "13 é a maior medida."
+                          "value": 0,
+                          "feedback": "O salário de 22.000 puxa a média para cima."
                         }
                       ],
-                      "explanation": "Em ordem, 8 fica no meio: uma medida antes e uma depois."
+                      "explanation": "A média é 30.000 ÷ 5 = 6.000, e a mediana é 2.000. A diferença é 4.000 reais."
                     },
                     "representationTools": "math-board"
                   }
@@ -357,7 +357,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 75",
-        "description": "Resolver, conferir e explicar uma relação de sistemas.",
+        "description": "Resolver, conferir e explicar um problema de sistemas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -425,10 +425,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois ingressos inteiros e um reduzido custam R$ 20. Um inteiro e um reduzido custam R$ 12. Quanto custa o inteiro?",
+                    "prompt": "São 30 notas, só de R$ 5 e de R$ 20. O total é R$ 330. Quantas notas são de R$ 20?",
                     "hints": [
-                      "Compare as duas compras. A maior tem um ingresso a mais. Qual?",
-                      "A diferença de preço, 20 − 12, paga só esse ingresso."
+                      "Se as 30 notas fossem de R$ 5, quanto daria?",
+                      "Daria 150. Cada troca por uma nota de 20 soma 15."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -436,27 +436,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 4,
-                          "feedback": "4 é o reduzido. A pergunta é o inteiro."
+                          "value": 18,
+                          "feedback": "18 são as notas de R$ 5."
                         },
                         {
-                          "value": 12,
-                          "feedback": "12 é um inteiro mais um reduzido."
+                          "value": 9,
+                          "feedback": "A troca de uma nota de 5 por uma de 20 soma 15, e não 20."
                         },
                         {
-                          "value": 10,
-                          "feedback": "Você dividiu 20 por 2, mas nesse preço também há um reduzido."
-                        },
-                        {
-                          "value": 6.666666666666667,
-                          "feedback": "Você dividiu 20 por 3, como se os ingressos custassem o mesmo."
+                          "value": 22,
+                          "feedback": "Falta tirar o valor das notas de 5."
                         }
                       ],
-                      "explanation": "A diferença é um ingresso inteiro: 20 − 12 = 8."
+                      "explanation": "330 − 150 = 180, e 180 ÷ 15 = 12 notas de R$ 20."
                     },
                     "representationTools": "math-board"
                   }
@@ -527,7 +523,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 76",
-        "description": "Resolver, conferir e explicar uma relação de sistemas.",
+        "description": "Resolver, conferir e explicar um problema de sistemas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -595,10 +591,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois ingressos inteiros e um reduzido custam R$ 25. Um inteiro e um reduzido custam R$ 15. Quanto custa o inteiro?",
+                    "prompt": "Um barco anda 24 km a favor da correnteza em 2 h. Volta contra ela em 3 h. Qual é a velocidade da correnteza, em km/h?",
                     "hints": [
-                      "Compare as duas compras. A maior tem um ingresso a mais. Qual?",
-                      "A diferença de preço, 25 − 15, paga só esse ingresso."
+                      "Que velocidade ele faz na ida? E na volta?",
+                      "São 12 e 8 km/h. A correnteza soma na ida e tira na volta."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -606,27 +602,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 2,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 5,
-                          "feedback": "5 é o reduzido. A pergunta é o inteiro."
+                          "value": 4,
+                          "feedback": "4 é a diferença entre ida e volta. Ela conta a correnteza duas vezes."
                         },
                         {
-                          "value": 15,
-                          "feedback": "15 é um inteiro mais um reduzido."
+                          "value": 10,
+                          "feedback": "10 é a velocidade do barco sem a correnteza."
                         },
                         {
-                          "value": 12.5,
-                          "feedback": "Você dividiu 25 por 2, mas nesse preço também há um reduzido."
-                        },
-                        {
-                          "value": 8.333333333333334,
-                          "feedback": "Você dividiu 25 por 3, como se os ingressos custassem o mesmo."
+                          "value": 20,
+                          "feedback": "20 é a soma das duas velocidades."
                         }
                       ],
-                      "explanation": "A diferença é um ingresso inteiro: 25 − 15 = 10."
+                      "explanation": "Barco + rio = 12 e barco − rio = 8. A diferença, 4, são duas correntezas: 2 km/h."
                     },
                     "representationTools": "math-board"
                   }
@@ -697,7 +689,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 77",
-        "description": "Resolver, conferir e explicar uma relação de sistemas.",
+        "description": "Resolver, conferir e explicar um problema de sistemas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -765,10 +757,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois ingressos inteiros e um reduzido custam R$ 30. Um inteiro e um reduzido custam R$ 18. Quanto custa o inteiro?",
+                    "prompt": "2 cadernos e 3 canetas custam R$ 32. 4 cadernos e 1 caneta custam R$ 44. Quanto custa um caderno, em reais?",
                     "hints": [
-                      "Compare as duas compras. A maior tem um ingresso a mais. Qual?",
-                      "A diferença de preço, 30 − 18, paga só esse ingresso."
+                      "Compre a primeira lista duas vezes. O que muda?",
+                      "4 cadernos e 6 canetas custam 64. A segunda lista tem 5 canetas a menos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -776,27 +768,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 10,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 é o reduzido. A pergunta é o inteiro."
+                          "value": 4,
+                          "feedback": "4 reais é o preço da caneta."
                         },
                         {
-                          "value": 18,
-                          "feedback": "18 é um inteiro mais um reduzido."
+                          "value": 6.4,
+                          "feedback": "32 paga também as canetas."
                         },
                         {
-                          "value": 15,
-                          "feedback": "Você dividiu 30 por 2, mas nesse preço também há um reduzido."
-                        },
-                        {
-                          "value": 10,
-                          "feedback": "Você dividiu 30 por 3, como se os ingressos custassem o mesmo."
+                          "value": 11,
+                          "feedback": "44 paga também uma caneta."
                         }
                       ],
-                      "explanation": "A diferença é um ingresso inteiro: 30 − 18 = 12."
+                      "explanation": "5 canetas custam 64 − 44 = 20: cada uma, 4. Então 2 cadernos custam 20: cada um, 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -867,7 +855,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 78",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "description": "Resolver, conferir e explicar um problema de função por partes.",
         "objectives": [
           {
             "key": "objetivo",
@@ -935,10 +923,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra o número e depois soma 3. Saiu 9. Qual número entrou?",
+                    "prompt": "A água custa R$ 5 por m³ até 10 m³. O que passa disso custa R$ 8 por m³. Quanto custam 14 m³, em reais?",
                     "hints": [
-                      "A última ação foi somar 3. Desfaça ela primeiro.",
-                      "Agora desfaça a dobra."
+                      "Quanto custam os 10 primeiros?",
+                      "São 50 reais. Os outros 4 custam 8 cada."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -946,23 +934,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 82,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 é o que havia depois de dobrar. Falta desfazer a dobra."
+                          "value": 112,
+                          "feedback": "Os 10 primeiros continuam a R$ 5."
                         },
                         {
-                          "value": 1.5,
-                          "feedback": "Você dividiu antes de tirar o 3. A última ação foi somar: desfaça ela primeiro."
+                          "value": 70,
+                          "feedback": "Os 4 que passam custam R$ 8."
                         },
                         {
-                          "value": 21,
-                          "feedback": "Você pôs 9 na entrada. O 9 é a saída."
+                          "value": 50,
+                          "feedback": "50 paga só os 10 primeiros."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "32 paga só os que passam de 10."
                         }
                       ],
-                      "explanation": "9 − 3 = 6, e 6 ÷ 2 = 3."
+                      "explanation": "10 × 5 = 50 e 4 × 8 = 32. Ao todo, 82 reais."
                     },
                     "representationTools": "math-board"
                   }
@@ -1033,7 +1025,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 79",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "description": "Resolver, conferir e explicar um problema de função por partes.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1101,10 +1093,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra o número e depois soma 4. Saiu 12. Qual número entrou?",
+                    "prompt": "A água custa R$ 5 por m³ até 10 m³. O que passa disso custa R$ 8 por m³. A conta foi R$ 106. Quantos m³ foram gastos?",
                     "hints": [
-                      "A última ação foi somar 4. Desfaça ela primeiro.",
-                      "Agora desfaça a dobra."
+                      "Os 10 primeiros custam 50. Quanto sobra da conta?",
+                      "Sobram 56, a 8 reais cada."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1112,23 +1104,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 17,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 8,
-                          "feedback": "8 é o que havia depois de dobrar. Falta desfazer a dobra."
+                          "value": 7,
+                          "feedback": "7 é só o que passou de 10."
                         },
                         {
-                          "value": 2,
-                          "feedback": "Você dividiu antes de tirar o 4. A última ação foi somar: desfaça ela primeiro."
+                          "value": 13.25,
+                          "feedback": "Os 10 primeiros custam R$ 5 cada, e não 8."
                         },
                         {
-                          "value": 28,
-                          "feedback": "Você pôs 12 na entrada. O 12 é a saída."
+                          "value": 21.2,
+                          "feedback": "Depois de 10 m³, cada um custa R$ 8."
                         }
                       ],
-                      "explanation": "12 − 4 = 8, e 8 ÷ 2 = 4."
+                      "explanation": "106 − 50 = 56, e 56 ÷ 8 = 7. São 10 + 7 = 17 m³."
                     },
                     "representationTools": "math-board"
                   }
@@ -1199,7 +1191,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 80",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "description": "Resolver, conferir e explicar um problema de função por partes.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1267,10 +1259,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra o número e depois soma 5. Saiu 15. Qual número entrou?",
+                    "prompt": "Um estacionamento cobra R$ 12 pela 1ª hora e R$ 5 por hora a mais. Hora começada conta inteira. Quanto custam 3h20, em reais?",
                     "hints": [
-                      "A última ação foi somar 5. Desfaça ela primeiro.",
-                      "Agora desfaça a dobra."
+                      "Em quantas horas começadas cabem 3h20?",
+                      "São 4 horas: a 1ª e mais 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1278,23 +1270,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 27,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 10,
-                          "feedback": "10 é o que havia depois de dobrar. Falta desfazer a dobra."
+                          "value": 22,
+                          "feedback": "Os 20 minutos começam a 4ª hora, e ela conta inteira."
                         },
                         {
-                          "value": 2.5,
-                          "feedback": "Você dividiu antes de tirar o 5. A última ação foi somar: desfaça ela primeiro."
+                          "value": 32,
+                          "feedback": "São 4 horas ao todo, contando a primeira."
                         },
                         {
-                          "value": 35,
-                          "feedback": "Você pôs 15 na entrada. O 15 é a saída."
+                          "value": 48,
+                          "feedback": "Só a 1ª hora custa 12."
+                        },
+                        {
+                          "value": 28.6,
+                          "feedback": "Hora começada conta inteira: não reparta os 5 reais."
                         }
                       ],
-                      "explanation": "15 − 5 = 10, e 10 ÷ 2 = 5."
+                      "explanation": "3h20 contam 4 horas: 12 + 3 × 5 = 27 reais."
                     },
                     "representationTools": "math-board"
                   }
@@ -1365,7 +1361,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 81",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "description": "Resolver, conferir e explicar um problema de função por partes.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1433,10 +1429,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra o número e depois soma 6. Saiu 18. Qual número entrou?",
+                    "prompt": "f(x) = x² + 1 se x é zero ou mais. f(x) = 1 − x se x é negativo. Quanto vale f(2) + f(−2)?",
                     "hints": [
-                      "A última ação foi somar 6. Desfaça ela primeiro.",
-                      "Agora desfaça a dobra."
+                      "Que regra vale para o 2? E para o −2?",
+                      "f(2) usa x² + 1. f(−2) usa 1 − x."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1444,23 +1440,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 8,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 12,
-                          "feedback": "12 é o que havia depois de dobrar. Falta desfazer a dobra."
+                          "value": 10,
+                          "feedback": "Para −2, a regra é 1 − x."
                         },
                         {
-                          "value": 3,
-                          "feedback": "Você dividiu antes de tirar o 6. A última ação foi somar: desfaça ela primeiro."
+                          "value": 4,
+                          "feedback": "1 − (−2) soma: dá 3, e não −1."
                         },
                         {
-                          "value": 42,
-                          "feedback": "Você pôs 18 na entrada. O 18 é a saída."
+                          "value": 5,
+                          "feedback": "5 é só f(2)."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Para 2, a regra é x² + 1."
                         }
                       ],
-                      "explanation": "18 − 6 = 12, e 12 ÷ 2 = 6."
+                      "explanation": "f(2) = 5 e f(−2) = 1 + 2 = 3. A soma é 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -1531,7 +1531,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 82",
-        "description": "Resolver, conferir e explicar uma relação de repeticao combinatoria.",
+        "description": "Resolver, conferir e explicar um problema de gráficos estatísticos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1599,10 +1599,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Reparta 3 peças iguais em três caixas diferentes. Uma caixa pode ficar vazia. Quantos jeitos há?",
+                    "prompt": "O histograma mostra o tempo de ônibus de 40 pessoas. Quantos por cento levam 20 minutos ou mais?",
                     "hints": [
-                      "Ponha as 3 peças e 2 separadores em fila: são 5 lugares.",
-                      "Escolha 2 dos 5 lugares para os separadores. A ordem dos dois importa?"
+                      "Que faixas têm 20 minutos ou mais?",
+                      "São 12 + 8 = 20 pessoas, em 40."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1610,27 +1610,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 50,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 27,
-                          "feedback": "27 trata as peças como diferentes. Elas são iguais."
-                        },
-                        {
-                          "value": 1,
-                          "feedback": "Assim nenhuma caixa fica vazia. Aqui pode ficar."
-                        },
-                        {
-                          "value": 4,
-                          "feedback": "4 é só com a caixa A vazia."
-                        },
-                        {
                           "value": 20,
-                          "feedback": "20 conta cada jeito duas vezes."
+                          "feedback": "20 é o número de pessoas. A pergunta é em porcentagem."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "A faixa de 30 a 40 também tem 20 minutos ou mais."
+                        },
+                        {
+                          "value": 85,
+                          "feedback": "A faixa de 10 a 20 fica de fora."
                         }
                       ],
-                      "explanation": "Ponha as 3 peças e 2 separadores em fila: são 5 lugares. Escolha 2 para os separadores: 5 × 4 ÷ 2 = 10."
+                      "explanation": "12 + 8 = 20 pessoas, que é a metade de 40: 50%."
                     },
                     "representationTools": "math-board"
                   }
@@ -1701,7 +1697,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 83",
-        "description": "Resolver, conferir e explicar uma relação de repeticao combinatoria.",
+        "description": "Resolver, conferir e explicar um problema de gráficos estatísticos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1769,10 +1765,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Reparta 4 peças iguais em três caixas diferentes. Uma caixa pode ficar vazia. Quantos jeitos há?",
+                    "prompt": "A tabela mostra 9 idades: à esquerda, a dezena; à direita, as unidades. Qual é a mediana?",
                     "hints": [
-                      "Ponha as 4 peças e 2 separadores em fila: são 6 lugares.",
-                      "Escolha 2 dos 6 lugares para os separadores. A ordem dos dois importa?"
+                      "A mediana é o valor do meio. São 9 idades.",
+                      "Com 9 idades, o meio é a 5ª."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1780,27 +1776,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 23,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 81,
-                          "feedback": "81 trata as peças como diferentes. Elas são iguais."
-                        },
-                        {
                           "value": 3,
-                          "feedback": "Assim nenhuma caixa fica vazia. Aqui pode ficar."
+                          "feedback": "3 é só a unidade. Junte a dezena da linha."
                         },
                         {
-                          "value": 5,
-                          "feedback": "5 é só com a caixa A vazia."
+                          "value": 24,
+                          "feedback": "24 é o meio entre 12 e 36. A mediana é a 5ª idade."
                         },
                         {
-                          "value": 30,
-                          "feedback": "30 conta cada jeito duas vezes."
+                          "value": 20,
+                          "feedback": "20 é a 4ª idade."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "27 é a 6ª idade."
                         }
                       ],
-                      "explanation": "Ponha as 4 peças e 2 separadores em fila: são 6 lugares. Escolha 2 para os separadores: 6 × 5 ÷ 2 = 15."
+                      "explanation": "Em ordem, a 5ª das 9 idades é 23."
                     },
                     "representationTools": "math-board"
                   }
@@ -1871,7 +1867,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 84",
-        "description": "Resolver, conferir e explicar uma relação de repeticao combinatoria.",
+        "description": "Resolver, conferir e explicar um problema de gráficos estatísticos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1939,10 +1935,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Reparta 5 peças iguais em três caixas diferentes. Uma caixa pode ficar vazia. Quantos jeitos há?",
+                    "prompt": "No gráfico, a caixa guarda a metade central das notas. Quanto mede a caixa, do começo ao fim dela?",
                     "hints": [
-                      "Ponha as 5 peças e 2 separadores em fila: são 7 lugares.",
-                      "Escolha 2 dos 7 lugares para os separadores. A ordem dos dois importa?"
+                      "Leia no eixo onde a caixa começa e onde termina.",
+                      "Ela vai de 20 até 45."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1950,23 +1946,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 21.0,
+                      "value": 25,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 243,
-                          "feedback": "243 trata as peças como diferentes. Elas são iguais."
+                          "value": 50,
+                          "feedback": "50 é a distância entre as pontas dos riscos, e não a caixa."
                         },
                         {
-                          "value": 6,
-                          "feedback": "Assim nenhuma caixa fica vazia. Aqui pode ficar."
+                          "value": 15,
+                          "feedback": "Você foi só até a divisão da caixa, que é a mediana."
                         },
                         {
-                          "value": 42,
-                          "feedback": "42 conta cada jeito duas vezes."
+                          "value": 10,
+                          "feedback": "A caixa tem duas partes. Conte as duas."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "45 é onde a caixa termina. Tire o começo."
                         }
                       ],
-                      "explanation": "Ponha as 5 peças e 2 separadores em fila: são 7 lugares. Escolha 2 para os separadores: 7 × 6 ÷ 2 = 21."
+                      "explanation": "45 − 20 = 25. Essa medida se chama intervalo interquartil."
                     },
                     "representationTools": "math-board"
                   }
@@ -2037,7 +2037,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 85",
-        "description": "Resolver, conferir e explicar uma relação de repeticao combinatoria.",
+        "description": "Resolver, conferir e explicar um problema de medidas de centro.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2105,38 +2105,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Reparta 6 peças iguais em três caixas diferentes. Uma caixa pode ficar vazia. Quantos jeitos há?",
+                    "prompt": "Grupo A: 5, 6, 6 e 7. Grupo B: 1, 6, 6 e 11. O que é igual nos dois grupos?",
                     "hints": [
-                      "Ponha as 6 peças e 2 separadores em fila: são 8 lugares.",
-                      "Escolha 2 dos 8 lugares para os separadores. A ordem dos dois importa?"
+                      "Olhe os dois números do meio de cada grupo.",
+                      "Agora some cada grupo. Dá 24 nos dois?"
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "o1",
+                          "label": "A mediana e a média"
+                        },
+                        {
+                          "id": "o2",
+                          "label": "Só a mediana"
+                        },
+                        {
+                          "id": "o3",
+                          "label": "Só a média"
+                        },
+                        {
+                          "id": "o4",
+                          "label": "A distância entre o maior e o menor"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 28.0,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 729,
-                          "feedback": "729 trata as peças como diferentes. Elas são iguais."
-                        },
-                        {
-                          "value": 10,
-                          "feedback": "Assim nenhuma caixa fica vazia. Aqui pode ficar."
-                        },
-                        {
-                          "value": 7,
-                          "feedback": "7 é só com a caixa A vazia."
-                        },
-                        {
-                          "value": 56,
-                          "feedback": "56 conta cada jeito duas vezes."
-                        }
-                      ],
-                      "explanation": "Ponha as 6 peças e 2 separadores em fila: são 8 lugares. Escolha 2 para os separadores: 8 × 7 ÷ 2 = 28."
+                      "answerId": "o1",
+                      "explanation": "Nos dois grupos, a mediana é 6 e a média é 24 ÷ 4 = 6. Mesmo assim, o B varia muito mais.",
+                      "feedbackByChoiceId": {
+                        "o2": "Some cada grupo e divida por 4. O que acontece?",
+                        "o3": "Olhe os dois números do meio de cada grupo.",
+                        "o4": "No A são 2. No B são 10."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -2207,7 +2209,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 86",
-        "description": "Resolver, conferir e explicar uma relação de radicais.",
+        "description": "Resolver, conferir e explicar um problema de radicais.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2275,10 +2277,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A raiz quadrada de 10 fica entre dois inteiros seguidos. Qual é o menor deles?",
+                    "prompt": "Quanto vale √0,09?",
                     "hints": [
-                      "Quais quadrados perfeitos ficam logo antes e logo depois de 10?",
-                      "Olhe a lista 1, 4, 9, 16, 25, 36, 49. Pegue a raiz do que fica antes de 10."
+                      "Que número vezes ele mesmo dá 0,09?",
+                      "3 × 3 = 9. Quantas casas depois da vírgula tem 0,3 × 0,3?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2286,23 +2288,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 0.3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 4,
-                          "feedback": "4 × 4 = 16, que já passa de 10. A pergunta é o menor dos dois."
+                          "value": 0.03,
+                          "feedback": "0,03 × 0,03 = 0,0009."
                         },
                         {
-                          "value": 5,
-                          "feedback": "5 é a metade de 10. A raiz é outra coisa."
+                          "value": 0.045,
+                          "feedback": "0,045 é a metade. A raiz é o número que, vezes ele mesmo, dá 0,09."
                         },
                         {
-                          "value": 9,
-                          "feedback": "9 é o quadrado que fica antes de 10. Falta tirar a raiz dele."
+                          "value": 3,
+                          "feedback": "3 × 3 = 9, e não 0,09."
                         }
                       ],
-                      "explanation": "3² = 9 e 4² = 16. Então a raiz de 10 fica entre 3 e 4."
+                      "explanation": "0,3 × 0,3 = 0,09."
                     },
                     "representationTools": "math-board"
                   }
@@ -2373,7 +2375,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 87",
-        "description": "Resolver, conferir e explicar uma relação de radicais.",
+        "description": "Resolver, conferir e explicar um problema de radicais.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2441,10 +2443,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A raiz quadrada de 17 fica entre dois inteiros seguidos. Qual é o menor deles?",
+                    "prompt": "Quanto vale a raiz cúbica de −27?",
                     "hints": [
-                      "Quais quadrados perfeitos ficam logo antes e logo depois de 17?",
-                      "Olhe a lista 1, 4, 9, 16, 25, 36, 49. Pegue a raiz do que fica antes de 17."
+                      "Que número, multiplicado três vezes, dá −27?",
+                      "3 × 3 × 3 = 27. E com o sinal negativo?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2452,23 +2454,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": -3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 5,
-                          "feedback": "5 × 5 = 25, que já passa de 17. A pergunta é o menor dos dois."
+                          "value": 3,
+                          "feedback": "3 × 3 × 3 é 27, positivo."
                         },
                         {
-                          "value": 8.5,
-                          "feedback": "8,5 é a metade de 17. A raiz é outra coisa."
+                          "value": -9,
+                          "feedback": "−27 ÷ 3 é −9. A raiz cúbica multiplica o número por ele mesmo três vezes."
                         },
                         {
-                          "value": 16,
-                          "feedback": "16 é o quadrado que fica antes de 17. Falta tirar a raiz dele."
+                          "value": 9,
+                          "feedback": "9 × 9 × 9 passa muito de 27."
                         }
                       ],
-                      "explanation": "4² = 16 e 5² = 25. Então a raiz de 17 fica entre 4 e 5."
+                      "explanation": "(−3) × (−3) × (−3) = −27. A raiz cúbica de um negativo existe."
                     },
                     "representationTools": "math-board"
                   }
@@ -2539,7 +2541,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 88",
-        "description": "Resolver, conferir e explicar uma relação de radicais.",
+        "description": "Resolver, conferir e explicar um problema de radicais.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2607,34 +2609,27 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A raiz quadrada de 26 fica entre dois inteiros seguidos. Qual é o menor deles?",
-                    "hints": [
-                      "Quais quadrados perfeitos ficam logo antes e logo depois de 26?",
-                      "Olhe a lista 1, 4, 9, 16, 25, 36, 49. Pegue a raiz do que fica antes de 26."
-                    ],
+                    "prompt": "1/√2 = √2/k. Quanto vale k?",
+                    "hints": ["Multiplique em cima e embaixo por √2.", "Quanto é √2 × √2?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 2,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 × 6 = 36, que já passa de 26. A pergunta é o menor dos dois."
+                          "value": 4,
+                          "feedback": "√2 × √2 é 2, e não 4."
                         },
                         {
-                          "value": 13,
-                          "feedback": "13 é a metade de 26. A raiz é outra coisa."
-                        },
-                        {
-                          "value": 25,
-                          "feedback": "25 é o quadrado que fica antes de 26. Falta tirar a raiz dele."
+                          "value": 1,
+                          "feedback": "1 é o número de cima antes. Embaixo fica √2 × √2."
                         }
                       ],
-                      "explanation": "5² = 25 e 6² = 36. Então a raiz de 26 fica entre 5 e 6."
+                      "explanation": "Multiplicando em cima e embaixo por √2, fica √2 ÷ 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -2705,7 +2700,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 89",
-        "description": "Resolver, conferir e explicar uma relação de radicais.",
+        "description": "Resolver, conferir e explicar um problema de radicais.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2773,34 +2768,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A raiz quadrada de 37 fica entre dois inteiros seguidos. Qual é o menor deles?",
-                    "hints": [
-                      "Quais quadrados perfeitos ficam logo antes e logo depois de 37?",
-                      "Olhe a lista 1, 4, 9, 16, 25, 36, 49. Pegue a raiz do que fica antes de 37."
-                    ],
+                    "prompt": "√x = 3√2. Quanto vale x?",
+                    "hints": ["Eleve os dois lados ao quadrado.", "Fica 3 × 3 × √2 × √2."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 18,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 7,
-                          "feedback": "7 × 7 = 49, que já passa de 37. A pergunta é o menor dos dois."
+                          "value": 6,
+                          "feedback": "O 3 também vai ao quadrado."
                         },
                         {
-                          "value": 18.5,
-                          "feedback": "18,5 é a metade de 37. A raiz é outra coisa."
+                          "value": 12,
+                          "feedback": "O quadrado de 3 é 9, e não 6."
                         },
                         {
                           "value": 36,
-                          "feedback": "36 é o quadrado que fica antes de 37. Falta tirar a raiz dele."
+                          "feedback": "√2 × √2 é 2, e não 4."
                         }
                       ],
-                      "explanation": "6² = 36 e 7² = 49. Então a raiz de 37 fica entre 6 e 7."
+                      "explanation": "(3√2)² = 9 × 2 = 18."
                     },
                     "representationTools": "math-board"
                   }
@@ -2871,7 +2863,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 90",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Resolver, conferir e explicar um problema de notação científica.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2939,10 +2931,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme o maior número de três algarismos com 0, 3 e 4, usando cada um uma vez.",
+                    "prompt": "Um mol tem 6,02 × 10²³ partículas. Quantos algarismos tem esse número escrito por inteiro?",
                     "hints": [
-                      "A centena vale mais. Qual algarismo vai nela?",
-                      "Do que sobrou, o maior vai na dezena."
+                      "6,02 × 10² é 602. Quantos algarismos tem?",
+                      "Com expoente 2 são 3 algarismos. Com expoente 3 são 4. E com 23?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2950,27 +2942,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 430.0,
+                      "value": 24,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 403,
-                          "feedback": "403 deixa o 0 na dezena. Um algarismo maior ali faz o número crescer."
+                          "value": 23,
+                          "feedback": "23 é quanto a vírgula anda. O 6 fica antes dela e também conta."
                         },
                         {
-                          "value": 340,
-                          "feedback": "340 começa com 3. Há um algarismo maior para a centena."
+                          "value": 26,
+                          "feedback": "Os algarismos 0 e 2 já estão dentro das 23 casas."
                         },
                         {
-                          "value": 304,
-                          "feedback": "304 começa com 3. Há um algarismo maior para a centena."
-                        },
-                        {
-                          "value": 43,
-                          "feedback": "43 tem dois algarismos. O número pede três: use o 0 também."
+                          "value": 22,
+                          "feedback": "O expoente diz quantas casas vêm depois do 6. São 23, e falta o 6."
                         }
                       ],
-                      "explanation": "O 4 vai na centena, o 3 na dezena e o 0 na unidade: 430."
+                      "explanation": "Depois do 6 vêm 23 casas. Com o próprio 6, são 24 algarismos."
                     },
                     "representationTools": "math-board"
                   }
@@ -3041,7 +3029,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 91",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Resolver, conferir e explicar um problema de notação científica.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3109,10 +3097,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme o maior número de três algarismos com 0, 4 e 5, usando cada um uma vez.",
+                    "prompt": "Um vírus mede 1,2 × 10⁻⁷ m. Quantos deles, em fila, cobrem 6 × 10⁻⁵ m?",
                     "hints": [
-                      "A centena vale mais. Qual algarismo vai nela?",
-                      "Do que sobrou, o maior vai na dezena."
+                      "Divida o comprimento da fila pelo tamanho de um vírus.",
+                      "6 ÷ 1,2 = 5. E 10⁻⁵ ÷ 10⁻⁷?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3120,27 +3108,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 540.0,
+                      "value": 500,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 504,
-                          "feedback": "504 deixa o 0 na dezena. Um algarismo maior ali faz o número crescer."
+                          "value": 5,
+                          "feedback": "5 é só a parte dos números. Falta 10⁻⁵ ÷ 10⁻⁷."
                         },
                         {
-                          "value": 450,
-                          "feedback": "450 começa com 4. Há um algarismo maior para a centena."
+                          "value": 50,
+                          "feedback": "−5 − (−7) dá 2, e 10² é 100."
                         },
                         {
-                          "value": 405,
-                          "feedback": "405 começa com 4. Há um algarismo maior para a centena."
-                        },
-                        {
-                          "value": 54,
-                          "feedback": "54 tem dois algarismos. O número pede três: use o 0 também."
+                          "value": 0.05,
+                          "feedback": "O expoente ficou com o sinal trocado: −5 − (−7) é positivo."
                         }
                       ],
-                      "explanation": "O 5 vai na centena, o 4 na dezena e o 0 na unidade: 540."
+                      "explanation": "6 ÷ 1,2 = 5, e 10⁻⁵ ÷ 10⁻⁷ = 10². São 5 × 100 = 500 vírus."
                     },
                     "representationTools": "math-board"
                   }
@@ -3211,7 +3195,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 92",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Resolver, conferir e explicar um problema de notação científica.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3279,10 +3263,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme o maior número de três algarismos com 0, 5 e 6, usando cada um uma vez.",
+                    "prompt": "(3 × 10⁴) × (5 × 10³) = 1,5 × 10ⁿ. Qual é o valor de n?",
                     "hints": [
-                      "A centena vale mais. Qual algarismo vai nela?",
-                      "Do que sobrou, o maior vai na dezena."
+                      "Multiplique 3 por 5. Depois junte as potências de 10.",
+                      "Dá 15 × 10⁷. Escreva 15 como 1,5 × 10."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3290,27 +3274,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 650.0,
+                      "value": 8,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 605,
-                          "feedback": "605 deixa o 0 na dezena. Um algarismo maior ali faz o número crescer."
+                          "value": 7,
+                          "feedback": "15 × 10⁷ está certo, mas a pergunta usa 1,5. A vírgula andou uma casa."
                         },
                         {
-                          "value": 560,
-                          "feedback": "560 começa com 5. Há um algarismo maior para a centena."
+                          "value": 12,
+                          "feedback": "Nas potências de 10, os expoentes se somam: 4 + 3."
                         },
                         {
-                          "value": 506,
-                          "feedback": "506 começa com 5. Há um algarismo maior para a centena."
-                        },
-                        {
-                          "value": 65,
-                          "feedback": "65 tem dois algarismos. O número pede três: use o 0 também."
+                          "value": 6,
+                          "feedback": "15 é 1,5 × 10. O expoente aumenta 1."
                         }
                       ],
-                      "explanation": "O 6 vai na centena, o 5 na dezena e o 0 na unidade: 650."
+                      "explanation": "3 × 5 = 15 e 10⁴ × 10³ = 10⁷. Como 15 = 1,5 × 10, o expoente vira 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -3381,7 +3361,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 93",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Resolver, conferir e explicar um problema de notação científica.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3449,10 +3429,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme o maior número de três algarismos com 0, 6 e 7, usando cada um uma vez.",
+                    "prompt": "Quanto é 4,1 × 10⁶ − 9,5 × 10⁵? Escreva por inteiro.",
                     "hints": [
-                      "A centena vale mais. Qual algarismo vai nela?",
-                      "Do que sobrou, o maior vai na dezena."
+                      "Os expoentes são diferentes. Escreva os dois números por inteiro.",
+                      "4.100.000 − 950.000."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3460,27 +3440,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 760.0,
+                      "value": 3150000,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 706,
-                          "feedback": "706 deixa o 0 na dezena. Um algarismo maior ali faz o número crescer."
+                          "value": 5050000,
+                          "feedback": "Você somou os dois números."
                         },
                         {
-                          "value": 670,
-                          "feedback": "670 começa com 6. Há um algarismo maior para a centena."
+                          "value": 315000,
+                          "feedback": "Falta um zero: 4,1 × 10⁶ passa de 4 milhões."
                         },
                         {
-                          "value": 607,
-                          "feedback": "607 começa com 6. Há um algarismo maior para a centena."
+                          "value": -5400000,
+                          "feedback": "Você fez 4,1 − 9,5 sem olhar os expoentes."
                         },
                         {
-                          "value": 76,
-                          "feedback": "76 tem dois algarismos. O número pede três: use o 0 também."
+                          "value": 3.15,
+                          "feedback": "Falta escrever por inteiro: 3,15 × 10⁶."
                         }
                       ],
-                      "explanation": "O 7 vai na centena, o 6 na dezena e o 0 na unidade: 760."
+                      "explanation": "4.100.000 − 950.000 = 3.150.000. Só dá para subtrair direto com o mesmo expoente."
                     },
                     "representationTools": "math-board"
                   }
@@ -3551,7 +3531,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 94",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Resolver, conferir e explicar um problema de equações.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3619,10 +3599,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas peças iguais e mais 3 unidades somam 9. Quanto vale cada peça?",
+                    "prompt": "Uma corrida custa R$ 12 fixos mais R$ 2 por quilômetro. O total foi R$ 78. Quantos quilômetros andou?",
                     "hints": [
-                      "Tire as 3 unidades dos 9. Quanto sobra para as duas peças?",
-                      "Divida o que sobrou pelas 2 peças."
+                      "Tire a parte fixa do total.",
+                      "Sobram 66 reais, a 2 reais por quilômetro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3630,23 +3610,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 33,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 é o valor das duas peças juntas."
+                          "value": 39,
+                          "feedback": "Os R$ 12 fixos não são quilômetros. Tire antes de dividir."
                         },
                         {
-                          "value": 4.5,
-                          "feedback": "Você dividiu 9 por 2. Antes, tire as 3 unidades."
+                          "value": 45,
+                          "feedback": "A parte fixa é tirada, e não somada."
                         },
                         {
-                          "value": 12,
-                          "feedback": "Você somou as 3 unidades. Elas já estão nos 9."
+                          "value": 66,
+                          "feedback": "66 é o dinheiro que pagou os quilômetros."
                         }
                       ],
-                      "explanation": "9 − 3 = 6, e 6 ÷ 2 = 3."
+                      "explanation": "78 − 12 = 66, e 66 ÷ 2 = 33 quilômetros."
                     },
                     "representationTools": "math-board"
                   }
@@ -3717,7 +3697,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 95",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Resolver, conferir e explicar um problema de equações.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3785,34 +3765,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas peças iguais e mais 4 unidades somam 12. Quanto vale cada peça?",
-                    "hints": [
-                      "Tire as 4 unidades dos 12. Quanto sobra para as duas peças?",
-                      "Divida o que sobrou pelas 2 peças."
-                    ],
+                    "prompt": "2x + 3(x − 4) = 23. Quanto vale x?",
+                    "hints": ["Abra o parêntese: 3 vezes o x e 3 vezes o 4.", "Fica 5x − 12 = 23."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 7,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 8,
-                          "feedback": "8 é o valor das duas peças juntas."
+                          "value": 5.4,
+                          "feedback": "O 3 também multiplica o 4."
                         },
                         {
-                          "value": 6,
-                          "feedback": "Você dividiu 12 por 2. Antes, tire as 4 unidades."
+                          "value": 2.2,
+                          "feedback": "O 12 passa somando para o outro lado."
                         },
                         {
-                          "value": 16,
-                          "feedback": "Você somou as 4 unidades. Elas já estão nos 12."
+                          "value": 35,
+                          "feedback": "35 é 5x. Falta dividir por 5."
                         }
                       ],
-                      "explanation": "12 − 4 = 8, e 8 ÷ 2 = 4."
+                      "explanation": "2x + 3x − 12 = 23. Então 5x = 35, e x = 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -3883,7 +3860,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 96",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Resolver, conferir e explicar um problema de equações.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3951,34 +3928,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas peças iguais e mais 5 unidades somam 15. Quanto vale cada peça?",
-                    "hints": [
-                      "Tire as 5 unidades dos 15. Quanto sobra para as duas peças?",
-                      "Divida o que sobrou pelas 2 peças."
-                    ],
+                    "prompt": "3n − 8 = n + 14. Quanto vale n?",
+                    "hints": ["Junte os n de um lado só.", "Fica 2n = 22."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 11,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 10,
-                          "feedback": "10 é o valor das duas peças juntas."
+                          "value": 3,
+                          "feedback": "O −8 passa somando: 14 + 8."
                         },
                         {
-                          "value": 7.5,
-                          "feedback": "Você dividiu 15 por 2. Antes, tire as 5 unidades."
+                          "value": 5.5,
+                          "feedback": "Tire o n da direita: sobram 2n, e não 4n."
                         },
                         {
-                          "value": 20,
-                          "feedback": "Você somou as 5 unidades. Elas já estão nos 15."
+                          "value": 22,
+                          "feedback": "22 é 2n. Falta dividir por 2."
                         }
                       ],
-                      "explanation": "15 − 5 = 10, e 10 ÷ 2 = 5."
+                      "explanation": "Tirando n dos dois lados, 2n − 8 = 14. Então 2n = 22, e n = 11."
                     },
                     "representationTools": "math-board"
                   }
@@ -4049,7 +4023,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 97",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Resolver, conferir e explicar um problema de equações.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4117,10 +4091,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas peças iguais e mais 6 unidades somam 18. Quanto vale cada peça?",
+                    "prompt": "(x − 1)/2 + (x + 1)/3 = 4. Quanto vale x?",
                     "hints": [
-                      "Tire as 6 unidades dos 18. Quanto sobra para as duas peças?",
-                      "Divida o que sobrou pelas 2 peças."
+                      "Que número se divide por 2 e por 3?",
+                      "Multiplique tudo por 6: 3(x − 1) + 2(x + 1) = 24."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4128,23 +4102,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 12,
-                          "feedback": "12 é o valor das duas peças juntas."
+                          "value": 4.6,
+                          "feedback": "O 3 multiplica o 1 também: fica −3, e não −1."
                         },
                         {
-                          "value": 9,
-                          "feedback": "Você dividiu 18 por 2. Antes, tire as 6 unidades."
+                          "value": 1,
+                          "feedback": "Multiplique o 4 por 6 também."
                         },
                         {
-                          "value": 24,
-                          "feedback": "Você somou as 6 unidades. Elas já estão nos 18."
+                          "value": 4.8,
+                          "feedback": "Falta juntar os números: −3 + 2 = −1."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Teste: (10 − 1)/2 já passa de 4."
                         }
                       ],
-                      "explanation": "18 − 6 = 12, e 12 ÷ 2 = 6."
+                      "explanation": "Vezes 6: 3x − 3 + 2x + 2 = 24. Então 5x = 25, e x = 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -4385,7 +4363,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 99",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "description": "Resolver, conferir e explicar um problema de lógica e posições.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4453,10 +4431,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa fila de 14 pessoas, A é a 3ª da esquerda e B é a 4ª da direita. Quantas pessoas há entre as duas?",
+                    "prompt": "Numa fila de 10 pessoas, Helena é a 8ª da esquerda, e Júlio é o 7º da direita. Quantas pessoas há entre os dois?",
                     "hints": [
-                      "Desenhe a fila e marque A e B. Conte só quem está entre os dois.",
-                      "Até A são 3 pessoas. De B até o fim são 4. Quem sobra?"
+                      "Em que lugar da esquerda está Júlio?",
+                      "Júlio é o 4º da esquerda, e Helena, a 8ª."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4464,27 +4442,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7.0,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 8,
-                          "feedback": "8 conta também uma das duas pessoas."
+                          "value": 4,
+                          "feedback": "4 é a diferença entre os lugares. Uma dessas pessoas é a própria Helena."
                         },
                         {
-                          "value": 9,
-                          "feedback": "9 conta também A e B."
+                          "value": 5,
+                          "feedback": "Não conte Helena nem Júlio."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 tira gente demais. Confira a posição de B contando da esquerda."
-                        },
-                        {
-                          "value": 11,
-                          "feedback": "11 é a posição de B contando da esquerda."
+                          "value": 1,
+                          "feedback": "O 7º da direita não é o 7º da esquerda."
                         }
                       ],
-                      "explanation": "14 − 3 − 4 = 7."
+                      "explanation": "Júlio está no lugar 4, e Helena, no 8. Entre eles ficam o 5, o 6 e o 7: 3 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -4555,7 +4529,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 100",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "description": "Resolver, conferir e explicar um problema de lógica e posições.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4623,38 +4597,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa fila de 15 pessoas, A é a 3ª da esquerda e B é a 4ª da direita. Quantas pessoas há entre as duas?",
-                    "hints": [
-                      "Desenhe a fila e marque A e B. Conte só quem está entre os dois.",
-                      "Até A são 3 pessoas. De B até o fim são 4. Quem sobra?"
-                    ],
+                    "prompt": "Uma mesa redonda tem 12 cadeiras iguais, de 1 a 12, em ordem. Que cadeira fica bem em frente à 5?",
+                    "hints": ["Quantas cadeiras são meia volta?", "Meia volta são 6 cadeiras."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 11,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "9 conta também uma das duas pessoas."
-                        },
-                        {
                           "value": 10,
-                          "feedback": "10 conta também A e B."
+                          "feedback": "Meia volta são 6 cadeiras, e não 5."
                         },
                         {
                           "value": 7,
-                          "feedback": "7 tira gente demais. Confira a posição de B contando da esquerda."
+                          "feedback": "7 é 12 − 5. Ande meia volta a partir da 5."
                         },
                         {
                           "value": 12,
-                          "feedback": "12 é a posição de B contando da esquerda."
+                          "feedback": "Ande 6 cadeiras a partir da 5, sem contar a 5."
                         }
                       ],
-                      "explanation": "15 − 3 − 4 = 8."
+                      "explanation": "Meia volta são 6 cadeiras: 5 + 6 = 11."
                     },
                     "representationTools": "math-board"
                   }
@@ -4725,7 +4692,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 101",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "description": "Resolver, conferir e explicar um problema de lógica e posições.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4793,10 +4760,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa fila de 16 pessoas, A é a 3ª da esquerda e B é a 4ª da direita. Quantas pessoas há entre as duas?",
+                    "prompt": "Numa fila de 10 pessoas, Dedé tem à direita o dobro de pessoas que tem à esquerda. Em que lugar da esquerda ele está?",
                     "hints": [
-                      "Desenhe a fila e marque A e B. Conte só quem está entre os dois.",
-                      "Até A são 3 pessoas. De B até o fim são 4. Quem sobra?"
+                      "Sem Dedé, sobram quantas pessoas?",
+                      "São 9 pessoas: 1 parte à esquerda e 2 partes à direita."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4804,27 +4771,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 4,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 10,
-                          "feedback": "10 conta também uma das duas pessoas."
+                          "value": 3,
+                          "feedback": "3 pessoas estão à esquerda. Dedé vem depois delas."
                         },
                         {
-                          "value": 11,
-                          "feedback": "11 conta também A e B."
+                          "value": 7,
+                          "feedback": "No 7º lugar, ele tem mais gente à esquerda."
                         },
                         {
-                          "value": 8,
-                          "feedback": "8 tira gente demais. Confira a posição de B contando da esquerda."
-                        },
-                        {
-                          "value": 13,
-                          "feedback": "13 é a posição de B contando da esquerda."
+                          "value": 5,
+                          "feedback": "No 5º lugar, são 4 à esquerda e 5 à direita."
                         }
                       ],
-                      "explanation": "16 − 3 − 4 = 9."
+                      "explanation": "As outras 9 pessoas ficam 3 à esquerda e 6 à direita. Dedé é o 4º."
                     },
                     "representationTools": "math-board"
                   }
@@ -4895,7 +4858,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 102",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "description": "Resolver, conferir e explicar um problema de taxas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4963,10 +4926,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem 18 peças. Sai metade dela. Depois sai um terço do que restou. Quantas peças sobram?",
+                    "prompt": "Uma cidade de 500 mil habitantes teve 60 casos de uma doença. Quantos casos são por 100 mil habitantes?",
                     "hints": [
-                      "Use metade de 18. Quantas peças restam?",
-                      "Agora sai um terço só do que restou."
+                      "Quantos grupos de 100 mil há na cidade?",
+                      "São 5 grupos. Reparta os 60 casos entre eles."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4974,23 +4937,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "9 é o que sobra depois da primeira vez. Falta tirar um terço."
+                          "value": 300,
+                          "feedback": "Você multiplicou. Cada grupo tem só uma parte dos 60 casos."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 é quanto sai na segunda vez. A pergunta é quanto sobra."
+                          "value": 60,
+                          "feedback": "60 são os casos da cidade inteira."
                         },
                         {
-                          "value": 12,
-                          "feedback": "12 é o que saiu ao todo. A pergunta é quanto sobra."
+                          "value": 0.12,
+                          "feedback": "0,12 é por mil habitantes. A pergunta usa 100 mil."
                         }
                       ],
-                      "explanation": "Depois da metade restam 9. Um terço de 9 é 3. Sobram 9 − 3 = 6."
+                      "explanation": "500 mil são 5 grupos de 100 mil. 60 ÷ 5 = 12 casos em cada um."
                     },
                     "representationTools": "math-board"
                   }
@@ -5061,7 +5024,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 103",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "description": "Resolver, conferir e explicar um problema de taxas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5129,10 +5092,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem 24 peças. Sai metade dela. Depois sai um terço do que restou. Quantas peças sobram?",
+                    "prompt": "Um carro faz 12 km por litro na cidade e 15 km por litro na estrada. Quantos litros gasta em 60 km de cidade e 60 km de estrada?",
                     "hints": [
-                      "Use metade de 24. Quantas peças restam?",
-                      "Agora sai um terço só do que restou."
+                      "Quantos litros ele gasta só na cidade?",
+                      "São 5 litros na cidade. E na estrada?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5140,23 +5103,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 9,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 12,
-                          "feedback": "12 é o que sobra depois da primeira vez. Falta tirar um terço."
+                          "value": 5,
+                          "feedback": "5 litros é só a cidade."
                         },
                         {
                           "value": 4,
-                          "feedback": "4 é quanto sai na segunda vez. A pergunta é quanto sobra."
+                          "feedback": "4 litros é só a estrada."
                         },
                         {
-                          "value": 16,
-                          "feedback": "16 é o que saiu ao todo. A pergunta é quanto sobra."
+                          "value": 10,
+                          "feedback": "Na estrada ele gasta menos: 60 ÷ 15."
                         }
                       ],
-                      "explanation": "Depois da metade restam 12. Um terço de 12 é 4. Sobram 12 − 4 = 8."
+                      "explanation": "60 ÷ 12 = 5 litros na cidade e 60 ÷ 15 = 4 na estrada. Ao todo, 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -5227,7 +5190,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 104",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "description": "Resolver, conferir e explicar um problema de taxas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5295,10 +5258,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem 30 peças. Sai metade dela. Depois sai um terço do que restou. Quantas peças sobram?",
+                    "prompt": "Um carro andou 120 km com 9 litros, na cidade e na estrada. Quantos km fez por litro, em média? Use uma casa depois da vírgula.",
                     "hints": [
-                      "Use metade de 30. Quantas peças restam?",
-                      "Agora sai um terço só do que restou."
+                      "Reparta os 120 km pelos 9 litros.",
+                      "120 ÷ 9 = 13,33… Pare na primeira casa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5306,23 +5269,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
-                      "tolerance": 0,
+                      "value": 13.3,
+                      "tolerance": 0.04,
                       "misreads": [
                         {
-                          "value": 15,
-                          "feedback": "15 é o que sobra depois da primeira vez. Falta tirar um terço."
+                          "value": 13.5,
+                          "feedback": "13,5 é a média de 12 e 15. Aqui vale a distância toda pelos litros todos."
                         },
                         {
-                          "value": 5,
-                          "feedback": "5 é quanto sai na segunda vez. A pergunta é quanto sobra."
+                          "value": 0.1,
+                          "feedback": "Você dividiu 9 por 120. A pergunta é km por litro."
                         },
                         {
-                          "value": 20,
-                          "feedback": "20 é o que saiu ao todo. A pergunta é quanto sobra."
+                          "value": 13,
+                          "feedback": "Falta a casa depois da vírgula."
                         }
                       ],
-                      "explanation": "Depois da metade restam 15. Um terço de 15 é 5. Sobram 15 − 5 = 10."
+                      "explanation": "120 ÷ 9 = 13,33…, cerca de 13,3 km por litro."
                     },
                     "representationTools": "math-board"
                   }
@@ -5393,7 +5356,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 105",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "description": "Resolver, conferir e explicar um problema de porcentagem.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5461,10 +5424,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem 36 peças. Sai metade dela. Depois sai um terço do que restou. Quantas peças sobram?",
+                    "prompt": "Um preço subiu 20% e depois caiu 20%. No fim, ficou quantos por cento abaixo do começo?",
                     "hints": [
-                      "Use metade de 36. Quantas peças restam?",
-                      "Agora sai um terço só do que restou."
+                      "Comece com 100 reais. Quanto fica depois da subida?",
+                      "A queda é de 20% de 120, e não de 100."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5472,23 +5435,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 4,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 18,
-                          "feedback": "18 é o que sobra depois da primeira vez. Falta tirar um terço."
+                          "value": 0,
+                          "feedback": "A queda foi calculada sobre 120, e não sobre 100."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 é quanto sai na segunda vez. A pergunta é quanto sobra."
+                          "value": 20,
+                          "feedback": "Falta contar a subida antes."
                         },
                         {
                           "value": 24,
-                          "feedback": "24 é o que saiu ao todo. A pergunta é quanto sobra."
+                          "feedback": "24 reais é o tamanho da queda. Compare o fim com os 100."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "As duas mudanças não se somam: uma sobe e a outra desce."
                         }
                       ],
-                      "explanation": "Depois da metade restam 18. Um terço de 18 é 6. Sobram 18 − 6 = 12."
+                      "explanation": "100 sobe para 120. 20% de 120 são 24, e sobra 96. Ficou 4% abaixo."
                     },
                     "representationTools": "math-board"
                   }
@@ -5640,8 +5607,8 @@
                     "solution": {
                       "sampleResponse": "Estrela. O desenho se repete de 3 em 3, e 49 = 3 × 16 + 1. O resto 1 indica o 1º símbolo do bloco.",
                       "rubric": [
-                        "Disse que o desenho se repete de 3 em 3?",
-                        "Usei o resto de 49 dividido por 3?"
+                        "Você disse que o desenho se repete de 3 em 3?",
+                        "Você usou o resto de 49 dividido por 3?"
                       ],
                       "explanation": "49 = 3 × 16 + 1: fica o símbolo estrela."
                     },
@@ -5714,7 +5681,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 107",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "description": "Resolver, conferir e explicar um problema de ciclos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5782,23 +5749,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Estrela, círculo e quadrado se repetem nessa ordem. Qual símbolo fica na posição 50? Explique.",
+                    "prompt": "Um semáforo repete sempre: 40 s de verde, 5 s de amarelo e 30 s de vermelho. Ele começa no verde. Que cor mostra aos 500 segundos?",
                     "hints": [
-                      "O desenho fecha a cada 3 símbolos. Quais posições fecham um bloco: 3, 6, 9…?",
-                      "48 = 3 × 16 fecha um bloco. Qual símbolo fica na posição 48?"
+                      "Quanto dura um ciclo inteiro?",
+                      "São 75 segundos. Quanto sobra de 500 depois dos ciclos inteiros?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "o1",
+                          "label": "Verde"
+                        },
+                        {
+                          "id": "o2",
+                          "label": "Amarelo"
+                        },
+                        {
+                          "id": "o3",
+                          "label": "Vermelho"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Círculo. O desenho se repete de 3 em 3, e 50 = 3 × 16 + 2. O resto 2 indica o 2º símbolo do bloco.",
-                      "rubric": [
-                        "Disse que o desenho se repete de 3 em 3?",
-                        "Usei o resto de 50 dividido por 3?"
-                      ],
-                      "explanation": "50 = 3 × 16 + 2: fica o símbolo círculo."
+                      "answerId": "o3",
+                      "explanation": "O ciclo dura 75 s. 6 ciclos são 450 s, e sobram 50. Aos 50 s do ciclo, a luz é vermelha.",
+                      "feedbackByChoiceId": {
+                        "o1": "O verde só vai até o segundo 40 de cada ciclo. Quanto sobra de 500?",
+                        "o2": "O amarelo fica entre 40 e 45 segundos do ciclo. Quanto sobra de 500?"
+                      }
                     },
                     "representationTools": "math-board"
                   }

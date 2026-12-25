@@ -1,6 +1,12 @@
 function initialBoard() {
   // 22.1 abre fora da linha que derruba a frase: achar essa linha é a tarefa.
   if (D.i === 53) return { ...D.lab, p: true, q: !!D.transfer }
+  // O visor do 3.2 começa em outros números: a conta não é a do robô do 3.1.
+  if (D.i === 32)
+    return {
+      ...D.lab,
+      ...(D.transfer ? { n: 58, other: 14, step: 6 } : { n: 47, other: 19, step: 4 }),
+    }
   return structuredClone(D.lab || projectModel(D.i))
 }
 function fillAnswer(x) {
@@ -540,7 +546,11 @@ function stageEvidence() {
   const vals = [...board.querySelectorAll('.field input')].map(
     (n) => n.parentElement.textContent.trim() + ' ' + n.value,
   )
-  const more = []
+  const more = D.quadro
+    ? [...board.querySelectorAll('.readout,.meterText,.freq tr')].map((n) =>
+        n.innerText.trim().replace(/\s+/g, ' '),
+      )
+    : []
   if (D.kind === 'ordering')
     return (
       (S.seq || []).map((n, j) => j + 1 + '. ' + D.order[n].label).join('\n') ||
@@ -795,12 +805,12 @@ const reais = (c) => 'R$ ' + (c % 100 ? (c / 100).toFixed(2).replace('.', ',') :
 const falas = ({ p, q }) =>
   D.i === 42
     ? [
-        ['a Helena', p, 'eu sempre minto', !p],
-        ['o Júlio', q, 'a Helena fala a verdade', p],
+        ['Helena', p, 'eu sempre minto', !p],
+        ['Júlio', q, 'Helena fala a verdade', p],
       ]
     : [
-        ['a Helena', p, 'o Júlio mente', !q],
-        ['o Júlio', q, 'nós dois mentimos', !p && !q],
+        ['Helena', p, 'Júlio mente', !q],
+        ['Júlio', q, 'nós dois mentimos', !p && !q],
       ]
 /** O valor que o servidor espera. Número, lista de números, pares ou texto. */
 function labValue(s) {
@@ -1468,7 +1478,7 @@ function labHints(s) {
     }
     case 42:
       return [
-        'Na linha marcada, a Helena ' +
+        'Na linha marcada, Helena ' +
           (s.p ? 'fala a verdade' : 'mente') +
           '. Então a fala dela precisa ser ' +
           (s.p ? 'verdadeira.' : 'falsa.'),
@@ -1483,10 +1493,10 @@ function labHints(s) {
       ]
     case 54:
       return [
-        'Na linha marcada, o Júlio ' +
+        'Na linha marcada, Júlio ' +
           (s.q ? 'fala a verdade' : 'mente') +
-          '. A fala da Helena, “o Júlio mente”, é verdadeira?',
-        'Agora veja a do Júlio: “nós dois mentimos”. Ela combina com o que a linha diz dele?',
+          '. A fala de Helena, “Júlio mente”, é verdadeira?',
+        'Agora veja a de Júlio: “nós dois mentimos”. Ela combina com o que a linha diz dele?',
       ]
   }
   return D.hints
@@ -2328,7 +2338,6 @@ function responseTip() {
   return ''
 }
 function responseLabel() {
-  if (openQ()) return D.open ? 'Escreva ou explique a sua ideia.' : 'Explique a sua conclusão.'
   if (D.lab) return labForm(S)
   if (D.unit === '%') return 'Porcentagem (%)'
   return D.label
@@ -2344,6 +2353,7 @@ function inputSetup() {
     )
 }
 function desk() {
+  if (D.quadro) return quadros[D.quadro](lidos())
   const { i, j } = D
   if (D.order) return orderTool()
   const added = revised(i, j)
@@ -4164,9 +4174,9 @@ function classic(i, j) {
   if (i === 9) {
     if (j === 1)
       return ti(
-        'Teste n² + n + 41',
+        'Teste n² + n + 17',
         ['Valor', 'Fatoração'],
-        [(n) => n * n + n + 41, (n) => factorize(n * n + n + 41)],
+        [(n) => n * n + n + 17, (n) => factorize(n * n + n + 17)],
         0,
         60,
         1,
@@ -4363,8 +4373,8 @@ function chess() {
   return tool(
     'Toque nas casas que deseja remover',
     matrix(
-      8,
-      64,
+      6,
+      36,
       (k) => cell(sqColor(k) ? '◆' : '◇', "mark('marks'," + k + ')', S.marks?.includes(k)),
       36,
     ) +
@@ -4375,7 +4385,7 @@ function chess() {
   )
 }
 function sqColor(k) {
-  return (k + Math.floor(k / 8)) % 2
+  return (k + Math.floor(k / 6)) % 2
 }
 function recordCode() {
   const u = S.used || [],
@@ -4494,7 +4504,17 @@ function projectModel(i) {
   const prev = book.draft[data.findIndex((y) => y.i === i && y.j === D.j - 1)]?.S
   if (!prev) return {}
   const copy = structuredClone(prev)
-  for (const key of ['firstTry', 'reviewed', 'lacking', 'labFeedback', 'touched', 'helped'])
+  for (const key of [
+    'firstTry',
+    'before',
+    'said',
+    'tries',
+    'reviewed',
+    'lacking',
+    'labFeedback',
+    'touched',
+    'helped',
+  ])
     delete copy[key]
   return copy
 }
@@ -4563,22 +4583,35 @@ function inventory(str, w) {
     noteV('Compare as duas últimas posições em cada grupo.')
   )
 }
+/** O que falta na montagem da prova. `needs` guarda os pares [antes, depois]. */
+function proofMiss() {
+  const p = D.scene,
+    s = S.steps
+  if (p.givenSteps)
+    return s.length ? p.wrong[s[0]] : 'Toque na linha em que a conta deixa de valer.'
+  if (!s.length) return 'Toque nas ideias, uma por uma, na ordem em que uma leva à outra.'
+  if (s.length < p.cards.length)
+    return 'Você usou ' + s.length + ' de ' + p.cards.length + ' ideias. Ponha todas em ordem.'
+  const [a, b] =
+    p.needs
+      .filter(([a, b]) => s.indexOf(a) > s.indexOf(b))
+      .sort((x, y) => s.indexOf(x[1]) - s.indexOf(y[1]))[0] || []
+  return b == null
+    ? ''
+    : 'A ideia que você pôs em ' +
+        (s.indexOf(b) + 1) +
+        'º lugar usa outra que só veio depois: “' +
+        p.cards[a] +
+        '”'
+}
 function proofCheck(p, s) {
   if (!review && !win) return ''
   return noteV(
     p.givenSteps
-      ? !s.length
-        ? 'Você não marcou nenhuma linha.'
-        : s[0] === 3
-          ? 'Você marcou a divisão. Quanto vale a − b?'
-          : 'Você marcou a linha ' + (s[0] + 1) + '. Em qual linha se divide por a − b?'
-      : !s.length
-        ? 'Você não pôs as ideias em ordem.'
-        : s.length < p.cards.length
-          ? 'Você usou ' + s.length + ' de ' + p.cards.length + ' ideias. Qual falta?'
-          : s.every((x, k) => x === k)
-            ? 'A sua ordem é a mesma do exemplo.'
-            : 'A sua ordem é diferente da do exemplo. Cada ideia usa só o que veio antes?',
+      ? 'Você marcou a divisão por a − b.'
+      : s.every((x, k) => x === k)
+        ? 'A sua ordem é a mesma do exemplo.'
+        : 'A sua ordem é diferente da do exemplo, e também serve.',
   )
 }
 function arcMark(x, y, start, end, r, c) {
@@ -5056,7 +5089,7 @@ function truthModel(i) {
         ? calc(['P → Q', v(!p || q)], ['(P → Q) e Q', v((!p || q) && q)], ['P', v(p)])
         : calc(
             ...falas(S).map(([quem, , fala, da]) => [
-              (quem === 'a Helena' ? 'Helena' : 'Júlio') + ' · “' + fala + '”',
+              (quem === 'Helena' ? 'Helena' : 'Júlio') + ' · “' + fala + '”',
               v(da),
             ]),
           )) +
@@ -5216,3 +5249,532 @@ window.addEventListener('message', (event) => {
   port.onmessage = (event) => result(event.data)
   menu()
 })
+// —— Quadros das rodadas novas. Cada um lê os números da pergunta. ——
+const quadros = {
+  /** Uma conta que se abre linha por linha: [título, cabeçalho, linhas]. */
+  contas: () => revela(...D.contas),
+  quatroSoma: () => {
+    const a = S.a ?? 1,
+      b = S.b ?? 1
+    return panel(
+      'Mude os dois algarismos',
+      big(a * 10 + b) +
+        linhas(
+          ['4 vezes a soma', '4 × ' + (a + b) + ' = ' + 4 * (a + b)],
+          a * 10 + b === 4 * (a + b) ? 'São iguais: este serve.' : 'Ainda não são iguais.',
+        ),
+      regua('a', 'Dezena', a, 1, 9) + regua('b', 'Unidade', b, 0, 9),
+    )
+  },
+  restoDentro: ([r, d, m]) =>
+    testar(
+      'Os grupos de ' + d + ' já se dividem por ' + m,
+      'Grupos de ' + d,
+      1,
+      0,
+      6,
+      (q) =>
+        svg(fitaPartes([...range(q).map(() => [d, d, blue]), [r, 'sobram ' + r, gold]])) +
+        linhas(['Número', q * d + r], 'Reparta o que sobrou em grupos de ' + m + '.'),
+      1,
+      false,
+    ),
+  cicloResto: ([b, d, n]) =>
+    testar(
+      'Multiplique por ' + b + ' e guarde só o resto por ' + d,
+      'Expoente',
+      1,
+      1,
+      Math.min(n, 8),
+      (k) =>
+        row(
+          range(k)
+            .map((i) => chip(b ** (i + 1) % d))
+            .join(''),
+        ) +
+        linhas(['Expoente ' + k, 'resto ' + (b ** k % d)], 'O expoente da pergunta é ' + n + '.'),
+      1,
+      false,
+    ),
+  restosDe: () =>
+    testar(
+      D.cap,
+      'Número',
+      D.ini,
+      1,
+      D.max,
+      (n) =>
+        tabelaDe(
+          ['De quantos em quantos', 'Sobram', 'Tem de sobrar'],
+          D.restos.map(([d, r]) => [d, n % d, r]),
+        ),
+      D.inc ?? 1,
+    ),
+  palitos: ([n]) =>
+    testar(
+      'Deixe grupos de 4 para o outro',
+      'Você tira',
+      0,
+      0,
+      3,
+      (k) =>
+        svg(
+          range(n)
+            .map((i) =>
+              box(
+                24 + i * 15 + Math.floor(i / 4) * 5,
+                46,
+                6,
+                78,
+                i >= n - k ? '#dfe5f0' : [teal, blue][Math.floor(i / 4) % 2],
+              ),
+            )
+            .join(''),
+        ) +
+        linhas(
+          ['Ficam', n - k],
+          (n - k) % 4 ? 'Sobra um grupo incompleto.' : 'Só grupos inteiros de 4.',
+        ),
+    ),
+  parMdc: ([s, g]) =>
+    testar(
+      'Os dois são múltiplos de ' + g,
+      'Primeiro ÷ ' + g,
+      1,
+      1,
+      s / g / 2,
+      (k) =>
+        linhas(
+          [k * g + ' + ' + (s - k * g), s],
+          ['Maior divisor comum', mdc(k * g, s - k * g) + ' · meta ' + g],
+        ),
+      1,
+      false,
+    ),
+  mdcPotencias: () => {
+    const casos = [
+        [6, 4],
+        [6, 3],
+        [8, 6],
+        [9, 6],
+        [15, 10],
+      ],
+      k = S.k ?? 0,
+      p = (n) => '2' + sobrescrito(n) + ' − 1'
+    return panel(
+      'Compare os expoentes',
+      tabelaDe(
+        ['Os dois números', 'Maior divisor comum'],
+        casos.map(([a, b], i) => [
+          p(a) + ' e ' + p(b),
+          i > k ? '·' : i === 4 ? fecha(31) : mdc(2 ** a - 1, 2 ** b - 1) + ' = ' + p(mdc(a, b)),
+        ]),
+      ),
+      row(
+        btn('← Voltar', 'edit({k:' + (k - 1) + '})', false, k ? '' : 'disabled'),
+        btn('Próxima linha', 'edit({k:' + (k + 1) + '})', false, k < 4 ? '' : 'disabled'),
+      ),
+    )
+  },
+  divisores60: () => {
+    const n = S.v ?? 12,
+      ds = (x) =>
+        range(x)
+          .filter((i) => x % (i + 1) === 0)
+          .map((i) => i + 1),
+      pinta = S.k ?? 0
+    return panel(
+      'Toque num número de 1 a 60',
+      vmGrid(
+        10,
+        range(60).map((i) =>
+          btn(i + 1, 'edit({v:' + (i + 1) + '})', pinta ? ds(i + 1).length % 2 === 1 : i + 1 === n),
+        ),
+      ) + linhas(['Divisores de ' + n, ds(n).join(', ')], ['Quantos', ds(n).length]),
+      btn(
+        pinta ? 'Tirar a cor' : 'Pintar os de quantidade ímpar',
+        'edit({k:' + (pinta ? 0 : 1) + '})',
+        !!pinta,
+      ),
+    )
+  },
+  trocaDobro: ([f]) =>
+    testar('São ' + 2 * f + ' fichas ao todo', 'Helena começa com', f, f, 2 * f - 1, (h) => {
+      const j = 2 * f - h,
+        h1 = h - j,
+        ok = h1 > 0 && 2 * f - h1 >= h1
+      return (
+        tabelaDe(
+          ['Depois de', 'Helena', 'Júlio'],
+          [
+            ['começar', h, j],
+            ['Helena dar', h1, 2 * j],
+            ['Júlio dar', ok ? 2 * h1 : '·', ok ? 2 * j - h1 : '·'],
+          ],
+        ) + linhas(ok ? '' : 'Assim Júlio não consegue dar o que falta.')
+      )
+    }),
+  tresTorneiras: ([a, b, c]) =>
+    testar(
+      'Que parte do tanque enche em 1 hora?',
+      'Horas',
+      1,
+      1,
+      8,
+      (t) =>
+        tabelaDe(
+          ['Dupla', 'Em 1 hora', 'Em ' + t + ' h'],
+          [
+            ['A e B', '1/' + a, Math.round((100 * t) / a)],
+            ['B e C', '1/' + b, Math.round((100 * t) / b)],
+            ['A e C', '1/' + milhar(c), Math.round((100 * t) / c)],
+          ].map(([n, u, p]) => [n, u, p + '%']),
+        ) + linhas('Somando as três duplas, cada torneira entra 2 vezes.'),
+      1,
+      false,
+    ),
+  dilui: ([t, r]) =>
+    testar(
+      'Cada troca tira ' + r + ' dos ' + t + ' litros',
+      'Trocas',
+      0,
+      0,
+      4,
+      (k) => {
+        const p = t * (1 - r / t) ** k
+        return (
+          svg(
+            box(150, 20, 100, 150, '#dceaf7') +
+              box(150, 20 + 150 * (1 - p / t), 100, (150 * p) / t, gold),
+          ) +
+          linhas(
+            ['Suco puro', k === 2 ? fecha(milhar(p) + ' L') : milhar(p) + ' L'],
+            'A cada troca fica ' + (t - r) + '/' + t + ' do suco.',
+          )
+        )
+      },
+      1,
+      false,
+    ),
+  metades: () =>
+    testar(
+      'O quadrado tem área 1',
+      'Parcelas',
+      1,
+      0,
+      8,
+      (k) => {
+        let x = 125,
+          y = 15,
+          w = 150,
+          h = 150,
+          arte = box(125, 15, 150, 150, '#eef2fa')
+        for (let i = 0; i < k; i++) {
+          const cor = [teal, blue, gold, pink][i % 4]
+          if (i % 2) {
+            arte += box(x, y, w, h / 2, cor)
+            y += h / 2
+            h /= 2
+          } else {
+            arte += box(x, y, w / 2, h, cor)
+            x += w / 2
+            w /= 2
+          }
+        }
+        return svg(arte) + linhas(['Ainda falta pintar', k ? '1/' + 2 ** k : 'tudo'])
+      },
+      1,
+      false,
+    ),
+  mesaOposta: ([a, b]) =>
+    testar(
+      'Mude o tamanho da mesa',
+      'Cadeiras',
+      18,
+      18,
+      30,
+      (n) => {
+        const f = ((a - 1 + n / 2) % n) + 1
+        return (
+          relogioDe(n, n % 2 ? [] : [[a - 1, f - 1]], [a - 1, b - 1], 1) +
+          linhas(['Em frente à ' + a, n % 2 ? 'ninguém' : f])
+        )
+      },
+      1,
+      false,
+    ),
+  impressoras: ([m, p, t]) => {
+    const n = S.a ?? m,
+      h = S.b ?? t
+    return panel(
+      'Mude as máquinas e o tempo',
+      linhas(
+        ['Pôsteres prontos', milhar((n * h * p) / (m * t))],
+        'Cada máquina leva sempre o mesmo tempo num pôster.',
+      ),
+      regua('a', 'Máquinas', n, 1, 20) + regua('b', 'Minutos', h, t, 100, t),
+    )
+  },
+  domingos: ([n]) =>
+    testar(
+      'Escolha o dia do 1º domingo',
+      '1º domingo: dia',
+      3,
+      1,
+      7,
+      (d) =>
+        linhas(
+          [n + ' ÷ 7', '52 semanas e sobra 1 dia'],
+          ['O domingo seguinte', 'dia ' + (d + 7)],
+          ['O último domingo', 'dia ' + (d + 7 * Math.floor((n - d) / 7)) + ' de ' + n],
+        ),
+      1,
+      false,
+    ),
+  vizinhosCem: ([a, b]) =>
+    testar(
+      'Os dois ficam à mesma distância de 100',
+      'Distância',
+      1,
+      1,
+      9,
+      (d) =>
+        linhas(
+          [100 - d + ' × ' + (100 + d), '100² − ' + d + '²'],
+          d === b - 100 ? '100² = 10.000' : 'A pergunta tem ' + a + ' e ' + b + '.',
+        ),
+      1,
+      false,
+    ),
+  parabolaK: () => {
+    const [b, lo, hi, x0, x1] = D.par,
+      k = S.v ?? D.ini,
+      m = D.meio,
+      conta = m ? (x) => x * x + k * x + b : (x) => x * x + b * x + k,
+      q = m ? k * k - 4 * b : b * b - 4 * k,
+      Y0 = 14,
+      X = (x) => 40 + (320 * (x - x0)) / (x1 - x0),
+      Y = (y) => 150 - ((y + 4) * 130) / Y0,
+      P = range(81)
+        .map((i) => x0 + ((x1 - x0) * i) / 80)
+        .filter((x) => conta(x) <= Y0 - 4)
+    return panel(
+      'A curva e o eixo x',
+      svg(
+        line(30, Y(0), 370, Y(0), '#667393', 2) +
+          txt(382, Y(0) + 4, 'x') +
+          '<polyline points="' +
+          P.filter((x) => conta(x) >= -5)
+            .map((x) => X(x) + ',' + Y(conta(x)))
+            .join(' ') +
+          '" fill="none" stroke="' +
+          teal +
+          '" stroke-width="4"/>',
+      ) + linhas(['Pontos no eixo x', q > 0 ? 2 : q ? 0 : 1]),
+      regua('v', 'k', k, lo, hi),
+    )
+  },
+  somaTrio: ([, , , , , , n]) =>
+    testar(
+      'Junte de três em três',
+      'Trios',
+      1,
+      1,
+      5,
+      (k) =>
+        tabelaDe(
+          ['Trio', 'Dá'],
+          range(k).map((i) => [3 * i + 1 + ' + ' + (3 * i + 2) + ' − ' + (3 * i + 3), 3 * i]),
+        ) + linhas('São ' + Math.floor(n / 3) + ' trios até ' + (n - 1) + ', e sobra o ' + n + '.'),
+      1,
+      false,
+    ),
+  repete123: ([, n]) =>
+    testar(
+      'Junte os grupos 1, 2, 3',
+      'Grupos',
+      1,
+      1,
+      33,
+      (k) =>
+        row([1, 2, 3].map((x) => chip(x)).join('')) +
+        linhas(
+          ['Algarismos usados', 3 * k + ' de ' + n],
+          ['Cada grupo soma', 6],
+          n - 3 * k < 3 ? 'Falta ' + (n - 3 * k) + ' algarismo.' : '',
+        ),
+      1,
+      false,
+    ),
+  comProfessor: ([k, a, p]) => {
+    const c = (n, r) => (r ? (c(n - 1, r - 1) * n) / r : 1)
+    return revela(
+      'Tire os grupos que não servem',
+      ['Grupos de ' + k, 'Quantos'],
+      [
+        ['com qualquer pessoa', k + ' entre ' + (a + p) + ': ' + c(a + p, k)],
+        ['só com alunos', k + ' entre ' + a + ': ' + c(a, k)],
+        ['com algum professor', c(a + p, k) - c(a, k)],
+      ],
+    )
+  },
+  duasEquipes: ([n, k]) =>
+    testar(
+      'Troque as equipes de lugar',
+      'Troca',
+      0,
+      0,
+      1,
+      (t) =>
+        row(
+          range(n)
+            .map(
+              (i) =>
+                '<span class="tokenV ' +
+                (i < k === !t ? '' : 'dim') +
+                '">' +
+                letters[i] +
+                '</span>',
+            )
+            .join(''),
+        ) +
+        linhas(
+          ['Escolhidos', t ? 'F, G, H, I, J' : 'A, B, C, D, E'],
+          'Escolher uns ou os outros forma a mesma divisão.',
+          ['Escolhas de ' + k + ' entre ' + n, 252],
+        ),
+      1,
+      false,
+    ),
+  duplasDez: ([, n, d]) =>
+    testar(
+      'Cada dupla tem diferença ' + d,
+      'Escolhidos',
+      0,
+      0,
+      n / 2 + 2,
+      (k) =>
+        svg(
+          range(d)
+            .map((i) => {
+              const u = (i < k ? 1 : 0) + (i < k - d ? 1 : 0)
+              return (
+                box(22 + i * 36, 40, 32, 46, u > 0 ? (u > 1 ? pink : teal) : '#eef2fa') +
+                txt(38 + i * 36, 68, i + 1) +
+                box(22 + i * 36, 94, 32, 46, u > 1 ? pink : '#eef2fa') +
+                txt(38 + i * 36, 122, i + 1 + d)
+              )
+            })
+            .join(''),
+        ) +
+        linhas(
+          ['Escolhidos', k],
+          k > d ? 'Uma dupla ficou completa.' : 'Ainda dá para não completar nenhuma dupla.',
+        ),
+      1,
+      false,
+    ),
+  restosGaveta: ([d]) =>
+    testar(
+      'Uma coluna para cada resto por ' + d,
+      'Números',
+      0,
+      0,
+      d + 2,
+      (k) =>
+        svg(
+          range(d)
+            .map((i) => {
+              const u = (i < k ? 1 : 0) + (i < k - d ? 1 : 0)
+              return (
+                box(30 + i * 58, 30, 50, 110, '#eef2fa') +
+                txt(55 + i * 58, 162, 'resto ' + i) +
+                range(u)
+                  .map((j) => box(36 + i * 58, 104 - j * 36, 38, 30, u > 1 ? pink : teal))
+                  .join('')
+              )
+            })
+            .join(''),
+        ) +
+        linhas(
+          ['Números escolhidos', k],
+          k > d ? 'Dois têm o mesmo resto.' : 'Ainda dá para cada um ter um resto.',
+        ),
+      1,
+      false,
+    ),
+  tresConjuntos: ([n, a, b, c, ab, ac, bc, abc]) => {
+    const p = S.k ?? 0,
+      v = [
+        abc,
+        ab - abc,
+        ac - abc,
+        bc - abc,
+        a - ab - ac + abc,
+        b - ab - bc + abc,
+        c - ac - bc + abc,
+      ],
+      m = (i, etapa) => (p >= etapa ? v[i] : '')
+    return panel(
+      'Preencha do meio para fora',
+      svg(
+        circle(165, 74, 56, blue) +
+          circle(235, 74, 56, pink) +
+          circle(200, 124, 56, gold) +
+          txt(90, 40, 'A') +
+          txt(310, 40, 'B') +
+          txt(275, 172, 'C') +
+          txt(200, 95, m(0, 0)) +
+          txt(200, 55, m(1, 1)) +
+          txt(162, 114, m(2, 1)) +
+          txt(238, 114, m(3, 1)) +
+          txt(138, 64, m(4, 2)) +
+          txt(262, 64, m(5, 2)) +
+          txt(200, 158, m(6, 2)),
+      ) + linhas(p > 1 ? 'Agora some as sete partes e compare com ' + n + '.' : ''),
+      toggleRow('k', ['Os três', 'Só dois', 'Só um'], p),
+    )
+  },
+  quatroPotencia: () =>
+    testar(
+      '4ᵏ − 1 em grupos de 3',
+      'k',
+      1,
+      1,
+      5,
+      (k) =>
+        tabelaDe(
+          ['Conta', 'Grupos de 3'],
+          range(k).map((i) => [
+            '4' + sobrescrito(i + 1) + ' − 1 = ' + milhar(4 ** (i + 1) - 1),
+            milhar((4 ** (i + 1) - 1) / 3),
+          ]),
+        ) +
+        linhas(
+          k > 1
+            ? 'De uma linha para a outra, o 4' + sobrescrito(k - 1) + ' vira 4 vezes maior.'
+            : '',
+        ),
+      1,
+      false,
+    ),
+  modulo2x: () =>
+    testar(
+      'Teste um número',
+      'x',
+      0,
+      -5,
+      5,
+      (x) =>
+        tabelaDe(
+          ['Lado', 'Vale'],
+          [
+            ['|x − 3|', Math.abs(x - 3)],
+            ['2x', milhar(2 * x)],
+          ],
+        ) + linhas(Math.abs(x - 3) === 2 * x ? 'Os dois lados são iguais.' : ''),
+      1,
+      false,
+    ),
+}
+// —— Fim dos quadros das rodadas novas ——

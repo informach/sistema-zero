@@ -101,7 +101,7 @@
     "id": "ffea078d-f3a2-513d-9943-622339ecc763",
     "atividade": "Avançado · Desafio 84",
     "etapa": 0,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -360,7 +360,7 @@
     "id": "8bd44d12-e109-544d-9e77-18a7fdfb47c9",
     "atividade": "Avançado · Desafio 92",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {

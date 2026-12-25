@@ -17,7 +17,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 50",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "description": "Resolver, conferir e explicar um problema de contagem.",
         "objectives": [
           {
             "key": "objetivo",
@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De 6 pessoas, quantas duplas diferentes podem ser escolhidas? A ordem na dupla não importa.",
+                    "prompt": "Helena está num grupo de 6 pessoas. De quantas duplas diferentes ela pode fazer parte?",
                     "hints": [
-                      "A primeira pessoa forma dupla com as outras 5. E a segunda, sem repetir a dupla que já existe?",
-                      "Cada pessoa tem 5 parceiros. Em 6 × 5, cada dupla aparece duas vezes."
+                      "Quem pode ser o par de Helena?",
+                      "Ela não faz dupla com ela mesma. Quantas pessoas sobram?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,31 +96,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 30,
-                          "feedback": "Você contou cada dupla duas vezes. A dupla AB é a mesma que BA."
+                          "value": 6,
+                          "feedback": "Helena não faz dupla com ela mesma."
                         },
                         {
-                          "value": 36,
-                          "feedback": "Você juntou pessoas com elas mesmas e repetiu duplas."
-                        },
-                        {
-                          "value": 5,
-                          "feedback": "5 são as duplas de uma pessoa só. Faltam as duplas entre as outras."
-                        },
-                        {
-                          "value": 12,
-                          "feedback": "Você fez 2 × 6. Conte com quem cada pessoa pode formar dupla."
+                          "value": 15,
+                          "feedback": "15 são todas as duplas do grupo. Conte só as que têm Helena."
                         },
                         {
                           "value": 3,
-                          "feedback": "Essas são as duplas formadas ao mesmo tempo. A pergunta é de quantos jeitos dá para escolher uma dupla."
+                          "feedback": "3 é quantas duplas se formam ao mesmo tempo."
                         }
                       ],
-                      "explanation": "6 × 5 ÷ 2 = 15, porque AB e BA são a mesma dupla."
+                      "explanation": "Helena pode fazer dupla com cada uma das outras 5 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -191,7 +183,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 51",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "description": "Resolver, conferir e explicar um problema de contagem.",
         "objectives": [
           {
             "key": "objetivo",
@@ -259,10 +251,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De 7 pessoas, quantas duplas diferentes podem ser escolhidas? A ordem na dupla não importa.",
+                    "prompt": "São 8 times. Cada time joga duas vezes com cada um dos outros. Quantos jogos há ao todo?",
                     "hints": [
-                      "A primeira pessoa forma dupla com as outras 6. E a segunda, sem repetir a dupla que já existe?",
-                      "Cada pessoa tem 6 parceiros. Em 7 × 6, cada dupla aparece duas vezes."
+                      "Quantas duplas de times existem?",
+                      "São 28 duplas. Cada dupla joga quantas vezes?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -270,31 +262,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 21.0,
+                      "value": 56,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 42,
-                          "feedback": "Você contou cada dupla duas vezes. A dupla AB é a mesma que BA."
+                          "value": 28,
+                          "feedback": "28 conta cada dupla uma vez. Elas jogam duas vezes."
                         },
                         {
-                          "value": 49,
-                          "feedback": "Você juntou pessoas com elas mesmas e repetiu duplas."
+                          "value": 112,
+                          "feedback": "Você contou cada jogo duas vezes: A contra B é o mesmo que B contra A."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 são as duplas de uma pessoa só. Faltam as duplas entre as outras."
+                          "value": 64,
+                          "feedback": "Nenhum time joga contra ele mesmo."
                         },
                         {
                           "value": 14,
-                          "feedback": "Você fez 2 × 7. Conte com quem cada pessoa pode formar dupla."
-                        },
-                        {
-                          "value": 3,
-                          "feedback": "Essas são as duplas formadas ao mesmo tempo. A pergunta é de quantos jeitos dá para escolher uma dupla."
+                          "feedback": "14 é o número de jogos de um time só."
                         }
                       ],
-                      "explanation": "7 × 6 ÷ 2 = 21, porque AB e BA são a mesma dupla."
+                      "explanation": "São 8 × 7 ÷ 2 = 28 duplas de times, com 2 jogos cada: 56."
                     },
                     "representationTools": "math-board"
                   }
@@ -365,7 +353,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 52",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "description": "Resolver, conferir e explicar um problema de contagem.",
         "objectives": [
           {
             "key": "objetivo",
@@ -433,10 +421,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De 8 pessoas, quantas duplas diferentes podem ser escolhidas? A ordem na dupla não importa.",
+                    "prompt": "Numa festa, cada pessoa apertou a mão de todas as outras uma vez. Foram 36 apertos. Quantas pessoas havia?",
                     "hints": [
-                      "A primeira pessoa forma dupla com as outras 7. E a segunda, sem repetir a dupla que já existe?",
-                      "Cada pessoa tem 7 parceiros. Em 8 × 7, cada dupla aparece duas vezes."
+                      "Com 4 pessoas, são 6 apertos. E com 5?",
+                      "n pessoas dão n × (n − 1) ÷ 2 apertos. Que n dá 36?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -444,31 +432,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 28.0,
+                      "value": 9,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 56,
-                          "feedback": "Você contou cada dupla duas vezes. A dupla AB é a mesma que BA."
+                          "value": 72,
+                          "feedback": "72 é o produto n × (n − 1). A pergunta é o n."
                         },
                         {
-                          "value": 64,
-                          "feedback": "Você juntou pessoas com elas mesmas e repetiu duplas."
+                          "value": 8,
+                          "feedback": "Com 8 pessoas são 28 apertos."
                         },
                         {
-                          "value": 7,
-                          "feedback": "7 são as duplas de uma pessoa só. Faltam as duplas entre as outras."
+                          "value": 36,
+                          "feedback": "36 é o número de apertos."
                         },
                         {
-                          "value": 16,
-                          "feedback": "Você fez 2 × 8. Conte com quem cada pessoa pode formar dupla."
-                        },
-                        {
-                          "value": 4,
-                          "feedback": "Essas são as duplas formadas ao mesmo tempo. A pergunta é de quantos jeitos dá para escolher uma dupla."
+                          "value": 18,
+                          "feedback": "Cada aperto usa duas pessoas, mas cada pessoa aperta muitas mãos."
                         }
                       ],
-                      "explanation": "8 × 7 ÷ 2 = 28, porque AB e BA são a mesma dupla."
+                      "explanation": "9 × 8 ÷ 2 = 36. Havia 9 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -539,7 +523,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 53",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "description": "Resolver, conferir e explicar um problema de probabilidade.",
         "objectives": [
           {
             "key": "objetivo",
@@ -607,34 +591,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 3 peças A e 3 peças B. Todas têm a mesma chance de sair. Qual é a chance de sair uma peça A? Responda com uma fração.",
-                    "hints": [
-                      "Quantas peças há na urna, juntando A e B?",
-                      "São 6 peças ao todo, e 3 são A. Na fração, o total fica embaixo."
-                    ],
+                    "prompt": "Uma urna tem 3 peças A e 5 peças B, com a mesma chance de sair. Qual é a chance de sair uma peça A? Responda com uma fração.",
+                    "hints": ["Quantas peças há na urna?", "São 8 peças. Quantas delas são A?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.5,
-                      "tolerance": 1e-9,
+                      "value": 0.375,
+                      "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 1,
-                          "feedback": "Você comparou as peças A com as peças B. A chance compara A com todas as peças."
+                          "value": 0.6,
+                          "feedback": "3/5 compara A com B. O total é de 8 peças."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 é a quantidade de peças A. Falta comparar com o total."
+                          "value": 0.625,
+                          "feedback": "5/8 é a chance de sair B."
                         },
                         {
-                          "value": 0.16666666666666666,
-                          "feedback": "Essa é a chance de sair uma peça escolhida. Há mais de uma peça A."
+                          "value": 0.5,
+                          "feedback": "Não são só dois casos iguais: há mais peças B."
                         }
                       ],
-                      "explanation": "São 3 peças A em 6: 3/6 = 1/2."
+                      "explanation": "São 3 peças A em 8 peças: 3/8."
                     },
                     "representationTools": "math-board"
                   }
@@ -705,7 +686,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 54",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "description": "Resolver, conferir e explicar um problema de probabilidade.",
         "objectives": [
           {
             "key": "objetivo",
@@ -773,10 +754,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 3 peças A e 5 peças B. Todas têm a mesma chance de sair. Qual é a chance de sair uma peça A? Responda com uma fração.",
+                    "prompt": "Um dado comum é lançado. Qual é a chance de sair um número maior que 4? Responda com uma fração.",
                     "hints": [
-                      "Quantas peças há na urna, juntando A e B?",
-                      "São 8 peças ao todo, e 3 são A. Na fração, o total fica embaixo."
+                      "Quais faces são maiores que 4?",
+                      "Servem o 5 e o 6. São 2 em quantas faces?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -784,31 +765,35 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.375,
+                      "value": 0.3333333333333333,
                       "tolerance": 1e-9,
                       "misreads": [
                         {
-                          "value": 0.6,
-                          "feedback": "Você comparou as peças A com as peças B. A chance compara A com todas as peças."
-                        },
-                        {
-                          "value": 0.625,
-                          "feedback": "Essa é a chance de sair B."
-                        },
-                        {
-                          "value": 3,
-                          "feedback": "3 é a quantidade de peças A. Falta comparar com o total."
-                        },
-                        {
-                          "value": 0.125,
-                          "feedback": "Essa é a chance de sair uma peça escolhida. Há mais de uma peça A."
-                        },
-                        {
                           "value": 0.5,
-                          "feedback": "Só dá metade quando há a mesma quantidade de A e de B."
+                          "feedback": "O 4 não é maior que 4."
+                        },
+                        {
+                          "value": 0.6666666666666666,
+                          "feedback": "2/3 é a chance de sair 4 ou menos."
+                        },
+                        {
+                          "value": 0.16666666666666666,
+                          "feedback": "Além do 5, o 6 também serve."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 é o número de faces que servem. Compare com as 6."
+                        },
+                        {
+                          "value": 0.3333,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.333,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
                         }
                       ],
-                      "explanation": "São 3 peças A em 8: 3/8."
+                      "explanation": "Servem 5 e 6: 2 faces em 6. A chance é 2/6 = 1/3."
                     },
                     "representationTools": "math-board"
                   }
@@ -879,7 +864,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 55",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "description": "Resolver, conferir e explicar um problema de probabilidade.",
         "objectives": [
           {
             "key": "objetivo",
@@ -947,10 +932,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 6 peças A e 2 peças B. Todas têm a mesma chance de sair. Qual é a chance de sair uma peça A? Responda com uma fração.",
+                    "prompt": "Um dado foi lançado, e saiu um número par. Qual é a chance de ele ser maior que 3? Responda com uma fração.",
                     "hints": [
-                      "Quantas peças há na urna, juntando A e B?",
-                      "São 8 peças ao todo, e 6 são A. Na fração, o total fica embaixo."
+                      "Se saiu par, quais faces ainda são possíveis?",
+                      "Podem ter saído 2, 4 ou 6. Quais são maiores que 3?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -958,31 +943,35 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.75,
+                      "value": 0.6666666666666666,
                       "tolerance": 1e-9,
                       "misreads": [
                         {
-                          "value": 3,
-                          "feedback": "Você comparou as peças A com as peças B. A chance compara A com todas as peças."
-                        },
-                        {
-                          "value": 0.25,
-                          "feedback": "Essa é a chance de sair B."
-                        },
-                        {
-                          "value": 6,
-                          "feedback": "6 é a quantidade de peças A. Falta comparar com o total."
-                        },
-                        {
-                          "value": 0.125,
-                          "feedback": "Essa é a chance de sair uma peça escolhida. Há mais de uma peça A."
+                          "value": 0.3333333333333333,
+                          "feedback": "O 4 também é maior que 3."
                         },
                         {
                           "value": 0.5,
-                          "feedback": "Só dá metade quando há a mesma quantidade de A e de B."
+                          "feedback": "Metade das 6 faces é maior que 3. Mas já sabemos que saiu par."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 é quantas faces servem. Compare com as que podem ter saído."
+                        },
+                        {
+                          "value": 0.6667,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.667,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.67,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
                         }
                       ],
-                      "explanation": "São 6 peças A em 8: 6/8 = 3/4."
+                      "explanation": "Podem ter saído 2, 4 ou 6. Servem o 4 e o 6: 2/3."
                     },
                     "representationTools": "math-board"
                   }
@@ -1053,7 +1042,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 56",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "description": "Resolver, conferir e explicar um problema de probabilidade.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1121,10 +1110,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 4 peças A e 6 peças B. Todas têm a mesma chance de sair. Qual é a chance de sair uma peça A? Responda com uma fração.",
+                    "prompt": "Um dado foi lançado, e saiu um número maior que 2. Qual é a chance de ele ser par? Responda com uma fração.",
                     "hints": [
-                      "Quantas peças há na urna, juntando A e B?",
-                      "São 10 peças ao todo, e 4 são A. Na fração, o total fica embaixo."
+                      "Quais faces são maiores que 2?",
+                      "Podem ter saído 3, 4, 5 ou 6. Quais são pares?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1132,31 +1121,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.4,
-                      "tolerance": 1e-9,
+                      "value": 0.5,
+                      "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 0.6666666666666666,
-                          "feedback": "Você comparou as peças A com as peças B. A chance compara A com todas as peças."
+                          "value": 0.3333333333333333,
+                          "feedback": "Você contou as 6 faces. O 1 e o 2 não podem ter saído."
                         },
                         {
-                          "value": 0.6,
-                          "feedback": "Essa é a chance de sair B."
+                          "value": 0.75,
+                          "feedback": "O 2 não é maior que 2."
                         },
                         {
-                          "value": 4,
-                          "feedback": "4 é a quantidade de peças A. Falta comparar com o total."
-                        },
-                        {
-                          "value": 0.1,
-                          "feedback": "Essa é a chance de sair uma peça escolhida. Há mais de uma peça A."
-                        },
-                        {
-                          "value": 0.5,
-                          "feedback": "Só dá metade quando há a mesma quantidade de A e de B."
+                          "value": 2,
+                          "feedback": "2 é quantas faces servem. Compare com as que podem ter saído."
                         }
                       ],
-                      "explanation": "São 4 peças A em 10: 4/10 = 2/5."
+                      "explanation": "Podem ter saído 3, 4, 5 ou 6. São pares o 4 e o 6: 2/4 = 1/2."
                     },
                     "representationTools": "math-board"
                   }
@@ -1227,7 +1208,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 57",
-        "description": "Resolver, conferir e explicar uma relação de condicional.",
+        "description": "Resolver, conferir e explicar um problema de probabilidade.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1295,10 +1276,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um dado justo foi lançado e sabemos que saiu número par. Qual é a probabilidade de ter saído 6? Responda com uma fração.",
+                    "prompt": "Dois dados foram lançados, e a soma deu 8. Qual é a chance de um deles ser 6? Responda com uma fração.",
                     "hints": [
-                      "Se saiu um número par, quais faces ainda são possíveis?",
-                      "Podem ter saído 2, 4 ou 6. Quantas dessas três são a face 6?"
+                      "Escreva os pares que somam 8, com o primeiro e o segundo dado.",
+                      "São 5 pares: 2 e 6, 3 e 5, 4 e 4, 5 e 3, 6 e 2. Em quantos aparece o 6?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1306,35 +1287,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.3333333333333333,
-                      "tolerance": 1e-9,
+                      "value": 0.4,
+                      "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 0.16666666666666666,
-                          "feedback": "1/6 conta as seis faces. Já sabemos que saiu um número par."
+                          "value": 0.2,
+                          "feedback": "O 6 pode estar no primeiro dado ou no segundo."
                         },
                         {
-                          "value": 0.5,
-                          "feedback": "Essa é a chance de sair par. O par já saiu: qual é a chance de ele ser o 6?"
+                          "value": 0.3333333333333333,
+                          "feedback": "Os pares 2 e 6 e 6 e 2 contam separados. São 5 pares."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 é a quantidade de faces pares. Escreva a chance como fração."
+                          "value": 0.1388888888888889,
+                          "feedback": "5/36 é a chance de a soma dar 8. A soma já deu 8."
                         },
                         {
-                          "value": 0.3333,
-                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
-                        },
-                        {
-                          "value": 0.333,
-                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
-                        },
-                        {
-                          "value": 0.33,
-                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                          "value": 0.3055555555555556,
+                          "feedback": "Você contou os 36 pares. Já sabemos que a soma deu 8."
                         }
                       ],
-                      "explanation": "Sabendo que saiu par, sobram 2, 4 e 6, com a mesma chance. Só uma é o 6: 1/3."
+                      "explanation": "Há 5 pares com soma 8. O 6 aparece em 2 deles: 2/5."
                     },
                     "representationTools": "math-board"
                   }
@@ -1571,7 +1544,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 59",
-        "description": "Resolver, conferir e explicar uma relação de trigonometria.",
+        "description": "Resolver, conferir e explicar um problema de razões no triângulo retângulo.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1639,10 +1612,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num triângulo retângulo, os catetos medem 12 e 5. Qual é o seno do ângulo em frente ao cateto 12? Responda com uma fração.",
+                    "prompt": "Num triângulo retângulo, os catetos medem 12 e 5. Qual é a tangente do ângulo em frente ao cateto 12?",
                     "hints": [
-                      "O seno é o cateto oposto dividido pela hipotenusa. Primeiro, quanto mede a hipotenusa?",
-                      "12² + 5² = 169, então a hipotenusa mede 13. O cateto oposto mede 12."
+                      "A tangente é o cateto oposto dividido pelo cateto vizinho.",
+                      "O oposto mede 12, e o vizinho, 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1650,35 +1623,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.9230769230769231,
-                      "tolerance": 1e-9,
+                      "value": 2.4,
+                      "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 2.4,
-                          "feedback": "Você dividiu um cateto pelo outro, que é a tangente. No seno, embaixo vai a hipotenusa."
+                          "value": 0.4166666666666667,
+                          "feedback": "Você inverteu. O cateto em frente ao ângulo vai em cima."
+                        },
+                        {
+                          "value": 0.9230769230769231,
+                          "feedback": "Esse é o seno: você usou a hipotenusa."
                         },
                         {
                           "value": 0.38461538461538464,
-                          "feedback": "Esse é o cosseno. O cateto em frente ao ângulo é o de 12."
-                        },
-                        {
-                          "value": 1.0833333333333333,
-                          "feedback": "Você inverteu. No seno, a hipotenusa fica embaixo."
-                        },
-                        {
-                          "value": 0.9231,
-                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
-                        },
-                        {
-                          "value": 0.923,
-                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
-                        },
-                        {
-                          "value": 0.92,
-                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                          "feedback": "Esse é o cosseno: você usou a hipotenusa."
                         }
                       ],
-                      "explanation": "A hipotenusa mede 13, porque 12² + 5² = 169. O seno é 12/13."
+                      "explanation": "O cateto oposto é 12, e o vizinho é 5: 12/5 = 2,4."
                     },
                     "representationTools": "math-board"
                   }
@@ -1749,7 +1710,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 60",
-        "description": "Resolver, conferir e explicar uma relação de trigonometria.",
+        "description": "Resolver, conferir e explicar um problema de razões no triângulo retângulo.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1817,10 +1778,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num triângulo retângulo, os catetos medem 8 e 15. Qual é o seno do ângulo em frente ao cateto 8? Responda com uma fração.",
+                    "prompt": "Num triângulo retângulo, os catetos medem 8 e 15. Qual é o cosseno do ângulo em frente ao cateto 8? Responda com uma fração.",
                     "hints": [
-                      "O seno é o cateto oposto dividido pela hipotenusa. Primeiro, quanto mede a hipotenusa?",
-                      "8² + 15² = 289, então a hipotenusa mede 17. O cateto oposto mede 8."
+                      "O cosseno é o cateto vizinho dividido pela hipotenusa. Quanto mede a hipotenusa?",
+                      "8² + 15² = 289. A hipotenusa mede 17. Qual cateto encosta no ângulo?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1828,35 +1789,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.47058823529411764,
+                      "value": 0.8823529411764706,
                       "tolerance": 1e-9,
                       "misreads": [
                         {
+                          "value": 0.47058823529411764,
+                          "feedback": "Esse é o seno. O cosseno usa o cateto que encosta no ângulo."
+                        },
+                        {
                           "value": 0.5333333333333333,
-                          "feedback": "Você dividiu um cateto pelo outro, que é a tangente. No seno, embaixo vai a hipotenusa."
+                          "feedback": "Essa é a tangente. No cosseno, embaixo vai a hipotenusa."
                         },
                         {
-                          "value": 0.8823529411764706,
-                          "feedback": "Esse é o cosseno. O cateto em frente ao ângulo é o de 8."
-                        },
-                        {
-                          "value": 0.4706,
+                          "value": 0.8824,
                           "feedback": "O valor está certo, só que arredondado. Escreva em fração."
                         },
                         {
-                          "value": 0.471,
+                          "value": 0.882,
                           "feedback": "O valor está certo, só que arredondado. Escreva em fração."
                         },
                         {
-                          "value": 0.47,
-                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
-                        },
-                        {
-                          "value": 0.4705,
+                          "value": 0.88,
                           "feedback": "O valor está certo, só que arredondado. Escreva em fração."
                         }
                       ],
-                      "explanation": "A hipotenusa mede 17, porque 8² + 15² = 289. O seno é 8/17."
+                      "explanation": "A hipotenusa mede 17, e o cateto vizinho, 15. O cosseno é 15/17."
                     },
                     "representationTools": "math-board"
                   }
@@ -1927,7 +1884,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 61",
-        "description": "Resolver, conferir e explicar uma relação de trigonometria.",
+        "description": "Resolver, conferir e explicar um problema de razões no triângulo retângulo.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1995,10 +1952,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num triângulo retângulo, os catetos medem 20 e 21. Qual é o seno do ângulo em frente ao cateto 20? Responda com uma fração.",
+                    "prompt": "O seno de um ângulo agudo é 20/29. Qual é a tangente dele? Responda com uma fração.",
                     "hints": [
-                      "O seno é o cateto oposto dividido pela hipotenusa. Primeiro, quanto mede a hipotenusa?",
-                      "20² + 21² = 841, então a hipotenusa mede 29. O cateto oposto mede 20."
+                      "Desenhe o cateto oposto com 20 e a hipotenusa com 29. Quanto mede o outro cateto?",
+                      "29² − 20² = 441. O outro cateto mede 21."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2006,35 +1963,35 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.6896551724137931,
+                      "value": 0.9523809523809523,
                       "tolerance": 1e-9,
                       "misreads": [
                         {
-                          "value": 0.9523809523809523,
-                          "feedback": "Você dividiu um cateto pelo outro, que é a tangente. No seno, embaixo vai a hipotenusa."
-                        },
-                        {
                           "value": 0.7241379310344828,
-                          "feedback": "Esse é o cosseno. O cateto em frente ao ângulo é o de 20."
+                          "feedback": "Esse é o cosseno."
                         },
                         {
-                          "value": 0.6897,
+                          "value": 0.6896551724137931,
+                          "feedback": "Esse é o seno que a pergunta deu."
+                        },
+                        {
+                          "value": 1.05,
+                          "feedback": "Você inverteu. O cateto em frente ao ângulo vai em cima."
+                        },
+                        {
+                          "value": 0.9524,
                           "feedback": "O valor está certo, só que arredondado. Escreva em fração."
                         },
                         {
-                          "value": 0.69,
+                          "value": 0.952,
                           "feedback": "O valor está certo, só que arredondado. Escreva em fração."
                         },
                         {
-                          "value": 0.689,
-                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
-                        },
-                        {
-                          "value": 0.68,
+                          "value": 0.95,
                           "feedback": "O valor está certo, só que arredondado. Escreva em fração."
                         }
                       ],
-                      "explanation": "A hipotenusa mede 29, porque 20² + 21² = 841. O seno é 20/29."
+                      "explanation": "O outro cateto mede √(29² − 20²) = 21. A tangente é 20/21."
                     },
                     "representationTools": "math-board"
                   }
@@ -2105,7 +2062,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 62",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "description": "Resolver, conferir e explicar um problema de volumes.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2173,10 +2130,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco retangular mede 3 por 3 por 2. Qual é o volume dele?",
+                    "prompt": "Uma piscina mede 10 m por 5 m, com 1,4 m de fundo. Quantos mil litros cabem nela? Use 1 m³ = 1.000 litros.",
                     "hints": [
-                      "Calcule a área da base: 3 × 3.",
-                      "A base tem 9. Multiplique pela altura, 2."
+                      "Calcule o volume em m³: 10 × 5 × 1,4.",
+                      "São 50 m² de fundo. Vezes 1,4, dá quantos m³?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2184,27 +2141,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 70,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "9 é a área da base. Falta multiplicar pela altura, 2."
+                          "value": 70000,
+                          "feedback": "70.000 está em litros. A pergunta pede em mil litros."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Você somou as medidas. O volume multiplica as três."
+                          "value": 50,
+                          "feedback": "50 m² é só o fundo. Falta a altura da água."
                         },
                         {
-                          "value": 42,
-                          "feedback": "Essa é a área das seis faces. O volume é o que cabe dentro."
-                        },
-                        {
-                          "value": 12,
-                          "feedback": "Você multiplicou 3 × 2 × 2. São duas medidas 3 e uma medida 2."
+                          "value": 700,
+                          "feedback": "Confira a vírgula em 1,4."
                         }
                       ],
-                      "explanation": "3 × 3 × 2 = 18."
+                      "explanation": "10 × 5 × 1,4 = 70 m³, que são 70 mil litros."
                     },
                     "representationTools": "math-board"
                   }
@@ -2275,7 +2228,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 63",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "description": "Resolver, conferir e explicar um problema de volumes.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2343,10 +2296,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco retangular mede 4 por 4 por 2. Qual é o volume dele?",
+                    "prompt": "Uma pilha reta de 30 cartas ocupa 90 cm³. As cartas são empurradas, e a pilha fica torta. Quantos cm³ ela ocupa agora?",
                     "hints": [
-                      "Calcule a área da base: 4 × 4.",
-                      "A base tem 16. Multiplique pela altura, 2."
+                      "Alguma carta entrou ou saiu da pilha?",
+                      "Cada carta continua do mesmo tamanho."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2354,23 +2307,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 32.0,
+                      "value": 90,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 16,
-                          "feedback": "16 é a área da base. Falta multiplicar pela altura, 2."
+                          "value": 3,
+                          "feedback": "3 cm³ é uma carta só."
                         },
                         {
-                          "value": 10,
-                          "feedback": "Você somou as medidas. O volume multiplica as três."
+                          "value": 45,
+                          "feedback": "Nenhuma carta saiu: o volume não cai pela metade."
                         },
                         {
-                          "value": 64,
-                          "feedback": "Essa é a área das seis faces. O volume é o que cabe dentro."
+                          "value": 180,
+                          "feedback": "Nenhuma carta entrou: o volume não aumenta."
                         }
                       ],
-                      "explanation": "4 × 4 × 2 = 32."
+                      "explanation": "São as mesmas 30 cartas, com a mesma altura: 90 cm³. Essa é a ideia de Cavalieri."
                     },
                     "representationTools": "math-board"
                   }
@@ -2441,7 +2394,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 64",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "description": "Resolver, conferir e explicar um problema de volumes.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2509,10 +2462,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco retangular mede 5 por 5 por 2. Qual é o volume dele?",
+                    "prompt": "As três medidas de uma caixa dobram. O volume fica quantas vezes maior?",
                     "hints": [
-                      "Calcule a área da base: 5 × 5.",
-                      "A base tem 25. Multiplique pela altura, 2."
+                      "Dobre uma medida de cada vez. O que acontece com o volume?",
+                      "São três dobros seguidos: 2 × 2 × 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2520,27 +2473,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 50.0,
+                      "value": 8,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 25,
-                          "feedback": "25 é a área da base. Falta multiplicar pela altura, 2."
+                          "value": 2,
+                          "feedback": "2 vezes é se só uma medida dobrar."
                         },
                         {
-                          "value": 12,
-                          "feedback": "Você somou as medidas. O volume multiplica as três."
+                          "value": 6,
+                          "feedback": "Os três dobros se multiplicam, e não se somam."
                         },
                         {
-                          "value": 90,
-                          "feedback": "Essa é a área das seis faces. O volume é o que cabe dentro."
-                        },
-                        {
-                          "value": 20,
-                          "feedback": "Você multiplicou 5 × 2 × 2. São duas medidas 5 e uma medida 2."
+                          "value": 4,
+                          "feedback": "4 vezes é se só duas medidas dobrarem."
                         }
                       ],
-                      "explanation": "5 × 5 × 2 = 50."
+                      "explanation": "Cada medida que dobra faz o volume dobrar: 2 × 2 × 2 = 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -2611,7 +2560,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 65",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "description": "Resolver, conferir e explicar um problema de volumes.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2679,10 +2628,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco retangular mede 6 por 6 por 2. Qual é o volume dele?",
+                    "prompt": "Um tanque de 40 cm por 25 cm tem água. Uma pedra entra, fica coberta, e a água sobe 3 cm. Qual é o volume da pedra, em cm³?",
                     "hints": [
-                      "Calcule a área da base: 6 × 6.",
-                      "A base tem 36. Multiplique pela altura, 2."
+                      "A água que subiu tem o mesmo volume da pedra.",
+                      "Ela forma um bloco de 40 por 25 por 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2690,27 +2639,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 72.0,
+                      "value": 3000,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 36,
-                          "feedback": "36 é a área da base. Falta multiplicar pela altura, 2."
+                          "value": 1000,
+                          "feedback": "1.000 cm² é só o fundo. Falta a altura que subiu."
                         },
                         {
-                          "value": 14,
-                          "feedback": "Você somou as medidas. O volume multiplica as três."
+                          "value": 68,
+                          "feedback": "Você somou as medidas."
                         },
                         {
                           "value": 120,
-                          "feedback": "Essa é a área das seis faces. O volume é o que cabe dentro."
-                        },
-                        {
-                          "value": 24,
-                          "feedback": "Você multiplicou 6 × 2 × 2. São duas medidas 6 e uma medida 2."
+                          "feedback": "Falta a largura de 25 cm."
                         }
                       ],
-                      "explanation": "6 × 6 × 2 = 72."
+                      "explanation": "A água subiu num bloco de 40 × 25 × 3 = 3.000 cm³. É o volume da pedra."
                     },
                     "representationTools": "math-board"
                   }
@@ -2955,7 +2900,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 67",
-        "description": "Resolver, conferir e explicar uma relação de funcional.",
+        "description": "Resolver, conferir e explicar um problema de funções.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3023,38 +2968,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se f(x) = 3x, quanto vale f(3)?",
-                    "hints": [
-                      "f(3) pede para trocar x por 3. O que quer dizer 3x?",
-                      "3x é 3 vezes x. Quanto é 3 vezes 3?"
-                    ],
+                    "prompt": "Se f(x) = x² − 1, quanto vale f(−3)?",
+                    "hints": ["Primeiro o quadrado: (−3) × (−3).", "(−3)² = 9. Depois tire 1."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 8,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "3x quer dizer 3 vezes x. Você somou 3 e 3."
+                          "value": -10,
+                          "feedback": "(−3)² é positivo: negativo vezes negativo dá positivo."
                         },
                         {
-                          "value": 33,
-                          "feedback": "3x não é o 3 ao lado do 3. É 3 vezes x."
+                          "value": -7,
+                          "feedback": "x² é −3 vezes −3, e não 2 vezes −3."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 é a entrada. Falta multiplicar por 3."
+                          "value": 10,
+                          "feedback": "O 1 é tirado, e não somado."
                         },
                         {
-                          "value": 27,
-                          "feedback": "Você fez 3 × 3 × 3. A regra é 3 vezes x."
+                          "value": 9,
+                          "feedback": "Falta tirar 1."
                         }
                       ],
-                      "explanation": "f(3) = 3 × 3 = 9."
+                      "explanation": "(−3)² = 9, e 9 − 1 = 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -3125,7 +3067,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 68",
-        "description": "Resolver, conferir e explicar uma relação de funcional.",
+        "description": "Resolver, conferir e explicar um problema de função em partes.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3193,10 +3135,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se f(x) = 3x, quanto vale f(4)?",
+                    "prompt": "Um imposto cobra 10% só do que passa de R$ 2.000. Quem ganha R$ 3.500 paga quantos reais?",
                     "hints": [
-                      "f(4) pede para trocar x por 4. O que quer dizer 3x?",
-                      "3x é 3 vezes x. Quanto é 3 vezes 4?"
+                      "Que parte dos 3.500 passa de 2.000?",
+                      "Passam 1.500 reais. Quanto é 10% disso?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3204,27 +3146,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 150,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 7,
-                          "feedback": "3x quer dizer 3 vezes x. Você somou 3 e 4."
+                          "value": 350,
+                          "feedback": "350 é 10% de tudo. O imposto cobra só o que passa de 2.000."
                         },
                         {
-                          "value": 34,
-                          "feedback": "3x não é o 3 ao lado do 4. É 3 vezes x."
+                          "value": 200,
+                          "feedback": "200 é 10% de 2.000, a parte que não paga."
                         },
                         {
-                          "value": 4,
-                          "feedback": "4 é a entrada. Falta multiplicar por 3."
-                        },
-                        {
-                          "value": 64,
-                          "feedback": "Você fez 4 × 4 × 4. A regra é 3 vezes x."
+                          "value": 1500,
+                          "feedback": "1.500 é a parte que paga imposto. Falta calcular 10%."
                         }
                       ],
-                      "explanation": "f(4) = 3 × 4 = 12."
+                      "explanation": "Passam 3.500 − 2.000 = 1.500 reais. 10% disso são 150 reais."
                     },
                     "representationTools": "math-board"
                   }
@@ -3295,7 +3233,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 69",
-        "description": "Resolver, conferir e explicar uma relação de funcional.",
+        "description": "Resolver, conferir e explicar um problema de funções.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3363,38 +3301,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se f(x) = 3x, quanto vale f(5)?",
-                    "hints": [
-                      "f(5) pede para trocar x por 5. O que quer dizer 3x?",
-                      "3x é 3 vezes x. Quanto é 3 vezes 5?"
-                    ],
+                    "prompt": "Se f(x) = 3x, quanto vale f(−4)?",
+                    "hints": ["Troque o x por −4.", "A conta é 3 × (−4). Qual é o sinal?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": -12,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 8,
-                          "feedback": "3x quer dizer 3 vezes x. Você somou 3 e 5."
+                          "value": 12,
+                          "feedback": "3 × (−4) é negativo."
                         },
                         {
-                          "value": 35,
-                          "feedback": "3x não é o 3 ao lado do 5. É 3 vezes x."
+                          "value": -1,
+                          "feedback": "Você somou 3 e −4. O 3x é 3 vezes x."
                         },
                         {
-                          "value": 5,
-                          "feedback": "5 é a entrada. Falta multiplicar por 3."
-                        },
-                        {
-                          "value": 125,
-                          "feedback": "Você fez 5 × 5 × 5. A regra é 3 vezes x."
+                          "value": -7,
+                          "feedback": "O 3x é 3 vezes x."
                         }
                       ],
-                      "explanation": "f(5) = 3 × 5 = 15."
+                      "explanation": "f(−4) = 3 × (−4) = −12."
                     },
                     "representationTools": "math-board"
                   }
@@ -3465,7 +3396,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 70",
-        "description": "Resolver, conferir e explicar uma relação de funcional.",
+        "description": "Resolver, conferir e explicar um problema de função em partes.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3533,10 +3464,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se f(x) = 3x, quanto vale f(6)?",
+                    "prompt": "A água custa R$ 4 por m³ até 10 m³ e R$ 6 por m³ que passar disso. Quantos reais custam 15 m³?",
                     "hints": [
-                      "f(6) pede para trocar x por 6. O que quer dizer 3x?",
-                      "3x é 3 vezes x. Quanto é 3 vezes 6?"
+                      "Quanto custam os 10 primeiros m³?",
+                      "Os 10 primeiros custam 40 reais. Quantos passaram de 10?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3544,27 +3475,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 70,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "3x quer dizer 3 vezes x. Você somou 3 e 6."
+                          "value": 90,
+                          "feedback": "Só o que passa de 10 m³ custa R$ 6."
                         },
                         {
-                          "value": 36,
-                          "feedback": "3x não é o 3 ao lado do 6. É 3 vezes x."
+                          "value": 60,
+                          "feedback": "Os 5 m³ que passaram custam R$ 6, e não R$ 4."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 é a entrada. Falta multiplicar por 3."
-                        },
-                        {
-                          "value": 216,
-                          "feedback": "Você fez 6 × 6 × 6. A regra é 3 vezes x."
+                          "value": 30,
+                          "feedback": "30 reais é só o que passou de 10. Faltam os 10 primeiros."
                         }
                       ],
-                      "explanation": "f(6) = 3 × 6 = 18."
+                      "explanation": "Os 10 primeiros custam 10 × 4 = 40. Os outros 5 custam 5 × 6 = 30. Ao todo, 70 reais."
                     },
                     "representationTools": "math-board"
                   }
@@ -3716,8 +3643,8 @@
                     "solution": {
                       "sampleResponse": "Não. Um número é par quando forma duplas sem sobra. Tirar duas peças tira uma dupla inteira, e a sobra não muda.",
                       "rubric": [
-                        "Disse que par continua par?",
-                        "Expliquei que sai uma dupla, e a sobra não muda?"
+                        "Você disse que um total par continua par?",
+                        "Você disse que saem duas peças, uma dupla inteira?"
                       ],
                       "explanation": "Não. Um número é par quando forma duplas sem sobra. Tirar duas peças tira uma dupla inteira, e a sobra não muda."
                     },
@@ -3871,8 +3798,8 @@
                     "solution": {
                       "sampleResponse": "Ele é listrado. A regra vale para todo cartão triangular, e este é triangular.",
                       "rubric": [
-                        "Disse que o cartão é listrado?",
-                        "Usei a regra dos cartões triangulares?"
+                        "Você disse que o cartão é listrado?",
+                        "Você usou a regra: todo cartão triangular é listrado?"
                       ],
                       "explanation": "Ele é listrado. A regra vale para todo cartão triangular, e este é triangular."
                     },
@@ -3945,7 +3872,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 73",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "description": "Resolver, conferir e explicar um problema de estatística.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4013,10 +3940,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa votação, A teve 3 votos, B teve 3 e C teve 3. Cada pessoa votou uma vez. Quantas pessoas votaram?",
+                    "prompt": "24 das 40 pessoas votaram em A. Quantos por cento são?",
                     "hints": [
-                      "Cada pessoa votou uma vez, então cada voto é uma pessoa.",
-                      "Some os votos de A e de B: 3 + 3. Depois junte os de C."
+                      "10% de 40 são 4 pessoas. Quantos grupos de 4 há em 24?",
+                      "São 6 grupos de 10%."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4024,19 +3951,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 60,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "Faltou somar os votos de C."
+                          "value": 24,
+                          "feedback": "24 é o número de votos. A pergunta pede em cada 100."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 são as opções. A pergunta é quantas pessoas votaram."
+                          "value": 40,
+                          "feedback": "40% não votou em A."
+                        },
+                        {
+                          "value": 166.66666666666666,
+                          "feedback": "Você dividiu 40 por 24. A parte é 24, e o todo é 40."
                         }
                       ],
-                      "explanation": "3 + 3 + 3 = 9."
+                      "explanation": "10% de 40 são 4. Como 24 = 6 × 4, são 60%."
                     },
                     "representationTools": "math-board"
                   }
@@ -4107,7 +4038,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 74",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "description": "Resolver, conferir e explicar um problema de estatística.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4175,10 +4106,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa votação, A teve 4 votos, B teve 4 e C teve 3. Cada pessoa votou uma vez. Quantas pessoas votaram?",
+                    "prompt": "Num gráfico de setores, a opção A tem 60%. Quantos graus tem o setor de A?",
                     "hints": [
-                      "Cada pessoa votou uma vez, então cada voto é uma pessoa.",
-                      "Some os votos de A e de B: 4 + 4. Depois junte os de C."
+                      "A volta inteira tem 360°. Quanto é 10% dela?",
+                      "10% são 36°. E 60%?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4186,27 +4117,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 11.0,
+                      "value": 216,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 8,
-                          "feedback": "Faltou somar os votos de C."
+                          "value": 60,
+                          "feedback": "60 é a porcentagem. A volta inteira tem 360°, e não 100."
                         },
                         {
-                          "value": 7,
-                          "feedback": "Você somou duas barras só. A e B têm a mesma altura, mas são votos diferentes."
+                          "value": 144,
+                          "feedback": "144° é o setor dos outros 40%."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 são as opções. A pergunta é quantas pessoas votaram."
-                        },
-                        {
-                          "value": 4,
-                          "feedback": "4 são os votos só de A."
+                          "value": 36,
+                          "feedback": "36° são só 10%."
                         }
                       ],
-                      "explanation": "4 + 4 + 3 = 11."
+                      "explanation": "10% de 360° são 36°. 60% são 6 × 36 = 216°."
                     },
                     "representationTools": "math-board"
                   }
@@ -4277,7 +4204,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 75",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "description": "Resolver, conferir e explicar um problema de estatística.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4345,10 +4272,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa votação, A teve 5 votos, B teve 5 e C teve 3. Cada pessoa votou uma vez. Quantas pessoas votaram?",
+                    "prompt": "As notas foram 12, 15, 15, 18 e 30. Qual é a média?",
                     "hints": [
-                      "Cada pessoa votou uma vez, então cada voto é uma pessoa.",
-                      "Some os votos de A e de B: 5 + 5. Depois junte os de C."
+                      "Some as cinco notas.",
+                      "A soma é 90. Reparta igualmente entre 5 notas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4356,27 +4283,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 13.0,
+                      "value": 18,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 10,
-                          "feedback": "Faltou somar os votos de C."
+                          "value": 15,
+                          "feedback": "15 é a nota do meio e a que mais aparece. A média reparte a soma."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Você somou duas barras só. A e B têm a mesma altura, mas são votos diferentes."
+                          "value": 90,
+                          "feedback": "90 é a soma. Falta dividir por 5."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 são as opções. A pergunta é quantas pessoas votaram."
-                        },
-                        {
-                          "value": 5,
-                          "feedback": "5 são os votos só de A."
+                          "value": 22.5,
+                          "feedback": "São 5 notas, e o 15 conta duas vezes."
                         }
                       ],
-                      "explanation": "5 + 5 + 3 = 13."
+                      "explanation": "12 + 15 + 15 + 18 + 30 = 90, e 90 ÷ 5 = 18."
                     },
                     "representationTools": "math-board"
                   }
@@ -4447,7 +4370,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 76",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "description": "Resolver, conferir e explicar um problema de estatística.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4515,10 +4438,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa votação, A teve 6 votos, B teve 6 e C teve 3. Cada pessoa votou uma vez. Quantas pessoas votaram?",
+                    "prompt": "As notas foram 12, 15, 15, 18 e 30. Qual é a mediana?",
                     "hints": [
-                      "Cada pessoa votou uma vez, então cada voto é uma pessoa.",
-                      "Some os votos de A e de B: 6 + 6. Depois junte os de C."
+                      "A mediana é o valor do meio, com as notas em ordem.",
+                      "São 5 notas em ordem. Qual é a terceira?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4526,27 +4449,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 15,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 12,
-                          "feedback": "Faltou somar os votos de C."
+                          "value": 18,
+                          "feedback": "18 é a média. A mediana é a nota do meio."
                         },
                         {
-                          "value": 9,
-                          "feedback": "Você somou duas barras só. A e B têm a mesma altura, mas são votos diferentes."
+                          "value": 21,
+                          "feedback": "21 é o meio entre a menor e a maior. Conte as notas."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 são as opções. A pergunta é quantas pessoas votaram."
-                        },
-                        {
-                          "value": 6,
-                          "feedback": "6 são os votos só de A."
+                          "value": 30,
+                          "feedback": "30 é a maior nota."
                         }
                       ],
-                      "explanation": "6 + 6 + 3 = 15."
+                      "explanation": "Em ordem, a terceira das cinco notas é 15. O 30 puxa a média para cima, mas não muda a mediana."
                     },
                     "representationTools": "math-board"
                   }
@@ -4787,7 +4706,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 78",
-        "description": "Resolver, conferir e explicar uma relação de sistemas.",
+        "description": "Resolver, conferir e explicar um problema de sistemas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4855,10 +4774,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "x + y = 11 e x − y = 5. Quanto vale x?",
+                    "prompt": "Num estacionamento há carros e motos. São 20 veículos e 58 rodas. Quantos carros há?",
                     "hints": [
-                      "Escolha dois números que somam 11. A diferença entre eles dá 5?",
-                      "Some as duas linhas: o y some, e fica 2x = 11 + 5."
+                      "Se todos fossem motos, quantas rodas seriam?",
+                      "Seriam 40 rodas. Cada carro no lugar de uma moto põe mais 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4866,31 +4785,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 9,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3,
-                          "feedback": "3 é o valor de y. A pergunta é o x."
+                          "value": 11,
+                          "feedback": "11 são as motos."
                         },
                         {
-                          "value": 16,
-                          "feedback": "16 é a soma das duas linhas, que dá 2x. Falta dividir por 2."
+                          "value": 18,
+                          "feedback": "18 são as rodas a mais. Cada carro põe 2 a mais."
                         },
                         {
-                          "value": 6,
-                          "feedback": "Tirando uma linha da outra você achou 2y = 6. A pergunta é o x."
-                        },
-                        {
-                          "value": 5.5,
-                          "feedback": "Metade de 11 só daria certo se x e y fossem iguais."
-                        },
-                        {
-                          "value": 10,
-                          "feedback": "Com x = 10, y seria 1, e a diferença não daria 5."
+                          "value": 14.5,
+                          "feedback": "58 ÷ 4 só valeria se não houvesse motos."
                         }
                       ],
-                      "explanation": "Somando as duas linhas, 2x = 16. Então x = 8, e y = 3."
+                      "explanation": "Com 20 motos seriam 40 rodas. Faltam 18, e cada carro põe mais 2: são 9 carros."
                     },
                     "representationTools": "math-board"
                   }
@@ -4961,7 +4872,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 79",
-        "description": "Resolver, conferir e explicar uma relação de sistemas.",
+        "description": "Resolver, conferir e explicar um problema de sistemas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5029,10 +4940,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "x + y = 14 e x − y = 4. Quanto vale x?",
+                    "prompt": "Dois números somam 50, e um é o quádruplo do outro. Qual é o maior?",
                     "hints": [
-                      "Escolha dois números que somam 14. A diferença entre eles dá 4?",
-                      "Some as duas linhas: o y some, e fica 2x = 14 + 4."
+                      "Pense no menor como 1 parte. O maior tem quantas partes?",
+                      "São 5 partes iguais que somam 50."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5040,31 +4951,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9,
+                      "value": 40,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 5,
-                          "feedback": "5 é o valor de y. A pergunta é o x."
-                        },
-                        {
-                          "value": 18,
-                          "feedback": "18 é a soma das duas linhas, que dá 2x. Falta dividir por 2."
-                        },
-                        {
                           "value": 10,
-                          "feedback": "Tirando uma linha da outra você achou 2y = 10. A pergunta é o x."
+                          "feedback": "10 é o menor."
                         },
                         {
-                          "value": 7,
-                          "feedback": "Metade de 14 só daria certo se x e y fossem iguais."
+                          "value": 12.5,
+                          "feedback": "Você dividiu 50 por 4. São 5 partes ao todo."
                         },
                         {
-                          "value": 13,
-                          "feedback": "Com x = 13, y seria 1, e a diferença não daria 4."
+                          "value": 46,
+                          "feedback": "46 é 4 a mais, e não 4 vezes."
                         }
                       ],
-                      "explanation": "Somando as duas linhas, 2x = 18. Então x = 9, e y = 5."
+                      "explanation": "São 1 + 4 = 5 partes iguais: 50 ÷ 5 = 10. O maior tem 4 partes: 40."
                     },
                     "representationTools": "math-board"
                   }
@@ -5135,7 +5038,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 80",
-        "description": "Resolver, conferir e explicar uma relação de sistemas.",
+        "description": "Resolver, conferir e explicar um problema de sistemas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5203,10 +5106,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "x + y = 17 e x − y = 7. Quanto vale x?",
+                    "prompt": "3x + 2y = 16 e x − y = 2. Quanto vale x?",
                     "hints": [
-                      "Escolha dois números que somam 17. A diferença entre eles dá 7?",
-                      "Some as duas linhas: o y some, e fica 2x = 17 + 7."
+                      "Da segunda conta, x é 2 a mais que y.",
+                      "Troque x por y + 2 na primeira: 3y + 6 + 2y = 16."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5214,31 +5117,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 4,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 2,
+                          "feedback": "2 é o valor de y."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Com x = 6, o y seria 4, e 3x + 2y daria 26."
+                        },
+                        {
                           "value": 5,
-                          "feedback": "5 é o valor de y. A pergunta é o x."
-                        },
-                        {
-                          "value": 24,
-                          "feedback": "24 é a soma das duas linhas, que dá 2x. Falta dividir por 2."
-                        },
-                        {
-                          "value": 10,
-                          "feedback": "Tirando uma linha da outra você achou 2y = 10. A pergunta é o x."
-                        },
-                        {
-                          "value": 8.5,
-                          "feedback": "Metade de 17 só daria certo se x e y fossem iguais."
-                        },
-                        {
-                          "value": 16,
-                          "feedback": "Com x = 16, y seria 1, e a diferença não daria 7."
+                          "feedback": "Com x = 5, o y seria 3, e 3x + 2y daria 21."
                         }
                       ],
-                      "explanation": "Somando as duas linhas, 2x = 24. Então x = 12, e y = 5."
+                      "explanation": "x = y + 2. Trocando: 5y + 6 = 16, e y = 2. Então x = 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -5479,7 +5374,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 82",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "description": "Resolver, conferir e explicar um problema de funções.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5547,10 +5442,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra o número que entra e depois soma 4. Se entra 3, que número sai?",
+                    "prompt": "Uma máquina dobra o número que entra e depois soma 3. Saiu 17. Que número entrou?",
                     "hints": [
-                      "No quadro, ponha 3 na entrada. O que a máquina faz primeiro?",
-                      "O dobro de 3 é 6. Falta somar 4."
+                      "Volte pelo caminho. Qual foi a última coisa que a máquina fez?",
+                      "Antes de somar 3, ela tinha 14. Que número foi dobrado?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5558,27 +5453,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10,
+                      "value": 7,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 10,
+                          "feedback": "Você tirou 3 no fim. A última conta da máquina foi somar 3: desfaça essa primeiro."
+                        },
+                        {
+                          "value": 37,
+                          "feedback": "37 é o que sai quando entra 17. O 17 já é a saída."
+                        },
+                        {
                           "value": 14,
-                          "feedback": "Você somou 4 antes de dobrar. Primeiro dobre, depois some."
-                        },
-                        {
-                          "value": 6,
-                          "feedback": "Você só dobrou. Falta somar 4."
-                        },
-                        {
-                          "value": 7,
-                          "feedback": "Você só somou. Falta dobrar o número que entrou."
-                        },
-                        {
-                          "value": 13,
-                          "feedback": "Dobrar é multiplicar por 2. Você fez 3 × 3."
+                          "feedback": "14 é o número já dobrado."
                         }
                       ],
-                      "explanation": "Primeiro 2 × 3 = 6. Depois 6 + 4 = 10."
+                      "explanation": "Desfazendo: 17 − 3 = 14, e 14 ÷ 2 = 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -5649,7 +5540,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 83",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "description": "Resolver, conferir e explicar um problema de funções.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5717,10 +5608,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra o número que entra e depois soma 5. Se entra 4, que número sai?",
+                    "prompt": "Uma máquina dobra o número que entra e depois soma 3. Que número sai igual ao que entrou?",
                     "hints": [
-                      "No quadro, ponha 4 na entrada. O que a máquina faz primeiro?",
-                      "O dobro de 4 é 8. Falta somar 5."
+                      "Chame a entrada de x. A saída é 2x + 3. Elas precisam ser iguais.",
+                      "Com números positivos, a saída é sempre maior. Teste negativos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5728,27 +5619,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 13,
+                      "value": -3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 18,
-                          "feedback": "Você somou 5 antes de dobrar. Primeiro dobre, depois some."
+                          "value": 3,
+                          "feedback": "Com 3, sai 9. Teste números negativos."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Você só dobrou. Falta somar 5."
+                          "value": 0,
+                          "feedback": "Com 0, sai 3."
                         },
                         {
-                          "value": 9,
-                          "feedback": "Você só somou. Falta dobrar o número que entrou."
-                        },
-                        {
-                          "value": 21,
-                          "feedback": "Dobrar é multiplicar por 2. Você fez 4 × 4."
+                          "value": -1,
+                          "feedback": "Com −1, sai 1."
                         }
                       ],
-                      "explanation": "Primeiro 2 × 4 = 8. Depois 8 + 5 = 13."
+                      "explanation": "2x + 3 = x dá x = −3. Confira: o dobro de −3 é −6, e −6 + 3 = −3."
                     },
                     "representationTools": "math-board"
                   }
@@ -5819,7 +5706,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 84",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "description": "Resolver, conferir e explicar um problema de funções.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5887,10 +5774,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra o número que entra e depois soma 6. Se entra 2, que número sai?",
+                    "prompt": "A máquina A dobra e depois soma 3. A máquina B soma 3 e depois dobra. Com a mesma entrada, quanto a B dá a mais?",
                     "hints": [
-                      "No quadro, ponha 2 na entrada. O que a máquina faz primeiro?",
-                      "O dobro de 2 é 4. Falta somar 6."
+                      "Teste com 5 nas duas máquinas.",
+                      "Na B, o 3 também é dobrado. Quanto isso acrescenta?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5898,23 +5785,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 16,
-                          "feedback": "Você somou 6 antes de dobrar. Primeiro dobre, depois some."
+                          "value": 0,
+                          "feedback": "Teste com 5: a A dá 13, e a B dá 16."
                         },
                         {
-                          "value": 4,
-                          "feedback": "Você só dobrou. Falta somar 6."
+                          "value": 6,
+                          "feedback": "Na B o 3 vira 6. Mas a A também soma 3."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Você só somou. Falta dobrar o número que entrou."
+                          "value": 2,
+                          "feedback": "Teste com 5 nas duas e compare."
                         }
                       ],
-                      "explanation": "Primeiro 2 × 2 = 4. Depois 4 + 6 = 10."
+                      "explanation": "A dá 2x + 3. B dá 2 × (x + 3) = 2x + 6. A diferença é sempre 3."
                     },
                     "representationTools": "math-board"
                   }

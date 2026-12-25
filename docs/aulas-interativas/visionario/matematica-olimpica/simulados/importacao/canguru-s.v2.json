@@ -7,7 +7,7 @@
   "library": {
     "slug": "avaliacao-canguru-s",
     "title": "Avaliação reservada · Canguru S · 3º EM",
-    "description": "Simulado autoral no formato do Canguru S · 3º ano, na linguagem do Visionário: 30 questões em 3 blocos, com figura, folha de consulta, estimativa antes da conta, plano da prova e do dia, duas voltas e leitura pelo Zappy. Os pontos e o desconto do Canguru ficam só no relatório do adulto. Não é prova oficial nem tem nota de corte.",
+    "description": "Simulado autoral no formato do Canguru S · 3º ano, na linguagem do Visionário: 30 questões em 3 blocos, com figura, folha de consulta, estimativa antes da conta, plano da prova e do dia, duas voltas e leitura pelo Zappy. Os pontos e o desconto do Canguru ficam só no relatório. Não é prova oficial nem tem nota de corte.",
     "curriculumFramework": null
   },
   "activities": [
@@ -17,7 +17,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Simulado · Canguru S · 3º EM",
-        "description": "Simulado autoral no formato do Canguru S · 3º ano, na linguagem do Visionário: 30 questões em 3 blocos, com figura, folha de consulta, estimativa antes da conta, plano da prova e do dia, duas voltas e leitura pelo Zappy. Os pontos e o desconto do Canguru ficam só no relatório do adulto. Não é prova oficial nem tem nota de corte.",
+        "description": "Simulado autoral no formato do Canguru S · 3º ano, na linguagem do Visionário: 30 questões em 3 blocos, com figura, folha de consulta, estimativa antes da conta, plano da prova e do dia, duas voltas e leitura pelo Zappy. Os pontos e o desconto do Canguru ficam só no relatório. Não é prova oficial nem tem nota de corte.",
         "objectives": [
           {
             "key": "objetivo",
@@ -422,7 +422,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-28",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:3pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-intermediario-21:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.1"
@@ -514,7 +514,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-04",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:3pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-basico-02:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.2"
@@ -605,7 +605,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-19",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:3pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-intermediario-29:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.3"
@@ -692,7 +692,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-24",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:3pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-intermediario-09:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.4"
@@ -779,7 +779,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-08",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:3pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-intermediario-12:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.5"
@@ -870,7 +870,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-09",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:3pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-avancado-11:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.6"
@@ -957,7 +957,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-12",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:3pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-intermediario-18:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.7"
@@ -1042,7 +1042,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-18",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:3pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-intermediario-19:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.8"
@@ -1131,7 +1131,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-20",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:3pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-intermediario-22:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.9"
@@ -1222,7 +1222,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-34",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:3pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-intermediario-07:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.10"
@@ -1314,7 +1314,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-07",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:4pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-basico-11:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.11"
@@ -1401,7 +1401,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-31",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:4pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-intermediario-08:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.12"
@@ -1492,7 +1492,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-06",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:4pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-avancado-10:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.13"
@@ -1580,7 +1580,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-26",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:4pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-intermediario-33:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.14"
@@ -1596,30 +1596,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De um farol, um barco está a 5 km e outro a 8 km, e as duas direções formam 60°. Qual é a distância entre os barcos?",
+                    "prompt": "De um farol, um barco está a 7 km e outro a 15 km, e as duas direções formam 60°. Qual é a distância entre os barcos?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "cerca de 9,4 km"
+                          "label": "cerca de 16,6 km"
                         },
                         {
                           "id": "b",
-                          "label": "13 km"
+                          "label": "22 km"
                         },
                         {
                           "id": "c",
-                          "label": "7 km"
+                          "label": "13 km"
                         },
                         {
                           "id": "d",
-                          "label": "cerca de 11,4 km"
+                          "label": "cerca de 19,5 km"
                         },
                         {
                           "id": "e",
-                          "label": "6,5 km"
+                          "label": "11 km"
                         },
                         {
                           "id": "blank",
@@ -1627,19 +1627,19 @@
                         }
                       ],
                       "estimate": {
-                        "bands": ["menos de 5 km", "5 a 8 km", "mais de 8 km"]
+                        "bands": ["menos de 8 km", "8 a 15 km", "mais de 15 km"]
                       }
                     },
                     "solution": {
                       "answerId": "c",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Usou Pitágoras: 5² + 8² = 89. O ângulo é 60°, não 90°.",
-                        "b": "Somou as distâncias. Isso só valeria com os barcos em direções opostas: o terceiro lado é menor que 5 + 8.",
-                        "d": "Trocou o sinal: somou 2 · 5 · 8 · cos 60° em vez de subtrair (√129).",
-                        "e": "Fez a média de 5 e 8. O terceiro lado depende do ângulo."
+                        "a": "Usou Pitágoras: 7² + 15² = 274. O ângulo é 60°, não 90°.",
+                        "b": "Somou as distâncias. Isso só valeria com os barcos em direções opostas: o terceiro lado é menor que 7 + 15.",
+                        "d": "Trocou o sinal: somou 2 · 7 · 15 · cos 60° em vez de subtrair (√379).",
+                        "e": "Fez a média de 7 e 15. O terceiro lado depende do ângulo."
                       },
-                      "explanation": "Baixe a altura do barco de 5 km sobre a direção do outro. Com 60°, o pé fica a 5 · cos 60° = 2,5 km do farol, e a altura mede 5 · sen 60° ≈ 4,33 km. Sobram 8 − 2,5 = 5,5 km. Distância: √(5,5² + 4,33²) ≈ √(30,25 + 18,75) = √49 = 7 km.",
+                      "explanation": "Baixe a altura do barco de 7 km sobre a direção do outro. Com 60°, o pé fica a 7 · cos 60° = 3,5 km do farol, e a altura mede 7 · sen 60° ≈ 6,06 km. Sobram 15 − 3,5 = 11,5 km. Distância: √(11,5² + 6,06²) ≈ √(132,25 + 36,75) = √169 = 13 km.",
                       "errorKindByChoiceId": {
                         "a": "relation",
                         "b": "test",
@@ -1648,21 +1648,21 @@
                       },
                       "alternatePath": {
                         "label": "pela lei dos cossenos",
-                        "text": "d² = 5² + 8² − 2 · 5 · 8 · cos 60° = 25 + 64 − 40 = 49, d = 7 km."
+                        "text": "d² = 7² + 15² − 2 · 7 · 15 · cos 60° = 49 + 225 − 105 = 169, d = 13 km."
                       },
                       "variation": {
                         "prompt": "E se o ângulo fosse 120°?",
-                        "answer": "Cerca de 11,4 km: d² = 89 + 40 = 129. O ângulo maior afasta os barcos."
+                        "answer": "Cerca de 19,5 km: d² = 274 + 105 = 379. O ângulo maior afasta os barcos."
                       },
                       "estimateBand": 1
                     },
                     "figure": {
                       "kind": "explorador",
                       "title": "O farol e os dois barcos",
-                      "description": "Um farol e duas linhas até dois barcos, uma de 5 km e outra de 8 km, com 60° entre elas, fora de escala. A distância entre os barcos, tracejada, tem um ponto de interrogação.",
+                      "description": "Um farol e duas linhas até dois barcos, uma de 7 km e outra de 15 km, com 60° entre elas, fora de escala. A distância entre os barcos, tracejada, tem um ponto de interrogação.",
                       "desenho": "vcs-farol",
                       "valores": {
-                        "lados": ["5 km", "8 km"],
+                        "lados": ["7 km", "15 km"],
                         "angulo": "60°",
                         "pergunta": "?"
                       }
@@ -1671,7 +1671,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-19",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:4pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-intermediario-30:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.15"
@@ -1694,7 +1694,7 @@
                       "choices": [
                         {
                           "id": "a",
-                          "label": "3 000 t"
+                          "label": "3 000 t"
                         },
                         {
                           "id": "b",
@@ -1710,7 +1710,7 @@
                         },
                         {
                           "id": "e",
-                          "label": "3 000 000 t"
+                          "label": "3 000 000 t"
                         },
                         {
                           "id": "blank",
@@ -1718,7 +1718,7 @@
                         }
                       ],
                       "estimate": {
-                        "bands": ["menos de 100 t", "100 a 10 000 t", "mais de 10 000 t"]
+                        "bands": ["menos de 100 t", "100 a 10 000 t", "mais de 10 000 t"]
                       }
                     },
                     "solution": {
@@ -1727,10 +1727,10 @@
                         "blank": "Ficou em branco.",
                         "b": "Multiplicou por 100, a escala do comprimento. A massa acompanha o volume.",
                         "c": "Multiplicou por 100², a escala da área.",
-                        "d": "Contou um fator 10 a menos: 100³ é 1 000 000.",
-                        "e": "Achou 3 000 000 e esqueceu que o resultado estava em quilos: são 3 000 t."
+                        "d": "Contou um fator 10 a menos: 100³ é 1 000 000.",
+                        "e": "Achou 3 000 000 e esqueceu que o resultado estava em quilos: são 3 000 t."
                       },
-                      "explanation": "Pense num cubinho da maquete de 1 cm: no prédio, ele vira um cubo de 100 cm de lado, que tem 100 × 100 × 100 = 1 000 000 cubinhos. A massa também é multiplicada por 1 000 000: 3 000 000 kg = 3 000 t.",
+                      "explanation": "Pense num cubinho da maquete de 1 cm: no prédio, ele vira um cubo de 100 cm de lado, que tem 100 × 100 × 100 = 1 000 000 cubinhos. A massa também é multiplicada por 1 000 000: 3 000 000 kg = 3 000 t.",
                       "errorKindByChoiceId": {
                         "b": "relation",
                         "c": "relation",
@@ -1743,7 +1743,7 @@
                       },
                       "variation": {
                         "prompt": "E na escala 1 : 50?",
-                        "answer": "375 t: 3 kg × 50³ = 375 000 kg."
+                        "answer": "375 t: 3 kg × 50³ = 375 000 kg."
                       },
                       "estimateBand": 1
                     },
@@ -1762,7 +1762,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-15",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:4pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-intermediario-25:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.16"
@@ -1849,7 +1849,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-11",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:4pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-intermediario-19:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.17"
@@ -1935,7 +1935,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-41",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:4pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-avancado-02:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.18"
@@ -2026,7 +2026,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-20",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:4pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-intermediario-23:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.19"
@@ -2131,7 +2131,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-19",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:4pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-intermediario-29:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.20"
@@ -2186,7 +2186,7 @@
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
                         "a": "Usou a pesquisa do site: quem responde lá gosta de jogos e não é da escola. Amostra maior não corrige quem foi escolhido.",
-                        "b": "Juntou as duas pesquisas (8 030 de 10 200). Misturar a amostra viciada com a sorteada estraga a sorteada.",
+                        "b": "Juntou as duas pesquisas (8 030 de 10 200). Misturar a amostra viciada com a sorteada estraga a sorteada.",
                         "c": "Fez a média de 80% e 15%. O site não fala da escola.",
                         "d": "Leu 30 alunos como 30%. São 30 de 200."
                       },
@@ -2222,7 +2222,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-28",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:5pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-intermediario-21:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.21"
@@ -2309,7 +2309,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-25",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:5pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-intermediario-34:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.22"
@@ -2367,12 +2367,12 @@
                       "answerId": "a",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "b": "No B, multiplicou 1,5 por 20. Multiplicar por 1,5 a cada ano é 1,5²⁰ ≈ 3 325.",
+                        "b": "No B, multiplicou 1,5 por 20. Multiplicar por 1,5 a cada ano é 1,5²⁰ ≈ 3 325.",
                         "c": "5,5 m também é impossível: o modelo A acerta o 1º ano, mas não vale por 20 anos.",
                         "d": "No A, esqueceu os 50 cm do nascimento: 25 × 20 = 500 cm.",
                         "e": "1,75 m é a altura que se espera de verdade, não o que os modelos preveem."
                       },
-                      "explanation": "Calcule alguns anos. A: 50, 75, 100, 125… aos 20, 50 + 25 · 20 = 550 cm = 5,5 m. B: 50, 75, 112,5, 168,75… aos 20, 50 · 1,5²⁰ ≈ 166 000 cm, cerca de 1,7 km. Os dois acertam o 1º ano e erram longe dele.",
+                      "explanation": "Calcule alguns anos. A: 50, 75, 100, 125… aos 20, 50 + 25 · 20 = 550 cm = 5,5 m. B: 50, 75, 112,5, 168,75… aos 20, 50 · 1,5²⁰ ≈ 166 000 cm, cerca de 1,7 km. Os dois acertam o 1º ano e erram longe dele.",
                       "errorKindByChoiceId": {
                         "b": "relation",
                         "c": "test",
@@ -2404,7 +2404,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-07",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:5pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-avancado-10:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.23"
@@ -2491,7 +2491,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-10",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:5pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-avancado-14:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.24"
@@ -2582,7 +2582,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-22",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:5pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-avancado-03:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.25"
@@ -2669,7 +2669,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-33",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:5pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-avancado-17:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.26"
@@ -2756,7 +2756,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-08",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:5pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-intermediario-12:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.27"
@@ -2842,7 +2842,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-14",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:5pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-intermediario-27:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.28"
@@ -2901,7 +2901,7 @@
                         "d": "Andou em L: 3 m até o rio, 6 m pela margem e 5 m até B.",
                         "e": "Escolheu o ponto do meio da margem. É perto do menor, mas o melhor ponto fica mais perto de A."
                       },
-                      "explanation": "Teste pontos da margem, medidos a partir do pé de A: em 0 m, o caminho dá 3 + √61 ≈ 10,8; em 3 m, ≈ 10,1; em 2 m, ≈ 10,01. O menor fica perto de 2 m e vale 10 m, como o espelho confirma.",
+                      "explanation": "Teste pontos da margem, medidos a partir do pé de A: em 0 m, o caminho dá 3 + √61 ≈ 10,8; em 3 m, ≈ 10,1; em 2 m, ≈ 10,01; em 2,25 m, 3,75 + 6,25 = 10. O menor vale 10 m.",
                       "errorKindByChoiceId": {
                         "a": "test",
                         "b": "question",
@@ -2910,7 +2910,7 @@
                       },
                       "alternatePath": {
                         "label": "pelo espelho",
-                        "text": "Reflita B no rio: B′ fica 5 m do outro lado. Todo caminho A → rio → B mede o mesmo que A → rio → B′, e o mais curto até B′ é a reta: √(6² + (3 + 5)²) = √100 = 10 m."
+                        "text": "Reflita B no rio: B′ fica 5 m do outro lado. Ir de A ao rio e a B tem o mesmo tamanho que ir de A ao rio e a B′. O menor é a linha reta de A a B′: √(6² + 8²) = 10 m."
                       },
                       "variation": {
                         "prompt": "E se B estivesse a 3 m do rio, como A?",
@@ -2934,7 +2934,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-38",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:5pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-intermediario-24:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.29"
@@ -3020,7 +3020,7 @@
                 },
                 "learning": {
                   "skillKey": "visionario-aula-23",
-                  "problemFamilyKey": "simulado-visionario:canguru-s:5pts",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:treino-intermediario-03:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-s.v2.30"

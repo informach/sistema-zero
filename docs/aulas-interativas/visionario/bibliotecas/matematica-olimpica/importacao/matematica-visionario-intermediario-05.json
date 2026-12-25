@@ -187,7 +187,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 39",
-        "description": "Resolver, conferir e explicar uma relação de recorrencia.",
+        "description": "Resolver, conferir e explicar um problema de sequências.",
         "objectives": [
           {
             "key": "objetivo",
@@ -255,10 +255,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma sequência começa com 1 e 4. Depois, cada termo é a soma dos dois anteriores. Qual é o 5º termo?",
+                    "prompt": "Uma lista começa 3, 5, 9, 17. Cada número é o dobro do anterior menos 1. Qual é o próximo?",
                     "hints": [
-                      "O 3º termo é 1 + 4. Quanto dá?",
-                      "O 4º soma o 2º e o 3º. O 5º soma o 3º e o 4º."
+                      "Dobre o último número da lista.",
+                      "2 × 17 = 34. Falta uma parte da regra."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -266,27 +266,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 14.0,
+                      "value": 33,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "9 é o 4º termo. Falta mais um passo."
+                          "value": 34,
+                          "feedback": "34 é o dobro de 17. Falta tirar 1."
                         },
                         {
-                          "value": 5,
-                          "feedback": "5 é o 3º termo. Faltam dois passos."
+                          "value": 25,
+                          "feedback": "A lista não soma sempre 8. Cada número vem do dobro do anterior."
                         },
                         {
-                          "value": 23,
-                          "feedback": "23 é o 6º termo. Você passou um."
-                        },
-                        {
-                          "value": 13,
-                          "feedback": "Você somou 3 em cada passo. A regra é somar os dois termos anteriores."
+                          "value": 65,
+                          "feedback": "65 é o número depois do próximo."
                         }
                       ],
-                      "explanation": "A sequência é 1, 4, 5, 9, 14."
+                      "explanation": "2 × 17 − 1 = 33."
                     },
                     "representationTools": "math-board"
                   }
@@ -357,7 +353,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 40",
-        "description": "Resolver, conferir e explicar uma relação de recorrencia.",
+        "description": "Resolver, conferir e explicar um problema de sequências.",
         "objectives": [
           {
             "key": "objetivo",
@@ -425,10 +421,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma sequência começa com 1 e 5. Depois, cada termo é a soma dos dois anteriores. Qual é o 5º termo?",
+                    "prompt": "Uma sequência começa em 100 e diminui 7 a cada termo. Em que posição aparece o primeiro termo negativo?",
                     "hints": [
-                      "O 3º termo é 1 + 5. Quanto dá?",
-                      "O 4º soma o 2º e o 3º. O 5º soma o 3º e o 4º."
+                      "Quantas vezes dá para tirar 7 de 100 sem passar do zero?",
+                      "14 vezes leva a 2, e 15 vezes, a −5. Lembre que o 100 é o 1º termo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -436,23 +432,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 17.0,
+                      "value": 16,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 11,
-                          "feedback": "11 é o 4º termo. Falta mais um passo."
+                          "value": 15,
+                          "feedback": "Você tirou 7 quinze vezes, mas o 100 já é o 1º termo."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 é o 3º termo. Faltam dois passos."
+                          "value": 14,
+                          "feedback": "Depois de 14 vezes ainda sobra 2."
                         },
                         {
-                          "value": 28,
-                          "feedback": "28 é o 6º termo. Você passou um."
+                          "value": -5,
+                          "feedback": "−5 é o termo. A pergunta é a posição dele."
                         }
                       ],
-                      "explanation": "A sequência é 1, 5, 6, 11, 17."
+                      "explanation": "100 − 15 × 7 = −5. Como o 100 é o 1º termo, o −5 é o 16º."
                     },
                     "representationTools": "math-board"
                   }
@@ -523,7 +519,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 41",
-        "description": "Resolver, conferir e explicar uma relação de recorrencia.",
+        "description": "Resolver, conferir e explicar um problema de sequência de Fibonacci.",
         "objectives": [
           {
             "key": "objetivo",
@@ -591,10 +587,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma sequência começa com 1 e 6. Depois, cada termo é a soma dos dois anteriores. Qual é o 5º termo?",
+                    "prompt": "Uma escada tem 6 degraus. Você sobe 1 ou 2 degraus por passo. De quantos jeitos dá para chegar ao topo?",
                     "hints": [
-                      "O 3º termo é 1 + 6. Quanto dá?",
-                      "O 4º soma o 2º e o 3º. O 5º soma o 3º e o 4º."
+                      "Conte primeiro com 1, 2, 3 e 4 degraus.",
+                      "São 1, 2, 3 e 5 jeitos. Cada número é a soma dos dois anteriores."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -602,27 +598,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 20.0,
+                      "value": 13,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 13,
-                          "feedback": "13 é o 4º termo. Falta mais um passo."
-                        },
-                        {
-                          "value": 7,
-                          "feedback": "7 é o 3º termo. Faltam dois passos."
-                        },
-                        {
-                          "value": 33,
-                          "feedback": "33 é o 6º termo. Você passou um."
+                          "value": 8,
+                          "feedback": "8 são os jeitos com 5 degraus."
                         },
                         {
                           "value": 21,
-                          "feedback": "Você somou 5 em cada passo. A regra é somar os dois termos anteriores."
+                          "feedback": "21 são os jeitos com 7 degraus."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "A lista não cresce sempre 3. Some os dois anteriores."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o número de degraus."
                         }
                       ],
-                      "explanation": "A sequência é 1, 6, 7, 13, 20."
+                      "explanation": "O último passo vem do degrau 5 ou do 4: 8 + 5 = 13 jeitos."
                     },
                     "representationTools": "math-board"
                   }
@@ -774,9 +770,9 @@
                     "solution": {
                       "sampleResponse": "O próximo ímpar é 2k + 1. A soma fica k² + 2k + 1, que é (k + 1)².",
                       "rubric": [
-                        "Disse qual é o ímpar que entra?",
-                        "Usei k² só para a soma antiga?",
-                        "Cheguei a (k + 1)²?"
+                        "Você disse qual é o ímpar que entra?",
+                        "Você usou k² só para a soma antiga?",
+                        "Você chegou a (k + 1)²?"
                       ],
                       "explanation": "k² + (2k + 1) = (k + 1)²."
                     },
@@ -1019,7 +1015,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 44",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "description": "Resolver, conferir e explicar um problema de combinação com repetição.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1087,10 +1083,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "4 objetos iguais vão para as caixas A, B e C. Uma caixa pode ficar vazia. De quantos jeitos dá para repartir?",
+                    "prompt": "6 objetos iguais vão para as caixas A, B e C. Nenhuma fica vazia. De quantos jeitos dá para repartir?",
                     "hints": [
-                      "Sem nada na caixa A, de quantos jeitos dá para repartir entre B e C?",
-                      "Repita com 1, 2, até 4 na caixa A. Depois some."
+                      "Ponha 1 em cada caixa. Quantos sobram?",
+                      "Sobram 3 para repartir livremente. Esse caso você já contou."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1098,27 +1094,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 10,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 81,
-                          "feedback": "81 trata as peças como diferentes. Elas são iguais."
+                          "value": 28,
+                          "feedback": "28 conta também as repartições com caixa vazia."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "As caixas A, B e C já estão em ordem: não conte duas vezes."
                         },
                         {
                           "value": 3,
-                          "feedback": "Assim nenhuma caixa fica vazia. Aqui pode ficar."
-                        },
-                        {
-                          "value": 5,
-                          "feedback": "5 é só com a caixa A vazia."
-                        },
-                        {
-                          "value": 30,
-                          "feedback": "30 conta cada jeito duas vezes."
+                          "feedback": "3 são os que sobram depois de pôr 1 em cada caixa."
                         }
                       ],
-                      "explanation": "Com 0, 1, 2… até 4 na caixa A, sobram 5 + 4 + 3 + 2 + 1 = 15 jeitos."
+                      "explanation": "Com 1 em cada caixa, sobram 3 objetos. Eles se repartem de 10 jeitos."
                     },
                     "representationTools": "math-board"
                   }
@@ -1189,7 +1181,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 45",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "description": "Resolver, conferir e explicar um problema de combinação com repetição.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1257,10 +1249,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "5 objetos iguais vão para as caixas A, B e C. Uma caixa pode ficar vazia. De quantos jeitos dá para repartir?",
+                    "prompt": "x + y + z = 7, com x, y e z inteiros maiores que zero. Quantas soluções existem?",
                     "hints": [
-                      "Sem nada na caixa A, de quantos jeitos dá para repartir entre B e C?",
-                      "Repita com 1, 2, até 5 na caixa A. Depois some."
+                      "Dê 1 para cada letra. Quanto sobra?",
+                      "Sobram 4 para repartir entre três letras."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1268,23 +1260,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 21.0,
+                      "value": 15,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 243,
-                          "feedback": "243 trata as peças como diferentes. Elas são iguais."
+                          "value": 36,
+                          "feedback": "36 conta também as soluções com zero."
                         },
                         {
-                          "value": 6,
-                          "feedback": "Assim nenhuma caixa fica vazia. Aqui pode ficar."
+                          "value": 4,
+                          "feedback": "4 é o que sobra depois de dar 1 para cada letra."
                         },
                         {
-                          "value": 42,
-                          "feedback": "42 conta cada jeito duas vezes."
+                          "value": 5,
+                          "feedback": "A ordem conta: (1, 1, 5) e (5, 1, 1) são soluções diferentes."
                         }
                       ],
-                      "explanation": "Com 0, 1, 2… até 5 na caixa A, sobram 6 + 5 + 4 + 3 + 2 + 1 = 21 jeitos."
+                      "explanation": "Dando 1 a cada letra, sobram 4. Eles se repartem de 6 × 5 ÷ 2 = 15 jeitos."
                     },
                     "representationTools": "math-board"
                   }
@@ -1355,7 +1347,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 46",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "description": "Resolver, conferir e explicar um problema de combinação com repetição.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1423,10 +1415,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "6 objetos iguais vão para as caixas A, B e C. Uma caixa pode ficar vazia. De quantos jeitos dá para repartir?",
+                    "prompt": "4 objetos iguais vão para 4 caixas diferentes. Uma caixa pode ficar vazia. De quantos jeitos dá para repartir?",
                     "hints": [
-                      "Sem nada na caixa A, de quantos jeitos dá para repartir entre B e C?",
-                      "Repita com 1, 2, até 6 na caixa A. Depois some."
+                      "Quatro caixas pedem quantas barras de separação?",
+                      "São 4 objetos e 3 barras. Escolha os lugares das 3 barras entre 7."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1434,27 +1426,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 28.0,
+                      "value": 35,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 729,
-                          "feedback": "729 trata as peças como diferentes. Elas são iguais."
+                          "value": 256,
+                          "feedback": "256 vale para objetos diferentes. Estes são iguais."
                         },
                         {
-                          "value": 10,
-                          "feedback": "Assim nenhuma caixa fica vazia. Aqui pode ficar."
+                          "value": 15,
+                          "feedback": "15 é com 3 caixas."
                         },
                         {
-                          "value": 7,
-                          "feedback": "7 é só com a caixa A vazia."
+                          "value": 24,
+                          "feedback": "24 põe um objeto em cada caixa, e eles são iguais."
                         },
                         {
-                          "value": 56,
-                          "feedback": "56 conta cada jeito duas vezes."
+                          "value": 1,
+                          "feedback": "As caixas podem ter quantidades diferentes."
                         }
                       ],
-                      "explanation": "Com 0, 1, 2… até 6 na caixa A, sobram 7 + 6 + 5 + 4 + 3 + 2 + 1 = 28 jeitos."
+                      "explanation": "São 7 símbolos na fila, e 3 são barras: 7 × 6 × 5 ÷ 6 = 35."
                     },
                     "representationTools": "math-board"
                   }
@@ -1691,7 +1683,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 48",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "description": "Resolver, conferir e explicar um problema de probabilidade.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1759,10 +1751,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 4 peças A e 4 peças B. Saem duas, sem voltar para a urna. Qual é a chance de as duas serem A? Responda com uma fração.",
+                    "prompt": "Uma urna tem 4 peças A e 4 peças B. Sai uma, ela volta, e sai outra. Qual é a chance de as duas serem A? Responda com uma fração.",
                     "hints": [
-                      "A primeira é A com chance 4/8. Quantas peças A sobram? E quantas ao todo?",
-                      "Multiplique a chance da primeira pela da segunda."
+                      "Qual é a chance de a primeira ser A?",
+                      "A peça volta: a chance da segunda é a mesma."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1770,35 +1762,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.21428571428571427,
-                      "tolerance": 1e-9,
+                      "value": 0.25,
+                      "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 0.25,
-                          "feedback": "Você multiplicou 4/8 por 4/8, como se a primeira peça voltasse para a urna."
+                          "value": 0.21428571428571427,
+                          "feedback": "3/14 vale sem reposição. Aqui a peça volta para a urna."
                         },
                         {
                           "value": 0.5,
-                          "feedback": "Essa é a chance de a primeira ser A. Falta a segunda."
+                          "feedback": "1/2 é a chance de uma só. São duas retiradas."
                         },
                         {
-                          "value": 0.2143,
-                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
-                        },
-                        {
-                          "value": 0.214,
-                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
-                        },
-                        {
-                          "value": 0.21,
-                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
-                        },
-                        {
-                          "value": 0.2142,
-                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                          "value": 1,
+                          "feedback": "As chances se multiplicam, e não se somam."
                         }
                       ],
-                      "explanation": "4/8 × 3/7 = 12/56, que é 3/14."
+                      "explanation": "São duas chances de 1/2: 1/2 × 1/2 = 1/4."
                     },
                     "representationTools": "math-board"
                   }
@@ -1869,7 +1849,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 49",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "description": "Resolver, conferir e explicar um problema de probabilidade.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1937,10 +1917,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 5 peças A e 5 peças B. Saem duas, sem voltar para a urna. Qual é a chance de as duas serem A? Responda com uma fração.",
+                    "prompt": "Uma urna tem 4 peças A e 4 peças B. Saem duas, sem voltar. Qual é a chance de serem de tipos diferentes? Responda com uma fração.",
                     "hints": [
-                      "A primeira é A com chance 5/10. Quantas peças A sobram? E quantas ao todo?",
-                      "Multiplique a chance da primeira pela da segunda."
+                      "A primeira pode ser qualquer uma. Depois dela, quantas sobram?",
+                      "Sobram 7 peças, e 4 são do outro tipo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1948,35 +1928,35 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.2222222222222222,
+                      "value": 0.5714285714285714,
                       "tolerance": 1e-9,
                       "misreads": [
                         {
-                          "value": 0.25,
-                          "feedback": "Você multiplicou 5/10 por 5/10, como se a primeira peça voltasse para a urna."
-                        },
-                        {
                           "value": 0.5,
-                          "feedback": "Essa é a chance de a primeira ser A. Falta a segunda."
+                          "feedback": "1/2 vale se a peça voltasse. Sobram 7, e não 8."
                         },
                         {
-                          "value": 0.4444444444444444,
-                          "feedback": "Essa é a chance da segunda peça. Falta a primeira."
+                          "value": 0.2857142857142857,
+                          "feedback": "A ordem pode ser A e B ou B e A: conte as duas."
                         },
                         {
-                          "value": 0.2222,
+                          "value": 0.42857142857142855,
+                          "feedback": "3/7 é a chance de serem do mesmo tipo."
+                        },
+                        {
+                          "value": 0.5714,
                           "feedback": "O valor está certo, só que arredondado. Escreva em fração."
                         },
                         {
-                          "value": 0.222,
+                          "value": 0.571,
                           "feedback": "O valor está certo, só que arredondado. Escreva em fração."
                         },
                         {
-                          "value": 0.22,
+                          "value": 0.57,
                           "feedback": "O valor está certo, só que arredondado. Escreva em fração."
                         }
                       ],
-                      "explanation": "5/10 × 4/9 = 20/90, que é 2/9."
+                      "explanation": "Depois da primeira sobram 7, e 4 são do outro tipo: 4/7."
                     },
                     "representationTools": "math-board"
                   }
@@ -2047,7 +2027,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 50",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "description": "Resolver, conferir e explicar um problema de valor esperado.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2115,46 +2095,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 6 peças A e 6 peças B. Saem duas, sem voltar para a urna. Qual é a chance de as duas serem A? Responda com uma fração.",
-                    "hints": [
-                      "A primeira é A com chance 6/12. Quantas peças A sobram? E quantas ao todo?",
-                      "Multiplique a chance da primeira pela da segunda."
-                    ],
+                    "prompt": "Uma rifa tem 100 números a R$ 5 cada. O prêmio é de R$ 300. Em média, quantos reais se perde por número comprado?",
+                    "hints": ["Imagine comprar os 100 números.", "Você paga 500 e ganha 300."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.22727272727272727,
-                      "tolerance": 1e-9,
+                      "value": 2,
+                      "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 0.25,
-                          "feedback": "Você multiplicou 6/12 por 6/12, como se a primeira peça voltasse para a urna."
+                          "value": 200,
+                          "feedback": "200 é a perda com os 100 números. Reparta por eles."
                         },
                         {
-                          "value": 0.5,
-                          "feedback": "Essa é a chance de a primeira ser A. Falta a segunda."
+                          "value": 3,
+                          "feedback": "3 reais é o que volta, em média, por número."
                         },
                         {
-                          "value": 0.2273,
-                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
-                        },
-                        {
-                          "value": 0.227,
-                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
-                        },
-                        {
-                          "value": 0.23,
-                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
-                        },
-                        {
-                          "value": 0.22,
-                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                          "value": 5,
+                          "feedback": "5 reais é o preço. Uma parte volta no prêmio."
                         }
                       ],
-                      "explanation": "6/12 × 5/11 = 30/132, que é 5/22."
+                      "explanation": "Com os 100 números, paga 500 e ganha 300. A perda é 200 ÷ 100 = 2 reais por número."
                     },
                     "representationTools": "math-board"
                   }
@@ -2225,7 +2190,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 51",
-        "description": "Resolver, conferir e explicar uma relação de condicional.",
+        "description": "Resolver, conferir e explicar um problema de chance em duas etapas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2293,10 +2258,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma moeda é lançada duas vezes. Qual é a chance de sair pelo menos uma cara?",
+                    "prompt": "Numa escola, 40% dos alunos são do 1º ano, e metade deles almoça ali. Dos outros, 30% almoçam ali. Quantos por cento da escola almoçam ali?",
                     "hints": [
-                      "Escreva os 4 resultados possíveis dos dois lançamentos.",
-                      "Em quantos deles aparece pelo menos uma cara?"
+                      "Pense em 100 alunos. Quantos são do 1º ano?",
+                      "São 40, e 20 deles almoçam ali. Agora faça os outros 60."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2304,23 +2269,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.75,
-                      "tolerance": 1e-9,
+                      "value": 38,
+                      "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 0.25,
-                          "feedback": "1/4 é a chance de não sair nenhuma cara."
+                          "value": 80,
+                          "feedback": "50% e 30% são partes de grupos diferentes. Não dá para somar."
                         },
                         {
-                          "value": 0.5,
-                          "feedback": "1/2 é a chance em um lançamento só. São dois."
+                          "value": 40,
+                          "feedback": "Os dois grupos não têm o mesmo tamanho. A média de 50% e 30% não serve."
                         },
                         {
-                          "value": 1,
-                          "feedback": "Podem sair duas coroas."
+                          "value": 20,
+                          "feedback": "20 são só os alunos do 1º ano. Faltam os outros."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "18 são só os outros. Falta o 1º ano."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "30% é dos outros 60 alunos, e não dos 100."
                         }
                       ],
-                      "explanation": "Dos 4 resultados, só coroa-coroa não serve: 3/4."
+                      "explanation": "De 100 alunos, almoçam 20 do 1º ano e 18 dos outros: 38%."
                     },
                     "representationTools": "math-board"
                   }
@@ -2391,7 +2364,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 52",
-        "description": "Resolver, conferir e explicar uma relação de trigonometria.",
+        "description": "Resolver, conferir e explicar um problema de funções trigonométricas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2459,34 +2432,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois lados de um triângulo medem 6 e formam 30°. Qual é a área?",
-                    "hints": [
-                      "A altura é 6 × sen 30°. O seno de 30° é 1/2.",
-                      "Agora faça base × altura ÷ 2."
-                    ],
+                    "prompt": "A altura da maré é h(t) = 3 + 2 × sen(πt/6), em metros, com t em horas. Qual é a maior altura?",
+                    "hints": ["Qual é o maior valor que o seno pode ter?", "O maior seno é 1."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 18,
-                          "feedback": "Essa é a área do paralelogramo. O triângulo é metade dele."
+                          "value": 3,
+                          "feedback": "3 é a altura no meio, quando o seno é 0."
                         },
                         {
-                          "value": 36,
-                          "feedback": "36 é a área de um quadrado de lado 6."
+                          "value": 1,
+                          "feedback": "1 é a menor altura, quando o seno é −1."
                         },
                         {
-                          "value": 540,
-                          "feedback": "Você pôs o 30 na conta. Quem entra é o seno de 30°."
+                          "value": 2,
+                          "feedback": "2 é quanto a água sobe acima dos 3 m."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "O 6 só diz a velocidade da onda."
                         }
                       ],
-                      "explanation": "A altura é 6 ÷ 2 = 3. A área é 6 × 3 ÷ 2 = 9."
+                      "explanation": "O maior seno é 1: 3 + 2 = 5 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -2557,7 +2531,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 53",
-        "description": "Resolver, conferir e explicar uma relação de trigonometria.",
+        "description": "Resolver, conferir e explicar um problema de funções trigonométricas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2625,10 +2599,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois lados de um triângulo medem 8 e formam 30°. Qual é a área?",
+                    "prompt": "A altura da maré é h(t) = 3 + 2 × sen(πt/6), em metros, com t em horas. De quantas em quantas horas a onda se repete?",
                     "hints": [
-                      "A altura é 8 × sen 30°. O seno de 30° é 1/2.",
-                      "Agora faça base × altura ÷ 2."
+                      "O seno se repete quando a conta de dentro anda 2π.",
+                      "πt/6 = 2π. Quanto vale t?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2636,23 +2610,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 32,
-                          "feedback": "Essa é a área do paralelogramo. O triângulo é metade dele."
+                          "value": 6,
+                          "feedback": "Em 6 horas a onda só chega à metade."
                         },
                         {
-                          "value": 64,
-                          "feedback": "64 é a área de um quadrado de lado 8."
+                          "value": 24,
+                          "feedback": "Em 24 horas há duas ondas inteiras."
                         },
                         {
-                          "value": 960,
-                          "feedback": "Você pôs o 30 na conta. Quem entra é o seno de 30°."
+                          "value": 3,
+                          "feedback": "3 horas é só da metade até o ponto mais alto."
                         }
                       ],
-                      "explanation": "A altura é 8 ÷ 2 = 4. A área é 8 × 4 ÷ 2 = 16."
+                      "explanation": "πt/6 anda 2π quando t = 12. A onda se repete a cada 12 horas."
                     },
                     "representationTools": "math-board"
                   }
@@ -2723,7 +2697,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 54",
-        "description": "Resolver, conferir e explicar uma relação de trigonometria.",
+        "description": "Resolver, conferir e explicar um problema de funções trigonométricas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2791,10 +2765,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois lados de um triângulo medem 10 e formam 30°. Qual é a área?",
+                    "prompt": "A altura da maré é h(t) = 3 + 2 × sen(πt/6), em metros, com t em horas. Em que hora acontece a primeira maré alta?",
                     "hints": [
-                      "A altura é 10 × sen 30°. O seno de 30° é 1/2.",
-                      "Agora faça base × altura ÷ 2."
+                      "O seno é 1 quando a conta de dentro vale π/2.",
+                      "πt/6 = π/2. Quanto vale t?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2802,23 +2776,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 25.0,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 50,
-                          "feedback": "Essa é a área do paralelogramo. O triângulo é metade dele."
+                          "value": 9,
+                          "feedback": "Às 9 horas é a maré mais baixa."
                         },
                         {
-                          "value": 100,
-                          "feedback": "100 é a área de um quadrado de lado 10."
+                          "value": 15,
+                          "feedback": "15 é a segunda maré alta."
                         },
                         {
-                          "value": 1500,
-                          "feedback": "Você pôs o 30 na conta. Quem entra é o seno de 30°."
+                          "value": 6,
+                          "feedback": "Às 6 horas a água voltou aos 3 m."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "Em t = 0, o seno é 0 e a água está em 3 m."
                         }
                       ],
-                      "explanation": "A altura é 10 ÷ 2 = 5. A área é 10 × 5 ÷ 2 = 25."
+                      "explanation": "πt/6 = π/2 quando t = 3. Às 3 horas a água chega a 5 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -2889,7 +2867,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 55",
-        "description": "Resolver, conferir e explicar uma relação de trigonometria.",
+        "description": "Resolver, conferir e explicar um problema de funções trigonométricas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2957,10 +2935,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois lados de um triângulo medem 12 e formam 30°. Qual é a área?",
+                    "prompt": "Uma roda-gigante vai de 2 m até 22 m de altura. A que altura fica o centro dela, em metros?",
                     "hints": [
-                      "A altura é 12 × sen 30°. O seno de 30° é 1/2.",
-                      "Agora faça base × altura ÷ 2."
+                      "O centro fica no meio, entre o ponto mais baixo e o mais alto.",
+                      "Some 2 e 22. Depois ache a metade."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2968,23 +2946,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 36.0,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 72,
-                          "feedback": "Essa é a área do paralelogramo. O triângulo é metade dele."
+                          "value": 10,
+                          "feedback": "10 é o raio. O centro fica 10 m acima do ponto mais baixo."
                         },
                         {
-                          "value": 144,
-                          "feedback": "144 é a área de um quadrado de lado 12."
+                          "value": 11,
+                          "feedback": "O ponto mais baixo não está no chão: está a 2 m."
                         },
                         {
-                          "value": 2160,
-                          "feedback": "Você pôs o 30 na conta. Quem entra é o seno de 30°."
+                          "value": 20,
+                          "feedback": "20 é o diâmetro."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 é a soma. Falta a metade."
                         }
                       ],
-                      "explanation": "A altura é 12 ÷ 2 = 6. A área é 12 × 6 ÷ 2 = 36."
+                      "explanation": "(2 + 22) ÷ 2 = 12 m. Na função da altura, esse é o valor do meio."
                     },
                     "representationTools": "math-board"
                   }
@@ -3225,7 +3207,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 57",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "description": "Resolver, conferir e explicar um problema de volumes.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3293,38 +3275,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pirâmide tem área da base 48 e altura 2. Qual é o volume?",
-                    "hints": [
-                      "Ache antes o volume do prisma: base × altura.",
-                      "Três pirâmides iguais enchem esse prisma."
-                    ],
+                    "prompt": "Uma pilha de moedas tem volume 90 cm³. Empurrada, ela fica torta, com a mesma altura. Qual é o volume agora, em cm³?",
+                    "hints": ["As moedas mudaram?", "São as mesmas moedas, na mesma altura."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 32.0,
+                      "value": 90,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 96,
-                          "feedback": "Esse é o volume do prisma. A pirâmide de mesma base e altura ocupa só uma parte dele."
+                          "value": 45,
+                          "feedback": "Nenhuma moeda saiu."
                         },
                         {
-                          "value": 48,
-                          "feedback": "Você dividiu por 2. Dois não bastam: quantas pirâmides enchem o prisma?"
+                          "value": 30,
+                          "feedback": "Um terço vale para o cone. Aqui são as mesmas moedas."
                         },
                         {
-                          "value": 16,
-                          "feedback": "Faltou multiplicar pela altura."
-                        },
-                        {
-                          "value": 288,
-                          "feedback": "Você multiplicou por 3. A pirâmide é menor que o prisma."
+                          "value": 0,
+                          "feedback": "A pilha continua ocupando espaço."
                         }
                       ],
-                      "explanation": "O prisma tem 48 × 2 = 96. A pirâmide é um terço: 96 ÷ 3 = 32."
+                      "explanation": "Cada fatia tem a mesma área, na mesma altura. O volume não muda: 90. É o princípio de Cavalieri."
                     },
                     "representationTools": "math-board"
                   }
@@ -3395,7 +3370,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 58",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "description": "Resolver, conferir e explicar um problema de volumes.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3463,10 +3438,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pirâmide tem área da base 75 e altura 2. Qual é o volume?",
+                    "prompt": "Um prisma tem 10 de altura. A base é um triângulo retângulo com lados 3, 4 e 5. Qual é o volume?",
                     "hints": [
-                      "Ache antes o volume do prisma: base × altura.",
-                      "Três pirâmides iguais enchem esse prisma."
+                      "Qual é a área da base?",
+                      "O maior lado é a hipotenusa. A área usa os outros dois."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3474,27 +3449,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 50.0,
+                      "value": 60,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 150,
-                          "feedback": "Esse é o volume do prisma. A pirâmide de mesma base e altura ocupa só uma parte dele."
+                          "value": 120,
+                          "feedback": "A base é um triângulo: metade de 3 × 4."
                         },
                         {
-                          "value": 75,
-                          "feedback": "Você dividiu por 2. Dois não bastam: quantas pirâmides enchem o prisma?"
+                          "value": 600,
+                          "feedback": "O 5 não entra na área da base."
                         },
                         {
-                          "value": 25,
-                          "feedback": "Faltou multiplicar pela altura."
+                          "value": 20,
+                          "feedback": "Dividir por 3 vale para a pirâmide."
                         },
                         {
-                          "value": 450,
-                          "feedback": "Você multiplicou por 3. A pirâmide é menor que o prisma."
+                          "value": 100,
+                          "feedback": "A área usa os dois lados que formam o ângulo reto."
                         }
                       ],
-                      "explanation": "O prisma tem 75 × 2 = 150. A pirâmide é um terço: 150 ÷ 3 = 50."
+                      "explanation": "Base: 3 × 4 ÷ 2 = 6. Volume: 6 × 10 = 60."
                     },
                     "representationTools": "math-board"
                   }
@@ -3565,7 +3540,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 59",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "description": "Resolver, conferir e explicar um problema de volumes.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3633,38 +3608,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pirâmide tem área da base 108 e altura 2. Qual é o volume?",
-                    "hints": [
-                      "Ache antes o volume do prisma: base × altura.",
-                      "Três pirâmides iguais enchem esse prisma."
-                    ],
+                    "prompt": "Uma lata tem raio 5 cm e altura 20 cm. Quantos litros cabem nela? Use π ≈ 3,14 e 1 litro = 1.000 cm³.",
+                    "hints": ["Qual é a área do fundo?", "3,14 × 5 × 5 = 78,5. Agora a altura."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 72.0,
+                      "value": 1.57,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 216,
-                          "feedback": "Esse é o volume do prisma. A pirâmide de mesma base e altura ocupa só uma parte dele."
+                          "value": 1570,
+                          "feedback": "1.570 está em cm³. Falta passar para litros."
                         },
                         {
-                          "value": 108,
-                          "feedback": "Você dividiu por 2. Dois não bastam: quantas pirâmides enchem o prisma?"
+                          "value": 0.314,
+                          "feedback": "O raio entra ao quadrado: 5 × 5."
                         },
                         {
-                          "value": 36,
-                          "feedback": "Faltou multiplicar pela altura."
+                          "value": 6.28,
+                          "feedback": "5 é o raio, e não o diâmetro."
                         },
                         {
-                          "value": 648,
-                          "feedback": "Você multiplicou por 3. A pirâmide é menor que o prisma."
+                          "value": 0.157,
+                          "feedback": "1 litro tem 1.000 cm³."
                         }
                       ],
-                      "explanation": "O prisma tem 108 × 2 = 216. A pirâmide é um terço: 216 ÷ 3 = 72."
+                      "explanation": "78,5 × 20 = 1.570 cm³, que são 1,57 litro."
                     },
                     "representationTools": "math-board"
                   }
@@ -3897,7 +3869,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 61",
-        "description": "Resolver, conferir e explicar uma relação de analitica3d.",
+        "description": "Resolver, conferir e explicar um problema de geometria no espaço.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3965,34 +3937,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um ponto sai de (0, 0, 0). A cada segundo, anda 1 em x, 2 em y e 3 em z. Em que segundo x + y + z chega a 24?",
+                    "prompt": "Um ponto sai de (1, 2, 3) e anda 1 em x e 1 em y a cada segundo. O z não muda. Ele chega ao plano z = 5?",
                     "hints": [
-                      "Em 1 segundo, x + y + z cresce 1 + 2 + 3.",
-                      "Quantos segundos leva para chegar a 24?"
+                      "Que coordenada precisa valer 5?",
+                      "Veja o z do ponto depois de alguns segundos."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "o1",
+                          "label": "Não, nunca"
+                        },
+                        {
+                          "id": "o2",
+                          "label": "Sim, em 2 segundos"
+                        },
+                        {
+                          "id": "o3",
+                          "label": "Sim, em 4 segundos"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 4.0,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 24,
-                          "feedback": "24 é o valor de x + y + z. A pergunta é o segundo."
-                        },
-                        {
-                          "value": 6,
-                          "feedback": "6 é quanto a soma cresce em 1 segundo."
-                        },
-                        {
-                          "value": 8,
-                          "feedback": "Você dividiu por 3. A cada segundo a soma cresce 1 + 2 + 3."
-                        }
-                      ],
-                      "explanation": "A soma cresce 6 por segundo: 24 ÷ 6 = 4. O ponto fica em (4, 8, 12)."
+                      "answerId": "o1",
+                      "explanation": "O z é sempre 3. O caminho é paralelo ao plano z = 5, e eles não se encontram.",
+                      "feedbackByChoiceId": {
+                        "o2": "Em 2 segundos ele está em (3, 4, 3). O z continua 3.",
+                        "o3": "Em 4 segundos ele está em (5, 6, 3). O 5 é o x, e não o z."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -4063,7 +4036,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 62",
-        "description": "Resolver, conferir e explicar uma relação de analitica3d.",
+        "description": "Resolver, conferir e explicar um problema de geometria no espaço.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4131,10 +4104,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um ponto sai de (0, 0, 0). A cada segundo, anda 1 em x, 2 em y e 3 em z. Em que segundo x + y + z chega a 30?",
+                    "prompt": "Qual é a distância do ponto (1, 2, 2) até a origem (0, 0, 0)?",
                     "hints": [
-                      "Em 1 segundo, x + y + z cresce 1 + 2 + 3.",
-                      "Quantos segundos leva para chegar a 30?"
+                      "Primeiro ache a distância no chão, sem o z.",
+                      "1 + 4 = 5 no chão. Some o quadrado do z."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4142,23 +4115,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 30,
-                          "feedback": "30 é o valor de x + y + z. A pergunta é o segundo."
+                          "value": 5,
+                          "feedback": "5 é a soma das coordenadas."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 é quanto a soma cresce em 1 segundo."
+                          "value": 9,
+                          "feedback": "9 é o quadrado da distância. Falta a raiz."
                         },
                         {
-                          "value": 10,
-                          "feedback": "Você dividiu por 3. A cada segundo a soma cresce 1 + 2 + 3."
+                          "value": 2.8,
+                          "feedback": "Faltou o x: some 1² também."
                         }
                       ],
-                      "explanation": "A soma cresce 6 por segundo: 30 ÷ 6 = 5. O ponto fica em (5, 10, 15)."
+                      "explanation": "1² + 2² + 2² = 9, e √9 = 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -4229,7 +4202,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 63",
-        "description": "Resolver, conferir e explicar uma relação de analitica3d.",
+        "description": "Resolver, conferir e explicar um problema de geometria no espaço.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4297,30 +4270,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um ponto sai de (0, 0, 0). A cada segundo, anda 1 em x, 2 em y e 3 em z. Em que segundo x + y + z chega a 36?",
-                    "hints": [
-                      "Em 1 segundo, x + y + z cresce 1 + 2 + 3.",
-                      "Quantos segundos leva para chegar a 36?"
-                    ],
+                    "prompt": "O plano 2x + y + z = 10 passa pelo ponto (1, 2, z). Quanto vale z?",
+                    "hints": ["Coloque x = 1 e y = 2 na conta.", "2 + 2 + z = 10."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 6,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 36,
-                          "feedback": "36 é o valor de x + y + z. A pergunta é o segundo."
+                          "value": 7,
+                          "feedback": "O x tem um 2 na frente: 2 × 1."
                         },
                         {
-                          "value": 12,
-                          "feedback": "Você dividiu por 3. A cada segundo a soma cresce 1 + 2 + 3."
+                          "value": 8,
+                          "feedback": "Falta tirar o y."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é 2x + y. Quanto falta para 10?"
                         }
                       ],
-                      "explanation": "A soma cresce 6 por segundo: 36 ÷ 6 = 6. O ponto fica em (6, 12, 18)."
+                      "explanation": "2 × 1 + 2 + z = 10. Então z = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -4391,7 +4365,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 64",
-        "description": "Resolver, conferir e explicar uma relação de funcional.",
+        "description": "Resolver, conferir e explicar um problema de gráficos de funções.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4459,10 +4433,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para inteiros, f(x + y) = f(x) + f(y), e f(1) = 3. Quanto vale f(3)?",
+                    "prompt": "O gráfico de f passa pelo ponto (1, 4). O de g(x) = f(x − 2) + 3 é o mesmo desenho em outro lugar. Quanto vale g(3)?",
                     "hints": [
-                      "2 = 1 + 1, então f(2) = f(1) + f(1) = 6.",
-                      "3 é uma soma de 3 parcelas iguais a 1. Some f(1) esse número de vezes."
+                      "Troque x por 3 em g. Que valor de f aparece?",
+                      "Aparece f(1). O ponto (1, 4) diz quanto ele vale."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4470,23 +4444,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 7,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3,
-                          "feedback": "3 é f(1). Ainda falta chegar a f(3)."
+                          "value": 4,
+                          "feedback": "4 é f(1). Falta somar 3."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 é f(2) = f(1) + f(1). Continue."
+                          "value": 3,
+                          "feedback": "3 é só o que se soma. Falta o valor de f."
                         },
                         {
                           "value": 5,
-                          "feedback": "Você somou 1 em cada passo. A cada passo entra mais um f(1), que vale 3."
+                          "feedback": "O 2 mexe no x, antes de usar f. Depois, só se soma 3."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "O 2 mexe no x, antes de usar f. Depois, só se soma 3."
                         }
                       ],
-                      "explanation": "f(3) é f(1) somado 3 vezes: 3 × 3 = 9."
+                      "explanation": "g(3) = f(3 − 2) + 3 = f(1) + 3 = 4 + 3 = 7. O gráfico andou 2 para a direita e 3 para cima."
                     },
                     "representationTools": "math-board"
                   }
@@ -4557,7 +4535,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 65",
-        "description": "Resolver, conferir e explicar uma relação de funcional.",
+        "description": "Resolver, conferir e explicar um problema de funções.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4625,10 +4603,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para inteiros, f(x + y) = f(x) + f(y), e f(1) = 4. Quanto vale f(4)?",
+                    "prompt": "Uma função cumpre f(x + y) = f(x) × f(y), e f(1) = 2. Quanto vale f(5)?",
                     "hints": [
-                      "2 = 1 + 1, então f(2) = f(1) + f(1) = 8.",
-                      "4 é uma soma de 4 parcelas iguais a 1. Some f(1) esse número de vezes."
+                      "2 é 1 + 1. Então quanto vale f(2)?",
+                      "f(2) = 2 × 2 = 4. Continue somando 1."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4636,23 +4614,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 32,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 4,
-                          "feedback": "4 é f(1). Ainda falta chegar a f(4)."
+                          "value": 10,
+                          "feedback": "A regra multiplica: f(2) = f(1) × f(1)."
                         },
                         {
-                          "value": 8,
-                          "feedback": "8 é f(2) = f(1) + f(1). Continue."
+                          "value": 25,
+                          "feedback": "f(5) junta cinco vezes o f(1), e f(1) é 2."
                         },
                         {
-                          "value": 7,
-                          "feedback": "Você somou 1 em cada passo. A cada passo entra mais um f(1), que vale 4."
+                          "value": 16,
+                          "feedback": "16 é f(4)."
                         }
                       ],
-                      "explanation": "f(4) é f(1) somado 4 vezes: 4 × 4 = 16."
+                      "explanation": "Cada 1 a mais multiplica por 2: 2 × 2 × 2 × 2 × 2 = 32."
                     },
                     "representationTools": "math-board"
                   }
@@ -4723,7 +4701,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 66",
-        "description": "Resolver, conferir e explicar uma relação de funcional.",
+        "description": "Resolver, conferir e explicar um problema de funções.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4791,34 +4769,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para inteiros, f(x + y) = f(x) + f(y), e f(1) = 5. Quanto vale f(5)?",
-                    "hints": [
-                      "2 = 1 + 1, então f(2) = f(1) + f(1) = 10.",
-                      "5 é uma soma de 5 parcelas iguais a 1. Some f(1) esse número de vezes."
-                    ],
+                    "prompt": "Uma função cumpre f(x + 2) = f(x) + 5, e f(1) = 3. Quanto vale f(9)?",
+                    "hints": ["Quanto vale f(3)? E f(5)?", "De 1 até 9 são 4 passos de 2."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 25.0,
+                      "value": 23,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 5,
-                          "feedback": "5 é f(1). Ainda falta chegar a f(5)."
+                          "value": 43,
+                          "feedback": "De 1 até 9 são 8, ou seja, 4 passos de 2."
                         },
                         {
-                          "value": 10,
-                          "feedback": "10 é f(2) = f(1) + f(1). Continue."
+                          "value": 20,
+                          "feedback": "20 é o aumento. Falta somar f(1)."
                         },
                         {
-                          "value": 9,
-                          "feedback": "Você somou 1 em cada passo. A cada passo entra mais um f(1), que vale 5."
+                          "value": 48,
+                          "feedback": "O valor soma 5 a cada passo: não multiplica."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "18 é f(7)."
                         }
                       ],
-                      "explanation": "f(5) é f(1) somado 5 vezes: 5 × 5 = 25."
+                      "explanation": "São 4 passos de 2, e cada um soma 5: 3 + 4 × 5 = 23."
                     },
                     "representationTools": "math-board"
                   }
@@ -4889,7 +4868,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 67",
-        "description": "Resolver, conferir e explicar uma relação de funcional.",
+        "description": "Resolver, conferir e explicar um problema de funções periódicas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4957,34 +4936,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para inteiros, f(x + y) = f(x) + f(y), e f(1) = 6. Quanto vale f(6)?",
-                    "hints": [
-                      "2 = 1 + 1, então f(2) = f(1) + f(1) = 12.",
-                      "6 é uma soma de 6 parcelas iguais a 1. Some f(1) esse número de vezes."
-                    ],
+                    "prompt": "Uma função se repete a cada 6: f(x + 6) = f(x). Se f(2) = 9, quanto vale f(50)?",
+                    "hints": ["Volte de 6 em 6 a partir de 50.", "50 − 8 × 6 = 2."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 36.0,
+                      "value": 9,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 é f(1). Ainda falta chegar a f(6)."
+                          "value": 57,
+                          "feedback": "O valor não soma: ele se repete."
                         },
                         {
-                          "value": 12,
-                          "feedback": "12 é f(2) = f(1) + f(1). Continue."
+                          "value": 72,
+                          "feedback": "O valor não cresce: ele se repete."
                         },
                         {
-                          "value": 11,
-                          "feedback": "Você somou 1 em cada passo. A cada passo entra mais um f(1), que vale 6."
+                          "value": 2,
+                          "feedback": "2 é onde você chega. A pergunta é o valor de f ali."
+                        },
+                        {
+                          "value": 225,
+                          "feedback": "O valor não é proporcional: ele se repete a cada 6."
                         }
                       ],
-                      "explanation": "f(6) é f(1) somado 6 vezes: 6 × 6 = 36."
+                      "explanation": "50 − 48 = 2. Então f(50) = f(2) = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -5136,9 +5116,9 @@
                     "solution": {
                       "sampleResponse": "Não. O 5 é ímpar. Pôr ou tirar 2 mantém o número ímpar. O 12 é par, então nunca aparece.",
                       "rubric": [
-                        "Disse que 5 é ímpar?",
-                        "Mostrei que pôr ou tirar 2 mantém o número ímpar?",
-                        "Comparei com o 12, que é par?"
+                        "Você disse que 5 é ímpar?",
+                        "Você mostrou que pôr ou tirar 2 mantém o número ímpar?",
+                        "Você comparou com o 12, que é par?"
                       ],
                       "explanation": "Não dá. Todas as quantidades são ímpares, e 12 é par."
                     },
@@ -5292,8 +5272,8 @@
                     "solution": {
                       "sampleResponse": "Não. Um cartão quadrado também pode ser listrado. A regra só fala dos triangulares.",
                       "rubric": [
-                        "Respondi que não precisa?",
-                        "Mostrei um cartão listrado de outra forma, sem quebrar a regra?"
+                        "Você disse que ele não precisa ser triangular?",
+                        "Você deu um exemplo, como um quadrado listrado?"
                       ],
                       "explanation": "Não. Pode existir cartão quadrado listrado; isso respeita a regra sobre os triângulos."
                     },
@@ -5366,7 +5346,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 70",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "description": "Resolver, conferir e explicar um problema de leitura crítica de gráficos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5434,10 +5414,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 3, 5 e 10. Qual é a mediana?",
+                    "prompt": "O eixo de um gráfico começa em 90. As barras são 92 e 96, e uma parece 3 vezes a outra. Qual foi o aumento de verdade, em %? Use uma casa decimal.",
                     "hints": [
-                      "Ponha as medidas em ordem.",
-                      "A mediana deixa a mesma quantidade de medidas de cada lado."
+                      "De 92 até 96, quanto aumentou?",
+                      "Aumentou 4. Compare com os 92 do começo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5445,27 +5425,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
-                      "tolerance": 0,
+                      "value": 4.3,
+                      "tolerance": 0.04,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 é a média. A mediana é a medida do meio."
+                          "value": 200,
+                          "feedback": "A barra parece 3 vezes maior só porque o eixo não começa em 0."
                         },
                         {
-                          "value": 7,
-                          "feedback": "7 é a diferença entre a maior e a menor."
+                          "value": 4,
+                          "feedback": "4 é o aumento em pontos. Compare com 92."
                         },
                         {
-                          "value": 18,
-                          "feedback": "18 é a soma das três."
-                        },
-                        {
-                          "value": 10,
-                          "feedback": "10 é a maior medida."
+                          "value": 4.2,
+                          "feedback": "Compare com o valor de antes, 92, e não com 96."
                         }
                       ],
-                      "explanation": "Em ordem, 5 fica no meio: uma medida antes e uma depois."
+                      "explanation": "4 ÷ 92 = 0,0434…, cerca de 4,3%. O eixo cortado exagera a diferença."
                     },
                     "representationTools": "math-board"
                   }
@@ -5536,7 +5512,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 71",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "description": "Resolver, conferir e explicar um problema de pesquisa e amostra.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5604,34 +5580,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 4, 6 e 11. Qual é a mediana?",
+                    "prompt": "Uma pesquisa sobre leitura ouviu 100 alunos na porta da biblioteca. Por que ela não vale para a escola toda?",
                     "hints": [
-                      "Ponha as medidas em ordem.",
-                      "A mediana deixa a mesma quantidade de medidas de cada lado."
+                      "Troque o lugar da pesquisa no quadro.",
+                      "Quem está na biblioteca é parecido com o resto da escola?"
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "o1",
+                          "label": "Quem vai à biblioteca costuma ler mais"
+                        },
+                        {
+                          "id": "o2",
+                          "label": "100 alunos são sempre poucos"
+                        },
+                        {
+                          "id": "o3",
+                          "label": "Só vale perguntar a todos"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 6.0,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 7,
-                          "feedback": "7 é a média. A mediana é a medida do meio."
-                        },
-                        {
-                          "value": 21,
-                          "feedback": "21 é a soma das três."
-                        },
-                        {
-                          "value": 11,
-                          "feedback": "11 é a maior medida."
-                        }
-                      ],
-                      "explanation": "Em ordem, 6 fica no meio: uma medida antes e uma depois."
+                      "answerId": "o1",
+                      "explanation": "O lugar escolheu quem já lê mais. Para valer, a amostra precisa ser sorteada na escola toda.",
+                      "feedbackByChoiceId": {
+                        "o2": "100 alunos sorteados na escola toda já dizem bastante. Olhe quem foi ouvido.",
+                        "o3": "Uma parte bem escolhida já basta. Olhe quem foi ouvido."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -5702,7 +5679,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 72",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "description": "Resolver, conferir e explicar um problema de pesquisa e amostra.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5770,10 +5747,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 5, 7 e 12. Qual é a mediana?",
+                    "prompt": "De 400 pessoas sorteadas, 120 usam bicicleta. A cidade tem 50 mil pessoas. Pela pesquisa, quantas usam bicicleta?",
                     "hints": [
-                      "Ponha as medidas em ordem.",
-                      "A mediana deixa a mesma quantidade de medidas de cada lado."
+                      "Que parte das 400 usa bicicleta?",
+                      "São 30 em cada 100. Quanto é 30% de 50 mil?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5781,23 +5758,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7.0,
+                      "value": 15000,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 8,
-                          "feedback": "8 é a média. A mediana é a medida do meio."
+                          "value": 15,
+                          "feedback": "15 mil: escreva o número inteiro."
                         },
                         {
-                          "value": 24,
-                          "feedback": "24 é a soma das três."
+                          "value": 6000000,
+                          "feedback": "Você multiplicou 120 por 50 mil. Falta dividir por 400."
                         },
                         {
-                          "value": 12,
-                          "feedback": "12 é a maior medida."
+                          "value": 49720,
+                          "feedback": "A pesquisa diz a parte, e não a diferença."
+                        },
+                        {
+                          "value": 12500,
+                          "feedback": "12.500 é um quarto da cidade. 120 de 400 são 30%."
                         }
                       ],
-                      "explanation": "Em ordem, 7 fica no meio: uma medida antes e uma depois."
+                      "explanation": "120 ÷ 400 = 30%. 30% de 50.000 são 15.000 pessoas."
                     },
                     "representationTools": "math-board"
                   }

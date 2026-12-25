@@ -230,7 +230,7 @@
           }
         ]
       ],
-      "ponte": "Uma gráfica reúne 360 folhas em pacotes iguais, sem sobra. Quantos tamanhos inteiros de pacote são possíveis, incluindo 1 e 360?"
+      "ponte": "Uma gráfica faz pacotes iguais com 360 folhas, sem sobra. Cada pacote tem mais de 10 e menos de 40 folhas. Quantos tamanhos servem?"
     },
     {
       "numero": 3,
@@ -2666,7 +2666,7 @@
           }
         ]
       ],
-      "ponte": "Um código de três dígitos admite zero inicial e repetição. Quantos códigos incluem ao menos um 7?"
+      "ponte": "Um código tem três algarismos, de 000 a 999. Em quantos códigos o 7 aparece uma única vez?"
     },
     {
       "numero": 21,
@@ -3714,11 +3714,11 @@
           }
         ]
       ],
-      "ponte": "Duas hastes de 5 m e 8 m formam 60°. Qual é a distância entre as pontas livres?"
+      "ponte": "Duas hastes de 7 m e 15 m formam 60°. Qual é a distância entre as pontas livres?"
     },
     {
       "numero": 31,
-      "titulo": "Construções",
+      "titulo": "Área com seno",
       "rodadas": [
         [
           {
@@ -3811,7 +3811,7 @@
           }
         ]
       ],
-      "ponte": "Duas armações têm hastes de 6 e 10 cm. O ângulo entre elas é 30° numa e 150° na outra. Qual triângulo tem maior área?"
+      "ponte": "Um telhado triangular tem lados de 8 m e 12 m, que formam 30°. Qual é a área dele?"
     },
     {
       "numero": 32,
@@ -3908,7 +3908,7 @@
           }
         ]
       ],
-      "ponte": "Uma embalagem cúbica fechada passa de 3 cm para 6 cm de aresta. Por quanto se multiplica o papel necessário, sem abas?"
+      "ponte": "Uma caixa fechada mede 10 por 10 por 20 cm. Quanto papel cobre as faces, sem sobras?"
     },
     {
       "numero": 33,
@@ -4017,7 +4017,7 @@
           }
         ]
       ],
-      "ponte": "Quantos cones cheios de areia enchem um cilindro de mesma base e mesma altura, sem perdas?"
+      "ponte": "Um tanque tem 2 m por 3 m, com água até 1,5 m de altura. Quantos litros de água há nele?"
     },
     {
       "numero": 34,
@@ -4109,7 +4109,7 @@
           }
         ]
       ],
-      "ponte": "Uma equipe fotografou só a frente de um bloco. A foto mostra um quadrado cheio de 3 por 3. Isso prova que há 27 cubos?"
+      "ponte": "De frente, uma montagem mostra 2 por 2 cubos. De cima, mostra 2 de largura e 3 de fundo. No máximo, quantos cubos ela tem?"
     }
   ]
 }

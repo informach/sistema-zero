@@ -11,7 +11,7 @@ const DADOS_DO_VIDEO = [
  * OBMEP 3 · 2ª fase do Visionário (versão 2): 6 questões em itens, da mais fácil à mais difícil.
  * a e b com resposta em número (4 e 6 pontos, corrigidos na hora); c é um argumento ou um limite em
  * três partes com rótulos próprios (no do modelo: o que o modelo prevê, por que deixa de valer, o que
- * eu mudaria), escrito, desenhado ou falado (10 pontos, nota do responsável pela rubrica). A questão 5
+ * eu mudaria), escrito, desenhado ou falado (10 pontos, revisado com os critérios). A questão 5
  * é a do protótipo (o vídeo que dobra), com os dados do vídeo no Investigue.
  */
 export const OBMEP_3_FASE_2: ProvaDoVisionario = {
@@ -21,8 +21,9 @@ export const OBMEP_3_FASE_2: ProvaDoVisionario = {
   questoes: [
     {
       tipo: 'itens',
-      tema: 'Juros simples e compostos: quando um passa o outro, e a regra dos 70',
+      tema: 'Juros simples e compostos',
       aula: 7,
+      treino: { nivel: 'avancado', jogo: 10, caso: 'recorrencias-5#1' },
       enunciado:
         'Uma dívida começa em 1000 reais. Plano A, juros simples: mais 120 reais por mês. Plano B, juros compostos: mais 10% da dívida anterior.',
       figura: {
@@ -158,8 +159,9 @@ export const OBMEP_3_FASE_2: ProvaDoVisionario = {
     },
     {
       tipo: 'itens',
-      tema: 'Caminhos numa grade com um cruzamento fechado: contar e generalizar',
+      tema: 'Caminhos numa grade',
       aula: 12,
+      treino: { nivel: 'avancado', jogo: 17, caso: 'mo.visionario.caminhos.advanced.3' },
       enunciado:
         'Um robô vai de A a B só para a direita ou para cima. A grade tem 4 quarteirões por 3; o cruzamento P está fechado.',
       figura: {
@@ -284,8 +286,9 @@ export const OBMEP_3_FASE_2: ProvaDoVisionario = {
     },
     {
       tipo: 'itens',
-      tema: 'Ladrilhar com polígonos regulares: os ângulos que fecham 360°',
+      tema: 'Polígonos que cobrem o piso',
       aula: 14,
+      treino: { nivel: 'intermediario', jogo: 27, caso: 'mo.visionario.angulos.intermediate.3' },
       enunciado:
         'Um piso é coberto por peças com forma de polígonos regulares, sem buracos nem sobreposições. Em cada canto, os ângulos das peças que se encontram somam 360°.',
       figura: {
@@ -402,8 +405,9 @@ export const OBMEP_3_FASE_2: ProvaDoVisionario = {
     },
     {
       tipo: 'itens',
-      tema: 'Duas turmas com a mesma média e notas diferentes: o que a média esconde',
+      tema: 'O que a média esconde',
       aula: 28,
+      treino: { nivel: 'intermediario', jogo: 21, caso: 'mo.visionario.conjuntos.intermediate.1' },
       enunciado:
         'Duas turmas de 8 alunos fizeram a mesma prova, com notas de 0 a 10. A figura mostra a nota de cada aluno.',
       figura: {
@@ -524,8 +528,9 @@ export const OBMEP_3_FASE_2: ProvaDoVisionario = {
     },
     {
       tipo: 'itens',
-      tema: 'Um vídeo que dobra a cada dia: o modelo e onde ele deixa de valer',
+      tema: 'Quando o modelo deixa de valer',
       aula: 9,
+      treino: { nivel: 'avancado', jogo: 10, caso: 'recorrencias-5#8' },
       enunciado:
         'Um vídeo teve 100 visualizações no dia 0. Um modelo diz que as visualizações dobram a cada dia.',
       figura: {
@@ -591,11 +596,11 @@ export const OBMEP_3_FASE_2: ProvaDoVisionario = {
         },
         {
           pergunta:
-            'Em que dia o modelo passaria de 200 milhões, a população do Brasil? Isso faz sentido? Explique onde o modelo deixa de valer.',
+            'Em que dia o modelo passa de 200 milhões? Faz sentido? No dia 12, previa 409 600, e o vídeo teve 220 700. Onde ele falha?',
           partes: [
             {
               rotulo: 'O que o modelo prevê',
-              dica: 'Ex.: pelo modelo, passa de 200 milhões no dia …',
+              dica: 'Ex.: pelo modelo, passa de 200 milhões (a população do Brasil) no dia …',
             },
             {
               rotulo: 'Por que deixa de valer',
@@ -618,7 +623,7 @@ export const OBMEP_3_FASE_2: ProvaDoVisionario = {
             afirmacao:
               'Pelo modelo, o vídeo passa de 200 milhões no dia 21: 100 × 2²¹ = 209 715 200, cerca de 210 milhões. No dia 20 seriam 104 857 600.',
             porque:
-              'Não faz sentido. O vídeo não tem como ser visto mais vezes do que há pessoas para ver, e quem já viu deixa de trazer gente nova: o crescimento desacelera. Os dados do vídeo já se afastam do modelo depois do dia 9.',
+              'Não faz sentido. O vídeo não tem como ser visto mais vezes do que há pessoas para ver, e quem já viu deixa de trazer gente nova: o crescimento desacelera. No dia 12, o vídeo teve 220 700, pouco mais da metade dos 409 600 do modelo.',
             conferi:
               'Eu poria um teto: um modelo que começa dobrando e fica cada vez mais lento perto de um limite, como 500 mil. E conferiria a previsão com os dados do vídeo, dia a dia, ajustando o teto.',
           },
@@ -652,8 +657,9 @@ export const OBMEP_3_FASE_2: ProvaDoVisionario = {
     },
     {
       tipo: 'itens',
-      tema: 'Moedas que viram de três em três: conjectura, contraexemplo e o que não muda',
+      tema: 'O que não muda nas jogadas',
       aula: 23,
+      treino: { nivel: 'avancado', jogo: 3, caso: 'laboratorio.l10.invariantes#1' },
       enunciado:
         'Uma fila de moedas começa com todas em cara. Cada jogada vira 3 moedas seguidas da fila.',
       figura: {
@@ -714,7 +720,7 @@ export const OBMEP_3_FASE_2: ProvaDoVisionario = {
         },
         {
           pergunta:
-            'Lia diz: “com um número ímpar de moedas, sempre dá para deixar todas em coroa”. Ela tem razão? Diga o que não muda nas jogadas.',
+            'Debinha diz: “com um número ímpar de moedas, sempre dá para deixar todas em coroa”. Ela tem razão? Diga o que não muda nas jogadas.',
           partes: [
             {
               rotulo: 'O contraexemplo',
@@ -726,22 +732,22 @@ export const OBMEP_3_FASE_2: ProvaDoVisionario = {
             },
             {
               rotulo: 'A minha conjectura',
-              dica: 'Com quantas moedas dá? Diga o que você conjectura no lugar da Lia e como testou.',
+              dica: 'Com quantas moedas dá? Diga o que você conjectura no lugar da de Debinha e como testou.',
             },
           ],
           respostaModelo: {
             afirmacao:
-              'Lia não tem razão. Com 5 moedas, que é ímpar, não dá para deixar todas em coroa.',
+              'Debinha não tem razão. Com 5 moedas, que é ímpar, não dá para deixar todas em coroa.',
             porque:
               'Pinte as posições com 3 cores, em sequência: vermelho, azul, verde, vermelho, azul… Três moedas seguidas têm sempre uma de cada cor, então cada jogada vira exatamente uma moeda de cada cor. O que não muda: os números de coroas das três cores são sempre todos pares ou todos ímpares (no começo, 0, 0 e 0). Com 5 moedas, todas em coroa dariam 2 vermelhas, 2 azuis e 1 verde: par, par e ímpar. Impossível.',
             conferi:
-              'No lugar da de Lia, conjecturo: dá exatamente quando o número de moedas é múltiplo de 3. Com 3, 6 e 9 dá, virando blocos lado a lado (e 6 é par). Com 7, as cores ficam 3, 2 e 2, e não dá.',
+              'No lugar da de Debinha, conjecturo: dá exatamente quando o número de moedas é múltiplo de 3. Com 3, 6 e 9 dá, virando blocos lado a lado (e 6 é par). Com 7, as cores ficam 3, 2 e 2, e não dá.',
           },
           rubrica: {
             dez: 'Dá um contraexemplo (5 ou 7 moedas), mostra o que não muda (as cores, ou a conta da esquerda para a direita) e por que isso impede, e propõe e testa uma conjectura melhor (múltiplos de 3).',
             seis: 'Dá o contraexemplo só com tentativas, sem mostrar o que não muda; ou mostra o que não muda sem propor uma conjectura melhor.',
-            dois: 'Só diz que Lia está errada, sem caso nem motivo.',
-            zero: 'Em branco, ou concorda com Lia porque testou 3 e 9 moedas.',
+            dois: 'Só diz que Debinha está errada, sem caso nem motivo.',
+            zero: 'Em branco, ou concorda com Debinha porque testou 3 e 9 moedas.',
           },
           outroCaminho: {
             rotulo: 'da esquerda para a direita',
@@ -750,8 +756,8 @@ export const OBMEP_3_FASE_2: ProvaDoVisionario = {
           },
           comparar: {
             respostas: [
-              'Lia erra: com 5 moedas não consegui. Tentei vários jeitos e sempre sobra uma em cara. Acho que só dá com 3, 6, 9…',
-              'Lia erra: com 5 não dá. Pintei as posições de 3 cores; cada jogada vira uma de cada cor, então as coroas das três cores ficam todas pares ou todas ímpares. Com 5, seriam 2, 2 e 1. Acho que só dá com múltiplos de 3: testei 6 e 9.',
+              'Debinha erra: com 5 moedas não consegui. Tentei vários jeitos e sempre sobra uma em cara. Acho que só dá com 3, 6, 9…',
+              'Debinha erra: com 5 não dá. Pintei as posições de 3 cores; cada jogada vira uma de cada cor, então as coroas das três cores ficam todas pares ou todas ímpares. Com 5, seriam 2, 2 e 1. Acho que só dá com múltiplos de 3: testei 6 e 9.',
             ],
             melhor: 1,
             porque:

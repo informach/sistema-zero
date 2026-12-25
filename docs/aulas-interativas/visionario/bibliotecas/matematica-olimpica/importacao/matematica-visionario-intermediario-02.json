@@ -1246,9 +1246,9 @@
                     "solution": {
                       "sampleResponse": "Substituir x = 1 transforma cada termo aₖxᵏ em aₖ, porque 1 elevado a qualquer expoente é 1. Somando todos os termos, p(1) = a₀ + a₁ + ... + aₙ, que é a soma dos coeficientes.",
                       "rubric": [
-                        "Troquei x por 1?",
-                        "Disse que 1 elevado a qualquer expoente é 1?",
-                        "Concluí que sobra a soma dos coeficientes?"
+                        "Você trocou x por 1?",
+                        "Você disse que 1 elevado a qualquer expoente é 1?",
+                        "Você concluiu que sobra a soma dos coeficientes?"
                       ],
                       "explanation": "Com x = 1, toda potência de x vale 1. Sobram só os coeficientes, somados."
                     },
@@ -1848,9 +1848,9 @@
                     "solution": {
                       "sampleResponse": "Substituir x = 1 transforma cada termo aₖxᵏ em aₖ, porque 1 elevado a qualquer expoente é 1. Somando todos os termos, p(1) = a₀ + a₁ + ... + aₙ, que é a soma dos coeficientes.",
                       "rubric": [
-                        "Troquei x por 1?",
-                        "Disse que 1 elevado a qualquer expoente é 1?",
-                        "Concluí que sobra a soma dos coeficientes?"
+                        "Você trocou x por 1?",
+                        "Você disse que 1 elevado a qualquer expoente é 1?",
+                        "Você concluiu que sobra a soma dos coeficientes?"
                       ],
                       "explanation": "Com x = 1, toda potência de x vale 1. Sobram só os coeficientes, somados."
                     },
@@ -2625,9 +2625,9 @@
                     "solution": {
                       "sampleResponse": "Uso a² − b² = (a − b)(a + b) com a = 101 e b = 99: (101 − 99)(101 + 99) = 2 × 200 = 400. Funciona porque expandir (a − b)(a + b) dá a² + ab − ab − b², e os termos do meio se cancelam.",
                       "rubric": [
-                        "Usei (101 − 99) × (101 + 99)?",
-                        "Cheguei a 400?",
-                        "Mostrei por que os termos do meio somem?"
+                        "Você usou (101 − 99) × (101 + 99)?",
+                        "Você chegou a 400?",
+                        "Você mostrou por que os termos do meio somem?"
                       ],
                       "explanation": "(101 − 99) × (101 + 99) = 2 × 200 = 400. Abrindo (a − b)(a + b), + ab e − ab se cancelam."
                     },
@@ -3212,9 +3212,9 @@
                     "solution": {
                       "sampleResponse": "Uso a² − b² = (a − b)(a + b) com a = 101 e b = 99: (101 − 99)(101 + 99) = 2 × 200 = 400. Funciona porque expandir (a − b)(a + b) dá a² + ab − ab − b², e os termos do meio se cancelam.",
                       "rubric": [
-                        "Usei (101 − 99) × (101 + 99)?",
-                        "Cheguei a 400?",
-                        "Mostrei por que os termos do meio somem?"
+                        "Você usou (101 − 99) × (101 + 99)?",
+                        "Você chegou a 400?",
+                        "Você mostrou por que os termos do meio somem?"
                       ],
                       "explanation": "(101 − 99) × (101 + 99) = 2 × 200 = 400. Abrindo (a − b)(a + b), + ab e − ab se cancelam."
                     },
@@ -9492,35 +9492,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "x, 6 e 18 estão em PG, nessa ordem. Quanto vale x?",
+                    "prompt": "R$ 1.000 rendem 10% ao mês. Depois de 3 meses, juros sobre juros dão quantos reais a mais que juros simples?",
                     "hints": [
-                      "De 6 para 18, multiplica por quanto?",
-                      "De x para 6, multiplica pelo mesmo número."
+                      "Juros simples: são 100 reais por mês. Quanto dá em 3 meses?",
+                      "Juros sobre juros: 1.000, 1.100, 1.210… Qual é o próximo?"
                     ],
-                    "kind": "choice",
+                    "kind": "numeric",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-6b2450907b1466231266403f",
-                          "label": "−6"
-                        },
-                        {
-                          "id": "opcao-4e07408562bedb8b60ce05c1",
-                          "label": "3"
-                        },
-                        {
-                          "id": "opcao-d4735e3a265e16eee03f5971",
-                          "label": "2"
-                        }
-                      ]
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "answerId": "opcao-d4735e3a265e16eee03f5971",
-                      "explanation": "A razão é 18 ÷ 6 = 3. Então x = 6 ÷ 3 = 2.",
-                      "feedbackByChoiceId": {
-                        "opcao-6b2450907b1466231266403f": "De −6 para 6 multiplica por −1. De 6 para 18, por 3. A razão tem de ser a mesma.\n\nA razão é 18 ÷ 6 = 3. Então x = 6 ÷ 3 = 2.",
-                        "opcao-4e07408562bedb8b60ce05c1": "3 é a razão. O x é o termo que vem antes do 6.\n\nA razão é 18 ÷ 6 = 3. Então x = 6 ÷ 3 = 2."
-                      }
+                      "value": 31,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 331,
+                          "feedback": "331 é todo o juro sobre juro. Compare com os 300 do simples."
+                        },
+                        {
+                          "value": 300,
+                          "feedback": "300 é o juro simples. Falta comparar."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é a diferença no segundo mês."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "No segundo mês, os juros já rendem sobre 1.100."
+                        }
+                      ],
+                      "explanation": "Simples: 1.300. Sobre juros: 1.100, 1.210, 1.331. A diferença é 31 reais."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -9734,9 +9737,9 @@
                     "solution": {
                       "sampleResponse": "O primeiro termo já está na posição 1 sem nenhum salto. Para ir da posição 1 até a posição 20 dou 19 passos, um entre cada par de termos vizinhos. Por isso a₂₀ = a₁ + 19r. Usar 20 saltos me levaria ao 21º termo.",
                       "rubric": [
-                        "Disse que o 1º termo não precisa de salto?",
-                        "Mostrei um exemplo pequeno?",
-                        "Concluí que são 19?"
+                        "Você disse que o 1º termo não precisa de salto?",
+                        "Você mostrou um exemplo pequeno?",
+                        "Você concluiu que são 19?"
                       ],
                       "explanation": "O 1º termo já está no lugar, sem salto. Do 1º ao 20º são 19 passos: a₂₀ = a₁ + 19r."
                     },
@@ -10086,35 +10089,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "x, 6 e 18 estão em PG, nessa ordem. Quanto vale x?",
+                    "prompt": "R$ 1.000 rendem 10% ao mês. Depois de 3 meses, juros sobre juros dão quantos reais a mais que juros simples?",
                     "hints": [
-                      "De 6 para 18, multiplica por quanto?",
-                      "De x para 6, multiplica pelo mesmo número."
+                      "Juros simples: são 100 reais por mês. Quanto dá em 3 meses?",
+                      "Juros sobre juros: 1.000, 1.100, 1.210… Qual é o próximo?"
                     ],
-                    "kind": "choice",
+                    "kind": "numeric",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-6b2450907b1466231266403f",
-                          "label": "−6"
-                        },
-                        {
-                          "id": "opcao-4e07408562bedb8b60ce05c1",
-                          "label": "3"
-                        },
-                        {
-                          "id": "opcao-d4735e3a265e16eee03f5971",
-                          "label": "2"
-                        }
-                      ]
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "answerId": "opcao-d4735e3a265e16eee03f5971",
-                      "explanation": "A razão é 18 ÷ 6 = 3. Então x = 6 ÷ 3 = 2.",
-                      "feedbackByChoiceId": {
-                        "opcao-6b2450907b1466231266403f": "De −6 para 6 multiplica por −1. De 6 para 18, por 3. A razão tem de ser a mesma.\n\nA razão é 18 ÷ 6 = 3. Então x = 6 ÷ 3 = 2.",
-                        "opcao-4e07408562bedb8b60ce05c1": "3 é a razão. O x é o termo que vem antes do 6.\n\nA razão é 18 ÷ 6 = 3. Então x = 6 ÷ 3 = 2."
-                      }
+                      "value": 31,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 331,
+                          "feedback": "331 é todo o juro sobre juro. Compare com os 300 do simples."
+                        },
+                        {
+                          "value": 300,
+                          "feedback": "300 é o juro simples. Falta comparar."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é a diferença no segundo mês."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "No segundo mês, os juros já rendem sobre 1.100."
+                        }
+                      ],
+                      "explanation": "Simples: 1.300. Sobre juros: 1.100, 1.210, 1.331. A diferença é 31 reais."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -10328,9 +10334,9 @@
                     "solution": {
                       "sampleResponse": "O primeiro termo já está na posição 1 sem nenhum salto. Para ir da posição 1 até a posição 20 dou 19 passos, um entre cada par de termos vizinhos. Por isso a₂₀ = a₁ + 19r. Usar 20 saltos me levaria ao 21º termo.",
                       "rubric": [
-                        "Disse que o 1º termo não precisa de salto?",
-                        "Mostrei um exemplo pequeno?",
-                        "Concluí que são 19?"
+                        "Você disse que o 1º termo não precisa de salto?",
+                        "Você mostrou um exemplo pequeno?",
+                        "Você concluiu que são 19?"
                       ],
                       "explanation": "O 1º termo já está no lugar, sem salto. Do 1º ao 20º são 19 passos: a₂₀ = a₁ + 19r."
                     },
@@ -11122,9 +11128,9 @@
                     "solution": {
                       "sampleResponse": "A lei dos cossenos diz a² = b² + c² − 2bc·cos A. Se A = 90°, cos A = 0 e o último termo some: a² = b² + c². Esse é exatamente Pitágoras, com a como hipotenusa. A lei dos cossenos corrige Pitágoras quando o ângulo não é reto.",
                       "rubric": [
-                        "Escrevi a lei dos cossenos?",
-                        "Usei cos 90° = 0?",
-                        "Mostrei que sobra a² = b² + c²?"
+                        "Você escreveu a lei dos cossenos?",
+                        "Você usou cos 90° = 0?",
+                        "Você mostrou que sobra a² = b² + c²?"
                       ],
                       "explanation": "Com A = 90°, cos A = 0. O último termo some, e sobra a² = b² + c²."
                     },
@@ -11732,9 +11738,9 @@
                     "solution": {
                       "sampleResponse": "A lei dos cossenos diz a² = b² + c² − 2bc·cos A. Se A = 90°, cos A = 0 e o último termo some: a² = b² + c². Esse é exatamente Pitágoras, com a como hipotenusa. A lei dos cossenos corrige Pitágoras quando o ângulo não é reto.",
                       "rubric": [
-                        "Escrevi a lei dos cossenos?",
-                        "Usei cos 90° = 0?",
-                        "Mostrei que sobra a² = b² + c²?"
+                        "Você escreveu a lei dos cossenos?",
+                        "Você usou cos 90° = 0?",
+                        "Você mostrou que sobra a² = b² + c²?"
                       ],
                       "explanation": "Com A = 90°, cos A = 0. O último termo some, e sobra a² = b² + c²."
                     },
@@ -12531,9 +12537,9 @@
                     "solution": {
                       "sampleResponse": "A área é ½ × 5 × 7 × sen do ângulo entre os lados. sen 150° = sen(180° − 30°) = sen 30° = 1/2. Nos dois casos a área é ½ × 35 × ½ = 8,75. Os triângulos são diferentes, mas a altura relativa ao lado 5 é a mesma, 7 × ½.",
                       "rubric": [
-                        "Usei a área com o seno do ângulo?",
-                        "Disse que sen 30° e sen 150° são iguais?",
-                        "Cheguei à mesma área, 8,75?"
+                        "Você usou a área com o seno do ângulo?",
+                        "Você disse que sen 30° e sen 150° são iguais?",
+                        "Você chegou à mesma área, 8,75?"
                       ],
                       "explanation": "sen 30° = sen 150° = 1/2. Nos dois, a área é 5 × 7 × 1/2 ÷ 2 = 8,75."
                     },
@@ -13140,9 +13146,9 @@
                     "solution": {
                       "sampleResponse": "A área é ½ × 5 × 7 × sen do ângulo entre os lados. sen 150° = sen(180° − 30°) = sen 30° = 1/2. Nos dois casos a área é ½ × 35 × ½ = 8,75. Os triângulos são diferentes, mas a altura relativa ao lado 5 é a mesma, 7 × ½.",
                       "rubric": [
-                        "Usei a área com o seno do ângulo?",
-                        "Disse que sen 30° e sen 150° são iguais?",
-                        "Cheguei à mesma área, 8,75?"
+                        "Você usou a área com o seno do ângulo?",
+                        "Você disse que sen 30° e sen 150° são iguais?",
+                        "Você chegou à mesma área, 8,75?"
                       ],
                       "explanation": "sen 30° = sen 150° = 1/2. Nos dois, a área é 5 × 7 × 1/2 ÷ 2 = 8,75."
                     },
@@ -13385,38 +13391,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois lados de um triângulo medem 4 e formam 120°. Quanto vale o quadrado do terceiro lado?",
+                    "prompt": "Um avião sobe em linha reta, com 30° em relação ao chão. Depois de andar 800 m, a que altura está, em metros?",
                     "hints": [
-                      "Lei dos cossenos: a² = 4² + 4² − 2 × 4 × 4 × cos 120°.",
-                      "cos 120° é −1/2. O último termo vira soma ou subtração?"
+                      "O caminho é a hipotenusa. A altura fica em frente ao ângulo.",
+                      "O seno de 30° é 0,5."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 48,
+                      "value": 400,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 16,
-                          "feedback": "16 usa cos 120° = 1/2. Confira o sinal do cosseno."
+                          "value": 693,
+                          "feedback": "693 é a distância no chão, que usa o cosseno."
                         },
                         {
-                          "value": 32,
-                          "feedback": "Você usou Pitágoras. O ângulo não é reto."
+                          "value": 800,
+                          "feedback": "800 é o caminho inclinado."
                         },
                         {
-                          "value": 6.93,
-                          "feedback": "6,93 é o lado. A pergunta é o quadrado dele."
+                          "value": 1600,
+                          "feedback": "A altura é menor que o caminho."
                         },
                         {
-                          "value": 6.9,
-                          "feedback": "6,9 é o lado. A pergunta é o quadrado dele."
+                          "value": 240,
+                          "feedback": "O seno de 30° é 0,5, e não 0,3."
                         }
                       ],
-                      "explanation": "a² = 16 + 16 − 32 × (−1/2) = 48."
+                      "explanation": "800 × 0,5 = 400 m."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -13584,38 +13590,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois lados de um triângulo medem 4 e formam 120°. Quanto vale o quadrado do terceiro lado?",
+                    "prompt": "Um avião sobe em linha reta, com 30° em relação ao chão. Depois de andar 800 m, a que altura está, em metros?",
                     "hints": [
-                      "Lei dos cossenos: a² = 4² + 4² − 2 × 4 × 4 × cos 120°.",
-                      "cos 120° é −1/2. O último termo vira soma ou subtração?"
+                      "O caminho é a hipotenusa. A altura fica em frente ao ângulo.",
+                      "O seno de 30° é 0,5."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 48,
+                      "value": 400,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 16,
-                          "feedback": "16 usa cos 120° = 1/2. Confira o sinal do cosseno."
+                          "value": 693,
+                          "feedback": "693 é a distância no chão, que usa o cosseno."
                         },
                         {
-                          "value": 32,
-                          "feedback": "Você usou Pitágoras. O ângulo não é reto."
+                          "value": 800,
+                          "feedback": "800 é o caminho inclinado."
                         },
                         {
-                          "value": 6.93,
-                          "feedback": "6,93 é o lado. A pergunta é o quadrado dele."
+                          "value": 1600,
+                          "feedback": "A altura é menor que o caminho."
                         },
                         {
-                          "value": 6.9,
-                          "feedback": "6,9 é o lado. A pergunta é o quadrado dele."
+                          "value": 240,
+                          "feedback": "O seno de 30° é 0,5, e não 0,3."
                         }
                       ],
-                      "explanation": "a² = 16 + 16 − 32 × (−1/2) = 48."
+                      "explanation": "800 × 0,5 = 400 m."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",

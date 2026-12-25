@@ -17,7 +17,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 03",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Resolver, conferir e explicar um problema de princípio da casa dos pombos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você espalha peças em 4 caixas, como quiser. No mínimo, quantas peças garantem 4 ou mais numa mesma caixa?",
+                    "prompt": "Um baralho tem 4 naipes, com 13 cartas cada. No mínimo, quantas cartas você tira para ter certeza de 5 do mesmo naipe?",
                     "hints": [
-                      "Tente evitar: ponha 3 peças em cada caixa. Quantas são?",
-                      "E a próxima peça, onde ela cai?"
+                      "Qual é o maior número de cartas sem ter 5 iguais?",
+                      "São 4 de cada naipe. E a próxima?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,23 +96,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 13.0,
+                      "value": 17,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 12,
-                          "feedback": "Com 12 peças, cada caixa pode ficar com 3. Ainda não há quatro juntas."
-                        },
-                        {
                           "value": 16,
-                          "feedback": "16 põe quatro em todas. Basta uma caixa com quatro."
+                          "feedback": "Com 16, pode haver 4 de cada naipe."
                         },
                         {
-                          "value": 4,
-                          "feedback": "4 peças podem cair em caixas diferentes."
+                          "value": 20,
+                          "feedback": "20 passa do mínimo. Pense no pior caso: 4 de cada."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 cartas podem ser de naipes diferentes."
+                        },
+                        {
+                          "value": 53,
+                          "feedback": "Você não precisa tirar o baralho todo."
                         }
                       ],
-                      "explanation": "12 peças ainda cabem com 3 em cada caixa. A próxima forma um grupo de quatro."
+                      "explanation": "No pior caso saem 4 de cada naipe: 16 cartas. A 17ª completa 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -183,7 +187,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 04",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Resolver, conferir e explicar um problema de princípio da casa dos pombos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -251,10 +255,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você espalha peças em 5 caixas, como quiser. No mínimo, quantas peças garantem 4 ou mais numa mesma caixa?",
+                    "prompt": "No mínimo, quantas pessoas garantem que 3 delas fazem aniversário no mesmo mês?",
                     "hints": [
-                      "Tente evitar: ponha 3 peças em cada caixa. Quantas são?",
-                      "E a próxima peça, onde ela cai?"
+                      "Qual é o maior grupo sem 3 pessoas no mesmo mês?",
+                      "São 2 pessoas em cada um dos 12 meses. E a próxima?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -262,23 +266,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 25,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 15,
-                          "feedback": "Com 15 peças, cada caixa pode ficar com 3. Ainda não há quatro juntas."
+                          "value": 24,
+                          "feedback": "Com 24, pode haver 2 em cada mês."
                         },
                         {
-                          "value": 20,
-                          "feedback": "20 põe quatro em todas. Basta uma caixa com quatro."
+                          "value": 36,
+                          "feedback": "36 passa do mínimo. Pense no pior caso: 2 em cada mês."
                         },
                         {
-                          "value": 4,
-                          "feedback": "4 peças podem cair em caixas diferentes."
+                          "value": 13,
+                          "feedback": "13 garantem só 2 pessoas no mesmo mês."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 pessoas podem ser de meses diferentes."
                         }
                       ],
-                      "explanation": "15 peças ainda cabem com 3 em cada caixa. A próxima forma um grupo de quatro."
+                      "explanation": "No pior caso há 2 pessoas em cada mês: 24. A 25ª completa 3 em algum."
                     },
                     "representationTools": "math-board"
                   }
@@ -349,7 +357,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 05",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Resolver, conferir e explicar um problema de princípio da casa dos pombos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -417,10 +425,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você espalha peças em 6 caixas, como quiser. No mínimo, quantas peças garantem 4 ou mais numa mesma caixa?",
+                    "prompt": "Uma gaveta escura tem 10 meias pretas e 10 brancas. No mínimo, quantas você tira para ter certeza de 2 brancas?",
                     "hints": [
-                      "Tente evitar: ponha 3 peças em cada caixa. Quantas são?",
-                      "E a próxima peça, onde ela cai?"
+                      "Pense no azar: que meias saem primeiro?",
+                      "Saem as 10 pretas. Quantas brancas ainda faltam?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -428,23 +436,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 19.0,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 18,
-                          "feedback": "Com 18 peças, cada caixa pode ficar com 3. Ainda não há quatro juntas."
+                          "value": 3,
+                          "feedback": "3 meias garantem um par de uma cor, mas ele pode ser preto."
                         },
                         {
-                          "value": 24,
-                          "feedback": "24 põe quatro em todas. Basta uma caixa com quatro."
+                          "value": 11,
+                          "feedback": "Com 11, pode haver só 1 branca."
                         },
                         {
                           "value": 4,
-                          "feedback": "4 peças podem cair em caixas diferentes."
+                          "feedback": "As 4 podem ser pretas."
                         }
                       ],
-                      "explanation": "18 peças ainda cabem com 3 em cada caixa. A próxima forma um grupo de quatro."
+                      "explanation": "No pior caso saem as 10 pretas primeiro. Com mais 2, são 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -685,7 +693,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 07",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "description": "Resolver, conferir e explicar um problema de equações.",
         "objectives": [
           {
             "key": "objetivo",
@@ -753,10 +761,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois números somam 41. O maior passa o menor em 15. Qual é o maior?",
+                    "prompt": "Uma mãe tem o triplo da idade do filho. Em 12 anos, terá o dobro. Quantos anos o filho tem hoje?",
                     "hints": [
-                      "Chame o menor de x. O maior é x + 15, e os dois juntos dão 41.",
-                      "Tire a diferença da soma: sobram dois números iguais ao menor."
+                      "Chame de x a idade do filho. A mãe tem 3x.",
+                      "Em 12 anos: 3x + 12 = 2(x + 12)."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -764,27 +772,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 28,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 20.5,
-                          "feedback": "20,5 é a metade de 41. Mas os números não são iguais: um passa o outro em 15."
+                          "value": 24,
+                          "feedback": "24 é a idade do filho daqui a 12 anos."
                         },
                         {
-                          "value": 13,
-                          "feedback": "13 é o menor. A pergunta pede o maior."
+                          "value": 36,
+                          "feedback": "36 é a idade da mãe hoje."
                         },
                         {
-                          "value": 26,
-                          "feedback": "41 − 15 = 26 ainda são dois números iguais ao menor."
+                          "value": 0,
+                          "feedback": "O 2 multiplica também o 12."
                         },
                         {
-                          "value": 56,
-                          "feedback": "41 + 15 = 56 ainda são dois números iguais ao maior."
+                          "value": 6,
+                          "feedback": "Teste: 18 e 6 viram 30 e 18. 30 não é o dobro de 18."
                         }
                       ],
-                      "explanation": "41 − 15 = 26, que é duas vezes o menor. O menor é 13 e o maior é 13 + 15 = 28."
+                      "explanation": "3x + 12 = 2x + 24, e x = 12. Em 12 anos, 48 é o dobro de 24."
                     },
                     "representationTools": "math-board"
                   }
@@ -1025,7 +1033,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 09",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "description": "Resolver, conferir e explicar um problema de sistemas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1093,10 +1101,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois números somam 8,5. O maior passa o menor em 2,5. Qual é o maior?",
+                    "prompt": "x + y = 10, y + z = 14 e x + z = 12. Quanto vale x + y + z?",
                     "hints": [
-                      "Chame o menor de x. O maior é x + 2,5, e os dois juntos dão 8,5.",
-                      "Tire a diferença da soma: sobram dois números iguais ao menor."
+                      "Some as três contas. Cada letra aparece quantas vezes?",
+                      "A soma dá 36, e cada letra foi contada 2 vezes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1104,27 +1112,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.5,
+                      "value": 18,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 4.25,
-                          "feedback": "4,25 é a metade de 8,5. Mas os números não são iguais: um passa o outro em 2,5."
+                          "value": 36,
+                          "feedback": "36 conta cada letra duas vezes."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 é o menor. A pergunta pede o maior."
+                          "value": 12,
+                          "feedback": "12 é x + z. Falta o y."
                         },
                         {
-                          "value": 6,
-                          "feedback": "8,5 − 2,5 = 6 ainda são dois números iguais ao menor."
-                        },
-                        {
-                          "value": 11,
-                          "feedback": "8,5 + 2,5 = 11 ainda são dois números iguais ao maior."
+                          "value": 22,
+                          "feedback": "Some as três contas antes de repartir."
                         }
                       ],
-                      "explanation": "8,5 − 2,5 = 6, que é duas vezes o menor. O menor é 3 e o maior é 3 + 2,5 = 5,5."
+                      "explanation": "10 + 14 + 12 = 36, com cada letra duas vezes. 36 ÷ 2 = 18."
                     },
                     "representationTools": "math-board"
                   }
@@ -1195,7 +1199,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 10",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "description": "Resolver, conferir e explicar um problema de radicais.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1263,10 +1267,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a raiz quadrada de 36?",
+                    "prompt": "√50 fica mais perto de que número inteiro?",
                     "hints": [
-                      "Que número positivo, multiplicado por ele mesmo, dá 36?",
-                      "5 × 5 = 25. Ainda é menos que 36."
+                      "Que quadrados ficam perto de 50?",
+                      "7 × 7 = 49 e 8 × 8 = 64. Qual está mais perto de 50?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1274,23 +1278,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 7,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 18,
-                          "feedback": "18 é a metade de 36. A raiz é o número que, vezes ele mesmo, dá 36."
+                          "value": 8,
+                          "feedback": "8 × 8 = 64 passa bastante de 50."
                         },
                         {
-                          "value": -6,
-                          "feedback": "(−6) × (−6) também dá 36, mas a raiz quadrada é o valor positivo."
+                          "value": 25,
+                          "feedback": "25 é a metade de 50. A raiz é o lado do quadrado."
                         },
                         {
-                          "value": 1296,
-                          "feedback": "Você elevou 36 ao quadrado. A raiz faz o caminho contrário."
+                          "value": 5,
+                          "feedback": "5 × 5 = 25, longe de 50."
                         }
                       ],
-                      "explanation": "6 × 6 = 36. A raiz quadrada é o valor positivo."
+                      "explanation": "7² = 49 e 8² = 64. 50 está ao lado do 49: √50 ≈ 7,07."
                     },
                     "representationTools": "math-board"
                   }
@@ -1361,7 +1365,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 11",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "description": "Resolver, conferir e explicar um problema de radicais.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1429,34 +1433,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a raiz quadrada de 64?",
-                    "hints": [
-                      "Que número positivo, multiplicado por ele mesmo, dá 64?",
-                      "7 × 7 = 49. Ainda é menos que 64."
-                    ],
+                    "prompt": "√45 = k√5. Quanto vale k?",
+                    "hints": ["Que quadrado perfeito divide 45?", "45 = 9 × 5. Quanto é √9?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 32,
-                          "feedback": "32 é a metade de 64. A raiz é o número que, vezes ele mesmo, dá 64."
+                          "value": 9,
+                          "feedback": "9 sai da raiz como √9."
                         },
                         {
-                          "value": -8,
-                          "feedback": "(−8) × (−8) também dá 64, mas a raiz quadrada é o valor positivo."
+                          "value": 15,
+                          "feedback": "Procure um quadrado perfeito que divide 45, e não o 3."
                         },
                         {
-                          "value": 4096,
-                          "feedback": "Você elevou 64 ao quadrado. A raiz faz o caminho contrário."
+                          "value": 40,
+                          "feedback": "√45 não é √5 mais alguma coisa: 45 é 9 vezes 5."
                         }
                       ],
-                      "explanation": "8 × 8 = 64. A raiz quadrada é o valor positivo."
+                      "explanation": "45 = 9 × 5, e √9 = 3. Então √45 = 3√5."
                     },
                     "representationTools": "math-board"
                   }
@@ -1527,7 +1528,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 12",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "description": "Resolver, conferir e explicar um problema de expoente fracionário.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1595,10 +1596,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a raiz quadrada de 100?",
+                    "prompt": "Quanto vale 16 elevado a 3/4?",
                     "hints": [
-                      "Que número positivo, multiplicado por ele mesmo, dá 100?",
-                      "9 × 9 = 81. Ainda é menos que 100."
+                      "O número de baixo da fração é a raiz.",
+                      "A raiz quarta de 16 é 2. Agora eleve a 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1606,23 +1607,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 8,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 50,
-                          "feedback": "50 é a metade de 100. A raiz é o número que, vezes ele mesmo, dá 100."
+                          "value": 12,
+                          "feedback": "3/4 é o expoente, e não uma parte de 16."
                         },
                         {
-                          "value": -10,
-                          "feedback": "(−10) × (−10) também dá 100, mas a raiz quadrada é o valor positivo."
+                          "value": 2,
+                          "feedback": "2 é a raiz quarta. Falta elevar a 3."
                         },
                         {
-                          "value": 10000,
-                          "feedback": "Você elevou 100 ao quadrado. A raiz faz o caminho contrário."
+                          "value": 64,
+                          "feedback": "64 é 16 elevado a 3/2. Aqui a raiz é quarta."
+                        },
+                        {
+                          "value": 4096,
+                          "feedback": "4.096 é 16³. Falta a raiz quarta."
                         }
                       ],
-                      "explanation": "10 × 10 = 100. A raiz quadrada é o valor positivo."
+                      "explanation": "A raiz quarta de 16 é 2, e 2³ = 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -1693,7 +1698,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 13",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "description": "Resolver, conferir e explicar um problema de radicais.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1761,10 +1766,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a raiz quadrada de 144?",
+                    "prompt": "Quanto é (√7 + √3) × (√7 − √3)?",
                     "hints": [
-                      "Que número positivo, multiplicado por ele mesmo, dá 144?",
-                      "11 × 11 = 121. Ainda é menos que 144."
+                      "Multiplique as quatro partes. Duas se cortam.",
+                      "Sobram √7 × √7 e √3 × √3. Um deles é tirado."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1772,23 +1777,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 4,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 72,
-                          "feedback": "72 é a metade de 144. A raiz é o número que, vezes ele mesmo, dá 144."
+                          "value": 10,
+                          "feedback": "√3 × (−√3) é negativo: o 3 é tirado."
                         },
                         {
-                          "value": -12,
-                          "feedback": "(−12) × (−12) também dá 144, mas a raiz quadrada é o valor positivo."
+                          "value": 40,
+                          "feedback": "√7 × √7 é 7, e não 49."
                         },
                         {
-                          "value": 20736,
-                          "feedback": "Você elevou 144 ao quadrado. A raiz faz o caminho contrário."
+                          "value": 2,
+                          "feedback": "2 é √4. Depois de multiplicar, as raízes somem."
                         }
                       ],
-                      "explanation": "12 × 12 = 144. A raiz quadrada é o valor positivo."
+                      "explanation": "√7 × √7 − √3 × √3 = 7 − 3 = 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -2028,7 +2033,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 15",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "description": "Resolver, conferir e explicar um problema de polígonos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2096,41 +2101,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono regular tem 6 lados. Quanto somam os ângulos de dentro, em graus?",
+                    "prompt": "Os ângulos de dentro de um polígono somam 1.260°. Quantos lados ele tem?",
                     "hints": [
-                      "De um vértice, corte o polígono em triângulos. Quantos aparecem?",
-                      "Cada triângulo soma 180°. Some todos."
+                      "Quantos triângulos cabem nele? Cada um soma 180°.",
+                      "São 7 triângulos. O número de lados é 2 a mais."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "graus"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 720.0,
+                      "value": 9,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 1080,
-                          "feedback": "Contando do centro, sobra uma volta de 360° que não é ângulo do polígono."
+                          "value": 7,
+                          "feedback": "7 são os triângulos. O número de lados é 2 a mais."
                         },
                         {
-                          "value": 360,
-                          "feedback": "360° é a soma dos ângulos de fora."
+                          "value": 5,
+                          "feedback": "O polígono tem mais lados que triângulos."
                         },
                         {
-                          "value": 120,
-                          "feedback": "120° é um ângulo só. A pergunta é a soma dos 6."
-                        },
-                        {
-                          "value": 540,
-                          "feedback": "Faltou um triângulo. Conte de novo a partir de um vértice."
+                          "value": 3.5,
+                          "feedback": "Cada triângulo soma 180°, e não 360°."
                         }
                       ],
-                      "explanation": "De um vértice saem 4 triângulos: 4 × 180° = 720°."
+                      "explanation": "1.260 ÷ 180 = 7 triângulos. São 7 + 2 = 9 lados."
                     },
                     "representationTools": "math-board"
                   }
@@ -2201,7 +2199,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 16",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "description": "Resolver, conferir e explicar um problema de ladrilhamento.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2269,37 +2267,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono regular tem 7 lados. Quanto somam os ângulos de dentro, em graus?",
+                    "prompt": "Usando um só tipo de polígono regular, quais cobrem o chão sem buracos?",
                     "hints": [
-                      "De um vértice, corte o polígono em triângulos. Quantos aparecem?",
-                      "Cada triângulo soma 180°. Some todos."
+                      "Em volta de um ponto, os cantos precisam somar 360°.",
+                      "O canto de 60°, 90°, 108°, 120° ou 135° divide 360?"
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "graus"
-                      }
+                      "choices": [
+                        {
+                          "id": "o1",
+                          "label": "Triângulo, quadrado e hexágono"
+                        },
+                        {
+                          "id": "o2",
+                          "label": "Só o quadrado"
+                        },
+                        {
+                          "id": "o3",
+                          "label": "Quadrado, pentágono e hexágono"
+                        },
+                        {
+                          "id": "o4",
+                          "label": "Todos"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 900.0,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 1260,
-                          "feedback": "Contando do centro, sobra uma volta de 360° que não é ângulo do polígono."
-                        },
-                        {
-                          "value": 360,
-                          "feedback": "360° é a soma dos ângulos de fora."
-                        },
-                        {
-                          "value": 720,
-                          "feedback": "Faltou um triângulo. Conte de novo a partir de um vértice."
-                        }
-                      ],
-                      "explanation": "De um vértice saem 5 triângulos: 5 × 180° = 900°."
+                      "answerId": "o1",
+                      "explanation": "60°, 90° e 120° dividem 360° sem sobra. São o triângulo, o quadrado e o hexágono.",
+                      "feedbackByChoiceId": {
+                        "o2": "Teste o triângulo: 6 cantos de 60° fecham a volta.",
+                        "o3": "Teste o pentágono: 3 cantos de 108° dão 324°.",
+                        "o4": "Teste o octógono: 2 cantos de 135° dão 270°, e 3 passam de 360°."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -2370,7 +2371,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 17",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "description": "Resolver, conferir e explicar um problema de polígonos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2438,41 +2439,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono regular tem 8 lados. Quanto somam os ângulos de dentro, em graus?",
+                    "prompt": "Quantos graus tem cada canto de dentro de um octógono regular (8 lados)?",
                     "hints": [
-                      "De um vértice, corte o polígono em triângulos. Quantos aparecem?",
-                      "Cada triângulo soma 180°. Some todos."
+                      "Andando em volta dele, você gira 360° em 8 cantos.",
+                      "Cada giro tem 45°. O canto de dentro completa 180°."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "graus"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1080.0,
+                      "value": 135,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 1440,
-                          "feedback": "Contando do centro, sobra uma volta de 360° que não é ângulo do polígono."
+                          "value": 45,
+                          "feedback": "45° é o giro do lado de fora."
                         },
                         {
-                          "value": 360,
-                          "feedback": "360° é a soma dos ângulos de fora."
+                          "value": 1080,
+                          "feedback": "1.080° é a soma dos 8 cantos."
                         },
                         {
-                          "value": 135,
-                          "feedback": "135° é um ângulo só. A pergunta é a soma dos 8."
-                        },
-                        {
-                          "value": 900,
-                          "feedback": "Faltou um triângulo. Conte de novo a partir de um vértice."
+                          "value": 120,
+                          "feedback": "120° é o canto do hexágono."
                         }
                       ],
-                      "explanation": "De um vértice saem 6 triângulos: 6 × 180° = 1080°."
+                      "explanation": "360 ÷ 8 = 45, e 180 − 45 = 135°."
                     },
                     "representationTools": "math-board"
                   }
@@ -2543,7 +2537,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 18",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "description": "Resolver, conferir e explicar um problema de relações no triângulo retângulo.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2611,10 +2605,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem um lado de 15 e a diagonal de 39. Quanto mede o outro lado?",
+                    "prompt": "Num triângulo retângulo, a altura até a hipotenusa separa dois pedaços, de 2 e de 8. Quanto mede essa altura?",
                     "hints": [
-                      "A diagonal é a hipotenusa: 39² = 15² + lado².",
-                      "Calcule 39² − 15² e tire a raiz."
+                      "Os dois triângulos pequenos têm os mesmos ângulos.",
+                      "A altura está para 2 como 8 está para a altura."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2622,23 +2616,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 36.0,
+                      "value": 4,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 24,
-                          "feedback": "Você tirou 15 de 39. Subtraia os quadrados, e não as medidas."
+                          "value": 5,
+                          "feedback": "5 é a média de 2 e 8."
                         },
                         {
-                          "value": 1296,
-                          "feedback": "1296 é o quadrado do lado. Falta tirar a raiz."
+                          "value": 16,
+                          "feedback": "16 é a altura vezes ela mesma. Falta a raiz."
                         },
                         {
-                          "value": 54,
-                          "feedback": "Você somou. A diagonal é maior que cada lado."
+                          "value": 10,
+                          "feedback": "10 é a hipotenusa inteira."
                         }
                       ],
-                      "explanation": "1521 − 225 = 1296, e a raiz de 1296 é 36."
+                      "explanation": "A altura vezes ela mesma dá 2 × 8 = 16. A altura é 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -2709,7 +2703,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 19",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "description": "Resolver, conferir e explicar um problema de teorema de Tales.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2777,10 +2771,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem um lado de 20 e a diagonal de 52. Quanto mede o outro lado?",
+                    "prompt": "Três ruas paralelas cortam duas avenidas. Numa, os quarteirões medem 4 e 6. Na outra, o que fica ao lado do 4 mede 10. Quanto mede o seguinte?",
                     "hints": [
-                      "A diagonal é a hipotenusa: 52² = 20² + lado².",
-                      "Calcule 52² − 20² e tire a raiz."
+                      "As paralelas guardam a razão entre os pedaços.",
+                      "6 é 1 vez e meia o 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2788,23 +2782,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 48.0,
+                      "value": 15,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 32,
-                          "feedback": "Você tirou 20 de 52. Subtraia os quadrados, e não as medidas."
+                          "value": 12,
+                          "feedback": "De 4 para 6 soma 2, mas a regra é a razão, e não a soma."
                         },
                         {
-                          "value": 2304,
-                          "feedback": "2304 é o quadrado do lado. Falta tirar a raiz."
+                          "value": 20,
+                          "feedback": "O pedaço de 6 é 1 vez e meia o de 4."
                         },
                         {
-                          "value": 72,
-                          "feedback": "Você somou. A diagonal é maior que cada lado."
+                          "value": 6.666666666666667,
+                          "feedback": "Inverteu: ao lado do 6 fica o pedaço maior."
                         }
                       ],
-                      "explanation": "2704 − 400 = 2304, e a raiz de 2304 é 48."
+                      "explanation": "6 ÷ 4 = 1,5, e 10 × 1,5 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -2875,7 +2869,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 20",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "description": "Resolver, conferir e explicar um problema de semelhança.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2943,10 +2937,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem um lado de 25 e a diagonal de 65. Quanto mede o outro lado?",
+                    "prompt": "Uma tela retangular é cortada ao meio, e cada metade tem a mesma forma da tela. O lado maior é k vezes o menor. Quanto vale k²?",
                     "hints": [
-                      "A diagonal é a hipotenusa: 65² = 25² + lado².",
-                      "Calcule 65² − 25² e tire a raiz."
+                      "Com o lado menor igual a 1, a tela mede k por 1. E a metade?",
+                      "A metade mede 1 por k ÷ 2. A razão precisa ser k também."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2954,23 +2948,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 60.0,
+                      "value": 2,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 40,
-                          "feedback": "Você tirou 25 de 65. Subtraia os quadrados, e não as medidas."
+                          "value": 4,
+                          "feedback": "Na metade, o lado maior é 1, e o menor é k ÷ 2."
                         },
                         {
-                          "value": 3600,
-                          "feedback": "3600 é o quadrado do lado. Falta tirar a raiz."
+                          "value": 1.5,
+                          "feedback": "Teste 1,5: a metade teria razão 1,33."
                         },
                         {
-                          "value": 90,
-                          "feedback": "Você somou. A diagonal é maior que cada lado."
+                          "value": 1.4,
+                          "feedback": "1,4 é perto de k. A pergunta é k vezes k."
                         }
                       ],
-                      "explanation": "4225 − 625 = 3600, e a raiz de 3600 é 60."
+                      "explanation": "1 ÷ (k ÷ 2) = k. Então k × k = 2. É assim com as folhas A4 e A5."
                     },
                     "representationTools": "math-board"
                   }
@@ -3041,7 +3035,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 21",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "description": "Resolver, conferir e explicar um problema de semelhança.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3109,10 +3103,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem um lado de 30 e a diagonal de 78. Quanto mede o outro lado?",
+                    "prompt": "Um triângulo tem base 12 e altura 8. Um quadrado cabe dentro dele, com um lado na base e dois cantos nos outros lados. Quanto mede o lado do quadrado?",
                     "hints": [
-                      "A diagonal é a hipotenusa: 78² = 30² + lado².",
-                      "Calcule 78² − 30² e tire a raiz."
+                      "Acima do quadrado sobra um triângulo parecido com o grande.",
+                      "A largura diminui 12 para cada 8 de altura."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3120,23 +3114,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 72.0,
+                      "value": 4.8,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 48,
-                          "feedback": "Você tirou 30 de 78. Subtraia os quadrados, e não as medidas."
+                          "value": 4,
+                          "feedback": "Na altura 4, a largura do triângulo ainda é 6."
                         },
                         {
-                          "value": 5184,
-                          "feedback": "5184 é o quadrado do lado. Falta tirar a raiz."
+                          "value": 6,
+                          "feedback": "Na altura 6, a largura do triângulo é 3: o quadrado não cabe."
                         },
                         {
-                          "value": 108,
-                          "feedback": "Você somou. A diagonal é maior que cada lado."
+                          "value": 5,
+                          "feedback": "Na altura 5, a largura do triângulo é 4,5."
                         }
                       ],
-                      "explanation": "6084 − 900 = 5184, e a raiz de 5184 é 72."
+                      "explanation": "Na altura L, a largura é 12 × (8 − L) ÷ 8. Ela é igual a L quando L = 4,8."
                     },
                     "representationTools": "math-board"
                   }
@@ -3373,7 +3367,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 23",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "description": "Resolver, conferir e explicar um problema de círculo.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3441,34 +3435,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um setor (fatia de círculo) tem raio 8 e ângulo de 90°. A área dele é k × π. Quanto vale k?",
-                    "hints": [
-                      "90° é que fração da volta de 360°?",
-                      "O círculo inteiro tem área 64π. Tire essa fração dele."
-                    ],
+                    "prompt": "Uma pista em forma de anel tem raio de dentro 5 e raio de fora 7. A área é k × π. Quanto vale k?",
+                    "hints": ["Ache a área do círculo grande e a do pequeno.", "São 49π e 25π."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 24,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 64,
-                          "feedback": "64π é o círculo inteiro. O setor é uma parte dele."
-                        },
-                        {
                           "value": 4,
-                          "feedback": "Você usou o contorno do círculo. A pergunta é a área."
+                          "feedback": "Eleve cada raio ao quadrado antes de tirar."
                         },
                         {
-                          "value": 32,
-                          "feedback": "Metade do círculo seria com 180°. Aqui são 90°."
+                          "value": 2,
+                          "feedback": "2 é a largura da pista."
+                        },
+                        {
+                          "value": 74,
+                          "feedback": "O círculo de dentro é tirado, e não somado."
+                        },
+                        {
+                          "value": 49,
+                          "feedback": "Falta tirar o círculo de dentro."
                         }
                       ],
-                      "explanation": "90° é um quarto da volta. 64π ÷ 4 = 16π."
+                      "explanation": "49π − 25π = 24π. Então k = 24."
                     },
                     "representationTools": "math-board"
                   }
@@ -3539,7 +3534,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 24",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "description": "Resolver, conferir e explicar um problema de círculo.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3607,10 +3602,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um setor (fatia de círculo) tem raio 10 e ângulo de 90°. A área dele é k × π. Quanto vale k?",
+                    "prompt": "Um arco de 60° fica num círculo de raio 9. O comprimento do arco é k × π. Quanto vale k?",
                     "hints": [
-                      "90° é que fração da volta de 360°?",
-                      "O círculo inteiro tem área 100π. Tire essa fração dele."
+                      "Que parte da volta são 60°?",
+                      "É um sexto da volta, e a volta mede 18π."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3618,23 +3613,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 25.0,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 100,
-                          "feedback": "100π é o círculo inteiro. O setor é uma parte dele."
+                          "value": 13.5,
+                          "feedback": "13,5π é a área da fatia. A pergunta é o comprimento do arco."
                         },
                         {
-                          "value": 5,
-                          "feedback": "Você usou o contorno do círculo. A pergunta é a área."
+                          "value": 18,
+                          "feedback": "18π é a volta inteira."
                         },
                         {
-                          "value": 50,
-                          "feedback": "Metade do círculo seria com 180°. Aqui são 90°."
+                          "value": 1.5,
+                          "feedback": "A volta inteira é 2 × 9 × π."
                         }
                       ],
-                      "explanation": "90° é um quarto da volta. 100π ÷ 4 = 25π."
+                      "explanation": "60° é um sexto da volta: 18π ÷ 6 = 3π."
                     },
                     "representationTools": "math-board"
                   }
@@ -3705,7 +3700,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 25",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "description": "Resolver, conferir e explicar um problema de radianos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3773,34 +3768,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um setor (fatia de círculo) tem raio 12 e ângulo de 90°. A área dele é k × π. Quanto vale k?",
-                    "hints": [
-                      "90° é que fração da volta de 360°?",
-                      "O círculo inteiro tem área 144π. Tire essa fração dele."
-                    ],
+                    "prompt": "π radianos são 180°. Quantos graus são π/3 radianos?",
+                    "hints": ["Reparta os 180° do mesmo jeito.", "180 ÷ 3."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 36.0,
+                      "value": 60,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 144,
-                          "feedback": "144π é o círculo inteiro. O setor é uma parte dele."
+                          "value": 120,
+                          "feedback": "120° são 2π/3."
                         },
                         {
-                          "value": 6,
-                          "feedback": "Você usou o contorno do círculo. A pergunta é a área."
+                          "value": 540,
+                          "feedback": "Dividir π por 3 dá um ângulo menor que 180°."
                         },
                         {
-                          "value": 72,
-                          "feedback": "Metade do círculo seria com 180°. Aqui são 90°."
+                          "value": 30,
+                          "feedback": "30° são π/6."
                         }
                       ],
-                      "explanation": "90° é um quarto da volta. 144π ÷ 4 = 36π."
+                      "explanation": "180 ÷ 3 = 60°."
                     },
                     "representationTools": "math-board"
                   }
@@ -4037,7 +4029,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 27",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "description": "Resolver, conferir e explicar um problema de semelhança.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4105,10 +4097,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois triângulos são semelhantes. Os lados do maior são o dobro dos lados do menor. O menor tem área 12. Qual é a área do maior?",
+                    "prompt": "Um logotipo de área 9 foi ampliado sem deformar. A nova área é 144. Os lados ficaram quantas vezes maiores?",
                     "hints": [
-                      "A base dobra. E a altura?",
-                      "Dobrar duas vezes multiplica a área por quanto?"
+                      "A área ficou quantas vezes maior?",
+                      "Ficou 16 vezes. Que número vezes ele mesmo dá 16?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4116,23 +4108,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 48.0,
+                      "value": 4,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 24,
-                          "feedback": "Você dobrou um lado. O que acontece com a outra dimensão?"
+                          "value": 16,
+                          "feedback": "16 vezes é a área. Os lados crescem menos."
                         },
                         {
-                          "value": 144,
-                          "feedback": "Você multiplicou 12 por 12. Quem se repete na conta é o 2."
+                          "value": 8,
+                          "feedback": "8 é a metade de 16. Procure o número que, vezes ele mesmo, dá 16."
                         },
                         {
-                          "value": 36,
-                          "feedback": "A base dobra e a altura dobra. Os dois efeitos se multiplicam."
+                          "value": 135,
+                          "feedback": "Compare dividindo, e não tirando."
                         }
                       ],
-                      "explanation": "A base e a altura dobram: a área fica 4 vezes maior. 12 × 4 = 48."
+                      "explanation": "144 ÷ 9 = 16, e 4 × 4 = 16. Os lados ficaram 4 vezes maiores."
                     },
                     "representationTools": "math-board"
                   }
@@ -4203,7 +4195,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 28",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "description": "Resolver, conferir e explicar um problema de semelhança.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4271,10 +4263,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois triângulos são semelhantes. Os lados do maior são o dobro dos lados do menor. O menor tem área 15. Qual é a área do maior?",
+                    "prompt": "Uma maquete tem escala 1:20. O volume do prédio é quantas vezes o da maquete?",
                     "hints": [
-                      "A base dobra. E a altura?",
-                      "Dobrar duas vezes multiplica a área por quanto?"
+                      "Cada lado aumenta 20 vezes. Quantos lados tem um volume?",
+                      "São três: 20 × 20 × 20."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4282,23 +4274,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 60.0,
+                      "value": 8000,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 30,
-                          "feedback": "Você dobrou um lado. O que acontece com a outra dimensão?"
+                          "value": 20,
+                          "feedback": "20 vezes é cada lado."
                         },
                         {
-                          "value": 225,
-                          "feedback": "Você multiplicou 15 por 15. Quem se repete na conta é o 2."
+                          "value": 400,
+                          "feedback": "400 vezes é a área."
                         },
                         {
-                          "value": 45,
-                          "feedback": "A base dobra e a altura dobra. Os dois efeitos se multiplicam."
+                          "value": 60,
+                          "feedback": "Os aumentos se multiplicam, e não se somam."
                         }
                       ],
-                      "explanation": "A base e a altura dobram: a área fica 4 vezes maior. 15 × 4 = 60."
+                      "explanation": "20 × 20 × 20 = 8.000 vezes."
                     },
                     "representationTools": "math-board"
                   }
@@ -4369,7 +4361,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 29",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "description": "Resolver, conferir e explicar um problema de homotetia.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4437,10 +4429,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois triângulos são semelhantes. Os lados do maior são o dobro dos lados do menor. O menor tem área 18. Qual é a área do maior?",
+                    "prompt": "Um ponto está em (4, 6). A figura toda cresce 2,5 vezes a partir da origem (0, 0). Qual é o novo x do ponto?",
                     "hints": [
-                      "A base dobra. E a altura?",
-                      "Dobrar duas vezes multiplica a área por quanto?"
+                      "Cada coordenada é multiplicada pelo mesmo número.",
+                      "Multiplique 4 por 2,5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4448,23 +4440,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 72.0,
+                      "value": 10,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 36,
-                          "feedback": "Você dobrou um lado. O que acontece com a outra dimensão?"
+                          "value": 6.5,
+                          "feedback": "Ampliar é multiplicar, e não somar."
                         },
                         {
-                          "value": 324,
-                          "feedback": "Você multiplicou 18 por 18. Quem se repete na conta é o 2."
+                          "value": 15,
+                          "feedback": "15 é o novo y."
                         },
                         {
-                          "value": 54,
-                          "feedback": "A base dobra e a altura dobra. Os dois efeitos se multiplicam."
+                          "value": 8,
+                          "feedback": "8 é só o dobro. Falta mais meia vez."
                         }
                       ],
-                      "explanation": "A base e a altura dobram: a área fica 4 vezes maior. 18 × 4 = 72."
+                      "explanation": "4 × 2,5 = 10. O ponto vai para (10, 15)."
                     },
                     "representationTools": "math-board"
                   }
@@ -4705,7 +4697,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 31",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "description": "Resolver, conferir e explicar um problema de funções do 1º grau.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4773,10 +4765,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "f(x) = 2x + 4 e g(x) = x + 8. Para que x as duas dão a mesma saída?",
+                    "prompt": "Uma vela tem 20 cm e queima 2 cm por hora. Outra tem 14 cm e queima 1 cm por hora. Depois de quantas horas ficam iguais?",
                     "hints": [
-                      "Teste x = 1: f dá 6 e g dá 9. Ainda não são iguais.",
-                      "Iguale 2x + 4 = x + 8 e tire x dos dois lados."
+                      "Quanto uma é maior que a outra no começo?",
+                      "A diferença é 6 cm e diminui 1 cm por hora."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4784,27 +4776,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 6,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 12,
-                          "feedback": "12 é a saída das duas nesse ponto. A pergunta é o x."
+                          "value": 2,
+                          "feedback": "A diferença diminui 2 − 1 = 1 cm por hora, e não 3."
                         },
                         {
                           "value": 8,
-                          "feedback": "Com x = 8, f dá 20 e g dá 16."
+                          "feedback": "8 cm é a altura das duas nessa hora."
                         },
                         {
-                          "value": -4,
-                          "feedback": "Confira o sinal ao passar o número para o outro lado."
-                        },
-                        {
-                          "value": 0,
-                          "feedback": "Com x = 0, f dá 4 e g dá 8."
+                          "value": 10,
+                          "feedback": "Com 10 horas, a primeira já acabou."
                         }
                       ],
-                      "explanation": "2x + 4 = x + 8 dá x = 4. As duas dão 12."
+                      "explanation": "20 − 2h = 14 − h. Então h = 6 horas, com 8 cm cada uma."
                     },
                     "representationTools": "math-board"
                   }
@@ -4875,7 +4863,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 32",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "description": "Resolver, conferir e explicar um problema de reta de tendência.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4943,10 +4931,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "f(x) = 2x + 5 e g(x) = x + 10. Para que x as duas dão a mesma saída?",
+                    "prompt": "Num gráfico de notas, a reta de tendência é y = 2,5x + 10, com x em horas de estudo. Quem estuda 4 horas a mais tem quantos pontos a mais, pela reta?",
                     "hints": [
-                      "Teste x = 1: f dá 7 e g dá 11. Ainda não são iguais.",
-                      "Iguale 2x + 5 = x + 10 e tire x dos dois lados."
+                      "Quanto a nota sobe a cada hora?",
+                      "São 2,5 pontos por hora. A parte + 10 é igual para todos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4954,27 +4942,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 10,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 15,
-                          "feedback": "15 é a saída das duas nesse ponto. A pergunta é o x."
+                          "value": 20,
+                          "feedback": "O + 10 vale para os dois. Ele some na comparação."
                         },
                         {
-                          "value": 10,
-                          "feedback": "Com x = 10, f dá 25 e g dá 20."
+                          "value": 2.5,
+                          "feedback": "2,5 é o aumento de 1 hora só."
                         },
                         {
-                          "value": -5,
-                          "feedback": "Confira o sinal ao passar o número para o outro lado."
-                        },
-                        {
-                          "value": 0,
-                          "feedback": "Com x = 0, f dá 5 e g dá 10."
+                          "value": 6.5,
+                          "feedback": "Cada hora vale 2,5: multiplique por 4."
                         }
                       ],
-                      "explanation": "2x + 5 = x + 10 dá x = 5. As duas dão 15."
+                      "explanation": "Cada hora soma 2,5: 4 × 2,5 = 10 pontos."
                     },
                     "representationTools": "math-board"
                   }
@@ -5045,7 +5029,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 33",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "description": "Resolver, conferir e explicar um problema de gráfico de dispersão.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5113,38 +5097,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "f(x) = 2x + 6 e g(x) = x + 12. Para que x as duas dão a mesma saída?",
+                    "prompt": "Cada ponto do gráfico é um carro, com a idade e o preço. O que o gráfico mostra?",
                     "hints": [
-                      "Teste x = 1: f dá 8 e g dá 13. Ainda não são iguais.",
-                      "Iguale 2x + 6 = x + 12 e tire x dos dois lados."
+                      "Compare o ponto mais à esquerda com o mais à direita.",
+                      "Para a direita a idade cresce. Os pontos sobem ou descem?"
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "o1",
+                          "label": "Quanto mais velho, mais caro"
+                        },
+                        {
+                          "id": "o2",
+                          "label": "Quanto mais velho, mais barato"
+                        },
+                        {
+                          "id": "o3",
+                          "label": "A idade não tem ligação com o preço"
+                        },
+                        {
+                          "id": "o4",
+                          "label": "Todos têm o mesmo preço"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 6.0,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 18,
-                          "feedback": "18 é a saída das duas nesse ponto. A pergunta é o x."
-                        },
-                        {
-                          "value": 12,
-                          "feedback": "Com x = 12, f dá 30 e g dá 24."
-                        },
-                        {
-                          "value": -6,
-                          "feedback": "Confira o sinal ao passar o número para o outro lado."
-                        },
-                        {
-                          "value": 0,
-                          "feedback": "Com x = 0, f dá 6 e g dá 12."
-                        }
-                      ],
-                      "explanation": "2x + 6 = x + 12 dá x = 6. As duas dão 18."
+                      "answerId": "o2",
+                      "explanation": "Para a direita, a idade cresce e os pontos descem: o preço diminui.",
+                      "feedbackByChoiceId": {
+                        "o1": "Olhe o ponto mais à direita: ele é o mais velho. Está alto ou baixo?",
+                        "o3": "Trace a reta: os pontos seguem um caminho.",
+                        "o4": "O preço fica na altura do ponto. As alturas são diferentes."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -5385,7 +5371,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 35",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "description": "Resolver, conferir e explicar um problema de polinômios.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5453,10 +5439,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de x³ + 4x + 4 dividido por x − 2?",
+                    "prompt": "Dividido por x − 2, o polinômio x³ + kx + 4 deixa resto 20. Quanto vale k?",
                     "hints": [
-                      "O resto é o valor do polinômio no x que zera x − 2.",
-                      "Troque x por 2: 2³ + 4 × 2 + 4."
+                      "O resto da divisão por x − 2 é o valor do polinômio com x = 2.",
+                      "8 + 2k + 4 = 20."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5464,27 +5450,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 20.0,
+                      "value": 4,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 8,
+                          "feedback": "8 é 2k. Falta dividir por 2."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Falta contar o 4 do fim."
+                        },
+                        {
+                          "value": -10,
+                          "feedback": "Coloque x = 2, e não x = −2."
+                        },
+                        {
                           "value": 16,
-                          "feedback": "Faltou somar o 4 do fim."
-                        },
-                        {
-                          "value": -12,
-                          "feedback": "Você usou x = −2. O que zera x − 2 é x = 2."
-                        },
-                        {
-                          "value": 18,
-                          "feedback": "2³ é 2 × 2 × 2 = 8, e não 6."
-                        },
-                        {
-                          "value": 4,
-                          "feedback": "4 é o valor do polinômio com x = 0."
+                          "feedback": "2³ é 8."
                         }
                       ],
-                      "explanation": "Com x = 2: 8 + 8 + 4 = 20."
+                      "explanation": "Com x = 2: 8 + 2k + 4 = 20. Então 2k = 8, e k = 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -5555,7 +5541,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 36",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "description": "Resolver, conferir e explicar um problema de polinômios.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5623,38 +5609,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de x³ + 5x + 5 dividido por x − 2?",
-                    "hints": [
-                      "O resto é o valor do polinômio no x que zera x − 2.",
-                      "Troque x por 2: 2³ + 5 × 2 + 5."
-                    ],
+                    "prompt": "As raízes de x³ − 7x + 6 são 1, 2 e mais uma. Qual é a terceira?",
+                    "hints": ["Como não há x², as três raízes somam 0.", "1 + 2 + □ = 0."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 23.0,
+                      "value": -3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 18,
-                          "feedback": "Faltou somar o 5 do fim."
+                          "value": 3,
+                          "feedback": "Teste o 3: 27 − 21 + 6 = 12, e não 0."
                         },
                         {
-                          "value": -13,
-                          "feedback": "Você usou x = −2. O que zera x − 2 é x = 2."
+                          "value": -6,
+                          "feedback": "A soma das raízes é 0, e não −3."
                         },
                         {
-                          "value": 21,
-                          "feedback": "2³ é 2 × 2 × 2 = 8, e não 6."
+                          "value": 6,
+                          "feedback": "O 6 vem do produto das raízes, com o sinal trocado."
                         },
                         {
-                          "value": 5,
-                          "feedback": "5 é o valor do polinômio com x = 0."
+                          "value": 0,
+                          "feedback": "Com x = 0 sobra 6."
                         }
                       ],
-                      "explanation": "Com x = 2: 8 + 10 + 5 = 23."
+                      "explanation": "1 + 2 − 3 = 0. Conferindo: −27 + 21 + 6 = 0."
                     },
                     "representationTools": "math-board"
                   }
@@ -5725,7 +5708,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 37",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "description": "Resolver, conferir e explicar um problema de polinômios.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5793,10 +5776,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de x³ + 6x + 6 dividido por x − 2?",
+                    "prompt": "Qual é o resto da divisão de x¹⁰⁰ por x + 1?",
                     "hints": [
-                      "O resto é o valor do polinômio no x que zera x − 2.",
-                      "Troque x por 2: 2³ + 6 × 2 + 6."
+                      "O resto é o valor do polinômio num só número. Que x faz x + 1 valer 0?",
+                      "Coloque x = −1. O expoente é par."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5804,27 +5787,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 26.0,
+                      "value": 1,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 20,
-                          "feedback": "Faltou somar o 6 do fim."
+                          "value": -1,
+                          "feedback": "O expoente é par: os sinais se cancelam dois a dois."
                         },
                         {
-                          "value": -14,
-                          "feedback": "Você usou x = −2. O que zera x − 2 é x = 2."
+                          "value": 100,
+                          "feedback": "100 é o expoente. O resto é (−1) elevado a 100."
                         },
                         {
-                          "value": 24,
-                          "feedback": "2³ é 2 × 2 × 2 = 8, e não 6."
-                        },
-                        {
-                          "value": 6,
-                          "feedback": "6 é o valor do polinômio com x = 0."
+                          "value": 0,
+                          "feedback": "(−1) elevado a 100 não é zero. Só haveria resto 0 se x = −1 fosse raiz."
                         }
                       ],
-                      "explanation": "Com x = 2: 8 + 12 + 6 = 26."
+                      "explanation": "Com x = −1, o expoente par dá 1. O resto é 1."
                     },
                     "representationTools": "math-board"
                   }

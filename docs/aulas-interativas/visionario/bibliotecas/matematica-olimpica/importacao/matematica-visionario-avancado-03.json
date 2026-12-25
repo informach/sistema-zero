@@ -261,9 +261,9 @@
                     "solution": {
                       "sampleResponse": "A linha é paralela ao terceiro lado e mede a metade dele. A altura do menor também é a metade. A área fica 1/2 × 1/2 = 1/4.",
                       "rubric": [
-                        "Disse que a base do menor é metade?",
-                        "Disse que a altura também é metade?",
-                        "Concluí que 1/2 × 1/2 = 1/4?"
+                        "Você disse que a base do menor é metade?",
+                        "Você disse que a altura também é metade?",
+                        "Você concluiu que 1/2 × 1/2 = 1/4?"
                       ],
                       "explanation": "Base e altura do menor são a metade das do maior: 1/2 × 1/2 = 1/4."
                     },
@@ -1755,9 +1755,9 @@
                     "solution": {
                       "sampleResponse": "1, 2, 0, 2, 2, 1, 0, 1, 1, 2… O par 1, 2 volta no 9º e no 10º termos. Cada termo depende só dos dois anteriores. Quando o par volta, tudo o que vem depois também volta.",
                       "rubric": [
-                        "Escrevi os termos até o par 1, 2 voltar?",
-                        "Disse que a repetição é de um par, e não de um número só?",
-                        "Expliquei que cada par decide o termo seguinte?"
+                        "Você escreveu os termos até o par 1, 2 voltar?",
+                        "Você disse que a repetição é de um par, e não de um número só?",
+                        "Você explicou que cada par decide o termo seguinte?"
                       ],
                       "explanation": "1, 2, 0, 2, 2, 1, 0, 1, 1, 2… O par 1, 2 volta depois de oito termos. Cada termo depende só dos dois anteriores."
                     },
@@ -1911,9 +1911,9 @@
                     "solution": {
                       "sampleResponse": "Com n = 1: 1 = 1 × 2 ÷ 2. Suponho que vale para k. Somando k + 1: k(k + 1)/2 + (k + 1) = (k + 1)(k + 2)/2, que é a fórmula para k + 1. Então vale para todo n a partir de 1.",
                       "rubric": [
-                        "Conferi o caso n = 1?",
-                        "Supus que vale para k?",
-                        "Somei k + 1 e cheguei a (k + 1)(k + 2)/2?"
+                        "Você conferiu o caso n = 1?",
+                        "Você supôs que vale para k?",
+                        "Você somou k + 1 e chegou a (k + 1)(k + 2)/2?"
                       ],
                       "explanation": "k(k + 1)/2 + (k + 1) = (k + 1)(k + 2)/2. Com o caso n = 1 conferido, vale para todo n."
                     },
@@ -2152,7 +2152,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 29",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "description": "Resolver, conferir e explicar um problema de contagem.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2220,10 +2220,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Entre 8 pessoas, A e B não podem ficar no mesmo grupo. Quantos grupos de três podem ser formados?",
+                    "prompt": "Um grupo tem 5 alunos e 4 professores. Quantas equipes de 4 pessoas têm pelo menos um professor?",
                     "hints": [
-                      "Conte todos os trios. Depois tire os que têm A e B juntas.",
-                      "Se A e B já estão no trio, quantas escolhas há para a terceira pessoa?"
+                      "Quantas equipes de 4 existem ao todo, entre 9 pessoas?",
+                      "São 126. Quantas têm só alunos?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2231,23 +2231,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 50,
+                      "value": 121,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 56,
-                          "feedback": "56 é o total de trios. Alguns têm A e B juntas."
+                          "value": 126,
+                          "feedback": "126 são todas as equipes. Algumas têm só alunos."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 são os trios com A e B juntas. A pergunta pede os permitidos."
+                          "value": 5,
+                          "feedback": "5 são as equipes só com alunos."
                         },
                         {
-                          "value": 20,
-                          "feedback": "20 são os trios sem A e sem B. Uma das duas pode entrar sozinha."
+                          "value": 224,
+                          "feedback": "Escolher 1 professor e depois mais 3 conta a mesma equipe várias vezes."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "40 têm exatamente um professor. Pode haver mais."
                         }
                       ],
-                      "explanation": "Ao todo há 56 trios. Com A e B juntas, falta escolher a terceira pessoa entre 6: são 6 trios proibidos. Permitidos: 56 − 6 = 50."
+                      "explanation": "De 9 pessoas saem 126 equipes. Só com alunos são 5. Então 126 − 5 = 121."
                     },
                     "representationTools": "math-board"
                   }
@@ -2492,7 +2496,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 31",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "description": "Resolver, conferir e explicar um problema de contagem.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2560,10 +2564,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Entre 10 pessoas, A e B não podem ficar no mesmo grupo. Quantos grupos de três podem ser formados?",
+                    "prompt": "10 pessoas vão se dividir em duas equipes de 5. As equipes não têm nome. De quantos jeitos isso pode ser feito?",
                     "hints": [
-                      "Conte todos os trios. Depois tire os que têm A e B juntas.",
-                      "Se A e B já estão no trio, quantas escolhas há para a terceira pessoa?"
+                      "De quantos jeitos se escolhem 5 pessoas entre 10?",
+                      "São 252. Escolher um lado ou o outro dá a mesma divisão."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2571,23 +2575,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 112,
+                      "value": 126,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 120,
-                          "feedback": "120 é o total de trios. Alguns têm A e B juntas."
+                          "value": 252,
+                          "feedback": "Cada divisão foi contada 2 vezes: por uma equipe e pela outra."
                         },
                         {
-                          "value": 8,
-                          "feedback": "8 são os trios com A e B juntas. A pergunta pede os permitidos."
+                          "value": 504,
+                          "feedback": "As equipes não têm nome. Reparta 252 por 2."
                         },
                         {
-                          "value": 56,
-                          "feedback": "56 são os trios sem A e sem B. Uma das duas pode entrar sozinha."
+                          "value": 30240,
+                          "feedback": "Dentro da equipe, a ordem não importa."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "Escolha 5 pessoas entre 10, em vez de multiplicar."
                         }
                       ],
-                      "explanation": "Ao todo há 120 trios. Com A e B juntas, falta escolher a terceira pessoa entre 8: são 8 trios proibidos. Permitidos: 120 − 8 = 112."
+                      "explanation": "Há 252 jeitos de escolher 5 entre 10. Cada divisão aparece 2 vezes: 252 ÷ 2 = 126."
                     },
                     "representationTools": "math-board"
                   }
@@ -2905,9 +2913,9 @@
                     "solution": {
                       "sampleResponse": "A tem chance 1/2 e B tem 1/3. Os dois juntos são só o 6, com chance 1/6. Como 1/2 × 1/3 = 1/6, um não muda a chance do outro. Podem acontecer juntos: no 6.",
                       "rubric": [
-                        "Achei a chance de cada um?",
-                        "Comparei a chance dos dois juntos com a multiplicação?",
-                        "Disse se eles podem acontecer juntos?"
+                        "Você achou a chance de cada um?",
+                        "Você comparou a chance dos dois juntos com a multiplicação?",
+                        "Você disse se eles podem acontecer juntos?"
                       ],
                       "explanation": "1/2 × 1/3 = 1/6, que é a chance de sair 6. Um não muda a chance do outro, e os dois acontecem juntos no 6."
                     },
@@ -3227,9 +3235,9 @@
                     "solution": {
                       "sampleResponse": "Com o raio dobrado, a área da base fica 2 × 2 = 4 vezes maior. A altura fica a metade. 4 ÷ 2 = 2, então o volume dobra.",
                       "rubric": [
-                        "Disse que a base fica 4 vezes maior?",
-                        "Disse que a altura fica a metade?",
-                        "Concluí que o volume dobra?"
+                        "Você disse que a base fica 4 vezes maior?",
+                        "Você disse que a altura fica a metade?",
+                        "Você concluiu que o volume dobra?"
                       ],
                       "explanation": "A base fica 4 vezes maior e a altura, a metade: 4 ÷ 2 = 2. O volume dobra."
                     },
@@ -3383,9 +3391,9 @@
                     "solution": {
                       "sampleResponse": "Em todos os pontos da reta, z é 0, qualquer que seja o t. Por isso ela nunca encontra o plano z = 2. No plano z = 0, ela está inteira.",
                       "rubric": [
-                        "Disse que z é sempre 0 na reta?",
-                        "Concluí que ela não encontra z = 2?",
-                        "Disse que ela fica inteira no plano z = 0?"
+                        "Você disse que z é sempre 0 na reta?",
+                        "Você concluiu que ela não encontra z = 2?",
+                        "Você disse que ela fica inteira no plano z = 0?"
                       ],
                       "explanation": "Na reta, z é sempre 0. Ela não encontra z = 2 e está inteira no plano z = 0."
                     },
@@ -3709,9 +3717,9 @@
                     "solution": {
                       "sampleResponse": "Não dá. Um número aumenta 1 e o outro diminui 1, então a soma fica sempre 12. Em (5, 8) a soma é 13. Dá para chegar a (5, 7), em duas jogadas.",
                       "rubric": [
-                        "Disse que a soma fica sempre 12?",
-                        "Mostrei que 5 + 8 dá 13?",
-                        "Dei um par que dá para alcançar?"
+                        "Você disse que a soma fica sempre 12?",
+                        "Você mostrou que 5 + 8 dá 13?",
+                        "Você deu um par que dá para alcançar?"
                       ],
                       "explanation": "A soma fica sempre 12, e 5 + 8 = 13. O par (5, 7) dá, em duas jogadas."
                     },
@@ -3865,9 +3873,9 @@
                     "solution": {
                       "sampleResponse": "O contrário é: existe pelo menos um cartão triangular sem listras. Os outros ainda podem ter listras. “Nenhum” tira as listras de todos, e isso é mais do que o preciso.",
                       "rubric": [
-                        "Disse que basta um triângulo sem listras?",
-                        "Escrevi a frase contrária começando com “existe”?",
-                        "Expliquei por que “nenhum” diz mais?"
+                        "Você disse que basta um triângulo sem listras?",
+                        "Você escreveu a frase contrária começando com “existe”?",
+                        "Você explicou por que “nenhum” diz mais?"
                       ],
                       "explanation": "Basta um triângulo sem listras. “Nenhum” fala de todos os triângulos, e por isso diz mais."
                     },
@@ -4857,9 +4865,9 @@
                     "solution": {
                       "sampleResponse": "O resto é 48 − 2 × 18. Quem divide 48 e 18 divide essa conta, então divide o 12. De volta, 48 = 2 × 18 + 12: quem divide 18 e 12 divide o 48. Os dois pares têm os mesmos divisores comuns, e o maior é igual. A mesma conta vale para quaisquer números.",
                       "rubric": [
-                        "Mostrei que quem divide os dois números divide o resto?",
-                        "Mostrei o caminho de volta?",
-                        "Concluí que o maior divisor comum é o mesmo?"
+                        "Você mostrou que quem divide os dois números divide o resto?",
+                        "Você mostrou o caminho de volta?",
+                        "Você concluiu que o maior divisor comum é o mesmo?"
                       ],
                       "explanation": "O resto é o primeiro número menos vezes o segundo. Por isso os dois pares têm os mesmos divisores comuns."
                     },
@@ -5013,9 +5021,9 @@
                     "solution": {
                       "sampleResponse": "A conta 81 trata cada peça como diferente. Uma peça em A e três em B aparece 4 vezes, uma para cada peça que vai para A. Como as peças são iguais, é uma divisão só. São 15 divisões.",
                       "rubric": [
-                        "Disse que as peças são iguais?",
-                        "Mostrei escolhas diferentes que dão as mesmas caixas?",
-                        "Cheguei a 15 divisões?"
+                        "Você disse que as peças são iguais?",
+                        "Você mostrou escolhas diferentes que dão as mesmas caixas?",
+                        "Você chegou a 15 divisões?"
                       ],
                       "explanation": "81 conta peças diferentes. Com peças iguais são 6 × 5 ÷ 2 = 15 divisões."
                     },

@@ -1949,6 +1949,7 @@ function orderTool() {
   )
 }
 function desk() {
+  if (D.quadro) return quadros[D.quadro](lidos())
   if (D.kind === 'ordering') return orderTool()
   if (D.i === 269) return workshop(D.j)
   if (D.lab) return labDesk()
@@ -3188,8 +3189,8 @@ function logicTool() {
     case '33.2':
     case '32.9':
       return duasFrases(
-        ['Todo pássaro voa', 'voam', 'pássaros'],
-        ['O pinguim é um pássaro', 'pássaros', 'pinguim'],
+        ['Toda ave voa', 'voam', 'aves'],
+        ['O pinguim é uma ave', 'aves', 'pinguim'],
       )
     case '31.7': {
       const x = n ?? 3
@@ -4770,7 +4771,7 @@ function rounded() {
   if (places.length > 4) return Math.abs(number(cleanAnswer(ans)) - near) < 1e-4
   const k = 10 ** places.length,
     x = Math.trunc(number(cleanAnswer(ans)) * k + 1e-9)
-  return x === Math.round(near * k) || x === Math.trunc(near * k + 1e-9)
+  return x === Math.round(near * k) || (places.length > 1 && x === Math.trunc(near * k + 1e-9))
 }
 function stageEvidence() {
   const board = get('board')
@@ -4783,7 +4784,11 @@ function stageEvidence() {
   const vals = [...board.querySelectorAll('.field input')].map(
     (n) => n.parentElement.textContent.trim() + ' ' + n.value,
   )
-  const more = []
+  const more = D.quadro
+    ? [...board.querySelectorAll('.readout,.meterText,.freq tr')].map((n) =>
+        n.innerText.trim().replace(/\s+/g, ' '),
+      )
+    : []
   if (D.kind === 'ordering')
     return (
       (S.seq || []).map((n, j) => j + 1 + '. ' + D.order[n].label).join('\n') ||
@@ -6154,3 +6159,2250 @@ window.addEventListener('message', (event) => {
   port.onmessage = (event) => result(event.data)
   menu()
 })
+// —— Quadros das rodadas novas. Cada um lê os números da pergunta. ——
+const quadros = {
+  porExtenso: ([m, e]) =>
+    testar(
+      'Cada vez 10 leva a vírgula uma casa',
+      'Expoente',
+      2,
+      2,
+      12,
+      (k) =>
+        big(milhar(m * 10 ** k)) +
+        linhas(
+          [
+            milhar(m) + ' × 10' + sobrescrito(k),
+            'tem ' + String(Math.round(m * 10 ** k)).length + ' algarismos',
+          ],
+          ['Na pergunta, o expoente é', e],
+        ),
+      1,
+      false,
+    ),
+  divideCientifica: ([a, x, b, y]) =>
+    revela(
+      'Separe os números das potências de 10',
+      ['Parte', 'Conta'],
+      [
+        ['Números', milhar(b) + ' ÷ ' + milhar(a) + ' = ' + milhar(b / a)],
+        ['Expoentes', neg(y) + ' − ' + (x < 0 ? '(' + neg(x) + ')' : x) + ' = ' + neg(y - x)],
+        [
+          'Junto',
+          milhar(b / a) + ' × 10' + sobrescrito(y - x) + ' = ' + milhar((b / a) * 10 ** (y - x)),
+        ],
+      ],
+    ),
+  multiplicaCientifica: ([a, x, b, y]) =>
+    revela(
+      'Separe os números das potências de 10',
+      ['Parte', 'Conta'],
+      [
+        ['Números', a + ' × ' + b + ' = ' + a * b],
+        [
+          'Potências',
+          '10' + sobrescrito(x) + ' × 10' + sobrescrito(y) + ' = 10' + sobrescrito(x + y),
+        ],
+        ['Ajuste', a * b + ' = ' + milhar((a * b) / 10) + ' × 10. O expoente fica ' + (x + y + 1)],
+      ],
+    ),
+  tiraCientifica: ([a, x, b, y]) =>
+    revela(
+      'Escreva os dois por inteiro',
+      ['Número', 'Por inteiro'],
+      [
+        [milhar(a) + ' × 10' + sobrescrito(x), milhar(a * 10 ** x)],
+        [milhar(b) + ' × 10' + sobrescrito(y), milhar(b * 10 ** y)],
+        ['Diferença', milhar(Math.round(a * 10 ** x - b * 10 ** y))],
+      ],
+    ),
+  significativos: () => {
+    const ds = [...D.medida]
+    return panel(
+      'Marque os algarismos que contam',
+      row(ds.map((d, i) => (d === ',' ? big(',') : select('marks', i, d))).join('')) +
+        linhas(
+          ['Marcados', (S.marks || []).length],
+          'Zero que só marca o lugar da vírgula não conta.',
+        ),
+    )
+  },
+  queda: ([a, b]) =>
+    testar(
+      'Tire uma parte dos ' + a + '%',
+      'Queda (%)',
+      0,
+      0,
+      100,
+      (x) =>
+        cols(
+          [a, Number((a - (a * x) / 100).toFixed(2)), b],
+          ['Antes', '− ' + x + '%', 'Depois'],
+          1,
+        ),
+      5,
+    ),
+  quadradoMenos: ([n, m]) => {
+    const k = S.k ?? 0,
+      d = m - n
+    return panel(
+      'Um quadrado de ' + m + ' sem as beiradas',
+      svg(
+        box(115, 6, 170, 170, teal) +
+          (k > 0 ? box(265, 6, 20, 170, pink) : '') +
+          (k > 1 ? box(115, 156, 170, 20, pink) + box(265, 156, 20, 20, gold) : ''),
+      ) +
+        linhas(
+          k === 0
+            ? [m + ' × ' + m, milhar(m * m)]
+            : k === 1
+              ? ['Saiu uma faixa', '− ' + m * d]
+              : ['Saíram duas faixas', '− ' + 2 * m * d],
+          k > 1 ? 'O canto amarelo saiu duas vezes: devolva ' + d * d + '.' : '',
+        ),
+      toggleRow('k', ['Inteiro', 'Uma faixa', 'Duas faixas'], k),
+    )
+  },
+  somaDiferenca: () => {
+    const [m, d] = D.meio
+    return revela(
+      'Os dois ficam à mesma distância de ' + m,
+      ['Parte', 'Conta'],
+      [
+        ['O quadrado do meio', m + ' × ' + m + ' = ' + milhar(m * m)],
+        ['O quadrado da distância', d + ' × ' + d + ' = ' + d * d],
+        ['A diferença', milhar(m * m - d * d)],
+      ],
+    )
+  },
+  produtoTabela: () => {
+    const { a, b, q } = D.tabela,
+      k = S.k ?? 0
+    return panel(
+      'Cada parte vezes cada parte',
+      tabelaDe(
+        ['×', ...b],
+        a.map((l, i) => [l, ...q[i].map((v, j) => (k || i === j ? v : '·'))]),
+      ) + linhas(k ? (D.frase ?? 'Junte as partes que têm só um x.') : 'Faltam duas partes.'),
+      btn(k ? 'Esconder' : 'Completar a tabela', 'edit({k:' + (k ? 0 : 1) + '})', !!k),
+    )
+  },
+  doisQuadrados: ([a, b, m]) =>
+    testar(
+      'Compare os dois quadrados',
+      'x',
+      1,
+      1,
+      10,
+      (x) =>
+        svg(
+          box(70, 160 - (x + a) * 9, (x + a) * 9, (x + a) * 9, teal) +
+            box(240, 160 - (x - b) * 9, (x - b) * 9, (x - b) * 9, gold) +
+            txt(110, 180, 'lado ' + (x + a)) +
+            txt(270, 180, 'lado ' + (x - b)),
+        ) + linhas(['Diferença das áreas', (x + a) ** 2 - (x - b) ** 2 + ' · meta ' + m]),
+    ),
+  cicloRestos: ([b, d, n]) =>
+    testar(
+      'Multiplique por ' + b + ' e guarde só o resto por ' + d,
+      'Expoente',
+      1,
+      1,
+      Math.min(n, 9),
+      (k) =>
+        row(
+          range(k)
+            .map((i) => chip(i + 1 === n ? fecha(b ** (i + 1) % d) : b ** (i + 1) % d))
+            .join(''),
+        ) +
+        linhas(
+          ['Expoente ' + k, k === n ? fecha('resto ' + (b ** k % d)) : 'resto ' + (b ** k % d)],
+          n > 9 ? 'Quando o 1 aparece, a lista recomeça.' : '',
+        ),
+      1,
+      false,
+    ),
+  somaRestos: ([a, d, b]) => {
+    const p = S.a ?? 0,
+      q = S.b ?? 0
+    return panel(
+      'Invente dois números assim',
+      linhas(
+        ['Primeiro', p + ' × ' + d + ' + ' + a + ' = ' + (p * d + a)],
+        ['Segundo', q + ' × ' + d + ' + ' + b + ' = ' + (q * d + b)],
+        ['Soma', p * d + a + q * d + b],
+      ),
+      regua('a', 'Grupos no 1º', p, 0, 12) + regua('b', 'Grupos no 2º', q, 0, 12),
+    )
+  },
+  tresRestos: () =>
+    testar('Olhe os três restos', 'Número', 2, 2, 62, (n) =>
+      tabelaDe(
+        ['Divisão', 'Resto'],
+        D.ds.map((d) => ['por ' + d, n % d]),
+      ),
+    ),
+  semaforo: ([a, b, c, t]) =>
+    testar(
+      'Tire os ciclos inteiros',
+      'Ciclos',
+      0,
+      0,
+      Math.floor(t / (a + b + c)),
+      (k) =>
+        svg(
+          fitaPartes([
+            [a, 'verde ' + a, teal],
+            [b, b, gold],
+            [c, 'vermelho ' + c, pink],
+          ]),
+        ) + linhas([t + ' − ' + k + ' × ' + (a + b + c), t - k * (a + b + c) + ' segundos']),
+      1,
+      false,
+    ),
+  casaPeriodica: ([, , , casa]) =>
+    testar(
+      'Tire os grupos inteiros',
+      'Grupos de ' + D.grupo.length,
+      0,
+      0,
+      Math.floor(casa / D.grupo.length),
+      (k) =>
+        row([...D.grupo].map((x) => chip(x)).join('')) +
+        linhas([
+          casa + ' − ' + k + ' × ' + D.grupo.length,
+          'faltam ' + (casa - k * D.grupo.length) + ' casas',
+        ]),
+      1,
+      false,
+    ),
+  saltosRoda: ([n, , , p]) =>
+    testar(
+      'Pule de ' + p + ' em ' + p,
+      'Pulos',
+      0,
+      0,
+      n,
+      (k) =>
+        relogioDe(
+          n,
+          range(k).map((i) => [(i * p) % n, ((i + 1) * p) % n]),
+          [(k * p) % n],
+        ) + linhas(['Está no ponto', (k * p) % n]),
+    ),
+  voltasJuntas: ([a, b]) =>
+    testar('Conte as voltas da mais rápida', 'Voltas', 1, 0, 10, (k) =>
+      linhas(
+        ['Tempo', k * a + ' segundos'],
+        [
+          'Voltas da mais lenta',
+          Math.floor((k * a) / b) + ((k * a) % b ? ' e mais um pedaço' : ', certinho'),
+        ],
+      ),
+    ),
+  piscam: (v) =>
+    testar(
+      'Procure um tempo que serve para todas',
+      'Segundos',
+      2,
+      2,
+      120,
+      (t) =>
+        tabelaDe(
+          ['Luz', 'Pisca aos ' + t + ' s?'],
+          v.map((x) => ['a cada ' + x, t % x ? 'não' : 'sim']),
+        ),
+      2,
+    ),
+  toques: ([a, b, m]) => {
+    const g = D.passo
+    return testar('O 1º toque é agora', 'Toque nº', 1, 1, Math.floor((m * 60) / g) + 3, (k) =>
+      linhas(
+        ['Acontece aos', (k - 1) * g + ' segundos'],
+        ['10 minutos são', m * 60 + ' segundos'],
+        (k - 1) * g > m * 60
+          ? 'Este já passou.'
+          : 'a cada ' + a + ' e a cada ' + b + ', juntos a cada ' + g,
+      ),
+    )
+  },
+  maosDadas: ([n, g]) =>
+    testar(
+      'Cada linha usa duas mãos',
+      'Pessoas',
+      4,
+      4,
+      9,
+      (k) =>
+        tresCada(k) +
+        linhas(
+          ['Mãos ao todo', k + ' × ' + g + ' = ' + k * g],
+          ['Apertos', milhar((k * g) / 2)],
+          k % 2 ? 'Uma pessoa ficou com 2 apertos.' : 'Todas têm ' + g + '.',
+        ),
+      1,
+      false,
+    ),
+  porGrupo: ([m, c, g]) =>
+    testar(
+      'São ' + m / g + ' grupos de ' + g + ' mil',
+      'Casos em cada grupo',
+      1,
+      0,
+      60,
+      (x) =>
+        svg(fitaPartes(range(m / g).map(() => [1, x]))) +
+        linhas(['Total', (m / g) * x + ' · meta ' + c]),
+    ),
+  litros: ([a, b, d, e]) =>
+    revela(
+      'Quanto gasta em cada trecho?',
+      ['Trecho', 'Litros'],
+      [
+        ['Cidade', d + ' ÷ ' + a + ' = ' + d / a],
+        ['Estrada', e + ' ÷ ' + b + ' = ' + e / b],
+        ['Ao todo', d / a + e / b],
+      ],
+    ),
+  kmPorLitro: ([d, l]) =>
+    testar(
+      'Teste quantos km por litro',
+      'km por litro',
+      12,
+      10,
+      16,
+      (x) => cols([Number((x * l).toFixed(1)), d], [l + ' litros', 'Viagem'], 0),
+      0.5,
+      false,
+    ),
+  sobeDesce: ([a, b]) =>
+    revela(
+      'Comece com 100',
+      ['Momento', 'Valor'],
+      [
+        ['Começo', 100],
+        ['Subiu ' + a + '%', 100 + a],
+        ['Caiu ' + b + '% de ' + (100 + a), milhar((100 + a) * (1 - b / 100))],
+      ],
+    ),
+  idaVolta: ([a, b]) => {
+    const d = (a * b) / mdc(a, b)
+    return revela(
+      'Imagine um caminho de ' + d + ' km',
+      ['Trecho', 'Tempo'],
+      [
+        ['Ida, a ' + a + ' km/h', d / a + ' horas'],
+        ['Volta, a ' + b + ' km/h', d / b + ' horas'],
+        ['Tudo: ' + 2 * d + ' km', d / a + d / b + ' horas'],
+        ['Em cada hora', (2 * d) / (d / a + d / b) + ' km'],
+      ],
+    )
+  },
+  misturaDois: () => {
+    const [l, p, q, alvo] = D.ns
+    return testar(D.cap, D.nome, 0, 0, 20, (x) => {
+      const bom = (l * p) / 100 + (x * q) / 100
+      return (
+        svg(
+          fitaPartes([
+            [bom, D.partes[0] + ' ' + milhar(Number(bom.toFixed(2))), gold],
+            [l + x - bom, D.partes[1] + ' ' + milhar(Number((l + x - bom).toFixed(2))), blue],
+          ]),
+        ) +
+        linhas([
+          'Parte de ' + D.partes[0],
+          milhar(Number(((bom / (l + x)) * 100).toFixed(1))) + '% · meta ' + alvo + '%',
+        ])
+      )
+    })
+  },
+  poderCompra: ([a, b]) =>
+    revela(
+      'Comece com 100 reais',
+      ['O que muda', 'Valor'],
+      [
+        ['Salário, + ' + a + '%', 100 + a],
+        ['A mesma compra, + ' + b + '%', 100 + b],
+        [
+          'Quanto da compra cabe',
+          100 + a + ' ÷ ' + (100 + b) + ' = ' + milhar((100 + a) / (100 + b)),
+        ],
+        ['Perdeu', milhar(100 - ((100 + a) / (100 + b)) * 100) + '%'],
+      ],
+    ),
+  malas: ([lim, a, b, c]) =>
+    revela(
+      'Tudo em gramas',
+      ['Peso', 'Gramas'],
+      [
+        [milhar(a) + ' kg', milhar(a * 1000)],
+        [milhar(b) + ' kg', milhar(b * 1000)],
+        ['A de ' + milhar(c) + ' g', milhar(c)],
+        ['Limite de ' + lim + ' kg', milhar(lim * 1000)],
+        ['Passou', milhar(a * 1000 + b * 1000 + c - lim * 1000)],
+      ],
+    ),
+  cabemFotos: ([f, t, , mb]) =>
+    revela(
+      'Tudo em MB',
+      ['O quê', 'MB'],
+      [
+        ['1 TB', milhar(mb)],
+        [t + ' TB', milhar(t * mb)],
+        ['Fotos de ' + f + ' MB', milhar((t * mb) / f)],
+      ],
+    ),
+  velocidadeVideo: ([h, m, v]) =>
+    testar(
+      'Em 1 minuto de relógio passam ' + milhar(v) + ' de vídeo',
+      'Minutos',
+      60,
+      0,
+      140,
+      (x) => cols([Number((x * v).toFixed(2)), h * 60 + m], ['Já passou', 'Vídeo'], 0),
+      4,
+    ),
+  gotas: ([, , g, , l]) =>
+    revela(
+      'Um passo por vez',
+      ['Conta', 'Valor'],
+      [
+        ['Segundos em 1 dia', '24 × 3.600 = 86.400'],
+        ['mL', '86.400 ÷ ' + g + ' = ' + milhar(86400 / g)],
+        ['Litros', milhar(86400 / g / 1000)],
+      ],
+    ),
+  voo: ([a, b, c, d, f]) => {
+    const h = (m) => Math.floor((m / 60) % 24) + 'h' + String(m % 60).padStart(2, '0'),
+      s = a * 60 + b,
+      v = c * 60 + d
+    return revela(
+      'Um passo por vez',
+      ['Momento', 'Relógio'],
+      [
+        ['Saída', h(s)],
+        ['Chegada, na hora da saída', h(s + v)],
+        ['Chegada, na hora de lá', h(s + v + f * 60)],
+      ],
+    )
+  },
+  giroTerra: ([v, h]) =>
+    testar('Cada hora gira o mesmo tanto', 'Graus por hora', 5, 0, 30, (x) =>
+      linhas([h + ' × ' + x + '°', h * x + '° · meta ' + v + '°']),
+    ),
+  fuso: ([g, , d]) =>
+    testar(
+      'Ande de hora em hora',
+      'Horas',
+      0,
+      0,
+      12,
+      (x) =>
+        relogioDe(24, [[0, x]], [0, x]) +
+        linhas([x + ' × ' + g + '°', x * g + '° · meta ' + d + '°']),
+    ),
+  hectares: ([a, b, , ha]) =>
+    revela(
+      'Área em m², depois em hectares',
+      ['O quê', 'Valor'],
+      [
+        ['Terreno', a + ' × ' + b + ' = ' + milhar(a * b) + ' m²'],
+        ['1 hectare', milhar(ha) + ' m²'],
+        ['Hectares', milhar((a * b) / ha)],
+      ],
+    ),
+  mapaCm: ([, e, km]) =>
+    revela(
+      'Tudo em centímetros',
+      ['O quê', 'Centímetros'],
+      [
+        [km + ' km', milhar(km * 100000)],
+        ['1 cm do mapa vale', milhar(e)],
+        ['No mapa', milhar((km * 100000) / e)],
+      ],
+    ),
+  plantaArea: ([, e, a]) =>
+    revela(
+      'A escala vale para os dois lados',
+      ['Na planta', 'De verdade'],
+      [
+        ['1 cm', e / 100 + ' m'],
+        ['1 cm por 1 cm', e / 100 + ' m por ' + e / 100 + ' m'],
+        [a + ' cm²', milhar(a * (e / 100) ** 2) + ' m²'],
+      ],
+    ),
+  areaAmplia: ([z]) =>
+    testar(
+      'Quantas figuras de antes cabem na nova?',
+      'Vezes',
+      1,
+      1,
+      5,
+      (k) =>
+        svg(
+          range(k)
+            .map((y) =>
+              range(k)
+                .map((x) =>
+                  box(
+                    200 - k * 16 + x * 32,
+                    94 - k * 16 + y * 32,
+                    30,
+                    30,
+                    x || y ? '#b4c9ea' : teal,
+                  ),
+                )
+                .join(''),
+            )
+            .join(''),
+        ) +
+        linhas(
+          ['Lado', k + (k > 1 ? ' vezes' : ' vez')],
+          ['Área', k === z ? fecha(k * k + ' vezes') : k * k + (k > 1 ? ' vezes' : ' vez')],
+        ),
+      1,
+      false,
+    ),
+  jurosDois: ([c, p, n]) =>
+    testar(
+      'Os dois jeitos de render',
+      'Meses',
+      0,
+      0,
+      n,
+      (k) =>
+        cols(
+          [c + (c * p * k) / 100, Math.round(c * (1 + p / 100) ** k)],
+          ['Simples', 'Sobre juros'],
+          1,
+        ) +
+        linhas(
+          'Simples: sempre ' + p + '% de ' + milhar(c),
+          k > 1 ? 'Sobre juros: ' + p + '% do que já tem' : '',
+        ),
+      1,
+      false,
+    ),
+  listaPassos: () =>
+    testar(
+      D.cap,
+      'Lugar na lista',
+      1,
+      1,
+      D.lista.length,
+      (k) =>
+        row(
+          D.lista
+            .slice(0, k)
+            .slice(-7)
+            .map((v, i, a) =>
+              chip(i + 1 === a.length && k === D.lugar ? fecha(milhar(v)) : milhar(v)),
+            )
+            .join(''),
+        ) +
+        linhas(
+          ['Lugar ' + k, k === D.lugar ? fecha(milhar(D.lista[k - 1])) : milhar(D.lista[k - 1])],
+          D.pe,
+        ),
+      1,
+      false,
+    ),
+  primeiroNegativo: ([a, r]) =>
+    testar(
+      'Tire ' + r + ' de cada vez',
+      'Número de vezes',
+      0,
+      0,
+      20,
+      (k) =>
+        retaDe(-20, 100, [[Math.max(-20, a - r * k), milhar(a - r * k)]], 20) +
+        linhas([a + ' − ' + k + ' × ' + r, neg(a - r * k)], 'É o ' + (k + 1) + 'º termo.'),
+    ),
+  escada: ([n]) =>
+    testar(
+      'Os jeitos de subir',
+      'Degraus',
+      1,
+      1,
+      n,
+      (k) => {
+        const f = [1, 1]
+        for (let i = 2; i <= n; i++) f.push(f[i - 1] + f[i - 2])
+        return (
+          svg(
+            range(k)
+              .map((i) =>
+                box(200 - (k * 44) / 2 + i * 44, 170 - (i + 1) * 24, 44, (i + 1) * 24, teal),
+              )
+              .join(''),
+          ) +
+          linhas(
+            [
+              k + (k > 1 ? ' degraus' : ' degrau'),
+              k === n ? fecha(f[k] + ' jeitos') : f[k] + (f[k] > 1 ? ' jeitos' : ' jeito'),
+            ],
+            k > 2 ? 'O último passo vem do degrau ' + (k - 1) + ' ou do ' + (k - 2) + '.' : '',
+          )
+        )
+      },
+      1,
+      false,
+    ),
+  entreQuadrados: ([n]) =>
+    testar(
+      'Procure a área mais perto de ' + n,
+      'Lado',
+      5,
+      5,
+      9,
+      (x) =>
+        svg(box(200 - x * 9, 175 - x * 18, x * 18, x * 18, teal)) +
+        linhas(['Área', x + ' × ' + x + ' = ' + x * x + ' · meta ' + n]),
+    ),
+  tiraDaRaiz: ([n, d]) =>
+    testar('Procure um quadrado que divide ' + n, 'Número', 1, 1, 7, (k) =>
+      linhas(
+        [k + ' × ' + k, k * k],
+        [n + ' ÷ ' + k * k, n % (k * k) ? 'não dá certo' : 'dá ' + n / (k * k)],
+        'Queremos que sobre √' + d + '.',
+      ),
+    ),
+  expoenteFracao: () => {
+    const [b, n, d, r] = D.ns
+    return revela(
+      'O número de baixo é a raiz',
+      ['Parte', 'Conta'],
+      [
+        ['Raiz ' + ['', '', 'quadrada', 'cúbica', 'quarta'][d] + ' de ' + b, r],
+        ['Elevar a ' + n, Array(n).fill(r).join(' × ') + ' = ' + r ** n],
+      ],
+    )
+  },
+  raizDecimal: ([alvo]) =>
+    testar(
+      'Teste um lado',
+      'Lado',
+      0.1,
+      0,
+      1,
+      (x) => linhas([milhar(x) + ' × ' + milhar(x), milhar(x * x) + ' · meta ' + milhar(alvo)]),
+      0.1,
+    ),
+  cubos: ([alvo]) =>
+    testar('Teste um número', 'Número', 0, -5, 5, (x) =>
+      linhas([
+        (x < 0 ? '(' + neg(x) + ')' : x) + ' três vezes',
+        neg(x ** 3) + ' · meta ' + neg(alvo),
+      ]),
+    ),
+  semRaizEmbaixo: () => {
+    const k = S.k ?? 0
+    return panel(
+      'Multiplique em cima e embaixo por √2',
+      linhas(
+        ['Em cima', k ? '1 × √2 = √2' : '1'],
+        ['Embaixo', k ? '√2 × √2 = ' + fecha(2) : '√2'],
+        k ? 'A fração vale o mesmo: √2 ÷ √2 é 1.' : '',
+      ),
+      toggleRow('k', ['Antes', '× √2'], k),
+    )
+  },
+  elevaDois: ([a, b]) =>
+    revela(
+      'Eleve os dois lados ao quadrado',
+      ['Lado', 'Ao quadrado'],
+      [
+        ['√x', 'x'],
+        [a + '√' + b, a + ' × ' + a + ' × √' + b + ' × √' + b],
+        ['x', a * a + ' × ' + b + ' = ' + a * a * b],
+      ],
+    ),
+  escalaDez: () => {
+    const { de, ate, passo, nome, meta } = D.escala
+    return testar(
+      D.cap,
+      nome,
+      de,
+      Math.min(de, ate),
+      Math.max(de, ate),
+      (x) => {
+        const k = Math.abs(x - de) / passo
+        return (
+          svg(
+            fitaPartes(
+              range(Math.abs(ate - de) / passo).map((i) => [
+                1,
+                i < k ? '× 10' : '',
+                i < k ? teal : '#d5dbe8',
+              ]),
+            ),
+          ) +
+          linhas([
+            meta,
+            x === ate
+              ? fecha(milhar(10 ** k) + ' vezes')
+              : k
+                ? milhar(10 ** k) + ' vezes'
+                : 'igual',
+          ])
+        )
+      },
+      passo,
+      false,
+    )
+  },
+  corrida: ([f, p, t]) =>
+    testar('Teste a distância', 'Quilômetros', 10, 0, 50, (x) =>
+      cols([f + p * x, t], ['Com ' + x + ' km', 'Pago'], 0),
+    ),
+  cabecasPes: () => {
+    const [a, pa, pb, t] = D.ns
+    return testar(D.cap, D.nome, 4, 0, 23, (x) =>
+      D.tira
+        ? linhas(
+            [pa + ' × ' + x, pa * x],
+            [pb + ' × (' + x + ' − ' + a + ')', neg(pb * (x - a))],
+            ['Soma', neg(pa * x + pb * (x - a)) + ' · meta ' + t],
+          )
+        : linhas(
+            [pa + ' × ' + x, pa * x],
+            [pb + ' × ' + (a - x), pb * (a - x)],
+            ['Soma', pa * x + pb * (a - x) + ' · meta ' + t],
+          ),
+    )
+  },
+  doisPratos: () => {
+    const [a, b, c, d] = D.ns,
+      f = (m, n) => (m === 1 ? '' : m) + 'n' + (n < 0 ? ' − ' + -n : ' + ' + n)
+    return testar('Os dois lados precisam ficar iguais', 'n', 4, 0, 20, (x) =>
+      cols([a * x + b, c * x + d], [f(a, b), f(c, d)], 0),
+    )
+  },
+  somaFracoes: ([, d, , e, t]) =>
+    testar('Teste um valor para x', 'x', 1, 0, 12, (x) =>
+      linhas(
+        ['(x − 1) ÷ ' + d, milhar(Number(((x - 1) / d).toFixed(2)))],
+        ['(x + 1) ÷ ' + e, milhar(Number(((x + 1) / e).toFixed(2)))],
+        ['Soma', milhar(Number(((x - 1) / d + (x + 1) / e).toFixed(2))) + ' · meta ' + t],
+      ),
+    ),
+  idades: () => {
+    const [m, k, d] = D.ns
+    return testar('Teste a idade do filho', 'Filho hoje', 8, 0, 30, (x) =>
+      tabelaDe(
+        ['', 'Mãe', 'Filho'],
+        [
+          ['Hoje', m * x, x],
+          ['Em ' + k + ' anos', m * x + k, x + k],
+          [d + ' vezes o filho', m * x + k === d * (x + k) ? 'sim' : 'não', d * (x + k)],
+        ],
+      ),
+    )
+  },
+  tresPares: ([a, b, c]) =>
+    testar(
+      'Some os três pares',
+      'x',
+      1,
+      0,
+      10,
+      (x) =>
+        linhas(
+          ['y', a + ' − ' + x + ' = ' + neg(a - x)],
+          ['z', c + ' − ' + x + ' = ' + neg(c - x)],
+          ['y + z', neg(a + c - 2 * x) + ' · meta ' + b],
+          'Cada letra aparece em duas somas.',
+        ),
+      1,
+      false,
+    ),
+  correnteza: ([d, a, b]) =>
+    testar('O barco sozinho faz ' + (d / a + d / b) / 2 + ' km/h', 'Rio, em km/h', 0, 0, 6, (x) => {
+      const v = (d / a + d / b) / 2
+      return linhas(
+        ['A favor, em ' + a + ' h', (v + x) * a + ' km'],
+        ['Contra, em ' + b + ' h', (v - x) * b + ' km'],
+        'Os dois caminhos têm ' + d + ' km.',
+      )
+    }),
+  duasCompras: () => {
+    const [a, b, t, c, d, u] = D.ns
+    return testar('Teste o preço do caderno', 'Caderno (R$)', 4, 0, 16, (x) => {
+      const y = (t - a * x) / b
+      return linhas(
+        ['1ª compra pede caneta de', emReais(y)],
+        ['2ª compra daria', emReais(c * x + d * y) + ' · meta ' + emReais(u)],
+      )
+    })
+  },
+  faixasPreco: ([lim, p, q, x]) =>
+    revela(
+      'Separe os ' + x + ' m³ em duas faixas',
+      ['Faixa', 'Conta'],
+      [
+        ['Até ' + lim, lim + ' × ' + p + ' = ' + lim * p],
+        ['Acima de ' + lim, x - lim + ' × ' + q + ' = ' + (x - lim) * q],
+        ['Total', lim * p + (x - lim) * q],
+      ],
+      svg(
+        fitaPartes(
+          [
+            [lim, lim + ' m³', teal],
+            [x - lim, x - lim + ' m³', gold],
+          ],
+          90,
+          56,
+        ),
+      ),
+    ),
+  faixasVolta: ([lim, p, q, t]) =>
+    testar('Teste o consumo', 'm³', 10, 0, 30, (x) => {
+      const v = Math.min(x, lim) * p + Math.max(0, x - lim) * q
+      return cols([v, t], ['Com ' + x + ' m³', 'Conta'], 0)
+    }),
+  estaciona: () => {
+    const [p, q] = D.ns
+    return testar(
+      'Cada hora começada conta inteira',
+      'Horas cobradas',
+      1,
+      1,
+      6,
+      (k) =>
+        svg(
+          fitaPartes([
+            ...range(k).map((i) => [1, 'R$ ' + (i ? q : p), i ? blue : teal]),
+            ...range(6 - k).map(() => [1, '', '#d5dbe8']),
+          ]),
+        ) + linhas(['Vale até', k + ' h'], ['Conta', p + ' + ' + (k - 1) + ' × ' + q]),
+      1,
+      false,
+    )
+  },
+  duasRegras: () =>
+    testar(
+      'Qual regra vale para este x?',
+      'x',
+      0,
+      -3,
+      3,
+      (x) =>
+        linhas(
+          ['x é', x < 0 ? 'negativo: use 1 − x' : 'zero ou mais: use x² + 1'],
+          [
+            'f(' + neg(x) + ')',
+            Math.abs(x) === 2 ? fecha(x < 0 ? 1 - x : x * x + 1) : x < 0 ? 1 - x : x * x + 1,
+          ],
+        ),
+      1,
+      false,
+    ),
+  dobraFuncao: () =>
+    testar(
+      'Junte de 1 em 1',
+      'x',
+      1,
+      1,
+      5,
+      (k) =>
+        linhas(
+          ['f(' + k + ')', k === 1 ? '2' : 'f(' + (k - 1) + ') × f(1)'],
+          ['Vale', k === 5 ? fecha(2 ** k) : 2 ** k],
+        ),
+      1,
+      false,
+    ),
+  saltaFuncao: ([, r, i, v, alvo]) =>
+    testar(
+      'Cada passo de 2 soma ' + r,
+      'Passos',
+      0,
+      0,
+      (alvo - i) / 2,
+      (k) =>
+        row(
+          range(k + 1)
+            .map((j) => chip('f(' + (i + 2 * j) + ')'))
+            .join(''),
+        ) + linhas(['f(' + (i + 2 * k) + ')', i + 2 * k === alvo ? fecha(v + r * k) : v + r * k]),
+      1,
+      false,
+    ),
+  periodo: ([p, , v, alvo]) =>
+    testar(
+      'Volte de ' + p + ' em ' + p,
+      'Voltas',
+      0,
+      0,
+      8,
+      (k) =>
+        linhas(
+          [alvo + ' − ' + k + ' × ' + p, alvo - k * p],
+          ['f(' + (alvo - k * p) + ')', alvo - k * p === 2 ? v : '?'],
+          'De ' + p + ' em ' + p + ', o valor se repete.',
+        ),
+      1,
+      false,
+    ),
+  velas: ([a, p, b]) =>
+    testar(
+      'As duas queimam juntas',
+      'Horas',
+      0,
+      0,
+      10,
+      (h) =>
+        svg(
+          box(130, 170 - (a - p * h) * 7, 40, (a - p * h) * 7, teal) +
+            box(230, 170 - Math.max(0, b - h) * 7, 40, Math.max(0, b - h) * 7, gold),
+        ) + linhas(['Alturas', a - p * h + ' cm e ' + (b - h) + ' cm']),
+    ),
+  tendencia: ([m, c, h]) =>
+    testar(
+      'Compare duas pessoas',
+      'Horas da 1ª',
+      2,
+      0,
+      8,
+      (x) =>
+        svg(
+          line(40, 170, 360, 40, blue, 4) +
+            point(40 + 26 * x, 170 - 10.56 * x, 8, teal) +
+            point(40 + 26 * (x + h), 170 - 10.56 * (x + h), 8, pink),
+        ) +
+        linhas(['Nota com ' + x + ' h', milhar(m * x + c)], ['Cada hora a mais soma', milhar(m)]),
+      1,
+      false,
+    ),
+  nuvem: () => {
+    const k = S.k ?? 0,
+      P = [
+        [60, 40],
+        [95, 62],
+        [130, 58],
+        [165, 84],
+        [200, 92],
+        [235, 90],
+        [270, 122],
+        [305, 128],
+        [340, 150],
+      ]
+    return panel(
+      'Cada ponto é um carro',
+      svg(
+        line(30, 166, 375, 166, '#667393', 2) +
+          line(30, 166, 30, 12, '#667393', 2) +
+          P.map(([x, y]) => point(x, y, 7, teal)).join('') +
+          (k ? line(45, 36, 355, 156, pink, 3) : '') +
+          txt(355, 184, 'idade') +
+          txt(62, 14, 'preço'),
+      ),
+      btn(k ? 'Tirar a reta' : 'Traçar uma reta', 'edit({k:' + (k ? 0 : 1) + '})', !!k),
+    )
+  },
+  restoPolinomio: () =>
+    testar('Coloque x = 2 na conta', 'k', 0, -5, 10, (k) =>
+      linhas(
+        ['2³', 8],
+        ['k × 2', neg(2 * k)],
+        [
+          '8 + ' + (k < 0 ? '(' + neg(2 * k) + ')' : 2 * k) + ' + 4',
+          neg(12 + 2 * k) + ' · meta 20',
+        ],
+      ),
+    ),
+  raizCubica: () =>
+    testar('Teste um x', 'x', 1, -5, 5, (x) =>
+      linhas(
+        ['x³ − 7x + 6', neg(x ** 3 - 7 * x + 6) + (x ** 3 - 7 * x + 6 ? '' : ' · é raiz')],
+        'As três raízes somam 0.',
+      ),
+    ),
+  potenciaMenosUm: ([n]) =>
+    testar(
+      'Multiplique −1 por ele mesmo',
+      'Vezes',
+      1,
+      1,
+      8,
+      (k) =>
+        row(
+          range(k)
+            .map((i) => chip(i % 2 ? '1' : '−1'))
+            .join(''),
+        ) +
+        linhas(
+          ['(−1)' + sobrescrito(k), k % 2 ? '−1' : '1'],
+          'Na pergunta, o expoente é ' + n + '.',
+        ),
+      1,
+      false,
+    ),
+  filaInversa: ([n, a, b]) => {
+    const x = S.a,
+      y = S.b
+    return panel(
+      'Marque as duas pessoas na fila de ' + n,
+      filaDe(n, [x, y].filter(Boolean)) +
+        linhas(
+          ['Da esquerda', x ? x + 'ª' : '?'],
+          ['Da direita', y ? n + 1 - y + 'ª' : '?'],
+          'Uma é a ' + a + 'ª da esquerda. A outra, a ' + b + 'ª da direita.',
+        ),
+      regua('a', 'Uma', x ?? 1, 1, n) + regua('b', 'Outra', y ?? n, 1, n),
+    )
+  },
+  mesaFrente: ([n, a]) =>
+    testar(
+      'Ande em volta da mesa',
+      'Passos',
+      0,
+      0,
+      n - 1,
+      (k) =>
+        relogioDe(n, [[a - 1, (a - 1 + k) % n]], [a - 1, (a - 1 + k) % n], 1) +
+        linhas([
+          'Está na cadeira',
+          k === n / 2 ? fecha(((a - 1 + k) % n) + 1) : ((a - 1 + k) % n) + 1,
+        ]),
+      1,
+      false,
+    ),
+  dobroDireita: ([n]) =>
+    testar(
+      'Mude Dedé de lugar',
+      'Lugar',
+      1,
+      1,
+      n,
+      (k) => filaDe(n, [k]) + linhas(['À esquerda', k - 1], ['À direita', n - k]),
+    ),
+  gavetasDe: () => {
+    const { nomes, cada } = D.gavetas
+    return testar(
+      D.cap,
+      'Peças',
+      0,
+      0,
+      nomes * cada + 3,
+      (x) =>
+        svg(
+          range(nomes)
+            .map((i) => {
+              const u = Math.floor(x / nomes) + (i < x % nomes ? 1 : 0),
+                w = 360 / nomes
+              return (
+                box(22 + i * w, 40, w - 4, 120, '#eef2fa') +
+                range(Math.min(u, 6))
+                  .map((j) => box(26 + i * w, 142 - j * 18, w - 12, 14, u > cada ? pink : teal))
+                  .join('')
+              )
+            })
+            .join(''),
+        ) + linhas(['Mais cheia', Math.ceil(x / nomes)], 'Espalhadas por igual: o pior caso.'),
+    )
+  },
+  piorCaso: ([a]) =>
+    testar(
+      'O azar: primeiro saem só pretas',
+      'Retiradas',
+      0,
+      0,
+      14,
+      (x) =>
+        row(
+          range(x)
+            .map(
+              (i) =>
+                '<span class="tokenV ' +
+                (i < a ? 'dim' : '') +
+                '">' +
+                (i < a ? 'P' : 'B') +
+                '</span>',
+            )
+            .join(''),
+        ) + linhas(['Pretas', Math.min(x, a)], ['Brancas', Math.max(0, x - a)]),
+    ),
+  casasEscolhas: () => contaCasas(D.cap, D.casas, 10),
+  cadeado: ([, , c]) =>
+    testar(
+      'De 0 a 9 são 10 algarismos em cada roda',
+      'Rodas',
+      1,
+      1,
+      3,
+      (k) =>
+        linhas(
+          ['Códigos', Array(k).fill(10).join(' × ') + ' = ' + milhar(10 ** k)],
+          ['Segundos', milhar(10 ** k * c)],
+          '1 minuto tem 60 segundos.',
+        ),
+      1,
+      false,
+    ),
+  grade3: ([a, , p, q]) => {
+    const v = (x, y) => (x === 0 || y === 0 ? 1 : v(x - 1, y) + v(x, y - 1)),
+      k = S.k ?? 0
+    return panel(
+      'Os caminhos que chegam em cada ponto',
+      svg(
+        range(a + 1)
+          .map((y) =>
+            range(a + 1)
+              .map((x) => {
+                const X = 125 + x * 50,
+                  Y = 170 - y * 50,
+                  passa =
+                    k && x >= p && y >= q
+                      ? v(p, q) * v(x - p, y - q)
+                      : k && (x > p || y > q)
+                        ? 0
+                        : v(x, y)
+                return (
+                  (x < a ? line(X, Y, X + 50, Y, '#c5cee0', 3) : '') +
+                  (y < a ? line(X, Y, X, Y - 50, '#c5cee0', 3) : '') +
+                  point(
+                    X,
+                    Y,
+                    14,
+                    x === p && y === q ? gold : x === a && y === a ? pink : '#dfe7f5',
+                  ) +
+                  txt(X, Y + 4, x === a && y === a ? fecha(passa) : passa)
+                )
+              })
+              .join(''),
+          )
+          .join(''),
+      ),
+      toggleRow('k', ['Todos', 'Só os que passam em (' + p + ', ' + q + ')'], k),
+    )
+  },
+  morse: () => {
+    const a = S.marks ?? []
+    return panel(
+      'Escolha os lugares dos traços',
+      row(
+        range(5)
+          .map((i) => select('marks', i, a.includes(i) ? '—' : '•'))
+          .join(''),
+      ) + linhas(['Traços', a.length + ' de 2']),
+    )
+  },
+  divisorias: () => {
+    const [n, c, min] = D.ns,
+      livre = n - c * min,
+      a = S.a ?? 0,
+      b = S.b ?? 0,
+      partes = [a, b, livre - a - b]
+    return panel(
+      D.cap,
+      row(
+        partes
+          .map(
+            (p, i) =>
+              chip(
+                '•'.repeat(min) +
+                  '<b>' +
+                  '•'.repeat(Math.max(0, p)) +
+                  '</b>' +
+                  (p + min ? '' : ' '),
+              ) + (i < 2 ? big('|') : ''),
+          )
+          .join(''),
+      ) +
+        linhas(
+          ['Cada parte', partes.map((p) => p + min).join(' + ')],
+          min
+            ? 'Cada parte já tem 1. Sobram ' + livre + ' para repartir.'
+            : 'Duas barras separam as três partes.',
+        ),
+      regua('a', '1ª', a, 0, livre - b) + regua('b', '2ª', b, 0, livre - a),
+    )
+  },
+  quatroCaixas: () => {
+    const v = range(3).map((i) => S['c' + i] ?? 0),
+      resto = 4 - sum(v)
+    return panel(
+      'Quatro objetos iguais e três barras',
+      big([...v, resto].map((k) => '•'.repeat(k) || '–').join(' | ')) +
+        linhas(
+          ['Símbolos na fila', '4 objetos + 3 barras = 7'],
+          'Escolher os lugares das barras decide tudo.',
+        ),
+      v.map((x, i) => regua('c' + i, 'Caixa ' + 'ABC'[i], x, 0, x + resto)).join(''),
+    )
+  },
+  histograma: () => {
+    const { faixas, qtd } = D.histo,
+      marcadas = S.marks ?? []
+    return panel(
+      D.cap,
+      cols(qtd, faixas, marcadas.length ? marcadas.at(-1) : -1) +
+        linhas(['Marcadas', marcadas.length ? marcadas.map((i) => qtd[i]).join(' + ') : '–']),
+      marcar(faixas),
+    )
+  },
+  ramos: () => {
+    const { linhasR } = D.ramos,
+      todos = linhasR.flatMap(([d, f]) => f.map((u) => d * 10 + u)),
+      k = S.v ?? 0,
+      n = todos.length
+    return testar(
+      'Cada linha: a dezena e as unidades',
+      'Riscar de cada ponta',
+      0,
+      0,
+      Math.floor((n - 1) / 2),
+      () =>
+        tabelaDe(
+          ['Dezena', 'Unidades'],
+          (() => {
+            let i = -1
+            return linhasR.map(([d, f]) => [
+              d,
+              f
+                .map((u) => (i++, i < k || i >= n - k ? '<s>' + u + '</s>' : '<b>' + u + '</b>'))
+                .join(' '),
+            ])
+          })(),
+        ) + linhas(['Sobram', n - 2 * k]),
+      1,
+      false,
+    )
+  },
+  caixaGrafico: () => {
+    const [a, b, c, d, e] = D.cinco,
+      X = (v) => 30 + ((v - D.de) * 340) / (D.ate - D.de),
+      k = S.k ?? 0
+    return panel(
+      'A caixa guarda a metade do meio',
+      svg(
+        line(X(a), 80, X(e), 80, '#667393', 3) +
+          box(X(b), 50, X(c) - X(b), 60, teal) +
+          box(X(c), 50, X(d) - X(c), 60, blue) +
+          line(X(a), 62, X(a), 98, '#667393', 3) +
+          line(X(e), 62, X(e), 98, '#667393', 3) +
+          range((D.ate - D.de) / 5 + 1)
+            .map(
+              (i) =>
+                txt(X(D.de + i * 5), 150, D.de + i * 5) +
+                line(X(D.de + i * 5), 126, X(D.de + i * 5), 134, '#8594ad', 2),
+            )
+            .join('') +
+          line(30, 130, 370, 130, '#8594ad', 2) +
+          (k ? line(X(b), 110, X(b), 130, pink, 3) + line(X(d), 110, X(d), 130, pink, 3) : ''),
+      ),
+      btn(
+        k ? 'Tirar as linhas' : 'Descer as pontas da caixa',
+        'edit({k:' + (k ? 0 : 1) + '})',
+        !!k,
+      ),
+    )
+  },
+  doisConjuntos: () => {
+    const { A, B } = D.pares,
+      k = S.k ?? 0,
+      v = k ? B : A,
+      meio = (v[1] + v[2]) / 2
+    return panel(
+      'Compare os dois grupos',
+      retaDe(
+        0,
+        12,
+        v.map((x) => [x, '', k ? pink : teal]),
+        2,
+      ) +
+        linhas(
+          [k ? 'Grupo B' : 'Grupo A', v.join(', ')],
+          ['Os dois do meio', v[1] + ' e ' + v[2]],
+          ['Do menor ao maior', v[3] - v[0]],
+        ),
+      toggleRow('k', ['Grupo A', 'Grupo B'], k),
+    )
+  },
+  mediaPeso: () => {
+    const [a, p, b, q] = D.ns
+    return revela(
+      'A nota com peso ' + q + ' conta ' + q + ' vezes',
+      ['O quê', 'Conta'],
+      [
+        ['Peso ' + p, p + ' × ' + a + ' = ' + p * a],
+        ['Peso ' + q, q + ' × ' + b + ' = ' + q * b],
+        ['Notas contadas', p + q],
+        ['Média', p * a + q * b + ' ÷ ' + (p + q) + ' = ' + milhar((p * a + q * b) / (p + q))],
+      ],
+    )
+  },
+  variancia: () => {
+    const v = D.valores,
+      m = sum(v) / v.length,
+      q = v.map((x) => (x - m) ** 2),
+      k = S.k ?? 0
+    return panel(
+      D.cap,
+      tabelaDe(
+        ['Número', 'Distância da média', 'Ao quadrado'],
+        [...new Set(v)].map((x) => [
+          x +
+            (v.filter((y) => y === x).length > 1
+              ? ' (' + v.filter((y) => y === x).length + ' vezes)'
+              : ''),
+          k > 0 ? Math.abs(x - m) : '·',
+          k > 1 ? (x - m) ** 2 : '·',
+        ]),
+      ) + linhas(['Média', m], k > 2 && ['Soma dos quadrados', sum(q)]),
+      toggleRow('k', ['Média', 'Distâncias', 'Quadrados', 'Soma'], k),
+    )
+  },
+  eixoCortado: ([lo, a, b]) => {
+    const k = S.k ?? 0,
+      z = k ? 0 : lo,
+      h = (v) => ((v - z) * 130) / (100 - z)
+    return panel(
+      k ? 'O eixo começa em 0' : 'O eixo começa em ' + lo,
+      svg(
+        line(60, 160, 340, 160, '#667393', 2) +
+          box(110, 160 - h(a), 60, h(a), blue) +
+          box(230, 160 - h(b), 60, h(b), teal) +
+          txt(140, 180, 'antes: ' + a) +
+          txt(260, 180, 'depois: ' + b) +
+          txt(44, 164, z),
+      ),
+      toggleRow('k', ['Eixo em ' + lo, 'Eixo em 0'], k),
+    )
+  },
+  amostra: ([a, n, mil]) =>
+    testar(
+      'A cidade segue a mesma parte',
+      'Na cidade (mil)',
+      5,
+      0,
+      mil,
+      (x) =>
+        cols([(100 * a) / n, (100 * x) / mil], ['Na pesquisa (%)', 'Na cidade (%)'], 1) +
+        linhas([x + ' mil de ' + mil + ' mil', milhar((100 * x) / mil) + '%']),
+      1,
+      false,
+    ),
+  salarios: () => {
+    const v = D.valores,
+      k = S.k ?? 0
+    return panel(
+      'Cinco salários',
+      cols(v, ['1º', '2º', '3º', '4º', '5º'], k ? 2 : -1) +
+        linhas(
+          k === 0
+            ? ['Soma', milhar(sum(v))]
+            : k === 1
+              ? ['O do meio', milhar(v[2])]
+              : ['Média', milhar(sum(v)) + ' ÷ 5'],
+        ),
+      toggleRow('k', ['Soma', 'O do meio', 'Média'], k),
+    )
+  },
+  tiraDuas: ([a, b]) => {
+    const volta = D.volta,
+      k = S.k ?? 0
+    return panel(
+      volta ? 'A primeira volta para a urna' : 'Já saiu uma. Qual falta?',
+      row(
+        [...range(a).map((i) => [i, 'A']), ...range(b).map((i) => [i + a, 'B'])]
+          .map(
+            ([i, r]) =>
+              '<span class="tokenV ' +
+              (r === 'B' || (k && !volta && !i) ? 'dim' : '') +
+              '">' +
+              (k && !volta && !i ? '×' : r) +
+              '</span>',
+          )
+          .join(''),
+      ) +
+        linhas(
+          ['Na urna', k && !volta ? a + b - 1 : a + b],
+          [volta ? 'São A' : k ? 'São do outro tipo' : 'São A', volta || !k ? a : b],
+        ),
+      toggleRow('k', ['1ª retirada', '2ª retirada'], k),
+    )
+  },
+  rifa: ([p, n, v]) =>
+    testar(
+      'Imagine comprar vários números',
+      'Números',
+      1,
+      1,
+      n,
+      (k) =>
+        cols([k * p, v], ['Paga', 'Prêmio'], 0) +
+        linhas(k === n ? 'Com todos, o prêmio é certo.' : ['Chance de ganhar', k + ' em ' + n]),
+      9,
+      false,
+    ),
+  distancia: () => {
+    const [[x1, y1], [x2, y2]] = D.pontos,
+      { lo, hi } = D.lim,
+      k = S.k ?? 0
+    return panel(
+      D.cap,
+      gradeDe(
+        lo,
+        hi,
+        (X, Y) =>
+          (D.volta
+            ? circle(X(x1), Y(y1), Math.abs(X(Math.hypot(x2 - x1, y2 - y1)) - X(0)), blue)
+            : '') +
+          (k
+            ? line(X(x1), Y(y1), X(x2), Y(y1), gold, 4) + line(X(x2), Y(y1), X(x2), Y(y2), gold, 4)
+            : '') +
+          line(X(x1), Y(y1), X(x2), Y(y2), pink, 4) +
+          point(X(x1), Y(y1), 7, teal) +
+          point(X(x2), Y(y2), 7, teal),
+      ) +
+        linhas(
+          k
+            ? ['Os dois lados', Math.abs(x2 - x1) + ' e ' + Math.abs(y2 - y1)]
+            : 'A linha rosa é a distância.',
+        ),
+      btn(k ? 'Tirar o triângulo' : 'Fazer o triângulo', 'edit({k:' + (k ? 0 : 1) + '})', !!k),
+    )
+  },
+  toqueRio: ([, a, c]) =>
+    testar(
+      'Onde tocar o rio?',
+      'Lugar do toque',
+      0,
+      0,
+      c,
+      (x) => {
+        const X = (v) => 90 + v * 28,
+          Y = (v) => 100 - v * 24,
+          d = Math.hypot(x, a) + Math.hypot(c - x, a)
+        return (
+          svg(
+            box(60, Y(0) - 3, 290, 6, blue) +
+              line(X(0), Y(a), X(x), Y(0), pink, 4) +
+              line(X(x), Y(0), X(c), Y(a), pink, 4) +
+              line(X(x), Y(0), X(c), Y(-a), '#c5cee0', 3) +
+              point(X(0), Y(a), 7, teal) +
+              point(X(c), Y(a), 7, teal) +
+              point(X(c), Y(-a), 7, '#c5cee0'),
+          ) +
+          linhas(
+            ['Caminho', 2 * x === c ? fecha(d) : milhar(Number(d.toFixed(2)))],
+            'O ponto cinza é o destino refletido no rio.',
+          )
+        )
+      },
+      1,
+      false,
+    ),
+  tresLados: () => {
+    const [w, h] = D.ns
+    return testar(
+      D.cap,
+      D.nome,
+      D.ini,
+      1,
+      D.max,
+      (x) =>
+        D.ver === 'quadrado'
+          ? svg(
+              line(80, 175, 80 + w * 19, 175, '#667393', 3) +
+                line(80, 175, 80 + w * 8, 175 - h * 19, '#667393', 3) +
+                line(80 + w * 19, 175, 80 + w * 8, 175 - h * 19, '#667393', 3) +
+                box(80 + (w * 8 * x) / h, 175 - x * 19, x * 19, x * 19, teal),
+            ) +
+            linhas(
+              [
+                'Largura do triângulo na altura ' + milhar(x),
+                milhar(Number(((w * (h - x)) / h).toFixed(2))),
+              ],
+              ['Lado do quadrado', milhar(x)],
+            )
+          : '',
+      D.inc,
+    )
+  },
+  escalaLado: ([a, b]) =>
+    testar(
+      'Aumente os lados',
+      'Razão',
+      1,
+      1,
+      6,
+      (k) =>
+        svg(
+          '<polygon points="' +
+            [
+              [200 - 12 * k, 180],
+              [200 + 14 * k, 180],
+              [200 - 4 * k, 180 - 26 * k],
+            ]
+              .map((p) => p.join())
+              .join(' ') +
+            '" fill="' +
+            teal +
+            '"/>',
+        ) +
+        linhas(
+          ['Lados', k + (k > 1 ? ' vezes' : ' vez')],
+          ['Área', a + ' × ' + k + ' × ' + k + ' = ' + a * k * k + ' · meta ' + b],
+        ),
+    ),
+  volumeRazao: ([, e]) =>
+    testar(
+      'Experimente escalas menores',
+      'Aumento de cada lado',
+      1,
+      1,
+      5,
+      (k) =>
+        svg(
+          range(k)
+            .map((z) =>
+              range(k)
+                .map((x) => box(150 + x * 20 + z * 10, 160 - z * 20, 18, 18, z % 2 ? blue : teal))
+                .join(''),
+            )
+            .join(''),
+        ) +
+        linhas(
+          ['Volume', k + ' × ' + k + ' × ' + k + ' = ' + k ** 3 + (k > 1 ? ' vezes' : ' vez')],
+          'Na maquete, cada lado aumenta ' + e + ' vezes.',
+        ),
+      1,
+      false,
+    ),
+  esticaPonto: ([k, x, y]) =>
+    testar(
+      'Afaste o ponto da origem',
+      'Vezes',
+      1,
+      1,
+      3,
+      (t) =>
+        gradeDe(
+          0,
+          18,
+          (X, Y) =>
+            line(X(0), Y(0), X(x * k), Y(y * k), '#c5cee0', 3) +
+            point(X(x), Y(y), 7, teal) +
+            point(X(x * t), Y(y * t), 7, pink),
+        ) +
+        linhas([
+          'Vezes ' + milhar(t),
+          t === k
+            ? fecha('(' + x * t + '; ' + y * t + ')')
+            : '(' + milhar(x * t) + '; ' + milhar(y * t) + ')',
+        ]),
+      0.5,
+      false,
+    ),
+  amostraOnde: () => {
+    const k = S.k ?? 0,
+      v = [
+        [80, 20],
+        [35, 65],
+      ][k]
+    return panel(
+      ['Cem pessoas na porta da biblioteca', 'Cem pessoas da escola toda'][k],
+      cols(v, ['Lê toda semana', 'Não lê'], 0),
+      toggleRow('k', ['Na biblioteca', 'Na escola toda'], k),
+    )
+  },
+  alturaMeio: ([p, q]) =>
+    testar('Os dois triângulos pequenos têm os mesmos ângulos', 'Altura', 2, 1, 8, (x) => {
+      const X = (v) => 80 + v * 24
+      return (
+        svg(
+          line(X(0), 160, X(p + q), 160, '#667393', 3) +
+            line(X(0), 160, X(p), 160 - x * 16, teal, 4) +
+            line(X(p), 160 - x * 16, X(p + q), 160, teal, 4) +
+            line(X(p), 160, X(p), 160 - x * 16, pink, 4) +
+            txt(X(p / 2), 180, p) +
+            txt(X(p + q / 2), 180, q),
+        ) +
+        linhas(
+          ['Altura ÷ ' + p, milhar(x / p)],
+          [q + ' ÷ altura', milhar(Number((q / x).toFixed(2)))],
+        )
+      )
+    }),
+  tales: ([a, b, c]) =>
+    testar(
+      'As linhas cinza são paralelas',
+      'Pedaço de baixo',
+      10,
+      1,
+      24,
+      (x) =>
+        svg(
+          [
+            [24, 0],
+            [24 + a * 14, 1],
+            [24 + (a + b) * 14, 2],
+          ]
+            .map(([y]) => line(70, y, 330, y, '#8594ad', 3))
+            .join('') +
+            line(120, 14, 120, 176, teal, 4) +
+            line(220, 14, 290, 176, pink, 4) +
+            txt(100, 24 + a * 7 + 5, a) +
+            txt(100, 24 + a * 14 + b * 7 + 5, b) +
+            txt(262, 24 + a * 7 + 5, c) +
+            txt(300, 24 + a * 14 + b * 7 + 5, x),
+        ) + linhas([b + ' ÷ ' + a, milhar(b / a)], [milhar(x) + ' ÷ ' + c, milhar(x / c)]),
+    ),
+  folhaMeio: () =>
+    testar(
+      'Teste a razão entre os lados',
+      'Lado maior ÷ menor',
+      1.2,
+      1,
+      2,
+      (k) =>
+        svg(
+          box(200 - 60 * k, 30, 60 * k, 120, teal) +
+            box(200, 30, 60 * k, 120, blue) +
+            txt(200, 172, 'cortada ao meio'),
+        ) +
+        linhas(
+          ['Tela inteira', milhar(k)],
+          [
+            'Metade',
+            '1 ÷ ' +
+              milhar(Number((k / 2).toFixed(2))) +
+              ' = ' +
+              milhar(Number((2 / k).toFixed(3))),
+          ],
+        ),
+      0.1,
+      false,
+    ),
+  moldura: ([w, a, b]) => {
+    const k = S.k ?? 0,
+      u = 4
+    return panel(
+      'A moldura fica dos quatro lados',
+      svg(
+        box(200 - (a / 2 + w) * u, 92 - (b / 2 + w) * u, (a + 2 * w) * u, (b + 2 * w) * u, gold) +
+          (k === 1 ? '' : box(200 - (a / 2) * u, 92 - (b / 2) * u, a * u, b * u, '#ffffff')) +
+          (k ? '' : txt(200, 96, a + ' por ' + b)),
+      ) +
+        linhas(
+          k
+            ? ['Com moldura', a + 2 * w + ' por ' + (b + 2 * w)]
+            : ['Foto', a + ' × ' + b + ' = ' + a * b],
+        ),
+      toggleRow('k', ['Foto', 'Com moldura', 'Só a moldura'], k),
+    )
+  },
+  areaFixa: ([a]) => {
+    const ds = range(a)
+        .map((i) => i + 1)
+        .filter((d) => a % d === 0 && d * d <= a),
+      k = S.k ?? 0,
+      x = ds[k],
+      y = a / x,
+      u = 170 / Math.max(y / 2, x)
+    return panel(
+      'Retângulos de área ' + a,
+      svg(box(200 - (y * u) / 2, 95 - (x * u) / 2, y * u, x * u, teal)) +
+        linhas(
+          ['Lados', x + ' e ' + y],
+          ['Contorno', k === ds.length - 1 ? fecha(2 * (x + y)) : 2 * (x + y)],
+        ),
+      toggleRow(
+        'k',
+        ds.map((d) => d + ' × ' + a / d),
+        k,
+      ),
+    )
+  },
+  quadradoIgual: () =>
+    testar(
+      'Compare os dois números',
+      'Lado',
+      1,
+      1,
+      8,
+      (x) =>
+        cols([4 * x, x * x], ['Contorno', 'Área'], 0) +
+        linhas(['Lado ' + x, '4 × ' + x + ' e ' + x + ' × ' + x]),
+    ),
+  somaLados: ([t]) =>
+    testar('Corte o polígono em triângulos', 'Lados', 3, 3, 12, (n) => {
+      const P = range(n).map((i) => [
+        200 + 80 * Math.sin((2 * Math.PI * i) / n),
+        95 - 80 * Math.cos((2 * Math.PI * i) / n),
+      ])
+      return (
+        svg(
+          '<polygon points="' +
+            P.map((p) => p.join()).join(' ') +
+            '" fill="' +
+            blue +
+            '"/>' +
+            range(n - 3)
+              .map((i) => line(P[0][0], P[0][1], P[i + 2][0], P[i + 2][1], '#ffffff', 2))
+              .join(''),
+        ) +
+        linhas(
+          ['Triângulos', n - 2],
+          ['Soma', milhar((n - 2) * 180) + '° · meta ' + milhar(t) + '°'],
+        )
+      )
+    }),
+  ladrilha: () => {
+    const n = [3, 4, 5, 6, 8][S.k ?? 0],
+      a = ((n - 2) * 180) / n,
+      c = Math.floor(360 / a),
+      nomes = ['Triângulo', 'Quadrado', 'Pentágono', 'Hexágono', 'Octógono'],
+      R = 40 / Math.sin(Math.PI / n),
+      vez = (i) => {
+        const g0 = ((i * a - 90) * Math.PI) / 180
+        let x = 200,
+          y = 95,
+          g = g0
+        return range(n).map(() => {
+          const p = [x, y]
+          x += 80 * Math.cos(g)
+          y += 80 * Math.sin(g)
+          g += (2 * Math.PI) / n
+          return p
+        })
+      }
+    return panel(
+      'Junte cantos no mesmo ponto',
+      svg(
+        '<g transform="translate(200 95) scale(' +
+          Math.min(1, 95 / (2 * R)) +
+          ') translate(-200 -95)">' +
+          range(c)
+            .map(
+              (i) =>
+                '<polygon points="' +
+                vez(i)
+                  .map((p) => p.join())
+                  .join(' ') +
+                '" fill="' +
+                [teal, blue, gold][i % 3] +
+                '" stroke="#ffffff" stroke-width="3"/>',
+            )
+            .join('') +
+          '</g>',
+      ) + linhas(['Cada canto', milhar(a) + '°'], [c + ' cantos', milhar(c * a) + '° de 360°']),
+      toggleRow('k', nomes, S.k ?? 0),
+    )
+  },
+  cantoPoligono: ([n]) => {
+    const k = S.k ?? 0
+    return panel(
+      'Volta completa: 360°',
+      tabelaDe(
+        ['Passo', 'Graus'],
+        [
+          ['Giro em cada canto', '360 ÷ ' + n + ' = ' + 360 / n],
+          ['Canto de dentro', k ? '180 − ' + 360 / n + ' = ' + fecha(180 - 360 / n) : '·'],
+        ],
+      ),
+      toggleRow('k', ['Lado de fora', 'Lado de dentro'], k),
+    )
+  },
+  coroa: ([a, b]) => {
+    const k = S.k ?? 0
+    return panel(
+      'Tire o círculo de dentro',
+      svg(circle(200, 95, b * 12, gold) + (k ? circle(200, 95, a * 12, '#ffffff') : '')) +
+        linhas(
+          ['Círculo grande', b + ' × ' + b + ' × π = ' + b * b + 'π'],
+          k && ['Círculo pequeno', a + ' × ' + a + ' × π = ' + a * a + 'π'],
+        ),
+      toggleRow('k', ['Inteiro', 'Sem o meio'], k),
+    )
+  },
+  arco: ([g, r]) =>
+    testar(
+      'Que parte da volta é o arco?',
+      'Graus',
+      30,
+      0,
+      360,
+      (x) =>
+        svg(setorDe(x)) +
+        linhas(
+          ['Volta inteira', '2 × ' + r + ' × π = ' + 2 * r + 'π'],
+          ['Parte da volta', x + ' de 360'],
+        ),
+      30,
+      false,
+    ),
+  radianos: () =>
+    testar(
+      'π radianos são 180°',
+      'Graus',
+      0,
+      0,
+      180,
+      (x) =>
+        svg(setorDe(x)) +
+        linhas(
+          ['Vale', x ? 'π ÷ ' + milhar(Number((180 / x).toFixed(2))) : '0'],
+          ['Queremos', 'π ÷ 3'],
+        ),
+      15,
+    ),
+  aviao: ([g, d]) =>
+    testar(
+      'Teste a altura',
+      'Altura (m)',
+      100,
+      0,
+      800,
+      (x) => {
+        const a = Math.asin(x / d)
+        return (
+          svg(
+            line(60, 170, 60 + 260 * Math.cos(a), 170, '#8594ad', 3) +
+              line(60, 170, 60 + 260 * Math.cos(a), 170 - 260 * Math.sin(a) * 0.6, pink, 4) +
+              line(
+                60 + 260 * Math.cos(a),
+                170,
+                60 + 260 * Math.cos(a),
+                170 - 260 * Math.sin(a) * 0.6,
+                teal,
+                4,
+              ),
+          ) +
+          linhas(
+            ['Altura ÷ caminho', milhar(x / d)],
+            ['Ângulo', milhar(Math.round((a * 180) / Math.PI)) + '° · meta ' + g + '°'],
+          )
+        )
+      },
+      100,
+    ),
+  mare: () => {
+    const { max, busca } = D.mare
+    return testar(
+      'A altura da água durante o dia',
+      'Hora',
+      0,
+      0,
+      max,
+      (t) => {
+        const h = (x) => 3 + 2 * Math.sin((Math.PI * x) / 6),
+          X = (x) => 30 + (x * 340) / max,
+          Y = (v) => 170 - v * 28,
+          v = Number(h(t).toFixed(2))
+        return (
+          svg(
+            line(30, 170, 370, 170, '#667393', 2) +
+              '<polyline points="' +
+              range(97)
+                .map((i) => X((i * max) / 96) + ',' + Y(h((i * max) / 96)))
+                .join(' ') +
+              '" fill="none" stroke="' +
+              teal +
+              '" stroke-width="4"/>' +
+              point(X(t), Y(h(t)), 8, pink),
+          ) + linhas(['Às ' + t + ' h', milhar(v) + ' m'], busca)
+        )
+      },
+      1,
+      false,
+    )
+  },
+  rodaGigante: ([a, b]) =>
+    testar(
+      'Teste a altura do centro',
+      'Altura (m)',
+      5,
+      2,
+      22,
+      (x) =>
+        svg(
+          line(60, 180, 340, 180, '#667393', 3) +
+            circle(200, 180 - ((a + b) / 2) * 7.6, ((b - a) / 2) * 7.6, blue) +
+            point(200, 180 - x * 7.6, 7, pink),
+        ) +
+        linhas(['Até o ponto mais baixo', x - a + ' m'], ['Até o ponto mais alto', b - x + ' m']),
+    ),
+  cubosFila: ([, a]) =>
+    testar(
+      'Conte as faces que ficam para fora',
+      'Cubos colados',
+      1,
+      1,
+      3,
+      (n) =>
+        svg(
+          range(n)
+            .map((i) => box(200 - n * 32 + i * 64, 60, 62, 62, teal))
+            .join(''),
+        ) +
+        linhas(
+          ['Faces de fora', '6 × ' + n + ' − ' + 2 * (n - 1) + ' = ' + (4 * n + 2)],
+          ['Cada face', a + ' × ' + a + ' = ' + a * a],
+        ),
+      1,
+      false,
+    ),
+  semTampa: ([a, b, h]) =>
+    revela(
+      'Conte só as faces que existem',
+      ['Faces', 'Área'],
+      [
+        ['Fundo', a + ' × ' + b + ' = ' + a * b],
+        ['Cada lateral', a + ' × ' + h + ' = ' + a * h],
+        ['4 laterais', 4 * a * h],
+        ['Fundo e laterais', a * b + 4 * a * h],
+      ],
+    ),
+  furo: () =>
+    revela(
+      'O furo tira faces e cria outras',
+      ['O quê', 'Área'],
+      [
+        ['Cubo sem furo', '6 × 9 = 54'],
+        ['Duas entradas do furo', '54 − 2 = 52'],
+        ['Paredes de dentro', '4 × 3 = 12'],
+        ['Ao todo', '52 + 12 = 64'],
+      ],
+    ),
+  pilhaTorta: () =>
+    testar(
+      'Empurre a pilha',
+      'Quanto entorta',
+      0,
+      0,
+      6,
+      (x) =>
+        svg(
+          range(9)
+            .map((i) => box(150 + i * x * 1.8, 160 - i * 16, 80, 14, i % 2 ? blue : teal))
+            .join(''),
+        ) +
+        linhas(['Moedas', 9], ['Volume', x ? fecha(D.ns[0]) : D.ns[0]], 'As moedas são as mesmas.'),
+      1,
+      false,
+    ),
+  prismaBase: ([a, b, , h]) =>
+    revela(
+      'Primeiro a base, depois a altura',
+      ['O quê', 'Conta'],
+      [
+        ['Área da base', a + ' × ' + b + ' ÷ 2 = ' + (a * b) / 2],
+        ['Volume', (a * b) / 2 + ' × ' + h + ' = ' + ((a * b) / 2) * h],
+      ],
+      svg(
+        '<polygon points="130,40 130,120 236,120" fill="' +
+          teal +
+          '"/>' +
+          txt(116, 84, a) +
+          txt(183, 140, b),
+      ),
+    ),
+  lata: ([r, h]) =>
+    revela(
+      'Um passo por vez',
+      ['O quê', 'Conta'],
+      [
+        ['Área da base', '3,14 × ' + r + ' × ' + r + ' = ' + milhar(3.14 * r * r)],
+        ['Volume em cm³', milhar(3.14 * r * r) + ' × ' + h + ' = ' + milhar(3.14 * r * r * h)],
+        ['Em litros', milhar((3.14 * r * r * h) / 1000)],
+      ],
+    ),
+  retaPlano: ([x, y, z, , p]) =>
+    testar(
+      'Ande com o ponto',
+      'Segundos',
+      0,
+      0,
+      8,
+      (t) =>
+        svg(
+          line(50, 40, 320, 40, blue, 5) +
+            line(50, 120, 320, 120, '#c5cee0', 2) +
+            point(65 + t * 30, 120, 8, pink) +
+            txt(352, 45, 'z = ' + p) +
+            txt(352, 125, 'z = ' + z),
+        ) + linhas(['Ponto', '(' + (x + t) + ', ' + (y + t) + ', ' + z + ')']),
+    ),
+  distanciaEspaco: ([a, b, c]) => {
+    const k = S.k ?? 0
+    return panel(
+      'Dois triângulos retângulos',
+      tabelaDe(
+        ['Passo', 'Conta'],
+        [
+          ['No chão, ao quadrado', a * a + ' + ' + b * b + ' = ' + (a * a + b * b)],
+          [
+            'Subindo ' + c + ', ao quadrado',
+            k ? a * a + b * b + ' + ' + c * c + ' = ' + (a * a + b * b + c * c) : '·',
+          ],
+          ['Distância', k > 1 ? fecha(Math.sqrt(a * a + b * b + c * c)) : '·'],
+        ],
+      ),
+      toggleRow('k', ['Chão', 'Altura', 'Raiz'], k),
+    )
+  },
+  pontoPlano: ([m, t, x, y]) =>
+    testar('Coloque o ponto na conta', 'z', 0, -5, 10, (z) =>
+      linhas([
+        m + ' × ' + x + ' + ' + y + ' + ' + (z < 0 ? '(' + neg(z) + ')' : z),
+        m * x + y + z + ' · meta ' + t,
+      ]),
+    ),
+  facesFora: () => {
+    const k = S.k ?? 0
+    return panel(
+      'Gire o cubo montado',
+      svg(
+        range(3)
+          .map((y) =>
+            range(3)
+              .map((x) => box(146 + x * 36, 42 + y * 36, 34, 34, [teal, blue, gold][k >> 1]))
+              .join(''),
+          )
+          .join(''),
+      ) + linhas(['Face ' + (k + 1) + ' de 6', '3 × 3 quadradinhos']),
+      toggleRow('k', ['Frente', 'Atrás', 'Esquerda', 'Direita', 'Cima', 'Baixo'], k),
+    )
+  },
+  cuboTinta: ([n]) =>
+    testar(
+      'Cada quadradinho é um cubinho da camada',
+      'Camada',
+      1,
+      1,
+      n,
+      (z) =>
+        matrix(
+          n,
+          n * n,
+          (k) => {
+            const x = k % n,
+              y = Math.floor(k / n),
+              f = [x, y, z - 1]
+                .map((v) => (v === 0 || v === n - 1 ? 1 : 0))
+                .reduce((p, q) => p + q, 0)
+            return '<b>' + f + '</b>'
+          },
+          34,
+        ) +
+        linhas(
+          'O número diz quantas faces dele têm tinta.',
+          z === 1
+            ? 'Esta é a camada de cima.'
+            : z === n
+              ? 'Esta é a camada de baixo.'
+              : 'Esta é uma camada do meio.',
+        ),
+      1,
+      false,
+    ),
+  /** Uma conta que se abre linha por linha: [título, cabeçalho, linhas]. */
+  contas: () => revela(...D.contas),
+  bola: ([a, b]) =>
+    testar(
+      'A altura da bola',
+      'Tempo',
+      0,
+      0,
+      a / b,
+      (t) => {
+        const h = (x) => a * x - b * x * x,
+          X = (x) => 60 + (x * 280 * b) / a,
+          Y = (v) => 165 - (v * 140 * 4 * b) / (a * a)
+        return (
+          svg(
+            line(40, 165, 360, 165, '#667393', 2) +
+              '<polyline points="' +
+              range(41)
+                .map((i) => X(((a / b) * i) / 40) + ',' + Y(h(((a / b) * i) / 40)))
+                .join(' ') +
+              '" fill="none" stroke="' +
+              teal +
+              '" stroke-width="4"/>' +
+              point(X(t), Y(h(t)), 9, pink),
+          ) + linhas(['Com t = ' + milhar(t), milhar(h(t)) + ' m'])
+        )
+      },
+      1,
+      false,
+    ),
+  cruzaRetas: () => {
+    const [[m, n], [p, q]] = D.retas
+    return testar(
+      'O mesmo x nas duas retas',
+      'x',
+      0,
+      0,
+      9,
+      (x) =>
+        gradeDe(
+          0,
+          10,
+          (X, Y) =>
+            D.retas
+              .map(([a, b], i) => {
+                const v = [0, 10]
+                  .map((x) => [x, a * x + b])
+                  .map(([x, y]) => (y > 10 ? [(10 - b) / a, 10] : y < 0 ? [-b / a, 0] : [x, y]))
+                return line(X(v[0][0]), Y(v[0][1]), X(v[1][0]), Y(v[1][1]), [teal, blue][i], 4)
+              })
+              .join('') +
+            point(X(x), Y(m * x + n), 7, pink) +
+            point(X(x), Y(p * x + q), 7, pink),
+        ) + linhas(['Alturas', m * x + n + ' e ' + (p * x + q)]),
+      1,
+      false,
+    )
+  },
+  leiCossenos: ([b, c, g]) =>
+    revela(
+      'O ângulo de ' + g + '° fica entre os dois lados',
+      ['Parte', 'Conta'],
+      [
+        ['Quadrados dos lados', b * b + ' + ' + c * c + ' = ' + (b * b + c * c)],
+        ['O que o ângulo tira', b * b + c * c + ' − ' + b * c + ' = ' + (b * b + c * c - b * c)],
+        ['Terceiro lado', Math.sqrt(b * b + c * c - b * c)],
+      ],
+      svg(
+        line(110, 150, 110 + 13 * c, 150, teal, 4) +
+          line(110, 150, 110 + 6.5 * b, 150 - 11.3 * b, teal, 4) +
+          line(110 + 6.5 * b, 150 - 11.3 * b, 110 + 13 * c, 150, pink, 4) +
+          txt(110 + 6.5 * c, 174, c) +
+          txt(96 + 3.2 * b, 146 - 5.6 * b, b),
+      ),
+    ),
+  metadeSeno: ([a, b, g]) =>
+    revela(
+      'A altura fica em frente ao ângulo de ' + g + '°',
+      ['Parte', 'Conta'],
+      [
+        ['Altura', a + ' × 0,5 = ' + milhar(a / 2)],
+        ['Base × altura', b + ' × ' + milhar(a / 2) + ' = ' + milhar((b * a) / 2)],
+        ['Metade', milhar((a * b) / 4)],
+      ],
+      svg(
+        line(90, 140, 90 + b * 18, 140, teal, 4) +
+          line(90, 140, 90 + a * 15.6, 140 - a * 9, teal, 4) +
+          line(90 + a * 15.6, 140 - a * 9, 90 + b * 18, 140, teal, 4) +
+          line(90 + a * 15.6, 140 - a * 9, 90 + a * 15.6, 140, pink, 4) +
+          txt(90 + b * 9, 164, b) +
+          txt(84 + a * 7.8, 126 - a * 4.5, a),
+      ),
+    ),
+  doisDados: ([, , soma]) =>
+    testar(
+      'Os pares com a mesma soma',
+      'Soma',
+      2,
+      2,
+      12,
+      (x) =>
+        matrix(
+          6,
+          36,
+          (h) => {
+            const a = (h % 6) + 1,
+              b = Math.floor(h / 6) + 1
+            return a + b === x ? '<b>' + a + '+' + b + '</b>' : '<span>·</span>'
+          },
+          34,
+        ) +
+        linhas(
+          [
+            'Pares com soma ' + x,
+            sum(range(36).map((h) => ((h % 6) + Math.floor(h / 6) + 2 === x ? 1 : 0))),
+          ],
+          x === soma ? '' : 'A pergunta fala da soma ' + soma + '.',
+        ),
+      1,
+      false,
+    ),
+  /** O gráfico de f e o de g, que é f(x − a) + b. As réguas andam a cópia. */
+  deslizaGrafico: ([a, b, p, q]) => {
+    const u = S.u ?? 0,
+      w = S.w ?? 0,
+      f = (x, d, s) => q - ((x - d - p) * (x - d - p)) / 2 + s,
+      curva = (X, Y, d, s, cor) =>
+        '<polyline points="' +
+        range(25)
+          .map((i) => p - 2 + d + i / 6)
+          .map((x) => X(x) + ',' + Y(f(x, d, s)))
+          .join(' ') +
+        '" fill="none" stroke="' +
+        cor +
+        '" stroke-width="3"/>' +
+        point(X(p + d), Y(q + s), 6, cor)
+    return panel(
+      'Ande com a cópia do gráfico',
+      gradeDe(-1, 8, (X, Y) => curva(X, Y, 0, 0, blue) + (u || w ? curva(X, Y, u, w, pink) : '')) +
+        linhas([
+          'O ponto (' + p + ', ' + q + ') foi para',
+          u === a && w === b
+            ? fecha('(' + (p + u) + ', ' + (q + w) + ')')
+            : '(' + (p + u) + ', ' + (q + w) + ')',
+        ]),
+      regua('u', 'Para a direita', u, 0, 3) + regua('w', 'Para cima', w, 0, 4),
+    )
+  },
+  /** A parábola y = (x − a)² e a reta y = b. O ponto anda pela curva. */
+  cortaReta: ([a, b]) => {
+    const x = S.v ?? a,
+      y = (x - a) ** 2,
+      r = Math.sqrt(b)
+    return testar(
+      'Ande até a parábola encontrar a reta',
+      'x',
+      a,
+      a - r - 1,
+      a + r + 1,
+      () =>
+        gradeDe(-3, 17, (X, Y) => {
+          const m = Math.sqrt(17)
+          return (
+            '<polyline points="' +
+            range(41)
+              .map((i) => a - m + (i * m) / 20)
+              .map((t) => X(t) + ',' + Y((t - a) ** 2))
+              .join(' ') +
+            '" fill="none" stroke="' +
+            blue +
+            '" stroke-width="3"/>' +
+            line(X(-3), Y(b), X(17), Y(b), pink, 3) +
+            point(X(x), Y(y), 6, blue)
+          )
+        }) + linhas(['(' + neg(x) + ' − ' + a + ')²', y + ' · meta ' + b]),
+      1,
+      false,
+    )
+  },
+  /** A parábola deitada y² = x, com uma reta em pé que anda. */
+  deitada: () => {
+    const x = S.u ?? 0,
+      r = Math.sqrt(x)
+    return panel(
+      'Ande com a reta em pé',
+      gradeDe(
+        -4,
+        10,
+        (X, Y) =>
+          '<polyline points="' +
+          range(41)
+            .map((i) => -3.15 + (i * 6.3) / 40)
+            .map((y) => X(y * y) + ',' + Y(y))
+            .join(' ') +
+          '" fill="none" stroke="' +
+          blue +
+          '" stroke-width="3"/>' +
+          line(X(x), Y(-4), X(x), Y(4), pink, 3) +
+          point(X(x), Y(r), 6, pink) +
+          point(X(x), Y(-r), 6, pink),
+      ) + linhas('Em quantos pontos a reta corta a curva?'),
+      regua('u', 'x', x, 0, 9),
+    )
+  },
+}
+// —— Fim dos quadros das rodadas novas ——

@@ -248,21 +248,21 @@
     "id": "1532eb35-0caf-5d3b-bd98-84504b2ee5d7",
     "atividade": "Intermediário · Desafio 107",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "5d342c41-5eab-5c58-a118-d673096c416a",
     "atividade": "Intermediário · Desafio 108",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "7921d5e9-e98a-5577-accb-cbf251c3b506",
     "atividade": "Intermediário · Desafio 109",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -325,7 +325,7 @@
     "id": "e5597d56-4122-5eef-8c0d-fc92f13dd546",
     "atividade": "Intermediário · Desafio 166",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -416,7 +416,7 @@
     "id": "256264d4-dbdb-582b-ba09-11bc8d4d052a",
     "atividade": "Intermediário · Desafio 149",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -591,7 +591,7 @@
     "id": "6ac374dd-02df-5412-bd08-20c48b85a3bf",
     "atividade": "Progressões geométricas",
     "etapa": 5,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -1263,7 +1263,7 @@
     "id": "74397e40-e87c-5bda-883d-b08b724903ae",
     "atividade": "Intermediário · Desafio 33",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -2859,14 +2859,14 @@
     "id": "1d1bc88d-c56b-5464-a090-5a4052e201f0",
     "atividade": "Intermediário · Desafio 85",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "83dbbada-5abd-5934-9bdf-e4cb286e8bfa",
     "atividade": "Intermediário · Desafio 137",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -2901,7 +2901,7 @@
     "id": "34dd373e-fc20-5676-9a11-dab07a9a721d",
     "atividade": "Intermediário · Desafio 71",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -3552,7 +3552,7 @@
     "id": "b70ab5fb-16bb-5db9-a4be-18599b314f44",
     "atividade": "Intermediário · Desafio 16",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -4196,7 +4196,7 @@
     "id": "bbd70ccf-6231-5582-b5c0-2367df78d039",
     "atividade": "Intermediário · Desafio 61",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {

@@ -2503,7 +2503,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Uma fala sobre quem a diz",
-        "description": "Lógica, argumentos e provas. A Helena diz “eu sempre minto”. O Júlio diz “a Helena fala a verdade”. As falas combinam com a linha marcada: verdadeiro ou falso?",
+        "description": "Lógica, argumentos e provas. Helena diz “eu sempre minto”. Júlio diz “Helena fala a verdade”. As falas combinam com a linha marcada: verdadeiro ou falso?",
         "objectives": [
           {
             "key": "investigar",
@@ -2530,7 +2530,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "A Helena diz “eu sempre minto”. O Júlio diz “a Helena fala a verdade”. As falas combinam com a linha marcada: verdadeiro ou falso?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Helena diz “eu sempre minto”. Júlio diz “Helena fala a verdade”. As falas combinam com a linha marcada: verdadeiro ou falso?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2581,9 +2581,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Helena diz “eu sempre minto”. O Júlio diz “a Helena fala a verdade”. As falas combinam com a linha marcada: verdadeiro ou falso?",
+                    "prompt": "Helena diz “eu sempre minto”. Júlio diz “Helena fala a verdade”. As falas combinam com a linha marcada: verdadeiro ou falso?",
                     "hints": [
-                      "Na linha marcada, a Helena fala a verdade. Então a fala dela precisa ser verdadeira.",
+                      "Na linha marcada, Helena fala a verdade. Então a fala dela precisa ser verdadeira.",
                       "Quem fala sempre a verdade diria “eu sempre minto”?"
                     ],
                     "kind": "lab",
@@ -2596,7 +2596,7 @@
                       },
                       "activity": {
                         "title": "Uma fala sobre quem a diz",
-                        "prompt": "A Helena diz “eu sempre minto”. O Júlio diz “a Helena fala a verdade”. As falas combinam com a linha marcada: verdadeiro ou falso?",
+                        "prompt": "Helena diz “eu sempre minto”. Júlio diz “Helena fala a verdade”. As falas combinam com a linha marcada: verdadeiro ou falso?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -2618,7 +2618,7 @@
                         },
                         "activity": {
                           "title": "Uma fala sobre quem a diz",
-                          "prompt": "A Helena diz “eu sempre minto”. O Júlio diz “a Helena fala a verdade”. As falas combinam com a linha marcada: verdadeiro ou falso?",
+                          "prompt": "Helena diz “eu sempre minto”. Júlio diz “Helena fala a verdade”. As falas combinam com a linha marcada: verdadeiro ou falso?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -2703,9 +2703,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Helena diz “eu sempre minto”. O Júlio diz “a Helena fala a verdade”. As falas combinam com a linha marcada: verdadeiro ou falso?",
+                    "prompt": "Helena diz “eu sempre minto”. Júlio diz “Helena fala a verdade”. As falas combinam com a linha marcada: verdadeiro ou falso?",
                     "hints": [
-                      "Na linha marcada, a Helena fala a verdade. Então a fala dela precisa ser verdadeira.",
+                      "Na linha marcada, Helena fala a verdade. Então a fala dela precisa ser verdadeira.",
                       "Quem fala sempre a verdade diria “eu sempre minto”?"
                     ],
                     "kind": "lab",
@@ -2718,7 +2718,7 @@
                       },
                       "activity": {
                         "title": "Uma fala sobre quem a diz",
-                        "prompt": "A Helena diz “eu sempre minto”. O Júlio diz “a Helena fala a verdade”. As falas combinam com a linha marcada: verdadeiro ou falso?",
+                        "prompt": "Helena diz “eu sempre minto”. Júlio diz “Helena fala a verdade”. As falas combinam com a linha marcada: verdadeiro ou falso?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -2740,7 +2740,7 @@
                         },
                         "activity": {
                           "title": "Uma fala sobre quem a diz",
-                          "prompt": "A Helena diz “eu sempre minto”. O Júlio diz “a Helena fala a verdade”. As falas combinam com a linha marcada: verdadeiro ou falso?",
+                          "prompt": "Helena diz “eu sempre minto”. Júlio diz “Helena fala a verdade”. As falas combinam com a linha marcada: verdadeiro ou falso?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -2814,7 +2814,7 @@
               },
               "status": "reviewed",
               "rationale": "Analisa consistência entre valores de verdade e enunciados que se referem aos próprios falantes.",
-              "objective": "Investigar a situação proposta: A Helena diz “eu sempre minto”. O Júlio diz “a Helena fala a verdade”. As falas combinam com a linha marcada: verdadeiro ou falso?",
+              "objective": "Investigar a situação proposta: Helena diz “eu sempre minto”. Júlio diz “Helena fala a verdade”. As falas combinam com a linha marcada: verdadeiro ou falso?",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],
@@ -2933,7 +2933,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Por que 1 + 3 + … + (2n − 1) dá sempre n²? Ponha as ideias em ordem e explique.",
+                    "prompt": "A regra do quadro vale para todo n a partir de 1. Ponha as ideias em ordem e explique.",
                     "hints": [
                       "Quanto dá a soma com um ímpar só? E 1²?",
                       "Se os n primeiros somam n², quanto fica depois de somar 2n + 1?"
@@ -2948,7 +2948,7 @@
                       },
                       "activity": {
                         "title": "A primeira peça e a ligação entre peças",
-                        "prompt": "Por que 1 + 3 + … + (2n − 1) dá sempre n²? Ponha as ideias em ordem e explique.",
+                        "prompt": "A regra do quadro vale para todo n a partir de 1. Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -2968,7 +2968,7 @@
                         },
                         "activity": {
                           "title": "A primeira peça e a ligação entre peças",
-                          "prompt": "Por que 1 + 3 + … + (2n − 1) dá sempre n²? Ponha as ideias em ordem e explique.",
+                          "prompt": "A regra do quadro vale para todo n a partir de 1. Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3053,7 +3053,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Por que 1 + 3 + … + (2n − 1) dá sempre n²? Ponha as ideias em ordem e explique.",
+                    "prompt": "A regra do quadro vale para todo n a partir de 1. Ponha as ideias em ordem e explique.",
                     "hints": [
                       "Quanto dá a soma com um ímpar só? E 1²?",
                       "Se os n primeiros somam n², quanto fica depois de somar 2n + 1?"
@@ -3068,7 +3068,7 @@
                       },
                       "activity": {
                         "title": "A primeira peça e a ligação entre peças",
-                        "prompt": "Por que 1 + 3 + … + (2n − 1) dá sempre n²? Ponha as ideias em ordem e explique.",
+                        "prompt": "A regra do quadro vale para todo n a partir de 1. Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3088,7 +3088,7 @@
                         },
                         "activity": {
                           "title": "A primeira peça e a ligação entre peças",
-                          "prompt": "Por que 1 + 3 + … + (2n − 1) dá sempre n²? Ponha as ideias em ordem e explique.",
+                          "prompt": "A regra do quadro vale para todo n a partir de 1. Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3281,7 +3281,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Existe uma fração positiva menor que todas as outras? Ponha as ideias em ordem e explique.",
+                    "prompt": "A frase do quadro vale sempre. Suponha o contrário e ache o absurdo. Ponha as ideias em ordem e explique.",
                     "hints": [
                       "Suponha que ela exista e se chame r. Que fração é menor que r?",
                       "A metade de r é positiva e menor que r. O que isso diz da suposição?"
@@ -3296,7 +3296,7 @@
                       },
                       "activity": {
                         "title": "Uma suposição impossível",
-                        "prompt": "Existe uma fração positiva menor que todas as outras? Ponha as ideias em ordem e explique.",
+                        "prompt": "A frase do quadro vale sempre. Suponha o contrário e ache o absurdo. Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3316,7 +3316,7 @@
                         },
                         "activity": {
                           "title": "Uma suposição impossível",
-                          "prompt": "Existe uma fração positiva menor que todas as outras? Ponha as ideias em ordem e explique.",
+                          "prompt": "A frase do quadro vale sempre. Suponha o contrário e ache o absurdo. Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3399,7 +3399,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Existe uma fração positiva menor que todas as outras? Ponha as ideias em ordem e explique.",
+                    "prompt": "A frase do quadro vale sempre. Suponha o contrário e ache o absurdo. Ponha as ideias em ordem e explique.",
                     "hints": [
                       "Suponha que ela exista e se chame r. Que fração é menor que r?",
                       "A metade de r é positiva e menor que r. O que isso diz da suposição?"
@@ -3414,7 +3414,7 @@
                       },
                       "activity": {
                         "title": "Uma suposição impossível",
-                        "prompt": "Existe uma fração positiva menor que todas as outras? Ponha as ideias em ordem e explique.",
+                        "prompt": "A frase do quadro vale sempre. Suponha o contrário e ache o absurdo. Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3434,7 +3434,7 @@
                         },
                         "activity": {
                           "title": "Uma suposição impossível",
-                          "prompt": "Existe uma fração positiva menor que todas as outras? Ponha as ideias em ordem e explique.",
+                          "prompt": "A frase do quadro vale sempre. Suponha o contrário e ache o absurdo. Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3627,8 +3627,8 @@
                     "version": 1,
                     "prompt": "A frase do quadro vale para todo número inteiro. Ponha as ideias em ordem e explique.",
                     "hints": [
-                      "De dois inteiros seguidos, quantos são pares?",
-                      "Separe em dois casos: e se o primeiro for par? E se for ímpar?"
+                      "Um inteiro é par, 2k, ou ímpar, 2k + 1. Quanto dá cada quadrado?",
+                      "(2k + 1)² = 4k² + 4k + 1. Que resto sobra por 4?"
                     ],
                     "kind": "lab",
                     "config": {
@@ -3745,8 +3745,8 @@
                     "version": 1,
                     "prompt": "A frase do quadro vale para todo número inteiro. Ponha as ideias em ordem e explique.",
                     "hints": [
-                      "De dois inteiros seguidos, quantos são pares?",
-                      "Separe em dois casos: e se o primeiro for par? E se for ímpar?"
+                      "Um inteiro é par, 2k, ou ímpar, 2k + 1. Quanto dá cada quadrado?",
+                      "(2k + 1)² = 4k² + 4k + 1. Que resto sobra por 4?"
                     ],
                     "kind": "lab",
                     "config": {
@@ -3969,7 +3969,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Por que 1 + 2 + … + n dá sempre n(n + 1)/2? Ponha as ideias em ordem e explique.",
+                    "prompt": "A regra do quadro vale para todo n a partir de 1. Ponha as ideias em ordem e explique.",
                     "hints": [
                       "Confira o primeiro caso: quanto dá a regra com n = 1?",
                       "Some n + 1 a n(n + 1)/2. O que aparece nas duas partes?"
@@ -3984,7 +3984,7 @@
                       },
                       "activity": {
                         "title": "Base e passagem para o sucessor",
-                        "prompt": "Por que 1 + 2 + … + n dá sempre n(n + 1)/2? Ponha as ideias em ordem e explique.",
+                        "prompt": "A regra do quadro vale para todo n a partir de 1. Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4004,7 +4004,7 @@
                         },
                         "activity": {
                           "title": "Base e passagem para o sucessor",
-                          "prompt": "Por que 1 + 2 + … + n dá sempre n(n + 1)/2? Ponha as ideias em ordem e explique.",
+                          "prompt": "A regra do quadro vale para todo n a partir de 1. Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4087,7 +4087,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Por que 1 + 2 + … + n dá sempre n(n + 1)/2? Ponha as ideias em ordem e explique.",
+                    "prompt": "A regra do quadro vale para todo n a partir de 1. Ponha as ideias em ordem e explique.",
                     "hints": [
                       "Confira o primeiro caso: quanto dá a regra com n = 1?",
                       "Some n + 1 a n(n + 1)/2. O que aparece nas duas partes?"
@@ -4102,7 +4102,7 @@
                       },
                       "activity": {
                         "title": "Base e passagem para o sucessor",
-                        "prompt": "Por que 1 + 2 + … + n dá sempre n(n + 1)/2? Ponha as ideias em ordem e explique.",
+                        "prompt": "A regra do quadro vale para todo n a partir de 1. Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4122,7 +4122,7 @@
                         },
                         "activity": {
                           "title": "Base e passagem para o sucessor",
-                          "prompt": "Por que 1 + 2 + … + n dá sempre n(n + 1)/2? Ponha as ideias em ordem e explique.",
+                          "prompt": "A regra do quadro vale para todo n a partir de 1. Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4313,7 +4313,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Por que 1² + 2² + … + n² dá sempre n(n + 1)(2n + 1)/6? Ponha as ideias em ordem e explique.",
+                    "prompt": "A regra do quadro vale para todo n a partir de 1. Ponha as ideias em ordem e explique.",
                     "hints": [
                       "Confira o primeiro caso: quanto dá a regra com n = 1?",
                       "Some (n + 1)² à conta suposta. Dá para pôr n + 1 em evidência?"
@@ -4328,7 +4328,7 @@
                       },
                       "activity": {
                         "title": "Somar quadrados por indução",
-                        "prompt": "Por que 1² + 2² + … + n² dá sempre n(n + 1)(2n + 1)/6? Ponha as ideias em ordem e explique.",
+                        "prompt": "A regra do quadro vale para todo n a partir de 1. Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4348,7 +4348,7 @@
                         },
                         "activity": {
                           "title": "Somar quadrados por indução",
-                          "prompt": "Por que 1² + 2² + … + n² dá sempre n(n + 1)(2n + 1)/6? Ponha as ideias em ordem e explique.",
+                          "prompt": "A regra do quadro vale para todo n a partir de 1. Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4433,7 +4433,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Por que 1² + 2² + … + n² dá sempre n(n + 1)(2n + 1)/6? Ponha as ideias em ordem e explique.",
+                    "prompt": "A regra do quadro vale para todo n a partir de 1. Ponha as ideias em ordem e explique.",
                     "hints": [
                       "Confira o primeiro caso: quanto dá a regra com n = 1?",
                       "Some (n + 1)² à conta suposta. Dá para pôr n + 1 em evidência?"
@@ -4448,7 +4448,7 @@
                       },
                       "activity": {
                         "title": "Somar quadrados por indução",
-                        "prompt": "Por que 1² + 2² + … + n² dá sempre n(n + 1)(2n + 1)/6? Ponha as ideias em ordem e explique.",
+                        "prompt": "A regra do quadro vale para todo n a partir de 1. Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4468,7 +4468,7 @@
                         },
                         "activity": {
                           "title": "Somar quadrados por indução",
-                          "prompt": "Por que 1² + 2² + … + n² dá sempre n(n + 1)(2n + 1)/6? Ponha as ideias em ordem e explique.",
+                          "prompt": "A regra do quadro vale para todo n a partir de 1. Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4669,8 +4669,8 @@
                     "version": 1,
                     "prompt": "A regra do quadro vale para todo n a partir de 1. Ponha as ideias em ordem e explique.",
                     "hints": [
-                      "Quanto dá a soma com um ímpar só? E 1²?",
-                      "Se os n primeiros somam n², quanto fica depois de somar 2n + 1?"
+                      "Confira o primeiro caso: quanto dá n³ + 2n com n = 1?",
+                      "Abra (n + 1)³ + 2(n + 1). Onde aparece n³ + 2n de novo?"
                     ],
                     "kind": "lab",
                     "config": {
@@ -4790,8 +4790,8 @@
                     "version": 1,
                     "prompt": "A regra do quadro vale para todo n a partir de 1. Ponha as ideias em ordem e explique.",
                     "hints": [
-                      "Quanto dá a soma com um ímpar só? E 1²?",
-                      "Se os n primeiros somam n², quanto fica depois de somar 2n + 1?"
+                      "Confira o primeiro caso: quanto dá n³ + 2n com n = 1?",
+                      "Abra (n + 1)³ + 2(n + 1). Onde aparece n³ + 2n de novo?"
                     ],
                     "kind": "lab",
                     "config": {
@@ -5017,10 +5017,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Fazer a mesma conta dos dois lados muda a solução? Ponha as ideias em ordem e explique.",
+                    "prompt": "A frase do quadro vale sempre. Ponha as ideias em ordem e explique.",
                     "hints": [
-                      "O que sai primeiro: o + 3 ou o 2 que multiplica o x?",
-                      "E se você quiser voltar à primeira equação? Dá para desfazer cada passo?"
+                      "Escreva a divisão: P(x) = (x − 2) × Q(x) + r. Quanto vale x − 2 quando x é 2?",
+                      "Troque x por 2 na divisão. O que sobra do lado direito?"
                     ],
                     "kind": "lab",
                     "config": {
@@ -5032,7 +5032,7 @@
                       },
                       "activity": {
                         "title": "Explique por que a operação preserva a igualdade",
-                        "prompt": "Fazer a mesma conta dos dois lados muda a solução? Ponha as ideias em ordem e explique.",
+                        "prompt": "A frase do quadro vale sempre. Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5052,7 +5052,7 @@
                         },
                         "activity": {
                           "title": "Explique por que a operação preserva a igualdade",
-                          "prompt": "Fazer a mesma conta dos dois lados muda a solução? Ponha as ideias em ordem e explique.",
+                          "prompt": "A frase do quadro vale sempre. Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5135,10 +5135,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Fazer a mesma conta dos dois lados muda a solução? Ponha as ideias em ordem e explique.",
+                    "prompt": "A frase do quadro vale sempre. Ponha as ideias em ordem e explique.",
                     "hints": [
-                      "O que sai primeiro: o + 3 ou o 2 que multiplica o x?",
-                      "E se você quiser voltar à primeira equação? Dá para desfazer cada passo?"
+                      "Escreva a divisão: P(x) = (x − 2) × Q(x) + r. Quanto vale x − 2 quando x é 2?",
+                      "Troque x por 2 na divisão. O que sobra do lado direito?"
                     ],
                     "kind": "lab",
                     "config": {
@@ -5150,7 +5150,7 @@
                       },
                       "activity": {
                         "title": "Explique por que a operação preserva a igualdade",
-                        "prompt": "Fazer a mesma conta dos dois lados muda a solução? Ponha as ideias em ordem e explique.",
+                        "prompt": "A frase do quadro vale sempre. Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5170,7 +5170,7 @@
                         },
                         "activity": {
                           "title": "Explique por que a operação preserva a igualdade",
-                          "prompt": "Fazer a mesma conta dos dois lados muda a solução? Ponha as ideias em ordem e explique.",
+                          "prompt": "A frase do quadro vale sempre. Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5355,7 +5355,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Por que o ponto M, feito com as médias, fica no meio de A e B? Ponha as ideias em ordem e explique.",
+                    "prompt": "A frase do quadro vale sempre. Ponha as ideias em ordem e explique.",
                     "hints": [
                       "Quanto o x anda de A até M? E de M até B?",
                       "Faça M menos A e depois B menos M. O que você nota nos dois resultados?"
@@ -5370,7 +5370,7 @@
                       },
                       "activity": {
                         "title": "Coordenadas e um argumento geral",
-                        "prompt": "Por que o ponto M, feito com as médias, fica no meio de A e B? Ponha as ideias em ordem e explique.",
+                        "prompt": "A frase do quadro vale sempre. Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5390,7 +5390,7 @@
                         },
                         "activity": {
                           "title": "Coordenadas e um argumento geral",
-                          "prompt": "Por que o ponto M, feito com as médias, fica no meio de A e B? Ponha as ideias em ordem e explique.",
+                          "prompt": "A frase do quadro vale sempre. Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5473,7 +5473,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Por que o ponto M, feito com as médias, fica no meio de A e B? Ponha as ideias em ordem e explique.",
+                    "prompt": "A frase do quadro vale sempre. Ponha as ideias em ordem e explique.",
                     "hints": [
                       "Quanto o x anda de A até M? E de M até B?",
                       "Faça M menos A e depois B menos M. O que você nota nos dois resultados?"
@@ -5488,7 +5488,7 @@
                       },
                       "activity": {
                         "title": "Coordenadas e um argumento geral",
-                        "prompt": "Por que o ponto M, feito com as médias, fica no meio de A e B? Ponha as ideias em ordem e explique.",
+                        "prompt": "A frase do quadro vale sempre. Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5508,7 +5508,7 @@
                         },
                         "activity": {
                           "title": "Coordenadas e um argumento geral",
-                          "prompt": "Por que o ponto M, feito com as médias, fica no meio de A e B? Ponha as ideias em ordem e explique.",
+                          "prompt": "A frase do quadro vale sempre. Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5699,7 +5699,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Por que os três ângulos de um triângulo somam sempre 180°? Ponha as ideias em ordem e explique.",
+                    "prompt": "A frase do quadro vale sempre. Ponha as ideias em ordem e explique.",
                     "hints": [
                       "Trace por A uma reta paralela ao lado BC. Que ângulos se repetem?",
                       "Os três ângulos ficam lado a lado em A. Juntos, que volta eles formam?"
@@ -5714,7 +5714,7 @@
                       },
                       "activity": {
                         "title": "Uma construção ajuda uma prova",
-                        "prompt": "Por que os três ângulos de um triângulo somam sempre 180°? Ponha as ideias em ordem e explique.",
+                        "prompt": "A frase do quadro vale sempre. Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5734,7 +5734,7 @@
                         },
                         "activity": {
                           "title": "Uma construção ajuda uma prova",
-                          "prompt": "Por que os três ângulos de um triângulo somam sempre 180°? Ponha as ideias em ordem e explique.",
+                          "prompt": "A frase do quadro vale sempre. Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5817,7 +5817,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Por que os três ângulos de um triângulo somam sempre 180°? Ponha as ideias em ordem e explique.",
+                    "prompt": "A frase do quadro vale sempre. Ponha as ideias em ordem e explique.",
                     "hints": [
                       "Trace por A uma reta paralela ao lado BC. Que ângulos se repetem?",
                       "Os três ângulos ficam lado a lado em A. Juntos, que volta eles formam?"
@@ -5832,7 +5832,7 @@
                       },
                       "activity": {
                         "title": "Uma construção ajuda uma prova",
-                        "prompt": "Por que os três ângulos de um triângulo somam sempre 180°? Ponha as ideias em ordem e explique.",
+                        "prompt": "A frase do quadro vale sempre. Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5852,7 +5852,7 @@
                         },
                         "activity": {
                           "title": "Uma construção ajuda uma prova",
-                          "prompt": "Por que os três ângulos de um triângulo somam sempre 180°? Ponha as ideias em ordem e explique.",
+                          "prompt": "A frase do quadro vale sempre. Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -6649,7 +6649,7 @@
       "contentVersion": 3,
       "content": {
         "title": "As falas combinam com os falantes?",
-        "description": "Lógica, argumentos e provas. A Helena diz “o Júlio mente”. O Júlio diz “nós dois mentimos”. As falas combinam com a linha marcada: verdadeiro ou falso?",
+        "description": "Lógica, argumentos e provas. Helena diz “Júlio mente”. Júlio diz “nós dois mentimos”. As falas combinam com a linha marcada: verdadeiro ou falso?",
         "objectives": [
           {
             "key": "investigar",
@@ -6676,7 +6676,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "A Helena diz “o Júlio mente”. O Júlio diz “nós dois mentimos”. As falas combinam com a linha marcada: verdadeiro ou falso?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Helena diz “Júlio mente”. Júlio diz “nós dois mentimos”. As falas combinam com a linha marcada: verdadeiro ou falso?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6727,10 +6727,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Helena diz “o Júlio mente”. O Júlio diz “nós dois mentimos”. As falas combinam com a linha marcada: verdadeiro ou falso?",
+                    "prompt": "Helena diz “Júlio mente”. Júlio diz “nós dois mentimos”. As falas combinam com a linha marcada: verdadeiro ou falso?",
                     "hints": [
-                      "Na linha marcada, o Júlio mente. A fala da Helena, “o Júlio mente”, é verdadeira?",
-                      "Agora veja a do Júlio: “nós dois mentimos”. Ela combina com o que a linha diz dele?"
+                      "Na linha marcada, Júlio mente. A fala de Helena, “Júlio mente”, é verdadeira?",
+                      "Agora veja a de Júlio: “nós dois mentimos”. Ela combina com o que a linha diz dele?"
                     ],
                     "kind": "lab",
                     "config": {
@@ -6742,7 +6742,7 @@
                       },
                       "activity": {
                         "title": "As falas combinam com os falantes?",
-                        "prompt": "A Helena diz “o Júlio mente”. O Júlio diz “nós dois mentimos”. As falas combinam com a linha marcada: verdadeiro ou falso?",
+                        "prompt": "Helena diz “Júlio mente”. Júlio diz “nós dois mentimos”. As falas combinam com a linha marcada: verdadeiro ou falso?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -6764,7 +6764,7 @@
                         },
                         "activity": {
                           "title": "As falas combinam com os falantes?",
-                          "prompt": "A Helena diz “o Júlio mente”. O Júlio diz “nós dois mentimos”. As falas combinam com a linha marcada: verdadeiro ou falso?",
+                          "prompt": "Helena diz “Júlio mente”. Júlio diz “nós dois mentimos”. As falas combinam com a linha marcada: verdadeiro ou falso?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -6849,10 +6849,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Helena diz “o Júlio mente”. O Júlio diz “nós dois mentimos”. As falas combinam com a linha marcada: verdadeiro ou falso?",
+                    "prompt": "Helena diz “Júlio mente”. Júlio diz “nós dois mentimos”. As falas combinam com a linha marcada: verdadeiro ou falso?",
                     "hints": [
-                      "Na linha marcada, o Júlio mente. A fala da Helena, “o Júlio mente”, é verdadeira?",
-                      "Agora veja a do Júlio: “nós dois mentimos”. Ela combina com o que a linha diz dele?"
+                      "Na linha marcada, Júlio mente. A fala de Helena, “Júlio mente”, é verdadeira?",
+                      "Agora veja a de Júlio: “nós dois mentimos”. Ela combina com o que a linha diz dele?"
                     ],
                     "kind": "lab",
                     "config": {
@@ -6864,7 +6864,7 @@
                       },
                       "activity": {
                         "title": "As falas combinam com os falantes?",
-                        "prompt": "A Helena diz “o Júlio mente”. O Júlio diz “nós dois mentimos”. As falas combinam com a linha marcada: verdadeiro ou falso?",
+                        "prompt": "Helena diz “Júlio mente”. Júlio diz “nós dois mentimos”. As falas combinam com a linha marcada: verdadeiro ou falso?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -6886,7 +6886,7 @@
                         },
                         "activity": {
                           "title": "As falas combinam com os falantes?",
-                          "prompt": "A Helena diz “o Júlio mente”. O Júlio diz “nós dois mentimos”. As falas combinam com a linha marcada: verdadeiro ou falso?",
+                          "prompt": "Helena diz “Júlio mente”. Júlio diz “nós dois mentimos”. As falas combinam com a linha marcada: verdadeiro ou falso?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -6960,7 +6960,7 @@
               },
               "status": "reviewed",
               "rationale": "Relaciona a veracidade dos falantes aos conteúdos negados ou conjuntos de suas falas e testa consistência simultânea.",
-              "objective": "Investigar a situação proposta: A Helena diz “o Júlio mente”. O Júlio diz “nós dois mentimos”. As falas combinam com a linha marcada: verdadeiro ou falso?",
+              "objective": "Investigar a situação proposta: Helena diz “Júlio mente”. Júlio diz “nós dois mentimos”. As falas combinam com a linha marcada: verdadeiro ou falso?",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],
@@ -7076,9 +7076,9 @@
                     "solution": {
                       "sampleResponse": "A soma é n + (n + 1) + (n + 2) = 3 × (n + 1), que é múltiplo de 3. Entre três números seguidos há sempre um múltiplo de 3, então o produto também se divide por 3.",
                       "rubric": [
-                        "Escrevi os três números com uma letra?",
-                        "Mostrei que a soma é 3 vezes um número?",
-                        "Expliquei por que o produto também se divide por 3?"
+                        "Você escreveu os três números com uma letra?",
+                        "Você mostrou que a soma é 3 vezes um número?",
+                        "Você explicou por que o produto também se divide por 3?"
                       ],
                       "explanation": "n + (n + 1) + (n + 2) = 3 × (n + 1). No produto, um dos três números é múltiplo de 3."
                     },
@@ -7317,7 +7317,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 03",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Resolver, conferir e explicar um problema de princípio da casa dos pombos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7385,10 +7385,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 4 caixas. Qual é o menor número de peças que garante uma caixa com pelo menos 4 peças, em qualquer distribuição?",
+                    "prompt": "Você escolhe números diferentes de 1 a 20. No mínimo, quantos garantem dois com diferença 10?",
                     "hints": [
-                      "Monte o pior caso: o máximo de peças sem nenhuma caixa chegar ao número pedido.",
-                      "Se cada caixa tem no máximo 3 peças, quantas cabem ao todo?"
+                      "Forme as duplas 1 e 11, 2 e 12, … Quantas são?",
+                      "São 10 duplas. Dá para pegar só um de cada?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -7396,23 +7396,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 13,
+                      "value": 11,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 10,
+                          "feedback": "Com 10, dá para pegar 1, 2, …, 10. Nenhuma diferença é 10."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Você não precisa de todos."
+                        },
+                        {
                           "value": 12,
-                          "feedback": "Com 12 peças, dá para pôr 3 em cada caixa. Nenhuma chega a 4."
+                          "feedback": "Um número a menos já garante."
                         },
                         {
-                          "value": 16,
-                          "feedback": "16 enche as 4 caixas com 4 peças. Menos peças já garantem uma caixa."
-                        },
-                        {
-                          "value": 4,
-                          "feedback": "Com 4 peças, dá para pôr uma em cada caixa."
+                          "value": 2,
+                          "feedback": "Dois números podem ter outra diferença, como 1 e 2."
                         }
                       ],
-                      "explanation": "Sem chegar a 4, cada caixa guarda no máximo 3 peças: 4 × 3 = 12. Com mais uma, alguma caixa chega a 4. São 13 peças."
+                      "explanation": "São 10 duplas com diferença 10. O 11º número completa alguma dupla."
                     },
                     "representationTools": "math-board"
                   }
@@ -7653,7 +7657,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 05",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Resolver, conferir e explicar um problema de princípio da casa dos pombos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7721,10 +7725,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 6 caixas. Qual é o menor número de peças que garante uma caixa com pelo menos 6 peças, em qualquer distribuição?",
+                    "prompt": "Você escolhe números inteiros quaisquer. No mínimo, quantos garantem dois com diferença múltipla de 6?",
                     "hints": [
-                      "Monte o pior caso: o máximo de peças sem nenhuma caixa chegar ao número pedido.",
-                      "Se cada caixa tem no máximo 5 peças, quantas cabem ao todo?"
+                      "Quando dois números têm o mesmo resto por 6, o que dá para dizer da diferença?",
+                      "Há 6 restos possíveis. Dá para ter um número de cada?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -7732,23 +7736,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 31,
+                      "value": 7,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 30,
-                          "feedback": "Com 30 peças, dá para pôr 5 em cada caixa. Nenhuma chega a 6."
-                        },
-                        {
-                          "value": 36,
-                          "feedback": "36 enche as 6 caixas com 6 peças. Menos peças já garantem uma caixa."
-                        },
-                        {
                           "value": 6,
-                          "feedback": "Com 6 peças, dá para pôr uma em cada caixa."
+                          "feedback": "Com 6, cada um pode ter um resto: 0, 1, 2, 3, 4 e 5."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 passa do mínimo. Pense nos 6 restos."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Dois números podem ter restos diferentes."
                         }
                       ],
-                      "explanation": "Sem chegar a 6, cada caixa guarda no máximo 5 peças: 6 × 5 = 30. Com mais uma, alguma caixa chega a 6. São 31 peças."
+                      "explanation": "São 6 restos possíveis. O 7º número repete um resto, e a diferença dos dois se divide por 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -7985,7 +7989,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 07",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "description": "Resolver, conferir e explicar um problema de equações do 2º grau.",
         "objectives": [
           {
             "key": "objetivo",
@@ -8053,10 +8057,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantas soluções reais tem a equação x² = 16?",
+                    "prompt": "Para qual valor de k a equação x² − 6x + k = 0 tem uma raiz só?",
                     "hints": [
-                      "Que número ao quadrado dá 16? Existe outro?",
-                      "No gráfico, veja onde a curva x² encontra a altura 16."
+                      "Uma raiz só: a curva encosta no eixo x sem passar.",
+                      "x² − 6x + k tem de ser um quadrado, como (x − 3)²."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -8064,23 +8068,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2,
+                      "value": 9,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 1,
-                          "feedback": "Falta uma. Um número negativo ao quadrado também pode dar 16."
+                          "value": 36,
+                          "feedback": "36 é 6². O número certo é o quadrado da metade de 6."
                         },
                         {
-                          "value": 4,
-                          "feedback": "4 é uma das soluções. A pergunta pede quantas são."
+                          "value": 3,
+                          "feedback": "3 é a raiz. Falta achar o k."
                         },
                         {
                           "value": 0,
-                          "feedback": "4² = 16, então existe solução."
+                          "feedback": "Com k = 0, as raízes são 0 e 6."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é 2 × 6. Faça o quadrado da metade de 6."
                         }
                       ],
-                      "explanation": "4² = 16 e (−4)² = 16. São duas soluções reais: 4 e −4."
+                      "explanation": "(x − 3)² = x² − 6x + 9. Com k = 9, a única raiz é 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -8151,7 +8159,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 08",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "description": "Resolver, conferir e explicar um problema de equações com módulo.",
         "objectives": [
           {
             "key": "objetivo",
@@ -8219,34 +8227,39 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "x é a medida do lado de um quadrado, e x² = 25. Quais valores de x servem?",
+                    "prompt": "Quais números reais resolvem |x − 3| = 2x?",
                     "hints": [
-                      "Ache as duas soluções de x² = 25.",
-                      "Agora pergunte: esse número pode ser a medida de um lado?"
+                      "O módulo nunca é negativo. O que isso diz de 2x?",
+                      "Se x − 3 é negativo, a equação vira 3 − x = 2x."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "o1",
-                          "label": "Só 5"
+                          "label": "1 e −3"
                         },
                         {
                           "id": "o2",
-                          "label": "5 e −5"
+                          "label": "Só 1"
                         },
                         {
                           "id": "o3",
-                          "label": "Só 12,5"
+                          "label": "Só −3"
+                        },
+                        {
+                          "id": "o4",
+                          "label": "Nenhum"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "o1",
-                      "explanation": "A equação x² = 25 tem as soluções 5 e −5. Como x é uma medida, só serve o valor positivo: 5.",
+                      "answerId": "o2",
+                      "explanation": "3 − x = 2x dá x = 1. O outro caso dá x = −3, que não serve: 2x ficaria negativo.",
                       "feedbackByChoiceId": {
-                        "o2": "−5 resolve a equação, mas um lado não pode medir −5.",
-                        "o3": "12,5 é metade de 25. O lado vezes ele mesmo é que dá 25."
+                        "o1": "Teste −3: |−3 − 3| é 6, e 2 × (−3) é −6.",
+                        "o3": "Teste −3: um lado dá 6, e o outro, −6.",
+                        "o4": "Teste 1: |1 − 3| é 2, e 2 × 1 também."
                       }
                     },
                     "representationTools": "math-board"
@@ -8318,7 +8331,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 09",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "description": "Resolver, conferir e explicar um problema de equações do 2º grau.",
         "objectives": [
           {
             "key": "objetivo",
@@ -8386,10 +8399,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Some todas as soluções reais de x² = 36. Quanto dá?",
+                    "prompt": "Para quantos números inteiros k a equação x² + kx + 4 = 0 não tem raiz real?",
                     "hints": [
-                      "Quais são as duas soluções de x² = 36?",
-                      "Uma solução é o oposto da outra."
+                      "Que conta com k diz se há raiz real?",
+                      "Não há raiz quando k² é menor que 16. O k pode ser negativo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -8397,27 +8410,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0,
+                      "value": 7,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 3,
+                          "feedback": "Faltam o 0 e os negativos."
+                        },
+                        {
                           "value": 6,
-                          "feedback": "6 é uma das soluções. Falta somar a outra."
+                          "feedback": "Falta o k = 0: x² + 4 = 0 não tem raiz real."
                         },
                         {
-                          "value": 12,
-                          "feedback": "Você somou 6 + 6. Uma das soluções é negativa."
+                          "value": 9,
+                          "feedback": "Com k = 4 ou k = −4, há uma raiz."
                         },
                         {
-                          "value": 36,
-                          "feedback": "36 é o quadrado. A pergunta pede a soma das soluções."
-                        },
-                        {
-                          "value": -36,
-                          "feedback": "−36 é o produto das soluções. A pergunta pede a soma."
+                          "value": 4,
+                          "feedback": "Faltam os negativos: −1, −2 e −3."
                         }
                       ],
-                      "explanation": "As soluções são 6 e −6. A soma é 6 + (−6) = 0."
+                      "explanation": "k² tem de ser menor que 16: −3, −2, −1, 0, 1, 2 e 3. São 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -9238,9 +9251,9 @@
                     "solution": {
                       "sampleResponse": "O ângulo de fora e o vizinho dele somam 180°. Os três de dentro também somam 180°. Tirando o vizinho das duas somas, sobra o de fora de um lado e os outros dois do outro.",
                       "rubric": [
-                        "Disse que o de fora e o vizinho somam 180°?",
-                        "Disse que os três de dentro somam 180°?",
-                        "Comparei as duas somas?"
+                        "Você disse que o de fora e o vizinho somam 180°?",
+                        "Você disse que os três de dentro somam 180°?",
+                        "Você comparou as duas somas?"
                       ],
                       "explanation": "As duas somas dão 180° e têm o mesmo ângulo vizinho. O que sobra é igual."
                     },
@@ -9394,9 +9407,9 @@
                     "solution": {
                       "sampleResponse": "6² + 8² = 36 + 64 = 100, e 10² = 100. Quando os quadrados dos dois lados menores somam o quadrado do maior, o triângulo é retângulo. O ângulo reto fica em frente ao lado 10.",
                       "rubric": [
-                        "Achei o maior lado?",
-                        "Comparei 36 + 64 com 100?",
-                        "Concluí pelo teorema de Pitágoras, e não pelo desenho?"
+                        "Você disse que o maior lado é o 10?",
+                        "Você comparou 36 + 64 com 100?",
+                        "Você usou o teorema de Pitágoras, e não o desenho?"
                       ],
                       "explanation": "36 + 64 = 100 = 10². Pelo teorema de Pitágoras, na volta, o triângulo é retângulo."
                     },

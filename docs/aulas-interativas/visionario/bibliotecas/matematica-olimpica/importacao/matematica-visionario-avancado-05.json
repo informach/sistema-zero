@@ -17,7 +17,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 86",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Resolver, conferir e explicar um problema de restos da divisão.",
         "objectives": [
           {
             "key": "objetivo",
@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa divisão por 5, o quociente ficou 6 e o resto ficou 5. Qual número foi dividido?",
+                    "prompt": "Em grupos de 3, sobram 2 pessoas. Em grupos de 5, sobram 3. Em grupos de 7, sobram 2. Qual é o menor número de pessoas?",
                     "hints": [
-                      "Quantas unidades há nos 6 grupos de 5?",
-                      "Junte as unidades dos grupos com as que sobraram."
+                      "Que números deixam resto 2 por 3 e também por 7?",
+                      "São 2, 23, 44… Qual deles deixa resto 3 por 5?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,23 +96,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 35,
+                      "value": 23,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 30,
-                          "feedback": "30 são os 6 grupos de 5. Falta somar o resto."
+                          "value": 2,
+                          "feedback": "Com 2 pessoas, em grupos de 5 sobram 2, e não 3."
                         },
                         {
-                          "value": 7,
-                          "feedback": "7 é o quociente corrigido. A pergunta pede o número dividido."
+                          "value": 8,
+                          "feedback": "8 serve para 3 e para 5. Em grupos de 7, sobra 1."
                         },
                         {
-                          "value": 11,
-                          "feedback": "11 soma 6 e 5. São 6 grupos com 5 em cada um."
+                          "value": 128,
+                          "feedback": "128 serve, mas há um número menor."
+                        },
+                        {
+                          "value": 44,
+                          "feedback": "Em grupos de 5, 44 deixa 4."
                         }
                       ],
-                      "explanation": "São 6 grupos de 5 mais o resto 5: 6 × 5 + 5 = 35. Como 35 = 7 × 5, a divisão certa tem quociente 7 e resto 0."
+                      "explanation": "2, 23 e 44 deixam resto 2 por 3 e por 7. Desses, 23 é o primeiro que deixa resto 3 por 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -183,7 +187,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 87",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Resolver, conferir e explicar um problema de estratégia para ganhar um jogo.",
         "objectives": [
           {
             "key": "objetivo",
@@ -251,10 +255,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior resto possível numa divisão por 6?",
+                    "prompt": "Há 22 palitos na mesa. Na sua vez, cada um tira 1, 2 ou 3. Quem tira o último ganha. Quantos você tira primeiro para garantir a vitória?",
                     "hints": [
-                      "Aumente o resto de um em um. Quando dá para formar mais um grupo?",
-                      "O resto ainda não pode formar um grupo inteiro de 6."
+                      "Se você deixar 4 palitos, o outro consegue ganhar?",
+                      "Deixe sempre um número que se divide por 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -262,23 +266,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5,
+                      "value": 2,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "Com resto 6, ainda cabe mais um grupo de 6."
+                          "value": 1,
+                          "feedback": "Ficam 21. O outro tira 1, deixa 20 e passa a mandar no jogo."
                         },
                         {
-                          "value": 0,
-                          "feedback": "0 é o menor resto possível."
+                          "value": 3,
+                          "feedback": "Ficam 19. O outro tira 3, deixa 16 e passa a mandar no jogo."
                         },
                         {
-                          "value": 7,
-                          "feedback": "Com resto 7, ainda cabe mais um grupo de 6."
+                          "value": 4,
+                          "feedback": "Só dá para tirar 1, 2 ou 3."
                         }
                       ],
-                      "explanation": "O resto é sempre menor que o divisor. Na divisão por 6, ele pode ser 0, 1, 2, 3, 4 ou 5. O maior é 5."
+                      "explanation": "Tire 2 e deixe 20. Depois, complete 4 com o que o outro tirar: 16, 12, 8, 4 e 0."
                     },
                     "representationTools": "math-board"
                   }
@@ -349,7 +353,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 88",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Resolver, conferir e explicar um problema de proporção entre três medidas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -417,10 +421,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita mede 12 blocos pequenos. A mesma fita mede 6 blocos grandes, sem espaço e sem sobreposição. Quantos blocos pequenos cabem em um bloco grande?",
+                    "prompt": "5 impressoras imprimem 5 pôsteres em 5 minutos. Quantas impressoras imprimem 100 pôsteres em 100 minutos?",
                     "hints": [
-                      "Os 6 blocos grandes ocupam o mesmo espaço que os 12 pequenos.",
-                      "Reparta os 12 pequenos igualmente entre os 6 grandes."
+                      "Em quantos minutos uma impressora faz um pôster?",
+                      "Uma impressora faz 1 pôster em 5 minutos. E em 100 minutos?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -428,23 +432,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 é quantos blocos grandes cabem na fita. A pergunta pede os pequenos dentro de um grande."
+                          "value": 100,
+                          "feedback": "Com 100 impressoras, os 100 pôsteres saem em 5 minutos."
                         },
                         {
-                          "value": 0.5,
-                          "feedback": "Você inverteu. 1/2 é a parte do bloco grande que um pequeno ocupa."
+                          "value": 20,
+                          "feedback": "20 é o que cada impressora faz em 100 minutos."
                         },
                         {
-                          "value": 72,
-                          "feedback": "72 multiplica as duas medidas. As duas são da mesma fita: divida 12 por 6."
+                          "value": 1,
+                          "feedback": "Uma impressora faz 1 pôster a cada 5 minutos: 20 em 100 minutos."
                         }
                       ],
-                      "explanation": "Os 6 blocos grandes ocupam o mesmo que 12 pequenos. Em cada grande cabem 12 ÷ 6 = 2 pequenos."
+                      "explanation": "Cada impressora faz 20 pôsteres em 100 minutos. Para 100 pôsteres, bastam 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -515,7 +519,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 89",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Resolver, conferir e explicar um problema de calendário e divisão com resto.",
         "objectives": [
           {
             "key": "objetivo",
@@ -583,10 +587,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma viagem começou em 28 de abril e terminou em 3 de maio. Quantos dias se passaram do começo ao fim?",
+                    "prompt": "Um ano tem 365 dias. Qual é o maior número de domingos que ele pode ter?",
                     "hints": [
-                      "Abril tem 30 dias. Quantos dias faltam para o mês acabar?",
-                      "Conte os passos entre as datas, e não as datas."
+                      "Quantas semanas inteiras cabem em 365 dias?",
+                      "São 52 semanas e sobra 1 dia. Esse dia pode ser domingo?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -594,23 +598,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5,
+                      "value": 53,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 são as datas: 28, 29, 30, 1, 2 e 3. Conte os passos de uma data até a seguinte."
+                          "value": 52,
+                          "feedback": "Sobra 1 dia depois das 52 semanas. Ele pode ser domingo."
                         },
                         {
-                          "value": 4,
-                          "feedback": "Você contou só os dias do meio. Falta o passo até o último dia."
+                          "value": 54,
+                          "feedback": "Para 54 domingos, o ano teria pelo menos 372 dias."
                         },
                         {
-                          "value": 25,
-                          "feedback": "28 − 3 mistura os dias de abril com os de maio."
+                          "value": 365,
+                          "feedback": "Só 1 dia em cada 7 é domingo."
                         }
                       ],
-                      "explanation": "De 28 a 30 de abril são 2 dias. De 30 de abril a 3 de maio são mais 3. Ao todo, 5 dias."
+                      "explanation": "365 = 52 × 7 + 1. Se o ano começa num domingo, são 53."
                     },
                     "representationTools": "math-board"
                   }
@@ -928,9 +932,9 @@
                     "solution": {
                       "sampleResponse": "Não. Uma centena tem 100 unidades, e dez dezenas também. Muda o jeito de agrupar, e o valor continua o mesmo.",
                       "rubric": [
-                        "Disse que uma centena tem 100 unidades?",
-                        "Disse que dez dezenas também têm 100?",
-                        "Concluí que o valor não muda, só o jeito de agrupar?"
+                        "Você disse que uma centena tem 100 unidades?",
+                        "Você disse que dez dezenas também têm 100?",
+                        "Você concluiu que o valor não muda, só o jeito de agrupar?"
                       ],
                       "explanation": "Uma centena e dez dezenas têm 100 unidades. O valor não muda."
                     },
@@ -1003,7 +1007,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 92",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "description": "Resolver, conferir e explicar um problema de diferença de quadrados.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1071,24 +1075,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Por que 26 × 14 dá o mesmo que 26 × 10 + 26 × 4? Explique com grupos ou com um desenho.",
+                    "prompt": "Quanto é 97 × 103? Use (100 − 3) × (100 + 3).",
                     "hints": [
-                      "Pense em 14 grupos de 26. Separe 10 deles.",
-                      "Quantos grupos sobram? Algum ficou de fora ou entrou duas vezes?"
+                      "Qual é o quadrado de 100? E o de 3?",
+                      "(100 − 3) × (100 + 3) é 100² − 3²."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "14 grupos de 26 são 10 grupos mais 4 grupos. Nenhum grupo falta nem se repete, então o total é o mesmo: 260 + 104 = 364.",
-                      "rubric": [
-                        "Separei 14 em 10 e 4?",
-                        "Disse que nenhum grupo falta nem se repete?",
-                        "Conferi com 260 + 104 = 364?"
+                      "value": 9991,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 10000,
+                          "feedback": "Falta tirar 3²."
+                        },
+                        {
+                          "value": 9994,
+                          "feedback": "O quadrado de 3 é 9, e não 6."
+                        },
+                        {
+                          "value": 10009,
+                          "feedback": "O 9 sai da conta: 100² − 3²."
+                        },
+                        {
+                          "value": 9997,
+                          "feedback": "Tire 3², e não 3."
+                        }
                       ],
-                      "explanation": "14 grupos de 26 são 10 grupos mais 4 grupos: 260 + 104 = 364."
+                      "explanation": "100² − 3² = 10.000 − 9 = 9.991."
                     },
                     "representationTools": "math-board"
                   }
@@ -1159,7 +1177,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 93",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "description": "Resolver, conferir e explicar um problema de restos da divisão.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1227,10 +1245,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 1.234 passageiros, e cada veículo tem 7 lugares. Quantos veículos são necessários para levar todos?",
+                    "prompt": "De 2 em 2, 3 em 3, 4 em 4, 5 em 5 ou 6 em 6, sempre sobra 1 cadeira. De 7 em 7, não sobra nenhuma. Qual é o menor número de cadeiras?",
                     "hints": [
-                      "Divida 1.234 por 7 e olhe para o resto.",
-                      "As pessoas do resto também precisam viajar. O que falta para elas?"
+                      "Tirando 1 cadeira, o número se divide por 2, 3, 4, 5 e 6.",
+                      "Os candidatos são 61, 121, 181… Qual se divide por 7?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1238,23 +1256,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 177,
+                      "value": 301,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 176,
-                          "feedback": "Com 176 veículos há 1.232 lugares. Ainda ficam 2 pessoas sem lugar."
+                          "value": 61,
+                          "feedback": "61 deixa resto 5 na divisão por 7."
                         },
                         {
-                          "value": 2,
-                          "feedback": "2 é o número de pessoas que sobram. A pergunta pede os veículos."
+                          "value": 721,
+                          "feedback": "721 serve, mas há um número menor."
                         },
                         {
-                          "value": 178,
-                          "feedback": "178 veículos levam todos, mas um deles sairia vazio."
+                          "value": 60,
+                          "feedback": "Com 60, não sobra nenhuma nos grupos de 2 a 6."
+                        },
+                        {
+                          "value": 91,
+                          "feedback": "91 se divide por 7, mas de 4 em 4 sobram 3."
                         }
                       ],
-                      "explanation": "1.234 = 7 × 176 + 2. Em 176 veículos cabem 1.232 pessoas, e 2 ficam sem lugar. Elas precisam de mais um: são 177 veículos."
+                      "explanation": "Os candidatos são 1 a mais que um múltiplo de 60: 61, 121, 181, 241, 301. E 301 = 7 × 43."
                     },
                     "representationTools": "math-board"
                   }
@@ -1406,9 +1428,9 @@
                     "solution": {
                       "sampleResponse": "As três linhas deitadas somam 45, então cada uma soma 15. Quatro linhas passam pelo centro e somam 60. Nelas, cada número entra uma vez e o centro entra quatro: 45 + 3 × centro = 60. O centro é 5.",
                       "rubric": [
-                        "Mostrei que cada linha soma 15?",
-                        "Contei as quatro linhas que passam pelo centro?",
-                        "Disse que o centro entra 4 vezes e cheguei a 5?"
+                        "Você mostrou que cada linha soma 15?",
+                        "Você contou as quatro linhas que passam pelo centro?",
+                        "Você disse que o centro entra 4 vezes e chegou a 5?"
                       ],
                       "explanation": "Cada linha soma 45 ÷ 3 = 15. As quatro linhas do centro somam 60, e 45 + 3 × centro = 60. O centro é 5."
                     },
@@ -2096,9 +2118,9 @@
                     "solution": {
                       "sampleResponse": "Sim. Uma fileira de dois cubos e duas fileiras, uma atrás da outra, são iguais de frente. De cima, ou de lado, aparece a segunda fileira.",
                       "rubric": [
-                        "Mostrei duas construções?",
-                        "Disse que as duas são iguais de frente?",
-                        "Disse que vista mostra a diferença?"
+                        "Você mostrou duas construções?",
+                        "Você disse que as duas são iguais de frente?",
+                        "Você disse que vista mostra a diferença?"
                       ],
                       "explanation": "Uma fileira e duas fileiras, uma atrás da outra, são iguais de frente. De cima se vê a diferença."
                     },

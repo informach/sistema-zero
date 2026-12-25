@@ -349,7 +349,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 53",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Resolver, conferir e explicar um problema de problemas de trás para a frente.",
         "objectives": [
           {
             "key": "objetivo",
@@ -417,10 +417,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem o triplo de peças de outra. Passando 4 peças da maior para a menor, as duas ficam iguais. Quantas peças havia na maior?",
+                    "prompt": "Helena dá a Júlio tantas fichas quantas ele tem. Depois, Júlio dá a Helena tantas quantas ela tem agora. Cada um termina com 16. Com quantas Helena começou?",
                     "hints": [
-                      "Chame a menor de x. A maior tem 3x. O que acontece com cada uma quando 4 peças mudam de lugar?",
-                      "Depois da troca, 3x − 4 e x + 4 são iguais. Ache x e volte à maior."
+                      "Comece pelo fim. Antes de receber, Helena tinha a metade de 16.",
+                      "Nesse momento, Helena tinha 8, e Júlio, 24. Volte mais um passo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -428,23 +428,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12,
+                      "value": 20,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 4,
-                          "feedback": "4 é a quantidade da menor. A pergunta pede a maior."
+                          "value": 16,
+                          "feedback": "16 é o final. As trocas mudaram as duas partes."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é o começo de Júlio."
                         },
                         {
                           "value": 8,
-                          "feedback": "8 é quanto cada uma tem depois da troca. A pergunta pede antes."
+                          "feedback": "8 é o que Helena tinha depois da primeira troca. Volte mais uma."
                         },
                         {
-                          "value": 6,
-                          "feedback": "Com 6 na maior e 2 na menor, a troca deixa 2 e 6. Elas não ficam iguais."
+                          "value": 24,
+                          "feedback": "24 é o que Júlio tinha depois da primeira troca."
                         }
                       ],
-                      "explanation": "Se a menor tem x, a maior tem 3x. Depois da troca, 3x − 4 = x + 4, então x = 4. A maior tinha 3 × 4 = 12."
+                      "explanation": "De trás para a frente: 16 e 16, depois 8 e 24, depois 20 e 12. Helena começou com 20."
                     },
                     "representationTools": "math-board"
                   }
@@ -515,7 +519,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 54",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Resolver, conferir e explicar um problema de trabalho em conjunto.",
         "objectives": [
           {
             "key": "objetivo",
@@ -583,10 +587,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem o triplo de peças de outra. Passando 5 peças da maior para a menor, as duas ficam iguais. Quantas peças há nas duas juntas?",
+                    "prompt": "As torneiras A e B enchem um tanque em 6 horas. B e C, em 10 horas. A e C, em 7,5 horas. Em quantas horas as três enchem juntas?",
                     "hints": [
-                      "Chame a menor de x. A maior tem 3x. O que acontece com cada uma quando 5 peças mudam de lugar?",
-                      "Ache x com 3x − 5 = x + 5. Depois some a menor e a maior."
+                      "Em 1 hora, A e B enchem 1/6 do tanque. E as outras duplas?",
+                      "Some 1/6, 1/10 e 1/7,5. Nessa soma, cada torneira entrou 2 vezes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -594,23 +598,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 20,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 15,
-                          "feedback": "15 é só a maior. Some também a menor."
+                          "value": 2.5,
+                          "feedback": "Na soma das duplas, cada torneira entrou 2 vezes. Reparta por 2."
                         },
                         {
-                          "value": 5,
-                          "feedback": "5 é só a menor. Some também a maior."
+                          "value": 23.5,
+                          "feedback": "Não some as horas. Some a parte do tanque que cada dupla enche em 1 hora."
                         },
                         {
-                          "value": 10,
-                          "feedback": "10 é o que fica em cada uma depois da troca. Some as duas."
+                          "value": 7.83,
+                          "feedback": "A média das horas não serve. Some a parte do tanque de cada 1 hora."
                         }
                       ],
-                      "explanation": "Se a menor tem x, a maior tem 3x. Depois da troca, 3x − 5 = x + 5, então x = 5. As duas juntas têm 5 + 15 = 20 peças."
+                      "explanation": "1/6 + 1/10 + 1/7,5 = 2/5, com cada torneira 2 vezes. As três enchem 1/5 por hora: 5 horas."
                     },
                     "representationTools": "math-board"
                   }
@@ -681,7 +685,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 55",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Resolver, conferir e explicar um problema de misturas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -749,10 +753,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem o triplo de peças de outra. Passando 6 peças da maior para a menor, as duas ficam iguais. Com quantas peças cada uma ficou?",
+                    "prompt": "Um galão tem 10 litros de suco puro. Você tira 2 litros, completa com água e mistura. Faz isso 2 vezes. Quantos litros de suco puro ficam?",
                     "hints": [
-                      "Chame a menor de x. A maior tem 3x. O que acontece com cada uma quando 6 peças mudam de lugar?",
-                      "Ache x com 3x − 6 = x + 6. Depois faça a troca."
+                      "Depois da primeira vez, quantos litros de suco puro ficam?",
+                      "Ficam 8. Na segunda vez, saem 2 dos 10 litros da mistura: 1/5 do suco."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -760,23 +764,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12,
+                      "value": 6.4,
                       "tolerance": 0,
                       "misreads": [
                         {
                           "value": 6,
-                          "feedback": "6 é a menor antes da troca. Ela ainda recebe 6 peças."
+                          "feedback": "Na segunda vez, os 2 litros já têm água. Sai menos suco."
                         },
                         {
-                          "value": 18,
-                          "feedback": "18 é a maior antes da troca. Ela ainda perde 6 peças."
+                          "value": 8,
+                          "feedback": "8 é depois da primeira vez."
                         },
                         {
-                          "value": 24,
-                          "feedback": "24 é o total das duas. A pergunta pede uma só."
+                          "value": 3.6,
+                          "feedback": "3,6 é o suco que saiu."
                         }
                       ],
-                      "explanation": "Se a menor tem x, a maior tem 3x. Depois da troca, 3x − 6 = x + 6, então x = 6. A menor fica com 6 + 6 = 12, e a maior fica com 18 − 6 = 12."
+                      "explanation": "A cada vez ficam 8/10 do suco: 10 × 0,8 × 0,8 = 6,4 litros."
                     },
                     "representationTools": "math-board"
                   }
@@ -847,7 +851,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 56",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "description": "Resolver, conferir e explicar um problema de posições.",
         "objectives": [
           {
             "key": "objetivo",
@@ -915,10 +919,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa é a quinta da esquerda e a sétima da direita na mesma fila. Quantas pessoas há na fila?",
+                    "prompt": "Numa mesa redonda, as cadeiras iguais são numeradas em ordem, a partir de 1. A cadeira 7 fica bem em frente à 18. Quantas cadeiras há?",
                     "hints": [
-                      "Quantas pessoas há antes dela? E depois?",
-                      "Some as que vêm antes, as que vêm depois e a própria pessoa."
+                      "Da cadeira 7 até a 18, quantos passos você anda?",
+                      "São 11 passos, e isso é meia volta."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -926,23 +930,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 11,
+                      "value": 22,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 12,
-                          "feedback": "5 + 7 conta essa pessoa duas vezes."
+                          "value": 11,
+                          "feedback": "11 é só meia volta."
                         },
                         {
-                          "value": 10,
-                          "feedback": "Você tirou essa pessoa duas vezes. Ela precisa ser contada uma vez."
+                          "value": 24,
+                          "feedback": "Conte os passos entre as cadeiras: de 7 a 18 são 11."
                         },
                         {
-                          "value": 13,
-                          "feedback": "Você somou 1. A pessoa já aparece nas duas contagens."
+                          "value": 25,
+                          "feedback": "Somar os números das cadeiras não dá o total."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "De 7 a 18 são 11 passos, e não 10."
                         }
                       ],
-                      "explanation": "5 + 7 = 12 conta a mesma pessoa duas vezes: uma da esquerda e outra da direita. Tirando uma contagem, há 11 pessoas."
+                      "explanation": "De 7 a 18 são 11 passos, que são meia volta. A volta inteira tem 22 cadeiras."
                     },
                     "representationTools": "math-board"
                   }
@@ -1180,7 +1188,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 58",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "description": "Resolver, conferir e explicar um problema de frações e somas sem fim.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1248,10 +1256,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa usa metade de 48 peças e depois um terço do que restou. Quantas peças sobram?",
+                    "prompt": "Some 1/2 + 1/4 + 1/8 + 1/16 e continue, sempre com a metade da parcela de antes. De que número a soma se aproxima cada vez mais?",
                     "hints": [
-                      "Quantas peças restam depois da primeira retirada?",
-                      "Calcule um terço das que restaram, e não das 48."
+                      "Pinte metade de um quadrado. Depois, metade do que falta.",
+                      "Depois de 1/2 + 1/4, falta 1/4 para quanto?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1259,23 +1267,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16,
+                      "value": 1,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 8,
-                          "feedback": "Você tirou um terço das 48. A segunda retirada é um terço das 24 que restaram."
+                          "value": 2,
+                          "feedback": "Falta a parcela 1. Aqui a soma começa em 1/2."
                         },
                         {
-                          "value": 24,
-                          "feedback": "24 é o que resta depois da primeira retirada. Falta a segunda."
+                          "value": 0,
+                          "feedback": "As parcelas se aproximam de 0. A soma, não."
                         },
                         {
-                          "value": 32,
-                          "feedback": "32 é o total usado. A pergunta pede o que sobra."
+                          "value": 0.9375,
+                          "feedback": "15/16 é a soma até 1/16. Continue."
                         }
                       ],
-                      "explanation": "Metade de 48 é 24, então restam 24. Um terço de 24 é 8, então sobram 24 − 8 = 16."
+                      "explanation": "O que falta para 1 é sempre igual à última parcela, e ela fica tão pequena quanto você quiser."
                     },
                     "representationTools": "math-board"
                   }
@@ -1346,7 +1354,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 59",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "description": "Resolver, conferir e explicar um problema de frações e somas sem fim.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1414,10 +1422,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa usa metade de 60 peças e depois um terço do que restou. Que fração das 60 peças sobra? Use uma fração exata.",
+                    "prompt": "O número 0,272727… repete o 27 sem parar. Que fração é igual a ele? Escreva com os menores números.",
                     "hints": [
-                      "Quantas peças sobram no fim? Compare com as 60.",
-                      "Se você tira um terço do que restou, que parte do que restou fica?"
+                      "Chame o número de x. Quanto dá 100x?",
+                      "100x é 27,2727… Tire x: 99x = 27."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1425,35 +1433,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.3333333333333333,
-                      "tolerance": 0,
+                      "value": 0.2727272727272727,
+                      "tolerance": 1e-9,
                       "misreads": [
                         {
-                          "value": 20,
-                          "feedback": "20 é a quantidade de peças. Que fração das 60 ela é?"
+                          "value": 0.27,
+                          "feedback": "27/100 é 0,27 e para aí. O número da pergunta continua."
                         },
                         {
-                          "value": 0.6666666666666666,
-                          "feedback": "2/3 é a parte usada. A pergunta pede a parte que sobra."
+                          "value": 0.3,
+                          "feedback": "3/10 é 0,3."
                         },
                         {
-                          "value": 0.16666666666666666,
-                          "feedback": "Você tirou 1/2 e 1/3 das 60. A segunda retirada é um terço do que restou."
-                        },
-                        {
-                          "value": 0.3333,
+                          "value": 0.2727,
                           "feedback": "O valor está certo, só que arredondado. Escreva em fração."
                         },
                         {
-                          "value": 0.333,
-                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
-                        },
-                        {
-                          "value": 0.33,
+                          "value": 0.273,
                           "feedback": "O valor está certo, só que arredondado. Escreva em fração."
                         }
                       ],
-                      "explanation": "Depois da metade, resta 1/2. Tirar um terço do que restou deixa dois terços dele: 1/2 × 2/3 = 1/3. São 20 das 60 peças."
+                      "explanation": "100x − x dá 27, então x = 27/99. Dividindo os dois por 9, fica 3/11."
                     },
                     "representationTools": "math-board"
                   }
@@ -2023,7 +2023,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 63",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "description": "Resolver, conferir e explicar um problema de padrões que se repetem.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2091,10 +2091,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A posição 51 de um padrão é quadrado. O bloco estrela, círculo, quadrado se repete desde a posição 1. Quantos quadrados há nas posições de 1 a 51?",
+                    "prompt": "Quanto dá 1 + 2 − 3 + 4 + 5 − 6 + 7 + 8 − 9 + …, seguindo assim até + 100?",
                     "hints": [
-                      "Quantos blocos inteiros há em 51 posições?",
-                      "Cada bloco tem quantos quadrados?"
+                      "Junte de três em três: 1 + 2 − 3 dá 0, e 4 + 5 − 6 dá 3.",
+                      "Os trios dão 0, 3, 6, …, 96. Some todos e junte o 100."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2102,23 +2102,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 17,
+                      "value": 1684,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 51,
-                          "feedback": "51 é o total de símbolos. Só um em cada bloco é quadrado."
+                          "value": 1584,
+                          "feedback": "Falta o 100, que ficou sozinho no fim."
                         },
                         {
-                          "value": 16,
-                          "feedback": "O bloco que termina na posição 51 também conta."
+                          "value": 5050,
+                          "feedback": "5.050 é a soma sem os sinais de menos."
                         },
                         {
-                          "value": 18,
-                          "feedback": "51 ÷ 3 dá 17 blocos exatos. Não sobra outro."
+                          "value": 196,
+                          "feedback": "196 é só o último trio, 96, mais o 100."
+                        },
+                        {
+                          "value": 1784,
+                          "feedback": "O 100 entra uma vez só."
                         }
                       ],
-                      "explanation": "51 ÷ 3 = 17 blocos inteiros, e cada bloco tem um quadrado. São 17 quadrados."
+                      "explanation": "São 33 trios, com soma 3 × (0 + 1 + … + 32) = 1.584. Com o 100, dá 1.684."
                     },
                     "representationTools": "math-board"
                   }
@@ -2189,7 +2193,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 64",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "description": "Resolver, conferir e explicar um problema de padrões que se repetem.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2257,10 +2261,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A posição 52 de um padrão é estrela. O bloco estrela, círculo, quadrado se repete desde a posição 1. Em que posição fica a 20ª estrela?",
+                    "prompt": "Uma máquina escreve 123123123… e para no 100º algarismo. Quanto dá a soma de todos os algarismos?",
                     "hints": [
-                      "Em que posição está a primeira estrela? E a segunda?",
-                      "Da 1ª à 20ª estrela, quantos passos de 3 há?"
+                      "Quanto soma cada grupo 123? Quantos grupos cabem em 100?",
+                      "São 33 grupos de soma 6. Que algarismo vem depois?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2268,27 +2272,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 58,
+                      "value": 199,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 60,
-                          "feedback": "60 é a posição do 20º quadrado. A estrela abre o bloco."
+                          "value": 198,
+                          "feedback": "Falta o último algarismo: 33 grupos usam só 99."
                         },
                         {
-                          "value": 61,
-                          "feedback": "Você somou 3 vinte vezes. Da 1ª à 20ª estrela são 19 passos."
+                          "value": 200,
+                          "feedback": "O 100º algarismo é 1, e não 2."
                         },
                         {
-                          "value": 20,
-                          "feedback": "20 é a ordem da estrela. A pergunta pede a posição."
+                          "value": 600,
+                          "feedback": "São 33 grupos, e não 100."
                         },
                         {
-                          "value": 59,
-                          "feedback": "59 é a posição do círculo do mesmo bloco."
+                          "value": 204,
+                          "feedback": "O 34º grupo não termina: só entra o 1."
                         }
                       ],
-                      "explanation": "A primeira estrela está na posição 1, e cada estrela nova fica 3 posições depois. A 20ª fica em 1 + 19 × 3 = 58."
+                      "explanation": "33 × 6 = 198, e o 100º algarismo é 1. A soma é 199."
                     },
                     "representationTools": "math-board"
                   }
@@ -2427,7 +2431,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Todos os lados de uma figura dobram. O Júlio diz que a área também dobra. Ele tem razão? Explique.",
+                    "prompt": "Todos os lados de uma figura dobram. Júlio diz que a área também dobra. Ele tem razão? Explique.",
                     "hints": [
                       "Escolha um retângulo 3 × 2. Qual é a área? E a do 6 × 4?",
                       "Quantas vezes o retângulo pequeno cabe no grande?"
@@ -2440,9 +2444,9 @@
                     "solution": {
                       "sampleResponse": "Não. Um retângulo 3 × 2 tem área 6. Com os lados dobrados, 6 × 4 tem área 24, que é 4 vezes 6. Dobram a largura e a altura: 2 × 2 = 4. O mesmo vale para qualquer figura.",
                       "rubric": [
-                        "Calculei a área antes e depois?",
-                        "Comparei as duas áreas?",
-                        "Expliquei que os dois lados dobram?"
+                        "Você calculou a área antes e depois?",
+                        "Você comparou as duas áreas?",
+                        "Você explicou que os dois lados dobram?"
                       ],
                       "explanation": "A área fica 4 vezes maior. Em 3 × 2 e 6 × 4, são 6 e 24."
                     },
@@ -2685,7 +2689,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 67",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "description": "Resolver, conferir e explicar um problema de maior divisor comum.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2753,10 +2757,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você tem duas tiras, de 24 cm e de 36 cm. Quer cortar as duas em pedaços iguais, do maior tamanho inteiro possível, sem sobra. Quantos centímetros tem cada pedaço?",
+                    "prompt": "Dois números positivos somam 60, e o maior divisor comum deles é 6. Quantos pares existem? 6 e 54 é o mesmo par que 54 e 6.",
                     "hints": [
-                      "Que tamanhos dividem 24 sem deixar resto? E 36?",
-                      "Entre os tamanhos que servem nas duas tiras, procure o maior."
+                      "Os dois são múltiplos de 6. Escreva os pares: 6 e 54, 12 e 48…",
+                      "Em 12 e 48, o maior divisor comum é 12. Teste os outros."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2764,27 +2768,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12,
+                      "value": 2,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "Pedaços de 6 cm servem, mas ainda dá para fazer maiores."
+                          "value": 5,
+                          "feedback": "São 5 pares de múltiplos de 6, mas nem todos têm maior divisor comum 6."
                         },
                         {
                           "value": 4,
-                          "feedback": "Pedaços de 4 cm servem, mas ainda dá para fazer maiores."
+                          "feedback": "6 e 54 é o mesmo par que 54 e 6."
                         },
                         {
-                          "value": 72,
-                          "feedback": "72 cm é maior que as duas tiras. O pedaço precisa caber nelas."
-                        },
-                        {
-                          "value": 24,
-                          "feedback": "24 divide a primeira tira, mas 36 ÷ 24 deixa resto 12."
+                          "value": 1,
+                          "feedback": "6 e 54 servem. Teste também 18 e 42."
                         }
                       ],
-                      "explanation": "24 = 2 × 12 e 36 = 3 × 12. O pedaço precisa dividir as duas medidas, e 12 é o maior divisor comum de 24 e 36."
+                      "explanation": "Só 6 e 54 e 18 e 42. Nos outros pares, o maior divisor comum passa de 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -3025,7 +3025,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 69",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "description": "Resolver, conferir e explicar um problema de maior divisor comum.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3093,10 +3093,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma sala mede 36 dm por 54 dm. O chão será coberto com placas quadradas iguais e inteiras, as maiores possíveis. Quantos decímetros tem o lado de cada placa?",
+                    "prompt": "O maior divisor comum de 2⁶ − 1 e 2⁴ − 1 é 2² − 1. Qual é o maior divisor comum de 2¹⁵ − 1 e 2¹⁰ − 1?",
                     "hints": [
-                      "O lado da placa precisa dividir 36 e também dividir 54.",
-                      "Entre as medidas que servem nos dois lados, procure a maior."
+                      "Compare os expoentes: 6 e 4 dão 2. Que conta leva 6 e 4 a 2?",
+                      "É o maior divisor comum dos expoentes. E o de 15 e 10?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3104,27 +3104,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18,
+                      "value": 31,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "Placas de lado 9 servem, mas ainda há maiores."
+                          "value": 5,
+                          "feedback": "5 é o maior divisor comum dos expoentes. Falta calcular 2⁵ − 1."
                         },
                         {
-                          "value": 6,
-                          "feedback": "Placas de lado 6 servem, mas ainda há maiores."
+                          "value": 3,
+                          "feedback": "3 é o caso de 2⁶ − 1 e 2⁴ − 1."
                         },
                         {
-                          "value": 108,
-                          "feedback": "108 é maior que a sala. A placa precisa caber nos dois lados."
+                          "value": 32,
+                          "feedback": "32 é 2⁵. Tire 1."
                         },
                         {
-                          "value": 36,
-                          "feedback": "36 cabe no primeiro lado, mas 54 ÷ 36 deixa resto 18."
+                          "value": 1023,
+                          "feedback": "2¹⁰ − 1 não divide 2¹⁵ − 1."
                         }
                       ],
-                      "explanation": "36 = 2 × 18 e 54 = 3 × 18. O lado da placa precisa dividir as duas medidas, e 18 é o maior divisor comum de 36 e 54."
+                      "explanation": "O maior divisor comum de 15 e 10 é 5. Então o dos dois números é 2⁵ − 1 = 31."
                     },
                     "representationTools": "math-board"
                   }
@@ -4616,9 +4616,9 @@
                     "solution": {
                       "sampleResponse": "O meio de AC é (2; 1,5). Dele até A, a distância é a raiz de 4 + 2,25, que é 2,5. Até C também. Até B, também são 2 na horizontal e 1,5 na vertical: 2,5. As três são iguais.",
                       "rubric": [
-                        "Achei o ponto (2; 1,5)?",
-                        "Calculei as três distâncias?",
-                        "Disse que as três dão 2,5?"
+                        "Você achou o ponto (2; 1,5)?",
+                        "Você calculou as três distâncias?",
+                        "Você disse que as três dão 2,5?"
                       ],
                       "explanation": "O meio é (2; 1,5), e as três distâncias são a raiz de 4 + 2,25 = 6,25, que é 2,5."
                     },
@@ -4772,9 +4772,9 @@
                     "solution": {
                       "sampleResponse": "Não. Quatro pilhas de 2 dão 8 cubos. Duas pilhas de 2 em cantos opostos dão 4 cubos e mostram as mesmas vistas de frente e de lado.",
                       "rubric": [
-                        "Mostrei uma montagem com 8 cubos?",
-                        "Mostrei outra com as mesmas vistas?",
-                        "Contei os cubos das duas?"
+                        "Você mostrou uma montagem com 8 cubos?",
+                        "Você mostrou outra com as mesmas vistas?",
+                        "Você contou os cubos das duas?"
                       ],
                       "explanation": "Quatro pilhas de 2 são 8 cubos. Duas pilhas em cantos opostos são 4 e mostram as mesmas vistas."
                     },
@@ -5357,7 +5357,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 83",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "description": "Resolver, conferir e explicar um problema de conjuntos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5425,10 +5425,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um grupo de 24 pessoas, 13 usam A, 12 usam B e 5 usam os dois. Quantas não usam nenhum?",
+                    "prompt": "De 30 pessoas, 15 usam A, 12 usam B e 10 usam C. São 5 em A e B, 4 em A e C, 3 em B e C, e 2 nos três. Quantas não usam nenhum?",
                     "hints": [
-                      "Separe em regiões: só A, só B e os dois.",
-                      "Some as três regiões e compare com o total do grupo."
+                      "Quantas pessoas usam pelo menos um? Comece pelas 2 que usam os três.",
+                      "Só A e B são 5 − 2 = 3. Complete as outras partes e some."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5436,23 +5436,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 20,
-                          "feedback": "20 usam pelo menos um dos dois. A pergunta pede as outras."
+                          "value": 5,
+                          "feedback": "As 2 pessoas dos três saíram vezes demais. Some 2 de volta."
                         },
                         {
-                          "value": 1,
-                          "feedback": "13 + 12 = 25 conta duas vezes as 5 que usam os dois."
+                          "value": 0,
+                          "feedback": "15 + 12 + 10 passa de 30 porque há gente repetida."
                         },
                         {
-                          "value": 9,
-                          "feedback": "Você tirou 5 duas vezes. As 5 que usam os dois também usam alguma coisa."
+                          "value": 25,
+                          "feedback": "25 ainda não conta de volta as 2 pessoas dos três."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "27 usam pelo menos um. A pergunta é quem não usa."
                         }
                       ],
-                      "explanation": "Só A: 13 − 5 = 8. Só B: 12 − 5 = 7. Os dois: 5. São 8 + 7 + 5 = 20 pessoas, e 24 − 20 = 4 não usam nenhum."
+                      "explanation": "15 + 12 + 10 − 5 − 4 − 3 + 2 = 27 usam pelo menos um. Então 30 − 27 = 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -5523,7 +5527,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 84",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Resolver, conferir e explicar um problema de restos da divisão.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5591,35 +5595,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma divisão de um número natural por 3 deixou resto 3. Essa divisão terminou?",
+                    "prompt": "Um número deixa resto 7 na divisão por 12. Que resto ele deixa na divisão por 4?",
                     "hints": [
-                      "Olhe para as 3 unidades que sobraram. Dá para formar mais um grupo?",
-                      "Monte dois grupos de 3 e deixe 3 de resto. O que você faria com as que sobraram?"
+                      "Os grupos de 12 se repartem em grupos de 4, sem sobra. E os 7 que sobraram?",
+                      "Reparta 7 em grupos de 4."
                     ],
-                    "kind": "choice",
+                    "kind": "numeric",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "o1",
-                          "label": "Não: ainda cabe mais um grupo de 3"
-                        },
-                        {
-                          "id": "o2",
-                          "label": "Sim: o resto pode ser igual ao divisor"
-                        },
-                        {
-                          "id": "o3",
-                          "label": "Só dá para saber conhecendo o número dividido"
-                        }
-                      ]
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "answerId": "o1",
-                      "explanation": "O resto precisa ser menor que o divisor. Com 3 unidades sobrando, dá para formar mais um grupo de 3: o quociente aumenta 1 e o resto vira 0.",
-                      "feedbackByChoiceId": {
-                        "o2": "Com resto 3, ainda dá para formar um grupo inteiro de 3.",
-                        "o3": "O número dividido não importa. Olhe só para as 3 unidades que sobraram."
-                      }
+                      "value": 3,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 é o resto por 12. Nos 7 ainda cabe um grupo de 4."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "Os grupos de 12 somem, mas os 7 que sobraram, não."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Um grupo de 4 cabe em 7. Falta ver quanto sobra."
+                        }
+                      ],
+                      "explanation": "Cada grupo de 12 vira 3 grupos de 4. Nos 7 que sobraram cabe um grupo de 4, e sobram 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -5690,7 +5693,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 85",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Resolver, conferir e explicar um problema de restos da divisão.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5758,10 +5761,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa divisão por 4, o quociente ficou 7 e o resto ficou 4. Qual é o quociente certo?",
+                    "prompt": "Qual é o resto de 3¹⁰⁰ na divisão por 8?",
                     "hints": [
-                      "As 4 unidades que sobraram formam quantos grupos de 4?",
-                      "Some esse grupo novo aos 7 que já existiam."
+                      "Que resto o 9, que é 3², deixa por 8?",
+                      "Os restos vão 3, 1, 3, 1… Onde cai o expoente 100?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5769,23 +5772,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8,
+                      "value": 1,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 7,
-                          "feedback": "Com quociente 7, ainda sobra um grupo inteiro de 4."
+                          "value": 3,
+                          "feedback": "3 é o resto dos expoentes ímpares. O 100 é par."
                         },
                         {
-                          "value": 11,
-                          "feedback": "11 soma o resto ao quociente. As 4 unidades que sobraram formam um grupo só."
+                          "value": 0,
+                          "feedback": "3¹⁰⁰ só tem fatores 3. Ele não se divide por 8."
                         },
                         {
-                          "value": 32,
-                          "feedback": "32 é o número dividido. A pergunta pede o quociente."
+                          "value": 4,
+                          "feedback": "3 × 100 não é 3¹⁰⁰."
                         }
                       ],
-                      "explanation": "O número dividido é 7 × 4 + 4 = 32. As 4 unidades que sobraram formam mais um grupo, então o quociente é 8 e o resto é 0."
+                      "explanation": "3² = 9 deixa resto 1 por 8. Então todo expoente par deixa resto 1."
                     },
                     "representationTools": "math-board"
                   }

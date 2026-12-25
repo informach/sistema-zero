@@ -17,7 +17,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 143",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Resolver, conferir e explicar um problema de misturas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cada caixa guarda no máximo 5 peças. Quantas caixas você precisa para guardar 26 peças?",
+                    "prompt": "Um bloco de metal de 5 kg tem 80% de cobre. Quantos quilos de outro metal é preciso juntar para o cobre ficar em 50%?",
                     "hints": [
-                      "Encha uma caixa de cada vez, com 5 peças. Quantas ficam cheias?",
-                      "Sobrou peça? Ela também precisa de caixa."
+                      "Quantos quilos de cobre há no bloco? Eles não mudam.",
+                      "São 4 kg de cobre, que serão metade. Quanto pesa tudo no fim?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,23 +96,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 5,
-                          "feedback": "5 caixas guardam 25 peças. Ainda fica peça de fora."
+                          "value": 8,
+                          "feedback": "8 kg é o peso no fim. A pergunta é só o que entrou."
                         },
                         {
-                          "value": 7,
-                          "feedback": "Com 7 caixas, uma fica vazia. Dá com menos."
+                          "value": 4,
+                          "feedback": "4 kg é o cobre. Já há 1 kg do outro metal."
                         },
                         {
-                          "value": 1,
-                          "feedback": "1 é quanto fica fora das caixas cheias. A pergunta é quantas caixas."
+                          "value": 1.5,
+                          "feedback": "O peso total também cresce quando você junta metal."
                         }
                       ],
-                      "explanation": "5 caixas guardam 25 peças. A peça que sobra pede mais uma: 6 caixas."
+                      "explanation": "São 4 kg de cobre. Para ser metade, o total é 8 kg. Entraram 8 − 5 = 3 kg."
                     },
                     "representationTools": "math-board"
                   }
@@ -183,7 +183,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 144",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Resolver, conferir e explicar um problema de inflação.",
         "objectives": [
           {
             "key": "objetivo",
@@ -251,10 +251,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cada caixa guarda no máximo 6 peças. Quantas caixas você precisa para guardar 37 peças?",
+                    "prompt": "Um salário subiu 10%, e os preços subiram 25%. O salário compra quantos por cento a menos que antes?",
                     "hints": [
-                      "Encha uma caixa de cada vez, com 6 peças. Quantas ficam cheias?",
-                      "Sobrou peça? Ela também precisa de caixa."
+                      "Comece com salário 100 e uma compra de 100. Quanto vale cada um agora?",
+                      "O salário é 110, e a compra custa 125. Que parte da compra ele paga?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -262,23 +262,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7.0,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 caixas guardam 36 peças. Ainda fica peça de fora."
+                          "value": 15,
+                          "feedback": "15 é 25 − 10. Compare o salário com o preço novo da compra."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Com 8 caixas, uma fica vazia. Dá com menos."
+                          "value": 88,
+                          "feedback": "88% é o que ele ainda compra. A pergunta é quanto perdeu."
                         },
                         {
-                          "value": 1,
-                          "feedback": "1 é quanto fica fora das caixas cheias. A pergunta é quantas caixas."
+                          "value": 35,
+                          "feedback": "Os dois aumentos não se somam."
                         }
                       ],
-                      "explanation": "6 caixas guardam 36 peças. A peça que sobra pede mais uma: 7 caixas."
+                      "explanation": "110 ÷ 125 = 0,88. O salário compra 88% do que comprava: 12% a menos."
                     },
                     "representationTools": "math-board"
                   }
@@ -349,7 +349,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 145",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Resolver, conferir e explicar um problema de unidades de medida.",
         "objectives": [
           {
             "key": "objetivo",
@@ -417,41 +417,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa aguenta 3 kg. Ela já tem 2650 g. Quantos gramas ainda cabem?",
+                    "prompt": "Cada passageiro pode levar 23 kg. Três malas pesam 8,4 kg, 9,25 kg e 5.900 g. De quantos gramas passou?",
                     "hints": [
-                      "Passe os 3 kg para gramas antes de subtrair.",
-                      "Desse limite em gramas, tire os 2650 g que já estão na caixa."
+                      "Passe tudo para gramas.",
+                      "8.400 + 9.250 + 5.900 = 23.550. O limite é 23.000."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "g"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 350.0,
+                      "value": 550,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 2647,
-                          "feedback": "Você tirou 3 de 2650. O 3 está em quilogramas: passe para gramas."
+                          "value": 0.55,
+                          "feedback": "0,55 está em quilos. A pergunta pede em gramas."
                         },
                         {
-                          "value": 5650,
-                          "feedback": "Você somou. A pergunta é quanto ainda cabe."
+                          "value": 23550,
+                          "feedback": "23.550 é o peso das três malas. Falta tirar o limite."
                         },
                         {
-                          "value": 0.35,
-                          "feedback": "0,35 está em quilogramas. A resposta é em gramas."
-                        },
-                        {
-                          "value": 1350,
-                          "feedback": "Confira a conta 3000 − 2650. Sobrou 1000 a mais."
+                          "value": 5350,
+                          "feedback": "9,25 kg são 9.250 g. Confira a soma."
                         }
                       ],
-                      "explanation": "3 kg = 3000 g. 3000 − 2650 = 350 g."
+                      "explanation": "As malas somam 23.550 g, e o limite é 23.000 g. Passou 550 g."
                     },
                     "representationTools": "math-board"
                   }
@@ -522,7 +515,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 146",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Resolver, conferir e explicar um problema de unidades de medida.",
         "objectives": [
           {
             "key": "objetivo",
@@ -590,41 +583,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa aguenta 4 kg. Ela já tem 3650 g. Quantos gramas ainda cabem?",
+                    "prompt": "Uma foto ocupa 4 MB. Quantas fotos cabem em 2 TB? Use 1 TB = 1.000.000 MB.",
                     "hints": [
-                      "Passe os 4 kg para gramas antes de subtrair.",
-                      "Desse limite em gramas, tire os 3650 g que já estão na caixa."
+                      "Quantos MB são 2 TB?",
+                      "São 2.000.000 MB. Quantos grupos de 4 cabem?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "g"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 350.0,
+                      "value": 500000,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3646,
-                          "feedback": "Você tirou 4 de 3650. O 4 está em quilogramas: passe para gramas."
+                          "value": 8000000,
+                          "feedback": "Você multiplicou por 4. Cada foto gasta 4 MB: divida."
                         },
                         {
-                          "value": 7650,
-                          "feedback": "Você somou. A pergunta é quanto ainda cabe."
+                          "value": 250000,
+                          "feedback": "250.000 cabem em 1 TB. São 2 TB."
                         },
                         {
-                          "value": 0.35,
-                          "feedback": "0,35 está em quilogramas. A resposta é em gramas."
-                        },
-                        {
-                          "value": 1350,
-                          "feedback": "Confira a conta 4000 − 3650. Sobrou 1000 a mais."
+                          "value": 500,
+                          "feedback": "Confira os zeros: 1 TB é um milhão de MB."
                         }
                       ],
-                      "explanation": "4 kg = 4000 g. 4000 − 3650 = 350 g."
+                      "explanation": "2 TB são 2.000.000 MB. 2.000.000 ÷ 4 = 500.000 fotos."
                     },
                     "representationTools": "math-board"
                   }
@@ -695,7 +681,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 147",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Resolver, conferir e explicar um problema de taxas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -763,41 +749,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa aguenta 5 kg. Ela já tem 4650 g. Quantos gramas ainda cabem?",
+                    "prompt": "Um vídeo tem 1h45 de duração. Em quantos minutos ele termina na velocidade 1,25×?",
                     "hints": [
-                      "Passe os 5 kg para gramas antes de subtrair.",
-                      "Desse limite em gramas, tire os 4650 g que já estão na caixa."
+                      "Quantos minutos são 1h45?",
+                      "São 105 minutos de vídeo, e a cada minuto passam 1,25."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "g"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 350.0,
+                      "value": 84,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 4645,
-                          "feedback": "Você tirou 5 de 4650. O 5 está em quilogramas: passe para gramas."
+                          "value": 131.25,
+                          "feedback": "Mais rápido, o vídeo termina antes. Divida, em vez de multiplicar."
                         },
                         {
-                          "value": 9650,
-                          "feedback": "Você somou. A pergunta é quanto ainda cabe."
+                          "value": 78.75,
+                          "feedback": "25% mais rápido não é 25% menos tempo."
                         },
                         {
-                          "value": 0.35,
-                          "feedback": "0,35 está em quilogramas. A resposta é em gramas."
-                        },
-                        {
-                          "value": 1350,
-                          "feedback": "Confira a conta 5000 − 4650. Sobrou 1000 a mais."
+                          "value": 116,
+                          "feedback": "1h45 são 105 minutos, e não 145."
                         }
                       ],
-                      "explanation": "5 kg = 5000 g. 5000 − 4650 = 350 g."
+                      "explanation": "1h45 são 105 minutos. 105 ÷ 1,25 = 84 minutos."
                     },
                     "representationTools": "math-board"
                   }
@@ -868,7 +847,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 148",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Resolver, conferir e explicar um problema de unidades de medida.",
         "objectives": [
           {
             "key": "objetivo",
@@ -936,41 +915,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa aguenta 6 kg. Ela já tem 5650 g. Quantos gramas ainda cabem?",
+                    "prompt": "Uma torneira pinga 1 gota por segundo. 20 gotas fazem 1 mL. Quantos litros se perdem em 1 dia?",
                     "hints": [
-                      "Passe os 6 kg para gramas antes de subtrair.",
-                      "Desse limite em gramas, tire os 5650 g que já estão na caixa."
+                      "Quantos segundos tem 1 dia?",
+                      "São 86.400 gotas. Quantos mL? E quantos litros?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "g"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 350.0,
+                      "value": 4.32,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 5644,
-                          "feedback": "Você tirou 6 de 5650. O 6 está em quilogramas: passe para gramas."
+                          "value": 4320,
+                          "feedback": "4.320 está em mL. A pergunta pede em litros."
                         },
                         {
-                          "value": 11650,
-                          "feedback": "Você somou. A pergunta é quanto ainda cabe."
+                          "value": 0.18,
+                          "feedback": "0,18 litro se perde em 1 hora."
                         },
                         {
-                          "value": 0.35,
-                          "feedback": "0,35 está em quilogramas. A resposta é em gramas."
+                          "value": 43.2,
+                          "feedback": "Confira a vírgula: 1 litro tem 1.000 mL."
                         },
                         {
-                          "value": 1350,
-                          "feedback": "Confira a conta 6000 − 5650. Sobrou 1000 a mais."
+                          "value": 86.4,
+                          "feedback": "20 gotas fazem 1 mL, e não 1 gota."
                         }
                       ],
-                      "explanation": "6 kg = 6000 g. 6000 − 5650 = 350 g."
+                      "explanation": "São 86.400 gotas por dia, ou 86.400 ÷ 20 = 4.320 mL: 4,32 litros."
                     },
                     "representationTools": "math-board"
                   }
@@ -1041,7 +1017,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 149",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Resolver, conferir e explicar um problema de fusos horários.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1109,41 +1085,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um evento começa às 9h45 e dura 75 minutos. Quantos minutos dele acontecem depois das 10h?",
+                    "prompt": "Um voo sai às 22h40 e dura 9h35. No lugar da chegada, o relógio está 3 horas à frente. Que horas são lá na chegada?",
                     "hints": [
-                      "De 9h45 até 10h passam quantos minutos?",
-                      "Tire esse tempo dos 75 minutos do evento."
+                      "Some 9h35 às 22h40, sem mudar de cidade.",
+                      "Dá 8h15 do dia seguinte. Agora adiante 3 horas."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "min"
-                      }
+                      "choices": [
+                        {
+                          "id": "o1",
+                          "label": "5h15"
+                        },
+                        {
+                          "id": "o2",
+                          "label": "8h15"
+                        },
+                        {
+                          "id": "o3",
+                          "label": "11h15"
+                        },
+                        {
+                          "id": "o4",
+                          "label": "12h15"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 60.0,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 30,
-                          "feedback": "Você tirou 45. De 9h45 até 10h passam só 15 minutos."
-                        },
-                        {
-                          "value": 90,
-                          "feedback": "Você somou os 15 minutos. Eles acontecem antes das 10h."
-                        },
-                        {
-                          "value": 75,
-                          "feedback": "75 minutos é o evento inteiro. Uma parte dele é antes das 10h."
-                        },
-                        {
-                          "value": 15,
-                          "feedback": "15 minutos é a parte antes das 10h. A pergunta é a parte depois."
-                        }
-                      ],
-                      "explanation": "De 9h45 até 10h são 15 minutos. 75 − 15 = 60 minutos."
+                      "answerId": "o3",
+                      "explanation": "22h40 mais 9h35 dá 8h15. Com 3 horas à frente, são 11h15.",
+                      "feedbackByChoiceId": {
+                        "o1": "O relógio de lá está à frente: some 3 horas, em vez de tirar.",
+                        "o2": "8h15 é a hora da cidade de saída. Falta passar para o relógio de lá.",
+                        "o4": "Confira os minutos: 40 + 35 = 75, que são 1 hora e 15 minutos."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -1214,7 +1189,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 150",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Resolver, conferir e explicar um problema de fusos horários.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1282,41 +1257,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um evento começa às 9h45 e dura 80 minutos. Quantos minutos dele acontecem depois das 10h?",
-                    "hints": [
-                      "De 9h45 até 10h passam quantos minutos?",
-                      "Tire esse tempo dos 80 minutos do evento."
-                    ],
+                    "prompt": "A Terra dá uma volta de 360° em 24 horas. Quantos graus ela gira em 1 hora?",
+                    "hints": ["Reparta a volta em 24 partes iguais.", "360 ÷ 24."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "min"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 65.0,
+                      "value": 15,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 35,
-                          "feedback": "Você tirou 45. De 9h45 até 10h passam só 15 minutos."
+                          "value": 30,
+                          "feedback": "30° é o que o ponteiro das horas gira. A volta da Terra leva 24 horas, e não 12."
                         },
                         {
-                          "value": 95,
-                          "feedback": "Você somou os 15 minutos. Eles acontecem antes das 10h."
+                          "value": 24,
+                          "feedback": "24 é o número de horas."
                         },
                         {
-                          "value": 80,
-                          "feedback": "80 minutos é o evento inteiro. Uma parte dele é antes das 10h."
-                        },
-                        {
-                          "value": 15,
-                          "feedback": "15 minutos é a parte antes das 10h. A pergunta é a parte depois."
+                          "value": 6,
+                          "feedback": "6° é o que o ponteiro dos minutos gira em 1 minuto."
                         }
                       ],
-                      "explanation": "De 9h45 até 10h são 15 minutos. 80 − 15 = 65 minutos."
+                      "explanation": "360 ÷ 24 = 15° por hora."
                     },
                     "representationTools": "math-board"
                   }
@@ -1387,7 +1352,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 151",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Resolver, conferir e explicar um problema de fusos horários.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1455,41 +1420,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um evento começa às 9h45 e dura 85 minutos. Quantos minutos dele acontecem depois das 10h?",
-                    "hints": [
-                      "De 9h45 até 10h passam quantos minutos?",
-                      "Tire esse tempo dos 85 minutos do evento."
-                    ],
+                    "prompt": "A cada 15° para leste, o relógio adianta 1 hora. Duas cidades estão a 45° uma da outra. Quantas horas de diferença há entre elas?",
+                    "hints": ["Quantos grupos de 15° há em 45°?", "15 + 15 + 15 = 45."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "min"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 70.0,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 40,
-                          "feedback": "Você tirou 45. De 9h45 até 10h passam só 15 minutos."
+                          "value": 30,
+                          "feedback": "30 é 45 − 15. Conte grupos de 15."
                         },
                         {
-                          "value": 100,
-                          "feedback": "Você somou os 15 minutos. Eles acontecem antes das 10h."
+                          "value": 45,
+                          "feedback": "45 são os graus. A pergunta é em horas."
                         },
                         {
-                          "value": 85,
-                          "feedback": "85 minutos é o evento inteiro. Uma parte dele é antes das 10h."
-                        },
-                        {
-                          "value": 15,
-                          "feedback": "15 minutos é a parte antes das 10h. A pergunta é a parte depois."
+                          "value": 0.75,
+                          "feedback": "Cada 15° vale 1 hora inteira, e não 15 minutos."
                         }
                       ],
-                      "explanation": "De 9h45 até 10h são 15 minutos. 85 − 15 = 70 minutos."
+                      "explanation": "45 ÷ 15 = 3 horas de diferença."
                     },
                     "representationTools": "math-board"
                   }
@@ -1560,7 +1515,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 152",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Resolver, conferir e explicar um problema de unidades de medida.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1628,41 +1583,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um evento começa às 9h45 e dura 90 minutos. Quantos minutos dele acontecem depois das 10h?",
+                    "prompt": "Um terreno mede 120 m por 75 m. Quantos hectares ele tem? Use 1 ha = 10.000 m².",
                     "hints": [
-                      "De 9h45 até 10h passam quantos minutos?",
-                      "Tire esse tempo dos 90 minutos do evento."
+                      "Qual é a área em m²?",
+                      "São 9.000 m². Isso é mais ou menos que 1 hectare?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "min"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 75.0,
+                      "value": 0.9,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 45,
-                          "feedback": "Você tirou 45. De 9h45 até 10h passam só 15 minutos."
+                          "value": 9000,
+                          "feedback": "9.000 está em m². Falta passar para hectares."
                         },
                         {
-                          "value": 105,
-                          "feedback": "Você somou os 15 minutos. Eles acontecem antes das 10h."
+                          "value": 9,
+                          "feedback": "1 hectare tem 10.000 m², e não 1.000."
                         },
                         {
-                          "value": 90,
-                          "feedback": "90 minutos é o evento inteiro. Uma parte dele é antes das 10h."
-                        },
-                        {
-                          "value": 15,
-                          "feedback": "15 minutos é a parte antes das 10h. A pergunta é a parte depois."
+                          "value": 0.09,
+                          "feedback": "Confira a vírgula: 9.000 é quase 10.000."
                         }
                       ],
-                      "explanation": "De 9h45 até 10h são 15 minutos. 90 − 15 = 75 minutos."
+                      "explanation": "120 × 75 = 9.000 m². 9.000 ÷ 10.000 = 0,9 hectare."
                     },
                     "representationTools": "math-board"
                   }
@@ -1903,7 +1851,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 154",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "description": "Resolver, conferir e explicar um problema de medidas e precisão.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1971,10 +1919,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 4003 − 1736?",
+                    "prompt": "A medida 0,00420 m tem quantos algarismos significativos?",
                     "hints": [
-                      "Faça primeiro 4000 − 1736. Depois some 3.",
-                      "Some a sua resposta com 1736. Tem de voltar a 4003."
+                      "Comece a contar no primeiro algarismo que não é zero.",
+                      "Os zeros antes do 4 só marcam a vírgula. O zero do fim foi medido."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1982,31 +1930,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2267.0,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3733,
-                          "feedback": "Em cada casa você tirou o menor do maior. Na unidade, a conta é 3 − 6: falta trocar uma dezena."
+                          "value": 2,
+                          "feedback": "O zero do fim conta: ele diz até onde a medida foi feita."
                         },
                         {
-                          "value": 5739,
-                          "feedback": "Você somou. A conta é de tirar."
+                          "value": 5,
+                          "feedback": "Os zeros antes do 4 não contam. Eles só marcam a vírgula."
                         },
                         {
-                          "value": 3267,
-                          "feedback": "A milhar emprestou 1 para a centena. Ela fica com 3."
-                        },
-                        {
-                          "value": 2277,
-                          "feedback": "Confira a dezena: ela emprestou 1 para a unidade."
-                        },
-                        {
-                          "value": 2367,
-                          "feedback": "Confira a centena: ela emprestou 1 para a dezena."
+                          "value": 6,
+                          "feedback": "Os zeros antes do 4 não contam. Eles só marcam a vírgula."
                         }
                       ],
-                      "explanation": "4000 − 1736 = 2264, e 2264 + 3 = 2267. Conferindo: 2267 + 1736 = 4003."
+                      "explanation": "Contam o 4, o 2 e o zero do fim: 3 algarismos. É o mesmo que 4,20 milímetros."
                     },
                     "representationTools": "math-board"
                   }
@@ -2077,7 +2017,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 155",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "description": "Resolver, conferir e explicar um problema de notação científica.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2145,10 +2085,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 4004 − 1746?",
+                    "prompt": "Um sinal de rádio anda 3 × 10⁸ m por segundo. Uma sonda está a 7,5 × 10¹¹ m. Quantos segundos o sinal leva até ela?",
                     "hints": [
-                      "Faça primeiro 4000 − 1746. Depois some 4.",
-                      "Some a sua resposta com 1746. Tem de voltar a 4004."
+                      "Divida a distância pela velocidade.",
+                      "7,5 ÷ 3 = 2,5. E 10¹¹ ÷ 10⁸?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2156,31 +2096,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2258.0,
+                      "value": 2500,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3742,
-                          "feedback": "Em cada casa você tirou o menor do maior. Na unidade, a conta é 4 − 6: falta trocar uma dezena."
+                          "value": 2.5,
+                          "feedback": "Falta 10¹¹ ÷ 10⁸, que é 1.000."
                         },
                         {
-                          "value": 5750,
-                          "feedback": "Você somou. A conta é de tirar."
+                          "value": 400,
+                          "feedback": "Você dividiu 3 por 7,5. A distância é que se divide pela velocidade."
                         },
                         {
-                          "value": 3258,
-                          "feedback": "A milhar emprestou 1 para a centena. Ela fica com 3."
-                        },
-                        {
-                          "value": 2268,
-                          "feedback": "Confira a dezena: ela emprestou 1 para a unidade."
-                        },
-                        {
-                          "value": 2358,
-                          "feedback": "Confira a centena: ela emprestou 1 para a dezena."
+                          "value": 250,
+                          "feedback": "10¹¹ ÷ 10⁸ é 10³, e não 10²."
                         }
                       ],
-                      "explanation": "4000 − 1746 = 2254, e 2254 + 4 = 2258. Conferindo: 2258 + 1746 = 4004."
+                      "explanation": "7,5 ÷ 3 = 2,5, e 10¹¹ ÷ 10⁸ = 1.000. São 2.500 segundos, quase 42 minutos."
                     },
                     "representationTools": "math-board"
                   }
@@ -2251,7 +2183,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 156",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "description": "Resolver, conferir e explicar um problema de porcentagem.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2319,10 +2251,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 4005 − 1756?",
+                    "prompt": "O desemprego foi de 12% para 9%. Comparada com o começo, a queda foi de quantos por cento?",
                     "hints": [
-                      "Faça primeiro 4000 − 1756. Depois some 5.",
-                      "Some a sua resposta com 1756. Tem de voltar a 4005."
+                      "Caíram 3 pontos percentuais. O começo era 12.",
+                      "3 é que parte de 12?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2330,31 +2262,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2249.0,
+                      "value": 25,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3751,
-                          "feedback": "Em cada casa você tirou o menor do maior. Na unidade, a conta é 5 − 6: falta trocar uma dezena."
+                          "value": 3,
+                          "feedback": "3 são os pontos percentuais. A pergunta compara a queda com os 12 do começo."
                         },
                         {
-                          "value": 5761,
-                          "feedback": "Você somou. A conta é de tirar."
+                          "value": 33.333333333333336,
+                          "feedback": "Você comparou com o 9. O começo era 12."
                         },
                         {
-                          "value": 3249,
-                          "feedback": "A milhar emprestou 1 para a centena. Ela fica com 3."
-                        },
-                        {
-                          "value": 2259,
-                          "feedback": "Confira a dezena: ela emprestou 1 para a unidade."
-                        },
-                        {
-                          "value": 2349,
-                          "feedback": "Confira a centena: ela emprestou 1 para a dezena."
+                          "value": 75,
+                          "feedback": "75% é o que sobrou."
                         }
                       ],
-                      "explanation": "4000 − 1756 = 2244, e 2244 + 5 = 2249. Conferindo: 2249 + 1756 = 4005."
+                      "explanation": "A queda foi de 3 em 12, que é um quarto: 25%."
                     },
                     "representationTools": "math-board"
                   }
@@ -2425,7 +2349,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 157",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "description": "Resolver, conferir e explicar um problema de notação científica.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2493,42 +2417,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 4006 − 1766?",
-                    "hints": [
-                      "Faça primeiro 4000 − 1766. Depois some 6.",
-                      "Some a sua resposta com 1766. Tem de voltar a 4006."
-                    ],
+                    "prompt": "Um país produz 8,4 × 10¹² reais por ano e tem 2,1 × 10⁸ pessoas. Quantos reais dá por pessoa? Escreva por inteiro.",
+                    "hints": ["Reparta a produção pelas pessoas.", "8,4 ÷ 2,1 = 4. E 10¹² ÷ 10⁸?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2240.0,
+                      "value": 40000,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3760,
-                          "feedback": "Em cada casa você tirou o menor do maior. Na unidade, a conta é 6 − 6: falta trocar uma dezena."
+                          "value": 4,
+                          "feedback": "Falta 10¹² ÷ 10⁸."
                         },
                         {
-                          "value": 5772,
-                          "feedback": "Você somou. A conta é de tirar."
+                          "value": 4000,
+                          "feedback": "12 − 8 = 4: a potência é 10⁴."
                         },
                         {
-                          "value": 3240,
-                          "feedback": "A milhar emprestou 1 para a centena. Ela fica com 3."
-                        },
-                        {
-                          "value": 2250,
-                          "feedback": "Confira a dezena: ela emprestou 1 para a unidade."
-                        },
-                        {
-                          "value": 2340,
-                          "feedback": "Confira a centena: ela emprestou 1 para a dezena."
+                          "value": 400000,
+                          "feedback": "12 − 8 = 4: a potência é 10⁴."
                         }
                       ],
-                      "explanation": "4000 − 1766 = 2234, e 2234 + 6 = 2240. Conferindo: 2240 + 1766 = 4006."
+                      "explanation": "8,4 ÷ 2,1 = 4, e 10¹² ÷ 10⁸ = 10⁴. São 40.000 reais por pessoa."
                     },
                     "representationTools": "math-board"
                   }
@@ -2599,7 +2512,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 158",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "description": "Resolver, conferir e explicar um problema de produtos notáveis.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2667,10 +2580,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo mede 23 por 13. Corte os lados em 20 + 3 e 10 + 3. Quanto somam as quatro áreas?",
+                    "prompt": "Quanto é 99²? Use (100 − 1)².",
                     "hints": [
-                      "A primeira área é 20 × 10. A segunda é 20 × 3.",
-                      "Faltam 3 × 10 e 3 × 3. Some as quatro."
+                      "Comece com 100 × 100. O que sai?",
+                      "Saem duas faixas de 100, e o canto de 1 volta."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2678,27 +2591,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 299.0,
+                      "value": 9801,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 209,
-                          "feedback": "Você somou só 20 × 10 e 3 × 3. São quatro áreas."
+                          "value": 9999,
+                          "feedback": "Falta tirar as duas faixas de 100."
                         },
                         {
-                          "value": 72,
-                          "feedback": "72 é o contorno do retângulo. A pergunta é a área."
+                          "value": 9800,
+                          "feedback": "O canto saiu duas vezes. Devolva 1."
                         },
                         {
-                          "value": 36,
-                          "feedback": "Você somou os lados. A área usa multiplicação."
+                          "value": 9900,
+                          "feedback": "9.900 é 99 × 100. Falta tirar mais 99."
                         },
                         {
-                          "value": 290,
-                          "feedback": "Faltou a área menor: 3 × 3."
+                          "value": 9799,
+                          "feedback": "O canto volta: some 1, em vez de tirar."
                         }
                       ],
-                      "explanation": "200 + 60 + 30 + 9 = 299, que é 23 × 13."
+                      "explanation": "100² − 2 × 100 + 1 = 10.000 − 200 + 1 = 9.801."
                     },
                     "representationTools": "math-board"
                   }
@@ -2769,7 +2682,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 159",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "description": "Resolver, conferir e explicar um problema de produtos notáveis.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2837,10 +2750,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo mede 24 por 14. Corte os lados em 20 + 4 e 10 + 4. Quanto somam as quatro áreas?",
+                    "prompt": "Quanto é 47 × 53? Use (50 − 3) × (50 + 3).",
                     "hints": [
-                      "A primeira área é 20 × 10. A segunda é 20 × 4.",
-                      "Faltam 4 × 10 e 4 × 4. Some as quatro."
+                      "Multiplique as quatro partes. Duas se cortam.",
+                      "Sobram 50 × 50 e 3 × 3. Um deles é tirado."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2848,27 +2761,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 336.0,
+                      "value": 2491,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 216,
-                          "feedback": "Você somou só 20 × 10 e 4 × 4. São quatro áreas."
+                          "value": 2509,
+                          "feedback": "−3 vezes +3 é negativo: o 9 é tirado."
                         },
                         {
-                          "value": 76,
-                          "feedback": "76 é o contorno do retângulo. A pergunta é a área."
+                          "value": 2500,
+                          "feedback": "Falta a parte 3 × 3."
                         },
                         {
-                          "value": 38,
-                          "feedback": "Você somou os lados. A área usa multiplicação."
-                        },
-                        {
-                          "value": 320,
-                          "feedback": "Faltou a área menor: 4 × 4."
+                          "value": 2021,
+                          "feedback": "Você só multiplicou 40 × 50 e 7 × 3."
                         }
                       ],
-                      "explanation": "200 + 80 + 40 + 16 = 336, que é 24 × 14."
+                      "explanation": "50² − 3² = 2.500 − 9 = 2.491."
                     },
                     "representationTools": "math-board"
                   }
@@ -2939,7 +2848,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 160",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "description": "Resolver, conferir e explicar um problema de produtos notáveis.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3007,10 +2916,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo mede 25 por 15. Corte os lados em 20 + 5 e 10 + 5. Quanto somam as quatro áreas?",
+                    "prompt": "(2x + 3)(x − 5) = 2x² + □x − 15. Que número vai no □?",
                     "hints": [
-                      "A primeira área é 20 × 10. A segunda é 20 × 5.",
-                      "Faltam 5 × 10 e 5 × 5. Some as quatro."
+                      "Duas partes têm só um x. Quais são?",
+                      "São 2x × (−5) e 3 × x. Junte as duas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3018,27 +2927,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 375.0,
+                      "value": -7,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 225,
-                          "feedback": "Você somou só 20 × 10 e 5 × 5. São quatro áreas."
+                          "value": 7,
+                          "feedback": "−10x + 3x dá um número negativo."
                         },
                         {
-                          "value": 80,
-                          "feedback": "80 é o contorno do retângulo. A pergunta é a área."
+                          "value": -10,
+                          "feedback": "Falta juntar o 3x."
                         },
                         {
-                          "value": 40,
-                          "feedback": "Você somou os lados. A área usa multiplicação."
+                          "value": -13,
+                          "feedback": "O 3 e o x são positivos: some 3x."
                         },
                         {
-                          "value": 350,
-                          "feedback": "Faltou a área menor: 5 × 5."
+                          "value": 3,
+                          "feedback": "Falta a parte 2x × (−5)."
                         }
                       ],
-                      "explanation": "200 + 100 + 50 + 25 = 375, que é 25 × 15."
+                      "explanation": "2x × (−5) = −10x e 3 × x = 3x. Juntas, −7x."
                     },
                     "representationTools": "math-board"
                   }
@@ -3109,7 +3018,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 161",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "description": "Resolver, conferir e explicar um problema de produtos notáveis.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3177,10 +3086,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo mede 26 por 16. Corte os lados em 20 + 6 e 10 + 6. Quanto somam as quatro áreas?",
+                    "prompt": "(x + 4)² − (x − 1)² = 65. Quanto vale x?",
                     "hints": [
-                      "A primeira área é 20 × 10. A segunda é 20 × 6.",
-                      "Faltam 6 × 10 e 6 × 6. Some as quatro."
+                      "Abra os dois quadrados. O que acontece com o x²?",
+                      "Fica 10x + 15 = 65."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3188,27 +3097,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 416.0,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 236,
-                          "feedback": "Você somou só 20 × 10 e 6 × 6. São quatro áreas."
+                          "value": 6.5,
+                          "feedback": "Falta tirar o 15 antes de dividir por 10."
                         },
                         {
-                          "value": 84,
-                          "feedback": "84 é o contorno do retângulo. A pergunta é a área."
+                          "value": 8,
+                          "feedback": "Confira o sinal: o quadrado de x − 1 tem −2x + 1."
                         },
                         {
-                          "value": 42,
-                          "feedback": "Você somou os lados. A área usa multiplicação."
-                        },
-                        {
-                          "value": 380,
-                          "feedback": "Faltou a área menor: 6 × 6."
+                          "value": 10,
+                          "feedback": "Os dois quadrados têm partes com x. Abra com calma."
                         }
                       ],
-                      "explanation": "200 + 120 + 60 + 36 = 416, que é 26 × 16."
+                      "explanation": "x² + 8x + 16 − (x² − 2x + 1) = 10x + 15. Se isso vale 65, x = 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -3279,7 +3184,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 162",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "description": "Resolver, conferir e explicar um problema de restos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3347,10 +3252,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dividindo 1063 por 7, qual é o resto?",
+                    "prompt": "Qual é o resto de 2¹⁰ dividido por 7?",
                     "hints": [
-                      "7 × 150 = 1050. Quanto falta de 1050 até 1063?",
-                      "Desse resto, tire grupos de 7 até ficar com menos de 7."
+                      "Escreva os restos de 2, 4, 8, 16… na divisão por 7.",
+                      "Os restos são 2, 4, 1 e recomeçam. Qual é o décimo?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3358,23 +3263,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 2,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 151,
-                          "feedback": "151 é quantos grupos de 7 cabem. A pergunta é quanto sobra."
-                        },
-                        {
-                          "value": 13,
-                          "feedback": "Se sobram 13, ainda cabe mais um grupo de 7."
+                          "value": 4,
+                          "feedback": "4 é o resto de 2¹¹. Conte de novo a lista 2, 4, 1."
                         },
                         {
                           "value": 1,
-                          "feedback": "1 é quanto falta para o próximo múltiplo de 7. A pergunta é quanto sobra."
+                          "feedback": "1 é o resto de 2⁹."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "O expoente não é o número dividido. Siga a lista dos restos."
                         }
                       ],
-                      "explanation": "1063 = 7 × 151 + 6."
+                      "explanation": "Os restos se repetem: 2, 4, 1. O décimo é o primeiro da lista: 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -3445,7 +3350,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 163",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "description": "Resolver, conferir e explicar um problema de restos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3513,10 +3418,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dividindo 1084 por 7, qual é o resto?",
+                    "prompt": "Qual é o último algarismo de 7²⁰²⁶?",
                     "hints": [
-                      "7 × 150 = 1050. Quanto falta de 1050 até 1084?",
-                      "Desse resto, tire grupos de 7 até ficar com menos de 7."
+                      "Escreva os últimos algarismos de 7, 7², 7³ e 7⁴.",
+                      "São 7, 9, 3, 1, e recomeça. 2.026 ÷ 4 deixa que resto?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3524,23 +3429,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 9,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 154,
-                          "feedback": "154 é quantos grupos de 7 cabem. A pergunta é quanto sobra."
+                          "value": 7,
+                          "feedback": "7 é o primeiro da lista. O resto de 2.026 por 4 é 2."
                         },
                         {
-                          "value": 13,
-                          "feedback": "Se sobram 13, ainda cabe mais um grupo de 7."
+                          "value": 3,
+                          "feedback": "3 é o terceiro da lista. O resto de 2.026 por 4 é 2."
                         },
                         {
                           "value": 1,
-                          "feedback": "1 é quanto falta para o próximo múltiplo de 7. A pergunta é quanto sobra."
+                          "feedback": "1 só aparece quando o expoente é múltiplo de 4."
                         }
                       ],
-                      "explanation": "1084 = 7 × 154 + 6."
+                      "explanation": "A lista 7, 9, 3, 1 se repete. 2.026 deixa resto 2 por 4: é o segundo, o 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -3611,7 +3516,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 164",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "description": "Resolver, conferir e explicar um problema de restos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3679,10 +3584,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dividindo 1105 por 7, qual é o resto?",
+                    "prompt": "Dividido por 9, um número deixa resto 4. Outro deixa resto 7. Que resto deixa a soma deles?",
                     "hints": [
-                      "7 × 150 = 1050. Quanto falta de 1050 até 1105?",
-                      "Desse resto, tire grupos de 7 até ficar com menos de 7."
+                      "Some os dois restos. Ainda cabe um grupo de 9?",
+                      "4 + 7 = 11. Tire um grupo de 9."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3690,23 +3595,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 2,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 157,
-                          "feedback": "157 é quantos grupos de 7 cabem. A pergunta é quanto sobra."
+                          "value": 11,
+                          "feedback": "11 ainda tem um grupo de 9."
                         },
                         {
-                          "value": 13,
-                          "feedback": "Se sobram 13, ainda cabe mais um grupo de 7."
+                          "value": 28,
+                          "feedback": "Os restos se somam, e não se multiplicam."
                         },
                         {
-                          "value": 1,
-                          "feedback": "1 é quanto falta para o próximo múltiplo de 7. A pergunta é quanto sobra."
+                          "value": 3,
+                          "feedback": "3 é a diferença entre os restos."
                         }
                       ],
-                      "explanation": "1105 = 7 × 157 + 6."
+                      "explanation": "4 + 7 = 11, e 11 tem um grupo de 9. Sobram 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -3777,7 +3682,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 165",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "description": "Resolver, conferir e explicar um problema de restos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3845,10 +3750,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dividindo 1126 por 7, qual é o resto?",
+                    "prompt": "Qual é o menor número maior que 1 que deixa resto 1 na divisão por 2, por 3 e por 5?",
                     "hints": [
-                      "7 × 150 = 1050. Quanto falta de 1050 até 1126?",
-                      "Desse resto, tire grupos de 7 até ficar com menos de 7."
+                      "Tire 1 desse número. Por quais números o resultado se divide?",
+                      "O menor número que se divide por 2, 3 e 5 é 30."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3856,23 +3761,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 31,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 160,
-                          "feedback": "160 é quantos grupos de 7 cabem. A pergunta é quanto sobra."
+                          "value": 30,
+                          "feedback": "30 deixa resto 0 nas três. Falta somar 1."
                         },
                         {
-                          "value": 13,
-                          "feedback": "Se sobram 13, ainda cabe mais um grupo de 7."
+                          "value": 11,
+                          "feedback": "11 dividido por 3 deixa resto 2."
                         },
                         {
-                          "value": 1,
-                          "feedback": "1 é quanto falta para o próximo múltiplo de 7. A pergunta é quanto sobra."
+                          "value": 61,
+                          "feedback": "61 serve, mas há um menor."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 dividido por 2 deixa resto 0."
                         }
                       ],
-                      "explanation": "1126 = 7 × 160 + 6."
+                      "explanation": "Sem o 1, o número é múltiplo de 2, 3 e 5: o menor é 30. Então é 31."
                     },
                     "representationTools": "math-board"
                   }
@@ -3943,7 +3852,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 166",
-        "description": "Resolver, conferir e explicar uma relação de quadrados magicos.",
+        "description": "Resolver, conferir e explicar um problema de grafos e paridade.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4011,34 +3920,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num quadrado mágico 3 × 3 com os números de 1 a 9, todas as linhas têm a mesma soma. Quanto dá cada linha?",
+                    "prompt": "Numa festa com 7 pessoas, dá para cada uma apertar a mão de exatamente 3 outras?",
                     "hints": [
-                      "Some os números de 1 a 9.",
-                      "As 3 linhas dividem esse total por igual."
+                      "Cada pessoa usa 3 mãos. Quantas são ao todo?",
+                      "São 21 mãos, e cada aperto usa 2. Dá para formar pares com 21?"
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "o1",
+                          "label": "Sim, com 21 apertos"
+                        },
+                        {
+                          "id": "o2",
+                          "label": "Sim, se sobrar uma mão"
+                        },
+                        {
+                          "id": "o3",
+                          "label": "Não"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 15.0,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 45,
-                          "feedback": "45 é a soma dos nove números. São três linhas."
-                        },
-                        {
-                          "value": 5,
-                          "feedback": "5 é o número do meio. A pergunta é a soma da linha."
-                        },
-                        {
-                          "value": 9,
-                          "feedback": "9 é o maior número do quadrado. A pergunta é a soma da linha."
-                        }
-                      ],
-                      "explanation": "1 + 2 + … + 9 = 45. Em três linhas iguais: 45 ÷ 3 = 15."
+                      "answerId": "o3",
+                      "explanation": "São 7 × 3 = 21 mãos. Cada aperto usa 2, e 21 é ímpar. Não dá.",
+                      "feedbackByChoiceId": {
+                        "o1": "21 conta cada aperto duas vezes: ele usa a mão de duas pessoas.",
+                        "o2": "Cada aperto junta duas mãos. Não pode sobrar nenhuma."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -4193,10 +4103,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As peças têm 7, 4, 7, 7 e 2 cubinhos. Quantos cubinhos há ao todo?",
+                    "prompt": "As peças montam um cubo 3 por 3 por 3. Quantos quadradinhos aparecem do lado de fora?",
                     "hints": [
-                      "Some peça por peça: 7 + 4, depois mais 7…",
-                      "O cubo pronto tem 3 camadas. Quantas unidades há em cada uma?"
+                      "Quantos quadradinhos há em uma face?",
+                      "São 9 em cada face. Quantas faces tem o cubo?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4204,285 +4114,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 27.0,
+                      "value": 54,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 20,
-                          "feedback": "Faltou uma peça de 7."
+                          "value": 27,
+                          "feedback": "27 são os cubinhos. A pergunta é sobre os quadradinhos de fora."
+                        },
+                        {
+                          "value": 26,
+                          "feedback": "26 são os cubinhos que aparecem."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Conte também a face de cima e a de baixo."
                         },
                         {
                           "value": 9,
-                          "feedback": "9 é uma camada só. São três."
-                        },
-                        {
-                          "value": 25,
-                          "feedback": "Faltou a peça de 2."
+                          "feedback": "9 é uma face só."
                         }
                       ],
-                      "explanation": "7 + 4 + 7 + 7 + 2 = 27, que é 3 × 3 × 3."
+                      "explanation": "São 6 faces com 9 quadradinhos: 54."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "As unidades de cada peça",
-                      "description": "Cada quadradinho desenhado representa uma unidade. As peças estão separadas para contar sem repetir nenhuma.",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "text",
-                          "origin": [35, 65],
-                          "text": "Peça 1",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [35, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [63, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [91, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [119, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [147, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [175, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [203, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [290, 65],
-                          "text": "Peça 2",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [290, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [318, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [346, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [374, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [545, 65],
-                          "text": "Peça 3",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [545, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [573, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [601, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [629, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [657, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [685, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [713, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [35, 200],
-                          "text": "Peça 4",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [35, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [63, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [91, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [119, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [147, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [175, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [203, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [290, 200],
-                          "text": "Peça 5",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [290, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "green",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [318, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "green",
-                          "outline": true
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -4711,9 +4365,9 @@
                     "solution": {
                       "sampleResponse": "Sim. Dois cubos lado a lado têm a mesma vista de frente que dois cubos com outros dois atrás. A vista de cima ou de lado mostra os cubos de trás.",
                       "rubric": [
-                        "Descrevi duas construções diferentes?",
-                        "Conferi que a vista de frente é igual?",
-                        "Disse que outra vista mostra a diferença?"
+                        "Você descreveu duas construções diferentes?",
+                        "Você conferiu que a vista de frente é igual?",
+                        "Você disse que outra vista mostra a diferença?"
                       ],
                       "explanation": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade."
                     },

@@ -5205,9 +5205,9 @@
                     "solution": {
                       "sampleResponse": "Escolhendo 3 alunos em ordem há 10 × 9 × 8 = 720 sequências. Mas uma comissão não tem ordem: o grupo {A, B, C} aparece 6 vezes nessa conta, uma para cada ordem (3! = 6). Cada grupo foi contado 6 vezes, então divido: 720 ÷ 6 = 120.",
                       "rubric": [
-                        "Disse que 10 × 9 × 8 conta a ordem?",
-                        "Disse que cada grupo aparece 6 vezes?",
-                        "Mostrei 720 ÷ 6 = 120?"
+                        "Você disse que 10 × 9 × 8 conta a ordem?",
+                        "Você disse que cada grupo aparece 6 vezes?",
+                        "Você mostrou 720 ÷ 6 = 120?"
                       ],
                       "explanation": "Em 10 × 9 × 8 = 720, cada grupo de 3 aparece em 6 ordens. 720 ÷ 6 = 120."
                     },
@@ -5803,9 +5803,9 @@
                     "solution": {
                       "sampleResponse": "Escolhendo 3 alunos em ordem há 10 × 9 × 8 = 720 sequências. Mas uma comissão não tem ordem: o grupo {A, B, C} aparece 6 vezes nessa conta, uma para cada ordem (3! = 6). Cada grupo foi contado 6 vezes, então divido: 720 ÷ 6 = 120.",
                       "rubric": [
-                        "Disse que 10 × 9 × 8 conta a ordem?",
-                        "Disse que cada grupo aparece 6 vezes?",
-                        "Mostrei 720 ÷ 6 = 120?"
+                        "Você disse que 10 × 9 × 8 conta a ordem?",
+                        "Você disse que cada grupo aparece 6 vezes?",
+                        "Você mostrou 720 ÷ 6 = 120?"
                       ],
                       "explanation": "Em 10 × 9 × 8 = 720, cada grupo de 3 aparece em 6 ordens. 720 ÷ 6 = 120."
                     },
@@ -6580,9 +6580,9 @@
                     "solution": {
                       "sampleResponse": "Se as 6 letras fossem diferentes haveria 720 arrumações. Mas trocar os três A entre si não muda a palavra, e há 3! = 6 jeitos de fazer isso; trocar os dois N entre si também não muda, em 2! = 2 jeitos. Cada anagrama de verdade foi contado 6 × 2 = 12 vezes: 720 ÷ 12 = 60.",
                       "rubric": [
-                        "Disse que trocar os A não muda a palavra?",
-                        "Fiz o mesmo com os N?",
-                        "Mostrei 720 ÷ 12 = 60?"
+                        "Você disse que trocar os A não muda a palavra?",
+                        "Você fez o mesmo com os N?",
+                        "Você mostrou 720 ÷ 12 = 60?"
                       ],
                       "explanation": "Cada anagrama aparece 6 × 2 = 12 vezes nas 720 ordens. 720 ÷ 12 = 60."
                     },
@@ -7173,9 +7173,9 @@
                     "solution": {
                       "sampleResponse": "Se as 6 letras fossem diferentes haveria 720 arrumações. Mas trocar os três A entre si não muda a palavra, e há 3! = 6 jeitos de fazer isso; trocar os dois N entre si também não muda, em 2! = 2 jeitos. Cada anagrama de verdade foi contado 6 × 2 = 12 vezes: 720 ÷ 12 = 60.",
                       "rubric": [
-                        "Disse que trocar os A não muda a palavra?",
-                        "Fiz o mesmo com os N?",
-                        "Mostrei 720 ÷ 12 = 60?"
+                        "Você disse que trocar os A não muda a palavra?",
+                        "Você fez o mesmo com os N?",
+                        "Você mostrou 720 ÷ 12 = 60?"
                       ],
                       "explanation": "Cada anagrama aparece 6 × 2 = 12 vezes nas 720 ordens. 720 ÷ 12 = 60."
                     },
@@ -10190,9 +10190,9 @@
                     "solution": {
                       "sampleResponse": "Dois pontos (x₁, y₁) e (x₂, y₂) formam com o ponto (x₂, y₁) um triângulo retângulo: um cateto horizontal de comprimento |x₂ − x₁| e um vertical de |y₂ − y₁|. A distância entre os pontos é a hipotenusa, então vale √((x₂ − x₁)² + (y₂ − y₁)²).",
                       "rubric": [
-                        "Mostrei o triângulo retângulo entre os pontos?",
-                        "Disse quanto medem os dois catetos?",
-                        "Disse que a distância é a hipotenusa?"
+                        "Você mostrou o triângulo retângulo entre os pontos?",
+                        "Você disse quanto medem os dois catetos?",
+                        "Você disse que a distância é a hipotenusa?"
                       ],
                       "explanation": "Os traços deitado e em pé entre os pontos são os catetos. A distância é a hipotenusa."
                     },
@@ -10783,9 +10783,9 @@
                     "solution": {
                       "sampleResponse": "Dois pontos (x₁, y₁) e (x₂, y₂) formam com o ponto (x₂, y₁) um triângulo retângulo: um cateto horizontal de comprimento |x₂ − x₁| e um vertical de |y₂ − y₁|. A distância entre os pontos é a hipotenusa, então vale √((x₂ − x₁)² + (y₂ − y₁)²).",
                       "rubric": [
-                        "Mostrei o triângulo retângulo entre os pontos?",
-                        "Disse quanto medem os dois catetos?",
-                        "Disse que a distância é a hipotenusa?"
+                        "Você mostrou o triângulo retângulo entre os pontos?",
+                        "Você disse quanto medem os dois catetos?",
+                        "Você disse que a distância é a hipotenusa?"
                       ],
                       "explanation": "Os traços deitado e em pé entre os pontos são os catetos. A distância é a hipotenusa."
                     },
@@ -13250,34 +13250,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para que x vale 3ˣ⁺¹ = 81?",
+                    "prompt": "Na escala Richter, cada ponto a mais é um tremor com ondas 10 vezes maiores. As ondas de um tremor 8 são quantas vezes as de um tremor 6?",
                     "hints": [
-                      "Escreva 81 como potência de 3.",
-                      "Com a mesma base, igualam-se os expoentes: x + 1 vale o expoente do 81."
+                      "Quantos pontos há de 6 até 8?",
+                      "São 2 pontos: multiplique por 10 duas vezes."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3,
+                      "value": 100,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 4,
-                          "feedback": "4 é o expoente inteiro, x + 1. Falta achar o x."
+                          "value": 20,
+                          "feedback": "Cada ponto multiplica por 10. As multiplicações se acumulam."
                         },
                         {
-                          "value": 27,
-                          "feedback": "27 é 81 ÷ 3. O 3 está elevado, e não multiplicando."
+                          "value": 2,
+                          "feedback": "2 é a diferença de pontos."
                         },
                         {
-                          "value": 5,
-                          "feedback": "Para achar x em x + 1, tire 1 em vez de somar."
+                          "value": 1000,
+                          "feedback": "De 6 até 8 são 2 pontos, e não 3."
                         }
                       ],
-                      "explanation": "81 = 3⁴, então x + 1 = 4."
+                      "explanation": "São 2 pontos: 10 × 10 = 100 vezes."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -13592,31 +13592,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "2ᵃ = 5. Quanto vale 2^(2a), ou seja, 2 elevado a 2a?",
-                    "hints": ["2 elevado a 2a é 2ᵃ × 2ᵃ.", "Troque cada 2ᵃ por 5."],
+                    "prompt": "Cada ponto a menos no pH deixa um líquido 10 vezes mais ácido. Um líquido de pH 3 é quantas vezes mais ácido que um de pH 5?",
+                    "hints": [
+                      "Quantos pontos há de 5 até 3?",
+                      "São 2 pontos: multiplique por 10 duas vezes."
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 25,
+                      "value": 100,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 20,
+                          "feedback": "Cada ponto multiplica por 10. As multiplicações se acumulam."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 é a diferença de pontos."
+                        },
+                        {
                           "value": 10,
-                          "feedback": "10 é 2 × 5. Dobrar o expoente não dobra o resultado."
-                        },
-                        {
-                          "value": 32,
-                          "feedback": "32 é 2⁵. O 5 é o resultado de 2ᵃ, e não o expoente."
-                        },
-                        {
-                          "value": 7,
-                          "feedback": "Você somou 2 e 5. O expoente dobrou."
+                          "feedback": "10 vezes é só um ponto. São 2."
                         }
                       ],
-                      "explanation": "2^(2a) = 2ᵃ × 2ᵃ = 5 × 5 = 25."
+                      "explanation": "São 2 pontos: 10 × 10 = 100 vezes."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -13780,9 +13783,9 @@
                     "solution": {
                       "sampleResponse": "Trocando y = x², a equação vira y² − 5y + 4 = 0, com raízes y = 1 e y = 4. Como os dois valores são positivos, cada um dá dois valores de x: x² = 1 dá ±1 e x² = 4 dá ±2. São quatro raízes reais.",
                       "rubric": [
-                        "Usei y = x²?",
-                        "Achei y = 1 e y = 4?",
-                        "Mostrei os quatro valores de x?"
+                        "Você usou y = x²?",
+                        "Você achou y = 1 e y = 4?",
+                        "Você mostrou os quatro valores de x?"
                       ],
                       "explanation": "Com y = x², y vale 1 ou 4. Então x vale −1, 1, −2 ou 2."
                     },
@@ -13841,34 +13844,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para que x vale 3ˣ⁺¹ = 81?",
+                    "prompt": "Na escala Richter, cada ponto a mais é um tremor com ondas 10 vezes maiores. As ondas de um tremor 8 são quantas vezes as de um tremor 6?",
                     "hints": [
-                      "Escreva 81 como potência de 3.",
-                      "Com a mesma base, igualam-se os expoentes: x + 1 vale o expoente do 81."
+                      "Quantos pontos há de 6 até 8?",
+                      "São 2 pontos: multiplique por 10 duas vezes."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3,
+                      "value": 100,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 4,
-                          "feedback": "4 é o expoente inteiro, x + 1. Falta achar o x."
+                          "value": 20,
+                          "feedback": "Cada ponto multiplica por 10. As multiplicações se acumulam."
                         },
                         {
-                          "value": 27,
-                          "feedback": "27 é 81 ÷ 3. O 3 está elevado, e não multiplicando."
+                          "value": 2,
+                          "feedback": "2 é a diferença de pontos."
                         },
                         {
-                          "value": 5,
-                          "feedback": "Para achar x em x + 1, tire 1 em vez de somar."
+                          "value": 1000,
+                          "feedback": "De 6 até 8 são 2 pontos, e não 3."
                         }
                       ],
-                      "explanation": "81 = 3⁴, então x + 1 = 4."
+                      "explanation": "São 2 pontos: 10 × 10 = 100 vezes."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -14183,31 +14186,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "2ᵃ = 5. Quanto vale 2^(2a), ou seja, 2 elevado a 2a?",
-                    "hints": ["2 elevado a 2a é 2ᵃ × 2ᵃ.", "Troque cada 2ᵃ por 5."],
+                    "prompt": "Cada ponto a menos no pH deixa um líquido 10 vezes mais ácido. Um líquido de pH 3 é quantas vezes mais ácido que um de pH 5?",
+                    "hints": [
+                      "Quantos pontos há de 5 até 3?",
+                      "São 2 pontos: multiplique por 10 duas vezes."
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 25,
+                      "value": 100,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 20,
+                          "feedback": "Cada ponto multiplica por 10. As multiplicações se acumulam."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 é a diferença de pontos."
+                        },
+                        {
                           "value": 10,
-                          "feedback": "10 é 2 × 5. Dobrar o expoente não dobra o resultado."
-                        },
-                        {
-                          "value": 32,
-                          "feedback": "32 é 2⁵. O 5 é o resultado de 2ᵃ, e não o expoente."
-                        },
-                        {
-                          "value": 7,
-                          "feedback": "Você somou 2 e 5. O expoente dobrou."
+                          "feedback": "10 vezes é só um ponto. São 2."
                         }
                       ],
-                      "explanation": "2^(2a) = 2ᵃ × 2ᵃ = 5 × 5 = 25."
+                      "explanation": "São 2 pontos: 10 × 10 = 100 vezes."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -14371,9 +14377,9 @@
                     "solution": {
                       "sampleResponse": "Trocando y = x², a equação vira y² − 5y + 4 = 0, com raízes y = 1 e y = 4. Como os dois valores são positivos, cada um dá dois valores de x: x² = 1 dá ±1 e x² = 4 dá ±2. São quatro raízes reais.",
                       "rubric": [
-                        "Usei y = x²?",
-                        "Achei y = 1 e y = 4?",
-                        "Mostrei os quatro valores de x?"
+                        "Você usou y = x²?",
+                        "Você achou y = 1 e y = 4?",
+                        "Você mostrou os quatro valores de x?"
                       ],
                       "explanation": "Com y = x², y vale 1 ou 4. Então x vale −1, 1, −2 ou 2."
                     },
@@ -14622,18 +14628,18 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A equação |2x − 3| = 7 tem duas soluções. Quanto elas somam?",
+                    "prompt": "A equação (x − 2)² = 9 tem duas soluções. Quanto elas somam?",
                     "hints": [
-                      "O módulo dá 7 quando 2x − 3 vale 7 ou −7.",
-                      "Resolva as duas equações e some as respostas."
+                      "Que números, ao quadrado, dão 9?",
+                      "x − 2 pode ser 3 ou −3. Ache o x de cada caso."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3,
+                      "value": 4,
                       "tolerance": 0,
                       "misreads": [
                         {
@@ -14641,15 +14647,23 @@
                           "feedback": "5 é uma das soluções. Falta a outra."
                         },
                         {
-                          "value": -2,
-                          "feedback": "−2 é uma das soluções. Falta a outra."
+                          "value": -1,
+                          "feedback": "−1 é uma das soluções. Falta a outra."
                         },
                         {
-                          "value": 7,
+                          "value": 6,
                           "feedback": "A segunda solução é negativa. Some com o sinal."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é a raiz de 9. Falta achar os dois valores de x."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "Somar 3 e −3 dá 0, mas eles são os valores de x − 2."
                         }
                       ],
-                      "explanation": "2x − 3 = 7 dá x = 5. 2x − 3 = −7 dá x = −2. A soma é 3."
+                      "explanation": "O quadrado dá 9 quando x − 2 = 3 ou x − 2 = −3. As soluções são 5 e −1, e a soma é 4."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -14679,38 +14693,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "log₂(x − 1) = 5. Quanto vale x?",
+                    "prompt": "No som, cada 10 decibéis a mais multiplicam a intensidade por 10. Um show de 90 dB é quantas vezes mais intenso que uma conversa de 60 dB?",
                     "hints": [
-                      "O logaritmo diz: 2 elevado a 5 dá o que está entre parênteses.",
-                      "Iguale x − 1 a 2⁵ e ache x."
+                      "Quantos grupos de 10 dB há de 60 até 90?",
+                      "São 3 grupos: multiplique por 10 três vezes."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 33,
+                      "value": 1000,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 32,
-                          "feedback": "32 é o valor de x − 1. Falta achar o x."
+                          "value": 30,
+                          "feedback": "30 é a diferença em decibéis. Cada 10 dB multiplicam por 10."
                         },
                         {
-                          "value": 26,
-                          "feedback": "Você fez 5². A base é 2 e o expoente é 5."
+                          "value": 1.5,
+                          "feedback": "Decibéis não se comparam dividindo. Cada 10 dB multiplicam por 10."
                         },
                         {
-                          "value": 11,
-                          "feedback": "Você fez 2 × 5. É 2 elevado a 5."
-                        },
-                        {
-                          "value": 31,
-                          "feedback": "De x − 1 para x, some 1 em vez de tirar."
+                          "value": 300,
+                          "feedback": "São 10 × 10 × 10, e não 10 × 30."
                         }
                       ],
-                      "explanation": "x − 1 = 2⁵ = 32, então x = 33."
+                      "explanation": "São 3 grupos de 10 dB: 10 × 10 × 10 = 1.000 vezes."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -14824,18 +14834,18 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A equação |2x − 3| = 7 tem duas soluções. Quanto elas somam?",
+                    "prompt": "A equação (x − 2)² = 9 tem duas soluções. Quanto elas somam?",
                     "hints": [
-                      "O módulo dá 7 quando 2x − 3 vale 7 ou −7.",
-                      "Resolva as duas equações e some as respostas."
+                      "Que números, ao quadrado, dão 9?",
+                      "x − 2 pode ser 3 ou −3. Ache o x de cada caso."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3,
+                      "value": 4,
                       "tolerance": 0,
                       "misreads": [
                         {
@@ -14843,15 +14853,23 @@
                           "feedback": "5 é uma das soluções. Falta a outra."
                         },
                         {
-                          "value": -2,
-                          "feedback": "−2 é uma das soluções. Falta a outra."
+                          "value": -1,
+                          "feedback": "−1 é uma das soluções. Falta a outra."
                         },
                         {
-                          "value": 7,
+                          "value": 6,
                           "feedback": "A segunda solução é negativa. Some com o sinal."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é a raiz de 9. Falta achar os dois valores de x."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "Somar 3 e −3 dá 0, mas eles são os valores de x − 2."
                         }
                       ],
-                      "explanation": "2x − 3 = 7 dá x = 5. 2x − 3 = −7 dá x = −2. A soma é 3."
+                      "explanation": "O quadrado dá 9 quando x − 2 = 3 ou x − 2 = −3. As soluções são 5 e −1, e a soma é 4."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -14881,38 +14899,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "log₂(x − 1) = 5. Quanto vale x?",
+                    "prompt": "No som, cada 10 decibéis a mais multiplicam a intensidade por 10. Um show de 90 dB é quantas vezes mais intenso que uma conversa de 60 dB?",
                     "hints": [
-                      "O logaritmo diz: 2 elevado a 5 dá o que está entre parênteses.",
-                      "Iguale x − 1 a 2⁵ e ache x."
+                      "Quantos grupos de 10 dB há de 60 até 90?",
+                      "São 3 grupos: multiplique por 10 três vezes."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 33,
+                      "value": 1000,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 32,
-                          "feedback": "32 é o valor de x − 1. Falta achar o x."
+                          "value": 30,
+                          "feedback": "30 é a diferença em decibéis. Cada 10 dB multiplicam por 10."
                         },
                         {
-                          "value": 26,
-                          "feedback": "Você fez 5². A base é 2 e o expoente é 5."
+                          "value": 1.5,
+                          "feedback": "Decibéis não se comparam dividindo. Cada 10 dB multiplicam por 10."
                         },
                         {
-                          "value": 11,
-                          "feedback": "Você fez 2 × 5. É 2 elevado a 5."
-                        },
-                        {
-                          "value": 31,
-                          "feedback": "De x − 1 para x, some 1 em vez de tirar."
+                          "value": 300,
+                          "feedback": "São 10 × 10 × 10, e não 10 × 30."
                         }
                       ],
-                      "explanation": "x − 1 = 2⁵ = 32, então x = 33."
+                      "explanation": "São 3 grupos de 10 dB: 10 × 10 × 10 = 1.000 vezes."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -16907,9 +16921,9 @@
                     "solution": {
                       "sampleResponse": "O cubo tem 6 faces, e cada uma tem 4 lados: são 24 lados. Cada aresta é o encontro de duas faces, então foi contada duas vezes. 24 ÷ 2 = 12.",
                       "rubric": [
-                        "Contei os 24 lados das 6 faces?",
-                        "Disse que cada aresta foi contada duas vezes?",
-                        "Cheguei a 12?"
+                        "Você contou os 24 lados das 6 faces?",
+                        "Você disse que cada aresta foi contada duas vezes?",
+                        "Você chegou a 12?"
                       ],
                       "explanation": "6 × 4 = 24 lados. Cada aresta fica em duas faces: 24 ÷ 2 = 12."
                     },
@@ -17500,9 +17514,9 @@
                     "solution": {
                       "sampleResponse": "O cubo tem 6 faces, e cada uma tem 4 lados: são 24 lados. Cada aresta é o encontro de duas faces, então foi contada duas vezes. 24 ÷ 2 = 12.",
                       "rubric": [
-                        "Contei os 24 lados das 6 faces?",
-                        "Disse que cada aresta foi contada duas vezes?",
-                        "Cheguei a 12?"
+                        "Você contou os 24 lados das 6 faces?",
+                        "Você disse que cada aresta foi contada duas vezes?",
+                        "Você chegou a 12?"
                       ],
                       "explanation": "6 × 4 = 24 lados. Cada aresta fica em duas faces: 24 ÷ 2 = 12."
                     },
@@ -22852,9 +22866,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma regra dá duas saídas para a mesma entrada. Por que ela não é função? Explique com um exemplo.",
+                    "prompt": "A curva y² = x é uma parábola deitada. Por que ela não é o gráfico de uma função? Explique com um exemplo.",
                     "hints": [
-                      "Pense em x = 9 na regra y² = x. Quantos valores de y servem?",
+                      "Escolha x = 9. Que valores de y, ao quadrado, dão 9?",
                       "Com dois valores de y, dá para dizer quanto vale a função em 9?"
                     ],
                     "kind": "justification",
@@ -22863,13 +22877,13 @@
                       "maxLength": 800
                     },
                     "solution": {
-                      "sampleResponse": "Função é uma regra que, dada a entrada, devolve uma única saída. Se y² = x, para x = 9 temos y = 3 e y = −3: a mesma entrada 9 leva a duas saídas. Não dá para dizer 'o valor' da função em 9, então não é função.",
+                      "sampleResponse": "Numa função, cada entrada tem uma saída só. Em y² = x, para x = 9 há y = 3 e y = −3: a mesma entrada 9 leva a duas saídas. Por isso a parábola deitada não é o gráfico de uma função de x.",
                       "rubric": [
-                        "Disse o que uma função não pode fazer?",
-                        "Dei uma entrada com duas saídas?",
-                        "Concluí que não é função?"
+                        "Você disse o que uma função não pode fazer?",
+                        "Você deu uma entrada com duas saídas?",
+                        "Você concluiu que não é função?"
                       ],
-                      "explanation": "Função dá uma saída só para cada entrada. Em y² = x, a entrada 9 dá 3 e −3."
+                      "explanation": "Numa função, cada x tem um y só. Aqui, x = 9 dá y = 3 e y = −3."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -23457,9 +23471,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma regra dá duas saídas para a mesma entrada. Por que ela não é função? Explique com um exemplo.",
+                    "prompt": "A curva y² = x é uma parábola deitada. Por que ela não é o gráfico de uma função? Explique com um exemplo.",
                     "hints": [
-                      "Pense em x = 9 na regra y² = x. Quantos valores de y servem?",
+                      "Escolha x = 9. Que valores de y, ao quadrado, dão 9?",
                       "Com dois valores de y, dá para dizer quanto vale a função em 9?"
                     ],
                     "kind": "justification",
@@ -23468,13 +23482,13 @@
                       "maxLength": 800
                     },
                     "solution": {
-                      "sampleResponse": "Função é uma regra que, dada a entrada, devolve uma única saída. Se y² = x, para x = 9 temos y = 3 e y = −3: a mesma entrada 9 leva a duas saídas. Não dá para dizer 'o valor' da função em 9, então não é função.",
+                      "sampleResponse": "Numa função, cada entrada tem uma saída só. Em y² = x, para x = 9 há y = 3 e y = −3: a mesma entrada 9 leva a duas saídas. Por isso a parábola deitada não é o gráfico de uma função de x.",
                       "rubric": [
-                        "Disse o que uma função não pode fazer?",
-                        "Dei uma entrada com duas saídas?",
-                        "Concluí que não é função?"
+                        "Você disse o que uma função não pode fazer?",
+                        "Você deu uma entrada com duas saídas?",
+                        "Você concluiu que não é função?"
                       ],
-                      "explanation": "Função dá uma saída só para cada entrada. Em y² = x, a entrada 9 dá 3 e −3."
+                      "explanation": "Numa função, cada x tem um y só. Aqui, x = 9 dá y = 3 e y = −3."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -25932,9 +25946,9 @@
                     "solution": {
                       "sampleResponse": "A área de um triângulo é base vezes altura dividido por 2. Trocando a base BC por BM, com M ponto médio, a base cai pela metade e a altura a partir de A continua a mesma, porque A não mudou e a reta BC é a mesma. Então a área cai pela metade.",
                       "rubric": [
-                        "Usei área = base × altura ÷ 2?",
-                        "Disse que a altura é a mesma?",
-                        "Disse que a base caiu pela metade?"
+                        "Você usou área = base × altura ÷ 2?",
+                        "Você disse que a altura é a mesma?",
+                        "Você disse que a base caiu pela metade?"
                       ],
                       "explanation": "A altura que sai de A é a mesma. A base BM é metade de BC. Então a área cai pela metade."
                     },
@@ -26517,9 +26531,9 @@
                     "solution": {
                       "sampleResponse": "A área de um triângulo é base vezes altura dividido por 2. Trocando a base BC por BM, com M ponto médio, a base cai pela metade e a altura a partir de A continua a mesma, porque A não mudou e a reta BC é a mesma. Então a área cai pela metade.",
                       "rubric": [
-                        "Usei área = base × altura ÷ 2?",
-                        "Disse que a altura é a mesma?",
-                        "Disse que a base caiu pela metade?"
+                        "Você usou área = base × altura ÷ 2?",
+                        "Você disse que a altura é a mesma?",
+                        "Você disse que a base caiu pela metade?"
                       ],
                       "explanation": "A altura que sai de A é a mesma. A base BM é metade de BC. Então a área cai pela metade."
                     },
@@ -27328,9 +27342,9 @@
                     "solution": {
                       "sampleResponse": "Não. Um losango com ângulos de 60° e 120° tem quatro lados iguais e não é um quadrado, porque os ângulos não são retos. O quadrado precisa das duas coisas: lados iguais e ângulos retos.",
                       "rubric": [
-                        "Mostrei uma figura com quatro lados iguais?",
-                        "Disse que os ângulos dela não são retos?",
-                        "Concluí que também é preciso ter ângulos retos?"
+                        "Você mostrou uma figura com quatro lados iguais?",
+                        "Você disse que os ângulos dela não são retos?",
+                        "Você concluiu que também é preciso ter ângulos retos?"
                       ],
                       "explanation": "Um losango com ângulos de 60° e 120° tem os quatro lados iguais e não é quadrado."
                     },
@@ -27937,9 +27951,9 @@
                     "solution": {
                       "sampleResponse": "Não. Um losango com ângulos de 60° e 120° tem quatro lados iguais e não é um quadrado, porque os ângulos não são retos. O quadrado precisa das duas coisas: lados iguais e ângulos retos.",
                       "rubric": [
-                        "Mostrei uma figura com quatro lados iguais?",
-                        "Disse que os ângulos dela não são retos?",
-                        "Concluí que também é preciso ter ângulos retos?"
+                        "Você mostrou uma figura com quatro lados iguais?",
+                        "Você disse que os ângulos dela não são retos?",
+                        "Você concluiu que também é preciso ter ângulos retos?"
                       ],
                       "explanation": "Um losango com ângulos de 60° e 120° tem os quatro lados iguais e não é quadrado."
                     },
@@ -32217,7 +32231,7 @@
                     "version": 1,
                     "prompt": "Helena, Júlio e Dedé têm um gato, um cão e um peixe, um para cada. Helena não tem o gato. Júlio tem o peixe. Quem tem o gato?",
                     "hints": [
-                      "Marque o peixe do Júlio. Quem ainda pode ter o gato?",
+                      "Marque o peixe de Júlio. Quem ainda pode ter o gato?",
                       "Helena não tem o gato. Quem sobra?"
                     ],
                     "kind": "choice",
@@ -32735,9 +32749,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "“Todo pássaro voa. O pinguim é um pássaro. Logo, o pinguim voa.” Esse raciocínio é válido, mas a conclusão é falsa. Como isso é possível? Explique.",
+                    "prompt": "“Toda ave voa. O pinguim é uma ave. Logo, o pinguim voa.” Esse raciocínio é válido, mas a conclusão é falsa. Como isso é possível? Explique.",
                     "hints": [
-                      "Imagine que todo pássaro voa. A conclusão seria obrigatória?",
+                      "Imagine que toda ave voa. A conclusão seria obrigatória?",
                       "Agora olhe a vida real: qual das três frases é falsa?"
                     ],
                     "kind": "justification",
@@ -32746,13 +32760,13 @@
                       "maxLength": 800
                     },
                     "solution": {
-                      "sampleResponse": "O raciocínio é válido: se as duas primeiras frases fossem verdade, a última seria obrigatória. Só que “todo pássaro voa” é falsa. Válido fala da ligação entre as frases, e não se cada uma é verdadeira.",
+                      "sampleResponse": "O raciocínio é válido: se as duas primeiras frases fossem verdade, a última seria obrigatória. Só que “toda ave voa” é falsa. Válido fala da ligação entre as frases, e não se cada uma é verdadeira.",
                       "rubric": [
-                        "Disse que válido fala da ligação entre as frases?",
-                        "Disse qual frase é falsa?",
-                        "Separei “válido” de “verdadeiro”?"
+                        "Você disse que a conclusão segue das duas frases?",
+                        "Você disse que “toda ave voa” é falsa?",
+                        "Você disse que um raciocínio pode ser válido e partir de uma frase falsa?"
                       ],
-                      "explanation": "A ligação entre as frases está certa. A primeira frase é que é falsa."
+                      "explanation": "O raciocínio é válido: se as duas primeiras frases fossem verdade, a última seria obrigatória. Só que “toda ave voa” é falsa. Válido fala da ligação entre as frases, e não se cada uma é verdadeira."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -32811,7 +32825,7 @@
                     "version": 1,
                     "prompt": "Helena, Júlio e Dedé têm um gato, um cão e um peixe, um para cada. Helena não tem o gato. Júlio tem o peixe. Quem tem o gato?",
                     "hints": [
-                      "Marque o peixe do Júlio. Quem ainda pode ter o gato?",
+                      "Marque o peixe de Júlio. Quem ainda pode ter o gato?",
                       "Helena não tem o gato. Quem sobra?"
                     ],
                     "kind": "choice",
@@ -33329,9 +33343,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "“Todo pássaro voa. O pinguim é um pássaro. Logo, o pinguim voa.” Esse raciocínio é válido, mas a conclusão é falsa. Como isso é possível? Explique.",
+                    "prompt": "“Toda ave voa. O pinguim é uma ave. Logo, o pinguim voa.” Esse raciocínio é válido, mas a conclusão é falsa. Como isso é possível? Explique.",
                     "hints": [
-                      "Imagine que todo pássaro voa. A conclusão seria obrigatória?",
+                      "Imagine que toda ave voa. A conclusão seria obrigatória?",
                       "Agora olhe a vida real: qual das três frases é falsa?"
                     ],
                     "kind": "justification",
@@ -33340,13 +33354,13 @@
                       "maxLength": 800
                     },
                     "solution": {
-                      "sampleResponse": "O raciocínio é válido: se as duas primeiras frases fossem verdade, a última seria obrigatória. Só que “todo pássaro voa” é falsa. Válido fala da ligação entre as frases, e não se cada uma é verdadeira.",
+                      "sampleResponse": "O raciocínio é válido: se as duas primeiras frases fossem verdade, a última seria obrigatória. Só que “toda ave voa” é falsa. Válido fala da ligação entre as frases, e não se cada uma é verdadeira.",
                       "rubric": [
-                        "Disse que válido fala da ligação entre as frases?",
-                        "Disse qual frase é falsa?",
-                        "Separei “válido” de “verdadeiro”?"
+                        "Você disse que a conclusão segue das duas frases?",
+                        "Você disse que “toda ave voa” é falsa?",
+                        "Você disse que um raciocínio pode ser válido e partir de uma frase falsa?"
                       ],
-                      "explanation": "A ligação entre as frases está certa. A primeira frase é que é falsa."
+                      "explanation": "O raciocínio é válido: se as duas primeiras frases fossem verdade, a última seria obrigatória. Só que “toda ave voa” é falsa. Válido fala da ligação entre as frases, e não se cada uma é verdadeira."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -33709,7 +33723,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "“Todo pássaro voa. O pinguim é um pássaro. Logo, o pinguim voa.” Esse argumento é:",
+                    "prompt": "“Toda ave voa. O pinguim é uma ave. Logo, o pinguim voa.” Esse argumento é:",
                     "hints": [
                       "Válido quer dizer: se as primeiras frases valem, a última é obrigatória.",
                       "Agora veja se cada frase é verdadeira na vida real."
@@ -33733,10 +33747,10 @@
                     },
                     "solution": {
                       "answerId": "opcao-4760314c53f507045db97928",
-                      "explanation": "A ligação entre as frases está certa. O problema é a primeira frase: nem todo pássaro voa.",
+                      "explanation": "A ligação entre as frases está certa. O problema é a primeira frase: nem toda ave voa.",
                       "feedbackByChoiceId": {
-                        "opcao-6a4a43da69d7d0acc29da40f": "Imagine que as duas primeiras frases são verdade. A última seria obrigatória?\n\nA ligação entre as frases está certa. O problema é a primeira frase: nem todo pássaro voa.",
-                        "opcao-d7296d4b3191316753dd42ca": "Na vida real, pinguim não voa.\n\nA ligação entre as frases está certa. O problema é a primeira frase: nem todo pássaro voa."
+                        "opcao-6a4a43da69d7d0acc29da40f": "Imagine que as duas primeiras frases são verdade. A última seria obrigatória?\n\nA ligação entre as frases está certa. O problema é a primeira frase: nem toda ave voa.",
+                        "opcao-d7296d4b3191316753dd42ca": "Na vida real, pinguim não voa.\n\nA ligação entre as frases está certa. O problema é a primeira frase: nem toda ave voa."
                       }
                     },
                     "provenance": {
@@ -34021,7 +34035,7 @@
                       "explanation": "Válido fala da ligação entre as frases. Se uma frase de partida é falsa, a conclusão também pode ser.",
                       "feedbackByChoiceId": {
                         "opcao-515286556f7b2b88713b44d6": "Válido quer dizer que o raciocínio não tem erro.\n\nVálido fala da ligação entre as frases. Se uma frase de partida é falsa, a conclusão também pode ser.",
-                        "opcao-4413af3f506907ad0ba8163f": "Lembre: todo pássaro voa, o pinguim é pássaro, logo voa. É válido, e a conclusão é falsa.\n\nVálido fala da ligação entre as frases. Se uma frase de partida é falsa, a conclusão também pode ser."
+                        "opcao-4413af3f506907ad0ba8163f": "Lembre: toda ave voa, o pinguim é uma ave, logo voa. É válido, e a conclusão é falsa.\n\nVálido fala da ligação entre as frases. Se uma frase de partida é falsa, a conclusão também pode ser."
                       }
                     },
                     "provenance": {
@@ -34128,9 +34142,9 @@
                     "solution": {
                       "sampleResponse": "A regra diz que estudar leva a passar, mas não diz que passar só acontece estudando. Alguém pode ter passado por sorte ou por já saber o conteúdo. Concluir 'estudei' a partir de 'passei' é afirmar o consequente, uma falácia: a implicação não funciona de trás para frente.",
                       "rubric": [
-                        "Disse o que a regra garante?",
-                        "Dei um caso de quem passou sem estudar?",
-                        "Concluí que não dá para voltar de “passei” para “estudei”?"
+                        "Você disse que a regra só fala de quem estuda?",
+                        "Você deu um caso de quem passou sem estudar?",
+                        "Você disse que “passei” não garante “estudei”?"
                       ],
                       "explanation": "A regra só garante que quem estuda passa. Quem passou pode ter tido outro motivo."
                     },
@@ -34305,7 +34319,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "“Todo pássaro voa. O pinguim é um pássaro. Logo, o pinguim voa.” Esse argumento é:",
+                    "prompt": "“Toda ave voa. O pinguim é uma ave. Logo, o pinguim voa.” Esse argumento é:",
                     "hints": [
                       "Válido quer dizer: se as primeiras frases valem, a última é obrigatória.",
                       "Agora veja se cada frase é verdadeira na vida real."
@@ -34329,10 +34343,10 @@
                     },
                     "solution": {
                       "answerId": "opcao-4760314c53f507045db97928",
-                      "explanation": "A ligação entre as frases está certa. O problema é a primeira frase: nem todo pássaro voa.",
+                      "explanation": "A ligação entre as frases está certa. O problema é a primeira frase: nem toda ave voa.",
                       "feedbackByChoiceId": {
-                        "opcao-6a4a43da69d7d0acc29da40f": "Imagine que as duas primeiras frases são verdade. A última seria obrigatória?\n\nA ligação entre as frases está certa. O problema é a primeira frase: nem todo pássaro voa.",
-                        "opcao-d7296d4b3191316753dd42ca": "Na vida real, pinguim não voa.\n\nA ligação entre as frases está certa. O problema é a primeira frase: nem todo pássaro voa."
+                        "opcao-6a4a43da69d7d0acc29da40f": "Imagine que as duas primeiras frases são verdade. A última seria obrigatória?\n\nA ligação entre as frases está certa. O problema é a primeira frase: nem toda ave voa.",
+                        "opcao-d7296d4b3191316753dd42ca": "Na vida real, pinguim não voa.\n\nA ligação entre as frases está certa. O problema é a primeira frase: nem toda ave voa."
                       }
                     },
                     "provenance": {
@@ -34617,7 +34631,7 @@
                       "explanation": "Válido fala da ligação entre as frases. Se uma frase de partida é falsa, a conclusão também pode ser.",
                       "feedbackByChoiceId": {
                         "opcao-515286556f7b2b88713b44d6": "Válido quer dizer que o raciocínio não tem erro.\n\nVálido fala da ligação entre as frases. Se uma frase de partida é falsa, a conclusão também pode ser.",
-                        "opcao-4413af3f506907ad0ba8163f": "Lembre: todo pássaro voa, o pinguim é pássaro, logo voa. É válido, e a conclusão é falsa.\n\nVálido fala da ligação entre as frases. Se uma frase de partida é falsa, a conclusão também pode ser."
+                        "opcao-4413af3f506907ad0ba8163f": "Lembre: toda ave voa, o pinguim é uma ave, logo voa. É válido, e a conclusão é falsa.\n\nVálido fala da ligação entre as frases. Se uma frase de partida é falsa, a conclusão também pode ser."
                       }
                     },
                     "provenance": {
@@ -34724,9 +34738,9 @@
                     "solution": {
                       "sampleResponse": "A regra diz que estudar leva a passar, mas não diz que passar só acontece estudando. Alguém pode ter passado por sorte ou por já saber o conteúdo. Concluir 'estudei' a partir de 'passei' é afirmar o consequente, uma falácia: a implicação não funciona de trás para frente.",
                       "rubric": [
-                        "Disse o que a regra garante?",
-                        "Dei um caso de quem passou sem estudar?",
-                        "Concluí que não dá para voltar de “passei” para “estudei”?"
+                        "Você disse que a regra só fala de quem estuda?",
+                        "Você deu um caso de quem passou sem estudar?",
+                        "Você disse que “passei” não garante “estudei”?"
                       ],
                       "explanation": "A regra só garante que quem estuda passa. Quem passou pode ter tido outro motivo."
                     },
