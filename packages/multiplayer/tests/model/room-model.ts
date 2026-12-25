@@ -13,6 +13,8 @@ export const SEAT_RESERVATION_MS = 30_000
 export const PROCESS_LEASE_MS = 10_000
 export const RECONNECT_MS = 60_000
 export const RECOVERY_WINDOW_MS = 60_000
+/** A posse solta pela drenagem sai vencida desde o dobro do desvio de relógio tolerado (MP-24). */
+export const RELEASED_LEASE_MARGIN_MS = 4_000
 export const AUTHOR_SLOTS = 3
 export const PLAYERS_PER_ROOM = 4
 /** Operações por cenário (cada cenário é um interleaving). */
@@ -295,7 +297,8 @@ function apply(state: ModelState, op: Op, now: number): Outcome {
     case 'release': {
       if (room.generation !== op.generation || room.process !== op.process) return 'false'
       if (room.status !== 'lobby' && room.status !== 'running') return 'false'
-      room.leaseUntil = op.kind === 'renew' ? now + PROCESS_LEASE_MS : now
+      room.leaseUntil =
+        op.kind === 'renew' ? now + PROCESS_LEASE_MS : now - RELEASED_LEASE_MARGIN_MS
       return 'true'
     }
     case 'markRunning': {

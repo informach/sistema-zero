@@ -217,7 +217,9 @@ a borda inteira do Multiplayer fica desligada com aviso.
   pelo upstream; `POST /internal/v1/socket-route` com o token interno e só `binding`/sala/geração do
   bilhete) onde está o processo dono (`infrastructure/ws/multiplayer-node-resolver.ts`). O serviço
   confere o banco (dono e geração) e o registro assinado dos nós. `{ self: true }` = o próprio
-  upstream; `{ route: { address } }` só vale como `http://<IP privado>:<porta>` (loopback só fora
+  upstream, que o serviço só responde sem registro (uma réplica): com várias, o upstream é o nome do
+  serviço, espalhado pelo Railway, e o túnel cairia em outra réplica (4503 na abertura, staging de
+  25/12), então o próprio dono devolve o endereço dele; `{ route: { address } }` só vale como `http://<IP privado>:<porta>` (loopback só fora
   da produção; nome de host nunca). 409 (geração velha, sala mudou de dono) e 503 (registro fora,
   nó desconhecido, resposta fora da régua) recusam ANTES do túnel, com o motivo só no log
   `gateway.socket_route_refused`. Nada é guardado entre upgrades (nenhuma rota fantasma), prazo 2 s.

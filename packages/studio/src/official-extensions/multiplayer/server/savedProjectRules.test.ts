@@ -169,6 +169,35 @@ describe('regras do projeto salvo, compiladas no servidor (sala online, Etapa 6.
       { captureWorld3dCollisionMap: async () => ({ ...flatWorld3dMap(), waterLevel: 0.5 }) },
     )
     expect(result).toMatchObject({ ok: false, reason: 'rules' })
+    // A água é recusa de regra, não do mundo grande demais: a tela não sugere tirar obstáculos.
+    expect('hint' in result).toBe(false)
+  })
+
+  test('MP-38: o mundo grande demais é recusado com a frase própria, o lugar e a sugestão (sala e laboratório)', async () => {
+    const raw = familyProject('cooperative', 'world-3d')
+    const crowded = {
+      ...flatWorld3dMap(),
+      colliders: Array.from({ length: 600 }, (_, i) => ({ x: i / 100, z: 4, r: 0.3, ground: 0 })),
+    }
+    const result = await compileSavedMultiplayerProject(raw, COMMITTED_KERNEL_HASH, signal(), {
+      captureWorld3dCollisionMap: async () => crowded,
+    })
+    expect(result).toMatchObject({ ok: false, reason: 'rules', hint: 'world-budget' })
+    if (result.ok || result.reason !== 'rules') throw new Error('deveria recusar pelas regras')
+    expect(result.detail).toMatch(/Tire .* perto de x -?\d+, z -?\d+/)
+
+    const problem = await compileForLab(
+      await prepareEditableStudioProject(raw),
+      COMMITTED_KERNEL_HASH,
+      signal(),
+      crowded,
+    ).then(
+      () => null,
+      (error: unknown) => error,
+    )
+    expect(problem).toMatchObject({ code: 'world-budget' })
+    const sugestao = (problem as { params?: { sugestao?: string } }).params?.sugestao ?? ''
+    expect(sugestao).toMatch(/Tire .* perto de x -?\d+, z -?\d+/)
   })
 
   test('o documento da foto do servidor é o da prévia, com o script confiável antes do código da criança', async () => {

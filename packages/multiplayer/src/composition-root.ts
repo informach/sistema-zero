@@ -21,6 +21,7 @@ import { CLOCK_SKEW_CHECK_INTERVAL_MS, ClockSkewWatch } from './application/oper
 import {
   type DrainingRoom,
   type DrainReport,
+  HandOffRefused,
   NodeDrainService,
 } from './application/operations/drain-node.service'
 import { NodeRoutingService } from './application/operations/node-routing.service'
@@ -138,6 +139,10 @@ const HANDOFF_TIMEOUT_MS = 30_000
 const HandOffResultSchema = z.object({
   status: z.enum(['restored', 'closed']),
   generation: z.number().int().min(1),
+})
+/** A recusa do par, como o HTTP interno responde (só o código do contrato vai ao log). */
+const HandOffRefusalSchema = z.object({
+  error: z.object({ code: z.string().regex(/^[A-Z_]{1,64}$/) }),
 })
 const PRIVATE_JSON = { 'cache-control': 'private, no-store', 'content-type': 'application/json' }
 
@@ -973,8 +978,15 @@ export function createApplication(
           body: { generation: room.generation },
           timeoutMs: HANDOFF_TIMEOUT_MS,
         })
-        const result = HandOffResultSchema.safeParse(await response.json().catch(() => null))
-        if (!response.ok || !result.success) throw new Error('O nó não retomou a sala.')
+        const body: unknown = await response.json().catch(() => null)
+        const result = HandOffResultSchema.safeParse(body)
+        if (!response.ok || !result.success) {
+          const refused = HandOffRefusalSchema.safeParse(body)
+          throw new HandOffRefused(
+            response.status,
+            refused.success ? refused.data.error.code : null,
+          )
+        }
         return { status: result.data.status, generation: result.data.generation }
       },
       close: async (roomId) => {

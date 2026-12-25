@@ -75,6 +75,13 @@ export interface RoomDurability {
    * esperam por ele.
    */
   checkpoint(capture: CheckpointCapture, required?: boolean): Promise<void>
+  /**
+   * Espera o checkpoint periódico em voo terminar (gravado ou falho), sem começar outro. A
+   * drenagem (MP-24) chama antes de soltar a posse: o envio ao R2 corre fora da fila do diário, e
+   * um checkpoint que terminasse depois da soltura seria recusado (`room.checkpoint_failed` na
+   * staging, 25/12) e deixaria um objeto órfão no R2.
+   */
+  settle(): Promise<void>
   /** Última posição do diário confirmada no banco. */
   readonly durableSeq: number
   /** Desde quando há quadro anotado e ainda não durável (relógio do processo); `null` se nenhum. */

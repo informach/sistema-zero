@@ -411,7 +411,15 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   o socket só vai ao nó que o registro diz E que o banco diz ser o dono, na geração do bilhete.
   As rotas que só o dono atende (`connect`, `artifact`, o aviso de fim) chegam a qualquer réplica e
   são repassadas ao dono (`x-mp-forwarded`; repasse não repassa de novo). Sem Redis, só o próprio
-  processo é rota (uma réplica, como até a 6.5). Redis fora: o nó não fica pronto (`readyz` 503),
+  processo é rota (uma réplica, como até a 6.5).
+- ⚠️ **`{ self: true }` só sem registro (25/12, MP-24).** A borda abre o túnel do `self` pelo seu
+  upstream, que na staging é o NOME do serviço (`multiplayer.railway.internal`), espalhado pelo
+  Railway entre as réplicas (e o Bun guarda o DNS por até 30 s). Com o dono respondendo `self`, o
+  socket caía em outra réplica e fechava com 4503 na abertura (nove vezes em 41 s depois do
+  redeploy). Com registro, o `socket-route` sempre devolve o endereço anunciado, também quando o
+  dono é o próprio processo; o próprio anúncio fora do ar recusa (503), nunca manda ao nome.
+  Prova: `multi-node.test.ts` com o balanceador `tests/helpers/split-balancer.ts` (HTTP num nó,
+  upgrade no outro). Redis fora: o nó não fica pronto (`readyz` 503),
   não abre sala nem admite, e a rota de outro nó recusa com `registry-unavailable`; as salas já
   abertas seguem (o Redis é auxiliar).
 - **Drenagem** (`drain-node.service.ts`, SIGTERM e `POST /internal/v1/drain`): primeiro para de
@@ -422,6 +430,15 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   (`PROTOCOL_MISMATCH` na eleição; fecha com `recovery-expired` no prazo). Sem durabilidade, as
   salas seguem até `MP_DRAIN_GRACE_MS` e as que sobram fecham com `node-drained`. Drenando, o nó
   não varre (não pega nem fecha sala de ninguém).
+- ⚠️ **A posse solta já sai vencida (25/12).** Cada nó decide a posse no PRÓPRIO relógio e fica
+  pronto a até `CLOCK_SKEW_LIMIT_MS` (2 s) do banco. A drenagem gravava `lease_until = agora`: o par
+  com o relógio atrás via a posse viva e recusava o repasse (`STALE_GENERATION`; na staging,
+  `node.drain_handoff_failed` duas vezes e a sala só voltou pela varredura). Agora
+  `release` grava `agora - RELEASED_LEASE_MARGIN_MS` (o dobro do desvio tolerado); o oráculo da
+  MP-56 (`tests/model/room-model.ts`) espelha a margem. O `node.drain_handoff_failed` traz o nó, o
+  status e o código (`HandOffRefused`). E a soltura espera o checkpoint periódico em voo
+  (`RoomDurability.settle`): o envio ao R2 corre fora da fila, e o registro dele depois da soltura
+  era recusado (`room.checkpoint_failed`) e deixava objeto órfão no R2.
 - **Geração nova pelo lugar.** Depois de uma eleição, quem tem lugar pede `seats` com a geração que
   conhecia e recebe a reserva com `generation` nova (o BFF segue com ela no `connect`); sem lugar,
   geração velha continua `STALE_GENERATION`. No cliente, `fenced` não é fim de sessão: o host pede
