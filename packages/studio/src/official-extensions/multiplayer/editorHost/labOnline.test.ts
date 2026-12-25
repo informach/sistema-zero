@@ -284,6 +284,74 @@ describe('laboratório online no editor (só a equipe): abrir, entrar, jogar e r
     await session.leave()
   })
 
+  test('Recomeçar volta ao lobby: a tela da rodada que acabou é revogada e a próxima monta ao começar', async () => {
+    const r = rig()
+    const session = createOnlineLabSession(r.deps)
+    await session.join(`${ROOM}.1`)
+    const fake = r.sessions[0]!
+    fake.room({ status: 'running', players: [1, 2], ready: [1, 2] })
+    fake.state(confirmedSnapshot())
+    await settle()
+    await settle()
+    expect(session.state.phase).toBe('playing')
+    // O servidor recomeça: a sala volta ao lobby e o último estado guardado ainda é o da rodada
+    // que acabou. A tela antiga sai já (sem sair da sala), e "Estou pronto" volta a valer.
+    fake.room({ status: 'lobby', players: [1, 2], ready: [] })
+    await settle()
+    await settle()
+    expect(r.executions[0]!.closed).toBe('replaced')
+    expect(r.unmounted).toEqual([1])
+    expect(session.state).toMatchObject({ phase: 'lobby', problem: null })
+    expect(fake.closes).toBe(0)
+    // O retrato da rodada nova que chega antes do aviso de que ela começou não monta nada. A rodada
+    // nova tem o MESMO simulationId da anterior (o servidor usa o id da sala em todas as rodadas).
+    fake.state(confirmedSnapshot({ tick: 1 }))
+    await settle()
+    await settle()
+    expect(r.mounted).toHaveLength(1)
+    // Com a rodada começada, a tela nova é montada com a execução nova.
+    fake.room({ status: 'running', players: [1, 2], ready: [1, 2] })
+    await settle()
+    await settle()
+    expect(r.mounted).toHaveLength(2)
+    expect(session.state.phase).toBe('playing')
+    expect(r.executions[1]!.closed).toBeNull()
+    await session.leave()
+    expect(r.executions[1]!.closed).toBe('replaced')
+  })
+
+  test('a sala que volta ao lobby enquanto a tela monta não deixa a tela revogada à vista', async () => {
+    let release: () => void = () => {}
+    const holding = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    const r = rig()
+    const present = r.deps.present
+    r.deps = {
+      ...r.deps,
+      async present(input) {
+        const made = await present(input)
+        await holding
+        return made
+      },
+    }
+    const session = createOnlineLabSession(r.deps)
+    await session.join(`${ROOM}.1`)
+    const fake = r.sessions[0]!
+    fake.room({ status: 'running', players: [1, 2], ready: [1, 2] })
+    fake.state(confirmedSnapshot())
+    await settle()
+    expect(r.mounted).toHaveLength(1)
+    fake.room({ status: 'lobby', players: [1, 2], ready: [] })
+    release()
+    await settle()
+    await settle()
+    expect(r.executions[0]!.closed).toBe('replaced')
+    expect(r.unmounted).toEqual([1])
+    expect(session.state.phase).toBe('lobby')
+    await session.leave()
+  })
+
   test('a tela que sai da partida sozinha não fica parada: a sala sai com o motivo', async () => {
     const r = rig()
     const session = createOnlineLabSession(r.deps)

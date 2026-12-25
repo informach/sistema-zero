@@ -159,6 +159,7 @@ describe('diário e checkpoint da retomada (6.5)', () => {
           checkpoint: { ...meta, blobRef: key, generation: 1, seq: 5 },
           batches: [],
           operations: [],
+          durableAt: null,
         },
         blobs,
         cipher: dropped,

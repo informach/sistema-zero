@@ -440,3 +440,48 @@ describe('origem "publicação" (MP-27): o que a sala recebe', () => {
     ).toEqual(unresolved)
   })
 })
+
+describe('MP-25: a sala aberta confere se a publicação continua no ar', () => {
+  const bindingOf = (s: ReturnType<typeof setup>) => ({
+    publicationId: s.request.publicationId,
+    revision: s.request.revision,
+    accountId: s.actor.accountId,
+    profileId: s.actor.subjectId,
+    audience: 'kids' as const,
+    ownershipVersion: 1,
+    space: { kind: 'public' as const, id: null },
+  })
+
+  test('post visível, do mesmo autor e da mesma conta: continua no ar (pergunta só o id e o público)', async () => {
+    const s = setup()
+    expect(await s.source.visibility(bindingOf(s))).toBe('visible')
+    expect(s.hits.members).toEqual([
+      { body: { publicationId: s.request.publicationId, audience: 'kids' }, token: TOKEN },
+    ])
+    expect(s.hits.source).toBe(0)
+  })
+
+  test('post escondido ou apagado, ou de outro autor ou conta: retirada', async () => {
+    for (const author of [
+      () => Response.json({ visible: false, authorId: null, accountId: null }),
+      () => Response.json({ visible: true, authorId: randomUUID(), accountId: randomUUID() }),
+      (actor: MultiplayerActor) =>
+        Response.json({ visible: true, authorId: actor.subjectId, accountId: randomUUID() }),
+      (actor: MultiplayerActor) =>
+        Response.json({ visible: true, authorId: actor.subjectId, accountId: null }),
+    ]) {
+      const s = setup({ author })
+      expect(await s.source.visibility(bindingOf(s))).toBe('hidden')
+    }
+  })
+
+  test('Members fora ou resposta estranha: sem resposta (nunca vira no ar nem retirada)', async () => {
+    for (const author of [
+      () => new Response('fora', { status: 503 }),
+      () => Response.json({ visible: 'talvez' }),
+    ]) {
+      const s = setup({ author })
+      expect(await s.source.visibility(bindingOf(s))).toBe('unavailable')
+    }
+  })
+})

@@ -20,13 +20,18 @@ import {
   occupantProfile,
   type TickReport,
 } from '../../application/rooms/room-authority'
-import type { RightsRecheck, SeatRightsRecheck } from '../../application/rooms/room-rights.service'
+import type {
+  RightsDenial,
+  RightsRecheck,
+  SeatRightsRecheck,
+} from '../../application/rooms/room-rights.service'
 import {
   type ConsumedSeat,
   type OpenedRoom,
   RECOVERY_WINDOW_MS,
   type RoomRuntimeStore,
 } from '../../application/rooms/room-runtime.store'
+import type { PublicationVisibilityVerdict } from '../../domain/ports/publication-visibility.port'
 import { RoomKernelError } from '../../domain/ports/room-kernel.port'
 import { RoomRefusal } from '../../domain/room-refusal'
 import type { SocketAdmission } from '../socket/socket-admission'
@@ -77,10 +82,18 @@ export interface AuthoritativeRoomDeps {
     recheck(opened: OpenedRoom): Promise<RightsRecheck>
     /** Reconferência da pessoa de um lugar (5.3c): só quem entrou por pedido aprovado. */
     recheckSeat?(opened: OpenedRoom, profileId: string): Promise<SeatRightsRecheck>
+    /** MP-25: a publicação da sala continua no ar (o aviso de retirada manda conferir na hora). */
+    publication?(opened: OpenedRoom): Promise<PublicationVisibilityVerdict>
   }
   /** Relógio de parede (ms) do prazo dos direitos; o `now` é o monotônico do tick e da posse. */
   wallClock?: () => number
   now?: () => number
+  /**
+   * MP-19: o relógio monotônico (ms) dos prazos de convivência da sala (vazia em 120 s, lobby
+   * parado em 300 s). O padrão é o `now`; só os testes o adiantam, sem mexer na posse, no tick nem
+   * no diário, que seguem o `now`.
+   */
+  deadlineClock?: () => number
   log?: (event: string, details?: Record<string, unknown>) => void
   /** MP-54: as medidas da sala (sem id de sala nem de pessoa: só tempos e bytes). */
   observe?: RoomObserver
@@ -96,6 +109,11 @@ export interface RoomObserver {
   reconnect?(ms: number): void
   /** Bytes de um estado enviado a uma tela. */
   snapshotSent?(bytes: number): void
+  /**
+   * MP-25: do aviso imediato (revogação ou publicação retirada) ao fechamento que ele causou, a
+   * sala inteira ou o lugar de alguém (ms).
+   */
+  noticeClosed?(ms: number): void
 }
 
 /** Quanto uma ação esperando o ACK fica anotada para a medida (depois, sai sem medir). */
@@ -137,6 +155,15 @@ const SEAT_PROOF_MS = 15 * 60_000
 const EXEMPT_SEAT_RECHECK_MS = 60_000
 /** Sem anfitrião e sem ninguém elegível para a vez, a sala fecha neste prazo (5.3c). */
 const HOSTLESS_CLOSE_MS = 60_000
+/**
+ * MP-18: quantas vezes a sala vizinha retoma a rodada num processo novo do kernel nesta janela.
+ * Passou disso, o processo está caindo em laço e a sala acaba com motivo (nada de tentar para sempre).
+ */
+export const KERNEL_RECOVERY_LIMIT = 3
+const KERNEL_RECOVERY_WINDOW_MS = 10 * 60_000
+/** MP-25: a conferência da publicação sem resposta tenta de novo neste intervalo, por este prazo. */
+const PUBLICATION_RETRY_MS = 2_000
+const NOTICE_WATCH_MS = 60_000
 
 const identityOf = (seat: { profileId: string; seatEpoch: number }) =>
   `${seat.profileId}:${seat.seatEpoch}`
@@ -182,6 +209,7 @@ export function planDelivery(input: {
 export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
   const now = deps.now ?? (() => performance.now())
   const wallClock = deps.wallClock ?? (() => Date.now())
+  const deadline = deps.deadlineClock ?? now
   const log = deps.log ?? (() => {})
   const observe = deps.observe ?? {}
 
@@ -232,6 +260,18 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     /** O anfitrião já entrou nesta sala (antes disso, não ter anfitrião conectado não é saída). */
     #hostSeen = false
     #timers: ReturnType<typeof setInterval>[] = []
+    /** MP-18: a rodada voltando num processo novo do kernel (a sala era vizinha de quem caiu). */
+    #kernelRecovery: Promise<void> | null = null
+    /** Quando cada retomada da rodada aconteceu (o limite contra processo caindo em laço). */
+    #kernelRecoveries: number[] = []
+    /** O tick em andamento: a retomada da rodada espera ele terminar. */
+    #tickRun: Promise<void> = Promise.resolve()
+    /** MP-25: quando chegou o aviso imediato que ainda pode fechar algo (para a medida). */
+    #noticeAt: number | null = null
+    /** A conferência da publicação pedida pelo aviso de retirada ainda não teve resposta. */
+    #publicationPending = false
+    #publicationChecking = false
+    #publicationRetryAt = 0
     /** Tick com efeito que não pode sumir, esperando o diário durável para ser entregue. */
     #unconfirmed: TickReport | null = null
     #confirming: Promise<boolean> | null = null
@@ -258,8 +298,8 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       // A posse conta do instante de antes da abertura no banco (o mesmo relógio do processo).
       this.#lease = new LeaseGuard(limits.processLeaseMs, runtime.openedAt)
       this.#rights = new RightsWatch(runtime.opened.accessEnd, runtime.opened.recheckAt)
-      this.#lobbySince = now()
-      this.#emptySince = now()
+      this.#lobbySince = deadline()
+      this.#emptySince = deadline()
       this.#lastCheckpointSeq = runtime.authority.seq
       // Retomada (6.5): os lugares guardados esperam a volta pela borda; a varredura confere.
       // Na sala retomada o anfitrião já existia: se não voltar, a vez passa adiante.
@@ -274,7 +314,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
           this.#hostlessSince = now() - Math.max(0, wallClock() - hostless.getTime())
         }
       }
-      this.#stopLost = runtime.onKernelLost((code) => void this.#fail(code))
+      this.#stopLost = runtime.onKernelLost((code, culprit) => this.#kernelLost(code, culprit))
       this.onMessage('*', (client, type, payload) => this.#message(client, type, payload))
       this.#timers.push(
         setInterval(() => void this.#tick(), TICK_MS),
@@ -565,7 +605,9 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
 
     /** Falha do kernel: com a rodada aberta, a sala acaba; sem rodada, só o pedido é recusado. */
     async #kernelError(client: Client, error: RoomKernelError) {
-      if (this.#runtime?.authority.status === 'failed') await this.#fail(error.code)
+      // A rodada está voltando num processo novo (MP-18): só este pedido é recusado.
+      if (this.#kernelRecovery) this.#refuse(client, error.code)
+      else if (this.#runtime?.authority.status === 'failed') await this.#fail(error.code)
       else this.#refuse(client, error.code)
     }
 
@@ -573,6 +615,11 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       const binding = this.#bindingOf(client)
       const runtime = this.#runtime
       if (!binding || !runtime || this.#ending) return
+      // MP-18: a rodada está voltando num processo novo do kernel; a mensagem espera, na ordem.
+      if (this.#kernelRecovery) {
+        await this.#kernelRecovery
+        if (this.#ending || this.#bindingOf(client) !== binding) return
+      }
       // MP-25: o fim do direito vale no instante T, não na próxima volta da limpeza (1 s).
       if (this.#pastAccessEnd(binding.seat.profileId)) return
       const at = now()
@@ -658,7 +705,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     }
 
     async #hostControl(type: string) {
-      if (this.#roundStarting) throw new RoomRefusal('ADMISSION_PENDING')
+      if (this.#roundStarting || this.#kernelRecovery) throw new RoomRefusal('ADMISSION_PENDING')
       const runtime = this.#runtime!
       const authority = runtime.authority
       if (type === ROOM_CLIENT_MESSAGES.start) {
@@ -695,7 +742,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       } else {
         await authority.restart()
         this.#ready.clear()
-        this.#lobbySince = now()
+        this.#lobbySince = deadline()
         void this.#phaseCheckpoint()
       }
       this.#broadcastInfo()
@@ -704,7 +751,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     /** Checkpoint de troca de fase: obrigatório (fica pendente se falhar; nada passa na frente). */
     async #phaseCheckpoint() {
       const runtime = this.#runtime
-      if (!runtime || this.#ending || !runtime.durability.durable) return
+      if (!runtime || this.#ending || !runtime.durability.durable || this.#kernelRecovery) return
       try {
         await runtime.durability.checkpoint(() => this.#captureCheckpoint(runtime), true)
       } catch (error) {
@@ -725,7 +772,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     /** Checkpoint periódico: falhou, o último bom continua valendo. */
     async #periodicCheckpoint() {
       const runtime = this.#runtime
-      if (!runtime || this.#ending || !runtime.durability.durable) return
+      if (!runtime || this.#ending || !runtime.durability.durable || this.#kernelRecovery) return
       const status = runtime.authority.status
       if (status !== 'running' && status !== 'paused') return
       if (runtime.authority.seq === this.#lastCheckpointSeq) return
@@ -812,7 +859,8 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
 
     async #tick() {
       const runtime = this.#runtime
-      if (!runtime || this.#ending || this.#ticking || this.#roundStarting) return
+      if (!runtime || this.#ending || this.#ticking || this.#roundStarting || this.#kernelRecovery)
+        return
       // Posse vencida (banco pendurado ou recusando): nenhuma confirmação a mais.
       if (!this.#lease.fresh(now()))
         return this.#end('lease-expired', ROOM_CLOSE_CODES.fenced, false)
@@ -820,6 +868,8 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       // MP-25: nenhum passo (nem confirmação pendente) depois de T.
       if (this.#pastAccessEnd(null)) return
       this.#ticking = true
+      const run = Promise.withResolvers<void>()
+      this.#tickRun = run.promise
       try {
         // O tick anterior espera o diário durável: nada avança antes de ele ser confirmado.
         if (this.#unconfirmed && !(await this.#confirm())) return
@@ -841,10 +891,13 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
           }
         }
       } catch (error) {
-        // A autoridade ocupada só pula este tick; o kernel que falhou acaba a sala.
-        if (!(error instanceof AuthorityError)) await this.#fail(refusalOf(error))
+        // A autoridade ocupada só pula este tick; o kernel que falhou acaba a sala, a não ser que
+        // a sala seja só vizinha do processo que caiu (MP-18: a retomada da rodada já começou).
+        if (!(error instanceof AuthorityError) && !this.#kernelRecovery)
+          await this.#fail(refusalOf(error))
       } finally {
         this.#ticking = false
+        run.resolve()
       }
     }
 
@@ -965,6 +1018,15 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       const verdict = this.#rights.next(wall)
       if (verdict === 'expired') return this.#accessEnded()
       if (verdict === 'recheck') void this.#recheckRights(wall)
+      // MP-25: a conferência da publicação que ficou sem resposta tenta de novo.
+      if (
+        this.#publicationPending &&
+        !this.#publicationChecking &&
+        now() >= this.#publicationRetryAt
+      )
+        void this.#recheckPublication()
+      // O aviso que não fechou nada sai da medida.
+      if (this.#noticeAt !== null && now() - this.#noticeAt > NOTICE_WATCH_MS) this.#noticeAt = null
       if (this.#hostlessSince !== null && now() - this.#hostlessSince >= HOSTLESS_CLOSE_MS)
         return this.#end('host-left', ROOM_CLOSE_CODES.ended, true)
       // A vez ainda não passou (erro do banco, ninguém conectado ou alguém voltando): tenta de novo.
@@ -1002,16 +1064,82 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         })
       )
         await this.#sweepSeats()
+      // MP-19: os prazos de convivência no relógio deles (o mesmo do processo fora dos testes).
+      const idleAt = deadline()
       if (live.size > 0 || this.#waiting) this.#emptySince = null
-      else this.#emptySince ??= at
-      if (this.#emptySince !== null && at - this.#emptySince >= limits.emptyRoomMs)
+      else this.#emptySince ??= idleAt
+      if (this.#emptySince !== null && idleAt - this.#emptySince >= limits.emptyRoomMs)
         return this.#end('empty', ROOM_CLOSE_CODES.ended, true)
       if (
         runtime.authority.status === 'lobby' &&
         this.#lobbySince !== null &&
-        at - this.#lobbySince >= limits.lobbyIdleMs
+        idleAt - this.#lobbySince >= limits.lobbyIdleMs
       )
         return this.#end('lobby-idle', ROOM_CLOSE_CODES.ended, true)
+    }
+
+    /**
+     * MP-18: o processo do kernel caiu. A rodada culpada (a que travou ou derrubou o processo)
+     * acaba a sala, como sempre. A vizinha não fez nada de errado: com o diário durável, volta a
+     * jogar num processo novo, nesta geração e com as mesmas conexões; sem diário, ou com o
+     * processo caindo em laço, acaba com motivo.
+     */
+    #kernelLost(code: MultiplayerErrorCode, culprit: boolean) {
+      const runtime = this.#runtime
+      if (!runtime || this.#ending || this.#kernelRecovery) return
+      const at = now()
+      this.#kernelRecoveries = this.#kernelRecoveries.filter(
+        (when) => at - when < KERNEL_RECOVERY_WINDOW_MS,
+      )
+      if (
+        culprit ||
+        !runtime.durability.durable ||
+        this.#kernelRecoveries.length >= KERNEL_RECOVERY_LIMIT
+      ) {
+        void this.#fail(code)
+        return
+      }
+      this.#kernelRecoveries.push(at)
+      this.#kernelRecovery = this.#recoverKernel(runtime).finally(() => {
+        this.#kernelRecovery = null
+      })
+    }
+
+    /**
+     * A rodada volta: espera o tick e a confirmação em andamento, grava no diário o que o kernel
+     * perdido já tinha calculado (quadros válidos, conferidos por hash na volta), monta a autoridade
+     * nova pelo checkpoint e pelo diário durável e só então troca. Nada que o processo perdido
+     * respondeu depois de morto existe (ele foi morto). Quem joga recebe o estado inteiro de novo.
+     */
+    async #recoverKernel(runtime: RoomRuntime) {
+      log('room.kernel_lost', { roomId: this.roomId })
+      try {
+        await this.#tickRun
+        await this.#confirming
+        if (this.#unconfirmed) {
+          if (!(await this.#confirm())) throw new RoomRefusal('SERVICE_UNAVAILABLE')
+        } else await runtime.durability.commit()
+        if (this.#ending) return
+        const restored = await runtime.restoreKernel()
+        if (this.#ending) {
+          await restored.dispose()
+          return
+        }
+        const lost = runtime.authority
+        runtime.authority = restored
+        await lost.dispose().catch(() => undefined)
+        this.#lastCheckpointSeq = restored.seq
+        for (const binding of this.#bindings.values()) binding.needsSnapshot = true
+        log('room.kernel_recovered', { roomId: this.roomId, seq: restored.seq })
+        this.#broadcastInfo()
+      } catch (error) {
+        log('room.kernel_recovery_failed', {
+          roomId: this.roomId,
+          name: error instanceof Error ? error.name : 'unknown',
+          reason: (error as { reason?: unknown }).reason ?? null,
+        })
+        await this.#fail('SERVICE_UNAVAILABLE')
+      }
     }
 
     async #fail(code: MultiplayerErrorCode) {
@@ -1036,7 +1164,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       if (this.#ending) return
       if (result.kind === 'denied') {
         this.#rights.settle(null)
-        return this.#accessEnded()
+        return this.#accessEnded(result.reason)
       }
       if (result.kind === 'unavailable') log('room.rights_unavailable', { roomId: this.roomId })
       this.#rights.settle(
@@ -1066,6 +1194,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       if (result.kind === 'denied') {
         this.#seatRights.delete(profileId)
         log('room.seat_rights_denied', { roomId: this.roomId })
+        this.#noticeClosed()
         await this.remove(profileId, result.code)
         return
       }
@@ -1215,14 +1344,55 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       return profileId !== null && removed
     }
 
-    /** O direito de hospedar acabou (prazo sem renovação ou revogação): a sala termina. */
-    async #accessEnded() {
+    /**
+     * O direito de hospedar acabou (prazo sem renovação ou revogação) ou a publicação da sala saiu
+     * do ar (MP-25): a sala termina, com o motivo de cada caso.
+     */
+    async #accessEnded(reason: RightsDenial = 'access-ended') {
       if (this.#ending) return
-      log('room.access_ended', { roomId: this.roomId })
+      log(reason === 'publication-withdrawn' ? 'room.publication_withdrawn' : 'room.access_ended', {
+        roomId: this.roomId,
+      })
+      const code: MultiplayerErrorCode =
+        reason === 'publication-withdrawn' ? 'PUBLICATION_HIDDEN' : 'HOSTING_UNAVAILABLE'
       for (const binding of this.#bindings.values())
-        if (this.#bySession.has(binding.client.sessionId))
-          this.#refuse(binding.client, 'HOSTING_UNAVAILABLE')
-      await this.#end('access-ended', ROOM_CLOSE_CODES.ended, true)
+        if (this.#bySession.has(binding.client.sessionId)) this.#refuse(binding.client, code)
+      this.#noticeClosed()
+      await this.#end(reason, ROOM_CLOSE_CODES.ended, true)
+    }
+
+    /** MP-25: o aviso imediato fechou algo (a sala ou um lugar): mede desde a chegada dele. */
+    #noticeClosed() {
+      if (this.#noticeAt === null) return
+      observe.noticeClosed?.(now() - this.#noticeAt)
+      this.#noticeAt = null
+    }
+
+    /**
+     * MP-25: confere se a publicação da sala continua no ar, pela fonte de sempre. Retirada fecha a
+     * sala; sem resposta, tenta de novo a cada 2 s (a reconferência periódica também confere).
+     */
+    async #recheckPublication() {
+      const runtime = this.#runtime
+      if (!runtime || this.#ending || this.#publicationChecking) return
+      this.#publicationChecking = true
+      let verdict: PublicationVisibilityVerdict = 'unavailable'
+      try {
+        verdict = (await deps.rights?.publication?.(runtime.opened)) ?? 'visible'
+      } catch {
+        verdict = 'unavailable'
+      } finally {
+        this.#publicationChecking = false
+      }
+      if (this.#ending) return
+      if (verdict === 'hidden') {
+        this.#publicationPending = false
+        await this.#accessEnded('publication-withdrawn')
+        return
+      }
+      this.#publicationPending = verdict === 'unavailable'
+      this.#publicationRetryAt = now() + PUBLICATION_RETRY_MS
+      if (verdict === 'unavailable') log('room.publication_unavailable', { roomId: this.roomId })
     }
 
     /** Fim da sala: para o tick, solta o kernel, tira todos e devolve slot e vaga no banco. */
@@ -1358,6 +1528,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     recheckNow(notice: { accountId: string | null; profileIds: readonly string[] }): void {
       const runtime = this.#runtime
       if (!runtime || this.#ending) return
+      this.#noticeAt ??= now()
       const profiles = new Set(notice.profileIds.map((id) => id.toLowerCase()))
       const account = notice.accountId?.toLowerCase() ?? null
       const author = roomOriginAuthor(runtime.opened.origin)
@@ -1368,6 +1539,18 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         this.#rights.demand()
       for (const [profileId, watch] of this.#seatRights)
         if (account !== null || profiles.has(profileId)) watch.demand()
+    }
+
+    /**
+     * Aviso de publicação retirada (MP-25): a sala confere na hora se a publicação dela continua no
+     * ar. O aviso sozinho não fecha nada: a fonte de sempre decide.
+     */
+    checkPublicationNow(): void {
+      const runtime = this.#runtime
+      if (!runtime || this.#ending || runtime.opened.origin.kind !== 'publication') return
+      this.#noticeAt ??= now()
+      this.#publicationPending = true
+      void this.#recheckPublication()
     }
 
     /** O serviço manda encerrar (desligamento ou fim pedido por quem hospeda). */

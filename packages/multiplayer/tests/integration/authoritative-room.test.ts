@@ -16,6 +16,7 @@ import {
   rulesHashOf,
   startRooms,
   until,
+  untilAsync,
   uuidN,
 } from '../helpers/rooms-app'
 
@@ -610,6 +611,13 @@ dbTest(
       expect((await roomRow(harness, roomId))?.status).toBe('closed')
     }
     await until(() => harness.app.pool!.stats().rooms === 0, 'kernel liberado')
+    // MP-18: o Colyseus deste processo também não guarda sala nem conexão dos cem ciclos.
+    await untilAsync(
+      async () => (await harness.app.gateway!.localLoad()).rooms === 0,
+      'Colyseus vazio',
+    )
+    expect(await harness.app.gateway!.localLoad()).toEqual({ rooms: 0, clients: 0 })
+    expect(await harness.app.gateway!.localRooms()).toEqual([])
     const [open] = await harness.rig.db.sql<
       { rooms: number; seats: number; slots: number; leases: number }[]
     >`select

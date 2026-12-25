@@ -225,6 +225,7 @@
     "./multiplayer/reactions": "./src/multiplayer/reactions.ts",
     "./multiplayer/subject-standing": "./src/multiplayer/subject-standing.ts",
     "./multiplayer/profile-revocation": "./src/multiplayer/profile-revocation.ts",
+    "./multiplayer/publication-withdrawal": "./src/multiplayer/publication-withdrawal.ts",
     "./multiplayer/subject-purge": "./src/multiplayer/subject-purge.ts",
     "./multiplayer/guardian-rooms": "./src/multiplayer/guardian-rooms.ts",
     "./multiplayer/admin-rooms": "./src/multiplayer/admin-rooms.ts",

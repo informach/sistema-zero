@@ -1,5 +1,9 @@
 import type { MultiplayerErrorCode } from '@sistemazero/core/multiplayer'
 import type { HostingPolicy } from '../../domain/ports/hosting-policy.port'
+import type {
+  PublicationVisibility,
+  PublicationVisibilityVerdict,
+} from '../../domain/ports/publication-visibility.port'
 import type { InvitationService } from '../invitations/invitation.service'
 import type { OpenedRoom, RoomRuntimeStore } from './room-runtime.store'
 
@@ -10,9 +14,12 @@ export type SeatRightsRecheck =
   | { readonly kind: 'denied'; readonly code: MultiplayerErrorCode }
   | { readonly kind: 'unavailable' }
 
+/** Por que a sala perdeu o direito: o do autor acabou, ou a publicação da sala saiu do ar (MP-25). */
+export type RightsDenial = 'access-ended' | 'publication-withdrawn'
+
 export type RightsRecheck =
   | { readonly kind: 'allowed'; readonly accessEnd: Date | null; readonly recheckAt: Date | null }
-  | { readonly kind: 'denied' }
+  | { readonly kind: 'denied'; readonly reason: RightsDenial }
   | { readonly kind: 'unavailable' }
 
 /**
@@ -31,9 +38,27 @@ export class RoomRightsService {
        */
       participants?: Pick<InvitationService, 'seatStanding'> &
         Partial<Pick<InvitationService, 'seatSession'>>
+      /**
+       * MP-25: a publicação da sala continua no ar? Sem a fonte (prévia da equipe nos testes, ou o
+       * Members não configurado), a sala da publicação não é fechada por retirada.
+       */
+      publications?: PublicationVisibility
       clock: () => Date
     },
   ) {}
+
+  /**
+   * MP-25: a sala da publicação confere se o post continua no ar (aviso de retirada ou a
+   * reconferência de sempre). Outras origens não têm publicação: sempre `visible`.
+   */
+  async publication(opened: OpenedRoom): Promise<PublicationVisibilityVerdict> {
+    if (opened.origin.kind !== 'publication' || !this.deps.publications) return 'visible'
+    try {
+      return await this.deps.publications.visibility(opened.origin.binding)
+    } catch {
+      return 'unavailable'
+    }
+  }
 
   /** Pergunta de novo pela pessoa de um lugar (5.3c). Indisponível nunca vira permitido. */
   async recheckSeat(opened: OpenedRoom, profileId: string): Promise<SeatRightsRecheck> {
@@ -72,6 +97,9 @@ export class RoomRightsService {
   }
 
   async recheck(opened: OpenedRoom): Promise<RightsRecheck> {
+    // A publicação retirada fecha a sala, pelo motivo próprio, antes da regra do autor.
+    if ((await this.publication(opened)) === 'hidden')
+      return { kind: 'denied', reason: 'publication-withdrawn' }
     const now = this.deps.clock()
     let decision: Awaited<ReturnType<HostingPolicy['authorizeContinuation']>>
     try {
@@ -98,10 +126,10 @@ export class RoomRightsService {
     if (!decision.allowed)
       return decision.reason === 'SERVICE_UNAVAILABLE'
         ? { kind: 'unavailable' }
-        : { kind: 'denied' }
+        : { kind: 'denied', reason: 'access-ended' }
     // Um "permitido" que já vence agora não prova nada além do prazo atual.
     if (decision.accessEnd !== null && decision.accessEnd.getTime() <= now.getTime())
-      return { kind: 'denied' }
+      return { kind: 'denied', reason: 'access-ended' }
     try {
       const saved = await this.deps.store.extendAccess(opened.roomId, opened.generation, decision)
       return saved

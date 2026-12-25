@@ -26,6 +26,10 @@ import type { MultiplayerActor } from '../../src/domain/actor'
 import type { CheckpointBlobStore } from '../../src/domain/ports/checkpoint-blob-store.port'
 import type { HostingPolicy } from '../../src/domain/ports/hosting-policy.port'
 import type { PlayPeople } from '../../src/domain/ports/play-people.port'
+import type {
+  PublicationVisibility,
+  PublicationVisibilityVerdict,
+} from '../../src/domain/ports/publication-visibility.port'
 import type { RoomArtifactSource } from '../../src/domain/ports/room-artifact-source.port'
 import type {
   RoomOriginResolution,
@@ -101,11 +105,28 @@ export function manifestFor(
 }
 
 /** Publicações de TESTE com manifesto próprio (a fonte confiável de verdade chega na 6.4). */
-export class ManifestPublications implements RoomOriginResolver {
+export class ManifestPublications implements RoomOriginResolver, PublicationVisibility {
   readonly #items = new Map<
     string,
     { binding: PublicationBinding; manifest: MultiplayerManifest; title?: string }
   >()
+  /** MP-25: as publicações que saíram do ar (o autor retirou ou a moderação escondeu). */
+  readonly #withdrawn = new Set<string>()
+  /** MP-25: a fonte da visibilidade fora do ar (a conferência não tem resposta). */
+  unavailable = false
+  /** Quantas vezes a sala perguntou se a publicação continua no ar. */
+  visibilityChecks = 0
+
+  /** MP-25: a publicação sai do ar (não abre sala nova e a aberta fecha ao conferir). */
+  withdraw(publicationId: string) {
+    this.#withdrawn.add(publicationId.toLowerCase())
+  }
+
+  async visibility(binding: PublicationBinding): Promise<PublicationVisibilityVerdict> {
+    this.visibilityChecks++
+    if (this.unavailable) return 'unavailable'
+    return this.#withdrawn.has(binding.publicationId.toLowerCase()) ? 'hidden' : 'visible'
+  }
   /** `title`: o nome do jogo que a fonte conferiu (MP-48; a sala o guarda na criação). */
   register(
     manifest: MultiplayerManifest,
@@ -123,7 +144,8 @@ export class ManifestPublications implements RoomOriginResolver {
       input.origin.kind === 'publication' && input.origin.publicationId
         ? this.#items.get(input.origin.publicationId)
         : undefined
-    if (!item) return { ok: false, reason: 'PUBLICATION_HIDDEN' }
+    if (!item || this.#withdrawn.has(item.binding.publicationId.toLowerCase()))
+      return { ok: false, reason: 'PUBLICATION_HIDDEN' }
     return {
       ok: true,
       room: {
@@ -216,6 +238,10 @@ export async function startRooms(
     policy?: HostingPolicy
     /** MP-25: o relógio de parede dos direitos da sala aberta (o padrão é o do processo). */
     wallClock?: () => number
+    /** MP-19: o relógio dos prazos de sala vazia e lobby parado (o padrão é o do processo). */
+    deadlineClock?: () => number
+    /** O registro do serviço (para o teste ver os eventos, como a retomada da rodada da MP-18). */
+    log?: (event: string, details?: Record<string, unknown>) => void
   } = {},
 ): Promise<RoomsHarness> {
   const shared = options.rig
@@ -264,6 +290,8 @@ export async function startRooms(
         : {
             origins: options.origins ?? publications,
             artifacts: options.artifacts === null ? undefined : (options.artifacts ?? artifacts),
+            // MP-25: a sala da publicação de teste confere a visibilidade nas publicações daqui.
+            publicationVisibility: publications,
           }),
       clock: rig.clock.now,
       wrapRuntimeStore: options.wrapRuntimeStore,
@@ -274,6 +302,8 @@ export async function startRooms(
       ...(options.capacityNode ? { capacityNode: options.capacityNode } : {}),
       ...(options.policy ? { policy: options.policy } : {}),
       ...(options.wallClock ? { wallClock: options.wallClock } : {}),
+      ...(options.deadlineClock ? { deadlineClock: options.deadlineClock } : {}),
+      ...(options.log ? { log: options.log } : {}),
     },
   )
   try {

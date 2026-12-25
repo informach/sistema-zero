@@ -50,6 +50,11 @@ const EnvSchema = z
       .string()
       .min(16, 'AUTH_INTERNAL_TOKEN deve ter ao menos 16 caracteres')
       .optional(),
+    // Multiplayer (MP-25): o aviso de publicação retirada (URL privada do serviço e o token próprio
+    // do aviso, o mesmo do Members e do Auth). Sem os dois, o Hub não avisa e as salas fecham só na
+    // reconferência periódica.
+    MULTIPLAYER_REVOCATION_URL: z.string().url().optional(),
+    MULTIPLAYER_REVOCATION_TOKEN: z.string().trim().min(32).optional(),
     // TTL do micro-cache de acesso (userId, spaceId). Ausente → 30s em prod, 0 fora.
     ACCESS_CACHE_TTL_MS: z.coerce.number().int().nonnegative().optional(),
 

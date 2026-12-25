@@ -188,6 +188,11 @@ export class MultiplayerMetrics {
     'Da chegada da ação ao ACK depois do diário durável (ms).',
     MS_BUCKETS,
   )
+  readonly noticeCloseMs = new Histogram(
+    'mp_notice_close_ms',
+    'Do aviso imediato (revogação ou publicação retirada) ao fechamento que ele causou (ms).',
+    [...MS_BUCKETS, 15_000, 30_000, 60_000],
+  )
   readonly reconnectMs = new Histogram(
     'mp_reconnect_ms',
     'Da queda da conexão à volta da mesma pessoa na sala (ms).',
@@ -239,6 +244,7 @@ export class MultiplayerMetrics {
       this.roomCreateMs,
       this.tickStepMs,
       this.ackLatencyMs,
+      this.noticeCloseMs,
       this.reconnectMs,
       this.refusals,
       this.capacityAlerts,

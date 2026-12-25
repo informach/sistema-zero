@@ -316,6 +316,44 @@ test('cadastro inicia privado, salva só escolhas explícitas e exige recibos', 
     { recordedVoices: true },
   ])
 })
+test('chave antiga não indica autorização do Zappy sem termo vigente no cadastro', async () => {
+  const concluir = mock(() => {})
+  const calls = serve((url) => {
+    if (!url.includes('consents?'))
+      return Response.json({
+        controls: { ...DEFAULT_PARENT_CONTROLS, aiChat: true, recordedVoices: false },
+        zappyInTools: true,
+      })
+    const purpose = new URL(url, 'https://familia.test').searchParams.get('purpose')
+    if (purpose === 'conversational_ai')
+      return Response.json(
+        review({
+          policy: null,
+          effective: { state: 'temporarily_unavailable', reason: 'policy_unavailable' },
+          canAllow: false,
+        }),
+      )
+    return Response.json(
+      review({
+        selection: { ...review().selection, purpose },
+        policy: { ...review().policy, purpose },
+      }),
+    )
+  })
+  render(
+    <EscolhasIniciais perfil={PERFIL} nome="Teste" concluir={concluir} permissoes={() => {}} />,
+  )
+  const salvar = screen.getByText('Salvar e continuar') as HTMLButtonElement
+  await waitFor(() => expect(salvar.disabled).toBe(false))
+  const conversa = screen.getByRole('switch', { name: 'Conversar com o Zappy' })
+  expect(conversa.getAttribute('aria-checked')).toBe('false')
+  expect((conversa as HTMLButtonElement).disabled).toBe(true)
+  expect(screen.queryByText(/Já autorizado/)).toBeNull()
+  fireEvent.click(salvar)
+  await waitFor(() => expect(concluir).toHaveBeenCalledTimes(1))
+  expect(calls.filter((chamada) => chamada.init?.body)).toHaveLength(0)
+})
+
 test('retirada exige confirmação, confere o jogo e fecha o diálogo', async () => {
   const calls = serve(() => Response.json({ playId: USER, retirado: true }))
   render(

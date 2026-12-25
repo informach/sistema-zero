@@ -20,6 +20,7 @@ import type { MuteBanKind } from '../../domain/moderation/mute-ban'
 import type { GeneralModerationDecisionRepository } from '../../domain/ports/general-moderation-decision-repository.port'
 import type { HubModerationTargetSource } from '../../domain/ports/hub-moderation-target-source.port'
 import type { ModerationRepository } from '../../domain/ports/moderation-repository.port'
+import type { PublicationWithdrawalNotifier } from '../../domain/ports/publication-withdrawal-notifier.port'
 import type { ThreadRepository } from '../../domain/ports/thread-repository.port'
 import type { Actor } from '../access/access-resolution.service'
 import { requireHubGeneralActor } from '../access/general-actor'
@@ -42,6 +43,11 @@ const subjectRef = (snapshot: HubSubjectSnapshot): LearningSubject =>
     ? { kind: 'adult_account', accountId: snapshot.subjectId }
     : { kind: 'learner_profile', profileId: snapshot.subjectId }
 
+/** MP-25: as ações que tiram o post do ar, com o estado novo dele. */
+const WITHDRAWN_BY_ACTION: Partial<
+  Record<GeneralModerationCommand['action'], 'hidden' | 'rejected' | 'deleted'>
+> = { hide: 'hidden', reject: 'rejected', delete: 'deleted' }
+
 /** Todas as ações gerais usam operador atual. Não despacha recompensa/recado fora do ledger. */
 export class GeneralModerationService {
   constructor(
@@ -53,6 +59,8 @@ export class GeneralModerationService {
       reads: (context: HubActorIdentityContext) => ReadFacade
       clock: () => Date
       id?: () => string
+      /** MP-25: o post de vitrine que saiu do ar avisa as salas da publicação (Multiplayer). */
+      publications?: PublicationWithdrawalNotifier
     },
   ) {}
   private staff(actor: Actor) {
@@ -117,6 +125,10 @@ export class GeneralModerationService {
       expectedChannelId: thread.channelId,
     })
     await this.deps.decisions.decide(context, target, command, this.deps.clock())
+    // MP-25: depois da decisão gravada, o post de vitrine que saiu do ar avisa o Multiplayer.
+    const withdrawn = type === 'thread' ? WITHDRAWN_BY_ACTION[action] : undefined
+    if (withdrawn && thread.isShowcase && thread.playId)
+      this.deps.publications?.withdrawn({ playId: thread.playId, status: withdrawn })
     context.assertCurrent()
     return { ok: true as const }
   }

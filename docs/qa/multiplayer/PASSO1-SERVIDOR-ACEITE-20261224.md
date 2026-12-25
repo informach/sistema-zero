@@ -189,6 +189,11 @@ relógio de parede dos direitos (`policy`, `wallClock`; só testes).
 
 ## O que falta (passo 1)
 
+> **Atualização (24/12, noite):** os itens desta tabela que não dependem da dona foram feitos no
+> [recibo do resto do Passo 1](PASSO1-RESTO-20261224.md) (MP-17, MP-18, MP-19, MP-21, MP-22 e
+> MP-25 inteiros; MP-23 sem o checkpoint no R2 real, que fica para depois da MP-58). Seguem com a
+> dona: MP-20 e MP-24 (staging com conta de teste) e a release Python da MP-22.
+
 | MP | Item | Classe | Estimativa |
 | --- | --- | --- | --- |
 | MP-17 | Duas réplicas reais com o processo morto depois de cada etapa da reserva (criar, lugar, bilhete, consumo, abrir); os 20 concorrentes em duas réplicas | b | 8–10 h |
