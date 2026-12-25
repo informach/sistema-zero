@@ -429,6 +429,17 @@
     "intro": "Abra uma das dez atividades. Cada uma tem três rodadas.",
     "finish": "Você concluiu as trinta rodadas da mostra.",
     "run": "Acompanhe a execução.",
+    "veja": {
+      "1": "Veja por onde cada equipe passa.",
+      "2": "Veja por onde cada equipe passa.",
+      "9": "Veja o que acontece com os dois pedidos.",
+      "11": "Veja o que acontece com o pedido e com a cópia.",
+      "12": "Veja se a ficha responde à consulta.",
+      "14": "Veja o que o painel mostra.",
+      "15": "Veja o trajeto que você escolheu.",
+      "17": "Veja as medidas da rota que você escolheu."
+    },
+    "efeito": "Veja o que a sua escolha mostra.",
     "restart": "Rodada reiniciada. Você pode desfazer agora."
   },
   "voiceCase": {

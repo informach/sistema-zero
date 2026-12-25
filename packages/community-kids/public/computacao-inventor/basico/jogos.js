@@ -754,7 +754,7 @@ async function animate(fn, count, done, ms = 430) {
   busy = true
   bad = ''
   tone = ''
-  say = msg.run
+  say = id === 1 ? msg.pacote : msg.run
   render()
   for (let i = 0; i < count; i++) {
     await new Promise((resolve) =>

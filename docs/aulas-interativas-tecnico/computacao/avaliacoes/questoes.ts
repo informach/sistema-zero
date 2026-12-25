@@ -443,7 +443,7 @@ export const questoes = {
     },
     {
       codigo: 'EF05CO02',
-      tema: 'Caminho pelas pontes',
+      tema: 'Outro caminho no mapa',
       enunciado:
         'As pontes ligam A e B, B e D, A e C, C e D. O carro da feira seguia a lista de paradas A, B, D. A ponte entre B e D fechou. Qual lista ainda leva de A até D?',
       certa: 'A, C, D',
@@ -548,7 +548,7 @@ export const questoes = {
     {
       codigo: 'EF05CO09',
       outras: ['EF15CO09'],
-      tema: 'Usar a imagem de outra pessoa',
+      tema: 'Usar o que é de outra pessoa',
       enunciado:
         'Você quer publicar um cartaz com um desenho que achou na internet. O que precisa conferir antes?',
       certa: 'Se a licença deixa usar e se pede o nome do autor',
@@ -595,7 +595,7 @@ export const questoes = {
     },
     {
       codigo: 'EF05CO01',
-      tema: 'A fila que muda',
+      tema: 'A lista que muda',
       enunciado:
         'A fila da oficina está guardada nesta lista: Dedé, Zappy, Júlio. Primeiro, Debinha entrou no fim da fila. Depois, o primeiro da fila foi atendido e saiu. Como ficou a lista?',
       certa: 'Zappy, Júlio, Debinha',
@@ -710,7 +710,7 @@ export const questoes = {
     },
     {
       codigo: 'EF04CO06',
-      tema: 'Mostrar uma mudança',
+      tema: 'Mostrar de um jeito claro',
       enunciado:
         'Debinha tirou uma foto da mesma planta por dia, durante 20 dias. Ela quer fazer um vídeo que mostre a planta crescendo. Como montar?',
       certa: 'As fotos em ordem, com o dia escrito',

@@ -85,7 +85,7 @@ export const segundaProva = {
     },
     {
       codigo: 'EF05CO02',
-      tema: 'Caminho pelas trilhas',
+      tema: 'Outro caminho no mapa',
       enunciado:
         'No parque, a trilha entre C e E fechou. O guia seguia a lista de paradas A, B, C, E. Que lista ainda leva de A até E?',
       certa: 'A, D, E',
@@ -196,7 +196,7 @@ export const segundaProva = {
     {
       codigo: 'EF05CO09',
       outras: ['EF15CO09'],
-      tema: 'Foto e música de outra pessoa',
+      tema: 'Usar o que é de outra pessoa',
       enunciado:
         'A turma fez um vídeo para mostrar a todo mundo. Nele aparecem o rosto de um colega e uma música feita por outra pessoa. O que é preciso ter antes de publicar?',
       certa: 'A permissão do colega e a licença da música',
@@ -240,7 +240,7 @@ export const segundaProva = {
     },
     {
       codigo: 'EF05CO01',
-      tema: 'A lista de músicas',
+      tema: 'A lista que muda',
       enunciado:
         'A lista de músicas da festa é: Chuva, Sol, Vento. Primeiro, Dedé tirou a música Sol. Depois, pôs a música Lua no começo. Como ficou a lista?',
       certa: 'Lua, Chuva, Vento',
@@ -304,7 +304,7 @@ export const segundaProva = {
     {
       codigo: 'EF05CO07',
       outras: ['EF15CO07'],
-      tema: 'Quem decide a vez',
+      tema: 'Quem organiza o aparelho',
       enunciado:
         'Dois programas pedem a impressora ao mesmo tempo. Os cartazes saem inteiros, um depois do outro, sem misturar. Quem cuida disso?',
       certa: 'O sistema operacional, que organiza os pedidos',
@@ -345,7 +345,7 @@ export const segundaProva = {
     },
     {
       codigo: 'EF04CO06',
-      tema: 'Uma apresentação clara',
+      tema: 'Mostrar de um jeito claro',
       enunciado:
         'A turma vai explicar um jogo novo em uma apresentação de 3 quadros. Que jeito de montar ajuda mais quem assiste?',
       certa: 'Uma imagem do jogo e poucas palavras em cada quadro',

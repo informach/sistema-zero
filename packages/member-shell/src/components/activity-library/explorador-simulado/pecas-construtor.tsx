@@ -768,7 +768,7 @@ export function FiguraDaQuestao({
         ) : null}
         {retrato || acoes ? null : (
           <span style={{ fontSize: 14, fontWeight: 700, color: C.cinza }}>
-            {ativo ? 'Risque por cima do desenho.' : 'Como o rascunho da prova de papel.'}
+            {ativo ? 'Risque por cima do desenho.' : 'Marque e faça contas por cima dela.'}
           </span>
         )}
       </div>

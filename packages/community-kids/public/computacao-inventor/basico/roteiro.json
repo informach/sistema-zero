@@ -203,6 +203,7 @@
     "arrived": "Os quatro pacotes chegaram à base. Confira o envio.",
     "delivered": "O pacote que faltava chegou. Confira se a imagem está completa.",
     "run": "Acompanhe o teste.",
+    "pacote": "Veja o pacote a caminho.",
     "restart": "Rodada reiniciada. Se foi por engano, toque em Desfazer."
   },
   "chats": [

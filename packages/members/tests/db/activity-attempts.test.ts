@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { createHash, randomUUID } from 'node:crypto'
 import { learnerRemovalPeerReceiptHash } from '@sistemazero/core/account-removal/learner'
 import {
+  ActivityAttemptCardSchema,
   attemptProjectKey,
   deriveCompletionPolicy,
   LearnerLibraryPageSchema,
@@ -373,6 +374,124 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
     expect(empty.status).toBe(200)
     expect(empty.body).toHaveLength(0)
     expect((await h.call(h.studentHeaders(h.child()), 'GET', path)).status).not.toBe(200)
+  })
+
+  test('histórico da atividade: a aberta e a última entrega de cada forma, sem a dupla nem a de outra criança', async () => {
+    const kid = h.child()
+    const initial = attemptOf((await start(kid, await licensed(kid))).body)
+    const [row] = await h.db
+      .select()
+      .from(activityAttempts)
+      .where(eq(activityAttempts.id, initial.id))
+    if (!row) throw new Error('tentativa ausente')
+    const segunda = randomUUID()
+    const entrega = async (variantId: string, minutos: number, mexida = minutos) => {
+      const id = randomUUID()
+      await h.db.insert(activityAttempts).values({
+        ...row,
+        id,
+        variantId,
+        state: 'completed',
+        completedAt: new Date(row.updatedAt.getTime() + minutos * 60_000),
+        completionMode: 'independent',
+        updatedAt: new Date(row.updatedAt.getTime() + mexida * 60_000),
+      })
+      return id
+    }
+    await entrega(homeVariant, 1)
+    // A ordem é a da entrega: mexer depois na linha não a deixa mais nova.
+    const outra = await entrega(segunda, 2, 9)
+    const ultima = await entrega(homeVariant, 3)
+    const headers = h.studentHeaders(kid)
+    const path = `/members/activity-attempts?activityId=${row.activityId}`
+    const lida = async () => {
+      const { status, body } = await h.call(headers, 'GET', `${path}&history=true`)
+      expect(status).toBe(200)
+      return ActivityAttemptCardSchema.array()
+        .parse(body)
+        .map(({ attemptId, state, variantId }) => [attemptId, state, variantId])
+    }
+    expect(await lida()).toEqual([
+      [initial.id, 'created', homeVariant],
+      [ultima, 'completed', homeVariant],
+      [outra, 'completed', segunda],
+    ])
+    // Sem pedir o histórico, a resposta continua a de antes: só a aberta, sem o campo novo.
+    const aberta = await h.call(headers, 'GET', path)
+    expect(aberta.body).toHaveLength(1)
+    expect(JSON.stringify(aberta.body)).not.toContain('variantId')
+    await h.db
+      .update(activityAttempts)
+      .set({ state: 'abandoned', closedReason: 'learner_restart' })
+      .where(eq(activityAttempts.id, initial.id))
+    expect((await lida()).map(([id]) => id)).toEqual([ultima, outra])
+    const other = h.child()
+    await licensed(other)
+    const vazia = await h.call(h.studentHeaders(other), 'GET', `${path}&history=true`)
+    expect(vazia.body).toEqual([] as never)
+  })
+
+  test('com uma forma entregue, começar a outra não toca na entrega nem no resultado dela', async () => {
+    const lib = await h.authoring.library()
+    const base = await h.authoring.content('Prova com duas formas')
+    const outraForma = await h.authoring.content('Prova com duas formas')
+    const [primeira, segunda] = [base, outraForma].map(({ variants }) =>
+      variants.find((v) => v.audience === 'home'),
+    )
+    if (!primeira || !segunda) throw new Error('sem forma para casa')
+    const [criterio] = base.criteria
+    if (!criterio) throw new Error('sem critério')
+    const approved = await h.authoring.approvedPreview(lib, {
+      ...base,
+      variants: [
+        ...base.variants,
+        {
+          ...segunda,
+          steps: segunda.steps.map((step) => ({
+            ...step,
+            criterionIds: step.criterionIds.length ? [criterio.id] : [],
+          })),
+        },
+      ],
+    })
+    const revision = await h.libraryRepo.publish(h.author, {
+      requestId: randomUUID(),
+      draftId: approved.draft.id,
+      expectedVersion: approved.draft.version,
+      expectedCurrentRevisionId: null,
+      previewId: approved.preview.id,
+      contentSha256: approved.preview.contentSha256,
+      reviewId: approved.review.id,
+    })
+    const kid = h.child()
+    const license = await licensed(kid, lib.id)
+    const feita = attemptOf((await start(kid, license, primeira.id, revision.id)).body)
+    // Com a primeira aberta, a outra forma não começa por cima.
+    expect((await start(kid, license, segunda.id, revision.id)).status).toBe(409)
+    await h.db
+      .update(activityAttempts)
+      .set({ state: 'completed', completedAt: h.now(), completionMode: 'independent' })
+      .where(eq(activityAttempts.id, feita.id))
+    const antes = await h.db
+      .select()
+      .from(activityAttempts)
+      .where(eq(activityAttempts.id, feita.id))
+    const nova = await start(kid, license, segunda.id, revision.id)
+    expect(nova.status).toBe(200)
+    expect(attemptOf(nova.body).id).not.toBe(feita.id)
+    expect(
+      await h.db.select().from(activityAttempts).where(eq(activityAttempts.id, feita.id)),
+    ).toEqual(antes)
+    expect(attemptOf((await get(kid, feita.id)).body).state).toBe('completed')
+    // A trilha e o mapa contam a atividade: a entrega da primeira continua valendo.
+    const progresso = await h.call(
+      h.studentHeaders(kid),
+      'GET',
+      `/members/activity-libraries/${lib.id}/progress`,
+    )
+    expect(progresso.body).toContainEqual(
+      expect.objectContaining({ attemptId: feita.id, state: 'completed' }),
+    )
   })
 
   test('jogar obrigatório pendente impede concluir; concluída rende como uma aula, uma vez', async () => {

@@ -741,6 +741,11 @@ export const ActivityAttemptCardSchema = z
     state: ActivityAttemptStateSchema,
     sharedSessionId: IdentityUuidSchema.nullable(),
     updatedAt: InstantSchema,
+    /**
+     * A forma que a pessoa fez. Só vem no histórico de uma atividade (`history=true`), que quem
+     * pede já sabe ler: esta ficha é fechada, e um app antigo recusaria o campo novo.
+     */
+    variantId: IdentityUuidSchema.optional(),
   })
   .readonly()
 export type ActivityAttemptCard = z.infer<typeof ActivityAttemptCardSchema>

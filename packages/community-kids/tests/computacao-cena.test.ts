@@ -237,3 +237,22 @@ test('o painel associa as evidências das habilidades ao avançado', () => {
       expect(lesson?.[5]).toEqual(roteiro.evidence[i]!)
     }
 })
+
+/** Todas as ordens de n peças. */
+const ordens = (n: number): number[][] =>
+  n === 0
+    ? [[]]
+    : ordens(n - 1).flatMap((x) =>
+        Array.from({ length: n }, (_, i) => [...x.slice(0, i), n - 1, ...x.slice(i)]),
+      )
+
+test('cada ordem errada diz o que ficou fora do lugar, com o nome do que está na tela', () => {
+  const certas = { 1: [1, 2, 0], 2: [1, 2, 0], 3: [2, 0, 1], 10: [1, 0, 3, 2] } as const
+  for (const [jogo, certa] of Object.entries(certas)) {
+    const recados: string[][] = roteiro.msg.ordem[jogo as keyof typeof roteiro.msg.ordem]
+    for (const ordem of ordens(certa.length)) {
+      const n = ordem.findIndex((v, i) => v !== certa[i])
+      if (n >= 0) expect(recados[n]?.[ordem[n]!], `${jogo}: ${ordem}`).toMatch(/\S.+[.]$/)
+    }
+  }
+})

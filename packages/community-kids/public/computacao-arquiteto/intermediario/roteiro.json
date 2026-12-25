@@ -429,6 +429,7 @@
     "intro": "Abra uma das dez atividades. Cada uma tem três rodadas.",
     "finish": "Você concluiu as trinta rodadas do estúdio.",
     "run": "Acompanhe a execução.",
+    "veja": { "9": "Veja por onde o pedido passa.", "13": "Veja o caminho do pacote reenviado." },
     "restart": "Rodada reiniciada. Você pode desfazer agora."
   },
   "voiceCase": {},

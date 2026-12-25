@@ -224,6 +224,9 @@ function interagir(t: Tentativa, command: Record<string, unknown> & { stepId: st
   t.atualizada = agora()
 }
 
+/** As formas que a criança alcança: a do educador fica com ele. */
+const paraCasa = (a: Atividade) =>
+  a.publicacao.variants.filter(({ audience }) => audience === 'home')
 const cartao = (t: Tentativa) => ({
   attemptId: t.id,
   activityId: t.atividade.activityId,
@@ -233,13 +236,24 @@ const cartao = (t: Tentativa) => ({
   sharedSessionId: null,
   updatedAt: t.atualizada,
 })
+/** O histórico de uma atividade, como o Members: a aberta e a última entrega de cada forma. */
+function historico(sessao: Map<string, Tentativa>, activityId: string) {
+  const daAtividade = [...sessao.values()].filter((t) => t.atividade.activityId === activityId)
+  const entregues = daAtividade
+    .filter((t) => t.estado === 'completed')
+    .sort((a, b) => b.atualizada.localeCompare(a.atualizada))
+  return [
+    ...daAtividade.filter((t) => t.estado !== 'completed').slice(-1),
+    ...entregues.filter((t, i) => entregues.findIndex((o) => o.variante === t.variante) === i),
+  ].map((t) => ({ ...cartao(t), variantId: t.variante }))
+}
 const item = (b: Biblioteca, a: Atividade, n: number) => ({
   activityId: a.activityId,
   revisionId: a.revisionId,
   number: n + 1,
   title: a.title,
   publishedAt: '2026-12-15T00:00:00.000Z',
-  variants: a.publicacao.variants.map((v) => ({ id: v.id, title: v.title })),
+  variants: paraCasa(a).map((v) => ({ id: v.id, title: v.title })),
   levels: null,
   ageBand: b.faixa,
   learningArea: b.nome.includes('/computacao/')
@@ -306,14 +320,16 @@ async function api(request: Request, url: URL, sessao: Map<string, Tentativa>) {
     for (const b of bibliotecas)
       for (const a of b.atividades)
         if (a.activityId === id && a.revisionId === acao) {
-          const v = a.publicacao.variants[0]
+          const formas = paraCasa(a)
+          const v =
+            formas.find((each) => each.id === url.searchParams.get('variantId')) ?? formas[0]
           return json({
             activityId: a.activityId,
             libraryId: b.libraryId,
             libraryAccess: daBiblioteca(b),
             revisionId: a.revisionId,
             withdrawn: false,
-            variants: a.publicacao.variants.map((each) => ({ id: each.id, title: each.title })),
+            variants: formas.map((each) => ({ id: each.id, title: each.title })),
             content: v ? toLearnerActivityContent(a.publicacao, v.id) : null,
           })
         }
@@ -323,6 +339,7 @@ async function api(request: Request, url: URL, sessao: Map<string, Tentativa>) {
     if (request.method === 'GET') {
       const a = url.searchParams.get('activityId')
       const l = url.searchParams.get('libraryId')
+      if (a && url.searchParams.get('history')) return json(historico(sessao, a))
       return json(
         [...sessao.values()]
           .filter(

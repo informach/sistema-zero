@@ -5,6 +5,7 @@ import { FONTE_BALOO } from '../games/explorador/m1-pecas'
 import type { Correcao, Questao } from './modelo'
 import { chaveDoTreino, rotuloDaMissao, textoDosPontos } from './modelo'
 import { rotuloDoTreino } from './modelo-construtor'
+import type { AcaoDaProva } from './outra-prova'
 import { DedeEDebinha } from './pecas'
 import {
   Bolinha,
@@ -59,13 +60,16 @@ export function TelaInicioDoConstrutor({
   cartoes,
   relogio,
   acao,
+  outraProva,
   mensagem,
 }: Readonly<{
   retrato: boolean
   subtitulo: string
   cartoes: readonly (readonly [string, string])[]
   relogio: string
-  acao: Readonly<{ rotulo: string; onClick: () => void; disabled?: boolean }> | null
+  acao: AcaoDaProva | null
+  /** A prova já entregue: outra forma para fazer, ao lado de "Ver o resultado". */
+  outraProva?: AcaoDaProva | null
   mensagem?: string | null
 }>) {
   const lista = (
@@ -94,7 +98,7 @@ export function TelaInicioDoConstrutor({
     </p>
   ) : null
   const botao = acao ? (
-    <div className="flex">
+    <div className="flex flex-wrap items-center" style={{ gap: 14 }}>
       <BotaoC
         onClick={acao.onClick}
         disabled={acao.disabled}
@@ -104,6 +108,18 @@ export function TelaInicioDoConstrutor({
       >
         {acao.rotulo}
       </BotaoC>
+      {outraProva ? (
+        <BotaoC
+          tipo="branco"
+          onClick={outraProva.onClick}
+          disabled={outraProva.disabled}
+          altura={64}
+          fonte={22}
+          largura={retrato ? '100%' : undefined}
+        >
+          {outraProva.rotulo}
+        </BotaoC>
+      ) : null}
     </div>
   ) : null
   return (
@@ -524,6 +540,7 @@ export function TelaResultadoDoConstrutor({
   correcao,
   treinos,
   onVer,
+  outraProva,
 }: Readonly<{
   retrato: boolean
   total: number
@@ -532,6 +549,7 @@ export function TelaResultadoDoConstrutor({
   /** As linhas do "Vale treinar". */
   treinos: readonly string[]
   onVer: (i?: number) => void
+  outraProva?: AcaoDaProva | null
 }>) {
   const pontosDaProva = textoDosPontos(correcao)
   return (
@@ -591,7 +609,7 @@ export function TelaResultadoDoConstrutor({
         ))}
       </div>
       <div className="flex-1" />
-      <div className="flex">
+      <div className="flex flex-wrap items-center" style={{ gap: 14 }}>
         <BotaoC
           onClick={() => onVer()}
           altura={60}
@@ -600,6 +618,18 @@ export function TelaResultadoDoConstrutor({
         >
           Ver a correção
         </BotaoC>
+        {outraProva ? (
+          <BotaoC
+            tipo="branco"
+            onClick={outraProva.onClick}
+            disabled={outraProva.disabled}
+            altura={60}
+            fonte={20}
+            largura={retrato ? '100%' : undefined}
+          >
+            {outraProva.rotulo}
+          </BotaoC>
+        ) : null}
       </div>
     </div>
   )

@@ -476,9 +476,11 @@ export class DrizzleActivityLearningRepository {
         select a.id,r.id as revision_id,r.title,r.content,v as variant
         from members.activities a join members.activity_libraries l on l.id=a.library_id
         join members.activity_revisions r on r.id=a.current_revision_id
-        cross join lateral (select v from jsonb_array_elements(r.content->'variants') v
-          where v->>'audience'='home' and v->'interactionPolicy'->>'mode'='assessment'
-          order by v->>'id' limit 1) chosen
+        -- A primeira forma da prova, na ordem da atividade.
+        cross join lateral (select t.v from jsonb_array_elements(r.content->'variants')
+          with ordinality t(v,ord)
+          where t.v->>'audience'='home' and t.v->'interactionPolicy'->>'mode'='assessment'
+          order by t.ord limit 1) chosen
         left join members.activity_revision_withdrawals w on w.revision_id=r.id
         where l.id=${query.libraryId}::uuid and l.state='published' and w.revision_id is null
           and ${query.after ? sql`a.id>${query.after}::uuid` : sql`true`}

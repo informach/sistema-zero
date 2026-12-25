@@ -777,9 +777,14 @@ const IDS = {
  */
 export function tentativaDoSimulado(
   publicacao: ActivityPublicationContent,
-  opcoes: Readonly<{ attemptId?: string; respostas?: readonly (string | null)[] }> = {},
+  opcoes: Readonly<{
+    attemptId?: string
+    respostas?: readonly (string | null)[]
+    /** A forma da prova (padrão: a primeira). */
+    variante?: number
+  }> = {},
 ) {
-  const variant = publicacao.variants[0]
+  const variant = publicacao.variants[opcoes.variante ?? 0]
   if (!variant) throw new Error('Prova sem variante.')
   const content = toLearnerActivityContent(publicacao, variant.id)
   if (!content) throw new Error('Prova sem conteúdo da criança.')

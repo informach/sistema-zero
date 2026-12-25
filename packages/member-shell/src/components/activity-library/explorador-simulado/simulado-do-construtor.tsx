@@ -20,6 +20,7 @@ import {
   textosDaAberturaDoConstrutor,
   valeTreinarNoConstrutor,
 } from './modelo-construtor'
+import { type AcaoDaProva, useOutraProva } from './outra-prova'
 import {
   BarraDoConstrutor,
   BotaoC,
@@ -164,6 +165,7 @@ function Casca({
 
 export function PlayerDoConstrutor({
   abrirTreino,
+  outraProva,
   simulado,
   ...props
 }: PropsDoSimulado & Readonly<{ simulado: Simulado }>) {
@@ -194,6 +196,7 @@ export function PlayerDoConstrutor({
     correcao,
     faltam,
   } = estado
+  const outra = useOutraProva(!!correcao, outraProva)
   const questao = simulado.questoes[q] as Questao
   const trechos = simulado.trechos.length
   const comQuestao = tela === 'questao' || tela === 'correcao'
@@ -303,6 +306,7 @@ export function PlayerDoConstrutor({
         correcao={correcao}
         treinos={treinos}
         onVer={estado.verCorrecao}
+        outraProva={outra.acao}
       />
     ) : corr ? (
       <TelaCorrecaoDoConstrutor
@@ -410,7 +414,7 @@ export function PlayerDoConstrutor({
       retrato={retrato}
       tela={tela}
       fala={fala}
-      aviso={estado.aviso}
+      aviso={estado.aviso ?? outra.erro}
       botoes={botoes}
       barra={
         <BarraDoConstrutor
@@ -445,16 +449,19 @@ export function PlayerDoConstrutor({
 
 /**
  * A ficha do simulado do Construtor (a abertura fora da tentativa): a mesma casca, com a ação de
- * quem hospeda (Começar, Continuar ou Ver o resultado) e o plano vazio.
+ * quem hospeda (Começar, Continuar ou Ver o resultado) e o plano vazio. Com a prova entregue e
+ * outra forma para fazer, `outraProva` põe o segundo botão ao lado.
  */
 export function AberturaDoConstrutor({
   content,
   acao,
+  outraProva,
   mensagem,
   onSair,
 }: Readonly<{
   content: ActivityPlayerView['content']
-  acao: Readonly<{ rotulo: string; onClick: () => void; disabled?: boolean }> | null
+  acao: AcaoDaProva | null
+  outraProva?: AcaoDaProva | null
   mensagem?: string | null
   onSair: () => void
 }>) {
@@ -505,6 +512,7 @@ export function AberturaDoConstrutor({
         cartoes={abertura.cartoes}
         relogio={retrato ? abertura.relogio : abertura.relogioLongo}
         acao={acao}
+        outraProva={outraProva}
         mensagem={mensagem}
       />
     </Casca>

@@ -474,7 +474,18 @@
     "save": "Guarde o cartaz no computador antes de enviar.",
     "offline": "Para testar a falha, desligue a rede antes de abrir a cópia.",
     "newest": "A versão mais nova está no computador. Copiar no sentido contrário apagaria a estrela.",
-    "first": "O passo marcado ficou fora de ordem. Toque nele para retirar e monte a sequência de novo.",
+    "first": [
+      [
+        "",
+        "O sistema operacional organiza pedidos, mas nenhum aplicativo pediu ainda.",
+        "A impressora veio primeiro, mas nenhum aplicativo pediu o cartaz ainda."
+      ],
+      [
+        "",
+        "",
+        "O pedido foi direto para a impressora. Falta quem organiza a fila de todos os programas."
+      ]
+    ],
     "print": "A fila ainda espera papel. Reponha as folhas e retome o pedido que já está nela.",
     "os": "Confira a ligação marcada. Quem faz o pedido e quem gerencia o aparelho?",
     "busy": "Primeiro, o Vídeo espera. O app Foto precisa liberar a câmera antes de o Vídeo usá-la.",

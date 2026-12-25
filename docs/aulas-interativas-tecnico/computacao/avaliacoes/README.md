@@ -6,7 +6,7 @@ As atividades são autorais e usam o Complemento à BNCC de Computação como re
 | --- | --- | --- |
 | Faísca | Educação Infantil | [Desafio mediado com 6 situações, 3 escolhas e sem nota](../../../aulas-interativas/faisca/computacao/avaliacoes/computacao-faisca-desafio-final.json) |
 | Explorador | 2º e 3º anos | [Simulado com 15 questões](../../../aulas-interativas/explorador/computacao/avaliacoes/computacao-explorador-simulado-final.json) |
-| Construtor | 4º e 5º anos | [Simulado com 20 questões](../../../aulas-interativas/construtor/computacao/avaliacoes/computacao-construtor-simulado-final.json) e [segunda prova](../../../aulas-interativas/construtor/computacao/avaliacoes/computacao-construtor-simulado-segunda-prova.json) |
+| Construtor | 4º e 5º anos | [Simulado com 20 questões](../../../aulas-interativas/construtor/computacao/avaliacoes/computacao-construtor-simulado-final.json), com segunda prova no mesmo arquivo |
 | Inventor | 6º e 7º anos | [Simulado com 9 questões](../../../aulas-interativas/inventor/computacao/avaliacoes/computacao-inventor-simulado-final.json) |
 | Arquiteto | 8º e 9º anos | [Simulado com 9 questões](../../../aulas-interativas/arquiteto/computacao/avaliacoes/computacao-arquiteto-simulado-final.json) |
 | Visionário | Ensino Médio | [Simulado com 9 questões](../../../aulas-interativas/visionario/computacao/avaliacoes/computacao-visionario-simulado-final.json) |
@@ -16,11 +16,13 @@ O simulado do Explorador tem uma questão para cada habilidade do 2º e do 3º a
 
 ## Segunda prova
 
-A segunda prova cobra as mesmas habilidades, na mesma ordem, com outros números e outras cenas. Ela serve para quem já fez a primeira e quer tentar de novo sem encontrar as perguntas que conhece. É uma biblioteca à parte. Na mesma biblioteca do simulado, ela viraria obrigatória na trilha.
+A segunda prova cobra as mesmas habilidades, na mesma ordem, com outros números e outras cenas. Ela serve para quem já fez a primeira e quer tentar de novo sem encontrar as perguntas que conhece. É a segunda variante da mesma atividade (`familia-segunda`). A trilha conta a atividade como feita com uma das duas. O título, o tempo e os temas são da atividade e valem para as duas, por isso cada questão da segunda usa o mesmo tema da primeira.
+
+No Kids, Começar abre sempre a primeira prova. Quem já entregou encontra "Fazer outra prova" na ficha e no fim do resultado. O botão abre a prova que falta. Com as duas feitas, abre a que foi entregue há mais tempo. O resultado de cada entrega continua guardado.
 
 ## Cadastro
 
-Cada arquivo importa uma biblioteca independente, com uma atividade e variantes para família e educador. Faça a prévia no Admin da faixa e acrescente a biblioteca ao fim da trilha de Computação correspondente quando o percurso estiver pronto. As avaliações têm as próprias chaves para que possam ser cadastradas sem alterar as bibliotecas em construção.
+Cada arquivo importa uma biblioteca independente, com uma atividade e variantes para família e educador. A segunda prova é mais uma variante de família. Faça a prévia no Admin da faixa e acrescente a biblioteca ao fim da trilha de Computação correspondente quando o percurso estiver pronto. As avaliações têm as próprias chaves para que possam ser cadastradas sem alterar as bibliotecas em construção.
 
 Cada questão tem um tema curto, que aparece na tela, e um porquê para cada alternativa errada. Na correção, o botão "Treinar" abre o jogo da faixa que treina aquela habilidade. O endereço de cada jogo está em `packages/member-shell/src/components/activity-library/explorador-simulado/treino-computacao.tsx`.
 

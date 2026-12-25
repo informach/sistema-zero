@@ -71,6 +71,7 @@ export const oficina = [
   'Duas cópias do cartaz',
   'A vez de imprimir',
   'Quem organiza a cabine?',
+  'Bordado do robô',
 ] as const
 export const cena = [
   'Um piso inteiro',
@@ -83,6 +84,9 @@ export const cena = [
   'Ferramenta certa',
   'Guia do visitante',
   'Revisão antes da mostra',
+  'Nossa apresentação',
+  'Confira a sugestão',
+  'Duas visitas, dois trabalhos',
 ] as const
 export const rali = [
   'Um placar confiável',

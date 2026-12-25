@@ -32,9 +32,10 @@ const posicoes = {
 } as const
 
 /** A segunda prova tem as certas em outros lugares. */
-const posicoesDaSegunda = {
+const posicoesDaSegunda: Readonly<Record<keyof typeof segundaProva, readonly number[]>> = {
   construtor: [2, 0, 3, 1, 0, 3, 1, 2, 1, 2, 3, 0, 2, 1, 3, 0, 1, 3, 2, 0],
-} as const
+}
+const temSegundaProva = (band: string): band is keyof typeof segundaProva => band in segundaProva
 
 /** Quantas questões cada encerramento tem. Vinte questões são quatro trechos de cinco. */
 const quantidades = { faisca: 6, explorador: 15, construtor: 20 } as Readonly<
@@ -46,30 +47,17 @@ const minutos = { faisca: 15, explorador: 45, construtor: 50 } as Readonly<Recor
 const revistas = new Set<string>(['explorador', 'construtor', 'arquiteto', 'visionario'])
 const check = process.argv.includes('--check')
 
-const provas = [
-  ...(Object.keys(niveis) as (keyof typeof niveis)[]).map((band) => ({
-    band,
-    segunda: false,
-    daFaixa: questoes[band] as readonly Questao[],
-    lugares: posicoes[band] as readonly number[],
-  })),
-  // A segunda prova é uma biblioteca à parte: na mesma biblioteca, ela viraria obrigatória na trilha.
-  ...(Object.keys(segundaProva) as (keyof typeof segundaProva)[]).map((band) => ({
-    band,
-    segunda: true,
-    daFaixa: segundaProva[band] as readonly Questao[],
-    lugares: posicoesDaSegunda[band] as readonly number[],
-  })),
-]
-for (const { band, segunda, daFaixa, lugares } of provas) {
+for (const band of Object.keys(niveis) as (keyof typeof niveis)[]) {
   const faisca = band === 'faisca'
-  const contentVersion = !segunda && revistas.has(band) ? 2 : 1
+  const daFaixa: readonly Questao[] = questoes[band]
+  // A segunda prova é a segunda forma da mesma atividade: a trilha conta a atividade com uma delas.
+  const segunda = temSegundaProva(band)
+    ? { questoes: segundaProva[band] as readonly Questao[], lugares: posicoesDaSegunda[band] }
+    : null
+  const contentVersion = revistas.has(band) ? 2 : 1
   const nome = AGE_BAND_DEFINITIONS[band].defaultName
-  const slug =
-    'computacao-' +
-    band +
-    (faisca ? '-desafio-final' : segunda ? '-simulado-segunda-prova' : '-simulado-final')
-  const nomeDaProva = faisca ? 'Desafio final' : segunda ? 'Segunda prova' : 'Simulado final'
+  const slug = 'computacao-' + band + (faisca ? '-desafio-final' : '-simulado-final')
+  const nomeDaProva = faisca ? 'Desafio final' : 'Simulado final'
   const title = nomeDaProva + ' de Computação'
   const objective = faisca
     ? 'Resolver situações de passos, aparelhos, segredos e cuidado no uso de telas.'
@@ -77,7 +65,13 @@ for (const { band, segunda, daFaixa, lugares } of provas) {
   const supports = faisca
     ? ['O Zappy lê a pergunta, cada carta e a dica. A criança toca na carta e já sabe se acertou.']
     : ['Leia ou ouça cada enunciado. Você pode pausar e retomar.']
-  if (daFaixa.length !== (quantidades[band] ?? 9)) throw Error('Quantidade incorreta em ' + band)
+  for (const prova of segunda ? [daFaixa, segunda.questoes] : [daFaixa])
+    if (prova.length !== (quantidades[band] ?? 9)) throw Error('Quantidade incorreta em ' + band)
+  // O tema e o código são da atividade e valem para as duas provas.
+  if (
+    segunda?.questoes.some((q, i) => q.tema !== daFaixa[i]!.tema || q.codigo !== daFaixa[i]!.codigo)
+  )
+    throw Error('A segunda prova tem outro tema ou outra habilidade em ' + band)
   const { minAge, maxAge } = AGE_BAND_DEFINITIONS[band]
   const [from, to] = niveis[band]
   const criteria = daFaixa.map(({ codigo, tema }, i) => ({
@@ -89,65 +83,83 @@ for (const { band, segunda, daFaixa, lugares } of provas) {
     requiresAuthorialChange: false,
     ruleRef: 'interactive-response-v1',
   }))
-  const steps = daFaixa.map((questao, i) => {
-    const { codigo, enunciado, certa, erradas, comoPensar } = questao
-    for (const code of [codigo, ...(questao.outras ?? [])]) {
-      const skill = findBnccSkill(code)
-      if (
-        skill?.document !== 'computacao' ||
-        (band === 'realizador' ? !skill.years.includes('em') : !bnccSkillAppliesToBand(skill, band))
-      ) {
-        throw Error('Referência fora da faixa: ' + code + ' / ' + band)
+  const passosDe = (prova: readonly Questao[], lugares: readonly number[], daSegunda = false) =>
+    prova.map((questao, i) => {
+      const { codigo, enunciado, certa, erradas, comoPensar } = questao
+      for (const code of [codigo, ...(questao.outras ?? [])]) {
+        const skill = findBnccSkill(code)
+        if (
+          skill?.document !== 'computacao' ||
+          (band === 'realizador'
+            ? !skill.years.includes('em')
+            : !bnccSkillAppliesToBand(skill, band))
+        ) {
+          throw Error('Referência fora da faixa: ' + code + ' / ' + band)
+        }
       }
-    }
-    if (new Set([certa, ...erradas.map(([texto]) => texto)]).size !== (faisca ? 3 : 4))
-      throw Error('Alternativas repetidas ou ausentes: ' + codigo)
-    const options = erradas.map(([texto]) => texto)
-    const position = lugares[i]!
-    options.splice(position, 0, certa)
-    const answerId = 'opcao-' + (position + 1)
-    const choices = options.map((label, index) => ({ id: 'opcao-' + (index + 1), label }))
-    if (!faisca) choices.push({ id: 'blank', label: 'Deixar em branco' })
-    const feedbackByChoiceId = Object.fromEntries(
-      choices
-        .filter(({ id }) => id !== answerId)
-        .map(({ id, label }) => [
-          id,
-          id === 'blank' ? 'Ficou em branco.' : erradas.find(([texto]) => texto === label)![1],
-        ]),
-    )
-    return {
-      key: criteria[i]!.key,
-      title: (faisca ? 'Situação ' : 'Questão ') + (i + 1),
-      learnerDocument: null,
-      workspace: {
-        kind: 'interactive',
-        interaction: faisca
-          ? rodadaDoDesafio(i, position)
-          : {
-              version: 1,
-              kind: 'choice',
-              prompt: enunciado,
-              hints: [],
-              ...(questao.desenho ? { figure: questao.desenho } : {}),
-              config: { choices },
-              solution: { answerId, explanation: comoPensar, feedbackByChoiceId },
-            },
-      },
-      criterionKeys: [criteria[i]!.key],
-      assets: [],
-      learning: {
-        skillKey: codigo,
-        problemFamilyKey:
-          (faisca ? slug : 'simulado-' + band + ':computacao' + (segunda ? '-2' : '')) +
-          ':q-' +
-          (i + 1),
-        purpose: faisca ? 'guided-practice' : 'assessment',
-        domain: 'common',
-        sourceItemId: slug + ':q-' + (i + 1),
-      },
-    }
-  })
+      if (new Set([certa, ...erradas.map(([texto]) => texto)]).size !== (faisca ? 3 : 4))
+        throw Error('Alternativas repetidas ou ausentes: ' + codigo)
+      const options = erradas.map(([texto]) => texto)
+      const position = lugares[i]!
+      options.splice(position, 0, certa)
+      const answerId = 'opcao-' + (position + 1)
+      const choices = options.map((label, index) => ({ id: 'opcao-' + (index + 1), label }))
+      if (!faisca) choices.push({ id: 'blank', label: 'Deixar em branco' })
+      const feedbackByChoiceId = Object.fromEntries(
+        choices
+          .filter(({ id }) => id !== answerId)
+          .map(({ id, label }) => [
+            id,
+            id === 'blank' ? 'Ficou em branco.' : erradas.find(([texto]) => texto === label)![1],
+          ]),
+      )
+      return {
+        key: criteria[i]!.key,
+        title: (faisca ? 'Situação ' : 'Questão ') + (i + 1),
+        learnerDocument: null,
+        workspace: {
+          kind: 'interactive',
+          interaction: faisca
+            ? rodadaDoDesafio(i, position)
+            : {
+                version: 1,
+                kind: 'choice',
+                prompt: enunciado,
+                hints: [],
+                ...(questao.desenho ? { figure: questao.desenho } : {}),
+                config: { choices },
+                solution: { answerId, explanation: comoPensar, feedbackByChoiceId },
+              },
+        },
+        criterionKeys: [criteria[i]!.key],
+        assets: [],
+        learning: {
+          skillKey: codigo,
+          problemFamilyKey:
+            (faisca ? slug : 'simulado-' + band + ':computacao' + (daSegunda ? '-2' : '')) +
+            ':q-' +
+            (i + 1),
+          purpose: faisca ? 'guided-practice' : 'assessment',
+          domain: 'common',
+          sourceItemId: slug + (daSegunda ? ':segunda' : '') + ':q-' + (i + 1),
+        },
+      }
+    })
+  const steps = passosDe(daFaixa, posicoes[band])
+  const formas = [
+    { key: 'familia', audience: 'home', title, steps },
+    ...(segunda
+      ? [
+          {
+            key: 'familia-segunda',
+            audience: 'home',
+            title: 'Segunda prova de Computação',
+            steps: passosDe(segunda.questoes, segunda.lugares, true),
+          },
+        ]
+      : []),
+    { key: 'educador', audience: 'professional', title, steps },
+  ]
   const codes = [
     ...new Set([
       ...daFaixa.map(({ codigo }) => codigo),
@@ -217,8 +229,8 @@ for (const { band, segunda, daFaixa, lugares } of provas) {
             trackKeys: [],
             stage: faisca ? 'practice' : 'assessment',
           },
-          variants: (['home', 'professional'] as const).map((audience) => ({
-            key: audience === 'home' ? 'familia' : 'educador',
+          variants: formas.map(({ key, audience, title, steps }) => ({
+            key,
             title,
             modality: 'interactive',
             interactionPolicy: { mode: faisca ? 'mastery' : 'assessment' },

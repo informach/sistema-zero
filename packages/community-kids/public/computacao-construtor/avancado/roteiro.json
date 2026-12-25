@@ -527,7 +527,53 @@
     "edge": "Uma quantidade fixa pode deixar uma parte sem piso. Use a borda como condição de parada.",
     "run": "Acompanhe a execução do programa.",
     "record": "Revise o campo marcado. Ele pede um número, uma palavra ou uma resposta de sim ou não?",
-    "order": "Toque no primeiro passo errado para retirá-lo. Reorganize o que vem depois.",
+    "veja": {
+      "1": "Veja os horários na ordem da sua lista.",
+      "3": "Veja as equipes trabalhando na ordem do seu plano.",
+      "4": "Veja até onde as setas levam.",
+      "10": "Veja os quadros na ordem que você montou."
+    },
+    "assista": "Veja o vídeo até o fim.",
+    "ordem": {
+      "1": [
+        [
+          "Música abre às 10 horas. Uma banca abre antes dela.",
+          "",
+          "Livros abre às 9 horas. Uma banca abre antes dela."
+        ],
+        ["Música abre às 10 horas. A outra banca que falta abre antes dela."]
+      ],
+      "2": [
+        [
+          "A recepção indicou o caminho sem olhar o ingresso. Ele podia estar vencido.",
+          "",
+          "A data está escrita no ingresso, e a recepção ainda não leu o ingresso."
+        ],
+        ["A recepção indicou o caminho sem verificar a data. O ingresso podia estar vencido."]
+      ],
+      "3": [
+        [
+          "O teste do som veio primeiro, mas a sala 2 ainda está sem palco.",
+          "O aviso saiu primeiro, mas a sala 2 ainda está sem palco."
+        ],
+        ["", "O aviso saiu antes do teste. Ninguém sabe ainda se o som funciona."]
+      ],
+      "10": [
+        [
+          "O primeiro quadro é a capa. “Faltava água no calor” é o problema.",
+          "",
+          "O primeiro quadro é a capa. “Obrigado por ouvir!” é o fim.",
+          "O primeiro quadro é a capa. “Fizemos um bebedouro” é a solução."
+        ],
+        [
+          "",
+          "",
+          "O segundo quadro é o problema. “Obrigado por ouvir!” é o fim.",
+          "O segundo quadro é o problema. “Fizemos um bebedouro” é a solução."
+        ],
+        ["", "", "O terceiro quadro é a solução. “Obrigado por ouvir!” é o fim."]
+      ]
+    },
     "matrix": "Essa casa não é a de Arte. Leia o nome que está nela.",
     "graph": "Por Livros você chega à Saída, e não a Arte.",
     "loop": "A regra olhou uma pessoa só. Quem ainda está esperando?",

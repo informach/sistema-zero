@@ -2,6 +2,10 @@
 
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
 import type { ActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
+import type {
+  AcaoDaProva,
+  AcharOutraProva,
+} from '@sistemazero/member-shell/components/activity-library/explorador-simulado/outra-prova'
 import {
   AberturaDoSimulado,
   SimuladoDoExplorador,
@@ -34,11 +38,14 @@ export function SimuladoDoConstrutorNaTentativa({
   api,
   back,
   pularAbertura,
+  outraProva,
 }: {
   initial: ActivityPlayerView
   api: ActivityPlayerApi
   back: string
   pularAbertura: boolean
+  /** O "Fazer outra prova" do fim do resultado. */
+  outraProva?: AcharOutraProva
 }) {
   const router = useRouter()
   return (
@@ -58,20 +65,26 @@ export function SimuladoDoConstrutorNaTentativa({
               : jogosDeMatematica('construtor', prova.niveis)
         }
         abrirTreino={(href) => router.push(href)}
+        outraProva={outraProva}
       />
     </TelaDoSimulado>
   )
 }
 
-/** A ficha do simulado do Construtor: a abertura, com Começar, Continuar ou Ver o resultado. */
+/**
+ * A ficha do simulado do Construtor: a abertura, com Começar, Continuar ou Ver o resultado. Com a
+ * prova entregue e outra forma para fazer, "Fazer outra prova" vem ao lado.
+ */
 export function SimuladoDoConstrutorNaFicha({
   content,
   acao,
+  outraProva,
   mensagem,
   back,
 }: {
   content: ActivityPlayerView['content']
-  acao: { rotulo: string; onClick: () => void; disabled?: boolean } | null
+  acao: AcaoDaProva | null
+  outraProva?: AcaoDaProva | null
   mensagem: string | null
   back: string
 }) {
@@ -82,6 +95,7 @@ export function SimuladoDoConstrutorNaFicha({
         faixa="construtor"
         content={content}
         acao={acao}
+        outraProva={outraProva}
         mensagem={mensagem}
         onSair={() => router.push(back)}
       />

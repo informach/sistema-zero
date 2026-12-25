@@ -258,6 +258,36 @@ test.each([
   expect(enganosDoResultado(simulado, correcao)[0]).toBe('Para rever: questão 2')
 })
 
+test('a segunda prova é outra forma da mesma atividade e abre na mesma casca, em quatro trechos de cinco, com o jogo de cada questão', () => {
+  const publicacao = publicacaoDaFaixa('construtor')
+  expect(publicacao.variants.map(({ audience }) => audience)).toEqual([
+    'home',
+    'home',
+    'professional',
+  ])
+  const aberta = tentativaDoSimulado(publicacao, { variante: 1 }).view()
+  // O EF05CO011 tem três dígitos na BNCC: ele também diz a faixa e também some do tema.
+  expect(faixaDoSimulado(aberta.content)).toBe('construtor')
+  const simulado = lerSimulado(aberta.content)
+  if (!simulado) throw Error('A segunda prova não abriu')
+  // O nome da forma diz qual prova é.
+  expect(simulado.titulo).toBe('Segunda prova de Computação')
+  expect(simulado.trechos.map(({ inicio, fim }) => [inicio, fim])).toEqual([
+    [0, 4],
+    [5, 9],
+    [10, 14],
+    [15, 19],
+  ])
+  expect(simulado.questoes.map(({ tema }) => tema).join(' ')).not.toMatch(/CO\d/)
+  const primeira = lerSimulado(tentativaDoSimulado(publicacao).view().content)
+  expect(primeira?.questoes).toHaveLength(20)
+  expect(primeira?.questoes.map(({ enunciado }) => enunciado)).not.toEqual(
+    simulado.questoes.map(({ enunciado }) => enunciado),
+  )
+  const entregue = tentativaDoSimulado(publicacao, { variante: 1, respostas: ['blank'] }).view()
+  expect(corrigir(simulado, entregue)?.every(({ jogo }) => jogo)).toBe(true)
+})
+
 test('Computação do Arquiteto ao Realizador: sem conta, sem meta e com a consulta das palavras', () => {
   const simulado = lerSimulado(tentativaDoSimulado(publicacaoDaFaixa('visionario')).view().content)
   if (!simulado) throw Error('O simulado não abriu')

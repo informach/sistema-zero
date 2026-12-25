@@ -224,3 +224,12 @@ test('o painel associa as evidências das habilidades ao intermediário', () => 
       expect(lesson?.[5]).toEqual(roteiro.evidence[i]!)
     }
 })
+
+test('o caminho do pedido fora de ordem diz o que faltou antes', () => {
+  for (const [n, v] of [
+    [0, 1],
+    [0, 2],
+    [1, 2],
+  ] as const)
+    expect(roteiro.msg.first[n]?.[v]).toMatch(/\S.+[.]$/)
+})

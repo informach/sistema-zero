@@ -37,6 +37,7 @@ import {
   type Simulado,
   trechoQueTerminaEm,
 } from './modelo'
+import type { AcharOutraProva } from './outra-prova'
 import type { NivelDoJogo } from './treino-computacao'
 import { niveisDoTreino } from './treino-matematica'
 
@@ -155,6 +156,8 @@ export type PropsDoSimulado = Readonly<{
     }>,
   ) => Promise<TreinosDoSimulado>
   abrirTreino?: (href: string) => void
+  /** Outra prova da mesma atividade, procurada quando o resultado aparece (por enquanto, só o Construtor). */
+  outraProva?: AcharOutraProva
   /** O relógio da medição, em milissegundos (`performance.now`); os testes passam um falso. */
   relogio?: () => number
 }>

@@ -2233,7 +2233,7 @@ async function assistir(replay) {
   busy = true
   error = -1
   s.phase = 0
-  feedback(msg.run, '', false)
+  feedback(msg.assista, '', false)
   for (let i = 1; i <= 3; i++) {
     s.phase = i
     render()
@@ -2568,7 +2568,7 @@ async function simulate(replay = false) {
   busy = true
   s.phase = 0
   error = -1
-  feedback(msg.run, '', false)
+  feedback(msg.veja[id] ?? msg.run, '', false)
   const [a, b] = s.picks
   let reason = null,
     mark = -1,
@@ -2608,7 +2608,7 @@ async function simulate(replay = false) {
     const n = s.list.findIndex((v, i) => v !== expected[i])
     count = n < 0 ? expected.length : n
     if (n >= 0) {
-      reason = id === 4 ? msg.route : msg.order
+      reason = id === 4 ? msg.route : msg.ordem[id][n][s.list[n]]
       mark = id === 4 ? 'a' + n : n
     }
   }

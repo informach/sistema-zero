@@ -739,7 +739,7 @@ async function animate(fn, count, done, ms = 430) {
   busy = true
   bad = ''
   tone = ''
-  say = msg.run
+  say = msg.veja[mode()] ?? (id > 5 ? msg.efeito : msg.run)
   render()
   for (let i = 0; i < count; i++) {
     await new Promise((resolve) =>

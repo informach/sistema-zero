@@ -35,10 +35,7 @@ const nomeDa = (band: string, segunda: boolean) => band + (segunda ? ' · segund
 for (const [band, segunda, daFaixa] of provas) {
   test('encerramento de Computação · ' + nomeDa(band, segunda), () => {
     const faisca = band === 'faisca'
-    const slug =
-      'computacao-' +
-      band +
-      (faisca ? '-desafio-final' : segunda ? '-simulado-segunda-prova' : '-simulado-final')
+    const slug = 'computacao-' + band + (faisca ? '-desafio-final' : '-simulado-final')
     const file = resolve(
       import.meta.dir,
       '../../../aulas-interativas',
@@ -56,7 +53,14 @@ for (const [band, segunda, daFaixa] of provas) {
     const { content, issues } = diagnoseActivityDraft(draft, manifest.library)
     if (!content) throw Error(JSON.stringify(issues))
     expect(content.record).toMatchObject({ ageBand: band, learningArea: 'computacao' })
-    expect(content.variants.map((variant) => variant.audience)).toEqual(['home', 'professional'])
+    // A segunda prova é a segunda forma de casa. A biblioteca segue com uma atividade só.
+    const chaves = manifest.activities[0]!.content.variants.map(({ key }) => key)
+    expect(chaves).toEqual(
+      band in segundaProva ? ['familia', 'familia-segunda', 'educador'] : ['familia', 'educador'],
+    )
+    expect(content.variants.map((variant) => variant.audience)).toEqual(
+      chaves.map((key) => (key === 'educador' ? 'professional' : 'home')),
+    )
     expect(content.curricularReferences.map((ref) => ref.code)).toEqual([
       ...new Set([
         ...daFaixa.map(({ codigo }) => codigo),
@@ -73,7 +77,11 @@ for (const [band, segunda, daFaixa] of provas) {
             : bnccSkillAppliesToBand(skill, band)),
       ).toBe(true)
     }
-    for (const variant of content.variants) {
+    const formas = content.variants.filter(
+      (_, i) => (chaves[i] === 'familia-segunda') === segunda && chaves[i],
+    )
+    expect(formas).toHaveLength(segunda ? 1 : 2)
+    for (const variant of formas) {
       expect(deriveCompletionPolicy(content, variant.id)?.interactionMode).toBe(
         faisca ? 'mastery' : 'assessment',
       )
@@ -168,7 +176,7 @@ for (const [band, segunda, daFaixa] of provas) {
   test('a prova cobre todas as habilidades · ' + nomeDa(band, segunda), () => {
     // O Explorador cobra as do 2º e do 3º ano; as do 1º ao 5º (EF15) entram no Construtor.
     const daBncc = bnccSkillsForBand(band)
-      .filter(({ document, code }) => document === 'computacao')
+      .filter(({ document }) => document === 'computacao')
       .map(({ code }) => code)
       .filter((code) => band !== 'explorador' || !code.startsWith('EF15'))
     const cobradas = daFaixa.flatMap(({ codigo, outras }) => [codigo, ...(outras ?? [])])
@@ -188,6 +196,8 @@ test('a segunda prova cobra o mesmo, na mesma ordem, sem repetir pergunta nem re
     const codigos = (prova: readonly Questao[] = []) =>
       prova.map(({ codigo, outras }) => [codigo, ...(outras ?? [])])
     expect(codigos(segunda)).toEqual(codigos(primeira))
+    // Os critérios são da atividade: o tema da tela vale para as duas.
+    expect(segunda?.map(({ tema }) => tema)).toEqual(primeira?.map(({ tema }) => tema))
     for (const [i, questao] of (segunda ?? []).entries()) {
       expect(questao.enunciado).not.toBe(primeira?.[i]?.enunciado)
       expect(questao.certa).not.toBe(primeira?.[i]?.certa)

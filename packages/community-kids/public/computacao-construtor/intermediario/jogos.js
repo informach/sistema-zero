@@ -2232,7 +2232,7 @@ async function simulate(replay = false) {
           v,
         ]
     } else if (v !== i) {
-      fault = [id === 9 ? msg.busy : r ? msg.ordered : msg.first, i]
+      fault = [id === 9 ? msg.busy : r ? msg.ordered : msg.first[i][v], i]
       break
     }
     s.phase = i + 1

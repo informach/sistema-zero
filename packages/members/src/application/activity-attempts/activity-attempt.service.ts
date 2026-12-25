@@ -114,6 +114,7 @@ type Repository = Pick<
   | 'libraryProgress'
   | 'listAttempts'
   | 'openForLearner'
+  | 'historyForLearner'
   | 'insertAttempt'
   | 'casAttempt'
   | 'touchWorking'
@@ -515,6 +516,31 @@ export class ActivityAttemptService {
         ? [open]
         : []
       : await this.deps.repository.listAttempts(learner.profileId)
+    const cards = await this.cards(attempts)
+    learner.assertCurrent()
+    return cards
+  }
+
+  /**
+   * O histórico de uma atividade: a tentativa aberta, se houver, e a última entrega de cada forma,
+   * da mais nova para a mais antiga. É o que a ficha da prova usa para mostrar o resultado e
+   * oferecer a outra prova.
+   */
+  async history(
+    input: ActivityLearnerInput,
+    activityId: string,
+  ): Promise<readonly ActivityAttemptCard[]> {
+    const learner = await this.learner(input)
+    const attempts = await this.deps.repository.historyForLearner(learner, activityId)
+    const cards = await this.cards(attempts, true)
+    learner.assertCurrent()
+    return cards
+  }
+
+  private async cards(
+    attempts: readonly AttemptRecord[],
+    comForma = false,
+  ): Promise<ActivityAttemptCard[]> {
     const titles = new Map<string, string>()
     const cards: ActivityAttemptCard[] = []
     for (const attempt of attempts) {
@@ -531,9 +557,9 @@ export class ActivityAttemptService {
         state: attempt.state,
         sharedSessionId: attempt.sharedSessionId,
         updatedAt: attempt.updatedAt.toISOString(),
+        ...(comForma ? { variantId: attempt.variantId } : {}),
       })
     }
-    learner.assertCurrent()
     return cards
   }
 

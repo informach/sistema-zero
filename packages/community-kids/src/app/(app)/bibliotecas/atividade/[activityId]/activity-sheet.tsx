@@ -1,10 +1,12 @@
 'use client'
 
 import {
+  type ActivityAttemptCard,
   ActivityAttemptCardSchema,
   type LearnerLibraryAccessSchema,
 } from '@sistemazero/core/activity-attempts'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
+import { proximaProva } from '@sistemazero/member-shell/components/activity-library/outra-prova'
 import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Button } from '@sistemazero/ui/button'
@@ -56,8 +58,9 @@ type HomeData = {
   attempts: {
     attemptId: string
     activityId: string
-    state: string
+    state: ActivityAttemptCard['state']
     sharedSessionId: string | null
+    variantId?: string
   }[]
 }
 const OPEN = new Set(['created', 'in_progress', 'paused', 'ready_for_review'])
@@ -160,7 +163,10 @@ export function ActivitySheet(props: {
         fetch(`/api/bibliotecas/fichas/${props.activityId}/${props.revisionId}${query}`, {
           cache: 'no-store',
         }),
-        fetch(`/api/bibliotecas/tentativas?activityId=${props.activityId}`, { cache: 'no-store' }),
+        // Com `history`, vêm também as entregas, da mais nova para a mais antiga.
+        fetch(`/api/bibliotecas/tentativas?activityId=${props.activityId}&history=true`, {
+          cache: 'no-store',
+        }),
       ])
       const sheetBody = (await sheetResponse.json().catch(() => null)) as
         | (Sheet & { error?: { message?: string } })
@@ -225,9 +231,8 @@ export function ActivitySheet(props: {
   const content = sheet.content
   const variantPending = variantId !== null && content.variantId !== variantId
 
-  async function start(level?: number) {
-    if (!license || variantPending || !current.current.mounted || current.current.scope !== scope)
-      return
+  async function start(level?: number, forma = variantPending ? null : content.variantId) {
+    if (!license || !forma || !current.current.mounted || current.current.scope !== scope) return
     const epoch = ++current.current.epoch,
       request = new AbortController()
     current.current.request?.abort()
@@ -246,7 +251,7 @@ export function ActivitySheet(props: {
         body: JSON.stringify({
           operationId: crypto.randomUUID(),
           revisionId: sheet?.revisionId,
-          variantId: content.variantId,
+          variantId: forma,
           origin: { kind: 'family_library', libraryLicenseId: license.libraryLicenseId },
         }),
       })
@@ -270,21 +275,23 @@ export function ActivitySheet(props: {
 
   // O Simulado do Explorador (e o do Construtor, o do Inventor, o do Arquiteto e o do Visionário, nas cascas deles): a ficha é a
   // abertura do protótipo. Começar e Continuar abrem já na questão (`?rodada=1`); a prova entregue
-  // abre o resultado (uma tentativa só conta).
-  const simuladoDoConstrutor = sheet.variants.length <= 1 && ehSimuladoDoConstrutor(content)
-  const simuladoDoInventor = sheet.variants.length <= 1 && ehSimuladoDoInventor(content)
-  const simuladoDoArquiteto = sheet.variants.length <= 1 && ehSimuladoDoArquiteto(content)
-  const simuladoDoVisionario = sheet.variants.length <= 1 && ehSimuladoDoVisionario(content)
-  const simuladoDoRealizador = sheet.variants.length <= 1 && ehSimuladoDoRealizador(content)
+  // abre o resultado (uma tentativa só conta). No Construtor, a segunda prova é outra forma da
+  // mesma atividade: Começar abre a primeira, e "Fazer outra prova" só aparece depois da entrega.
+  const umaForma = sheet.variants.length <= 1
+  const simuladoDoConstrutor = ehSimuladoDoConstrutor(content)
+  const simuladoDoInventor = umaForma && ehSimuladoDoInventor(content)
+  const simuladoDoArquiteto = umaForma && ehSimuladoDoArquiteto(content)
+  const simuladoDoVisionario = umaForma && ehSimuladoDoVisionario(content)
+  const simuladoDoRealizador = umaForma && ehSimuladoDoRealizador(content)
   if (
-    sheet.variants.length <= 1 &&
-    (ehSimuladoDoExplorador(content) ||
-      simuladoDoConstrutor ||
-      simuladoDoInventor ||
-      simuladoDoArquiteto ||
-      simuladoDoVisionario ||
-      simuladoDoRealizador)
+    simuladoDoConstrutor ||
+    simuladoDoInventor ||
+    simuladoDoArquiteto ||
+    simuladoDoVisionario ||
+    simuladoDoRealizador ||
+    (umaForma && ehSimuladoDoExplorador(content))
   ) {
+    const podeComecar = !!license && !sheet.withdrawn
     const entregue = home.attempts.find(
       (attempt) =>
         attempt.activityId === sheet.activityId &&
@@ -301,18 +308,28 @@ export function ActivitySheet(props: {
             rotulo: 'Ver o resultado',
             onClick: () => router.push(enderecoDaTentativa(entregue.attemptId, origin)),
           }
-        : license && !sheet.withdrawn
+        : podeComecar
           ? {
               rotulo: busy ? 'Abrindo…' : 'Começar',
-              onClick: () => void start(0),
+              onClick: () => void start(0, sheet.variants[0]?.id),
               disabled: busy || variantPending,
             }
           : null
+    const outra =
+      !open && entregue && podeComecar ? proximaProva(sheet.variants, home.attempts) : null
+    const outraProva = outra
+      ? {
+          rotulo: busy ? 'Abrindo…' : 'Fazer outra prova',
+          onClick: () => void start(0, outra),
+          disabled: busy,
+        }
+      : null
     const mensagem = message ?? (acao ? null : 'Este simulado não abre agora. Chame um adulto.')
     return simuladoDoConstrutor ? (
       <SimuladoDoConstrutorNaFicha
         content={content}
         acao={acao}
+        outraProva={outraProva}
         mensagem={mensagem}
         back={back.href}
       />
