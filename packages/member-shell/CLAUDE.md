@@ -832,6 +832,9 @@ O Estúdio, o Pinta e o Molda da aula têm a mesma moldura, em `components/ativi
 `OutraVersao` (duas cartas com a hora) e `Pergunta` (Recomeçar, Trazer). Cada uma tem a versão do Kids,
 nas peças do design system (`usePecasDoKids()`), e a das outras comunidades. O bloco só diz o que
 acontece; botão ou janela nova entra nessa pasta, nunca dentro de um dos três blocos.
+A entrega pela galeria mora lá também: `EntregaPelaGaleria` (o convite) e `JanelaDaGaleria` (escolher e
+enviar), usadas pela galeria de sempre (`LessonGalleryDelivery`) e pelos trabalhos da aula da escola
+(`LessonGalleryWorks`).
 
 - No Explorador, com o Estúdio na tela toda, os botões da aula entram na barra do próprio Estúdio
   (`StudioHostChrome.actions`) e o selo "Guardado" vai junto. Fora da tela toda, ficam na linha do

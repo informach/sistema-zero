@@ -21,6 +21,9 @@ O design system "Sistema Zero Kids" (fonte: `docs/propostas/padrao-plataforma-20
 - **Janela, festa ou recado?** `Janela` pergunta ou responde por cima da tela; `Festa` comemora o que é
   raro, em tela cheia, e vira cartão do Arquiteto em diante (os prêmios vão em `Ganhos`); `Recado` ocupa
   o lugar do que faltou, e com `daPagina` é a página inteira.
+- **`dialog:modal` tem `z-index` de propósito.** O navegador já põe a janela por cima de tudo, mas a barra
+  que divide as colunas da aula (`react-resizable-panels`) ouve o toque na página inteira e só o devolve a
+  quem declara estar acima dela. Sem isso, a faixa da janela em cima da barra não responde.
 - **A cor do botão vem do papel** (`seguir` amarelo, `terminar` verde, `denovo` e `projeto` azul,
   `adulto` marinho, `tirar` vermelho, `outro` branco). A tela não passa cor, letra nem altura:
   `className` só posiciona.

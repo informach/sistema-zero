@@ -7,7 +7,7 @@ await runSchoolTabletBrowser(
   async ({ page, origin, artifacts, assertFonts }) => {
     await page.goto(`${origin}/escola/atividades`)
     await page.getByRole('heading', { name: 'Da escola' }).waitFor()
-    await page.getByText('Biblioteca Escolar · Pizzaria das frações').waitFor()
+    await page.getByRole('heading', { name: 'Biblioteca Escolar · Pizzaria das frações' }).waitFor()
     await captureWidths(page, artifacts, assertFonts, 'tablet-para-fazer')
     // Marco B (B3): em casa, a página "Para fazer" (Da escola, Da família e Continuar), sem as abas
     // nem as bibliotecas (a atividade abre pela trilha).
