@@ -332,7 +332,7 @@ function BlockScope({
             className="min-h-11 underline"
             onClick={() => save(seconds.current)}
           >
-            Tentar novamente
+            Tentar de novo
           </button>
         </p>
       )}
@@ -1410,7 +1410,7 @@ function LessonSectionsContent({
               )
           }}
         >
-          Tentar novamente
+          Tentar de novo
         </button>
       )}
     </p>

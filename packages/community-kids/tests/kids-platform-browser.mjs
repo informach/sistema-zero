@@ -282,7 +282,7 @@ await runKidsComponentBrowser(
       assert.equal(navigations.length, beforeNavigation + 2)
       // O resultado anterior é desmontado na troca otimista. Use a ação da
       // própria mensagem e espere o registro no servidor, não só a troca local.
-      const retry = page.getByRole('alert').getByRole('button', { name: 'Tentar novamente' })
+      const retry = page.getByRole('alert').getByRole('button', { name: 'Tentar de novo' })
       const registered = page.waitForResponse(
         (r) => r.url().endsWith('/faisca-navigation/navigation') && r.ok(),
       )

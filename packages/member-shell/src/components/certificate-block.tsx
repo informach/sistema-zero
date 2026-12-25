@@ -184,7 +184,7 @@ function CertificateBlockForTarget({
           disabled={sessionChanged}
           onClick={relerEstado}
         >
-          Tentar novamente
+          Tentar de novo
         </button>
       </p>
     )

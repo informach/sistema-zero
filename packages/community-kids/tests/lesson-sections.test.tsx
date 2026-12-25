@@ -956,7 +956,7 @@ describe('aula por seções', () => {
     expect(screen.getByRole('heading', { name: /Preparar/ })).toBeTruthy()
     expect(screen.getByText('1 de 3 seções concluídas · 33,3%')).toBeTruthy()
     fail = false
-    fireEvent.click(screen.getByRole('button', { name: 'Tentar novamente' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
     await screen.findByRole('heading', { name: 'Observar' })
     expect(input.isConnected).toBe(true)
     expect(screen.getByRole('button', { name: 'Próxima parte' }).hasAttribute('disabled')).toBe(
@@ -1290,7 +1290,7 @@ describe('aula por seções', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Próxima parte' }))
     const aviso = await screen.findByRole('alert')
     expect(aviso.textContent).toContain('O perfil mudou. Abra a aula de novo.')
-    expect(screen.queryByRole('button', { name: 'Tentar novamente' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Tentar de novo' })).toBeNull()
   })
 
   test('a troca de seção sobrevive ao fechamento da aba', async () => {
