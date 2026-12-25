@@ -10,6 +10,7 @@ import { cn } from '../../../../lib/cn'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import { BALOO, BotaoDaCena, COR, em, NUNITO, Quadro, SOMBRA_ERRADO, useRetrato } from './m1-pecas'
 import type { ExploradorGameProps } from './tipos'
+import { FiguraDoTrem } from './trem-figuras'
 
 /**
  * E02 · O trem que se repete (protótipo `E02-Trem`). O trem (R1 e o brinquedo do cartão): os
@@ -19,26 +20,6 @@ import type { ExploradorGameProps } from './tipos'
  */
 export function TremView(props: ExploradorGameProps<'trem'>) {
   return props.config.stage === 'desenho' ? <Reta {...props} /> : <Trem {...props} />
-}
-
-/** As figuras do trem e do cartão (viewBox 60 × 60), com as cores do protótipo. */
-export const FIGURAS: Record<TremShape, { d: string; cor: string }> = {
-  estrela: {
-    d: 'M30 5l7.4 15 16.6 2.3-12 11.6 2.9 16.4L30 42.5l-14.9 7.8 2.9-16.4-12-11.6 16.6-2.3z',
-    cor: '#ffc02e',
-  },
-  bola: { d: 'M30 8a22 22 0 1 0 0.01 0z', cor: '#f368a6' },
-  quadrado: { d: 'M10 10h40v40H10z', cor: '#0f9a55' },
-  triangulo: { d: 'M30 6l25 45H5z', cor: '#ff8a3d' },
-  coracao: {
-    d: 'M30 52C12 40 4 30 4 20a12 12 0 0 1 26-6a12 12 0 0 1 26 6c0 10-8 20-26 32z',
-    cor: '#e0413a',
-  },
-}
-
-function FiguraPath({ shape }: Readonly<{ shape: TremShape }>) {
-  const f = FIGURAS[shape]
-  return <path d={f.d} fill={f.cor} stroke={COR.tinta} strokeWidth="3" strokeLinejoin="round" />
 }
 
 const vx = (i: number) => 128 + i * 84
@@ -320,7 +301,7 @@ function Trem({
                   />
                   {shape ? (
                     <g transform="translate(14 17) scale(0.83)">
-                      <FiguraPath shape={shape} />
+                      <FiguraDoTrem shape={shape} />
                     </g>
                   ) : null}
                   <circle cx="20" cy="98" r="11" fill={COR.tinta} />
@@ -389,7 +370,7 @@ function Trem({
                 viewBox="0 0 60 60"
                 aria-hidden="true"
               >
-                <FiguraPath shape={shape} />
+                <FiguraDoTrem shape={shape} />
               </svg>
             </button>
           )
@@ -778,7 +759,7 @@ export function TremCartao({
           130 + i * 110,
           i + 1,
           <g transform="translate(18 18)">
-            <FiguraPath shape={shape} />
+            <FiguraDoTrem shape={shape} />
           </g>,
         ),
       )}

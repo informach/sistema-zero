@@ -3,7 +3,6 @@
 import {
   type ExploradorArrow,
   type ExploradorBootDirection,
-  type ExploradorShape,
   FAISCA_CARD_LETTERS,
   type FaiscaCardOption,
   type FaiscaGameConfig,
@@ -18,6 +17,7 @@ import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import { BICHO } from './av-c-comum'
 import { BEAD_HEX } from './counting-games'
 import { FiguraDoAno } from './explorador/ano-figuras'
+import { FiguraDoTrem } from './explorador/trem-figuras'
 import { Dots, FAISCA_DAY_STYLE, FAISCA_PERSON_STYLE } from './faisca-game-kit'
 import { FiguraPlano, PecasPlano } from './plano-pecas'
 
@@ -467,7 +467,11 @@ function OptionDrawing({
       )
     }
     case 'forma':
-      return <FormaDrawing shape={option.shape} />
+      return (
+        <svg viewBox="0 0 60 60" className="size-14" aria-hidden="true">
+          <FiguraDoTrem shape={option.shape} />
+        </svg>
+      )
     case 'seta':
       return <SetaDrawing arrow={option.arrow} />
     case 'caixa':
@@ -500,38 +504,6 @@ function OptionDrawing({
     case 'bota':
       return <BotaDrawing aponta={option.aponta} espelhada={option.espelhada} />
   }
-}
-
-/** Formas do Explorador (cartões do E02): desenho simples, cor própria. */
-function FormaDrawing({ shape }: Readonly<{ shape: ExploradorShape }>) {
-  const fill = SHAPE_HEX[shape]
-  return (
-    <svg viewBox="0 0 40 40" className="size-14" aria-hidden="true">
-      {shape === 'bola' ? <circle cx={20} cy={20} r={15} fill={fill} /> : null}
-      {shape === 'quadrado' ? <rect x={6} y={6} width={28} height={28} rx={3} fill={fill} /> : null}
-      {shape === 'triangulo' ? <polygon points="20,5 36,34 4,34" fill={fill} /> : null}
-      {shape === 'estrela' ? (
-        <polygon
-          points="20,3 24.7,14.5 37,15.3 27.5,23.2 30.6,35.3 20,28.6 9.4,35.3 12.5,23.2 3,15.3 15.3,14.5"
-          fill={fill}
-        />
-      ) : null}
-      {shape === 'coracao' ? (
-        <path
-          d="M20 35 C6 25 3 17 7 11 C11 5 18 7 20 12 C22 7 29 5 33 11 C37 17 34 25 20 35 Z"
-          fill={fill}
-        />
-      ) : null}
-    </svg>
-  )
-}
-
-const SHAPE_HEX: Record<ExploradorShape, string> = {
-  estrela: '#f59e0b',
-  bola: '#ef4444',
-  quadrado: '#3b82f6',
-  triangulo: '#10b981',
-  coracao: '#ec4899',
 }
 
 /** Setas do Explorador (cartões do E06): a direção do passo do robô. */
