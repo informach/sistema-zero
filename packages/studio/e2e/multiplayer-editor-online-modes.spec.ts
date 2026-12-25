@@ -340,8 +340,14 @@ for (const [engineIndex, engine] of ENGINES.entries()) {
         (own) => {
           const scope = window as unknown as {
             __amostras: { t: number; turn: number | null }[]
+            __apertou: number | null
           }
-          const first = scope.__amostras.find((sample) => sample.turn === own)
+          // Só as amostras desde o aperto (as de antes são da vez anterior de quem abriu).
+          const pressed = scope.__apertou
+          if (pressed === null) return false
+          const first = scope.__amostras.find(
+            (sample) => sample.t >= pressed && sample.turn === own,
+          )
           const last = scope.__amostras.at(-1)
           return Boolean(first && last && last.turn === own && last.t - first.t > 1_500)
         },
