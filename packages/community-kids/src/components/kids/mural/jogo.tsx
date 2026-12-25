@@ -1,75 +1,55 @@
 'use client'
 
-import { type FraseDoMural, frasesDoMural } from '@sistemazero/core/mural/frases'
 import {
   Botao,
   Cartao,
-  type CorDeFuncao,
-  Escolhas,
   Foto,
+  passo,
   TituloDaParte,
 } from '@sistemazero/member-shell/components/kids'
-import {
-  ChevronDown,
-  Copy,
-  Gamepad2,
-  Heart,
-  Image,
-  type LucideIcon,
-  Shield,
-  Smile,
-  Sparkles,
-  Star,
-} from 'lucide-react'
+import { showcaseUpdatedLabel } from '@sistemazero/member-shell/lib/showcase-updated'
+import { Copy, Gamepad2, Image, Lock, RefreshCw, Shield } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
-import { cn } from '@/lib/cn'
 import type { HubThreadView } from '@/lib/types'
-import { MensagemDaConversa } from '../convivio/mensagem'
 import { nomeDeQuem, OuvirTexto, Rosto } from '../convivio/quem-fez'
-import type { KidsSpaceContentProps } from '../kids-space-content'
+import type { Enviado, EstadoDoEspaco, MensagemNova } from '../convivio/tipos'
 import { AltoDaPagina } from '../moldura/alto-da-pagina'
-import { useFaixa } from '../moldura/faixa'
+import { useCrianca, useFaixa } from '../moldura/faixa'
 import { authorText } from '../space-author'
-import { type Reagir, SeloDaCasa } from './cartao'
+import { SeloDaCasa } from './cartao'
+import { Comentarios, SobreOJogo } from './comentarios'
+import { CopiarLink } from './copiar-link'
 import { enderecoDeJogar } from './enderecos'
 import { CartaoDoJogo, JanelaDaVersao, JanelaDaVersaoFechada } from './janelas'
+import { GosteiDaFaisca, MensagensNoJogo, OQueAchou } from './recadinho'
 
-type FiguraDaFrase = { icone: LucideIcon; cor: CorDeFuncao }
-
-const FIGURA: Readonly<Record<string, FiguraDaFrase>> = {
-  gostei: { icone: Heart, cor: 'rosa' },
-  amei: { icone: Heart, cor: 'rosa' },
-  ideia: { icone: Sparkles, cor: 'roxo' },
-  rir: { icone: Smile, cor: 'amarelo' },
-  lindo: { icone: Star, cor: 'amarelo' },
-  diverti: { icone: Smile, cor: 'laranja' },
-}
-
-/** Um jogo aberto no Mural: jogar, dizer o que achou e, no Explorador, fazer a própria versão. */
+/**
+ * Um jogo aberto no Mural: jogar, dizer o que achou e, do Explorador em diante, fazer a própria
+ * versão. Do Construtor em diante entram os comentários, o que quem fez contou e o link do jogo.
+ */
 export function JogoDoMural({
-  conteudo,
+  estado,
   thread,
   autor,
+  onResponder,
 }: {
-  conteudo: KidsSpaceContentProps
+  estado: EstadoDoEspaco
   thread: HubThreadView
   /** O nome público de quem está lendo, para o cartão do próprio jogo. */
   autor: string | null
+  onResponder: (mensagem: MensagemNova) => Promise<Enviado>
 }) {
-  const { context, discussion } = conteudo
+  const { context, discussion } = estado
   const { viewerId } = context
   const faixa = useFaixa()
+  const crianca = useCrianca()
   const faisca = faixa === 'faisca'
   const meu = thread.authorId === viewerId
   const [janela, setJanela] = useState<'versao' | 'cartao' | null>(null)
   const { fazendo, fazer } = useMinhaVersao(discussion.onRemix, () => setJanela(null))
   const playUrl = thread.playId ? enderecoDeJogar(thread.playId) : null
   const lock = discussion.remixLockFor(thread)
-  const frases = thread.gameOnly ? [] : (frasesDoMural(faixa) ?? [])
-  // Na Faísca o "Gostei!" fica junto do Jogar e as outras frases viram o recadinho.
-  const gostei = faisca ? frases[0] : undefined
-  const recadinhos = faisca ? frases.slice(1) : frases
   const comVersao = !faisca && discussion.onRemix !== null && playUrl !== null
 
   return (
@@ -81,9 +61,18 @@ export function JogoDoMural({
         levaOFoco
       />
       <Cartao className="grid items-center gap-(--fx-vao) md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-        <Foto src={thread.coverImageUrl} icone={Gamepad2} className="aspect-[16/11]" />
+        <Foto
+          src={thread.coverImageUrl}
+          icone={Gamepad2}
+          className={passo(faixa ?? 'construtor', {
+            faisca: 'aspect-[16/11]',
+            construtor: 'aspect-[16/10]',
+            arquiteto: 'aspect-video',
+          })}
+        />
         <div className="flex min-w-0 flex-col gap-[calc(var(--fx-vao)*.6)]">
           <QuemFez thread={thread} viewerId={viewerId} />
+          {crianca ? null : <Numeros thread={thread} />}
           {playUrl ? (
             <Botao
               como="a"
@@ -97,30 +86,49 @@ export function JogoDoMural({
               Jogar
             </Botao>
           ) : null}
-          {gostei ? (
-            <GosteiDaFaisca thread={thread} frase={gostei} onReagir={discussion.onReact} />
-          ) : null}
+          {faisca ? <GosteiDaFaisca thread={thread} onReagir={discussion.onReact} /> : null}
           {comVersao ? (
-            <Botao papel="outro" icone={Copy} cheio onClick={() => setJanela('versao')}>
-              Fazer a minha versão
-            </Botao>
+            <div className="flex flex-col gap-1 text-center">
+              <Botao
+                papel="outro"
+                icone={lock ? Lock : Copy}
+                cheio
+                onClick={() => setJanela('versao')}
+              >
+                Fazer a minha versão
+              </Botao>
+              {lock?.bandName ? <span className="kz-apoio">na faixa {lock.bandName}</span> : null}
+            </div>
           ) : null}
-          {meu && playUrl ? (
-            <Botao papel="outro" icone={Image} cheio onClick={() => setJanela('cartao')}>
-              Fazer o cartão
-            </Botao>
+          {crianca ? (
+            meu && playUrl ? (
+              <Botao papel="outro" icone={Image} cheio onClick={() => setJanela('cartao')}>
+                Fazer o cartão
+              </Botao>
+            ) : null
+          ) : playUrl ? (
+            <div className="flex flex-wrap items-center gap-3">
+              <CopiarLink titulo={thread.title} playUrl={playUrl} />
+              <Botao papel="outro" icone={Image} onClick={() => setJanela('cartao')}>
+                Cartão
+              </Botao>
+            </div>
           ) : null}
         </div>
       </Cartao>
-      {recadinhos.length > 0 ? (
-        <OQueAchou
-          thread={thread}
-          frases={recadinhos}
-          faisca={faisca}
-          onReagir={discussion.onReact}
-        />
-      ) : null}
-      <Mensagens discussion={discussion} viewerId={viewerId} />
+      {crianca ? (
+        <>
+          <OQueAchou thread={thread} onReagir={discussion.onReact} />
+          <MensagensNoJogo discussion={discussion} viewerId={viewerId} />
+        </>
+      ) : (
+        <div className="grid items-start gap-(--fx-vao) lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+          {thread.gameOnly ? null : (
+            <Comentarios estado={estado} thread={thread} onResponder={onResponder} />
+          )}
+          <SobreOJogo thread={thread} />
+        </div>
+      )}
       {meu || thread.gameOnly ? null : (
         <Botao
           papel="outro"
@@ -159,10 +167,7 @@ export function JogoDoMural({
 }
 
 /** A cópia do jogo vai para o Estúdio; a página pode ter saído da tela quando ela termina. */
-function useMinhaVersao(
-  onRemix: KidsSpaceContentProps['discussion']['onRemix'],
-  onPronto: () => void,
-) {
+function useMinhaVersao(onRemix: EstadoDoEspaco['discussion']['onRemix'], onPronto: () => void) {
   const [fazendo, setFazendo] = useState(false)
   const viva = useRef(true)
   useEffect(() => {
@@ -184,24 +189,32 @@ function useMinhaVersao(
 
 /** "Feito por Beto", com o caminho para o espaço dele quando a família deixou o perfil visível. */
 function QuemFez({ thread, viewerId }: { thread: HubThreadView; viewerId: string }) {
+  const crianca = useCrianca()
   if (thread.isTeamGame) return <SeloDaCasa />
   const quem = authorText(thread, viewerId)
-  const visivel = thread.authorProfileId && thread.authorId !== viewerId
+  const espaco =
+    thread.authorProfileId && thread.authorId !== viewerId
+      ? { href: `/crianca/${encodeURIComponent(thread.authorProfileId)}`, prefetch: false }
+      : null
   return (
     <div className="flex flex-col items-start gap-[calc(var(--fx-vao)*.4)]">
       <div className="flex w-full items-center gap-[calc(var(--fx-vao)*.5)]">
         <Rosto item={thread} viewerId={viewerId} className="size-[calc(var(--fx-toque-g)*1.2)]" />
-        <p className="kz-secao m-0 min-w-0 flex-1">Feito por {quem}</p>
-        <OuvirTexto texto={`Feito por ${quem}`} rotulo="Ouvir quem fez" />
+        <div className="min-w-0 flex-1">
+          <TituloDaParte ouvir={null}>Feito por {quem}</TituloDaParte>
+          {!crianca && espaco ? (
+            <Link
+              {...espaco}
+              className="inline-flex min-h-11 items-center font-extrabold text-(--sz-action) underline-offset-4 hover:underline"
+            >
+              Ver o espaço de {quem}
+            </Link>
+          ) : null}
+        </div>
+        {crianca ? <OuvirTexto texto={`Feito por ${quem}`} rotulo="Ouvir quem fez" /> : null}
       </div>
-      {visivel ? (
-        <Botao
-          como={Link}
-          papel="outro"
-          icone={null}
-          href={`/crianca/${encodeURIComponent(thread.authorProfileId ?? '')}`}
-          prefetch={false}
-        >
+      {crianca && espaco ? (
+        <Botao como={Link} papel="outro" icone={null} {...espaco}>
           Ver o espaço de {quem}
         </Botao>
       ) : null}
@@ -209,130 +222,25 @@ function QuemFez({ thread, viewerId }: { thread: HubThreadView; viewerId: string
   )
 }
 
-const reacaoDe = (thread: HubThreadView, frase: FraseDoMural) =>
-  thread.reactions.find(({ emoji }) => emoji === frase.emoji)
-
-function GosteiDaFaisca({
-  thread,
-  frase,
-  onReagir,
-}: {
-  thread: HubThreadView
-  frase: FraseDoMural
-  onReagir: Reagir
-}) {
-  if (!onReagir) return null
-  const meu = reacaoDe(thread, frase)?.reactedByMe === true
+/** Quantas vezes jogaram e quando o jogo mudou. Sem jogadas, não anuncia zero. */
+function Numeros({ thread }: { thread: HubThreadView }) {
+  const jogadas = thread.playsCount ?? 0
+  const atualizado = showcaseUpdatedLabel(thread)
+  if (jogadas === 0 && !atualizado) return null
   return (
-    <Botao
-      papel="outro"
-      icone={Heart}
-      cheio
-      aria-pressed={meu}
-      onClick={() => onReagir('threads', thread.id, frase.emoji, meu)}
-    >
-      {frase.texto}
-    </Botao>
-  )
-}
-
-/** As frases prontas. Tocar de novo tira. Sem poder reagir, o Explorador ainda vê os números. */
-function OQueAchou({
-  thread,
-  frases,
-  faisca,
-  onReagir,
-}: {
-  thread: HubThreadView
-  frases: readonly FraseDoMural[]
-  faisca: boolean
-  onReagir: Reagir
-}) {
-  if (!onReagir && faisca) return null
-  const titulo = faisca ? 'Mande um recadinho' : onReagir ? 'Diga o que achou' : 'O que acharam'
-  return (
-    <Cartao
-      como="section"
-      aria-labelledby="o-que-achou"
-      className="flex flex-col gap-[calc(var(--fx-vao)*.6)]"
-    >
-      <TituloDaParte id="o-que-achou" ouvir={[`${titulo}.`, ...frases.map(({ texto }) => texto)]}>
-        {titulo}
-      </TituloDaParte>
-      <Escolhas
-        rotulo={titulo}
-        emLinha={!faisca}
-        className={cn(faisca && 'grid-cols-3')}
-        desligada={!onReagir}
-        opcoes={frases.map((frase) => {
-          const total = reacaoDe(thread, frase)?.count ?? 0
-          return {
-            id: frase.id,
-            texto:
-              faisca || total === 0 ? (
-                frase.texto
-              ) : (
-                <>
-                  {frase.texto} <span className="kz-apoio">{total}</span>
-                </>
-              ),
-            figura: FIGURA[frase.id],
-          }
-        })}
-        escolhidas={frases
-          .filter((frase) => reacaoDe(thread, frase)?.reactedByMe)
-          .map(({ id }) => id)}
-        onEscolher={(id) => {
-          const frase = frases.find((item) => item.id === id)
-          if (!frase) return
-          const minha = reacaoDe(thread, frase)?.reactedByMe === true
-          onReagir?.('threads', thread.id, frase.emoji, minha)
-        }}
-      />
-    </Cartao>
-  )
-}
-
-/** As mensagens que outras faixas ou a equipe escreveram neste jogo. */
-function Mensagens({
-  discussion,
-  viewerId,
-}: {
-  discussion: KidsSpaceContentProps['discussion']
-  viewerId: string
-}) {
-  if (discussion.comments.length === 0) return null
-  const titulo = 'Mensagens neste jogo'
-  return (
-    <section
-      aria-labelledby="mural-mensagens"
-      className="flex flex-col gap-[calc(var(--fx-vao)*.6)]"
-    >
-      <TituloDaParte id="mural-mensagens" ouvir={[`${titulo}.`]}>
-        {titulo}
-      </TituloDaParte>
-      <ul className="m-0 flex list-none flex-col gap-(--fx-vao) p-0">
-        {discussion.comments.map((comentario) => (
-          <MensagemDaConversa
-            key={comentario.id}
-            mensagem={comentario}
-            texto={comentario.body}
-            viewerId={viewerId}
-            onIncomodou={() => discussion.onReport('comments', comentario.id)}
-          />
-        ))}
-      </ul>
-      {discussion.commentsHasMore ? (
-        <Botao
-          papel="outro"
-          icone={ChevronDown}
-          ocupado={discussion.loadingMoreComments && 'Buscando'}
-          onClick={discussion.onLoadMoreComments}
-          className="self-center"
-        >
-          Ver mais
-        </Botao>
+    <p className="kz-apoio m-0 flex flex-wrap gap-x-4 gap-y-1">
+      {jogadas > 0 ? (
+        <span className="flex items-center gap-1.5">
+          <Gamepad2 className="size-5" aria-hidden />
+          {jogadas === 1 ? '1 jogada' : `${jogadas} jogadas`}
+        </span>
       ) : null}
-    </section>
+      {atualizado ? (
+        <span className="flex items-center gap-1.5">
+          <RefreshCw className="size-5" aria-hidden />
+          {atualizado}
+        </span>
+      ) : null}
+    </p>
   )
 }

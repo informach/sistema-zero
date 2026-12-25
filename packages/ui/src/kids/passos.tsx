@@ -1,6 +1,9 @@
 import { clsx } from 'clsx'
 import { Check } from 'lucide-react'
 import { Desenho } from './icone'
+import { Ladrilho } from './ladrilho'
+import type { CorDeFuncao } from './regua'
+import type { Icone } from './tipos'
 
 /**
  * Onde a pessoa está numa tarefa de poucos passos que troca de tela: "Escolher, Combinar, Pedir". O
@@ -39,10 +42,47 @@ export function Passos({
 }
 
 /** A bola azul com o número, ao lado de cada passo de uma explicação que está toda à vista. */
-export function Numero({ numero }: { numero: number }) {
+export function Numero({
+  numero,
+  suave = false,
+}: {
+  numero: number
+  /** Azul claro: a ordem de uma lista em que cada item abre uma explicação. */
+  suave?: boolean
+}) {
   return (
-    <span className="kz-nome kz-passos__bola kz-passos__bola--cheia" aria-hidden>
+    <span
+      className={clsx(
+        'kz-nome kz-passos__bola',
+        suave ? 'kz-passos__bola--suave' : 'kz-passos__bola--cheia',
+      )}
+      aria-hidden
+    >
       {numero}
     </span>
+  )
+}
+
+export interface PassoDaExplicacao {
+  /** O desenho e a cor do botão de que o passo fala. */
+  icone: Icone
+  cor: CorDeFuncao
+  texto: string
+}
+
+/** Uma explicação curta com todos os passos à vista: o botão de cada um, o número e o que fazer. */
+export function PassoAPasso({ passos }: { passos: readonly PassoDaExplicacao[] }) {
+  return (
+    <ol className="kz-lista kz-lista--juntas kz-explicacao">
+      {passos.map(({ icone, cor, texto }, i) => (
+        <li key={texto} className="kz-item">
+          <Ladrilho icone={icone} cor={cor} />
+          <b className="kz-nome" aria-hidden>
+            {i + 1}
+          </b>
+          <span className="kz-item__texto">{texto}</span>
+        </li>
+      ))}
+    </ol>
   )
 }

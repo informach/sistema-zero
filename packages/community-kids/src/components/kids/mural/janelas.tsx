@@ -8,24 +8,16 @@ import {
   Janela,
   Ladrilho,
 } from '@sistemazero/member-shell/components/kids'
-import {
-  ArrowLeft,
-  Check,
-  Copy,
-  Link as Elo,
-  Gamepad2,
-  Image,
-  Pencil,
-  Play,
-  Printer,
-} from 'lucide-react'
+import { ArrowLeft, Copy, Gamepad2, Image, Pencil, Play, Printer } from 'lucide-react'
 import { toDataURL } from 'qrcode'
 import { useEffect, useState } from 'react'
 import type { JogoNoAr } from '@/lib/publicar-pedido'
 import type { RemixLock } from '@/lib/remix-lock'
 import type { HubThreadView } from '@/lib/types'
 import { Rosto } from '../convivio/quem-fez'
+import { useCrianca, useFaixa } from '../moldura/faixa'
 import { Familia } from '../moldura/familia'
+import { CopiarLink } from './copiar-link'
 
 /** As janelas de um jogo do Mural: entrou, foi para a equipe, o cartão e a minha versão. */
 
@@ -53,6 +45,8 @@ function VoltarParaOMural({ onClick }: { onClick: () => void }) {
   )
 }
 
+const TODO_MUNDO = 'Agora todo mundo pode jogar o que você criou.'
+
 /**
  * O jogo entrou no Mural: a festa, com o cartão e o endereço dele. Enquanto a equipe confere ainda
  * não há o que abrir, e a janela conta o que vem depois.
@@ -68,6 +62,7 @@ export function JanelaNoAr({
   onFechar: () => void
   onVer: () => void
 }) {
+  const crianca = useCrianca()
   const [cartao, setCartao] = useState(false)
   const { playUrl } = jogo
   if (!playUrl) return <FoiParaAEquipe onFechar={onFechar} />
@@ -86,7 +81,7 @@ export function JanelaNoAr({
     <Festa
       cor="rosa"
       titulo={titulo}
-      ouvir={[titulo, 'Agora outras crianças podem jogar.']}
+      ouvir={[titulo, crianca ? 'Agora outras crianças podem jogar.' : TODO_MUNDO]}
       onFechar={onFechar}
       resumo={
         <Cartao solto className="w-full max-w-[23.75rem] p-2">
@@ -98,56 +93,44 @@ export function JanelaNoAr({
           <Botao papel="seguir" icone={Image} onClick={onVer}>
             Ver no Mural
           </Botao>
-          <Botao papel="outro" icone={Image} onClick={() => setCartao(true)}>
-            Fazer o cartão
-          </Botao>
-          <CopiarEndereco playUrl={playUrl} />
+          {crianca ? (
+            <Botao papel="outro" icone={Image} onClick={() => setCartao(true)}>
+              Fazer o cartão
+            </Botao>
+          ) : (
+            <Botao
+              como="a"
+              papel="outro"
+              icone={Play}
+              href={playUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Jogar meu jogo
+            </Botao>
+          )}
+          <CopiarLink titulo={jogo.titulo} playUrl={playUrl} />
         </>
       )}
     >
-      Agora outras crianças podem jogar “{jogo.titulo}”.
+      {crianca ? `Agora outras crianças podem jogar “${jogo.titulo}”.` : TODO_MUNDO}
     </Festa>
   )
 }
 
 function FoiParaAEquipe({ onFechar }: { onFechar: () => void }) {
+  const faixa = useFaixa()
   const titulo = 'Seu jogo foi para a equipe!'
   const frase = 'Ela olha cada jogo antes de ele aparecer no Mural. Não precisa mandar de novo.'
   return (
     <Janela
-      figura={<Familia arte="recado" faixa={null} />}
+      figura={<Familia arte="recado" faixa={faixa} />}
       titulo={titulo}
       frase={frase}
       ouvir={[titulo, frase]}
       onFechar={onFechar}
       acoes={(fechar) => <VoltarParaOMural onClick={fechar} />}
     />
-  )
-}
-
-function CopiarEndereco({ playUrl }: { playUrl: string }) {
-  const [estado, setEstado] = useState<'parado' | 'copiado' | 'falhou'>('parado')
-  async function copiar() {
-    try {
-      await navigator.clipboard.writeText(new URL(playUrl, window.location.origin).href)
-      setEstado('copiado')
-    } catch {
-      setEstado('falhou')
-    }
-  }
-  return (
-    <>
-      <Botao papel="outro" icone={estado === 'copiado' ? Check : Elo} onClick={() => void copiar()}>
-        {estado === 'copiado' ? 'Endereço copiado' : 'Copiar o endereço'}
-      </Botao>
-      <span role="status" className={estado === 'falhou' ? 'w-full font-extrabold' : 'sr-only'}>
-        {estado === 'falhou'
-          ? 'Não deu para copiar agora.'
-          : estado === 'copiado'
-            ? 'Endereço copiado.'
-            : ''}
-      </span>
-    </>
   )
 }
 
@@ -170,7 +153,10 @@ function useCodigo(playUrl: string) {
   return codigo
 }
 
-/** O cartão com o código para outra pessoa jogar. "Imprimir" imprime só ele. */
+/**
+ * O cartão com o código para outra pessoa jogar. "Imprimir" imprime só ele. Do Construtor em diante
+ * ele serve para qualquer jogo do Mural, e por isso não leva o nome de ninguém.
+ */
 export function CartaoDoJogo({
   titulo,
   capa,
@@ -184,6 +170,7 @@ export function CartaoDoJogo({
   autor: string | null
   onFechar: () => void
 }) {
+  const crianca = useCrianca()
   const codigo = useCodigo(playUrl)
   useEffect(() => {
     const limpar = () => {
@@ -195,8 +182,10 @@ export function CartaoDoJogo({
       limpar()
     }
   }, [])
-  const nome = 'O cartão do seu jogo'
-  const convite = 'Aponte a câmera para jogar.'
+  const nome = crianca ? 'O cartão do seu jogo' : 'Cartão do jogo'
+  const convite = crianca
+    ? 'Aponte a câmera para jogar.'
+    : 'Aponte a câmera do celular para o código e jogue!'
   return (
     <Janela
       titulo={nome}
@@ -226,7 +215,9 @@ export function CartaoDoJogo({
         <div className="flex items-center gap-4 p-4">
           <div className="min-w-0 flex-1">
             <p className="kz-secao m-0">{titulo}</p>
-            {autor ? <p className="m-0 mt-1 font-extrabold">Um jogo de {autor}</p> : null}
+            {crianca && autor ? (
+              <p className="m-0 mt-1 font-extrabold">Um jogo de {autor}</p>
+            ) : null}
             <p className="kz-apoio m-0 mt-1">{convite}</p>
           </div>
           {typeof codigo === 'string' ? (
@@ -324,10 +315,13 @@ export function JanelaDaVersaoFechada({
   playUrl: string
   onFechar: () => void
 }) {
+  const crianca = useCrianca()
   const titulo = lock.bandName ? 'Este jogo usa código' : 'Este jogo usa blocos novos'
-  const frase = lock.bandName
-    ? `Mudar jogos com código chega na faixa ${lock.bandName}. Jogar, você já pode!`
-    : 'Eles chegam nas suas trilhas. Jogar, você já pode!'
+  const frase = !lock.bandName
+    ? 'Eles chegam nas suas trilhas. Jogar, você já pode!'
+    : crianca
+      ? `Mudar jogos com código chega na faixa ${lock.bandName}. Jogar, você já pode!`
+      : `O código chega na faixa ${lock.bandName}. Você pode jogar e se inspirar nele à vontade!`
   return (
     <Janela
       pose="thinking"

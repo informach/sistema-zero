@@ -3,50 +3,30 @@
 import {
   AvisoDeFalha,
   Botao,
-  type CorDeFuncao,
+  Campo,
   Escolhas,
   Janela,
 } from '@sistemazero/member-shell/components/kids'
-import {
-  ArrowLeft,
-  Eye,
-  Frown,
-  type LucideIcon,
-  MessageCircle,
-  Send,
-  Smile,
-  User,
-} from 'lucide-react'
+import { ArrowLeft, Eye, Frown, MessageCircle, Send, User } from 'lucide-react'
 import { useState } from 'react'
 import { ChamarAdulto } from '../moldura/chamar-adulto'
-import { useFaixa } from '../moldura/faixa'
+import { useCrianca, useFaixa, useJovem } from '../moldura/faixa'
 import { Familia } from '../moldura/familia'
 import { CampoComFala } from './campo-com-fala'
+import { comoOpcoes, QUEM_INCOMODOU, QUEM_PERGUNTA, type RespostaComFigura } from './respostas'
+import type { EstadoDoEspaco } from './tipos'
 
 /**
  * "Algo me incomodou", num jogo do Mural ou numa mensagem. A Faísca toca numa figura; o Explorador
- * escolhe o motivo e, se quiser, conta do jeito dele. Só a equipe de proteção lê.
+ * escolhe o motivo e, se quiser, conta do jeito dele; do Construtor em diante a pessoa escreve o que
+ * aconteceu. Só a equipe de proteção lê.
  */
-interface Motivo {
-  id: string
-  texto: string
-  icone: LucideIcon
-  cor: CorDeFuncao
-}
-
-const DO_EXPLORADOR: readonly Motivo[] = [
+const DO_EXPLORADOR: readonly RespostaComFigura[] = [
   { id: 'ruim', texto: 'Falou de um jeito ruim', icone: Frown, cor: 'laranja' },
   { id: 'dados', texto: 'Mostra dados de alguém', icone: User, cor: 'azul' },
   { id: 'medo', texto: 'Me deu medo', icone: Eye, cor: 'roxo' },
   { id: 'outra', texto: 'É outra coisa', icone: MessageCircle, cor: 'verde' },
 ]
-const DA_FAISCA: readonly Motivo[] = [
-  { id: 'adulto', texto: 'Uma pessoa adulta', icone: User, cor: 'azul' },
-  { id: 'crianca', texto: 'Outra criança', icone: Smile, cor: 'laranja' },
-  { id: 'aqui', texto: 'Algo que vi aqui', icone: Eye, cor: 'roxo' },
-  { id: 'outra', texto: 'Outra coisa', icone: MessageCircle, cor: 'verde' },
-]
-const QUEM = 'Quem ou o que incomodou?'
 
 /** O que a equipe lê: a figura tocada e, se houver, o que a criança contou. */
 export function motivoDoAviso(escolha: string, conto = ''): string {
@@ -54,36 +34,91 @@ export function motivoDoAviso(escolha: string, conto = ''): string {
   return (texto ? `${escolha}. ${texto}` : escolha).slice(0, 1000)
 }
 
+type Lugar = 'jogo' | 'conversa'
+interface DoIncomodo {
+  lugar: Lugar
+  report: EstadoDoEspaco['report']
+}
+const NAO_FOI = 'Não deu para enviar agora. O que você contou continua aqui.'
+
+/** A janela do relato, enquanto ele está aberto: contar e, depois de enviado, o obrigado. */
 export function JanelaIncomodou({
   lugar,
-  foi,
-  ocupado,
-  travado,
-  falhou,
+  report,
   viewerId,
   voz,
-  onEnviar,
-  onFechar,
-}: {
-  lugar: 'jogo' | 'conversa'
-  /** O aviso já chegou: a tela de obrigado. */
-  foi: boolean
-  ocupado: boolean
-  /** Depois da primeira tentativa o motivo não muda mais: a nova tentativa é o mesmo aviso. */
-  travado: boolean
-  falhou: boolean
-  viewerId: string
-  voz: boolean
-  onEnviar: (motivo: string) => void
-  onFechar: () => void
-}) {
+}: DoIncomodo & { viewerId: string; voz: boolean }) {
+  const crianca = useCrianca()
+  if (!report.aberto) return null
+  if (report.foi) return <Contou lugar={lugar} onFechar={report.onFechar} />
+  return crianca ? (
+    <ContarComFigura lugar={lugar} report={report} viewerId={viewerId} voz={voz} />
+  ) : (
+    <Escrito report={report} />
+  )
+}
+
+/** Do Construtor em diante: a pessoa escreve o que aconteceu. */
+function Escrito({ report }: Pick<DoIncomodo, 'report'>) {
+  const { ocupado, travado, falhou, onEnviar, onFechar } = report
+  const [conto, setConto] = useState('')
+  const titulo = 'O que aconteceu de errado?'
+  const frase = 'O seu relato vai para a equipe de segurança e não aparece nos avisos da turma.'
+  return (
+    <Janela
+      key="contar"
+      aEsquerda
+      titulo={titulo}
+      frase={frase}
+      ouvir={[titulo, frase]}
+      onFechar={onFechar}
+      presa={ocupado}
+      acoes={(fechar) => (
+        <>
+          <Botao
+            papel={falhou ? 'denovo' : 'terminar'}
+            icone={falhou ? undefined : Send}
+            disabled={!conto.trim()}
+            ocupado={ocupado && 'Enviando'}
+            onClick={() => onEnviar(conto.trim())}
+          >
+            {falhou ? 'Tentar de novo' : 'Enviar relato'}
+          </Botao>
+          <Botao papel="outro" disabled={ocupado} onClick={fechar}>
+            Agora não
+          </Botao>
+        </>
+      )}
+    >
+      {falhou ? <AvisoDeFalha>{NAO_FOI}</AvisoDeFalha> : null}
+      <Campo
+        rotulo="Conte o que aconteceu"
+        placeholder="Escreva do seu jeito"
+        linhas={4}
+        maxLength={1000}
+        // Depois da primeira tentativa, a nova é o mesmo relato: o texto não muda mais.
+        readOnly={travado}
+        value={conto}
+        onChange={(evento) => setConto(evento.currentTarget.value)}
+      />
+    </Janela>
+  )
+}
+
+/** Faísca e Explorador: o motivo é uma figura. */
+function ContarComFigura({
+  lugar,
+  report,
+  viewerId,
+  voz,
+}: DoIncomodo & { viewerId: string; voz: boolean }) {
+  const { ocupado, travado, falhou, onEnviar, onFechar } = report
   const faisca = useFaixa() === 'faisca'
   const [motivo, setMotivo] = useState<string | null>(null)
   const [conto, setConto] = useState('')
   const [falando, setFalando] = useState(false)
-  if (foi) return <Contou lugar={lugar} faisca={faisca} onFechar={onFechar} />
 
-  const motivos = faisca ? DA_FAISCA : DO_EXPLORADOR
+  const motivos = faisca ? QUEM_INCOMODOU : DO_EXPLORADOR
   const escolhido = motivos.find(({ id }) => id === motivo)
   const titulo = faisca ? 'Que bom que você veio contar' : 'O que incomodou você?'
   const frase = faisca
@@ -103,7 +138,7 @@ export function JanelaIncomodou({
       frase={faisca ? undefined : frase}
       ouvir={
         faisca
-          ? [`${titulo}.`, QUEM, ...motivos.map(({ texto }) => texto), frase]
+          ? [`${titulo}.`, QUEM_PERGUNTA, ...motivos.map(({ texto }) => texto), frase]
           : [titulo, frase, ...motivos.map(({ texto }) => texto)]
       }
       onFechar={onFechar}
@@ -119,7 +154,7 @@ export function JanelaIncomodou({
               if (!escolhido) return
               onEnviar(
                 faisca
-                  ? motivoDoAviso(`${QUEM} ${escolhido.texto}`)
+                  ? motivoDoAviso(`${QUEM_PERGUNTA} ${escolhido.texto}`)
                   : motivoDoAviso(escolhido.texto, conto),
               )
             }}
@@ -130,13 +165,11 @@ export function JanelaIncomodou({
         </>
       }
     >
-      {falhou ? (
-        <AvisoDeFalha>Não deu para enviar agora. O que você contou continua aqui.</AvisoDeFalha>
-      ) : null}
-      {faisca ? <b className="kz-nome w-full text-center">{QUEM}</b> : null}
+      {falhou ? <AvisoDeFalha>{NAO_FOI}</AvisoDeFalha> : null}
+      {faisca ? <b className="kz-nome w-full text-center">{QUEM_PERGUNTA}</b> : null}
       <Escolhas
-        rotulo={faisca ? QUEM : titulo}
-        opcoes={motivos.map(({ id, texto, icone, cor }) => ({ id, texto, figura: { icone, cor } }))}
+        rotulo={faisca ? QUEM_PERGUNTA : titulo}
+        opcoes={comoOpcoes(motivos)}
         escolhidas={motivo ? [motivo] : []}
         onEscolher={setMotivo}
         desligada={travado}
@@ -161,19 +194,17 @@ export function JanelaIncomodou({
   )
 }
 
-function Contou({
-  lugar,
-  faisca,
-  onFechar,
-}: {
-  lugar: 'jogo' | 'conversa'
-  faisca: boolean
-  onFechar: () => void
-}) {
+function Contou({ lugar, onFechar }: { lugar: Lugar; onFechar: () => void }) {
+  const faixa = useFaixa()
+  const crianca = useCrianca()
+  const jovem = useJovem()
+  const faisca = faixa === 'faisca'
   const titulo = faisca ? 'Você fez bem em contar' : 'Obrigado por avisar'
   const frase = faisca
     ? 'A equipe vai cuidar disso. Conte também para um adulto da sua casa.'
-    : 'Um adulto da equipe vai olhar. Se você ficou triste ou com medo, conte para alguém da sua família também.'
+    : jovem
+      ? 'A equipe vai olhar. Se isso mexeu com você, converse com alguém de confiança.'
+      : 'Um adulto da equipe vai olhar. Se você ficou triste ou com medo, conte para alguém da sua família também.'
   const voltar = (fechar: () => void) => (
     <Botao papel={faisca ? 'outro' : 'seguir'} icone={ArrowLeft} onClick={fechar}>
       {faisca ? 'Voltar' : lugar === 'jogo' ? 'Voltar para o Mural' : 'Voltar para o Clube'}
@@ -182,7 +213,7 @@ function Contou({
   return (
     <Janela
       key="foi"
-      figura={<Familia arte="adulto" faixa={faisca ? 'faisca' : 'explorador'} />}
+      figura={<Familia arte={jovem ? 'recado' : 'adulto'} faixa={faixa} />}
       titulo={titulo}
       frase={<span role="status">{frase}</span>}
       ouvir={[titulo, frase]}
@@ -196,7 +227,7 @@ function Contou({
         ) : (
           <>
             {voltar(fechar)}
-            <ChamarAdulto />
+            {crianca ? <ChamarAdulto /> : null}
           </>
         )
       }

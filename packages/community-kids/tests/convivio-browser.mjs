@@ -3,10 +3,10 @@ import { join } from 'node:path'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 
 /**
- * O Mural da Faísca e do Explorador, e o Clube e os Recados do Explorador, no Chromium: cada tela e
- * janela aparece, as imagens existem, nada passa da largura, os botões têm 44 px e há no máximo um
- * botão amarelo por tela. `--fotos` guarda tudo em `.cache/fase1-familias/convivio/`; `--so=clube`
- * roda só uma tela e `--faixa=faisca` só uma faixa.
+ * O Mural, os Recados e a ajuda nas sete faixas, o Clube do Explorador em diante e a Comunidade do
+ * Construtor em diante, no Chromium: cada tela e janela aparece, as imagens existem, nada passa da largura, os botões têm
+ * 44 px e há no máximo um botão amarelo por tela. `--fotos` guarda tudo em
+ * `.cache/fase1-familias/convivio/`; `--so=clube` roda só uma tela e `--faixa=faisca` só uma faixa.
  */
 const fotos = process.argv.includes('--fotos')
 const valor = (nome) => process.argv.find((a) => a.startsWith(`--${nome}=`))?.split('=')[1]
@@ -22,12 +22,26 @@ const depois =
   async (p) => {
     for (const passo of passos) await passo(p)
   }
-const opcao = (nome) => (p) => p.locator('label', { hasText: nome }).first().click()
 const esperar = (texto) => (p) => p.getByText(texto).first().waitFor()
-const abrirConversa = tocar('Meu peixe não para de pular!')
+// O nome do botão leva junto quem começou, do Construtor em diante.
+const abrirConversa = (p) =>
+  p
+    .getByRole('button', { name: /Meu peixe não para de pular!/ })
+    .first()
+    .click()
 
 const mostrar = (convite, ...resto) =>
   depois(tocar(convite), tocar('O robô e o foguete'), tocar('Continuar'), ...resto)
+
+// A caixa de procurar é `searchbox`; as outras são `textbox`.
+const escrever = (campo, texto) => (p) =>
+  p
+    .getByRole('textbox', { name: campo, exact: true })
+    .or(p.getByRole('searchbox', { name: campo, exact: true }))
+    .fill(texto)
+const marcarTudo = async (p) => {
+  for (const caixa of await p.getByRole('checkbox').all()) await caixa.check({ force: true })
+}
 
 /** Cada roteiro: [tela, cena, nome da foto, toques]. O Mural das duas faixas menores. */
 const MURAL = ({ convite, vazio, falha, motivo, avisar, obrigado }) => [
@@ -80,15 +94,182 @@ const MURAL = ({ convite, vazio, falha, motivo, avisar, obrigado }) => [
   ['clube-fechado', 'cheia', 'ClubeFechado'],
   ['clube-desligado', 'cheia', 'ClubeDesligado'],
 ]
+
+/** O Mural e o Clube do Construtor em diante. Só quem precisa do pedido escolhe a criação aqui. */
+const DAS_MAIORES = ({ comPedido, turma = false }) => [
+  ['comunidade', 'cheia', 'Comunidade'],
+  ...(turma
+    ? [
+        ['turma', 'cheia', 'NossaTurma'],
+        ['turma', 'vazia', 'NossaTurmaVazia'],
+      ]
+    : []),
+  [comPedido ? 'mural' : 'mural-direto', 'cheia', 'Mural', esperar('O sapo feliz')],
+  [
+    comPedido ? 'mural' : 'mural-direto',
+    'vazia',
+    'MuralVazio',
+    esperar('Os projetos dos criadores vão aparecer aqui!'),
+  ],
+  ['mural', 'falha', 'MuralNao', esperar('Os jogos não vieram agora')],
+  ['mural-fechado', 'cheia', 'MuralFechado'],
+  ['mural', 'cheia', 'MuralJogo', depois(abrirJogo('O sapo feliz'), esperar('Boa! Vou testar.'))],
+  [
+    'mural',
+    'cheia',
+    'MuralIncomodou',
+    depois(abrirJogo('O sapo feliz'), tocar('Algo me incomodou')),
+  ],
+  [
+    'mural',
+    'cheia',
+    'MuralIncomodouFoi',
+    depois(
+      abrirJogo('O sapo feliz'),
+      tocar('Algo me incomodou'),
+      escrever('Conte o que aconteceu', 'Tem o nome de uma pessoa.'),
+      tocar('Enviar relato'),
+      esperar('Obrigado por avisar'),
+    ),
+  ],
+  ['mural', 'cheia', 'MuralCartao', depois(abrirJogo('Gato na praia'), tocar('Cartão'))],
+  [
+    'mural',
+    'cheia',
+    'MuralVersao',
+    depois(abrirJogo('O sapo feliz'), tocar('Fazer a minha versão')),
+  ],
+  ['mural-equipe', 'cheia', 'MuralEquipe', tocar('Publicar seleção da equipe')],
+  ...(comPedido
+    ? [
+        [
+          'mural',
+          'cheia',
+          'MostrarEscolher',
+          depois(tocar('Mostrar uma criação'), tocar('O robô e o foguete')),
+        ],
+        ['mural', 'cheia', 'MostrarCombinar', mostrar('Mostrar uma criação', marcarTudo)],
+        [
+          'mural',
+          'cheia',
+          'MostrarPedido',
+          mostrar(
+            'Mostrar uma criação',
+            marcarTudo,
+            tocar('Pedir para um adulto'),
+            esperar('Pedido enviado!'),
+          ),
+        ],
+      ]
+    : []),
+  ['avisos', 'cheia', 'MuralAvisos', esperar('Gato na praia')],
+  ['avisos', 'vazia', 'MuralAvisosVazio', esperar('Nenhum aviso por aqui')],
+  ['avisos', 'cheia', 'MuralRevisao', depois(esperar('Gato na praia'), tocar('Pedir revisão'))],
+  ['perfil', 'cheia', 'PerfilPublico'],
+  ['perfil', 'vazia', 'PerfilPublicoVazio'],
+  ['perfil-fechado', 'cheia', 'PerfilPublicoFechado'],
+  ['clube', 'cheia', 'Clube', esperar('Meu peixe não para de pular!')],
+  ['clube', 'vazia', 'ClubeVazio', esperar('Nenhuma conversa ainda')],
+  ['clube', 'falha', 'ClubeNao', esperar('As conversas não vieram agora')],
+  ['clube', 'cheia', 'ClubeConversa', depois(abrirConversa, esperar('Eu também! Coloquei'))],
+  [
+    'clube',
+    'cheia',
+    'ClubeNova',
+    depois(esperar('Meu peixe não para de pular!'), tocar('Começar conversa')),
+  ],
+  ['clube-fechado', 'cheia', 'ClubeFechado'],
+  ['clube-desligado', 'cheia', 'ClubeDesligado'],
+]
+
+/** Os Recados. `contar` responde a janela "Algo me incomodou" do jeito da faixa. */
+const RECADOS = ({ assunto, campo, contar, obrigado }) => {
+  const pedir = depois(
+    tocar(/^Preciso de ajuda/),
+    assunto
+      ? tocar(assunto)
+      : escrever(campo ?? 'Conte o que aconteceu', 'O gato pula duas vezes.'),
+  )
+  const relatar = depois(tocar(/^Algo me incomodou/), contar)
+  return [
+    ['recados', 'cheia', 'Recados'],
+    ['recados', 'vazia', 'RecadosVazio'],
+    ['recados', 'sem-lista', 'RecadosNao'],
+    ['recados', 'guardado', 'RecadosGuardado', esperar(/O som do meu jogo sumiu/)],
+    ['recados', 'cheia', 'PedirAjuda', pedir],
+    ['recados', 'cheia', 'PedirFoi', depois(pedir, tocar('Enviar'), esperar('Seu pedido foi!'))],
+    [
+      'recados',
+      'guardado',
+      'PedirGuardado',
+      depois(pedir, tocar('Enviar'), esperar('Seu pedido ficou guardado')),
+    ],
+    [
+      'recados',
+      'falha',
+      'PedirNao',
+      depois(pedir, tocar('Enviar'), esperar('O pedido ainda não foi')),
+    ],
+    ['recados', 'cheia', 'Incomodou', relatar],
+    ['recados', 'cheia', 'IncomodouFoi', depois(relatar, tocar('Enviar'), esperar(obrigado))],
+    [
+      'recados',
+      'falha',
+      'IncomodouNao',
+      depois(relatar, tocar('Enviar'), esperar(/Não deu para enviar agora/)),
+    ],
+    ['recado', 'cheia', 'RecadoJogo', esperar(/Um som curto/)],
+    ['recado', 'aula', 'Recado', esperar(/Tire um e teste de novo/)],
+    ['recado', 'sumiu', 'RecadoNao', esperar('Ver meus recados')],
+    ['recado', 'falha', 'RecadoFalha', esperar('O recado não abriu agora')],
+  ]
+}
+const contando = (quem) =>
+  depois(tocar(quem), escrever('O que aconteceu?', 'Mandaram uma frase feia na conversa.'))
+const CONTANDO = { contar: contando('Outra criança'), obrigado: 'Obrigado por contar' }
+const RELATANDO = {
+  campo: 'Conte o que você já tentou',
+  contar: contando('Outro participante'),
+  obrigado: 'Recebemos o seu relato',
+}
+
+/** A ajuda. A Faísca não tem busca e mostra um passo por tela. */
+const AJUDA = (faixa) => {
+  const faisca = faixa === 'faisca'
+  const buscar = (texto) => escrever('O que você quer fazer?', texto)
+  const proximo = tocar('Próximo')
+  return [
+    ['ajuda', 'cheia', 'MeAjuda'],
+    ['ajuda-assunto', 'cheia', 'AjudaAssunto'],
+    ['ajuda-assunto', 'vazia', 'AjudaVazia'],
+    ['explicacao', 'cheia', 'AjudaPasso'],
+    ['explicacao', 'figuras', 'AjudaPassoFiguras'],
+    ['explicacao', 'fechada', 'AjudaFerramenta'],
+    ...(faisca
+      ? [['explicacao', 'figuras', 'AjudaFim', depois(proximo, proximo, proximo)]]
+      : [
+          ['ajuda', 'cheia', 'AjudaBusca', buscar('balde')],
+          ['ajuda', 'cheia', 'AjudaSemBusca', buscar('dinossauro')],
+        ]),
+  ]
+}
+
 const ROTEIROS = {
-  faisca: MURAL({
-    convite: 'Mostrar o meu',
-    vazio: 'Os jogos vão aparecer aqui',
-    falha: 'O Mural não veio agora',
-    motivo: 'Outra criança',
-    avisar: 'Enviar',
-    obrigado: 'Você fez bem em contar',
-  }),
+  faisca: [
+    ...MURAL({
+      convite: 'Mostrar o meu',
+      vazio: 'Os jogos vão aparecer aqui',
+      falha: 'O Mural não veio agora',
+      motivo: 'Outra criança',
+      avisar: 'Enviar',
+      obrigado: 'Você fez bem em contar',
+    }),
+    ...RECADOS({
+      assunto: 'Meu jogo',
+      contar: tocar('Algo que vi aqui'),
+      obrigado: 'Você fez bem em contar',
+    }),
+  ],
   explorador: [
     ...MURAL({
       convite: 'Mostrar uma criação',
@@ -105,7 +286,7 @@ const ROTEIROS = {
       depois(abrirJogo('O sapo feliz'), tocar('Fazer a minha versão')),
     ],
     ['clube', 'cheia', 'Clube', esperar('Meu peixe não para de pular!')],
-    ['clube', 'vazia', 'ClubeVazio', esperar('Ninguém começou ainda.')],
+    ['clube', 'vazia', 'ClubeVazio', esperar('Ninguém começou ainda')],
     [
       'clube',
       'cheia',
@@ -119,32 +300,21 @@ const ROTEIROS = {
       'ClubeNova',
       depois(esperar('Meu peixe não para de pular!'), tocar('Mostrar um jogo')),
     ],
-    ['recados', 'cheia', 'Recados'],
-    ['recados', 'vazia', 'RecadosVazio'],
-    ['recados', 'falha', 'RecadosFalha'],
-    ['recados', 'guardado', 'PedidoGuardado', esperar('Meu robô não anda')],
-    ['recado', 'cheia', 'RecadoAberto', esperar('Testei! Ele passou do foguete.')],
+    ...RECADOS({
+      assunto: 'Meu jogo',
+      contar: tocar('Algo que vi aqui'),
+      obrigado: 'Obrigado por contar',
+    }),
     ['recado', 'cheia', 'RecadoEscrever', tocar('Escrever')],
-    ['ajuda', 'cheia', 'PedirAjuda', opcao('Meu jogo')],
-    [
-      'ajuda',
-      'cheia',
-      'PedidoFoi',
-      depois(opcao('Meu jogo'), tocar('Enviar'), esperar('Seu pedido foi!')),
-    ],
-    ['incomodo', 'cheia', 'ContarIncomodo', opcao('Algo que vi aqui')],
-    [
-      'incomodo',
-      'cheia',
-      'ContarFoi',
-      depois(
-        opcao('Algo que vi aqui'),
-        tocar('Contar para a equipe'),
-        esperar('Obrigado por contar.'),
-      ),
-    ],
-    ['incomodo', 'cheia', 'ChamarAdulto', tocar('Chamar um adulto agora')],
   ],
+  construtor: [...DAS_MAIORES({ comPedido: true }), ...RECADOS(CONTANDO)],
+  inventor: [
+    ...DAS_MAIORES({ comPedido: true }),
+    ...RECADOS({ ...CONTANDO, campo: 'O que acontece?' }),
+  ],
+  arquiteto: [...DAS_MAIORES({ comPedido: false, turma: true }), ...RECADOS(RELATANDO)],
+  visionario: [...DAS_MAIORES({ comPedido: false }), ...RECADOS(RELATANDO)],
+  realizador: [...DAS_MAIORES({ comPedido: false }), ...RECADOS(RELATANDO)],
 }
 
 await runKidsComponentBrowser(
@@ -159,7 +329,9 @@ await runKidsComponentBrowser(
     page.setDefaultTimeout(8000)
     const roteiros = Object.entries(ROTEIROS)
       .filter(([faixa]) => !soFaixa || faixa === soFaixa)
-      .flatMap(([faixa, lista]) => lista.map((roteiro) => [faixa, ...roteiro]))
+      .flatMap(([faixa, lista]) =>
+        [...lista, ...AJUDA(faixa)].map((roteiro) => [faixa, ...roteiro]),
+      )
     for (const [faixa, tela, cena, nome, toques] of roteiros) {
       if (so && tela !== so) continue
       for (const largura of LARGURAS) {
@@ -190,8 +362,8 @@ await runKidsComponentBrowser(
                 .map((i) => i.src),
               pequenos: [...caixa.querySelectorAll('button, a')]
                 .filter(visivel)
-                // O título da conversa é o alvo da linha inteira (o `::after` cobre a linha).
-                .filter((el) => !el.closest('h3'))
+                // O título que abre o cartão inteiro: o `::after` dele cobre o cartão.
+                .filter((el) => getComputedStyle(el, '::after').position !== 'absolute')
                 .filter((el) => el.getBoundingClientRect().height < 43.5)
                 .map(nomeDe),
               amarelos: [
@@ -215,10 +387,13 @@ await runKidsComponentBrowser(
           )
         }
         if (fotos)
-          await page.screenshot({ path: join(artifacts, `${faixa}-${nome}-${largura}.png`) })
+          await page.screenshot({
+            fullPage: true,
+            path: join(artifacts, `${faixa}-${nome}-${largura}.png`),
+          })
       }
     }
     assert.deepEqual(falhas, [])
   },
 )
-console.log('O Mural das duas faixas menores, o Clube e os Recados conferidos no navegador.')
+console.log('O Mural, o Clube, a Comunidade e os Recados conferidos no navegador.')

@@ -7,7 +7,7 @@ import {
   type RotaDoAcervo,
   somarAoAcervo,
 } from '../src/lib/acervo-explorador'
-import { assuntosDaAjuda, tutoriaisDoInicio } from '../src/lib/ajuda-explorador'
+import { assuntosDaAjuda, tutoriaisDoInicio } from '../src/lib/ajuda'
 import {
   CONQUISTA_EXPLORADOR,
   conquistasDoExplorador,
@@ -114,12 +114,15 @@ describe('ajuda do Explorador', () => {
     ({ id, slug: id, title: `Título ${id}`, tone, icon: 'book', publishedCount }) as never
   test('o assunto usa as palavras da criança só quando a ferramenta tem uma coleção', () => {
     expect(
-      assuntosDaAjuda([
-        colecao('a', 'pinta'),
-        colecao('b', 'estudio'),
-        colecao('c', 'estudio'),
-        colecao('vazia', 'molda', 0),
-      ]).map((i) => i.titulo),
+      assuntosDaAjuda(
+        [
+          colecao('a', 'pinta'),
+          colecao('b', 'estudio'),
+          colecao('c', 'estudio'),
+          colecao('vazia', 'molda', 0),
+        ],
+        true,
+      ).map((i) => i.titulo),
     ).toEqual(['Meu desenho', 'Título b', 'Título c'])
   })
   test('as perguntas vêm primeiro e nada se repete', () => {

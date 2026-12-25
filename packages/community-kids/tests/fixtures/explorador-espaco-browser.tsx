@@ -1,5 +1,4 @@
 import { AVATAR_CATALOG, drawAvatar } from '@sistemazero/core/avatar'
-import type { HelpCollectionView, HelpTutorialEntry } from '@sistemazero/core/help'
 import { createMoradaHouse, MORADA_CATALOG, moradaPrice } from '@sistemazero/core/morada'
 import type { LearnerCatalogView } from '@sistemazero/member-shell/components/live/live-catalog'
 import {
@@ -12,11 +11,6 @@ import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared
 import type { ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { AvatarConfiguratorClient } from '../../src/components/kids/avatar3d/configurator-client'
-import {
-  Ajuda,
-  AssuntoDaAjuda,
-  PassosDaAjuda,
-} from '../../src/components/kids/explorador/espaco/ajuda'
 import { Certificados } from '../../src/components/kids/explorador/espaco/certificados'
 import { Conquistas } from '../../src/components/kids/explorador/espaco/conquistas'
 import { DiasSeguidos } from '../../src/components/kids/explorador/espaco/dias-seguidos'
@@ -30,7 +24,7 @@ import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { RoomBuilder } from '../../src/components/kids/room/room-builder'
 import { CONQUISTA_EXPLORADOR, conquistasDoExplorador } from '../../src/lib/conquistas-explorador'
 
-/** As telas do Meu espaço, da liga, da ajuda e das oficinas do Explorador: `?tela=<nome>`. */
+/** As telas do Meu espaço, da liga e das oficinas do Explorador: `?tela=<nome>`. */
 const tela = new URLSearchParams(location.search).get('tela') ?? 'espaco'
 const EU = '33333333-3333-4333-8333-333333333333'
 const nada = () => {}
@@ -182,52 +176,6 @@ const RANKING: RankingLeaderboardView = {
   me: pessoa(12, 640, 'Lia', true),
 }
 
-const colecao = (
-  slug: string,
-  title: string,
-  icon: HelpCollectionView['icon'],
-  publishedCount: number,
-): HelpCollectionView => ({
-  id: slug,
-  slug,
-  title,
-  description: '',
-  icon,
-  tone: 'estudio',
-  position: 0,
-  status: 'active',
-  publishedCount,
-})
-const COLECOES = [
-  colecao('estudio', 'Estúdio', 'blocks', 4),
-  colecao('pinta', 'Pinta', 'palette', 3),
-  colecao('mural', 'Mural', 'gamepad', 2),
-]
-const tutorial = (
-  i: number,
-  title: string,
-  collectionSlug: string,
-  toolRef: HelpTutorialEntry['toolRef'],
-): HelpTutorialEntry => ({
-  id: `t${i}`,
-  slug: `tutorial-${i}`,
-  collectionId: collectionSlug,
-  collectionSlug,
-  title,
-  summary: 'Em poucos passos, com figura.',
-  keywords: [],
-  toolRef,
-  searchText: title.toLocaleLowerCase('pt-BR'),
-  position: i,
-  updatedAt: '2026-12-20T12:00:00.000Z',
-})
-const TUTORIAIS = [
-  tutorial(1, 'Fazer o gato pular', 'estudio', 'estudio-completo'),
-  tutorial(2, 'Colocar um som', 'estudio', 'estudio-completo'),
-  tutorial(3, 'Pintar com o balde', 'pinta', 'pinta'),
-  tutorial(4, 'Mostrar um jogo no Mural', 'mural', null),
-]
-
 const encontro = (id: string, title: string, when: string, day: string, extra = {}) => ({
   id,
   title,
@@ -341,38 +289,6 @@ const TELAS: Record<string, () => ReactNode> = {
   liga: () => <LigaDoExplorador estado="ok" ranking={RANKING} liga={LIGA} podePublicar />,
   'liga-desligada': () => (
     <LigaDoExplorador estado="desligada" ranking={null} liga={null} podePublicar={false} />
-  ),
-  ajuda: () => (
-    <Pagina>
-      <Ajuda titulo="Me ajuda" collections={COLECOES} tutorials={TUTORIAIS} />
-    </Pagina>
-  ),
-  'ajuda-assunto': () => (
-    <Pagina>
-      <AssuntoDaAjuda titulo="Estúdio" tutorials={TUTORIAIS.slice(0, 2)} />
-    </Pagina>
-  ),
-  'ajuda-passos': () => (
-    <Pagina>
-      <PassosDaAjuda
-        titulo="Fazer o gato pular"
-        resumo="Com três blocos ele sai do chão."
-        voltar={{ href: '/como-fazer', label: 'Voltar para Me ajuda' }}
-        tool={'estudio-completo'}
-        passos={['Pegue o bloco do espaço', 'Encaixe o pulo embaixo', 'Aperte Jogar'].map(
-          (titulo, i) => ({
-            id: `p${i}`,
-            titulo,
-            corpo: <p className="m-0">Ele está na gaveta de cima.</p>,
-            fala: 'Ele está na gaveta de cima.',
-            figura: i === 0 ? { src: '/ilustra/explorador/c-gatopraia.svg', alt: 'O bloco' } : null,
-          }),
-        )}
-        vejaTambem={[
-          { slug: 'tutorial-2', label: 'Colocar um som', href: '/como-fazer/tutorial-2' },
-        ]}
-      />
-    </Pagina>
   ),
   oficinas: () => (
     <Pagina>

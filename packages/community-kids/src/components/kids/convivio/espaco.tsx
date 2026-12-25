@@ -3,37 +3,39 @@
 import { useEffect } from 'react'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import type { HubCommentView, HubMyThreadView, HubThreadView } from '@/lib/types'
-import { type ConversaNova, ExploradorClube, type MensagemNova } from '../explorador/convivio-clube'
+import { Clube } from '../clube/clube'
 import { KidsBand } from '../kids-band'
-import type { KidsSpaceContentProps } from '../kids-space-content'
 import { Mural } from '../mural/mural'
 import { postingError } from '../space-posting-error'
-import type { ConvivioComum, ConvivioDoMural } from './tipos'
+import type {
+  ConversaNova,
+  ConvivioComum,
+  ConvivioDoMural,
+  Enviado,
+  EstadoDoEspaco,
+  MensagemNova,
+} from './tipos'
 
 /** Os pedidos do endereço já atendidos: uma tela remontada (tentar de novo) não reabre a mesma. */
 const atendidos = new WeakSet<object>()
 
 /**
- * O Mural da Faísca e do Explorador, e o Clube do Explorador, sobre o MESMO estado do espaço das outras
- * faixas (`KidsSpaceViewClient`): aqui moram só o que o endereço pede para abrir e os envios que já
- * vêm prontos da tela (uma frase, uma fala, um jogo).
+ * O Mural e o Clube, nas sete faixas, sobre o estado do `KidsSpaceViewClient`: aqui moram o que o
+ * endereço pede para abrir e os envios, que já vêm prontos da tela.
  */
-export function EspacoDaCrianca({
-  conteudo,
+export function Espaco({
+  estado,
   convivio,
-  onRecarregar,
   onRecarregarRespostas,
 }: {
-  conteudo: KidsSpaceContentProps
+  estado: EstadoDoEspaco
   convivio: ConvivioComum | ConvivioDoMural
-  /** Busca de novo as publicações do canal aberto. */
-  onRecarregar: () => void
   /** Busca de novo as respostas de uma publicação. */
   onRecarregarRespostas: (threadId: string) => Promise<void>
 }) {
-  const { context, navigation, discussion, feed } = conteudo
+  const { context, navigation, discussion, feed } = estado
 
-  /** "Ver no Mural": abre a publicação de um jogo da criança, mesmo fora da primeira página. */
+  /** "Ver no Mural": abre a publicação de um jogo de quem lê, mesmo fora da primeira página. */
   async function abrirJogo(playId: string) {
     const daLista = [...feed.threads, ...feed.challengeThreads].find(
       (item) => item.playId === playId,
@@ -47,7 +49,7 @@ export function EspacoDaCrianca({
       const meu = meus.items.find((item) => item.playId === playId)
       if (meu) context.onOpenThreadById(meu.id)
     } catch {
-      // Sem a lista dos jogos dela, a criança fica no Mural, que já está na tela.
+      // Sem a lista dos jogos, a pessoa fica no Mural, que já está na tela.
     }
   }
 
@@ -64,53 +66,58 @@ export function EspacoDaCrianca({
     else if (abrir.jogo) void abrirJogo(abrir.jogo)
   }, [abrir, lendo])
 
-  async function responder({ texto, playId }: MensagemNova): Promise<string | null> {
+  async function responder({ texto, playId, anexos = [] }: MensagemNova): Promise<Enviado> {
     const { thread } = discussion
-    if (!thread) return 'Esta conversa não está mais aberta.'
+    if (!thread) return { erro: 'Esta conversa não está mais aberta.' }
+    let resposta: HubCommentView
     try {
-      await apiSend<HubCommentView>(
+      resposta = await apiSend<HubCommentView>(
         `/api/hub/threads/${encodeURIComponent(thread.id)}/comments`,
         'POST',
-        { body: texto, attachmentIds: [], ...(playId ? { playId } : {}) },
+        { body: texto, attachmentIds: anexos, ...(playId ? { playId } : {}) },
       )
     } catch (err) {
-      return postingError(err as ApiError)
+      return { erro: postingError(err as ApiError) }
     }
     await onRecarregarRespostas(thread.id)
-    return null
+    return { erro: null, conferindo: resposta.pending === true }
   }
 
-  async function comecar({ canal, titulo, texto, playId }: ConversaNova): Promise<string | null> {
+  async function comecar(conversa: ConversaNova): Promise<Enviado> {
+    const { canal, titulo, texto, playId = null, anexos = [], faixa } = conversa
+    let nova: HubThreadView
     try {
-      await apiSend<HubThreadView>(
+      nova = await apiSend<HubThreadView>(
         `/api/hub/channels/${encodeURIComponent(canal.id)}/threads`,
         'POST',
-        { title: titulo, body: texto, playId, attachmentIds: [] },
+        {
+          title: titulo,
+          body: texto,
+          playId,
+          attachmentIds: anexos,
+          ...(faixa ? { targetAgeBand: faixa } : {}),
+        },
       )
     } catch (err) {
-      return postingError(err as ApiError)
+      return { erro: postingError(err as ApiError) }
     }
-    if (canal.id === navigation.channel?.id) onRecarregar()
+    if (canal.id === navigation.channel?.id) feed.onRetry()
     else navigation.onSelectChannel(canal)
-    return null
+    return { erro: null, conferindo: nova.pending === true }
   }
 
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
       {'pedidos' in convivio ? (
         <Mural
-          conteudo={conteudo}
+          estado={estado}
           convivio={convivio}
-          onRecarregar={onRecarregar}
           onAbrirJogo={(playId) => void abrirJogo(playId)}
-        />
-      ) : (
-        <ExploradorClube
-          conteudo={conteudo}
-          voz={convivio.voz}
           onResponder={responder}
           onComecar={comecar}
         />
+      ) : (
+        <Clube estado={estado} voz={convivio.voz} onResponder={responder} onComecar={comecar} />
       )}
     </KidsBand>
   )

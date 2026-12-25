@@ -3,7 +3,7 @@ import type { LearnerTracksView, LearnerTrackView } from '@sistemazero/core/band
 import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
 import { cleanup, render, screen } from '@testing-library/react'
 import { BadgeShowcase } from '../src/components/kids/badge-showcase'
-import { BADGE_INFO, badgeTone } from '../src/components/kids/badges'
+import { BADGE_INFO, badgeColor } from '../src/components/kids/badges'
 import { bandSteps, MyBands } from '../src/components/kids/my-bands'
 import { completedTracks } from '../src/lib/band-tracks'
 import type { GamificationMeView } from '../src/lib/types'
@@ -155,18 +155,11 @@ describe('trilhas completas', () => {
   })
 })
 
-describe('badgeTone', () => {
-  test('toda conquista do catálogo ganha um ladrilho com fundo e tinta', () => {
-    for (const slug of Object.keys(BADGE_INFO)) {
-      const tom = badgeTone(slug)
-      expect(tom.fundo).toMatch(/^var\(--/)
-      expect(tom.tinta).toMatch(/^var\(--/)
-    }
-  })
-
+describe('badgeColor', () => {
   test('a família decide a cor: fogo, nota e aula não se confundem', () => {
-    expect(badgeTone('streak-7')).not.toEqual(badgeTone('quiz-perfect'))
-    expect(badgeTone('quiz-perfect')).not.toEqual(badgeTone('first-lesson'))
-    expect(badgeTone('streak-7')).toEqual(badgeTone('streak-365'))
+    expect(badgeColor('streak-7')).not.toEqual(badgeColor('quiz-perfect'))
+    expect(badgeColor('quiz-perfect')).not.toEqual(badgeColor('first-lesson'))
+    expect(badgeColor('streak-7')).toEqual(badgeColor('streak-365'))
+    expect(badgeColor('conquista-que-ainda-nao-existe')).toBe('azul')
   })
 })

@@ -1,6 +1,7 @@
 import { afterEach, expect, mock, test } from 'bun:test'
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
 import type { HubThreadView } from '../src/lib/types'
+import { convivio } from './support/convivio'
 import { naFaixa } from './support/plataforma'
 
 const navigation = await import('next/navigation')
@@ -108,7 +109,9 @@ for (const initialBand of ['realizador', 'visionario'] as const) {
           slug="mural"
           viewerId="viewer"
           mode="wall"
-          challenge={{ key: 'm:2026-12', title: 'Tema', emoji: '⭐' }}
+          lockedView={null}
+          convivio={convivio()}
+          challenge={{ key: 'm:2026-12', title: 'Tema' }}
         />,
         { wrapper: naFaixa('construtor') },
       )

@@ -1,57 +1,51 @@
 'use client'
 
 import type { PedidoMural } from '@sistemazero/core/mural/pedidos'
-import { EsqueletoDeCriacoes } from '@sistemazero/member-shell/components/estados/esqueletos-de-lista'
-import {
-  Abas,
-  Balao,
-  Botao,
-  Cartao,
-  Figura,
-  Grade,
-  Recado,
-  TituloDaParte,
-  Zappy,
-} from '@sistemazero/member-shell/components/kids'
-import { ChevronDown, Image, MessagesSquare } from 'lucide-react'
+import { Botao } from '@sistemazero/member-shell/components/kids'
+import { MessagesSquare, Plus } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, useEffect, useState } from 'react'
-import type { HubThreadView } from '@/lib/types'
 import { useEnvioDireto } from '@/lib/use-envio-direto'
+import { JanelaDaConversaNova } from '../convivio/conversa-nova'
 import { JanelaIncomodou } from '../convivio/incomodou'
-import type { ConvivioDoMural } from '../convivio/tipos'
-import type { KidsSpaceContentProps } from '../kids-space-content'
+import type {
+  ConversaNova,
+  ConvivioDoMural,
+  Enviado,
+  EstadoDoEspaco,
+  MensagemNova,
+} from '../convivio/tipos'
 import { AltoDaPagina } from '../moldura/alto-da-pagina'
-import { useFaixa } from '../moldura/faixa'
-import { Familia } from '../moldura/familia'
-import { NaoAbriu } from '../moldura/nao-abriu'
+import { useCrianca, useFaixa } from '../moldura/faixa'
 import { AvisosDaEquipe } from './avisos'
-import { CartaoDoMural } from './cartao'
-import { conviteDeMostrar } from './enderecos'
+import { Convite, type Mostrar, SemJogos } from './convite'
 import { JanelaJaLiberado, JanelaNoAr } from './janelas'
 import { JogoDoMural } from './jogo'
+import { JogosParaJogar } from './lista'
 import { MostrarNoMural } from './mostrar'
 import { MeusPedidos, pedidoPublicado, usePorNoMural } from './pedidos'
 
 /**
- * O Mural da Faísca e do Explorador: jogar o que outras crianças fizeram, dizer o que achou com uma
- * frase pronta e mostrar um jogo com o sim de um adulto. A Faísca vê só os jogos; no Explorador
- * entram a ordem, o tema do mês, o Clube e o número de "Gostei".
+ * O Mural, nas sete faixas: jogar o que outras pessoas fizeram, dizer o que achou e mostrar um jogo.
+ * Quem precisa do sim de um adulto escolhe a criação aqui e acompanha os pedidos; quem põe direto
+ * vai pelo Estúdio.
  */
 export function Mural({
-  conteudo,
+  estado,
   convivio,
-  onRecarregar,
   onAbrirJogo,
+  onResponder,
+  onComecar,
 }: {
-  conteudo: KidsSpaceContentProps
+  estado: EstadoDoEspaco
   convivio: ConvivioDoMural
-  /** Busca a lista de novo, depois de um jogo entrar no Mural. */
-  onRecarregar: () => void
   onAbrirJogo: (playId: string) => void
+  onResponder: (mensagem: MensagemNova) => Promise<Enviado>
+  onComecar: (conversa: ConversaNova) => Promise<Enviado>
 }) {
-  const { context, discussion, feed, report } = conteudo
+  const { context, discussion, feed, report } = estado
   const { viewerId } = context
+  const { criacoes } = convivio
   const podeMostrar = context.space.canInteract && discussion.onRemix !== null
   const direto = useEnvioDireto()
   const [mostrando, setMostrando] = useState(false)
@@ -68,16 +62,17 @@ export function Mural({
           atual?.map((item) => (item.id === pedido.id ? pedidoPublicado(item, jogo) : item)) ??
           atual,
       )
-      onRecarregar()
+      // O jogo novo entra na lista.
+      feed.onRetry()
     },
   })
 
-  if (mostrando)
+  if (mostrando && criacoes)
     return (
       <MostrarNoMural
         viewerId={viewerId}
         fonte={convivio.fonte}
-        criacoes={convivio.criacoes}
+        criacoes={criacoes}
         onVoltar={() => setMostrando(false)}
         onPedido={(pedido: PedidoMural) => {
           setPedidos((atual) => [pedido, ...(atual ?? []).filter((item) => item.id !== pedido.id)])
@@ -93,17 +88,19 @@ export function Mural({
       {discussion.thread ? (
         <JogoDoMural
           key={discussion.thread.id}
-          conteudo={conteudo}
+          estado={estado}
           thread={discussion.thread}
           autor={convivio.autor}
+          onResponder={onResponder}
         />
       ) : (
         <TodosOsJogos
-          conteudo={conteudo}
+          estado={estado}
           clube={convivio.clube}
-          onMostrar={podeMostrar ? () => setMostrando(true) : null}
+          mostrar={!podeMostrar ? null : criacoes ? () => setMostrando(true) : 'estudio'}
+          onComecar={onComecar}
         >
-          {podeMostrar && !direto ? (
+          {podeMostrar && criacoes && !direto ? (
             <MeusPedidos
               pedidos={pedidos}
               comAEquipe={mural.comAEquipe}
@@ -127,51 +124,49 @@ export function Mural({
           }}
         />
       ) : null}
-      {report.reportOpen ? (
-        <JanelaIncomodou
-          lugar="jogo"
-          foi={report.reportFoi === true}
-          ocupado={report.reportBusy}
-          travado={report.reportReasonLocked === true}
-          falhou={report.reportFalhou === true}
-          viewerId={viewerId}
-          voz={convivio.voz}
-          onEnviar={(motivo) => report.onSubmitReason?.(motivo)}
-          onFechar={report.onCloseReport}
-        />
-      ) : null}
+      <JanelaIncomodou lugar="jogo" report={report} viewerId={viewerId} voz={convivio.voz} />
     </>
   )
 }
 
 function TodosOsJogos({
-  conteudo,
+  estado,
   clube,
-  onMostrar,
+  mostrar,
+  onComecar,
   children,
 }: {
-  conteudo: KidsSpaceContentProps
+  estado: EstadoDoEspaco
   clube: boolean
-  /** `null` = a criança ainda não pode pôr jogo no Mural. */
-  onMostrar: (() => void) | null
+  mostrar: Mostrar
+  onComecar: (conversa: ConversaNova) => Promise<Enviado>
   /** Os pedidos dela, entre o convite e os jogos. */
   children: ReactNode
 }) {
-  const { feed } = conteudo
-  const explorador = useFaixa() !== 'faisca'
-  const vazio = (feed.state === undefined || feed.state === 'ready') && feed.threads.length === 0
-  const falhou = feed.state === 'unavailable'
+  const { context, feed } = estado
+  const faixa = useFaixa()
+  const crianca = useCrianca()
+  const titulo = crianca ? 'Mural' : 'Mural dos Criadores'
+  // Uma lista filtrada sem jogos não é um Mural vazio: a ordem e "Quem criou" continuam na tela.
+  const vazio =
+    feed.state === 'ready' &&
+    feed.threads.length === 0 &&
+    feed.origin === 'all' &&
+    feed.sort !== 'turma'
+  // Na Faísca a falha ocupa a página: o convite sairia de cima dela.
+  const semConvite = vazio || (faixa === 'faisca' && feed.state === 'unavailable')
   return (
     <>
       <AltoDaPagina
-        titulo="Mural"
+        titulo={titulo}
+        frase={context.space.description || 'Jogue, comente e mostre o que você criou.'}
         fala={[
-          'Mural.',
+          `${titulo}.`,
           'Aqui você joga os jogos de outras crianças.',
-          ...(onMostrar ? ['Você também pode mostrar um jogo seu.'] : []),
+          ...(mostrar ? ['Você também pode mostrar um jogo seu.'] : []),
         ]}
       >
-        {explorador && clube ? (
+        {faixa === 'explorador' && clube ? (
           <Botao
             como={Link}
             papel="outro"
@@ -183,212 +178,44 @@ function TodosOsJogos({
           </Botao>
         ) : null}
         <AvisosDaEquipe />
+        {context.isStaff ? <PublicarDaEquipe estado={estado} onComecar={onComecar} /> : null}
       </AltoDaPagina>
-      {vazio ? null : explorador ? (
-        onMostrar && <ConviteDoExplorador onMostrar={onMostrar} />
-      ) : falhou ? null : (
-        <ConviteDaFaisca onMostrar={onMostrar} />
-      )}
+      {semConvite ? null : <Convite mostrar={mostrar} />}
       {children}
-      {vazio ? (
-        <SemJogos explorador={explorador} onMostrar={onMostrar} />
-      ) : (
-        <JogosParaJogar conteudo={conteudo} explorador={explorador} />
-      )}
+      {vazio ? <SemJogos mostrar={mostrar} /> : <JogosParaJogar estado={estado} />}
     </>
   )
 }
 
-const TOQUE = 'Toque num jogo para brincar!'
-
-function ConviteDaFaisca({ onMostrar }: { onMostrar: (() => void) | null }) {
-  return (
-    <div className="flex flex-wrap items-center gap-(--fx-vao)">
-      <Balao pose="happy" ouvir={[TOQUE]} largo className="min-w-0 flex-[1_1_24rem]">
-        {TOQUE}
-      </Balao>
-      {onMostrar ? (
-        <Botao papel="outro" icone={Image} grande onClick={onMostrar}>
-          {conviteDeMostrar('faisca')}
-        </Botao>
-      ) : null}
-    </div>
-  )
-}
-
-const MOSTRE = 'Mostre um jogo seu!'
-
-function ConviteDoExplorador({ onMostrar }: { onMostrar: () => void }) {
-  const convite = conviteDeMostrar(useFaixa())
-  const frase = useEnvioDireto()
-    ? 'Com a permissão da família, seu jogo aparece depois da checagem.'
-    : 'Um adulto da sua família olha antes de aparecer aqui.'
-  return (
-    <Cartao
-      como="section"
-      aria-labelledby="mural-mostrar"
-      className="flex flex-wrap items-center gap-(--fx-vao)"
-    >
-      <Figura>
-        <Zappy pose="happy" />
-      </Figura>
-      <div className="flex min-w-0 flex-[1_1_16rem] flex-col gap-1">
-        <TituloDaParte id="mural-mostrar" ouvir={[MOSTRE, frase]}>
-          {MOSTRE}
-        </TituloDaParte>
-        <p className="kz-apoio m-0">{frase}</p>
-      </div>
-      <Botao papel="seguir" icone={Image} grande onClick={onMostrar}>
-        {convite}
-      </Botao>
-    </Cartao>
-  )
-}
-
-/** Ninguém mostrou um jogo ainda. Quem pode mostrar é convidado a ser a primeira pessoa. */
-function SemJogos({
-  explorador,
-  onMostrar,
+/** A equipe publica uma seleção no Mural e escolhe para qual faixa ela vai. */
+function PublicarDaEquipe({
+  estado,
+  onComecar,
 }: {
-  explorador: boolean
-  onMostrar: (() => void) | null
+  estado: EstadoDoEspaco
+  onComecar: (conversa: ConversaNova) => Promise<Enviado>
 }) {
-  const faixa = useFaixa()
-  const direto = useEnvioDireto()
-  const titulo = explorador
-    ? 'O Mural está esperando o primeiro jogo'
-    : 'Os jogos vão aparecer aqui'
-  const frase = !onMostrar
-    ? 'Quando alguém mostrar um jogo, ele aparece aqui.'
-    : !explorador
-      ? null
-      : direto
-        ? 'Pode ser o seu! Escolha um jogo para a gente conferir.'
-        : 'Pode ser o seu! Um adulto da sua família olha antes.'
-  return (
-    <Recado
-      daPagina
-      titulo={titulo}
-      figura={<Familia arte="brincar" faixa={faixa} />}
-      ouvir={[`${titulo}.`, ...(frase ? [frase] : [])]}
-      acoes={
-        !explorador ? (
-          <Botao como={Link} papel="seguir" grande href="/estudio" prefetch={false}>
-            Fazer um jogo
-          </Botao>
-        ) : onMostrar ? (
-          <Botao papel="seguir" icone={Image} grande onClick={onMostrar}>
-            {conviteDeMostrar(faixa)}
-          </Botao>
-        ) : null
-      }
-    >
-      {frase}
-    </Recado>
-  )
-}
-
-const ORDENS = [
-  { id: 'recent', nome: 'Novos' },
-  { id: 'plays', nome: 'Mais jogados' },
-] as const
-
-const PARA_JOGAR = 'Jogos para jogar'
-
-function JogosParaJogar({
-  conteudo,
-  explorador,
-}: {
-  conteudo: KidsSpaceContentProps
-  explorador: boolean
-}) {
-  const { context, discussion, feed } = conteudo
-  // O tema do mês é do Explorador: na Faísca os jogos ficam numa fila só.
-  const tema = explorador ? feed.challenge : null
-  const doTema = tema
-    ? feed.challengeThreads.length > 0
-      ? feed.challengeThreads
-      : feed.threads.filter((item) => item.challengeKey === tema.key)
-    : []
-  const outros = tema ? feed.threads.filter((item) => item.challengeKey !== tema.key) : feed.threads
-  const cartoes = (jogos: readonly HubThreadView[]) => (
-    <Grade>
-      {jogos.map((thread) => (
-        <li key={thread.id}>
-          <CartaoDoMural
-            thread={thread}
-            viewerId={context.viewerId}
-            completo={explorador}
-            onAbrir={() => feed.onOpenThread(thread)}
-            onReagir={discussion.onReact}
-          />
-        </li>
-      ))}
-    </Grade>
-  )
-
-  if (feed.state === 'unavailable')
-    return (
-      <NaoAbriu
-        daPagina={!explorador}
-        titulo={explorador ? 'Os jogos não vieram agora' : 'O Mural não veio agora'}
-        frase="Seus jogos continuam guardados."
-        saida="jogos"
-        tentarDeNovo={feed.onRetry}
-      />
-    )
-
-  const lista =
-    feed.state === 'loading' ? (
-      <EsqueletoDeCriacoes frase="Buscando os jogos" />
-    ) : (
-      <>
-        {cartoes(outros)}
-        {feed.threadsHasMore ? (
-          <Botao
-            papel="outro"
-            icone={ChevronDown}
-            ocupado={feed.loadingMoreThreads && 'Buscando'}
-            onClick={feed.onLoadMoreThreads}
-            className="self-center"
-          >
-            Ver mais
-          </Botao>
-        ) : null}
-      </>
-    )
-  if (!explorador)
-    return (
-      <section aria-label={PARA_JOGAR} className="flex flex-col gap-(--fx-vao)">
-        {lista}
-      </section>
-    )
+  const [aberta, setAberta] = useState(false)
+  const { channel } = estado.navigation
+  if (!channel || !estado.composer.canComposeInChannel) return null
   return (
     <>
-      {tema && doTema.length > 0 && feed.state !== 'loading' ? (
-        <section
-          aria-labelledby="mural-tema"
-          className="flex flex-col gap-[calc(var(--fx-vao)*.6)]"
-        >
-          <TituloDaParte id="mural-tema" ouvir={[`Tema do mês: ${tema.title}.`]}>
-            Tema do mês: {tema.title}
-          </TituloDaParte>
-          {cartoes(doTema)}
-        </section>
-      ) : null}
-      <section aria-labelledby="mural-jogos" className="flex flex-col gap-[calc(var(--fx-vao)*.6)]">
-        <TituloDaParte id="mural-jogos" ouvir={[`${PARA_JOGAR}.`, 'Toque num jogo para abrir.']}>
-          {PARA_JOGAR}
-        </TituloDaParte>
-        <Abas
-          rotulo="Ordem dos jogos"
-          abas={ORDENS}
-          aberta={feed.sort === 'plays' ? 'plays' : 'recent'}
-          onAbrir={feed.onSortChange}
-          className="self-start"
+      <Botao papel="outro" icone={Plus} onClick={() => setAberta(true)}>
+        Publicar seleção da equipe
+      </Botao>
+      {aberta ? (
+        <JanelaDaConversaNova
+          estado={estado}
+          canais={[channel]}
+          voz={false}
+          onFechar={() => setAberta(false)}
+          onComecar={async (conversa) => {
+            const fim = await onComecar(conversa)
+            if (fim.erro === null) setAberta(false)
+            return fim
+          }}
         />
-        {lista}
-      </section>
+      ) : null}
     </>
   )
 }

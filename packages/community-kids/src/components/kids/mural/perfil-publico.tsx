@@ -8,17 +8,21 @@ import {
   CartaoDeCriacao,
   Foto,
   Grade,
+  Ladrilho,
   Recado,
+  Selo,
   TituloDaParte,
 } from '@sistemazero/member-shell/components/kids'
-import { ArrowLeft, ChevronDown, Gamepad2, Play } from 'lucide-react'
+import { ArrowLeft, ChevronDown, Gamepad2, Play, Sparkles, Trophy } from 'lucide-react'
 import Link from 'next/link'
 import type { PublicProfileDTO } from '@/lib/types'
+import { badgeColor, badgeInfo } from '../badges'
 import { OuvirTexto } from '../convivio/quem-fez'
 import { KidsAvatar } from '../kids-avatar'
 import { AltoDaPagina } from '../moldura/alto-da-pagina'
-import { useFaixa } from '../moldura/faixa'
+import { useCrianca, useFaixa } from '../moldura/faixa'
 import { NaoAbriu } from '../moldura/nao-abriu'
+import { Parte } from '../moldura/parte'
 import { voltarPara } from '../nav'
 import { LazyRoomCanvas } from '../room/lazy-room-canvas'
 import { usePublicPortfolio } from '../use-public-portfolio'
@@ -33,10 +37,15 @@ const contarJogos = (total: number, temMais: boolean) =>
         ? '1 jogo no Mural'
         : `${total} jogos no Mural`
 
+const anoDe = (quando: string) =>
+  new Intl.DateTimeFormat('pt-BR', { year: 'numeric', timeZone: 'America/Sao_Paulo' }).format(
+    new Date(quando),
+  )
+
 /**
- * O espaço de outra criança, para a Faísca e o Explorador: o rosto, o nome, os jogos e o quarto. XP,
- * posição no ranking e conquistas entram do Construtor em diante. O Ouvir da plataforma não lê o
- * nome da criança: quem lê é a voz do aparelho.
+ * O espaço de outra pessoa: o rosto, o nome, os jogos e o quarto. XP, posição no ranking e
+ * conquistas entram do Construtor em diante. O Ouvir da plataforma não lê o nome de ninguém: quem
+ * lê é a voz do aparelho.
  */
 export function PerfilPublico({
   profile,
@@ -48,6 +57,7 @@ export function PerfilPublico({
   viewerId: string
 }) {
   const faisca = useFaixa() === 'faisca'
+  const crianca = useCrianca()
   const { page, pending, failed, closed, load } = usePublicPortfolio({
     profileId: profile.profileId,
     viewerId,
@@ -92,7 +102,13 @@ export function PerfilPublico({
             </p>
           ) : null}
         </div>
-        {!faisca && quarto ? (
+        {crianca ? null : (
+          <div className="flex flex-wrap gap-2">
+            <Selo icone={Sparkles}>{profile.xp.toLocaleString('pt-BR')} XP</Selo>
+            {profile.ranking ? <Selo icone={Trophy}>{profile.ranking.position}º lugar</Selo> : null}
+          </div>
+        )}
+        {crianca && !faisca && quarto ? (
           <div className="h-52 w-full max-w-sm flex-[1_1_16rem] overflow-hidden rounded-(--fx-raio) bg-white [&>*]:h-full">
             {quarto}
           </div>
@@ -100,7 +116,18 @@ export function PerfilPublico({
       </Cartao>
       {closed || (page && itens.length === 0) ? (
         <SemJogoNenhum
-          titulo={closed ? 'Estes jogos saíram do Mural' : 'Ainda não tem jogo aqui'}
+          titulo={
+            closed
+              ? 'Estes jogos saíram do Mural'
+              : crianca
+                ? 'Ainda não tem jogo aqui'
+                : `${nome} ainda não tem jogo no Mural`
+          }
+          frase={
+            !crianca && quarto
+              ? 'O quarto está logo abaixo.'
+              : 'Tem outros jogos para jogar no Mural.'
+          }
         />
       ) : itens.length === 0 ? (
         <NaoAbriu
@@ -109,13 +136,11 @@ export function PerfilPublico({
           tentarDeNovo={() => void load()}
         />
       ) : (
-        <section
-          aria-labelledby="jogos-do-perfil"
-          className="flex flex-col gap-[calc(var(--fx-vao)*.6)]"
+        <Parte
+          id="jogos-do-perfil"
+          titulo={`Os jogos de ${nome}`}
+          ouvir={crianca ? ['Os jogos.', 'Toque num jogo para jogar.'] : null}
         >
-          <TituloDaParte id="jogos-do-perfil" ouvir={['Os jogos.', 'Toque num jogo para jogar.']}>
-            Os jogos de {nome}
-          </TituloDaParte>
           <Grade>
             {itens.map((item) => (
               <li key={item.publicationKey}>
@@ -134,9 +159,9 @@ export function PerfilPublico({
               {failed ? 'Tentar de novo' : 'Ver mais'}
             </Botao>
           ) : null}
-        </section>
+        </Parte>
       )}
-      {faisca && quarto ? (
+      {(faisca || !crianca) && quarto ? (
         <Cartao
           como="section"
           aria-labelledby="quarto-do-perfil"
@@ -146,13 +171,45 @@ export function PerfilPublico({
             {quarto}
           </div>
           <div className="flex-[1_1_14rem]">
-            <TituloDaParte id="quarto-do-perfil" ouvir={['Este é o quarto de quem fez os jogos.']}>
+            <TituloDaParte
+              id="quarto-do-perfil"
+              ouvir={crianca ? ['Este é o quarto de quem fez os jogos.'] : null}
+            >
               O quarto de {nome}
             </TituloDaParte>
           </div>
         </Cartao>
       ) : null}
+      {crianca ? null : <ConquistasDoPerfil slugs={profile.badges.map(({ slug }) => slug)} />}
     </>
+  )
+}
+
+/** Só as que a pessoa já ganhou. Uma conquista que esta versão não conhece fica de fora. */
+function ConquistasDoPerfil({ slugs }: { slugs: readonly string[] }) {
+  const ganhas = slugs.flatMap((slug) => {
+    const info = badgeInfo(slug)
+    return info ? [{ slug, ...info }] : []
+  })
+  return (
+    <Parte id="conquistas-do-perfil" titulo="Conquistas">
+      {ganhas.length ? (
+        <Grade noTablet={1}>
+          {ganhas.map(({ slug, title, icon }) => (
+            <Cartao
+              como="li"
+              key={slug}
+              className="flex items-center gap-[calc(var(--fx-vao)*.55)] p-[calc(var(--fx-vao)*.6)]"
+            >
+              <Ladrilho icone={icon} cor={badgeColor(slug)} />
+              <b className="kz-nome min-w-0 flex-1">{title}</b>
+            </Cartao>
+          ))}
+        </Grade>
+      ) : (
+        <p className="kz-apoio m-0">As conquistas vão aparecer aqui.</p>
+      )}
+    </Parte>
   )
 }
 
@@ -163,11 +220,20 @@ function JogoDoPerfil({
   item: PublicPortfolioPage['items'][number]
   completo: boolean
 }) {
-  const { title, coverUrl, playId } = item
+  const { title, coverUrl, playId, ageBand } = item
+  const crianca = useCrianca()
+  const ano = anoDe(item.publishedAt)
   const nova = { target: '_blank', rel: 'noopener noreferrer' } as const
   return (
     <CartaoDeCriacao
       nome={title}
+      quando={
+        crianca
+          ? null
+          : ageBand
+            ? `Faixa ${AGE_BAND_DEFINITIONS[ageBand].defaultName}, ${ano}`
+            : ano
+      }
       foto={<Foto src={coverUrl} icone={Gamepad2} />}
       abrir={(foto, classe) =>
         playId ? (
@@ -206,8 +272,7 @@ function JogoDoPerfil({
   )
 }
 
-function SemJogoNenhum({ titulo }: { titulo: string }) {
-  const frase = 'Tem outros jogos para jogar no Mural.'
+function SemJogoNenhum({ titulo, frase }: { titulo: string; frase: string }) {
   return (
     <Recado
       titulo={titulo}

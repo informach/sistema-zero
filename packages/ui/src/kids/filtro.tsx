@@ -51,12 +51,15 @@ export function Procurar({
   rotulo,
   valor,
   onMudar,
+  onDescer,
   className,
 }: {
   /** "Procurar jogo". */
   rotulo: string
   valor: string
   onMudar: (valor: string) => void
+  /** A seta para baixo no teclado: levar ao primeiro resultado. */
+  onDescer?: () => void
   className?: string
 }) {
   return (
@@ -70,6 +73,17 @@ export function Procurar({
           autoComplete="off"
           value={valor}
           onChange={(evento) => onMudar(evento.currentTarget.value)}
+          onKeyDown={(evento) => {
+            const fazer =
+              evento.key === 'ArrowDown'
+                ? onDescer
+                : evento.key === 'Escape' && valor
+                  ? () => onMudar('')
+                  : undefined
+            if (!fazer) return
+            evento.preventDefault()
+            fazer()
+          }}
           className="kz-campo__caixa"
         />
       </span>

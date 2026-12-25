@@ -1,9 +1,10 @@
 import { afterEach, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { dirname, relative, resolve, sep } from 'node:path'
-import { cleanup, render } from '@testing-library/react'
-import { ShowcaseCard } from '../src/components/kids/kids-space-detail'
+import { cleanup } from '@testing-library/react'
+import { CartaoDoMural } from '../src/components/kids/mural/cartao'
 import type { HubThreadView } from '../src/lib/types'
+import { renderNaFaixa } from './support/plataforma'
 
 /**
  * Desempenho F8 (docs/plans/2026-10-16-estudio-python-desempenho.md): o Mural mostra 20
@@ -94,6 +95,7 @@ function thread(index: number): HubThreadView {
   } as unknown as HubThreadView
 }
 
+const render = renderNaFaixa('construtor')
 afterEach(cleanup)
 
 test('20 cards do Mural, Python e JavaScript, não montam iframe nem embutem o jogo', () => {
@@ -101,12 +103,12 @@ test('20 cards do Mural, Python e JavaScript, não montam iframe nem embutem o j
   const view = render(
     <div>
       {threads.map((item) => (
-        <ShowcaseCard
+        <CartaoDoMural
           key={item.id}
           thread={item}
           viewerId="viewer"
-          onOpen={() => {}}
-          onRemix={() => {}}
+          onAbrir={() => {}}
+          onReagir={null}
         />
       ))}
     </div>,
@@ -121,7 +123,7 @@ test('20 cards do Mural, Python e JavaScript, não montam iframe nem embutem o j
 
 test('o módulo dos cards não alcança runtime, player nem o Estúdio', () => {
   const { rendered, deferredRuntime } = runtimeReach(
-    resolve(import.meta.dir, '../src/components/kids/kids-space-detail.tsx'),
+    resolve(import.meta.dir, '../src/components/kids/mural/cartao.tsx'),
   )
   // Sanity: the walk crosses into shared packages, so a hidden runtime import would be seen.
   expect([...rendered.seen].some((file) => file.includes(`${sep}member-shell${sep}`))).toBe(true)
@@ -129,27 +131,30 @@ test('o módulo dos cards não alcança runtime, player nem o Estúdio', () => {
   expect(deferredRuntime).toEqual([])
 })
 
-test('o card do jogo atualizado mostra o selo "Atualizado" com a data; o novo não', () => {
+test('o card do jogo atualizado mostra o selo "Atualizado"; o novo não', () => {
   const view = render(
     <div>
-      <ShowcaseCard
+      <CartaoDoMural
         thread={{ ...thread(1), gameUpdatedAt: '2026-07-02T15:00:00.000Z' }}
         viewerId="viewer"
-        onOpen={() => {}}
+        onAbrir={() => {}}
+        onReagir={null}
       />
-      <ShowcaseCard thread={thread(2)} viewerId="viewer" onOpen={() => {}} />
+      <CartaoDoMural thread={thread(2)} viewerId="viewer" onAbrir={() => {}} onReagir={null} />
     </div>,
   )
   const [updated, fresh] = view.container.querySelectorAll('article')
   expect(updated?.textContent).toContain('Atualizado')
-  expect(updated?.textContent).toContain('Atualizado em 02/07/2026')
   expect(fresh?.textContent).not.toContain('Atualizado')
 })
 
 test('o cartão oficial de outra faixa oferece o jogo sem a conversa', () => {
   const item = { ...thread(3), isTeamGame: true as const, gameOnly: true as const }
-  const view = render(<ShowcaseCard viewerId="viewer" thread={item} onOpen={() => {}} />)
+  const view = render(
+    <CartaoDoMural viewerId="viewer" thread={item} onAbrir={() => {}} onReagir={null} />,
+  )
   expect(view.getByText('Equipe Sistema Zero')).toBeTruthy()
-  expect(view.queryByText('Comentários:')).toBeNull()
+  expect(view.queryByText('Comentários:') === null).toBe(true)
+  expect(view.queryByRole('button') === null).toBe(true)
   expect(view.container.querySelector('a')?.getAttribute('href')).toBe(`/jogar/${item.playId}`)
 })

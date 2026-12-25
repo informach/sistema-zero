@@ -3,39 +3,39 @@
 import { Botao, Recado } from '@sistemazero/member-shell/components/kids'
 import { Blocks, House, Image, type LucideIcon } from 'lucide-react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { KidsBand } from '../kids-band'
 import { AltoDaPagina } from '../moldura/alto-da-pagina'
 import { ChamarAdulto } from '../moldura/chamar-adulto'
-import { useFaixa } from '../moldura/faixa'
+import { useFaixa, useJovem } from '../moldura/faixa'
 import { type ArteDaFamilia, Familia } from '../moldura/familia'
+import { altoDoCaminho } from '../moldura/lugares'
 import { MURAL } from '../mural/enderecos'
-import { voltarPara } from '../nav'
 
 /**
- * O Mural e o Clube fechados, ou o Clube desligado pela família, na Faísca e no Explorador. Sem
- * compra e sem plano: a criança lê o que acontece com os jogos dela e para onde pode ir.
+ * O Mural e o Clube fechados, ou o Clube desligado pela família, nas sete faixas. Sem compra e sem
+ * plano: a pessoa lê o que acontece com os jogos dela e para onde pode ir.
  */
 function Fechado({
-  lugar,
   titulo,
   frase,
   arte,
   children,
 }: {
-  lugar: 'Mural' | 'Clube dos Criadores'
   titulo: string
   frase: string
   arte: ArteDaFamilia
   children: ReactNode
 }) {
   const faixa = useFaixa()
+  const alto = altoDoCaminho(usePathname() ?? MURAL, faixa)
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
       <AltoDaPagina
-        titulo={lugar}
-        fala={[`${lugar}.`, `${titulo}.`]}
-        voltar={lugar === 'Mural' ? null : voltarPara(MURAL)}
+        titulo={alto.titulo}
+        fala={[`${alto.titulo}.`, `${titulo}.`]}
+        voltar={alto.voltar}
       />
       <Recado
         daPagina
@@ -75,18 +75,20 @@ function Ir({
   )
 }
 
-/** Na Faísca um adulto vê junto; o Explorador já pode mostrar o jogo do lado dele. */
+/** Na Faísca um adulto vê junto; até o Inventor a criança pode mostrar os jogos em casa. */
 function AindaNaoAbre({ lugar }: { lugar: 'Mural' | 'Clube' }) {
   const faisca = useFaixa() === 'faisca'
+  const jovem = useJovem()
   return (
     <Fechado
-      lugar={lugar === 'Mural' ? 'Mural' : 'Clube dos Criadores'}
-      arte="adulto"
+      arte={jovem ? 'brincar' : 'adulto'}
       titulo={`O ${lugar} ainda não abre para você`}
       frase={
         faisca
           ? 'Um adulto pode ver com você.'
-          : 'Seus jogos continuam guardados, e você pode mostrar para a sua família.'
+          : jovem
+            ? `Seus jogos continuam guardados. Com a Comunidade dos Criadores, o ${lugar} abre para você ${lugar === 'Mural' ? 'mostrar e comentar' : 'conversar'}.`
+            : 'Seus jogos continuam guardados, e você pode mostrar para a sua família.'
       }
     >
       {faisca ? (
@@ -117,12 +119,14 @@ export function ClubeFechado() {
 }
 
 export function ClubeDesligado() {
+  const jovem = useJovem()
+  const realizador = useFaixa() === 'realizador'
+  const continua = 'O Mural e os seus jogos continuam abertos.'
   return (
     <Fechado
-      lugar="Clube dos Criadores"
-      arte="familia"
+      arte={jovem ? 'brincar' : 'familia'}
       titulo="O Clube está desligado para você agora"
-      frase="É um combinado da sua família. O Mural e os seus jogos continuam abertos."
+      frase={realizador ? continua : `É um combinado da sua família. ${continua}`}
     >
       <Ir para={MURAL} icone={Image}>
         Ir para o Mural

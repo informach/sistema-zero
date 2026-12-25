@@ -10,9 +10,11 @@ export function CampoComFala({
   valor,
   onMudar,
   onOcupado,
+  onFalou,
   viewerId,
   voz,
   paraEquipe = false,
+  exemplo = 'Pode deixar vazio',
   linhas = 3,
   maximo = 900,
   desligado = false,
@@ -22,10 +24,13 @@ export function CampoComFala({
   onMudar: (valor: string) => void
   /** Gravando ou escrevendo a fala: quem envia espera. */
   onOcupado: (ocupado: boolean) => void
+  /** Um pedaço do texto veio da fala: os Recados contam isso para a equipe. */
+  onFalou?: () => void
   viewerId: string
   voz: boolean
   /** O texto vai para a equipe: vale a "Voz para recados" da família, e não a de criar. */
   paraEquipe?: boolean
+  exemplo?: string
   linhas?: number
   maximo?: number
   desligado?: boolean
@@ -38,7 +43,7 @@ export function CampoComFala({
         id={id}
         linhas={linhas}
         rotulo={rotulo}
-        placeholder="Pode deixar vazio"
+        placeholder={exemplo}
         value={valor}
         maxLength={maximo}
         readOnly={desligado}
@@ -51,7 +56,7 @@ export function CampoComFala({
           value={valor}
           maxLength={maximo}
           onChange={onMudar}
-          onSpoken={() => undefined}
+          onSpoken={() => onFalou?.()}
           onBusyChange={onOcupado}
           textareaId={id}
           disabled={desligado}

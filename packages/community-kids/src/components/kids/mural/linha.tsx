@@ -19,7 +19,8 @@ export function LinhaDoJogo({
   icone?: LucideIcon
   nome: string
   selo: ReactNode
-  ouvir: ReactNode
+  /** Até o Explorador. */
+  ouvir?: ReactNode
   recado?: ReactNode
   acoes?: ReactNode
   /** Embaixo de tudo: o aviso de falha. */

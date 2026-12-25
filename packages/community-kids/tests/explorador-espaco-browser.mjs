@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 
 /**
- * Meu espaço, liga, ajuda, oficinas, quarto e personagem do Explorador no Chromium (24/12/2026):
+ * Meu espaço, liga, oficinas, quarto e personagem do Explorador no Chromium (24/12/2026):
  * nada passa da largura, toda imagem existe e as janelas do quarto e do personagem abrem e fecham.
  * As peças 3D são privadas: aqui cada modelo é um cubo e cada miniatura é um desenho simples.
  * `--fotos` guarda a foto de cada tela em `.cache/fase1-familias/explorador-espaco/`; `--so=a,b`
@@ -25,9 +25,6 @@ const TELAS = [
   'certificados-vazio',
   'liga',
   'liga-desligada',
-  'ajuda',
-  'ajuda-assunto',
-  'ajuda-passos',
   'oficinas',
   'oficinas-vazio',
   'oficina-preparar',

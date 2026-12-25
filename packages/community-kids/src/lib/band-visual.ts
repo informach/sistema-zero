@@ -22,7 +22,7 @@ export function bandVisual(band: AgeBand | null | undefined): BandVisual | null 
 }
 
 /** A Faísca e o Explorador: as faixas que ainda usam o jeito pequeno das telas. */
-export function jeitoPequeno(visual: BandVisual | null): visual is 'faisca' | 'explorador' {
+export function jeitoPequeno(visual: AgeBand | null): visual is 'faisca' | 'explorador' {
   return visual === 'faisca' || visual === 'explorador'
 }
 

@@ -1,8 +1,5 @@
 import { KidsBand } from '@/components/kids/kids-band'
 import { EspacoFechado, PerfilPublico } from '@/components/kids/mural/perfil-publico'
-import { PublicProfileView } from '@/components/kids/public-profile-view'
-import { bandVisual, jeitoPequeno } from '@/lib/band-visual'
-import { getKidsPlatformContext } from '@/server/platform-context'
 import { readPublicPortfolio } from '@/server/public-portfolio'
 import { getPublicProfile } from '@/server/public-profile'
 import { getSession } from '@/server/session'
@@ -12,10 +9,9 @@ export const dynamic = 'force-dynamic'
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 /**
- * Perfil PÚBLICO de uma criança, visível DENTRO da comunidade (esta página vive no
- * grupo `(app)` → exige sessão — NÃO é pública como `/jogar`). O `getPublicProfile`
- * GATEIA pela escolha da família: fechado, apagado ou endereço errado são a MESMA página, que não diz
- * qual dos três foi. Sem dados sensíveis.
+ * O espaço de outra pessoa, só para quem entrou na plataforma (diferente de `/jogar`, que é aberto).
+ * O `getPublicProfile` segue a escolha da família: fechado, apagado ou endereço errado são a mesma
+ * página, que não diz qual dos três foi. Sem dados sensíveis.
  */
 export default async function PublicChildProfilePage({
   params,
@@ -30,25 +26,19 @@ export default async function PublicChildProfilePage({
         <EspacoFechado />
       </KidsBand>
     )
-  // As faixas (o herói no creme, o quarto, os jogos e as conquistas no lilás) moram na view.
-  const [portfolio, session, { presentationBand }] = await Promise.all([
+  const [portfolio, session] = await Promise.all([
     readPublicPortfolio(profileId).catch(() => ({ status: 503, body: null })),
     getSession(),
-    getKidsPlatformContext(),
   ])
-  // Quem olha é da Faísca ou do Explorador: só o rosto, os jogos e o quarto, sem a posição no ranking.
-  if (jeitoPequeno(bandVisual(presentationBand)))
-    return (
-      <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
-        <PerfilPublico
-          key={`${session?.id ?? ''}:${profile.profileId}`}
-          profile={profile}
-          portfolio={portfolio.body}
-          viewerId={session?.id ?? ''}
-        />
-      </KidsBand>
-    )
+  const viewerId = session?.id ?? ''
   return (
-    <PublicProfileView profile={profile} portfolio={portfolio.body} viewerId={session?.id ?? ''} />
+    <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
+      <PerfilPublico
+        key={`${viewerId}:${profile.profileId}`}
+        profile={profile}
+        portfolio={portfolio.body}
+        viewerId={viewerId}
+      />
+    </KidsBand>
   )
 }

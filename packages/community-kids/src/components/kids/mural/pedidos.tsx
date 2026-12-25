@@ -13,12 +13,10 @@ import {
   Lista,
   Recado,
   Selo,
-  TituloDaParte,
 } from '@sistemazero/member-shell/components/kids'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import type { CreationSource } from '@sistemazero/member-shell/lib/canonical-creations-cloud'
 import {
-  ArrowRight,
   Check,
   Clock,
   Gamepad2,
@@ -35,9 +33,10 @@ import { type JogoNoAr, publicarPedido } from '@/lib/publicar-pedido'
 import { SeloDaEquipe } from '../convivio/mensagem'
 import { OuvirTexto } from '../convivio/quem-fez'
 import { AltoDaPagina } from '../moldura/alto-da-pagina'
-import { useFaixa } from '../moldura/faixa'
+import { useCrianca, useFaixa } from '../moldura/faixa'
 import { Familia } from '../moldura/familia'
 import { NaoAbriu } from '../moldura/nao-abriu'
+import { Parte } from '../moldura/parte'
 import { voltarPara } from '../nav'
 import {
   conviteDeMostrar,
@@ -49,7 +48,10 @@ import {
 import { JanelaNoAr } from './janelas'
 import { LinhaDoJogo } from './linha'
 
-/** Os pedidos que a criança fez a um adulto, no alto do Mural e na página "Meus pedidos". */
+/**
+ * Os pedidos que a criança fez a um adulto. Faísca e Explorador veem no Mural os dois que mais
+ * importam e têm a página "Meus pedidos"; do Construtor em diante todos ficam no próprio Mural.
+ */
 
 const ESTADO: Readonly<
   Record<
@@ -61,6 +63,12 @@ const ESTADO: Readonly<
   aprovado: { texto: 'Um adulto liberou!', icone: Check, tipo: 'feito' },
   publicado: { texto: 'Está no Mural', icone: Image, tipo: 'feito' },
   recusado: { texto: 'Não foi desta vez', icone: MessageCircle, tipo: 'neutro' },
+}
+
+/** Do Construtor em diante a frase já diz o que falta fazer. */
+const ESTADO_POR_EXTENSO: Partial<Record<PedidoMuralEstado, string>> = {
+  aprovado: 'Aprovado! Falta pôr no Mural',
+  publicado: 'Aprovado pela família e enviado ao Mural',
 }
 
 /** O jogo foi enviado e a equipe ainda confere: ele não aparece no Mural. */
@@ -76,11 +84,16 @@ function SeloDoPedido({
   comAEquipe: readonly string[]
   curto?: boolean
 }) {
+  const crianca = useCrianca()
   if (comAEquipeAgora(pedido, comAEquipe)) return <SeloDaEquipe />
   const { texto, icone, tipo } = ESTADO[pedido.estado]
   return (
     <Selo tipo={tipo} icone={icone}>
-      {curto && pedido.estado === 'aprovado' ? 'Liberado!' : texto}
+      {!crianca
+        ? (ESTADO_POR_EXTENSO[pedido.estado] ?? texto)
+        : curto && pedido.estado === 'aprovado'
+          ? 'Liberado!'
+          : texto}
     </Selo>
   )
 }
@@ -177,7 +190,11 @@ function PorNoMural({
   )
 }
 
-/** Os dois pedidos que mais importam agora, os liberados primeiro, no alto do Mural. */
+/** O que um adulto escreveu sobre o pedido; a recusa sem recado leva o da plataforma. */
+const recadoDoPedido = ({ recado, estado }: PedidoMural) =>
+  recado ?? (estado === 'recusado' ? RECADO_PADRAO_DA_RECUSA : null)
+
+/** Os pedidos no alto do Mural, os liberados primeiro. */
 export function MeusPedidos({
   pedidos,
   comAEquipe,
@@ -185,44 +202,40 @@ export function MeusPedidos({
   erro,
   onPor,
 }: DosPedidos & { pedidos: readonly PedidoMural[] | null }) {
-  if (pedidos === null) return <PedidosNaoVieram />
+  const crianca = useCrianca()
+  if (pedidos === null)
+    return crianca ? (
+      <PedidosNaoVieram />
+    ) : (
+      <AvisoDeFalha>
+        Não deu para ver os seus pedidos agora. Abra esta página de novo para tentar.
+      </AvisoDeFalha>
+    )
   if (pedidos.length === 0) return null
   const liberado = (pedido: PedidoMural) => pedido.estado === 'aprovado'
-  const doisDeCima = [
-    ...pedidos.filter(liberado),
-    ...pedidos.filter((pedido) => !liberado(pedido)),
-  ].slice(0, 2)
+  const emOrdem = [...pedidos.filter(liberado), ...pedidos.filter((pedido) => !liberado(pedido))]
+  const titulo = crianca ? 'Meus pedidos' : 'Seus pedidos'
   return (
-    <section aria-labelledby="mural-pedidos" className="flex flex-col gap-[calc(var(--fx-vao)*.6)]">
-      <TituloDaParte
-        id="mural-pedidos"
-        ouvir={['Meus pedidos.', 'Aqui você vê o que um adulto respondeu.']}
-        lado={
-          <Botao
-            como={Link}
-            papel="outro"
-            icone={ArrowRight}
-            href={`${MURAL}/pedidos`}
-            prefetch={false}
-          >
-            Ver tudo
-          </Botao>
-        }
-      >
-        Meus pedidos
-      </TituloDaParte>
+    <Parte
+      id="mural-pedidos"
+      titulo={titulo}
+      ouvir={crianca ? [`${titulo}.`, 'Aqui você vê o que um adulto respondeu.'] : null}
+      ver={crianca ? { href: `${MURAL}/pedidos`, nome: 'Ver tudo' } : null}
+    >
       <ul className="m-0 grid list-none grid-cols-1 gap-[calc(var(--fx-vao)*.7)] p-0 md:grid-cols-2">
-        {doisDeCima.map((pedido) => (
+        {(crianca ? emOrdem.slice(0, 2) : emOrdem).map((pedido) => (
           <Cartao
             como="li"
             key={pedido.id}
+            data-pedido={pedido.estado}
             className="flex flex-wrap items-center gap-[calc(var(--fx-vao)*.5)]"
           >
             <Foto src={pedido.capa} icone={Gamepad2} className="w-[7.25rem] flex-none" />
-            <span className="flex min-w-0 flex-[1_1_9rem] flex-col items-start gap-1.5">
+            <div className="flex min-w-0 flex-[1_1_9rem] flex-col items-start gap-1.5">
               <SeloDoPedido pedido={pedido} comAEquipe={comAEquipe} curto />
               <b className="kz-nome line-clamp-2">{pedido.titulo}</b>
-            </span>
+              {crianca ? null : <RecadoDoAdulto pedido={pedido} />}
+            </div>
             {liberado(pedido) ? (
               <PorNoMural pedido={pedido} pondo={pondo} onPor={onPor} papel="outro" />
             ) : null}
@@ -230,7 +243,18 @@ export function MeusPedidos({
           </Cartao>
         ))}
       </ul>
-    </section>
+    </Parte>
+  )
+}
+
+/** Do Construtor em diante o recado vem inteiro no cartão. */
+function RecadoDoAdulto({ pedido }: { pedido: PedidoMural }) {
+  const recado = recadoDoPedido(pedido)
+  if (!recado) return null
+  return (
+    <p className="kz-apoio m-0 [overflow-wrap:anywhere]">
+      {pedido.recado ? `Recado de um adulto da sua família: “${recado}”` : recado}
+    </p>
   )
 }
 
@@ -337,7 +361,7 @@ function PedidoInteiro({
   const { estado, projetoId, playId } = pedido
   const naEquipe = comAEquipeAgora(pedido, comAEquipe)
   const doAdulto = pedido.recado
-  const recado = doAdulto ?? (estado === 'recusado' ? RECADO_PADRAO_DA_RECUSA : null)
+  const recado = recadoDoPedido(pedido)
   const dito = naEquipe ? 'A equipe está olhando' : ESTADO[estado].texto
   return (
     <LinhaDoJogo

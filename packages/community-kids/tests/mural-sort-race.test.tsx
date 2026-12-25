@@ -1,12 +1,13 @@
 import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import type { HubThreadView } from '../src/lib/types'
+import { convivio } from './support/convivio'
 import { naFaixa } from './support/plataforma'
 
 /**
- * Os filtros do Mural e o "Carregar mais" (full review de 11/09/2026). O cursor do hub
+ * Os filtros do Mural e o "Ver mais" (full review de 11/09/2026). O cursor do hub
  * carrega a ORDEM do filtro, então trocar de filtro recomeça a lista. Duas corridas:
- *  - um "Carregar mais" em voo na ordem antiga resolvia DEPOIS da troca e emendava a página
+ *  - um "Ver mais" em voo na ordem antiga resolvia DEPOIS da troca e emendava a página
  *    dele na lista nova (duas ordens misturadas);
  *  - até a primeira página da ordem nova chegar, o botão seguia na tela com o cursor antigo,
  *    que o hub recusa na ordem nova, e a criança lia a mensagem crua do erro.
@@ -24,6 +25,16 @@ mock.module('next/navigation', () => ({
 
 const { toast } = await import('sonner')
 const { KidsSpaceViewClient } = await import('../src/components/kids/kids-space-view-client')
+
+const Mural = () => (
+  <KidsSpaceViewClient
+    slug="mural"
+    viewerId="perfil-1"
+    mode="wall"
+    lockedView={null}
+    convivio={convivio()}
+  />
+)
 
 const originalFetch = globalThis.fetch
 
@@ -111,8 +122,8 @@ afterEach(() => {
   globalThis.fetch = originalFetch
 })
 
-describe('os filtros do Mural e o "Carregar mais"', () => {
-  test('trocar o filtro com um "Carregar mais" em voo não mistura as duas listas', async () => {
+describe('os filtros do Mural e o "Ver mais"', () => {
+  test('trocar o filtro com um "Ver mais" em voo não mistura as duas listas', async () => {
     const paginaDoisAntiga = adiada()
     const jogadas = adiada()
     rede({
@@ -120,16 +131,16 @@ describe('os filtros do Mural e o "Carregar mais"', () => {
       '/api/hub/channels/ch-parede/threads?cursor=cur-atividade': () => paginaDoisAntiga.promessa,
       '/api/hub/channels/ch-parede/threads?sort=plays': () => jogadas.promessa,
     })
-    render(<KidsSpaceViewClient slug="mural" viewerId="perfil-1" mode="wall" />, {
-      wrapper: naFaixa('construtor'),
+    render(<Mural />, {
+      wrapper: naFaixa('arquiteto'),
     })
     await screen.findByText('Nave da Bia')
 
-    fireEvent.click(screen.getByRole('button', { name: 'Carregar mais projetos' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Mais jogados' }))
-    // Até a primeira página da ordem nova chegar, não há "Carregar mais": o cursor que existe
+    fireEvent.click(screen.getByRole('button', { name: 'Ver mais' }))
+    fireEvent.click(screen.getByRole('tab', { name: 'Mais jogados' }))
+    // Até a primeira página da ordem nova chegar, não há "Ver mais": o cursor que existe
     // é da ordem antiga, e o hub o recusa na nova.
-    expect(screen.queryByRole('button', { name: /Carregar mais|Carregando/ })).toBeNull()
+    expect(screen.queryByRole('button', { name: /Ver mais|Buscando/ })).toBeNull()
 
     await act(async () => {
       jogadas.soltar(
@@ -154,8 +165,8 @@ describe('os filtros do Mural e o "Carregar mais"', () => {
     })
     expect(screen.queryByText('Labirinto da Duda')).toBeNull()
     expect(screen.getByText('Pong do Caio')).toBeTruthy()
-    // E o "Carregar mais" que volta é o da ordem nova, pronto (não preso em "Carregando…").
-    expect(screen.getByRole('button', { name: 'Carregar mais projetos' })).toBeTruthy()
+    // E o "Ver mais" que volta é o da ordem nova, pronto (não preso em "Buscando").
+    expect(screen.getByRole('button', { name: 'Ver mais' })).toBeTruthy()
   })
 
   test('sem troca de filtro, a página 2 entra no fim da lista (anti-vácuo)', async () => {
@@ -168,17 +179,17 @@ describe('os filtros do Mural e o "Carregar mais"', () => {
           hasMore: false,
         }),
     })
-    render(<KidsSpaceViewClient slug="mural" viewerId="perfil-1" mode="wall" />, {
-      wrapper: naFaixa('construtor'),
+    render(<Mural />, {
+      wrapper: naFaixa('arquiteto'),
     })
     await screen.findByText('Nave da Bia')
-    fireEvent.click(screen.getByRole('button', { name: 'Carregar mais projetos' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Ver mais' }))
     await screen.findByText('Labirinto da Duda')
     expect(screen.getByText('Nave da Bia')).toBeTruthy()
-    expect(screen.queryByRole('button', { name: /Carregar mais/ })).toBeNull()
+    expect(screen.queryByRole('button', { name: /Ver mais/ })).toBeNull()
   })
 
-  test('um "Carregar mais" que falha fala com a criança, não com o hub', async () => {
+  test('um "Ver mais" que falha fala com a criança, não com o hub', async () => {
     const erro = spyOn(toast, 'error')
     try {
       rede({
@@ -189,11 +200,11 @@ describe('os filtros do Mural e o "Carregar mais"', () => {
             { status: 400 },
           ),
       })
-      render(<KidsSpaceViewClient slug="mural" viewerId="perfil-1" mode="wall" />, {
-        wrapper: naFaixa('construtor'),
+      render(<Mural />, {
+        wrapper: naFaixa('arquiteto'),
       })
       await screen.findByText('Nave da Bia')
-      fireEvent.click(screen.getByRole('button', { name: 'Carregar mais projetos' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Ver mais' }))
       await waitFor(() => {
         expect(erro).toHaveBeenCalledWith('Não consegui trazer mais agora. Tente de novo!')
       })

@@ -4,6 +4,7 @@ import { wallRemovedByPhrase } from '@sistemazero/core/institutions'
 import {
   AvisoDeFalha,
   Botao,
+  Campo,
   Contagem,
   Escolhas,
   Janela,
@@ -34,6 +35,7 @@ import { motivoDoAviso } from '../convivio/incomodou'
 import { SeloDaEquipe } from '../convivio/mensagem'
 import { OuvirTexto } from '../convivio/quem-fez'
 import { AltoDaPagina } from '../moldura/alto-da-pagina'
+import { useCrianca, useFaixa } from '../moldura/faixa'
 import { Familia } from '../moldura/familia'
 import { NaoAbriu } from '../moldura/nao-abriu'
 import { voltarPara } from '../nav'
@@ -41,9 +43,9 @@ import { estudioDoProjeto, jogoNoMural, MURAL } from './enderecos'
 import { LinhaDoJogo } from './linha'
 
 /**
- * "Avisos da equipe" da Faísca e do Explorador: o que saiu do Mural ou do Clube, o motivo, o que
- * fazer e o pedido para olhar de novo, uma vez por aviso. As mesmas leituras e rotas da janela das
- * outras faixas (`ModerationNotices`), numa página. Um relato que a criança fez nunca aparece aqui.
+ * "Avisos da equipe", nas sete faixas: o que saiu do Mural ou do Clube, o motivo, o que fazer e o
+ * pedido para olhar de novo, uma vez por aviso. São as leituras e rotas da janela da Família
+ * (`ModerationNotices`), numa página. Um relato que a pessoa fez nunca aparece aqui.
  */
 type Aviso = HubMyModerationView['removed'][number]
 const AVISOS = '/api/hub/my-moderation'
@@ -116,6 +118,17 @@ export function textoDoAviso(aviso: Aviso): { frase: string; recado: string | nu
   }
 }
 
+/** Do Construtor em diante: a decisão da equipe em uma frase. */
+function decisaoDaEquipe({ status, appeal, reason, removedBy }: Aviso): string | null {
+  if (appeal?.status === 'accepted') return 'A equipe aceitou o seu pedido e a publicação voltou.'
+  if (status === 'visible') return 'A publicação voltou.'
+  if (appeal?.status === 'denied')
+    return 'A equipe olhou de novo e decidiu deixar fora por enquanto.'
+  if (appeal?.status === 'open') return 'Você pediu a revisão. A equipe vai olhar.'
+  if (removedBy) return wallRemovedByPhrase(removedBy)
+  return reason ? null : 'A equipe não escreveu o motivo.'
+}
+
 export function PaginaDosAvisos({
   viewerId,
   voz,
@@ -145,6 +158,7 @@ export function PaginaDosAvisos({
     <>
       <AltoDaPagina
         titulo="Avisos da equipe"
+        frase="O que a equipe decidiu sobre as suas publicações."
         fala={['Avisos da equipe.', 'Aqui a equipe conta o que mudou nos seus jogos e conversas.']}
         voltar={voltarPara(MURAL)}
       />
@@ -193,13 +207,14 @@ export function PaginaDosAvisos({
 }
 
 function SemAvisos() {
+  const faixa = useFaixa()
   const titulo = 'Nenhum aviso por aqui'
   const frase = 'Quando a equipe tiver um aviso, ele aparece nesta página.'
   return (
     <Recado
       daPagina
       titulo={titulo}
-      figura={<Familia arte="recado" faixa={null} />}
+      figura={<Familia arte="recado" faixa={faixa} />}
       ouvir={[`${titulo}.`, frase]}
       acoes={
         <Botao como={Link} papel="seguir" icone={ArrowLeft} grande href={MURAL} prefetch={false}>
@@ -221,10 +236,29 @@ function LinhaDoAviso({
   projetoId: string | null
   onRever: () => void
 }) {
+  const crianca = useCrianca()
   const { frase, recado } = textoDoAviso(aviso)
   const dito = `${dizerOEstado(aviso)}.`
   const fora = aviso.status !== 'visible'
   const { jogo } = aviso
+  if (!crianca)
+    return (
+      <LinhaDoJogo
+        data-aviso={aviso.status}
+        capa={jogo?.capa ?? null}
+        icone={jogo ? Gamepad2 : MessageCircle}
+        nome={aviso.excerpt}
+        selo={<SeloDoAviso aviso={aviso} />}
+        recado={<MotivoPorExtenso aviso={aviso} />}
+        acoes={
+          fora && aviso.canAppeal ? (
+            <Botao papel="outro" icone={RefreshCw} onClick={onRever}>
+              Pedir revisão
+            </Botao>
+          ) : null
+        }
+      />
+    )
   return (
     <LinhaDoJogo
       data-aviso={aviso.status}
@@ -281,6 +315,27 @@ function LinhaDoAviso({
   )
 }
 
+/** O motivo como a equipe escreveu, a decisão e, se houver, o recado da revisão. */
+function MotivoPorExtenso({ aviso }: { aviso: Aviso }) {
+  const partes = [
+    ['Motivo:', aviso.status === 'visible' ? null : aviso.reason],
+    ['', decisaoDaEquipe(aviso)],
+    ['Recado da equipe:', aviso.appeal?.note],
+  ] as const
+  return (
+    <div className="kz-apoio [overflow-wrap:anywhere]">
+      {partes.map(([rotulo, texto]) =>
+        texto ? (
+          <p key={rotulo} className="m-0">
+            {rotulo ? <b className="text-(--sz-ink)">{rotulo} </b> : null}
+            {texto}
+          </p>
+        ) : null,
+      )}
+    </div>
+  )
+}
+
 const RAZOES = [
   { id: 'mudei', texto: 'Já mudei o que pediram', figura: { icone: Pencil, cor: 'azul' } },
   { id: 'duvida', texto: 'Não entendi o motivo', figura: { icone: CircleHelp, cor: 'roxo' } },
@@ -300,23 +355,28 @@ function JanelaDaRevisao({
   onFechar: () => void
   onPedido: () => void
 }) {
+  const crianca = useCrianca()
   const [razao, setRazao] = useState<Razao | null>(null)
   const [conto, setConto] = useState('')
   const [falando, setFalando] = useState(false)
   const [enviando, setEnviando] = useState(false)
   const [falhou, setFalhou] = useState(false)
-  const titulo = 'Pedir para a equipe olhar de novo?'
-  const frase = `Conte por que você acha que ${aviso.jogo ? 'o jogo' : 'a mensagem'} pode voltar.`
+  const titulo = crianca ? 'Pedir para a equipe olhar de novo?' : 'Pedir revisão'
+  const frase = crianca
+    ? `Conte por que você acha que ${aviso.jogo ? 'o jogo' : 'a mensagem'} pode voltar.`
+    : null
   const escolhida = RAZOES.find(({ id }) => id === razao)
+  // Até o Explorador basta escolher uma razão; do Construtor em diante a pessoa escreve o motivo.
+  const motivo = !crianca ? conto.trim() : escolhida ? motivoDoAviso(escolhida.texto, conto) : ''
 
   async function pedir() {
-    if (!escolhida || enviando || falando) return
+    if (!motivo || enviando || falando) return
     setEnviando(true)
     setFalhou(false)
     const alvo = aviso.targetType === 'thread' ? 'threads' : 'comments'
     try {
       await apiSend(`/api/hub/${alvo}/${encodeURIComponent(aviso.targetId)}/appeal`, 'POST', {
-        message: motivoDoAviso(escolhida.texto, conto),
+        message: motivo,
       })
     } catch (causa) {
       // O pedido de antes já chegou: para a criança, ele está feito.
@@ -334,7 +394,7 @@ function JanelaDaRevisao({
       aEsquerda
       titulo={titulo}
       frase={frase}
-      ouvir={[titulo, frase, ...RAZOES.map(({ texto }) => texto)]}
+      ouvir={frase ? [titulo, frase, ...RAZOES.map(({ texto }) => texto)] : [`${titulo}.`]}
       onFechar={onFechar}
       presa={enviando}
       acoes={(fechar) => (
@@ -342,11 +402,11 @@ function JanelaDaRevisao({
           <Botao
             papel={falhou ? 'denovo' : 'terminar'}
             icone={falhou ? undefined : Send}
-            disabled={!escolhida || falando}
+            disabled={!motivo || falando}
             ocupado={enviando && 'Pedindo'}
             onClick={() => void pedir()}
           >
-            {falhou ? 'Tentar de novo' : 'Pedir'}
+            {falhou ? 'Tentar de novo' : crianca ? 'Pedir' : 'Enviar pedido'}
           </Botao>
           <Botao papel="outro" disabled={enviando} onClick={fechar}>
             Agora não
@@ -357,24 +417,36 @@ function JanelaDaRevisao({
       {falhou ? (
         <AvisoDeFalha>Não deu para pedir agora. O que você contou continua aqui.</AvisoDeFalha>
       ) : null}
-      <Escolhas
-        rotulo={titulo}
-        opcoes={RAZOES}
-        escolhidas={razao ? [razao] : []}
-        onEscolher={setRazao}
-        emLinha
-        className="w-full"
-      />
-      <CampoComFala
-        rotulo="Conte do seu jeito, se quiser"
-        linhas={2}
-        valor={conto}
-        onMudar={setConto}
-        onOcupado={setFalando}
-        viewerId={viewerId}
-        voz={voz}
-        paraEquipe
-      />
+      {crianca ? (
+        <>
+          <Escolhas
+            rotulo={titulo}
+            opcoes={RAZOES}
+            escolhidas={razao ? [razao] : []}
+            onEscolher={setRazao}
+            emLinha
+            className="w-full"
+          />
+          <CampoComFala
+            rotulo="Conte do seu jeito, se quiser"
+            linhas={2}
+            valor={conto}
+            onMudar={setConto}
+            onOcupado={setFalando}
+            viewerId={viewerId}
+            voz={voz}
+            paraEquipe
+          />
+        </>
+      ) : (
+        <Campo
+          rotulo="Conte para a equipe por que a publicação deveria voltar"
+          linhas={3}
+          maxLength={1000}
+          value={conto}
+          onChange={(evento) => setConto(evento.currentTarget.value)}
+        />
+      )}
     </Janela>
   )
 }

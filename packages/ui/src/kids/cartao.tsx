@@ -64,7 +64,8 @@ export function Cartao<C extends ElementType = 'div'>({
 
 /**
  * O atalho grande que leva a um lugar (Criar, Meu espaço, Comunidade). Na Faísca é um bloco da cor
- * do lugar com a arte grande; nas outras, cartão branco com o quadrado colorido.
+ * do lugar com a arte grande; nas outras, cartão branco com o quadrado colorido. `cheia` é o bloco
+ * de cor em todas as faixas, para escolher um assunto.
  */
 export function Porta<C extends ElementType = 'a'>({
   como,
@@ -74,6 +75,7 @@ export function Porta<C extends ElementType = 'a'>({
   cor,
   arte,
   comMao = false,
+  cheia = false,
   className,
   ...resto
 }: {
@@ -87,21 +89,39 @@ export function Porta<C extends ElementType = 'a'>({
   arte?: ReactNode
   /** No Início da Faísca: o nome embaixo da arte, com a mão. No celular, uma faixa por porta. */
   comMao?: boolean
+  /** Cor cheia nas sete faixas, com o desenho num quadrado branco e sem a seta. */
+  cheia?: boolean
   className?: string
 } & Omit<
   ComponentPropsWithoutRef<C>,
-  'como' | 'nome' | 'frase' | 'icone' | 'cor' | 'arte' | 'comMao' | 'className' | 'children'
+  | 'como'
+  | 'nome'
+  | 'frase'
+  | 'icone'
+  | 'cor'
+  | 'arte'
+  | 'comMao'
+  | 'cheia'
+  | 'className'
+  | 'children'
 >) {
   const Etiqueta = etiqueta(como, 'a')
+  // Com a mão no quadrado, o desenho do assunto cheio passa para o lugar da arte.
+  const emCima = arte ?? (cheia && comMao ? <Ladrilho icone={icone} cor={cor} /> : null)
   return (
     <Etiqueta
       {...resto}
-      className={clsx('kz-carta kz-porta', comMao && 'kz-porta--mao', className)}
+      className={clsx(
+        'kz-carta kz-porta',
+        comMao && 'kz-porta--mao',
+        cheia && 'kz-porta--cheia',
+        className,
+      )}
       style={tinta(cor)}
     >
-      {arte ? (
+      {emCima ? (
         <span className="kz-porta__arte" aria-hidden>
-          {arte}
+          {emCima}
         </span>
       ) : null}
       <Ladrilho icone={comMao ? Pointer : icone} cor={cor} />
@@ -122,6 +142,7 @@ export function Porta<C extends ElementType = 'a'>({
  */
 export function CartaoDeCriacao({
   nome,
+  campo,
   quando,
   tipo,
   corDoTipo = 'noite',
@@ -135,6 +156,8 @@ export function CartaoDeCriacao({
   className,
 }: {
   nome: string
+  /** No lugar do nome enquanto ele muda. */
+  campo?: ReactNode
   /** "ontem", "há 3 dias" ou "de Dedé". */
   quando?: ReactNode
   tipo?: string
@@ -170,8 +193,8 @@ export function CartaoDeCriacao({
       <div className="kz-criacao__pe">
         {quem}
         <div className="kz-criacao__texto">
-          <h3 className="kz-nome">{nome}</h3>
-          {quando ? <p className="kz-apoio">{quando}</p> : null}
+          {campo ?? <h3 className="kz-nome">{nome}</h3>}
+          {quando && !campo ? <p className="kz-apoio">{quando}</p> : null}
         </div>
         {lado}
         {opcoes ? (

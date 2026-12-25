@@ -1,3 +1,4 @@
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { PedidoMural } from '@sistemazero/core/mural/pedidos'
 import type { ConvivioDoMural } from '../../src/components/kids/convivio/tipos'
 import type { HubChannelView, HubCommentView, HubThreadView } from '../../src/lib/types'
@@ -110,7 +111,7 @@ export interface HubDeMentira {
   meus?: unknown[]
   avisos?: unknown
   /** A faixa de quem lê. Sem ela, Explorador. */
-  faixa?: 'faisca' | 'explorador'
+  faixa?: AgeBand
   /** A primeira resposta que servir vence o hub de mentira. */
   antes?: (chamada: Chamada) => Response | null
 }

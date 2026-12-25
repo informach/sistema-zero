@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, mock, test } from 'bun:test'
-import { cleanup, fireEvent, waitFor } from '@testing-library/react'
-import { ComunidadeFaixaContext, ShowcaseCard } from '../src/components/kids/kids-space-detail'
+import type { AgeBand } from '@sistemazero/core/age-bands'
+import { cleanup, fireEvent, waitFor, within } from '@testing-library/react'
 import { criacoesDoIndice } from '../src/lib/mural-criacoes'
 import type { HubThreadView } from '../src/lib/types'
 import {
@@ -12,11 +12,13 @@ import {
   hubDeMentira,
   pedido,
   publicacao,
+  resposta,
 } from './support/convivio'
+import './support/editor'
 import { renderNaFaixa } from './support/plataforma'
 
-// O Mural da Faísca e do Explorador, com o orquestrador de verdade: mostrar com o sim de um adulto,
-// jogar, dizer o que achou com uma frase pronta, fazer a própria versão e avisar a equipe.
+// O Mural nas sete faixas, com o orquestrador de verdade: mostrar com o sim de um adulto, jogar,
+// dizer o que achou, fazer a própria versão e avisar a equipe.
 
 const navigation = await import('next/navigation')
 mock.module('next/navigation', () => ({
@@ -30,7 +32,6 @@ const { PaginaDosAvisos } = await import('../src/components/kids/mural/avisos')
 const { PerfilPublico, EspacoFechado } = await import('../src/components/kids/mural/perfil-publico')
 const { MuralFechado } = await import('../src/components/kids/convivio/fechado')
 
-type Pequenos = 'faisca' | 'explorador'
 const render = renderNaFaixa('explorador')
 
 const originalFetch = globalThis.fetch
@@ -41,12 +42,17 @@ afterEach(() => {
 })
 
 const parede = canal('parede', { postingPolicy: 'staff_only' })
-const LIVRE = { pro: false, allowedExtensions: [] } as never
+const LIVRE = {
+  javascript: true,
+  pro: false,
+  allowedExtensions: [],
+  codeBandName: 'Arquiteto',
+} as never
 
 function mural(
   hub: Partial<HubDeMentira> = {},
   dados: Parameters<typeof convivio>[0] = {},
-  { equipe = false, faixa = 'explorador' }: { equipe?: boolean; faixa?: Pequenos } = {},
+  { equipe = false, faixa = 'explorador' }: { equipe?: boolean; faixa?: AgeBand } = {},
 ) {
   const { chamadas, responder } = hubDeMentira({
     canais: [parede],
@@ -60,8 +66,8 @@ function mural(
       slug="mural-dos-criadores"
       viewerId={EU}
       mode="wall"
-      faixa={faixa}
       isStaff={equipe}
+      lockedView={null}
       remixTier={LIVRE}
       convivio={convivio(dados)}
     />,
@@ -319,10 +325,25 @@ test('o pedido que não foi guarda a escolha e deixa tentar de novo', async () =
   await view.findByText('Pedido enviado!')
 })
 
-test('a equipe segue na tela de sempre', async () => {
-  const { view } = mural({}, {}, { equipe: true })
-  await view.findByText('O peixe que pula')
-  expect(view.queryByRole('button', { name: 'Mostrar uma criação' }) === null).toBe(true)
+test('a equipe publica uma seleção e precisa dizer para qual faixa', async () => {
+  const { view, chamadas } = mural({}, { criacoes: null }, { equipe: true, faixa: 'realizador' })
+  fireEvent.click(await view.findByRole('button', { name: 'Publicar seleção da equipe' }))
+  fireEvent.click(view.getByRole('button', { name: 'Uma ideia nova' }))
+  fireEvent.change(await view.findByRole('textbox', { name: 'Mensagem da conversa' }), {
+    target: { value: 'Joguem estes três.' },
+  })
+  const enviar = view.getByRole('button', { name: 'Começar conversa' }) as HTMLButtonElement
+  expect(enviar.disabled).toBe(true)
+  fireEvent.change(view.getByRole('combobox', { name: 'Faixa da publicação' }), {
+    target: { value: 'inventor' },
+  })
+  fireEvent.click(enviar)
+  await waitFor(() => expect(escritas(chamadas, '/channels/parede/threads')).toHaveLength(1))
+  expect(escritas(chamadas, '/channels/parede/threads')[0]?.corpo).toMatchObject({
+    title: 'Tive uma ideia e quero mostrar!',
+    body: 'Joguem estes três.',
+    targetAgeBand: 'inventor',
+  })
 })
 
 test('o Mural fechado fala com a criança, sem compra', () => {
@@ -484,6 +505,9 @@ const deBeto = {
   name: 'Beto',
   avatarPhotoUrl: null,
   room: null,
+  xp: 1240,
+  ranking: { position: 4 },
+  badges: [{ slug: 'first-showcase' }, { slug: 'conquista-nova-do-servidor' }],
 } as unknown as Parameters<typeof PerfilPublico>[0]['profile']
 const jogosDeBeto = (total: number) =>
   ({
@@ -495,6 +519,7 @@ const jogosDeBeto = (total: number) =>
       coverUrl: null,
       playId: '10000000-0000-4000-8000-000000000001',
       ageBand: 'explorador',
+      publishedAt: '2026-05-01T12:00:00Z',
     })),
   }) as unknown as Parameters<typeof PerfilPublico>[0]['portfolio']
 
@@ -521,48 +546,259 @@ test('o espaço fechado não diz de quem é nem quem fechou', () => {
   expect(view.getAllByRole('link', { name: 'Voltar para o Mural' })).toHaveLength(2)
 })
 
-const post = {
-  id: 't1',
-  version: 1,
-  channelId: 'mural',
-  authorId: null,
-  title: 'O peixe que pula',
-  slug: 'o-peixe-que-pula',
-  body: 'Uma descrição comprida do jogo.',
-  isPinned: false,
-  isLocked: false,
-  status: 'published',
-  pending: false,
-  commentCount: 2,
-  isShowcase: true,
-  authorDisplayName: 'Ana',
-  coverImageUrl: null,
-  playId: null,
-  playsCount: 0,
+// Do Construtor em diante: a mesma tela, com as palavras de cada pessoa.
+
+const completo = {
+  body: 'Minha escolha: a porta só abre com a chave.',
+  commentCount: 3,
   reactions: [
     { emoji: '❤️', count: 9, reactedByMe: false },
-    { emoji: '🔥', count: 3, reactedByMe: true },
+    { emoji: '🔥', count: 5, reactedByMe: true },
   ],
-} as unknown as HubThreadView
+  primeiroComentario: {
+    id: 'c1',
+    authorId: null,
+    authorKind: 'learner_profile' as const,
+    authorDisplayName: 'Ana',
+    authorPublic: false,
+    isOwn: false,
+    texto: 'Gostei da porta escondida.',
+  },
+} satisfies Partial<HubThreadView>
 
-test('no Explorador o cartão é grande: nome, quem fez e o coração, sem o texto longo', () => {
-  const view = render(
-    <ComunidadeFaixaContext.Provider value="explorador">
-      <ShowcaseCard thread={post} viewerId="v" onOpen={() => {}} />
-    </ComunidadeFaixaContext.Provider>,
+test('no Construtor o cartão conta comentários, reações e jogadas e traz o primeiro comentário', async () => {
+  const { view } = mural(
+    { publicacoes: [publicacao('porta', completo)] },
+    {},
+    { faixa: 'construtor' },
   )
-  expect(view.getByText('O peixe que pula')).toBeTruthy()
-  expect(view.getByText('Ana')).toBeTruthy()
-  expect(view.getByText('Reações:').parentElement?.textContent).toContain('12')
-  expect(view.queryByText('Uma descrição comprida do jogo.') === null).toBe(true)
+  await view.findByText('Minha escolha: a porta só abre com a chave.')
+  for (const [nome, total] of [
+    ['Comentários', '3'],
+    ['Reações', '14'],
+    ['Jogadas', '3'],
+  ])
+    expect(view.getByText(`${nome}:`).parentElement?.textContent).toContain(total)
+  expect(view.getByText('Comentário de Ana:').parentElement?.textContent).toBe(
+    'Comentário de Ana: Gostei da porta escondida.',
+  )
+  // Copiar o link, o cartão e a própria versão ficam no jogo aberto.
+  expect(
+    view.queryAllByRole('button', { name: /Copiar link|Cartão|Fazer a minha versão/ }),
+  ).toHaveLength(0)
   cleanup()
-  // Nas outras faixas o cartão segue como era.
-  const comum = render(
-    <ComunidadeFaixaContext.Provider value="faisca">
-      <ShowcaseCard thread={post} viewerId="v" onOpen={() => {}} />
-    </ComunidadeFaixaContext.Provider>,
+  const arquiteto = mural(
+    { publicacoes: [publicacao('porta', completo)] },
+    { criacoes: null },
+    { faixa: 'arquiteto' },
+  ).view
+  await arquiteto.findByText('Minha escolha: a porta só abre com a chave.')
+  expect(arquiteto.queryByText('Reações:') === null).toBe(true)
+  expect(arquiteto.queryByText('Comentário de Ana:') === null).toBe(true)
+})
+
+test('do Construtor em diante, a ordem e "Quem criou" vão ao hub', async () => {
+  const { view, chamadas } = mural({}, {}, { faixa: 'construtor' })
+  await view.findByText('O peixe que pula')
+  expect(view.getByRole('tab', { name: 'Atividade' }).getAttribute('aria-selected')).toBe('true')
+  fireEvent.click(view.getByRole('tab', { name: 'Mais jogados' }))
+  fireEvent.click(view.getByRole('tab', { name: 'Equipe' }))
+  await waitFor(() =>
+    expect(
+      chamadas.some(
+        ({ caminho }) => caminho.includes('sort=plays') && caminho.includes('origin=team'),
+      ),
+    ).toBe(true),
   )
-  expect(comum.getByText('Uma descrição comprida do jogo.')).toBeTruthy()
+  // Sem turma da oficina ao vivo não há "Minha turma".
+  expect(view.queryByRole('tab', { name: 'Minha turma' }) === null).toBe(true)
+})
+
+test('do Construtor em diante o jogo aberto recebe comentário e reação', async () => {
+  const { view, chamadas } = mural(
+    { publicacoes: [publicacao('porta', completo)], respostas: [resposta('r1')] },
+    {},
+    { faixa: 'construtor' },
+  )
+  fireEvent.click(await view.findByRole('button', { name: 'Abrir O peixe que pula' }))
+  await view.findByRole('heading', { level: 2, name: 'Comentários' })
+  fireEvent.change(await view.findByRole('textbox', { name: 'Seu comentário' }), {
+    target: { value: 'Gostei da chave.' },
+  })
+  fireEvent.click(view.getByRole('button', { name: 'Comentar' }))
+  await waitFor(() => expect(escritas(chamadas, '/comments')).toHaveLength(1))
+  expect(escritas(chamadas, '/comments')[0]?.corpo).toEqual({
+    body: 'Gostei da chave.',
+    attachmentIds: [],
+  })
+  expect(view.getByRole('button', { name: 'Copiar link' })).toBeTruthy()
+})
+
+test('quem só ganhou o presente vê e joga, sem comentar, reagir nem copiar', async () => {
+  const { view } = mural(
+    {
+      publicacoes: [publicacao('porta', completo)],
+      antes: ({ caminho }) =>
+        /^\/api\/hub\/spaces\/[^/]+$/.test(caminho)
+          ? Response.json({
+              id: 'espaco',
+              slug: 'mural-dos-criadores',
+              name: 'Mural dos Criadores',
+              description: null,
+              iconUrl: null,
+              audience: 'kids',
+              audienceBand: 'construtor',
+              locked: false,
+              canInteract: false,
+            })
+          : null,
+    },
+    {},
+    { faixa: 'construtor' },
+  )
+  fireEvent.click(await view.findByRole('button', { name: 'Abrir O peixe que pula' }))
+  await view.findByText(/Seu presente permite ver e jogar os projetos/)
+  expect(view.getByRole('link', { name: 'Jogar' })).toBeTruthy()
+  expect(view.queryByRole('textbox') === null).toBe(true)
+  expect(view.queryByRole('button', { name: 'Fazer a minha versão' }) === null).toBe(true)
+})
+
+test('"De onde veio" sai do post; o post antigo tem a frase na descrição, uma vez só', async () => {
+  const abrir = async (extra: Partial<HubThreadView>) => {
+    const { view } = mural({ publicacoes: [publicacao('porta', extra)] }, {}, { faixa: 'inventor' })
+    fireEvent.click(await view.findByRole('button', { name: 'Abrir O peixe que pula' }))
+    await view.findByRole('heading', { level: 2, name: 'Sobre o jogo' })
+    return view
+  }
+  const novo = await abrir({
+    origem: [
+      { tipo: 'pinta', quantidade: 2 },
+      { tipo: 'recorded', quantidade: 1 },
+    ],
+  })
+  expect(novo.getByText('De onde veio').parentElement?.textContent).toBe(
+    'De onde veioDesenhos meus do Pinta (2); sons que gravei (1)',
+  )
+  cleanup()
+  const antigo = await abrir({ body: 'Meu jogo.\n\nDe onde veio: desenhos meus do Pinta (1)' })
+  expect(antigo.queryByRole('heading', { name: 'De onde veio' }) === null).toBe(true)
+  expect(antigo.container.textContent).toContain('De onde veio: desenhos meus do Pinta (1)')
+})
+
+test('quem não precisa de pedido põe o jogo direto do Estúdio', async () => {
+  const { view } = mural({}, { criacoes: null, pedidos: [] }, { faixa: 'arquiteto' })
+  const link = await view.findByRole('link', { name: 'Pôr um jogo no Mural' })
+  expect(link.getAttribute('href')).toBe('/estudio')
+  expect(view.queryByRole('button', { name: 'Mostrar uma criação' }) === null).toBe(true)
+})
+
+test('no Construtor o pedido só sai com os três combinados marcados', async () => {
+  const { view, chamadas } = mural(
+    {
+      antes: ({ caminho }) =>
+        caminho === '/api/mural/pedidos'
+          ? Response.json({ pedido: pedido('pendente', { projetoId: 'gato-na-praia' }) })
+          : null,
+    },
+    {},
+    { faixa: 'construtor' },
+  )
+  fireEvent.click(await view.findByRole('button', { name: 'Mostrar uma criação' }))
+  fireEvent.click(view.getByRole('button', { name: 'Gato na praia' }))
+  fireEvent.click(view.getByRole('button', { name: 'Continuar' }))
+  await view.findByRole('heading', { level: 2, name: 'Antes de mostrar, confira com um adulto' })
+  const pedir = view.getByRole('button', { name: 'Pedir para um adulto' }) as HTMLButtonElement
+  const caixas = view.getAllByRole('checkbox')
+  expect(caixas).toHaveLength(3)
+  for (const caixa of caixas) {
+    expect(pedir.disabled).toBe(true)
+    fireEvent.click(caixa)
+  }
+  fireEvent.click(pedir)
+  await view.findByText('Pedido enviado!')
+  expect(escritas(chamadas, '/api/mural/pedidos')[0]?.corpo).toEqual({
+    projetoId: 'gato-na-praia',
+    combinados: true,
+  })
+})
+
+test('no Construtor todos os pedidos ficam no Mural, com o recado inteiro do adulto', async () => {
+  const { view } = mural(
+    {},
+    {
+      pedidos: [
+        pedido('pendente'),
+        pedido('aprovado', { recado: 'Adorei o farol!' }),
+        pedido('publicado'),
+        pedido('recusado'),
+      ],
+    },
+    { faixa: 'construtor' },
+  )
+  await view.findByRole('heading', { level: 2, name: 'Seus pedidos' })
+  for (const texto of [
+    'Esperando um adulto',
+    'Aprovado! Falta pôr no Mural',
+    'Aprovado pela família e enviado ao Mural',
+    'Não foi desta vez',
+    'Recado de um adulto da sua família: “Adorei o farol!”',
+  ])
+    expect(view.getByText(texto)).toBeTruthy()
+  expect(view.getByText(/preferiu não mostrar desta vez/)).toBeTruthy()
+  expect(view.getByRole('button', { name: 'Pôr no Mural: Jogo aprovado' })).toBeTruthy()
+  cleanup()
+  const falhou = mural({}, { pedidos: null }, { faixa: 'construtor' }).view
+  await falhou.findByText(/Não deu para ver os seus pedidos agora/)
+})
+
+test('o jogo com código diz a faixa em que o código chega', async () => {
+  const { view } = mural(
+    {
+      publicacoes: [publicacao('codigo', { studioMeta: { pro: true, extensions: [] } as never })],
+    },
+    {},
+    { faixa: 'construtor' },
+  )
+  fireEvent.click(await view.findByRole('button', { name: 'Abrir O peixe que pula' }))
+  await view.findByText('na faixa Arquiteto')
+})
+
+test('do Construtor em diante o espaço mostra XP, posição, ano e as conquistas ganhas', () => {
+  const view = renderNaFaixa('inventor')(
+    <PerfilPublico profile={deBeto} portfolio={jogosDeBeto(2)} viewerId={EU} />,
+  )
+  expect(view.getByText('1.240 XP')).toBeTruthy()
+  expect(view.getByText('4º lugar')).toBeTruthy()
+  expect(view.getAllByText('Faixa Explorador, 2026')).toHaveLength(2)
+  // A conquista que esta versão não conhece fica de fora.
+  const conquistas = view.getByRole('region', { name: 'Conquistas' })
+  expect(within(conquistas).getAllByRole('listitem')).toHaveLength(1)
+  cleanup()
+  const vazio = renderNaFaixa('inventor')(
+    <PerfilPublico profile={deBeto} portfolio={jogosDeBeto(0)} viewerId={EU} />,
+  )
+  expect(vazio.getByText('Beto ainda não tem jogo no Mural')).toBeTruthy()
+})
+
+test('os outros jogos do espaço vêm por página; o perfil que fechou no meio esconde a lista', async () => {
+  const { chamadas, responder } = hubDeMentira({
+    canais: [],
+    publicacoes: [],
+    antes: ({ caminho }) =>
+      caminho.includes('/api/perfil-publico/') ? Response.json({}, { status: 403 }) : null,
+  })
+  globalThis.fetch = Object.assign(responder, { preconnect: originalFetch.preconnect })
+  const view = renderNaFaixa('construtor')(
+    <PerfilPublico
+      profile={deBeto}
+      portfolio={{ ...jogosDeBeto(1), nextCursor: 'depois' } as ReturnType<typeof jogosDeBeto>}
+      viewerId={EU}
+    />,
+  )
+  fireEvent.click(view.getByRole('button', { name: 'Ver mais' }))
+  await view.findByText('Estes jogos saíram do Mural')
+  expect(chamadas[0]?.caminho).toContain('cursor=depois')
+  expect(view.queryByText('Jogo 0') === null).toBe(true)
 })
 
 test('os jogos do índice da conta: só os vivos, com id do Estúdio e miniatura pequena', () => {
