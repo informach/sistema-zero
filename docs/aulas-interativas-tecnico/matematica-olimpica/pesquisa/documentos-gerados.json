@@ -26,16 +26,6 @@
   },
   {
     "course": "construtor",
-    "book": "atividades",
-    "pages": 177
-  },
-  {
-    "course": "construtor",
-    "book": "resolucoes",
-    "pages": 168
-  },
-  {
-    "course": "construtor",
     "book": "cadernos-de-prova",
     "pages": 32
   },
@@ -48,16 +38,6 @@
     "course": "inventor",
     "book": "apostila",
     "pages": 135
-  },
-  {
-    "course": "inventor",
-    "book": "atividades",
-    "pages": 234
-  },
-  {
-    "course": "inventor",
-    "book": "resolucoes",
-    "pages": 218
   },
   {
     "course": "inventor",
@@ -76,16 +56,6 @@
   },
   {
     "course": "arquiteto",
-    "book": "atividades",
-    "pages": 267
-  },
-  {
-    "course": "arquiteto",
-    "book": "resolucoes",
-    "pages": 248
-  },
-  {
-    "course": "arquiteto",
     "book": "cadernos-de-prova",
     "pages": 51
   },
@@ -101,16 +71,6 @@
   },
   {
     "course": "visionario",
-    "book": "atividades",
-    "pages": 291
-  },
-  {
-    "course": "visionario",
-    "book": "resolucoes",
-    "pages": 265
-  },
-  {
-    "course": "visionario",
     "book": "cadernos-de-prova",
     "pages": 51
   },
@@ -123,16 +83,6 @@
     "course": "realizador",
     "book": "apostila",
     "pages": 294
-  },
-  {
-    "course": "realizador",
-    "book": "atividades",
-    "pages": 276
-  },
-  {
-    "course": "realizador",
-    "book": "resolucoes",
-    "pages": 291
   },
   {
     "course": "pais",

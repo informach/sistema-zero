@@ -36,20 +36,6 @@
   },
   {
     "band": "construtor",
-    "stem": "atividades",
-    "html": "docs/aulas-interativas/construtor/matematica-olimpica/materiais/atividades.html",
-    "conteudo": "docs/aulas-interativas/construtor/matematica-olimpica/materiais/atividades.conteudo.json",
-    "output": "docs/aulas-interativas/construtor/matematica-olimpica/materiais/atividades.pdf"
-  },
-  {
-    "band": "construtor",
-    "stem": "resolucoes",
-    "html": "docs/aulas-interativas/construtor/matematica-olimpica/materiais/resolucoes.html",
-    "conteudo": "docs/aulas-interativas/construtor/matematica-olimpica/materiais/resolucoes.conteudo.json",
-    "output": "docs/aulas-interativas/construtor/matematica-olimpica/materiais/resolucoes.pdf"
-  },
-  {
-    "band": "construtor",
     "stem": "cadernos-de-prova",
     "html": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/cadernos-de-prova.html",
     "conteudo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/cadernos-de-prova.conteudo.json",
@@ -68,20 +54,6 @@
     "html": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/apostila.html",
     "conteudo": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/apostila.conteudo.json",
     "output": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/apostila.pdf"
-  },
-  {
-    "band": "inventor",
-    "stem": "atividades",
-    "html": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/atividades.html",
-    "conteudo": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/atividades.conteudo.json",
-    "output": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/atividades.pdf"
-  },
-  {
-    "band": "inventor",
-    "stem": "resolucoes",
-    "html": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/resolucoes.html",
-    "conteudo": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/resolucoes.conteudo.json",
-    "output": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/resolucoes.pdf"
   },
   {
     "band": "inventor",
@@ -106,20 +78,6 @@
   },
   {
     "band": "arquiteto",
-    "stem": "atividades",
-    "html": "docs/aulas-interativas/arquiteto/matematica-olimpica/materiais/atividades.html",
-    "conteudo": "docs/aulas-interativas/arquiteto/matematica-olimpica/materiais/atividades.conteudo.json",
-    "output": "docs/aulas-interativas/arquiteto/matematica-olimpica/materiais/atividades.pdf"
-  },
-  {
-    "band": "arquiteto",
-    "stem": "resolucoes",
-    "html": "docs/aulas-interativas/arquiteto/matematica-olimpica/materiais/resolucoes.html",
-    "conteudo": "docs/aulas-interativas/arquiteto/matematica-olimpica/materiais/resolucoes.conteudo.json",
-    "output": "docs/aulas-interativas/arquiteto/matematica-olimpica/materiais/resolucoes.pdf"
-  },
-  {
-    "band": "arquiteto",
     "stem": "cadernos-de-prova",
     "html": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/cadernos-de-prova.html",
     "conteudo": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/cadernos-de-prova.conteudo.json",
@@ -141,20 +99,6 @@
   },
   {
     "band": "visionario",
-    "stem": "atividades",
-    "html": "docs/aulas-interativas/visionario/matematica-olimpica/materiais/atividades.html",
-    "conteudo": "docs/aulas-interativas/visionario/matematica-olimpica/materiais/atividades.conteudo.json",
-    "output": "docs/aulas-interativas/visionario/matematica-olimpica/materiais/atividades.pdf"
-  },
-  {
-    "band": "visionario",
-    "stem": "resolucoes",
-    "html": "docs/aulas-interativas/visionario/matematica-olimpica/materiais/resolucoes.html",
-    "conteudo": "docs/aulas-interativas/visionario/matematica-olimpica/materiais/resolucoes.conteudo.json",
-    "output": "docs/aulas-interativas/visionario/matematica-olimpica/materiais/resolucoes.pdf"
-  },
-  {
-    "band": "visionario",
     "stem": "cadernos-de-prova",
     "html": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/cadernos-de-prova.html",
     "conteudo": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/cadernos-de-prova.conteudo.json",
@@ -173,20 +117,6 @@
     "html": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/apostila.html",
     "conteudo": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/apostila.conteudo.json",
     "output": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/apostila.pdf"
-  },
-  {
-    "band": "realizador",
-    "stem": "atividades",
-    "html": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/atividades.html",
-    "conteudo": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/atividades.conteudo.json",
-    "output": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/atividades.pdf"
-  },
-  {
-    "band": "realizador",
-    "stem": "resolucoes",
-    "html": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/resolucoes.html",
-    "conteudo": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/resolucoes.conteudo.json",
-    "output": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/resolucoes.pdf"
   },
   {
     "band": "pais",

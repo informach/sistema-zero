@@ -3,7 +3,7 @@ import json,hashlib,shutil,re
 from pathlib import Path
 from collections import Counter
 from gerar_conteudo import ROOT,BASE,COMMON,BANDS,NS,folder,bibliotecas,dump,write,speech,bibliotecas_v2
-from ilustracoes import Drawing,question_figure,save_png
+from ilustracoes import Drawing,question_figure
 from didatica import PROFILES,MOVES
 from pecas_faisca import adaptar
 
@@ -34,7 +34,7 @@ def main():
             fig=question_figure(q)
             if fig:
                 q['figure']=fig
-                p=out/'materiais/ilustracoes/atividades'/(q['id']+'.png');save_png(fig,p);figures+=1
+                figures+=1
         dump(bibliotecas(band)/'banco-autoral.json',bank)
         bandvoices={}
         def voice(text,role,activity,step):

@@ -21,6 +21,18 @@ python imprimir.py faisca explorador  # reprova página que passa do rodapé
 
 A solução escrita das rodadas em que o Zappy só comemora fica em `complementos.ts`, e ela se confere pela configuração da rodada.
 
+**Do Construtor ao Realizador há o Caderno de desafios e as Resoluções** (`materiais/atividades.*` e `materiais/resolucoes.*`, em PDF e Word). É uma página por jogo, com o mesmo número e nome da biblioteca, as três rodadas, o desenho da tela, espaço para resolver e outro caso. As perguntas e as respostas saem dos mesmos arquivos da biblioteca (`mapa-<nivel>.json` e `importacao/`). Mudou um jogo dessas faixas? Refaça o caderno, com a bancada no ar:
+
+```bash
+D=docs/aulas-interativas-tecnico/matematica-olimpica/producao/caderno-de-desafios
+BANCADA=http://127.0.0.1:5311 node $D/fotos.mjs construtor/matematica/basico 5.1 7.3   # só as rodadas mexidas
+bun $D/gerar.ts construtor          # avisa a rodada que precisa da foto de outro caso (--pedidos)
+python $D/imprimir.py construtor    # PDF; reprova página que passa do rodapé
+python $D/word.py construtor        # Word; mede no Word instalado e mantém um jogo por página
+```
+
+`no-papel.json` guarda o que muda ao sair da tela: botões que não vão para a foto, desenhos que mostram só o começo de uma ferramenta (e por isso não vão) e as rodadas de montagem livre reescritas com números fixos.
+
 O gerador usa diretamente [visual.ts](../recursos/caderno-visual/visual.ts) e a [receita de capa e seções](../recursos/caderno-visual/README.md): `capaHtml`, `cssDoCaderno`, `cabecalho`, `caixa`, `passo`, `nota`, `entrega`, `icone` e `rodape`. A capa conserva arte superior, painel, pílula, título em duas cores e marca canônica. O nome do material é Apostila do curso, porque a preparação não é um projeto de jogo. As marcas adultas usam os arquivos canônicos correspondentes, sem recolorir.
 
 A adaptação por perfil altera densidade, fonte, apoio visual, mediação e forma de resposta. Faísca tem ilustração dominante e comando curto. Nas faixas seguintes, diagramas conectam casos, registros e relações. No Realizador, a apresentação e o tratamento são adultos. [Didática por perfil](PERFIS-E-DIDATICA.md), [continuidade dos personagens](IDENTIDADE-E-PERSONAGENS.md).

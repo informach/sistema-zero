@@ -68,8 +68,6 @@ for (const book of books) {
   const heroPath = resolve(common, 'assets/capas', 'matematica-' + family + '.png')
   const hero = encodeURI(relative(out, heroPath).replaceAll('\\', '/'))
   let title = names[c.band]
-  if (book.book === 'atividades') title = ['DESAFIOS', 'MATEMÁTICOS']
-  if (book.book === 'resolucoes') title = ['RESOLUÇÕES', 'COMENTADAS']
   if (book.book === 'cadernos-de-prova') title = ['SIMULADOS', 'DE MATEMÁTICA']
   if (book.book === 'correcao-comentada') title = ['SIMULADOS', 'COMENTADOS']
   let cover = capaHtml({
