@@ -100,7 +100,13 @@ export function QuartoDoKids({
 
   if (c.carga !== 'ready')
     return (
-      <MesaFechada titulo={TITULO} voltar={voltar} onVoltar={onSair} onKeyDown={onKeyDown}>
+      <MesaFechada
+        montando="quarto"
+        titulo={TITULO}
+        voltar={voltar}
+        onVoltar={onSair}
+        onKeyDown={onKeyDown}
+      >
         {c.carga === 'loading' ? (
           <EsperaDaFaixa ferramenta="quarto" />
         ) : (

@@ -116,6 +116,7 @@ export function TelaDoPersonagem({
   if (editor.loadState !== 'ready')
     return (
       <MesaFechada
+        montando="personagem"
         titulo={TITULO}
         voltar={voltarPara}
         onVoltar={() => ir(false)}

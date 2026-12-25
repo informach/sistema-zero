@@ -93,7 +93,7 @@ const cena = (quarto: ReactNode) => <span className="kz-janela__foto">{quarto}</
 
 /** O quarto mudou em outro aparelho: a pessoa olha os dois e fica com um. */
 function QuartoMudou({ versoes }: { versoes: NonNullable<MoradaRoomControls['versoes']> }) {
-  const [qual, setQual] = useState<'nova' | 'daqui' | null>(null)
+  const [qual, setQual] = useState<'nova' | 'daqui'>('nova')
   return (
     <Janela
       largura="larga"
@@ -106,7 +106,7 @@ function QuartoMudou({ versoes }: { versoes: NonNullable<MoradaRoomControls['ver
       semX
       onFechar={() => {}}
       acoes={
-        <Botao papel="seguir" disabled={!qual} onClick={() => versoes.escolher(qual === 'daqui')}>
+        <Botao papel="seguir" icone={Check} onClick={() => versoes.escolher(qual === 'daqui')}>
           Ficar com este
         </Botao>
       }
@@ -128,7 +128,7 @@ function QuartoMudou({ versoes }: { versoes: NonNullable<MoradaRoomControls['ver
             foto: cena(versoes.daqui),
           },
         ]}
-        escolhidas={qual ? [qual] : []}
+        escolhidas={[qual]}
         onEscolher={setQual}
       />
     </Janela>

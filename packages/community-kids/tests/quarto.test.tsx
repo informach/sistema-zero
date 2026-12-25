@@ -311,15 +311,16 @@ describe('Meu quarto: as janelas', () => {
     expect(screen.getByRole('button', { name: 'Entendi' })).toBeTruthy()
   })
 
-  test('com duas versões, quem escolhe é a pessoa', () => {
+  test('com duas versões, a mais nova vem marcada e a pessoa escolhe', () => {
     const escolher = mock((_daqui: boolean) => {})
     abrir('explorador', { versoes: { nova: null, daqui: null, escolher } })
     const janela = within(screen.getByRole('dialog'))
-    const ficar = janela.getByRole('button', { name: 'Ficar com este' }) as HTMLButtonElement
-    expect(ficar.disabled).toBe(true)
+    const ficar = janela.getByRole('button', { name: 'Ficar com este' })
+    fireEvent.click(ficar)
+    expect(escolher).toHaveBeenLastCalledWith(false)
     fireEvent.click(janela.getByRole('button', { name: /O que está aqui/ }))
     fireEvent.click(ficar)
-    expect(escolher).toHaveBeenCalledWith(true)
+    expect(escolher).toHaveBeenLastCalledWith(true)
   })
 
   test('"Pronto!" guarda o que falta antes de sair', () => {

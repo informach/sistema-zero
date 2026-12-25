@@ -121,12 +121,15 @@ export function MesaDoKids({
 
 /** A tela antes de abrir, ou quando não abriu: só o Voltar, o nome e o recado no meio. */
 export function MesaFechada({
+  montando,
   titulo,
   voltar,
   onVoltar,
   onKeyDown,
   children,
 }: {
+  /** O mesmo da mesa aberta: dá a altura da tela a cada lugar. */
+  montando: 'personagem' | 'quarto'
   titulo: string
   voltar?: string
   onVoltar?: () => void
@@ -134,7 +137,7 @@ export function MesaFechada({
   children: ReactNode
 }) {
   return (
-    <div className="kz-montar" data-fechada onKeyDown={onKeyDown}>
+    <div className="kz-montar" data-montando={montando} data-fechada onKeyDown={onKeyDown}>
       <h1 className="kz-so-leitor">{titulo}</h1>
       <BarraDoEditor
         voltar={
