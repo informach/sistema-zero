@@ -1013,13 +1013,18 @@ test('Realizador Avançado verifica o painel da explicação e os encaixes da of
     `${scripts.join('\n;\n')}
     const layout = [6,4,2,6,1,3,6,5,3,1,1,2,1,1,1,5,5,5]
     const blocked = [1,1,1,1,1,1,...Array(12).fill(0)]
-    const observations = data.filter(item=>item.kind==='justification').map(item=>{
+    // O caso com quadro próprio ('n') diz o que falta em cada item, sem a observação do quadro antigo.
+    const abertas = data.filter(item=>item.kind==='justification')
+    const proprias = abertas.filter(item=>item.n)
+    const observations = abertas.filter(item=>!item.n).map(item=>{
       D=item
       S={touched:true}
       return feedbackA()
     })
     JSON.stringify({
       observations,
+      abertas:abertas.length,
+      itensProprios:proprias.map(item=>item.n.itens.length),
       messages:finalFeedback,
       fits:[
         canFinish(layout),
@@ -1036,15 +1041,20 @@ test('Realizador Avançado verifica o painel da explicação e os encaixes da of
       window: { addEventListener() {} },
     },
   )
-  const { observations, messages, fits } = JSON.parse(snapshot) as {
+  const { observations, abertas, itensProprios, messages, fits } = JSON.parse(snapshot) as {
     observations: string[]
+    abertas: number
+    itensProprios: number[]
     messages: string[][]
     fits: boolean[]
   }
   expect(fits).toEqual([true, true, false, true])
   expect(messages).toHaveLength(25)
   for (const pair of messages) expect(new Set(pair).size).toBe(2)
-  expect(observations).toHaveLength(108)
+  expect(abertas).toBe(108)
+  expect(itensProprios).toHaveLength(67)
+  for (const itens of itensProprios) expect(itens).toBeGreaterThanOrEqual(2)
+  expect(observations).toHaveLength(108 - 67)
   for (const message of observations) {
     expect(message).toBeTruthy()
     expect(message).not.toMatch(/NaN|undefined|Infinity/)

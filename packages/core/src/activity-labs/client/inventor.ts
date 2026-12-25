@@ -7,8 +7,8 @@ import type { ToolLaunch, ToolModule, ToolState } from './types'
 
 const ANO_DOS_CASOS_PROPRIOS = 8
 
-// ── Cinco pessoas em ordem ──
-export const PESSOAS_DA_FILA = ['Ana', 'Beto', 'Caio', 'Duda', 'Eva'] as const
+// ── Cinco amigos em ordem ──
+export const PESSOAS_DA_FILA = ['Debinha', 'Dedé', 'Helena', 'Júlio', 'Zappy'] as const
 type Pessoa = (typeof PESSOAS_DA_FILA)[number]
 type Pista = { texto: string; vale: (lugar: Record<Pessoa, number>) => boolean }
 type Fila = { tipo: 'corrida' | 'fila'; inicio: readonly Pessoa[]; pistas: readonly Pista[] }
@@ -17,55 +17,58 @@ const filas: Record<string, readonly [Fila, Fila]> = {
   'pistas-com-desenho': [
     {
       tipo: 'corrida',
-      inicio: ['Ana', 'Beto', 'Caio', 'Duda', 'Eva'],
+      inicio: ['Debinha', 'Dedé', 'Helena', 'Júlio', 'Zappy'],
       pistas: [
-        { texto: 'Beto chegou logo depois de Ana.', vale: (l) => l.Beto === l.Ana + 1 },
-        { texto: 'Caio chegou em 2º lugar.', vale: (l) => l.Caio === 2 },
-        { texto: 'Duda chegou antes de Caio.', vale: (l) => l.Duda < l.Caio },
-        { texto: 'Eva não chegou em último.', vale: (l) => l.Eva !== 5 },
+        { texto: 'Dedé chegou logo depois de Debinha.', vale: (l) => l.Dedé === l.Debinha + 1 },
+        { texto: 'Helena chegou em 2º lugar.', vale: (l) => l.Helena === 2 },
+        { texto: 'Júlio chegou antes de Helena.', vale: (l) => l.Júlio < l.Helena },
+        { texto: 'Zappy não chegou em último.', vale: (l) => l.Zappy !== 5 },
       ],
     },
     {
       tipo: 'corrida',
-      inicio: ['Caio', 'Ana', 'Eva', 'Beto', 'Duda'],
+      inicio: ['Helena', 'Debinha', 'Zappy', 'Dedé', 'Júlio'],
       pistas: [
-        { texto: 'Eva chegou logo antes de Caio.', vale: (l) => l.Eva === l.Caio - 1 },
+        { texto: 'Zappy chegou logo antes de Helena.', vale: (l) => l.Zappy === l.Helena - 1 },
         {
-          texto: 'Entre Duda e Caio chegaram duas pessoas.',
-          vale: (l) => Math.abs(l.Duda - l.Caio) === 3,
+          texto: 'Entre Júlio e Helena chegaram dois amigos.',
+          vale: (l) => Math.abs(l.Júlio - l.Helena) === 3,
         },
-        { texto: 'Duda chegou antes de Eva.', vale: (l) => l.Duda < l.Eva },
-        { texto: 'Beto chegou antes de Duda.', vale: (l) => l.Beto < l.Duda },
+        { texto: 'Júlio chegou antes de Zappy.', vale: (l) => l.Júlio < l.Zappy },
+        { texto: 'Dedé chegou antes de Júlio.', vale: (l) => l.Dedé < l.Júlio },
       ],
     },
   ],
   'pistas-e-eliminacao': [
     {
       tipo: 'fila',
-      inicio: ['Beto', 'Duda', 'Ana', 'Caio', 'Eva'],
+      inicio: ['Dedé', 'Júlio', 'Debinha', 'Helena', 'Zappy'],
       pistas: [
-        { texto: 'Ana está em uma das pontas.', vale: (l) => l.Ana === 1 || l.Ana === 5 },
-        { texto: 'Duda está logo atrás de Eva.', vale: (l) => l.Duda === l.Eva + 1 },
         {
-          texto: 'Beto e Caio não estão lado a lado.',
-          vale: (l) => Math.abs(l.Beto - l.Caio) > 1,
+          texto: 'Debinha está em uma das pontas.',
+          vale: (l) => l.Debinha === 1 || l.Debinha === 5,
+        },
+        { texto: 'Júlio está logo atrás de Zappy.', vale: (l) => l.Júlio === l.Zappy + 1 },
+        {
+          texto: 'Dedé e Helena não estão lado a lado.',
+          vale: (l) => Math.abs(l.Dedé - l.Helena) > 1,
         },
         {
-          texto: 'Caio está na frente de Ana e também de Beto.',
-          vale: (l) => l.Caio < l.Ana && l.Caio < l.Beto,
+          texto: 'Helena está na frente de Debinha e também de Dedé.',
+          vale: (l) => l.Helena < l.Debinha && l.Helena < l.Dedé,
         },
       ],
     },
     {
       tipo: 'fila',
-      inicio: ['Beto', 'Caio', 'Eva', 'Ana', 'Duda'],
+      inicio: ['Dedé', 'Helena', 'Zappy', 'Debinha', 'Júlio'],
       pistas: [
-        { texto: 'Caio está em uma das pontas.', vale: (l) => l.Caio === 1 || l.Caio === 5 },
-        { texto: 'Caio está logo atrás de Eva.', vale: (l) => l.Caio === l.Eva + 1 },
-        { texto: 'Beto não está em nenhuma ponta.', vale: (l) => l.Beto > 1 && l.Beto < 5 },
+        { texto: 'Helena está em uma das pontas.', vale: (l) => l.Helena === 1 || l.Helena === 5 },
+        { texto: 'Helena está logo atrás de Zappy.', vale: (l) => l.Helena === l.Zappy + 1 },
+        { texto: 'Dedé não está em nenhuma ponta.', vale: (l) => l.Dedé > 1 && l.Dedé < 5 },
         {
-          texto: 'Ana e Beto não estão lado a lado.',
-          vale: (l) => Math.abs(l.Ana - l.Beto) > 1,
+          texto: 'Debinha e Dedé não estão lado a lado.',
+          vale: (l) => Math.abs(l.Debinha - l.Dedé) > 1,
         },
       ],
     },
@@ -153,7 +156,7 @@ export function casoDoInventor(launch: ToolLaunch): CasoDoInventor | undefined {
 export function parseFila(raw: unknown): EstadoDaFila {
   const estado = filaSchema.parse(raw)
   if (new Set(estado.order).size !== PESSOAS_DA_FILA.length)
-    throw new Error('A mesma pessoa não ocupa dois lugares.')
+    throw new Error('O mesmo nome não ocupa dois lugares.')
   return estado
 }
 

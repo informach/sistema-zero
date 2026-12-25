@@ -33,15 +33,15 @@ const completar = (config: Parameters<typeof createActivityLabState>[0]) => ({
   explanation: 'Só uma ordem segue todas.',
 })
 
-test('cada fila de cinco pessoas tem uma ordem só, e as quatro pistas são necessárias', () => {
+test('cada fila de cinco amigos tem uma ordem só, e as quatro pistas são necessárias', () => {
   const esperado: Record<string, [Pessoa[], Pessoa[]]> = {
     'pistas-com-desenho': [
-      ['Duda', 'Caio', 'Eva', 'Ana', 'Beto'],
-      ['Beto', 'Duda', 'Ana', 'Eva', 'Caio'],
+      ['Júlio', 'Helena', 'Zappy', 'Debinha', 'Dedé'],
+      ['Dedé', 'Júlio', 'Debinha', 'Zappy', 'Helena'],
     ],
     'pistas-e-eliminacao': [
-      ['Caio', 'Eva', 'Duda', 'Beto', 'Ana'],
-      ['Ana', 'Duda', 'Beto', 'Eva', 'Caio'],
+      ['Helena', 'Zappy', 'Júlio', 'Dedé', 'Debinha'],
+      ['Debinha', 'Júlio', 'Dedé', 'Zappy', 'Helena'],
     ],
   }
   for (const [mode, ordens] of Object.entries(esperado))
@@ -74,24 +74,24 @@ test('o servidor confere a ordem e a lista, não só a resposta', () => {
   const fila = createActivityLabInteraction(lancar('L15', 'pistas-com-desenho', 0))
   const montada = {
     ...completar(fila.config),
-    toolState: { kind: 'order', order: ['Duda', 'Caio', 'Eva', 'Ana', 'Beto'] },
-    answer: 'Eva',
-    transferState: { kind: 'order', order: ['Beto', 'Duda', 'Ana', 'Eva', 'Caio'] },
-    transferAnswer: 'Ana',
+    toolState: { kind: 'order', order: ['Júlio', 'Helena', 'Zappy', 'Debinha', 'Dedé'] },
+    answer: 'Zappy',
+    transferState: { kind: 'order', order: ['Dedé', 'Júlio', 'Debinha', 'Zappy', 'Helena'] },
+    transferAnswer: 'Debinha',
   }
   const conferir = (estado: unknown) => evaluateActivityLab(fila.config, fila.solution, estado)
   expect(conferir(montada).result).toBe('recorded')
-  expect(conferir({ ...montada, answer: 'Caio' }).result).toBe('not_yet')
+  expect(conferir({ ...montada, answer: 'Helena' }).result).toBe('not_yet')
   const fora = conferir({
     ...montada,
-    toolState: { kind: 'order', order: ['Caio', 'Duda', 'Eva', 'Ana', 'Beto'] },
+    toolState: { kind: 'order', order: ['Helena', 'Júlio', 'Zappy', 'Debinha', 'Dedé'] },
   })
   expect(fora.result).toBe('not_yet')
-  expect(fora.feedback).toContain('Caio chegou em 2º lugar.')
+  expect(fora.feedback).toContain('Helena chegou em 2º lugar.')
   expect(() =>
     conferir({
       ...montada,
-      toolState: { kind: 'order', order: ['Duda', 'Duda', 'Eva', 'Ana', 'Beto'] },
+      toolState: { kind: 'order', order: ['Júlio', 'Júlio', 'Zappy', 'Debinha', 'Dedé'] },
     }),
   ).toThrow()
 

@@ -19,8 +19,8 @@ function atividade(launch: ToolLaunch, title: string): ToolActivity | undefined 
       title,
       prompt:
         caso.tipo === 'corrida'
-          ? 'Cinco pessoas correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?'
-          : 'Cinco pessoas estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?',
+          ? 'Cinco amigos correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?'
+          : 'Cinco amigos estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?',
       initialState: { kind: 'order', order: [...caso.inicio] },
       answerLabel: caso.tipo === 'corrida' ? 'Quem chegou em 3º lugar' : 'Quem está no meio',
       choices: [...PESSOAS_DA_FILA],

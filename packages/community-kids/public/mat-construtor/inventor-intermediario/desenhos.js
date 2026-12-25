@@ -1975,30 +1975,33 @@ function ruleLab(i, s) {
 const queueClues = {
   83: [
     [
-      ['Beto chegou logo depois de Ana.', (p) => p.Beto === p.Ana + 1],
-      ['Caio chegou em 2º lugar.', (p) => p.Caio === 2],
-      ['Duda chegou antes de Caio.', (p) => p.Duda < p.Caio],
-      ['Eva não chegou em último.', (p) => p.Eva !== 5],
+      ['Dedé chegou logo depois de Debinha.', (p) => p.Dedé === p.Debinha + 1],
+      ['Helena chegou em 2º lugar.', (p) => p.Helena === 2],
+      ['Júlio chegou antes de Helena.', (p) => p.Júlio < p.Helena],
+      ['Zappy não chegou em último.', (p) => p.Zappy !== 5],
     ],
     [
-      ['Eva chegou logo antes de Caio.', (p) => p.Eva === p.Caio - 1],
-      ['Entre Duda e Caio chegaram duas pessoas.', (p) => Math.abs(p.Duda - p.Caio) === 3],
-      ['Duda chegou antes de Eva.', (p) => p.Duda < p.Eva],
-      ['Beto chegou antes de Duda.', (p) => p.Beto < p.Duda],
+      ['Zappy chegou logo antes de Helena.', (p) => p.Zappy === p.Helena - 1],
+      ['Entre Júlio e Helena chegaram dois amigos.', (p) => Math.abs(p.Júlio - p.Helena) === 3],
+      ['Júlio chegou antes de Zappy.', (p) => p.Júlio < p.Zappy],
+      ['Dedé chegou antes de Júlio.', (p) => p.Dedé < p.Júlio],
     ],
   ],
   84: [
     [
-      ['Ana está em uma das pontas.', (p) => p.Ana === 1 || p.Ana === 5],
-      ['Duda está logo atrás de Eva.', (p) => p.Duda === p.Eva + 1],
-      ['Beto e Caio não estão lado a lado.', (p) => Math.abs(p.Beto - p.Caio) > 1],
-      ['Caio está na frente de Ana e também de Beto.', (p) => p.Caio < p.Ana && p.Caio < p.Beto],
+      ['Debinha está em uma das pontas.', (p) => p.Debinha === 1 || p.Debinha === 5],
+      ['Júlio está logo atrás de Zappy.', (p) => p.Júlio === p.Zappy + 1],
+      ['Dedé e Helena não estão lado a lado.', (p) => Math.abs(p.Dedé - p.Helena) > 1],
+      [
+        'Helena está na frente de Debinha e também de Dedé.',
+        (p) => p.Helena < p.Debinha && p.Helena < p.Dedé,
+      ],
     ],
     [
-      ['Caio está em uma das pontas.', (p) => p.Caio === 1 || p.Caio === 5],
-      ['Caio está logo atrás de Eva.', (p) => p.Caio === p.Eva + 1],
-      ['Beto não está em nenhuma ponta.', (p) => p.Beto > 1 && p.Beto < 5],
-      ['Ana e Beto não estão lado a lado.', (p) => Math.abs(p.Ana - p.Beto) > 1],
+      ['Helena está em uma das pontas.', (p) => p.Helena === 1 || p.Helena === 5],
+      ['Helena está logo atrás de Zappy.', (p) => p.Helena === p.Zappy + 1],
+      ['Dedé não está em nenhuma ponta.', (p) => p.Dedé > 1 && p.Dedé < 5],
+      ['Debinha e Dedé não estão lado a lado.', (p) => Math.abs(p.Debinha - p.Dedé) > 1],
     ],
   ],
 }
@@ -2008,12 +2011,12 @@ const queueBroken = (i, v, order) => {
 }
 const queueTips = {
   83: [
-    'Comece por Caio, que já tem lugar. Quem só pode chegar antes dele?',
-    'Entre Duda e Caio há duas pessoas. Em quais lugares os dois podem ficar?',
+    'Comece por Helena, que já tem lugar. Quem só pode chegar antes dela?',
+    'Entre Júlio e Helena há dois amigos. Em quais lugares os dois podem ficar?',
   ],
   84: [
-    'Pense em Caio: ele fica na frente de Ana e de Beto. Ana pode estar na frente de todos?',
-    'Caio está logo atrás de alguém. Em qual das pontas ele pode ficar?',
+    'Pense em Helena: ela fica na frente de Debinha e de Dedé. Debinha pode estar na frente de todos?',
+    'Helena está logo atrás de alguém. Em qual das pontas ela pode ficar?',
   ],
 }
 function queueLab(i, s, v) {
@@ -2046,7 +2049,7 @@ function queueLab(i, s, v) {
     race ? 'A chegada, do 1º ao 5º' : 'A fila: o 1º está na frente',
     queueClues[i][v].map(([text], k) => '<div>' + (k + 1) + '. ' + text + '</div>').join('') +
       flex(s.order.map((a, j) => btn(j + 1 + 'º ' + a, 'swap(' + j + ')', s.pick === j)).join('')),
-    'Toque em duas pessoas para trocá-las de lugar.',
+    'Toque em dois nomes para trocá-los de lugar.',
   )
 }
 function exceptionLab(i, s, v) {

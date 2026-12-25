@@ -4461,7 +4461,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Quem vem antes?",
-        "description": "Lógica, argumentos e provas. Cinco pessoas correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?",
+        "description": "Lógica, argumentos e provas. Cinco amigos correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?",
         "objectives": [
           {
             "key": "investigar",
@@ -4494,7 +4494,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Cinco pessoas correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Cinco amigos correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4545,7 +4545,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cinco pessoas correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?",
+                    "prompt": "Cinco amigos correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -4557,16 +4557,16 @@
                       },
                       "activity": {
                         "title": "Quem vem antes?",
-                        "prompt": "Cinco pessoas correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?",
+                        "prompt": "Cinco amigos correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                         "answerLabel": "Quem chegou em 3º lugar",
-                        "choices": ["Ana", "Beto", "Caio", "Duda", "Eva"]
+                        "choices": ["Debinha", "Dedé", "Helena", "Júlio", "Zappy"]
                       },
                       "initialState": {
                         "kind": "order",
-                        "order": ["Ana", "Beto", "Caio", "Duda", "Eva"]
+                        "order": ["Debinha", "Dedé", "Helena", "Júlio", "Zappy"]
                       },
                       "transfer": {
                         "launch": {
@@ -4582,11 +4582,11 @@
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                           "answerLabel": "Quem chegou em 3º lugar",
-                          "choices": ["Ana", "Beto", "Caio", "Duda", "Eva"]
+                          "choices": ["Debinha", "Dedé", "Helena", "Júlio", "Zappy"]
                         },
                         "initialState": {
                           "kind": "order",
-                          "order": ["Caio", "Ana", "Eva", "Beto", "Duda"]
+                          "order": ["Helena", "Debinha", "Zappy", "Dedé", "Júlio"]
                         }
                       }
                     },
@@ -4660,7 +4660,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cinco pessoas correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?",
+                    "prompt": "Cinco amigos correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -4672,16 +4672,16 @@
                       },
                       "activity": {
                         "title": "Quem vem antes?",
-                        "prompt": "Cinco pessoas correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?",
+                        "prompt": "Cinco amigos correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                         "answerLabel": "Quem chegou em 3º lugar",
-                        "choices": ["Ana", "Beto", "Caio", "Duda", "Eva"]
+                        "choices": ["Debinha", "Dedé", "Helena", "Júlio", "Zappy"]
                       },
                       "initialState": {
                         "kind": "order",
-                        "order": ["Ana", "Beto", "Caio", "Duda", "Eva"]
+                        "order": ["Debinha", "Dedé", "Helena", "Júlio", "Zappy"]
                       },
                       "transfer": {
                         "launch": {
@@ -4697,11 +4697,11 @@
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                           "answerLabel": "Quem chegou em 3º lugar",
-                          "choices": ["Ana", "Beto", "Caio", "Duda", "Eva"]
+                          "choices": ["Debinha", "Dedé", "Helena", "Júlio", "Zappy"]
                         },
                         "initialState": {
                           "kind": "order",
-                          "order": ["Caio", "Ana", "Eva", "Beto", "Duda"]
+                          "order": ["Helena", "Debinha", "Zappy", "Dedé", "Júlio"]
                         }
                       }
                     },
@@ -4764,7 +4764,7 @@
               },
               "status": "reviewed",
               "rationale": "Combina pistas de posição e ajusta uma fila para satisfazê-las simultaneamente.",
-              "objective": "Investigar a situação proposta: Cinco pessoas correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?",
+              "objective": "Investigar a situação proposta: Cinco amigos correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],
@@ -4799,7 +4799,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Eliminar com uma razão",
-        "description": "Lógica, argumentos e provas. Cinco pessoas estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?",
+        "description": "Lógica, argumentos e provas. Cinco amigos estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?",
         "objectives": [
           {
             "key": "investigar",
@@ -4826,7 +4826,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Cinco pessoas estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Cinco amigos estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4877,7 +4877,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cinco pessoas estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?",
+                    "prompt": "Cinco amigos estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -4889,16 +4889,16 @@
                       },
                       "activity": {
                         "title": "Eliminar com uma razão",
-                        "prompt": "Cinco pessoas estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?",
+                        "prompt": "Cinco amigos estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                         "answerLabel": "Quem está no meio",
-                        "choices": ["Ana", "Beto", "Caio", "Duda", "Eva"]
+                        "choices": ["Debinha", "Dedé", "Helena", "Júlio", "Zappy"]
                       },
                       "initialState": {
                         "kind": "order",
-                        "order": ["Beto", "Duda", "Ana", "Caio", "Eva"]
+                        "order": ["Dedé", "Júlio", "Debinha", "Helena", "Zappy"]
                       },
                       "transfer": {
                         "launch": {
@@ -4914,11 +4914,11 @@
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                           "answerLabel": "Quem está no meio",
-                          "choices": ["Ana", "Beto", "Caio", "Duda", "Eva"]
+                          "choices": ["Debinha", "Dedé", "Helena", "Júlio", "Zappy"]
                         },
                         "initialState": {
                           "kind": "order",
-                          "order": ["Beto", "Caio", "Eva", "Ana", "Duda"]
+                          "order": ["Dedé", "Helena", "Zappy", "Debinha", "Júlio"]
                         }
                       }
                     },
@@ -4992,7 +4992,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cinco pessoas estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?",
+                    "prompt": "Cinco amigos estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -5004,16 +5004,16 @@
                       },
                       "activity": {
                         "title": "Eliminar com uma razão",
-                        "prompt": "Cinco pessoas estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?",
+                        "prompt": "Cinco amigos estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                         "answerLabel": "Quem está no meio",
-                        "choices": ["Ana", "Beto", "Caio", "Duda", "Eva"]
+                        "choices": ["Debinha", "Dedé", "Helena", "Júlio", "Zappy"]
                       },
                       "initialState": {
                         "kind": "order",
-                        "order": ["Beto", "Duda", "Ana", "Caio", "Eva"]
+                        "order": ["Dedé", "Júlio", "Debinha", "Helena", "Zappy"]
                       },
                       "transfer": {
                         "launch": {
@@ -5029,11 +5029,11 @@
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                           "answerLabel": "Quem está no meio",
-                          "choices": ["Ana", "Beto", "Caio", "Duda", "Eva"]
+                          "choices": ["Debinha", "Dedé", "Helena", "Júlio", "Zappy"]
                         },
                         "initialState": {
                           "kind": "order",
-                          "order": ["Beto", "Caio", "Eva", "Ana", "Duda"]
+                          "order": ["Dedé", "Helena", "Zappy", "Debinha", "Júlio"]
                         }
                       }
                     },
@@ -5096,7 +5096,7 @@
               },
               "status": "reviewed",
               "rationale": "Associa cada exclusão a uma pista e mantém a coerência do conjunto antes de concluir uma posição.",
-              "objective": "Investigar a situação proposta: Cinco pessoas estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?",
+              "objective": "Investigar a situação proposta: Cinco amigos estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],
