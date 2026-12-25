@@ -30,3 +30,19 @@ gerados ficam em `docs/aulas-interativas-tecnico/manifestos-bibliotecas/expansao
 canônicos. `generate-classification-tables.ts` produz as tabelas de atividades, vínculos, questões
 e descrições das habilidades. Os hashes esperados da curadoria não são atualizados pelos
 geradores: mudar o conteúdo exige nova leitura editorial, preservando a revisão anterior no Git.
+
+## Revisão local dos bancos de avaliação (24/12/2026)
+
+As 336 questões de `snapshot/assessment-banks.json` foram reescritas aqui: situação nos enunciados,
+um engano próprio em cada alternativa errada, dicas de ação e cinco alternativas nos simulados. Elas
+não são mais iguais à revisão de origem. **Rodar `capture.ts` de novo traria o texto antigo de
+volta**: antes de uma nova captura, preserve este arquivo.
+
+Ao mudar uma questão de um banco:
+
+1. altere `assessment-banks.json` e some 1 ao `version` do banco. O `contentVersion` da atividade
+   sai desse número, e o importador do Admin só trata o arquivo como mais novo se ele subir;
+2. grave com `writeMissaoSaberSnapshot`, com o `sourceReview.itemDigests` do item recalculado;
+3. releia as racionais do banco em `classification-data/avaliacoes.json` e só então atualize o
+   `reviewedContentSha256`;
+4. rode `generate.ts`, `generate-review-queue.ts` e `generate-classification-tables.ts`.
