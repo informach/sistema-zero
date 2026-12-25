@@ -33,6 +33,7 @@ import { createWorld3dAdapter } from '../../src/official-extensions/multiplayer/
 import { WORLD_3D_PRESENTATION } from '../../src/official-extensions/multiplayer/adapters/world3dPresentation'
 import { qualifiedKernel } from '../../src/official-extensions/multiplayer/simulator/__tests__/kernel'
 import { world3DRuntime } from '../../src/official-extensions/world-3d/runtime'
+import { measureControllerParity } from './controllerParity'
 import { compileFamilyRules, type FamilyEngine } from './fixtures'
 import { createAdvancedPresentation } from './game2dAdvancedPresentation'
 import { createGame2dWindow, FAMILY_GAME_SCRIPT } from './game2dWindow'
@@ -85,7 +86,12 @@ const RUNTIMES: Record<FamilyEngine, string> = {
 const ADAPTER_MODULES: Record<FamilyEngine, readonly string[]> = {
   'world-3d': ['world3d', 'world3dRuntimeBridge', 'world3dPresentation', 'game3dPresentation'],
   'game-2d': ['game2d', 'game2dRuntimeBridge'],
-  'game-2d-advanced': ['game2dAdvanced', 'game2dAdvancedRuntimeBridge', 'game2dAdvancedPhysics'],
+  'game-2d-advanced': [
+    'game2dAdvanced',
+    'game2dAdvancedRuntimeBridge',
+    'game2dAdvancedPhysics',
+    'game2dAdvancedCampaign',
+  ],
   'game-3d': ['game3d', 'game3dRuntimeBridge', 'game3dPresentation'],
   'game-3d-advanced': [
     'game3dAdvanced',
@@ -178,6 +184,27 @@ export function bunEnvironment(
       engineId: engine,
       target,
       ...(pro ? { targetChecks: pro.checks } : {}),
+      ...(engine === 'game-2d-advanced'
+        ? {
+            // MP-35: a aventura compilada para o kernel anda como a campanha individual.
+            async engineChecks(mode: MultiplayerMode) {
+              const report = await measureControllerParity(kernel, mode)
+              const segments = report.segments
+                .map(
+                  (segment) =>
+                    `${segment.name} (${segment.kind}): ${segment.maxDx.toFixed(2)} × ${segment.maxDy.toFixed(2)} px${segment.passed ? '' : ' REPROVOU'}`,
+                )
+                .join('; ')
+              return [
+                {
+                  name: 'controller-parity' as const,
+                  passed: report.passed,
+                  detail: `tolerância ${report.tolerancePx} px no controle; ${segments}`,
+                },
+              ]
+            },
+          }
+        : {}),
       ...(engine === 'game-2d'
         ? {}
         : {

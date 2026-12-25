@@ -19,8 +19,14 @@ const schema = z.strictObject({
   boxes: z.array(z.strictObject({ center: vector, halfExtents: vector })).max(limits.maxColliders),
   firstEntityId: z.number().int().min(1).max(limits.maxUint32),
   colliderBudget: z.number().int().min(0).max(limits.maxColliders).default(limits.maxColliders),
+  /**
+   * Atrito do terreno (a mesma faixa do `PhysicsSettings`). Sem o campo, 0,8, o valor de sempre: o
+   * hash do mapa do Mundo 3D não muda. O Jogo 2D Avançado compila o chão da campanha com 0 (MP-35),
+   * porque o herói da campanha anda em velocidade constante, sem atrito de chão.
+   */
+  friction: z.number().min(0).max(10).optional(),
 })
-const physics: PhysicsSettings = {
+const standardPhysics: PhysicsSettings = {
   sensor: false,
   gravityScale: 0,
   friction: 0.8,
@@ -66,6 +72,10 @@ export async function compileCollisionMap(
         : 'RULES_INVALID',
     )
   const { dimension, firstEntityId, colliderBudget } = parsed.data
+  const physics: PhysicsSettings =
+    parsed.data.friction === undefined
+      ? standardPhysics
+      : { ...standardPhysics, friction: parsed.data.friction }
   for (const box of parsed.data.boxes) {
     const minimum = 1 / limits.collisionExtentScale
     if (box.halfExtents[0] < minimum || box.halfExtents[1] < minimum)

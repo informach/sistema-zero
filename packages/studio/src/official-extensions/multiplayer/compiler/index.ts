@@ -27,12 +27,23 @@ import type {
   World3dCollisionMapExport,
   World3dCollisionMapResult,
 } from '../../world-3d/runtimeContract'
+import {
+  type CampaignDeclaration,
+  type CampaignKernelLayout,
+  withCampaignStages,
+} from '../adapters/game2dAdvancedCampaign'
 import { multiplayerEngineDimension } from '../engineDimension'
 import { type CompilerDocument, readCompilerDocument } from './document'
-import { lowerJavaScript } from './lower-js'
+import { CAMPAIGN_DECLARATION_METHODS, lowerJavaScript } from './lower-js'
 import { lowerPython } from './lower-python'
 import { compilerProjectHash } from './project-hash'
-import { CompilerProblem, compilerLimits, record, type StaticCall } from './source-map'
+import {
+  CompilerProblem,
+  compilerLimits,
+  type EngineCall,
+  record,
+  type StaticCall,
+} from './source-map'
 
 /**
  * O parser Python não respondeu (tempo, versão divergente, fonte não confirmada como compilável):
@@ -81,10 +92,13 @@ export type CompileResult =
       /** Author data before engine-owned terrain. Derived per compilation, not a stored session. */
       readonly declarationRules: RulesArtifact
       readonly world3dMap?: World3dPublishedMap
+      /** A aventura do Jogo 2D Avançado no mundo do kernel (MP-35): onde cada fase ficou. */
+      readonly campaignLayout?: CampaignKernelLayout
     })
   | (Extract<MultiplayerCompileResult, { ok: false }> & {
       readonly declarationRules?: never
       readonly world3dMap?: never
+      readonly campaignLayout?: never
     })
 /**
  * O Mundo 3D passou do orçamento da partida (MP-38): a recusa é do mundo, não dos blocos de
@@ -99,6 +113,67 @@ export function isWorldBudgetRefusal(
       diagnostic.code === 'RULES_BUDGET_EXCEEDED' &&
       (diagnostic.path === '$.world' || diagnostic.path.startsWith('$.world.')),
   )
+}
+
+/**
+ * A aventura do Jogo 2D Avançado não coube na partida (MP-35): a mensagem do diagnóstico já traz a
+ * fase, a peça e o que trocar (`withCampaignStages`); quem mostra a recusa usa a mensagem inteira.
+ */
+export function isCampaignRefusal(
+  diagnostics: readonly { readonly code: string; readonly path: string }[],
+): boolean {
+  return diagnostics.some(
+    (diagnostic) => diagnostic.path === '$.campaign' || diagnostic.path.startsWith('$.campaign.'),
+  )
+}
+
+/**
+ * As chamadas da aventura do projeto viram a declaração que o compilador junta às regras. Só valem
+ * literais no nível principal; uma troca de fase local recusa, porque na partida quem troca a fase
+ * é o kernel (a saída da aventura), em todas as telas juntas.
+ */
+function campaignDeclaration(calls: readonly EngineCall[]): CampaignDeclaration | null {
+  if (!calls.length) return null
+  for (const call of calls) {
+    if (!CAMPAIGN_DECLARATION_METHODS.has(call.method))
+      throw new CompilerProblem(
+        'Na partida, a fase muda quando um herói chega à saída da aventura, igual em todas as telas. Tire este bloco de trocar de fase para jogar junto. Seu projeto foi preservado.',
+        call.location,
+      )
+    if (!call.topLevel)
+      throw new CompilerProblem(
+        'Para jogar junto, prepare a aventura e as fases no começo do projeto, fora de outros blocos. Seu projeto foi preservado.',
+        call.location,
+      )
+    if (call.value === undefined)
+      throw new CompilerProblem(
+        'Para jogar junto, a aventura e as fases precisam ter valores fixos, como os blocos de aventura escrevem. Seu projeto foi preservado.',
+        call.location,
+      )
+  }
+  const prepared = calls.filter((call) => call.method === 'defineCampaign')
+  if (prepared.length > 1)
+    throw new CompilerProblem(
+      'Para jogar junto, prepare uma aventura só. Seu projeto foi preservado.',
+      prepared[1]!.location,
+    )
+  const options = prepared[0]?.value
+  const campaign =
+    record(options) && typeof options.id === 'string' && typeof options.firstStage === 'string'
+      ? { id: options.id, firstStage: options.firstStage }
+      : null
+  if (prepared.length && !campaign)
+    throw new CompilerProblem(
+      'A aventura precisa de nome e primeira fase. Seu projeto foi preservado.',
+      prepared[0]!.location,
+    )
+  const starts = calls.filter((call) => call.method === 'startCampaign')
+  const started = starts[starts.length - 1]?.value
+  return {
+    campaign,
+    stages: calls.filter((call) => call.method === 'defineCampaignStage').map((call) => call.value),
+    start: typeof started === 'string' ? started : null,
+  }
 }
 
 const compiledHere = new WeakSet<object>()
@@ -220,7 +295,8 @@ export async function compileMultiplayerProject(
       platformPaths = new Set(pro.platformPaths)
     }
     const calls: StaticCall[] = [],
-      sourceMap: MultiplayerSourceMapping[] = []
+      sourceMap: MultiplayerSourceMapping[] = [],
+      engineCalls: EngineCall[] = []
     for (const [path, text] of sources(project, platformPaths)) {
       signal.throwIfAborted()
       const lowered =
@@ -233,6 +309,7 @@ export async function compileMultiplayerProject(
             )
       calls.push(...lowered.calls)
       sourceMap.push(...lowered.sourceMap)
+      engineCalls.push(...(lowered.engineCalls ?? []))
     }
     const configurations = calls.filter((call) => call.method === 'configure')
     if (configurations.length !== 1 || !record(configurations[0]!.value))
@@ -337,6 +414,27 @@ export async function compileMultiplayerProject(
       compiledRules = merged.rules
       world3dMap = merged.map
     }
+    let campaignLayout: CampaignKernelLayout | undefined
+    const campaign =
+      captured.descriptor.engineId === 'game-2d-advanced' ? campaignDeclaration(engineCalls) : null
+    if (campaign) {
+      const merged = await withCampaignStages(compiledRules, campaign)
+      signal.throwIfAborted()
+      if (!merged.ok)
+        return {
+          ok: false,
+          diagnostics: merged.issues.map((issue) => ({
+            code:
+              issue.code === 'CAMPAIGN_BUDGET_EXCEEDED' ? 'RULES_BUDGET_EXCEEDED' : 'RULES_INVALID',
+            path: issue.stageId ? `$.campaign.${issue.stageId}` : '$.campaign',
+            message: [issue.message, issue.place ? `(${issue.place})` : '', issue.suggestion]
+              .filter(Boolean)
+              .join(' '),
+          })),
+        }
+      compiledRules = merged.rules
+      campaignLayout = merged.layout
+    }
     const manifest = parseMultiplayerManifest({
       formatVersion: 1,
       mode: compiledRules.mode,
@@ -354,6 +452,7 @@ export async function compileMultiplayerProject(
       rules: compiledRules,
       declarationRules: checked.value,
       ...(world3dMap ? { world3dMap } : {}),
+      ...(campaignLayout ? { campaignLayout } : {}),
       manifest: manifest.value,
       sourceMap,
       evidence: {

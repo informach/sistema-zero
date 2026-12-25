@@ -1,0 +1,504 @@
+/**
+ * A aventura do Jogo 2D Avançado compilada para o kernel (MP-35, lote C do passo 3): o que entra,
+ * o que é recusado (com a fase, o lugar e o que fazer) e, no kernel qualificado, as fases durante
+ * a partida, a moeda, os espinhos, a queda, o ponto de retorno, a plataforma e o tempo da fase.
+ */
+import { afterEach, describe, expect, test } from 'bun:test'
+import type { PlayerSlot } from '@sistemazero/core/multiplayer'
+import type { GameKitCampaignStage } from '../../game-2d-advanced/runtimeContract'
+import { qualifiedKernel } from '../simulator/__tests__/kernel'
+import { roomConfig } from '../simulator/__tests__/scenarios'
+import { createLocalRoom } from '../simulator/controller'
+import type { LocalRoomController } from '../simulator/types'
+import {
+  CAMPAIGN_COINS_GLOBAL,
+  CAMPAIGN_HERO_DEFINITION,
+  CAMPAIGN_MOVE_ACTION,
+  CAMPAIGN_TAKEN_FIELD,
+  type CampaignDeclaration,
+  type CampaignKernelLayout,
+  campaignPhaseId,
+  campaignSolidBoxes,
+  withCampaignStages,
+} from './game2dAdvancedCampaign'
+import { campaignKernelPhysics, GAME_2D_ADVANCED_PIXELS_PER_UNIT } from './game2dAdvancedPhysics'
+
+const PX = GAME_2D_ADVANCED_PIXELS_PER_UNIT
+
+/** As regras da criança sem heróis: modo, uma fase e mais nada (a aventura traz o resto). */
+export function authorRules(
+  mode: 'cooperative' | 'turn-based' | 'competitive-action' = 'cooperative',
+) {
+  return {
+    version: 1,
+    abiVersion: 1,
+    protocolVersion: 1,
+    limitsVersion: 1,
+    compilerVersion: '1.0.0',
+    dimension: '2d',
+    mode,
+    enabledModes: [mode],
+    phases: [
+      {
+        id: 'play',
+        mode,
+        turnDurationTicks: mode === 'turn-based' ? 90 : null,
+        joinPolicy: 'safe-checkpoint',
+        nextPhaseId: null,
+        transition: { kind: 'literal', value: false },
+      },
+    ],
+    initialPhaseId: 'play',
+    entities: [],
+    globals: [],
+    teams: [],
+    objectives: [],
+    actions: [],
+    initialState: { entities: [], globals: [] },
+    assets: [],
+  }
+}
+
+const row = (width: number, fill = '.') => fill.repeat(width)
+function stage(id: string, patch: Partial<GameKitCampaignStage> = {}): GameKitCampaignStage {
+  const width = patch.width ?? 40
+  const tiles = patch.tiles ?? [
+    ...Array.from({ length: 6 }, () => row(width)),
+    // Espinhos no canto esquerdo, à altura dos pés.
+    `^^${row(width - 2)}`,
+    // O chão com um buraco nas colunas 20 e 21.
+    `${row(20, '#')}..${row(width - 22, '#')}`,
+  ]
+  return {
+    schemaVersion: 1,
+    id,
+    world: 1,
+    order: 1,
+    theme: 'campo',
+    width,
+    height: tiles.length,
+    tiles,
+    entities: [
+      { kind: 'hero', id: 'inicio', x: 6, y: 6 },
+      { kind: 'coin', id: 'moeda-1', x: 9, y: 6 },
+      { kind: 'checkpoint', id: 'bandeira', x: 26, y: 6 },
+      { kind: 'exit', id: 'saida', x: 32, y: 6 },
+      { kind: 'sign', id: 'placa', x: 12, y: 6 },
+    ],
+    triggers: [],
+    timeLimit: 0,
+    ...patch,
+  }
+}
+
+function declaration(stages: unknown[], start: string | null = null): CampaignDeclaration {
+  return { campaign: { id: 'aventura-teste', firstStage: 'campo-1' }, stages, start }
+}
+
+async function compileOk(stages: unknown[], start: string | null = null, mode?: 'turn-based') {
+  const result = await withCampaignStages(authorRules(mode), declaration(stages, start))
+  if (!result.ok) throw new Error(JSON.stringify(result.issues))
+  return result
+}
+
+describe('a aventura vira regras do kernel', () => {
+  test('fases, chão sem atrito, heróis com a física da campanha e ações da aventura', async () => {
+    const twoStages = [stage('campo-1', { nextStage: 'campo-2' }), stage('campo-2')]
+    const { rules, layout } = await compileOk(twoStages)
+    expect(rules.phases.map((phase) => phase.id)).toEqual([campaignPhaseId(0), campaignPhaseId(1)])
+    expect(rules.initialPhaseId).toBe(campaignPhaseId(0))
+    expect(layout.startStageId).toBe('campo-1')
+    // As fases ficam lado a lado, com o vão da queda mais longa entre elas.
+    expect(layout.stages[1]!.offsetX).toBeGreaterThan(layout.stages[0]!.offsetX + 40)
+    const hero = rules.entities.find((d) => d.id === CAMPAIGN_HERO_DEFINITION)!
+    expect(hero.owner).toBe('player')
+    expect(hero.controller).toBe('platformer')
+    const physics = campaignKernelPhysics()
+    expect(hero.physics).toMatchObject({ ...physics.hero, friction: 0 })
+    const heroes = rules.initialState.entities.filter(
+      (e) => e.definitionId === CAMPAIGN_HERO_DEFINITION,
+    )
+    expect(heroes.map((e) => e.ownerSlot)).toEqual([1, 2, 3, 4])
+    // A vaga 1 nasce onde a criança pôs o herói; as outras, um tile à esquerda cada uma.
+    expect(heroes.map((e) => e.position[0])).toEqual([6, 5, 4, 3].map((x) => x + 6 / PX))
+    for (const e of heroes) expect(e.position[1]).toBeCloseTo(8 - (96 + 7.5) / PX, 10)
+    // O chão: caixas estáticas sem atrito (o herói da campanha anda sem atrito de chão).
+    const ground = rules.entities.filter((d) => d.id.startsWith('map-'))
+    expect(ground.length).toBeGreaterThan(0)
+    for (const d of ground) expect(d.physics.friction).toBe(0)
+    // A placa é só de desenho.
+    expect(rules.initialState.entities.length).toBe(
+      4 +
+        2 * 3 /* moeda, bandeira, saída */ +
+        ground.length +
+        rules.entities.filter((d) => d.id.startsWith('aventura-espinho-')).length,
+    )
+    expect(rules.actions.map((action) => action.id)).toContain(CAMPAIGN_MOVE_ACTION)
+  })
+
+  test('as peças sólidas viram poucas caixas, juntadas por linha e empilhadas', () => {
+    const boxes = campaignSolidBoxes(
+      { width: 6, height: 4, tiles: ['......', '.##...', '.##...', '######'] },
+      10,
+    )
+    expect(boxes).toHaveLength(2)
+    expect(boxes).toContainEqual({ center: [12, 2, 0], halfExtents: [1, 1, 0] })
+    expect(boxes).toContainEqual({ center: [13, 0.5, 0], halfExtents: [3, 0.5, 0] })
+  })
+
+  test('o que não cabe é recusado com a fase, o lugar e o que fazer', async () => {
+    const cases: [string, Partial<GameKitCampaignStage>, string][] = [
+      [
+        'água',
+        {
+          tiles: [
+            row(40),
+            row(40),
+            row(40),
+            row(40),
+            row(40),
+            row(40),
+            `~${row(39)}`,
+            row(40, '#'),
+          ],
+        },
+        'linha 7, coluna 1',
+      ],
+      [
+        'escada',
+        {
+          tiles: [
+            row(40),
+            row(40),
+            row(40),
+            row(40),
+            row(40),
+            `${row(30)}H${row(9)}`,
+            row(40),
+            row(40, '#'),
+          ],
+        },
+        'linha 6, coluna 31',
+      ],
+      [
+        'plataforma de passar por baixo',
+        {
+          tiles: [
+            row(40),
+            row(40),
+            row(40),
+            `${row(10)}===${row(27)}`,
+            row(40),
+            row(40),
+            row(40),
+            row(40, '#'),
+          ],
+        },
+        'linha 4, coluna 11',
+      ],
+      [
+        'bloco de prêmio',
+        {
+          tiles: [
+            row(40),
+            row(40),
+            row(40),
+            `${row(10)}?${row(29)}`,
+            row(40),
+            row(40),
+            row(40),
+            row(40, '#'),
+          ],
+        },
+        'linha 4, coluna 11',
+      ],
+    ]
+    for (const [name, patch, place] of cases) {
+      const result = await withCampaignStages(authorRules(), declaration([stage('campo-1', patch)]))
+      expect(result.ok, name).toBe(false)
+      if (result.ok) continue
+      expect(result.issues[0]).toMatchObject({
+        code: 'CAMPAIGN_TILE_UNSUPPORTED',
+        stageId: 'campo-1',
+        place,
+      })
+      expect(result.issues[0]!.message).toContain(name)
+    }
+    const enemies = await withCampaignStages(
+      authorRules(),
+      declaration([
+        stage('campo-1', {
+          entities: [
+            { kind: 'hero', id: 'inicio', x: 6, y: 6 },
+            { kind: 'walker', id: 'bicho', x: 12, y: 6 },
+            { kind: 'boss', id: 'chefe', x: 20, y: 3 },
+            { kind: 'powerup', id: 'cogumelo', x: 14, y: 6 },
+            { kind: 'exit', id: 'saida', x: 32, y: 6, props: { requiresBoss: true } },
+          ],
+          triggers: [{ kind: 'aviso', x: 1, y: 1, w: 1, h: 1 }],
+        }),
+      ]),
+    )
+    expect(enemies.ok).toBe(false)
+    if (!enemies.ok) {
+      // A lista inteira, de uma vez: a criança vê tudo o que precisa trocar.
+      expect(enemies.issues.map((i) => [i.code, i.place])).toEqual([
+        ['CAMPAIGN_ENTITY_UNSUPPORTED', 'bicho'],
+        ['CAMPAIGN_ENTITY_UNSUPPORTED', 'chefe'],
+        ['CAMPAIGN_ENTITY_UNSUPPORTED', 'cogumelo'],
+        ['CAMPAIGN_ENTITY_UNSUPPORTED', 'saida'],
+        ['CAMPAIGN_TRIGGER_UNSUPPORTED', 'aviso'],
+      ])
+      for (const i of enemies.issues) {
+        expect(i.stageId).toBe('campo-1')
+        expect(i.suggestion.length).toBeGreaterThan(10)
+      }
+    }
+    const many = Array.from({ length: 17 }, (_, index) =>
+      stage(index === 0 ? 'campo-1' : `campo-${index + 1}`),
+    )
+    const tooMany = await withCampaignStages(authorRules(), declaration(many))
+    expect(tooMany).toMatchObject({ ok: false, issues: [{ code: 'CAMPAIGN_BUDGET_EXCEEDED' }] })
+    const walled = await withCampaignStages(
+      authorRules(),
+      declaration([
+        stage('campo-1', {
+          tiles: [
+            row(40),
+            row(40),
+            row(40),
+            row(40),
+            row(40),
+            row(40),
+            `${row(5, '#')}.${row(34, '#')}`,
+            row(40, '#'),
+          ],
+        }),
+      ]),
+    )
+    expect(walled).toMatchObject({
+      ok: false,
+      issues: [{ code: 'CAMPAIGN_SPAWN_BLOCKED', stageId: 'campo-1', place: 'inicio' }],
+    })
+    const missing = await withCampaignStages(
+      authorRules(),
+      declaration([stage('campo-1', { nextStage: 'nao-existe' })]),
+    )
+    expect(missing).toMatchObject({
+      ok: false,
+      issues: [{ code: 'CAMPAIGN_INVALID', stageId: 'campo-1' }],
+    })
+  })
+
+  test('as regras da criança não podem trazer heróis nem várias fases nem nomes da aventura', async () => {
+    const withHero = authorRules() as ReturnType<typeof authorRules> & { entities: unknown[] }
+    withHero.entities = [
+      {
+        id: 'hero',
+        owner: 'player',
+        bodyKind: 'dynamic',
+        controller: 'platformer',
+        maxInstances: 4,
+        fields: [],
+        physics: {
+          sensor: false,
+          gravityScale: 1,
+          friction: 0,
+          restitution: 0,
+          linearDamping: 0,
+          angularDamping: 0,
+          moveSpeed: 1,
+          jumpSpeed: 1,
+          maxSpeed: 2,
+        },
+        colliders: [],
+      },
+    ]
+    expect(await withCampaignStages(withHero, declaration([stage('campo-1')]))).toMatchObject({
+      ok: false,
+      issues: [{ code: 'CAMPAIGN_RULES_CONFLICT' }],
+    })
+    const twoPhases = authorRules()
+    twoPhases.phases = [twoPhases.phases[0]!, { ...twoPhases.phases[0]!, id: 'outra' }]
+    expect(await withCampaignStages(twoPhases, declaration([stage('campo-1')]))).toMatchObject({
+      ok: false,
+      issues: [{ code: 'CAMPAIGN_RULES_CONFLICT' }],
+    })
+    const reserved = authorRules() as ReturnType<typeof authorRules> & { globals: unknown[] }
+    reserved.globals = [
+      {
+        id: 'aventura-pontos',
+        scope: 'public',
+        valueType: { kind: 'boolean' },
+        initialValue: false,
+      },
+    ]
+    expect(await withCampaignStages(reserved, declaration([stage('campo-1')]))).toMatchObject({
+      ok: false,
+      issues: [{ code: 'CAMPAIGN_RULES_CONFLICT' }],
+    })
+  })
+})
+
+// ---------------------------------------------------------------------------------------------
+// No kernel qualificado.
+
+const rooms: LocalRoomController[] = []
+afterEach(async () => {
+  for (const room of rooms.splice(0)) await room.dispose()
+})
+
+async function openRoom(stages: unknown[], start: string | null = null) {
+  const { rules, layout } = await compileOk(stages, start)
+  const room = await createLocalRoom(await roomConfig(rules))
+  rooms.push(room)
+  for (const slot of [1, 2, 3, 4] as const) await room.join(slot)
+  await room.start()
+  return { room, rules, layout }
+}
+const state = (room: LocalRoomController) => room.view(2).current().confirmed!.publicState
+const heroOf = (room: LocalRoomController, slot: PlayerSlot) =>
+  state(room).entities.find(
+    (e) => e.definitionId === CAMPAIGN_HERO_DEFINITION && e.ownerSlot === slot,
+  )!
+/** O x do herói em tiles da fase em que está. */
+const tileX = (room: LocalRoomController, layout: CampaignKernelLayout, slot: PlayerSlot) => {
+  const phase = layout.stages.find((s) => s.phaseId === state(room).phaseId)!
+  return heroOf(room, slot).position[0] - phase.offsetX
+}
+async function walk(
+  room: LocalRoomController,
+  slot: PlayerSlot,
+  x: number,
+  until: () => boolean,
+  limit = 600,
+  jumpWhen?: () => boolean,
+) {
+  for (let tick = 0; tick < limit; tick++) {
+    if (until()) return tick
+    const jump = jumpWhen?.() === true
+    room.view(slot).sendInput({ action: CAMPAIGN_MOVE_ACTION, values: [x, jump ? 1 : 0] })
+    await room.step()
+  }
+  throw new Error('o herói não chegou')
+}
+
+describe('a aventura na partida, no kernel qualificado', () => {
+  test('moeda, espinhos, queda, ponto de retorno e a saída levam todos à fase seguinte', async () => {
+    await qualifiedKernel()
+    const { room, layout } = await openRoom([
+      stage('campo-1', { nextStage: 'campo-2' }),
+      stage('campo-2'),
+    ])
+    await room.step(15)
+    expect(state(room).phaseId).toBe(campaignPhaseId(0))
+    // Todos no chão: meio herói acima do topo do chão (y = 1).
+    for (const slot of [1, 2, 3, 4] as const)
+      expect(heroOf(room, slot).position[1]).toBeCloseTo(1 + 7.5 / PX, 1)
+
+    // Espinhos: o herói 4 anda para a esquerda, encosta e volta ao começo dele.
+    const start4 = heroOf(room, 4).position[0]
+    await walk(room, 4, -1, () => heroOf(room, 4).position[0] < start4 - 0.5)
+    let respawned = false
+    for (let tick = 0; tick < 90 && !respawned; tick++) {
+      room.view(4).sendInput({ action: CAMPAIGN_MOVE_ACTION, values: [-1, 0] })
+      await room.step()
+      respawned = Math.abs(heroOf(room, 4).position[0] - start4) < 0.05
+    }
+    expect(respawned).toBe(true)
+    room.view(4).sendInput({ action: CAMPAIGN_MOVE_ACTION, values: [0, 0] })
+
+    // Moeda: o herói 1 anda e pega, uma vez.
+    await walk(room, 1, 1, () => tileX(room, layout, 1) > 10.5)
+    const coin = state(room).entities.find((e) =>
+      e.fields.some((f) => f.fieldId === CAMPAIGN_TAKEN_FIELD),
+    )!
+    expect(coin.fields.find((f) => f.fieldId === CAMPAIGN_TAKEN_FIELD)!.value).toBe(true)
+    expect(state(room).globals.find((g) => g.fieldId === CAMPAIGN_COINS_GLOBAL)!.value).toBe(1)
+
+    // Queda: sem pular, cai no buraco das colunas 20 e 21 e volta ao começo.
+    await walk(room, 1, 1, () => tileX(room, layout, 1) > 20.5)
+    await walk(room, 1, 0, () => tileX(room, layout, 1) < 7)
+    expect(heroOf(room, 1).position[1]).toBeGreaterThan(0)
+
+    // Pulo sobre o buraco, ponto de retorno e saída.
+    await walk(
+      room,
+      1,
+      1,
+      () => tileX(room, layout, 1) > 27,
+      900,
+      () => tileX(room, layout, 1) > 18.6 && tileX(room, layout, 1) < 19.2,
+    )
+    const checkpoint = heroOf(room, 1).fields.find((f) => f.fieldId === 'retorno-x')!
+      .value as number
+    expect(checkpoint - layout.stages[0]!.offsetX).toBeCloseTo(26 + 7 / PX, 5)
+    await walk(room, 1, 1, () => state(room).phaseId === campaignPhaseId(1))
+    // Todos os heróis estão no começo da fase 2, cada um na sua vaga (o herói 1 ainda andou o
+    // resto do tick em que chegou à saída).
+    const second = layout.stages[1]!
+    for (const slot of [1, 2, 3, 4] as const) {
+      const hero = heroOf(room, slot)
+      expect(Math.abs(hero.position[0] - second.spawns[slot - 1]![0])).toBeLessThan(0.5)
+      expect(hero.fields.find((f) => f.fieldId === 'retorno-x')!.value).toBe(
+        second.spawns[slot - 1]![0],
+      )
+    }
+    // A última saída encerra a partida.
+    await walk(
+      room,
+      1,
+      1,
+      () => state(room).finished,
+      900,
+      () => tileX(room, layout, 1) > 18.6 && tileX(room, layout, 1) < 19.2,
+    )
+    expect(state(room).finished).toBe(true)
+  }, 120_000)
+
+  test('a partida começa na fase de startCampaign', async () => {
+    const { room } = await openRoom(
+      [stage('campo-1', { nextStage: 'campo-2' }), stage('campo-2')],
+      'campo-2',
+    )
+    await room.step(2)
+    expect(state(room).phaseId).toBe(campaignPhaseId(1))
+  }, 60_000)
+
+  test('plataforma móvel: vai e volta com o curso da campanha; o tempo da fase devolve todos', async () => {
+    const platformStage = stage('campo-1', {
+      timeLimit: 3,
+      entities: [
+        { kind: 'hero', id: 'inicio', x: 6, y: 6 },
+        { kind: 'movingPlatform', id: 'tabua', x: 12, y: 4, props: { range: 32, speed: 2 } },
+      ],
+    })
+    const { room } = await openRoom([platformStage])
+    const platform = () =>
+      state(room).entities.find((e) => e.fields.some((f) => f.fieldId === 'direcao'))!
+    const start = platform().position[0]
+    const xs: number[] = []
+    for (let tick = 0; tick < 150; tick++) {
+      await room.step()
+      xs.push(platform().position[0])
+    }
+    const range = 32 / PX
+    expect(Math.max(...xs) - start).toBeGreaterThan(range - 0.2)
+    expect(start - Math.min(...xs)).toBeGreaterThan(range - 0.2)
+    expect(Math.max(...xs)).toBeLessThan(start + range + 0.3)
+    // Tempo da fase (3 s): o herói que saiu do lugar volta ao ponto de retorno quando acaba.
+    const home = heroOf(room, 3).position[0]
+    for (let tick = 0; tick < 20; tick++) {
+      room.view(3).sendInput({ action: CAMPAIGN_MOVE_ACTION, values: [1, 0] })
+      await room.step()
+    }
+    expect(heroOf(room, 3).position[0]).toBeGreaterThan(home + 1)
+    // Soltar a tecla: o andar zero também vai pela rede (o adaptador reenvia a cada tick).
+    room.view(3).sendInput({ action: CAMPAIGN_MOVE_ACTION, values: [0, 0] })
+    await room.step()
+    // O tempo da fase vence a cada 90 ticks (o 89 de cada volta): anda até logo depois do próximo.
+    const elapsed = state(room).tick - state(room).phaseStartedTick
+    await room.step(((89 - (elapsed % 90) + 90) % 90) + 1)
+    expect(Math.abs(heroOf(room, 3).position[0] - home)).toBeLessThan(0.05)
+  }, 120_000)
+})
