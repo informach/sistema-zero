@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'bun:test'
 import { en as editorVocabulary } from './editor/en'
 import { en } from './en'
-import { createTranslator, type Locale, ptBR, t, translate } from './index'
-import './ingles'
+import { acrescentarIngles, createTranslator, type Locale, ptBR, t, translate } from './index'
+import * as ingles from './ingles'
 import { createSharedTranslator } from './shared'
+
+acrescentarIngles(ingles)
 
 describe('i18n t()', () => {
   it('substitui placeholders {nome} pelas vars', () => {

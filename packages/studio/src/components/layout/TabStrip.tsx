@@ -1,3 +1,5 @@
+import { AbasDaTela } from '@sistemazero/ui/kids'
+import type { LucideIcon } from 'lucide-react'
 import type { JSX, KeyboardEvent, ReactNode } from 'react'
 import { useId, useRef } from 'react'
 import { cn } from '#ui'
@@ -6,6 +8,8 @@ export interface TabItem {
   id: string
   label: ReactNode
   icon?: ReactNode
+  /** O desenho da aba quando ela é a `AbasDaTela` do design system. */
+  desenho?: LucideIcon
 }
 
 export interface TabsProps {
@@ -34,8 +38,8 @@ export interface TabsProps {
   size?: 'sm' | 'md'
   className?: string
   tablistClassName?: string
-  /** As `Abas` do design system, do tamanho da tela (celular do Explorador). */
-  grandes?: boolean
+  /** O alto é a `AbasDaTela` do design system: as partes da ferramenta em tela menor. */
+  daTela?: boolean
   /** Mantém a estrutura dos painéis, mas omite a barra quando só existe uma aba. */
   hideTablistWhenSingle?: boolean
   /**
@@ -60,7 +64,7 @@ export function Tabs({
   size = 'sm',
   className,
   tablistClassName,
-  grandes = false,
+  daTela = false,
   hideTablistWhenSingle = false,
   rightSlot,
   keepLiveIds,
@@ -89,16 +93,22 @@ export function Tabs({
 
   return (
     <div className={cn('flex h-full min-h-0 flex-col', className)}>
-      {hasTablist && (
+      {hasTablist && daTela ? (
+        <AbasDaTela
+          key="tabs-header"
+          rotulo={ariaLabel}
+          abas={items.map(({ id, label, desenho }) => ({ id, nome: label, icone: desenho }))}
+          aberta={active}
+          onAbrir={onSelect}
+          ids={(id) => ({ aba: tabId(id), painel: panelId(id) })}
+          aoLado={rightSlot}
+        />
+      ) : hasTablist ? (
         <div key="tabs-header" className="flex shrink-0 border-b border-sz-border">
           <div
             role="tablist"
             aria-label={ariaLabel}
-            className={
-              grandes
-                ? 'kz-abas sz-abas-grandes'
-                : cn('flex flex-1 overflow-x-auto', tablistClassName)
-            }
+            className={cn('flex flex-1 overflow-x-auto', tablistClassName)}
           >
             {items.map((item, index) => {
               const selected = active === item.id
@@ -117,25 +127,17 @@ export function Tabs({
                   onClick={() => onSelect(item.id)}
                   onKeyDown={(e) => onKeyDown(e, index)}
                   style={{ touchAction: 'manipulation' }}
-                  className={
-                    grandes
-                      ? undefined
-                      : cn(
-                          'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 font-medium transition-colors',
-                          size === 'md' ? 'px-3.5 py-2.5 text-sm' : 'px-3 py-2 text-xs',
-                          selected
-                            ? 'border-sz-accent text-sz-fg'
-                            : 'border-transparent text-sz-fg-soft hover:text-sz-fg',
-                        )
-                  }
+                  className={cn(
+                    'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 font-medium transition-colors',
+                    size === 'md' ? 'px-3.5 py-2.5 text-sm' : 'px-3 py-2 text-xs',
+                    selected
+                      ? 'border-sz-accent text-sz-fg'
+                      : 'border-transparent text-sz-fg-soft hover:text-sz-fg',
+                  )}
                 >
-                  {grandes
-                    ? item.icon
-                    : item.icon && (
-                        <span className="flex h-4 w-4 items-center justify-center">
-                          {item.icon}
-                        </span>
-                      )}
+                  {item.icon && (
+                    <span className="flex h-4 w-4 items-center justify-center">{item.icon}</span>
+                  )}
                   {item.label}
                 </button>
               )
@@ -143,7 +145,7 @@ export function Tabs({
           </div>
           {rightSlot && <div className="flex shrink-0 items-center">{rightSlot}</div>}
         </div>
-      )}
+      ) : null}
       <div
         key="tabs-panels"
         className={cn('min-h-0 flex-1 overflow-hidden', keepLiveIds && 'relative')}

@@ -21,6 +21,7 @@ import { RootErrorFallback } from '../components/layout/ErrorViews'
 import { Shell } from '../components/layout/Shell'
 import { EstudioBloqueado, EstudioPreparando } from '../components/layout/TelasDoEstudio'
 import { isPythonProject, type EditableStudioProject as Project } from '../core/editableProject'
+import { acrescentarIngles } from '../core/i18n'
 import { PRIVATE_REGIONAL_PROJECT } from '../core/pintaRegionalReference'
 import { captureAndStoreProjectThumb } from '../cover/thumbCapture'
 import { createCodeObservationRegistry } from '../monaco/codeObservation'
@@ -90,9 +91,11 @@ import { StudioTutorProvider } from './tutor'
 import type { StudioCoreProps, StudioHandle } from './types'
 import { telaDoKids } from './useTelaDoKids'
 
-const StudioEmIngles = lazy(() =>
-  import('./StudioEmIngles').then((m) => ({ default: m.StudioEmIngles })),
-)
+/** O mesmo Estúdio, depois de carregar os textos em inglês. */
+const StudioEmIngles = lazy(async () => {
+  acrescentarIngles(await import('../core/i18n/ingles'))
+  return { default: StudioNoIdioma }
+})
 
 /** Host curation applies both on opening and on every observed document. */
 function projectInAllowedMode(
@@ -145,7 +148,7 @@ export function StudioCore(props: StudioCoreProps): JSX.Element {
   )
 }
 
-export function StudioNoIdioma(props: StudioCoreProps): JSX.Element {
+function StudioNoIdioma(props: StudioCoreProps): JSX.Element {
   const [codeObservation] = useState(createCodeObservationRegistry)
   // 1x por instância; StrictMode-safe (re-render descarta a duplicata).
   // `persistence` e `limits` são estáticos por instância (lidos só aqui).

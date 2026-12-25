@@ -1,4 +1,5 @@
 import { ptBR } from './pt-BR'
+import { DICIONARIOS_DA_LISTA } from './shared'
 import {
   createDictionaryTranslator,
   type Dicionarios,
@@ -8,7 +9,13 @@ import {
 
 export type { Locale, Translator } from './translator'
 
-export const DICIONARIOS: Dicionarios = { 'pt-BR': ptBR }
+const DICIONARIOS: Dicionarios = { 'pt-BR': ptBR }
+
+/** Põe no Estúdio os textos de `ingles.ts`. */
+export function acrescentarIngles(ingles: typeof import('./ingles')): void {
+  DICIONARIOS.en = ingles.en
+  DICIONARIOS_DA_LISTA.en = ingles.lista
+}
 
 /**
  * Tradução pura e segura para hosts JS sem tipagem. Um locale desconhecido cai

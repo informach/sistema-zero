@@ -202,7 +202,7 @@ export function TileConfigDialog({ asset, mode, onClose }: TileConfigDialogProps
               {busy ? 'Salvando…' : 'Salvar'}
             </Button>
           }
-          outra={<BotaoDeDesistir size="md" onClick={onClose} />}
+          outra={<BotaoDeDesistir onClick={onClose} />}
         />
       }
     >

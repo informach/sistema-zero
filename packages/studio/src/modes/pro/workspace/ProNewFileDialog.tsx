@@ -13,6 +13,7 @@ import {
   useRotuloDaJanela,
 } from '#ui'
 import { LadrilhoDoArquivo } from '../../../components/code/LadrilhoDoArquivo'
+import type { ProFileKind } from '../../../components/code/proFileKinds'
 import { useT } from '../../../studio/i18n'
 
 type NewKind = 'js' | 'ts' | 'py' | 'css' | 'html' | 'text' | 'dir'
@@ -25,7 +26,7 @@ const EXTENSION: Record<Exclude<NewKind, 'dir'>, string> = {
   html: 'html',
   text: 'txt',
 }
-const TILE: Record<NewKind, { tone: string; short: string }> = {
+const TILE: Record<NewKind, Pick<ProFileKind, 'tone' | 'short'>> = {
   js: { tone: 'js', short: 'JS' },
   ts: { tone: 'js', short: 'TS' },
   py: { tone: 'py', short: 'Py' },
