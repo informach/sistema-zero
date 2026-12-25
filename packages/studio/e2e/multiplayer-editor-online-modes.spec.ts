@@ -306,12 +306,15 @@ for (const [engineIndex, engine] of ENGINES.entries()) {
     // o mesmo aperto anda. O aperto começa com o personagem parado: quem ainda anda quando a vez
     // passa continua andando, porque a soltura fora da vez também é recusada (defeito do kernel
     // registrado em docs/qa/multiplayer/PASSO3-ONLINE-LOTE-B-20261225.md).
-    await expect
-      .poll(async () => [await currentPlayer(screenA), await currentPlayer(screenB)], {
-        timeout: 30_000,
-        intervals: [50],
-      })
-      .toEqual([slots[1], slots[1]])
+    // A vez e a posição lidas juntas, no mesmo instante da tela.
+    const read = new Function(
+      `return { turn: window.mp.currentPlayer(), x: (${engine.heroX.toString()})() }`,
+    ) as () => { turn: number | null; x: number }
+    // O começo de uma vez da outra pessoa: a vez de quem abriu e, logo depois, a da outra.
+    for (const slot of [slots[0], slots[1]])
+      await expect
+        .poll(() => currentPlayer(screenA), { timeout: 30_000, intervals: [30] })
+        .toBe(slot)
     await online(a.page).locator('iframe[data-online-screen]').click()
     await a.page.keyboard.down('ArrowRight')
     const samples: { turn: number | null; x: number }[] = []
@@ -319,8 +322,9 @@ for (const [engineIndex, engine] of ENGINES.entries()) {
       const until = Date.now() + 15_000
       let ownSince: number | null = null
       while (Date.now() < until) {
-        const turn = await currentPlayer(screenA)
-        samples.push({ turn, x: await screenA.evaluate(engine.heroX) })
+        const sample = await screenA.evaluate(read)
+        samples.push(sample)
+        const turn = sample.turn
         if (turn === slots[0]) ownSince ??= Date.now()
         // Um segundo e meio da própria vez basta para ver o personagem andar.
         if (ownSince !== null && Date.now() - ownSince > 1_500) break

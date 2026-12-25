@@ -2237,14 +2237,6 @@ jobs:
           STUDIO_MULTIPLAYER_PYTHON: ${{ steps.python-analisador.outputs.python-path }}
         run: bunx playwright test --config playwright.python-multiplayer-lab.config.ts
 
-      # QA TEMPORÁRIO (lote B): a pausa do laboratório do Turtle no WebKit, várias rodadas.
-      - name: QA pausa do laboratório do Turtle no WebKit (várias rodadas)
-        if: ${{ !cancelled() }}
-        working-directory: packages/studio
-        env:
-          STUDIO_MULTIPLAYER_PYTHON: ${{ steps.python-analisador.outputs.python-path }}
-        run: bunx playwright test --config playwright.python-multiplayer-lab.config.ts --project=webkit --repeat-each=5 -g "tartaruga da criança vira o jogador"
-
       # MP-39 e MP-40: a partida do Turtle e do Pygame Zero na bancada, com o Python de verdade.
       - name: Partida do Turtle na bancada
         working-directory: packages/studio

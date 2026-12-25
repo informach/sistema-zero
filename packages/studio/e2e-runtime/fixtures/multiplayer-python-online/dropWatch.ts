@@ -30,7 +30,7 @@ function recordPorts() {
   const decoder = new TextDecoder()
   const push = (line: string) => {
     seen.push(`${Math.round(performance.now() - started)}ms ${line}`)
-    if (seen.length > 160) seen.shift()
+    if (seen.length > 400) seen.shift()
   }
   const describe = (data: unknown): string | null => {
     const bytes =
@@ -52,11 +52,12 @@ function recordPorts() {
           players?: number[]
           entities?: { entityId: number; generation: number; ownerSlot: number | null }[]
         }
-        const signature = `players=${JSON.stringify(pub.players)} ents=${(pub.entities ?? [])
+        const own = (body.privateState ?? {}) as { seatEpoch?: number }
+        const signature = `players=${JSON.stringify(pub.players)} epoca=${own.seatEpoch} geracao=${String(body.processGeneration)} ents=${(
+          pub.entities ?? []
+        )
           .map((e) => `${e.entityId}/${e.generation}/${e.ownerSlot}`)
-          .join(',')} effects=${JSON.stringify(
-          ((body.effects ?? []) as { kind?: string }[]).map((e) => e.kind),
-        )}`
+          .join(',')}`
         const key = nonce
         if (lastState.get(key) === signature) {
           repeated.set(key, (repeated.get(key) ?? 0) + 1)
@@ -132,6 +133,40 @@ function recordPorts() {
     note('->', args[0])
     return post.apply(this, args)
   } as unknown as typeof MessagePort.prototype.postMessage
+  // O quadro do Python fala com o Worker pelo próprio Worker (eventos, fim da partida no Python).
+  if (typeof Worker === 'function') {
+    const workerPost = Worker.prototype.postMessage as unknown as Loose
+    Worker.prototype.postMessage = function (this: Worker, ...args: unknown[]) {
+      note('worker->', args[0])
+      return workerPost.apply(this, args)
+    } as unknown as typeof Worker.prototype.postMessage
+    const workerAdd = Worker.prototype.addEventListener as unknown as Loose
+    Worker.prototype.addEventListener = function (this: Worker, ...args: unknown[]) {
+      if (args[0] === 'message' && args[1])
+        workerAdd.call(this, 'message', (event: MessageEvent) => note('worker<-', event.data))
+      return workerAdd.apply(this, args)
+    } as unknown as typeof Worker.prototype.addEventListener
+    const workerMessage = Object.getOwnPropertyDescriptor(Worker.prototype, 'onmessage')
+    if (workerMessage?.set && workerMessage.get) {
+      const setWorker = workerMessage.set
+      Object.defineProperty(Worker.prototype, 'onmessage', {
+        configurable: true,
+        enumerable: workerMessage.enumerable,
+        get: workerMessage.get,
+        set(handler: ((event: MessageEvent) => unknown) | null) {
+          setWorker.call(
+            this,
+            handler
+              ? function (this: Worker, event: MessageEvent) {
+                  note('worker<-', event.data)
+                  return handler.call(this, event)
+                }
+              : null,
+          )
+        },
+      })
+    }
+  }
 }
 const encoder = new TextEncoder()
 const key = (name: string) => {
@@ -270,7 +305,7 @@ export function watchDrop(page: Page, person: string): DropWatch {
           .evaluate(() => (globalThis as unknown as { __portas?: string[] }).__portas ?? [])
           .catch(() => [] as string[])
         const name = frame.url().slice(0, 60)
-        lines.push(...ports.slice(-80).map((line) => `porta [${name}] ${line}`))
+        lines.push(...ports.slice(-200).map((line) => `porta [${name}] ${line}`))
       }
       // O que cada quadro da página desenha agora: as cores mais comuns de cada canvas.
       for (const frame of page.frames()) {
