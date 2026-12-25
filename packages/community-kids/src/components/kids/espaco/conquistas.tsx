@@ -61,14 +61,13 @@ export function AcabouDeGanhar({ medalhas, comDias }: { medalhas: Medalhas; comD
 
 /** Quem ainda não ganhou nenhuma: o Zappy convida para a primeira aula. */
 export function PrimeiraConquista({ acao = 'Ir para as aulas' }: { acao?: string }) {
-  const faixa = useFaixa()
   const titulo = 'Sua primeira conquista está perto'
   const frase = 'Termine uma aula e ela aparece aqui.'
   return (
     <Recado
       pose="happy"
       titulo={titulo}
-      ouvir={frases(faixa, titulo, frase)}
+      ouvir={[titulo, frase]}
       acoes={
         <Botao como={Link} href="/trilhas" prefetch={false} papel="seguir">
           {acao}
@@ -108,7 +107,7 @@ export function Conquistas({
     <>
       {ganhas.length ? null : <PrimeiraConquista />}
       {ganhas.length && faltaPouco ? (
-        <Balao pose="happy" ouvir={frases(faixa, faltaPouco)}>
+        <Balao pose="happy" ouvir={[faltaPouco]}>
           {faltaPouco}
         </Balao>
       ) : null}

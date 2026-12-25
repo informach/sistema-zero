@@ -237,7 +237,7 @@ export default async function MeuEspacoPage() {
         }
       />
       {comecando ? <PrimeiraConquista acao="Vamos!" /> : null}
-      {comPercurso && gamification ? (
+      {comPercurso && gamification && !comecando ? (
         <Percurso
           dias={
             comDias

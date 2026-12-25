@@ -299,7 +299,7 @@ const TELAS: Record<string, () => ReactNode> = {
         />
         <QuemEuSou {...eu} faixa={faixa} comecando={vazia} liga="Liga Prata" />
         {vazia ? <PrimeiraConquista acao="Vamos!" /> : null}
-        {comPercurso ? (
+        {comPercurso && !vazia ? (
           <Percurso
             dias={{ atual: 5, recorde: 9 }}
             xp={1240}
