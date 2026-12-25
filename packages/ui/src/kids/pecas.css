@@ -1090,10 +1090,10 @@
       grid-template-columns: repeat(var(--kz-colunas), minmax(0, 1fr));
     }
   }
-  /* Ao lado do menu, um cartão com o desenho e o nome na mesma linha fica apertado demais em três
-     colunas: até 1280px valem as do tablet. */
+  /* Ao lado do menu, um cartão com o desenho e o nome na mesma linha (ou o rosto, o nome e o Ouvir)
+     fica apertado demais em três colunas: até 1280px valem as do tablet. */
   @media (64rem <= width < 80rem) {
-    .kz-grade:has(.kz-porta, .kz-conquista, .kz-item) {
+    .kz-grade:has(.kz-porta, .kz-conquista, .kz-item, .kz-criacao__pe > :nth-child(3)) {
       grid-template-columns: repeat(var(--kz-no-tablet), minmax(0, 1fr));
     }
   }
@@ -3124,8 +3124,7 @@
       justify-content: flex-start;
     }
   }
-  /* No tablet, a ação da página ocupa o lugar dos números; com mais de uma, com o nome comprido ou
-     quando são abas, desce. */
+  /* No tablet, a ação da página ocupa o lugar dos números. */
   @media (width < 64rem) {
     .kz-cabecalho:has(.kz-cabecalho__lado) .kz-cabecalho__numeros {
       display: none;
@@ -3138,6 +3137,9 @@
         flex-basis: 0;
       }
       & .kz-cabecalho__lado {
+  }
+  /* No tablet, em pé ou deitado, mais de uma ação, o nome comprido e as abas descem. */
+  @media (width < 80rem) {
         order: 1;
         flex-basis: 100%;
         justify-content: flex-start;
