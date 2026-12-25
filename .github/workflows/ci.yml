@@ -1351,6 +1351,7 @@ jobs:
       - name: Plataforma Kids por faixa, estados e larguras
         run: |
           node packages/community-kids/tests/moldura-browser.mjs
+          node packages/community-kids/tests/alto-browser.mjs
           node packages/community-kids/tests/kids-platform-browser.mjs
           node packages/community-kids/tests/faisca-visual-browser.mjs
           node packages/community-kids/tests/esperas-browser.mjs
@@ -1369,6 +1370,7 @@ jobs:
           name: kids-platform-browser-${{ github.sha }}
           path: |
             .cache/fase1-familias/moldura/
+            .cache/fase1-familias/alto/
             .cache/fase1-familias/kids-platform/
             .cache/fase1-familias/faisca-visual/
             .cache/fase1-familias/esperas/
