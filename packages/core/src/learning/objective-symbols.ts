@@ -77,7 +77,7 @@ function figuraDoBloco(bloco: ProjectBlockPattern): CenaIcon | undefined {
   const escolha = Object.values(bloco.fields ?? {}).find(
     (valor): valor is string => typeof valor === 'string' && valor in escolhas,
   )
-  return escolha && escolhas[escolha]
+  return escolha ? escolhas[escolha] : undefined
 }
 
 /** Quantos passos formam o trecho que se repete: "anda e pula" três vezes é um trecho de dois. */
