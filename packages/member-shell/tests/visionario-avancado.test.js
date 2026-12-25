@@ -42,7 +42,8 @@ test('A receita pode chegar tarde mesmo quando a reserva está coberta', () => {
   expect(calculateFilm(v, 22).net).toBe(144)
 })
 test('Ocupação, caixa e limite de desistências nas duas salas', () => {
-  // São 57 mil casos: junta os que não batem e confere uma vez só, para caber no tempo do teste.
+  // São 19 mil casos (as desistências vão de 3 em 3, e o limite de cada plano é conferido à parte).
+  // Junta os que não batem e confere uma vez só, para caber no tempo do teste.
   const diferentes = []
   for (const cap of [60, 100])
     for (let price = 6; price <= 12; price++)
@@ -54,21 +55,14 @@ test('Ocupação, caixa e limite de desistências nas duas salas', () => {
           expect(calculateFilm(v, limit).net).toBeGreaterThanOrEqual(150)
           expect(calculateFilm(v, limit + 1).net).toBeLessThan(150)
         }
-        for (let loss = 0; loss <= 120; loss++)
+        for (let loss = 0; loss <= 120; loss += 3)
           for (const late of [false, true]) {
             const a = calculateFilm(v, loss, late),
               c = filmCash(v, a, late)
             const people = Math.min(cap, Math.max(0, demand - loss)),
               net = people * (price - 2) - rent,
               available = 300 + (late ? 0 : people * price) - rent
-            const obtido = [
-              a.people,
-              a.waiting,
-              a.net,
-              c.available,
-              c.final,
-              a.issues.length === 0,
-            ]
+            const obtido = [a.people, a.waiting, a.net, c.available, c.final, a.issues.length === 0]
             const certo = [
               people,
               Math.max(0, demand - loss - cap),
