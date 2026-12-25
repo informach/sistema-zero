@@ -187,7 +187,7 @@
       0 0 0 calc(var(--fx-contorno) + 2px) var(--sz-action),
       0 var(--fx-relevo) 0 calc(var(--fx-contorno) + 2px) var(--sz-action-step);
   }
-  .kz-botao[aria-pressed="true"] > svg {
+  .kz-botao[aria-pressed="true"] > .lucide-heart {
     fill: currentColor;
   }
   .kz-painel-botao.kz-painel-botao[aria-pressed="true"] {
