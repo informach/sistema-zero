@@ -1,2 +1,2 @@
 ALTER TABLE "members"."activity_assessment_plans" DROP CONSTRAINT "activity_assessment_plans_goal_check";--> statement-breakpoint
-ALTER TABLE "members"."activity_assessment_plans" ADD CONSTRAINT "activity_assessment_plans_goal_check" CHECK ("members"."activity_assessment_plans"."goal_minutes" in (0, 20, 25, 30, 38, 45));
+ALTER TABLE "members"."activity_assessment_plans" ADD CONSTRAINT "activity_assessment_plans_goal_check" CHECK ("members"."activity_assessment_plans"."goal_minutes" in (0, 20, 25, 30, 33, 38, 40, 45, 60, 75));

@@ -9198,7 +9198,10 @@ export const activityAssessmentPlans = members.table(
     ),
     // 0 = sem meta (Realizador, 0344): o serviço só aceita nas provas do Realizador. 20 e 25 são da
     // prova de Educação financeira (0351).
-    check('activity_assessment_plans_goal_check', sql`${t.goalMinutes} in (0, 20, 25, 30, 38, 45)`),
+    check(
+      'activity_assessment_plans_goal_check',
+      sql`${t.goalMinutes} in (0, 20, 25, 30, 33, 38, 40, 45, 60, 75)`,
+    ),
   ],
 )
 

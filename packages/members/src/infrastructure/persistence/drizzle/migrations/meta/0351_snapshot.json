@@ -1358,7 +1358,7 @@
         },
         "activity_assessment_plans_goal_check": {
           "name": "activity_assessment_plans_goal_check",
-          "value": "\"members\".\"activity_assessment_plans\".\"goal_minutes\" in (0, 20, 25, 30, 38, 45)"
+          "value": "\"members\".\"activity_assessment_plans\".\"goal_minutes\" in (0, 20, 25, 30, 33, 38, 40, 45, 60, 75)"
         }
       },
       "isRLSEnabled": false

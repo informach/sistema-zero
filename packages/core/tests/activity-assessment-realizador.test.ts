@@ -161,7 +161,7 @@ test('o plano aceita sem meta e a calculadora; o padrão segue sem calculadora e
   expect(ActivityAssessmentPlanInputSchema.safeParse({ calculator: 'talvez' }).success).toBe(false)
   // 20 e 25 são da prova de Educação financeira (100 minutos em quatro trechos).
   expect(ActivityAssessmentPlanInputSchema.safeParse({ goalMinutes: 25 }).success).toBe(true)
-  expect(ActivityAssessmentPlanInputSchema.safeParse({ goalMinutes: 40 }).success).toBe(false)
+  expect(ActivityAssessmentPlanInputSchema.safeParse({ goalMinutes: 50 }).success).toBe(false)
   expect(
     ActivityAssessmentPlanSchema.safeParse({
       attemptId: '0b9d6f0e-6f3c-4a59-9d4c-2b8f8a2d1e01',

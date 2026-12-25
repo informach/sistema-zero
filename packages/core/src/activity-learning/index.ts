@@ -328,8 +328,9 @@ function lessonOfSkill(skillKey: string | null | undefined): number | null {
 export const ASSESSMENT_PLAN_STRATEGIES = ['order', 'two_passes'] as const
 /** A meta por trecho; `0` = sem meta (só no Realizador, o padrão dele: o tempo não entra no
  * resultado). Quem confere a faixa é o serviço. 20 e 25 são da prova de Educação financeira, que
- * leva 100 minutos em quatro trechos. */
-export const ASSESSMENT_PLAN_GOALS = [0, 20, 25, 30, 38, 45] as const
+ * leva 100 minutos em quatro trechos; 33 e 40, do Canguru (três trechos); 60 e 75, da 2ª fase da
+ * OBMEP (três horas em três trechos). */
+export const ASSESSMENT_PLAN_GOALS = [0, 20, 25, 30, 33, 38, 40, 45, 60, 75] as const
 /** A meta de quem ainda não escolheu na prova de Educação financeira (100 minutos em 4 trechos). */
 export const ASSESSMENT_PLAN_FINANCE_GOAL = 25
 /**
