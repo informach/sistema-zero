@@ -586,7 +586,13 @@ export async function withCampaignStages(
   // Moedas, gemas, plataformas e marcas (ponto de retorno, saída, saída secreta, portal).
   const coins: number[] = []
   const gems: number[] = []
-  const platforms: { id: number; start: number; range: number; speed: number }[] = []
+  const platforms: {
+    id: number
+    at: readonly [number, number]
+    start: number
+    range: number
+    speed: number
+  }[] = []
   const marks = new Map<string, Json>()
   const stageMarks: { checkpoints: number[]; exits: number[]; secrets: number[] }[] = []
   for (const [index, stage] of stages.entries()) {
@@ -611,13 +617,14 @@ export async function withCampaignStages(
         const range = Math.max(16, Number(entity.props?.range ?? 64))
         const speed = Math.max(0.2, Number(entity.props?.speed ?? 1))
         // Velocidade média do seno da campanha: mesmo período (2π/velocidade) e mesmo curso.
+        // A instância entra depois, com os campos (a rapidez depende da plataforma mais rápida).
         platforms.push({
           id: entityId,
+          at,
           start: at[0],
           range: range / PX,
           speed: (2 * range * speed) / Math.PI / PX,
         })
-        initial.push(instance(entityId, CAMPAIGN_PLATFORM_DEFINITION, at))
       } else {
         const kind =
           entity.kind === 'checkpoint'
@@ -701,14 +708,14 @@ export async function withCampaignStages(
       physics: body(false, { friction: 2, moveSpeed: fastest, maxSpeed: fastest * 2 }),
       colliders: collider('aventura-plataforma-forma'),
     })
-    for (const platform of platforms) {
-      const item = initial.find((entry) => entry.entityId === platform.id)!
-      ;(item as { fields: unknown[] }).fields = [
-        { fieldId: 'inicio', value: platform.start },
-        { fieldId: 'alcance', value: platform.range },
-        { fieldId: 'rapidez', value: platform.speed / fastest },
-      ]
-    }
+    for (const platform of platforms)
+      initial.push(
+        instance(platform.id, CAMPAIGN_PLATFORM_DEFINITION, platform.at, [
+          { fieldId: 'inicio', value: platform.start },
+          { fieldId: 'alcance', value: platform.range },
+          { fieldId: 'rapidez', value: platform.speed / fastest },
+        ]),
+      )
   }
   for (const definition of marks.values()) {
     const kind = String(definition.id)
