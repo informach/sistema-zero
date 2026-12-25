@@ -1,5 +1,5 @@
 import { clsx } from 'clsx'
-import { Check, Monitor, RefreshCw, Star } from 'lucide-react'
+import { Check, Monitor, RefreshCw, Star, X } from 'lucide-react'
 import type { CSSProperties, ReactNode } from 'react'
 import { Botao } from './botao'
 import { Desenho } from './icone'
@@ -40,13 +40,16 @@ export type EstadoDoGuardado = 'guardado' | 'guardando' | 'aqui' | 'falhou'
 export function Guardado({
   estado,
   onTentar,
+  naBarra = false,
   className,
 }: {
   estado: EstadoDoGuardado
   onTentar?: () => void
+  /** Na barra das ferramentas o selo é curto, e quem explica e tenta de novo é o `AvisoDaBarra`. */
+  naBarra?: boolean
   className?: string
 }) {
-  if (estado === 'falhou')
+  if (estado === 'falhou' && !naBarra)
     return (
       <Botao papel="denovo" onClick={onTentar} className={className}>
         Não guardou. Tentar de novo
@@ -60,9 +63,13 @@ export function Guardado({
         </Selo>
       ) : estado === 'guardando' ? (
         <Selo icone={RefreshCw}>Guardando</Selo>
+      ) : estado === 'falhou' ? (
+        <Selo tipo="parou" icone={X}>
+          Não guardou
+        </Selo>
       ) : (
         <Selo tipo="lembrete" icone={Monitor}>
-          Guardado neste computador
+          {naBarra ? 'Neste computador' : 'Guardado neste computador'}
         </Selo>
       )}
     </span>

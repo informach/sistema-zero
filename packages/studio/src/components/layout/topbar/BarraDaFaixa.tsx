@@ -1,0 +1,269 @@
+import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
+import {
+  AvisoDaBarra,
+  BarraDoEditor,
+  Botao,
+  BotaoComFigura,
+  BotaoDeDesenho,
+  BotaoDePainel,
+  Guardado,
+  Opcao,
+  Opcoes,
+  Selo,
+  Voltar,
+} from '@sistemazero/ui/kids'
+import { CircleHelp, Ellipsis, History, Redo2, Share2, TriangleAlert, Undo2 } from 'lucide-react'
+import { type JSX, lazy, type MouseEvent, type ReactNode, Suspense, useId, useState } from 'react'
+import { createPortal } from 'react-dom'
+import type { MenuSection } from '#ui'
+import { useUIStore, useUIStoreApi } from '../../../state/uiStore'
+import {
+  type StudioHostChromeHelp,
+  type StudioHostChromeStatus,
+  useStudioHostChrome,
+} from '../../../studio/host-chrome'
+import { useStudioLayout } from '../../../studio/layoutContext'
+import { OuvirFrase } from '../../OuvirFrase'
+import { STUDIO_PHONE_BAR_MAX_PX } from '../layoutBreakpoints'
+import { BotaoDasVersoes, useTemVersoes } from '../VersoesDoProjeto'
+import { MaisOpcoes } from './MaisOpcoes'
+import type { UndoRedoState } from './UndoRedo'
+
+const MiniaturaDaCena = lazy(() =>
+  import('../../../official-extensions/cena-viva/MiniaturaDaCena').then((m) => ({
+    default: m.MiniaturaDaCena,
+  })),
+)
+
+const NAO_GUARDOU = ['Ainda não guardei o seu jogo.', 'Ele continua aqui na tela.'] as const
+
+export interface BarraDaFaixaProps {
+  nome: string
+  onMudarNome: (nome: string) => void
+  /** Volta a "Meus projetos". Dentro da aula não há para onde voltar. */
+  onSair?: () => void
+  /** O jogo tem a Cena Viva: a miniatura é o cenário do começo. */
+  cenaViva: boolean
+  guardar: { erro: string | null; pendente: boolean; tentar: () => void }
+  desfazer: UndoRedoState | null
+  /** As seções do menu "⋯" (`menuLayout.ts`). */
+  secoes: readonly MenuSection[]
+  compartilhar: { rotulo: string; porQueNao: string | null; abrir: () => void } | null
+  /** Rodar e Parar, quando o palco não os tem, e os modos. */
+  meio?: ReactNode
+  /** Onde "Mais opções" abre: ao lado dos blocos, embaixo da barra. */
+  lugarDoPainel: HTMLElement | null
+}
+
+/** O que a barra diz sobre guardar: primeiro este computador, depois a conta. */
+function estaGuardado(pendente: boolean, conta: StudioHostChromeStatus | null) {
+  if (pendente || conta?.icon === 'upload') return 'guardando'
+  return conta?.tone === 'warn' ? 'aqui' : 'guardado'
+}
+
+function EstadoDoJogo({
+  erro,
+  pendente,
+  conta,
+}: {
+  erro: string | null
+  pendente: boolean
+  conta: StudioHostChromeStatus | null
+}) {
+  if (erro) return <Guardado naBarra estado="falhou" />
+  // A cópia da conta falhou, e a deste computador está guardada: a frase do host conta o que houve.
+  if (!pendente && conta?.tone === 'danger')
+    return (
+      <span role="status" aria-live="off" title={conta.text}>
+        <Selo tipo="lembrete" icone={TriangleAlert}>
+          {conta.label}
+        </Selo>
+      </span>
+    )
+  return <Guardado naBarra estado={estaGuardado(pendente, conta)} />
+}
+
+/** Ctrl, Cmd e o botão do meio ficam com o navegador: a ajuda abre em outra aba. */
+const cliqueSimples = (e: MouseEvent) =>
+  e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey
+
+function MeAjuda({ ajuda }: { ajuda: StudioHostChromeHelp }) {
+  return (
+    <BotaoComFigura
+      como="a"
+      acao="ajuda"
+      href={ajuda.href}
+      onClick={(e: MouseEvent) => {
+        if (!cliqueSimples(e)) return
+        e.preventDefault()
+        ajuda.onNavigate()
+      }}
+    >
+      {ajuda.label}
+    </BotaoComFigura>
+  )
+}
+
+/**
+ * A barra do alto do Estúdio numa faixa que segue o design system (hoje, o Explorador; canvas dele,
+ * página 7c). A `Topbar` guarda o que cada botão faz; aqui só está a ordem, que é a das quatro
+ * ferramentas. No celular ficam Voltar, o nome, "Mais opções" e Compartilhar, e o resto entra no
+ * painel.
+ */
+export function BarraDaFaixa({
+  nome,
+  onMudarNome,
+  onSair,
+  cenaViva,
+  guardar,
+  desfazer,
+  secoes,
+  compartilhar,
+  meio,
+  lugarDoPainel,
+}: BarraDaFaixaProps): JSX.Element {
+  const ui = useUIStoreApi()
+  const opcoes = useUIStore((s) => s.maisOpcoes)
+  // Tocou em Compartilhar antes da hora: a barra conta o que falta, enquanto faltar.
+  const [recusou, setRecusou] = useState(false)
+  const host = useStudioHostChrome()
+  const temVersoes = useTemVersoes()
+  const celular = useStudioLayout().width < STUDIO_PHONE_BAR_MAX_PX
+  const id = useId()
+  const ajuda = host?.askHelp ?? null
+  const conta = host?.status ?? null
+  const fechar = () => ui.setState({ maisOpcoes: false })
+  const porQueNao = compartilhar?.porQueNao ?? null
+  return (
+    <>
+      <BarraDoEditor
+        curto
+        voltar={
+          onSair ? (
+            <Voltar
+              como="button"
+              type="button"
+              rotulo="Voltar para Meus projetos"
+              title="Voltar à lista de projetos"
+              onClick={onSair}
+            />
+          ) : (
+            <>
+              <CreatorPresentationControls so="apoios" />
+              <CreatorPresentationControls so="ouvir" />
+            </>
+          )
+        }
+        miniatura={
+          cenaViva && onSair ? (
+            <Suspense fallback={null}>
+              <MiniaturaDaCena />
+            </Suspense>
+          ) : undefined
+        }
+        nome={nome}
+        onMudarNome={onMudarNome}
+        campoDoNome="Nome do projeto"
+        guardado={<EstadoDoJogo erro={guardar.erro} pendente={guardar.pendente} conta={conta} />}
+        meio={meio}
+        fim={
+          compartilhar ? (
+            <Botao
+              papel="seguir"
+              icone={Share2}
+              // Sem `disabled`: quem toca precisa saber por que ainda não dá.
+              aria-disabled={porQueNao ? true : undefined}
+              onClick={() => (porQueNao ? setRecusou(true) : compartilhar.abrir())}
+            >
+              {compartilhar.rotulo}
+            </Botao>
+          ) : null
+        }
+        aviso={
+          guardar.erro ? (
+            <AvisoDaBarra
+              estado="falhou"
+              titulo={NAO_GUARDOU[0]}
+              ouvir={<OuvirFrase texto={NAO_GUARDOU.join(' ')} />}
+              acao={
+                <Botao papel="denovo" onClick={guardar.tentar}>
+                  Tentar de novo
+                </Botao>
+              }
+            >
+              {NAO_GUARDOU[1]}
+            </AvisoDaBarra>
+          ) : recusou && porQueNao ? (
+            <AvisoDaBarra estado="falta" titulo={porQueNao} />
+          ) : null
+        }
+      >
+        {celular ? null : (
+          <>
+            <BotaoDasVersoes />
+            {onSair ? <CreatorPresentationControls so="apoios" /> : null}
+            {ajuda ? <MeAjuda ajuda={ajuda} /> : null}
+          </>
+        )}
+        {desfazer && !celular ? (
+          <>
+            <BotaoDeDesenho
+              rotulo="Desfazer"
+              icone={Undo2}
+              disabled={!desfazer.canUndo}
+              onClick={() => desfazer.adapter?.undo()}
+            />
+            <BotaoDeDesenho
+              rotulo="Refazer"
+              icone={Redo2}
+              disabled={!desfazer.canRedo}
+              onClick={() => desfazer.adapter?.redo()}
+            />
+          </>
+        ) : null}
+        <BotaoDeDesenho
+          rotulo="Mais opções"
+          icone={Ellipsis}
+          aria-expanded={opcoes}
+          aria-controls={opcoes ? id : undefined}
+          onClick={() => ui.setState({ maisOpcoes: !opcoes })}
+        />
+      </BarraDoEditor>
+      {opcoes && lugarDoPainel
+        ? createPortal(
+            <MaisOpcoes
+              id={id}
+              secoes={secoes}
+              onFechar={fechar}
+              largura={lugarDoPainel.querySelector<HTMLElement>('.sz-pro-stage')?.offsetWidth}
+              antes={
+                celular && onSair ? (
+                  <Opcoes nome="Ajuda e versões">
+                    {ajuda ? (
+                      <Opcao
+                        icone={CircleHelp}
+                        nome={ajuda.label}
+                        onClick={() => {
+                          fechar()
+                          ajuda.onNavigate()
+                        }}
+                      />
+                    ) : null}
+                    {temVersoes ? (
+                      <Opcao
+                        icone={History}
+                        nome="Versões"
+                        onClick={() => ui.setState({ maisOpcoes: false, versoesAbertas: true })}
+                      />
+                    ) : null}
+                    <CreatorPresentationControls so="apoios" />
+                  </Opcoes>
+                ) : null
+              }
+            />,
+            lugarDoPainel,
+          )
+        : null}
+    </>
+  )
+}

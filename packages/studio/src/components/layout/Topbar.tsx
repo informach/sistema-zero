@@ -66,7 +66,6 @@ import { useStudioTheme } from '../../studio/theme'
 import { useStudioTutor } from '../../studio/tutor'
 import { projectHas3DMaterials } from '../assets/has3DConsumer'
 import { useClassicDockTabs } from './classicDockTabs'
-import { ExploradorVersoes } from './ExploradorVersoes'
 import { frameSaveState, useStudioFrame } from './frame/useStudioFrame'
 import { HostMenuButton } from './HostMenuButton'
 import { LoadingScreen } from './LoadingViews'
@@ -76,10 +75,12 @@ import {
   STUDIO_BAR_LABELS_MIN_PX,
   STUDIO_BAR_UNDO_MIN_PX,
   STUDIO_BRAND_MIN_PX,
+  STUDIO_PHONE_BAR_MAX_PX,
   STUDIO_ZAPPY_LABEL_MIN_PX,
 } from './layoutBreakpoints'
 import { ShareDialog } from './ShareDialog'
 import { BackBrand } from './topbar/BackBrand'
+import { BarraDaFaixa } from './topbar/BarraDaFaixa'
 import { blocksVersionExists } from './topbar/blocksVersion'
 import { HostStatusSeal } from './topbar/HostStatusSeal'
 import { ModeSegment } from './topbar/ModeSegment'
@@ -88,6 +89,7 @@ import { ProjectNameField } from './topbar/ProjectNameField'
 import { ProRunControls } from './topbar/ProRunControls'
 import { SavePill, type SaveTone } from './topbar/SavePill'
 import { UndoRedo, undoRedoMenuItems, useUndoRedo } from './topbar/UndoRedo'
+import { BotaoDasVersoes, JanelaDasVersoes } from './VersoesDoProjeto'
 
 // The compiler/export workflow loads only when requested.
 const ExportDialog = lazy(() =>
@@ -118,6 +120,8 @@ export interface TopbarProps {
   onPromoteToPro?: (project: Project) => void | Promise<void>
   /** Mostra o controle claro/escuro (false quando o host fixa o tema via prop). */
   canToggleTheme?: boolean
+  /** Onde "Mais opções" abre na barra do design system: a área do trabalho, embaixo da barra. */
+  lugarDoPainel?: HTMLElement | null
 }
 
 /**
@@ -134,7 +138,12 @@ export interface TopbarProps {
  * entre as pontas (como na tela-modelo); quando não sobra espaço, quem encolhe é o NOME do
  * projeto (reticências), nunca um botão.
  */
-export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps): JSX.Element {
+export function Topbar({
+  onExit,
+  onPromoteToPro,
+  canToggleTheme,
+  lugarDoPainel = null,
+}: TopbarProps): JSX.Element {
   const presentation = useCreatorPresentation()
   const t = useT()
   const { hasProject, projectId, projectName, projectMode, projectKind, python, has3DInProject } =
@@ -439,7 +448,9 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
   // Abaixo de `STUDIO_BAR_UNDO_MIN_PX` desfazer e refazer não cabem na barra: moram no "⋯".
   // Faísca: o Desfazer fica sempre à vista (a faixa não tem o menu ⋯).
   // Na moldura do Família a barra branca quebra linha: desfazer e refazer ficam sempre no fim dela.
-  const undoInMenu = width < STUDIO_BAR_UNDO_MIN_PX && !config.faisca && !frame
+  const daFaixa = config.explorador && projectKind !== 'pro'
+  const undoInMenu =
+    width < (daFaixa ? STUDIO_PHONE_BAR_MAX_PX : STUDIO_BAR_UNDO_MIN_PX) && !config.faisca && !frame
   if (undoRedo && undoInMenu) {
     for (const item of undoRedoMenuItems(undoRedo, t)) {
       behaviors[item.id] = {
@@ -451,7 +462,7 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
   }
 
   behaviors.save = {
-    label: saving ? t('topbar.saving') : undefined,
+    label: saving ? t('topbar.saving') : daFaixa ? t('topbar.saveNow') : undefined,
     icon: <IconSave />,
     onSelect: () => {
       if (!saving) void handleSave()
@@ -724,11 +735,50 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
           >
             {showRunControls ? <ProRunControls iconOnly={iconOnly} /> : null}
             {zappyButton}
-            <ExploradorVersoes iconOnly={iconOnly} />
+            <BotaoDasVersoes iconOnly={iconOnly} />
             {moreMenu}
             {shareButton}
           </EditorFrameBar>
         </>
+      ) : daFaixa ? (
+        <BarraDaFaixa
+          nome={projectName}
+          onMudarNome={rename}
+          onSair={onExit ? () => void exitToProjects() : undefined}
+          cenaViva={cenaViva}
+          guardar={{
+            erro: saveError,
+            pendente: isDirty || saving,
+            tentar: () => void handleSave(),
+          }}
+          desfazer={undoRedo}
+          secoes={sections}
+          compartilhar={
+            share
+              ? {
+                  rotulo: t(sharePublished ? 'share.updateAction' : 'share.action'),
+                  porQueNao: shareDisabledReason,
+                  abrir: () => setShowShare(true),
+                }
+              : null
+          }
+          meio={
+            showRunControls || availableModes.length > 1 ? (
+              <>
+                {showRunControls ? <ProRunControls iconOnly={iconOnly} /> : null}
+                {availableModes.length > 1 ? (
+                  <ModeSegment
+                    modes={availableModes}
+                    active={projectMode}
+                    onSelect={setMode}
+                    iconOnly={iconOnly}
+                  />
+                ) : null}
+              </>
+            ) : null
+          }
+          lugarDoPainel={lugarDoPainel}
+        />
       ) : (
         <header
           className={cn('sz-bar', tight && 'sz-bar--tight', compactBar && 'sz-bar--compact')}
@@ -792,13 +842,14 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
             {config.faisca && execution.soundControl ? <SoundToggle /> : null}
             {config.faisca ? <CreatorPresentationControls lado="fim" /> : null}
             {undoRedo && !undoInMenu ? <UndoRedo state={undoRedo} /> : null}
-            {/* Explorador: as Versões do projeto na barra (só ele; o componente confere). */}
-            <ExploradorVersoes iconOnly={iconOnly} />
+            {/* As Versões do projeto (o componente confere a faixa). */}
+            <BotaoDasVersoes iconOnly={iconOnly} />
             {moreMenu}
             {shareButton}
           </div>
         </header>
       )}
+      <JanelaDasVersoes />
       <Modal
         open={Boolean(downloadNotice)}
         title={downloadNotice?.error ? t('topbar.downloadFailed') : t('topbar.downloadWarnings')}

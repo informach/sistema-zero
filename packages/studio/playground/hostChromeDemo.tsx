@@ -1,6 +1,7 @@
 import type { JSX } from 'react'
 import { useEffect, useState } from 'react'
 import { type StudioHostChrome, StudioHostChromeProvider } from '../src/studio/host-chrome'
+import { PLAYGROUND_PEDAGOGICAL_BAND } from './initialQuery'
 
 /**
  * Chrome do HOST de demonstração (07/09/2026): o botão de esconder o menu da comunidade
@@ -40,6 +41,15 @@ const DEMO_BACK: StudioHostChrome['back'] = {
   href: '#criar',
   onNavigate: () => console.log('[playground] voltar para Criar'),
 }
+/** Só as faixas com a barra do design system têm o "Me ajuda" e ficam sem o botão do menu. */
+const DEMO_HELP: StudioHostChrome['askHelp'] =
+  PLAYGROUND_PEDAGOGICAL_BAND === 'explorador'
+    ? {
+        label: 'Me ajuda',
+        href: '#como-fazer',
+        onNavigate: () => console.log('[playground] Me ajuda'),
+      }
+    : null
 const DEMO_ACCOUNT: StudioHostChrome['account'] = { label: 'Guardado na sua conta' }
 
 export function DemoHostChrome({ children }: { children: JSX.Element }): JSX.Element {
@@ -50,14 +60,17 @@ export function DemoHostChrome({ children }: { children: JSX.Element }): JSX.Ele
     return () => window.clearInterval(id)
   }, [])
   const chrome: StudioHostChrome = {
-    menu: {
-      hidden,
-      label: hidden ? 'Mostrar menu' : 'Esconder menu',
-      onToggle: () => setHidden((h) => !h),
-    },
+    menu: DEMO_HELP
+      ? null
+      : {
+          hidden,
+          label: hidden ? 'Mostrar menu' : 'Esconder menu',
+          onToggle: () => setHidden((h) => !h),
+        },
     status: DEMO_STATUSES[step] ?? null,
     back: DEMO_BACK,
     account: DEMO_ACCOUNT,
+    askHelp: DEMO_HELP,
   }
   return <StudioHostChromeProvider value={chrome}>{children}</StudioHostChromeProvider>
 }

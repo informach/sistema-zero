@@ -6,15 +6,14 @@ import {
   Campo,
   Desenho,
   EsperaCurta,
-  Ouvir,
 } from '@sistemazero/ui/kids'
 import { Check, Image, Plus, RefreshCw, User, X } from 'lucide-react'
 import type { JSX } from 'react'
 import { createPortal } from 'react-dom'
-import { speechAvailable } from '../../core/deviceSpeech'
+import { OuvirFrase } from '../../components/OuvirFrase'
 import { FiguraDaGaveta } from './FiguraDaGaveta'
 import { nomeFalado } from './useArrumacao'
-import { type CenaTrazerProps, type ItemDaGaveta, sayFixa, useTrazer } from './useTrazer'
+import { type CenaTrazerProps, type ItemDaGaveta, useTrazer } from './useTrazer'
 
 const TIPOS = [
   { id: 'personagens', nome: 'Personagens', icone: User },
@@ -59,7 +58,7 @@ export function TrazerExplorador(props: CenaTrazerProps): JSX.Element | null {
       >
         <div className="kz-linha">
           <h3 className="kz-secao">{g.titulo}</h3>
-          {speechAvailable() ? <Ouvir redondo onClick={() => sayFixa(g.titulo)} /> : null}
+          <OuvirFrase texto={g.titulo} />
           <BotaoDeDesenho menor rotulo="Fechar" icone={X} className="kz-solto" onClick={onClose} />
         </div>
         {g.mesa ? null : (

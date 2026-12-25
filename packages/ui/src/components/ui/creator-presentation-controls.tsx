@@ -5,6 +5,7 @@ import type { CreatorPresentationSupports } from '@sistemazero/core/creator-tool
 import type { ApoiosDeUso } from '@sistemazero/core/kids-platform'
 import { Square, Volume2 } from 'lucide-react'
 import { createContext, type ReactNode, useContext, useEffect, useRef, useState } from 'react'
+import { Apoios, falaDosApoios, Ouvir, usePecasDoKids } from '../../kids'
 import { ApoiosMenu } from './apoios-menu'
 import {
   type CreatorPresentationController,
@@ -12,8 +13,12 @@ import {
   useCreatorPresentationController,
 } from './creator-presentation'
 
-/** O host oferece a leitura da orientação editorial, sem acesso a dados do projeto. */
-const Narration = createContext<((help: string) => ReactNode) | null>(null)
+/**
+ * O host oferece a leitura da orientação editorial, sem acesso a dados do projeto. `cheio` pede o
+ * botão com a palavra; sem ele, vem só o desenho.
+ */
+export type NarracaoDoHost = (help: string | readonly string[], cheio?: boolean) => ReactNode
+const Narration = createContext<NarracaoDoHost | null>(null)
 export const CreatorNarrationProvider = Narration.Provider
 
 /**
@@ -22,10 +27,15 @@ export const CreatorNarrationProvider = Narration.Provider
  * perfil, e a plataforma e as quatro ferramentas mudam juntas; sem eles (um host que ainda não os
  * dá), grava na preferência da própria ferramenta. Ao lado, o "Ouvir orientação" quando o apoio de
  * ouvir está ligado. Só apoios de acesso: nunca idade, motor, nível ou direito.
+ *
+ * No Kids (`PecasDoKids`) os dois são as peças do design system, soltas na barra da ferramenta.
  */
 export function CreatorPresentationControls({
   lado = 'inicio',
+  so,
 }: {
+  /** Só um dos dois, quando a barra põe cada um no seu lugar. */
+  so?: 'apoios' | 'ouvir'
   /**
    * Onde os controles moram no cabeçalho. `inicio` (o de sempre): ao lado do voltar, com o
    * "Apoios" primeiro e a janela abrindo para a direita. `fim` (as galerias da Faísca, 14/12/2026):
@@ -39,6 +49,7 @@ export function CreatorPresentationControls({
   return (
     <Controls
       lado={lado}
+      so={so}
       key={controller.scopeKey}
       controller={controller}
       supports={presentation.supports}
@@ -49,18 +60,21 @@ export function CreatorPresentationControls({
 }
 function Controls({
   lado,
+  so,
   controller,
   supports,
   help,
   band,
 }: {
   lado: 'inicio' | 'fim'
+  so?: 'apoios' | 'ouvir'
   controller: CreatorPresentationController
   supports: Required<CreatorPresentationSupports>
   help: string
   band: AgeBand | null
 }) {
   const narrate = useContext(Narration)
+  const pecasDoKids = usePecasDoKids()
   const [audioAvailable, setAudioAvailable] = useState(false),
     [speaking, setSpeaking] = useState(false),
     [audioError, setAudioError] = useState('')
@@ -126,6 +140,34 @@ function Controls({
     utterance.current = voice
     setSpeaking(true)
     window.speechSynthesis.speak(voice)
+  }
+  if (pecasDoKids && band) {
+    const cheio = so === 'ouvir'
+    return (
+      <>
+        {so === 'ouvir' ? null : (
+          <Apoios
+            apoios={apoios}
+            faixa={band}
+            somenteLeitura={controller.readOnly}
+            ouvir={narrate?.(falaDosApoios(band))}
+            onMudar={async (mudanca) => {
+              if (!(await mudar(mudanca))) throw new Error('A escolha não foi guardada.')
+            }}
+          />
+        )}
+        {so === 'apoios' || !supports.narration ? null : narrate ? (
+          narrate(help, cheio)
+        ) : audioAvailable ? (
+          <Ouvir
+            estado={speaking ? 'falando' : audioError ? 'indisponivel' : 'parado'}
+            rotulo="Ouvir orientação"
+            redondo={!cheio}
+            onClick={listen}
+          />
+        ) : null}
+      </>
+    )
   }
   const apoiosMenu = (
     <ApoiosMenu

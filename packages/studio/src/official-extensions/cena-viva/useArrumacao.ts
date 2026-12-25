@@ -61,7 +61,7 @@ function candidates(assets: readonly ProjectAsset[], table: boolean): Figure[] {
 }
 
 /** Os cenários da fileira: os prontos e os desenhos de cenário do projeto. */
-function sceneFigures(assets: readonly ProjectAsset[]): Figure[] {
+export function cenariosDoProjeto(assets: readonly ProjectAsset[]): Figure[] {
   return [
     ...CENA_READY_ART.filter((art) => art.kind === 'scene').map((art) => ({
       value: art.value,
@@ -144,7 +144,7 @@ export function useArrumacao(aoEscolher?: () => void) {
     () => (chosen ? cenaActorUsage(blocksState, chosen) : null),
     [blocksState, chosen],
   )
-  const sceneValues = sceneFigures(assets)
+  const sceneValues = cenariosDoProjeto(assets)
     .map((figure) => figure.value)
     .join('\n')
   useEffect(() => {
@@ -179,7 +179,7 @@ export function useArrumacao(aoEscolher?: () => void) {
   const comGaveta = jeito !== null && (table ? molda !== null : pinta !== null)
   // Os cenários tirados da fileira (17/12/2026) saem dela e voltam pela bandeja do +.
   const fora = stage.fora ?? []
-  const scenes = sceneFigures(assets)
+  const scenes = cenariosDoProjeto(assets)
   const visibleScenes = scenes.filter((figure) => !fora.includes(figure.value))
   const hiddenScenes = scenes.filter((figure) => fora.includes(figure.value))
 

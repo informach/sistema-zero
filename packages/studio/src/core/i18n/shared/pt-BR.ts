@@ -49,6 +49,7 @@ export const ptBR: Record<string, string> = {
 
   'topbar.preview': 'Pré-visualizar',
   'topbar.save': 'Salvar',
+  'topbar.saveNow': 'Guardar agora',
   'topbar.saving': 'Salvando…',
   'topbar.download': 'Baixar o código',
   'topbar.downloading': 'Baixando…',

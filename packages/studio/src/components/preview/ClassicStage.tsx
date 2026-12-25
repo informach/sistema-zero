@@ -115,6 +115,7 @@ export function ClassicStage({
   const phase = state?.phase ?? null
   const held = state?.held === true
   const pill = stagePillFor(state)
+  const coberto = useUIStore((s) => s.maisOpcoes)
   const run = () => {
     const { actions, revealStage } = api.getState()
     actions?.run()
@@ -123,6 +124,8 @@ export function ClassicStage({
   return (
     <div
       ref={card}
+      // "Mais opções" cobre o lado do jogo: ele continua rodando, sem receber toque nem foco.
+      inert={coberto || undefined}
       // A gaveta da Cena Viva (Trazer do Pinta e do Molda) sobe por cima do palco inteiro.
       className={cn(
         'sz-pro-stage flex h-full min-h-0 flex-col',

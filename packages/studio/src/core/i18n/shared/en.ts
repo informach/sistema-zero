@@ -47,6 +47,7 @@ export const en: Record<string, string> = {
   'mode.code': 'Code',
   'topbar.preview': 'Preview',
   'topbar.save': 'Save',
+  'topbar.saveNow': 'Save now',
   'topbar.saving': 'Saving…',
   'topbar.download': 'Download the code',
   'topbar.downloading': 'Downloading…',

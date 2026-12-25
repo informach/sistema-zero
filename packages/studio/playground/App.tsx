@@ -11,6 +11,7 @@ import { createLocalPersistenceAdapter } from '@sistemazero/studio/local-persist
 import { savePersonalAsset, setPersonalAssetsNamespace } from '@sistemazero/studio/personal-assets'
 import { createEmptyProject } from '@sistemazero/studio/project'
 import { ProjectList } from '@sistemazero/studio/project-list'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import type { JSX } from 'react'
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { usePlaygroundCreatorPresentation } from '../../ui/playground/creator-presentation'
@@ -641,9 +642,11 @@ export function App({
   ) : (
     screen
   )
+  // Com `?faixa=`, as peças do design system, como o community-kids liga.
+  const daFaixa = PLAYGROUND_PEDAGOGICAL_BAND ? <PecasDoKids>{comHost}</PecasDoKids> : comHost
   return MODAL_DEMO && view.name === 'editor' ? (
-    <DemoModalDialog>{comHost}</DemoModalDialog>
+    <DemoModalDialog>{daFaixa}</DemoModalDialog>
   ) : (
-    comHost
+    daFaixa
   )
 }

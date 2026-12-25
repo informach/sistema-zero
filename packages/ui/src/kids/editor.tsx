@@ -1,7 +1,7 @@
 'use client'
 
 import { clsx } from 'clsx'
-import { Pencil } from 'lucide-react'
+import { Info, Monitor, Pencil, X } from 'lucide-react'
 import { type ComponentPropsWithoutRef, type ReactNode, useEffect, useRef, useState } from 'react'
 import { Desenho } from './icone'
 import type { Icone } from './tipos'
@@ -97,6 +97,7 @@ export function BarraDoEditor({
   children,
   fim,
   curto = false,
+  aviso,
   className,
 }: {
   /** O `Voltar`. Dentro da aula não há para onde voltar: entram os Apoios. */
@@ -114,6 +115,8 @@ export function BarraDoEditor({
   fim?: ReactNode
   /** No tablet, os botões da direita ficam só com o desenho: "Compartilhar" é comprido. */
   curto?: boolean
+  /** O `AvisoDaBarra`: fica embaixo da barra e empurra a tela, sem cobrir o trabalho. */
+  aviso?: ReactNode
   className?: string
 }) {
   return (
@@ -135,7 +138,44 @@ export function BarraDoEditor({
           {fim}
         </div>
       </div>
+      {aviso}
     </header>
+  )
+}
+
+const DO_AVISO = { falhou: X, aqui: Monitor, falta: Info } as const satisfies Record<string, Icone>
+
+/**
+ * O recado embaixo da barra: não guardou, guardou só neste computador, ou falta fazer algo antes de
+ * compartilhar. Diz o que houve e o que fazer.
+ */
+export function AvisoDaBarra({
+  estado,
+  titulo,
+  children,
+  ouvir,
+  acao,
+}: {
+  estado: keyof typeof DO_AVISO
+  titulo: string
+  children?: ReactNode
+  ouvir?: ReactNode
+  /** "Tentar de novo". Sem internet não há o que tentar. */
+  acao?: ReactNode
+}) {
+  return (
+    <div
+      role={estado === 'falhou' ? 'alert' : 'status'}
+      className="kz-editor__aviso"
+      data-estado={estado}
+    >
+      <Desenho icone={DO_AVISO[estado]} traco={3} />
+      <p>
+        <strong>{titulo}</strong> {children}
+      </p>
+      {ouvir}
+      {acao}
+    </div>
   )
 }
 

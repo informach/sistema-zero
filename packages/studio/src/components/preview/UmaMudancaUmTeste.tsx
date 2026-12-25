@@ -1,11 +1,11 @@
-import { BotaoDeDesenho, Ouvir } from '@sistemazero/ui/kids'
+import { BotaoDeDesenho } from '@sistemazero/ui/kids'
 import { History } from 'lucide-react'
 import { type JSX, useEffect, useRef, useState } from 'react'
-import { speak, speechAvailable } from '../../core/deviceSpeech'
 import { javaScriptProject } from '../../core/editableProject'
 import { useProjectStore } from '../../state/projectStore'
 import { useUIStore, useUIStoreApi } from '../../state/uiStore'
 import { useStudioConfig } from '../../studio/config'
+import { OuvirFrase } from '../OuvirFrase'
 
 /**
  * "Uma mudança, um teste" (proposta visual do Explorador de 11/12/2026, prancha F2; L8): o lembrete
@@ -80,7 +80,7 @@ function Lembrete(): JSX.Element {
       className="sz-jogo__lembrete"
     >
       <p role="status">{frase}</p>
-      {speechAvailable() ? <Ouvir redondo onClick={() => speak(frase, { fixa: true })} /> : null}
+      <OuvirFrase texto={frase} />
       {config.extensions ? (
         <BotaoDeDesenho
           menor

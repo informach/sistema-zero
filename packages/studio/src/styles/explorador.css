@@ -477,6 +477,14 @@
       white-space: nowrap;
     }
   }
+  /* "Mais opções" no lugar do jogo, embaixo da barra. As gavetas dos blocos vão até 70. */
+  .sz-opcoes {
+    position: absolute;
+    inset-block: 0;
+    right: 0;
+    z-index: 80;
+    font-family: var(--font-sans, inherit);
+  }
   @container sz-jogo (width < 440px) {
     .sz-trazer-jogo__painel {
       padding-inline: 16px;

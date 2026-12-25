@@ -46,6 +46,17 @@ export interface StudioHostChromeBack {
 }
 
 /**
+ * O "Me ajuda" da barra (25/12/2026), o mesmo dado do Pinta e do Molda: o botão é um link de
+ * verdade, e o clique simples chama `onNavigate`.
+ */
+export interface StudioHostChromeHelp {
+  /** O texto do botão ("Me ajuda"). */
+  label: string
+  href: string
+  onNavigate: () => void
+}
+
+/**
  * A nuvem da CONTA está ligada (11/09/2026). A lista mostra a pílula `label` em repouso,
  * quando o `status` não tem nada a dizer, e conta os projetos "na sua conta" em vez de
  * "neste aparelho". A Topbar não lê este campo (ali só o `status` fala).
@@ -78,6 +89,8 @@ export interface StudioHostChrome {
   status: StudioHostChromeStatus | null
   back: StudioHostChromeBack | null
   account: StudioHostChromeAccount | null
+  /** O "Me ajuda" das faixas com a barra do design system; ausente, o botão não aparece. */
+  askHelp?: StudioHostChromeHelp | null
   /**
    * A moldura do Família (17/12/2026): só a conta adulta do Família manda. Com ela o editor troca
    * a barra de sempre pelo cabeçalho marinho, a barra branca e o rodapé de

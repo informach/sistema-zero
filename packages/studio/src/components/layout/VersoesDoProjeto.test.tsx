@@ -10,7 +10,12 @@ import {
   StudioConfigProvider,
 } from '../../studio/config'
 import { StudioOpenProjectProvider } from '../../studio/open-project'
-import { chaveDasVersoesDoExplorador, ExploradorVersoes, lerVersoes } from './ExploradorVersoes'
+import {
+  BotaoDasVersoes,
+  chaveDasVersoesDoExplorador,
+  JanelaDasVersoes,
+  lerVersoes,
+} from './VersoesDoProjeto'
 
 const ID = '01J0000000000000000000VERS'
 const blocos = (id: string) => ({
@@ -39,7 +44,8 @@ function barra(config: Partial<ResolvedStudioConfig>, opened: string[] = []) {
     <StudioStoresContext.Provider value={stores}>
       <StudioConfigProvider value={{ ...STANDALONE_CONFIG, ...config }}>
         <StudioOpenProjectProvider value={(id) => opened.push(id)}>
-          <ExploradorVersoes />
+          <BotaoDasVersoes />
+          <JanelaDasVersoes />
         </StudioOpenProjectProvider>
       </StudioConfigProvider>
     </StudioStoresContext.Provider>,

@@ -1,6 +1,6 @@
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { JSX } from 'react'
-import { lazy, Suspense, useId, useRef } from 'react'
+import { lazy, Suspense, useId, useRef, useState } from 'react'
 import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels'
 import { useShallow } from 'zustand/react/shallow'
 import { ErrorBoundary } from '#ui'
@@ -94,6 +94,8 @@ export function Shell({
   // tiers de layout (isNarrow/isCompact) para a Topbar e o branch wide/narrow.
   const rootRef = useRef<HTMLDivElement>(null)
   const layout = useStudioWidth(rootRef)
+  // "Mais opções" abre aqui, embaixo da barra e no lugar do jogo (`BarraDaFaixa`).
+  const [trabalho, setTrabalho] = useState<HTMLElement | null>(null)
 
   if (!hasProject) return <div />
 
@@ -130,6 +132,7 @@ export function Shell({
                 onExit={onExit}
                 onPromoteToPro={onPromoteToPro}
                 canToggleTheme={canToggleTheme}
+                lugarDoPainel={trabalho}
               />
               {isPro ? (
                 <ProTutorDockContext.Provider
@@ -147,9 +150,9 @@ export function Shell({
                   </main>
                 </ProTutorDockContext.Provider>
               ) : layout.isNarrow ? (
-                <NarrowLayout projectMode={projectMode} projectId={projectId} />
+                <NarrowLayout ref={setTrabalho} projectMode={projectMode} projectId={projectId} />
               ) : classicDock ? (
-                <main className="flex min-h-0 flex-1 flex-col">
+                <main ref={setTrabalho} className="relative flex min-h-0 flex-1 flex-col">
                   <div key={projectId} className="min-h-0 w-full flex-1">
                     <ModeArea projectMode={projectMode} projectId={projectId} />
                   </div>

@@ -47,6 +47,12 @@ export const STUDIO_ZAPPY_LABEL_MIN_PX = 1600
 export const STUDIO_BAR_UNDO_MIN_PX = 720
 
 /**
+ * A barra do design system (`BarraDaFaixa`) no celular: ficam Voltar, o nome, "Mais opções" e
+ * Compartilhar. É a mesma medida do `@container kz-editor` da peça (40rem).
+ */
+export const STUDIO_PHONE_BAR_MAX_PX = 640
+
+/**
  * Abaixo disto a BARRA ganha o jeito compacto (o "Salvo" vira a bolinha, o nome perde o lápis e
  * os respiros encolhem) mesmo antes do `STUDIO_COMPACT_MAX_PX`, que também decide a paleta do
  * Blockly e por isso fica onde está. Entre 440 e 520px, com o menu do host, a barra estreita
