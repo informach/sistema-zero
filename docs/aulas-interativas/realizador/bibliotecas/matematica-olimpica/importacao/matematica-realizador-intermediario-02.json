@@ -422,10 +422,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma construção tem três colunas de alturas 6, 7 e 8, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+                    "prompt": "Um cubo de 3 × 3 × 3 cubinhos recebe três furos retos, um em cada direção, bem no centro das faces. Quantos cubinhos sobram?",
                     "hints": [
-                      "Cada coluna tem tantos cubinhos quanto a sua altura.",
-                      "A coluna de altura 6 tem 6 cubinhos. Quantos há na de altura 7? E na de altura 8? Junte as três."
+                      "Um furo atravessa 3 cubinhos. Os três furos passam pelo mesmo cubinho do centro.",
+                      "O primeiro furo tira 3. Cada um dos outros tira só mais 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -433,223 +433,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 21.0,
+                      "value": 20.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 336,
-                          "feedback": "Você multiplicou. São três colunas separadas: junte os cubinhos."
+                          "value": 18,
+                          "feedback": "O cubinho do centro foi contado três vezes."
                         },
                         {
-                          "value": 13,
-                          "feedback": "Faltou a coluna de altura 8."
+                          "value": 21,
+                          "feedback": "Conte também o cubinho do centro, que sai."
                         },
                         {
                           "value": 24,
-                          "feedback": "Você contou as três colunas com a altura da maior."
+                          "feedback": "Cada furo atravessa o cubo todo."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "Esses são os cubinhos antes dos furos."
                         }
                       ],
-                      "explanation": "Somando as alturas: 6+7+8=21."
+                      "explanation": "27 − 3 − 2 − 2 = 20 cubinhos."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Uma construção tem três colunas de alturas 6, 7 e 8, todas apoiadas na mesa e completas. Quantos cubinhos há?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "rect",
-                          "origin": [140, 317.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [140, 285.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [140, 252.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [140, 220.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [140, 187.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [140, 155.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [165, 405],
-                          "text": "6",
-                          "size": 28,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 317.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 285.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 252.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 220.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 187.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 155.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 122.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [385, 405],
-                          "text": "7",
-                          "size": 28,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 317.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 285.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 252.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 220.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 187.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 155.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 122.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 90.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [605, 405],
-                          "text": "8",
-                          "size": 28,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -783,138 +589,43 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma construção tem três colunas de alturas 2, 3 e 4, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+                    "prompt": "Uma caixa fechada mede 5 cm por 4 cm por 3 cm. Quantos cm² de papel cobrem todas as faces, sem sobrepor?",
                     "hints": [
-                      "Cada coluna tem tantos cubinhos quanto a sua altura.",
-                      "A coluna de altura 2 tem 2 cubinhos. Quantos há na de altura 3? E na de altura 4? Junte as três."
+                      "A caixa tem três pares de faces iguais.",
+                      "As faces têm 5 × 4, 5 × 3 e 4 × 3. Some as três áreas e dobre."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "cm²"
+                      }
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 94.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 24,
-                          "feedback": "Você multiplicou. São três colunas separadas: junte os cubinhos."
-                        },
-                        {
-                          "value": 5,
-                          "feedback": "Faltou a coluna de altura 4."
-                        },
-                        {
                           "value": 12,
-                          "feedback": "Você contou as três colunas com a altura da maior."
+                          "feedback": "Você somou as medidas. Some as áreas das faces."
+                        },
+                        {
+                          "value": 47,
+                          "feedback": "Cada face tem outra igual do lado oposto."
+                        },
+                        {
+                          "value": 48,
+                          "feedback": "Confira: são três pares de faces diferentes."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "Esse é o volume da caixa."
                         }
                       ],
-                      "explanation": "Somando as alturas: 2+3+4=9."
+                      "explanation": "40 + 30 + 24 = 94 cm²."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Uma construção tem três colunas de alturas 2, 3 e 4, todas apoiadas na mesa e completas. Quantos cubinhos há?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "rect",
-                          "origin": [140, 310],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [140, 270],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [165, 405],
-                          "text": "2",
-                          "size": 28,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 310],
-                          "width": 80,
-                          "height": 40,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 270],
-                          "width": 80,
-                          "height": 40,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 230],
-                          "width": 80,
-                          "height": 40,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [385, 405],
-                          "text": "3",
-                          "size": 28,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 310],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 270],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 230],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 190],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [605, 405],
-                          "text": "4",
-                          "size": 28,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -1048,162 +759,43 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma construção tem três colunas de alturas 3, 4 e 5, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+                    "prompt": "De uma folha de 20 cm por 20 cm cortam-se quadrados de 4 cm nos quatro cantos. Dobrando, ela vira uma caixa sem tampa. Quantos cm³ cabem nela?",
                     "hints": [
-                      "Cada coluna tem tantos cubinhos quanto a sua altura.",
-                      "A coluna de altura 3 tem 3 cubinhos. Quantos há na de altura 4? E na de altura 5? Junte as três."
+                      "Quanto mede o fundo da caixa? O corte sai dos dois lados.",
+                      "O fundo tem 12 cm por 12 cm e a altura é 4 cm."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "cm³"
+                      }
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 576.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 60,
-                          "feedback": "Você multiplicou. São três colunas separadas: junte os cubinhos."
+                          "value": 144,
+                          "feedback": "Essa é a área do fundo. Falta a altura."
                         },
                         {
-                          "value": 7,
-                          "feedback": "Faltou a coluna de altura 5."
+                          "value": 336,
+                          "feedback": "Essa é a área de papel. A pergunta pede o que cabe."
                         },
                         {
-                          "value": 15,
-                          "feedback": "Você contou as três colunas com a altura da maior."
+                          "value": 1024,
+                          "feedback": "O corte sai dos dois lados: 20 − 4 − 4."
+                        },
+                        {
+                          "value": 1600,
+                          "feedback": "O fundo da caixa é menor que a folha."
                         }
                       ],
-                      "explanation": "Somando as alturas: 3+4+5=12."
+                      "explanation": "12 × 12 × 4 = 576 cm³."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Uma construção tem três colunas de alturas 3, 4 e 5, todas apoiadas na mesa e completas. Quantos cubinhos há?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "rect",
-                          "origin": [140, 310],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [140, 270],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [140, 230],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [165, 405],
-                          "text": "3",
-                          "size": 28,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 310],
-                          "width": 80,
-                          "height": 40,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 270],
-                          "width": 80,
-                          "height": 40,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 230],
-                          "width": 80,
-                          "height": 40,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 190],
-                          "width": 80,
-                          "height": 40,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [385, 405],
-                          "text": "4",
-                          "size": 28,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 310],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 270],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 230],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 190],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 150],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [605, 405],
-                          "text": "5",
-                          "size": 28,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -1652,10 +1244,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 13, 6 e 8. Qual é a mediana, isto é, a do meio quando elas estão em ordem?",
+                    "prompt": "Cinco pessoas ganham 1, 2, 3, 4 e 25 mil reais. A média é quantos mil reais maior que a mediana?",
                     "hints": [
-                      "Primeiro ponha as três medidas em ordem, da menor para a maior.",
-                      "Em ordem, as medidas ficam 6, 8 e 13. Qual delas tem uma menor e uma maior ao lado?"
+                      "Mediana é o valor do meio, em ordem. Média é a soma dividida por 5.",
+                      "A soma é 35 e a média, 7. Qual é o valor do meio?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1663,23 +1255,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 4.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 está no meio da frase. Ponha as medidas em ordem primeiro."
+                          "value": 0,
+                          "feedback": "O salário de 25 mil puxa a média para cima."
                         },
                         {
-                          "value": 9,
-                          "feedback": "9 é a média. A mediana é a medida do meio."
+                          "value": 7,
+                          "feedback": "Essa é a média. Compare com o valor do meio."
                         },
                         {
-                          "value": 13,
-                          "feedback": "13 é a maior das três."
+                          "value": 22,
+                          "feedback": "Você comparou o maior salário com a mediana."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Essa é a distância entre o maior e o menor."
                         }
                       ],
-                      "explanation": "Em ordem, fica 6, 8 e 13. A do meio é 8."
+                      "explanation": "Média: 35 ÷ 5 = 7. Mediana: 3. A média é 4 mil reais maior."
                     },
                     "representationTools": "math-board"
                   }
@@ -1815,10 +1411,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 9, 2 e 4. Qual é a mediana, isto é, a do meio quando elas estão em ordem?",
+                    "prompt": "A prova tem peso 3 e o trabalho, peso 2. Você tirou 6 na prova e 8,5 no trabalho. Qual é a sua média?",
                     "hints": [
-                      "Primeiro ponha as três medidas em ordem, da menor para a maior.",
-                      "Em ordem, as medidas ficam 2, 4 e 9. Qual delas tem uma menor e uma maior ao lado?"
+                      "Conte a prova 3 vezes e o trabalho 2 vezes. São 5 notas.",
+                      "3 × 6 + 2 × 8,5 = 35. Divida por 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1826,23 +1422,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 7.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 2,
-                          "feedback": "2 está no meio da frase. Ponha as medidas em ordem primeiro."
+                          "value": 35,
+                          "feedback": "Falta dividir pela soma dos pesos."
                         },
                         {
-                          "value": 5,
-                          "feedback": "5 é a média. A mediana é a medida do meio."
+                          "value": 7.25,
+                          "feedback": "Você deu o mesmo peso às duas notas. A prova vale mais."
                         },
                         {
-                          "value": 9,
-                          "feedback": "9 é a maior das três."
+                          "value": 14.5,
+                          "feedback": "Você somou as notas. Falta usar os pesos."
+                        },
+                        {
+                          "value": 7.5,
+                          "feedback": "Os pesos trocaram de lugar."
                         }
                       ],
-                      "explanation": "Em ordem, fica 2, 4 e 9. A do meio é 4."
+                      "explanation": "3 × 6 + 2 × 8,5 = 35 e 35 ÷ 5 = 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -1978,10 +1578,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 5, 10 e 3. Qual é a mediana, isto é, a do meio quando elas estão em ordem?",
+                    "prompt": "Um gráfico mostra 95 vendas na loja A e 100 na loja B. O eixo começa em 90, e a barra de B fica com o dobro da altura de A. Quantas vendas B tem a mais?",
                     "hints": [
-                      "Primeiro ponha as três medidas em ordem, da menor para a maior.",
-                      "Em ordem, as medidas ficam 3, 5 e 10. Qual delas tem uma menor e uma maior ao lado?"
+                      "Olhe os números, não o tamanho das barras.",
+                      "A vendeu 95 e B vendeu 100. Qual é a diferença?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1993,19 +1593,23 @@
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 2,
+                          "feedback": "Esse é quantas vezes a barra é mais alta."
+                        },
+                        {
                           "value": 10,
-                          "feedback": "10 está no meio da frase. Ponha as medidas em ordem primeiro."
+                          "feedback": "Essa é a altura da barra de B no desenho."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 é a média. A mediana é a medida do meio."
+                          "value": 95,
+                          "feedback": "O dobro da altura não quer dizer o dobro das vendas."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 é a menor das três."
+                          "value": 100,
+                          "feedback": "Compare as vendas, não as barras."
                         }
                       ],
-                      "explanation": "Em ordem, fica 3, 5 e 10. A do meio é 5."
+                      "explanation": "100 − 95 = 5 vendas. O eixo que começa em 90 exagera a diferença."
                     },
                     "representationTools": "math-board"
                   }
@@ -2304,10 +1908,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Guarde 19 peças em caixas que comportam no máximo 3. Qual é a menor quantidade de caixas para guardar todas?",
+                    "prompt": "Um elevador leva até 480 kg. O operador pesa 75 kg e sobe junto com caixas de 35 kg. Quantas caixas cabem numa viagem?",
                     "hints": [
-                      "Encha uma caixa de cada vez. A última pode ficar incompleta, mas também conta.",
-                      "Quantas caixas de 3 ficam cheias com 19 peças? As peças que sobram também precisam de uma caixa."
+                      "Tire o peso do operador do limite.",
+                      "480 − 75 = 405 kg. Quantas caixas inteiras de 35 kg cabem?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2315,23 +1919,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7.0,
+                      "value": 11.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 caixas guardam 18 peças. Ainda sobra peça sem caixa."
+                          "value": 12,
+                          "feedback": "Com 12 caixas o peso passa: 12 × 35 + 75 = 495 kg."
                         },
                         {
-                          "value": 8,
-                          "feedback": "As peças cabem, mas uma caixa fica vazia. Teste com uma a menos."
+                          "value": 13,
+                          "feedback": "O operador também pesa. Tire os 75 kg antes."
                         },
                         {
-                          "value": 16,
-                          "feedback": "Você subtraiu. Veja quantos grupos de 3 cabem em 19."
+                          "value": 15,
+                          "feedback": "Você somou os 75 kg ao limite. Eles ocupam lugar."
+                        },
+                        {
+                          "value": 11.57,
+                          "feedback": "Só cabem caixas inteiras."
                         }
                       ],
-                      "explanation": "6 caixas guardam 18, mas sobra uma peça. É necessária a caixa 7."
+                      "explanation": "480 − 75 = 405 kg. 405 ÷ 35 dá 11 caixas e sobram 20 kg."
                     },
                     "representationTools": "math-board"
                   }
@@ -2467,34 +2075,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Guarde 9 peças em caixas que comportam no máximo 4. Qual é a menor quantidade de caixas para guardar todas?",
+                    "prompt": "Uma impressora faz 18 páginas por minuto. Outra faz 12. Trabalhando juntas, em quantos minutos imprimem 450 páginas?",
                     "hints": [
-                      "Encha uma caixa de cada vez. A última pode ficar incompleta, mas também conta.",
-                      "Quantas caixas de 4 ficam cheias com 9 peças? As peças que sobram também precisam de uma caixa."
+                      "Quantas páginas as duas fazem em 1 minuto?",
+                      "Fazem 18 + 12 = 30 por minuto. Quantos minutos dão 450?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "min"
+                      }
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 15.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 2,
-                          "feedback": "2 caixas guardam 8 peças. Ainda sobra peça sem caixa."
+                          "value": 25,
+                          "feedback": "Esse é o tempo da primeira sozinha."
                         },
                         {
-                          "value": 4,
-                          "feedback": "As peças cabem, mas uma caixa fica vazia. Teste com uma a menos."
+                          "value": 30,
+                          "feedback": "Essas são as páginas das duas em 1 minuto."
                         },
                         {
-                          "value": 5,
-                          "feedback": "Você subtraiu. Veja quantos grupos de 4 cabem em 9."
+                          "value": 75,
+                          "feedback": "Você usou a diferença. Juntas, elas somam."
+                        },
+                        {
+                          "value": 37.5,
+                          "feedback": "Esse é o tempo da segunda sozinha."
                         }
                       ],
-                      "explanation": "2 caixas guardam 8, mas sobra uma peça. É necessária a caixa 3."
+                      "explanation": "18 + 12 = 30 páginas por minuto. 450 ÷ 30 = 15 minutos."
                     },
                     "representationTools": "math-board"
                   }
@@ -2630,34 +2245,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Guarde 16 peças em caixas que comportam no máximo 5. Qual é a menor quantidade de caixas para guardar todas?",
+                    "prompt": "Um suco leva 2 partes de concentrado para 7 partes de água. Quantos litros de concentrado há em 36 litros de suco?",
                     "hints": [
-                      "Encha uma caixa de cada vez. A última pode ficar incompleta, mas também conta.",
-                      "Quantas caixas de 5 ficam cheias com 16 peças? As peças que sobram também precisam de uma caixa."
+                      "Quantas partes iguais tem o suco pronto?",
+                      "São 2 + 7 = 9 partes. Quantos litros tem cada uma, em 36 litros?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "L"
+                      }
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 8.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3,
-                          "feedback": "3 caixas guardam 15 peças. Ainda sobra peça sem caixa."
+                          "value": 4,
+                          "feedback": "Esse é o valor de uma parte. O concentrado tem 2."
                         },
                         {
-                          "value": 5,
-                          "feedback": "As peças cabem, mas uma caixa fica vazia. Teste com uma a menos."
+                          "value": 18,
+                          "feedback": "O suco tem 9 partes ao todo, não 2."
                         },
                         {
-                          "value": 11,
-                          "feedback": "Você subtraiu. Veja quantos grupos de 5 cabem em 16."
+                          "value": 28,
+                          "feedback": "Esses são os litros de água."
+                        },
+                        {
+                          "value": 10.29,
+                          "feedback": "Você dividiu por 7. O suco tem 2 + 7 partes."
                         }
                       ],
-                      "explanation": "3 caixas guardam 15, mas sobra uma peça. É necessária a caixa 4."
+                      "explanation": "36 ÷ 9 = 4 litros por parte. O concentrado tem 2 partes: 8 litros."
                     },
                     "representationTools": "math-board"
                   }
@@ -2959,37 +2581,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa suporta 6 kg. Já contém 5650 g. Quantos gramas ainda pode receber?",
+                    "prompt": "Um remédio usa 2 gotas para cada quilo da pessoa. Cada mililitro tem 20 gotas. Quantos mililitros toma alguém de 60 kg?",
                     "hints": [
-                      "Passe os quilos para gramas. Cada quilo tem 1000.",
-                      "Quantos gramas há em 6 kg? Tire os 5650 g que já estão na caixa."
+                      "Quantas gotas são para 60 kg?",
+                      "São 60 × 2 = 120 gotas. Cada 20 gotas formam 1 mL."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "g"
+                        "symbol": "mL"
                       }
                     },
                     "solution": {
-                      "value": 350.0,
+                      "value": 6.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6000,
-                          "feedback": "6000 g é o limite da caixa. Falta descontar o que já está nela."
+                          "value": 3,
+                          "feedback": "São 2 gotas por quilo, não 1."
                         },
                         {
-                          "value": 11650,
-                          "feedback": "Você somou. Os 5650 g já ocupam uma parte do limite."
+                          "value": 30,
+                          "feedback": "Multiplique os quilos por 2 gotas."
                         },
                         {
-                          "value": 5050,
-                          "feedback": "Um quilo tem 1000 gramas, e não 100."
+                          "value": 120,
+                          "feedback": "Essas são as gotas. Falta passar para mililitros."
+                        },
+                        {
+                          "value": 2400,
+                          "feedback": "Para achar os mililitros, divida por 20."
                         }
                       ],
-                      "explanation": "O limite é 6000 g; subtraindo a massa presente, sobram 350 g."
+                      "explanation": "60 × 2 = 120 gotas e 120 ÷ 20 = 6 mL."
                     },
                     "representationTools": "math-board"
                   }
@@ -3125,37 +2751,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa suporta 2 kg. Já contém 1650 g. Quantos gramas ainda pode receber?",
+                    "prompt": "O kWh é a unidade da conta de luz. Um chuveiro gasta 5,5 kWh em cada hora ligado e fica ligado meia hora por dia. Quantos kWh gasta em 30 dias?",
                     "hints": [
-                      "Passe os quilos para gramas. Cada quilo tem 1000.",
-                      "Quantos gramas há em 2 kg? Tire os 1650 g que já estão na caixa."
+                      "Quantas horas ele fica ligado em 30 dias?",
+                      "São 30 × 0,5 = 15 horas. Cada hora gasta 5,5 kWh."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "g"
+                        "symbol": "kWh"
                       }
                     },
                     "solution": {
-                      "value": 350.0,
+                      "value": 82.5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 2000,
-                          "feedback": "2000 g é o limite da caixa. Falta descontar o que já está nela."
+                          "value": 15,
+                          "feedback": "Essas são as horas do mês. Falta multiplicar por 5,5."
                         },
                         {
-                          "value": 3650,
-                          "feedback": "Você somou. Os 1650 g já ocupam uma parte do limite."
+                          "value": 165,
+                          "feedback": "Esse é o gasto com 1 hora por dia. É meia hora."
                         },
                         {
-                          "value": 1450,
-                          "feedback": "Um quilo tem 1000 gramas, e não 100."
+                          "value": 330,
+                          "feedback": "Meia hora é metade de 1 hora, não o dobro."
+                        },
+                        {
+                          "value": 2.75,
+                          "feedback": "Esse é o gasto de um dia."
                         }
                       ],
-                      "explanation": "O limite é 2000 g; subtraindo a massa presente, sobram 350 g."
+                      "explanation": "30 × 0,5 = 15 horas. 15 × 5,5 = 82,5 kWh."
                     },
                     "representationTools": "math-board"
                   }
@@ -3291,37 +2921,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa suporta 3 kg. Já contém 2650 g. Quantos gramas ainda pode receber?",
+                    "prompt": "Uma foto ocupa 3 megabytes. Quantas fotos inteiras cabem em 2 gigabytes? Use 1 gigabyte = 1.000 megabytes.",
                     "hints": [
-                      "Passe os quilos para gramas. Cada quilo tem 1000.",
-                      "Quantos gramas há em 3 kg? Tire os 2650 g que já estão na caixa."
+                      "Passe os gigabytes para megabytes.",
+                      "São 2.000 megabytes. Quantos grupos inteiros de 3 cabem?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "g"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 350.0,
+                      "value": 666.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3000,
-                          "feedback": "3000 g é o limite da caixa. Falta descontar o que já está nela."
+                          "value": 333,
+                          "feedback": "São 2 gigabytes, não 1."
                         },
                         {
-                          "value": 5650,
-                          "feedback": "Você somou. Os 2650 g já ocupam uma parte do limite."
+                          "value": 667,
+                          "feedback": "Com 667 fotos são 2.001 megabytes. Passa do espaço."
                         },
                         {
-                          "value": 2350,
-                          "feedback": "Um quilo tem 1000 gramas, e não 100."
+                          "value": 6000,
+                          "feedback": "Você multiplicou. Divida o espaço pelo tamanho da foto."
+                        },
+                        {
+                          "value": 666.67,
+                          "feedback": "Só valem fotos inteiras."
                         }
                       ],
-                      "explanation": "O limite é 3000 g; subtraindo a massa presente, sobram 350 g."
+                      "explanation": "2.000 ÷ 3 = 666 e sobram 2 megabytes. Cabem 666 fotos."
                     },
                     "representationTools": "math-board"
                   }
@@ -3627,41 +3258,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um evento começa às 9h45 e dura 90 minutos. Quantos minutos depois das 10h ele termina?",
+                    "prompt": "Uma pessoa faz plantão a cada 6 dias. Hoje é segunda-feira e ela está de plantão. Daqui a quantos dias o plantão cai de novo numa segunda?",
                     "hints": [
-                      "Veja quantos minutos faltam do começo até a hora cheia.",
-                      "Quantos minutos vão das 9h45 às 10h? Tire esses minutos dos 90 do evento. O que sobra passa das 10h."
+                      "O plantão volta de 6 em 6 dias. A segunda volta de 7 em 7.",
+                      "Escreva 7, 14, 21, 28… Qual é o primeiro que se divide por 6?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "min"
+                        "symbol": "dias"
                       }
                     },
                     "solution": {
-                      "value": 75.0,
+                      "value": 42.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 90,
-                          "feedback": "90 minutos é a duração toda. Uma parte dela passa antes das 10h."
+                          "value": 6,
+                          "feedback": "Daqui a 6 dias é domingo."
                         },
                         {
-                          "value": 15,
-                          "feedback": "Esse é o tempo que falta para as 10h. A pergunta é o que passa delas."
+                          "value": 7,
+                          "feedback": "Daqui a 7 dias é segunda, mas não é dia de plantão."
                         },
                         {
-                          "value": 105,
-                          "feedback": "Você somou os 15 minutos. Eles passam antes das 10h."
+                          "value": 13,
+                          "feedback": "Você somou 6 e 7. Procure um número que se divide pelos dois."
                         },
                         {
-                          "value": 135,
-                          "feedback": "45 + 90 conta os minutos depois das 9h. A pergunta conta depois das 10h."
+                          "value": 36,
+                          "feedback": "Daqui a 36 dias é terça-feira."
                         }
                       ],
-                      "explanation": "Faltam 15 minutos para as dez. Restam 90−15=75 minutos."
+                      "explanation": "42 é o primeiro número que se divide por 6 e por 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -3797,41 +3428,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um evento começa às 9h45 e dura 70 minutos. Quantos minutos depois das 10h ele termina?",
+                    "prompt": "Março tem 31 dias. Num ano, 1º de março cai numa quinta-feira. Quantas quintas-feiras tem esse março?",
                     "hints": [
-                      "Veja quantos minutos faltam do começo até a hora cheia.",
-                      "Quantos minutos vão das 9h45 às 10h? Tire esses minutos dos 70 do evento. O que sobra passa das 10h."
+                      "Escreva as quintas: dia 1, dia 8, dia 15…",
+                      "Depois vêm 22 e 29. O mês chega até o dia 31."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "min"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 55.0,
+                      "value": 5.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 70,
-                          "feedback": "70 minutos é a duração toda. Uma parte dela passa antes das 10h."
+                          "value": 4,
+                          "feedback": "Sobram 3 dias depois de 4 semanas. Um deles é quinta."
                         },
                         {
-                          "value": 15,
-                          "feedback": "Esse é o tempo que falta para as 10h. A pergunta é o que passa delas."
+                          "value": 6,
+                          "feedback": "De quinta a quinta são 7 dias, não 6."
                         },
                         {
-                          "value": 85,
-                          "feedback": "Você somou os 15 minutos. Eles passam antes das 10h."
-                        },
-                        {
-                          "value": 115,
-                          "feedback": "45 + 70 conta os minutos depois das 9h. A pergunta conta depois das 10h."
+                          "value": 4.43,
+                          "feedback": "Conte as datas: 1, 8, 15…"
                         }
                       ],
-                      "explanation": "Faltam 15 minutos para as dez. Restam 70−15=55 minutos."
+                      "explanation": "As quintas são 1, 8, 15, 22 e 29: 5 quintas."
                     },
                     "representationTools": "math-board"
                   }
@@ -3967,41 +3591,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um evento começa às 9h45 e dura 75 minutos. Quantos minutos depois das 10h ele termina?",
+                    "prompt": "Uma pessoa trabalha 5 dias e folga 2, sempre assim. Ela começa hoje, no primeiro dia de trabalho. Em 100 dias, quantos dias ela trabalha?",
                     "hints": [
-                      "Veja quantos minutos faltam do começo até a hora cheia.",
-                      "Quantos minutos vão das 9h45 às 10h? Tire esses minutos dos 75 do evento. O que sobra passa das 10h."
+                      "Um ciclo tem 7 dias. Quantos ciclos inteiros cabem em 100 dias?",
+                      "Cabem 14 ciclos e sobram 2 dias. São 14 × 5 dias de trabalho, e os 2 que sobram?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "min"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 60.0,
+                      "value": 72.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 75,
-                          "feedback": "75 minutos é a duração toda. Uma parte dela passa antes das 10h."
+                          "value": 28,
+                          "feedback": "Esses são os dias de folga."
                         },
                         {
-                          "value": 15,
-                          "feedback": "Esse é o tempo que falta para as 10h. A pergunta é o que passa delas."
+                          "value": 70,
+                          "feedback": "Faltaram os 2 dias que sobram depois das 14 semanas."
                         },
                         {
-                          "value": 90,
-                          "feedback": "Você somou os 15 minutos. Eles passam antes das 10h."
+                          "value": 71,
+                          "feedback": "Os 2 dias que sobram são de trabalho."
                         },
                         {
-                          "value": 120,
-                          "feedback": "45 + 75 conta os minutos depois das 9h. A pergunta conta depois das 10h."
+                          "value": 80,
+                          "feedback": "Você tirou só 20 folgas. São 2 folgas a cada 7 dias."
                         }
                       ],
-                      "explanation": "Faltam 15 minutos para as dez. Restam 75−15=60 minutos."
+                      "explanation": "100 = 14 × 7 + 2. São 14 × 5 = 70 dias e mais 2: 72."
                     },
                     "representationTools": "math-board"
                   }
@@ -4137,38 +3758,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com 12 quadradinhos, forme um retângulo com lados inteiros. Qual é o menor perímetro?",
+                    "prompt": "Você tem 36 m de cerca para três lados de um canteiro retangular. O quarto lado é um muro. Qual é a maior área possível, em metros quadrados?",
                     "hints": [
-                      "Que pares de números, multiplicados, dão 12?",
-                      "Os lados podem ser 1 e 12, 2 e 6 ou 3 e 4. Em qual par a soma é menor? O perímetro é o dobro dessa soma."
+                      "Chame de x cada lado que encosta no muro. O lado da frente fica com 36 − 2x.",
+                      "Com x = 5, a área é 5 × 26 = 130. Teste valores maiores de x."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "m²"
+                      }
                     },
                     "solution": {
-                      "value": 14.0,
+                      "value": 162.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 26,
-                          "feedback": "Esse é o contorno do retângulo de lados 1 e 12. Teste lados mais parecidos."
+                          "value": 9,
+                          "feedback": "Essa é uma medida de lado. A pergunta pede a área."
                         },
                         {
-                          "value": 16,
-                          "feedback": "Esse é o contorno do retângulo de lados 2 e 6. Existe um menor."
+                          "value": 18,
+                          "feedback": "Essa é uma medida de lado. A pergunta pede a área."
                         },
                         {
-                          "value": 7,
-                          "feedback": "Você somou só dois lados. O contorno tem quatro."
+                          "value": 81,
+                          "feedback": "Isso é com quatro lados de cerca. Aqui o muro faz um deles."
                         },
                         {
-                          "value": 12,
-                          "feedback": "12 é a quantidade de quadradinhos. A pergunta é o contorno."
+                          "value": 130,
+                          "feedback": "Tente um lado maior ou menor."
+                        },
+                        {
+                          "value": 160,
+                          "feedback": "Está perto. Mude o lado mais um pouco."
                         }
                       ],
-                      "explanation": "Os pares de lados são 1×12, 2×6 e 3×4, com perímetros 26, 16 e 14."
+                      "explanation": "Com x = 9, o lado da frente mede 18 m e a área é 9 × 18 = 162 m². É o ponto mais alto da curva."
                     },
                     "representationTools": "math-board"
                   }
@@ -4471,38 +4099,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De um retângulo de 9 por 5 foi recortado um pedaço de 3 por 2. Que área sobrou?",
+                    "prompt": "Um telhado tem forma de trapézio. Os lados paralelos medem 10 m e 6 m, e a altura é 4 m. Qual é a área, em metros quadrados?",
                     "hints": [
-                      "Ache a área do retângulo inteiro, como se nada tivesse saído.",
-                      "Quanto é 9 × 5? E 3 × 2? Tire o pedaço recortado do retângulo inteiro."
+                      "Junte dois trapézios iguais, um de cabeça para baixo. Que figura aparece?",
+                      "Aparece uma figura de base 10 + 6 e altura 4. O trapézio é metade dela."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "m²"
+                      }
                     },
                     "solution": {
-                      "value": 39.0,
+                      "value": 32.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 45,
-                          "feedback": "45 é a área do retângulo inteiro. Falta descontar o recorte."
+                          "value": 20,
+                          "feedback": "Você somou as medidas."
                         },
                         {
-                          "value": 51,
-                          "feedback": "Você somou o recorte. Ele foi retirado."
+                          "value": 24,
+                          "feedback": "Essa é a área de um retângulo de 6 por 4. Faltam as pontas."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 é a área do pedaço que saiu. A pergunta é o que sobrou."
+                          "value": 40,
+                          "feedback": "Essa é a área de um retângulo de 10 por 4."
                         },
                         {
-                          "value": 18,
-                          "feedback": "Você encurtou os dois lados inteiros. Sai só um canto de 3 por 2."
+                          "value": 64,
+                          "feedback": "Faltou dividir por 2."
                         }
                       ],
-                      "explanation": "Área total 45, menos 6: 39."
+                      "explanation": "(10 + 6) × 4 ÷ 2 = 32 m²."
                     },
                     "representationTools": "math-board"
                   }
@@ -4638,10 +4269,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De um retângulo de 5 por 6 foi recortado um pedaço de 3 por 2. Que área sobrou?",
+                    "prompt": "Um piso de 6 m por 4 m recebe placas de 60 cm por 40 cm. Você compra 10% a mais por causa das perdas. Quantas placas compra?",
                     "hints": [
-                      "Ache a área do retângulo inteiro, como se nada tivesse saído.",
-                      "Quanto é 5 × 6? E 3 × 2? Tire o pedaço recortado do retângulo inteiro."
+                      "Quantas placas cabem no comprimento? São 600 ÷ 60. E na largura, 400 ÷ 40?",
+                      "Cabem 10 × 10 = 100 placas. Some 10%."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4649,27 +4280,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 24.0,
+                      "value": 110.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 30,
-                          "feedback": "30 é a área do retângulo inteiro. Falta descontar o recorte."
+                          "value": 1,
+                          "feedback": "Use a mesma unidade no piso e na placa."
                         },
                         {
-                          "value": 36,
-                          "feedback": "Você somou o recorte. Ele foi retirado."
+                          "value": 10,
+                          "feedback": "Essas são só as placas a mais."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 é a área do pedaço que saiu. A pergunta é o que sobrou."
+                          "value": 90,
+                          "feedback": "As perdas pedem mais placas, não menos."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Você encurtou os dois lados inteiros. Sai só um canto de 3 por 2."
+                          "value": 100,
+                          "feedback": "Faltaram os 10% a mais."
                         }
                       ],
-                      "explanation": "Área total 30, menos 6: 24."
+                      "explanation": "10 × 10 = 100 placas. Com 10% a mais, 110."
                     },
                     "representationTools": "math-board"
                   }
@@ -4805,10 +4436,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De um retângulo de 6 por 7 foi recortado um pedaço de 3 por 2. Que área sobrou?",
+                    "prompt": "Um triângulo tem cantos nos pontos (0, 0), (6, 0) e (2, 5). Qual é a área dele?",
                     "hints": [
-                      "Ache a área do retângulo inteiro, como se nada tivesse saído.",
-                      "Quanto é 6 × 7? E 3 × 2? Tire o pedaço recortado do retângulo inteiro."
+                      "A base está no eixo, de 0 a 6. A altura é a distância do ponto (2, 5) até ela.",
+                      "A base mede 6 e a altura, 5. A área é metade de 6 × 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4816,27 +4447,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 36.0,
+                      "value": 15.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 42,
-                          "feedback": "42 é a área do retângulo inteiro. Falta descontar o recorte."
-                        },
-                        {
-                          "value": 48,
-                          "feedback": "Você somou o recorte. Ele foi retirado."
+                          "value": 5,
+                          "feedback": "A base vai de 0 a 6."
                         },
                         {
                           "value": 6,
-                          "feedback": "6 é a área do pedaço que saiu. A pergunta é o que sobrou."
+                          "feedback": "A altura é o segundo número do ponto (2, 5)."
                         },
                         {
-                          "value": 15,
-                          "feedback": "Você encurtou os dois lados inteiros. Sai só um canto de 3 por 2."
+                          "value": 11,
+                          "feedback": "Você somou base e altura."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Essa é a área do retângulo de 6 por 5. O triângulo é metade."
                         }
                       ],
-                      "explanation": "Área total 42, menos 6: 36."
+                      "explanation": "Base 6 e altura 5: 6 × 5 ÷ 2 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -5135,10 +4766,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um armário tem 6 gavetas. Quantas pastas é preciso guardar, no mínimo, para ter certeza de que alguma gaveta fica com quatro ou mais?",
+                    "prompt": "Uma caixa tem 10 cartões azuis, 8 verdes e 6 rosas. Sem olhar, quantos é preciso tirar, no mínimo, para ter certeza de 3 da mesma cor?",
                     "hints": [
-                      "Encha as gavetas sem deixar nenhuma chegar a quatro pastas.",
-                      "Ponha 3 pastas em cada uma das 6 gavetas. Nenhuma chegou a quatro. Quantas pastas são? O que acontece com mais uma?"
+                      "Pense no pior caso: quantos cartões saem sem formar três iguais?",
+                      "Podem sair 2 de cada cor, que são 6. O que acontece no próximo?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5146,23 +4777,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 19.0,
+                      "value": 7.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 18,
-                          "feedback": "Com 18 pastas ainda dá para pôr 3 em cada gaveta."
-                        },
-                        {
-                          "value": 24,
-                          "feedback": "24 pastas garantem, mas não é o mínimo. Comece com 3 em cada gaveta."
+                          "value": 3,
+                          "feedback": "Podem sair 3 cores diferentes."
                         },
                         {
                           "value": 4,
-                          "feedback": "As 4 pastas podem ir para gavetas diferentes. Não há certeza."
+                          "feedback": "Podem sair 2 azuis, 1 verde e 1 rosa."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Podem sair 2 de cada cor. Falta mais um."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Dá para ter certeza antes disso."
                         }
                       ],
-                      "explanation": "Com 3 pastas em cada gaveta são 18, e nenhuma tem quatro. Mais uma pasta garante: 19."
+                      "explanation": "No pior caso saem 2 de cada cor: 6 cartões. O 7º fecha três iguais."
                     },
                     "representationTools": "math-board"
                   }
@@ -5298,10 +4933,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um armário tem 2 gavetas. Quantas pastas é preciso guardar, no mínimo, para ter certeza de que alguma gaveta fica com quatro ou mais?",
+                    "prompt": "Uma caixa tem 10 cartões azuis, 8 verdes e 6 rosas. Sem olhar, quantos é preciso tirar, no mínimo, para ter certeza de um verde?",
                     "hints": [
-                      "Encha as gavetas sem deixar nenhuma chegar a quatro pastas.",
-                      "Ponha 3 pastas em cada uma das 2 gavetas. Nenhuma chegou a quatro. Quantas pastas são? O que acontece com mais uma?"
+                      "No pior caso, o verde demora o máximo a sair. O que sai antes?",
+                      "Saem os 10 azuis e os 6 rosas. E o próximo?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5309,23 +4944,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7.0,
+                      "value": 17.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "Com 6 pastas ainda dá para pôr 3 em cada gaveta."
+                          "value": 3,
+                          "feedback": "Podem sair 3 cartões azuis."
                         },
                         {
-                          "value": 8,
-                          "feedback": "8 pastas garantem, mas não é o mínimo. Comece com 3 em cada gaveta."
+                          "value": 11,
+                          "feedback": "Os rosas também podem sair antes do verde."
                         },
                         {
-                          "value": 4,
-                          "feedback": "As 4 pastas podem ir para gavetas diferentes. Não há certeza."
+                          "value": 16,
+                          "feedback": "Podem sair todos os azuis e rosas. Falta mais um."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Não é preciso tirar todos."
                         }
                       ],
-                      "explanation": "Com 3 pastas em cada gaveta são 6, e nenhuma tem quatro. Mais uma pasta garante: 7."
+                      "explanation": "No pior caso saem 10 azuis e 6 rosas: 16. O 17º é verde."
                     },
                     "representationTools": "math-board"
                   }
@@ -5461,10 +5100,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um armário tem 3 gavetas. Quantas pastas é preciso guardar, no mínimo, para ter certeza de que alguma gaveta fica com quatro ou mais?",
+                    "prompt": "Quatro bairros vão ser ligados por cabos. As ligações possíveis custam: A–B 5, A–C 4, B–C 3, B–D 6 e C–D 2. Qual é o menor custo para ligar todos?",
                     "hints": [
-                      "Encha as gavetas sem deixar nenhuma chegar a quatro pastas.",
-                      "Ponha 3 pastas em cada uma das 3 gavetas. Nenhuma chegou a quatro. Quantas pastas são? O que acontece com mais uma?"
+                      "Comece pelas ligações mais baratas. Não feche voltas.",
+                      "C–D custa 2 e B–C custa 3. Falta ligar o A. Qual é o jeito mais barato?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5472,23 +5111,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 9.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "Com 9 pastas ainda dá para pôr 3 em cada gaveta."
+                          "value": 5,
+                          "feedback": "Com B–C e C–D, o bairro A fica de fora."
                         },
                         {
-                          "value": 12,
-                          "feedback": "12 pastas garantem, mas não é o mínimo. Comece com 3 em cada gaveta."
+                          "value": 10,
+                          "feedback": "Troque uma ligação por outra mais barata."
                         },
                         {
-                          "value": 4,
-                          "feedback": "As 4 pastas podem ir para gavetas diferentes. Não há certeza."
+                          "value": 11,
+                          "feedback": "Há uma ligação mais barata até o bairro D ou até o A."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Não é preciso fazer todas as ligações."
                         }
                       ],
-                      "explanation": "Com 3 pastas em cada gaveta são 9, e nenhuma tem quatro. Mais uma pasta garante: 10."
+                      "explanation": "C–D, B–C e A–C ligam os quatro: 2 + 3 + 4 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -5787,10 +5430,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem 36 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+                    "prompt": "Uma lata tem três quartos de litro de tinta. Você usa dois terços dessa tinta. Que fração de litro você usou?",
                     "hints": [
-                      "Tire primeiro a metade. O um terço sai só do que restou.",
-                      "Metade das 36 peças já foi usada. Quantas ficaram? Tire um terço dessas, e não das 36."
+                      "Pense em 3 pedaços de um quarto de litro. Quanto é dois terços de 3 pedaços?",
+                      "São 2 pedaços de um quarto. Junte os dois."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5798,23 +5441,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 0.5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 18,
-                          "feedback": "18 é o que resta depois da metade. Falta tirar um terço delas."
+                          "value": 0.25,
+                          "feedback": "Essa é a tinta que ficou na lata."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 é o terço que foi usado. A pergunta é quanto sobra."
+                          "value": 0.7142857142857143,
+                          "feedback": "Você somou os números de cima e os de baixo."
                         },
                         {
-                          "value": 24,
-                          "feedback": "24 é o que foi usado nas duas vezes. A pergunta é quanto sobra."
+                          "value": 0.08333333333333333,
+                          "feedback": "Você tirou uma fração da outra. É dois terços de três quartos."
+                        },
+                        {
+                          "value": 1.125,
+                          "feedback": "Você dividiu. Usou menos do que havia."
                         }
                       ],
-                      "explanation": "Após usar metade, restam 18. Um terço dessas é 6; sobram 12."
+                      "explanation": "Dois terços de 3 quartos são 2 quartos, que é meio litro: 1/2."
                     },
                     "representationTools": "math-board"
                   }
@@ -5950,10 +5597,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem 12 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+                    "prompt": "Uma garrafa tem três quartos de litro. Cada dose tem um oitavo de litro. Quantas doses ela rende?",
                     "hints": [
-                      "Tire primeiro a metade. O um terço sai só do que restou.",
-                      "Metade das 12 peças já foi usada. Quantas ficaram? Tire um terço dessas, e não das 12."
+                      "Quantos oitavos cabem em um quarto?",
+                      "Um quarto são 2 oitavos. A garrafa tem 3 quartos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5961,23 +5608,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 6.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 é o que resta depois da metade. Falta tirar um terço delas."
-                        },
-                        {
-                          "value": 2,
-                          "feedback": "2 é o terço que foi usado. A pergunta é quanto sobra."
+                          "value": 3,
+                          "feedback": "Cada quarto de litro dá 2 doses, não 1."
                         },
                         {
                           "value": 8,
-                          "feedback": "8 é o que foi usado nas duas vezes. A pergunta é quanto sobra."
+                          "feedback": "Essas são as doses de 1 litro."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "O litro inteiro tem 8 doses. A garrafa tem menos."
+                        },
+                        {
+                          "value": 0.09,
+                          "feedback": "Você multiplicou as frações. Conte quantas doses cabem."
                         }
                       ],
-                      "explanation": "Após usar metade, restam 6. Um terço dessas é 2; sobram 4."
+                      "explanation": "Três quartos são 6 oitavos. A garrafa rende 6 doses."
                     },
                     "representationTools": "math-board"
                   }
@@ -6113,10 +5764,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem 18 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+                    "prompt": "Um terço dos inscritos faltou e 48 pessoas foram. Quantas se inscreveram?",
                     "hints": [
-                      "Tire primeiro a metade. O um terço sai só do que restou.",
-                      "Metade das 18 peças já foi usada. Quantas ficaram? Tire um terço dessas, e não das 18."
+                      "Se um terço faltou, que fração foi?",
+                      "Foram dois terços, que são 48 pessoas. Quanto vale um terço?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6124,23 +5775,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 72.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "9 é o que resta depois da metade. Falta tirar um terço delas."
+                          "value": 16,
+                          "feedback": "Esse é um terço de 48."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 é o terço que foi usado. A pergunta é quanto sobra."
+                          "value": 24,
+                          "feedback": "Essas são as pessoas que faltaram."
                         },
                         {
-                          "value": 12,
-                          "feedback": "12 é o que foi usado nas duas vezes. A pergunta é quanto sobra."
+                          "value": 64,
+                          "feedback": "Um terço é dos inscritos, não de quem foi."
+                        },
+                        {
+                          "value": 144,
+                          "feedback": "Os 48 são dois terços, não um terço."
                         }
                       ],
-                      "explanation": "Após usar metade, restam 9. Um terço dessas é 3; sobram 6."
+                      "explanation": "Dois terços são 48, então um terço são 24. Os inscritos são 3 × 24 = 72."
                     },
                     "representationTools": "math-board"
                   }

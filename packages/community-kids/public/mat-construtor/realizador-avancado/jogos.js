@@ -940,15 +940,19 @@ function worked() {
 function addSupports() {
   const side = get('question').parentElement
   if (!win && !review) {
-    const label = walkR[D.t][0]
+    const label = D.n?.r ?? walkR[D.t][0]
     const n = get('num')
     if (n && !openQ()) {
       get('instruction').textContent = label
       n.setAttribute('aria-label', label)
-      const fraction = ['condicional', 'probabilidade'].includes(D.t)
+      const fraction = D.n ? !!D.n.fr : ['condicional', 'probabilidade'].includes(D.t)
       n.inputMode = fraction ? 'text' : 'decimal'
       n.placeholder =
-        D.t === 'probabilidade' ? 'Ex. 1/2 ou 0,5' : fraction ? 'Fração ou decimal' : 'Sua resposta'
+        !D.n && D.t === 'probabilidade'
+          ? 'Ex. 1/2 ou 0,5'
+          : fraction
+            ? 'Fração ou decimal'
+            : 'Sua resposta'
       const val = modelValue()
       if (
         Number.isFinite(val) &&
@@ -1060,7 +1064,7 @@ function workedData() {
       'De frente: 4 × 3 • De cima: 4 × 2',
       'A largura aparece nas duas vistas. A altura só aparece de frente, e a profundidade só aparece de cima.',
     ]
-  return walkR[D.t]
+  return D.n?.x ? [D.n.r, ...D.n.x] : walkR[D.t]
 }
 // Nas perguntas abertas, a tela confere respostas curtas (itens a, b…) antes de pedir a explicação.
 // p: pergunta · r: resposta · o: alternativas · v: recado de cada engano previsto
@@ -1081,7 +1085,7 @@ function mostraItem(k, x) {
 function itensFeitos() {
   return itens()
     .slice(0, S.feitas || 0)
-    .map((x, k) => letraItem(k) + x.p + '\u00a0' + (S.valores?.[k] ?? ''))
+    .map((x, k) => letraItem(k) + x.p + '\u00a0' + qMilhar(S.valores?.[k]))
 }
 function listaFeitos() {
   return itensFeitos()
@@ -1148,6 +1152,7 @@ function conferirItem(item) {
   }
   S.valores = [...(S.valores || []), dito]
   S.feitas = item.k + 1
+  S.ditos = []
   S.item = ''
   save()
   draw()
@@ -1170,6 +1175,7 @@ function textoEnviado() {
     .slice(0, D.limit ?? 4000)
 }
 function itens() {
+  if (D.n?.itens) return D.n.itens
   const [a, b, c, d, e, f] = digitsI()
   switch (D.t) {
     case 'decimal':
@@ -2762,6 +2768,7 @@ function segundaDica() {
 function guidance() {
   const item = !review && itemAtual()
   if (item) return [item.d || item.g, item.n]
+  if (D.n) return D.n.d
   if (D.kind === 'pieces') return [fitAdviceA(), tip]
   return [D.t === 'oficina-pecas' && D.j ? tip : walkR[D.t][4], segundaDica()]
 }
@@ -2799,14 +2806,16 @@ function boardText() {
         .join(' • ') || b.innerText.slice(0, 230)
   )
 }
-const digitsI = () => D.q.match(/\d+/g)?.map(Number) || []
+const digitsI = () => D.n?.v || D.q.match(/\d+/g)?.map(Number) || []
 function modelValue() {
+  if (D.n?.p) return valorDoQuadro()
   return S.touched ? proposed : null
 }
 function demonstration() {
   return D.kind === 'numeric'
 }
 function desk() {
+  if (D.n?.p) return quadro()
   return D.t === 'oficina-pecas' ? workshop(D.j) : interactiveI(false)
 }
 function solutionPanel() {
@@ -2814,6 +2823,13 @@ function solutionPanel() {
   const solution = win && !showDraft && demonstration()
   get('board').classList.toggle('solvedR', solution)
   if (!solution) return desk()
+  if (D.n?.p) {
+    const meu = S
+    S = quadroResolvido()
+    const h = quadro()
+    S = meu
+    return h.replace(D.n.p[1], 'Uma forma de resolver')
+  }
   if (D.t === 'oficina-pecas') {
     return panel(
       'Uma forma de resolver',
@@ -3988,6 +4004,7 @@ function interactiveI() {
   }
 }
 function describeA() {
+  if (D.n?.p) return ''
   let s = '',
     v = S.v ?? 0
   switch (D.t) {
@@ -4134,7 +4151,7 @@ function stageContinuation() {
   const field = get('num')
   if (!field || openQ()) return
   field.setAttribute('aria-describedby', 'normal')
-  if (D.t === 'probabilidade' || D.t === 'condicional') {
+  if (D.n ? D.n.fr : D.t === 'probabilidade' || D.t === 'condicional') {
     field.inputMode = 'text'
     field.placeholder = 'Fração ou decimal'
   }
@@ -4205,7 +4222,7 @@ function plainI(x) {
   if (/^[1-9]\d{0,2}(?:\.\d{3})+,\d+$/.test(s)) return s.replaceAll('.', '')
   if (
     /^[1-9]\d{0,2}(?:\.\d{3})+$/.test(s) &&
-    ['trocas-posicionais', 'poligonos', 'angulos'].includes(D.t)
+    (D.n || ['trocas-posicionais', 'poligonos', 'angulos'].includes(D.t))
   )
     return s.replaceAll('.', '')
   return s
@@ -4314,6 +4331,7 @@ const finalFeedback = [
   ],
 ]
 function feedbackA() {
+  if (D.n) return ''
   const [a, b, c, d] = digitsI(),
     V = (n) => S.v ?? n,
     v = V(0),
@@ -4783,7 +4801,7 @@ function pathsA() {
 }
 function panelToolsA() {
   const b = get('board')
-  if (D.t === 'caminhos' && !win && !review) b.insertAdjacentHTML('beforeend', pathsA())
+  if (D.t === 'caminhos' && !D.n && !win && !review) b.insertAdjacentHTML('beforeend', pathsA())
   if (D.kind === 'pieces' && !win) {
     const cells = S.ar || [],
       count = cells.filter(Boolean).length
@@ -4842,6 +4860,7 @@ function panelToolsA() {
   }
 }
 function fallbackA() {
+  if (D.n) return ''
   const allDigits = digitsI()
   if (D.t === 'potencias') {
     const [a, b, c] = allDigits

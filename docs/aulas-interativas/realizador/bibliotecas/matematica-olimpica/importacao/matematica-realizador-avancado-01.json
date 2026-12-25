@@ -238,10 +238,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com 0, 6 e 7, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.",
+                    "prompt": "Quantos números de três algarismos diferentes são ímpares? Explique em que ordem você escolheu as casas.",
                     "hints": [
-                      "Tente começar por zero. Quantos algarismos tem o número que aparece?",
-                      "Escreva os números que começam com 6. Depois escreva os que começam com 7. Em cada começo, os outros dois algarismos podem trocar de lugar."
+                      "Comece pela casa que tem a condição: a das unidades.",
+                      "Depois do final, escolha a centena, que não pode ser 0. A dezena fica por último."
                     ],
                     "kind": "justification",
                     "config": {
@@ -249,11 +249,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.",
+                      "sampleResponse": "O final tem 5 escolhas. A centena não pode ser 0 nem o final: 8. A dezena não pode ser nenhum dos dois: 8. São 5 × 8 × 8 = 320.",
                       "rubric": [
-                        "Disse por que o 0 não pode ser o primeiro algarismo.",
-                        "Separei os números pelo primeiro algarismo.",
-                        "Mostrei que cada começo dá dois números."
+                        "Comecei pela casa com condição.",
+                        "Tratei o 0 com cuidado.",
+                        "Multipliquei as escolhas."
                       ],
                       "explanation": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada."
                     },
@@ -391,10 +391,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com 0, 2 e 3, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.",
+                    "prompt": "Forme todos os números de três algarismos com 1, 2 e 3, sem repetir. Quanto dá a soma de todos? Explique sem somar um a um.",
                     "hints": [
-                      "Tente começar por zero. Quantos algarismos tem o número que aparece?",
-                      "Escreva os números que começam com 2. Depois escreva os que começam com 3. Em cada começo, os outros dois algarismos podem trocar de lugar."
+                      "Olhe uma casa por vez. Quantas vezes cada algarismo aparece nela?",
+                      "Em cada casa, 1, 2 e 3 aparecem o mesmo número de vezes. Some a coluna."
                     ],
                     "kind": "justification",
                     "config": {
@@ -402,11 +402,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.",
+                      "sampleResponse": "São 6 números. Em cada casa, cada algarismo aparece 2 vezes, e a casa soma 2 × 6 = 12. O total é 12 × 111 = 1.332.",
                       "rubric": [
-                        "Disse por que o 0 não pode ser o primeiro algarismo.",
-                        "Separei os números pelo primeiro algarismo.",
-                        "Mostrei que cada começo dá dois números."
+                        "Contei quantos números são.",
+                        "Mostrei que cada algarismo aparece igual em cada casa.",
+                        "Juntei as três casas."
                       ],
                       "explanation": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada."
                     },
@@ -544,10 +544,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com 0, 3 e 4, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.",
+                    "prompt": "Pegue um número de três algarismos com a centena maior que a unidade. Tire dele o mesmo número escrito de trás para a frente. Mostre que o resultado sempre se divide por 99.",
                     "hints": [
-                      "Tente começar por zero. Quantos algarismos tem o número que aparece?",
-                      "Escreva os números que começam com 3. Depois escreva os que começam com 4. Em cada começo, os outros dois algarismos podem trocar de lugar."
+                      "Teste com 742: faça 742 − 247 e divida por 99.",
+                      "Escreva o número como 100a + 10b + c. O contrário é 100c + 10b + a."
                     ],
                     "kind": "justification",
                     "config": {
@@ -555,11 +555,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.",
+                      "sampleResponse": "(100a + 10b + c) − (100c + 10b + a) = 99a − 99c = 99 × (a − c). O resultado é sempre 99 vezes um inteiro.",
                       "rubric": [
-                        "Disse por que o 0 não pode ser o primeiro algarismo.",
-                        "Separei os números pelo primeiro algarismo.",
-                        "Mostrei que cada começo dá dois números."
+                        "Escrevi os números por casas.",
+                        "Mostrei o que se anula.",
+                        "Pus o 99 em evidência."
                       ],
                       "explanation": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada."
                     },
@@ -850,10 +850,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem o triplo de outra. Ao transferir 6 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
+                    "prompt": "Uma conta tem R$ 900 e outra tem R$ 300. Todo mês, R$ 50 passam da primeira para a segunda. Quando elas ficam iguais, e o que acontece depois? Justifique.",
                     "hints": [
-                      "A maior perde e a menor ganha a mesma quantidade. Que diferença havia entre as duas?",
-                      "Chame a menor de x. A maior tem 3x. Depois da troca, uma fica com 3x − 6 e a outra com x + 6. Quando as duas são iguais?"
+                      "Quanto a diferença entre as contas diminui em um mês?",
+                      "A primeira perde 50 e a segunda ganha 50. A diferença cai 100. No começo ela é 600."
                     ],
                     "kind": "justification",
                     "config": {
@@ -861,11 +861,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Na menor havia 6; na maior, 18. Se a menor é x, 3x−6=x+6, então x=6.",
+                      "sampleResponse": "A diferença é 600 e cai 100 por mês. Em 6 meses, as duas têm R$ 600. Depois disso, a segunda fica maior.",
                       "rubric": [
-                        "Disse que a coleção maior começa com o triplo da menor.",
-                        "Contei a troca nas duas coleções: uma perde e a outra ganha.",
-                        "Conferi que as duas terminam iguais."
+                        "Usei a queda da diferença.",
+                        "Achei o mês em que se igualam.",
+                        "Expliquei o que vem depois."
                       ],
                       "explanation": "Na menor havia 6; na maior, 18. Se a menor é x, 3x−6=x+6, então x=6."
                     },
@@ -1003,10 +1003,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem o triplo de outra. Ao transferir 2 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
+                    "prompt": "Uma balança de dois pratos tem três pesos: 1 kg, 3 kg e 9 kg. Eles podem ir nos dois pratos. Mostre que dá para medir qualquer número inteiro de quilos de 1 até 13.",
                     "hints": [
-                      "A maior perde e a menor ganha a mesma quantidade. Que diferença havia entre as duas?",
-                      "Chame a menor de x. A maior tem 3x. Depois da troca, uma fica com 3x − 2 e a outra com x + 2. Quando as duas são iguais?"
+                      "Um peso no mesmo prato do objeto conta como se fosse tirado.",
+                      "Para medir 2 kg: 3 de um lado, objeto e 1 do outro. Procure um jeito para 5 e para 7."
                     ],
                     "kind": "justification",
                     "config": {
@@ -1014,11 +1014,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Na menor havia 2; na maior, 6. Se a menor é x, 3x−2=x+2, então x=2.",
+                      "sampleResponse": "Cada peso pode ir sozinho num prato, junto com o objeto ou ficar fora. Assim saem 1, 3 − 1, 3, 3 + 1, 9 − 3 − 1, 9 − 3, 9 − 3 + 1, 9 − 1, 9, 9 + 1, 9 + 3 − 1, 9 + 3 e 9 + 3 + 1: todos de 1 até 13.",
                       "rubric": [
-                        "Disse que a coleção maior começa com o triplo da menor.",
-                        "Contei a troca nas duas coleções: uma perde e a outra ganha.",
-                        "Conferi que as duas terminam iguais."
+                        "Disse que cada peso tem três destinos.",
+                        "Mostrei um jeito para cada valor.",
+                        "Achei o maior valor."
                       ],
                       "explanation": "Na menor havia 2; na maior, 6. Se a menor é x, 3x−2=x+2, então x=2."
                     },
@@ -1156,10 +1156,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem o triplo de outra. Ao transferir 3 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
+                    "prompt": "A cada hora, um tanque perde metade da água que tem e mais 10 litros. Depois de 3 horas ele fica vazio. Quantos litros havia no começo? Explique.",
                     "hints": [
-                      "A maior perde e a menor ganha a mesma quantidade. Que diferença havia entre as duas?",
-                      "Chame a menor de x. A maior tem 3x. Depois da troca, uma fica com 3x − 3 e a outra com x + 3. Quando as duas são iguais?"
+                      "Comece pelo fim e desfaça cada hora.",
+                      "Para desfazer uma hora, some 10 e depois dobre."
                     ],
                     "kind": "justification",
                     "config": {
@@ -1167,11 +1167,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Na menor havia 3; na maior, 9. Se a menor é x, 3x−3=x+3, então x=3.",
+                      "sampleResponse": "Antes da 3ª hora: (0 + 10) × 2 = 20. Antes da 2ª: (20 + 10) × 2 = 60. No começo: (60 + 10) × 2 = 140 litros.",
                       "rubric": [
-                        "Disse que a coleção maior começa com o triplo da menor.",
-                        "Contei a troca nas duas coleções: uma perde e a outra ganha.",
-                        "Conferi que as duas terminam iguais."
+                        "Comecei pelo fim.",
+                        "Desfiz os passos na ordem contrária.",
+                        "Conferi da frente para trás."
                       ],
                       "explanation": "Na menor havia 3; na maior, 9. Se a menor é x, 3x−3=x+3, então x=3."
                     },
@@ -1309,10 +1309,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A posição 56 de um padrão está no símbolo círculo. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 56, 57, 58, 59, 60, 61 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
+                    "prompt": "Qual é o último algarismo de 7²⁰²⁶? Explique sem fazer a conta inteira.",
                     "hints": [
-                      "Conte quantos símbolos o bloco tem antes de recomeçar.",
-                      "O mesmo símbolo volta depois de um bloco inteiro, que tem 3 posições. Quais números da lista ficam a 3, 6 ou 9 posições da 56?"
+                      "Escreva os últimos algarismos de 7, 7², 7³, 7⁴… até repetir.",
+                      "O ciclo é 7, 9, 3, 1. Que resto 2.026 deixa por 4?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1320,11 +1320,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Nas posições 56 e 59. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
+                      "sampleResponse": "O último algarismo repete 7, 9, 3, 1, de 4 em 4. 2.026 = 4 × 506 + 2, então o resto é 2. O segundo do ciclo é 9.",
                       "rubric": [
-                        "Disse que o bloco tem três símbolos.",
-                        "Encontrei as duas posições com o mesmo símbolo.",
-                        "Expliquei que o símbolo volta de 3 em 3 posições."
+                        "Achei o ciclo.",
+                        "Usei o resto do expoente.",
+                        "Disse a posição no ciclo."
                       ],
                       "explanation": "Nas posições 56 e 59. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo."
                     },
@@ -1462,10 +1462,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A posição 57 de um padrão está no símbolo quadrado. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 57, 58, 59, 60, 61, 62 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
+                    "prompt": "Comece com 6. Se o número é par, divida por 2. Se é ímpar, multiplique por 3 e some 1. Repita. Qual é o 30º número da lista? Explique.",
                     "hints": [
-                      "Conte quantos símbolos o bloco tem antes de recomeçar.",
-                      "O mesmo símbolo volta depois de um bloco inteiro, que tem 3 posições. Quais números da lista ficam a 3, 6 ou 9 posições da 57?"
+                      "Escreva a lista: 6, 3, 10… Em algum ponto ela começa a repetir.",
+                      "O ciclo é 4, 2, 1. Em que posição aparece o primeiro 4?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1473,11 +1473,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Nas posições 57 e 60. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
+                      "sampleResponse": "A lista é 6, 3, 10, 5, 16, 8, 4, 2, 1, 4, 2, 1… O ciclo 4, 2, 1 começa na 7ª posição. As posições 9, 12, 15… são 1, e 30 é uma delas.",
                       "rubric": [
-                        "Disse que o bloco tem três símbolos.",
-                        "Encontrei as duas posições com o mesmo símbolo.",
-                        "Expliquei que o símbolo volta de 3 em 3 posições."
+                        "Escrevi a lista até repetir.",
+                        "Separei o começo do ciclo.",
+                        "Contei a posição dentro do ciclo."
                       ],
                       "explanation": "Nas posições 57 e 60. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo."
                     },
@@ -1615,10 +1615,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A posição 58 de um padrão está no símbolo estrela. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 58, 59, 60, 61, 62, 63 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
+                    "prompt": "1 ÷ 7 dá 0,142857142857… Qual é o 100º algarismo depois da vírgula? Explique.",
                     "hints": [
-                      "Conte quantos símbolos o bloco tem antes de recomeçar.",
-                      "O mesmo símbolo volta depois de um bloco inteiro, que tem 3 posições. Quais números da lista ficam a 3, 6 ou 9 posições da 58?"
+                      "O bloco 142857 se repete. Quantos algarismos ele tem?",
+                      "Divida 100 pelo tamanho do bloco e olhe o resto."
                     ],
                     "kind": "justification",
                     "config": {
@@ -1626,11 +1626,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Nas posições 58 e 61. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
+                      "sampleResponse": "O bloco tem 6 algarismos. 100 = 6 × 16 + 4. O 100º algarismo é o quarto do bloco: 8.",
                       "rubric": [
-                        "Disse que o bloco tem três símbolos.",
-                        "Encontrei as duas posições com o mesmo símbolo.",
-                        "Expliquei que o símbolo volta de 3 em 3 posições."
+                        "Achei o tamanho do bloco.",
+                        "Usei o resto de 100.",
+                        "Li a posição certa."
                       ],
                       "explanation": "Nas posições 58 e 61. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo."
                     },
@@ -1768,10 +1768,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A posição 59 de um padrão está no símbolo círculo. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 59, 60, 61, 62, 63, 64 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
+                    "prompt": "Num círculo com 12 pontos, você pula sempre a mesma quantidade de pontos até voltar ao começo. Com que pulos você passa pelos 12 pontos? Explique.",
                     "hints": [
-                      "Conte quantos símbolos o bloco tem antes de recomeçar.",
-                      "O mesmo símbolo volta depois de um bloco inteiro, que tem 3 posições. Quais números da lista ficam a 3, 6 ou 9 posições da 59?"
+                      "Teste pulos de 3, de 5 e de 8. Conte quantos saltos até voltar.",
+                      "Compare o pulo com 12. Se os dois se dividem por um mesmo número maior que 1, o que acontece?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1779,11 +1779,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Nas posições 59 e 62. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
+                      "sampleResponse": "O número de saltos é 12 dividido pelo maior número que divide 12 e o pulo. Pulos de 1, 5, 7 e 11 passam por todos, porque só o 1 divide os dois.",
                       "rubric": [
-                        "Disse que o bloco tem três símbolos.",
-                        "Encontrei as duas posições com o mesmo símbolo.",
-                        "Expliquei que o símbolo volta de 3 em 3 posições."
+                        "Testei alguns pulos.",
+                        "Comparei os divisores do pulo e do 12.",
+                        "Disse quais pulos passam por todos."
                       ],
                       "explanation": "Nas posições 59 e 62. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo."
                     },
@@ -1921,10 +1921,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa é a quinta da esquerda e a sétima da direita na mesma fila. Quantas pessoas há? Explique por que não se somam simplesmente as duas posições.",
+                    "prompt": "Ponha em ordem, na reta: raiz de 2, raiz de 3, 1,4 e 1,5. Explique como comparar sem calculadora.",
                     "hints": [
-                      "Marque a pessoa e conte quem fica de cada lado.",
-                      "Essa pessoa foi contada nas duas posições. Quantas vezes ela deve contar no total?"
+                      "Compare os quadrados. Entre números positivos, o maior tem o maior quadrado.",
+                      "Os quadrados são 2, 3, 1,96 e 2,25. Ponha em ordem."
                     ],
                     "kind": "justification",
                     "config": {
@@ -1932,11 +1932,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Há 11: 5+7−1. A pessoa foi contada nas duas posições, então deve ser retirada uma contagem.",
+                      "sampleResponse": "Os quadrados são 1,96, 2, 2,25 e 3. A ordem é 1,4, raiz de 2, 1,5 e raiz de 3.",
                       "rubric": [
-                        "Disse o que cada posição conta.",
-                        "Expliquei que a pessoa foi contada duas vezes e tirei uma contagem.",
-                        "Conferi com quem está de cada lado dela."
+                        "Comparei os quadrados.",
+                        "Expliquei por que isso funciona.",
+                        "Escrevi a ordem."
                       ],
                       "explanation": "Há 11: 5+7−1. A pessoa foi contada nas duas posições, então deve ser retirada uma contagem."
                     },
@@ -2074,10 +2074,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um sinal toca 7 vezes, com intervalos iguais de 6 segundos. Quanto tempo passa do primeiro ao último toque? Justifique.",
+                    "prompt": "Numa reta, quais números inteiros ficam a menos de 5 passos do 3? Isso se escreve |x − 3| < 5. Quantos são? Explique.",
                     "hints": [
-                      "Desenhe os toques em uma linha. Conte os espaços entre eles.",
-                      "O primeiro toque acontece no segundo 0. O próximo acontece no segundo 6. Avance 6 segundos por vez até o último dos 7 toques."
+                      "|x − 3| é a distância de x até o 3.",
+                      "Ande menos de 5 para cada lado do 3. As pontas −2 e 8 não entram."
                     ],
                     "kind": "justification",
                     "config": {
@@ -2085,11 +2085,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Passam 36 segundos. Entre 7 toques há 6 intervalos, cada um com 6 segundos.",
+                      "sampleResponse": "x fica entre −2 e 8, sem as pontas: de −1 até 7. São 9 números. O 3 está no meio, com 4 de cada lado.",
                       "rubric": [
-                        "Disse que toques e intervalos são coisas diferentes.",
-                        "Expliquei por que há um intervalo a menos que toques.",
-                        "Multipliquei os intervalos pelos segundos de cada um."
+                        "Li o sinal como distância.",
+                        "Decidi se as pontas entram.",
+                        "Contei todos."
                       ],
                       "explanation": "Passam 36 segundos. Entre 7 toques há 6 intervalos, cada um com 6 segundos."
                     },
@@ -2227,10 +2227,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um sinal toca 8 vezes, com intervalos iguais de 3 segundos. Quanto tempo passa do primeiro ao último toque? Justifique.",
+                    "prompt": "Quanto dá 1/(1 × 2) + 1/(2 × 3) + 1/(3 × 4) + … + 1/(9 × 10)? Explique sem somar as nove frações.",
                     "hints": [
-                      "Desenhe os toques em uma linha. Conte os espaços entre eles.",
-                      "O primeiro toque acontece no segundo 0. O próximo acontece no segundo 3. Avance 3 segundos por vez até o último dos 8 toques."
+                      "Escreva cada fração como uma diferença: 1/(1 × 2) = 1 − 1/2.",
+                      "1/(2 × 3) = 1/2 − 1/3. O que sai numa entra na outra."
                     ],
                     "kind": "justification",
                     "config": {
@@ -2238,11 +2238,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Passam 21 segundos. Entre 8 toques há 7 intervalos, cada um com 3 segundos.",
+                      "sampleResponse": "Cada fração 1/(n × (n + 1)) é 1/n − 1/(n + 1). As partes do meio se anulam e sobra 1 − 1/10 = 9/10.",
                       "rubric": [
-                        "Disse que toques e intervalos são coisas diferentes.",
-                        "Expliquei por que há um intervalo a menos que toques.",
-                        "Multipliquei os intervalos pelos segundos de cada um."
+                        "Escrevi cada fração como diferença.",
+                        "Mostrei o que se anula.",
+                        "Fiquei com a primeira e a última parte."
                       ],
                       "explanation": "Passam 21 segundos. Entre 8 toques há 7 intervalos, cada um com 3 segundos."
                     },
@@ -2380,10 +2380,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um sinal toca 4 vezes, com intervalos iguais de 4 segundos. Quanto tempo passa do primeiro ao último toque? Justifique.",
+                    "prompt": "Dois trens estão a 300 km um do outro. Eles vêm um contra o outro, a 70 e a 80 km por hora. Um pássaro voa a 100 km por hora, indo e voltando entre eles, até os trens se encontrarem. Quanto o pássaro voa? Explique.",
                     "hints": [
-                      "Desenhe os toques em uma linha. Conte os espaços entre eles.",
-                      "O primeiro toque acontece no segundo 0. O próximo acontece no segundo 4. Avance 4 segundos por vez até o último dos 4 toques."
+                      "Não siga o vai e volta. Pergunte por quanto tempo o pássaro voa.",
+                      "Os trens se aproximam 70 + 80 km a cada hora. Em quantas horas somem os 300 km?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -2391,11 +2391,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Passam 12 segundos. Entre 4 toques há 3 intervalos, cada um com 4 segundos.",
+                      "sampleResponse": "Os trens se aproximam 150 km por hora. Eles se encontram em 300 ÷ 150 = 2 horas. O pássaro voa essas 2 horas, a 100 km por hora: 200 km.",
                       "rubric": [
-                        "Disse que toques e intervalos são coisas diferentes.",
-                        "Expliquei por que há um intervalo a menos que toques.",
-                        "Multipliquei os intervalos pelos segundos de cada um."
+                        "Somei as velocidades dos trens.",
+                        "Achei o tempo até o encontro.",
+                        "Usei esse tempo para o pássaro."
                       ],
                       "explanation": "Passam 12 segundos. Entre 4 toques há 3 intervalos, cada um com 4 segundos."
                     },
@@ -2533,10 +2533,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um sinal toca 5 vezes, com intervalos iguais de 5 segundos. Quanto tempo passa do primeiro ao último toque? Justifique.",
+                    "prompt": "Às 3 horas, os ponteiros do relógio formam 90°. Quantos minutos depois eles ficam um em cima do outro pela primeira vez? Explique.",
                     "hints": [
-                      "Desenhe os toques em uma linha. Conte os espaços entre eles.",
-                      "O primeiro toque acontece no segundo 0. O próximo acontece no segundo 5. Avance 5 segundos por vez até o último dos 5 toques."
+                      "Em 1 minuto, o ponteiro grande anda 6° e o pequeno, 0,5°.",
+                      "O grande ganha 5,5° por minuto. Quantos minutos para tirar 90°?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -2544,11 +2544,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Passam 20 segundos. Entre 5 toques há 4 intervalos, cada um com 5 segundos.",
+                      "sampleResponse": "O ponteiro grande ganha 6 − 0,5 = 5,5° por minuto. 90 ÷ 5,5 dá 16 e quase 0,4: perto de 3h16.",
                       "rubric": [
-                        "Disse que toques e intervalos são coisas diferentes.",
-                        "Expliquei por que há um intervalo a menos que toques.",
-                        "Multipliquei os intervalos pelos segundos de cada um."
+                        "Achei quanto cada ponteiro anda.",
+                        "Usei a diferença entre eles.",
+                        "Dividi os 90° por essa diferença."
                       ],
                       "explanation": "Passam 20 segundos. Entre 5 toques há 4 intervalos, cada um com 5 segundos."
                     },
@@ -2686,10 +2686,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois colegas medem a mesma mesa. Um usa uma peça de 10 cm e conta 12; outro usa uma de 15 cm e conta 8. Sem espaços nem sobreposição, as duas medidas podem estar corretas?",
+                    "prompt": "Você tem uma jarra de 5 litros e outra de 3 litros, sem marcas, e água à vontade. Como medir exatamente 4 litros? Explique cada passo.",
                     "hints": [
-                      "Multiplique o tamanho de cada peça pelo número de vezes que ela coube.",
-                      "12 peças de 10 cm medem quantos centímetros? E 8 peças de 15 cm?"
+                      "Encha a de 5 e passe água para a de 3 até encher.",
+                      "Sobram 2 na de 5. Esvazie a de 3 e ponha esses 2 nela. O que falta para encher a de 3?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -2697,11 +2697,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Sim: 12×10=120 cm e 8×15=120 cm. A quantidade de unidades depende do tamanho da unidade.",
+                      "sampleResponse": "Encha a de 5 e passe 3 para a outra: sobram 2. Esvazie a de 3 e ponha os 2 nela. Encha a de 5 de novo e complete a de 3 com 1 litro. Ficam 4 litros na de 5.",
                       "rubric": [
-                        "Passei as duas medidas para centímetros.",
-                        "Conferi as duas multiplicações.",
-                        "Expliquei que a peça maior cabe menos vezes na mesma mesa."
+                        "Contei os passos em ordem.",
+                        "Disse quanto há em cada jarra.",
+                        "Cheguei aos 4 litros."
                       ],
                       "explanation": "Sim: 12×10=120 cm e 8×15=120 cm. A quantidade de unidades depende do tamanho da unidade."
                     },
@@ -2992,10 +2992,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme códigos de duas letras distintas usando 8 letras. Trocar a ordem muda o código. Quantos códigos existem? Depois explique como a resposta muda se a ordem deixar de importar.",
+                    "prompt": "De quantos jeitos 5 pessoas podem se sentar numa mesa redonda? Girar a mesa inteira não conta como outro jeito. Justifique.",
                     "hints": [
-                      "Escolha a primeira letra. Quantas sobram para a segunda?",
-                      "A primeira letra tem 8 opções. A segunda tem uma a menos. Depois junte cada código com o seu inverso, como AB e BA."
+                      "Primeiro conte as filas de 5 pessoas.",
+                      "Cada roda aparece em 5 filas, uma para cada lugar de começo. Divida."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3003,11 +3003,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Com ordem: 56. Sem ordem: 28. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
+                      "sampleResponse": "Em fila são 5 × 4 × 3 × 2 × 1 = 120 jeitos. Cada roda pode começar em 5 lugares, então aparece em 5 filas. São 120 ÷ 5 = 24 rodas.",
                       "rubric": [
-                        "Disse que, com ordem, AB e BA são códigos diferentes.",
-                        "Expliquei por que a segunda letra tem uma opção a menos.",
-                        "Expliquei por que, sem ordem, divido por dois."
+                        "Contei as filas.",
+                        "Disse quantas filas viram a mesma roda.",
+                        "Dividi pelas repetições."
                       ],
                       "explanation": "Com ordem: 56. Sem ordem: 28. Cada par não ordenado aparece em duas ordens, e as letras são distintas."
                     },
@@ -3145,10 +3145,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme códigos de duas letras distintas usando 4 letras. Trocar a ordem muda o código. Quantos códigos existem? Depois explique como a resposta muda se a ordem deixar de importar.",
+                    "prompt": "Uma pizza pode levar de 0 a 6 coberturas diferentes, à sua escolha. Quantas pizzas têm pelo menos duas coberturas? Explique.",
                     "hints": [
-                      "Escolha a primeira letra. Quantas sobram para a segunda?",
-                      "A primeira letra tem 4 opções. A segunda tem uma a menos. Depois junte cada código com o seu inverso, como AB e BA."
+                      "Para cada cobertura há duas escolhas: entra ou não entra.",
+                      "Conte todas e tire as que têm nenhuma ou só uma."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3156,11 +3156,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Com ordem: 12. Sem ordem: 6. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
+                      "sampleResponse": "Cada cobertura entra ou não: 2⁶ = 64 pizzas. Uma não tem nada e 6 têm uma só. Sobram 64 − 1 − 6 = 57.",
                       "rubric": [
-                        "Disse que, com ordem, AB e BA são códigos diferentes.",
-                        "Expliquei por que a segunda letra tem uma opção a menos.",
-                        "Expliquei por que, sem ordem, divido por dois."
+                        "Usei duas escolhas por cobertura.",
+                        "Contei todas.",
+                        "Tirei as que não servem."
                       ],
                       "explanation": "Com ordem: 12. Sem ordem: 6. Cada par não ordenado aparece em duas ordens, e as letras são distintas."
                     },
@@ -3298,10 +3298,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme códigos de duas letras distintas usando 5 letras. Trocar a ordem muda o código. Quantos códigos existem? Depois explique como a resposta muda se a ordem deixar de importar.",
+                    "prompt": "Há duas linhas paralelas. Numa há 7 pontos e na outra, 5. Quantos triângulos têm os três cantos nesses pontos? Explique.",
                     "hints": [
-                      "Escolha a primeira letra. Quantas sobram para a segunda?",
-                      "A primeira letra tem 5 opções. A segunda tem uma a menos. Depois junte cada código com o seu inverso, como AB e BA."
+                      "Três pontos na mesma linha não formam triângulo. Sobram dois tipos.",
+                      "Conte os que têm 2 pontos em cima e 1 embaixo. Depois, 1 em cima e 2 embaixo."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3309,11 +3309,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Com ordem: 20. Sem ordem: 10. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
+                      "sampleResponse": "2 em cima e 1 embaixo: 21 pares × 5 = 105. 1 em cima e 2 embaixo: 7 × 10 pares = 70. Ao todo: 175 triângulos.",
                       "rubric": [
-                        "Disse que, com ordem, AB e BA são códigos diferentes.",
-                        "Expliquei por que a segunda letra tem uma opção a menos.",
-                        "Expliquei por que, sem ordem, divido por dois."
+                        "Separei em dois tipos.",
+                        "Contei os pares sem ordem.",
+                        "Expliquei por que os três na mesma linha não servem."
                       ],
                       "explanation": "Com ordem: 20. Sem ordem: 10. Cada par não ordenado aparece em duas ordens, e as letras são distintas."
                     },
@@ -3604,10 +3604,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na malha sem obstáculos, parta de (0,0) e chegue a (4,2), só para a direita ou para cima. Quantos caminhos passam por (3,1)? Quantos evitam esse ponto? Justifique.",
+                    "prompt": "O desenho de uma casinha tem 5 cantos e 8 linhas. Dá para passar por todas as linhas uma vez só, sem parar? Explique por onde começar.",
                     "hints": [
-                      "Corte o caminho no ponto indicado e conte cada pedaço.",
-                      "Conte os caminhos de (0, 0) até (3, 1). Depois conte os que vão de (3, 1) até (4, 2). Cada começo combina com cada final."
+                      "Conte quantas linhas saem de cada canto.",
+                      "Quem não é começo nem fim precisa ter número par: uma linha para entrar e outra para sair."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3615,11 +3615,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Passam 8: C(4,1) até o ponto e duas ordens depois. Totais C(6,2)=15. Evitam 7.",
+                      "sampleResponse": "Os dois cantos de baixo têm 3 linhas. Os outros têm 4, 4 e 2. Com só dois cantos ímpares, dá: comece num deles e termine no outro.",
                       "rubric": [
-                        "Separei o caminho em dois trechos, antes e depois do ponto.",
-                        "Expliquei por que multiplico os caminhos dos dois trechos.",
-                        "Tirei do total os caminhos que passam pelo ponto."
+                        "Contei as linhas de cada canto.",
+                        "Expliquei por que o meio do caminho é par.",
+                        "Disse onde começa e onde termina."
                       ],
                       "explanation": "Passam 8: C(4,1) até o ponto e duas ordens depois. Totais C(6,2)=15. Evitam 7."
                     },
@@ -3757,10 +3757,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na malha sem obstáculos, parta de (0,0) e chegue a (2,2), só para a direita ou para cima. Quantos caminhos passam por (1,1)? Quantos evitam esse ponto? Justifique.",
+                    "prompt": "Num quadriculado de 4 por 4, você anda só para a direita e para cima, de um canto ao outro, sem passar acima da diagonal. Quantos caminhos há? Explique.",
                     "hints": [
-                      "Corte o caminho no ponto indicado e conte cada pedaço.",
-                      "Conte os caminhos de (0, 0) até (1, 1). Depois conte os que vão de (1, 1) até (2, 2). Cada começo combina com cada final."
+                      "Comece com 2 por 2 e escreva os caminhos.",
+                      "Escreva em cada cruzamento a soma do que vem da esquerda e de baixo. Acima da diagonal, ponha 0."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3768,11 +3768,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Passam 4: C(2,1) até o ponto e duas ordens depois. Totais C(4,2)=6. Evitam 2.",
+                      "sampleResponse": "Somando o que vem da esquerda e de baixo, e pondo 0 acima da diagonal, os tamanhos 1, 2, 3 e 4 dão 1, 2, 5 e 14 caminhos.",
                       "rubric": [
-                        "Separei o caminho em dois trechos, antes e depois do ponto.",
-                        "Expliquei por que multiplico os caminhos dos dois trechos.",
-                        "Tirei do total os caminhos que passam pelo ponto."
+                        "Resolvi os tamanhos menores.",
+                        "Usei a soma em cada cruzamento.",
+                        "Pus 0 acima da diagonal."
                       ],
                       "explanation": "Passam 4: C(2,1) até o ponto e duas ordens depois. Totais C(4,2)=6. Evitam 2."
                     },
@@ -4522,10 +4522,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 6, 8 e 13. Acrescenta-se 106. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
+                    "prompt": "Três notas da turma A são 6, 7 e 8. As da turma B são 4, 7 e 10. As duas têm média 7. Como medir qual turma é mais espalhada? Explique.",
                     "hints": [
-                      "Ache a média e a mediana antes da nova medida. Depois refaça com ela.",
-                      "Some 6 + 8 + 13 + 106 e divida por 4. Para a mediana, use as duas medidas do meio: 8 e 13."
+                      "Veja a distância de cada nota até a média.",
+                      "Eleve cada distância ao quadrado e some. Quem tem a maior soma?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -4533,11 +4533,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "A média era 9 e passou a 33,25. A mediana era 8 e passou a 10,5. A média mudou 24,25, e a mediana mudou 2,5. A medida muito grande puxa mais a média.",
+                      "sampleResponse": "Em A, as distâncias são 1, 0 e 1, com soma dos quadrados 2. Em B, são 3, 0 e 3, com soma 18. B é mais espalhada, mesmo com a mesma média. O desvio-padrão usa essa ideia.",
                       "rubric": [
-                        "Calculei a média e a mediana antes e depois.",
-                        "Comparei quanto cada uma mudou.",
-                        "Expliquei que a medida muito grande puxa mais a média."
+                        "Usei a distância até a média.",
+                        "Elevei ao quadrado.",
+                        "Disse que a média sozinha não mostra isso."
                       ],
                       "explanation": "A média era 9 e passou a 33,25. A mediana era 8 e passou a 10,5. A média mudou 24,25, e a mediana mudou 2,5. A medida muito grande puxa mais a média."
                     },
@@ -4675,10 +4675,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 2, 4 e 9. Acrescenta-se 102. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
+                    "prompt": "Você vai até uma cidade a 120 km, a 60 km por hora, e volta a 40 km por hora. Qual é a velocidade média da viagem inteira? Explique por que não é 50.",
                     "hints": [
-                      "Ache a média e a mediana antes da nova medida. Depois refaça com ela.",
-                      "Some 2 + 4 + 9 + 102 e divida por 4. Para a mediana, use as duas medidas do meio: 4 e 9."
+                      "Velocidade média é a distância toda dividida pelo tempo todo.",
+                      "Quantas horas leva a ida? E a volta? São 240 km ao todo."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4686,11 +4686,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "A média era 5 e passou a 29,25. A mediana era 4 e passou a 6,5. A média mudou 24,25, e a mediana mudou 2,5. A medida muito grande puxa mais a média.",
+                      "sampleResponse": "A ida leva 2 horas e a volta, 3. São 240 km em 5 horas: 48 km por hora. Não é 50 porque você passa mais tempo na velocidade menor.",
                       "rubric": [
-                        "Calculei a média e a mediana antes e depois.",
-                        "Comparei quanto cada uma mudou.",
-                        "Expliquei que a medida muito grande puxa mais a média."
+                        "Achei os dois tempos.",
+                        "Dividi a distância toda pelo tempo todo.",
+                        "Expliquei por que não é 50."
                       ],
                       "explanation": "A média era 5 e passou a 29,25. A mediana era 4 e passou a 6,5. A média mudou 24,25, e a mediana mudou 2,5. A medida muito grande puxa mais a média."
                     },
@@ -4828,10 +4828,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 3, 5 e 10. Acrescenta-se 103. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
+                    "prompt": "Um grupo de valores tem média 10 e desvio-padrão 2, que mede o quanto eles se espalham. Some 3 a todos e depois dobre todos. O que acontece com a média e com o desvio? Justifique.",
                     "hints": [
-                      "Ache a média e a mediana antes da nova medida. Depois refaça com ela.",
-                      "Some 3 + 5 + 10 + 103 e divida por 4. Para a mediana, use as duas medidas do meio: 5 e 10."
+                      "Somar 3 empurra todos juntos. A distância entre eles muda?",
+                      "Dobrar estica tudo: a média e as distâncias dobram."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4839,11 +4839,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "A média era 6 e passou a 30,25. A mediana era 5 e passou a 7,5. A média mudou 24,25, e a mediana mudou 2,5. A medida muito grande puxa mais a média.",
+                      "sampleResponse": "Somando 3, a média vai a 13 e o desvio fica em 2, porque todos andam juntos. Dobrando, a média vai a 26 e o desvio, a 4.",
                       "rubric": [
-                        "Calculei a média e a mediana antes e depois.",
-                        "Comparei quanto cada uma mudou.",
-                        "Expliquei que a medida muito grande puxa mais a média."
+                        "Disse o que somar faz.",
+                        "Disse o que multiplicar faz.",
+                        "Usei a ideia de distância."
                       ],
                       "explanation": "A média era 6 e passou a 30,25. A mediana era 5 e passou a 7,5. A média mudou 24,25, e a mediana mudou 2,5. A medida muito grande puxa mais a média."
                     },
@@ -4981,10 +4981,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma divisão de um número natural por 6 deixou resto 6. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "prompt": "Hoje é quarta-feira. Que dia da semana será daqui a 1.000.000 de dias? Explique sem fazer a divisão grande.",
                     "hints": [
-                      "Tente formar mais um grupo com o que sobrou.",
-                      "O resto é 6 e cada grupo tem 6. Dá para formar mais um grupo? O que muda no quociente?"
+                      "A semana se repete de 7 em 7. Só importa o resto por 7.",
+                      "1.000 deixa resto 6 por 7. E 1.000.000 é 1.000 × 1.000: multiplique os restos."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4992,11 +4992,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
+                      "sampleResponse": "1.000 = 142 × 7 + 6, resto 6. Então 1.000.000 deixa o mesmo resto que 6 × 6 = 36, que é 1. Um dia depois de quarta é quinta-feira.",
                       "rubric": [
-                        "Disse que o resto precisa ser menor que o divisor.",
-                        "Aumentei o quociente em 1 e refiz o resto.",
-                        "Conferi que o total não mudou."
+                        "Usei só o resto por 7.",
+                        "Multipliquei os restos.",
+                        "Andei os dias que sobraram."
                       ],
                       "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
                     },
@@ -5134,10 +5134,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma divisão de um número natural por 3 deixou resto 3. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "prompt": "Um número deixa resto 2 na divisão por 5 e resto 3 na divisão por 7. Qual é o menor? E quais são os seguintes? Justifique.",
                     "hints": [
-                      "Tente formar mais um grupo com o que sobrou.",
-                      "O resto é 3 e cada grupo tem 3. Dá para formar mais um grupo? O que muda no quociente?"
+                      "Escreva os que deixam resto 3 por 7: 3, 10, 17, 24…",
+                      "Achado o primeiro, some um número que não mude nenhum dos dois restos."
                     ],
                     "kind": "justification",
                     "config": {
@@ -5145,11 +5145,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
+                      "sampleResponse": "17 = 3 × 5 + 2 = 2 × 7 + 3. Somar 35 não muda os restos, porque 35 se divide por 5 e por 7. Os seguintes são 52, 87…",
                       "rubric": [
-                        "Disse que o resto precisa ser menor que o divisor.",
-                        "Aumentei o quociente em 1 e refiz o resto.",
-                        "Conferi que o total não mudou."
+                        "Achei o menor.",
+                        "Expliquei por que o salto é 35.",
+                        "Conferi os dois restos."
                       ],
                       "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
                     },
@@ -5287,10 +5287,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma divisão de um número natural por 4 deixou resto 4. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "prompt": "Nenhum quadrado perfeito deixa resto 2 ou 3 na divisão por 4. Mostre por quê e use isso para decidir se 2.027 é a soma de dois quadrados.",
                     "hints": [
-                      "Tente formar mais um grupo com o que sobrou.",
-                      "O resto é 4 e cada grupo tem 4. Dá para formar mais um grupo? O que muda no quociente?"
+                      "Separe em dois casos: número par e número ímpar.",
+                      "Par: (2k)² = 4k². Ímpar: (2k + 1)² = 4k² + 4k + 1. Que restos aparecem?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -5298,11 +5298,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
+                      "sampleResponse": "Par ao quadrado deixa resto 0 e ímpar ao quadrado deixa resto 1. A soma de dois quadrados deixa 0, 1 ou 2. Como 2.027 deixa resto 3, ele não é soma de dois quadrados.",
                       "rubric": [
-                        "Disse que o resto precisa ser menor que o divisor.",
-                        "Aumentei o quociente em 1 e refiz o resto.",
-                        "Conferi que o total não mudou."
+                        "Separei par e ímpar.",
+                        "Achei os restos possíveis.",
+                        "Usei o resto de 2.027."
                       ],
                       "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
                     },

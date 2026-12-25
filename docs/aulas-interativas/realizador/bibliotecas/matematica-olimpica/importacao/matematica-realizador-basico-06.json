@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma progressão aritmética (PA) começa em 6 e soma sempre 3. Qual é o décimo termo?",
+                    "prompt": "Numa progressão aritmética (PA), soma-se sempre o mesmo número. Uma PA começa em 40 e soma −4 a cada termo. Qual é o décimo termo?",
                     "hints": [
-                      "Do primeiro ao décimo termo são 9 aumentos de 3.",
-                      "Faça 9 × 3 e some o 6 do começo."
+                      "Os primeiros termos são 40, 36, 32… Quantas vezes você tira 4 até o décimo?",
+                      "São 9 vezes. Quanto é 9 × 4? Tire de 40."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,23 +96,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 33.0,
+                      "value": 4.0,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 0,
+                          "feedback": "Você andou 10 vezes. Até o décimo termo são 9."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Esse é o nono termo."
+                        },
+                        {
                           "value": 36,
-                          "feedback": "Você somou 3 dez vezes. O 6 já é o primeiro termo."
+                          "feedback": "Esse é o segundo termo."
                         },
                         {
-                          "value": 30,
-                          "feedback": "30 é o nono termo. Falta um aumento."
-                        },
-                        {
-                          "value": 27,
-                          "feedback": "Você contou os 9 aumentos. Falta somar o 6 do começo."
+                          "value": 76,
+                          "feedback": "Você somou 36. A sequência diminui."
                         }
                       ],
-                      "explanation": "Do primeiro ao décimo termo são 9 aumentos: 6 + 9 × 3 = 33."
+                      "explanation": "40 − 9 × 4 = 40 − 36 = 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -248,10 +252,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma progressão aritmética (PA) começa em 2 e soma sempre 3. Qual é o décimo termo?",
+                    "prompt": "Numa PA, soma-se sempre o mesmo número. O terceiro termo é 11 e o quinto é 19. Qual é o primeiro?",
                     "hints": [
-                      "Do primeiro ao décimo termo são 9 aumentos de 3.",
-                      "Faça 9 × 3 e some o 2 do começo."
+                      "Do terceiro ao quinto termo são 2 passos. Quanto subiu?",
+                      "Subiu 8 em 2 passos, então cada passo vale 4. Volte 2 passos a partir do 11."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -259,27 +263,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 29.0,
+                      "value": 3.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 32,
-                          "feedback": "Você somou 3 dez vezes. O 2 já é o primeiro termo."
+                          "value": 7,
+                          "feedback": "Esse é o segundo termo."
                         },
                         {
-                          "value": 26,
-                          "feedback": "26 é o nono termo. Falta um aumento."
+                          "value": 8,
+                          "feedback": "Essa é a diferença entre o terceiro e o quinto."
                         },
                         {
-                          "value": 27,
-                          "feedback": "Você contou os 9 aumentos. Falta somar o 2 do começo."
+                          "value": 15,
+                          "feedback": "Esse é o quarto termo."
                         },
                         {
-                          "value": 30,
-                          "feedback": "Você fez 10 × 3. A sequência começa em 2."
+                          "value": -5,
+                          "feedback": "O aumento de cada termo é 4, não 8."
                         }
                       ],
-                      "explanation": "Do primeiro ao décimo termo são 9 aumentos: 2 + 9 × 3 = 29."
+                      "explanation": "O passo é (19 − 11) ÷ 2 = 4. Voltando do terceiro: 11 − 4 − 4 = 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -415,30 +419,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma progressão aritmética (PA) começa em 3 e soma sempre 3. Qual é o décimo termo?",
+                    "prompt": "Você guarda R$ 20 em janeiro. A cada mês, guarda R$ 5 a mais que no mês anterior. Quantos reais guarda em dezembro?",
                     "hints": [
-                      "Do primeiro ao décimo termo são 9 aumentos de 3.",
-                      "Faça 9 × 3 e some o 3 do começo."
+                      "De janeiro a dezembro, quantas vezes o valor aumenta?",
+                      "São 11 aumentos de R$ 5. Junte com os R$ 20."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 30.0,
+                      "value": 75.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 33,
-                          "feedback": "Você somou 3 dez vezes. O 3 já é o primeiro termo."
+                          "value": 55,
+                          "feedback": "Faltaram os R$ 20 de janeiro."
                         },
                         {
-                          "value": 27,
-                          "feedback": "27 é o nono termo. Falta um aumento."
+                          "value": 60,
+                          "feedback": "Faltaram os R$ 20 de janeiro e sobrou um aumento."
+                        },
+                        {
+                          "value": 80,
+                          "feedback": "De janeiro a dezembro são 11 aumentos, não 12."
+                        },
+                        {
+                          "value": 570,
+                          "feedback": "Esse é o total do ano. A pergunta é só sobre dezembro."
                         }
                       ],
-                      "explanation": "Do primeiro ao décimo termo são 9 aumentos: 3 + 9 × 3 = 30."
+                      "explanation": "20 + 11 × 5 = R$ 75."
                     },
                     "representationTools": "math-board"
                   }
@@ -738,35 +753,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Some os 8 primeiros números ímpares: 1 + 3 + 5 + ... A soma de n ímpares dá n × n. Quanto dá aqui?",
-                    "hints": ["São 8 números ímpares, então n vale 8.", "Faça 8 × 8."],
+                    "prompt": "Some os números de 1 a 20: 1 + 2 + 3 + … + 20. Quanto dá?",
+                    "hints": [
+                      "Junte o primeiro com o último: 1 + 20. Depois 2 + 19.",
+                      "Cada par soma 21. Quantos pares dá para formar com 20 números?"
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 64.0,
+                      "value": 210.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 15,
-                          "feedback": "15 é o último ímpar da lista. A pergunta é a soma de todos."
+                          "value": 190,
+                          "feedback": "Essa é a soma até 19."
                         },
                         {
-                          "value": 16,
-                          "feedback": "Você dobrou o 8. A conta é 8 vezes 8."
+                          "value": 200,
+                          "feedback": "São 10 pares que somam 21, não 20."
                         },
                         {
-                          "value": 9,
-                          "feedback": "Você somou só os três primeiros. São 8 números."
+                          "value": 400,
+                          "feedback": "Essa é a soma dos 20 primeiros ímpares."
                         },
                         {
-                          "value": 49,
-                          "feedback": "Faltou um número. São 8 ímpares."
+                          "value": 420,
+                          "feedback": "Cada número entrou duas vezes. São 10 pares."
                         }
                       ],
-                      "explanation": "8 × 8 = 64. Os 8 primeiros ímpares formam um quadrado de lado 8."
+                      "explanation": "São 10 pares que somam 21: 10 × 21 = 210."
                     },
                     "representationTools": "math-board"
                   }
@@ -902,31 +920,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Some os 4 primeiros números ímpares: 1 + 3 + 5 + ... A soma de n ímpares dá n × n. Quanto dá aqui?",
-                    "hints": ["São 4 números ímpares, então n vale 4.", "Faça 4 × 4."],
+                    "prompt": "Palitos formam quadrados em fila, e cada quadrado aproveita um lado do anterior. Um quadrado usa 4 palitos, dois usam 7 e três usam 10. Quantos palitos usam 20 quadrados?",
+                    "hints": [
+                      "Depois do primeiro, cada quadrado acrescenta quantos palitos?",
+                      "São 4 no primeiro e 3 em cada um dos outros 19."
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 61.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 7,
-                          "feedback": "7 é o último ímpar da lista. A pergunta é a soma de todos."
+                          "value": 58,
+                          "feedback": "Essa é a conta para 19 quadrados."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Você dobrou o 4. A conta é 4 vezes 4."
+                          "value": 60,
+                          "feedback": "O primeiro quadrado usa 4 palitos, não 3."
                         },
                         {
-                          "value": 9,
-                          "feedback": "Você somou só os três primeiros. São 4 números."
+                          "value": 64,
+                          "feedback": "Essa é a conta para 21 quadrados."
+                        },
+                        {
+                          "value": 80,
+                          "feedback": "Do segundo quadrado em diante, um lado já está pronto."
                         }
                       ],
-                      "explanation": "4 × 4 = 16. Os 4 primeiros ímpares formam um quadrado de lado 4."
+                      "explanation": "4 + 19 × 3 = 61 palitos. A regra é 3 × quadrados + 1."
                     },
                     "representationTools": "math-board"
                   }
@@ -1062,31 +1087,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Some os 5 primeiros números ímpares: 1 + 3 + 5 + ... A soma de n ímpares dá n × n. Quanto dá aqui?",
-                    "hints": ["São 5 números ímpares, então n vale 5.", "Faça 5 × 5."],
+                    "prompt": "Uma progressão geométrica (PG) multiplica sempre pelo mesmo número. Uma PG começa em 3 e dobra a cada termo. Qual é o oitavo termo?",
+                    "hints": [
+                      "Escreva os termos: 3, 6, 12, 24…",
+                      "O quinto termo é 48. Dobre mais 3 vezes."
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 25.0,
+                      "value": 384.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "9 é o último ímpar da lista. A pergunta é a soma de todos."
+                          "value": 17,
+                          "feedback": "Você somou 2 a cada termo. A PG multiplica por 2."
                         },
                         {
-                          "value": 10,
-                          "feedback": "Você dobrou o 5. A conta é 5 vezes 5."
+                          "value": 24,
+                          "feedback": "Você somou 3 a cada termo. A PG multiplica."
                         },
                         {
-                          "value": 16,
-                          "feedback": "Faltou um número. São 5 ímpares."
+                          "value": 192,
+                          "feedback": "Esse é o sétimo termo."
+                        },
+                        {
+                          "value": 768,
+                          "feedback": "Você dobrou 8 vezes. Do 1º ao 8º termo são 7."
                         }
                       ],
-                      "explanation": "5 × 5 = 25. Os 5 primeiros ímpares formam um quadrado de lado 5."
+                      "explanation": "3 × 2⁷ = 3 × 128 = 384."
                     },
                     "representationTools": "math-board"
                   }
@@ -1222,10 +1254,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um dado comum foi lançado e saiu um número par. Qual é a chance de ter saído o 6?",
+                    "prompt": "Dois dados comuns são lançados. Qual é a chance de a soma dar 7? Responda em fração.",
                     "hints": [
-                      "Saiu um número par. Quais números do dado ainda podem ter saído?",
-                      "Podem ter saído 2, 4 ou 6. Quantos desses são o 6?"
+                      "Os dois dados juntos têm 6 × 6 = 36 resultados.",
+                      "Escreva os que somam 7: 1 e 6, 2 e 5, 3 e 4… Depois troque a ordem."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1233,27 +1265,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.3333333333333333,
+                      "value": 0.16666666666666666,
                       "tolerance": 1e-9,
                       "misreads": [
                         {
-                          "value": 0.16666666666666666,
-                          "feedback": "Você contou os seis números do dado. Já sabemos que 1, 3 e 5 não saíram."
+                          "value": 0.09090909090909091,
+                          "feedback": "As somas de 2 a 12 não têm a mesma chance. O 7 sai de vários jeitos."
                         },
                         {
-                          "value": 0.5,
-                          "feedback": "Metade é a chance de sair par. Isso já aconteceu."
+                          "value": 0.08333333333333333,
+                          "feedback": "Conte 2 e 5 como um caso e 5 e 2 como outro."
                         },
                         {
-                          "value": 0.33,
-                          "feedback": "Está perto, mas arredondado. Escreva em fração, com a barra."
-                        },
-                        {
-                          "value": 0.333,
-                          "feedback": "Está perto, mas arredondado. Escreva em fração, com a barra."
+                          "value": 0.19444444444444445,
+                          "feedback": "Conte só os pares de dados que somam 7."
                         }
                       ],
-                      "explanation": "Os pares são 2, 4 e 6. O 6 é um desses três: 1/3."
+                      "explanation": "São 6 resultados com soma 7 em 36: 6/36 = 1/6."
                     },
                     "representationTools": "math-board"
                   }
@@ -1389,10 +1417,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num triângulo retângulo, os catetos são 15 e 20. Qual é o seno do ângulo oposto ao cateto 15?",
+                    "prompt": "Num triângulo retângulo, os lados medem 3, 4 e 5. O seno é o lado em frente ao ângulo dividido pelo lado maior. Qual é o seno do ângulo em frente ao lado 3?",
                     "hints": [
-                      "Ache o lado maior: some 15 × 15 e 20 × 20 e tire a raiz quadrada.",
-                      "O lado maior mede 25. O seno é o lado oposto dividido por ele. Aqui o lado oposto é 15."
+                      "Qual é o lado maior do triângulo?",
+                      "O lado maior é 5 e o que fica em frente ao ângulo é 3. Divida."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1404,19 +1432,23 @@
                       "tolerance": 1e-9,
                       "misreads": [
                         {
+                          "value": 3,
+                          "feedback": "Falta dividir pelo lado maior."
+                        },
+                        {
                           "value": 0.75,
-                          "feedback": "Você dividiu pelo outro cateto. O seno divide pela hipotenusa."
+                          "feedback": "Você dividiu pelo outro lado menor. O seno usa o lado maior."
                         },
                         {
                           "value": 0.8,
-                          "feedback": "Você usou o cateto de 20. O seno usa o lado oposto ao ângulo, que é 15."
+                          "feedback": "Esse é o seno do outro ângulo."
                         },
                         {
                           "value": 1.6666666666666667,
-                          "feedback": "Você inverteu a divisão. A hipotenusa vai embaixo."
+                          "feedback": "Está de cabeça para baixo. O lado maior fica embaixo."
                         }
                       ],
-                      "explanation": "A hipotenusa mede 25. Seno = 15 ÷ 25 = 0,6."
+                      "explanation": "3 dividido por 5: o seno é 3/5, ou 0,6."
                     },
                     "representationTools": "math-board"
                   }
@@ -1552,10 +1584,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num triângulo retângulo, os catetos são 18 e 24. Qual é o seno do ângulo oposto ao cateto 18?",
+                    "prompt": "Num triângulo retângulo, os lados menores medem 5 e 12. Qual é o seno do ângulo em frente ao lado 5?",
                     "hints": [
-                      "Ache o lado maior: some 18 × 18 e 24 × 24 e tire a raiz quadrada.",
-                      "O lado maior mede 30. O seno é o lado oposto dividido por ele. Aqui o lado oposto é 18."
+                      "Ache o lado maior: 5² + 12² = 25 + 144.",
+                      "Dá 169, que é 13 × 13. Divida o lado em frente ao ângulo por 13."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1563,23 +1595,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.6,
+                      "value": 0.38461538461538464,
                       "tolerance": 1e-9,
                       "misreads": [
                         {
-                          "value": 0.75,
-                          "feedback": "Você dividiu pelo outro cateto. O seno divide pela hipotenusa."
+                          "value": 0.4166666666666667,
+                          "feedback": "O seno divide pelo lado maior, que ainda falta achar."
                         },
                         {
-                          "value": 0.8,
-                          "feedback": "Você usou o cateto de 24. O seno usa o lado oposto ao ângulo, que é 18."
+                          "value": 0.9230769230769231,
+                          "feedback": "Esse é o seno do outro ângulo."
                         },
                         {
-                          "value": 1.6666666666666667,
-                          "feedback": "Você inverteu a divisão. A hipotenusa vai embaixo."
+                          "value": 0.29411764705882354,
+                          "feedback": "O lado maior não é 5 + 12. Use os quadrados."
+                        },
+                        {
+                          "value": 2.6,
+                          "feedback": "Está de cabeça para baixo."
                         }
                       ],
-                      "explanation": "A hipotenusa mede 30. Seno = 18 ÷ 30 = 0,6."
+                      "explanation": "O lado maior mede √169 = 13. O seno é 5/13."
                     },
                     "representationTools": "math-board"
                   }
@@ -1715,34 +1751,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num triângulo retângulo, os catetos são 6 e 8. Qual é o seno do ângulo oposto ao cateto 6?",
+                    "prompt": "Uma rampa tem 8 m de comprimento e faz 30° com o chão. O seno de 30° é 1/2. Que altura ela alcança, em metros?",
                     "hints": [
-                      "Ache o lado maior: some 6 × 6 e 8 × 8 e tire a raiz quadrada.",
-                      "O lado maior mede 10. O seno é o lado oposto dividido por ele. Aqui o lado oposto é 6."
+                      "O seno é a altura dividida pela rampa: altura ÷ 8 = 1/2.",
+                      "Que número, dividido por 8, dá 1/2?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "m"
+                      }
                     },
                     "solution": {
-                      "value": 0.6,
+                      "value": 4.0,
                       "tolerance": 1e-9,
                       "misreads": [
                         {
-                          "value": 0.75,
-                          "feedback": "Você dividiu pelo outro cateto. O seno divide pela hipotenusa."
+                          "value": 15,
+                          "feedback": "Você usou o ângulo no lugar do seno."
                         },
                         {
-                          "value": 0.8,
-                          "feedback": "Você usou o cateto de 8. O seno usa o lado oposto ao ângulo, que é 6."
+                          "value": 16,
+                          "feedback": "Você dividiu 8 por 1/2. A altura é menor que a rampa."
                         },
                         {
-                          "value": 1.6666666666666667,
-                          "feedback": "Você inverteu a divisão. A hipotenusa vai embaixo."
+                          "value": 0.5,
+                          "feedback": "Esse é o seno. Falta multiplicar pela rampa."
+                        },
+                        {
+                          "value": 6.93,
+                          "feedback": "Esse é o avanço no chão."
                         }
                       ],
-                      "explanation": "A hipotenusa mede 10. Seno = 6 ÷ 10 = 0,6."
+                      "explanation": "8 × 1/2 = 4 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -1878,10 +1921,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num triângulo retângulo, os catetos são 9 e 12. Qual é o seno do ângulo oposto ao cateto 9?",
+                    "prompt": "Num triângulo retângulo de lados 8, 15 e 17, o cosseno é o lado encostado no ângulo dividido pelo lado maior. Qual é o cosseno do ângulo em frente ao lado 8?",
                     "hints": [
-                      "Ache o lado maior: some 9 × 9 e 12 × 12 e tire a raiz quadrada.",
-                      "O lado maior mede 15. O seno é o lado oposto dividido por ele. Aqui o lado oposto é 9."
+                      "O ângulo fica em frente ao 8. Que lado menor encosta nele?",
+                      "O lado 15 encosta no ângulo. O lado maior é 17."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1889,23 +1932,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.6,
+                      "value": 0.8823529411764706,
                       "tolerance": 1e-9,
                       "misreads": [
                         {
-                          "value": 0.75,
-                          "feedback": "Você dividiu pelo outro cateto. O seno divide pela hipotenusa."
+                          "value": 0.47058823529411764,
+                          "feedback": "Esse é o seno. O cosseno usa o lado encostado no ângulo."
                         },
                         {
-                          "value": 0.8,
-                          "feedback": "Você usou o cateto de 12. O seno usa o lado oposto ao ângulo, que é 9."
+                          "value": 0.5333333333333333,
+                          "feedback": "O cosseno divide pelo lado maior."
                         },
                         {
-                          "value": 1.6666666666666667,
-                          "feedback": "Você inverteu a divisão. A hipotenusa vai embaixo."
+                          "value": 1.1333333333333333,
+                          "feedback": "Está de cabeça para baixo."
+                        },
+                        {
+                          "value": 1.875,
+                          "feedback": "O cosseno divide pelo lado maior."
                         }
                       ],
-                      "explanation": "A hipotenusa mede 15. Seno = 9 ÷ 15 = 0,6."
+                      "explanation": "O lado encostado é 15 e o maior é 17: o cosseno é 15/17."
                     },
                     "representationTools": "math-board"
                   }
@@ -2041,10 +2088,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Saindo do ponto (0,0,0), qual é a distância em linha reta até o ponto (2,3,6)?",
+                    "prompt": "Uma caixa mede 2 m por 3 m por 6 m. Qual é a maior vara reta que cabe dentro dela, em metros?",
                     "hints": [
-                      "Faça 2 × 2, 3 × 3 e 6 × 6.",
-                      "Some 4 + 9 + 36. Que número, vezes ele mesmo, dá esse total?"
+                      "A vara vai de um canto ao canto oposto. Some 2 × 2, 3 × 3 e 6 × 6.",
+                      "4 + 9 + 36 = 49. Que número, vezes ele mesmo, dá 49?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2056,15 +2103,23 @@
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 6,
+                          "feedback": "De um canto ao canto oposto cabe mais que isso."
+                        },
+                        {
                           "value": 11,
-                          "feedback": "Você somou as três medidas. A linha reta é mais curta: some os quadrados e tire a raiz."
+                          "feedback": "Você somou as três medidas. A vara vai em linha reta."
                         },
                         {
                           "value": 49,
-                          "feedback": "49 é o quadrado da distância. Falta tirar a raiz."
+                          "feedback": "Esse é o quadrado da medida. Falta a raiz."
+                        },
+                        {
+                          "value": 6.32,
+                          "feedback": "Você usou só duas medidas."
                         }
                       ],
-                      "explanation": "Raiz de 2²+3²+6²=raiz de 49=7."
+                      "explanation": "4 + 9 + 36 = 49 e 7 × 7 = 49. A vara mede 7 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -2360,31 +2415,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O preço de x cópias, em reais, é f(x)=3x. Quanto custam 6 cópias, ou seja, quanto vale f(6)?",
-                    "hints": ["Ponha 6 no lugar do x.", "3x quer dizer 3 vezes o x. Faça 3 × 6."],
+                    "prompt": "Cada cópia custa R$ 3. Você pagou R$ 42. Quantas cópias fez?",
+                    "hints": [
+                      "10 cópias custam R$ 30. Quanto falta até R$ 42?",
+                      "Faltam R$ 12. Quantas cópias são?"
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 14.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "Você somou. 3x quer dizer 3 vezes x."
+                          "value": 12,
+                          "feedback": "12 cópias custam R$ 36."
                         },
                         {
-                          "value": 36,
-                          "feedback": "No lugar do x entra o 6, e 3x é 3 vezes 6."
+                          "value": 39,
+                          "feedback": "Você tirou uma cópia só."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 é a quantidade de cópias. Falta o preço de cada uma."
+                          "value": 126,
+                          "feedback": "Você multiplicou. Os R$ 42 já são o total."
                         }
                       ],
-                      "explanation": "3×6=18."
+                      "explanation": "42 ÷ 3 = 14 cópias."
                     },
                     "representationTools": "math-board"
                   }
@@ -2520,31 +2578,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O preço de x cópias, em reais, é f(x)=3x. Quanto custam 2 cópias, ou seja, quanto vale f(2)?",
-                    "hints": ["Ponha 2 no lugar do x.", "3x quer dizer 3 vezes o x. Faça 3 × 2."],
+                    "prompt": "Um serviço cobra por hora. 2 horas custam R$ 30 e 4 horas custam R$ 60. Quantos reais custam 7 horas?",
+                    "hints": [
+                      "Quanto custa 1 hora, se 2 custam R$ 30?",
+                      "Cada hora custa R$ 15. Faça para 7 horas."
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 105.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 5,
-                          "feedback": "Você somou. 3x quer dizer 3 vezes x."
+                          "value": 63,
+                          "feedback": "Você somou 3 reais. Cada hora custa mais que isso."
                         },
                         {
-                          "value": 32,
-                          "feedback": "No lugar do x entra o 2, e 3x é 3 vezes 2."
+                          "value": 90,
+                          "feedback": "Esse é o preço de 6 horas."
                         },
                         {
-                          "value": 2,
-                          "feedback": "2 é a quantidade de cópias. Falta o preço de cada uma."
+                          "value": 210,
+                          "feedback": "Os R$ 30 são de 2 horas, não de uma."
                         }
                       ],
-                      "explanation": "3×2=6."
+                      "explanation": "30 ÷ 2 = 15 reais por hora. 7 × 15 = R$ 105."
                     },
                     "representationTools": "math-board"
                   }
@@ -2680,31 +2744,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O preço de x cópias, em reais, é f(x)=3x. Quanto custam 3 cópias, ou seja, quanto vale f(3)?",
-                    "hints": ["Ponha 3 no lugar do x.", "3x quer dizer 3 vezes o x. Faça 3 × 3."],
+                    "prompt": "Um estacionamento cobra R$ 8 pela primeira hora e R$ 3 por hora a mais. Quantos reais custam 5 horas?",
+                    "hints": [
+                      "A primeira hora custa R$ 8. Quantas horas a mais são?",
+                      "São 4 horas a mais, de R$ 3 cada. Junte com os R$ 8."
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 20.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "Você somou. 3x quer dizer 3 vezes x."
+                          "value": 15,
+                          "feedback": "Faltou o preço da primeira hora."
                         },
                         {
-                          "value": 33,
-                          "feedback": "No lugar do x entra o 3, e 3x é 3 vezes 3."
+                          "value": 23,
+                          "feedback": "A primeira hora já está nos R$ 8. Sobram 4 horas a mais."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 é a quantidade de cópias. Falta o preço de cada uma."
+                          "value": 40,
+                          "feedback": "Só a primeira hora custa R$ 8."
+                        },
+                        {
+                          "value": 55,
+                          "feedback": "Você somou 8 + 3 e multiplicou. Só a primeira hora custa R$ 8."
                         }
                       ],
-                      "explanation": "3×3=9."
+                      "explanation": "8 + 4 × 3 = R$ 20."
                     },
                     "representationTools": "math-board"
                   }
@@ -2840,10 +2914,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantas palavras diferentes se formam com as letras A, A e B, usando todas?",
+                    "prompt": "Quantas ordens diferentes têm as letras A, A, B e B, usando todas?",
                     "hints": [
-                      "Escreva uma palavra e mude só o lugar do B.",
-                      "O B pode ficar em quantos lugares diferentes?"
+                      "Escolha em quais 2 das 4 casas ficam os A. Os B ocupam o resto.",
+                      "Com um A na primeira casa, o outro tem 3 lugares. Falta o caso em que B vem primeiro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2851,23 +2925,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 6.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "Você contou os dois A como letras diferentes. Trocar um A pelo outro não muda a palavra."
+                          "value": 4,
+                          "feedback": "Escreva também ABAB e BABA."
                         },
                         {
-                          "value": 2,
-                          "feedback": "Falta uma palavra. Tente pôr o B em outro lugar."
+                          "value": 12,
+                          "feedback": "Você descontou só uma das letras repetidas."
                         },
                         {
-                          "value": 1,
-                          "feedback": "Você achou uma palavra. Mude o B de lugar e escreva outras."
+                          "value": 24,
+                          "feedback": "Trocar um A pelo outro não muda nada. O mesmo vale para os B."
                         }
                       ],
-                      "explanation": "São AAB, ABA e BAA. Trocar um A pelo outro não muda a palavra."
+                      "explanation": "As ordens são AABB, ABAB, ABBA, BAAB, BABA e BBAA: 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -3003,34 +3077,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual número positivo, multiplicado por ele mesmo, dá 25? Ele é a raiz quadrada de 25.",
+                    "prompt": "Uma sala quadrada tem 81 m² de piso. Quantos metros mede cada lado?",
                     "hints": [
-                      "Escolha um número e multiplique por ele mesmo. Deu mais ou menos que 25?",
-                      "1 × 1 dá 1, menos que 25. Aumente de um em um até chegar em 25."
+                      "A área é o lado vezes ele mesmo. Teste 7 × 7.",
+                      "7 × 7 = 49 é pouco. Teste números maiores."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "m"
+                      }
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 9.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 12.5,
-                          "feedback": "Você dividiu por 2. Procure um número que, vezes ele mesmo, dá 25."
+                          "value": 162,
+                          "feedback": "Você dobrou. O lado é menor que 81."
                         },
                         {
-                          "value": 625,
-                          "feedback": "Você fez 25 × 25. O caminho é o contrário."
+                          "value": 20.25,
+                          "feedback": "Você dividiu por 4. Isso serve para o contorno, não para a área."
                         },
                         {
-                          "value": -5,
-                          "feedback": "Multiplicado por ele mesmo também dá 25. A pergunta pede o número positivo."
+                          "value": 40.5,
+                          "feedback": "Você dividiu por 2. O lado vezes ele mesmo dá 81."
                         }
                       ],
-                      "explanation": "5 × 5 = 25. A raiz quadrada de 25 é 5."
+                      "explanation": "9 × 9 = 81. Cada lado mede 9 m, a raiz quadrada de 81."
                     },
                     "representationTools": "math-board"
                   }
@@ -3166,10 +3243,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual número positivo, multiplicado por ele mesmo, dá 36? Ele é a raiz quadrada de 36.",
+                    "prompt": "A raiz quadrada de 50 fica entre dois números inteiros seguidos. Qual é o menor deles?",
                     "hints": [
-                      "Escolha um número e multiplique por ele mesmo. Deu mais ou menos que 36?",
-                      "1 × 1 dá 1, menos que 36. Aumente de um em um até chegar em 36."
+                      "Teste números inteiros vezes eles mesmos: 6 × 6, 7 × 7…",
+                      "7 × 7 = 49 e 8 × 8 = 64. Entre quais está o 50?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3177,23 +3254,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 7.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 18,
-                          "feedback": "Você dividiu por 2. Procure um número que, vezes ele mesmo, dá 36."
+                          "value": 6,
+                          "feedback": "6 × 6 = 36. Ainda dá para subir mais um."
                         },
                         {
-                          "value": 1296,
-                          "feedback": "Você fez 36 × 36. O caminho é o contrário."
+                          "value": 8,
+                          "feedback": "8 × 8 = 64 já passa de 50. Esse é o maior dos dois."
                         },
                         {
-                          "value": -6,
-                          "feedback": "Multiplicado por ele mesmo também dá 36. A pergunta pede o número positivo."
+                          "value": 25,
+                          "feedback": "Essa é a metade de 50. Procure um número que, vezes ele mesmo, chegue perto de 50."
                         }
                       ],
-                      "explanation": "6 × 6 = 36. A raiz quadrada de 36 é 6."
+                      "explanation": "7 × 7 = 49 e 8 × 8 = 64. A raiz de 50 fica entre 7 e 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -3329,30 +3406,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual número positivo, multiplicado por ele mesmo, dá 4? Ele é a raiz quadrada de 4.",
+                    "prompt": "Uma caixa em forma de cubo tem volume de 27 cm³. Quantos centímetros mede cada aresta, ou seja, cada lado?",
                     "hints": [
-                      "Escolha um número e multiplique por ele mesmo. Deu mais ou menos que 4?",
-                      "1 × 1 dá 1, menos que 4. Aumente de um em um até chegar em 4."
+                      "O volume é aresta × aresta × aresta. Teste 2.",
+                      "2 × 2 × 2 = 8 é pouco. Teste o próximo."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "cm"
+                      }
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 3.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 16,
-                          "feedback": "Você fez 4 × 4. O caminho é o contrário."
+                          "value": 9,
+                          "feedback": "Você dividiu por 3. A aresta entra três vezes na multiplicação."
                         },
                         {
-                          "value": -2,
-                          "feedback": "Multiplicado por ele mesmo também dá 4. A pergunta pede o número positivo."
+                          "value": 5.2,
+                          "feedback": "Essa é perto da raiz quadrada. Num cubo são três medidas."
+                        },
+                        {
+                          "value": 13.5,
+                          "feedback": "Você dividiu por 2."
                         }
                       ],
-                      "explanation": "2 × 2 = 4. A raiz quadrada de 4 é 2."
+                      "explanation": "3 × 3 × 3 = 27. A aresta mede 3 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -3488,10 +3572,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual número positivo, multiplicado por ele mesmo, dá 9? Ele é a raiz quadrada de 9.",
+                    "prompt": "√20 × √5 dá um número inteiro. Qual é ele?",
                     "hints": [
-                      "Escolha um número e multiplique por ele mesmo. Deu mais ou menos que 9?",
-                      "1 × 1 dá 1, menos que 9. Aumente de um em um até chegar em 9."
+                      "Raiz vezes raiz é a raiz do produto: √(20 × 5).",
+                      "20 × 5 = 100. Que número, vezes ele mesmo, dá 100?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3499,23 +3583,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 10.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 4.5,
-                          "feedback": "Você dividiu por 2. Procure um número que, vezes ele mesmo, dá 9."
+                          "value": 5,
+                          "feedback": "√25 é 5, mas a conta é de vezes, não de somar."
                         },
                         {
-                          "value": 81,
-                          "feedback": "Você fez 9 × 9. O caminho é o contrário."
+                          "value": 25,
+                          "feedback": "Você somou 20 + 5."
                         },
                         {
-                          "value": -3,
-                          "feedback": "Multiplicado por ele mesmo também dá 9. A pergunta pede o número positivo."
+                          "value": 100,
+                          "feedback": "Esse é o 20 × 5. Falta tirar a raiz."
                         }
                       ],
-                      "explanation": "3 × 3 = 9. A raiz quadrada de 9 é 3."
+                      "explanation": "√20 × √5 = √100 = 10."
                     },
                     "representationTools": "math-board"
                   }

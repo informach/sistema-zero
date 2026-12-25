@@ -131,7 +131,7 @@
           },
           {
             "key": "questao-10",
-            "statement": "Questão 10: Logaritmo e ordem de grandeza.",
+            "statement": "Questão 10: Função por partes.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -139,7 +139,7 @@
           },
           {
             "key": "questao-11",
-            "statement": "Questão 11: Função por partes.",
+            "statement": "Questão 11: Logaritmo e ordem de grandeza.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -187,7 +187,7 @@
           },
           {
             "key": "questao-17",
-            "statement": "Questão 17: Combinações.",
+            "statement": "Questão 17: Gráficos e amostras.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -195,7 +195,7 @@
           },
           {
             "key": "questao-18",
-            "statement": "Questão 18: Restos por 3 e por 5.",
+            "statement": "Questão 18: Distância no espaço.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -219,7 +219,7 @@
           },
           {
             "key": "questao-21",
-            "statement": "Questão 21: Gráficos e amostras.",
+            "statement": "Questão 21: Combinações.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -227,7 +227,7 @@
           },
           {
             "key": "questao-22",
-            "statement": "Questão 22: Distância no espaço.",
+            "statement": "Questão 22: Restos por 3 e por 5.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -423,7 +423,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-58",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:3pts",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-avancado-09:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.1"
@@ -506,7 +506,7 @@
                       "description": "À esquerda, a bicicleta por R$ 1.000 à vista. À direita, a prazo: R$ 500 de entrada hoje e R$ 550 daqui a um mês. Embaixo, a taxa ao mês com um ponto de interrogação.",
                       "desenho": "vcs-parcelas",
                       "valores": {
-                        "vista": "R$ 1000",
+                        "vista": "R$ 1.000",
                         "entrada": "R$ 500 hoje",
                         "parcela": "R$ 550 em 1 mês",
                         "pergunta": "juros ao mês: ?"
@@ -516,7 +516,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-21",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:3pts",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-intermediario-07:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.2"
@@ -608,7 +608,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-44",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:3pts",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-basico-23:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.3"
@@ -696,7 +696,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-64",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:3pts",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-intermediario-19:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.4"
@@ -784,7 +784,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-40",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:3pts",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-intermediario-19:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.5"
@@ -876,7 +876,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-41",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:3pts",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-basico-20:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.6"
@@ -964,7 +964,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-30",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:3pts",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-basico-11:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.7"
@@ -1050,7 +1050,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-29",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:3pts",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-basico-21:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.8"
@@ -1140,7 +1140,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-45",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:3pts",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-intermediario-13:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.9"
@@ -1151,98 +1151,6 @@
               {
                 "key": "questao-10",
                 "title": "Questão 10",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "O logaritmo de 2 na base 10 vale cerca de 0,301. Quantos algarismos tem a escrita decimal de 2⁵⁰?",
-                    "hints": [],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "a",
-                          "label": "15"
-                        },
-                        {
-                          "id": "b",
-                          "label": "50"
-                        },
-                        {
-                          "id": "c",
-                          "label": "3"
-                        },
-                        {
-                          "id": "d",
-                          "label": "16"
-                        },
-                        {
-                          "id": "e",
-                          "label": "17"
-                        },
-                        {
-                          "id": "blank",
-                          "label": "Deixar esta questão em branco"
-                        }
-                      ],
-                      "estimate": {
-                        "bands": ["até 10", "11 a 20", "mais de 20"]
-                      }
-                    },
-                    "solution": {
-                      "answerId": "d",
-                      "feedbackByChoiceId": {
-                        "blank": "Ficou em branco.",
-                        "a": "log 2⁵⁰ ≈ 15,05 diz que 2⁵⁰ ≈ 1,1 × 10¹⁵, e 10¹⁵ já tem 16 algarismos.",
-                        "b": "Achou que cada dobro ganha um algarismo. Dobrar só às vezes muda o número de algarismos.",
-                        "c": "Calculou 2 × 50 = 100, que tem 3 algarismos. 2⁵⁰ é o 2 multiplicado por ele mesmo 50 vezes.",
-                        "e": "Usou 2³ ≈ 10 (50 ÷ 3 ≈ 17). Mas 2³ = 8: a conta passa do valor."
-                      },
-                      "explanation": "Comece por um caso que dá para conferir: 2¹⁰ = 1.024 ≈ 10³. Então 2⁵⁰ = (2¹⁰)⁵ ≈ (10³)⁵ = 10¹⁵, um pouco mais (1,024⁵ ≈ 1,13). 1,13 × 10¹⁵ tem 16 algarismos.",
-                      "errorKindByChoiceId": {
-                        "a": "cases",
-                        "b": "relation",
-                        "c": "relation",
-                        "e": "test"
-                      },
-                      "alternatePath": {
-                        "label": "pelo logaritmo",
-                        "text": "log 2⁵⁰ = 50 · 0,301 = 15,05. Fica entre 15 e 16: 2⁵⁰ está entre 10¹⁵ e 10¹⁶ e tem 15 + 1 = 16 algarismos."
-                      },
-                      "variation": {
-                        "prompt": "E 2¹⁰⁰?",
-                        "answer": "31 algarismos: log 2¹⁰⁰ ≈ 30,1."
-                      },
-                      "estimateBand": 1,
-                      "whereItAppears": "Ao estimar o tamanho de números enormes, como quantas combinações tem uma senha longa, sem fazer a conta inteira."
-                    },
-                    "figure": {
-                      "kind": "explorador",
-                      "title": "Os algarismos de 2⁵⁰",
-                      "description": "O número 2⁵⁰ escrito com casas vazias, sem dizer quantas, e o dado: log 2 ≈ 0,301.",
-                      "desenho": "vcs-algarismos",
-                      "valores": {
-                        "numero": "2⁵⁰",
-                        "dado": "log 2 ≈ 0,301",
-                        "pergunta": "quantos algarismos?"
-                      }
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "realizador-aula-68",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:3pts",
-                  "purpose": "assessment",
-                  "domain": "common",
-                  "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.10"
-                },
-                "criterionKeys": ["questao-10"],
-                "assets": []
-              },
-              {
-                "key": "questao-11",
-                "title": "Questão 11",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
@@ -1325,7 +1233,99 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-35",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:4pts",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-intermediario-16:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.10"
+                },
+                "criterionKeys": ["questao-10"],
+                "assets": []
+              },
+              {
+                "key": "questao-11",
+                "title": "Questão 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O logaritmo de 2 na base 10 vale cerca de 0,301. Quantos algarismos tem a escrita decimal de 2⁵⁰?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "15"
+                        },
+                        {
+                          "id": "b",
+                          "label": "50"
+                        },
+                        {
+                          "id": "c",
+                          "label": "3"
+                        },
+                        {
+                          "id": "d",
+                          "label": "16"
+                        },
+                        {
+                          "id": "e",
+                          "label": "17"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["até 10", "11 a 20", "mais de 20"]
+                      }
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "log 2⁵⁰ ≈ 15,05 diz que 2⁵⁰ ≈ 1,1 × 10¹⁵, e 10¹⁵ já tem 16 algarismos.",
+                        "b": "Achou que cada dobro ganha um algarismo. Dobrar só às vezes muda o número de algarismos.",
+                        "c": "Calculou 2 × 50 = 100, que tem 3 algarismos. 2⁵⁰ é o 2 multiplicado por ele mesmo 50 vezes.",
+                        "e": "Usou 2³ ≈ 10 (50 ÷ 3 ≈ 17). Mas 2³ = 8: a conta passa do valor."
+                      },
+                      "explanation": "Comece por um caso que dá para conferir: 2¹⁰ = 1.024 ≈ 10³. Então 2⁵⁰ = (2¹⁰)⁵ ≈ (10³)⁵ = 10¹⁵, um pouco mais (1,024⁵ ≈ 1,13). 1,13 × 10¹⁵ tem 16 algarismos.",
+                      "errorKindByChoiceId": {
+                        "a": "cases",
+                        "b": "relation",
+                        "c": "relation",
+                        "e": "test"
+                      },
+                      "alternatePath": {
+                        "label": "pelo logaritmo",
+                        "text": "log 2⁵⁰ = 50 · 0,301 = 15,05. Fica entre 15 e 16: 2⁵⁰ está entre 10¹⁵ e 10¹⁶ e tem 15 + 1 = 16 algarismos."
+                      },
+                      "variation": {
+                        "prompt": "E 2¹⁰⁰?",
+                        "answer": "31 algarismos: log 2¹⁰⁰ ≈ 30,1."
+                      },
+                      "estimateBand": 1,
+                      "whereItAppears": "Ao estimar o tamanho de números enormes, como quantas combinações tem uma senha longa, sem fazer a conta inteira."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Os algarismos de 2⁵⁰",
+                      "description": "O número 2⁵⁰ escrito com casas vazias, sem dizer quantas, e o dado: log 2 ≈ 0,301.",
+                      "desenho": "vcs-algarismos",
+                      "valores": {
+                        "numero": "2⁵⁰",
+                        "dado": "log 2 ≈ 0,301",
+                        "pergunta": "quantos algarismos?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-68",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-avancado-17:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.11"
@@ -1413,7 +1413,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-63",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:4pts",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-basico-17:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.12"
@@ -1505,7 +1505,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-33",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:4pts",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-avancado-18:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.13"
@@ -1594,7 +1594,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-66",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:4pts",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-basico-24:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.14"
@@ -1610,30 +1610,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De um farol, um barco está a 5 km e outro a 8 km, e as duas direções formam 60°. Qual é a distância entre os barcos?",
+                    "prompt": "De um farol, um barco está a 7 km e outro a 15 km, e as duas direções formam 60°. Qual é a distância entre os barcos?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "cerca de 9,4 km"
+                          "label": "cerca de 16,6 km"
                         },
                         {
                           "id": "b",
-                          "label": "13 km"
+                          "label": "22 km"
                         },
                         {
                           "id": "c",
-                          "label": "7 km"
+                          "label": "13 km"
                         },
                         {
                           "id": "d",
-                          "label": "cerca de 11,4 km"
+                          "label": "cerca de 19,5 km"
                         },
                         {
                           "id": "e",
-                          "label": "6,5 km"
+                          "label": "11 km"
                         },
                         {
                           "id": "blank",
@@ -1641,19 +1641,19 @@
                         }
                       ],
                       "estimate": {
-                        "bands": ["menos de 5 km", "5 a 8 km", "mais de 8 km"]
+                        "bands": ["menos de 8 km", "8 a 15 km", "mais de 15 km"]
                       }
                     },
                     "solution": {
                       "answerId": "c",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Usou Pitágoras: 5² + 8² = 89. O ângulo é 60°, não 90°.",
-                        "b": "Somou as distâncias. Isso só valeria com os barcos em direções opostas: o terceiro lado é menor que 5 + 8.",
-                        "d": "Trocou o sinal: somou 2 · 5 · 8 · cos 60° em vez de subtrair (√129).",
-                        "e": "Fez a média de 5 e 8. O terceiro lado depende do ângulo."
+                        "a": "Usou Pitágoras: 7² + 15² = 274. O ângulo é 60°, não 90°.",
+                        "b": "Somou as distâncias. Isso só valeria com os barcos em direções opostas: o terceiro lado é menor que 7 + 15.",
+                        "d": "Trocou o sinal: somou 2 · 7 · 15 · cos 60° em vez de subtrair (√379).",
+                        "e": "Fez a média de 7 e 15. O terceiro lado depende do ângulo."
                       },
-                      "explanation": "Baixe a altura do barco de 5 km sobre a direção do outro. Com 60°, o pé fica a 5 · cos 60° = 2,5 km do farol, e a altura mede 5 · sen 60° ≈ 4,33 km. Sobram 8 − 2,5 = 5,5 km. Distância: √(5,5² + 4,33²) ≈ √(30,25 + 18,75) = √49 = 7 km.",
+                      "explanation": "Baixe a altura do barco de 7 km sobre a direção do outro. Com 60°, o pé fica a 7 · cos 60° = 3,5 km do farol, e a altura mede 7 · sen 60° ≈ 6,06 km. Sobram 15 − 3,5 = 11,5 km. Distância: √(11,5² + 6,06²) ≈ √(132,25 + 36,75) = √169 = 13 km.",
                       "errorKindByChoiceId": {
                         "a": "relation",
                         "b": "test",
@@ -1662,11 +1662,11 @@
                       },
                       "alternatePath": {
                         "label": "pela lei dos cossenos",
-                        "text": "d² = 5² + 8² − 2 · 5 · 8 · cos 60° = 25 + 64 − 40 = 49, d = 7 km."
+                        "text": "d² = 7² + 15² − 2 · 7 · 15 · cos 60° = 49 + 225 − 105 = 169, d = 13 km."
                       },
                       "variation": {
                         "prompt": "E se o ângulo fosse 120°?",
-                        "answer": "Cerca de 11,4 km: d² = 89 + 40 = 129. O ângulo maior afasta os barcos."
+                        "answer": "Cerca de 19,5 km: d² = 274 + 105 = 379. O ângulo maior afasta os barcos."
                       },
                       "estimateBand": 1,
                       "whereItAppears": "Ao calcular a distância entre dois pontos vistos de um mesmo lugar, como dois barcos a partir de um farol."
@@ -1674,10 +1674,10 @@
                     "figure": {
                       "kind": "explorador",
                       "title": "O farol e os dois barcos",
-                      "description": "Um farol e duas linhas até dois barcos, uma de 5 km e outra de 8 km, com 60° entre elas, fora de escala. A distância entre os barcos, tracejada, tem um ponto de interrogação.",
+                      "description": "Um farol e duas linhas até dois barcos, uma de 7 km e outra de 15 km, com 60° entre elas, fora de escala. A distância entre os barcos, tracejada, tem um ponto de interrogação.",
                       "desenho": "vcs-farol",
                       "valores": {
-                        "lados": ["5 km", "8 km"],
+                        "lados": ["7 km", "15 km"],
                         "angulo": "60°",
                         "pergunta": "?"
                       }
@@ -1686,7 +1686,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-44",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:4pts",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-intermediario-23:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.15"
@@ -1778,7 +1778,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-36",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:4pts",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-intermediario-08:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.16"
@@ -1794,79 +1794,83 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Marcam-se 8 pontos numa circunferência. Quantos quadriláteros têm os quatro vértices entre esses pontos?",
+                    "prompt": "Num site de jogos, 8 mil de 10 mil visitantes jogam mais de 2 h por dia. Entre 200 alunos sorteados numa escola, 30. Quanto estimar para a escola?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "1.680"
+                          "label": "80%"
                         },
                         {
                           "id": "b",
-                          "label": "56"
+                          "label": "cerca de 79%"
                         },
                         {
                           "id": "c",
-                          "label": "32"
+                          "label": "47,5%"
                         },
                         {
                           "id": "d",
-                          "label": "70"
+                          "label": "30%"
                         },
                         {
                           "id": "e",
-                          "label": "35"
+                          "label": "15%"
                         },
                         {
                           "id": "blank",
                           "label": "Deixar esta questão em branco"
                         }
-                      ]
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 25%", "25% a 60%", "mais de 60%"]
+                      }
                     },
                     "solution": {
-                      "answerId": "d",
+                      "answerId": "e",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Contou a ordem dos vértices: 8 · 7 · 6 · 5. Os mesmos 4 pontos formam um só quadrilátero.",
-                        "b": "Contou triângulos, C(8, 3) = 56.",
-                        "c": "Multiplicou 8 por 4.",
-                        "e": "Fixou um dos pontos: C(7, 3) = 35 conta só os quadriláteros que usam esse ponto."
+                        "a": "Usou a pesquisa do site: quem responde lá gosta de jogos e não é da escola. Amostra maior não corrige quem foi escolhido.",
+                        "b": "Juntou as duas pesquisas (8.030 de 10.200). Misturar a amostra viciada com a sorteada estraga a sorteada.",
+                        "c": "Fez a média de 80% e 15%. O site não fala da escola.",
+                        "d": "Leu 30 alunos como 30%. São 30 de 200."
                       },
-                      "explanation": "Cada escolha de 4 pontos dá exatamente um quadrilátero. Com ordem, são 8 · 7 · 6 · 5 = 1.680; cada grupo de 4 aparece 4! = 24 vezes nessa conta: 1.680 ÷ 24 = 70.",
+                      "explanation": "Pergunte primeiro quem foi ouvido. No site, só visitantes que quiseram responder: dizem algo sobre eles, não sobre a escola. Na escola, 200 sorteados: 30 de 200 = 15%.",
                       "errorKindByChoiceId": {
                         "a": "relation",
-                        "b": "question",
+                        "b": "cases",
                         "c": "relation",
-                        "e": "cases"
+                        "d": "test"
                       },
                       "alternatePath": {
-                        "label": "por um ponto",
-                        "text": "Separe os que usam o ponto 1 e os que não usam: C(7, 3) + C(7, 4) = 35 + 35 = 70."
+                        "label": "pela fração",
+                        "text": "30/200 = 15/100 = 15%. Os 80% do site ficam de fora porque a amostra não foi sorteada entre os alunos."
                       },
                       "variation": {
-                        "prompt": "E com 9 pontos?",
-                        "answer": "126: C(9, 4) = 9 · 8 · 7 · 6 ÷ 24."
+                        "prompt": "E se os 200 fossem os alunos na sala de informática no intervalo?",
+                        "answer": "A estimativa perde a força: quem está ali pode jogar mais que os outros. A amostra precisa ser sorteada entre todos."
                       },
-                      "whereItAppears": "Ao contar grupos em que a ordem não importa, como as comissões possíveis de 4 pessoas entre 8 colegas."
+                      "estimateBand": 0,
+                      "whereItAppears": "Ao desconfiar de uma pesquisa feita só com quem já se interessa pelo tema e preferir uma amostra sorteada."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "Oito pontos na circunferência",
-                      "description": "Uma circunferência com 8 pontos marcados e um quadrilátero de exemplo com vértices em quatro deles.",
-                      "desenho": "vcs-pontos-circulo",
+                      "title": "Duas pesquisas",
+                      "description": "Dois quadros. No site de jogos, quem quis responder: 8 mil de 10 mil jogam mais de 2 horas por dia. Na escola, 200 alunos sorteados: 30 jogam. Embaixo, a estimativa para a escola em interrogação.",
+                      "desenho": "vcs-pesquisas",
                       "valores": {
-                        "pontos": 8,
-                        "exemplo": [0, 2, 3, 6],
-                        "pergunta": "quantos quadriláteros?"
+                        "site": ["site de jogos", "quem quis responder", "8 mil de 10 mil"],
+                        "escola": ["escola", "200 alunos sorteados", "30 de 200"],
+                        "pergunta": "na escola: ?%"
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "realizador-aula-38",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:4pts",
+                  "skillKey": "realizador-aula-58",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-intermediario-10:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.17"
@@ -1882,30 +1886,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Arrumando figurinhas em grupos de 3, sobram 2; em grupos de 5, sobram 4. Quantas sobram em grupos de 15?",
+                    "prompt": "Um drone vai em linha reta do ponto (1, 2, 3) ao ponto (4, 6, 15), com coordenadas em metros. Quantos metros ele voa?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "6"
+                          "label": "5 m"
                         },
                         {
                           "id": "b",
-                          "label": "8"
+                          "label": "13 m"
                         },
                         {
                           "id": "c",
-                          "label": "2"
+                          "label": "19 m"
                         },
                         {
                           "id": "d",
-                          "label": "29"
+                          "label": "12 m"
                         },
                         {
                           "id": "e",
-                          "label": "14"
+                          "label": "cerca de 20,3 m"
                         },
                         {
                           "id": "blank",
@@ -1914,46 +1918,47 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "e",
+                      "answerId": "b",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Somou os restos. Com 6 figurinhas, em grupos de 3 não sobra nada.",
-                        "b": "Multiplicou os restos. Com 8, em grupos de 5 sobram 3, não 4.",
-                        "c": "Ficou só com o resto por 3. Com 2, em grupos de 5 sobram 2.",
-                        "d": "29 cumpre as duas condições, mas é um total possível, não o resto: 29 = 15 + 14."
+                        "a": "Esqueceu a altura: √(3² + 4²) = 5 é só o deslocamento no chão.",
+                        "c": "Somou 3 + 4 + 12: é o caminho em escada, pelas três direções. A reta é mais curta.",
+                        "d": "12 m é só a subida.",
+                        "e": "Usou as somas das coordenadas, (5, 8, 18), em vez das diferenças."
                       },
-                      "explanation": "Liste os totais que sobram 4 em grupos de 5: 4, 9, 14, 19, 24, 29… Teste grupos de 3: 4 sobra 1, 9 sobra 0, 14 sobra 2. O 14 serve, e o próximo é 14 + 15 = 29. Em grupos de 15, sobram 14.",
+                      "explanation": "Ache quanto ele anda em cada direção: 3, 4 e 12. No chão, 3 e 4 dão √(9 + 16) = 5. Com a subida de 12: √(5² + 12²) = √169 = 13 m.",
                       "errorKindByChoiceId": {
-                        "a": "relation",
-                        "b": "test",
-                        "c": "test",
-                        "d": "question"
+                        "a": "cases",
+                        "c": "relation",
+                        "d": "question",
+                        "e": "relation"
                       },
                       "alternatePath": {
-                        "label": "pelo que falta",
-                        "text": "Sobrar 2 em grupos de 3 é faltar 1 para fechar um grupo; sobrar 4 em grupos de 5 também. Com mais uma figurinha fecham grupos de 3 e de 5, logo de 15. Então sobram 15 − 1 = 14."
+                        "label": "em símbolos",
+                        "text": "d = √(3² + 4² + 12²) = √(9 + 16 + 144) = √169 = 13."
                       },
                       "variation": {
-                        "prompt": "E se em grupos de 5 sobrassem 3?",
-                        "answer": "8: 8 sobra 2 em grupos de 3 e 3 em grupos de 5."
+                        "prompt": "E se ele fosse até (7, 10, 27)?",
+                        "answer": "26 m: as diferenças dobram (6, 8, 24), e a distância também."
                       },
-                      "whereItAppears": "Ao embalar itens em lotes de tamanhos diferentes e prever o que sobra em cada arrumação."
+                      "whereItAppears": "Ao calcular o comprimento de um cabo, de um duto ou de um voo de drone entre dois pontos em alturas diferentes."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "Grupos de 3, de 5 e de 15",
-                      "description": "Duas fileiras de figurinhas, sem o total: em grupos de 3 sobram 2; em grupos de 5 sobram 4. Embaixo, grupos de 15 com as que sobram em interrogação.",
-                      "desenho": "vcs-grupos",
+                      "title": "O voo do drone",
+                      "description": "Eixos x, y e z em perspectiva, o ponto de partida (1, 2, 3) e o de chegada (4, 6, 15), ligados por uma reta tracejada com um ponto de interrogação.",
+                      "desenho": "vcs-drone",
                       "valores": {
-                        "linhas": ["grupos de 3: sobram 2", "grupos de 5: sobram 4"],
-                        "pergunta": "grupos de 15: sobram ?"
+                        "de": "(1, 2, 3)",
+                        "ate": "(4, 6, 15)",
+                        "pergunta": "? m"
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "realizador-aula-56",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:4pts",
+                  "skillKey": "realizador-aula-65",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-intermediario-24:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.18"
@@ -2045,7 +2050,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-45",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:4pts",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-basico-13:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.19"
@@ -2151,7 +2156,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-44",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:4pts",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-avancado-18:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.20"
@@ -2167,83 +2172,79 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num site de jogos, 8 mil de 10 mil visitantes jogam mais de 2 h por dia. Entre 200 alunos sorteados numa escola, 30. Quanto estimar para a escola?",
+                    "prompt": "Marcam-se 8 pontos numa circunferência. Quantos quadriláteros têm os quatro vértices entre esses pontos?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "80%"
+                          "label": "1.680"
                         },
                         {
                           "id": "b",
-                          "label": "cerca de 79%"
+                          "label": "56"
                         },
                         {
                           "id": "c",
-                          "label": "47,5%"
+                          "label": "32"
                         },
                         {
                           "id": "d",
-                          "label": "30%"
+                          "label": "70"
                         },
                         {
                           "id": "e",
-                          "label": "15%"
+                          "label": "35"
                         },
                         {
                           "id": "blank",
                           "label": "Deixar esta questão em branco"
                         }
-                      ],
-                      "estimate": {
-                        "bands": ["menos de 25%", "25% a 60%", "mais de 60%"]
-                      }
+                      ]
                     },
                     "solution": {
-                      "answerId": "e",
+                      "answerId": "d",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Usou a pesquisa do site: quem responde lá gosta de jogos e não é da escola. Amostra maior não corrige quem foi escolhido.",
-                        "b": "Juntou as duas pesquisas (8.030 de 10.200). Misturar a amostra viciada com a sorteada estraga a sorteada.",
-                        "c": "Fez a média de 80% e 15%. O site não fala da escola.",
-                        "d": "Leu 30 alunos como 30%. São 30 de 200."
+                        "a": "Contou a ordem dos vértices: 8 · 7 · 6 · 5. Os mesmos 4 pontos formam um só quadrilátero.",
+                        "b": "Contou triângulos, C(8, 3) = 56.",
+                        "c": "Multiplicou 8 por 4.",
+                        "e": "Fixou um dos pontos: C(7, 3) = 35 conta só os quadriláteros que usam esse ponto."
                       },
-                      "explanation": "Pergunte primeiro quem foi ouvido. No site, só visitantes que quiseram responder: dizem algo sobre eles, não sobre a escola. Na escola, 200 sorteados: 30 de 200 = 15%.",
+                      "explanation": "Cada escolha de 4 pontos dá exatamente um quadrilátero. Com ordem, são 8 · 7 · 6 · 5 = 1.680; cada grupo de 4 aparece 4! = 24 vezes nessa conta: 1.680 ÷ 24 = 70.",
                       "errorKindByChoiceId": {
                         "a": "relation",
-                        "b": "cases",
+                        "b": "question",
                         "c": "relation",
-                        "d": "test"
+                        "e": "cases"
                       },
                       "alternatePath": {
-                        "label": "pela fração",
-                        "text": "30/200 = 15/100 = 15%. Os 80% do site ficam de fora porque a amostra não foi sorteada entre os alunos."
+                        "label": "por um ponto",
+                        "text": "Separe os que usam o ponto 1 e os que não usam: C(7, 3) + C(7, 4) = 35 + 35 = 70."
                       },
                       "variation": {
-                        "prompt": "E se os 200 fossem os alunos na sala de informática no intervalo?",
-                        "answer": "A estimativa perde a força: quem está ali pode jogar mais que os outros. A amostra precisa ser sorteada entre todos."
+                        "prompt": "E com 9 pontos?",
+                        "answer": "126: C(9, 4) = 9 · 8 · 7 · 6 ÷ 24."
                       },
-                      "estimateBand": 0,
-                      "whereItAppears": "Ao desconfiar de uma pesquisa feita só com quem já se interessa pelo tema e preferir uma amostra sorteada."
+                      "whereItAppears": "Ao contar grupos em que a ordem não importa, como as comissões possíveis de 4 pessoas entre 8 colegas."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "Duas pesquisas",
-                      "description": "Dois quadros. No site de jogos, quem quis responder: 8 mil de 10 mil jogam mais de 2 horas por dia. Na escola, 200 alunos sorteados: 30 jogam. Embaixo, a estimativa para a escola em interrogação.",
-                      "desenho": "vcs-pesquisas",
+                      "title": "Oito pontos na circunferência",
+                      "description": "Uma circunferência com 8 pontos marcados e um quadrilátero de exemplo com vértices em quatro deles.",
+                      "desenho": "vcs-pontos-circulo",
                       "valores": {
-                        "site": ["site de jogos", "quem quis responder", "8 mil de 10 mil"],
-                        "escola": ["escola", "200 alunos sorteados", "30 de 200"],
-                        "pergunta": "na escola: ?%"
+                        "pontos": 8,
+                        "exemplo": [0, 2, 3, 6],
+                        "pergunta": "quantos quadriláteros?"
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "realizador-aula-58",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:5pts",
+                  "skillKey": "realizador-aula-38",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-intermediario-11:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.21"
@@ -2259,30 +2260,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um drone vai em linha reta do ponto (1, 2, 3) ao ponto (4, 6, 15), com coordenadas em metros. Quantos metros ele voa?",
+                    "prompt": "Arrumando figurinhas em grupos de 3, sobram 2; em grupos de 5, sobram 4. Quantas sobram em grupos de 15?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "5 m"
+                          "label": "6"
                         },
                         {
                           "id": "b",
-                          "label": "13 m"
+                          "label": "8"
                         },
                         {
                           "id": "c",
-                          "label": "19 m"
+                          "label": "2"
                         },
                         {
                           "id": "d",
-                          "label": "12 m"
+                          "label": "29"
                         },
                         {
                           "id": "e",
-                          "label": "cerca de 20,3 m"
+                          "label": "14"
                         },
                         {
                           "id": "blank",
@@ -2291,47 +2292,46 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "b",
+                      "answerId": "e",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Esqueceu a altura: √(3² + 4²) = 5 é só o deslocamento no chão.",
-                        "c": "Somou 3 + 4 + 12: é o caminho em escada, pelas três direções. A reta é mais curta.",
-                        "d": "12 m é só a subida.",
-                        "e": "Usou as somas das coordenadas, (5, 8, 18), em vez das diferenças."
+                        "a": "Somou os restos. Com 6 figurinhas, em grupos de 3 não sobra nada.",
+                        "b": "Multiplicou os restos. Com 8, em grupos de 5 sobram 3, não 4.",
+                        "c": "Ficou só com o resto por 3. Com 2, em grupos de 5 sobram 2.",
+                        "d": "29 cumpre as duas condições, mas é um total possível, não o resto: 29 = 15 + 14."
                       },
-                      "explanation": "Ache quanto ele anda em cada direção: 3, 4 e 12. No chão, 3 e 4 dão √(9 + 16) = 5. Com a subida de 12: √(5² + 12²) = √169 = 13 m.",
+                      "explanation": "Liste os totais que sobram 4 em grupos de 5: 4, 9, 14, 19, 24, 29… Teste grupos de 3: 4 sobra 1, 9 sobra 0, 14 sobra 2. O 14 serve, e o próximo é 14 + 15 = 29. Em grupos de 15, sobram 14.",
                       "errorKindByChoiceId": {
-                        "a": "cases",
-                        "c": "relation",
-                        "d": "question",
-                        "e": "relation"
+                        "a": "relation",
+                        "b": "test",
+                        "c": "test",
+                        "d": "question"
                       },
                       "alternatePath": {
-                        "label": "em símbolos",
-                        "text": "d = √(3² + 4² + 12²) = √(9 + 16 + 144) = √169 = 13."
+                        "label": "pelo que falta",
+                        "text": "Sobrar 2 em grupos de 3 é faltar 1 para fechar um grupo; sobrar 4 em grupos de 5 também. Com mais uma figurinha fecham grupos de 3 e de 5, logo de 15. Então sobram 15 − 1 = 14."
                       },
                       "variation": {
-                        "prompt": "E se ele fosse até (7, 10, 27)?",
-                        "answer": "26 m: as diferenças dobram (6, 8, 24), e a distância também."
+                        "prompt": "E se em grupos de 5 sobrassem 3?",
+                        "answer": "8: 8 sobra 2 em grupos de 3 e 3 em grupos de 5."
                       },
-                      "whereItAppears": "Ao calcular o comprimento de um cabo, de um duto ou de um voo de drone entre dois pontos em alturas diferentes."
+                      "whereItAppears": "Ao embalar itens em lotes de tamanhos diferentes e prever o que sobra em cada arrumação."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "O voo do drone",
-                      "description": "Eixos x, y e z em perspectiva, o ponto de partida (1, 2, 3) e o de chegada (4, 6, 15), ligados por uma reta tracejada com um ponto de interrogação.",
-                      "desenho": "vcs-drone",
+                      "title": "Grupos de 3, de 5 e de 15",
+                      "description": "Duas fileiras de figurinhas, sem o total: em grupos de 3 sobram 2; em grupos de 5 sobram 4. Embaixo, grupos de 15 com as que sobram em interrogação.",
+                      "desenho": "vcs-grupos",
                       "valores": {
-                        "de": "(1, 2, 3)",
-                        "ate": "(4, 6, 15)",
-                        "pergunta": "? m"
+                        "linhas": ["grupos de 3: sobram 2", "grupos de 5: sobram 4"],
+                        "pergunta": "grupos de 15: sobram ?"
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "realizador-aula-65",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:5pts",
+                  "skillKey": "realizador-aula-56",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-avancado-04:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.22"
@@ -2427,7 +2427,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-35",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:5pts",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-avancado-07:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.23"
@@ -2515,7 +2515,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-42",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:5pts",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-avancado-12:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.24"
@@ -2607,7 +2607,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-32",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:5pts",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-avancado-02:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.25"
@@ -2695,7 +2695,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-67",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:5pts",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-intermediario-11:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.26"
@@ -2783,7 +2783,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-40",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:5pts",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-avancado-19:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.27"
@@ -2870,7 +2870,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-28",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:5pts",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-intermediario-21:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.28"
@@ -2929,7 +2929,7 @@
                         "d": "Andou em L: 3 m até o rio, 6 m pela margem e 5 m até B.",
                         "e": "Escolheu o ponto do meio da margem. É perto do menor, mas o melhor ponto fica mais perto de A."
                       },
-                      "explanation": "Teste pontos da margem, medidos a partir do pé de A: em 0 m, o caminho dá 3 + √61 ≈ 10,8; em 3 m, ≈ 10,1; em 2 m, ≈ 10,01. O menor fica perto de 2 m e vale 10 m, como o espelho confirma.",
+                      "explanation": "Teste pontos da margem, medidos a partir do pé de A: em 0 m, o caminho dá 3 + √61 ≈ 10,8; em 3 m, ≈ 10,1; em 2 m, ≈ 10,01; em 2,25 m, 3,75 + 6,25 = 10. O menor vale 10 m.",
                       "errorKindByChoiceId": {
                         "a": "test",
                         "b": "question",
@@ -2938,7 +2938,7 @@
                       },
                       "alternatePath": {
                         "label": "pelo espelho",
-                        "text": "Reflita B no rio: B′ fica 5 m do outro lado. Todo caminho A → rio → B mede o mesmo que A → rio → B′, e o mais curto até B′ é a reta: √(6² + (3 + 5)²) = √100 = 10 m."
+                        "text": "Reflita B no rio: B′ fica 5 m do outro lado. Ir de A ao rio e a B tem o mesmo tamanho que ir de A ao rio e a B′. O menor é a linha reta de A a B′: √(6² + 8²) = 10 m."
                       },
                       "variation": {
                         "prompt": "E se B estivesse a 3 m do rio, como A?",
@@ -2963,7 +2963,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-52",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:5pts",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-intermediario-15:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.29"
@@ -3050,7 +3050,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-47",
-                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:5pts",
+                  "problemFamilyKey": "simulado-realizador:olimpica:canguru-s:treino-basico-12:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-canguru-s.30"

@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma divisão de um número natural por 5 deixou resto 5. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "prompt": "Multiplique 1 × 2 × 3 × … × 30. Em quantos zeros termina o resultado? Explique sem fazer a conta.",
                     "hints": [
-                      "Tente formar mais um grupo com o que sobrou.",
-                      "O resto é 5 e cada grupo tem 5. Dá para formar mais um grupo? O que muda no quociente?"
+                      "Cada zero no fim vem de um 2 com um 5. Há muitos 2. Conte os 5.",
+                      "Os múltiplos de 5 até 30 dão um 5 cada. O 25 dá dois."
                     ],
                     "kind": "justification",
                     "config": {
@@ -96,11 +96,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
+                      "sampleResponse": "Os múltiplos de 5 são 5, 10, 15, 20, 25 e 30: 6 números. O 25 tem dois fatores 5. São 7 fatores 5, e há 2 de sobra: 7 zeros.",
                       "rubric": [
-                        "Disse que o resto precisa ser menor que o divisor.",
-                        "Aumentei o quociente em 1 e refiz o resto.",
-                        "Conferi que o total não mudou."
+                        "Disse de onde vem cada zero.",
+                        "Contei os fatores 5.",
+                        "Lembrei do 25."
                       ],
                       "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
                     },
@@ -238,10 +238,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita medida em blocos pequenos tem medida 12. A mesma fita mede 6 blocos grandes. O que se pode concluir sobre as unidades, se não há espaços nem sobreposição?",
+                    "prompt": "A cidade A tem 120.000 pessoas em 300 km². A cidade B tem 90.000 pessoas em 150 km². Qual tem mais gente por espaço? Explique por que o total de pessoas não basta.",
                     "hints": [
-                      "Junte blocos pequenos até ficarem do tamanho de um grande.",
-                      "12 blocos pequenos medem o mesmo que 6 grandes. Quantos pequenos cabem em 1 grande?"
+                      "Ache quantas pessoas há em cada quilômetro quadrado.",
+                      "Divida as pessoas pela área em cada cidade e compare."
                     ],
                     "kind": "justification",
                     "config": {
@@ -249,11 +249,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Um bloco grande equivale a dois pequenos. O comprimento é o mesmo; a quantidade de unidades varia inversamente com o tamanho de cada unidade.",
+                      "sampleResponse": "A: 120.000 ÷ 300 = 400 pessoas por km². B: 90.000 ÷ 150 = 600. B tem menos gente no total, mas também menos espaço, e por isso é mais cheia.",
                       "rubric": [
-                        "Disse que a fita é a mesma nas duas medidas.",
-                        "Comparei as duas contagens.",
-                        "Expliquei que o bloco maior cabe menos vezes."
+                        "Dividi pessoas por área.",
+                        "Comparei os dois valores.",
+                        "Expliquei por que o total engana."
                       ],
                       "explanation": "Um bloco grande equivale a dois pequenos. O comprimento é o mesmo; a quantidade de unidades varia inversamente com o tamanho de cada unidade."
                     },
@@ -391,10 +391,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De 28 de abril a 3 de maio passaram cinco dias, mas alguém contou seis datas. Como as duas contagens podem ser explicadas?",
+                    "prompt": "O ano com 366 dias é o bissexto. Ele acontece quando o número do ano se divide por 4. Mas os anos que terminam em 00 só entram se o número se divide por 400. Quantos bissextos há de 2001 até 2100? Explique.",
                     "hints": [
-                      "Veja o que muda quando a data de partida também é contada.",
-                      "As datas são 28, 29 e 30 de abril e 1º, 2 e 3 de maio. Conte as datas. Depois conte as passagens de uma para a outra."
+                      "Conte os anos que se dividem por 4: 2004, 2008… até 2100.",
+                      "Depois confira o 2100: ele termina em 00. Divide por 400?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -402,11 +402,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Há cinco intervalos de um dia. Contando ambas as datas extremas, aparecem seis datas. A duração não conta a partida como um dia já transcorrido.",
+                      "sampleResponse": "De 2001 a 2100 há 25 anos que se dividem por 4. O 2100 termina em 00 e não se divide por 400, então sai. São 24 anos bissextos.",
                       "rubric": [
-                        "Listei as datas.",
-                        "Expliquei a diferença entre datas e passagens de um dia para o outro.",
-                        "Disse quantos dias passaram."
+                        "Contei os anos que se dividem por 4.",
+                        "Conferi o ano que termina em 00.",
+                        "Tirei a exceção."
                       ],
                       "explanation": "Há cinco intervalos de um dia. Contando ambas as datas extremas, aparecem seis datas. A duração não conta a partida como um dia já transcorrido."
                     },
@@ -1003,10 +1003,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 3 numa das 6 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+                    "prompt": "Mostre que, entre 5 números inteiros quaisquer, sempre há dois com diferença múltipla de 4.",
                     "hints": [
-                      "Tente guardar o máximo sem que nenhuma caixa chegue à quantidade pedida.",
-                      "Ponha 2 peças em cada uma das 6 caixas. Nenhuma chegou a 3. O que acontece com mais uma peça?"
+                      "Olhe o resto de cada número na divisão por 4.",
+                      "Só há 4 restos: 0, 1, 2 e 3. Com 5 números, o que acontece?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1014,11 +1014,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "13. Sem 3, cada caixa comporta no máximo 2, total 12. Essa distribuição é possível; acrescentar uma força o objetivo.",
+                      "sampleResponse": "Só existem 4 restos na divisão por 4. Com 5 números, dois têm o mesmo resto. A diferença entre eles não deixa resto, então se divide por 4.",
                       "rubric": [
-                        "Enchi todas as caixas até o limite, sem chegar à quantidade pedida.",
-                        "Expliquei por que mais uma peça força o resultado.",
-                        "Mostrei uma distribuição que falha com uma peça a menos."
+                        "Usei os 4 restos.",
+                        "Disse que dois números caem no mesmo resto.",
+                        "Expliquei a diferença."
                       ],
                       "explanation": "13. Sem 3, cada caixa comporta no máximo 2, total 12. Essa distribuição é possível; acrescentar uma força o objetivo."
                     },
@@ -1156,10 +1156,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 4 numa das 2 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+                    "prompt": "Numa festa com 10 pessoas, algumas são amigas entre si. A amizade vale para os dois lados. Mostre que há duas pessoas com o mesmo número de amigos na festa.",
                     "hints": [
-                      "Tente guardar o máximo sem que nenhuma caixa chegue à quantidade pedida.",
-                      "Ponha 3 peças em cada uma das 2 caixas. Nenhuma chegou a 4. O que acontece com mais uma peça?"
+                      "Cada pessoa tem de 0 a 9 amigos. Pode haver, juntas, uma com 0 e outra com 9?",
+                      "Se alguém tem 9 amigos, é amigo de todos. Então ninguém tem 0. Quantos valores sobram?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1167,11 +1167,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "7. Sem 4, cada caixa comporta no máximo 3, total 6. Essa distribuição é possível; acrescentar uma força o objetivo.",
+                      "sampleResponse": "Uma pessoa com 0 amigos e outra com 9 não podem estar na mesma festa. Então há no máximo 9 valores para 10 pessoas. Dois valores se repetem.",
                       "rubric": [
-                        "Enchi todas as caixas até o limite, sem chegar à quantidade pedida.",
-                        "Expliquei por que mais uma peça força o resultado.",
-                        "Mostrei uma distribuição que falha com uma peça a menos."
+                        "Disse que valores são possíveis.",
+                        "Mostrei que 0 e 9 não aparecem juntos.",
+                        "Comparei valores com pessoas."
                       ],
                       "explanation": "7. Sem 4, cada caixa comporta no máximo 3, total 6. Essa distribuição é possível; acrescentar uma força o objetivo."
                     },
@@ -1309,10 +1309,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 5 numa das 3 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+                    "prompt": "Num quadrado de lado 2, marcam-se 5 pontos, onde você quiser. Mostre que dois deles ficam a uma distância de no máximo raiz de 2.",
                     "hints": [
-                      "Tente guardar o máximo sem que nenhuma caixa chegue à quantidade pedida.",
-                      "Ponha 4 peças em cada uma das 3 caixas. Nenhuma chegou a 5. O que acontece com mais uma peça?"
+                      "Corte o quadrado em 4 quadradinhos de lado 1.",
+                      "São 5 pontos para 4 quadradinhos. Qual é a maior distância dentro de um deles?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1320,11 +1320,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "13. Sem 5, cada caixa comporta no máximo 4, total 12. Essa distribuição é possível; acrescentar uma força o objetivo.",
+                      "sampleResponse": "Corte em 4 quadradinhos de lado 1. Com 5 pontos, dois caem no mesmo. A maior distância dentro dele é a diagonal, que mede raiz de 1 + 1, ou seja, raiz de 2.",
                       "rubric": [
-                        "Enchi todas as caixas até o limite, sem chegar à quantidade pedida.",
-                        "Expliquei por que mais uma peça força o resultado.",
-                        "Mostrei uma distribuição que falha com uma peça a menos."
+                        "Cortei o quadrado em 4.",
+                        "Disse que dois pontos caem juntos.",
+                        "Usei a diagonal como maior distância."
                       ],
                       "explanation": "13. Sem 5, cada caixa comporta no máximo 4, total 12. Essa distribuição é possível; acrescentar uma força o objetivo."
                     },
@@ -1615,10 +1615,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas pessoas usam uma coleção de 72 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
+                    "prompt": "Uma melancia de 10 kg tem 99% de água. Depois de um tempo ao sol, ela fica com 98% de água. Quantos quilos ela pesa agora? Explique.",
                     "hints": [
-                      "Faça uma retirada de cada vez. A segunda sai do que restou.",
-                      "Para A, divida 72 por 2 e tire um terço do que ficou. Para B, tire um terço de 72 e depois metade do que ficou."
+                      "O que não é água não muda. Quanto pesa essa parte?",
+                      "A parte sem água pesa 0,1 kg. Antes era 1% do total. Agora é 2%."
                     ],
                     "kind": "justification",
                     "config": {
@@ -1626,11 +1626,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Ambas deixam 24. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
+                      "sampleResponse": "A parte sem água pesa 0,1 kg e não muda. No fim ela é 2% do peso. Se 2% são 0,1 kg, o total é 0,1 ÷ 0,02 = 5 kg.",
                       "rubric": [
-                        "Tirei a segunda parte do que sobrou, e não do começo.",
-                        "Calculei o que sobra para A e para B.",
-                        "Expliquei por que a ordem não muda a sobra."
+                        "Achei a parte que não muda.",
+                        "Usei a porcentagem nova dela.",
+                        "Calculei o total."
                       ],
                       "explanation": "Ambas deixam 24. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total."
                     },
@@ -1768,10 +1768,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas pessoas usam uma coleção de 24 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
+                    "prompt": "Um preço subiu 10% num mês e mais 10% no outro. Que desconto, de uma vez só, faz ele voltar ao valor do começo? Explique por que não é 20%.",
                     "hints": [
-                      "Faça uma retirada de cada vez. A segunda sai do que restou.",
-                      "Para A, divida 24 por 2 e tire um terço do que ficou. Para B, tire um terço de 24 e depois metade do que ficou."
+                      "Comece com R$ 100. Quanto fica depois dos dois aumentos?",
+                      "Fica R$ 121. Para voltar a 100, tire 21. Que porcentagem de 121 é isso?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1779,11 +1779,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Ambas deixam 8. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
+                      "sampleResponse": "De 100 vai a 110 e a 121. Para voltar, saem 21 de 121, que é perto de 17,4%. A base agora é maior, por isso a porcentagem é menor que 21%.",
                       "rubric": [
-                        "Tirei a segunda parte do que sobrou, e não do começo.",
-                        "Calculei o que sobra para A e para B.",
-                        "Expliquei por que a ordem não muda a sobra."
+                        "Calculei os dois aumentos.",
+                        "Usei 121 como base do desconto.",
+                        "Expliquei por que não é 20%."
                       ],
                       "explanation": "Ambas deixam 8. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total."
                     },
@@ -1921,10 +1921,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas pessoas usam uma coleção de 36 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
+                    "prompt": "R$ 1.000 rendem 10% ao ano por 3 anos. Num banco, os juros são sempre sobre os R$ 1.000. No outro, são sobre o total de cada ano. Quanto dá cada um e por que a diferença cresce?",
                     "hints": [
-                      "Faça uma retirada de cada vez. A segunda sai do que restou.",
-                      "Para A, divida 36 por 2 e tire um terço do que ficou. Para B, tire um terço de 36 e depois metade do que ficou."
+                      "No primeiro, entram sempre R$ 100 por ano.",
+                      "No segundo, multiplique por 1,1 a cada ano: 1.100, 1.210…"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1932,11 +1932,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Ambas deixam 12. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
+                      "sampleResponse": "Sempre sobre 1.000: 1.000 + 3 × 100 = R$ 1.300. Sobre o total: 1.000 × 1,1 × 1,1 × 1,1 = R$ 1.331. A diferença de R$ 31 é juro sobre juro, e cresce a cada ano.",
                       "rubric": [
-                        "Tirei a segunda parte do que sobrou, e não do começo.",
-                        "Calculei o que sobra para A e para B.",
-                        "Expliquei por que a ordem não muda a sobra."
+                        "Calculei os dois.",
+                        "Disse qual é a base em cada um.",
+                        "Expliquei de onde vem a diferença."
                       ],
                       "explanation": "Ambas deixam 12. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total."
                     },
@@ -2074,10 +2074,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma quantidade aumenta 20% e depois diminui 20%. Ela volta ao início? Prove com fatores e explique a diferença entre as bases.",
+                    "prompt": "Dois remédios foram testados. A curou 9 de 10 jovens e 30 de 90 idosos. B curou 80 de 90 jovens e 3 de 10 idosos. Qual vai melhor em cada grupo? E no total? Explique o que acontece.",
                     "hints": [
-                      "Escolha um valor para começar e faça primeiro só o aumento.",
-                      "Escolha um número para começar e aumente 20%. A queda de 20% é tirada desse valor novo, que é maior."
+                      "Compare primeiro só os jovens: 9 de 10 e 80 de 90.",
+                      "Agora some os grupos: cada remédio teve 100 pacientes. Quem recebeu mais idosos?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -2085,11 +2085,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não. O fator é 1,2×0,8=0,96: fica 4% abaixo do início. O desconto usa a base já aumentada.",
+                      "sampleResponse": "Nos jovens, A cura 90% e B, 89%. Nos idosos, A cura 33% e B, 30%. A é melhor nos dois grupos. No total, A tem 39% e B, 83%, porque B foi testado quase só em jovens, que se curam mais.",
                       "rubric": [
-                        "Disse que a queda é calculada sobre o valor já aumentado.",
-                        "Fiz as duas contas, ou multipliquei 1,2 por 0,8.",
-                        "Concluí que o final fica 4% abaixo do começo."
+                        "Comparei cada grupo.",
+                        "Comparei o total.",
+                        "Expliquei o tamanho diferente dos grupos."
                       ],
                       "explanation": "Não. O fator é 1,2×0,8=0,96: fica 4% abaixo do início. O desconto usa a base já aumentada."
                     },
@@ -2380,10 +2380,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Usando 10 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
+                    "prompt": "Entre os retângulos de área 36 m², qual tem o menor contorno? Explique por que nenhum outro ganha dele.",
                     "hints": [
-                      "Conte só os lados que ficam por fora em cada montagem.",
-                      "O retângulo de duas linhas mede 2 por 5. A fila mede 1 por 10. Some os quatro lados de cada um."
+                      "Teste 1 × 36, 2 × 18, 3 × 12, 4 × 9 e 6 × 6.",
+                      "Para lados a e b, (a + b)² = (a − b)² + 4ab. O 4ab não muda. Quando a soma é menor?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -2391,11 +2391,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "O retângulo 2×5 tem perímetro 14; a fila 1×10 tem perímetro 22. A fila tem mais bordas expostas.",
+                      "sampleResponse": "(a + b)² = (a − b)² + 4 × 36. A menor soma acontece com a − b = 0, ou seja, a = b = 6. O contorno é 24 m, e o quadrado ganha.",
                       "rubric": [
-                        "Disse que os dois desenhos usam o mesmo número de quadradinhos.",
-                        "Somei os quatro lados dos dois retângulos.",
-                        "Expliquei que na fila mais bordas ficam para fora."
+                        "Comparei vários retângulos.",
+                        "Mostrei que a diferença dos lados aumenta a soma.",
+                        "Concluí que é o quadrado."
                       ],
                       "explanation": "O retângulo 2×5 tem perímetro 14; a fila 1×10 tem perímetro 22. A fila tem mais bordas expostas."
                     },
@@ -2533,10 +2533,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Usando 12 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
+                    "prompt": "Ligue os meios dos lados de um quadrado de área 64 cm². Aparece um quadrado menor. Faça o mesmo com ele, e de novo. Qual é a área depois de 5 vezes? Explique.",
                     "hints": [
-                      "Conte só os lados que ficam por fora em cada montagem.",
-                      "O retângulo de duas linhas mede 2 por 6. A fila mede 1 por 12. Some os quatro lados de cada um."
+                      "Dobre as quatro pontas do quadrado para dentro. O que elas cobrem?",
+                      "Cada novo quadrado tem metade da área do anterior."
                     ],
                     "kind": "justification",
                     "config": {
@@ -2544,11 +2544,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "O retângulo 2×6 tem perímetro 16; a fila 1×12 tem perímetro 26. A fila tem mais bordas expostas.",
+                      "sampleResponse": "As quatro pontas que saem cobrem justamente o quadrado de dentro. Então ele tem metade da área. Depois de 5 vezes: 64 ÷ 32 = 2 cm².",
                       "rubric": [
-                        "Disse que os dois desenhos usam o mesmo número de quadradinhos.",
-                        "Somei os quatro lados dos dois retângulos.",
-                        "Expliquei que na fila mais bordas ficam para fora."
+                        "Mostrei que a área cai pela metade.",
+                        "Repeti o passo.",
+                        "Usei a multiplicação por 1/2."
                       ],
                       "explanation": "O retângulo 2×6 tem perímetro 16; a fila 1×12 tem perímetro 26. A fila tem mais bordas expostas."
                     },
@@ -2686,10 +2686,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Usando 4 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
+                    "prompt": "Num quadrado de lado 10 cm, trace dois quartos de círculo de raio 10, com centro em cantos opostos. Eles se cruzam e formam uma folha. Com π = 3,14, qual é a área da folha? Explique.",
                     "hints": [
-                      "Conte só os lados que ficam por fora em cada montagem.",
-                      "O retângulo de duas linhas mede 2 por 2. A fila mede 1 por 4. Some os quatro lados de cada um."
+                      "Ache a área de um quarto de círculo de raio 10.",
+                      "Juntos, os dois quartos cobrem o quadrado, e a folha é coberta duas vezes."
                     ],
                     "kind": "justification",
                     "config": {
@@ -2697,11 +2697,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "O retângulo 2×2 tem perímetro 8; a fila 1×4 tem perímetro 10. A fila tem mais bordas expostas.",
+                      "sampleResponse": "Cada quarto tem 3,14 × 100 ÷ 4 = 78,5 cm². Os dois somam 157. O quadrado tem 100. O que passa é a folha: 57 cm².",
                       "rubric": [
-                        "Disse que os dois desenhos usam o mesmo número de quadradinhos.",
-                        "Somei os quatro lados dos dois retângulos.",
-                        "Expliquei que na fila mais bordas ficam para fora."
+                        "Calculei um quarto de círculo.",
+                        "Disse que a folha conta duas vezes.",
+                        "Tirei a área do quadrado."
                       ],
                       "explanation": "O retângulo 2×2 tem perímetro 8; a fila 1×4 tem perímetro 10. A fila tem mais bordas expostas."
                     },
@@ -2839,10 +2839,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Usando 6 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
+                    "prompt": "Um ponto dentro de um retângulo foi ligado aos quatro cantos. Os triângulos de cima, da direita e de baixo têm áreas 6, 9 e 10. Qual é a área do da esquerda? Justifique.",
                     "hints": [
-                      "Conte só os lados que ficam por fora em cada montagem.",
-                      "O retângulo de duas linhas mede 2 por 3. A fila mede 1 por 6. Some os quatro lados de cada um."
+                      "O de cima e o de baixo têm a mesma base. As alturas deles somam a altura do retângulo.",
+                      "Então os dois juntos têm metade do retângulo. O mesmo vale para os outros dois."
                     ],
                     "kind": "justification",
                     "config": {
@@ -2850,11 +2850,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "O retângulo 2×3 tem perímetro 10; a fila 1×6 tem perímetro 14. A fila tem mais bordas expostas.",
+                      "sampleResponse": "O de cima e o de baixo somam metade do retângulo: 6 + 10 = 16. O da esquerda e o da direita também somam 16. Então o da esquerda tem 16 − 9 = 7.",
                       "rubric": [
-                        "Disse que os dois desenhos usam o mesmo número de quadradinhos.",
-                        "Somei os quatro lados dos dois retângulos.",
-                        "Expliquei que na fila mais bordas ficam para fora."
+                        "Comparei os triângulos opostos.",
+                        "Expliquei por que somam metade.",
+                        "Calculei a área que faltava."
                       ],
                       "explanation": "O retângulo 2×3 tem perímetro 10; a fila 1×6 tem perímetro 14. A fila tem mais bordas expostas."
                     },
@@ -3145,10 +3145,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um grupo de 21, 13 usam A, 9 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
+                    "prompt": "De 100 pessoas, 50 leem jornal, 40 ouvem rádio e 30 veem TV. Fazem os dois: 20 jornal e rádio, 15 jornal e TV, 10 rádio e TV. E 5 fazem os três. Quantas não fazem nenhum? Explique.",
                     "hints": [
-                      "Separe quem usa os dois antes de somar.",
-                      "Some 13 e 9. Tire as 3 pessoas que entraram duas vezes. Depois compare com as 21 do grupo."
+                      "Some os três grupos. Quem está em dois grupos foi contado duas vezes.",
+                      "Tire os pares e devolva quem faz os três: 120 − 45 + 5."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3156,11 +3156,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "União: 19. Nenhum: 2. Só A=10; só B=6; ambos=3; nenhum=2.",
+                      "sampleResponse": "Somando os grupos dá 120. Os pares somam 45 e foram contados duas vezes. Quem faz os três saiu três vezes e volta uma: 120 − 45 + 5 = 80. Não fazem nenhum: 100 − 80 = 20.",
                       "rubric": [
-                        "Contei uma vez só quem usa os dois.",
-                        "Tirei do grupo quem usa pelo menos um.",
-                        "Conferi que as quatro regiões somam o total."
+                        "Somei os grupos.",
+                        "Tirei as contagens repetidas.",
+                        "Devolvi quem está nos três."
                       ],
                       "explanation": "União: 19. Nenhum: 2. Só A=10; só B=6; ambos=3; nenhum=2."
                     },
@@ -3298,10 +3298,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um grupo de 18, 9 usam A, 10 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
+                    "prompt": "De 1 até 1.000, quantos números se dividem por 3 ou por 5? Explique por que somar as duas listas não basta.",
                     "hints": [
-                      "Separe quem usa os dois antes de somar.",
-                      "Some 9 e 10. Tire as 3 pessoas que entraram duas vezes. Depois compare com as 18 do grupo."
+                      "Conte os múltiplos de 3 e os de 5. Que números estão nas duas listas?",
+                      "Os que estão nas duas se dividem por 15. Tire uma vez."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3309,11 +3309,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "União: 16. Nenhum: 2. Só A=6; só B=7; ambos=3; nenhum=2.",
+                      "sampleResponse": "São 333 múltiplos de 3 e 200 de 5. Os 66 múltiplos de 15 estão nas duas listas e contam uma vez só: 333 + 200 − 66 = 467.",
                       "rubric": [
-                        "Contei uma vez só quem usa os dois.",
-                        "Tirei do grupo quem usa pelo menos um.",
-                        "Conferi que as quatro regiões somam o total."
+                        "Contei as duas listas.",
+                        "Achei os que estão nas duas.",
+                        "Tirei os repetidos uma vez."
                       ],
                       "explanation": "União: 16. Nenhum: 2. Só A=6; só B=7; ambos=3; nenhum=2."
                     },
@@ -3451,10 +3451,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um grupo de 20, 10 usam A, 11 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
+                    "prompt": "De 100 pessoas, 80 têm celular, 75 têm carro, 70 têm casa e 85 têm emprego. Quantas, no mínimo, têm as quatro coisas? Prove.",
                     "hints": [
-                      "Separe quem usa os dois antes de somar.",
-                      "Some 10 e 11. Tire as 3 pessoas que entraram duas vezes. Depois compare com as 20 do grupo."
+                      "Pense em quem não tem cada coisa.",
+                      "Cada falta tira, no máximo, uma pessoa. Some as faltas: 20 + 25 + 30 + 15."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3462,11 +3462,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "União: 18. Nenhum: 2. Só A=7; só B=8; ambos=3; nenhum=2.",
+                      "sampleResponse": "Não têm: 20, 25, 30 e 15, que somam 90. No pior caso são 90 pessoas diferentes. Sobram pelo menos 10 com as quatro coisas, e esse caso pode acontecer.",
                       "rubric": [
-                        "Contei uma vez só quem usa os dois.",
-                        "Tirei do grupo quem usa pelo menos um.",
-                        "Conferi que as quatro regiões somam o total."
+                        "Olhei quem não tem.",
+                        "Usei o pior caso.",
+                        "Mostrei que ele pode acontecer."
                       ],
                       "explanation": "União: 18. Nenhum: 2. Só A=7; só B=8; ambos=3; nenhum=2."
                     },
@@ -3604,10 +3604,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ao trocar uma centena por dez dezenas durante uma subtração, o número muda de valor? Justifique.",
+                    "prompt": "Os computadores escrevem números só com 0 e 1. Da direita para a esquerda, as casas valem 1, 2, 4, 8… Que número é 1101? Explique como ler e como escrever o 6 assim.",
                     "hints": [
-                      "Escreva a centena e as dezenas em unidades.",
-                      "Uma centena tem 100 unidades. Dez dezenas têm quantas unidades? Compare as duas."
+                      "Escreva o valor de cada casa: 8, 4, 2 e 1.",
+                      "Some só as casas que têm 1."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3615,11 +3615,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não. Uma centena e dez dezenas representam cem unidades; a decomposição muda, mas o total é conservado.",
+                      "sampleResponse": "1101 é 8 + 4 + 0 + 1 = 13. Para escrever 6, junte casas que somam 6: 4 + 2, que é 110.",
                       "rubric": [
-                        "Disse quantas unidades há em uma centena e em dez dezenas.",
-                        "Mostrei que as duas valem o mesmo.",
-                        "Expliquei que muda o jeito de escrever, e não o valor."
+                        "Disse quanto vale cada casa.",
+                        "Somei só as casas com 1.",
+                        "Escrevi o 6."
                       ],
                       "explanation": "Não. Uma centena e dez dezenas representam cem unidades; a decomposição muda, mas o total é conservado."
                     },
@@ -3757,10 +3757,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Explique por que 26×14 pode ser calculado como 26×10+26×4. Use grupos ou um desenho.",
+                    "prompt": "Sem calculadora, mostre que 999 × 1.001 + 1 é o quadrado de um número inteiro. A regra vale para outros pares como esse?",
                     "hints": [
-                      "Veja as duas partes na figura. Elas cobrem o retângulo inteiro?",
-                      "São 14 grupos de 26. Separe 10 grupos e depois os outros 4. Ficou algum grupo de fora?"
+                      "Escreva 999 como 1.000 − 1 e 1.001 como 1.000 + 1.",
+                      "(n − 1) × (n + 1) = n² − 1. O que acontece quando se soma 1?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -3768,11 +3768,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Os catorze grupos se separam em dez e quatro, sem faltar nem repetir grupo. A distributividade conserva o total: 260+104=364.",
+                      "sampleResponse": "(n − 1) × (n + 1) = n² − 1. Somando 1 dá n². Com n = 1.000, o resultado é 1.000². Vale para todo inteiro n.",
                       "rubric": [
-                        "Separei os 14 grupos em 10 e 4.",
-                        "Conferi que nenhum grupo ficou de fora nem entrou duas vezes.",
-                        "Liguei o desenho, ou os grupos, à conta."
+                        "Escrevi os dois números a partir do meio.",
+                        "Usei (n − 1)(n + 1) = n² − 1.",
+                        "Disse que vale para todo n."
                       ],
                       "explanation": "Os catorze grupos se separam em dez e quatro, sem faltar nem repetir grupo. A distributividade conserva o total: 260+104=364."
                     },
@@ -3910,10 +3910,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 1234 passageiros e cada veículo tem sete lugares. Por que usar o quociente inteiro da divisão não basta para decidir a quantidade de veículos?",
+                    "prompt": "Um pedido de 100 peças sai só em caixas de 9 e caixas de 7, todas cheias. De quantos jeitos dá para montar? Mostre que não há outros.",
                     "hints": [
-                      "Encha todos os veículos que der. Alguém ficou de fora?",
-                      "176 veículos levam 176 × 7 pessoas. Compare com 1234. Quem ficou de fora também precisa viajar."
+                      "Teste 1 caixa de 9, 2 caixas, 3 caixas… O que falta se divide por 7?",
+                      "Achado um jeito, trocar 7 caixas de 9 por 9 caixas de 7 mantém o total."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3921,11 +3921,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "1234=7×176+2. Cento e setenta e seis veículos deixam duas pessoas sem lugar; são necessários 177 para transportar todos.",
+                      "sampleResponse": "1 caixa de 9 e 13 de 7 dão 9 + 91. O próximo jeito tem 7 caixas de 9 a mais: 8 de 9 e 4 de 7. Depois seriam 15 de 9, que passa de 100. São 2 jeitos.",
                       "rubric": [
-                        "Encontrei o quociente e o resto.",
-                        "Disse o que o resto quer dizer: pessoas sem lugar.",
-                        "Expliquei por que falta mais um veículo."
+                        "Achei os jeitos.",
+                        "Mostrei o passo de um para o outro.",
+                        "Expliquei por que não há mais."
                       ],
                       "explanation": "1234=7×176+2. Cento e setenta e seis veículos deixam duas pessoas sem lugar; são necessários 177 para transportar todos."
                     },
@@ -4522,10 +4522,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você tem tiras de 36 e 54 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
+                    "prompt": "Uma engrenagem de 72 dentes gira outra de 48. As duas têm uma marca, e as marcas começam juntas. Depois de quantas voltas de cada uma as marcas se encontram de novo? Justifique.",
                     "hints": [
-                      "Um pedaço que serve precisa caber certinho nas duas tiras.",
-                      "Liste os divisores de 36 e os de 54. Qual é o maior que aparece nas duas listas?"
+                      "As duas passam o mesmo número de dentes. A marca volta depois de voltas inteiras.",
+                      "Procure o primeiro número que se divide por 72 e por 48."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4533,11 +4533,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "18 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
+                      "sampleResponse": "O primeiro número de dentes que se divide por 72 e por 48 é 144. A maior dá 144 ÷ 72 = 2 voltas e a menor, 144 ÷ 48 = 3 voltas.",
                       "rubric": [
-                        "Disse que não sobrar quer dizer dividir os dois comprimentos.",
-                        "Encontrei o maior comprimento que divide os dois.",
-                        "Expliquei por que um corte maior deixaria sobra."
+                        "Disse que passam os mesmos dentes.",
+                        "Achei o primeiro múltiplo dos dois.",
+                        "Contei as voltas de cada uma."
                       ],
                       "explanation": "18 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC."
                     },
@@ -4675,10 +4675,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você tem tiras de 12 e 18 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
+                    "prompt": "Num piso de 12 por 18 quadradinhos, traça-se a diagonal de um canto ao outro. Quantos quadradinhos ela atravessa? Explique.",
                     "hints": [
-                      "Um pedaço que serve precisa caber certinho nas duas tiras.",
-                      "Liste os divisores de 12 e os de 18. Qual é o maior que aparece nas duas listas?"
+                      "Comece com um piso de 2 por 3 e conte.",
+                      "A diagonal passa por cantos no caminho. O piso se corta em pedaços iguais, de 2 por 3."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4686,11 +4686,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "6 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
+                      "sampleResponse": "O maior número que divide 12 e 18 é 6. O piso tem, na diagonal, 6 pedaços de 2 por 3, e cada um tem 4 quadradinhos atravessados: 24. É o mesmo que 12 + 18 − 6.",
                       "rubric": [
-                        "Disse que não sobrar quer dizer dividir os dois comprimentos.",
-                        "Encontrei o maior comprimento que divide os dois.",
-                        "Expliquei por que um corte maior deixaria sobra."
+                        "Resolvi um piso pequeno.",
+                        "Cortei o piso em pedaços iguais.",
+                        "Multipliquei pelos pedaços da diagonal."
                       ],
                       "explanation": "6 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC."
                     },
@@ -4828,10 +4828,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você tem tiras de 18 e 27 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
+                    "prompt": "O lado de um quadrado foi medido: 10 cm, com erro de até 0,1 cm. Entre que valores pode estar a área? Explique por que o erro da área é maior.",
                     "hints": [
-                      "Um pedaço que serve precisa caber certinho nas duas tiras.",
-                      "Liste os divisores de 18 e os de 27. Qual é o maior que aparece nas duas listas?"
+                      "O lado real está entre 9,9 e 10,1 cm.",
+                      "Calcule a área com o menor lado e com o maior."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4839,11 +4839,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "9 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
+                      "sampleResponse": "O lado fica entre 9,9 e 10,1. A área fica entre 98,01 e 102,01 cm². O lado erra 1%, e a área erra perto de 2%, porque o erro entra duas vezes.",
                       "rubric": [
-                        "Disse que não sobrar quer dizer dividir os dois comprimentos.",
-                        "Encontrei o maior comprimento que divide os dois.",
-                        "Expliquei por que um corte maior deixaria sobra."
+                        "Achei os dois lados extremos.",
+                        "Calculei as duas áreas.",
+                        "Expliquei por que o erro cresce."
                       ],
                       "explanation": "9 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC."
                     },
@@ -5287,10 +5287,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa escreve x²=36 e conclui que x=6. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.",
+                    "prompt": "Resolva: a raiz quadrada de x + 6 é igual a x. Explique por que uma das contas não serve.",
                     "hints": [
-                      "Teste também um número negativo.",
-                      "Um número negativo vezes ele mesmo dá um resultado positivo. Existe outro número que ao quadrado dá 36? Ele serve como comprimento?"
+                      "Eleve os dois lados ao quadrado: x + 6 = x².",
+                      "As soluções são 3 e −2. Ponha cada uma na equação do começo."
                     ],
                     "kind": "justification",
                     "config": {
@@ -5298,11 +5298,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "As soluções reais são 6 e −6. Se x representa comprimento positivo, só 6 é admissível.",
+                      "sampleResponse": "x + 6 = x² dá x² − x − 6 = 0, com soluções 3 e −2. Com 3, a raiz de 9 é 3: serve. Com −2, a raiz de 4 é 2, e não −2: não serve.",
                       "rubric": [
-                        "Encontrei a solução positiva e a negativa.",
-                        "Conferi as duas na equação.",
-                        "Expliquei por que um comprimento só pode ser o positivo."
+                        "Elevei os dois lados ao quadrado.",
+                        "Achei as duas soluções da conta.",
+                        "Conferi na equação do começo."
                       ],
                       "explanation": "As soluções reais são 6 e −6. Se x representa comprimento positivo, só 6 é admissível."
                     },

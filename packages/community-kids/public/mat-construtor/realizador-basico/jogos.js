@@ -35,7 +35,8 @@ function addReadouts() {
   if (review && get('written')) get('written').readOnly = true
 }
 
-const numbers = () => D.q.match(/\d+(?:,\d+)?/g)?.map((x) => Number(x.replace(',', '.'))) || []
+const numbers = () =>
+  D.n?.v || D.q.match(/\d+(?:,\d+)?/g)?.map((x) => Number(x.replace(',', '.'))) || []
 const row = (...v) => flex(v.join('')),
   noteV = (t) => '<div class="meterText">' + t + '</div>',
   join = (n, f) => range(n).map(f).join(''),
@@ -157,7 +158,7 @@ function revisedTool() {
   if (i === 193) return workshop(j)
   if (t === 'semelhanca' || t === 'divisibilidade') return labs(i)
   if (t === 'decimal' || t === 'extremos') {
-    const ds = t === 'decimal' ? [c, a, b] : [0, b, c],
+    const ds = t === 'decimal' ? [c, a, b] : [a, b, c],
       used = s.used || []
     return panel(
       'Monte o número da esquerda para a direita',
@@ -670,7 +671,7 @@ function itemAtual() {
 function itensFeitos() {
   return itens()
     .slice(0, S.feitas || 0)
-    .map((x, k) => letraItem(k) + x.p + '\u00a0' + (S.valores?.[k] ?? ''))
+    .map((x, k) => letraItem(k) + x.p + '\u00a0' + qMilhar(S.valores?.[k]))
 }
 function listaFeitos() {
   return itensFeitos()
@@ -737,6 +738,7 @@ function conferirItem(item) {
   }
   S.valores = [...(S.valores || []), dito]
   S.feitas = item.k + 1
+  S.ditos = []
   S.item = ''
   save()
   draw()
@@ -824,6 +826,7 @@ function itens() {
 function guidance() {
   const item = !review && itemAtual()
   if (item) return [item.d || item.g, item.n]
+  if (D.n) return D.n.d
   const { j, t } = D,
     [a, b, c, d] = numbers(),
     vezes = (n, k) => Array(k).fill(n).join(' + ')
@@ -1100,6 +1103,7 @@ function guidance() {
   }
 }
 function desk() {
+  if (D.n?.p) return quadro()
   const custom = practical()
   if (custom != null) return custom
   const { i, j, t } = D,
@@ -1484,6 +1488,9 @@ function boardText() {
       .join('\n')
   }
 
+  // Caso novo: o quadro dele já disse tudo.
+  if (D.n?.p)
+    return [...new Set(text)].join(' · ') || b.querySelector('.cap')?.innerText || 'Estado inicial'
   if (D.i === 193 && !D.j)
     text.push('Peça ' + ((S.v || 0) + 1) + ' com ' + pieces[S.v || 0].celulas.length + ' cubos')
   if (D.t === 'dados')
@@ -1562,10 +1569,10 @@ function upgrade() {
   let input = get('num'),
     mode = D.t,
     v = null
-  if (input && !openQ()) {
+  if (input && !openQ() && !D.n?.p) {
     if (mode === 'decimal' || mode === 'extremos') {
       const [a, b, c] = numbers(),
-        digits = mode === 'decimal' ? [c, a, b] : [0, b, c]
+        digits = mode === 'decimal' ? [c, a, b] : [a, b, c]
       if (S.used?.length === 3) v = S.used.map((k) => digits[k]).join('')
     }
     if (mode === 'repeticao-combinatoria' && S.words?.length) v = S.words.length
@@ -2576,7 +2583,7 @@ function workedData() {
       'De frente: 4 × 3 • De cima: 4 × 2',
       'A largura aparece nas duas vistas. A altura só aparece de frente, e a profundidade só aparece de cima.',
     ]
-  return walkR[D.t]
+  return D.n?.x ? [D.n.r, ...D.n.x] : walkR[D.t]
 }
 function worked() {
   book.aid ??= {}
@@ -2587,6 +2594,7 @@ function worked() {
  <div class="taskR"><strong>Agora, na sua atividade</strong><p>${esc(D.q)}</p>${firstHint() || D.hint}</div><div class="flex"><button class="voiceR" onclick="say(this.closest('.workedR').innerText.split('Ouvir exemplo')[0])">${ui['volume-2']} Ouvir exemplo</button><button class="primary" onclick="library.close()">Voltar à atividade</button></div></div>`)
 }
 function modelValue() {
+  if (D.n?.p) return valorDoQuadro()
   const [a, b, c] = numbers()
   if (!S.touched) return null
   switch (D.t) {
@@ -2637,15 +2645,17 @@ function modelValue() {
 function addSupports() {
   const side = get('question').parentElement
   if (!win && !review) {
-    const label = walkR[D.t][0]
+    const label = D.n?.r ?? walkR[D.t][0]
     const n = get('num')
     if (n && !openQ()) {
       get('instruction').textContent = label
       n.setAttribute('aria-label', label)
-      const fraction = ['trigonometria', 'condicional', 'probabilidade'].includes(D.t)
+      const fraction = D.n
+        ? !!D.n.fr
+        : ['trigonometria', 'condicional', 'probabilidade'].includes(D.t)
       n.inputMode = fraction ? 'text' : 'decimal'
       n.placeholder =
-        D.t === 'probabilidade' || D.t === 'condicional'
+        !D.n?.p && (D.t === 'probabilidade' || D.t === 'condicional')
           ? 'Fração, ex. 1/2'
           : fraction
             ? 'Fração ou decimal'
@@ -2742,6 +2752,8 @@ const contextIndex = [
   'montagem encaixe blocos peças',
 ]
 function demonstration() {
+  if (D.n?.p) return quadroResolvido()
+  if (D.n?.f) return D.n.f(ans)
   const [a, b, c] = numbers(),
     v = number(ans),
     t = D.t
@@ -2901,6 +2913,7 @@ function solutionPanel() {
     if (cap) cap.textContent = 'Uma forma de resolver'
     const viz = box.querySelector('.viz')
     if (!viz) return art
+    if (D.n?.p) return viz.outerHTML
     if (D.t === 'condicional' || D.t === 'probabilidade') {
       viz.querySelectorAll('.trialV,.meterText').forEach((el) => {
         el.remove()

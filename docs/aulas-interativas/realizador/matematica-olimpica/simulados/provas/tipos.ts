@@ -1,4 +1,5 @@
 import type { ActivityInvestigate } from '@sistemazero/core/activity-interactions'
+import type { TreinoDaQuestao } from '../../../../../../packages/core/src/activity-games/jogos-de-matematica'
 
 /**
  * Uma questão das provas do Realizador (18 anos ou mais, adultos e EJA), no padrão do canvas do
@@ -74,9 +75,10 @@ export type LerEmPartes = Readonly<{ sei: readonly string[]; pede: string }>
 type Base = Readonly<{
   /** O tema, em palavras do adulto (aparece no resumo). */
   tema: string
-  /** A aula do curso do Realizador (1–68). O jogo do Básico que a correção abre sai da tabela
-   * `JOGO_DA_AULA_DO_REALIZADOR` (core, `activity-games/realizador-basico.ts`). */
+  /** A aula do curso do Realizador (1–68). */
   aula: number
+  /** O jogo que treina a mesma conta: o botão “Treinar” da correção leva a ele. */
+  treino: TreinoDaQuestao
   enunciado: string
   figura: FiguraDaQuestao
   /** Um caminho: pelo caso. */
@@ -167,6 +169,8 @@ export type QuestaoEmItens = Readonly<{
   tipo: 'itens'
   tema: string
   aula: number
+  /** O jogo que treina a mesma conta; os itens a, b e c levam o mesmo. */
+  treino: TreinoDaQuestao
   onde: string
   /** O contexto comum aos três itens. */
   enunciado: string

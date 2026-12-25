@@ -958,12 +958,12 @@ function worked() {
 function addSupports() {
   const side = get('question').parentElement
   if (!win && !review) {
-    const label = walkR[D.t][0]
+    const label = D.n?.r ?? walkR[D.t][0]
     const n = get('num')
     if (n && !openQ()) {
       get('instruction').textContent = label
       n.setAttribute('aria-label', label)
-      const fraction = ['condicional', 'probabilidade'].includes(D.t)
+      const fraction = D.n ? !!D.n.fr : ['condicional', 'probabilidade'].includes(D.t)
       n.inputMode = fraction ? 'text' : 'decimal'
       n.placeholder = fraction ? 'Fração, ex. 1/2' : 'Sua resposta'
       const val = modelValue()
@@ -1077,7 +1077,7 @@ function workedData() {
       'De frente: 4 × 3 • De cima: 4 × 2',
       'A largura aparece nas duas vistas. A altura só aparece de frente, e a profundidade só aparece de cima.',
     ]
-  return walkR[D.t]
+  return D.n?.x ? [D.n.r, ...D.n.x] : walkR[D.t]
 }
 // Nas perguntas abertas, a tela confere respostas curtas (itens a, b…) antes de pedir a explicação.
 // p: pergunta · r: resposta · o: alternativas · v: recado de cada engano previsto
@@ -1094,7 +1094,7 @@ function itemAtual() {
 function itensFeitos() {
   return itens()
     .slice(0, S.feitas || 0)
-    .map((x, k) => letraItem(k) + x.p + '\u00a0' + (S.valores?.[k] ?? ''))
+    .map((x, k) => letraItem(k) + x.p + '\u00a0' + qMilhar(S.valores?.[k]))
 }
 function listaFeitos() {
   return itensFeitos()
@@ -1161,6 +1161,7 @@ function conferirItem(item) {
   }
   S.valores = [...(S.valores || []), dito]
   S.feitas = item.k + 1
+  S.ditos = []
   S.item = ''
   save()
   draw()
@@ -1183,6 +1184,7 @@ function textoEnviado() {
     .slice(0, D.limit ?? 4000)
 }
 function itens() {
+  if (D.n?.itens) return D.n.itens
   const [a, b] = digitsI()
   switch (D.t) {
     case 'ciclo': {
@@ -1430,6 +1432,7 @@ function segundaDica() {
 function guidance() {
   const item = !review && itemAtual()
   if (item) return [item.d || item.g, item.n]
+  if (D.n) return D.n.d
   if (D.t === 'oficina-pecas' && D.j)
     return [
       tip,
@@ -1441,7 +1444,7 @@ function guidance() {
 }
 function boardText() {
   const b = get('board')
-  if (D.t === 'ciclo')
+  if (D.t === 'ciclo' && !D.n)
     return (
       'Estrela na posição ' +
       (3 * (S.v ?? 17) + 1) +
@@ -1462,14 +1465,16 @@ function boardText() {
       .join(' • ') || b.innerText.slice(0, 230)
   )
 }
-const digitsI = () => D.q.match(/\d+/g)?.map(Number) || []
+const digitsI = () => D.n?.v || D.q.match(/\d+/g)?.map(Number) || []
 function modelValue() {
+  if (D.n?.p) return valorDoQuadro()
   return S.touched ? proposed : null
 }
 function demonstration() {
   return D.kind === 'numeric'
 }
 function desk() {
+  if (D.n?.p) return quadro()
   return D.t === 'oficina-pecas' ? workshop(D.j) : interactiveI(false)
 }
 function solutionPanel() {
@@ -1477,6 +1482,13 @@ function solutionPanel() {
   const solution = win && !showDraft && demonstration()
   get('board').classList.toggle('solvedR', solution)
   if (!solution) return desk()
+  if (D.n?.p) {
+    const meu = S
+    S = quadroResolvido()
+    const h = quadro()
+    S = meu
+    return h.replace(D.n.p[1], 'Uma forma de resolver')
+  }
   if (D.t === 'oficina-pecas') {
     return panel(
       'Uma forma de resolver',
@@ -2958,7 +2970,7 @@ function stageContinuation() {
   const field = get('num')
   if (!field || openQ()) return
   field.setAttribute('aria-describedby', 'normal')
-  if (D.t === 'probabilidade' || D.t === 'condicional') {
+  if (D.n ? D.n.fr : D.t === 'probabilidade' || D.t === 'condicional') {
     field.inputMode = 'text'
     field.placeholder = 'Fração, ex. 1/2'
   }
@@ -3017,18 +3029,19 @@ function historyI(n) {
 }
 function evidenceNow() {
   let text = boardText()
-  if (D.t === 'fracoes')
+  if (D.t === 'fracoes' && !D.n?.p)
     text = 'Grupos usados · ' + (S.uses || [0, 1, 2]).length + ' de 6 • ' + text
-  if (D.t === 'decimal' || D.t === 'dados')
+  if (!D.n?.p && (D.t === 'decimal' || D.t === 'dados'))
     text = 'Posições · ' + (S.used || []).map((x) => digitsI()[x]).join(' ') + ' • ' + text
-  if (D.t === 'fila') text += ' • Posições marcadas ' + (S.marks || []).map((i) => i + 1).join(', ')
-  if (D.t === 'condicional')
+  if (!D.n?.p && D.t === 'fila')
+    text += ' • Posições marcadas ' + (S.marks || []).map((i) => i + 1).join(', ')
+  if (!D.n?.p && D.t === 'condicional')
     text +=
       ' • ' +
       (S.marks || [])
         .map((i) => ['Cara e cara', 'Cara e coroa', 'Coroa e cara', 'Coroa e coroa'][i])
         .join(', ')
-  if (D.t === 'contagem' && S.v != null) {
+  if (!D.n?.p && D.t === 'contagem' && S.v != null) {
     const b = digitsI()[1]
     text += ' • Em falta ' + letters[Math.floor(S.v / b)] + ((S.v % b) + 1)
   }
@@ -3047,7 +3060,7 @@ function plainI(x) {
   if (/^[1-9]\d{0,2}(?:\.\d{3})+,\d+$/.test(s)) return s.replaceAll('.', '')
   if (
     /^[1-9]\d{0,2}(?:\.\d{3})+$/.test(s) &&
-    ['trocas-posicionais', 'poligonos', 'angulos'].includes(D.t)
+    (D.n || ['trocas-posicionais', 'poligonos', 'angulos'].includes(D.t))
   )
     return s.replaceAll('.', '')
   return s

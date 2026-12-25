@@ -85,35 +85,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma loja dá 25% de desconto em uma compra de R$ 120. De quantos reais é o desconto?",
-                    "hints": ["25% é o mesmo que um quarto do total.", "Divida 120 por 4."],
+                    "prompt": "Um serviço de R$ 240 tem 30% de desconto. Quantos reais você paga?",
+                    "hints": [
+                      "10% de 240 são 24. Quanto são 30%?",
+                      "O desconto é de R$ 72. Tire do preço."
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 30.0,
+                      "value": 168.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 90,
-                          "feedback": "R$ 90 é o que sobra para pagar. A pergunta é só o desconto."
+                          "value": 72,
+                          "feedback": "Esse é o desconto. A pergunta é quanto você paga."
                         },
                         {
-                          "value": 60,
-                          "feedback": "Você tirou a metade, que é 50%. 25% é a metade disso."
+                          "value": 80,
+                          "feedback": "Você dividiu por 3. 30% não é um terço."
                         },
                         {
-                          "value": 25,
-                          "feedback": "Seriam R$ 25 em uma compra de R$ 100. Esta é de R$ 120."
+                          "value": 210,
+                          "feedback": "Você tirou R$ 30. O desconto é de 30%."
                         },
                         {
-                          "value": 95,
-                          "feedback": "Você tirou R$ 25. O desconto é 25% de R$ 120."
+                          "value": 312,
+                          "feedback": "Você somou o desconto."
                         }
                       ],
-                      "explanation": "25% é um quarto: 120 ÷ 4 = 30. O desconto é de R$ 30."
+                      "explanation": "30% de 240 são 72. Você paga 240 − 72 = R$ 168."
                     },
                     "representationTools": "math-board"
                   }
@@ -249,35 +255,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma loja dá 25% de desconto em uma compra de R$ 40. De quantos reais é o desconto?",
-                    "hints": ["25% é o mesmo que um quarto do total.", "Divida 40 por 4."],
+                    "prompt": "À vista, um celular custa R$ 600. Parcelado, são 6 vezes de R$ 110. Quantos reais a mais custa parcelado?",
+                    "hints": [
+                      "Ache o total das parcelas: 6 × 110.",
+                      "O total parcelado é R$ 660. Compare com R$ 600."
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 60.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 30,
-                          "feedback": "R$ 30 é o que sobra para pagar. A pergunta é só o desconto."
+                          "value": 10,
+                          "feedback": "Essa é a diferença em cada parcela. São 6 parcelas."
                         },
                         {
-                          "value": 20,
-                          "feedback": "Você tirou a metade, que é 50%. 25% é a metade disso."
+                          "value": 490,
+                          "feedback": "Você tirou uma parcela só."
                         },
                         {
-                          "value": 25,
-                          "feedback": "Seriam R$ 25 em uma compra de R$ 100. Esta é de R$ 40."
-                        },
-                        {
-                          "value": 15,
-                          "feedback": "Você tirou R$ 25. O desconto é 25% de R$ 40."
+                          "value": 660,
+                          "feedback": "Esse é o total parcelado. Falta comparar com o preço à vista."
                         }
                       ],
-                      "explanation": "25% é um quarto: 40 ÷ 4 = 10. O desconto é de R$ 10."
+                      "explanation": "6 × 110 = 660. 660 − 600 = R$ 60 a mais."
                     },
                     "representationTools": "math-board"
                   }
@@ -413,35 +421,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma loja dá 25% de desconto em uma compra de R$ 60. De quantos reais é o desconto?",
-                    "hints": ["25% é o mesmo que um quarto do total.", "Divida 60 por 4."],
+                    "prompt": "Com 20% de desconto, uma compra saiu por R$ 96. Quantos reais ela custava antes?",
+                    "hints": [
+                      "Com 20% de desconto, você paga 80% do preço. R$ 96 são esses 80%.",
+                      "Divida 96 por 8 para achar 10%. Depois ache os 100%."
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 120.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 45,
-                          "feedback": "R$ 45 é o que sobra para pagar. A pergunta é só o desconto."
+                          "value": 116,
+                          "feedback": "Você somou R$ 20. O desconto era de 20%."
                         },
                         {
-                          "value": 30,
-                          "feedback": "Você tirou a metade, que é 50%. 25% é a metade disso."
+                          "value": 115.2,
+                          "feedback": "Você somou 20% de 96. O desconto foi calculado sobre o preço antigo."
                         },
                         {
-                          "value": 25,
-                          "feedback": "Seriam R$ 25 em uma compra de R$ 100. Esta é de R$ 60."
-                        },
-                        {
-                          "value": 35,
-                          "feedback": "Você tirou R$ 25. O desconto é 25% de R$ 60."
+                          "value": 76.8,
+                          "feedback": "Você tirou mais 20%. O preço antigo era maior."
                         }
                       ],
-                      "explanation": "25% é um quarto: 60 ÷ 4 = 15. O desconto é de R$ 15."
+                      "explanation": "R$ 96 são 80% do preço. 10% são 12, então 100% são R$ 120."
                     },
                     "representationTools": "math-board"
                   }
@@ -736,30 +746,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um piso usa 6 peças claras para cada 3 escuras. Com 12 claras, quantas escuras são?",
+                    "prompt": "Uma receita para 4 pessoas leva 300 g de arroz. Quantos gramas são para 10 pessoas?",
                     "hints": [
-                      "De 6 para 12 claras, por quanto a quantidade foi multiplicada?",
-                      "Faça a mesma multiplicação com as 3 escuras."
+                      "Quantos gramas vão para cada pessoa? Divida 300 por 4.",
+                      "São 75 g por pessoa. Faça para 10 pessoas."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "g"
+                      }
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 750.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "Você somou 6 às duas cores. De 6 para 12, a quantidade foi multiplicada."
+                          "value": 120,
+                          "feedback": "Mais gente precisa de mais arroz."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 escuras servem para 6 claras. Agora são 12 claras."
+                          "value": 306,
+                          "feedback": "Você somou 6 pessoas a 300. Cada pessoa precisa da sua parte."
+                        },
+                        {
+                          "value": 600,
+                          "feedback": "Essa é a receita para 8 pessoas."
+                        },
+                        {
+                          "value": 3000,
+                          "feedback": "Os 300 g já servem 4 pessoas, não uma."
                         }
                       ],
-                      "explanation": "De 6 para 12 claras é o dobro. O dobro de 3 é 6."
+                      "explanation": "300 ÷ 4 = 75 g por pessoa. 10 × 75 = 750 g."
                     },
                     "representationTools": "math-board"
                   }
@@ -895,10 +916,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um piso usa 2 peças claras para cada 4 escuras. Com 4 claras, quantas escuras são?",
+                    "prompt": "Uma máquina faz 45 peças em 3 minutos. No mesmo ritmo, quantas faz em 8 minutos?",
                     "hints": [
-                      "De 2 para 4 claras, por quanto a quantidade foi multiplicada?",
-                      "Faça a mesma multiplicação com as 4 escuras."
+                      "Quantas peças ela faz em 1 minuto? Divida 45 por 3.",
+                      "São 15 peças por minuto. Faça para 8 minutos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -906,19 +927,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 120.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "Você somou 2 às duas cores. De 2 para 4, a quantidade foi multiplicada."
+                          "value": 15,
+                          "feedback": "Essas são as peças de um minuto."
                         },
                         {
-                          "value": 4,
-                          "feedback": "4 escuras servem para 2 claras. Agora são 4 claras."
+                          "value": 50,
+                          "feedback": "Você somou os 5 minutos a mais. Cada minuto rende várias peças."
+                        },
+                        {
+                          "value": 360,
+                          "feedback": "As 45 peças são de 3 minutos, não de um."
                         }
                       ],
-                      "explanation": "De 2 para 4 claras é o dobro. O dobro de 4 é 8."
+                      "explanation": "45 ÷ 3 = 15 peças por minuto. 8 × 15 = 120 peças."
                     },
                     "representationTools": "math-board"
                   }
@@ -1054,10 +1079,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um piso usa 3 peças claras para cada 5 escuras. Com 6 claras, quantas escuras são?",
+                    "prompt": "3 pessoas limpam um galpão em 8 horas. No mesmo ritmo, quantas horas levam 4 pessoas?",
                     "hints": [
-                      "De 3 para 6 claras, por quanto a quantidade foi multiplicada?",
-                      "Faça a mesma multiplicação com as 5 escuras."
+                      "Uma pessoa sozinha levaria 3 × 8 horas. Quanto dá?",
+                      "São 24 horas de trabalho. Divida entre 4 pessoas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1065,19 +1090,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 6.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 8,
-                          "feedback": "Você somou 3 às duas cores. De 3 para 6, a quantidade foi multiplicada."
+                          "value": 9,
+                          "feedback": "Você somou 1 hora. Com mais gente, o tempo diminui."
                         },
                         {
-                          "value": 5,
-                          "feedback": "5 escuras servem para 3 claras. Agora são 6 claras."
+                          "value": 24,
+                          "feedback": "Esse é o tempo de uma pessoa sozinha."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "Você multiplicou 4 por 8. O trabalho todo tem 3 × 8 horas de uma pessoa."
                         }
                       ],
-                      "explanation": "De 3 para 6 claras é o dobro. O dobro de 5 é 10."
+                      "explanation": "O trabalho todo vale 3 × 8 = 24 horas de uma pessoa. Com 4 pessoas, 24 ÷ 4 = 6 horas."
                     },
                     "representationTools": "math-board"
                   }
@@ -1414,70 +1443,43 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem lados 6 cm e 3 cm. Qual é o perímetro?",
+                    "prompt": "Uma sala de 5 m por 6 m recebe rodapé em toda a volta, menos numa porta de 1 m. Quantos metros de rodapé são?",
                     "hints": [
-                      "O retângulo tem quatro lados: dois de 6 cm e dois de 3 cm.",
-                      "Some os quatro: 6 + 3 + 6 + 3."
+                      "Some os quatro lados: 5 + 6 + 5 + 6.",
+                      "O contorno tem 22 m. Tire o vão da porta."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "m"
                       }
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 21.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "Você somou dois lados. Faltam os outros dois."
+                          "value": 11,
+                          "feedback": "Você somou dois lados. A sala tem quatro."
                         },
                         {
-                          "value": 15,
-                          "feedback": "Faltou um lado de 3 cm."
+                          "value": 22,
+                          "feedback": "Esse é o contorno inteiro. A porta não leva rodapé."
                         },
                         {
-                          "value": 12,
-                          "feedback": "Faltou um lado de 6 cm."
+                          "value": 23,
+                          "feedback": "A porta tira rodapé, não acrescenta."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Essa é a área do piso. O rodapé acompanha o contorno."
                         }
                       ],
-                      "explanation": "6+3+6+3=18 cm."
+                      "explanation": "O contorno mede 5 + 6 + 5 + 6 = 22 m. Sem a porta de 1 m, são 21 m."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem lados 6 cm e 3 cm. Qual é o perímetro?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "rect",
-                          "origin": [170, 110],
-                          "width": 420,
-                          "height": 210,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [345, 365],
-                          "text": "6 cm",
-                          "size": 30,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [620, 230],
-                          "text": "3 cm",
-                          "size": 30,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -1611,70 +1613,39 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem lados 2 cm e 4 cm. Qual é o perímetro?",
+                    "prompt": "Um terreno retangular tem 22 m de contorno. A largura é de 5 m. Quantos metros tem o comprimento?",
                     "hints": [
-                      "O retângulo tem quatro lados: dois de 2 cm e dois de 4 cm.",
-                      "Some os quatro: 2 + 4 + 2 + 4."
+                      "As duas larguras usam 5 + 5 = 10 m do contorno. Quanto sobra?",
+                      "Sobram 12 m para dois lados iguais."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "m"
                       }
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 6.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "Você somou dois lados. Faltam os outros dois."
+                          "value": 12,
+                          "feedback": "Esses são os dois comprimentos juntos. A pergunta pede um."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Você calculou a área, que é a parte de dentro. O perímetro é a soma dos quatro lados."
+                          "value": 17,
+                          "feedback": "Você tirou só uma largura. O contorno tem duas larguras e dois comprimentos."
                         },
                         {
-                          "value": 10,
-                          "feedback": "Faltou um lado de 2 cm."
+                          "value": 4.4,
+                          "feedback": "Você dividiu 22 por 5. O contorno é uma soma."
                         }
                       ],
-                      "explanation": "2+4+2+4=12 cm."
+                      "explanation": "22 − 10 = 12 m para os dois comprimentos. Cada um tem 6 m."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem lados 2 cm e 4 cm. Qual é o perímetro?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "rect",
-                          "origin": [170, 110],
-                          "width": 420,
-                          "height": 210,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [345, 365],
-                          "text": "2 cm",
-                          "size": 30,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [620, 230],
-                          "text": "4 cm",
-                          "size": 30,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -1808,74 +1779,43 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem lados 3 cm e 5 cm. Qual é o perímetro?",
+                    "prompt": "Um canteiro em forma de L tem lados de 6 m, 2 m, 3 m, 2 m, 3 m e 4 m. Quantos metros mede o contorno?",
                     "hints": [
-                      "O retângulo tem quatro lados: dois de 3 cm e dois de 5 cm.",
-                      "Some os quatro: 3 + 5 + 3 + 5."
+                      "Comece num canto e dê a volta. São seis lados.",
+                      "Some 6 + 2 + 3 + 2 e depois os dois que faltam: 3 e 4."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "m"
                       }
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 20.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 8,
-                          "feedback": "Você somou dois lados. Faltam os outros dois."
+                          "value": 10,
+                          "feedback": "Você somou só os dois lados maiores."
                         },
                         {
-                          "value": 15,
-                          "feedback": "Você calculou a área, que é a parte de dentro. O perímetro é a soma dos quatro lados."
+                          "value": 17,
+                          "feedback": "Faltou um lado de 3 m."
                         },
                         {
-                          "value": 11,
-                          "feedback": "Faltou um lado de 5 cm."
+                          "value": 18,
+                          "feedback": "Essa é a área. O contorno é a soma dos lados."
                         },
                         {
-                          "value": 13,
-                          "feedback": "Faltou um lado de 3 cm."
+                          "value": 24,
+                          "feedback": "Confira a soma: são seis lados."
                         }
                       ],
-                      "explanation": "3+5+3+5=16 cm."
+                      "explanation": "6 + 2 + 3 + 2 + 3 + 4 = 20 m."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem lados 3 cm e 5 cm. Qual é o perímetro?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "rect",
-                          "origin": [170, 110],
-                          "width": 420,
-                          "height": 210,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [345, 365],
-                          "text": "3 cm",
-                          "size": 30,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [620, 230],
-                          "text": "5 cm",
-                          "size": 30,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -2009,10 +1949,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De 11 colegas, 5 usam o aplicativo A e os outros usam o B. Quantos usam o B?",
+                    "prompt": "De 20 colegas, 12 usam ônibus e 9 usam bicicleta. Três usam os dois. Quantos não usam nenhum dos dois?",
                     "hints": [
-                      "Os 5 do aplicativo A já fazem parte dos 11 colegas.",
-                      "Tire dos 11 colegas os 5 que usam o A."
+                      "Some 12 + 9 e tire os 3 que foram contados duas vezes.",
+                      "18 usam pelo menos um. Quantos dos 20 ficam de fora?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2020,19 +1960,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 2.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 16,
-                          "feedback": "Você somou. Os 5 já fazem parte dos 11 colegas."
+                          "value": 5,
+                          "feedback": "Você tirou os três duas vezes, ou somou de novo quem usa os dois."
                         },
                         {
-                          "value": 5,
-                          "feedback": "5 colegas usam o A. A pergunta é sobre o B."
+                          "value": 18,
+                          "feedback": "Esses usam pelo menos um dos dois."
+                        },
+                        {
+                          "value": 21,
+                          "feedback": "Você somou 12 + 9. Quem usa os dois foi contado duas vezes."
+                        },
+                        {
+                          "value": -1,
+                          "feedback": "Quem usa os dois foi contado duas vezes. Tire uma delas."
                         }
                       ],
-                      "explanation": "11−5=6."
+                      "explanation": "12 + 9 − 3 = 18 usam pelo menos um. 20 − 18 = 2 não usam nenhum."
                     },
                     "representationTools": "math-board"
                   }
@@ -2168,10 +2116,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De 9 colegas, 6 usam o aplicativo A e os outros usam o B. Quantos usam o B?",
+                    "prompt": "Numa pesquisa, 45 de 60 pessoas aprovaram o horário novo. Que porcentagem aprovou?",
                     "hints": [
-                      "Os 6 do aplicativo A já fazem parte dos 9 colegas.",
-                      "Tire dos 9 colegas os 6 que usam o A."
+                      "Que fração do total é 45 de 60? Divida os dois por 15.",
+                      "São 3 de cada 4 pessoas. Quanto é isso de 100%?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2179,19 +2127,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 75.0,
                       "tolerance": 0,
                       "misreads": [
                         {
                           "value": 15,
-                          "feedback": "Você somou. Os 6 já fazem parte dos 9 colegas."
+                          "feedback": "Essas são as pessoas que não aprovaram."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 colegas usam o A. A pergunta é sobre o B."
+                          "value": 25,
+                          "feedback": "Essa é a porcentagem de quem não aprovou."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "Esse é o número de pessoas. O total é 60, não 100."
+                        },
+                        {
+                          "value": 133,
+                          "feedback": "Você dividiu 60 por 45. É o contrário."
                         }
                       ],
-                      "explanation": "9−6=3."
+                      "explanation": "45/60 = 3/4. Três quartos são 75%."
                     },
                     "representationTools": "math-board"
                   }
@@ -2327,30 +2283,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De 6 colegas, 2 usam o aplicativo A e os outros usam o B. Quantos usam o B?",
+                    "prompt": "Cinco salários são R$ 1.500, R$ 1.700, R$ 9.000, R$ 1.600 e R$ 1.800. A mediana é o valor do meio, com tudo em ordem. Quanto ela vale, em reais?",
                     "hints": [
-                      "Os 2 do aplicativo A já fazem parte dos 6 colegas.",
-                      "Tire dos 6 colegas os 2 que usam o A."
+                      "Ponha os salários em ordem, do menor para o maior.",
+                      "São 5 valores. O do meio é o terceiro da fila."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 1700.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 8,
-                          "feedback": "Você somou. Os 2 já fazem parte dos 6 colegas."
+                          "value": 1600,
+                          "feedback": "Confira a ordem: há dois valores antes do meio."
                         },
                         {
-                          "value": 2,
-                          "feedback": "2 colegas usam o A. A pergunta é sobre o B."
+                          "value": 3120,
+                          "feedback": "Essa é a média. O salário de 9.000 puxa a média para cima."
+                        },
+                        {
+                          "value": 5250,
+                          "feedback": "Você usou só o menor e o maior salário."
+                        },
+                        {
+                          "value": 9000,
+                          "feedback": "Esse está no meio da lista, mas a lista não está em ordem."
                         }
                       ],
-                      "explanation": "6−2=4."
+                      "explanation": "Em ordem: 1.500, 1.600, 1.700, 1.800 e 9.000. O do meio é R$ 1.700."
                     },
                     "representationTools": "math-board"
                   }
@@ -2486,10 +2453,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De 8 colegas, 3 usam o aplicativo A e os outros usam o B. Quantos usam o B?",
+                    "prompt": "A média de 4 notas é 7. Três delas são 6, 8 e 5. Qual é a quarta nota?",
                     "hints": [
-                      "Os 3 do aplicativo A já fazem parte dos 8 colegas.",
-                      "Tire dos 8 colegas os 3 que usam o A."
+                      "Se a média de 4 notas é 7, a soma delas é 4 × 7.",
+                      "A soma precisa ser 28. As três notas já somam 19."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2497,19 +2464,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 9.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 11,
-                          "feedback": "Você somou. Os 3 já fazem parte dos 8 colegas."
+                          "value": 7,
+                          "feedback": "Com 7, a soma daria 26. Para a média ser 7, a soma precisa ser maior."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 colegas usam o A. A pergunta é sobre o B."
+                          "value": 19,
+                          "feedback": "Essa é a soma das três notas."
+                        },
+                        {
+                          "value": 28,
+                          "feedback": "Essa é a soma que as quatro notas precisam ter."
+                        },
+                        {
+                          "value": 6.33,
+                          "feedback": "Essa é a média das três notas que você já tem."
                         }
                       ],
-                      "explanation": "8−3=5."
+                      "explanation": "As quatro notas somam 4 × 7 = 28. As três já somam 19, então a quarta é 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -2808,30 +2783,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 1267+2338. Comece pelas unidades.",
+                    "prompt": "Uma conta tem R$ 3.000. Saem R$ 1.475. Quantos reais ficam?",
                     "hints": [
-                      "Comece pelas unidades: 7 + 8. Escreva só o último algarismo e leve 1 para as dezenas.",
-                      "Nas dezenas, some 6 + 3 e mais o 1 que veio das unidades. Siga para as centenas e os milhares."
+                      "Quanto falta para sair de 1.475 e chegar a 1.500?",
+                      "Faltam 25 até 1.500. De 1.500 até 3.000, quanto falta?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 3605.0,
+                      "value": 1525.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3595,
-                          "feedback": "Nas dezenas, faltou somar o 1 que veio das unidades."
+                          "value": 1625,
+                          "feedback": "Confira as centenas: 1.625 + 1.475 passa de 3.000."
                         },
                         {
-                          "value": 3505,
-                          "feedback": "Nas centenas, faltou somar o 1 que veio das dezenas."
+                          "value": 1635,
+                          "feedback": "Confira as trocas: ao pedir emprestado, o zero vizinho vira 9."
+                        },
+                        {
+                          "value": 2475,
+                          "feedback": "Confira os milhares: de 3.000 saiu mais de 1.000."
+                        },
+                        {
+                          "value": 4475,
+                          "feedback": "Você somou. O dinheiro saiu da conta."
                         }
                       ],
-                      "explanation": "Nas unidades, 7 + 8 = 15: fica 5 e vai 1 para as dezenas. O total é 3605."
+                      "explanation": "3.000 − 1.475 = 1.525. Confira: 1.475 + 1.525 = 3.000."
                     },
                     "representationTools": "math-board"
                   }
@@ -2967,26 +2953,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 1227+2348. Comece pelas unidades.",
+                    "prompt": "Uma compra deu R$ 18,70. Você paga com R$ 20,00. Quantos reais recebe de troco?",
                     "hints": [
-                      "Comece pelas unidades: 7 + 8. Escreva só o último algarismo e leve 1 para as dezenas.",
-                      "Nas dezenas, some 2 + 4 e mais o 1 que veio das unidades. Siga para as centenas e os milhares."
+                      "Quantos centavos faltam para R$ 18,70 virar R$ 19,00?",
+                      "Faltam 30 centavos até R$ 19,00. E de R$ 19,00 até R$ 20,00?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 3575.0,
+                      "value": 1.3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3565,
-                          "feedback": "Nas dezenas, faltou somar o 1 que veio das unidades."
+                          "value": 130,
+                          "feedback": "Você achou os centavos. Escreva em reais."
+                        },
+                        {
+                          "value": 2.3,
+                          "feedback": "De 18 até 20 são 2 reais, mas os 70 centavos já contam."
+                        },
+                        {
+                          "value": 1.7,
+                          "feedback": "Confira os centavos: de 70 até 100 centavos."
+                        },
+                        {
+                          "value": 1.03,
+                          "feedback": "São 30 centavos, não 3. Escreva 1,30."
+                        },
+                        {
+                          "value": 38.7,
+                          "feedback": "Você somou. O troco é o que falta para chegar a R$ 20,00."
                         }
                       ],
-                      "explanation": "Nas unidades, 7 + 8 = 15: fica 5 e vai 1 para as dezenas. O total é 3575."
+                      "explanation": "De 18,70 até 19,00 são 30 centavos. Até 20,00, mais 1 real. O troco é R$ 1,30."
                     },
                     "representationTools": "math-board"
                   }
@@ -3122,26 +3127,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 1237+2358. Comece pelas unidades.",
+                    "prompt": "Você compra 3 pacotes de R$ 4,35 cada. Quantos reais dá a compra?",
                     "hints": [
-                      "Comece pelas unidades: 7 + 8. Escreva só o último algarismo e leve 1 para as dezenas.",
-                      "Nas dezenas, some 3 + 5 e mais o 1 que veio das unidades. Siga para as centenas e os milhares."
+                      "Estime antes: 3 pacotes de R$ 4 dão R$ 12, e ainda faltam os centavos. Quanto é 3 × 35 centavos?",
+                      "São 12 reais e 105 centavos. Quantos reais cabem em 105 centavos?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 3595.0,
+                      "value": 13.05,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3585,
-                          "feedback": "Nas dezenas, faltou somar o 1 que veio das unidades."
+                          "value": 12.15,
+                          "feedback": "Os 105 centavos viram 1 real e 5 centavos."
+                        },
+                        {
+                          "value": 12.05,
+                          "feedback": "Faltou somar o real que saiu dos centavos."
+                        },
+                        {
+                          "value": 13.5,
+                          "feedback": "São 5 centavos, não 50. Escreva 13,05."
+                        },
+                        {
+                          "value": 7.35,
+                          "feedback": "Você somou 3 + 4,35. São 3 pacotes desse preço."
                         }
                       ],
-                      "explanation": "Nas unidades, 7 + 8 = 15: fica 5 e vai 1 para as dezenas. O total é 3595."
+                      "explanation": "3 × 4 = 12 reais. 3 × 35 = 105 centavos, que são R$ 1,05. Total: R$ 13,05."
                     },
                     "representationTools": "math-board"
                   }
@@ -3440,34 +3460,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 26×13. Separe o 13 em 10+3.",
+                    "prompt": "Um trabalho paga R$ 26 por hora. Quantos reais dão 160 horas?",
                     "hints": [
-                      "Faça primeiro 26 × 10.",
-                      "26 × 10 dá 260. Agora faça 26 × 3 e some os dois resultados."
+                      "Separe 160 em 100 + 60. Quanto pagam 100 horas?",
+                      "100 horas pagam 2.600. Agora faça 60 × 26 e junte."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 338.0,
+                      "value": 4160.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 260,
-                          "feedback": "Você fez só 26 × 10. Falta 26 × 3."
+                          "value": 186,
+                          "feedback": "Você somou. Cada uma das 160 horas paga R$ 26."
                         },
                         {
-                          "value": 263,
-                          "feedback": "A segunda parte também multiplica: é 26 × 3, e não só 3."
+                          "value": 416,
+                          "feedback": "Você fez 26 × 16. São 160 horas, dez vezes isso."
                         },
                         {
-                          "value": 78,
-                          "feedback": "Você fez só 26 × 3. Falta 26 × 10."
+                          "value": 2600,
+                          "feedback": "Essa é a conta de 100 horas. Faltam 60."
                         }
                       ],
-                      "explanation": "26 × 10 = 260 e 26 × 3 = 78; total 338."
+                      "explanation": "100 × 26 = 2.600 e 60 × 26 = 1.560. Juntos, R$ 4.160."
                     },
                     "representationTools": "math-board"
                   }
@@ -3603,34 +3626,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 22×14. Separe o 14 em 10+4.",
+                    "prompt": "Um pacote de 500 g de café custa R$ 9. Pelo mesmo preço por grama, quantos reais custa 1 kg?",
                     "hints": [
-                      "Faça primeiro 22 × 10.",
-                      "22 × 10 dá 220. Agora faça 22 × 4 e some os dois resultados."
+                      "1 kg tem 1.000 g. Quantos pacotes de 500 g formam 1 kg?",
+                      "São 2 pacotes. Cada um custa R$ 9."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 308.0,
+                      "value": 18.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 220,
-                          "feedback": "Você fez só 22 × 10. Falta 22 × 4."
+                          "value": 9,
+                          "feedback": "Esse é o preço de meio quilo. 1 kg tem 1.000 g."
                         },
                         {
-                          "value": 224,
-                          "feedback": "A segunda parte também multiplica: é 22 × 4, e não só 4."
+                          "value": 509,
+                          "feedback": "Você somou grama com real. São coisas diferentes."
                         },
                         {
-                          "value": 88,
-                          "feedback": "Você fez só 22 × 4. Falta 22 × 10."
+                          "value": 4.5,
+                          "feedback": "Você dividiu. 1 kg é mais café que 500 g."
                         }
                       ],
-                      "explanation": "22 × 10 = 220 e 22 × 4 = 88; total 308."
+                      "explanation": "1 kg são 2 pacotes de 500 g: 2 × 9 = R$ 18."
                     },
                     "representationTools": "math-board"
                   }
@@ -3766,10 +3792,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 23×15. Separe o 15 em 10+5.",
+                    "prompt": "35 × 35 = 1.225. Quanto dá 36 × 34?",
                     "hints": [
-                      "Faça primeiro 23 × 10.",
-                      "23 × 10 dá 230. Agora faça 23 × 5 e some os dois resultados."
+                      "Compare com 35 × 35. Troque um 35 por 36: entram 35 a mais.",
+                      "Agora 1.225 + 35 é 36 × 35. Para chegar a 36 × 34, tire um 36."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3777,23 +3803,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 345.0,
+                      "value": 1224.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 230,
-                          "feedback": "Você fez só 23 × 10. Falta 23 × 5."
+                          "value": 70,
+                          "feedback": "Você somou 36 + 34. A conta é de vezes."
                         },
                         {
-                          "value": 235,
-                          "feedback": "A segunda parte também multiplica: é 23 × 5, e não só 5."
+                          "value": 1225,
+                          "feedback": "Quase igual, mas não é o mesmo. Um lado cresceu 1 e o outro diminuiu 1."
                         },
                         {
-                          "value": 115,
-                          "feedback": "Você fez só 23 × 5. Falta 23 × 10."
+                          "value": 1226,
+                          "feedback": "A troca tira 1, não acrescenta."
                         }
                       ],
-                      "explanation": "23 × 10 = 230 e 23 × 5 = 115; total 345."
+                      "explanation": "(35 + 1) × (35 − 1) = 35 × 35 − 1 = 1.224. Isso vale para qualquer número."
                     },
                     "representationTools": "math-board"
                   }
@@ -4092,10 +4118,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "1123 peças vão para caixas de 7. Quantas caixas ficam cheias?",
+                    "prompt": "Um grupo de 130 pessoas vai de van. Cada van leva 15. Quantas vans são necessárias para levar todas?",
                     "hints": [
-                      "100 caixas levam 700 peças. Quantas sobram das 1123?",
-                      "140 caixas levam 980 peças. Restam 143. Quantas caixas de 7 elas ainda enchem?"
+                      "Com 8 vans vão 8 × 15 = 120 pessoas. Quantas ficam de fora?",
+                      "Sobram 10 pessoas. Elas precisam de mais uma van?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4103,27 +4129,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 160.0,
+                      "value": 9.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3,
-                          "feedback": "Essas são as peças que sobram. A pergunta é quantas caixas ficam cheias."
+                          "value": 8,
+                          "feedback": "Com 8 vans vão 120 pessoas. Ainda ficam 10."
                         },
                         {
-                          "value": 161,
-                          "feedback": "Com 161 caixas seriam 1127 peças. Passa de 1123."
+                          "value": 10,
+                          "feedback": "Esse é o número de pessoas que sobram. A pergunta pede as vans."
                         },
                         {
-                          "value": 159,
-                          "feedback": "Ainda há peças para encher mais uma caixa."
-                        },
-                        {
-                          "value": 16,
-                          "feedback": "16 caixas guardam só 112 peças. Confira os algarismos da conta."
+                          "value": 115,
+                          "feedback": "Você tirou 15 uma vez só. Quantas vezes o 15 cabe em 130?"
                         }
                       ],
-                      "explanation": "1123 = 7 × 160 + 3. Ficam 160 caixas cheias e sobram 3 peças."
+                      "explanation": "8 vans levam 120 pessoas. As outras 10 precisam de mais uma: 9 vans."
                     },
                     "representationTools": "math-board"
                   }
@@ -4259,34 +4281,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "1044 peças vão para caixas de 7. Quantas caixas ficam cheias?",
+                    "prompt": "Uma dívida de R$ 1.044 será paga em 12 parcelas iguais. De quantos reais é cada parcela?",
                     "hints": [
-                      "100 caixas levam 700 peças. Quantas sobram das 1044?",
-                      "140 caixas levam 980 peças. Restam 64. Quantas caixas de 7 elas ainda enchem?"
+                      "Teste 80 em cada parcela: 12 × 80 = 960. Quanto falta?",
+                      "Faltam 84. Divida essa parte também por 12."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 149.0,
+                      "value": 87.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 1,
-                          "feedback": "Essas são as peças que sobram. A pergunta é quantas caixas ficam cheias."
+                          "value": 80,
+                          "feedback": "Com 12 parcelas de 80, faltam R$ 84."
                         },
                         {
-                          "value": 150,
-                          "feedback": "Com 150 caixas seriam 1050 peças. Passa de 1044."
+                          "value": 104,
+                          "feedback": "Com 12 parcelas de 104, o total passa de 1.044."
                         },
                         {
-                          "value": 148,
-                          "feedback": "Ainda há peças para encher mais uma caixa."
+                          "value": 1032,
+                          "feedback": "Você tirou 12. A dívida é dividida em 12 partes."
                         }
                       ],
-                      "explanation": "1044 = 7 × 149 + 1. Ficam 149 caixas cheias e sobra 1 peça."
+                      "explanation": "12 × 80 = 960 e 12 × 7 = 84. Juntos dão 1.044: cada parcela é de R$ 87."
                     },
                     "representationTools": "math-board"
                   }
@@ -4422,10 +4447,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "1065 peças vão para caixas de 7. Quantas caixas ficam cheias?",
+                    "prompt": "Um rolo tem 50 m de fio. Cada pedaço precisa de 1,5 m. Quantos pedaços inteiros saem?",
                     "hints": [
-                      "100 caixas levam 700 peças. Quantas sobram das 1065?",
-                      "140 caixas levam 980 peças. Restam 85. Quantas caixas de 7 elas ainda enchem?"
+                      "Dois pedaços gastam 3 m. Quantos grupos de 3 m cabem em 50 m?",
+                      "Cabem 16 grupos, e sobram 2 m. Ainda sai mais um pedaço?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4433,23 +4458,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 152.0,
+                      "value": 33.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 1,
-                          "feedback": "Essas são as peças que sobram. A pergunta é quantas caixas ficam cheias."
+                          "value": 25,
+                          "feedback": "Com 2 m por pedaço sairiam 25. O pedaço é menor."
                         },
                         {
-                          "value": 153,
-                          "feedback": "Com 153 caixas seriam 1071 peças. Passa de 1065."
+                          "value": 34,
+                          "feedback": "Com 34 pedaços você gastaria 51 m."
                         },
                         {
-                          "value": 151,
-                          "feedback": "Ainda há peças para encher mais uma caixa."
+                          "value": 75,
+                          "feedback": "Você multiplicou 50 por 1,5. Cada pedaço gasta 1,5 m do rolo."
                         }
                       ],
-                      "explanation": "1065 = 7 × 152 + 1. Ficam 152 caixas cheias e sobra 1 peça."
+                      "explanation": "33 × 1,5 = 49,5 m. Sobra 0,5 m, que não dá outro pedaço."
                     },
                     "representationTools": "math-board"
                   }
@@ -4748,34 +4773,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono convexo tem 9 lados. De um canto só, trace uma reta até cada um dos outros cantos. Em quantos triângulos ele fica dividido?",
+                    "prompt": "Quantos graus somam os ângulos internos de um polígono convexo de 5 lados?",
                     "hints": [
-                      "Do canto escolhido, as retas até os dois vizinhos já são lados. Elas não cortam a figura.",
-                      "São 6 cortes. O primeiro faz 2 partes, e cada novo corte faz mais uma."
+                      "De um canto só, trace retas até os outros. Em quantos triângulos ele se divide?",
+                      "São 3 triângulos. Cada um tem 180°."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "graus"
+                      }
                     },
                     "solution": {
-                      "value": 7.0,
+                      "value": 540.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 é o número de retas por dentro. Conte as partes que elas formam."
+                          "value": 180,
+                          "feedback": "Essa é a soma de um triângulo."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Dos 8 outros cantos, dois são vizinhos. Ali a reta já é um lado."
+                          "value": 360,
+                          "feedback": "Essa é a soma de quem tem 4 lados."
                         },
                         {
-                          "value": 9,
-                          "feedback": "9 é o número de lados. Conte as partes de dentro."
+                          "value": 720,
+                          "feedback": "Essa é a soma de quem tem 6 lados."
+                        },
+                        {
+                          "value": 900,
+                          "feedback": "Você contou 5 triângulos. De um canto só saem 3."
                         }
                       ],
-                      "explanation": "Do canto escolhido saem 6 retas por dentro. Elas formam 7 triângulos: 9 − 2 = 7."
+                      "explanation": "De um canto saem 3 triângulos: 3 × 180 = 540°."
                     },
                     "representationTools": "math-board"
                   }
@@ -4911,10 +4943,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono convexo tem 5 lados. De um canto só, trace uma reta até cada um dos outros cantos. Em quantos triângulos ele fica dividido?",
+                    "prompt": "Quantas diagonais tem um polígono de 6 lados? Diagonal liga dois cantos que não são vizinhos.",
                     "hints": [
-                      "Do canto escolhido, as retas até os dois vizinhos já são lados. Elas não cortam a figura.",
-                      "São 2 cortes. O primeiro faz 2 partes, e cada novo corte faz mais uma."
+                      "De cada canto saem 3 diagonais: para todos, menos ele mesmo e os 2 vizinhos.",
+                      "6 cantos × 3 = 18. Cada diagonal tem 2 pontas. O que isso faz com a conta?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4922,23 +4954,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 9.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 2,
-                          "feedback": "2 é o número de retas por dentro. Conte as partes que elas formam."
+                          "value": 3,
+                          "feedback": "Essas são as diagonais de um canto só."
                         },
                         {
-                          "value": 4,
-                          "feedback": "Dos 4 outros cantos, dois são vizinhos. Ali a reta já é um lado."
+                          "value": 6,
+                          "feedback": "Esse é o número de lados."
                         },
                         {
-                          "value": 5,
-                          "feedback": "5 é o número de lados. Conte as partes de dentro."
+                          "value": 15,
+                          "feedback": "Você contou também os 6 lados."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Cada diagonal foi contada duas vezes, uma em cada ponta."
                         }
                       ],
-                      "explanation": "Do canto escolhido saem 2 retas por dentro. Elas formam 3 triângulos: 5 − 2 = 3."
+                      "explanation": "6 cantos × 3 diagonais = 18 pontas. Cada diagonal tem 2 pontas: 18 ÷ 2 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -5074,10 +5110,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono convexo tem 6 lados. De um canto só, trace uma reta até cada um dos outros cantos. Em quantos triângulos ele fica dividido?",
+                    "prompt": "Cada ângulo de um hexágono regular mede 120°. Quantos hexágonos iguais cabem em volta de um ponto, sem sobrar espaço?",
                     "hints": [
-                      "Do canto escolhido, as retas até os dois vizinhos já são lados. Elas não cortam a figura.",
-                      "São 3 cortes. O primeiro faz 2 partes, e cada novo corte faz mais uma."
+                      "Em volta de um ponto há 360°.",
+                      "Quantos ângulos de 120° cabem em 360°?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5085,23 +5121,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 3.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3,
-                          "feedback": "3 é o número de retas por dentro. Conte as partes que elas formam."
+                          "value": 2,
+                          "feedback": "Dois ângulos deixam um espaço vazio."
                         },
                         {
-                          "value": 5,
-                          "feedback": "Dos 5 outros cantos, dois são vizinhos. Ali a reta já é um lado."
+                          "value": 4,
+                          "feedback": "4 × 120 passa da volta completa."
                         },
                         {
                           "value": 6,
-                          "feedback": "6 é o número de lados. Conte as partes de dentro."
+                          "feedback": "Esse é o número de lados. Conte os ângulos em volta do ponto."
+                        },
+                        {
+                          "value": 240,
+                          "feedback": "Conte quantos ângulos cabem na volta."
                         }
                       ],
-                      "explanation": "Do canto escolhido saem 3 retas por dentro. Elas formam 4 triângulos: 6 − 2 = 4."
+                      "explanation": "360 ÷ 120 = 3. Por isso os favos de mel cobrem tudo sem deixar buraco."
                     },
                     "representationTools": "math-board"
                   }
@@ -5400,10 +5440,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dividindo 19 por 3, qual é o resto?",
+                    "prompt": "Dividindo 50 por 8, qual é o resto?",
                     "hints": [
-                      "Quantos grupos de 3 cabem em 19?",
-                      "6 grupos de 3 usam 18. Quanto falta para 19?"
+                      "Quantos grupos de 8 cabem em 50? Teste 6 × 8.",
+                      "6 grupos usam 48. Quanto sobra até 50?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5411,23 +5451,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": 2.0,
                       "tolerance": 0,
                       "misreads": [
                         {
                           "value": 6,
-                          "feedback": "6 é o número de grupos completos. O resto é o que fica fora deles."
+                          "feedback": "Esse é o número de grupos de 8. O resto é o que fica fora deles."
                         },
                         {
-                          "value": 16,
-                          "feedback": "Você tirou um grupo de 3. Continue tirando enquanto couber mais um."
+                          "value": 10,
+                          "feedback": "Dá para formar mais um grupo de 8."
                         },
                         {
-                          "value": 0,
-                          "feedback": "6 grupos de 3 usam 18. Compare com 19."
+                          "value": 6.25,
+                          "feedback": "Você continuou a divisão. O resto é o que sobra dos grupos inteiros."
                         }
                       ],
-                      "explanation": "19=3×6+1; 1 é menor que 3."
+                      "explanation": "50 = 6 × 8 + 2. Ficam 2 fora dos grupos."
                     },
                     "representationTools": "math-board"
                   }
@@ -5563,10 +5603,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dividindo 9 por 4, qual é o resto?",
+                    "prompt": "Agora são 21 horas. Que horas serão daqui a 50 horas?",
                     "hints": [
-                      "Quantos grupos de 4 cabem em 9?",
-                      "2 grupos de 4 usam 8. Quanto falta para 9?"
+                      "Cada dia tem 24 horas. Quantos dias inteiros cabem em 50 horas?",
+                      "Dois dias são 48 horas, e volta a ser 21 horas. Quantas horas ainda faltam?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5574,23 +5614,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": 23.0,
                       "tolerance": 0,
                       "misreads": [
                         {
                           "value": 2,
-                          "feedback": "2 é o número de grupos completos. O resto é o que fica fora deles."
+                          "feedback": "Sobram 2 horas depois de dois dias inteiros. Some ao horário de agora."
                         },
                         {
-                          "value": 5,
-                          "feedback": "Você tirou um grupo de 4. Continue tirando enquanto couber mais um."
+                          "value": 11,
+                          "feedback": "Conte dias de 24 horas, não de 12."
                         },
                         {
-                          "value": 0,
-                          "feedback": "2 grupos de 4 usam 8. Compare com 9."
+                          "value": 71,
+                          "feedback": "O relógio volta a zero depois das 24 horas."
                         }
                       ],
-                      "explanation": "9=4×2+1; 1 é menor que 4."
+                      "explanation": "50 horas são 2 dias e 2 horas. Dois dias depois volta a ser 21 horas; mais 2, são 23."
                     },
                     "representationTools": "math-board"
                   }
@@ -5726,10 +5766,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dividindo 16 por 5, qual é o resto?",
+                    "prompt": "Qual é o menor número maior que 50 que, dividido por 7, deixa resto 3?",
                     "hints": [
-                      "Quantos grupos de 5 cabem em 16?",
-                      "3 grupos de 5 usam 15. Quanto falta para 16?"
+                      "Que múltiplos de 7 ficam perto de 50? Escreva 42, 49, 56.",
+                      "O 49 deixa resto zero. Quanto somar para o resto ser 3?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5737,23 +5777,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": 52.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3,
-                          "feedback": "3 é o número de grupos completos. O resto é o que fica fora deles."
+                          "value": 45,
+                          "feedback": "O resto é 3, mas 45 não é maior que 50."
                         },
                         {
-                          "value": 11,
-                          "feedback": "Você tirou um grupo de 5. Continue tirando enquanto couber mais um."
+                          "value": 53,
+                          "feedback": "Confira: 53 = 7 × 7 + 4. O resto é 4."
                         },
                         {
-                          "value": 0,
-                          "feedback": "3 grupos de 5 usam 15. Compare com 16."
+                          "value": 56,
+                          "feedback": "56 = 8 × 7. O resto é zero."
+                        },
+                        {
+                          "value": 59,
+                          "feedback": "O resto é 3, mas há um número menor que serve."
                         }
                       ],
-                      "explanation": "16=5×3+1; 1 é menor que 5."
+                      "explanation": "49 é múltiplo de 7. 49 + 3 = 52 deixa resto 3 e passa de 50."
                     },
                     "representationTools": "math-board"
                   }

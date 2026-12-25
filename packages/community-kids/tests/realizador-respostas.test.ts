@@ -141,17 +141,19 @@ for (const [nivel, nome, partes, casos, numericas] of [
     })
   })
 
-test('no Básico, o maior algarismo nunca é o primeiro da lista de “Qual é o maior número”', () => {
+test('no Básico, a lista de “Qual é o maior número” nunca vem na ordem da resposta', () => {
   const casos = naTela<string[]>(
     'basico',
     `return data.filter((d) => d.t === 'extremos').map((d) => d.q)`,
   )
   expect(casos).toHaveLength(4)
-  for (const q of casos) {
-    const algarismos = (q.match(/\b\d\b/g) ?? []).map(Number)
-    expect(algarismos, q).toHaveLength(3)
-    expect(Math.max(...algarismos), q).toBe(algarismos.at(-1) ?? -1)
-  }
+  // Os casos com três algarismos soltos no enunciado; o do milhão não tem lista.
+  const listas = casos.flatMap((q) => {
+    const lista = q.match(/com (\d), (\d) e (\d), sem repetir/i)
+    return lista ? [{ q, lista: lista.slice(1).map(Number) }] : []
+  })
+  expect(listas).toHaveLength(3)
+  for (const { q, lista } of listas) expect(Math.max(...lista), q).toBe(lista.at(-1) ?? -1)
 })
 
 test('milhar com ponto, fração equivalente e decimal com vírgula ou ponto também acertam', () => {

@@ -130,7 +130,7 @@ export const JOGOS_DE_MATEMATICA: Readonly<
       'Girar e refletir',
       'A oficina de recortes',
       'A caixa em camadas',
-      'As ruas de Iris',
+      'As ruas de Debinha',
       'Todos os caminhos',
       'Meu mapa de viagem',
       'Pelo ponto ou por fora?',

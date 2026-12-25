@@ -8,9 +8,13 @@
   "items": [
     {
       "numero": 1,
-      "tema": "Juros simples e compostos: quando um passa o outro, e a regra dos 70",
+      "tema": "Juros simples e compostos",
       "aula": 35,
-      "jogo": 16,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 7,
+        "caso": "mo.realizador.fracoes.advanced.4"
+      },
       "prompt": "Uma dívida começa em 1.000 reais. Plano A, juros simples: mais 120 reais por mês. Plano B, juros compostos: mais 10% da dívida anterior.",
       "onde": "Ao comparar mês a mês duas propostas de dívida, uma com acréscimo fixo e outra com juros sobre juros.",
       "itens": [
@@ -38,9 +42,13 @@
     },
     {
       "numero": 2,
-      "tema": "Caminhos numa grade com um cruzamento fechado: contar e generalizar",
+      "tema": "Caminhos numa grade",
       "aula": 30,
-      "jogo": 11,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 15,
+        "caso": "mo.realizador.caminhos.intermediate.2"
+      },
       "prompt": "Um robô vai de A a B só para a direita ou para cima. A grade tem 4 quarteirões por 3; o cruzamento P está fechado.",
       "onde": "Ao planejar trajetos num bairro em grade com uma rua interditada e contar quantas rotas ainda existem.",
       "itens": [
@@ -68,9 +76,13 @@
     },
     {
       "numero": 3,
-      "tema": "Ladrilhar com polígonos regulares: os ângulos que fecham 360°",
+      "tema": "Polígonos que cobrem o piso",
       "aula": 28,
-      "jogo": 22,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 21,
+        "caso": "mo.realizador.angulos.intermediate.2"
+      },
       "prompt": "Um piso é coberto por peças com forma de polígonos regulares, sem buracos nem sobreposições. Em cada canto, os ângulos das peças que se encontram somam 360°.",
       "onde": "Ao escolher pisos e revestimentos de formatos diferentes que precisam se encaixar sem sobras nos cantos.",
       "itens": [
@@ -98,9 +110,13 @@
     },
     {
       "numero": 4,
-      "tema": "Duas turmas com a mesma média e notas diferentes: o que a média esconde",
+      "tema": "O que a média esconde",
       "aula": 58,
-      "jogo": 10,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 9,
+        "caso": "mo.realizador.dados.advanced.2"
+      },
       "prompt": "Duas turmas de 8 alunos fizeram a mesma prova, com notas de 0 a 10. A figura mostra a nota de cada aluno.",
       "onde": "Ao comparar equipes ou turmas pela média e conferir se os resultados estão espalhados ou concentrados.",
       "itens": [
@@ -127,9 +143,13 @@
     },
     {
       "numero": 5,
-      "tema": "Um vídeo que dobra a cada dia: o modelo e onde ele deixa de valer",
+      "tema": "Quando o modelo deixa de valer",
       "aula": 41,
-      "jogo": 20,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 18,
+        "caso": "mo.realizador.radicais.intermediate.2"
+      },
       "prompt": "Um vídeo teve 100 visualizações no dia 0. Um modelo diz que as visualizações dobram a cada dia.",
       "onde": "Ao ler projeções de crescimento acelerado, como a de seguidores ou de vendas, e perceber quando o modelo deixa de valer.",
       "itens": [
@@ -150,16 +170,20 @@
         {
           "item": "c",
           "pontos": 10,
-          "pergunta": "Em que dia o modelo passaria de 200 milhões, a população do Brasil? Isso faz sentido? Explique onde o modelo deixa de valer.",
-          "sampleResponse": "O que o modelo prevê: Pelo modelo, o vídeo passa de 200 milhões no dia 21: 100 × 2²¹ = 209.715 200, cerca de 210 milhões. No dia 20 seriam 104.857.600.\nPor que deixa de valer: Não faz sentido. O vídeo não tem como ser visto mais vezes do que há pessoas para ver, e quem já viu deixa de trazer gente nova: o crescimento desacelera. Os dados do vídeo já se afastam do modelo depois do dia 9.\nO que eu mudaria: Eu poria um teto: um modelo que começa dobrando e fica cada vez mais lento perto de um limite, como 500 mil. E conferiria a previsão com os dados do vídeo, dia a dia, ajustando o teto."
+          "pergunta": "Em que dia o modelo passa de 200 milhões? Faz sentido? No dia 12, previa 409 600, e o vídeo teve 220.700. Onde ele falha?",
+          "sampleResponse": "O que o modelo prevê: Pelo modelo, o vídeo passa de 200 milhões no dia 21: 100 × 2²¹ = 209.715 200, cerca de 210 milhões. No dia 20 seriam 104.857.600.\nPor que deixa de valer: Não faz sentido. O vídeo não tem como ser visto mais vezes do que há pessoas para ver, e quem já viu deixa de trazer gente nova: o crescimento desacelera. No dia 12, o vídeo teve 220 700, pouco mais da metade dos 409.600 do modelo.\nO que eu mudaria: Eu poria um teto: um modelo que começa dobrando e fica cada vez mais lento perto de um limite, como 500 mil. E conferiria a previsão com os dados do vídeo, dia a dia, ajustando o teto."
         }
       ]
     },
     {
       "numero": 6,
-      "tema": "Moedas que viram de três em três: conjectura, contraexemplo e o que não muda",
+      "tema": "O que não muda nas jogadas",
       "aula": 47,
-      "jogo": 14,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 12,
+        "caso": "mo.realizador.paridade.basic.3"
+      },
       "prompt": "Uma fila de moedas começa com todas em cara. Cada jogada vira 3 moedas seguidas da fila.",
       "onde": "Ao testar uma afirmação com casos pequenos e procurar o que nenhum movimento muda antes de aceitá-la ou descartá-la.",
       "itens": [
@@ -180,8 +204,8 @@
         {
           "item": "c",
           "pontos": 10,
-          "pergunta": "Lia diz: “com um número ímpar de moedas, sempre dá para deixar todas em coroa”. Ela tem razão? Diga o que não muda nas jogadas.",
-          "sampleResponse": "O contraexemplo: Lia não tem razão. Com 5 moedas, que é ímpar, não dá para deixar todas em coroa.\nO que não muda: Pinte as posições com 3 cores, em sequência: vermelho, azul, verde, vermelho, azul… Três moedas seguidas têm sempre uma de cada cor, então cada jogada vira exatamente uma moeda de cada cor. O que não muda: os números de coroas das três cores são sempre todos pares ou todos ímpares (no começo, 0, 0 e 0). Com 5 moedas, todas em coroa dariam 2 vermelhas, 2 azuis e 1 verde: par, par e ímpar. Impossível.\nA minha conjectura: No lugar da de Lia, conjecturo: dá exatamente quando o número de moedas é múltiplo de 3. Com 3, 6 e 9 dá, virando blocos lado a lado (e 6 é par). Com 7, as cores ficam 3, 2 e 2, e não dá."
+          "pergunta": "Debinha diz: “com um número ímpar de moedas, sempre dá para deixar todas em coroa”. Ela tem razão? Diga o que não muda nas jogadas.",
+          "sampleResponse": "O contraexemplo: Debinha não tem razão. Com 5 moedas, que é ímpar, não dá para deixar todas em coroa.\nO que não muda: Pinte as posições com 3 cores, em sequência: vermelho, azul, verde, vermelho, azul… Três moedas seguidas têm sempre uma de cada cor, então cada jogada vira exatamente uma moeda de cada cor. O que não muda: os números de coroas das três cores são sempre todos pares ou todos ímpares (no começo, 0, 0 e 0). Com 5 moedas, todas em coroa dariam 2 vermelhas, 2 azuis e 1 verde: par, par e ímpar. Impossível.\nA minha conjectura: No lugar da de Debinha, conjecturo: dá exatamente quando o número de moedas é múltiplo de 3. Com 3, 6 e 9 dá, virando blocos lado a lado (e 6 é par). Com 7, as cores ficam 3, 2 e 2, e não dá."
         }
       ]
     }

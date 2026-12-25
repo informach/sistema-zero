@@ -144,7 +144,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-35",
-                  "problemFamilyKey": "simulado-realizador:aberta:q1:a",
+                  "problemFamilyKey": "simulado-realizador:aberta:treino-intermediario-16:q1:a",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.aberta.1a"
@@ -208,7 +208,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-35",
-                  "problemFamilyKey": "simulado-realizador:aberta:q1:b",
+                  "problemFamilyKey": "simulado-realizador:aberta:treino-intermediario-16:q1:b",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.aberta.1b"
@@ -300,7 +300,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-35",
-                  "problemFamilyKey": "simulado-realizador:aberta:q1:c",
+                  "problemFamilyKey": "simulado-realizador:aberta:treino-intermediario-16:q1:c",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.aberta.1c"

@@ -248,10 +248,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 6, 7.",
+                    "prompt": "Um código tem três algarismos diferentes e não começa com 0. Qual é o menor código possível?",
                     "hints": [
-                      "A centena é a posição que mais vale. Qual dos três algarismos vai nela?",
-                      "Qual é o maior entre 0, 6 e 7? Ele vai na centena. Depois escolha entre os dois que sobraram."
+                      "Qual é o menor algarismo que pode ir na frente?",
+                      "O 1 vai na frente. Agora use os dois menores que sobraram, do menor para o maior."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -259,23 +259,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 760.0,
+                      "value": 102.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 706,
-                          "feedback": "A centena está certa. Na dezena, 6 vale mais que 0."
+                          "value": 12,
+                          "feedback": "O código tem três algarismos e não começa com 0."
                         },
                         {
-                          "value": 670,
-                          "feedback": "Você começou com 6. Existe um algarismo maior para a centena."
+                          "value": 100,
+                          "feedback": "O 0 se repete. Os três algarismos precisam ser diferentes."
                         },
                         {
-                          "value": 76,
-                          "feedback": "Faltou usar o 0. O número precisa ter três algarismos."
+                          "value": 120,
+                          "feedback": "Troque os dois últimos de lugar. O que acontece?"
+                        },
+                        {
+                          "value": 123,
+                          "feedback": "O 0 pode entrar, só não na frente."
                         }
                       ],
-                      "explanation": "O 7 vai na centena, o 6 na dezena e o 0 na unidade: 760."
+                      "explanation": "Na frente vai o 1. Depois entram o 0 e o 2: 102."
                     },
                     "representationTools": "math-board"
                   }
@@ -411,10 +415,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 2, 3.",
+                    "prompt": "Um arquivo tem 2,5 × 10³ kilobytes e outro tem 4 × 10² kilobytes. Quantos kilobytes têm os dois juntos?",
                     "hints": [
-                      "A centena é a posição que mais vale. Qual dos três algarismos vai nela?",
-                      "Qual é o maior entre 0, 2 e 3? Ele vai na centena. Depois escolha entre os dois que sobraram."
+                      "10³ é 1.000 e 10² é 100. Escreva os dois números por extenso.",
+                      "O primeiro é 2.500. O segundo é 4 × 100. Some."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -422,23 +426,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 320.0,
+                      "value": 2900.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 302,
-                          "feedback": "A centena está certa. Na dezena, 2 vale mais que 0."
+                          "value": 650,
+                          "feedback": "Confira: 10³ é 1.000."
                         },
                         {
-                          "value": 230,
-                          "feedback": "Você começou com 2. Existe um algarismo maior para a centena."
+                          "value": 2540,
+                          "feedback": "Confira: 10² é 100. 4 × 100 dá quanto?"
                         },
                         {
-                          "value": 32,
-                          "feedback": "Faltou usar o 0. O número precisa ter três algarismos."
+                          "value": 6500,
+                          "feedback": "O segundo arquivo tem 4 × 100, não 4 × 1.000."
+                        },
+                        {
+                          "value": 6.5,
+                          "feedback": "As potências são diferentes. Escreva cada número inteiro antes de somar."
                         }
                       ],
-                      "explanation": "O 3 vai na centena, o 2 na dezena e o 0 na unidade: 320."
+                      "explanation": "2.500 + 400 = 2.900 kilobytes."
                     },
                     "representationTools": "math-board"
                   }
@@ -574,10 +582,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 3, 4.",
+                    "prompt": "Um número de dois algarismos tem soma 9. Trocando os dois de lugar, ele aumenta 27. Qual é o número?",
                     "hints": [
-                      "A centena é a posição que mais vale. Qual dos três algarismos vai nela?",
-                      "Qual é o maior entre 0, 3 e 4? Ele vai na centena. Depois escolha entre os dois que sobraram."
+                      "Escreva os números com soma 9: 18, 27, 36, 45.",
+                      "Troque os algarismos de cada um. Qual aumenta 27?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -585,23 +593,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 430.0,
+                      "value": 36.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 403,
-                          "feedback": "A centena está certa. Na dezena, 3 vale mais que 0."
+                          "value": 18,
+                          "feedback": "18 vira 81 e aumenta 63."
                         },
                         {
-                          "value": 340,
-                          "feedback": "Você começou com 3. Existe um algarismo maior para a centena."
+                          "value": 27,
+                          "feedback": "27 vira 72 e aumenta 45."
                         },
                         {
-                          "value": 43,
-                          "feedback": "Faltou usar o 0. O número precisa ter três algarismos."
+                          "value": 45,
+                          "feedback": "45 vira 54 e aumenta 9."
+                        },
+                        {
+                          "value": 63,
+                          "feedback": "Esse é o número depois da troca."
                         }
                       ],
-                      "explanation": "O 4 vai na centena, o 3 na dezena e o 0 na unidade: 430."
+                      "explanation": "36 vira 63, e 63 − 36 = 27."
                     },
                     "representationTools": "math-board"
                   }
@@ -900,10 +912,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas peças iguais e mais 6 unidades somam 12. Quanto vale cada peça?",
+                    "prompt": "Uma balança está em equilíbrio. De um lado há 3 pesos iguais e 4 kg. Do outro, 1 desses pesos e 18 kg. Quantos quilos tem cada peso?",
                     "hints": [
-                      "Tire primeiro as unidades soltas do total. Sobra o valor das duas peças.",
-                      "Tire as 6 unidades soltas dos 12. O que sobra é das duas peças. Quanto fica para cada uma?"
+                      "Tire 1 peso de cada lado. A balança continua equilibrada.",
+                      "Ficam 2 pesos e 4 kg de um lado, e 18 kg do outro. Tire 4 kg dos dois."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -911,19 +923,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 7.0,
                       "tolerance": 0,
                       "misreads": [
                         {
                           "value": 6,
-                          "feedback": "6 é o valor das duas peças juntas. Falta dividir por 2."
+                          "feedback": "Confira: 3 × 6 + 4 = 22 e 6 + 18 = 24."
                         },
                         {
-                          "value": 9,
-                          "feedback": "Você somou 6 ao total. As 6 unidades já estão dentro dos 12."
+                          "value": 11,
+                          "feedback": "Você somou 4 e 18. Tire 4 kg dos dois lados."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "Isso é o valor de 2 pesos."
+                        },
+                        {
+                          "value": 3.5,
+                          "feedback": "Sobram 2 pesos, não 4."
                         }
                       ],
-                      "explanation": "Retire 6: sobram 6; divida por duas peças: 3."
+                      "explanation": "Tirando 1 peso e 4 kg de cada lado, 2 pesos valem 14 kg. Cada um tem 7 kg."
                     },
                     "representationTools": "math-board"
                   }
@@ -1059,34 +1079,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas peças iguais e mais 2 unidades somam 10. Quanto vale cada peça?",
+                    "prompt": "Você paga R$ 40 de entrada e mais 5 parcelas iguais. O total é R$ 265. De quantos reais é cada parcela?",
                     "hints": [
-                      "Tire primeiro as unidades soltas do total. Sobra o valor das duas peças.",
-                      "Tire as 2 unidades soltas dos 10. O que sobra é das duas peças. Quanto fica para cada uma?"
+                      "Tire a entrada do total.",
+                      "265 − 40 = 225. Divida pelas 5 parcelas."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 45.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 8,
-                          "feedback": "8 é o valor das duas peças juntas. Falta dividir por 2."
+                          "value": 53,
+                          "feedback": "Você dividiu o total por 5. A entrada já foi paga."
                         },
                         {
-                          "value": 6,
-                          "feedback": "Você somou 2 ao total. As 2 unidades já estão dentro dos 10."
+                          "value": 61,
+                          "feedback": "Você somou a entrada. Ela sai do total."
                         },
                         {
-                          "value": 5,
-                          "feedback": "Você dividiu o total sem tirar as 2 unidades soltas."
+                          "value": 225,
+                          "feedback": "Esse é o valor das 5 parcelas juntas."
                         }
                       ],
-                      "explanation": "Retire 2: sobram 8; divida por duas peças: 4."
+                      "explanation": "265 − 40 = 225 e 225 ÷ 5 = R$ 45."
                     },
                     "representationTools": "math-board"
                   }
@@ -1222,34 +1245,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas peças iguais e mais 3 unidades somam 13. Quanto vale cada peça?",
+                    "prompt": "Uma compra de R$ 280 foi paga em três vezes. A segunda parcela foi o dobro da primeira. A terceira foi R$ 30 maior que a segunda. Quantos reais teve a primeira?",
                     "hints": [
-                      "Tire primeiro as unidades soltas do total. Sobra o valor das duas peças.",
-                      "Tire as 3 unidades soltas dos 13. O que sobra é das duas peças. Quanto fica para cada uma?"
+                      "Chame a primeira de 1 parte. A segunda tem 2 partes. A terceira tem 2 partes e mais R$ 30.",
+                      "São 5 partes e R$ 30. Tire os 30 de 280 e divida."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 50.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 10,
-                          "feedback": "10 é o valor das duas peças juntas. Falta dividir por 2."
+                          "value": 56,
+                          "feedback": "Tire os R$ 30 a mais antes de dividir."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Você somou 3 ao total. As 3 unidades já estão dentro dos 13."
+                          "value": 100,
+                          "feedback": "Essa é a segunda parcela."
                         },
                         {
-                          "value": 6.5,
-                          "feedback": "Você dividiu o total sem tirar as 3 unidades soltas."
+                          "value": 250,
+                          "feedback": "Isso é o valor das 5 partes juntas."
+                        },
+                        {
+                          "value": 62.5,
+                          "feedback": "São 5 partes iguais: 1 + 2 + 2."
                         }
                       ],
-                      "explanation": "Retire 3: sobram 10; divida por duas peças: 5."
+                      "explanation": "São 5 partes e R$ 30: 280 − 30 = 250 e 250 ÷ 5 = R$ 50."
                     },
                     "representationTools": "math-board"
                   }
@@ -1537,10 +1567,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 57? Explique.",
+                    "prompt": "Uma roda-gigante dá uma volta a cada 8 minutos. No minuto 3, uma cabine está a 20 m do chão. A que altura ela está no minuto 19? Explique.",
                     "hints": [
-                      "O desenho se repete de 3 em 3. Divida a posição por 3 e veja o que sobra.",
-                      "Divida 57 por 3 e veja o resto. Resto 1 é a estrela, resto 2 é o círculo. Sem resto, é o quadrado."
+                      "A altura se repete a cada volta. Quantos minutos passam do 3 ao 19?",
+                      "Passam 16 minutos. Quantas voltas de 8 minutos são?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1548,10 +1578,10 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Quadrado. 57 dividido por 3 não deixa resto. Então é o último símbolo do bloco: o quadrado.",
+                      "sampleResponse": "Do minuto 3 ao 19 passam 16 minutos, que são 2 voltas. A cabine volta ao mesmo lugar: 20 m.",
                       "rubric": [
-                        "Identifica o bloco de três.",
-                        "Relaciona resto e posição corretamente."
+                        "Contei os minutos que passaram.",
+                        "Mostrei que são voltas inteiras."
                       ],
                       "explanation": "Quadrado. 57 dividido por 3 não deixa resto. Então é o último símbolo do bloco: o quadrado."
                     },
@@ -1689,10 +1719,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 58? Explique.",
+                    "prompt": "Uma lista repete 1, 3, 2, 1, 3, 2… Quanto dá a soma dos 20 primeiros números? Explique.",
                     "hints": [
-                      "O desenho se repete de 3 em 3. Divida a posição por 3 e veja o que sobra.",
-                      "Divida 58 por 3 e veja o resto. Resto 1 é a estrela, resto 2 é o círculo. Sem resto, é o quadrado."
+                      "A lista se repete de 3 em 3. Quanto soma um grupo?",
+                      "Cabem 6 grupos em 18 números. Quais são os dois que sobram?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1700,10 +1730,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Estrela. 58 dividido por 3 deixa resto 1. O 1º símbolo do bloco é a estrela.",
+                      "sampleResponse": "Cada grupo soma 6. Em 20 números há 6 grupos, que dão 36, e sobram 1 e 3. A soma é 40.",
                       "rubric": [
-                        "Identifica o bloco de três.",
-                        "Relaciona resto e posição corretamente."
+                        "Somei um grupo.",
+                        "Contei os grupos inteiros.",
+                        "Juntei os números que sobraram."
                       ],
                       "explanation": "Estrela. 58 dividido por 3 deixa resto 1. O 1º símbolo do bloco é a estrela."
                     },
@@ -1841,10 +1872,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 59? Explique.",
+                    "prompt": "Duas luzes piscam juntas agora. Uma pisca a cada 4 segundos e a outra, a cada 6. Quantas vezes elas piscam juntas no próximo minuto? Explique.",
                     "hints": [
-                      "O desenho se repete de 3 em 3. Divida a posição por 3 e veja o que sobra.",
-                      "Divida 59 por 3 e veja o resto. Resto 1 é a estrela, resto 2 é o círculo. Sem resto, é o quadrado."
+                      "Escreva os tempos de cada luz: 4, 8, 12… e 6, 12, 18…",
+                      "Elas se encontram de 12 em 12 segundos. O minuto tem 60."
                     ],
                     "kind": "justification",
                     "config": {
@@ -1852,10 +1883,10 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Círculo. 59 dividido por 3 deixa resto 2. O 2º símbolo do bloco é o círculo.",
+                      "sampleResponse": "Elas se encontram aos 12, 24, 36, 48 e 60 segundos: 5 vezes.",
                       "rubric": [
-                        "Identifica o bloco de três.",
-                        "Relaciona resto e posição corretamente."
+                        "Achei o primeiro encontro.",
+                        "Contei os encontros até 60 segundos."
                       ],
                       "explanation": "Círculo. 59 dividido por 3 deixa resto 2. O 2º símbolo do bloco é o círculo."
                     },
@@ -2156,10 +2187,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa fila de 16 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+                    "prompt": "Numa fila de 16 pessoas, A é a 10ª da esquerda e B é a 10ª da direita. Quantas pessoas há entre elas?",
                     "hints": [
-                      "Conte a posição de B a partir da esquerda.",
-                      "À direita de B há 3 pessoas. Em que posição B fica, contando as 16 da esquerda para a direita? Conte só quem está entre a posição 3 e a de B."
+                      "Ache a posição de B contando da esquerda. Há 9 pessoas à direita de B.",
+                      "B é a 7ª da esquerda: 16 − 9. A é a 10ª. Quem fica entre as posições 7 e 10?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2167,19 +2198,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 2.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 10,
-                          "feedback": "Você contou uma das pontas. Conte só quem está entre A e B."
+                          "value": 0,
+                          "feedback": "Ache a posição de B contando da esquerda."
                         },
                         {
-                          "value": 7,
-                          "feedback": "A e B foram descontados duas vezes: eles já estão nas 3 da esquerda e nas 4 da direita."
+                          "value": 3,
+                          "feedback": "Essa é a diferença das posições. Conte só quem está entre elas."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Você descontou as duas pontas ao contrário. Ache a posição de B a partir da esquerda."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Confira a posição de B contando da esquerda."
                         }
                       ],
-                      "explanation": "B está na posição 13 da esquerda. Entre eles: 13−3−1=9."
+                      "explanation": "B é a 7ª da esquerda e A é a 10ª. Entre elas estão a 8ª e a 9ª: 2 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -2315,10 +2354,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa fila de 12 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+                    "prompt": "Doze pessoas estão numa roda, numeradas de 1 a 12, em ordem. Qual é o número da pessoa em frente à 3?",
                     "hints": [
-                      "Conte a posição de B a partir da esquerda.",
-                      "À direita de B há 3 pessoas. Em que posição B fica, contando as 12 da esquerda para a direita? Conte só quem está entre a posição 3 e a de B."
+                      "Quem está em frente fica a meia roda de distância.",
+                      "Meia roda são 12 ÷ 2 = 6 lugares. Ande 6 a partir da 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2326,23 +2365,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 9.0,
                       "tolerance": 0,
                       "misreads": [
                         {
                           "value": 6,
-                          "feedback": "Você contou uma das pontas. Conte só quem está entre A e B."
+                          "feedback": "Esse lugar fica a um quarto da roda."
                         },
                         {
-                          "value": 3,
-                          "feedback": "A e B foram descontados duas vezes: eles já estão nas 3 da esquerda e nas 4 da direita."
+                          "value": 8,
+                          "feedback": "Meia roda são 6 lugares. Conte de novo."
                         },
                         {
-                          "value": 7,
-                          "feedback": "7 é a soma das posições. Falta descontar do total de pessoas."
+                          "value": 10,
+                          "feedback": "Meia roda são 6 lugares. Conte de novo."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Esse lugar fica ao lado da 1 e da 11."
                         }
                       ],
-                      "explanation": "B está na posição 9 da esquerda. Entre eles: 9−3−1=5."
+                      "explanation": "Meia roda são 6 lugares: 3 + 6 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -2478,10 +2521,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa fila de 13 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+                    "prompt": "Numa fila há 5 pessoas à frente de Debinha e 15 atrás. Dedé está bem no meio da fila. Quantas pessoas há entre os dois?",
                     "hints": [
-                      "Conte a posição de B a partir da esquerda.",
-                      "À direita de B há 3 pessoas. Em que posição B fica, contando as 13 da esquerda para a direita? Conte só quem está entre a posição 3 e a de B."
+                      "Quantas pessoas há na fila? Não esqueça Debinha.",
+                      "São 5 + 1 + 15 = 21. O meio é a 11ª. Debinha é a 6ª. Quem fica entre as duas posições?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2489,19 +2532,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 4.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 7,
-                          "feedback": "Você contou uma das pontas. Conte só quem está entre A e B."
+                          "value": 3,
+                          "feedback": "Conte também Debinha no total da fila."
                         },
                         {
-                          "value": 4,
-                          "feedback": "A e B foram descontados duas vezes: eles já estão nas 3 da esquerda e nas 4 da direita."
+                          "value": 5,
+                          "feedback": "Essa é a diferença das posições. Conte só quem está entre os dois."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Confira a posição de Debinha: há 5 pessoas à frente."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Ache a posição de Dedé e a de Debinha."
                         }
                       ],
-                      "explanation": "B está na posição 10 da esquerda. Entre eles: 10−3−1=6."
+                      "explanation": "A fila tem 21 pessoas. Dedé é a 11ª e Debinha, a 6ª. Entre os dois há 4 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -2803,10 +2854,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma sessão começa às 8h40 e termina às 10h10. Quantos minutos dura?",
+                    "prompt": "Um voo sai às 22h40 e chega às 6h15 do dia seguinte, no mesmo fuso. Quantos minutos ele dura?",
                     "hints": [
-                      "Vá primeiro até a próxima hora cheia. Depois some o resto do tempo.",
-                      "Das 8h40 às 9h são 20 minutos. Quantos minutos vão das 9h às 10h? Some os três pedaços, com os 10 minutos finais."
+                      "Conte primeiro até a meia-noite.",
+                      "Até a meia-noite são 80 minutos. Da meia-noite às 6h15 são quantos?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2817,23 +2868,27 @@
                       }
                     },
                     "solution": {
-                      "value": 90.0,
+                      "value": 455.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 170,
-                          "feedback": "Você contou a hora com 100 minutos. Ela tem 60."
+                          "value": 375,
+                          "feedback": "Faltou o tempo antes da meia-noite."
                         },
                         {
-                          "value": 30,
-                          "feedback": "Faltou uma hora inteira, das 9h às 10h."
+                          "value": 495,
+                          "feedback": "Confira: de 22h40 a 23h são 20 minutos."
                         },
                         {
-                          "value": 80,
-                          "feedback": "Você parou nas 10h. Faltam os 10 minutos finais."
+                          "value": 735,
+                          "feedback": "São 7 horas e 35 minutos. Passe as horas para minutos."
+                        },
+                        {
+                          "value": 985,
+                          "feedback": "O voo passa da meia-noite. Conte até a meia-noite e depois até a chegada."
                         }
                       ],
-                      "explanation": "Das 8h40 às 9h são 20 minutos; mais 70 até 10h10: 90."
+                      "explanation": "São 80 minutos até a meia-noite e 375 depois: 455 minutos."
                     },
                     "representationTools": "math-board"
                   }
@@ -2969,37 +3024,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma sessão começa às 8h20 e termina às 10h10. Quantos minutos dura?",
+                    "prompt": "Um voo sai às 14h e dura 3 horas. No destino, os relógios marcam 2 horas a menos que na saída. Que horas o relógio de lá marca na chegada?",
                     "hints": [
-                      "Vá primeiro até a próxima hora cheia. Depois some o resto do tempo.",
-                      "Das 8h20 às 9h são 40 minutos. Quantos minutos vão das 9h às 10h? Some os três pedaços, com os 10 minutos finais."
+                      "Ache a hora da chegada pelo relógio da saída.",
+                      "São 17h na cidade de saída. Lá o relógio marca 2 horas a menos."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "min"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 110.0,
+                      "value": 15.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 190,
-                          "feedback": "Você contou a hora com 100 minutos. Ela tem 60."
+                          "value": 9,
+                          "feedback": "O voo soma 3 horas. Só o fuso tira 2."
                         },
                         {
-                          "value": 50,
-                          "feedback": "Faltou uma hora inteira, das 9h às 10h."
+                          "value": 12,
+                          "feedback": "Faltou somar as 3 horas de voo."
                         },
                         {
-                          "value": 100,
-                          "feedback": "Você parou nas 10h. Faltam os 10 minutos finais."
+                          "value": 17,
+                          "feedback": "Essa é a hora na cidade de saída."
+                        },
+                        {
+                          "value": 19,
+                          "feedback": "Lá os relógios marcam 2 horas a menos, não a mais."
                         }
                       ],
-                      "explanation": "Das 8h20 às 9h são 40 minutos; mais 70 até 10h10: 110."
+                      "explanation": "14 + 3 = 17h na saída. No destino, 17 − 2 = 15h."
                     },
                     "representationTools": "math-board"
                   }
@@ -3135,10 +3191,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma sessão começa às 8h25 e termina às 10h10. Quantos minutos dura?",
+                    "prompt": "Uma pessoa corre 10 km em 50 minutos. No mesmo ritmo, quantos minutos leva para correr 42 km?",
                     "hints": [
-                      "Vá primeiro até a próxima hora cheia. Depois some o resto do tempo.",
-                      "Das 8h25 às 9h são 35 minutos. Quantos minutos vão das 9h às 10h? Some os três pedaços, com os 10 minutos finais."
+                      "Quantos minutos ela leva em cada quilômetro?",
+                      "São 50 ÷ 10 = 5 minutos por quilômetro. Multiplique por 42."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3149,23 +3205,27 @@
                       }
                     },
                     "solution": {
-                      "value": 105.0,
+                      "value": 210.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 185,
-                          "feedback": "Você contou a hora com 100 minutos. Ela tem 60."
+                          "value": 82,
+                          "feedback": "Você somou 32 minutos. Cada quilômetro leva mais de 1 minuto."
                         },
                         {
-                          "value": 45,
-                          "feedback": "Faltou uma hora inteira, das 9h às 10h."
+                          "value": 200,
+                          "feedback": "Faltaram os últimos 2 km."
                         },
                         {
-                          "value": 95,
-                          "feedback": "Você parou nas 10h. Faltam os 10 minutos finais."
+                          "value": 420,
+                          "feedback": "Cada quilômetro leva 5 minutos, não 10."
+                        },
+                        {
+                          "value": 8.4,
+                          "feedback": "Você dividiu 42 por 5. Cada quilômetro leva 5 minutos."
                         }
                       ],
-                      "explanation": "Das 8h25 às 9h são 35 minutos; mais 70 até 10h10: 105."
+                      "explanation": "5 minutos por quilômetro: 42 × 5 = 210 minutos."
                     },
                     "representationTools": "math-board"
                   }
@@ -3467,37 +3527,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita mede 6 metros e outra mede 635 centímetros. Qual é a diferença, em centímetros?",
+                    "prompt": "Um parafuso deve ter 8 mm de diâmetro, com erro de até 0,05 mm. Qual é o maior diâmetro aceito, em milímetros?",
                     "hints": [
-                      "Passe os metros para centímetros. Cada metro tem 100.",
-                      "Cada metro tem 100 centímetros. Quantos centímetros há em 6 metros? Compare com os 635 da outra fita."
+                      "O diâmetro pode ficar um pouco abaixo ou um pouco acima de 8 mm.",
+                      "Para o maior, some 0,05 a 8."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "mm"
                       }
                     },
                     "solution": {
-                      "value": 35.0,
+                      "value": 8.05,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 629,
-                          "feedback": "Você tirou metros de centímetros. Passe a primeira fita para centímetros antes."
+                          "value": 7.95,
+                          "feedback": "Esse é o menor aceito."
                         },
                         {
-                          "value": 575,
-                          "feedback": "Um metro tem 100 centímetros, e não 10."
+                          "value": 8.5,
+                          "feedback": "O erro é de 5 centésimos, não de 5 décimos."
                         },
                         {
-                          "value": 600,
-                          "feedback": "600 cm é o tamanho da primeira fita. Falta comparar com 635 cm."
+                          "value": 0.05,
+                          "feedback": "Esse é só o erro."
+                        },
+                        {
+                          "value": 8.1,
+                          "feedback": "O erro vale 0,05 para cada lado. Não some os dois."
                         }
                       ],
-                      "explanation": "6 m=600 cm; a diferença é 35 cm."
+                      "explanation": "8 + 0,05 = 8,05 mm."
                     },
                     "representationTools": "math-board"
                   }
@@ -3633,37 +3697,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita mede 2 metros e outra mede 235 centímetros. Qual é a diferença, em centímetros?",
+                    "prompt": "Uma piscina tem 12 m³ de água. 1 m³ são 1.000 litros. Uma bomba tira 200 litros por minuto. Em quantos minutos ela esvazia a piscina?",
                     "hints": [
-                      "Passe os metros para centímetros. Cada metro tem 100.",
-                      "Cada metro tem 100 centímetros. Quantos centímetros há em 2 metros? Compare com os 235 da outra fita."
+                      "Passe os 12 m³ para litros.",
+                      "São 12.000 litros. Quantas vezes 200 cabe em 12.000?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "min"
                       }
                     },
                     "solution": {
-                      "value": 35.0,
+                      "value": 60.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 233,
-                          "feedback": "Você tirou metros de centímetros. Passe a primeira fita para centímetros antes."
+                          "value": 6,
+                          "feedback": "Confira: 12 m³ são 12.000 litros."
                         },
                         {
-                          "value": 215,
-                          "feedback": "Um metro tem 100 centímetros, e não 10."
+                          "value": 600,
+                          "feedback": "Confira os zeros: 12.000 ÷ 200."
                         },
                         {
-                          "value": 200,
-                          "feedback": "200 cm é o tamanho da primeira fita. Falta comparar com 235 cm."
+                          "value": 12000,
+                          "feedback": "Esses são os litros de água. Falta dividir por 200."
+                        },
+                        {
+                          "value": 0.06,
+                          "feedback": "Passe a água para litros antes de dividir."
                         }
                       ],
-                      "explanation": "2 m=200 cm; a diferença é 35 cm."
+                      "explanation": "12 m³ são 12.000 litros. 12.000 ÷ 200 = 60 minutos."
                     },
                     "representationTools": "math-board"
                   }
@@ -3799,37 +3867,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita mede 3 metros e outra mede 335 centímetros. Qual é a diferença, em centímetros?",
+                    "prompt": "Um carro anda 90 km em 1 hora. Quantos metros ele anda em 1 segundo?",
                     "hints": [
-                      "Passe os metros para centímetros. Cada metro tem 100.",
-                      "Cada metro tem 100 centímetros. Quantos centímetros há em 3 metros? Compare com os 335 da outra fita."
+                      "90 km são 90.000 metros. 1 hora tem 60 × 60 segundos.",
+                      "Divida 90.000 por 3.600."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "m/s"
                       }
                     },
                     "solution": {
-                      "value": 35.0,
+                      "value": 25.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 332,
-                          "feedback": "Você tirou metros de centímetros. Passe a primeira fita para centímetros antes."
+                          "value": 90,
+                          "feedback": "Passe os quilômetros para metros e a hora para segundos."
                         },
                         {
-                          "value": 305,
-                          "feedback": "Um metro tem 100 centímetros, e não 10."
+                          "value": 324,
+                          "feedback": "Para passar de km/h a m/s, divida por 3,6."
                         },
                         {
-                          "value": 300,
-                          "feedback": "300 cm é o tamanho da primeira fita. Falta comparar com 335 cm."
+                          "value": 1500,
+                          "feedback": "Esses são os metros por minuto. Falta dividir por 60."
+                        },
+                        {
+                          "value": 1.5,
+                          "feedback": "Esses são os quilômetros por minuto."
                         }
                       ],
-                      "explanation": "3 m=300 cm; a diferença é 35 cm."
+                      "explanation": "90.000 ÷ 3.600 = 25 metros por segundo."
                     },
                     "representationTools": "math-board"
                   }
@@ -4384,10 +4456,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cada camiseta tem um tecido e uma cor. Há 6 tecidos e 3 cores, e só uma combinação está em falta. Quantas camisetas diferentes dá para fazer?",
+                    "prompt": "Quantos números pares de três algarismos diferentes se formam com 1, 2, 3, 4 e 5?",
                     "hints": [
-                      "Conte todas as camisetas possíveis, uma para cada par de tecido e cor.",
-                      "Cada um dos 6 tecidos combina com 3 cores. Quantas camisetas são? Tire a única que está em falta."
+                      "Comece pelo último algarismo. Quais deixam o número par?",
+                      "São 2 finais: 2 ou 4. Sobram 4 algarismos para uma casa e 3 para a outra."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4395,185 +4467,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 17.0,
+                      "value": 24.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 18,
-                          "feedback": "Falta descontar a combinação que está em falta."
+                          "value": 12,
+                          "feedback": "O final pode ser 2 ou 4."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Você somou. Cada tecido combina com todas as 3 cores."
+                          "value": 40,
+                          "feedback": "Depois do final, sobram 4 algarismos e depois 3."
                         },
                         {
-                          "value": 10,
-                          "feedback": "Você tirou um tecido e uma cor inteiros. Só uma combinação está em falta."
+                          "value": 50,
+                          "feedback": "Os algarismos não podem se repetir."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "Você contou também os ímpares. O último algarismo precisa ser par."
                         }
                       ],
-                      "explanation": "6 × 3 = 18 combinações. Tirando a que falta, ficam 17."
+                      "explanation": "2 finais × 4 × 3 = 24 números."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Cada camiseta tem um tecido e uma cor. Há 6 tecidos e 3 cores, e só uma combinação está em falta. Quantas camisetas diferentes dá para fazer?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 80.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 80.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 80.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 128.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 128.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 128.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 176.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 176.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 176.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 225.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 225.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 225.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 273.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 273.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 273.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 321.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 321.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 321.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [100, 400],
-                          "text": "Uma possibilidade por casa. Confira as regras.",
-                          "size": 24,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -4707,10 +4623,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cada camiseta tem um tecido e uma cor. Há 2 tecidos e 4 cores, e só uma combinação está em falta. Quantas camisetas diferentes dá para fazer?",
+                    "prompt": "De quantos jeitos quatro pessoas sentam numa fila de quatro cadeiras, se duas delas querem ficar lado a lado?",
                     "hints": [
-                      "Conte todas as camisetas possíveis, uma para cada par de tecido e cor.",
-                      "Cada um dos 2 tecidos combina com 4 cores. Quantas camisetas são? Tire a única que está em falta."
+                      "Junte as duas num bloco só. Quantas coisas há para pôr em fila?",
+                      "São 3: o bloco e mais duas pessoas. Dá 6 filas. E dentro do bloco?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4718,105 +4634,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7.0,
+                      "value": 12.0,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 4,
+                          "feedback": "Conte o par como um bloco e as outras duas pessoas."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "As duas podem trocar de lugar entre si."
+                        },
+                        {
                           "value": 8,
-                          "feedback": "Falta descontar a combinação que está em falta."
+                          "feedback": "O par ocupa 3 lugares possíveis. As outras duas também trocam."
                         },
                         {
-                          "value": 5,
-                          "feedback": "Você somou. Cada tecido combina com todas as 4 cores."
-                        },
-                        {
-                          "value": 3,
-                          "feedback": "Você tirou um tecido e uma cor inteiros. Só uma combinação está em falta."
+                          "value": 24,
+                          "feedback": "Esses são todos os jeitos, sem a condição."
                         }
                       ],
-                      "explanation": "2 × 4 = 8 combinações. Tirando a que falta, ficam 7."
+                      "explanation": "6 filas do bloco com as outras duas, vezes 2 trocas dentro do par: 12."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Cada camiseta tem um tecido e uma cor. Há 2 tecidos e 4 cores, e só uma combinação está em falta. Quantas camisetas diferentes dá para fazer?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "rect",
-                          "origin": [170, 80],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [230, 80],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [290, 80],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [350, 80],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170, 140],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [230, 140],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [290, 140],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [350, 140],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [100, 400],
-                          "text": "Uma possibilidade por casa. Confira as regras.",
-                          "size": 24,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -4950,10 +4790,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cada camiseta tem um tecido e uma cor. Há 3 tecidos e 5 cores, e só uma combinação está em falta. Quantas camisetas diferentes dá para fazer?",
+                    "prompt": "Quantas ordens diferentes têm as letras da palavra BANANA?",
                     "hints": [
-                      "Conte todas as camisetas possíveis, uma para cada par de tecido e cor.",
-                      "Cada um dos 3 tecidos combina com 5 cores. Quantas camisetas são? Tire a única que está em falta."
+                      "Com seis letras diferentes seriam 720 ordens. Mas há letras iguais.",
+                      "Os três A trocam entre si de 6 jeitos e os dois N, de 2. Divida 720 por 6 e por 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4961,161 +4801,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 14.0,
+                      "value": 60.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 15,
-                          "feedback": "Falta descontar a combinação que está em falta."
+                          "value": 6,
+                          "feedback": "Esse é o número de letras."
                         },
                         {
-                          "value": 7,
-                          "feedback": "Você somou. Cada tecido combina com todas as 5 cores."
+                          "value": 120,
+                          "feedback": "Faltou descontar as trocas dos dois N."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Você tirou um tecido e uma cor inteiros. Só uma combinação está em falta."
+                          "value": 360,
+                          "feedback": "Faltou descontar as trocas dos três A."
+                        },
+                        {
+                          "value": 720,
+                          "feedback": "Você contou as letras iguais como se fossem diferentes."
                         }
                       ],
-                      "explanation": "3 × 5 = 15 combinações. Tirando a que falta, ficam 14."
+                      "explanation": "720 ÷ 6 ÷ 2 = 60 ordens."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Cada camiseta tem um tecido e uma cor. Há 3 tecidos e 5 cores, e só uma combinação está em falta. Quantas camisetas diferentes dá para fazer?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 80.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [228.0, 80.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [286.0, 80.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [344.0, 80.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [402.0, 80.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 138.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [228.0, 138.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [286.0, 138.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [344.0, 138.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [402.0, 138.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 196.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [228.0, 196.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [286.0, 196.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [344.0, 196.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [402.0, 196.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [100, 400],
-                          "text": "Uma possibilidade por casa. Confira as regras.",
-                          "size": 24,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -5412,10 +5120,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa malha de ruas, quantos caminhos diferentes têm 4 passos para a direita e 2 para cima, em qualquer ordem?",
+                    "prompt": "Você vai do ponto (0, 0) ao (3, 2), andando só para a direita ou para cima. O cruzamento (1, 1) está fechado. Quantos caminhos sobram?",
                     "hints": [
-                      "Trace um caminho no painel. Depois mude a ordem dos passos.",
-                      "São 4 + 2 = 6 passos. Escolha em quais 2 deles você sobe: no 1º e no 2º, no 1º e no 3º… Quantas escolhas há?"
+                      "Em cada ponto, some os caminhos que chegam da esquerda e de baixo. No fechado, ponha 0.",
+                      "Na linha de baixo é sempre 1. No (2, 1) chegam 0 da esquerda e 1 de baixo. Siga."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5423,23 +5131,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 4.0,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 3,
+                          "feedback": "Falta um caminho. Confira a borda de baixo."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Confira a conta de cada ponto: some o que chega da esquerda e de baixo."
+                        },
+                        {
                           "value": 6,
-                          "feedback": "6 é o número de passos de um caminho. A pergunta é quantos caminhos existem."
+                          "feedback": "Esses são os que passam pelo cruzamento fechado."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Você multiplicou os passos. Conte as ordens em que eles podem vir."
-                        },
-                        {
-                          "value": 720,
-                          "feedback": "Trocar dois passos iguais de lugar não muda o caminho."
+                          "value": 10,
+                          "feedback": "Esses são todos os caminhos. Alguns passam pelo cruzamento fechado."
                         }
                       ],
-                      "explanation": "São 6 passos, e 2 deles sobem. Há 15 jeitos de escolher em quais passos subir."
+                      "explanation": "Chegam 2 caminhos pela esquerda e 2 por baixo: 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -5575,30 +5287,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa malha de ruas, quantos caminhos diferentes têm 2 passos para a direita e 2 para cima, em qualquer ordem?",
+                    "prompt": "As estradas medem: A–B 4 km, A–C 2 km, C–B 1 km, B–D 5 km e C–D 8 km. Quantos quilômetros tem o caminho mais curto de A até D?",
                     "hints": [
-                      "Trace um caminho no painel. Depois mude a ordem dos passos.",
-                      "São 2 + 2 = 4 passos. Escolha em quais 2 deles você sobe: no 1º e no 2º, no 1º e no 3º… Quantas escolhas há?"
+                      "Escreva os caminhos: A–B–D, A–C–D e A–C–B–D.",
+                      "O primeiro tem 4 + 5 = 9. O segundo tem 2 + 8 = 10. E o terceiro?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "km"
+                      }
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 8.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 4,
-                          "feedback": "4 é o número de passos de um caminho. A pergunta é quantos caminhos existem."
+                          "value": 7,
+                          "feedback": "Não há estrada direta que feche essa conta."
                         },
                         {
-                          "value": 24,
-                          "feedback": "Trocar dois passos iguais de lugar não muda o caminho."
+                          "value": 9,
+                          "feedback": "Esse é o caminho por B. Há um mais curto."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Esse é o caminho por C direto. Há um mais curto."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Não é preciso passar por todas as estradas."
                         }
                       ],
-                      "explanation": "São 4 passos, e 2 deles sobem. Há 6 jeitos de escolher em quais passos subir."
+                      "explanation": "A–C–B–D: 2 + 1 + 5 = 8 km."
                     },
                     "representationTools": "math-board"
                   }
@@ -5897,10 +5620,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma roda gira um quarto de volta por passo, sempre para o mesmo lado. Depois de 16 passos, quantos quartos ela está à frente do começo? Responda de 0 a 3.",
+                    "prompt": "O ponto (3, 1) gira um quarto de volta em torno de (0, 0), no sentido contrário ao dos ponteiros do relógio. Qual é a nova altura (y) dele?",
                     "hints": [
-                      "Quatro passos dão uma volta inteira, e a roda volta ao começo.",
-                      "Cada 4 passos dão uma volta inteira. Tire os grupos de 4 dos 16 passos. Quantos passos sobram?"
+                      "O ponto anda 3 para a direita e 1 para cima. O que era direita vira o quê?",
+                      "Direita vira cima. Então os 3 passos para a direita viram altura."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5908,19 +5631,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.0,
+                      "value": 3.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 16,
-                          "feedback": "16 é o total de passos. A cada 4 passos a roda volta ao começo."
+                          "value": 1,
+                          "feedback": "Essa era a altura antes do giro."
                         },
                         {
                           "value": 4,
-                          "feedback": "4 são as voltas inteiras. A pergunta é o que passa delas."
+                          "feedback": "As medidas trocam de lugar. Elas não se somam."
+                        },
+                        {
+                          "value": -3,
+                          "feedback": "Isso acontece no outro sentido."
+                        },
+                        {
+                          "value": -1,
+                          "feedback": "Esse é o novo x."
                         }
                       ],
-                      "explanation": "16 = 4 × 4. São 4 voltas inteiras: a roda está no começo, a 0 quartos dele."
+                      "explanation": "O ponto (3, 1) vai para (−1, 3). A nova altura é 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -6056,10 +5787,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma roda gira um quarto de volta por passo, sempre para o mesmo lado. Depois de 12 passos, quantos quartos ela está à frente do começo? Responda de 0 a 3.",
+                    "prompt": "Dedé sai do ponto (0, 3), encosta num rio que é o eixo horizontal e vai até (8, 3). Qual é o comprimento do menor caminho?",
                     "hints": [
-                      "Quatro passos dão uma volta inteira, e a roda volta ao começo.",
-                      "Cada 4 passos dão uma volta inteira. Tire os grupos de 4 dos 12 passos. Quantos passos sobram?"
+                      "Reflita o ponto (8, 3) no rio: ele vai para (8, −3). O caminho até lá é uma linha reta.",
+                      "Essa reta anda 8 para o lado e 6 para baixo. Some os quadrados: 64 + 36."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6067,23 +5798,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.0,
+                      "value": 10.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 12,
-                          "feedback": "12 é o total de passos. A cada 4 passos a roda volta ao começo."
+                          "value": 8,
+                          "feedback": "Esse caminho não encosta no rio."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 são as voltas inteiras. A pergunta é o que passa delas."
+                          "value": 11,
+                          "feedback": "Teste encostar em outro ponto do rio."
                         },
                         {
-                          "value": 4,
-                          "feedback": "Com 4 quartos a roda completa a volta e está no começo."
+                          "value": 14,
+                          "feedback": "Esse caminho desce reto, anda e sobe reto. Há um mais curto."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "Esse é o quadrado do comprimento. Falta a raiz."
                         }
                       ],
-                      "explanation": "12 = 4 × 3. São 3 voltas inteiras: a roda está no começo, a 0 quartos dele."
+                      "explanation": "O reflexo dá uma reta de 8 por 6: 64 + 36 = 100, e a raiz é 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -6219,10 +5954,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma roda gira um quarto de volta por passo, sempre para o mesmo lado. Depois de 13 passos, quantos quartos ela está à frente do começo? Responda de 0 a 3.",
+                    "prompt": "Quantos eixos de simetria tem um hexágono regular? Eixo de simetria é a linha em que a figura dobra e as duas metades se cobrem.",
                     "hints": [
-                      "Quatro passos dão uma volta inteira, e a roda volta ao começo.",
-                      "Cada 4 passos dão uma volta inteira. Tire os grupos de 4 dos 13 passos. Quantos passos sobram?"
+                      "Há linhas que passam por dois cantos opostos. Quantas são?",
+                      "São 3 pelos cantos. Há outras 3 que passam pelo meio de lados opostos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6230,23 +5965,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": 6.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 13,
-                          "feedback": "13 é o total de passos. A cada 4 passos a roda volta ao começo."
+                          "value": 1,
+                          "feedback": "Gire o hexágono e procure outras linhas."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Gire o hexágono e procure outras linhas."
                         },
                         {
                           "value": 3,
-                          "feedback": "3 são as voltas inteiras. A pergunta é o que passa delas."
+                          "feedback": "Conte também as linhas que passam pelo meio dos lados."
                         },
                         {
-                          "value": 4,
-                          "feedback": "Com 4 quartos a roda completa a volta e está no começo."
+                          "value": 12,
+                          "feedback": "Cada linha tem duas pontas. Ela conta uma vez."
                         }
                       ],
-                      "explanation": "13 = 4 × 3 + 1. Depois de 3 voltas inteiras, sobra 1 quarto."
+                      "explanation": "3 eixos pelos cantos e 3 pelo meio dos lados: 6."
                     },
                     "representationTools": "math-board"
                   }

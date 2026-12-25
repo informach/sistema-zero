@@ -252,42 +252,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número que divide 36 e 54 sem deixar resto? Ele é o máximo divisor comum (MDC).",
+                    "prompt": "Cabos de 2,4 m e 3,6 m serão cortados em pedaços iguais, sem sobra. Qual é o maior pedaço possível, em centímetros?",
                     "hints": [
-                      "Liste os números que dividem 36 sem deixar resto.",
-                      "Dividem 36 sem resto: 1, 2, 3, 4, 6, 9, 12, 18, 36. Qual é o maior deles que também divide 54?"
+                      "Passe para centímetros: 240 e 360. Que números dividem os dois sem sobra?",
+                      "O pedaço de 60 cm serve. Teste o dobro dele."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "cm"
+                      }
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 120.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "9 divide os dois, mas existe um número maior que também divide."
+                          "value": 12,
+                          "feedback": "Confira a troca de metros para centímetros: 2,4 m são 240 cm."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 divide os dois, mas existe um número maior que também divide."
+                          "value": 60,
+                          "feedback": "Pedaços de 60 cm não deixam sobra, mas há um pedaço maior que também serve."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 divide os dois, mas existe um número maior que também divide."
+                          "value": 240,
+                          "feedback": "Com 240 cm sobra um resto no cabo de 3,6 m."
                         },
                         {
-                          "value": 108,
-                          "feedback": "108 é múltiplo de 36 e de 54. Aqui é o contrário: um número que divide os dois."
-                        },
-                        {
-                          "value": 36,
-                          "feedback": "36 divide 36, mas não divide 54 sem resto."
+                          "value": 1.2,
+                          "feedback": "Esse é o valor em metros. A pergunta pede centímetros."
                         }
                       ],
-                      "explanation": "36 = 2 × 18 e 54 = 3 × 18. Nenhum número maior divide os dois. O MDC é 18."
+                      "explanation": "240 = 2 × 120 e 360 = 3 × 120. O maior pedaço mede 120 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -423,38 +422,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número que divide 12 e 18 sem deixar resto? Ele é o máximo divisor comum (MDC).",
+                    "prompt": "Um ônibus sai a cada 12 minutos e outro a cada 18. Os dois saíram juntos agora. Daqui a quantos minutos saem juntos de novo?",
                     "hints": [
-                      "Liste os números que dividem 12 sem deixar resto.",
-                      "Dividem 12 sem resto: 1, 2, 3, 4, 6, 12. Qual é o maior deles que também divide 18?"
+                      "Escreva as saídas de cada um. O primeiro sai aos 12, 24… O segundo sai aos 18…",
+                      "Continue as duas listas. Procure o primeiro número que aparece nas duas."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "min"
+                      }
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 36.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3,
-                          "feedback": "3 divide os dois, mas existe um número maior que também divide."
+                          "value": 6,
+                          "feedback": "Esse é o maior número que divide os dois. Aqui a pergunta é quando os horários se encontram."
                         },
                         {
-                          "value": 2,
-                          "feedback": "2 divide os dois, mas existe um número maior que também divide."
+                          "value": 30,
+                          "feedback": "Você somou. O encontro tem que estar nas duas listas de horários."
                         },
                         {
-                          "value": 36,
-                          "feedback": "36 é múltiplo de 12 e de 18. Aqui é o contrário: um número que divide os dois."
-                        },
-                        {
-                          "value": 12,
-                          "feedback": "12 divide 12, mas não divide 18 sem resto."
+                          "value": 216,
+                          "feedback": "Em 216 eles também se encontram, mas há um encontro antes."
                         }
                       ],
-                      "explanation": "12 = 2 × 6 e 18 = 3 × 6. Nenhum número maior divide os dois. O MDC é 6."
+                      "explanation": "As saídas são 12, 24, 36 e 18, 36. O primeiro encontro é aos 36 minutos."
                     },
                     "representationTools": "math-board"
                   }
@@ -590,34 +588,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número que divide 18 e 27 sem deixar resto? Ele é o máximo divisor comum (MDC).",
+                    "prompt": "Um piso de 4,8 m por 3 m recebe lajotas quadradas iguais, sem cortar nenhuma. Qual é o maior lado possível da lajota, em centímetros?",
                     "hints": [
-                      "Liste os números que dividem 18 sem deixar resto.",
-                      "Dividem 18 sem resto: 1, 2, 3, 6, 9, 18. Qual é o maior deles que também divide 27?"
+                      "O lado da lajota precisa dividir 480 e 300 sem sobra. Teste 30.",
+                      "O 30 serve. Teste o dobro dele nos dois lados."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "cm"
+                      }
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 60.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3,
-                          "feedback": "3 divide os dois, mas existe um número maior que também divide."
+                          "value": 30,
+                          "feedback": "A lajota de 30 cm serve, mas há uma maior."
                         },
                         {
-                          "value": 54,
-                          "feedback": "54 é múltiplo de 18 e de 27. Aqui é o contrário: um número que divide os dois."
+                          "value": 120,
+                          "feedback": "Com 120 cm não cabe um número inteiro de lajotas em 3 m."
                         },
                         {
-                          "value": 18,
-                          "feedback": "18 divide 18, mas não divide 27 sem resto."
+                          "value": 300,
+                          "feedback": "Com 300 cm sobra um pedaço no lado de 4,8 m."
+                        },
+                        {
+                          "value": 0.6,
+                          "feedback": "Esse é o valor em metros. A pergunta pede centímetros."
                         }
                       ],
-                      "explanation": "18 = 2 × 9 e 27 = 3 × 9. Nenhum número maior divide os dois. O MDC é 9."
+                      "explanation": "480 = 8 × 60 e 300 = 5 × 60. O maior lado possível é 60 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -753,10 +758,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de 15 na divisão por 2?",
+                    "prompt": "Que algarismo completa 4.57_ para o número se dividir por 2 e por 5 sem sobrar nada?",
                     "hints": [
-                      "Quantos pares completos dá para fazer com 15?",
-                      "7 pares usam 14 unidades. Quantas ficam sem par?"
+                      "Para dividir por 5 sem sobra, o número termina em 0 ou em 5.",
+                      "Dos dois, 0 e 5, qual também deixa o número par?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -764,23 +769,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": 0.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 7,
-                          "feedback": "7 é o número de pares. O resto é o que fica sem par."
+                          "value": 2,
+                          "feedback": "Terminado em 2, ele se divide por 2, mas não por 5."
                         },
                         {
-                          "value": 0,
-                          "feedback": "7 pares usam 14. Compare com 15."
+                          "value": 5,
+                          "feedback": "Terminado em 5, ele se divide por 5, mas sobra 1 na divisão por 2."
                         },
                         {
-                          "value": 7.5,
-                          "feedback": "Pare nos pares inteiros. O resto é o que fica sem par."
+                          "value": 10,
+                          "feedback": "Cabe um algarismo só, de 0 a 9."
                         }
                       ],
-                      "explanation": "15 = 2 × 7 + 1. Fica 1 sem par."
+                      "explanation": "Só o zero serve: 4.570 é par e termina em 0, então se divide por 2 e por 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -916,10 +921,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de 17 na divisão por 2?",
+                    "prompt": "Que algarismo completa 52_ para o número se dividir por 9 sem sobrar nada?",
                     "hints": [
-                      "Quantos pares completos dá para fazer com 17?",
-                      "8 pares usam 16 unidades. Quantas ficam sem par?"
+                      "Um número se divide por 9 quando a soma dos algarismos dele também se divide.",
+                      "5 + 2 = 7. Quanto falta para a soma chegar a 9?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -927,23 +932,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": 2.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 8,
-                          "feedback": "8 é o número de pares. O resto é o que fica sem par."
-                        },
-                        {
                           "value": 0,
-                          "feedback": "8 pares usam 16. Compare com 17."
+                          "feedback": "520 deixa resto 7 na divisão por 9."
                         },
                         {
-                          "value": 8.5,
-                          "feedback": "Pare nos pares inteiros. O resto é o que fica sem par."
+                          "value": 7,
+                          "feedback": "5 + 2 já somam 7. Quanto falta para 9?"
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "A soma fica 5 + 2 + 9 = 16. O 9 não divide 16."
                         }
                       ],
-                      "explanation": "17 = 2 × 8 + 1. Fica 1 sem par."
+                      "explanation": "5 + 2 + 2 = 9. A soma se divide por 9, e 522 = 9 × 58 também."
                     },
                     "representationTools": "math-board"
                   }
@@ -1079,10 +1084,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de 9 na divisão por 2?",
+                    "prompt": "Três copos estão de boca para baixo. Em cada jogada você vira dois copos quaisquer. Qual é o menor número de copos que podem ficar para baixo?",
                     "hints": [
-                      "Quantos pares completos dá para fazer com 9?",
-                      "4 pares usam 8 unidades. Quantas ficam sem par?"
+                      "Vire dois copos. Quantos ficam para baixo?",
+                      "Ficou 1 para baixo. Virando mais dois, o número vira 1 ou 3. Ele pode ser 0?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1094,19 +1099,19 @@
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 4,
-                          "feedback": "4 é o número de pares. O resto é o que fica sem par."
-                        },
-                        {
                           "value": 0,
-                          "feedback": "4 pares usam 8. Compare com 9."
+                          "feedback": "Tente mais uma vez. Cada jogada muda sempre dois copos de uma vez."
                         },
                         {
-                          "value": 4.5,
-                          "feedback": "Pare nos pares inteiros. O resto é o que fica sem par."
+                          "value": 2,
+                          "feedback": "Dá para chegar a menos que dois."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Já na primeira jogada dois ficam para cima."
                         }
                       ],
-                      "explanation": "9 = 2 × 4 + 1. Fica 1 sem par."
+                      "explanation": "O número de copos para baixo muda de 2 em 2 ou não muda. Começou em 3, então é sempre ímpar. O menor é 1."
                     },
                     "representationTools": "math-board"
                   }
@@ -1242,10 +1247,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de 11 na divisão por 2?",
+                    "prompt": "Num mapa há 9 torres. De cada torre saem 4 cabos, e cada cabo liga duas torres. Quantos cabos são?",
                     "hints": [
-                      "Quantos pares completos dá para fazer com 11?",
-                      "5 pares usam 10 unidades. Quantas ficam sem par?"
+                      "Conte as pontas dos cabos: 9 torres com 4 pontas cada.",
+                      "São 36 pontas. Cada cabo tem 2 pontas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1253,23 +1258,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": 18.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 5,
-                          "feedback": "5 é o número de pares. O resto é o que fica sem par."
+                          "value": 9,
+                          "feedback": "Cada torre tem 4 cabos. Conte as pontas deles."
                         },
                         {
-                          "value": 0,
-                          "feedback": "5 pares usam 10. Compare com 11."
+                          "value": 13,
+                          "feedback": "Você somou 9 + 4."
                         },
                         {
-                          "value": 5.5,
-                          "feedback": "Pare nos pares inteiros. O resto é o que fica sem par."
+                          "value": 36,
+                          "feedback": "Cada cabo foi contado duas vezes, uma em cada torre."
                         }
                       ],
-                      "explanation": "11 = 2 × 5 + 1. Fica 1 sem par."
+                      "explanation": "9 × 4 = 36 pontas. Cada cabo tem 2 pontas: 36 ÷ 2 = 18 cabos."
                     },
                     "representationTools": "math-board"
                   }
@@ -1564,31 +1569,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Resolva 3x+6=15. Quanto vale x?",
-                    "hints": ["Tire 6 dos dois lados. Quanto vale 3x?", "3x vale 9. Divida por 3."],
+                    "prompt": "Três prestações iguais e uma taxa de R$ 15 somam R$ 135. De quantos reais é cada prestação?",
+                    "hints": [
+                      "Tire a taxa do total: 135 − 15.",
+                      "Sobraram R$ 120 para três prestações iguais."
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 40.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "9 é o valor de 3x. Falta descobrir um x só."
+                          "value": 45,
+                          "feedback": "Você dividiu 135 por 3. Antes, tire a taxa."
                         },
                         {
-                          "value": 6,
-                          "feedback": "Você subtraiu 3. Para desfazer 3 vezes x, divida por 3."
+                          "value": 50,
+                          "feedback": "Você somou a taxa em vez de tirar."
                         },
                         {
-                          "value": 7,
-                          "feedback": "Você somou 6. Para desfazer + 6, tire 6."
+                          "value": 120,
+                          "feedback": "Essas são as três prestações juntas."
                         }
                       ],
-                      "explanation": "3x = 9; x = 3. Confira: 3 × 3 + 6 = 15."
+                      "explanation": "135 − 15 = 120 e 120 ÷ 3 = R$ 40."
                     },
                     "representationTools": "math-board"
                   }
@@ -1724,10 +1735,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Resolva 3x+2=14. Quanto vale x?",
+                    "prompt": "Resolva 5x − 7 = 2x + 8. Quanto vale x?",
                     "hints": [
-                      "Tire 2 dos dois lados. Quanto vale 3x?",
-                      "3x vale 12. Divida por 3."
+                      "Tire 2x dos dois lados. Quanto x sobra na esquerda?",
+                      "Ficou 3x − 7 = 8. Some 7 aos dois lados."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1735,19 +1746,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 5.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 12,
-                          "feedback": "12 é o valor de 3x. Falta descobrir um x só."
+                          "value": 1,
+                          "feedback": "O 7 está sendo tirado. Para sair daquele lado, ele soma do outro."
                         },
                         {
-                          "value": 9,
-                          "feedback": "Você subtraiu 3. Para desfazer 3 vezes x, divida por 3."
+                          "value": 15,
+                          "feedback": "Esse é o valor de 3x. Falta dividir por 3."
+                        },
+                        {
+                          "value": 2.14,
+                          "feedback": "Você juntou 5x com 2x. Os dois lados são iguais: tire 2x de cada um."
                         }
                       ],
-                      "explanation": "3x = 12; x = 4. Confira: 3 × 4 + 2 = 14."
+                      "explanation": "3x = 15, então x = 5. Confira: 5 × 5 − 7 = 18 e 2 × 5 + 8 = 18."
                     },
                     "representationTools": "math-board"
                   }
@@ -1883,10 +1898,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Resolva 3x+3=18. Quanto vale x?",
+                    "prompt": "Um número menos a quarta parte dele dá 36. Qual é o número?",
                     "hints": [
-                      "Tire 3 dos dois lados. Quanto vale 3x?",
-                      "3x vale 15. Divida por 3."
+                      "Se sai uma parte de 4, quantas partes sobram?",
+                      "36 são 3 partes iguais. Quanto vale cada uma? Depois monte as 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1894,23 +1909,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 48.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 15,
-                          "feedback": "15 é o valor de 3x. Falta descobrir um x só."
-                        },
-                        {
                           "value": 12,
-                          "feedback": "Você subtraiu 3. Para desfazer 3 vezes x, divida por 3."
+                          "feedback": "Essa é a quarta parte do número."
                         },
                         {
-                          "value": 7,
-                          "feedback": "Você somou 3. Para desfazer + 3, tire 3."
+                          "value": 27,
+                          "feedback": "Você tirou a quarta parte de 36. O número é maior que 36."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "Você somou a quarta parte de 36. É a quarta parte do número que você procura."
+                        },
+                        {
+                          "value": 144,
+                          "feedback": "Você multiplicou 36 por 4. 36 são três quartos do número."
                         }
                       ],
-                      "explanation": "3x = 15; x = 5. Confira: 3 × 5 + 3 = 18."
+                      "explanation": "36 são 3 partes, então cada parte vale 12. O número tem 4 partes: 48."
                     },
                     "representationTools": "math-board"
                   }
@@ -2209,10 +2228,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto vale 2 elevado a 6?",
+                    "prompt": "Uma pessoa manda uma mensagem para 3 pessoas novas. Cada uma delas manda para mais 3, e assim por diante. Quantas pessoas novas recebem na quarta rodada?",
                     "hints": [
-                      "O 6 diz quantas vezes o 2 aparece na multiplicação.",
-                      "Faça 2 × 2 × 2 × 2 × 2 × 2, uma multiplicação de cada vez."
+                      "Na primeira rodada são 3. Na segunda, 3 × 3.",
+                      "Na terceira são 27. Multiplique por 3 mais uma vez."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2220,23 +2239,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 64.0,
+                      "value": 81.0,
                       "tolerance": 0,
                       "misreads": [
                         {
                           "value": 12,
-                          "feedback": "Você multiplicou 2 por 6. Aqui o 2 se repete 6 vezes na multiplicação."
+                          "feedback": "Você somou 3 + 3 + 3 + 3. Cada pessoa manda para outras 3."
                         },
                         {
-                          "value": 36,
-                          "feedback": "Você repetiu o 6. O número que se repete é o 2."
+                          "value": 27,
+                          "feedback": "Essa é a terceira rodada."
                         },
                         {
-                          "value": 32,
-                          "feedback": "Faltou multiplicar por 2 mais uma vez."
+                          "value": 64,
+                          "feedback": "Você fez 4 × 4 × 4. São 4 rodadas, cada uma vezes 3."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "Essas são todas as rodadas juntas."
                         }
                       ],
-                      "explanation": "2 × 2 × 2 × 2 × 2 × 2 = 64."
+                      "explanation": "3 × 3 × 3 × 3 = 81."
                     },
                     "representationTools": "math-board"
                   }
@@ -2372,10 +2395,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto vale 2 elevado a 2?",
+                    "prompt": "2³ × 2⁴ = 2ⁿ. Quanto vale n?",
                     "hints": [
-                      "O 2 diz quantas vezes o 2 aparece na multiplicação.",
-                      "Faça 2 × 2, uma multiplicação de cada vez."
+                      "2³ é 2 × 2 × 2. E 2⁴, quantos 2 tem?",
+                      "São três 2 num grupo e quatro no outro. Quantos ao todo?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2383,15 +2406,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 7.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 2,
-                          "feedback": "Faltou multiplicar por 2 mais uma vez."
+                          "value": 1,
+                          "feedback": "Você fez 4 − 3. Os dois grupos de 2 se juntam."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você multiplicou 3 por 4. Conte quantos 2 aparecem na conta."
+                        },
+                        {
+                          "value": 128,
+                          "feedback": "Esse é o resultado da conta. A pergunta pede o expoente."
                         }
                       ],
-                      "explanation": "2 × 2 = 4."
+                      "explanation": "São 3 + 4 = 7 fatores iguais a 2. Então n = 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -2527,10 +2558,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto vale 2 elevado a 3?",
+                    "prompt": "O Sol fica a uns 150.000.000 km da Terra. Isso se escreve 1,5 × 10ⁿ. Quanto vale n?",
                     "hints": [
-                      "O 3 diz quantas vezes o 2 aparece na multiplicação.",
-                      "Faça 2 × 2 × 2, uma multiplicação de cada vez."
+                      "Cada vez que se multiplica por 10, a vírgula anda uma casa para a direita.",
+                      "De 1,5 até 15 é uma casa. Depois ainda há sete zeros."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2542,19 +2573,19 @@
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "Você multiplicou 2 por 3. Aqui o 2 se repete 3 vezes na multiplicação."
+                          "value": 7,
+                          "feedback": "Você contou só os zeros. A vírgula também passa pelo 5."
                         },
                         {
                           "value": 9,
-                          "feedback": "Você repetiu o 3. O número que se repete é o 2."
+                          "feedback": "Conte de novo as casas: 1,5 → 15 → 150…"
                         },
                         {
-                          "value": 4,
-                          "feedback": "Faltou multiplicar por 2 mais uma vez."
+                          "value": 1.5,
+                          "feedback": "Esse é o número da frente."
                         }
                       ],
-                      "explanation": "2 × 2 × 2 = 8."
+                      "explanation": "A vírgula anda 8 casas de 1,5 até 150.000.000: n = 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -2690,10 +2721,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem ângulos de 35° e 55°. Quanto mede o terceiro?",
+                    "prompt": "Um triângulo tem ângulos de 40° e 65°. Quanto mede o terceiro?",
                     "hints": [
-                      "Os três ângulos de um triângulo somam 180°.",
-                      "Some 35 + 55 e tire de 180."
+                      "Os três ângulos de um triângulo somam 180°. Some os dois que você conhece.",
+                      "40 + 65 = 105. Quanto falta para 180?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2704,61 +2735,25 @@
                       }
                     },
                     "solution": {
-                      "value": 90.0,
+                      "value": 75.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 145,
-                          "feedback": "Você tirou só o ângulo de 35°. Falta tirar o de 55°."
+                          "value": 85,
+                          "feedback": "Confira: 40 + 65 + 85 passa de 180."
                         },
                         {
-                          "value": 270,
-                          "feedback": "Você tirou de 360°. Os três ângulos de um triângulo somam 180°."
+                          "value": 105,
+                          "feedback": "Essa é a soma dos dois ângulos. Falta tirar de 180°."
                         },
                         {
-                          "value": 180,
-                          "feedback": "180° é a soma dos três. Tire os dois que você já conhece."
+                          "value": 255,
+                          "feedback": "Num triângulo, os ângulos somam 180°, não 360°."
                         }
                       ],
-                      "explanation": "A soma dos dois é 90°; 180°−90°=90°."
+                      "explanation": "40 + 65 = 105. 180 − 105 = 75°."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um triângulo tem ângulos de 35° e 55°. Quanto mede o terceiro?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "polygon",
-                          "points": [[120, 335], [650, 335], [500, 70]],
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [165, 310],
-                          "text": "35°",
-                          "size": 30,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [545, 310],
-                          "text": "55°",
-                          "size": 30,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [480, 125],
-                          "text": "?",
-                          "size": 35,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -2892,10 +2887,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem ângulos de 36° e 54°. Quanto mede o terceiro?",
+                    "prompt": "Um triângulo tem dois lados iguais. O ângulo entre eles mede 40°. Quantos graus mede cada um dos outros dois ângulos?",
                     "hints": [
-                      "Os três ângulos de um triângulo somam 180°.",
-                      "Some 36 + 54 e tire de 180."
+                      "Os três ângulos somam 180°. Tire os 40°.",
+                      "Sobram 140° para dois ângulos iguais."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2906,61 +2901,25 @@
                       }
                     },
                     "solution": {
-                      "value": 90.0,
+                      "value": 70.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 144,
-                          "feedback": "Você tirou só o ângulo de 36°. Falta tirar o de 54°."
+                          "value": 40,
+                          "feedback": "O ângulo de 40° é o que fica entre os lados iguais."
                         },
                         {
-                          "value": 270,
-                          "feedback": "Você tirou de 360°. Os três ângulos de um triângulo somam 180°."
+                          "value": 100,
+                          "feedback": "Você tirou 40 duas vezes. Só um ângulo mede 40°."
                         },
                         {
-                          "value": 180,
-                          "feedback": "180° é a soma dos três. Tire os dois que você já conhece."
+                          "value": 140,
+                          "feedback": "Esses são os dois juntos. Eles são iguais."
                         }
                       ],
-                      "explanation": "A soma dos dois é 90°; 180°−90°=90°."
+                      "explanation": "180 − 40 = 140 e 140 ÷ 2 = 70°."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um triângulo tem ângulos de 36° e 54°. Quanto mede o terceiro?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "polygon",
-                          "points": [[120, 335], [650, 335], [500, 70]],
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [165, 310],
-                          "text": "36°",
-                          "size": 30,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [545, 310],
-                          "text": "54°",
-                          "size": 30,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [480, 125],
-                          "text": "?",
-                          "size": 35,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -3094,10 +3053,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem ângulos de 32° e 58°. Quanto mede o terceiro?",
+                    "prompt": "Duas ruas retas se cruzam. Um dos ângulos mede 125°. Quantos graus mede o ângulo ao lado dele?",
                     "hints": [
-                      "Os três ângulos de um triângulo somam 180°.",
-                      "Some 32 + 58 e tire de 180."
+                      "Os dois ângulos, um ao lado do outro, formam uma linha reta. Quantos graus ela tem?",
+                      "Uma linha reta tem 180°. Quanto falta de 125 até 180?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3108,61 +3067,25 @@
                       }
                     },
                     "solution": {
-                      "value": 90.0,
+                      "value": 55.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 148,
-                          "feedback": "Você tirou só o ângulo de 32°. Falta tirar o de 58°."
+                          "value": 65,
+                          "feedback": "Confira: 125 + 65 passa de 180."
                         },
                         {
-                          "value": 270,
-                          "feedback": "Você tirou de 360°. Os três ângulos de um triângulo somam 180°."
+                          "value": 125,
+                          "feedback": "Esse é o ângulo do outro lado do cruzamento, em frente."
                         },
                         {
-                          "value": 180,
-                          "feedback": "180° é a soma dos três. Tire os dois que você já conhece."
+                          "value": 235,
+                          "feedback": "Os dois juntos formam meia volta, não a volta inteira."
                         }
                       ],
-                      "explanation": "A soma dos dois é 90°; 180°−90°=90°."
+                      "explanation": "Os dois formam uma linha reta: 180 − 125 = 55°."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um triângulo tem ângulos de 32° e 58°. Quanto mede o terceiro?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "polygon",
-                          "points": [[120, 335], [650, 335], [500, 70]],
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [165, 310],
-                          "text": "32°",
-                          "size": 30,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [545, 310],
-                          "text": "58°",
-                          "size": 30,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [480, 125],
-                          "text": "?",
-                          "size": 35,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -3296,10 +3219,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem ângulos de 33° e 57°. Quanto mede o terceiro?",
+                    "prompt": "Um relógio marca 4 horas em ponto. Quantos graus tem o menor ângulo entre os ponteiros?",
                     "hints": [
-                      "Os três ângulos de um triângulo somam 180°.",
-                      "Some 33 + 57 e tire de 180."
+                      "A volta inteira tem 360° e 12 números. Quantos graus há entre dois números seguidos?",
+                      "São 30° de um número ao outro. Do 12 ao 4 são 4 espaços."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3310,61 +3233,29 @@
                       }
                     },
                     "solution": {
-                      "value": 90.0,
+                      "value": 120.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 147,
-                          "feedback": "Você tirou só o ângulo de 33°. Falta tirar o de 57°."
+                          "value": 4,
+                          "feedback": "Conte os graus entre um número e outro."
                         },
                         {
-                          "value": 270,
-                          "feedback": "Você tirou de 360°. Os três ângulos de um triângulo somam 180°."
+                          "value": 20,
+                          "feedback": "Entre um número e o seguinte há 30°, não 5°."
                         },
                         {
-                          "value": 180,
-                          "feedback": "180° é a soma dos três. Tire os dois que você já conhece."
+                          "value": 90,
+                          "feedback": "Isso acontece às 3 horas."
+                        },
+                        {
+                          "value": 240,
+                          "feedback": "Esse é o ângulo maior, pelo outro lado."
                         }
                       ],
-                      "explanation": "A soma dos dois é 90°; 180°−90°=90°."
+                      "explanation": "Cada espaço tem 360 ÷ 12 = 30°. Do 12 ao 4 são 4 espaços: 120°."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um triângulo tem ângulos de 33° e 57°. Quanto mede o terceiro?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "polygon",
-                          "points": [[120, 335], [650, 335], [500, 70]],
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [165, 310],
-                          "text": "33°",
-                          "size": 30,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [545, 310],
-                          "text": "57°",
-                          "size": 30,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [480, 125],
-                          "text": "?",
-                          "size": 35,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -3690,65 +3581,43 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A área de um círculo é π × raio × raio. Com raio 6, que número fica multiplicando o π?",
+                    "prompt": "Uma roda tem raio de 30 cm. Use π = 3,14. Quantos centímetros ela anda em uma volta completa?",
                     "hints": [
-                      "Na conta da área, o raio aparece duas vezes na multiplicação.",
-                      "Faça 6 × 6. O π fica de fora."
+                      "Em uma volta, a roda anda o tamanho do contorno dela: 2 × π × raio.",
+                      "2 × 30 = 60. Multiplique por 3,14."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "cm"
+                      }
                     },
                     "solution": {
-                      "value": 36.0,
+                      "value": 188.4,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 12,
-                          "feedback": "Você dobrou o raio. A conta é raio × raio."
+                          "value": 60,
+                          "feedback": "Esse é o diâmetro. Falta multiplicar por π."
                         },
                         {
-                          "value": 113.04,
-                          "feedback": "Você já multiplicou por π. A pergunta pede antes disso: só raio × raio."
+                          "value": 2826,
+                          "feedback": "Essa é a área. A volta é o contorno."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 é o raio. Falta multiplicar por ele mesmo."
+                          "value": 94.2,
+                          "feedback": "Você usou o raio uma vez só. O contorno é 2 × π × raio."
+                        },
+                        {
+                          "value": 376.8,
+                          "feedback": "O raio entra duas vezes, não quatro."
                         }
                       ],
-                      "explanation": "6 × 6 = 36. A área é 36π."
+                      "explanation": "2 × 3,14 × 30 = 188,4 cm."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "A área de um círculo é π × raio × raio. Com raio 6, que número fica multiplicando o π?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "circle",
-                          "center": [370, 220],
-                          "radius": 160,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[370, 220], [530, 220]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [410, 205],
-                          "text": "r = 6",
-                          "size": 29,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -3882,10 +3751,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A área de um círculo é π × raio × raio. Com raio 2, que número fica multiplicando o π?",
+                    "prompt": "Uma pizza tem diâmetro de 40 cm. A área de um círculo é π × raio × raio. Que número fica multiplicando o π?",
                     "hints": [
-                      "Na conta da área, o raio aparece duas vezes na multiplicação.",
-                      "Faça 2 × 2. O π fica de fora."
+                      "O diâmetro atravessa o círculo inteiro. Qual é o raio?",
+                      "O raio é 20. Faça 20 × 20."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3893,50 +3762,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 400.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 12.56,
-                          "feedback": "Você já multiplicou por π. A pergunta pede antes disso: só raio × raio."
+                          "value": 20,
+                          "feedback": "Esse é o raio. Falta multiplicar por ele mesmo."
                         },
                         {
-                          "value": 2,
-                          "feedback": "2 é o raio. Falta multiplicar por ele mesmo."
+                          "value": 40,
+                          "feedback": "Você somou 20 + 20. A conta é de vezes."
+                        },
+                        {
+                          "value": 80,
+                          "feedback": "O raio entra vezes ele mesmo, não vezes 4."
+                        },
+                        {
+                          "value": 1600,
+                          "feedback": "Você usou o diâmetro. O raio é a metade dele."
                         }
                       ],
-                      "explanation": "2 × 2 = 4. A área é 4π."
+                      "explanation": "O raio é 20 cm. 20 × 20 = 400, então a área é 400π cm²."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "A área de um círculo é π × raio × raio. Com raio 2, que número fica multiplicando o π?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "circle",
-                          "center": [370, 220],
-                          "radius": 160,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[370, 220], [530, 220]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [410, 205],
-                          "text": "r = 2",
-                          "size": 29,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -4070,10 +3918,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A área de um círculo é π × raio × raio. Com raio 3, que número fica multiplicando o π?",
+                    "prompt": "Um disco de raio 6 cm tem um furo redondo no centro, de raio 3 cm. A área que sobra é um número vezes π. Que número é esse?",
                     "hints": [
-                      "Na conta da área, o raio aparece duas vezes na multiplicação.",
-                      "Faça 3 × 3. O π fica de fora."
+                      "Ache o número do disco inteiro: 6 × 6. Depois o do furo: 3 × 3.",
+                      "São 36 e 9. O furo sai do disco."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4081,54 +3929,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 27.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "Você dobrou o raio. A conta é raio × raio."
-                        },
-                        {
-                          "value": 28.26,
-                          "feedback": "Você já multiplicou por π. A pergunta pede antes disso: só raio × raio."
-                        },
-                        {
                           "value": 3,
-                          "feedback": "3 é o raio. Falta multiplicar por ele mesmo."
+                          "feedback": "Essa é a diferença dos raios."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você tirou os raios antes: (6 − 3) × (6 − 3). Faça a área de cada círculo."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Essa é a área do disco sem furo."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "Você somou as áreas. O furo sai."
                         }
                       ],
-                      "explanation": "3 × 3 = 9. A área é 9π."
+                      "explanation": "36π − 9π = 27π cm²."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "A área de um círculo é π × raio × raio. Com raio 3, que número fica multiplicando o π?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "circle",
-                          "center": [370, 220],
-                          "radius": 160,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[370, 220], [530, 220]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [410, 205],
-                          "text": "r = 3",
-                          "size": 29,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -4473,10 +4296,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O ponto (6,3) anda três casas para a direita. Qual é a nova coordenada horizontal (x)?",
+                    "prompt": "O ponto (2, 5) é refletido no eixo horizontal, como num espelho d’água. Qual é a nova coordenada vertical (y)?",
                     "hints": [
-                      "No par (6,3), o primeiro número diz a posição na horizontal.",
-                      "Ande 3 casas para a direita a partir do 6."
+                      "O ponto está 5 acima do eixo. O reflexo fica à mesma distância, para baixo.",
+                      "Conte 5 casas abaixo do zero."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4484,69 +4307,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": -5.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 é o lugar de partida. Falta andar três casas."
+                          "value": 0,
+                          "feedback": "O eixo está no zero, mas o reflexo fica além dele."
                         },
                         {
-                          "value": 3,
-                          "feedback": "Você andou para a esquerda. Para a direita, o x aumenta."
+                          "value": 2,
+                          "feedback": "Esse é o x. Ele não muda."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "O reflexo fica do outro lado do eixo, abaixo dele."
+                        },
+                        {
+                          "value": -2,
+                          "feedback": "O espelho muda a altura. O x continua igual."
                         }
                       ],
-                      "explanation": "Apenas x aumenta três: x=9."
+                      "explanation": "O x não muda. A altura 5 vira −5: o reflexo é (2, −5)."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "O ponto (6,3) anda três casas para a direita. Qual é a nova coordenada horizontal (x)?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "line",
-                          "points": [[110, 355], [710, 355]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[110, 355], [110, 55]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [380, 250],
-                          "radius": 10,
-                          "color": "blue",
-                          "outline": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [390, 237],
-                          "text": "(6; 3)",
-                          "size": 24,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[380, 250], [515, 250]],
-                          "color": "amber",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [285, 410],
-                          "text": "Três unidades para a direita",
-                          "size": 28,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -4680,10 +4463,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O ponto (2,4) anda três casas para a direita. Qual é a nova coordenada horizontal (x)?",
+                    "prompt": "Uma loja fica no ponto (2, 3) e outra no ponto (8, 3). Qual é o x do ponto que fica bem no meio das duas?",
                     "hints": [
-                      "No par (2,4), o primeiro número diz a posição na horizontal.",
-                      "Ande 3 casas para a direita a partir do 2."
+                      "Qual é a distância entre as duas lojas? Vá de 2 até 8.",
+                      "São 6 casas. Ande metade delas a partir do 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4695,69 +4478,25 @@
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 2,
-                          "feedback": "2 é o lugar de partida. Falta andar três casas."
+                          "value": 3,
+                          "feedback": "Essa é metade da distância. Some à posição da primeira loja."
                         },
                         {
-                          "value": 7,
-                          "feedback": "Você mudou a altura. Para a direita, muda o primeiro número."
+                          "value": 4,
+                          "feedback": "Conte: de 2 a 4 há 2 casas, de 4 a 8 há 4."
                         },
                         {
-                          "value": -1,
-                          "feedback": "Você andou para a esquerda. Para a direita, o x aumenta."
+                          "value": 6,
+                          "feedback": "Essa é a distância entre as lojas."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você somou 2 + 8. Falta dividir por 2."
                         }
                       ],
-                      "explanation": "Apenas x aumenta três: x=5."
+                      "explanation": "(2 + 8) ÷ 2 = 5. O ponto (5, 3) fica a 3 casas de cada loja."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "O ponto (2,4) anda três casas para a direita. Qual é a nova coordenada horizontal (x)?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "line",
-                          "points": [[110, 355], [710, 355]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[110, 355], [110, 55]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [200, 215],
-                          "radius": 10,
-                          "color": "blue",
-                          "outline": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [210, 202],
-                          "text": "(2; 4)",
-                          "size": 24,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[200, 215], [335, 215]],
-                          "color": "amber",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [285, 410],
-                          "text": "Três unidades para a direita",
-                          "size": 28,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -4891,10 +4630,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O ponto (3,5) anda três casas para a direita. Qual é a nova coordenada horizontal (x)?",
+                    "prompt": "Um entregador vai do ponto (1, 2) ao (4, 6) andando só na horizontal e na vertical. Quantos quarteirões ele anda no caminho mais curto?",
                     "hints": [
-                      "No par (3,5), o primeiro número diz a posição na horizontal.",
-                      "Ande 3 casas para a direita a partir do 3."
+                      "Quantos quarteirões ele anda na horizontal, de 1 até 4?",
+                      "São 3 na horizontal. E na vertical, de 2 até 6?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4902,73 +4641,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 7.0,
                       "tolerance": 0,
                       "misreads": [
                         {
                           "value": 3,
-                          "feedback": "3 é o lugar de partida. Falta andar três casas."
+                          "feedback": "Falta a parte na vertical."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Você mudou a altura. Para a direita, muda o primeiro número."
+                          "value": 4,
+                          "feedback": "Falta a parte na horizontal."
                         },
                         {
-                          "value": 0,
-                          "feedback": "Você andou para a esquerda. Para a direita, o x aumenta."
+                          "value": 5,
+                          "feedback": "Essa é a distância em linha reta. Ele não atravessa os quarteirões."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você somou 4 + 6. Ele não sai do zero."
                         }
                       ],
-                      "explanation": "Apenas x aumenta três: x=6."
+                      "explanation": "4 − 1 = 3 na horizontal e 6 − 2 = 4 na vertical. Ao todo, 7 quarteirões."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "O ponto (3,5) anda três casas para a direita. Qual é a nova coordenada horizontal (x)?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "line",
-                          "points": [[110, 355], [710, 355]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[110, 355], [110, 55]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [245, 180],
-                          "radius": 10,
-                          "color": "blue",
-                          "outline": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [255, 167],
-                          "text": "(3; 5)",
-                          "size": 24,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[245, 180], [380, 180]],
-                          "color": "amber",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [285, 410],
-                          "text": "Três unidades para a direita",
-                          "size": 28,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -5265,10 +4960,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um sorteio tem 6 cupons com prêmio e 3 sem prêmio. Todos têm a mesma chance. Qual é a chance de sair um com prêmio? Responda em fração.",
+                    "prompt": "Um sorteio tem 20 cupons. A chance de sair um com prêmio é de 1 em cada 4. Quantos cupons têm prêmio?",
                     "hints": [
-                      "Conte todos os cupons: 6 + 3.",
-                      "São 9 cupons, e 6 têm prêmio. Escreva os com prêmio sobre o total."
+                      "Separe os 20 cupons em grupos de 4. Quantos grupos dão?",
+                      "São 5 grupos. Em cada grupo, quantos têm prêmio?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5276,23 +4971,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.6666666666666666,
+                      "value": 5.0,
                       "tolerance": 1e-9,
                       "misreads": [
                         {
-                          "value": 2,
-                          "feedback": "Você comparou os cupons com prêmio e os sem prêmio. Embaixo vai o total de cupons."
+                          "value": 4,
+                          "feedback": "É 1 em cada 4. Quantos grupos de 4 há em 20?"
                         },
                         {
-                          "value": 0.3333333333333333,
-                          "feedback": "Essa é a chance de sair um cupom sem prêmio."
+                          "value": 15,
+                          "feedback": "Esses são os cupons sem prêmio."
                         },
                         {
-                          "value": 0.1111111111111111,
-                          "feedback": "Essa é a chance de um cupom só. São 6 com prêmio."
+                          "value": 16,
+                          "feedback": "Você tirou 4 de 20. A chance é uma parte do total."
+                        },
+                        {
+                          "value": 80,
+                          "feedback": "Você multiplicou. Só há 20 cupons."
                         }
                       ],
-                      "explanation": "São 9 cupons, e 6 têm prêmio: 6/9."
+                      "explanation": "20 ÷ 4 = 5 grupos. Cada um tem 1 cupom com prêmio: 5 ao todo."
                     },
                     "representationTools": "math-board"
                   }
@@ -5428,10 +5127,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um sorteio tem 2 cupons com prêmio e 4 sem prêmio. Todos têm a mesma chance. Qual é a chance de sair um com prêmio? Responda em fração.",
+                    "prompt": "Um dado comum foi lançado e saiu um número par. Qual é a chance de ter saído o 6? Responda em fração.",
                     "hints": [
-                      "Conte todos os cupons: 2 + 4.",
-                      "São 6 cupons, e 2 têm prêmio. Escreva os com prêmio sobre o total."
+                      "Risque os ímpares. Quais resultados ainda são possíveis?",
+                      "Sobram 2, 4 e 6. Em quantos deles saiu o 6?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5443,19 +5142,19 @@
                       "tolerance": 1e-9,
                       "misreads": [
                         {
+                          "value": 0.16666666666666666,
+                          "feedback": "Essa é a chance sem a pista. Você já sabe que saiu um par."
+                        },
+                        {
                           "value": 0.5,
-                          "feedback": "Você comparou os cupons com prêmio e os sem prêmio. Embaixo vai o total de cupons."
+                          "feedback": "Essa é a chance de sair um par."
                         },
                         {
                           "value": 0.6666666666666666,
-                          "feedback": "Essa é a chance de sair um cupom sem prêmio."
-                        },
-                        {
-                          "value": 0.16666666666666666,
-                          "feedback": "Essa é a chance de um cupom só. São 2 com prêmio."
+                          "feedback": "Essa é a chance de não ser o 6."
                         }
                       ],
-                      "explanation": "São 6 cupons, e 2 têm prêmio: 2/6."
+                      "explanation": "Com a pista de par, sobram 2, 4 e 6. O 6 é um dos três: 1/3."
                     },
                     "representationTools": "math-board"
                   }
@@ -5591,10 +5290,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um sorteio tem 3 cupons com prêmio e 5 sem prêmio. Todos têm a mesma chance. Qual é a chance de sair um com prêmio? Responda em fração.",
+                    "prompt": "A previsão dá 30% de chance de chuva. Qual é a chance de não chover, em porcentagem?",
                     "hints": [
-                      "Conte todos os cupons: 3 + 5.",
-                      "São 8 cupons, e 3 têm prêmio. Escreva os com prêmio sobre o total."
+                      "Ou chove ou não chove. As duas chances juntas dão quanto?",
+                      "Juntas dão 100%. Tire os 30% da chuva."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5602,23 +5301,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.375,
+                      "value": 70.0,
                       "tolerance": 1e-9,
                       "misreads": [
                         {
-                          "value": 0.6,
-                          "feedback": "Você comparou os cupons com prêmio e os sem prêmio. Embaixo vai o total de cupons."
+                          "value": 30,
+                          "feedback": "Essa é a chance de chover."
                         },
                         {
-                          "value": 0.625,
-                          "feedback": "Essa é a chance de sair um cupom sem prêmio."
+                          "value": 50,
+                          "feedback": "Só há dois resultados, mas eles não têm a mesma chance."
                         },
                         {
-                          "value": 0.125,
-                          "feedback": "Essa é a chance de um cupom só. São 3 com prêmio."
+                          "value": 130,
+                          "feedback": "Nenhuma chance passa de 100%."
                         }
                       ],
-                      "explanation": "São 8 cupons, e 3 têm prêmio: 3/8."
+                      "explanation": "100% − 30% = 70%."
                     },
                     "representationTools": "math-board"
                   }
@@ -6066,34 +5765,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma compra de três itens deu R$ 21. Dois deles custaram R$ 8 e R$ 1. Quanto custou o terceiro?",
+                    "prompt": "Seu saldo é de R$ 40. Cai uma conta de R$ 65. Qual é o saldo agora, em reais?",
                     "hints": [
-                      "Some os dois preços que você já sabe: 8 + 1.",
-                      "Os dois juntos custaram R$ 9. Quanto falta para chegar a R$ 21?"
+                      "Os R$ 40 pagam uma parte da conta. Quanto falta pagar dos R$ 65?",
+                      "Faltam R$ 25. Como a conta passou do saldo, ele fica negativo."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": -25.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 30,
-                          "feedback": "Você somou tudo. Os R$ 21 já são o total dos três itens."
+                          "value": 25,
+                          "feedback": "A conta era maior que o saldo. O saldo fica abaixo de zero, com sinal de menos."
                         },
                         {
-                          "value": 9,
-                          "feedback": "R$ 9 é o que os dois itens custaram juntos. Falta o terceiro."
+                          "value": 105,
+                          "feedback": "Você somou. A conta tira dinheiro do saldo."
                         },
                         {
-                          "value": 13,
-                          "feedback": "Você tirou só o item de R$ 8. Falta tirar também o de R$ 1."
+                          "value": -65,
+                          "feedback": "Os R$ 40 pagam uma parte da conta."
                         }
                       ],
-                      "explanation": "21 − 8 − 1 = 12. O terceiro item custou R$ 12."
+                      "explanation": "40 − 65 = −25. O saldo negativo mostra uma dívida de R$ 25."
                     },
                     "representationTools": "math-board"
                   }

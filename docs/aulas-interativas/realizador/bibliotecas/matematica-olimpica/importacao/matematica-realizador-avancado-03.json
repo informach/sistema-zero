@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa escreve x²=4 e conclui que x=2. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.",
+                    "prompt": "Em quantos pontos a reta y = 2x + k encontra a curva y = x²? Mostre como isso depende de k.",
                     "hints": [
-                      "Teste também um número negativo.",
-                      "Um número negativo vezes ele mesmo dá um resultado positivo. Existe outro número que ao quadrado dá 4? Ele serve como comprimento?"
+                      "Iguale as duas: x² = 2x + k.",
+                      "Complete o quadrado: (x − 1)² = k + 1. O que muda se k + 1 é positivo, zero ou negativo?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -96,11 +96,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "As soluções reais são 2 e −2. Se x representa comprimento positivo, só 2 é admissível.",
+                      "sampleResponse": "x² = 2x + k vira (x − 1)² = k + 1. Com k maior que −1 há 2 pontos. Com k = −1 há 1. Com k menor que −1, nenhum.",
                       "rubric": [
-                        "Encontrei a solução positiva e a negativa.",
-                        "Conferi as duas na equação.",
-                        "Expliquei por que um comprimento só pode ser o positivo."
+                        "Igualei as duas.",
+                        "Separei os casos de k.",
+                        "Disse quando a reta só encosta."
                       ],
                       "explanation": "As soluções reais são 2 e −2. Se x representa comprimento positivo, só 2 é admissível."
                     },
@@ -238,10 +238,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa escreve x²=9 e conclui que x=3. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.",
+                    "prompt": "Um bolo usa 2 ovos e 1 kg de farinha e dá R$ 30 de lucro. Uma torta usa 1 ovo e 2 kg de farinha e dá R$ 40. Há 8 ovos e 10 kg de farinha. Que quantidade de cada dá o maior lucro? Justifique.",
                     "hints": [
-                      "Teste também um número negativo.",
-                      "Um número negativo vezes ele mesmo dá um resultado positivo. Existe outro número que ao quadrado dá 9? Ele serve como comprimento?"
+                      "Escreva os limites: 2 × bolos + tortas até 8 e bolos + 2 × tortas até 10.",
+                      "Teste onde os dois limites acabam ao mesmo tempo."
                     ],
                     "kind": "justification",
                     "config": {
@@ -249,11 +249,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "As soluções reais são 3 e −3. Se x representa comprimento positivo, só 3 é admissível.",
+                      "sampleResponse": "Com x bolos e y tortas: 2x + y ≤ 8 e x + 2y ≤ 10. Os limites se cruzam em x = 2 e y = 4, com lucro 60 + 160 = R$ 220. Nos outros cantos: só bolos dá 120 e só tortas dá 200.",
                       "rubric": [
-                        "Encontrei a solução positiva e a negativa.",
-                        "Conferi as duas na equação.",
-                        "Expliquei por que um comprimento só pode ser o positivo."
+                        "Escrevi os dois limites.",
+                        "Testei os cantos da região.",
+                        "Comparei os lucros."
                       ],
                       "explanation": "As soluções reais são 3 e −3. Se x representa comprimento positivo, só 3 é admissível."
                     },
@@ -544,10 +544,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa afirma que a raiz quadrada de (36+9) é sempre 9. Dê uma conta que teste a afirmação e explique o erro geral.",
+                    "prompt": "O que é maior: 2 elevado a 30 ou 1 bilhão? Explique sem calcular 2³⁰ por inteiro.",
                     "hints": [
-                      "Multiplique a resposta do colega por ela mesma.",
-                      "Some 36 + 9. Depois faça 9 × 9. Os dois resultados são iguais?"
+                      "Comece por 2¹⁰. Compare com 1.000.",
+                      "2³⁰ = 2¹⁰ × 2¹⁰ × 2¹⁰. E 1 bilhão é 1.000 × 1.000 × 1.000."
                     ],
                     "kind": "justification",
                     "config": {
@@ -555,11 +555,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
+                      "sampleResponse": "2¹⁰ = 1.024, que é maior que 1.000. Então 2³⁰ = 1.024³ é maior que 1.000³, que é 1 bilhão.",
                       "rubric": [
-                        "Fiz as duas contas e comparei os resultados.",
-                        "Expliquei o que falta quando somo só os dois quadrados.",
-                        "Concluí que não posso tirar a raiz de cada parcela e somar."
+                        "Calculei 2¹⁰.",
+                        "Escrevi os dois em três partes.",
+                        "Comparei parte com parte."
                       ],
                       "explanation": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b."
                     },
@@ -697,10 +697,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa afirma que a raiz quadrada de (4+16) é sempre 6. Dê uma conta que teste a afirmação e explique o erro geral.",
+                    "prompt": "O logaritmo diz a que número elevar o 10. Se log 2 é perto de 0,3, quanto valem log 8, log 5 e log 500? Explique.",
                     "hints": [
-                      "Multiplique a resposta do colega por ela mesma.",
-                      "Some 4 + 16. Depois faça 6 × 6. Os dois resultados são iguais?"
+                      "Escreva 8 como 2 × 2 × 2. Multiplicar números é somar logaritmos.",
+                      "E 5 é 10 ÷ 2: aqui os logaritmos se tiram."
                     ],
                     "kind": "justification",
                     "config": {
@@ -708,11 +708,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
+                      "sampleResponse": "log 8 = 3 × 0,3 = 0,9. log 5 = log 10 − log 2 = 1 − 0,3 = 0,7. log 500 = log 5 + log 100 = 0,7 + 2 = 2,7.",
                       "rubric": [
-                        "Fiz as duas contas e comparei os resultados.",
-                        "Expliquei o que falta quando somo só os dois quadrados.",
-                        "Concluí que não posso tirar a raiz de cada parcela e somar."
+                        "Escrevi os números com 2 e 10.",
+                        "Transformei produto em soma.",
+                        "Transformei divisão em subtração."
                       ],
                       "explanation": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b."
                     },
@@ -850,10 +850,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa afirma que a raiz quadrada de (9+25) é sempre 8. Dê uma conta que teste a afirmação e explique o erro geral.",
+                    "prompt": "Escreva 1 ÷ (raiz de 5 − 2) sem raiz embaixo. Explique por que isso funciona.",
                     "hints": [
-                      "Multiplique a resposta do colega por ela mesma.",
-                      "Some 9 + 25. Depois faça 8 × 8. Os dois resultados são iguais?"
+                      "Multiplique em cima e embaixo por raiz de 5 + 2.",
+                      "(raiz de 5 − 2) × (raiz de 5 + 2) = 5 − 4."
                     ],
                     "kind": "justification",
                     "config": {
@@ -861,11 +861,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
+                      "sampleResponse": "Embaixo: (√5 − 2)(√5 + 2) = 5 − 4 = 1. Então o valor é √5 + 2, um pouco mais de 4,2.",
                       "rubric": [
-                        "Fiz as duas contas e comparei os resultados.",
-                        "Expliquei o que falta quando somo só os dois quadrados.",
-                        "Concluí que não posso tirar a raiz de cada parcela e somar."
+                        "Multipliquei em cima e embaixo pelo mesmo número.",
+                        "Usei a diferença de quadrados.",
+                        "Conferi o tamanho do resultado."
                       ],
                       "explanation": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b."
                     },
@@ -1003,10 +1003,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um triângulo, o ângulo externo num vértice é igual à soma dos dois internos não adjacentes. Prove essa relação.",
+                    "prompt": "Dois lados de um triângulo medem 3 e 8. O terceiro lado muda com o ângulo entre eles. Compare 60°, 90° e um ângulo maior que 90°. Explique.",
                     "hints": [
-                      "Escreva uma soma que dá 180° com o ângulo de fora. Depois escreva outra com os três de dentro.",
-                      "O ângulo de fora e o vizinho de dentro somam 180°. Os três de dentro também somam 180°. O que as duas somas têm em comum?"
+                      "Com 90° vale 3² + 8². E com outro ângulo?",
+                      "O quadrado do terceiro lado é 3² + 8² − 2 × 3 × 8 × cosseno do ângulo. O cosseno de 60° é 1/2."
                     ],
                     "kind": "justification",
                     "config": {
@@ -1014,11 +1014,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "O externo e o interno adjacente somam 180°. Os três internos também somam 180°. Subtrair o adjacente nas duas expressões deixa a soma dos outros dois.",
+                      "sampleResponse": "Com 90°: 9 + 64 = 73. Com 60°: 73 − 2 × 3 × 8 × 1/2 = 49, e o lado mede 7. Acima de 90°, o cosseno é negativo, e o quadrado passa de 73.",
                       "rubric": [
-                        "Disse que o ângulo de fora e o vizinho de dentro somam 180°.",
-                        "Disse que os três ângulos de dentro somam 180°.",
-                        "Comparei as duas somas para chegar à conclusão."
+                        "Calculei o caso de 90°.",
+                        "Usei o cosseno em 60°.",
+                        "Expliquei o que muda acima de 90°."
                       ],
                       "explanation": "O externo e o interno adjacente somam 180°. Os três internos também somam 180°. Subtrair o adjacente nas duas expressões deixa a soma dos outros dois."
                     },
@@ -2074,10 +2074,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um recipiente cilíndrico tem raio dobrado e altura reduzida à metade. Compare os volumes e explique.",
+                    "prompt": "Um copo em forma de cone tem 200 mL e está cheio só até a metade da altura. Quantos mL há nele? Explique por que não é metade.",
                     "hints": [
-                      "Faça uma mudança de cada vez: primeiro o raio, depois a altura.",
-                      "O raio entra duas vezes na área da base. A altura entra uma vez só no volume. Faça as duas mudanças juntas."
+                      "A água também forma um cone, menor. Compare as três medidas.",
+                      "Na metade da altura, a largura também é metade. O volume cai 2 × 2 × 2 vezes."
                     ],
                     "kind": "justification",
                     "config": {
@@ -2085,11 +2085,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Vnovo=π(2r)²(h/2)=2πr²h: o volume dobra.",
+                      "sampleResponse": "A água é um cone com metade da altura e metade da largura. O volume é 200 × 1/2 × 1/2 × 1/2 = 200 ÷ 8 = 25 mL.",
                       "rubric": [
-                        "Contei a mudança do raio e a da altura.",
-                        "Disse que o raio muda a área da base duas vezes.",
-                        "Expliquei por que o volume dobra."
+                        "Disse que a água forma um cone parecido.",
+                        "Usei as três medidas.",
+                        "Dividi por 8."
                       ],
                       "explanation": "Vnovo=π(2r)²(h/2)=2πr²h: o volume dobra."
                     },
@@ -2686,10 +2686,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para x real, qual é o menor valor de (x−6)²+3? Justifique e diga quando ocorre.",
+                    "prompt": "Uma bola é jogada para cima. A altura, em metros, é 20t − 5t², com t em segundos. Qual é a altura máxima e quando ela acontece? Justifique.",
                     "hints": [
-                      "Teste três valores de x e veja quando o quadrado fica menor.",
-                      "Um quadrado nunca fica abaixo de zero. Qual x deixa (x − 6)² igual a zero? Some 3 a esse zero."
+                      "Quando a bola volta ao chão? Resolva 20t − 5t² = 0.",
+                      "A subida e a descida são iguais. O ponto mais alto fica no meio do tempo."
                     ],
                     "kind": "justification",
                     "config": {
@@ -2697,11 +2697,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "O mínimo é 3, em x=6, pois o quadrado é não negativo e zera nesse ponto.",
+                      "sampleResponse": "20t − 5t² = 5t × (4 − t): a bola está no chão em 0 e em 4 s. O meio é 2 s. A altura é 40 − 20 = 20 m.",
                       "rubric": [
-                        "Disse que um quadrado nunca é menor que zero.",
-                        "Mostrei qual x deixa o quadrado igual a zero.",
-                        "Informei o menor valor e o x em que ele acontece."
+                        "Achei quando está no chão.",
+                        "Usei a simetria.",
+                        "Calculei a altura."
                       ],
                       "explanation": "O mínimo é 3, em x=6, pois o quadrado é não negativo e zera nesse ponto."
                     },
@@ -2839,10 +2839,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para x real, qual é o menor valor de (x−2)²+4? Justifique e diga quando ocorre.",
+                    "prompt": "A altura de uma cabine na roda-gigante é 8 + 6 × sen(πt ÷ 10), em metros, com t em segundos. Qual é a maior altura, qual é a menor e quanto dura uma volta? Explique.",
                     "hints": [
-                      "Teste três valores de x e veja quando o quadrado fica menor.",
-                      "Um quadrado nunca fica abaixo de zero. Qual x deixa (x − 2)² igual a zero? Some 4 a esse zero."
+                      "O seno vai de −1 até 1. O que acontece com 6 × seno?",
+                      "Uma volta inteira do seno é 2π. Para que t a parte de dentro vale 2π?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -2850,11 +2850,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "O mínimo é 4, em x=2, pois o quadrado é não negativo e zera nesse ponto.",
+                      "sampleResponse": "O seno vai de −1 a 1. A altura vai de 8 − 6 = 2 até 8 + 6 = 14 m. Uma volta termina quando πt ÷ 10 = 2π, ou seja, t = 20 s.",
                       "rubric": [
-                        "Disse que um quadrado nunca é menor que zero.",
-                        "Mostrei qual x deixa o quadrado igual a zero.",
-                        "Informei o menor valor e o x em que ele acontece."
+                        "Usei os limites do seno.",
+                        "Achei a maior e a menor altura.",
+                        "Achei o tempo de uma volta."
                       ],
                       "explanation": "O mínimo é 4, em x=2, pois o quadrado é não negativo e zera nesse ponto."
                     },
@@ -2992,10 +2992,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para x real, qual é o menor valor de (x−3)²+5? Justifique e diga quando ocorre.",
+                    "prompt": "Um remédio de 80 mg cai pela metade no corpo a cada 4 horas. Quanto há depois de 8 horas? Ele chega a zero? Explique com uma conta.",
                     "hints": [
-                      "Teste três valores de x e veja quando o quadrado fica menor.",
-                      "Um quadrado nunca fica abaixo de zero. Qual x deixa (x − 3)² igual a zero? Some 5 a esse zero."
+                      "Divida por 2 a cada 4 horas.",
+                      "Em t horas, foram t ÷ 4 metades: 80 × (1/2) elevado a t ÷ 4."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3003,11 +3003,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "O mínimo é 5, em x=3, pois o quadrado é não negativo e zera nesse ponto.",
+                      "sampleResponse": "Depois de t horas há 80 × (1/2)^(t ÷ 4). Em 8 horas são 20 mg, e em 16 horas, 5 mg. Metade de um número positivo é positiva, então nunca chega a zero.",
                       "rubric": [
-                        "Disse que um quadrado nunca é menor que zero.",
-                        "Mostrei qual x deixa o quadrado igual a zero.",
-                        "Informei o menor valor e o x em que ele acontece."
+                        "Contei as metades.",
+                        "Escrevi a quantidade com o tempo.",
+                        "Expliquei por que não chega a zero."
                       ],
                       "explanation": "O mínimo é 5, em x=3, pois o quadrado é não negativo e zera nesse ponto."
                     },
@@ -3298,10 +3298,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P(x)=x²−9x+18. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.",
+                    "prompt": "Resolva x³ − 7x² + 14x − 8 = 0. Explique como uma solução ajuda a achar as outras.",
                     "hints": [
-                      "Teste números pequenos no lugar do x. Quais deixam P(x) igual a zero?",
-                      "Procure dois números que multiplicados dão 18 e somados dão 9."
+                      "Teste números que dividem o 8: 1, 2, 4 e 8.",
+                      "Se 1 serve, dá para escrever (x − 1) × (x² − 6x + 8)."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3309,11 +3309,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "P(x) = (x − 3)(x − 6). As raízes são 3 e 6. A soma é 9 e o produto é 18.",
+                      "sampleResponse": "Com x = 1: 1 − 7 + 14 − 8 = 0. Então (x − 1) é fator, e sobra x² − 6x + 8 = (x − 2)(x − 4). As soluções são 1, 2 e 4.",
                       "rubric": [
-                        "Escrevi P(x) como uma multiplicação.",
-                        "Encontrei as duas raízes.",
-                        "Conferi pela soma e pelo produto das raízes."
+                        "Achei uma solução testando.",
+                        "Escrevi o que sobra depois do fator.",
+                        "Resolvi a parte que sobrou."
                       ],
                       "explanation": "P(x) = (x − 3)(x − 6). As raízes são 3 e 6. A soma é 9 e o produto é 18."
                     },
@@ -3451,10 +3451,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P(x)=x²−6x+8. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.",
+                    "prompt": "Na equação x² − 5x + 3 = 0, quanto dá a soma dos quadrados das soluções? Explique sem achar as soluções.",
                     "hints": [
-                      "Teste números pequenos no lugar do x. Quais deixam P(x) igual a zero?",
-                      "Procure dois números que multiplicados dão 8 e somados dão 6."
+                      "A soma das soluções é 5 e o produto é 3. De onde vêm esses números?",
+                      "(a + b)² = a² + b² + 2ab. Tire 2ab."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3462,11 +3462,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "P(x) = (x − 2)(x − 4). As raízes são 2 e 4. A soma é 6 e o produto é 8.",
+                      "sampleResponse": "x² − 5x + 3 = (x − a)(x − b) dá a + b = 5 e ab = 3. Então a² + b² = 25 − 6 = 19.",
                       "rubric": [
-                        "Escrevi P(x) como uma multiplicação.",
-                        "Encontrei as duas raízes.",
-                        "Conferi pela soma e pelo produto das raízes."
+                        "Tirei a soma e o produto da equação.",
+                        "Usei o quadrado da soma.",
+                        "Tirei 2ab."
                       ],
                       "explanation": "P(x) = (x − 2)(x − 4). As raízes são 2 e 4. A soma é 6 e o produto é 8."
                     },
@@ -3604,10 +3604,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P(x)=x²−8x+15. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.",
+                    "prompt": "Um polinômio P dá 4 quando x = 1 e dá 7 quando x = 2. Qual é o resto da divisão de P por (x − 1)(x − 2)? Justifique.",
                     "hints": [
-                      "Teste números pequenos no lugar do x. Quais deixam P(x) igual a zero?",
-                      "Procure dois números que multiplicados dão 15 e somados dão 8."
+                      "O resto tem grau menor que 2: é do tipo ax + b.",
+                      "Com x = 1 e com x = 2, o divisor vale 0. Então o resto dá 4 e 7."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3615,11 +3615,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "P(x) = (x − 3)(x − 5). As raízes são 3 e 5. A soma é 8 e o produto é 15.",
+                      "sampleResponse": "P(x) = (x − 1)(x − 2) × Q(x) + ax + b. Com x = 1: a + b = 4. Com x = 2: 2a + b = 7. Então a = 3 e b = 1. O resto é 3x + 1.",
                       "rubric": [
-                        "Escrevi P(x) como uma multiplicação.",
-                        "Encontrei as duas raízes.",
-                        "Conferi pela soma e pelo produto das raízes."
+                        "Disse que o resto é ax + b.",
+                        "Usei os números que zeram o divisor.",
+                        "Achei a e b."
                       ],
                       "explanation": "P(x) = (x − 3)(x − 5). As raízes são 3 e 5. A soma é 8 e o produto é 15."
                     },
@@ -3910,10 +3910,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos grupos de três podem ser escolhidos entre 10 pessoas se duas pessoas específicas não podem ficar juntas? Justifique pelo complementar.",
+                    "prompt": "São 4 cartas e 4 envelopes, um para cada carta. De quantos jeitos dá para pôr todas as cartas em envelopes errados? Explique.",
                     "hints": [
-                      "Conte primeiro como se todos pudessem ficar juntos.",
-                      "Conte todos os grupos de três: 10 × 9 × 8 ÷ 6. Depois tire os grupos em que as duas pessoas estão juntas."
+                      "Comece com 3 cartas: escreva as 6 ordens e veja as que não acertam nenhuma.",
+                      "Com 4: conte as que acertam alguma e tire de 24. Separe por quantas ficam certas."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3921,11 +3921,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Total C(10,3)=120. Proibidos: as duas fixas e uma entre 8, total 8. Permitidos=112.",
+                      "sampleResponse": "São 24 ordens. Todas certas: 1. Só duas certas: 6. Só uma certa: 4 × 2 = 8. Três certas não existe, porque a quarta também ficaria certa. Sobram 24 − 1 − 6 − 8 = 9.",
                       "rubric": [
-                        "Contei os grupos sem ligar para a ordem.",
-                        "Contei os grupos em que as duas pessoas ficam juntas.",
-                        "Tirei os proibidos do total e expliquei por quê."
+                        "Contei todas as ordens.",
+                        "Separei pelo número de cartas certas.",
+                        "Disse por que não há exatamente três certas."
                       ],
                       "explanation": "Total C(10,3)=120. Proibidos: as duas fixas e uma entre 8, total 8. Permitidos=112."
                     },
@@ -4063,10 +4063,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos grupos de três podem ser escolhidos entre 6 pessoas se duas pessoas específicas não podem ficar juntas? Justifique pelo complementar.",
+                    "prompt": "Quantos números de 4 algarismos têm soma dos algarismos igual a 4? Explique como contar sem esquecer nenhum.",
                     "hints": [
-                      "Conte primeiro como se todos pudessem ficar juntos.",
-                      "Conte todos os grupos de três: 6 × 5 × 4 ÷ 6. Depois tire os grupos em que as duas pessoas estão juntas."
+                      "Separe pelo primeiro algarismo: 4, 3, 2 ou 1.",
+                      "Se começa com 2, faltam 2 para repartir nas outras três casas."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4074,11 +4074,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Total C(6,3)=20. Proibidos: as duas fixas e uma entre 4, total 4. Permitidos=16.",
+                      "sampleResponse": "Começa com 4: 1 número. Com 3: 3. Com 2: 6. Com 1: 10. Ao todo: 1 + 3 + 6 + 10 = 20.",
                       "rubric": [
-                        "Contei os grupos sem ligar para a ordem.",
-                        "Contei os grupos em que as duas pessoas ficam juntas.",
-                        "Tirei os proibidos do total e expliquei por quê."
+                        "Separei pelo primeiro algarismo.",
+                        "Contei cada caso em ordem.",
+                        "Lembrei que o primeiro não é 0."
                       ],
                       "explanation": "Total C(6,3)=20. Proibidos: as duas fixas e uma entre 4, total 4. Permitidos=16."
                     },
@@ -4216,10 +4216,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos grupos de três podem ser escolhidos entre 7 pessoas se duas pessoas específicas não podem ficar juntas? Justifique pelo complementar.",
+                    "prompt": "Você sobe uma escada de 10 degraus, 1 ou 2 por vez. De quantos jeitos dá para chegar ao topo? Explique a regra.",
                     "hints": [
-                      "Conte primeiro como se todos pudessem ficar juntos.",
-                      "Conte todos os grupos de três: 7 × 6 × 5 ÷ 6. Depois tire os grupos em que as duas pessoas estão juntas."
+                      "Conte primeiro para 1, 2, 3 e 4 degraus.",
+                      "O último passo foi de 1 ou de 2. Some os jeitos dos dois degraus de antes."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4227,11 +4227,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Total C(7,3)=35. Proibidos: as duas fixas e uma entre 5, total 5. Permitidos=30.",
+                      "sampleResponse": "O último passo vem de 1 ou de 2 degraus antes. Por isso cada valor é a soma dos dois anteriores: 1, 2, 3, 5, 8, 13, 21, 34, 55, 89.",
                       "rubric": [
-                        "Contei os grupos sem ligar para a ordem.",
-                        "Contei os grupos em que as duas pessoas ficam juntas.",
-                        "Tirei os proibidos do total e expliquei por quê."
+                        "Contei os casos pequenos.",
+                        "Expliquei de onde vem o último passo.",
+                        "Usei a soma dos dois anteriores."
                       ],
                       "explanation": "Total C(7,3)=35. Proibidos: as duas fixas e uma entre 5, total 5. Permitidos=30."
                     },

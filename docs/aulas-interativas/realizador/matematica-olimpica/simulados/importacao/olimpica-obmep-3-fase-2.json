@@ -47,7 +47,7 @@
         "criteria": [
           {
             "key": "questao-01-a",
-            "statement": "Questão 1: Juros simples e compostos: quando um passa o outro, e a regra dos 70 (item a).",
+            "statement": "Questão 1: Juros simples e compostos (item a).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -55,7 +55,7 @@
           },
           {
             "key": "questao-01-b",
-            "statement": "Questão 1: Juros simples e compostos: quando um passa o outro, e a regra dos 70 (item b).",
+            "statement": "Questão 1: Juros simples e compostos (item b).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -63,7 +63,7 @@
           },
           {
             "key": "questao-01-c",
-            "statement": "Questão 1: Juros simples e compostos: quando um passa o outro, e a regra dos 70 (item c).",
+            "statement": "Questão 1: Juros simples e compostos (item c).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -71,7 +71,7 @@
           },
           {
             "key": "questao-02-a",
-            "statement": "Questão 2: Caminhos numa grade com um cruzamento fechado: contar e generalizar (item a).",
+            "statement": "Questão 2: Caminhos numa grade (item a).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -79,7 +79,7 @@
           },
           {
             "key": "questao-02-b",
-            "statement": "Questão 2: Caminhos numa grade com um cruzamento fechado: contar e generalizar (item b).",
+            "statement": "Questão 2: Caminhos numa grade (item b).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -87,7 +87,7 @@
           },
           {
             "key": "questao-02-c",
-            "statement": "Questão 2: Caminhos numa grade com um cruzamento fechado: contar e generalizar (item c).",
+            "statement": "Questão 2: Caminhos numa grade (item c).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -95,7 +95,7 @@
           },
           {
             "key": "questao-03-a",
-            "statement": "Questão 3: Ladrilhar com polígonos regulares: os ângulos que fecham 360° (item a).",
+            "statement": "Questão 3: Polígonos que cobrem o piso (item a).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -103,7 +103,7 @@
           },
           {
             "key": "questao-03-b",
-            "statement": "Questão 3: Ladrilhar com polígonos regulares: os ângulos que fecham 360° (item b).",
+            "statement": "Questão 3: Polígonos que cobrem o piso (item b).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -111,7 +111,7 @@
           },
           {
             "key": "questao-03-c",
-            "statement": "Questão 3: Ladrilhar com polígonos regulares: os ângulos que fecham 360° (item c).",
+            "statement": "Questão 3: Polígonos que cobrem o piso (item c).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -119,7 +119,7 @@
           },
           {
             "key": "questao-04-a",
-            "statement": "Questão 4: Duas turmas com a mesma média e notas diferentes: o que a média esconde (item a).",
+            "statement": "Questão 4: O que a média esconde (item a).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -127,7 +127,7 @@
           },
           {
             "key": "questao-04-b",
-            "statement": "Questão 4: Duas turmas com a mesma média e notas diferentes: o que a média esconde (item b).",
+            "statement": "Questão 4: O que a média esconde (item b).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -135,7 +135,7 @@
           },
           {
             "key": "questao-04-c",
-            "statement": "Questão 4: Duas turmas com a mesma média e notas diferentes: o que a média esconde (item c).",
+            "statement": "Questão 4: O que a média esconde (item c).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -143,7 +143,7 @@
           },
           {
             "key": "questao-05-a",
-            "statement": "Questão 5: Um vídeo que dobra a cada dia: o modelo e onde ele deixa de valer (item a).",
+            "statement": "Questão 5: Quando o modelo deixa de valer (item a).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -151,7 +151,7 @@
           },
           {
             "key": "questao-05-b",
-            "statement": "Questão 5: Um vídeo que dobra a cada dia: o modelo e onde ele deixa de valer (item b).",
+            "statement": "Questão 5: Quando o modelo deixa de valer (item b).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -159,7 +159,7 @@
           },
           {
             "key": "questao-05-c",
-            "statement": "Questão 5: Um vídeo que dobra a cada dia: o modelo e onde ele deixa de valer (item c).",
+            "statement": "Questão 5: Quando o modelo deixa de valer (item c).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -167,7 +167,7 @@
           },
           {
             "key": "questao-06-a",
-            "statement": "Questão 6: Moedas que viram de três em três: conjectura, contraexemplo e o que não muda (item a).",
+            "statement": "Questão 6: O que não muda nas jogadas (item a).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -175,7 +175,7 @@
           },
           {
             "key": "questao-06-b",
-            "statement": "Questão 6: Moedas que viram de três em três: conjectura, contraexemplo e o que não muda (item b).",
+            "statement": "Questão 6: O que não muda nas jogadas (item b).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -183,7 +183,7 @@
           },
           {
             "key": "questao-06-c",
-            "statement": "Questão 6: Moedas que viram de três em três: conjectura, contraexemplo e o que não muda (item c).",
+            "statement": "Questão 6: O que não muda nas jogadas (item c).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -292,7 +292,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-35",
-                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:q1:a",
+                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:treino-avancado-07:q1:a",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-obmep-3-fase-2.1a"
@@ -361,7 +361,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-35",
-                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:q1:b",
+                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:treino-avancado-07:q1:b",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-obmep-3-fase-2.1b"
@@ -449,7 +449,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-35",
-                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:q1:c",
+                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:treino-avancado-07:q1:c",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-obmep-3-fase-2.1c"
@@ -513,7 +513,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-30",
-                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:q2:a",
+                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:treino-intermediario-15:q2:a",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-obmep-3-fase-2.2a"
@@ -581,7 +581,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-30",
-                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:q2:b",
+                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:treino-intermediario-15:q2:b",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-obmep-3-fase-2.2b"
@@ -660,7 +660,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-30",
-                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:q2:c",
+                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:treino-intermediario-15:q2:c",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-obmep-3-fase-2.2c"
@@ -721,7 +721,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-28",
-                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:q3:a",
+                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:treino-intermediario-21:q3:a",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-obmep-3-fase-2.3a"
@@ -782,7 +782,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-28",
-                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:q3:b",
+                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:treino-intermediario-21:q3:b",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-obmep-3-fase-2.3b"
@@ -859,7 +859,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-28",
-                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:q3:c",
+                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:treino-intermediario-21:q3:c",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-obmep-3-fase-2.3c"
@@ -923,7 +923,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-58",
-                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:q4:a",
+                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:treino-avancado-09:q4:a",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-obmep-3-fase-2.4a"
@@ -985,7 +985,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-58",
-                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:q4:b",
+                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:treino-avancado-09:q4:b",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-obmep-3-fase-2.4b"
@@ -1063,7 +1063,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-58",
-                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:q4:c",
+                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:treino-avancado-09:q4:c",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-obmep-3-fase-2.4c"
@@ -1121,7 +1121,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-41",
-                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:q5:a",
+                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:treino-intermediario-18:q5:a",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-obmep-3-fase-2.5a"
@@ -1188,7 +1188,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-41",
-                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:q5:b",
+                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:treino-intermediario-18:q5:b",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-obmep-3-fase-2.5b"
@@ -1204,7 +1204,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um vídeo teve 100 visualizações no dia 0. Um modelo diz que as visualizações dobram a cada dia.\n\nc) Em que dia o modelo passaria de 200 milhões, a população do Brasil? Isso faz sentido? Explique onde o modelo deixa de valer.",
+                    "prompt": "Um vídeo teve 100 visualizações no dia 0. Um modelo diz que as visualizações dobram a cada dia.\n\nc) Em que dia o modelo passa de 200 milhões? Faz sentido? No dia 12, previa 409 600, e o vídeo teve 220.700. Onde ele falha?",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -1213,7 +1213,7 @@
                       "partPrompts": [
                         {
                           "label": "O que o modelo prevê",
-                          "placeholder": "Ex.: pelo modelo, passa de 200 milhões no dia …"
+                          "placeholder": "Ex.: pelo modelo, passa de 200 milhões (a população do Brasil) no dia …"
                         },
                         {
                           "label": "Por que deixa de valer",
@@ -1226,14 +1226,14 @@
                       ]
                     },
                     "solution": {
-                      "sampleResponse": "O que o modelo prevê: Pelo modelo, o vídeo passa de 200 milhões no dia 21: 100 × 2²¹ = 209.715 200, cerca de 210 milhões. No dia 20 seriam 104.857.600.\nPor que deixa de valer: Não faz sentido. O vídeo não tem como ser visto mais vezes do que há pessoas para ver, e quem já viu deixa de trazer gente nova: o crescimento desacelera. Os dados do vídeo já se afastam do modelo depois do dia 9.\nO que eu mudaria: Eu poria um teto: um modelo que começa dobrando e fica cada vez mais lento perto de um limite, como 500 mil. E conferiria a previsão com os dados do vídeo, dia a dia, ajustando o teto.",
+                      "sampleResponse": "O que o modelo prevê: Pelo modelo, o vídeo passa de 200 milhões no dia 21: 100 × 2²¹ = 209.715 200, cerca de 210 milhões. No dia 20 seriam 104.857.600.\nPor que deixa de valer: Não faz sentido. O vídeo não tem como ser visto mais vezes do que há pessoas para ver, e quem já viu deixa de trazer gente nova: o crescimento desacelera. No dia 12, o vídeo teve 220 700, pouco mais da metade dos 409.600 do modelo.\nO que eu mudaria: Eu poria um teto: um modelo que começa dobrando e fica cada vez mais lento perto de um limite, como 500 mil. E conferiria a previsão com os dados do vídeo, dia a dia, ajustando o teto.",
                       "rubric": [
                         "10 pontos: Chega ao dia 21, explica por que o modelo deixa de valer (o público é limitado; o crescimento desacelera) e propõe um ajuste.",
                         "6 pontos: Chega ao dia 21 e diz que não faz sentido sem explicar o limite; ou explica o limite sem a conta.",
                         "2 pontos: Só diz que não faz sentido, sem conta nem motivo.",
                         "0 ponto: Em branco, ou aceita o modelo como está."
                       ],
-                      "explanation": "O que o modelo prevê: Pelo modelo, o vídeo passa de 200 milhões no dia 21: 100 × 2²¹ = 209.715 200, cerca de 210 milhões. No dia 20 seriam 104.857.600.\nPor que deixa de valer: Não faz sentido. O vídeo não tem como ser visto mais vezes do que há pessoas para ver, e quem já viu deixa de trazer gente nova: o crescimento desacelera. Os dados do vídeo já se afastam do modelo depois do dia 9.\nO que eu mudaria: Eu poria um teto: um modelo que começa dobrando e fica cada vez mais lento perto de um limite, como 500 mil. E conferiria a previsão com os dados do vídeo, dia a dia, ajustando o teto.",
+                      "explanation": "O que o modelo prevê: Pelo modelo, o vídeo passa de 200 milhões no dia 21: 100 × 2²¹ = 209.715 200, cerca de 210 milhões. No dia 20 seriam 104.857.600.\nPor que deixa de valer: Não faz sentido. O vídeo não tem como ser visto mais vezes do que há pessoas para ver, e quem já viu deixa de trazer gente nova: o crescimento desacelera. No dia 12, o vídeo teve 220 700, pouco mais da metade dos 409.600 do modelo.\nO que eu mudaria: Eu poria um teto: um modelo que começa dobrando e fica cada vez mais lento perto de um limite, como 500 mil. E conferiria a previsão com os dados do vídeo, dia a dia, ajustando o teto.",
                       "alternatePath": {
                         "label": "com logaritmo",
                         "text": "100 × 2ⁿ > 200.000.000 pede 2ⁿ > 2.000 000, ou seja, n > log₂ 2.000.000 ≈ 20,9: o dia 21."
@@ -1282,7 +1282,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-41",
-                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:q5:c",
+                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:treino-intermediario-18:q5:c",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-obmep-3-fase-2.5c"
@@ -1340,7 +1340,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-47",
-                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:q6:a",
+                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:treino-basico-12:q6:a",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-obmep-3-fase-2.6a"
@@ -1403,7 +1403,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-47",
-                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:q6:b",
+                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:treino-basico-12:q6:b",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-obmep-3-fase-2.6b"
@@ -1419,7 +1419,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fila de moedas começa com todas em cara. Cada jogada vira 3 moedas seguidas da fila.\n\nc) Lia diz: “com um número ímpar de moedas, sempre dá para deixar todas em coroa”. Ela tem razão? Diga o que não muda nas jogadas.",
+                    "prompt": "Uma fila de moedas começa com todas em cara. Cada jogada vira 3 moedas seguidas da fila.\n\nc) Debinha diz: “com um número ímpar de moedas, sempre dá para deixar todas em coroa”. Ela tem razão? Diga o que não muda nas jogadas.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -1436,19 +1436,19 @@
                         },
                         {
                           "label": "A minha conjectura",
-                          "placeholder": "Com quantas moedas dá? Diga o que você conjectura no lugar da Lia e como testou."
+                          "placeholder": "Com quantas moedas dá? Diga o que você conjectura no lugar da de Debinha e como testou."
                         }
                       ]
                     },
                     "solution": {
-                      "sampleResponse": "O contraexemplo: Lia não tem razão. Com 5 moedas, que é ímpar, não dá para deixar todas em coroa.\nO que não muda: Pinte as posições com 3 cores, em sequência: vermelho, azul, verde, vermelho, azul… Três moedas seguidas têm sempre uma de cada cor, então cada jogada vira exatamente uma moeda de cada cor. O que não muda: os números de coroas das três cores são sempre todos pares ou todos ímpares (no começo, 0, 0 e 0). Com 5 moedas, todas em coroa dariam 2 vermelhas, 2 azuis e 1 verde: par, par e ímpar. Impossível.\nA minha conjectura: No lugar da de Lia, conjecturo: dá exatamente quando o número de moedas é múltiplo de 3. Com 3, 6 e 9 dá, virando blocos lado a lado (e 6 é par). Com 7, as cores ficam 3, 2 e 2, e não dá.",
+                      "sampleResponse": "O contraexemplo: Debinha não tem razão. Com 5 moedas, que é ímpar, não dá para deixar todas em coroa.\nO que não muda: Pinte as posições com 3 cores, em sequência: vermelho, azul, verde, vermelho, azul… Três moedas seguidas têm sempre uma de cada cor, então cada jogada vira exatamente uma moeda de cada cor. O que não muda: os números de coroas das três cores são sempre todos pares ou todos ímpares (no começo, 0, 0 e 0). Com 5 moedas, todas em coroa dariam 2 vermelhas, 2 azuis e 1 verde: par, par e ímpar. Impossível.\nA minha conjectura: No lugar da de Debinha, conjecturo: dá exatamente quando o número de moedas é múltiplo de 3. Com 3, 6 e 9 dá, virando blocos lado a lado (e 6 é par). Com 7, as cores ficam 3, 2 e 2, e não dá.",
                       "rubric": [
                         "10 pontos: Dá um contraexemplo (5 ou 7 moedas), mostra o que não muda (as cores, ou a conta da esquerda para a direita) e por que isso impede, e propõe e testa uma conjectura melhor (múltiplos de 3).",
                         "6 pontos: Dá o contraexemplo só com tentativas, sem mostrar o que não muda; ou mostra o que não muda sem propor uma conjectura melhor.",
-                        "2 pontos: Só diz que Lia está errada, sem caso nem motivo.",
-                        "0 ponto: Em branco, ou concorda com Lia porque testou 3 e 9 moedas."
+                        "2 pontos: Só diz que Debinha está errada, sem caso nem motivo.",
+                        "0 ponto: Em branco, ou concorda com Debinha porque testou 3 e 9 moedas."
                       ],
-                      "explanation": "O contraexemplo: Lia não tem razão. Com 5 moedas, que é ímpar, não dá para deixar todas em coroa.\nO que não muda: Pinte as posições com 3 cores, em sequência: vermelho, azul, verde, vermelho, azul… Três moedas seguidas têm sempre uma de cada cor, então cada jogada vira exatamente uma moeda de cada cor. O que não muda: os números de coroas das três cores são sempre todos pares ou todos ímpares (no começo, 0, 0 e 0). Com 5 moedas, todas em coroa dariam 2 vermelhas, 2 azuis e 1 verde: par, par e ímpar. Impossível.\nA minha conjectura: No lugar da de Lia, conjecturo: dá exatamente quando o número de moedas é múltiplo de 3. Com 3, 6 e 9 dá, virando blocos lado a lado (e 6 é par). Com 7, as cores ficam 3, 2 e 2, e não dá.",
+                      "explanation": "O contraexemplo: Debinha não tem razão. Com 5 moedas, que é ímpar, não dá para deixar todas em coroa.\nO que não muda: Pinte as posições com 3 cores, em sequência: vermelho, azul, verde, vermelho, azul… Três moedas seguidas têm sempre uma de cada cor, então cada jogada vira exatamente uma moeda de cada cor. O que não muda: os números de coroas das três cores são sempre todos pares ou todos ímpares (no começo, 0, 0 e 0). Com 5 moedas, todas em coroa dariam 2 vermelhas, 2 azuis e 1 verde: par, par e ímpar. Impossível.\nA minha conjectura: No lugar da de Debinha, conjecturo: dá exatamente quando o número de moedas é múltiplo de 3. Com 3, 6 e 9 dá, virando blocos lado a lado (e 6 é par). Com 7, as cores ficam 3, 2 e 2, e não dá.",
                       "alternatePath": {
                         "label": "da esquerda para a direita",
                         "text": "Usar um bloco duas vezes desfaz; conta só se ele foi usado ou não. Com 5 moedas: a 1 só vira no bloco 1–3, então ele é usado; a 2 vira em 1–3 e 2–4, então 2–4 não é usado; a 3 vira em 1–3, 2–4 e 3–5, então 3–5 não é usado. Mas a 5 só vira em 3–5: fica em cara."
@@ -1459,8 +1459,8 @@
                       },
                       "comparison": {
                         "answers": [
-                          "Lia erra: com 5 moedas não consegui. Tentei vários jeitos e sempre sobra uma em cara. Acho que só dá com 3, 6, 9…",
-                          "Lia erra: com 5 não dá. Pintei as posições de 3 cores; cada jogada vira uma de cada cor, então as coroas das três cores ficam todas pares ou todas ímpares. Com 5, seriam 2, 2 e 1. Acho que só dá com múltiplos de 3: testei 6 e 9."
+                          "Debinha erra: com 5 moedas não consegui. Tentei vários jeitos e sempre sobra uma em cara. Acho que só dá com 3, 6, 9…",
+                          "Debinha erra: com 5 não dá. Pintei as posições de 3 cores; cada jogada vira uma de cada cor, então as coroas das três cores ficam todas pares ou todas ímpares. Com 5, seriam 2, 2 e 1. Acho que só dá com múltiplos de 3: testei 6 e 9."
                         ],
                         "better": 1,
                         "why": "A resposta 2 cumpre os três critérios: dá o contraexemplo, mostra o que não muda e por que isso impede, e testa uma conjectura melhor. A 1 tem o contraexemplo e a conjectura, mas \"não consegui\" não mostra que é impossível: falta o critério 2, o que não muda."
@@ -1481,7 +1481,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-47",
-                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:q6:c",
+                  "problemFamilyKey": "simulado-realizador:olimpica:obmep-3-fase-2:treino-basico-12:q6:c",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.olimpica-obmep-3-fase-2.6c"

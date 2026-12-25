@@ -85,30 +85,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma compra de três itens deu R$ 17. Dois deles custaram R$ 8 e R$ 1. Quanto custou o terceiro?",
+                    "prompt": "Seu saldo está em −25 reais. Você deposita R$ 60. Qual é o saldo agora, em reais?",
                     "hints": [
-                      "Some os dois preços que você já sabe: 8 + 1.",
-                      "Os dois juntos custaram R$ 9. Quanto falta para chegar a R$ 17?"
+                      "Primeiro o depósito cobre a dívida de R$ 25. Quanto sobra dos R$ 60?",
+                      "Faça 60 − 25. O saldo fica acima de zero."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 35.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 26,
-                          "feedback": "Você somou tudo. Os R$ 17 já são o total dos três itens."
+                          "value": 60,
+                          "feedback": "Uma parte do depósito cobre a dívida."
                         },
                         {
-                          "value": 9,
-                          "feedback": "R$ 9 é o que os dois itens custaram juntos. Falta o terceiro."
+                          "value": 85,
+                          "feedback": "Você somou 25 + 60. Os 25 eram dívida."
+                        },
+                        {
+                          "value": -35,
+                          "feedback": "O depósito é maior que a dívida. O saldo passa do zero."
                         }
                       ],
-                      "explanation": "17 − 8 − 1 = 8. O terceiro item custou R$ 8."
+                      "explanation": "−25 + 60 = 35. O depósito cobre a dívida e sobram R$ 35."
                     },
                     "representationTools": "math-board"
                   }
@@ -244,30 +251,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma compra de três itens deu R$ 18. Dois deles custaram R$ 8 e R$ 1. Quanto custou o terceiro?",
+                    "prompt": "À noite fazia −3 graus. À tarde fazia 9 graus. Quantos graus a temperatura subiu?",
                     "hints": [
-                      "Some os dois preços que você já sabe: 8 + 1.",
-                      "Os dois juntos custaram R$ 9. Quanto falta para chegar a R$ 18?"
+                      "Quantos graus vão de −3 até zero?",
+                      "São 3 graus até zero. Some os graus de zero até 9."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "graus"
+                      }
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 12.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 27,
-                          "feedback": "Você somou tudo. Os R$ 18 já são o total dos três itens."
+                          "value": 6,
+                          "feedback": "Você fez 9 − 3. Ela começou abaixo de zero."
                         },
                         {
-                          "value": 10,
-                          "feedback": "Você tirou só o item de R$ 8. Falta tirar também o de R$ 1."
+                          "value": 9,
+                          "feedback": "Falta a parte de −3 até zero."
+                        },
+                        {
+                          "value": -12,
+                          "feedback": "A temperatura subiu, então o aumento é positivo."
                         }
                       ],
-                      "explanation": "18 − 8 − 1 = 9. O terceiro item custou R$ 9."
+                      "explanation": "De −3 até 0 são 3 graus. De 0 até 9 são mais 9. Ao todo, 12 graus."
                     },
                     "representationTools": "math-board"
                   }
@@ -563,31 +577,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra o número e depois soma 3. Entra o 6. Que número sai?",
-                    "hints": ["O primeiro passo é dobrar o 6.", "O dobro de 6 é 12. Agora some 3."],
+                    "prompt": "Uma máquina dobra o número e depois soma 4. Saiu 18. Que número entrou?",
+                    "hints": [
+                      "Volte de trás para a frente. A última coisa foi somar 4. Desfaça.",
+                      "Antes do 4 era 14. Esse é o dobro de quanto?"
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 7.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 18,
-                          "feedback": "Você somou 3 antes de dobrar. Primeiro dobre o 6."
+                          "value": 5,
+                          "feedback": "A ordem de voltar é a contrária: primeiro tire 4."
                         },
                         {
-                          "value": 9,
-                          "feedback": "Você só somou 3. Antes disso, a máquina dobra o 6."
+                          "value": 11,
+                          "feedback": "Você somou 4 em vez de tirar."
                         },
                         {
-                          "value": 12,
-                          "feedback": "Você só dobrou. Falta somar 3."
+                          "value": 14,
+                          "feedback": "Falta desfazer o dobro."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "Você fez o caminho de ida com o 18. O 18 já é a saída."
                         }
                       ],
-                      "explanation": "Primeiro 2×6, depois +3: 15."
+                      "explanation": "18 − 4 = 14 e 14 ÷ 2 = 7. Confira: 2 × 7 + 4 = 18."
                     },
                     "representationTools": "math-board"
                   }
@@ -723,31 +744,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra o número e depois soma 4. Entra o 2. Que número sai?",
-                    "hints": ["O primeiro passo é dobrar o 2.", "O dobro de 2 é 4. Agora some 4."],
+                    "prompt": "Um programa começa com o número 1. Ele dobra o número até passar de 50. Em que número ele para?",
+                    "hints": [
+                      "Escreva os números: 1, 2, 4, 8…",
+                      "Depois de 32, a regra manda dobrar de novo?"
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 64.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 12,
-                          "feedback": "Você somou 4 antes de dobrar. Primeiro dobre o 2."
-                        },
-                        {
                           "value": 6,
-                          "feedback": "Você só somou 4. Antes disso, a máquina dobra o 2."
+                          "feedback": "Esse é o número de vezes que ele dobrou."
                         },
                         {
-                          "value": 4,
-                          "feedback": "Você só dobrou. Falta somar 4."
+                          "value": 32,
+                          "feedback": "32 ainda não passou de 50. Ele dobra mais uma vez."
+                        },
+                        {
+                          "value": 51,
+                          "feedback": "Ele não soma 1. Ele dobra."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "Você dobrou o 50. O programa dobra o número dele."
                         }
                       ],
-                      "explanation": "Primeiro 2×2, depois +4: 8."
+                      "explanation": "1, 2, 4, 8, 16, 32, 64. O 64 é o primeiro que passa de 50."
                     },
                     "representationTools": "math-board"
                   }
@@ -883,31 +911,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra o número e depois soma 5. Entra o 3. Que número sai?",
-                    "hints": ["O primeiro passo é dobrar o 3.", "O dobro de 3 é 6. Agora some 5."],
+                    "prompt": "Um programa cobra a entrada pela idade. Menos de 12 anos: R$ 10. De 12 a 59 anos: R$ 20. A partir de 60 anos: R$ 10. Quantos reais paga uma família com 8, 35, 38 e 61 anos?",
+                    "hints": [
+                      "Veja em que faixa cai cada idade. A de 8 anos cai na primeira.",
+                      "As de 35 e 38 pagam R$ 20 cada. Veja a de 61 e some tudo."
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 11.0,
+                      "value": 60.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 16,
-                          "feedback": "Você somou 5 antes de dobrar. Primeiro dobre o 3."
+                          "value": 30,
+                          "feedback": "Você somou cada preço uma vez. Faça a conta pessoa por pessoa."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Você só somou 5. Antes disso, a máquina dobra o 3."
+                          "value": 40,
+                          "feedback": "As de 35 e 38 anos pagam R$ 20 cada."
                         },
                         {
-                          "value": 6,
-                          "feedback": "Você só dobrou. Falta somar 5."
+                          "value": 70,
+                          "feedback": "Duas pessoas pagam R$ 10: a de 8 e a de 61 anos."
+                        },
+                        {
+                          "value": 80,
+                          "feedback": "Confira a regra para quem tem 8 e para quem tem 61 anos."
                         }
                       ],
-                      "explanation": "Primeiro 2×3, depois +5: 11."
+                      "explanation": "10 + 20 + 20 + 10 = R$ 60."
                     },
                     "representationTools": "math-board"
                   }
@@ -1206,10 +1244,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco retangular tem dimensões 6, 3 e 2. Qual é seu volume?",
+                    "prompt": "Uma caixa mede 5 dm por 2 dm por 2 dm. Cada dm³ vale 1 litro. Quantos litros cabem nela?",
                     "hints": [
-                      "Comece pela base: 6 × 3.",
-                      "A base dá 18. Multiplique pela altura, 2."
+                      "Comece pelo fundo da caixa: 5 × 2.",
+                      "O fundo tem 10 dm². Multiplique pela altura."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1217,23 +1255,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 36.0,
+                      "value": 20.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 18,
-                          "feedback": "Você achou a base. Falta multiplicar pela altura, que é 2."
+                          "value": 9,
+                          "feedback": "Você somou as medidas. O volume multiplica."
                         },
                         {
-                          "value": 11,
-                          "feedback": "Você somou as três medidas. O volume é a multiplicação delas."
+                          "value": 10,
+                          "feedback": "Faltou a terceira medida."
                         },
                         {
-                          "value": 72,
-                          "feedback": "Essa é a área de fora do bloco. O volume é o espaço de dentro."
+                          "value": 20000,
+                          "feedback": "Cada dm³ já vale 1 litro."
                         }
                       ],
-                      "explanation": "V=6×3×2=36."
+                      "explanation": "5 × 2 × 2 = 20 dm³, que são 20 litros."
                     },
                     "representationTools": "math-board"
                   }
@@ -1369,10 +1407,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco retangular tem dimensões 2, 4 e 2. Qual é seu volume?",
+                    "prompt": "Uma caixa-d’água tem fundo de 1 m por 1 m. A água está a 60 cm de altura. 1 m³ são 1.000 litros. Quantos litros há?",
                     "hints": [
-                      "Comece pela base: 2 × 4.",
-                      "A base dá 8. Multiplique pela altura, 2."
+                      "Passe a altura para metros: 60 cm são 0,6 m.",
+                      "1 × 1 × 0,6 = 0,6 m³. Quantos litros são?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1380,19 +1418,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 600.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 8,
-                          "feedback": "Você achou a base. Falta multiplicar pela altura, que é 2."
+                          "value": 6,
+                          "feedback": "0,6 m³ são quantos litros? Multiplique por 1.000."
                         },
                         {
-                          "value": 40,
-                          "feedback": "Essa é a área de fora do bloco. O volume é o espaço de dentro."
+                          "value": 60,
+                          "feedback": "Confira a altura: 60 cm são 0,6 m."
+                        },
+                        {
+                          "value": 1000,
+                          "feedback": "Isso é a caixa com 1 metro de água."
+                        },
+                        {
+                          "value": 60000,
+                          "feedback": "Ponha a altura em metros antes de multiplicar."
                         }
                       ],
-                      "explanation": "V=2×4×2=16."
+                      "explanation": "1 × 1 × 0,6 = 0,6 m³. 0,6 × 1.000 = 600 litros."
                     },
                     "representationTools": "math-board"
                   }
@@ -1528,10 +1574,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco retangular tem dimensões 3, 5 e 2. Qual é seu volume?",
+                    "prompt": "Um copo reto tem fundo de 45 cm² e 12 cm de altura. O volume é a área do fundo vezes a altura. Quantos cm³ ele tem?",
                     "hints": [
-                      "Comece pela base: 3 × 5.",
-                      "A base dá 15. Multiplique pela altura, 2."
+                      "Pense em camadas de 1 cm: cada uma tem 45 cm³.",
+                      "São 12 camadas de 45 cm³. Faça 10 × 45 e 2 × 45."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1539,23 +1585,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 30.0,
+                      "value": 540.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 15,
-                          "feedback": "Você achou a base. Falta multiplicar pela altura, que é 2."
+                          "value": 57,
+                          "feedback": "Você somou. O volume é a área do fundo vezes a altura."
                         },
                         {
-                          "value": 10,
-                          "feedback": "Você somou as três medidas. O volume é a multiplicação delas."
+                          "value": 180,
+                          "feedback": "Você dividiu por 3. Isso vale para o cone, que termina em ponta."
                         },
                         {
-                          "value": 62,
-                          "feedback": "Essa é a área de fora do bloco. O volume é o espaço de dentro."
+                          "value": 270,
+                          "feedback": "Você dividiu por 2."
                         }
                       ],
-                      "explanation": "V=3×5×2=30."
+                      "explanation": "45 × 12 = 540 cm³."
                     },
                     "representationTools": "math-board"
                   }
@@ -1857,10 +1903,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um cabo vai do alto de um poste de 18 m até o chão, a 24 m do pé do poste. Quantos metros mede o cabo esticado?",
+                    "prompt": "Uma escada de 10 m está apoiada numa parede. O pé dela fica a 6 m da parede. A que altura ela chega, em metros?",
                     "hints": [
-                      "O poste, o chão e o cabo formam um triângulo com um ângulo reto. O cabo é o lado maior.",
-                      "Some 18 × 18 e 24 × 24. Depois tire a raiz quadrada."
+                      "A escada é o lado maior: altura² + 6² = 10².",
+                      "100 − 36 = 64. Que número, vezes ele mesmo, dá 64?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1871,23 +1917,27 @@
                       }
                     },
                     "solution": {
-                      "value": 30.0,
+                      "value": 8.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 42,
-                          "feedback": "Você somou as duas medidas. O cabo vai em linha reta e é mais curto."
+                          "value": 4,
+                          "feedback": "Você fez 10 − 6. A conta usa os quadrados das medidas."
                         },
                         {
-                          "value": 900,
-                          "feedback": "900 é o quadrado do comprimento. Falta tirar a raiz."
+                          "value": 16,
+                          "feedback": "Você somou 10 + 6."
                         },
                         {
-                          "value": 6,
-                          "feedback": "Você subtraiu. O cabo é o lado maior do triângulo."
+                          "value": 64,
+                          "feedback": "Esse é o quadrado da altura. Falta tirar a raiz."
+                        },
+                        {
+                          "value": 11.66,
+                          "feedback": "A escada é o lado maior. O quadrado dela é o total."
                         }
                       ],
-                      "explanation": "18² + 24² = 900. A raiz quadrada de 900 é 30. O cabo mede 30 m."
+                      "explanation": "100 − 36 = 64 e 8 × 8 = 64. A escada chega a 8 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -2023,37 +2073,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um cabo vai do alto de um poste de 6 m até o chão, a 8 m do pé do poste. Quantos metros mede o cabo esticado?",
+                    "prompt": "Uma tela tem 80 cm de largura e 60 cm de altura. Quantos centímetros mede a diagonal?",
                     "hints": [
-                      "O poste, o chão e o cabo formam um triângulo com um ângulo reto. O cabo é o lado maior.",
-                      "Some 6 × 6 e 8 × 8. Depois tire a raiz quadrada."
+                      "Diagonal² = 80² + 60². Quanto é 80 × 80?",
+                      "6.400 + 3.600 = 10.000. Tire a raiz quadrada."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "m"
+                        "symbol": "cm"
                       }
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 100.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 14,
-                          "feedback": "Você somou as duas medidas. O cabo vai em linha reta e é mais curto."
+                          "value": 20,
+                          "feedback": "Você tirou um do outro."
                         },
                         {
-                          "value": 100,
-                          "feedback": "100 é o quadrado do comprimento. Falta tirar a raiz."
+                          "value": 70,
+                          "feedback": "A diagonal é maior que cada um dos lados."
                         },
                         {
-                          "value": 2,
-                          "feedback": "Você subtraiu. O cabo é o lado maior do triângulo."
+                          "value": 140,
+                          "feedback": "Você somou os lados. A diagonal é mais curta que os dois juntos."
+                        },
+                        {
+                          "value": 10000,
+                          "feedback": "Esse é o quadrado da diagonal. Falta a raiz."
                         }
                       ],
-                      "explanation": "6² + 8² = 100. A raiz quadrada de 100 é 10. O cabo mede 10 m."
+                      "explanation": "6.400 + 3.600 = 10.000 e 100 × 100 = 10.000. A diagonal mede 100 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -2189,37 +2243,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um cabo vai do alto de um poste de 9 m até o chão, a 12 m do pé do poste. Quantos metros mede o cabo esticado?",
+                    "prompt": "Uma praça quadrada tem 10 m de lado. A diagonal fica entre dois números inteiros de metros seguidos. Qual é o menor deles?",
                     "hints": [
-                      "O poste, o chão e o cabo formam um triângulo com um ângulo reto. O cabo é o lado maior.",
-                      "Some 9 × 9 e 12 × 12. Depois tire a raiz quadrada."
+                      "Diagonal² = 10² + 10². Quanto dá?",
+                      "Dá 200. Teste 13 × 13, 14 × 14 e 15 × 15."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "m"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 14.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 21,
-                          "feedback": "Você somou as duas medidas. O cabo vai em linha reta e é mais curto."
+                          "value": 10,
+                          "feedback": "A diagonal é maior que o lado."
                         },
                         {
-                          "value": 225,
-                          "feedback": "225 é o quadrado do comprimento. Falta tirar a raiz."
+                          "value": 15,
+                          "feedback": "15 × 15 = 225 já passa de 200."
                         },
                         {
-                          "value": 3,
-                          "feedback": "Você subtraiu. O cabo é o lado maior do triângulo."
+                          "value": 20,
+                          "feedback": "Você somou dois lados. A diagonal corta caminho."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "A diagonal² é 100 + 100. Falta a raiz."
+                        },
+                        {
+                          "value": 200,
+                          "feedback": "Esse é o quadrado da diagonal."
                         }
                       ],
-                      "explanation": "9² + 12² = 225. A raiz quadrada de 225 é 15. O cabo mede 15 m."
+                      "explanation": "14 × 14 = 196 e 15 × 15 = 225. A diagonal, √200, fica entre 14 e 15 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -2355,37 +2414,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma figura tem um lado de 5 cm e é ampliada por fator 3. Quanto mede o lado correspondente?",
+                    "prompt": "Num mapa, 1 cm vale 5 km. Duas cidades estão a 7 cm uma da outra. Quantos quilômetros são?",
                     "hints": [
-                      "Ampliar por fator 3 é fazer cada lado ficar 3 vezes maior.",
-                      "Faça 5 × 3."
+                      "Cada centímetro do mapa vale 5 km. Quanto valem 2 cm?",
+                      "2 cm valem 10 km. Continue até 7 cm."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 35.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 8,
-                          "feedback": "Você somou 3. Ampliar por fator 3 é multiplicar por 3."
+                          "value": 7,
+                          "feedback": "Essa é a distância no mapa, em centímetros."
                         },
                         {
-                          "value": 45,
-                          "feedback": "Você multiplicou por 3 duas vezes. Isso serve para a área, não para um lado."
+                          "value": 12,
+                          "feedback": "Você somou 7 + 5. Cada centímetro vale 5 km."
                         },
                         {
-                          "value": 1.6666666666666667,
-                          "feedback": "Você dividiu por 3. A figura aumenta."
+                          "value": 350,
+                          "feedback": "Confira: 7 vezes 5."
                         }
                       ],
-                      "explanation": "5 × 3 = 15. O lado passa a medir 15 cm."
+                      "explanation": "7 × 5 = 35 km."
                     },
                     "representationTools": "math-board"
                   }
@@ -2521,10 +2577,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma figura tem um lado de 6 cm e é ampliada por fator 3. Quanto mede o lado correspondente?",
+                    "prompt": "Uma foto de 10 cm por 15 cm é ampliada sem deformar. O lado menor passa a 24 cm. Quantos centímetros mede o maior?",
                     "hints": [
-                      "Ampliar por fator 3 é fazer cada lado ficar 3 vezes maior.",
-                      "Faça 6 × 3."
+                      "Por quanto o 10 foi multiplicado para chegar a 24?",
+                      "O fator é 2,4. Multiplique o outro lado por ele."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2535,23 +2591,23 @@
                       }
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 36.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "Você somou 3. Ampliar por fator 3 é multiplicar por 3."
+                          "value": 29,
+                          "feedback": "Você somou 14 aos dois lados. Assim a foto fica deformada."
                         },
                         {
-                          "value": 54,
-                          "feedback": "Você multiplicou por 3 duas vezes. Isso serve para a área, não para um lado."
+                          "value": 30,
+                          "feedback": "O fator não é 2. Quantas vezes 10 cabe em 24?"
                         },
                         {
-                          "value": 2,
-                          "feedback": "Você dividiu por 3. A figura aumenta."
+                          "value": 2.4,
+                          "feedback": "Esse é o fator. Falta multiplicar o lado de 15 cm."
                         }
                       ],
-                      "explanation": "6 × 3 = 18. O lado passa a medir 18 cm."
+                      "explanation": "24 ÷ 10 = 2,4. O lado maior mede 15 × 2,4 = 36 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -2687,10 +2743,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma figura tem um lado de 2 cm e é ampliada por fator 3. Quanto mede o lado correspondente?",
+                    "prompt": "Uma planta usa a escala 1 para 50. Uma porta tem 80 cm de largura. Quantos centímetros ela mede na planta?",
                     "hints": [
-                      "Ampliar por fator 3 é fazer cada lado ficar 3 vezes maior.",
-                      "Faça 2 × 3."
+                      "1 cm na planta vale 50 cm de verdade. A porta tem mais ou menos que isso?",
+                      "Divida 80 por 50."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2701,23 +2757,27 @@
                       }
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 1.6,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 5,
-                          "feedback": "Você somou 3. Ampliar por fator 3 é multiplicar por 3."
+                          "value": 16,
+                          "feedback": "Confira a vírgula: 16 cm na planta seriam 8 metros."
                         },
                         {
-                          "value": 18,
-                          "feedback": "Você multiplicou por 3 duas vezes. Isso serve para a área, não para um lado."
+                          "value": 30,
+                          "feedback": "Você tirou 50. A escala divide."
                         },
                         {
-                          "value": 0.6666666666666666,
-                          "feedback": "Você dividiu por 3. A figura aumenta."
+                          "value": 4000,
+                          "feedback": "Você multiplicou. A planta é menor que a porta."
+                        },
+                        {
+                          "value": 0.625,
+                          "feedback": "Você dividiu 50 por 80. É o contrário."
                         }
                       ],
-                      "explanation": "2 × 3 = 6. O lado passa a medir 6 cm."
+                      "explanation": "80 ÷ 50 = 1,6 cm na planta."
                     },
                     "representationTools": "math-board"
                   }
@@ -2853,37 +2913,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma figura tem um lado de 3 cm e é ampliada por fator 3. Quanto mede o lado correspondente?",
+                    "prompt": "Uma árvore faz sombra de 6 m. Na mesma hora, uma placa de 2 m de altura faz sombra de 1,5 m. Quantos metros tem a árvore?",
                     "hints": [
-                      "Ampliar por fator 3 é fazer cada lado ficar 3 vezes maior.",
-                      "Faça 3 × 3."
+                      "Quantas vezes a sombra da árvore é maior que a da placa? Faça 6 ÷ 1,5.",
+                      "A sombra é 4 vezes maior. A altura também é."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "m"
                       }
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 8.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "Você somou 3. Ampliar por fator 3 é multiplicar por 3."
+                          "value": 12,
+                          "feedback": "Você fez 6 × 2. A sombra da placa não é 1 m."
                         },
                         {
-                          "value": 27,
-                          "feedback": "Você multiplicou por 3 duas vezes. Isso serve para a área, não para um lado."
+                          "value": 4.5,
+                          "feedback": "Você dividiu 6 por 2 e usou 1,5. Compare sombra com sombra."
                         },
                         {
-                          "value": 1,
-                          "feedback": "Você dividiu por 3. A figura aumenta."
+                          "value": 6.5,
+                          "feedback": "Você somou meio metro. As sombras crescem multiplicando."
                         }
                       ],
-                      "explanation": "3 × 3 = 9. O lado passa a medir 9 cm."
+                      "explanation": "6 ÷ 1,5 = 4. A árvore tem 4 × 2 = 8 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -3179,8 +3239,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma entrega de x quilômetros custa f(x)=2x+6 reais. Quanto custa a de 3 km, ou seja, quanto vale f(3)?",
-                    "hints": ["Ponha 3 no lugar do x: 2 × 3 + 6.", "2 × 3 dá 6. Agora some 6."],
+                    "prompt": "Uma entrega de x quilômetros custa f(x) = 2x + 6 reais. Você pagou R$ 30. De quantos quilômetros foi a entrega?",
+                    "hints": [
+                      "Tire a taxa fixa: 30 − 6.",
+                      "Sobraram R$ 24 para os quilômetros. Cada um custa R$ 2."
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -3191,19 +3254,23 @@
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 15,
+                          "feedback": "Você dividiu 30 por 2. Antes, tire a taxa de R$ 6."
+                        },
+                        {
                           "value": 18,
-                          "feedback": "Você somou 6 antes de multiplicar. Primeiro faça 2 × 3."
+                          "feedback": "Você somou a taxa de R$ 6. Ela já está nos R$ 30."
                         },
                         {
-                          "value": 6,
-                          "feedback": "Você fez 2 × 3. Falta somar 6."
+                          "value": 24,
+                          "feedback": "Falta dividir pelos R$ 2 de cada quilômetro."
                         },
                         {
-                          "value": 11,
-                          "feedback": "Você somou tudo. 2x quer dizer 2 vezes x."
+                          "value": 66,
+                          "feedback": "Você pôs 30 no lugar do x. O 30 é o preço."
                         }
                       ],
-                      "explanation": "2 × 3 + 6 = 12. A entrega custa R$ 12."
+                      "explanation": "30 − 6 = 24 e 24 ÷ 2 = 12 km."
                     },
                     "representationTools": "math-board"
                   }
@@ -3339,27 +3406,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma entrega de x quilômetros custa f(x)=2x+2 reais. Quanto custa a de 4 km, ou seja, quanto vale f(4)?",
-                    "hints": ["Ponha 4 no lugar do x: 2 × 4 + 2.", "2 × 4 dá 8. Agora some 2."],
+                    "prompt": "A conta de água custa R$ 40 para quem gasta até 10 m³. Cada m³ acima disso custa R$ 6. Quantos reais paga quem gastou 14 m³?",
+                    "hints": [
+                      "Quantos m³ passaram de 10?",
+                      "Passaram 4 m³, de R$ 6 cada. Junte com os R$ 40."
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 64.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 12,
-                          "feedback": "Você somou 2 antes de multiplicar. Primeiro faça 2 × 4."
+                          "value": 24,
+                          "feedback": "Faltou a parte fixa de R$ 40."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Você fez 2 × 4. Falta somar 2."
+                          "value": 40,
+                          "feedback": "Faltou cobrar os m³ acima de 10."
+                        },
+                        {
+                          "value": 46,
+                          "feedback": "São 4 m³ a mais, não 1."
+                        },
+                        {
+                          "value": 84,
+                          "feedback": "Só os m³ acima de 10 custam R$ 6."
                         }
                       ],
-                      "explanation": "2 × 4 + 2 = 10. A entrega custa R$ 10."
+                      "explanation": "14 − 10 = 4 m³ a mais. 40 + 4 × 6 = R$ 64."
                     },
                     "representationTools": "math-board"
                   }
@@ -3495,27 +3576,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma entrega de x quilômetros custa f(x)=2x+3 reais. Quanto custa a de 5 km, ou seja, quanto vale f(5)?",
-                    "hints": ["Ponha 5 no lugar do x: 2 × 5 + 3.", "2 × 5 dá 10. Agora some 3."],
+                    "prompt": "Um tanque tem 60 litros e perde 4 litros por minuto. Depois de quantos minutos ele fica vazio?",
+                    "hints": [
+                      "Em 10 minutos saem 40 litros. Quanto resta?",
+                      "Restam 20 litros. Quantos minutos eles duram?"
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "min"
+                      }
                     },
                     "solution": {
-                      "value": 13.0,
+                      "value": 15.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 16,
-                          "feedback": "Você somou 3 antes de multiplicar. Primeiro faça 2 × 5."
+                          "value": 14,
+                          "feedback": "Com 14 minutos ainda restam 4 litros."
                         },
                         {
-                          "value": 10,
-                          "feedback": "Você fez 2 × 5. Falta somar 3."
+                          "value": 56,
+                          "feedback": "Isso é o que resta depois de 1 minuto."
+                        },
+                        {
+                          "value": 240,
+                          "feedback": "Você multiplicou. O tanque perde 4 a cada minuto."
                         }
                       ],
-                      "explanation": "2 × 5 + 3 = 13. A entrega custa R$ 13."
+                      "explanation": "60 ÷ 4 = 15 minutos."
                     },
                     "representationTools": "math-board"
                   }
@@ -3814,10 +3905,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P(x)=x²−6x+3. Quanto vale P(1), ou seja, a conta com x igual a 1?",
+                    "prompt": "P(x) = x² − 6x + 3. Quanto vale P(−2), ou seja, a conta com x igual a −2?",
                     "hints": [
-                      "Ponha 1 no lugar de cada x: 1² − 6 × 1 + 3.",
-                      "1² é 1 e 6 × 1 é 6. Faça 1 − 6 e depois some 3."
+                      "Troque o x por −2 nos dois lugares: (−2)² − 6 × (−2) + 3.",
+                      "(−2)² = 4. E −6 × (−2) é positivo ou negativo?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3825,23 +3916,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": -2.0,
+                      "value": 19.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 10,
-                          "feedback": "Você somou o 6x. O sinal antes dele é de menos."
+                          "value": 11,
+                          "feedback": "Confira (−2)²: menos vezes menos dá mais."
                         },
                         {
-                          "value": -3,
-                          "feedback": "Faltou o x². Com x igual a 1, x² vale 1."
+                          "value": -5,
+                          "feedback": "Confira os sinais: −6 × (−2) dá +12."
                         },
                         {
-                          "value": -8,
-                          "feedback": "Você também subtraiu o 3. Ele é somado."
+                          "value": -13,
+                          "feedback": "Os dois sinais trocaram. (−2)² é 4 e −6 × (−2) é 12."
+                        },
+                        {
+                          "value": -1,
+                          "feedback": "Faltou multiplicar o 6 pelo −2."
                         }
                       ],
-                      "explanation": "P(1)=1−6+3=-2."
+                      "explanation": "(−2)² = 4 e −6 × (−2) = 12. Então P(−2) = 4 + 12 + 3 = 19."
                     },
                     "representationTools": "math-board"
                   }
@@ -3977,10 +4072,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P(x)=x²−2x+4. Quanto vale P(1), ou seja, a conta com x igual a 1?",
+                    "prompt": "P(x) = x² − 2x − 8. Que número positivo, no lugar de x, faz P(x) dar zero?",
                     "hints": [
-                      "Ponha 1 no lugar de cada x: 1² − 2 × 1 + 4.",
-                      "1² é 1 e 2 × 1 é 2. Faça 1 − 2 e depois some 4."
+                      "Teste números no lugar do x. Com 3: 9 − 6 − 8 = −5.",
+                      "Com 3 dá −5 e com 5 dá 7. O zero está entre eles."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3988,23 +4083,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 4.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 7,
-                          "feedback": "Você somou o 2x. O sinal antes dele é de menos."
-                        },
-                        {
                           "value": 2,
-                          "feedback": "Faltou o x². Com x igual a 1, x² vale 1."
+                          "feedback": "P(2) = 4 − 4 − 8 = −8."
                         },
                         {
-                          "value": -5,
-                          "feedback": "Você também subtraiu o 4. Ele é somado."
+                          "value": 8,
+                          "feedback": "P(8) = 64 − 16 − 8 = 40."
+                        },
+                        {
+                          "value": -2,
+                          "feedback": "Também dá zero, mas a pergunta pede o número positivo."
+                        },
+                        {
+                          "value": -8,
+                          "feedback": "Esse é o valor de P(0)."
                         }
                       ],
-                      "explanation": "P(1)=1−2+4=3."
+                      "explanation": "P(4) = 16 − 8 − 8 = 0."
                     },
                     "representationTools": "math-board"
                   }
@@ -4140,34 +4239,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P(x)=x²−3x+5. Quanto vale P(1), ou seja, a conta com x igual a 1?",
+                    "prompt": "O lucro de uma banca, em reais, é P(x) = −x² + 10x − 16, em que x é o preço cobrado. Que preço dá o maior lucro?",
                     "hints": [
-                      "Ponha 1 no lugar de cada x: 1² − 3 × 1 + 5.",
-                      "1² é 1 e 3 × 1 é 3. Faça 1 − 3 e depois some 5."
+                      "O lucro é zero com x = 2 e com x = 8. O maior valor fica entre os dois.",
+                      "A curva sobe e desce igual dos dois lados. Que número está no meio de 2 e 8?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 5.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "Você somou o 3x. O sinal antes dele é de menos."
-                        },
-                        {
                           "value": 2,
-                          "feedback": "Faltou o x². Com x igual a 1, x² vale 1."
+                          "feedback": "Com x = 2, o lucro é zero."
                         },
                         {
-                          "value": -7,
-                          "feedback": "Você também subtraiu o 5. Ele é somado."
+                          "value": 8,
+                          "feedback": "Com x = 8, o lucro é zero."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Esse é o maior lucro. A pergunta pede o preço."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Com x = 10, o lucro é −16."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Esse número é uma parte da conta."
                         }
                       ],
-                      "explanation": "P(1)=1−3+5=3."
+                      "explanation": "O lucro é zero em 2 e em 8. O maior fica no meio, em x = 5: −25 + 50 − 16 = 9 reais."
                     },
                     "representationTools": "math-board"
                   }
@@ -4470,10 +4580,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantas duplas diferentes dá para formar com 8 pessoas?",
+                    "prompt": "Num torneio de 6 times, cada um joga uma vez contra cada outro. Quantos jogos são?",
                     "hints": [
-                      "Uma pessoa pode formar dupla com as outras 7.",
-                      "Faça 8 × 7. Cada dupla apareceu duas vezes: divida por 2."
+                      "O primeiro time joga 5 vezes. O segundo faz mais 4 jogos novos.",
+                      "Continue: 5 + 4 + 3 + 2 + 1."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4481,27 +4591,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 28.0,
+                      "value": 15.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 56,
-                          "feedback": "Você contou cada dupla duas vezes: Helena e Júlio, Júlio e Helena."
+                          "value": 5,
+                          "feedback": "Esses são os jogos de um time só."
                         },
                         {
-                          "value": 7,
-                          "feedback": "Essas são as duplas de uma pessoa só. Faltam as outras."
+                          "value": 6,
+                          "feedback": "Cada time faz mais de um jogo."
                         },
                         {
-                          "value": 4,
-                          "feedback": "Você separou o grupo em duplas uma vez só. A pergunta é quantas duplas são possíveis."
+                          "value": 30,
+                          "feedback": "Cada jogo foi contado duas vezes: A contra B é o mesmo que B contra A."
                         },
                         {
-                          "value": 64,
-                          "feedback": "Você juntou uma pessoa com ela mesma e contou cada dupla duas vezes."
+                          "value": 36,
+                          "feedback": "Um time não joga contra ele mesmo, e cada jogo conta uma vez."
                         }
                       ],
-                      "explanation": "8 × 7 = 56 conta cada dupla duas vezes. 56 ÷ 2 = 28."
+                      "explanation": "5 + 4 + 3 + 2 + 1 = 15 jogos."
                     },
                     "representationTools": "math-board"
                   }
@@ -4637,10 +4747,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantas duplas diferentes dá para formar com 4 pessoas?",
+                    "prompt": "Uma pizzaria tem 5 sabores. De quantos jeitos você escolhe 3 sabores diferentes para uma pizza?",
                     "hints": [
-                      "Uma pessoa pode formar dupla com as outras 3.",
-                      "Faça 4 × 3. Cada dupla apareceu duas vezes: divida por 2."
+                      "Escolher 3 sabores é o mesmo que deixar 2 de fora.",
+                      "Quantas duplas de sabores podem ficar de fora? O primeiro forma dupla com 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4648,27 +4758,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 10.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 12,
-                          "feedback": "Você contou cada dupla duas vezes: Helena e Júlio, Júlio e Helena."
+                          "value": 6,
+                          "feedback": "Esse é o número de ordens de 3 sabores."
                         },
                         {
-                          "value": 3,
-                          "feedback": "Essas são as duplas de uma pessoa só. Faltam as outras."
+                          "value": 15,
+                          "feedback": "Você multiplicou 5 por 3."
                         },
                         {
-                          "value": 2,
-                          "feedback": "Você separou o grupo em duplas uma vez só. A pergunta é quantas duplas são possíveis."
+                          "value": 60,
+                          "feedback": "A ordem dos sabores não muda a pizza."
                         },
                         {
-                          "value": 16,
-                          "feedback": "Você juntou uma pessoa com ela mesma e contou cada dupla duas vezes."
+                          "value": 125,
+                          "feedback": "Os sabores são diferentes e a ordem não importa."
                         }
                       ],
-                      "explanation": "4 × 3 = 12 conta cada dupla duas vezes. 12 ÷ 2 = 6."
+                      "explanation": "Escrevendo sem repetir: ABC, ABD, ABE, ACD, ACE, ADE, BCD, BCE, BDE e CDE. São 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -4804,10 +4914,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantas duplas diferentes dá para formar com 5 pessoas?",
+                    "prompt": "De 5 finalistas saem o primeiro e o segundo lugar. Quantos resultados são possíveis?",
                     "hints": [
-                      "Uma pessoa pode formar dupla com as outras 4.",
-                      "Faça 5 × 4. Cada dupla apareceu duas vezes: divida por 2."
+                      "Quantas pessoas podem ficar em primeiro?",
+                      "São 5 para o primeiro lugar. Depois sobram 4 para o segundo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4815,27 +4925,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 20.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 20,
-                          "feedback": "Você contou cada dupla duas vezes: Helena e Júlio, Júlio e Helena."
+                          "value": 9,
+                          "feedback": "Você somou 5 + 4."
                         },
                         {
-                          "value": 4,
-                          "feedback": "Essas são as duplas de uma pessoa só. Faltam as outras."
-                        },
-                        {
-                          "value": 2,
-                          "feedback": "Você separou o grupo em duplas uma vez só. A pergunta é quantas duplas são possíveis."
+                          "value": 10,
+                          "feedback": "Aqui a ordem importa: A em primeiro e B em segundo é outro resultado."
                         },
                         {
                           "value": 25,
-                          "feedback": "Você juntou uma pessoa com ela mesma e contou cada dupla duas vezes."
+                          "feedback": "A mesma pessoa não fica nos dois lugares."
                         }
                       ],
-                      "explanation": "5 × 4 = 20 conta cada dupla duas vezes. 20 ÷ 2 = 10."
+                      "explanation": "5 pessoas para o primeiro lugar e 4 para o segundo: 5 × 4 = 20."
                     },
                     "representationTools": "math-board"
                   }
@@ -5138,10 +5244,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "x+y=15 e x−y=3. Quanto vale x?",
+                    "prompt": "Uma sessão vendeu 30 ingressos: inteiras a R$ 20 e meias a R$ 10. Entraram R$ 480. Quantas inteiras foram vendidas?",
                     "hints": [
-                      "Some as duas contas: o y desaparece e fica 2x.",
-                      "2x = 15 + 3. Depois divida por 2."
+                      "Suponha que os 30 fossem meias. Quanto entraria?",
+                      "Entrariam R$ 300. Faltam R$ 180. Cada inteira acrescenta R$ 10."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5149,27 +5255,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 18.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 é o y. A pergunta pede o x, que é o maior."
-                        },
-                        {
-                          "value": 18,
-                          "feedback": "18 é o valor de 2x. Falta dividir por 2."
-                        },
-                        {
-                          "value": 7.5,
-                          "feedback": "Assim x e y seriam iguais. Aqui x é 3 a mais que y."
-                        },
-                        {
                           "value": 12,
-                          "feedback": "12 é o valor de 2y. A pergunta pede o x."
+                          "feedback": "Essas são as meias."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Com 15 de cada, entram R$ 450."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Você dividiu 480 por 20. Há meias no meio."
                         }
                       ],
-                      "explanation": "Somando, 2x=18, então x=9."
+                      "explanation": "Só meias dariam 300. Faltam 180, e cada inteira acrescenta 10: são 18 inteiras."
                     },
                     "representationTools": "math-board"
                   }
@@ -5305,34 +5407,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "x+y=8 e x−y=4. Quanto vale x?",
+                    "prompt": "Dois cafés e um pão custam R$ 14. Um café e um pão custam R$ 9. Quantos reais custa o café?",
                     "hints": [
-                      "Some as duas contas: o y desaparece e fica 2x.",
-                      "2x = 8 + 4. Depois divida por 2."
+                      "O que um pedido tem a mais que o outro?",
+                      "A diferença é um café. Compare R$ 14 com R$ 9."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 5.0,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 2,
-                          "feedback": "2 é o y. A pergunta pede o x, que é o maior."
-                        },
-                        {
-                          "value": 12,
-                          "feedback": "12 é o valor de 2x. Falta dividir por 2."
-                        },
-                        {
                           "value": 4,
-                          "feedback": "Assim x e y seriam iguais. Aqui x é 4 a mais que y."
+                          "feedback": "Esse é o preço do pão."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você dividiu 14 por 2. O pão também está no total."
+                        },
+                        {
+                          "value": 23,
+                          "feedback": "Você somou os dois pedidos. Compare um com o outro."
                         }
                       ],
-                      "explanation": "Somando, 2x=12, então x=6."
+                      "explanation": "Os pedidos diferem em um café: 14 − 9 = R$ 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -5468,10 +5573,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "x+y=11 e x−y=5. Quanto vale x?",
+                    "prompt": "x + y = 10 e x² − y² = 40. Quanto vale x?",
                     "hints": [
-                      "Some as duas contas: o y desaparece e fica 2x.",
-                      "2x = 11 + 5. Depois divida por 2."
+                      "A diferença de quadrados se separa: x² − y² = (x + y) × (x − y).",
+                      "10 × (x − y) = 40, então x − y = 4. Junte com x + y = 10."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5479,27 +5584,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 7.0,
                       "tolerance": 0,
                       "misreads": [
                         {
                           "value": 3,
-                          "feedback": "3 é o y. A pergunta pede o x, que é o maior."
+                          "feedback": "Esse é o valor de y."
                         },
                         {
-                          "value": 16,
-                          "feedback": "16 é o valor de 2x. Falta dividir por 2."
+                          "value": 4,
+                          "feedback": "Esse é o valor de x − y."
                         },
                         {
-                          "value": 5.5,
-                          "feedback": "Assim x e y seriam iguais. Aqui x é 5 a mais que y."
+                          "value": 5,
+                          "feedback": "Com x e y iguais, a diferença dos quadrados seria zero."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 é o valor de 2y. A pergunta pede o x."
+                          "value": 25,
+                          "feedback": "Você somou 10 + 40 e dividiu. O 40 é uma diferença de quadrados."
                         }
                       ],
-                      "explanation": "Somando, 2x=16, então x=8."
+                      "explanation": "x − y = 40 ÷ 10 = 4. Com x + y = 10, x = 7 e y = 3. Confira: 49 − 9 = 40."
                     },
                     "representationTools": "math-board"
                   }
@@ -5635,10 +5740,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma progressão aritmética (PA) começa em 5 e soma sempre 3. Qual é o décimo termo?",
+                    "prompt": "Um auditório tem 5 lugares na primeira fila. Cada fila tem 3 lugares a mais que a anterior. Quantos lugares tem a décima fila?",
                     "hints": [
-                      "Do primeiro ao décimo termo são 9 aumentos de 3.",
-                      "Faça 9 × 3 e some o 5 do começo."
+                      "Da 1ª até a 10ª fila há 9 aumentos.",
+                      "Cada aumento é de 3 lugares. Junte os 9 aumentos aos 5 do começo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5650,23 +5755,23 @@
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 35,
-                          "feedback": "Você somou 3 dez vezes. O 5 já é o primeiro termo."
-                        },
-                        {
-                          "value": 29,
-                          "feedback": "29 é o nono termo. Falta um aumento."
-                        },
-                        {
                           "value": 27,
-                          "feedback": "Você contou os 9 aumentos. Falta somar o 5 do começo."
+                          "feedback": "Faltaram os 5 lugares da primeira fila."
                         },
                         {
                           "value": 30,
-                          "feedback": "Você fez 10 × 3. A sequência começa em 5."
+                          "feedback": "Faltaram os 5 lugares do começo e sobrou um aumento."
+                        },
+                        {
+                          "value": 35,
+                          "feedback": "Você somou 3 dez vezes. Da 1ª à 10ª fila são 9 aumentos."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "Você multiplicou 5 por 10. As filas crescem."
                         }
                       ],
-                      "explanation": "Do primeiro ao décimo termo são 9 aumentos: 5 + 9 × 3 = 32."
+                      "explanation": "5 + 9 × 3 = 32 lugares."
                     },
                     "representationTools": "math-board"
                   }
