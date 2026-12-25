@@ -1,4 +1,5 @@
 /** A parte de uma aula da Cena Viva no player de verdade. Quem serve é o `serve.ts` desta pasta. */
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import '../../../tests/e2e/fixtures/edisvg-process.js'
 import { FocusModeProvider } from '@sistemazero/member-shell/components/creator/focus-mode'
 import { createRoot } from 'react-dom/client'
@@ -15,29 +16,31 @@ document.documentElement.dataset.band = 'explorador'
 const raiz = document.getElementById('root')
 if (!raiz) throw new Error('Sem raiz')
 createRoot(raiz).render(
-  <LessonParityPreview>
-    <EstadosDaFaixaKids>
-      <FocusModeProvider viewerId={PERFIL}>
-        <LessonCompletionRefreshProvider>
-          <KidsLessonCopy>
-            <main className="kids-aula w-full px-4 pt-6 pb-40 md:px-8 md:pt-8 md:pb-32">
-              <LessonPlayer
-                course={{ ...course, title: aula.title }}
-                lesson={aula}
-                nextLessonHref={null}
-                viewerWatermark={null}
-                viewerId={PERFIL}
-                ratingViewer={{ name: 'Raio Azul', age: null, avatarUrl: null }}
-                shareUrl={null}
-                creatorBand="explorador"
-                cenaViva="explorador"
-                moedas={12}
-                voiceInput
-              />
-            </main>
-          </KidsLessonCopy>
-        </LessonCompletionRefreshProvider>
-      </FocusModeProvider>
-    </EstadosDaFaixaKids>
-  </LessonParityPreview>,
+  <PecasDoKids>
+    <LessonParityPreview>
+      <EstadosDaFaixaKids>
+        <FocusModeProvider viewerId={PERFIL}>
+          <LessonCompletionRefreshProvider>
+            <KidsLessonCopy>
+              <main className="kids-aula w-full px-4 pt-6 pb-40 md:px-8 md:pt-8 md:pb-32">
+                <LessonPlayer
+                  course={{ ...course, title: aula.title }}
+                  lesson={aula}
+                  nextLessonHref={null}
+                  viewerWatermark={null}
+                  viewerId={PERFIL}
+                  ratingViewer={{ name: 'Raio Azul', age: null, avatarUrl: null }}
+                  shareUrl={null}
+                  creatorBand="explorador"
+                  cenaViva="explorador"
+                  moedas={12}
+                  voiceInput
+                />
+              </main>
+            </KidsLessonCopy>
+          </LessonCompletionRefreshProvider>
+        </FocusModeProvider>
+      </EstadosDaFaixaKids>
+    </LessonParityPreview>
+  </PecasDoKids>,
 )

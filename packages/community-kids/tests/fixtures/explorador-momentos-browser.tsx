@@ -1,5 +1,6 @@
 import type { BandCelebrationView, TrackRewardView } from '@sistemazero/core/age-bands'
 import type { StudyProfile } from '@sistemazero/member-shell/lib/study-access'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import {
   PathnameContext,
@@ -173,19 +174,21 @@ document.documentElement.dataset.szFaixaPlataforma = 'explorador'
 const raiz = document.getElementById('root')
 if (raiz)
   createRoot(raiz).render(
-    <AppRouterContext.Provider value={router as never}>
-      <PathnameContext.Provider value={CAMINHOS[tela] ?? '/'}>
-        <SearchParamsContext.Provider value={busca}>
-          <div data-tela={tela}>
-            {DA_PORTA.has(tela) ? (
-              <PortaDoKids>{conteudo}</PortaDoKids>
-            ) : (
-              <PlatformSupports band="explorador" viewerId={VIEWER} readOnly={false}>
-                <main className="flex min-h-dvh flex-col bg-(--sz-ground)">{conteudo}</main>
-              </PlatformSupports>
-            )}
-          </div>
-        </SearchParamsContext.Provider>
-      </PathnameContext.Provider>
-    </AppRouterContext.Provider>,
+    <PecasDoKids>
+      <AppRouterContext.Provider value={router as never}>
+        <PathnameContext.Provider value={CAMINHOS[tela] ?? '/'}>
+          <SearchParamsContext.Provider value={busca}>
+            <div data-tela={tela}>
+              {DA_PORTA.has(tela) ? (
+                <PortaDoKids>{conteudo}</PortaDoKids>
+              ) : (
+                <PlatformSupports band="explorador" viewerId={VIEWER} readOnly={false}>
+                  <main className="flex min-h-dvh flex-col bg-(--sz-ground)">{conteudo}</main>
+                </PlatformSupports>
+              )}
+            </div>
+          </SearchParamsContext.Provider>
+        </PathnameContext.Provider>
+      </AppRouterContext.Provider>
+    </PecasDoKids>,
   )

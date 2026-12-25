@@ -1,4 +1,5 @@
 import { BUILTIN_ART } from '@sistemazero/edisvg/builtins'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -106,4 +107,8 @@ function Fixture() {
   )
 }
 
-createRoot(document.getElementById('root')!).render(<Fixture />)
+createRoot(document.getElementById('root')!).render(
+  <PecasDoKids>
+    <Fixture />
+  </PecasDoKids>,
+)

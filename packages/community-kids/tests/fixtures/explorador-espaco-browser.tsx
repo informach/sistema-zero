@@ -7,6 +7,7 @@ import {
   PrepararOficina,
 } from '@sistemazero/member-shell/components/live/live-explorador'
 import type { LeagueMeView, RankingLeaderboardView } from '@sistemazero/member-shell/lib/types'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import type { ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -500,11 +501,13 @@ if (!raiz) throw new Error('Falta a raiz da prova do Meu espaço.')
 document.documentElement.dataset.szFaixaPlataforma = 'explorador'
 
 createRoot(raiz).render(
-  <AppRouterContext.Provider value={router as never}>
-    <PlatformSupports band="explorador" viewerId={EU} readOnly={false}>
-      <main data-tela={tela} className="flex min-h-dvh flex-col">
-        {TELAS[tela]?.()}
-      </main>
-    </PlatformSupports>
-  </AppRouterContext.Provider>,
+  <PecasDoKids>
+    <AppRouterContext.Provider value={router as never}>
+      <PlatformSupports band="explorador" viewerId={EU} readOnly={false}>
+        <main data-tela={tela} className="flex min-h-dvh flex-col">
+          {TELAS[tela]?.()}
+        </main>
+      </PlatformSupports>
+    </AppRouterContext.Provider>
+  </PecasDoKids>,
 )

@@ -204,6 +204,8 @@ export async function runKidsComponentBrowser(options, verify) {
     console.error(
       [
         `[${options.artifacts}] a prova falhou: ${String(cause?.message ?? cause).split('\n')[0]}`,
+        // As provas que juntam as falhas numa lista (deepEqual com []) mostram a lista inteira.
+        ...(Array.isArray(cause?.actual) ? cause.actual.map((falha) => `  ${String(falha)}`) : []),
         `[${options.artifacts}] texto visível (até 2 KB):`,
         visible.length > 2048 ? `${visible.slice(0, 2048)}…` : visible,
         `[${options.artifacts}] pedidos ao BFF falso sem resposta de rota (${unanswered.length}):`,

@@ -4,6 +4,7 @@ import { AvaliarCursoExplorador } from '@sistemazero/member-shell/components/les
 import { DuasVersoesDoExplorador } from '@sistemazero/member-shell/components/lesson-ui/duas-versoes-explorador'
 import type { LiveTodayView } from '@sistemazero/member-shell/lib/live/journey'
 import type { ParaFazerView } from '@sistemazero/member-shell/lib/para-fazer'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { Gamepad2 } from 'lucide-react'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { SearchParamsContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
@@ -527,20 +528,22 @@ const Tela = TELAS[tela]
 document.documentElement.dataset.szFaixaPlataforma = 'explorador'
 
 createRoot(root).render(
-  <AppRouterContext.Provider value={router}>
-    <SearchParamsContext.Provider value={new URLSearchParams()}>
-      <PlatformSupports band="explorador" viewerId={VIEWER} readOnly={false}>
-        {/* O lugar do menu lateral no computador, para a página ter a largura do app. */}
-        <main data-sz-pagina data-tela={tela} className="min-h-dvh bg-background lg:pl-[17.5rem]">
-          {tela === 'fechado' ? (
-            <CursoIndisponivel />
-          ) : Tela ? (
-            <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
-              <Tela />
-            </KidsBand>
-          ) : null}
-        </main>
-      </PlatformSupports>
-    </SearchParamsContext.Provider>
-  </AppRouterContext.Provider>,
+  <PecasDoKids>
+    <AppRouterContext.Provider value={router}>
+      <SearchParamsContext.Provider value={new URLSearchParams()}>
+        <PlatformSupports band="explorador" viewerId={VIEWER} readOnly={false}>
+          {/* O lugar do menu lateral no computador, para a página ter a largura do app. */}
+          <main data-sz-pagina data-tela={tela} className="min-h-dvh bg-background lg:pl-[17.5rem]">
+            {tela === 'fechado' ? (
+              <CursoIndisponivel />
+            ) : Tela ? (
+              <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
+                <Tela />
+              </KidsBand>
+            ) : null}
+          </main>
+        </PlatformSupports>
+      </SearchParamsContext.Provider>
+    </AppRouterContext.Provider>
+  </PecasDoKids>,
 )

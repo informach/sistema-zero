@@ -2,7 +2,7 @@ import { clsx } from 'clsx'
 import { ArrowLeft, X } from 'lucide-react'
 import type { ComponentPropsWithoutRef, ElementType } from 'react'
 import { Desenho } from './icone'
-import type { Icone } from './tipos'
+import { etiqueta, type Icone } from './tipos'
 
 type Props<C extends ElementType> = {
   como?: C
@@ -23,7 +23,7 @@ export function BotaoDeDesenho<C extends ElementType = 'button'>({
   className,
   ...resto
 }: Props<C> & Omit<ComponentPropsWithoutRef<C>, keyof Props<C>>) {
-  const Etiqueta: ElementType = como ?? 'button'
+  const Etiqueta = etiqueta(como, 'button')
   return (
     <Etiqueta
       {...(como ? {} : { type: 'button' })}
@@ -53,7 +53,7 @@ export function Voltar<C extends ElementType = 'a'>({
   className,
   ...resto
 }: PropsDoVoltar<C> & Omit<ComponentPropsWithoutRef<C>, keyof PropsDoVoltar<C>>) {
-  const Etiqueta: ElementType = como ?? 'a'
+  const Etiqueta = etiqueta(como, 'a')
   return (
     <Etiqueta
       {...(como === 'button' ? { type: 'button' } : {})}
@@ -77,7 +77,7 @@ export function Fechar<C extends ElementType = 'button'>({
   rotulo?: string
   className?: string
 } & Omit<ComponentPropsWithoutRef<C>, 'como' | 'rotulo' | 'className'>) {
-  const Etiqueta: ElementType = como ?? 'button'
+  const Etiqueta = etiqueta(como, 'button')
   return (
     <Etiqueta
       {...(como ? {} : { type: 'button' })}

@@ -6,6 +6,7 @@ import {
 } from '@sistemazero/member-shell/components/lesson-sections'
 import { KIDS_LESSON_COPY } from '@sistemazero/member-shell/lib/lesson-copy-kids'
 import type { LessonDetailView } from '@sistemazero/member-shell/lib/types'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { createRoot } from 'react-dom/client'
 import cade from '../../../../docs/aulas-interativas/arquivados/cade-todo-mundo/cade-todo-mundo-certificado.manifesto.json'
 import nave from '../../../../docs/aulas-interativas/construtor/nave-contra-asteroides/nave-contra-asteroides-dia-5.manifesto.json'
@@ -112,7 +113,9 @@ function Fixture() {
 const root = document.getElementById('root')
 if (!root) throw new Error('Raiz ausente')
 createRoot(root).render(
-  <LessonCopyProvider value={KIDS_LESSON_COPY}>
-    <Fixture />
-  </LessonCopyProvider>,
+  <PecasDoKids>
+    <LessonCopyProvider value={KIDS_LESSON_COPY}>
+      <Fixture />
+    </LessonCopyProvider>
+  </PecasDoKids>,
 )

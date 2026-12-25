@@ -1,3 +1,4 @@
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import type { ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -336,12 +337,14 @@ if (!root) throw Error('Missing visual qualification root')
 document.documentElement.dataset.szFaixaPlataforma = 'explorador'
 
 createRoot(root).render(
-  <AppRouterContext.Provider value={router}>
-    <PlatformSupports band="explorador" viewerId={EU} readOnly={false}>
-      {/* O lugar do menu lateral no computador, para a página ter a largura do app. */}
-      <main data-sz-pagina data-tela={tela} className="min-h-dvh bg-background lg:pl-[17.5rem]">
-        {montar()}
-      </main>
-    </PlatformSupports>
-  </AppRouterContext.Provider>,
+  <PecasDoKids>
+    <AppRouterContext.Provider value={router}>
+      <PlatformSupports band="explorador" viewerId={EU} readOnly={false}>
+        {/* O lugar do menu lateral no computador, para a página ter a largura do app. */}
+        <main data-sz-pagina data-tela={tela} className="min-h-dvh bg-background lg:pl-[17.5rem]">
+          {montar()}
+        </main>
+      </PlatformSupports>
+    </AppRouterContext.Provider>
+  </PecasDoKids>,
 )

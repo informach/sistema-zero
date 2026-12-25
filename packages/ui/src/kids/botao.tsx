@@ -15,7 +15,7 @@ import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react'
 import { Desenho } from './icone'
 import { Ladrilho } from './ladrilho'
 import type { CorDeFuncao } from './regua'
-import type { Icone } from './tipos'
+import { etiqueta, type Icone } from './tipos'
 
 /**
  * O papel do botão decide a cor. Não existe outra: amarelo segue, verde termina, azul tenta de novo
@@ -73,7 +73,7 @@ export function Botao<C extends ElementType = 'button'>({
   children,
   ...resto
 }: PropsDoBotao<C> & Resto<C, PropsDoBotao<C>>) {
-  const Etiqueta: ElementType = como ?? 'button'
+  const Etiqueta = etiqueta(como, 'button')
   const escolhido = icone === undefined ? ICONE_DO_PAPEL[papel] : icone
   const desenho = escolhido ? <Desenho icone={escolhido} traco={3} /> : null
   return (
@@ -130,7 +130,7 @@ export function BotaoComFigura<C extends ElementType = 'button'>({
   ...resto
 }: PropsDoBotaoComFigura<C> &
   Omit<ComponentPropsWithoutRef<C>, 'como' | 'acao' | 'icone' | 'cor' | 'grande' | 'children'>) {
-  const Etiqueta: ElementType = como ?? 'button'
+  const Etiqueta = etiqueta(como, 'button')
   const [desenho, tom, palavra] = acao ? ACAO[acao] : [icone, cor, null]
   return (
     <Etiqueta

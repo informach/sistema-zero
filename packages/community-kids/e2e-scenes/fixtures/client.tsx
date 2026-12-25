@@ -6,6 +6,7 @@ import { LessonSectionProvider } from '@sistemazero/member-shell/components/less
 import { SceneActivityView } from '@sistemazero/member-shell/components/scene-activity'
 import { KIDS_LESSON_COPY } from '@sistemazero/member-shell/lib/lesson-copy-kids'
 import { resolveLessonSplit } from '@sistemazero/member-shell/lib/lesson-split'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { createRoot } from 'react-dom/client'
 import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels'
 import ilha1 from '../../../../docs/aulas-interativas/arquivados/a-ilha-do-farol/ilha-aula-1.manifesto.json'
@@ -235,59 +236,61 @@ const ZAPPY_CSS = `
 .ensaio-zappy { display: block; flex: none; width: 64px; height: 64px; border-radius: 999px; background: #fbbf24; }
 `
 createRoot(root).render(
-  <LessonCopyProvider value={KIDS_LESSON_COPY}>
-    {zappy ? <style>{ZAPPY_CSS}</style> : null}
-    {barras ? (
-      <>
-        <style>{BARRAS_CSS}</style>
-        <div className="ensaio-topo" />
-      </>
-    ) : null}
-    <main className={`sz-lesson-sections${barras ? ' kids-aula' : ''}`} style={{ padding: 16 }}>
-      <button type="button">Antes da experiência</button>
-      <div style={{ height: 64 }} />
-      {params.has('split') ? (
-        <PanelGroup direction="horizontal" className="h-auto! items-start overflow-visible!">
-          <Panel
-            id="lesson-content"
-            defaultSize={50}
-            minSize={contentMinimum}
-            maxSize={100 - toolMinimum}
-            className="min-w-0 overflow-visible!"
-          >
-            <div className="sz-lesson-block" style={{ aspectRatio: '16 / 9' }}>
-              Vídeo da aula
-            </div>
-          </Panel>
-          <PanelResizeHandle
-            aria-label="Mudar o tamanho dos dois lados"
-            hitAreaMargins={{ coarse: 20, fine: 6 }}
-            className="sz-lesson-split-handle relative flex w-6 shrink-0 self-stretch items-center justify-center"
-          >
-            <span className="sz-lesson-split-grip absolute inset-y-0" />
-          </PanelResizeHandle>
-          <Panel
-            id="lesson-tool"
-            defaultSize={50}
-            minSize={toolMinimum}
-            maxSize={100 - contentMinimum}
-            className="min-w-0 overflow-visible!"
-          >
-            {experience}
-          </Panel>
-        </PanelGroup>
-      ) : (
-        <div style={{ width: '100%', maxWidth: Number(params.get('width') ?? 620) }}>
-          {experience}
-        </div>
-      )}
-      <button type="button">Depois da experiência</button>
+  <PecasDoKids>
+    <LessonCopyProvider value={KIDS_LESSON_COPY}>
+      {zappy ? <style>{ZAPPY_CSS}</style> : null}
       {barras ? (
-        <nav className="sz-lesson-nav-immersive" style={{ height: RODAPE_PX }}>
-          <button type="button">Próxima parte</button>
-        </nav>
+        <>
+          <style>{BARRAS_CSS}</style>
+          <div className="ensaio-topo" />
+        </>
       ) : null}
-    </main>
-    {barras ? <div className="ensaio-abas" /> : null}
-  </LessonCopyProvider>,
+      <main className={`sz-lesson-sections${barras ? ' kids-aula' : ''}`} style={{ padding: 16 }}>
+        <button type="button">Antes da experiência</button>
+        <div style={{ height: 64 }} />
+        {params.has('split') ? (
+          <PanelGroup direction="horizontal" className="h-auto! items-start overflow-visible!">
+            <Panel
+              id="lesson-content"
+              defaultSize={50}
+              minSize={contentMinimum}
+              maxSize={100 - toolMinimum}
+              className="min-w-0 overflow-visible!"
+            >
+              <div className="sz-lesson-block" style={{ aspectRatio: '16 / 9' }}>
+                Vídeo da aula
+              </div>
+            </Panel>
+            <PanelResizeHandle
+              aria-label="Mudar o tamanho dos dois lados"
+              hitAreaMargins={{ coarse: 20, fine: 6 }}
+              className="sz-lesson-split-handle relative flex w-6 shrink-0 self-stretch items-center justify-center"
+            >
+              <span className="sz-lesson-split-grip absolute inset-y-0" />
+            </PanelResizeHandle>
+            <Panel
+              id="lesson-tool"
+              defaultSize={50}
+              minSize={toolMinimum}
+              maxSize={100 - contentMinimum}
+              className="min-w-0 overflow-visible!"
+            >
+              {experience}
+            </Panel>
+          </PanelGroup>
+        ) : (
+          <div style={{ width: '100%', maxWidth: Number(params.get('width') ?? 620) }}>
+            {experience}
+          </div>
+        )}
+        <button type="button">Depois da experiência</button>
+        {barras ? (
+          <nav className="sz-lesson-nav-immersive" style={{ height: RODAPE_PX }}>
+            <button type="button">Próxima parte</button>
+          </nav>
+        ) : null}
+      </main>
+      {barras ? <div className="ensaio-abas" /> : null}
+    </LessonCopyProvider>
+  </PecasDoKids>,
 )

@@ -1,3 +1,4 @@
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import './edisvg-process.js'
 import { BUILTIN_ART } from '@sistemazero/edisvg/builtins'
 import { EdiAnimation } from '@sistemazero/edisvg/react'
@@ -113,7 +114,9 @@ function Fixture() {
 const root = document.querySelector('#root')
 if (!root) throw new Error('Fixture root missing')
 createRoot(root).render(
-  <StrictMode>
-    <Fixture />
-  </StrictMode>,
+  <PecasDoKids>
+    <StrictMode>
+      <Fixture />
+    </StrictMode>
+  </PecasDoKids>,
 )

@@ -5,7 +5,7 @@ import { Desenho } from './icone'
 import { Ladrilho } from './ladrilho'
 import type { CorDeFuncao } from './regua'
 import { Estrelas } from './selo'
-import { type Icone, tinta } from './tipos'
+import { etiqueta, type Icone, tinta } from './tipos'
 
 /**
  * A barra do mapa, do jogo, do desafio, do simulado e das ferramentas: Voltar à esquerda, a placa ou
@@ -89,7 +89,7 @@ export function Parada<C extends ElementType = 'button'>({
   | 'className'
   | 'children'
 >) {
-  const Etiqueta: ElementType = como ?? 'button'
+  const Etiqueta = etiqueta(como, 'button')
   const partes = [
     numero ? `Parada ${numero}` : null,
     nome,
@@ -132,7 +132,7 @@ export function Convite<C extends ElementType = 'a'>({
   nome: string
   className?: string
 } & Omit<ComponentPropsWithoutRef<C>, 'como' | 'acao' | 'nome' | 'className' | 'children'>) {
-  const Etiqueta: ElementType = como ?? 'a'
+  const Etiqueta = etiqueta(como, 'a')
   return (
     <Etiqueta {...resto} className={clsx('kz-carta kz-convite', className)}>
       <span className="kz-convite__texto">

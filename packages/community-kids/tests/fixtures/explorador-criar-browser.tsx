@@ -1,6 +1,7 @@
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { ExploradorHostDaFerramenta } from '@sistemazero/member-shell/components/creator/explorador-host'
 import { CreatorPresentationProvider } from '@sistemazero/ui/creator-presentation'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { SearchParamsContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import type { ReactNode } from 'react'
@@ -39,38 +40,40 @@ if (!root) throw Error('Missing visual qualification root')
 document.documentElement.dataset.szFaixaPlataforma = 'explorador'
 
 createRoot(root).render(
-  <AppRouterContext.Provider value={router}>
-    <SearchParamsContext.Provider value={new URLSearchParams()}>
-      <PlatformSupports band="explorador" viewerId={VIEWER} readOnly={false}>
-        {/* O lugar do menu lateral no computador, para a página ter a largura do app. */}
-        <main
-          data-sz-pagina
-          data-tela={tela}
-          className={`bg-background lg:pl-[17.5rem] ${ferramenta ? 'flex h-dvh flex-col' : 'min-h-dvh'}`}
-        >
-          {ferramenta ? (
-            <CreatorPresentationProvider
-              value={creatorPedagogicalPresentation(
-                tela === 'estudio' ? 'studio' : (tela as 'pinta' | 'molda' | 'pensa'),
-                'explorador',
-              )}
-            >
-              <ExploradorHostDaFerramenta
-                viewerId={VIEWER}
-                enabled
-                voice={false}
-                context="Prova"
-                pinta
-                mural
+  <PecasDoKids>
+    <AppRouterContext.Provider value={router}>
+      <SearchParamsContext.Provider value={new URLSearchParams()}>
+        <PlatformSupports band="explorador" viewerId={VIEWER} readOnly={false}>
+          {/* O lugar do menu lateral no computador, para a página ter a largura do app. */}
+          <main
+            data-sz-pagina
+            data-tela={tela}
+            className={`bg-background lg:pl-[17.5rem] ${ferramenta ? 'flex h-dvh flex-col' : 'min-h-dvh'}`}
+          >
+            {ferramenta ? (
+              <CreatorPresentationProvider
+                value={creatorPedagogicalPresentation(
+                  tela === 'estudio' ? 'studio' : (tela as 'pinta' | 'molda' | 'pensa'),
+                  'explorador',
+                )}
               >
-                <div className="flex min-h-0 flex-1 flex-col">{conteudo}</div>
-              </ExploradorHostDaFerramenta>
-            </CreatorPresentationProvider>
-          ) : (
-            conteudo
-          )}
-        </main>
-      </PlatformSupports>
-    </SearchParamsContext.Provider>
-  </AppRouterContext.Provider>,
+                <ExploradorHostDaFerramenta
+                  viewerId={VIEWER}
+                  enabled
+                  voice={false}
+                  context="Prova"
+                  pinta
+                  mural
+                >
+                  <div className="flex min-h-0 flex-1 flex-col">{conteudo}</div>
+                </ExploradorHostDaFerramenta>
+              </CreatorPresentationProvider>
+            ) : (
+              conteudo
+            )}
+          </main>
+        </PlatformSupports>
+      </SearchParamsContext.Provider>
+    </AppRouterContext.Provider>
+  </PecasDoKids>,
 )

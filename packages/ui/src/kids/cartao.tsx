@@ -5,7 +5,7 @@ import { Desenho } from './icone'
 import { Ladrilho } from './ladrilho'
 import { BotaoDeDesenho } from './quadrado'
 import type { CorDeFuncao } from './regua'
-import { type Icone, tinta } from './tipos'
+import { etiqueta, type Icone, tinta } from './tipos'
 
 /** Junta tudo o que é de um assunto. Nunca um cartão dentro de outro. */
 export function Cartao<C extends ElementType = 'div'>({
@@ -21,7 +21,7 @@ export function Cartao<C extends ElementType = 'div'>({
   className?: string
   children?: ReactNode
 } & Omit<ComponentPropsWithoutRef<C>, 'como' | 'solto' | 'className' | 'children'>) {
-  const Etiqueta: ElementType = como ?? 'div'
+  const Etiqueta = etiqueta(como, 'div')
   return (
     <Etiqueta {...resto} className={clsx('kz-carta', !solto && 'kz-carta--cheia', className)}>
       {children}
@@ -56,7 +56,7 @@ export function Porta<C extends ElementType = 'a'>({
   ComponentPropsWithoutRef<C>,
   'como' | 'nome' | 'frase' | 'icone' | 'cor' | 'arte' | 'className' | 'children'
 >) {
-  const Etiqueta: ElementType = como ?? 'a'
+  const Etiqueta = etiqueta(como, 'a')
   return (
     <Etiqueta {...resto} className={clsx('kz-carta kz-porta', className)} style={tinta(cor)}>
       {arte ? (

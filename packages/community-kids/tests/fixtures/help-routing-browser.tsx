@@ -1,3 +1,4 @@
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { createRoot } from 'react-dom/client'
 import { HelpCenter } from '../../src/app/(app)/recados/help-center'
@@ -26,4 +27,8 @@ function Fixture() {
 }
 const root = document.getElementById('root')
 if (!root) throw new Error('Raiz da prova ausente.')
-createRoot(root).render(<Fixture />)
+createRoot(root).render(
+  <PecasDoKids>
+    <Fixture />
+  </PecasDoKids>,
+)

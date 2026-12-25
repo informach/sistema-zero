@@ -24,7 +24,12 @@ function degrauAcima(indice: number): number {
 }
 
 function bloco(seletor: string, linhas: string[], recuo = ''): string {
-  return `${recuo}${seletor} {\n${linhas.map((l) => `${recuo}  ${l}`).join('\n')}\n${recuo}}`
+  return `${recuo}${seletor.replaceAll('\n', `\n${recuo}`)} {\n${linhas.map((l) => `${recuo}  ${l}`).join('\n')}\n${recuo}}`
+}
+
+/** A entrada vem antes de a plataforma saber a faixa: sem `data-band`, valem as medidas da Faísca. */
+function daFaixa(faixa: (typeof FAIXAS)[number]): string {
+  return faixa === 'faisca' ? `:root,\n[data-band="${faixa}"]` : `[data-band="${faixa}"]`
 }
 
 /** O `regua.css` inteiro. Só propriedades personalizadas, sem camada: vale em qualquer `data-band`. */
@@ -34,7 +39,8 @@ export function reguaCss(): string {
  * A RÉGUA DAS SETE FAIXAS. ARQUIVO GERADO, NÃO EDITE À MÃO.
  *
  * Fonte: \`packages/ui/src/kids/regua.ts\`. Mudou lá, rode \`bun run regua:gen\` no \`packages/ui\`.
- * O \`PlatformSupports\` põe a faixa em \`data-band\` no <html>; o menu e a janela também a carregam.
+ * O \`PlatformSupports\` põe a faixa em \`data-band\` no <html>; o menu e a janela também a carregam. Sem
+ * faixa (a entrada), valem as medidas da Faísca.
  * \`--fx-cor\` e \`--fx-degrau\` não são da régua: são a cor de cada peça antiga \`fx-*\`.
  */`,
     bloco(':root', [
@@ -48,7 +54,7 @@ export function reguaCss(): string {
   FAIXAS.forEach((faixa, i) => {
     partes.push(
       bloco(
-        `[data-band="${faixa}"]`,
+        daFaixa(faixa),
         MEDIDAS.map(([nome, m]) => `${m.variavel}: ${valor(nome, m.valores[i] ?? 0)};`),
       ),
     )
@@ -74,7 +80,7 @@ export function reguaCss(): string {
   )
   const celular = FAIXAS.map((faixa, i) =>
     bloco(
-      `[data-band="${faixa}"]`,
+      daFaixa(faixa),
       (Object.entries(NO_CELULAR) as [NomeDaMedida, readonly number[]][]).map(
         ([nome, v]) => `${REGUA[nome].variavel}: ${valor(nome, v[i] ?? 0)};`,
       ),

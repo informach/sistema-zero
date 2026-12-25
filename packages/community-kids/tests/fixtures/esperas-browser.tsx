@@ -7,6 +7,7 @@ import {
   FRASE_DA_ESPERA,
   type MomentoDaEspera,
 } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { createRoot } from 'react-dom/client'
 import {
@@ -69,11 +70,13 @@ function Tela() {
 const root = document.getElementById('root')
 if (!root) throw Error('Missing visual qualification root')
 createRoot(root).render(
-  <AppRouterContext.Provider value={router}>
-    <PlatformSupports band={band} viewerId="11111111-1111-4111-8111-111111111111" readOnly>
-      <main data-sz-pagina className="flex min-h-dvh flex-col bg-background">
-        <Tela />
-      </main>
-    </PlatformSupports>
-  </AppRouterContext.Provider>,
+  <PecasDoKids>
+    <AppRouterContext.Provider value={router}>
+      <PlatformSupports band={band} viewerId="11111111-1111-4111-8111-111111111111" readOnly>
+        <main data-sz-pagina className="flex min-h-dvh flex-col bg-background">
+          <Tela />
+        </main>
+      </PlatformSupports>
+    </AppRouterContext.Provider>
+  </PecasDoKids>,
 )

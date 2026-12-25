@@ -1,4 +1,5 @@
 import type { InteractiveBlock } from '@sistemazero/core/learning'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
@@ -26,4 +27,8 @@ function AuthoringFixture() {
 
 const root = document.getElementById('root')
 if (!root) throw new Error('Raiz ausente')
-createRoot(root).render(<AuthoringFixture />)
+createRoot(root).render(
+  <PecasDoKids>
+    <AuthoringFixture />
+  </PecasDoKids>,
+)

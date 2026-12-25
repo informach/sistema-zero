@@ -1,4 +1,5 @@
 import type { SchoolStudentActivityView } from '@sistemazero/core/institutions'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import { createRoot } from 'react-dom/client'
@@ -324,9 +325,11 @@ const aulaPython = path === `/escola/aula/${AULA_PYTHON}` ? await pythonLesson()
 const root = document.getElementById('root')
 if (!root) throw new Error('Raiz da prova ausente.')
 createRoot(root).render(
-  <AppRouterContext.Provider value={router as never}>
-    <PathnameContext.Provider value={path}>
-      <Screen path={path} />
-    </PathnameContext.Provider>
-  </AppRouterContext.Provider>,
+  <PecasDoKids>
+    <AppRouterContext.Provider value={router as never}>
+      <PathnameContext.Provider value={path}>
+        <Screen path={path} />
+      </PathnameContext.Provider>
+    </AppRouterContext.Provider>
+  </PecasDoKids>,
 )

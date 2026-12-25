@@ -67,4 +67,11 @@ describe('a régua das sete faixas', () => {
     expect(passo('faisca', { construtor: 1 })).toBeUndefined()
     expect(FAIXAS.filter((f) => desde(f, 'inventor'))).toEqual(FAIXAS.slice(3))
   })
+
+  test('sem faixa (a entrada), valem as medidas da Faísca', () => {
+    const css = reguaCss()
+    // No computador e no celular; as outras faixas vêm depois e mandam quando existem.
+    expect(css.match(/:root,\s+\[data-band="faisca"\] \{/g)).toHaveLength(2)
+    expect(css.indexOf(':root,')).toBeLessThan(css.indexOf('[data-band="explorador"]'))
+  })
 })

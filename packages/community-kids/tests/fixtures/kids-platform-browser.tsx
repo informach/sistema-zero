@@ -1,5 +1,6 @@
 import { AgeBandSchema } from '@sistemazero/core/age-bands'
 import { kidsPageCopy } from '@sistemazero/core/kids-platform'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import { createRoot } from 'react-dom/client'
@@ -611,7 +612,11 @@ function Fixture() {
 }
 const root = document.getElementById('root')
 if (!root) throw Error('Missing visual qualification root')
-createRoot(root).render(<Fixture />)
+createRoot(root).render(
+  <PecasDoKids>
+    <Fixture />
+  </PecasDoKids>,
+)
 
 /** Os estados da Faísca (canvas de 16/12/2026), na moldura dos editores embarcados. */
 function EstadosFixture({ state }: { state: string | null }) {

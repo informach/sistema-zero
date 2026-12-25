@@ -2,7 +2,8 @@
  * A RÉGUA DAS SETE FAIXAS. ARQUIVO GERADO, NÃO EDITE À MÃO.
  *
  * Fonte: `packages/ui/src/kids/regua.ts`. Mudou lá, rode `bun run regua:gen` no `packages/ui`.
- * O `PlatformSupports` põe a faixa em `data-band` no <html>; o menu e a janela também a carregam.
+ * O `PlatformSupports` põe a faixa em `data-band` no <html>; o menu e a janela também a carregam. Sem
+ * faixa (a entrada), valem as medidas da Faísca.
  * `--fx-cor` e `--fx-degrau` não são da régua: são a cor de cada peça antiga `fx-*`.
  */
 :root {
@@ -38,6 +39,7 @@
   --kz-veu: #5d6880;
   --kz-acao-suave: #eef3ff;
 }
+:root,
 [data-band="faisca"] {
   --fx-toque: 4.25rem;
   --fx-toque-g: 5.25rem;
@@ -372,6 +374,7 @@
   }
 }
 @media (width < 40rem) {
+  :root,
   [data-band="faisca"] {
     --fx-titulo: 2.125rem;
     --fx-secao: 1.6875rem;

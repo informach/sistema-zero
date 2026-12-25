@@ -1,4 +1,5 @@
 import { ZappyFalaProvider } from '@sistemazero/member-shell/components/zappy-fala-context'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { KidsMascotAnimated } from '../../src/components/kids/mascot-animated'
@@ -20,4 +21,8 @@ function Fixture() {
   )
 }
 
-createRoot(document.getElementById('root')!).render(<Fixture />)
+createRoot(document.getElementById('root')!).render(
+  <PecasDoKids>
+    <Fixture />
+  </PecasDoKids>,
+)
