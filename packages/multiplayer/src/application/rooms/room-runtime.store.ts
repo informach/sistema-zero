@@ -29,6 +29,7 @@ import type {
 } from '../recovery/checkpoint.service'
 import { RecoveryRefusal } from '../recovery/checkpoint.service'
 import { closeLockedRoom } from './close-room'
+import { FRAMED_OPERATIONS_KEPT } from './room-authority'
 
 /**
  * Prazo da retomada (6.5): sessenta segundos desde a última posse confirmada do processo que caiu
@@ -598,10 +599,14 @@ export class RoomRuntimeStore implements JournalStore {
       .from(roomInputBatches)
       .where(and(eq(roomInputBatches.roomId, id), gt(roomInputBatches.lastTick, after)))
       .orderBy(asc(roomInputBatches.firstTick), asc(roomInputBatches.generation))
-    const operations = await this.deps.db
+    // MP-58: só as últimas ações (a deduplicação da sala lembra as mesmas); em ordem de entrada.
+    const recent = await this.deps.db
       .select({ profileId: roomCommands.profileId, operationId: roomCommands.operationId })
       .from(roomCommands)
       .where(eq(roomCommands.roomId, id))
+      .orderBy(desc(roomCommands.cursor), desc(roomCommands.generation))
+      .limit(FRAMED_OPERATIONS_KEPT)
+    const operations = recent.reverse()
     return {
       checkpoint: checkpoint
         ? { ...blobColumns(checkpoint), generation: checkpoint.generation, seq: checkpoint.tick }

@@ -7,7 +7,8 @@ name: Multiplayer — carga, soak e caos (MP-58)
 on:
   # O disparo manual só aparece depois que este arquivo chega à main; antes disso, um push numa ref
   # `carga/multiplayer-*` roda carga, caos, diário e rollback, e uma `carga/multiplayer-*-soak-*`
-  # roda só o soak (as refs são apagadas depois da run).
+  # roda só o soak (5 h 30; `-soak1h-` roda 1 h, para comparar a inclinação da memória). As refs são
+  # apagadas depois da run.
   push:
     branches: ['carga/multiplayer-*']
   workflow_dispatch:
@@ -44,36 +45,36 @@ jobs:
     steps:
       # O `if` do job não enxerga a matriz: cada passo confere se a parte foi pedida.
       - uses: actions/checkout@v5
-        if: ${{ contains(inputs.modos || (contains(github.ref_name, '-soak-') && 'soak' || 'carga,caos,diario,rollback'), matrix.modo) }}
+        if: ${{ contains(inputs.modos || (contains(github.ref_name, '-soak') && 'soak' || 'carga,caos,diario,rollback'), matrix.modo) }}
         with:
           fetch-depth: 0
       - uses: oven-sh/setup-bun@v2
-        if: ${{ contains(inputs.modos || (contains(github.ref_name, '-soak-') && 'soak' || 'carga,caos,diario,rollback'), matrix.modo) }}
+        if: ${{ contains(inputs.modos || (contains(github.ref_name, '-soak') && 'soak' || 'carga,caos,diario,rollback'), matrix.modo) }}
         with:
           bun-version: '1.3.11'
       - uses: actions/setup-node@v4
-        if: ${{ contains(inputs.modos || (contains(github.ref_name, '-soak-') && 'soak' || 'carga,caos,diario,rollback'), matrix.modo) }}
+        if: ${{ contains(inputs.modos || (contains(github.ref_name, '-soak') && 'soak' || 'carga,caos,diario,rollback'), matrix.modo) }}
         with:
           node-version: '24'
       - name: Instalar dependências (lockfile congelado)
-        if: ${{ contains(inputs.modos || (contains(github.ref_name, '-soak-') && 'soak' || 'carga,caos,diario,rollback'), matrix.modo) }}
+        if: ${{ contains(inputs.modos || (contains(github.ref_name, '-soak') && 'soak' || 'carga,caos,diario,rollback'), matrix.modo) }}
         run: bun install --frozen-lockfile
       # O N-1 do rollback é a origin/staging de agora, com as próprias dependências.
       - name: Preparar a árvore N-1 (origin/staging)
-        if: ${{ matrix.modo == 'rollback' && contains(inputs.modos || (contains(github.ref_name, '-soak-') && 'soak' || 'carga,caos,diario,rollback'), 'rollback') }}
+        if: ${{ matrix.modo == 'rollback' && contains(inputs.modos || (contains(github.ref_name, '-soak') && 'soak' || 'carga,caos,diario,rollback'), 'rollback') }}
         run: |
           git fetch --no-tags origin staging
           git worktree add --detach .cache/n-1 origin/staging
           echo "N-1: $(git -C .cache/n-1 rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
           (cd .cache/n-1 && bun install --frozen-lockfile)
       - name: Multiplayer (${{ matrix.modo }})
-        if: ${{ contains(inputs.modos || (contains(github.ref_name, '-soak-') && 'soak' || 'carga,caos,diario,rollback'), matrix.modo) }}
+        if: ${{ contains(inputs.modos || (contains(github.ref_name, '-soak') && 'soak' || 'carga,caos,diario,rollback'), matrix.modo) }}
         run: |
           extra=""
           if [ "${{ matrix.modo }}" = "rollback" ]; then extra="--n1 .cache/n-1"; fi
           bun --no-env-file scripts/multiplayer/test-load.ts --mode "${{ matrix.modo }}" --out .cache/multiplayer-carga $extra
       - name: Guardar o relatório bruto
-        if: ${{ !cancelled() && contains(inputs.modos || (contains(github.ref_name, '-soak-') && 'soak' || 'carga,caos,diario,rollback'), matrix.modo) }}
+        if: ${{ !cancelled() && contains(inputs.modos || (contains(github.ref_name, '-soak') && 'soak' || 'carga,caos,diario,rollback'), matrix.modo) }}
         uses: actions/upload-artifact@v4
         with:
           name: multiplayer-carga-${{ matrix.modo }}-${{ github.sha }}
@@ -83,7 +84,7 @@ jobs:
 
   soak:
     name: soak
-    if: ${{ contains(inputs.modos || (contains(github.ref_name, '-soak-') && 'soak' || 'carga,caos,diario,rollback'), 'soak') }}
+    if: ${{ contains(inputs.modos || (contains(github.ref_name, '-soak') && 'soak' || 'carga,caos,diario,rollback'), 'soak') }}
     runs-on: ubuntu-24.04
     # 5 h 30 de soak, mais a subida, a rampa e o relatório: abaixo do teto de 6 h do job hospedado.
     timeout-minutes: 355
@@ -100,7 +101,7 @@ jobs:
       - name: Multiplayer (soak)
         run: >-
           bun --no-env-file scripts/multiplayer/test-load.ts --mode soak
-          --soak-seconds "${{ inputs.soak_segundos || '19800' }}" --soak-rooms "${{ inputs.soak_salas || '8' }}"
+          --soak-seconds "${{ inputs.soak_segundos || (contains(github.ref_name, '-soak1h-') && '3600' || '19800') }}" --soak-rooms "${{ inputs.soak_salas || '8' }}"
           --out .cache/multiplayer-carga
       - name: Guardar o relatório bruto
         if: ${{ !cancelled() }}

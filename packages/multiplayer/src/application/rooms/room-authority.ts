@@ -40,6 +40,13 @@ import { projectRecipients } from './recipient-projection'
  * cada mensagem; o processo do kernel impõe os prazos.
  */
 
+/**
+ * MP-58: quantas ações recentes a sala lembra para não enquadrar a mesma duas vezes. Um reenvio só
+ * acontece na volta da conexão (prazo de 60 s); no ritmo máximo da sala (5 ações por segundo por
+ * pessoa, 4 pessoas), 4.096 ações cobrem mais de 3 minutos. A retomada carrega as mesmas últimas.
+ */
+export const FRAMED_OPERATIONS_KEPT = 4096
+
 /** Janela de rebobinar autorizada pelo broker (200 ms = 6 ticks), como na sala local. */
 export const REWIND_WINDOW_TICKS = Math.floor(
   (limits.competitiveRewindMs * limits.authoritativeHz) / 1000,
@@ -176,7 +183,11 @@ export class RoomAuthority {
   #roundSeed: KernelSeed | null = null
   #roundPlayers: PlayerSlot[] = []
   #roundHost: PlayerSlot | null = null
-  /** Ações que já entraram num quadro (perfil|operação → posição), em todas as rodadas. */
+  /**
+   * Ações que já entraram num quadro (perfil|operação → posição), as mais recentes. MP-58: o mapa
+   * guardava TODAS as ações da vida da sala (o soak de 5 h 30 cresceu cerca de 120 MB por hora);
+   * agora guarda as últimas `FRAMED_OPERATIONS_KEPT`, na ordem em que entraram.
+   */
   readonly #framed = new Map<string, number>()
   #durableSeq = 0
 
@@ -222,7 +233,18 @@ export class RoomAuthority {
   /** Ações já confirmadas em outra geração (do diário no banco): reenvio não entra de novo. */
   rememberConfirmed(entries: readonly { profileId: string; operationId: string }[]): void {
     for (const entry of entries)
-      this.#framed.set(`${entry.profileId.toLowerCase()}|${entry.operationId.toLowerCase()}`, 0)
+      this.#frame(`${entry.profileId.toLowerCase()}|${entry.operationId.toLowerCase()}`, 0)
+  }
+
+  /** Anota a ação como enquadrada e esquece as mais antigas além do teto (ordem de entrada). */
+  #frame(key: string, seq: number) {
+    this.#framed.delete(key)
+    this.#framed.set(key, seq)
+    while (this.#framed.size > FRAMED_OPERATIONS_KEPT) {
+      const oldest = this.#framed.keys().next().value
+      if (oldest === undefined) break
+      this.#framed.delete(oldest)
+    }
   }
   /** Comandos que chegaram e ainda não foram para um frame. */
   get queuedCommands(): number {
@@ -570,7 +592,7 @@ export class RoomAuthority {
       const key = operationKey(owner, message.command.operationId)
       // A mesma ação nunca entra em dois quadros (nem depois de uma retomada).
       if (this.#framed.has(key)) continue
-      this.#framed.set(key, this.#seq + 1)
+      this.#frame(key, this.#seq + 1)
       this.#cursor++
       commands.push({
         playerSlot: message.slot,
@@ -904,7 +926,7 @@ export class RoomAuthority {
     for (const [slot, owner] of entry.owners) this.#seatOwner.set(slot, owner)
     for (const command of entry.frame.commands) {
       const owner = this.#seatOwner.get(command.playerSlot) ?? `slot:${command.playerSlot}`
-      this.#framed.set(operationKey(owner, command.operationId), entry.seq)
+      this.#frame(operationKey(owner, command.operationId), entry.seq)
       this.#cursor = Math.max(this.#cursor, command.cursor)
     }
     for (const input of entry.frame.inputs) this.#lastServerSeq.set(input.playerSlot, input.seq)
