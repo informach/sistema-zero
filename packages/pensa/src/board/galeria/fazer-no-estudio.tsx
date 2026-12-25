@@ -49,7 +49,8 @@ export function useFazerNoEstudio({
       setNaoFoi(ideia)
     }
   }
-  const falta = incompleta ? quadroQueFalta(incompleta.quadros) : null
+  const qual = incompleta ? quadroQueFalta(incompleta.quadros) : null
+  const falta = qual === null ? null : QUADROS[qual]
   return {
     fazer: abrirEstudio
       ? (ideia) =>
@@ -83,9 +84,9 @@ export function useFazerNoEstudio({
             )}
           />
         ) : null}
-        {incompleta && falta !== null ? (
+        {incompleta && falta ? (
           <JanelaDoZappy
-            titulo={QUADROS[falta]?.falta}
+            titulo={falta.falta}
             frase="Com os três quadros prontos, a ideia vira jogo no Estúdio."
             foto={incompleta.figura}
             onFechar={() => setIncompleta(null)}

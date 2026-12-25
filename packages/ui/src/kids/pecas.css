@@ -4107,6 +4107,10 @@
     z-index: 2;
     flex: none;
   }
+  .kz-barra-da-ferramenta {
+    flex: none;
+    min-width: 0;
+  }
   .kz-editor .kz-barra {
     gap: calc(var(--fx-vao) * 0.45);
     padding: calc(var(--fx-vao) * 0.4) calc(var(--fx-vao) * 0.7);

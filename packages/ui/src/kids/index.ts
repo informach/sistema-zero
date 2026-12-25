@@ -6,6 +6,7 @@
 export * from './adulto'
 export * from './apoios'
 export * from './avisos'
+export * from './barra-da-ferramenta'
 export * from './biblioteca'
 export * from './botao'
 export * from './cabecalho'

@@ -17,7 +17,7 @@ export function Grade({
   className,
   children,
 }: {
-  colunas?: 2 | 3 | 4
+  colunas?: 1 | 2 | 3 | 4
   noTablet?: 1 | 2 | 3
   className?: string
   /** Cada um num `<li>`. */

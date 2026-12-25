@@ -55,6 +55,11 @@ export function LugaresDoPainel({ children }: { children: ReactNode }) {
   )
 }
 
+/** A ferramenta põe em volta de si: sem quem hospede (a aula, a Família), ela mesma dá o lugar. */
+export function LugarDaFerramenta({ children }: { children: ReactNode }) {
+  return useContext(Lugar) ? children : <LugaresDoPainel>{children}</LugaresDoPainel>
+}
+
 /** A ferramenta põe no fim da linha do trabalho. Sem painel aberto, não ocupa nada. */
 export function LugarDoPainel() {
   return <div ref={useContext(Lugar)?.marcar} className="kz-lugar-do-painel" />

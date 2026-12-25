@@ -8,15 +8,18 @@ import type { Icone } from './tipos'
 
 /**
  * O nome da criação. Tocar nele (ou no lápis) troca o nome por um campo: Enter ou sair do campo
- * guarda, Esc desiste. Pelo teclado, o foco volta para o nome.
+ * guarda, Esc desiste. Pelo teclado, o foco volta para o nome. Com `onAbrir`, abre a janela "Mudar o
+ * nome": o Pinta e o Molda conferem o nome antes de guardar.
  */
 function NomeDaCriacao({
   nome,
   onMudar,
+  onAbrir,
   campo,
 }: {
   nome: string
   onMudar?: (nome: string) => void
+  onAbrir?: () => void
   campo: string
 }) {
   const [mudando, setMudando] = useState(false)
@@ -38,7 +41,7 @@ function NomeDaCriacao({
     setMudando(false)
   }
 
-  if (!onMudar)
+  if (!onMudar && !onAbrir)
     return (
       <span className="kz-editor__nome" title={nome}>
         <span>{nome}</span>
@@ -68,8 +71,9 @@ function NomeDaCriacao({
       ref={botao}
       type="button"
       title="Mudar o nome"
+      aria-haspopup={onAbrir ? 'dialog' : undefined}
       className="kz-editor__nome"
-      onClick={() => setMudando(true)}
+      onClick={onAbrir ?? (() => setMudando(true))}
     >
       <span>{nome}</span>
       <Desenho icone={Pencil} />
@@ -91,6 +95,7 @@ export function BarraDoEditor({
   miniatura,
   nome,
   onMudarNome,
+  onAbrirNome,
   campoDoNome = 'Nome',
   guardado,
   meio,
@@ -106,6 +111,8 @@ export function BarraDoEditor({
   miniatura?: ReactNode
   nome: string
   onMudarNome?: (nome: string) => void
+  /** No lugar do campo, a janela "Mudar o nome" da galeria. */
+  onAbrirNome?: () => void
   /** O nome do campo do lápis: "Nome do jogo". */
   campoDoNome?: string
   guardado?: ReactNode
@@ -135,7 +142,12 @@ export function BarraDoEditor({
               {miniatura}
             </span>
           ) : null}
-          <NomeDaCriacao nome={nome} onMudar={onMudarNome} campo={campoDoNome} />
+          <NomeDaCriacao
+            nome={nome}
+            onMudar={onMudarNome}
+            onAbrir={onAbrirNome}
+            campo={campoDoNome}
+          />
           {guardado ? <span className="kz-editor__guardado">{guardado}</span> : null}
         </div>
         {meio ? <div className="kz-editor__meio">{meio}</div> : null}
