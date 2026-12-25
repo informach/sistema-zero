@@ -34,6 +34,11 @@ export interface NativeReplicaPort<Entity> extends NativeEnginePort<Entity, Game
 export interface NativeReplicaSessionOptions<Entity, Port extends NativeReplicaPort<Entity>>
   extends Omit<PreparedAuthoringSessionOptions<Entity>, 'presentation' | 'onConfirmed'> {
   readonly native: Port
+  /**
+   * Liga a superfície de toque de quem hospeda só enquanto a criança controla um personagem da
+   * própria vaga, com a partida rodando (MP-36 a MP-38, como no Jogo 2D).
+   */
+  readonly onControlsActive?: (active: boolean) => void
 }
 
 /** O que muda de um motor para o outro. */
@@ -148,6 +153,7 @@ function composeSession<
         native: options.native,
         rules,
         ownSlot: context.playerSlot,
+        ...(options.onControlsActive ? { onControlsActive: options.onControlsActive } : {}),
         pose(view) {
           const kind = view.presentation.kind
           const shape = typeof kind === 'number' ? shapes[kind] : undefined

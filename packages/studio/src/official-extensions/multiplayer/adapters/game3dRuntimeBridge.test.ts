@@ -14,6 +14,7 @@ import * as THREE from 'three'
 import { GAME_3D_PRESENTATION_MAX_OBJECTS } from '../../game-3d/runtimeContract'
 import { type AuthorizedEntityView, PresentationError } from '../adapter-runtime-contract'
 import { simulatorControls } from '../simulator/rulesControls'
+import { touchEvents } from './__fixtures__/engineTouch'
 import {
   GAME_3D_APPEARANCE,
   KIND,
@@ -22,6 +23,7 @@ import {
 } from './__fixtures__/game3d/appearance'
 import { createGame3dWindow, type Game3dWindow, settle } from './__fixtures__/game3d/game3dWindow'
 import { game3dRules } from './__fixtures__/game3d/rules'
+import { engineTouchButtons } from './engineTouchInput'
 import { GAME_3D_PRESENTATION } from './game3dPresentation'
 import {
   createGame3dRuntimeBridge,
@@ -437,6 +439,68 @@ describe('ponte do Jogo 3D · cena e transformações (sem renderização)', () 
     const late: PlayerInput[] = []
     bridge.subscribeInput((input) => late.push(input))
     expect(late.map(({ action, values }) => [action, [...values]])).toEqual([['move', [-1, 0, 0]]])
+  })
+
+  test('toque (MP-36): direcional, pulo e botões das regras vão pelo caminho do teclado', async () => {
+    const window = newWindow()
+    const touch = touchEvents(window.events)
+    const controls = simulatorControls(RULES)
+    const bridge = createGame3dRuntimeBridge({
+      api: window.api,
+      events: touch.events,
+      rules: RULES,
+      appearance: GAME_3D_APPEARANCE,
+      descriptor: GAME_3D_PRESENTATION,
+      controls,
+      approvedAsset: () => true,
+      hud: window.hud,
+    })
+    window.run()
+    await settle()
+    // O desenho vem das regras: andar, pular (o pulo está no movimento) e os botões de ação.
+    expect(touch.layout()).toEqual({
+      movement: true,
+      jump: true,
+      buttons: engineTouchButtons(Math.min(controls.buttons.length, 2)),
+    })
+    expect(touch.layout()!.buttons.length).toBeGreaterThan(0)
+    const inputs: PlayerInput[] = []
+    bridge.subscribeInput((input) => inputs.push(input))
+    const sent = () => inputs.splice(0).map(({ action, values }) => [action, [...values]])
+    touch.press('right')
+    expect(sent()).toEqual([['move', [1, 0, 0]]])
+    touch.press('up')
+    touch.press('jump')
+    touch.release('jump')
+    expect(sent()).toEqual([
+      ['move', [1, -1, 0]],
+      ['move', [1, -1, 1]],
+    ])
+    // Teclado e toque seguram a mesma direção: soltar o dedo não solta a tecla.
+    window.key('ArrowRight', 'keydown')
+    touch.release('right')
+    touch.release('up')
+    expect(sent()).toEqual([['move', [1, 0, 0]]])
+    window.key('ArrowRight', 'keyup')
+    expect(sent()).toEqual([['move', [0, 0, 0]]])
+    const first = controls.buttons[0]
+    if (!first) throw new Error('As regras não têm botão de ação.')
+    touch.press('button', 0)
+    touch.release('button', 0)
+    expect(sent()).toEqual([[first, []]])
+    // Na pausa o toque não anda; a perda de foco solta o dedo.
+    window.api.pause()
+    touch.press('left')
+    expect(sent()).toEqual([])
+    window.api.resume()
+    touch.press('left')
+    window.fire('blur')
+    expect(sent()).toEqual([
+      ['move', [-1, 0, 0]],
+      ['move', [0, 0, 0]],
+    ])
+    bridge.dispose()
+    expect(touch.unsubscribed()).toBe(1)
   })
 
   test('pausa do runtime: a ponte solta as teclas, avisa uma vez e ignora o teclado até retomar', async () => {

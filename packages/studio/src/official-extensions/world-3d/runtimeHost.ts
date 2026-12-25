@@ -173,6 +173,7 @@ export const world3DHostRuntimeSource = `
     // ela sai, como sairia com a primeira tecla.
     hideSplash();
     hostReleaseKeys();
+    setLocalTouchVisible(false);
     if (carState) carState.speed = 0;
     if (boatState) boatState.speed = 0;
     hostKeepPlayerHidden();
@@ -183,6 +184,7 @@ export const world3DHostRuntimeSource = `
     if (--_hostPlayerHolds > 0) return true;
     _hostPlayerHolds = 0;
     _hostPlayer = false;
+    setLocalTouchVisible(true);
     showLocalPlayer();
     return true;
   }

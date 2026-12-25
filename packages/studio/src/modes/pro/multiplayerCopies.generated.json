@@ -68,13 +68,13 @@
       "qualified": [
         {
           "variant": "sem-cenario-molda",
-          "sha256": "488902ab4569e6e89f75a4a4f3b84f1ef53277c5da7eb1c8991c45a653762e44"
+          "sha256": "629ec4568b9b44896d59b7a3836daf0d16ad6195417e9dae78ae917422b54390"
         }
       ],
       "scene": [
         {
           "variant": "completo",
-          "sha256": "16b58ee035d26d3995aa0d717684ab3d95bbf0b9dfa61106df9f074e10630215"
+          "sha256": "fa87aeba6f8daf5434789733dc15f36a74fc757b82911b16df2afb0a6a5f7521"
         }
       ]
     }

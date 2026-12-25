@@ -12,7 +12,11 @@ import {
   ServerPythonSyntaxError,
 } from '../../../python/language/serverSyntaxError'
 import type { World3dCollisionMapExport } from '../../world-3d/runtimeContract'
-import { compileMultiplayerProject, MultiplayerPythonParserFailure } from '../compiler'
+import {
+  compileMultiplayerProject,
+  isWorldBudgetRefusal,
+  MultiplayerPythonParserFailure,
+} from '../compiler'
 import { isLabPythonEngine, LabProblem, labEngineDescriptor, labSupport } from './labInputs'
 import { labPythonDescriptor } from './labPython'
 import type { LabCompiled } from './labSession'
@@ -90,8 +94,13 @@ export async function compileForLab(
       if (text.charCodeAt(index) === 10) line++
     throw new LabProblem('python-syntax', found.message, { file: found.location.path, line })
   }
-  if (!result.ok)
-    throw new LabProblem('rules', result.diagnostics.map((item) => item.message).join(' '))
+  if (!result.ok) {
+    const detail = result.diagnostics.map((item) => item.message).join(' ')
+    // MP-38: o mundo grande demais tem a própria frase, com o lugar e a sugestão do diagnóstico.
+    if (isWorldBudgetRefusal(result.diagnostics))
+      throw new LabProblem('world-budget', detail, { sugestao: detail })
+    throw new LabProblem('rules', detail)
+  }
   return {
     rules: result.rules,
     declarationRules: result.declarationRules,

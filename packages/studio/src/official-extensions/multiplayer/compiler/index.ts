@@ -86,6 +86,21 @@ export type CompileResult =
       readonly declarationRules?: never
       readonly world3dMap?: never
     })
+/**
+ * O Mundo 3D passou do orçamento da partida (MP-38): a recusa é do mundo, não dos blocos de
+ * regra. A mensagem do diagnóstico já traz o lugar e a sugestão (`withWorld3dMap`); quem mostra a
+ * recusa escolhe a frase do mundo grande demais por aqui.
+ */
+export function isWorldBudgetRefusal(
+  diagnostics: readonly { readonly code: string; readonly path: string }[],
+): boolean {
+  return diagnostics.some(
+    (diagnostic) =>
+      diagnostic.code === 'RULES_BUDGET_EXCEEDED' &&
+      (diagnostic.path === '$.world' || diagnostic.path.startsWith('$.world.')),
+  )
+}
+
 const compiledHere = new WeakSet<object>()
 const compiledWorlds = new WeakMap<object, World3dPublishedMap>()
 const compiledDeclarations = new WeakMap<object, string>()

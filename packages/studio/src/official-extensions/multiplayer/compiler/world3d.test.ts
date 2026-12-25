@@ -10,6 +10,7 @@ import {
   type CompilerServices,
   compilationMatchesProject,
   compileMultiplayerProject,
+  isWorldBudgetRefusal,
   MultiplayerWorldCaptureFailure,
 } from './index'
 
@@ -109,6 +110,13 @@ test('o limite do mapa recusa a publicação com lugar e sugestão', async () =>
   expect(result.diagnostics[0]?.code).toBe('RULES_BUDGET_EXCEEDED')
   expect(result.diagnostics[0]?.path.startsWith('$.world')).toBe(true)
   expect(result.diagnostics[0]?.message).toContain('Tire')
+  // MP-38: a sugestão vem junto do lugar (o quadro mais cheio), e a recusa é do mundo, não das regras.
+  expect(result.diagnostics[0]?.message).toMatch(/Tire .* perto de x -?\d+, z -?\d+/)
+  expect(isWorldBudgetRefusal(result.diagnostics)).toBe(true)
+  expect(isWorldBudgetRefusal([{ code: 'RULES_BUDGET_EXCEEDED', path: '$.entities[0]' }])).toBe(
+    false,
+  )
+  expect(isWorldBudgetRefusal([{ code: 'RULES_INVALID', path: '$.world' }])).toBe(false)
 })
 
 test('cancelamento encerra a espera de um fotógrafo que não coopera', async () => {
