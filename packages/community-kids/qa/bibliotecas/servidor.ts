@@ -1,9 +1,15 @@
 import { randomUUID } from 'node:crypto'
 import { existsSync, statSync } from 'node:fs'
 import { extname, join, resolve, sep } from 'node:path'
-import { ActivityPlayerViewSchema } from '@sistemazero/core/activity-attempts'
+import {
+  ActivityPlayerViewSchema,
+  SubmitActivityInteractionsCommandSchema,
+} from '@sistemazero/core/activity-attempts'
 import type { ActivityInteractionDefinition } from '@sistemazero/core/activity-interactions'
-import { mergeActivityInteractionSupport } from '@sistemazero/core/activity-interactions'
+import {
+  mergeActivityInteractionSupport,
+  parseActivityInteractionState,
+} from '@sistemazero/core/activity-interactions'
 import { evaluateActivityInteraction } from '@sistemazero/core/activity-interactions/evaluate'
 import {
   toActivityAssessmentReview,
@@ -220,8 +226,6 @@ function interagir(t: Tentativa, command: Record<string, unknown> & { stepId: st
   if (a && (basta || a.result === 'passed' || a.result === 'recorded')) t.feitas.add(step.id)
   else if (emProva && !entregou) t.feitas.delete(step.id)
   t.estado = 'in_progress'
-  t.versao++
-  t.atualizada = agora()
 }
 
 /** As formas que a criança alcança: a do educador fica com ele. */
@@ -361,8 +365,30 @@ async function api(request: Request, url: URL, sessao: Map<string, Tentativa>) {
     const t = sessao.get(id ?? '')
     if (!t) return json({ error: { code: 'NOT_FOUND', message: 'Tentativa sumiu.' } }, 404)
     if (acao === 'measurements') return json({ ok: true })
-    if (acao === 'interactions') interagir(t, corpo as never)
-    else if (acao === 'complete') {
+    if (acao === 'interactions') {
+      if (corpo && 'items' in corpo) {
+        const lote = SubmitActivityInteractionsCommandSchema.safeParse(corpo)
+        if (!prova(t) || !lote.success) return json({ error: { code: 'INVALID_BATCH' } }, 400)
+        if (lote.data.expectedVersion !== t.versao)
+          return json({ error: { code: 'VERSION_CONFLICT' } }, 409)
+        // Como no Members, só troca as respostas se todas forem válidas e avança uma versão.
+        const copia = { ...t, respostas: new Map(t.respostas), feitas: new Set(t.feitas) }
+        for (const item of lote.data.items) {
+          const step = variante(t).steps.find((s) => s.id === item.stepId)
+          if (step?.workspace.kind !== 'interactive')
+            return json({ error: { code: 'INVALID_STEP' } }, 400)
+          try {
+            parseActivityInteractionState(step.workspace.interaction, item.state)
+          } catch {
+            return json({ error: { code: 'INVALID_STATE' } }, 400)
+          }
+          interagir(copia, { ...item, action: 'submit' })
+        }
+        Object.assign(t, copia)
+      } else interagir(t, corpo as never)
+      t.versao++
+      t.atualizada = agora()
+    } else if (acao === 'complete') {
       t.estado = 'completed'
       t.versao++
       t.atualizada = agora()
