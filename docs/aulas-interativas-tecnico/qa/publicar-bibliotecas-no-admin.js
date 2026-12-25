@@ -15,30 +15,56 @@ export const RAIZ = '/api/activity-library'
  */
 export const POR_MINUTO = [
   [/^POST .*\/manifests\/apply$/, 9],
-  [/^POST .*\/publish$/, 19],
+  [/^POST .*\/publish$/, 18],
   [/^POST .*\/manifests\/preview$/, 28],
   [/^POST .*\/reviews$/, 28],
   [/^POST .*\/previews$/, 56],
   [/^GET /, 110],
 ]
 
-/** Segura cada chamada até a vez dela, para não bater no limite do gateway. */
+/** O erro de quem foi recusado por excesso de pedidos. */
+export function recusado(mensagem) {
+  return Object.assign(Error(mensagem), { status: 429 })
+}
+
+/**
+ * Segura cada chamada até a vez dela, para não bater no limite do gateway. O gateway conta também o
+ * pedido recusado: se cada chamada repetisse por si, o limite nunca esvaziaria. Por isso, numa recusa,
+ * TODAS as chamadas daquela rota param por uma janela inteira e voltam em fila, no mesmo ritmo.
+ */
 export function comRitmo(
   chamar,
   agora = Date.now,
   esperar = (ms) => new Promise((ok) => setTimeout(ok, ms)),
 ) {
   const vez = new Map()
+  const pausa = new Map()
+  const JANELA = 61_000
+  const minhaVez = async (conta, porMinuto) => {
+    for (;;) {
+      const quando = Math.max(agora(), vez.get(conta) ?? 0, pausa.get(conta) ?? 0)
+      vez.set(conta, quando + 60_000 / porMinuto)
+      if (quando > agora()) await esperar(quando - agora())
+      // Uma recusa que chegou durante a espera manda de volta para a fila.
+      if (agora() >= (pausa.get(conta) ?? 0)) return
+    }
+  }
   return async (caminho, metodo = 'GET', corpo) => {
     const regra = POR_MINUTO.find(([rota]) => rota.test(`${metodo} ${caminho}`))
-    if (regra) {
-      // Cada leitura tem o seu limite: rascunho, revisões e prévia não dividem a mesma conta.
-      const conta = metodo === 'GET' ? caminho.replace(/[0-9a-f-]{36}/g, ':id') : String(regra[0])
-      const quando = Math.max(agora(), vez.get(conta) ?? 0)
-      vez.set(conta, quando + 60_000 / regra[1])
-      if (quando > agora()) await esperar(quando - agora())
+    // Cada leitura tem o seu limite: rascunho, revisões e prévia não dividem a mesma conta.
+    const conta =
+      !regra || metodo === 'GET'
+        ? `${metodo} ${caminho.replace(/[0-9a-f-]{36}/g, ':id')}`
+        : String(regra[0])
+    for (let tentativa = 1; ; tentativa++) {
+      await minhaVez(conta, regra?.[1] ?? 600)
+      try {
+        return await chamar(caminho, metodo, corpo)
+      } catch (e) {
+        if (e?.status !== 429 || tentativa >= 10) throw e
+        pausa.set(conta, agora() + JANELA)
+      }
     }
-    return chamar(caminho, metodo, corpo)
   }
 }
 
@@ -49,8 +75,9 @@ export async function chamarAdmin(caminho, metodo = 'GET', corpo) {
       headers: { 'content-type': 'application/json' },
       body: corpo === undefined ? undefined : JSON.stringify(corpo),
     })
-    // Muitas chamadas seguidas ou serviço reiniciando: espera e repete o MESMO pedido (o requestId protege).
-    if ([429, 502, 503, 504].includes(r.status) && tentativa < 9) {
+    if (r.status === 429) throw recusado(`${metodo} ${caminho}: 429`)
+    // Serviço reiniciando: espera e repete o MESMO pedido (o requestId protege).
+    if ([502, 503, 504].includes(r.status) && tentativa < 9) {
       await new Promise((ok) => setTimeout(ok, 2500 * tentativa))
       continue
     }

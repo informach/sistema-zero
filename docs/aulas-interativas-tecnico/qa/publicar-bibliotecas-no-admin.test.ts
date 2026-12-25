@@ -4,6 +4,7 @@ import {
   importar,
   publicarAtividade,
   publicarTudo,
+  recusado,
 } from './publicar-bibliotecas-no-admin.js'
 
 const RESUMO = { geral: 'Revisão de teste', criterio: 'Conferido' }
@@ -152,7 +153,7 @@ test('segura as publicações no ritmo do gateway, sem atrasar as leituras', asy
   )
   const id = '11111111-1111-4111-8111-111111111111'
   for (let i = 0; i < 3; i++) await chamar(`/drafts/${id}/publish`, 'POST', {})
-  const intervalo = 60_000 / 19
+  const intervalo = 60_000 / 18
   expect(feitas.map(([, quando]) => Math.round(quando))).toEqual([
     0,
     Math.round(intervalo),
@@ -204,4 +205,49 @@ test('troca sozinho só quando falta o nome da criança; outra diferença trava 
     [{ kind: 'library', sourceNamespace: 'ns', key: 'b', action: 'replace' }],
     [],
   ])
+})
+
+test('recusa por excesso: a rota inteira espera a janela esvaziar e ninguém falha', async () => {
+  let relogio = 0
+  const dormindo: Array<{ quando: number; ok: () => void }> = []
+  const pedidos: number[] = []
+  // O servidor conta também o que recusa, como a janela deslizante do gateway.
+  let sujos = 25
+  let ultimo = 0
+  const chamar = comRitmo(
+    async () => {
+      if (relogio - ultimo >= 60_000) sujos = 0
+      ultimo = relogio
+      pedidos.push(relogio)
+      if (sujos > 20) {
+        sujos++
+        throw recusado('429')
+      }
+      return 'ok'
+    },
+    () => relogio,
+    (ms: number) => new Promise((ok) => dormindo.push({ quando: relogio + ms, ok })),
+  )
+  let prontas = 0
+  const todas = Promise.all(
+    Array.from({ length: 6 }, (_, i) =>
+      chamar(`/drafts/${i}1111111-1111-4111-8111-111111111111/publish`, 'POST', {}).then(
+        () => prontas++,
+      ),
+    ),
+  )
+  for (let i = 0; i < 400 && prontas < 6; i++) {
+    await new Promise((ok) => setTimeout(ok, 0))
+    dormindo.sort((a, b) => a.quando - b.quando)
+    const proximo = dormindo.shift()
+    if (proximo) {
+      relogio = Math.max(relogio, proximo.quando)
+      proximo.ok()
+    }
+  }
+  await todas
+  expect(prontas).toBe(6)
+  // Um pedido recusado, uma janela de silêncio e os seis em fila.
+  expect(pedidos).toHaveLength(7)
+  expect(pedidos[1]! - pedidos[0]!).toBeGreaterThanOrEqual(61_000)
 })

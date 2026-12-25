@@ -2,7 +2,7 @@
  * Uma aba própria no Admin da staging, na janela do Chrome em que a pessoa já está logada (porta de
  * depuração, padrão 9333). Só esta aba é usada e fechada; a senha e as outras abas ficam com a pessoa.
  */
-import { comRitmo, RAIZ } from './publicar-bibliotecas-no-admin.js'
+import { comRitmo, RAIZ, recusado } from './publicar-bibliotecas-no-admin.js'
 
 const ADMIN = 'https://admin-staging-f8fe.up.railway.app'
 const CDP = `http://127.0.0.1:${process.env.PORTA_CHROME ?? 9333}`
@@ -82,8 +82,9 @@ export async function abrirAdmin() {
         )`,
       )
       if (status < 400) return valor
+      if (status === 429) throw recusado(`${metodo} ${caminho}: 429`)
       // O mesmo pedido, com o mesmo requestId: repetir não publica duas vezes.
-      if ([429, 502, 503, 504].includes(status) && tentativa < 20) {
+      if ([502, 503, 504].includes(status) && tentativa < 20) {
         await espera(Math.min(2500 * tentativa, 20_000))
         continue
       }
