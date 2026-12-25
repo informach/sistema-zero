@@ -324,7 +324,7 @@ describe('I14 O cofre das pistas', () => {
 })
 
 describe('I15 Agrupar e repartir', () => {
-  test('R1: 29 bolinhos em pratos de 6; a carta 4 passa e as outras mostram o porquê', () => {
+  test('R1: 29 biscoitos em pratos de 6; a carta 4 passa e as outras mostram o porquê', () => {
     const item = at(15, 0)
     expect(faiscaGameHasCheckButton(item.config)).toBe(false)
     const mesa = { abertas: [0, 1, 2], soltos: true, pratos: [6, 6, 6, 6, 5, 0] }
@@ -332,14 +332,14 @@ describe('I15 Agrupar e repartir', () => {
     expect(valid(item, { pratos: [6, 0, 0, 0, 0, 0] })).toBe(false)
     expect(check(item, { ...mesa, resposta: 4 })).toMatchObject({
       result: 'passed',
-      feedback: '29 bolinhos: 4 pratos cheios e sobram 5.',
+      feedback: '29 biscoitos: 4 pratos cheios e sobram 5.',
     })
     expect(check(item, { ...mesa, resposta: 5 })).toMatchObject({
       feedback: 'O quinto prato fica com 5: não está cheio.',
       marks: ['parcial', 'carta-5'],
     })
     expect(check(item, { ...mesa, resposta: 29 })).toMatchObject({
-      feedback: 'Vinte e nove são todos os bolinhos.',
+      feedback: 'Vinte e nove são todos os biscoitos.',
       marks: ['contador', 'carta-29'],
     })
     expect(check(item, { ...mesa, resposta: 24 })).toMatchObject({ marks: ['cheios', 'carta-24'] })

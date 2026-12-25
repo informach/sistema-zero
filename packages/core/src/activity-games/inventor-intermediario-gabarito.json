@@ -991,8 +991,8 @@
         "tier": "intermediario",
         "accepted": [[6]],
         "reason": -1,
-        "explanation": "Às 15h a janela reabre neste cenário.",
-        "lesson": "Separe o horário do pedido do horário do recebimento.",
+        "explanation": "À 1h o serviço volta. A pausa durou uma hora.",
+        "lesson": "O Tesouro Reserva funciona todos os dias e só para da meia-noite à 1h.",
         "prediction": "Não"
       },
       {
@@ -1001,7 +1001,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 0,
         "explanation": "Relatório conferido.",
-        "lesson": "Sim, se o serviço voltou. Confira também quando o dinheiro chega."
+        "lesson": "À 1h10 o serviço já voltou. O dinheiro do Tesouro Reserva cai por Pix."
       }
     ]
   },
@@ -1015,7 +1015,7 @@
         "accepted": [[0, 1, 2]],
         "reason": -1,
         "explanation": "Você relacionou os três registros ao caso.",
-        "lesson": "LCI se liga ao setor imobiliário. LCA, ao agronegócio, como títulos de instituições financeiras."
+        "lesson": "LCI se liga ao setor imobiliário. LCA, ao agronegócio. As duas são títulos de instituições financeiras."
       },
       {
         "mechanic": "fin_inventor",
@@ -1023,7 +1023,7 @@
         "accepted": [[3, 1]],
         "reason": -1,
         "explanation": "Você encontrou a alternativa que combina com as pistas.",
-        "lesson": "LCI se liga ao setor imobiliário. LCA, ao agronegócio, como títulos de instituições financeiras.",
+        "lesson": "LCI se liga ao setor imobiliário. LCA, ao agronegócio. As duas são títulos de instituições financeiras.",
         "prediction": "Não"
       },
       {
@@ -1032,7 +1032,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 2,
         "explanation": "Relatório conferido.",
-        "lesson": "O setor de referência passa a ser o agronegócio. Continua sendo crédito."
+        "lesson": "No CDB, 20% de R$ 45 são R$ 9 de imposto, e sobram R$ 36. A LCI deixou R$ 40."
       }
     ]
   },

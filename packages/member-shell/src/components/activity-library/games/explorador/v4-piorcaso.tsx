@@ -9,6 +9,7 @@ import {
   piorcasoPrimeiraErro,
 } from '@sistemazero/core/activity-games/explorador/v4'
 import { cn } from '../../../../lib/cn'
+import { SaquinhoArte } from '../faisca-arte'
 import { Bola } from './i4-certeza'
 import { BALOO4, Botao4, Cartas4, FiguraI4, I4, PALCO, Palco4, Texto, TextoSvg } from './i4-comum'
 import { em, useRetrato } from './m1-pecas'
@@ -573,37 +574,6 @@ function AzarBrinquedo({
 
 // ── O cartão ─────────────────────────────────────────────────────────────────────────────────
 
-const COR_FIG: readonly (readonly [string, string])[] = [
-  ['#e8443a', '#9e2a22'],
-  ['#1b5cf3', '#0a2a7a'],
-  ['#0f9a55', '#0a6e3c'],
-  ['#ffc02e', '#b98100'],
-]
-
-function bolaFixa(x: number, y: number, r: number, i: number) {
-  const [fill, stroke] = COR_FIG[i % 4] ?? ['#1b5cf3', '#0a2a7a']
-  return (
-    <g key={`b${i}`}>
-      <circle
-        cx={x}
-        cy={y}
-        r={r}
-        fill={fill}
-        stroke={stroke}
-        strokeWidth={Math.max(2, Math.floor(r / 6))}
-      />
-      <path
-        d={`M${Math.round(x - r * 0.5)} ${Math.round(y - r * 0.2)}q${Math.round(r * 0.2)} ${-Math.round(r * 0.35)} ${Math.round(r * 0.6)} ${-Math.round(r * 0.4)}`}
-        stroke="#fff"
-        strokeWidth={Math.max(2, Math.floor(r / 5))}
-        fill="none"
-        strokeLinecap="round"
-        opacity=".5"
-      />
-    </g>
-  )
-}
-
 function caixaFig(x: number, y: number, w: number, h: number, key: number) {
   return (
     <g key={key}>
@@ -626,7 +596,7 @@ function PiorcasoFigura({ config }: Readonly<{ config: Config }>) {
   const [medida, retrato] = useRetrato()
   const n = config.caixas
   const q = `Em ${n} caixas, quantas bolinhas, no mínimo, garantem ${config.quer} numa mesma caixa?`
-  const label = `${q} ${EXTENSO[n] ?? n} caixas vazias e um monte de bolinhas.`
+  const label = `${q} ${EXTENSO[n] ?? n} caixas vazias e um saco fechado com um ponto de interrogação.`
   return (
     <div ref={medida}>
       <FiguraI4 retrato={retrato} label={label}>
@@ -644,20 +614,9 @@ function PiorcasoFigura({ config }: Readonly<{ config: Config }>) {
             {Array.from({ length: n }, (_, i) =>
               caixaFig(171 - (n * 106 + (n - 1) * 18) / 2 + i * 124, 88, 106, 84, i),
             )}
-            <rect
-              x="64"
-              y="180"
-              width="214"
-              height="52"
-              rx="26"
-              fill="#fff"
-              stroke={I4.linha}
-              strokeWidth="3"
-              strokeDasharray="9 7"
-            />
-            {Array.from({ length: 16 }, (_, i) =>
-              bolaFixa(84 + (i % 8) * 25, 196 + Math.floor(i / 8) * 22, 10, i),
-            )}
+            <svg x="131" y="176" width="80" height="72" aria-hidden="true">
+              <SaquinhoArte segredo className="size-full" />
+            </svg>
           </>
         ) : (
           <>
@@ -673,20 +632,9 @@ function PiorcasoFigura({ config }: Readonly<{ config: Config }>) {
             <TextoSvg x={340} y={250} size={24} baloo cor={I4.marrom}>
               {`${n} caixas`}
             </TextoSvg>
-            <rect
-              x="670"
-              y="92"
-              width="340"
-              height="140"
-              rx="40"
-              fill="#fff"
-              stroke={I4.linha}
-              strokeWidth="4"
-              strokeDasharray="12 10"
-            />
-            {Array.from({ length: 24 }, (_, i) =>
-              bolaFixa(700 + (i % 8) * 40, 118 + Math.floor(i / 8) * 38, 16, i),
-            )}
+            <svg x="752" y="72" width="176" height="162" aria-hidden="true">
+              <SaquinhoArte segredo className="size-full" />
+            </svg>
             <TextoSvg x={840} y={256} size={22} baloo cor={I4.marrom}>
               quantas bolinhas?
             </TextoSvg>

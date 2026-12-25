@@ -793,8 +793,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hora do lanche! Cabem duas coisas. O que mata a fome?",
-                    "hints": ["Pense no que a gente come e bebe no lanche."],
+                    "prompt": "Hora do lanche! Escolha duas coisas para comer ou beber. Doce fica para outra hora.",
+                    "hints": [
+                      "Uma coisa é para brincar ou para lanchar? Leve só o que é do lanche."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "mochila",
@@ -833,7 +835,7 @@
                       "notes": [
                         {
                           "id": "pirulito",
-                          "text": "O pirulito é doce, mas não é lanche que alimenta."
+                          "text": "O pirulito é um doce. Doce fica para outra hora. Troque por outra coisa do lanche."
                         },
                         {
                           "id": "carrinho",
@@ -844,7 +846,7 @@
                           "text": "A pipa fica para depois do lanche."
                         }
                       ],
-                      "explanation": "Suco, maçã ou pão: duas coisas que alimentam no lanche."
+                      "explanation": "Isso! Suco, maçã e pão são do lanche. Você levou dois deles."
                     }
                   }
                 },
@@ -1644,8 +1646,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje dá para o pirulito. Esperando um dia, dá para a pipa. Qual você escolhe?",
-                    "hints": ["A pipa custa quatro. Se guardar hoje, amanhã chegam mais duas."],
+                    "prompt": "Você quer a pipa. Ela custa quatro. Hoje é melhor comprar o pirulito ou guardar?",
+                    "hints": [
+                      "Hoje você tem duas moedinhas. Amanhã chegam mais duas. Dá para a pipa se você guardar?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "cofrinho",
@@ -1666,7 +1670,7 @@
                     },
                     "solution": {
                       "mechanic": "cofrinho",
-                      "explanation": "Esperando um dia, as duas de hoje e as duas de amanhã compram a pipa."
+                      "explanation": "Isso! Duas de hoje e duas de amanhã: quatro moedinhas. A pipa é sua!"
                     }
                   }
                 },
@@ -1688,8 +1692,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Amanhã vai chover. O guarda-chuva custa três. E o sorvete de hoje?",
-                    "hints": ["Pense no amanhã: com chuva, o que você vai precisar?"],
+                    "prompt": "Amanhã vai chover. Junte três moedinhas para o guarda-chuva.",
+                    "hints": [
+                      "Hoje você tem duas moedinhas. Amanhã chega mais uma. Guarde as de hoje."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "cofrinho",
@@ -1710,7 +1716,7 @@
                     },
                     "solution": {
                       "mechanic": "cofrinho",
-                      "explanation": "Guardando o sorvete de hoje, amanhã dá para o guarda-chuva da chuva."
+                      "explanation": "Isso! Duas de hoje e uma de amanhã: três moedinhas. Você não vai se molhar!"
                     }
                   }
                 },
@@ -1732,8 +1738,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Três dias até a festa! O bolo custa quatro. Cuidado: no caminho tem pirulito e sorvete.",
-                    "hints": ["Uma, mais uma, mais duas. Se gastar no caminho, o bolo chega?"],
+                    "prompt": "A festa é no terceiro dia. Junte quatro moedinhas para o bolo.",
+                    "hints": ["Guarde um dia de cada vez. Conte as moedinhas do cofrinho."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "cofrinho",

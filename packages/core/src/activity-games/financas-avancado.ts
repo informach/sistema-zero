@@ -5,7 +5,7 @@ export const JOGOS_AVANCADOS = [
   { name: 'Mercadinho', scene: 'A cesta do piquenique' },
   { name: 'De volta pra casa', scene: 'A viagem de volta' },
   { name: 'Cartão e saldo', scene: 'O cartão do suco' },
-  { name: 'Na mochila', scene: 'O passeio de Lia' },
+  { name: 'Na mochila', scene: 'O passeio da Debinha' },
   { name: 'Duas barracas', scene: 'O preço da entrega' },
   { name: 'Os pacotes', scene: 'Maçãs para repartir' },
   { name: 'Cofrinho da bola', scene: 'Falta pouco!' },
@@ -30,7 +30,7 @@ export const PARADAS_AVANCADAS = PARADAS_FINANCEIRAS.map((stop, i) => ({
       'Mostre com fichas o que faltou ou sobrou.',
       'Peça para mostrar quanto ficou livre para o lanche.',
       'Acompanhem as fichas da conta até a loja.',
-      'O que falta na mochila de Lia?',
+      'O que falta na mochila da Debinha?',
       'Juntem a entrega ao preço de cada suco.',
       'Contem os pacotes inteiros e incluam uma entrega.',
       'Montem grupos de duas fichas até a meta.',
@@ -39,7 +39,7 @@ export const PARADAS_AVANCADAS = PARADAS_FINANCEIRAS.map((stop, i) => ({
       'Mostre na linha qual caixa abre a tempo.',
       'Vejam se as fichas estarão disponíveis no dia certo.',
       'Compare a data prometida com o dia da festa.',
-      'Quem recebeu as fichas de Lia?',
+      'Quem recebeu as fichas da Debinha?',
       'Usem duas fileiras para mostrar dois resultados possíveis.',
       'Mostre quem ficou com a ação e quem recebeu as fichas.',
       'Compare um valor combinado com dois resultados possíveis.',
@@ -74,7 +74,7 @@ export const PAGINAS_AVANCADAS: Readonly<Record<number, FaiscaPagina>> = {
     observar: ['Quanto sobra para brincar?', 'Consegue explicar a escolha usando o desenho?'],
   },
   '3': {
-    fala: 'Lia tem um cartão de débito. A conta está vazia.',
+    fala: 'Debinha tem um cartão de débito. A conta está vazia.',
     rodadas: [
       'Passe o cartão para tentar comprar o suco.',
       'Pague o suco com o cartão.',
@@ -87,14 +87,14 @@ export const PAGINAS_AVANCADAS: Readonly<Record<number, FaiscaPagina>> = {
     observar: ['Quanto falta para o bolo?', 'Consegue explicar a escolha usando o desenho?'],
   },
   '4': {
-    fala: 'Lia já tem uma capa. Ela quer uma bola.',
+    fala: 'Debinha já tem uma capa. Ela quer uma bola.',
     rodadas: [
-      'Descubra se Lia já guardou o preço da bola.',
-      'Abra as pistas do material que Lia ganhou.',
+      'Descubra se Debinha já guardou o preço da bola.',
+      'Abra as pistas do material que Debinha ganhou.',
       'Abra as pistas da saída da escola.',
     ],
     ajudar: [
-      'Veja as pistas de Lia antes de escolher.',
+      'Veja as pistas da Debinha antes de escolher.',
       'Convide a criança a prever e conferir com as peças.',
     ],
     observar: [
@@ -228,7 +228,7 @@ export const PAGINAS_AVANCADAS: Readonly<Record<number, FaiscaPagina>> = {
     ],
   },
   '13': {
-    fala: 'Lia emprestou fichas ao governo num título público.',
+    fala: 'Debinha emprestou fichas ao governo num título público.',
     rodadas: [
       'Siga a seta do título e veja quem recebeu.',
       'Leve a ficha a quem pediu desta vez.',
@@ -239,7 +239,7 @@ export const PAGINAS_AVANCADAS: Readonly<Record<number, FaiscaPagina>> = {
       'Convide a criança a prever e conferir com as peças.',
     ],
     observar: [
-      'Quem deve devolver as fichas a Lia?',
+      'Quem deve devolver as fichas para Debinha?',
       'Consegue explicar a escolha usando o desenho?',
     ],
   },
@@ -260,7 +260,7 @@ export const PAGINAS_AVANCADAS: Readonly<Record<number, FaiscaPagina>> = {
     ],
   },
   '15': {
-    fala: 'Na bolsa, Lia compra uma ação de Léo.',
+    fala: 'Esta bolsa não é de carregar. É o lugar onde as pessoas compram e vendem ações.',
     rodadas: [
       'Faça a troca e veja o novo preço.',
       'Troque a ação e confira a nova etiqueta.',

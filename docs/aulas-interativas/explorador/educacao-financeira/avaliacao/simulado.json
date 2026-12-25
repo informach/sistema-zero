@@ -187,7 +187,7 @@
       "points": 3
     },
     {
-      "prompt": "O CDI rendeu 40 reais. Um combinado paga 50% do CDI. Quanto ele rendeu?",
+      "prompt": "A Debinha e o Dedé aplicaram o mesmo valor. A Debinha ganhou 40 reais com 100% do CDI. O Dedé tem 50% do CDI. Quanto o Dedé ganhou?",
       "options": ["R$ 10,00", "R$ 20,00", "R$ 90,00", "R$ 40,00", "R$ 50,00"],
       "correctAnswer": "R$ 20,00",
       "explanation": "Cinquenta por cento é a metade. A metade de 40 é 20.",

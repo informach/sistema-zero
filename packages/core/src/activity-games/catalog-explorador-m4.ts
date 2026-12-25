@@ -202,8 +202,8 @@ export const EXPLORADOR_M4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     ...stop(15, 'as-caixas-da-fabrica'),
     rounds: [
       round(
-        'Ponha 6 bolinhos em cada bandeja. Depois conte quantos são ao todo.',
-        'Toque nos bolinhos: eles vão para a bandeja que ainda não tem 6. Depois conte de 6 em 6.',
+        'Ponha 6 biscoitos em cada bandeja. Depois conte quantos são ao todo.',
+        'Toque nos biscoitos: eles vão para a bandeja que ainda não tem 6. Depois conte de 6 em 6.',
         {
           mechanic: 'bandejas',
           stage: 'objeto',
@@ -221,11 +221,11 @@ export const EXPLORADOR_M4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
             [10, 'Dez é 4 mais 6. São 4 bandejas de 6: conte 6, 12, 18, 24.'],
             [18, 'Dezoito são só 3 bandejas. Falta a última!'],
           ),
-          explanation: 'Isso! Quatro bandejas de 6: 24 bolinhos.',
+          explanation: 'Isso! Quatro bandejas de 6: 24 biscoitos.',
         },
       ),
       round(
-        'São 23 bolinhos e cada caixa leva 4. Guarde todos os bolinhos.',
+        'São 23 biscoitos e cada caixa leva 4. Guarde todos os biscoitos.',
         'Encha as caixas. Os que sobram também precisam de uma caixa!',
         {
           mechanic: 'bandejas',
@@ -242,13 +242,13 @@ export const EXPLORADOR_M4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           answer: 6,
           whys: whys(
             [5, 'E os 3 que sobraram? Eles também precisam de caixa.'],
-            [3, 'Três são os bolinhos que sobram. Conte as caixas.'],
+            [3, 'Três são os biscoitos que sobram. Conte as caixas.'],
           ),
           explanation: 'Isso! Cinco caixas cheias e mais uma para os 3 que sobraram: 6 caixas.',
         },
       ),
       round(
-        'Dezessete bolinhos em caixas de 5. Quantas caixas, no mínimo, para guardar todos?',
+        'Dezessete biscoitos em caixas de 5. Quantas caixas, no mínimo, para guardar todos?',
         'Encha as caixas de 5. Sobrou algum? Ele precisa de caixa também.',
         {
           mechanic: 'bandejas',
@@ -260,7 +260,7 @@ export const EXPLORADOR_M4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           ask: 'caixas',
           card: {
             options: numbers(3, 4, 2, 12, 22),
-            toyPrompt: 'Guarde os 17 bolinhos nas caixas de 5. Pegue mais caixas se precisar.',
+            toyPrompt: 'Guarde os 17 biscoitos nas caixas de 5. Pegue mais caixas se precisar.',
           },
         },
         {
@@ -270,7 +270,7 @@ export const EXPLORADOR_M4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           card: {
             answer: 1,
             reasons: [
-              'Ficam 2 bolinhos de fora!',
+              'Ficam 2 biscoitos de fora!',
               '',
               'Duas caixas guardam só 10.',
               'Doze é tirar 5 de 17.',

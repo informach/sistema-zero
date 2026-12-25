@@ -244,11 +244,11 @@
 
 [cheerful, celebrating voice] Isso! Quatro noites: de quinta para sexta, sábado, domingo e segunda.
 
-[warm, playful voice] O passeio é num dia seguido ao sábado. Marque TODOS os dias que podem ser.
+[warm, playful voice] O passeio é num dia vizinho do sábado: um dia antes ou um dia depois. Toque nos dois dias que podem ser.
 
-[gentle, encouraging voice] Seguidos quer dizer um do lado do outro. Olhe os dois lados do sábado.
+[gentle, encouraging voice] Ache o sábado. Olhe o dia antes dele e o dia depois dele.
 
-[cheerful, celebrating voice] Isso! Sexta ou domingo: os dois ficam do lado do sábado.
+[cheerful, celebrating voice] Isso! Sexta vem um dia antes do sábado. Domingo vem um dia depois.
 
 [warm, playful voice] Ontem foi sexta. Que dia vai ser depois de amanhã?
 
@@ -298,9 +298,9 @@
 
 [cheerful, celebrating voice] Isso! A Lia no meio, o Téo longe da janela. Sobra a Bia perto da janela.
 
-[warm, playful voice] Monte uma caixa em que PODE sair estrela, mas é IMPOSSÍVEL sair lua. Depois, monte OUTRA caixa.
+[warm, playful voice] Monte uma caixa. A estrela TALVEZ saia. A lua NUNCA sai.
 
-[gentle, encouraging voice] Estrela: ponha, mas ponha outra coisa junto. Lua: não ponha.
+[gentle, encouraging voice] Ponha uma estrela e mais uma coisa que não seja lua.
 
 [cheerful, celebrating voice] Isso! Duas caixas diferentes, as duas certas.
 

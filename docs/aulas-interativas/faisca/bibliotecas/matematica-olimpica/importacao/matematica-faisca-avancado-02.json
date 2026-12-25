@@ -2339,7 +2339,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "Faixa de dias com luas entre eles (as noites). Rodadas: de quinta até segunda, quantas noites (4); marcar TODOS os dias seguidos ao sábado (sexta e domingo); cartão “ontem foi sexta: que dia é depois de amanhã?” (segunda).",
+          "Faixa de dias com luas entre eles (as noites). Rodadas: de quinta até segunda, quantas noites (4); marcar os dois dias vizinhos do sábado, um antes e um depois (sexta e domingo); cartão “ontem foi sexta: que dia é depois de amanhã?” (segunda).",
           "Objetivo olímpico: contar intervalos e não pontos, e procurar todas as respostas possíveis, frequentes na OBMEP Mirim.",
           "Observe se a criança conta as luas (noites) e não os dias, e se procura dos dois lados do sábado."
         ],
@@ -2417,10 +2417,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O passeio é num dia seguido ao sábado. Marque TODOS os dias que podem ser.",
-                    "hints": [
-                      "Seguidos quer dizer um do lado do outro. Olhe os dois lados do sábado."
-                    ],
+                    "prompt": "O passeio é num dia vizinho do sábado: um dia antes ou um dia depois. Toque nos dois dias que podem ser.",
+                    "hints": ["Ache o sábado. Olhe o dia antes dele e o dia depois dele."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "noites",
@@ -2431,7 +2429,7 @@
                     "solution": {
                       "mechanic": "noites",
                       "answer": 0,
-                      "explanation": "Isso! Sexta ou domingo: os dois ficam do lado do sábado."
+                      "explanation": "Isso! Sexta vem um dia antes do sábado. Domingo vem um dia depois."
                     }
                   }
                 },
@@ -2945,7 +2943,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "Caixa para montar e gaveta para tirar sem olhar, com o botão “E se der azar?”. Rodadas: montar duas caixas em que estrela PODE sair e lua é IMPOSSÍVEL; meias 3 azuis e 3 vermelhas, quantas para ter certeza de um par (3); cartão “2 vermelhas e 3 azuis: quantas para ter as duas cores?” (4).",
+          "Caixa para montar e gaveta para tirar sem olhar, com o botão “E se der azar?”. Rodadas: montar duas caixas diferentes em que a estrela talvez saia e a lua nunca sai; meias 3 azuis e 3 vermelhas, quantas para ter certeza de um par (3); cartão “2 vermelhas e 3 azuis: quantas para ter as duas cores?” (4).",
           "Objetivo olímpico: possível, certo e impossível e o pior caso (princípio da casa dos pombos), clássicos da OBMEP.",
           "Observe se a criança diferencia “pode” de “com certeza” e se pensa no maior azar antes de escolher a carta."
         ],
@@ -2977,8 +2975,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Monte uma caixa em que PODE sair estrela, mas é IMPOSSÍVEL sair lua. Depois, monte OUTRA caixa.",
-                    "hints": ["Estrela: ponha, mas ponha outra coisa junto. Lua: não ponha."],
+                    "prompt": "Monte uma caixa. A estrela TALVEZ saia. A lua NUNCA sai.",
+                    "hints": ["Ponha uma estrela e mais uma coisa que não seja lua."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "sorteio",

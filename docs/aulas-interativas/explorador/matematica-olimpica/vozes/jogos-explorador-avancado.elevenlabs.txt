@@ -378,7 +378,7 @@
 
 [cheerful, celebrating voice] Isso! Em ordem, a do meio é 10.
 
-[warm, playful voice] O Dedé tem sempre o triplo. A Debinha diz: passar 5 sempre deixa iguais. Vale sempre?
+[warm, playful voice] O Dedé começa com o triplo da Debinha. Ela diz: se ele passar 5 para mim, ficamos iguais. Vale sempre?
 
 [gentle, encouraging voice] Teste 4 no pote da Debinha. Depois procure o que dá certo.
 
@@ -912,7 +912,7 @@
 
 [cheerful, celebrating voice] Isso! 500 menos 236 são 264. E 264 mais 236 volta para 500.
 
-[warm, playful voice] Monte três contas de mais diferentes que dão 500.
+[warm, playful voice] Monte três contas de mais que dão 500. 300 + 200 e 200 + 300 contam como a mesma.
 
 [gentle, encouraging voice] Aumente um número e diminua o outro do mesmo tanto.
 
@@ -952,7 +952,7 @@
 
 [warm, clear voice, reading options slowly] A, doze. B, 20. C, 30. D, 35. E, 60.
 
-[warm, playful voice] Cada figura é um pacote com 5 lápis. Monte as 4 caixas.
+[warm, playful voice] Cada fileira é uma caixa. Cada pacote tem 5 lápis. Monte as 4 caixas.
 
 [gentle, encouraging voice] Primeiro os pacotes, depois os lápis.
 
@@ -1158,7 +1158,7 @@
 
 [cheerful, celebrating voice] Isso! O copo é a metade do pote: precisa do dobro, 12.
 
-[warm, playful voice] Uma trilha tem 2 quilômetros. Lia já andou 1 quilômetro e 400 metros. Quantos metros faltam?
+[warm, playful voice] Uma trilha tem 2 quilômetros. A Debinha já andou 1 quilômetro e 400 metros. Quantos metros faltam?
 
 [warm, clear voice, reading options slowly] A, 160. B, 400. C, 600. D, 1400. E, 1600.
 
@@ -1254,13 +1254,13 @@
 
 [warm, playful voice] Cada fileira é um time, com 3 bolas: uma para cada jogo dele. Cada jogo aparece em duas fileiras.
 
-[gentle, encouraging voice] O jogo de A com B é o mesmo de B com A.
+[gentle, encouraging voice] O jogo do azul com o verde é o mesmo do verde com o azul.
 
 [gentle, encouraging voice] Esses são os jogos de um time só.
 
 [gentle, encouraging voice] Quatro são os times.
 
-[gentle, encouraging voice] Conte assim: A joga com B, C e D. B ainda joga com C e D. C ainda joga com D.
+[gentle, encouraging voice] O azul joga 3 vezes. O jogo do verde com o azul já foi contado. Conte de novo.
 
 [gentle, encouraging voice] Contou cada jogo duas vezes.
 

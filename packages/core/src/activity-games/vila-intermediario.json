@@ -778,7 +778,7 @@
       ["wallet", "Depósito", "Alguém coloca dinheiro"],
       ["plant", "Rendimento", "Ganho pela regra da aplicação"],
       ["calendar", "Prazo", "Quando vou precisar do dinheiro?"],
-      ["shield", "Risco", "O que pode dar errado?"]
+      ["alerta", "Risco", "O que pode dar errado?"]
     ]
   },
   {
@@ -1152,7 +1152,7 @@
         "p": [],
         "cards": [
           ["shop", "CDB", "O banco faz parte do FGC. O CDB segue as regras."],
-          ["shield", "Fundo", "Cota sem garantia do FGC."]
+          ["basket", "Fundo", "Cota sem garantia do FGC."]
         ],
         "ask": "Abra as duas pistas e compare.",
         "q": "Qual pode ter a proteção do FGC?",
@@ -1165,7 +1165,7 @@
         "p": [],
         "cards": [
           ["shop", "Vitrine", "Também vende CDB."],
-          ["shield", "Debênture", "Dívida de uma empresa."]
+          ["factory", "Debênture", "Dívida de uma empresa."]
         ],
         "ask": "Toque nas pistas ou leve a lupa até elas.",
         "q": "O FGC cobre essa debênture comum?",

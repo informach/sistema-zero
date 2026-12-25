@@ -8,16 +8,16 @@ import { ANEL, BALOO_M4, CartasM4, FiguraM4, M4, NUNITO_M4, PalcoM4 } from './m4
 import type { ExploradorGameProps } from './tipos'
 
 /**
- * E15 · As caixas da fábrica (protótipo `E15-Caixas`). R1: os bolinhos da mesa vão para as
+ * E15 · As caixas da fábrica (protótipo `E15-Caixas`). R1: os biscoitos da mesa vão para as
  * bandejas (arrastar ou tocar: vão para a primeira que ainda não tem a conta); com todas certas,
- * aparece a contagem de 6 em 6 e as cartas. R2 e o brinquedo do cartão: o monte de bolinhos, as
+ * aparece a contagem de 6 em 6 e as cartas. R2 e o brinquedo do cartão: o monte de biscoitos, as
  * caixas (tocar no monte guarda um; “Encher a próxima caixa” enche de uma vez) e “mais uma caixa”
  * para os que sobram.
  */
 
 type Config = Extract<FaiscaGameConfig, { mechanic: 'bandejas' }>
 
-function Bolinho({ size }: Readonly<{ size: number | '100%' }>) {
+function Biscoito({ size }: Readonly<{ size: number | '100%' }>) {
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
       <circle cx="20" cy="20" r="17" fill="#e0a25a" stroke="#7a4a1f" strokeWidth="3" />
@@ -54,7 +54,7 @@ function Bandejas({
     onPlay({ ...play, fill, answer: null })
     if (config.total - soma(fill) === 0 && fill.every((n) => n === quantos))
       onSay(
-        `${quantos === 6 ? 'Seis' : quantos} em cada bandeja! Conte de ${quantos} em ${quantos}: ${fill.map((_, i) => (i + 1) * quantos).join(', ')}. Quantos bolinhos ao todo?`,
+        `${quantos === 6 ? 'Seis' : quantos} em cada bandeja! Conte de ${quantos} em ${quantos}: ${fill.map((_, i) => (i + 1) * quantos).join(', ')}. Quantos biscoitos ao todo?`,
       )
   }
   function tocar() {
@@ -74,11 +74,11 @@ function Bandejas({
 
   return (
     <PalcoM4 className="@container/band">
-      {/* Estreito (celular): bolinhos maiores e as quatro bandejas numa fila, mais estreitas. */}
+      {/* Estreito (celular): biscoitos maiores e as quatro bandejas numa fila, mais estreitas. */}
       <div className="flex flex-col items-center gap-5">
         <div
           role="group"
-          aria-label={conta ? 'Quantos bolinhos ao todo?' : `Mesa com ${naMesa} bolinhos`}
+          aria-label={conta ? 'Quantos biscoitos ao todo?' : `Mesa com ${naMesa} biscoitos`}
           className={cn('w-full rounded-3xl px-4 pt-2 pb-3', marks.has('mesa') && 'fg-wrong')}
           style={{
             background: M4.madeira,
@@ -92,7 +92,7 @@ function Bandejas({
                 className="w-[420px] max-w-full"
                 style={{ ...BALOO_M4, fontSize: 40, color: M4.funda }}
               >
-                Quantos bolinhos ao todo?
+                Quantos biscoitos ao todo?
               </span>
               <CartasM4
                 options={config.options ?? []}
@@ -105,17 +105,17 @@ function Bandejas({
           ) : (
             <>
               <span style={{ ...NUNITO_M4, fontSize: 18, color: M4.madeiraTexto }}>
-                Mesa: {naMesa} bolinhos
+                Mesa: {naMesa} biscoitos
               </span>
               <div className="flex flex-wrap gap-x-1.5 gap-y-1">
                 {Array.from({ length: naMesa }, (_, i) => {
-                  const ligar = drag.bind(`bolinho-${i}`, disabled)
+                  const ligar = drag.bind(`biscoito-${i}`, disabled)
                   return (
                     <button
-                      // biome-ignore lint/suspicious/noArrayIndexKey: bolinhos iguais
+                      // biome-ignore lint/suspicious/noArrayIndexKey: biscoitos iguais
                       key={i}
                       type="button"
-                      aria-label="Bolinho da mesa"
+                      aria-label="Biscoito da mesa"
                       disabled={disabled}
                       onClick={drag.tap(tocar)}
                       onPointerDown={ligar.onPointerDown}
@@ -126,7 +126,7 @@ function Bandejas({
                       style={ligar.style}
                     >
                       <span className="size-14 @max-[1083px]/band:size-[70px]">
-                        <Bolinho size="100%" />
+                        <Biscoito size="100%" />
                       </span>
                     </button>
                   )
@@ -146,7 +146,7 @@ function Bandejas({
                   <button
                     type="button"
                     data-fg-drop={`bandeja-${k}`}
-                    aria-label={`Bandeja ${k + 1}: ${n} bolinhos`}
+                    aria-label={`Bandeja ${k + 1}: ${n} biscoitos`}
                     disabled={disabled}
                     onClick={() => (naMesa > 0 ? por(k) : undefined)}
                     className={cn('absolute inset-0 rounded-[26px]', ruim && 'fg-wrong')}
@@ -171,11 +171,11 @@ function Bandejas({
                     <span className="absolute top-[70px] left-[22px] grid grid-cols-[repeat(3,50px)] gap-x-5 @max-[1083px]/band:top-[46px] @max-[1083px]/band:left-[18px] @max-[1083px]/band:grid-cols-[repeat(2,40px)] @max-[1083px]/band:gap-x-1.5 @max-[1083px]/band:gap-y-0.5">
                       {Array.from({ length: n }, (_, i) => (
                         <span
-                          // biome-ignore lint/suspicious/noArrayIndexKey: bolinhos iguais
+                          // biome-ignore lint/suspicious/noArrayIndexKey: biscoitos iguais
                           key={i}
                           className="size-[50px] @max-[1083px]/band:size-10"
                         >
-                          <Bolinho size="100%" />
+                          <Biscoito size="100%" />
                         </span>
                       ))}
                     </span>
@@ -183,7 +183,7 @@ function Bandejas({
                   {n > 0 && !conta ? (
                     <button
                       type="button"
-                      aria-label={`Tirar um bolinho da bandeja ${k + 1}`}
+                      aria-label={`Tirar um biscoito da bandeja ${k + 1}`}
                       disabled={disabled}
                       onClick={() => tirar(k)}
                       className="absolute top-2 right-2 grid size-[58px] @max-[1083px]/band:hidden place-items-center rounded-[18px] bg-white active:translate-y-1"
@@ -214,7 +214,7 @@ function Bandejas({
                     {n > 0 && !conta ? (
                       <button
                         type="button"
-                        aria-label={`Tirar um bolinho da bandeja ${k + 1}`}
+                        aria-label={`Tirar um biscoito da bandeja ${k + 1}`}
                         disabled={disabled}
                         onClick={() => tirar(k)}
                         className="hidden size-[72px] place-items-center rounded-[20px] bg-white active:translate-y-1 @max-[1083px]/band:grid"
@@ -279,7 +279,7 @@ function Caixas({
   function guardar(quantos: number) {
     if (disabled) return
     if (sobra === 0) {
-      onSay('Todos os bolinhos já estão guardados.')
+      onSay('Todos os biscoitos já estão guardados.')
       return
     }
     if (atual < 0) {
@@ -312,7 +312,7 @@ function Caixas({
         <div className="flex w-[300px] flex-col gap-4 @max-[1051px]/caixa:w-auto @max-[1051px]/caixa:flex-row @max-[1051px]/caixa:items-stretch">
           <button
             type="button"
-            aria-label={`Monte com ${sobra} bolinhos. Toque para guardar um.`}
+            aria-label={`Monte com ${sobra} biscoitos. Toque para guardar um.`}
             disabled={disabled}
             onClick={() => guardar(1)}
             className={cn(
@@ -330,12 +330,12 @@ function Caixas({
               className="absolute top-2.5 left-[18px]"
               style={{ ...NUNITO_M4, fontSize: 22, color: M4.madeiraTexto }}
             >
-              Bolinhos: {sobra}
+              Biscoitos: {sobra}
             </span>
             <span className="absolute top-[52px] left-[30px] grid grid-cols-[repeat(5,42px)] gap-x-2 gap-y-3 @max-[1051px]/caixa:left-[18px] @max-[1051px]/caixa:grid-cols-[repeat(6,42px)] @max-[1051px]/caixa:gap-y-1.5">
               {Array.from({ length: sobra }, (_, i) => (
-                // biome-ignore lint/suspicious/noArrayIndexKey: bolinhos iguais
-                <Bolinho key={i} size={42} />
+                // biome-ignore lint/suspicious/noArrayIndexKey: biscoitos iguais
+                <Biscoito key={i} size={42} />
               ))}
             </span>
           </button>
@@ -384,7 +384,7 @@ function Caixas({
                     >
                       {j < q ? (
                         <span className="absolute inset-0 grid place-items-center">
-                          <Bolinho size={34} />
+                          <Biscoito size={34} />
                         </span>
                       ) : null}
                     </span>
@@ -445,24 +445,24 @@ export function BandejasGame(props: ExploradorGameProps<'bandejas'>) {
   return props.config.ask === 'todos' ? <Bandejas {...props} /> : <Caixas {...props} />
 }
 
-/** O cartão: os bolinhos soltos e uma caixa vazia. */
+/** O cartão: os biscoitos soltos e uma caixa vazia. */
 export function bandejasFigura(config: Config) {
   const n = Math.min(config.total, 27)
   const cap = config.size
   return (
     <FiguraM4
-      label={`${config.total} bolinhos soltos e uma caixa vazia de ${cap} lugares.`}
-      pergunta={`${config.total} bolinhos em caixas de ${cap}. Quantas caixas, no mínimo?`}
+      label={`${config.total} biscoitos soltos e uma caixa vazia de ${cap} lugares.`}
+      pergunta={`${config.total} biscoitos em caixas de ${cap}. Quantas caixas, no mínimo?`}
     >
       <g stroke="#7a4a1f" strokeWidth="3" fill="#e0a25a">
         {Array.from({ length: n }, (_, i) => (
-          // biome-ignore lint/suspicious/noArrayIndexKey: bolinhos iguais
+          // biome-ignore lint/suspicious/noArrayIndexKey: biscoitos iguais
           <circle key={i} cx={90 + (i % 9) * 60} cy={110 + Math.floor(i / 9) * 66} r="24" />
         ))}
       </g>
       <g fill="#5a3214">
         {Array.from({ length: n }, (_, i) => (
-          // biome-ignore lint/suspicious/noArrayIndexKey: bolinhos iguais
+          // biome-ignore lint/suspicious/noArrayIndexKey: biscoitos iguais
           <g key={i}>
             <circle cx={84 + (i % 9) * 60} cy={104 + Math.floor(i / 9) * 66} r="3" />
             <circle cx={96 + (i % 9) * 60} cy={116 + Math.floor(i / 9) * 66} r="3" />
@@ -478,7 +478,7 @@ export function bandejasFigura(config: Config) {
         fontSize="24"
         fill="#46536e"
       >
-        {config.total} bolinhos
+        {config.total} biscoitos
       </text>
       <rect
         x="720"

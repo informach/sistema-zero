@@ -1570,11 +1570,11 @@
 
 [warm, curious voice] Tesouro Reserva e condições próprias
 
-[warm, curious voice] Confira as regras de cada título. O prazo para pedir um resgate pode ser diferente do prazo para receber o dinheiro.
+[warm, curious voice] O Tesouro Reserva rende a Selic e o preço não cai no resgate. Serve para o dinheiro que pode ser preciso a qualquer hora.
 
-[warm, curious voice] Se o sistema pausa às 13h e o pedido precisa ser feito até as 14h, confira o horário de reabertura.
+[warm, curious voice] O Tesouro Reserva faz uma pausa curta por dia, de madrugada. Quem precisa do dinheiro nessa hora pede antes.
 
-[warm, curious voice] Separe o horário do pedido do horário do recebimento.
+[warm, curious voice] 1h10 vem antes ou depois do fim da pausa?
 
 [warm, curious voice] Leia o bilhete. Durante a janela, o envio está suspenso.
 
@@ -1590,73 +1590,73 @@
 
 [warm, curious voice] Pausa. Manutenção
 
-[warm, curious voice] 12h30. Serviço aberto. Avanço de novo.
+[warm, curious voice] 22h30. Serviço aberto. Avanço de novo.
 
-[warm, curious voice] 13h00. Em manutenção. Vou voltar um passo.
+[warm, curious voice] 23h00. Serviço aberto. Vou voltar um passo.
 
 [warm, curious voice] Hora do pedido
 
-[warm, curious voice] 12h00
+[warm, curious voice] 22h00
 
-[warm, curious voice] Os horários são fictícios.
+[warm, curious voice] A pausa acontece uma vez por dia.
 
-[warm, curious voice] 0 minutos após o meio-dia
+[warm, curious voice] 0 minutos depois das 22h
 
 [warm, curious voice] Serviço aberto
 
-[warm, curious voice] Às 14h30 o serviço estará aberto?
+[warm, curious voice] À meia-noite e meia o serviço estará aberto?
 
-[warm, curious voice] 12h30
+[warm, curious voice] 22h30
 
-[warm, curious voice] 30 minutos após o meio-dia
+[warm, curious voice] 30 minutos depois das 22h
 
-[warm, curious voice] 13h00
+[warm, curious voice] 23h00
 
-[warm, curious voice] 60 minutos após o meio-dia
+[warm, curious voice] 60 minutos depois das 22h
+
+[warm, curious voice] 23h30
+
+[warm, curious voice] 90 minutos depois das 22h
+
+[warm, curious voice] 0h00
+
+[warm, curious voice] 120 minutos depois das 22h
 
 [warm, curious voice] Em manutenção
 
-[warm, curious voice] 13h30
+[warm, curious voice] 0h30
 
-[warm, curious voice] 90 minutos após o meio-dia
+[warm, curious voice] 150 minutos depois das 22h
 
-[warm, curious voice] 14h00
+[warm, curious voice] 1h00
 
-[warm, curious voice] 120 minutos após o meio-dia
+[warm, curious voice] 180 minutos depois das 22h
 
-[warm, curious voice] 14h30
+[warm, curious voice] 1h30
 
-[warm, curious voice] 150 minutos após o meio-dia
+[warm, curious voice] 210 minutos depois das 22h
 
-[warm, curious voice] 15h00
+[warm, curious voice] 2h00
 
-[warm, curious voice] 180 minutos após o meio-dia
+[warm, curious voice] 240 minutos depois das 22h
 
-[warm, curious voice] 15h30
+[warm, curious voice] 2h30
 
-[warm, curious voice] 210 minutos após o meio-dia
+[warm, curious voice] 270 minutos depois das 22h
 
-[warm, curious voice] 16h00
+[warm, curious voice] 3h00
 
-[warm, curious voice] 240 minutos após o meio-dia
-
-[warm, curious voice] 16h30
-
-[warm, curious voice] 270 minutos após o meio-dia
-
-[warm, curious voice] 17h00
-
-[warm, curious voice] 300 minutos após o meio-dia
+[warm, curious voice] 300 minutos depois das 22h
 
 [warm, curious voice] O pedido está dentro da pausa.
 
 [warm, curious voice] É preciso procurar outro horário disponível.
 
-[warm, curious voice] A disponibilidade ampla elimina a manutenção.
+[warm, curious voice] Quem abre todos os dias não tem pausa.
 
 [warm, curious voice] LCI e LCA
 
-[warm, curious voice] LCI se liga ao setor imobiliário. LCA, ao agronegócio, como títulos de instituições financeiras.
+[warm, curious voice] LCI ajuda a financiar imóveis. LCA ajuda a financiar o agronegócio. Quem compra espera pelo menos 6 meses e não paga imposto de renda sobre o ganho.
 
 [warm, curious voice] Quem compra uma LCA tem um direito de crédito perante o emissor. O título não dá a propriedade de uma fazenda.
 
@@ -1682,11 +1682,13 @@
 
 [warm, curious voice] Uma LCI dá a propriedade da casa?
 
-[warm, curious voice] Lia tem um título de crédito.
+[warm, curious voice] Helena tem um título de crédito.
 
-[warm, curious voice] Leo tem a propriedade do imóvel.
+[warm, curious voice] Júlio tem a propriedade do imóvel.
 
-[warm, curious voice] Lia pode morar na casa por ter comprado a LCI.
+[warm, curious voice] Helena pode morar na casa por ter comprado a LCI.
+
+[warm, curious voice] Tire do CDB os 20% de imposto. Depois compare com a LCI.
 
 [warm, curious voice] RDC, RDB e mecanismos de proteção
 
@@ -3304,19 +3306,29 @@
 
 [warm, curious voice] Disponível. Recurso liberado.
 
-[warm, curious voice] Nesta simulação do Tesouro Reserva há pausa das 13h às 15h. São 12h e cada passo vale meia hora.
+[warm, curious voice] Confira as regras de cada título. O prazo para pedir um resgate pode ser diferente do prazo para receber o dinheiro.
 
-[warm, curious voice] Encontre o primeiro horário de volta após a pausa.
+[warm, curious voice] São 22h. O Tesouro Reserva para à meia-noite. Qual é o primeiro horário de volta?
 
-[warm, curious voice] Às 15h a janela reabre neste cenário.
+[warm, curious voice] Avance de meia em meia hora até o serviço abrir de novo.
 
-[warm, curious voice] No simulador do Tesouro Reserva há manutenção das 13h às 15h. A turma quer pedir resgate às 14h.
+[warm, curious voice] Passe da meia-noite e leia o aviso de cada horário. Quando ele volta a dizer que está aberto?
 
-[warm, curious voice] Sim, se o serviço voltou. Confira também quando o dinheiro chega.
+[warm, curious voice] À 1h o serviço volta. A pausa durou uma hora.
 
-[warm, curious voice] A pausa termina às 15h. Um pedido às 15h10 pode ser feito?
+[warm, curious voice] O Tesouro Reserva funciona todos os dias e só para da meia-noite à 1h.
 
-[warm, curious voice] Sim, e isso garante o dinheiro antes das 14h.
+[warm, curious voice] O Tesouro Reserva para da meia-noite à 1h. A turma quer pedir o resgate à meia-noite e meia.
+
+[warm, curious voice] Meia-noite e meia fica dentro ou fora da pausa?
+
+[warm, curious voice] À 1h10 o serviço já voltou. O dinheiro do Tesouro Reserva cai por Pix.
+
+[warm, curious voice] A pausa termina à 1h. Um pedido à 1h10 pode ser feito?
+
+[warm, curious voice] Sim. O serviço já voltou, e o dinheiro cai por Pix.
+
+[warm, curious voice] Sim, e isso garante o dinheiro antes da 1h.
 
 [warm, curious voice] Só no dia seguinte, mesmo com o serviço aberto.
 
@@ -3324,17 +3336,21 @@
 
 [warm, curious voice] LCA. Crédito do agro.
 
+[warm, curious voice] LCI se liga ao setor imobiliário. LCA, ao agronegócio. As duas são títulos de instituições financeiras.
+
 [warm, curious voice] O clube comprou uma LCI. Que documento expressa sua posição?
 
-[warm, curious voice] Lia comprou uma LCI emitida por um banco. Leo comprou uma casa com escritura registrada.
+[warm, curious voice] Helena comprou uma LCI emitida por um banco. Júlio comprou uma casa com escritura registrada.
 
-[warm, curious voice] O setor de referência passa a ser o agronegócio. Continua sendo crédito.
+[warm, curious voice] No CDB, 20% de R$ 45 são R$ 9 de imposto, e sobram R$ 36. A LCI deixou R$ 40.
 
-[warm, curious voice] O que muda se Lia adquirir uma LCA?
+[warm, curious voice] Em 9 meses, a LCI rendeu R$ 40, sem imposto. O CDB rendeu R$ 45 e paga 20% de imposto sobre o ganho. Qual deixou mais dinheiro?
 
-[warm, curious voice] Ela se torna dona de uma fazenda.
+[warm, curious voice] O CDB, com R$ 45.
 
-[warm, curious voice] Ela se torna acionista do banco.
+[warm, curious voice] Os dois deixaram o mesmo.
+
+[warm, curious voice] A LCI, com R$ 40.
 
 [warm, curious voice] Uma família compara dois recibos e quer localizar a garantia cooperativa.
 

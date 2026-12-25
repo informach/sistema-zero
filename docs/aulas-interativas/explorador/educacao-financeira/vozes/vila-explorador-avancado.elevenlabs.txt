@@ -706,19 +706,23 @@
 
 [warm, playful voice] Some os pagamentos de todos os meses.
 
-[warm, playful voice] Reserve o gasto de amanhã. Teste o pagamento à vista.
+[warm, playful voice] Some as duas parcelas de 4. Depois reserve o gasto de amanhã e teste a compra à vista.
 
-[warm, playful voice] Qual opção custa menos no total?
+[warm, playful voice] O que custa menos no total: 7 à vista ou as parcelas?
 
-[warm, playful voice] Compare o preço à vista com o que sobra depois de reservar.
+[warm, playful voice] Some as duas parcelas de 4. Compare esse total com 7.
 
 [warm, playful voice] À vista custa menos, mas deixa menos de 4 para amanhã.
+
+[warm, playful voice] Reserve o gasto de amanhã. Teste o pagamento à vista.
 
 [warm, playful voice] Se pagar 7, quanto falta para guardar 4?
 
 [warm, playful voice] 2 moedas
 
 [warm, playful voice] 1 moeda
+
+[warm, playful voice] Compare o preço à vista com o que sobra depois de reservar.
 
 [warm, playful voice] Sobram 3 se pagar 7. É preciso rever o plano antes de comprar.
 

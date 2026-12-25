@@ -7304,8 +7304,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Nesta simulação do Tesouro Reserva há pausa das 13h às 15h. São 12h e cada passo vale meia hora.",
-                    "hints": ["Separe o horário do pedido do horário do recebimento."],
+                    "prompt": "São 22h. O Tesouro Reserva para à meia-noite. Qual é o primeiro horário de volta?",
+                    "hints": [
+                      "Passe da meia-noite e leia o aviso de cada horário. Quando ele volta a dizer que está aberto?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -7319,8 +7321,8 @@
                       "prediction": "Não",
                       "accepted": [[6]],
                       "reason": -1,
-                      "explanation": "Às 15h a janela reabre neste cenário.",
-                      "lesson": "Separe o horário do pedido do horário do recebimento."
+                      "explanation": "À 1h o serviço volta. A pausa durou uma hora.",
+                      "lesson": "O Tesouro Reserva funciona todos os dias e só para da meia-noite à 1h."
                     }
                   }
                 },
@@ -7342,8 +7344,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No simulador do Tesouro Reserva há manutenção das 13h às 15h. A turma quer pedir resgate às 14h.",
-                    "hints": ["Separe o horário do pedido do horário do recebimento."],
+                    "prompt": "O Tesouro Reserva para da meia-noite à 1h. A turma quer pedir o resgate à meia-noite e meia.",
+                    "hints": ["Meia-noite e meia fica dentro ou fora da pausa?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -7357,7 +7359,7 @@
                       "accepted": [[1, 1, 0]],
                       "reason": 0,
                       "explanation": "Relatório conferido.",
-                      "lesson": "Sim, se o serviço voltou. Confira também quando o dinheiro chega."
+                      "lesson": "À 1h10 o serviço já voltou. O dinheiro do Tesouro Reserva cai por Pix."
                     }
                   }
                 },
@@ -7510,7 +7512,7 @@
                       "accepted": [[0, 1, 2]],
                       "reason": -1,
                       "explanation": "Você relacionou os três registros ao caso.",
-                      "lesson": "LCI se liga ao setor imobiliário. LCA, ao agronegócio, como títulos de instituições financeiras."
+                      "lesson": "LCI se liga ao setor imobiliário. LCA, ao agronegócio. As duas são títulos de instituições financeiras."
                     }
                   }
                 },
@@ -7548,7 +7550,7 @@
                       "accepted": [[3, 1]],
                       "reason": -1,
                       "explanation": "Você encontrou a alternativa que combina com as pistas.",
-                      "lesson": "LCI se liga ao setor imobiliário. LCA, ao agronegócio, como títulos de instituições financeiras."
+                      "lesson": "LCI se liga ao setor imobiliário. LCA, ao agronegócio. As duas são títulos de instituições financeiras."
                     }
                   }
                 },
@@ -7570,7 +7572,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lia comprou uma LCI emitida por um banco. Leo comprou uma casa com escritura registrada.",
+                    "prompt": "Helena comprou uma LCI emitida por um banco. Júlio comprou uma casa com escritura registrada.",
                     "hints": ["O setor do crédito e a propriedade são relações diferentes."],
                     "kind": "faisca_game",
                     "config": {
@@ -7585,7 +7587,7 @@
                       "accepted": [[1, 1, 0]],
                       "reason": 2,
                       "explanation": "Relatório conferido.",
-                      "lesson": "O setor de referência passa a ser o agronegócio. Continua sendo crédito."
+                      "lesson": "No CDB, 20% de R$ 45 são R$ 9 de imposto, e sobram R$ 36. A LCI deixou R$ 40."
                     }
                   }
                 },

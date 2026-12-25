@@ -128,9 +128,9 @@
       {
         "mechanic": "fin_construtor",
         "accepted": [[2, 2, 1]],
-        "reason": 0,
+        "reason": 1,
         "explanation": "A loja B custa R$ 3 a menos. Você comparou as duas compras completas.",
-        "lesson": "B, por R$ 3."
+        "lesson": "A, por R$ 2. A loja A passa a custar R$ 90, e a B continua em R$ 92."
       }
     ]
   },

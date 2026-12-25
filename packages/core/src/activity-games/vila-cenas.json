@@ -13,7 +13,7 @@
         "ask": "Coloque a maçã na cesta e veja a carteira.",
         "q": "Quantas moedas sobraram?",
         "opts": ["4", "5", "3"],
-        "hint": "Toque de novo para devolver. Compare a etiqueta com a carteira."
+        "hint": "A maçã custa 2. Na carteira havia 6 moedas. Conte as que ficaram."
       },
       {
         "mode": "change",
@@ -422,7 +422,7 @@
       {
         "mode": "parts",
         "p": [5, 2, 3],
-        "ask": "Vire cada mês e junte as parcelas.",
+        "ask": "Toque em Somar parcela até pagar todos os meses.",
         "q": "Quanto custa parcelado?",
         "opts": ["7", "5", "6"],
         "hint": "Conte todas as parcelas, mesmo as que serão pagas depois."
@@ -430,7 +430,7 @@
       {
         "mode": "parts",
         "p": [8, 3, 3],
-        "ask": "Vire cada mês e junte as parcelas.",
+        "ask": "Toque em Somar parcela até pagar todos os meses.",
         "q": "Quanto custa parcelado?",
         "opts": ["9", "10", "8"],
         "hint": "Conte todas as parcelas, mesmo as que serão pagas depois."
@@ -438,7 +438,7 @@
       {
         "mode": "parts",
         "p": [10, 4, 3],
-        "ask": "Vire cada mês e junte as parcelas.",
+        "ask": "Toque em Somar parcela até pagar todos os meses.",
         "q": "Quanto a mais que à vista?",
         "opts": ["1", "2", "3", "4", "0"],
         "hint": "Conte todas as parcelas, mesmo as que serão pagas depois."

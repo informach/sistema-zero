@@ -688,13 +688,13 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'O passeio é num dia seguido ao sábado. Marque TODOS os dias que podem ser.',
-        'Seguidos quer dizer um do lado do outro. Olhe os dois lados do sábado.',
+        'O passeio é num dia vizinho do sábado: um dia antes ou um dia depois. Toque nos dois dias que podem ser.',
+        'Ache o sábado. Olhe o dia antes dele e o dia depois dele.',
         { mechanic: 'noites', days: [1, 2, 3, 4, 5, 6, 0, 1], ask: 'vizinhos', today: 5 },
         {
           mechanic: 'noites',
           answer: 0,
-          explanation: 'Isso! Sexta ou domingo: os dois ficam do lado do sábado.',
+          explanation: 'Isso! Sexta vem um dia antes do sábado. Domingo vem um dia depois.',
         },
       ),
       round(
@@ -827,8 +827,8 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     slug: 'as-meias-no-escuro',
     rounds: [
       round(
-        'Monte uma caixa em que PODE sair estrela, mas é IMPOSSÍVEL sair lua. Depois, monte OUTRA caixa.',
-        'Estrela: ponha, mas ponha outra coisa junto. Lua: não ponha.',
+        'Monte uma caixa. A estrela TALVEZ saia. A lua NUNCA sai.',
+        'Ponha uma estrela e mais uma coisa que não seja lua.',
         {
           mechanic: 'sorteio',
           bag: ['estrela', 'lua', 'coracao'],

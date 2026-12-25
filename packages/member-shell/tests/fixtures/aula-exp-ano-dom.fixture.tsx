@@ -128,15 +128,15 @@ async function jogar({ nome, config, solution }: Rodada) {
       break
     }
     case 'grupos':
-      if (quadro.mexe !== 'cada') await contar(0, 'grupos')
-      if (quadro.mexe !== 'grupos') await contar(1, 'em cada grupo')
+      if (quadro.mexe !== 'cada') await contar(0, quadro.nomes?.[0] ?? 'grupos')
+      if (quadro.mexe !== 'grupos') await contar(1, quadro.nomes?.[1] ?? 'em cada grupo')
       break
     case 'partes':
       for (const [i, n] of alvo.entries())
         for (let tem = 0; tem < n; tem++) await toque(`Pôr uma na parte ${i + 1} (tem ${tem})`)
       break
     case 'pintar':
-      for (const i of alvo) await toque(`Parte ${i + 1}`)
+      for (const i of alvo) await toque(quadro.nomes?.[i] ?? `Parte ${i + 1}`)
       break
     case 'malha':
       for (const i of alvo)

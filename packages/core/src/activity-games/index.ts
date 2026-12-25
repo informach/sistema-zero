@@ -9,10 +9,12 @@ export * from './decisoes'
 export { rotaComputacao } from './explorador/aula-computacao'
 export {
   CASAS_DO_ANO,
+  type CenaDoAno,
   DESENHOS_DA_PLANTA,
   jogadaCertaDoAno,
   type QuadroDoAno,
   relogioDigital,
+  valorDosBlocos,
 } from './explorador/aula-exp-ano'
 export * from './explorador-avancado'
 export * from './explorador-basico'

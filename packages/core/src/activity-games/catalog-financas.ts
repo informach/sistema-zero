@@ -232,8 +232,8 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
         },
       ),
       round(
-        'Hora do lanche! Cabem duas coisas. O que mata a fome?',
-        'Pense no que a gente come e bebe no lanche.',
+        'Hora do lanche! Escolha duas coisas para comer ou beber. Doce fica para outra hora.',
+        'Uma coisa é para brincar ou para lanchar? Leve só o que é do lanche.',
         {
           mechanic: 'mochila',
           scene: 'lanche',
@@ -251,11 +251,14 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
           mechanic: 'mochila',
           needs: ['suco', 'maca', 'pao'],
           notes: notes(
-            ['pirulito', 'O pirulito é doce, mas não é lanche que alimenta.'],
+            [
+              'pirulito',
+              'O pirulito é um doce. Doce fica para outra hora. Troque por outra coisa do lanche.',
+            ],
             ['carrinho', 'O carrinho é para brincar, não para o lanche.'],
             ['pipa', 'A pipa fica para depois do lanche.'],
           ),
-          explanation: 'Suco, maçã ou pão: duas coisas que alimentam no lanche.',
+          explanation: 'Isso! Suco, maçã e pão são do lanche. Você levou dois deles.',
         },
       ),
       round(
@@ -420,8 +423,8 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
     ...stop(6, 'agora-ou-depois'),
     rounds: [
       round(
-        'Hoje dá para o pirulito. Esperando um dia, dá para a pipa. Qual você escolhe?',
-        'A pipa custa quatro. Se guardar hoje, amanhã chegam mais duas.',
+        'Você quer a pipa. Ela custa quatro. Hoje é melhor comprar o pirulito ou guardar?',
+        'Hoje você tem duas moedinhas. Amanhã chegam mais duas. Dá para a pipa se você guardar?',
         {
           mechanic: 'cofrinho',
           income: [2, 2],
@@ -433,12 +436,12 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
         },
         {
           mechanic: 'cofrinho',
-          explanation: 'Esperando um dia, as duas de hoje e as duas de amanhã compram a pipa.',
+          explanation: 'Isso! Duas de hoje e duas de amanhã: quatro moedinhas. A pipa é sua!',
         },
       ),
       round(
-        'Amanhã vai chover. O guarda-chuva custa três. E o sorvete de hoje?',
-        'Pense no amanhã: com chuva, o que você vai precisar?',
+        'Amanhã vai chover. Junte três moedinhas para o guarda-chuva.',
+        'Hoje você tem duas moedinhas. Amanhã chega mais uma. Guarde as de hoje.',
         {
           mechanic: 'cofrinho',
           income: [2, 1],
@@ -450,12 +453,13 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
         },
         {
           mechanic: 'cofrinho',
-          explanation: 'Guardando o sorvete de hoje, amanhã dá para o guarda-chuva da chuva.',
+          explanation:
+            'Isso! Duas de hoje e uma de amanhã: três moedinhas. Você não vai se molhar!',
         },
       ),
       round(
-        'Três dias até a festa! O bolo custa quatro. Cuidado: no caminho tem pirulito e sorvete.',
-        'Uma, mais uma, mais duas. Se gastar no caminho, o bolo chega?',
+        'A festa é no terceiro dia. Junte quatro moedinhas para o bolo.',
+        'Guarde um dia de cada vez. Conte as moedinhas do cofrinho.',
         {
           mechanic: 'cofrinho',
           income: [1, 1, 2],

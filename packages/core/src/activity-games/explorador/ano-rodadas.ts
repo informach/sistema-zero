@@ -1,6 +1,6 @@
 import type { AnoFigura, FaiscaCardOption } from '../comum'
 import type { FaiscaGameConfig, FaiscaGameSolution } from '../schemas'
-import type { QuadroDoAno } from './aula-exp-ano'
+import type { CenaDoAno, QuadroDoAno } from './aula-exp-ano'
 
 /**
  * Atalhos para escrever as rodadas do conteúdo do ano (aulas e catálogos). Só o gerador, os testes
@@ -18,7 +18,13 @@ type Extra = Readonly<{
   certo?: readonly number[]
   porItem?: readonly string[]
   aceita?: readonly (readonly number[])[]
-  cartao?: Readonly<{ brinquedo: string; opcoes: readonly AlternativaDoCartao[] }>
+  outroJeito?: readonly (readonly number[])[]
+  cartao?: Readonly<{
+    brinquedo: string
+    opcoes: readonly AlternativaDoCartao[]
+    /** O que o cartão mostra parado, com os dados da pergunta. */
+    cena?: CenaDoAno
+  }>
 }>
 
 function certa(alternativas: readonly (readonly [unknown, string])[]) {
@@ -39,7 +45,7 @@ const opcao = (resposta: AlternativaDoCartao[0]): FaiscaCardOption =>
 export function rodadaDoAno(
   quadro: QuadroDoAno,
   explanation: string,
-  { depois, cartas, certo, porItem, aceita, cartao }: Extra = {},
+  { depois, cartas, certo, porItem, aceita, outroJeito, cartao }: Extra = {},
 ): Readonly<{ config: FaiscaGameConfig; solution: FaiscaGameSolution }> {
   return {
     config: {
@@ -47,6 +53,7 @@ export function rodadaDoAno(
       quadro,
       ...(depois ? { depois } : {}),
       ...(cartas ? { cartas: cartas.map(([texto]) => texto) } : {}),
+      ...(cartao?.cena ? { cena: cartao.cena } : {}),
       ...(cartao
         ? { card: { options: cartao.opcoes.map(([r]) => opcao(r)), toyPrompt: cartao.brinquedo } }
         : {}),
@@ -56,6 +63,7 @@ export function rodadaDoAno(
       ...(certo ? { certo } : {}),
       ...(porItem ? { porItem } : {}),
       ...(aceita ? { aceita } : {}),
+      ...(outroJeito ? { outroJeito } : {}),
       ...(cartas ? { resposta: certa(cartas), porques: cartas.map(([, porque]) => porque) } : {}),
       explanation,
       ...(cartao

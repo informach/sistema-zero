@@ -418,11 +418,11 @@
 
 [cheerful, celebrating voice] Isso! O triângulo vale 100. A bola vale 40.
 
-[warm, playful voice] Vamos pôr TODOS os bolinhos em pratos de 6. Quantos pratos ficam cheios? Primeiro toque nas caixas.
+[warm, playful voice] Vamos pôr TODOS os biscoitos em pratos de 6. Quantos pratos ficam cheios? Primeiro toque nas caixas.
 
 [gentle, encouraging voice] Primeiro abra as caixas e conte tudo.
 
-[cheerful, celebrating voice] 29 bolinhos: 4 pratos cheios e sobram 5.
+[cheerful, celebrating voice] 29 biscoitos: 4 pratos cheios e sobram 5.
 
 [warm, playful voice] O auditório tem 6 fileiras de 8 cadeiras. Vêm 50 crianças. Sobram ou faltam cadeiras? Quantas?
 
@@ -884,7 +884,7 @@
 
 [warm, clear voice, reading options slowly] A, sair o 6. B, sair o 7. C, sair um número par. D, sair 1 ou 2. E, sair menos que 6.
 
-[warm, playful voice] Cada parte é uma face do dado. Pinte as que são menores que 6.
+[warm, playful voice] Estas são as 6 faces do dado. Pinte as que são menores que 6.
 
 [gentle, encouraging voice] Conte quantas faces servem em cada caso.
 

@@ -27,7 +27,7 @@ import type { ExploradorGameProps } from './tipos'
 
 /**
  * I15 · Agrupar e repartir (protótipos `I15-Agrupar` e `I15-Agrupar-celular`). Sem Conferir: tudo
- * se decide nas cartas e no brinquedo. R1: tocar em cada caixa (e nos soltos) leva os bolinhos
+ * se decide nas cartas e no brinquedo. R1: tocar em cada caixa (e nos soltos) leva os biscoitos
  * para a mesa e o contador acende verde ao chegar a 29 (a etapa 1); depois tocar num prato vazio
  * põe 6 (ou arrastar da mesa); as cartas dizem quantos pratos ficam cheios. R2: o auditório,
  * tocar numa fileira conta de 8 em 8; “Sobram/Faltam” e a carta (confere com as duas). Brinquedo
@@ -36,7 +36,7 @@ import type { ExploradorGameProps } from './tipos'
 
 type Config = FaiscaGameConfigOf<'agrupar'>
 
-function Bolinho({ size }: Readonly<{ size: number }>) {
+function Biscoito({ size }: Readonly<{ size: number }>) {
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" className="block">
       <path
@@ -202,7 +202,7 @@ function PratosGame({
   const falarContagem = (agora: number, pre: string) =>
     onSay(
       agora === total
-        ? `${total} bolinhos na mesa! Agora encha pratos de ${prato}.`
+        ? `${total} biscoitos na mesa! Agora encha pratos de ${prato}.`
         : `${pre}${agora}.`,
     )
   function abrir(i: number) {
@@ -229,7 +229,7 @@ function PratosGame({
     const atual = play.pratos[k] ?? 0
     if (atual) {
       onPlay({ ...play, pratos: play.pratos.map((v, i) => (i === k ? 0 : v)) })
-      onSay('Os bolinhos voltaram para a mesa.')
+      onSay('Os biscoitos voltaram para a mesa.')
       return
     }
     if (!mesa) {
@@ -263,7 +263,7 @@ function PratosGame({
       if (!target.startsWith('prato-')) return
       const k = Number(target.slice(6))
       if (play.pratos[k]) {
-        onSay('Esse prato já tem bolinhos.')
+        onSay('Esse prato já tem biscoitos.')
         return
       }
       encher(k)
@@ -287,10 +287,10 @@ function PratosGame({
               solto
                 ? aberta
                   ? `Os ${soltos} soltos já estão na mesa`
-                  : `${soltos} bolinhos soltos: toque para pôr na mesa`
+                  : `${soltos} biscoitos soltos: toque para pôr na mesa`
                 : aberta
                   ? 'Caixa aberta, vazia'
-                  : `Caixa com ${porCaixa} bolinhos: toque para abrir`
+                  : `Caixa com ${porCaixa} biscoitos: toque para abrir`
             }
             disabled={disabled}
             onClick={() => (solto ? abrirSoltos() : abrir(i))}
@@ -391,7 +391,7 @@ function PratosGame({
           }}
         />
         <span style={{ ...BALOO4, fontSize: L.contFs, color: I4.funda }}>
-          {etapa1 ? `Etapa 1 pronta: ${total} bolinhos!` : `Contei: ${contei}`}
+          {etapa1 ? `Etapa 1 pronta: ${total} biscoitos!` : `Contei: ${contei}`}
         </span>
       </div>
       {(() => {
@@ -406,21 +406,21 @@ function PratosGame({
         return (
           <button
             type="button"
-            aria-label={`Mesa com ${mesa} bolinhos. Toque ou arraste para um prato.`}
+            aria-label={`Mesa com ${mesa} biscoitos. Toque ou arraste para um prato.`}
             disabled={disabled}
             {...bound}
             onClick={drag.tap(tocarMesa)}
           >
             {Array.from({ length: mesa }, (_, i) => (
               <span
-                // biome-ignore lint/suspicious/noArrayIndexKey: bolinhos iguais
+                // biome-ignore lint/suspicious/noArrayIndexKey: biscoitos iguais
                 key={i}
                 style={em(
                   L.mcup.ox + (i % L.mcup.cols) * L.mcup.gx,
                   L.mcup.oy + Math.floor(i / L.mcup.cols) * L.mcup.gy,
                 )}
               >
-                <Bolinho size={L.mcup.s} />
+                <Biscoito size={L.mcup.s} />
               </span>
             ))}
             <span
@@ -479,14 +479,14 @@ function PratosGame({
             />
             {Array.from({ length: q }, (_, i) => (
               <span
-                // biome-ignore lint/suspicious/noArrayIndexKey: bolinhos iguais
+                // biome-ignore lint/suspicious/noArrayIndexKey: biscoitos iguais
                 key={i}
                 style={em(
                   L.pcup.ox + (i % 3) * L.pcup.gx,
                   L.pcup.oy + Math.floor(i / 3) * L.pcup.gy,
                 )}
               >
-                <Bolinho size={L.pcup.s} />
+                <Biscoito size={L.pcup.s} />
               </span>
             ))}
             {q ? (

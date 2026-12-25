@@ -27,6 +27,7 @@ const icons = {
   kite: 'pipa',
   umbrella: 'guardachuva',
   shop: 'bolsa',
+  store: 'loja',
   share: 'acao',
   wallet: 'carteira',
   basket: 'cesta',
@@ -56,6 +57,7 @@ const names: Record<string, string> = {
   candy: 'Doce',
   umbrella: 'Guarda-chuva',
   shop: 'Bolsa',
+  store: 'Lojinha',
   share: 'Ação',
 }
 const extra: Record<string, ReactNode> = {
@@ -550,12 +552,12 @@ export function MesaDecisao({
       break
     }
     case 'need':
-      head = <strong>{round === 3 ? 'Na saída da escola' : 'Na mochila de Lia'}</strong>
+      head = <strong>{round === 3 ? 'Na saída da escola' : 'Na mochila da Debinha'}</strong>
       body = (
         <>
           <div className="col">
             {face('lia', 7)}
-            <h2>Lia</h2>
+            <h2>Debinha</h2>
             {round === 1 && (
               <div className="row">
                 {face('ball', 2.8)}
@@ -812,7 +814,7 @@ export function MesaDecisao({
       )
       body = (
         <>
-          {source('lia', 'Lia', chips(ready ? 0 : 1, 1, 2.8))}
+          {source('lia', 'Debinha', chips(ready ? 0 : 1, 1, 2.8))}
           {arrow}
           {both.map((i) =>
             tile(
@@ -891,7 +893,7 @@ export function MesaDecisao({
         <>
           <div className="tile">
             {face('lia', 5.3)}
-            <h2>Lia</h2>
+            <h2>Debinha</h2>
             {a ? face('share', 3.7) : chips(s.initial, s.initial, 1.6)}
           </div>
           {tile(
@@ -905,7 +907,7 @@ export function MesaDecisao({
           )}
           <div className="tile">
             {face('leo', 5.3)}
-            <h2>Léo</h2>
+            <h2>Dedé</h2>
             {a ? chips(s.initial, s.initial, 1.6) : face('share', 3.7)}
           </div>
         </>

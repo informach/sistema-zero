@@ -36,7 +36,8 @@
         "example": [["inc", 1, 1], ["inc", 0, 1], ["inc", 0, -1]],
         "labels": [1, 2, 5],
         "visual": { "p": 9, "a": "juice", "item": "suco" },
-        "ask": "Você só tem R$ 8. Dá para levar o suco de R$ 9?",
+        "cue": "Conte até 9. Os R$ 8 chegam lá?",
+        "ask": "Agora imagine outra carteira, com só R$ 8. Dá para levar o suco de R$ 9?",
         "proof": [
           "Sim, pois escolhi o suco mais barato.",
           "Ainda falta R$ 1, mesmo trocando as notas.",
@@ -173,7 +174,7 @@
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "example": [["flip", 0], ["flip", 1], ["flip", 0]],
         "visual": {
-          "arr": [[20, "Venda de sucos", "juice"], [-7, "Copos", "basket"], [-3, "Gelo", "ice"]]
+          "arr": [[20, "Venda de sucos", "juice"], [-7, "Copos", "basket"], [-3, "Frutas", "apple"]]
         }
       },
       {
@@ -188,7 +189,7 @@
           "arr": [
             [32, "Venda de sucos", "juice"],
             [-15, "Copos", "basket"],
-            [-6, "Gelo", "ice"],
+            [-6, "Frutas", "apple"],
             [5, "Venda de ontem", "clock"]
           ]
         },
@@ -688,7 +689,7 @@
   {
     "title": "Plano do cofrinho",
     "img": "pig",
-    "scenes": ["car", "Viagem amanhã", "clock", "Espera de 1 mês"],
+    "scenes": ["car", "Passeio amanhã", "clock", "Espera de 1 mês"],
     "rounds": [
       {
         "kind": "split",
@@ -773,6 +774,7 @@
         "bounds": [[0, 3], [-1, 1]],
         "example": [["see", 1], ["see", 2]],
         "visual": { "deadline": 3, "rows": [["Plano Sol", 4, 5], ["Plano Lua", 2, 3]] },
+        "cue": "Crédito é confiar que alguém vai pagar. O que pode dar errado?",
         "ask": "Qual situação mostra risco de crédito?",
         "proof": [
           "A retirada leva mais dias do que preciso.",
@@ -881,7 +883,7 @@
         ],
         "facts": [
           "Pesquisa com materiais de obra e atacado.",
-          "Um banco compara juros com outros bancos."
+          "A taxa que um banco cobra de outro banco."
         ],
         "ids": [0, 2, 1]
       },
@@ -1049,7 +1051,7 @@
           ["people", "Investidor", "Empresta seus recursos."],
           ["phone", "Corretora", "Intermediária da compra neste caso."]
         ],
-        "facts": ["O aplicativo que mostrou a oferta.", "Quem aplicou suas economias?"],
+        "facts": ["O aplicativo que mostrou a oferta.", "Helena aplicou suas economias."],
         "ids": [2, 1, 0]
       },
       {
@@ -1071,6 +1073,7 @@
           "Criou o CDB e ficou com a dívida."
         ],
         "ids": [0, 1, 2],
+        "cue": "RDC quer dizer recibo de depósito cooperativo. O que a pessoa fez com o dinheiro?",
         "ask": "Uma cooperativa emitiu um RDC. A pessoa virou dona de uma parte do banco?",
         "proof": [
           "Sim. Todo recibo é uma ação.",
@@ -1186,7 +1189,8 @@
         "bounds": [[0, 3], [-12, 12]],
         "example": [["see", 1], ["see", 2]],
         "visual": { "a": 30, "low": 28, "high": 32, "div": 4, "fee": 1 },
-        "ask": "A ação caiu R$ 3 e pagou R$ 1 de dividendo. Sem custos, qual o resultado?",
+        "cue": "Comece pela queda de R$ 3. Depois some o R$ 1 recebido.",
+        "ask": "Agora imagine outra ação: o preço caiu R$ 3 e a empresa pagou R$ 1 de dividendo. Sem custos, qual foi o resultado?",
         "proof": ["Perda de R$ 2.", "Ganho de R$ 1.", "Perda de R$ 4."]
       }
     ]
@@ -1310,6 +1314,7 @@
             ["phone", "Fechar o link"]
           ]
         },
+        "cue": "No primeiro livro, some a entrega. No segundo, conte os 4 pagamentos.",
         "ask": "Um livro custa R$ 12 mais R$ 4 de entrega. Outro custa R$ 5 por mês durante 4 meses. Qual custa menos?",
         "proof": [
           "Empatam, porque a entrega é grátis nos dois.",
@@ -1343,7 +1348,7 @@
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "example": [["flip", 0], ["flip", 1], ["flip", 0]],
         "visual": {
-          "arr": [[24, "Venda de sucos", "juice"], [-9, "Copos", "basket"], [-4, "Gelo", "ice"]]
+          "arr": [[24, "Venda de sucos", "juice"], [-9, "Copos", "basket"], [-4, "Frutas", "apple"]]
         }
       },
       {
@@ -1358,10 +1363,11 @@
           "arr": [
             [35, "Venda de sucos", "juice"],
             [-12, "Copos", "basket"],
-            [-8, "Gelo", "ice"],
+            [-8, "Frutas", "apple"],
             [5, "Venda de ontem", "clock"]
           ]
         },
+        "cue": "Que dados a pergunta pediu? Veja se você usou só esses.",
         "ask": "Terminou e sobrou tempo. Como conferir a resposta?",
         "proof": [
           "Reler o pedido e refazer a conta só com os dados de hoje.",
@@ -1466,7 +1472,7 @@
           ["basket", "IPCA", "Inflação ao consumidor."]
         ],
         "facts": [
-          "O CDB compara juros entre bancos.",
+          "Este CDB rende 100% da taxa que os bancos cobram entre si.",
           "O contrato acompanha preços para as famílias."
         ],
         "ids": [0, 1, 2]
@@ -2231,7 +2237,7 @@
   {
     "title": "Chega a tempo?",
     "img": "calendar",
-    "scenes": ["clock", "Conta vence hoje", "calendar", "Dinheiro amanhã"],
+    "scenes": ["clock", "Conta · dia 3", "calendar", "Plano A · dia 4"],
     "rounds": [
       {
         "kind": "time",
@@ -2262,7 +2268,8 @@
         "bounds": [[-1, 1]],
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
         "visual": { "day": 3, "start": [4, 3] },
-        "ask": "O outro plano rende mais e libera o dinheiro no dia 4. Ele serve?",
+        "cue": "Compare o dia 4 com o dia em que a conta vence.",
+        "ask": "A conta vence no dia 3. O plano A rende mais, mas só libera no dia 4. Ele serve?",
         "proof": [
           "Sim. O rendimento antecipa a data.",
           "Sim. O dinheiro bloqueado já pode ser usado.",
@@ -2273,42 +2280,42 @@
   },
   {
     "title": "O preço de verdade",
-    "img": "apple",
-    "scenes": ["apple", "A · 2 por R$ 18", "apple", "B · 1 por R$ 11"],
+    "img": "book",
+    "scenes": ["book", "A · 2 por R$ 18", "book", "B · 1 por R$ 11"],
     "rounds": [
       {
         "kind": "shop",
-        "q": "Leve pelo menos 1 maçã de uma só loja. Gaste o mínimo possível.",
+        "q": "Leve pelo menos 1 livro de uma só loja. Gaste o mínimo possível.",
         "h": "Pacotes são inteiros. Confira a quantidade de cada cesta e some a entrega uma vez por loja.",
         "goal": "Use o mínimo de pacotes em cada loja. Marque a cesta mais barata.",
         "init": [0, 0, -1],
         "bounds": [[0, 7], [0, 7], [-1, 1]],
         "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
-        "visual": { "need": 1, "offers": [[2, 18, 0], [1, 11, 0]], "fruit": "apple" }
+        "visual": { "need": 1, "offers": [[2, 18, 0], [1, 11, 0]], "fruit": "book" }
       },
       {
         "kind": "shop",
-        "q": "Leve pelo menos 3 maçãs de uma só loja. Gaste o mínimo possível.",
+        "q": "Leve pelo menos 3 livros de uma só loja. Gaste o mínimo possível.",
         "h": "Pacotes são inteiros. Confira a quantidade de cada cesta e some a entrega uma vez por loja.",
         "goal": "Use o mínimo de pacotes em cada loja. Marque a cesta mais barata.",
         "init": [0, 0, -1],
         "bounds": [[0, 7], [0, 7], [-1, 1]],
         "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
-        "visual": { "need": 3, "offers": [[2, 18, 0], [1, 11, 0]], "fruit": "apple" }
+        "visual": { "need": 3, "offers": [[2, 18, 0], [1, 11, 0]], "fruit": "book" }
       },
       {
         "kind": "shop",
-        "q": "Leve pelo menos 2 maçãs de uma só loja. Gaste o mínimo possível.",
+        "q": "Leve pelo menos 2 livros de uma só loja. Gaste o mínimo possível.",
         "h": "Pacotes são inteiros. Confira a quantidade de cada cesta e some a entrega uma vez por loja.",
         "goal": "Use o mínimo de pacotes em cada loja. Marque a cesta mais barata.",
         "init": [0, 0, -1],
         "bounds": [[0, 7], [0, 7], [-1, 1]],
         "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
-        "visual": { "need": 2, "offers": [[2, 18, 0], [1, 11, 2]], "fruit": "apple" },
-        "ask": "Se fosse apenas uma maçã com entrega grátis, qual loja teria menor gasto?",
+        "visual": { "need": 2, "offers": [[2, 18, 0], [1, 11, 2]], "fruit": "book" },
+        "ask": "Se fosse apenas um livro com entrega grátis, qual loja teria menor gasto?",
         "proof": [
-          "A. O preço por maçã sempre decide.",
-          "B. Uma maçã sai por R$ 11.",
+          "A. O preço por livro sempre decide.",
+          "B. Um livro sai por R$ 11.",
           "A. Eu poderia pagar só metade do pacote."
         ]
       }

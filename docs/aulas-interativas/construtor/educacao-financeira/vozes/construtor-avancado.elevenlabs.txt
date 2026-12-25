@@ -972,7 +972,7 @@
 
 [warm, playful voice] É a retirada de dinheiro de uma aplicação. A disponibilidade depende das regras do produto e do horário.
 
-[warm, playful voice] O Tesouro Reserva e o Tesouro Selic podem ter condições de acesso diferentes.
+[warm, playful voice] O Tesouro Reserva só para da meia-noite à 1h. Outras aplicações podem parar em outros horários.
 
 [warm, playful voice] A pausa cai bem na hora de pagar. Esperar resolve?
 
@@ -996,19 +996,19 @@
 
 [warm, playful voice] A Letra de Crédito Imobiliário se liga ao setor de imóveis. A Letra de Crédito do Agronegócio se liga à produção rural.
 
-[warm, playful voice] O banco emite o título. Quem compra tem direito a receber conforme a regra combinada.
+[warm, playful voice] Quem compra LCI ou LCA espera pelo menos 6 meses. O ganho não paga imposto de renda.
 
 [warm, playful voice] Duas LCIs com o mesmo nome têm o mesmo documento?
 
 [warm, playful voice] Leia o bilhete. Ligada ao financiamento de casas.
 
-[warm, playful voice] LCI Sol. R$ 105 no dia 45
+[warm, playful voice] LCI Sol. R$ 105 no mês 8
 
-[warm, playful voice] LCI Lua. R$ 110 no dia 90
+[warm, playful voice] LCI Lua. R$ 110 no mês 14
 
-[warm, playful voice] Usar no dia 60
+[warm, playful voice] Usar no mês 10
 
-[warm, playful voice] Usar no dia 95
+[warm, playful voice] Usar no mês 15
 
 [warm, playful voice] Verifique o emissor e o prazo.
 
@@ -1432,13 +1432,15 @@
 
 [warm, playful voice] Desconte o que já está guardado. Conte os depósitos que faltam.
 
-[warm, playful voice] Faltam R$ 10 ao fim da quinta semana.
+[warm, playful voice] Faltam R$ 10 para a meta. O cofrinho chega a R$ 110, e a bola custa R$ 120.
 
-[warm, playful voice] Se a última semana render apenas R$ 10, o que acontece?
+[warm, playful voice] E se na última semana você só conseguir guardar R$ 10?
 
-[warm, playful voice] A meta é atingida antes.
+[warm, playful voice] A meta chega antes.
 
-[warm, playful voice] Os R$ 20 iniciais somem.
+[warm, playful voice] Os R$ 20 do começo somem.
+
+[warm, playful voice] Faltam R$ 10 para a meta.
 
 [warm, playful voice] Separe metade de cada coleção. Qual metade tem mais peças?
 
@@ -2262,7 +2264,7 @@
 
 [warm, playful voice] Planejamento. Prevê uma alternativa.
 
-[warm, playful voice] Há manutenção das 13h até as 15h. Use a última opção disponível antes de cada conta.
+[warm, playful voice] Uma aplicação do Banco Sol para das 13h às 15h. Use a última opção disponível antes de cada conta.
 
 [warm, playful voice] Use o horário mais perto do pagamento que ainda chega a tempo.
 
@@ -2492,7 +2494,7 @@
 
 [warm, playful voice] Nada.
 
-[warm, playful voice] As contas começam com R$ 200 a 10% por rodada. Que valor rende na 2ª rodada dos juros compostos?
+[warm, playful voice] As contas começam com R$ 200. Nos juros compostos, sobre qual valor são calculados os 10% da 2ª rodada?
 
 [warm, playful voice] Avance até a 2ª rodada. Marque o valor que gerou o último ganho.
 
@@ -2500,7 +2502,7 @@
 
 [warm, playful voice] A base foi R$ 220. Os juros anteriores também renderam.
 
-[warm, playful voice] As contas começam com R$ 100 a 10% por rodada. Que valor rende na 3ª rodada dos juros compostos?
+[warm, playful voice] As contas começam com R$ 100. Nos juros compostos, sobre qual valor são calculados os 10% da 3ª rodada?
 
 [warm, playful voice] Avance até a 3ª rodada. Marque o valor que gerou o último ganho.
 

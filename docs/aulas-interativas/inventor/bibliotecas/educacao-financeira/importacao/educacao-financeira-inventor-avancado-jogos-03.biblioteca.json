@@ -1495,7 +1495,7 @@
                       "tier": "avancado",
                       "accepted": [[2, 2]],
                       "reason": -1,
-                      "explanation": "Com uma coleção duas vezes maior, metade do percentual separa o mesmo número de peças.",
+                      "explanation": "Metade de 80 são 40. Metade de 160 são 80. A porcentagem é igual e a quantidade não.",
                       "lesson": "Porcentagem significa uma parte em cada cem. A quantidade correspondente depende do total usado como base."
                     }
                   }
@@ -2478,7 +2478,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Gui tem R$ 100. O jogo custa R$ 85 à vista ou duas de R$ 45. Amanhã precisa de R$ 30.",
+                    "prompt": "Dedé tem R$ 100. O jogo custa R$ 85 à vista ou duas parcelas de R$ 45. Amanhã ele precisa de R$ 30.",
                     "hints": ["Confira o total e as datas de todos os pagamentos."],
                     "kind": "faisca_game",
                     "config": {
@@ -2493,7 +2493,7 @@
                       "accepted": [[1, 0, 1]],
                       "reason": 0,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Adiar a compra. Confira o total e as datas de todos os pagamentos."
+                      "lesson": "Adiar a compra. Com a primeira parcela e os R$ 30 de amanhã, sobrariam R$ 25. A segunda parcela é de R$ 45."
                     }
                   }
                 },
@@ -5246,7 +5246,7 @@
                       "accepted": [[6, 6]],
                       "reason": 2,
                       "explanation": "Uma distribuição isolada não informa o resultado total nem promete um pagamento futuro.",
-                      "lesson": "Compare a venda isolada com a compra."
+                      "lesson": "A venda por R$ 74 fica R$ 6 abaixo da compra por R$ 80. Sem a distribuição, há perda de R$ 6."
                     }
                   }
                 },
@@ -7298,7 +7298,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um colega quer usar o dinheiro no sábado. Compare uma promessa genérica e o regulamento.",
+                    "prompt": "O anúncio do Título X promete acesso amplo. Um colega quer usar o dinheiro no sábado.",
                     "hints": [
                       "Confirme as condições atuais na fonte oficial antes de contar com o recurso."
                     ],
@@ -7316,7 +7316,7 @@
                       "accepted": [[0, 1]],
                       "reason": 2,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "Diferencie pedir o resgate e receber o dinheiro."
+                      "lesson": "O Tesouro Reserva funciona todos os dias e só para da meia-noite à 1h. Serve para o dinheiro que pode ser preciso a qualquer hora."
                     }
                   }
                 },
@@ -7530,7 +7530,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O projeto usa o dinheiro no dia 40. Considere somente as datas indicadas.",
+                    "prompt": "A LCI libera no mês 12 e a LCA, no mês 6. O projeto usa o dinheiro no mês 9.",
                     "hints": ["Saiba a partir de quando pode pedir o dinheiro e quando ele chega."],
                     "kind": "faisca_game",
                     "config": {
@@ -7546,7 +7546,7 @@
                       "accepted": [[1, 0]],
                       "reason": 1,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "Compare cada data de liberação com o dia 70."
+                      "lesson": "A LCI libera no mês 12 e a LCA, no mês 6. As duas chegam antes do mês 14."
                     }
                   }
                 },
@@ -8837,7 +8837,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A paga 0,5% ao mês. B equivale a 5,6% ao ano. Taxas constantes, sem TR neste recorte.",
+        "startingInstructions": "A paga 0,5% ao mês. B equivale a 5,6% ao ano. As taxas não mudam. Aqui não vamos contar a TR.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -8881,7 +8881,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A paga 0,5% ao mês. B equivale a 5,6% ao ano. Taxas constantes, sem TR neste recorte.",
+                    "prompt": "A paga 0,5% ao mês. B equivale a 5,6% ao ano. As taxas não mudam. Aqui não vamos contar a TR.",
                     "hints": ["Use o mesmo período antes de comparar os percentuais."],
                     "kind": "faisca_game",
                     "config": {
@@ -8918,9 +8918,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A paga 0,5% ao mês. B equivale a 5,6% ao ano. Taxas constantes, sem TR neste recorte.",
+                    "prompt": "A paga 0,5% ao mês. B equivale a 5,6% ao ano. As taxas não mudam. Aqui não vamos contar a TR.",
                     "hints": [
-                      "Busque o resultado anual mais próximo de 5,6%. O arredondamento mensal muda um pouco o anual."
+                      "Compare o resultado do ano com 5,6%. Se ainda faltou, mesmo um pouquinho, suba mais um passo."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -10038,9 +10038,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Meta de R$ 1.020 no mês 4. O resgate só fica disponível a partir do mês 6.",
-                    "hints": [
-                      "Use a tabela. Neste exercício há imposto de 15% sobre o ganho positivo, além da tarifa."
-                    ],
+                    "hints": ["Abra Ver cálculo. Tire do ganho o imposto e depois a tarifa."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -10053,8 +10051,8 @@
                       "tier": "avancado",
                       "accepted": [[6, 1]],
                       "reason": 1,
-                      "explanation": "Compare o saldo líquido e o mês de acesso. Também é preciso conhecer os riscos do produto.",
-                      "lesson": "Compare o saldo líquido e o mês de acesso. Também é preciso conhecer os riscos do produto."
+                      "explanation": "O valor líquido chega a R$ 1.044,22, mas o dinheiro só fica livre no mês 6. A meta era no mês 4.",
+                      "lesson": "O valor líquido chega a R$ 1.044,22, mas o dinheiro só fica livre no mês 6. A meta era no mês 4."
                     }
                   }
                 },
@@ -10077,9 +10075,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Meta de R$ 1.600 no mês 9. O resgate só fica disponível a partir do mês 8.",
-                    "hints": [
-                      "Use a tabela. Neste exercício há imposto de 15% sobre o ganho positivo, além da tarifa."
-                    ],
+                    "hints": ["Abra Ver cálculo. Tire do ganho o imposto e depois a tarifa."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -10093,8 +10089,8 @@
                       "prediction": "Sim",
                       "accepted": [[9, 1]],
                       "reason": 2,
-                      "explanation": "Compare o saldo líquido e o mês de acesso. Também é preciso conhecer os riscos do produto.",
-                      "lesson": "Compare o saldo líquido e o mês de acesso. Também é preciso conhecer os riscos do produto."
+                      "explanation": "No mês 9, o valor líquido é R$ 1.667,07, e o dinheiro já está livre desde o mês 8. Falta conhecer os riscos.",
+                      "lesson": "No mês 9, o valor líquido é R$ 1.667,07, e o dinheiro já está livre desde o mês 8. Falta conhecer os riscos."
                     }
                   }
                 },

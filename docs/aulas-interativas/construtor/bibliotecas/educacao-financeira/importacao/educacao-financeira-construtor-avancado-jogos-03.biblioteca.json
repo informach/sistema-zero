@@ -1319,7 +1319,7 @@
                       "accepted": [[5]],
                       "reason": 2,
                       "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "Faltam R$ 10 ao fim da quinta semana."
+                      "lesson": "Faltam R$ 10 para a meta. O cofrinho chega a R$ 110, e a bola custa R$ 120."
                     }
                   }
                 },
@@ -7173,7 +7173,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há manutenção das 13h até as 15h. Use a última opção disponível antes de cada conta.",
+                    "prompt": "Uma aplicação do Banco Sol para das 13h às 15h. Use a última opção disponível antes de cada conta.",
                     "hints": ["Use o horário mais perto do pagamento que ainda chega a tempo."],
                     "kind": "faisca_game",
                     "config": {
@@ -8909,7 +8909,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "As contas começam com R$ 200 a 10% por rodada. Que valor rende na 2ª rodada dos juros compostos?",
+        "startingInstructions": "As contas começam com R$ 200. Nos juros compostos, sobre qual valor são calculados os 10% da 2ª rodada?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -8953,7 +8953,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As contas começam com R$ 200 a 10% por rodada. Que valor rende na 2ª rodada dos juros compostos?",
+                    "prompt": "As contas começam com R$ 200. Nos juros compostos, sobre qual valor são calculados os 10% da 2ª rodada?",
                     "hints": [
                       "Nos juros compostos, veja o saldo logo antes da rodada. Nos simples, a base fica igual."
                     ],
@@ -8991,7 +8991,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As contas começam com R$ 100 a 10% por rodada. Que valor rende na 3ª rodada dos juros compostos?",
+                    "prompt": "As contas começam com R$ 100. Nos juros compostos, sobre qual valor são calculados os 10% da 3ª rodada?",
                     "hints": [
                       "Nos juros compostos, veja o saldo logo antes da rodada. Nos simples, a base fica igual."
                     ],

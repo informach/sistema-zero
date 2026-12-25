@@ -89,6 +89,7 @@ import {
   jogadaDoPlano,
   movimentoInvalido,
   movimentoVazio,
+  parteProntaNoPlano,
   prontoNoPlano,
   regraDoPlano,
 } from './planejamento'
@@ -182,6 +183,7 @@ export const FAISCA_PICTURES = [
   'tarde',
   'noite',
   'ovos',
+  'ovinhos',
   'lagarta',
   'casulo',
   'borboleta',
@@ -3513,7 +3515,8 @@ export function isFaiscaGameAnswered(config: FaiscaGameConfig, raw: unknown): bo
     case 'fin_construtor':
       return config.mechanic === 'fin_construtor' && constructorBoard(config, play).ready
     case 'vila':
-      return config.mechanic === 'vila' && vilaBoard(config, play).ready
+      // Na rodada 3 a resposta é conferida antes da pista que explica.
+      return config.mechanic === 'vila' && vilaBoard(config, play).decided
     case 'decisoes':
       return (
         config.mechanic === 'decisoes' &&
@@ -3521,12 +3524,7 @@ export function isFaiscaGameAnswered(config: FaiscaGameConfig, raw: unknown): bo
         decisaoValida(cenaDecisao(config), play, config.round)
       )
     case 'planejamento':
-      return (
-        config.mechanic === 'planejamento' &&
-        config.steps.every((step, i) => {
-          const move = play.moves[i]
-          return move && prontoNoPlano(step, move)
-        })
-      )
+      // Cada parte é conferida no “Continuar”: vale até a parte aberta, sem esperar as seguintes.
+      return config.mechanic === 'planejamento' && parteProntaNoPlano(config.steps, play)
   }
 }

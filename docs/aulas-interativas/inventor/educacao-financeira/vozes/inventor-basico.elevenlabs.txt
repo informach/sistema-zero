@@ -1048,7 +1048,9 @@
 
 [warm, curious voice] IPCA+. Regra híbrida
 
-[warm, curious voice] Venda hoje
+[warm, curious voice] Recado A
+
+[warm, curious voice] Recado B
 
 [warm, curious voice] O Prefixado tem taxa definida na compra.
 
@@ -1092,17 +1094,17 @@
 
 [warm, curious voice] Tesouro Reserva e condições próprias
 
-[warm, curious voice] Confira as regras de cada título. O prazo para pedir um resgate pode ser diferente do prazo para receber o dinheiro.
+[warm, curious voice] O Tesouro Reserva rende a Selic e o preço não cai no resgate. Serve para o dinheiro que pode ser preciso a qualquer hora.
 
 [warm, curious voice] Uma loja fecha para almoço das 12h às 13h. Quem chega às 12h15 precisa esperar a reabertura.
 
-[warm, curious voice] Pense em tudo o que precisa acontecer até a conta ser paga às 15h30.
+[warm, curious voice] Em qual título está o dinheiro? Veja de quem é a pausa.
 
 [warm, curious voice] Leia o bilhete. É possível enviar um pedido agora?
 
 [warm, curious voice] É possível enviar um pedido agora?
 
-[warm, curious voice] O serviço para das 13h às 15h.
+[warm, curious voice] O serviço para da meia-noite à 1h.
 
 [warm, curious voice] Quando o dinheiro entra na conta?
 
@@ -1114,9 +1116,9 @@
 
 [warm, curious voice] Horário do pedido
 
-[warm, curious voice] Pausa das 13h às 15h
+[warm, curious voice] Pausa da meia-noite à 1h
 
-[warm, curious voice] Aberto · a tempo
+[warm, curious voice] Aberto · antes da pausa
 
 [warm, curious voice] É preciso consultar as condições do Selic.
 
@@ -1126,7 +1128,7 @@
 
 [warm, curious voice] LCI e LCA
 
-[warm, curious voice] LCI se liga ao setor imobiliário. LCA, ao agronegócio, como títulos de instituições financeiras.
+[warm, curious voice] LCI ajuda a financiar imóveis. LCA ajuda a financiar o agronegócio. Quem compra espera pelo menos 6 meses e não paga imposto de renda sobre o ganho.
 
 [warm, curious voice] LCI e LCA têm nomes parecidos, mas ajudam a financiar setores diferentes: imóveis e agronegócio.
 
@@ -1437,6 +1439,8 @@
 [warm, curious voice] R$ 1.702,50
 
 [warm, curious voice] R$ 1.700
+
+[warm, curious voice] No fim do 1º mês, os R$ 22,50 saem ou ficam no saldo?
 
 [warm, curious voice] Dinheiro e preços em movimento
 
@@ -2298,7 +2302,7 @@
 
 [warm, curious voice] A pessoa sacou todo o depósito no dia 25 de abril. Como fica aquele ciclo?
 
-[warm, curious voice] Marque no calendário o dia do saque e a data de aniversário. Qual vem primeiro?
+[warm, curious voice] O que vem primeiro: o dia 25 de abril, do saque, ou o dia 10 de maio, do aniversário?
 
 [warm, curious voice] Com o saque total antes do aniversário, o depósito não completa o ciclo de rendimento.
 
@@ -2366,27 +2370,29 @@
 
 [warm, curious voice] Liquidação. Crédito do valor.
 
-[warm, curious voice] Os horários são do exercício. Consulte as condições próprias de cada título.
+[warm, curious voice] O Tesouro Reserva só para da meia-noite à 1h. Cada título tem os próprios horários.
 
-[warm, curious voice] A janela de manutenção simulada vai das 13h até antes das 15h. O pedido precisa sair antes das 14h.
+[warm, curious voice] O Tesouro Reserva para da meia-noite à 1h. São 22h. Qual é o último horário para pedir antes da pausa?
 
-[warm, curious voice] Encontre o último horário aberto antes do prazo, em passos de meia hora.
+[warm, curious voice] Avance de meia em meia hora e pare no último horário aberto antes da pausa.
 
-[warm, curious voice] Teste os horários e leia o aviso de cada um. Qual é o último que ainda dá certo?
+[warm, curious voice] Teste os horários e leia o aviso de cada um. Qual é o último antes de o serviço parar?
 
-[warm, curious voice] Às 12h30 o serviço está aberto e ainda há tempo.
+[warm, curious voice] Às 23h30 o serviço ainda está aberto. À meia-noite começa a pausa.
 
-[warm, curious voice] Uma tela do Tesouro Reserva indica pausa até as 15h. Outra tela mostra o Tesouro Selic sem informar horários.
+[warm, curious voice] O Tesouro Reserva para da meia-noite à 1h. A tela do Tesouro Selic não mostra os horários.
 
 [warm, curious voice] Para cada frase, pergunte: o que as duas telas mostram de verdade?
 
-[warm, curious voice] Ainda falta saber quando o dinheiro ficará disponível.
+[warm, curious voice] Cada título tem os próprios horários. Confira os do Tesouro Selic antes de contar com o dinheiro.
 
-[warm, curious voice] A conta vence às 15h30. Basta saber que a pausa termina às 15h?
+[warm, curious voice] O dinheiro está no Tesouro Selic, e a conta vence à 1h30. Basta saber que a pausa do Reserva termina à 1h?
 
-[warm, curious voice] Sim. A reabertura garante o crédito imediato.
+[warm, curious voice] Não. Falta saber quando o dinheiro do Tesouro Selic cai na conta.
 
-[warm, curious voice] Sim. Os dois títulos têm obrigatoriamente o mesmo prazo.
+[warm, curious voice] Sim. A pausa é igual para todos os títulos.
+
+[warm, curious voice] Sim. Quando o Reserva volta, ele libera os dois.
 
 [warm, curious voice] Associe o setor à operação sem confundir título com propriedade.
 

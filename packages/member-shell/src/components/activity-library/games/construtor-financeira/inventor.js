@@ -408,6 +408,8 @@ section[data-theme="2"] {
 }
 `
 export const inventorArt = {
+  stickers:
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" stroke="#0f1a33" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-10 44 46)"><circle cx="44" cy="46" r="32" fill="#fff"/><circle cx="44" cy="46" r="24" fill="#ffd339"/><path d="m44 30 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#fff"/></g><path d="M58 62h36a12 12 0 0 1 12 12v16l-18 20H70a12 12 0 0 1-12-12z" fill="#fff"/><path d="M106 90H94a6 6 0 0 0-6 6v14z" fill="#dce4f4"/><path d="M77 97c-9-6-11-11-11-15a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 4-2 9-11 15z" fill="#ff78c1"/></svg>',
   motor:
     'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiBzdHJva2U9IiMxMDFhMzEiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBmaWxsPSIjY2JkNWVmIiBkPSJNODEgNTJoMzJ2MTZIODF6Ii8+PHJlY3QgeD0iMTAiIHk9IjMyIiB3aWR0aD0iMzEiIGhlaWdodD0iNTYiIHJ4PSI5IiBmaWxsPSIjYmRjYmRmIi8+PHJlY3QgeD0iMjIiIHk9IjI0IiB3aWR0aD0iNzEiIGhlaWdodD0iNzIiIHJ4PSIxMyIgZmlsbD0iIzIxZGNjNCIvPjxwYXRoIGQ9Ik0zMyAzOGgyNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIvPjxwYXRoIGQ9Ik00MCA3NnY4bTEyLTh2OG0xMi04djgiLz48cGF0aCBkPSJNOTIgMzZ2NDgiIC8+PC9zdmc+',
   turbo:
@@ -615,7 +617,7 @@ export function inventorBoard({
         .join('')
       h = `<div class="instrument"><div class="meterTitle">${pic(v.art)}<div><small>${v.label}</small><b>${v.show(x)}</b></div></div>
  <div class="scaleRail"><div class="blocks">${ticks}</div><input type="range" aria-label="${v.label}" id="adjust" min="0" max="${v.hi}" step="1" value="${x}" aria-valuetext="${v.show(x)}"></div>${steps(0, x, v.label, v.lo, v.hi, v.show(x))}
- <div class="reading">${v.detail(x).replaceAll('R$ ', 'R$&nbsp;')}</div></div>`
+ <div class="reading">${v.detail(x).replaceAll('R$ ', 'R$\u00a0')}</div></div>`
       c =
         '<div class="first">' +
         v.rule +

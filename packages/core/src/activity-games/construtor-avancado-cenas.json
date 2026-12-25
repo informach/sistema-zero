@@ -489,12 +489,8 @@
         "bounds": [[0, 8]],
         "example": [["inc", 0, 1], ["inc", 0, 1], ["inc", 0, -1]],
         "visual": { "a": 120, "b": 20, "d": 20, "art": "ball" },
-        "ask": "Se a última semana render apenas R$ 10, o que acontece?",
-        "proof": [
-          "A meta é atingida antes.",
-          "Os R$ 20 iniciais somem.",
-          "Faltam R$ 10 ao fim da quinta semana."
-        ]
+        "ask": "E se na última semana você só conseguir guardar R$ 10?",
+        "proof": ["A meta chega antes.", "Os R$ 20 do começo somem.", "Faltam R$ 10 para a meta."]
       }
     ]
   },
@@ -2862,7 +2858,7 @@
     "words": [
       "Resgate",
       "É a retirada de dinheiro de uma aplicação. A disponibilidade depende das regras do produto e do horário.",
-      "O Tesouro Reserva e o Tesouro Selic podem ter condições de acesso diferentes.",
+      "O Tesouro Reserva só para da meia-noite à 1h. Outras aplicações podem parar em outros horários.",
       "A pausa cai bem na hora de pagar. Esperar resolve?"
     ],
     "rounds": [
@@ -2905,7 +2901,7 @@
           "Conta às 14h",
           "Conta às 17h"
         ],
-        "q": "Há manutenção das 13h até as 15h. Use a última opção disponível antes de cada conta.",
+        "q": "Uma aplicação do Banco Sol para das 13h às 15h. Use a última opção disponível antes de cada conta.",
         "h": "Use o horário mais perto do pagamento que ainda chega a tempo.",
         "goal": "Compare os cartões. Para cada linha, escolha a opção que atende ao pedido.",
         "init": [-1, -1],
@@ -2960,7 +2956,7 @@
     "words": [
       "LCI e LCA",
       "A Letra de Crédito Imobiliário se liga ao setor de imóveis. A Letra de Crédito do Agronegócio se liga à produção rural.",
-      "O banco emite o título. Quem compra tem direito a receber conforme a regra combinada.",
+      "Quem compra LCI ou LCA espera pelo menos 6 meses. O ganho não paga imposto de renda.",
       "Duas LCIs com o mesmo nome têm o mesmo documento?"
     ],
     "rounds": [
@@ -2998,10 +2994,10 @@
           "Troquei a escolha. Cada linha tem seu próprio pedido: decida as duas."
         ],
         "speech": [
-          "LCI Sol. R$ 105 no dia 45",
-          "LCI Lua. R$ 110 no dia 90",
-          "Usar no dia 60",
-          "Usar no dia 95"
+          "LCI Sol. R$ 105 no mês 8",
+          "LCI Lua. R$ 110 no mês 14",
+          "Usar no mês 10",
+          "Usar no mês 15"
         ],
         "q": "Duas LCIs sem resgate antecipado. Escolha o maior valor que chegue até a data de uso.",
         "h": "Um valor maior pode chegar tarde. Compare as duas datas primeiro.",
@@ -3011,10 +3007,10 @@
         "example": [["set", 0, 0], ["set", 0, 1]],
         "visual": {
           "cards": [
-            ["house", "LCI Sol", "R$ 105 no dia 45"],
-            ["bank", "LCI Lua", "R$ 110 no dia 90"]
+            ["house", "LCI Sol", "R$ 105 no mês 8"],
+            ["bank", "LCI Lua", "R$ 110 no mês 14"]
           ],
-          "rows": ["Usar no dia 60", "Usar no dia 95"]
+          "rows": ["Usar no mês 10", "Usar no mês 15"]
         }
       },
       {
@@ -3589,7 +3585,7 @@
     "rounds": [
       {
         "kind": "race",
-        "q": "As contas começam com R$ 200 a 10% por rodada. Que valor rende na 2ª rodada dos juros compostos?",
+        "q": "As contas começam com R$ 200. Nos juros compostos, sobre qual valor são calculados os 10% da 2ª rodada?",
         "h": "Nos juros compostos, veja o saldo logo antes da rodada. Nos simples, a base fica igual.",
         "goal": "Avance até a 2ª rodada. Marque o valor que gerou o último ganho.",
         "init": [0, -1],
@@ -3599,7 +3595,7 @@
       },
       {
         "kind": "race",
-        "q": "As contas começam com R$ 100 a 10% por rodada. Que valor rende na 3ª rodada dos juros compostos?",
+        "q": "As contas começam com R$ 100. Nos juros compostos, sobre qual valor são calculados os 10% da 3ª rodada?",
         "h": "Nos juros compostos, veja o saldo logo antes da rodada. Nos simples, a base fica igual.",
         "goal": "Avance até a 3ª rodada. Marque o valor que gerou o último ganho.",
         "init": [0, -1],

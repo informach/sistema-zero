@@ -33,7 +33,7 @@ export const EXPLORADOR_V3_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     slug: 'o-triplo-e-a-troca',
     rounds: [
       round(
-        'O Dedé tem sempre o triplo. A Debinha diz: passar 5 sempre deixa iguais. Vale sempre?',
+        'O Dedé começa com o triplo da Debinha. Ela diz: se ele passar 5 para mim, ficamos iguais. Vale sempre?',
         'Teste 4 no pote da Debinha. Depois procure o que dá certo.',
         {
           mechanic: 'triplo',

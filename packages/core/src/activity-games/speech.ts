@@ -48,6 +48,7 @@ export const FAISCA_PICTURE_NAMES: Record<(typeof FAISCA_PICTURES)[number], stri
   tarde: 'tarde',
   noite: 'noite',
   ovos: 'ovinhos',
+  ovinhos: 'ovinhos na folha',
   lagarta: 'lagarta',
   casulo: 'casulo',
   borboleta: 'borboleta',

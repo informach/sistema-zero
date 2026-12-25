@@ -244,7 +244,7 @@
         "bounds": [[0, 3], [-1, 1]],
         "visual": {
           "items": [
-            ["phone", "Estilo", "Adesivos decorativos, R$ 12."],
+            ["stickers", "Estilo", "Adesivos decorativos, R$ 12."],
             ["umbrella", "Proteção", "Capa impermeável compatível, R$ 18."]
           ]
         },
@@ -2747,7 +2747,7 @@
         "kind": "inspect",
         "q": "A pessoa sacou todo o depósito no dia 25 de abril. Como fica aquele ciclo?",
         "goal": "Abra os dois cartões e escolha a resposta sustentada pelos dados.",
-        "h": "Marque no calendário o dia do saque e a data de aniversário. Qual vem primeiro?",
+        "h": "O que vem primeiro: o dia 25 de abril, do saque, ou o dia 10 de maio, do aniversário?",
         "init": [0, -1],
         "bounds": [[0, 3], [-1, 1]],
         "visual": {
@@ -2854,12 +2854,12 @@
         "bounds": [[0, 3], [-1, 1]],
         "visual": {
           "items": [
-            ["calendar", "Venda hoje", "A taxa final já vale integralmente em qualquer data."],
-            ["graph", "Venda hoje", "Vale a cotação atual, que pode ser menor que o valor pago."]
+            ["calendar", "Recado A", "A taxa combinada já vale inteira em qualquer dia."],
+            ["graph", "Recado B", "Vale o preço de hoje, que pode ser menor que o valor pago."]
           ]
         },
         "example": [["see", 1], ["see", 2]],
-        "speech": ["Venda hoje", "Venda hoje"]
+        "speech": ["Recado A", "Recado B"]
       },
       {
         "kind": "review",
@@ -3019,9 +3019,9 @@
     "skill": "Distinguir funções e condições: Tesouro Reserva e condições próprias",
     "words": [
       "Tesouro Reserva e condições próprias",
-      "Confira as regras de cada título. O prazo para pedir um resgate pode ser diferente do prazo para receber o dinheiro.",
+      "O Tesouro Reserva rende a Selic e o preço não cai no resgate. Serve para o dinheiro que pode ser preciso a qualquer hora.",
       "Uma loja fecha para almoço das 12h às 13h. Quem chega às 12h15 precisa esperar a reabertura.",
-      "Pense em tudo o que precisa acontecer até a conta ser paga às 15h30."
+      "Em qual título está o dinheiro? Veja de quem é a pausa."
     ],
     "rounds": [
       {
@@ -3046,13 +3046,13 @@
         ],
         "facts": [
           "É possível enviar um pedido agora?",
-          "O serviço para das 13h às 15h.",
+          "O serviço para da meia-noite à 1h.",
           "Quando o dinheiro entra na conta?"
         ],
         "ids": [2, 0, 1],
         "speech": [
           "É possível enviar um pedido agora?",
-          "O serviço para das 13h às 15h.",
+          "O serviço para da meia-noite à 1h.",
           "Quando o dinheiro entra na conta?",
           "Liquidação. Crédito do valor",
           "Disponibilidade. Horário de operação",
@@ -3061,29 +3061,29 @@
       },
       {
         "kind": "test",
-        "q": "A janela de manutenção simulada vai das 13h até antes das 15h. O pedido precisa sair antes das 14h.",
-        "goal": "Encontre o último horário aberto antes do prazo, em passos de meia hora.",
-        "h": "Teste os horários e leia o aviso de cada um. Qual é o último que ainda dá certo?",
+        "q": "O Tesouro Reserva para da meia-noite à 1h. São 22h. Qual é o último horário para pedir antes da pausa?",
+        "goal": "Avance de meia em meia hora e pare no último horário aberto antes da pausa.",
+        "h": "Teste os horários e leia o aviso de cada um. Qual é o último antes de o serviço parar?",
         "init": [0],
         "bounds": [[0, 10]],
         "visual": {
           "label": "Horário do pedido",
-          "rule": "Pausa das 13h às 15h",
+          "rule": "Pausa da meia-noite à 1h",
           "lo": 0,
           "hi": 10,
           "art": "clock",
           "readings": [
-            ["11h00", "Pedido disponível", "Aberto · a tempo"],
-            ["11h30", "Pedido disponível", "Aberto · a tempo"],
-            ["12h00", "Pedido disponível", "Aberto · a tempo"],
-            ["12h30", "Pedido disponível", "Aberto · a tempo"],
-            ["13h00", "Aguarde a reabertura", "Em manutenção"],
-            ["13h30", "Aguarde a reabertura", "Em manutenção"],
-            ["14h00", "Aguarde a reabertura", "Em manutenção"],
-            ["14h30", "Aguarde a reabertura", "Em manutenção"],
-            ["15h00", "O prazo já passou", "Aberto · fora do prazo"],
-            ["15h30", "O prazo já passou", "Aberto · fora do prazo"],
-            ["16h00", "O prazo já passou", "Aberto · fora do prazo"]
+            ["22h00", "Pedido disponível", "Aberto · antes da pausa"],
+            ["22h30", "Pedido disponível", "Aberto · antes da pausa"],
+            ["23h00", "Pedido disponível", "Aberto · antes da pausa"],
+            ["23h30", "Pedido disponível", "Aberto · antes da pausa"],
+            ["0h00", "Aguarde a reabertura", "Em manutenção"],
+            ["0h30", "Aguarde a reabertura", "Em manutenção"],
+            ["1h00", "Pedido disponível", "Aberto · depois da pausa"],
+            ["1h30", "Pedido disponível", "Aberto · depois da pausa"],
+            ["2h00", "Pedido disponível", "Aberto · depois da pausa"],
+            ["2h30", "Pedido disponível", "Aberto · depois da pausa"],
+            ["3h00", "Pedido disponível", "Aberto · depois da pausa"]
           ]
         },
         "example": [["inc", 0, 1], ["inc", 0, 1], ["inc", 0, -1]],
@@ -3093,11 +3093,11 @@
           "Vou voltar só um passo e comparar.",
           "A entrada e o resultado mudaram juntos. Agora teste sua previsão."
         ],
-        "speech": ["Horário do pedido", "Pausa das 13h às 15h", "Aberto · a tempo"]
+        "speech": ["Horário do pedido", "Pausa da meia-noite à 1h", "Aberto · antes da pausa"]
       },
       {
         "kind": "review",
-        "q": "Uma tela do Tesouro Reserva indica pausa até as 15h. Outra tela mostra o Tesouro Selic sem informar horários.",
+        "q": "O Tesouro Reserva para da meia-noite à 1h. A tela do Tesouro Selic não mostra os horários.",
         "goal": "Selecione as duas evidências confiáveis para o relatório.",
         "h": "Para cada frase, pergunte: o que as duas telas mostram de verdade?",
         "init": [0, 0, 0],
@@ -3117,11 +3117,11 @@
           "A marca saiu. Agora vou marcar outra frase.",
           "Uma marca sozinha não basta. Na sua vez, marque as que o caso sustenta."
         ],
-        "ask": "A conta vence às 15h30. Basta saber que a pausa termina às 15h?",
+        "ask": "O dinheiro está no Tesouro Selic, e a conta vence à 1h30. Basta saber que a pausa do Reserva termina à 1h?",
         "proof": [
-          "Ainda falta saber quando o dinheiro ficará disponível.",
-          "Sim. A reabertura garante o crédito imediato.",
-          "Sim. Os dois títulos têm obrigatoriamente o mesmo prazo."
+          "Não. Falta saber quando o dinheiro do Tesouro Selic cai na conta.",
+          "Sim. A pausa é igual para todos os títulos.",
+          "Sim. Quando o Reserva volta, ele libera os dois."
         ],
         "speech": [
           "É preciso consultar as condições do Selic.",
@@ -3137,7 +3137,7 @@
     "skill": "Distinguir funções e condições: LCI e LCA",
     "words": [
       "LCI e LCA",
-      "LCI se liga ao setor imobiliário. LCA, ao agronegócio, como títulos de instituições financeiras.",
+      "LCI ajuda a financiar imóveis. LCA ajuda a financiar o agronegócio. Quem compra espera pelo menos 6 meses e não paga imposto de renda sobre o ganho.",
       "LCI e LCA têm nomes parecidos, mas ajudam a financiar setores diferentes: imóveis e agronegócio.",
       "Pense no que a LCI dá a quem a comprou. Esse direito muda com a venda do imóvel?"
     ],
@@ -4149,7 +4149,8 @@
           "R$ 1.702,50",
           "R$ 1.522,50",
           "R$ 1.700"
-        ]
+        ],
+        "cue": "No fim do 1º mês, os R$ 22,50 saem ou ficam no saldo?"
       }
     ]
   },

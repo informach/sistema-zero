@@ -9,6 +9,15 @@ import {
   textos,
 } from './explorador/ano-rodadas'
 
+/** O teatro do cartão: 8 fileiras de 5 cadeiras, com 3 quebradas. */
+const TEATRO = Array.from({ length: 8 }, (_, fileira) =>
+  Array.from({ length: 5 }, (_, lugar) => ({
+    figura: ['1-3', '4-0', '6-2'].includes(`${fileira}-${lugar}`)
+      ? ('cadeira-quebrada' as const)
+      : ('cadeira' as const),
+  })),
+)
+
 /**
  * Catálogo editorial do Explorador · Intermediário, paradas 19 a 32 (o conteúdo da BNCC do 2º e do 3º
  * ano e da prova que as 18 primeiras não cobriam). Leva as soluções: uso exclusivo do gerador de
@@ -163,6 +172,15 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
           'Isso! 245 mais 138 são 383. Menos 27 ficam 356.',
           {
             cartao: {
+              cena: {
+                fileiras: [
+                  [
+                    { figura: 'livro', texto: 'tinha 245' },
+                    { figura: 'livro', texto: 'chegaram 138' },
+                    { figura: 'livro', texto: 'emprestou 27' },
+                  ],
+                ],
+              },
               brinquedo: 'Já juntamos 245 e 138. Tire 2 dezenas e 7 unidades.',
               opcoes: [
                 [218, 'Faltou juntar os que chegaram.'],
@@ -208,10 +226,18 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
         'Um teatro tem 8 fileiras com 5 cadeiras. Três cadeiras estão quebradas. Quantas dá para usar?',
         'Primeiro todas as cadeiras. Depois tire as quebradas.',
         rodadaDoAno(
-          { tipo: 'grupos', figura: 'quadrado', grupos: 8, cada: 5, mexe: 'ambos' },
+          {
+            tipo: 'grupos',
+            figura: 'cadeira',
+            grupos: 8,
+            cada: 5,
+            mexe: 'ambos',
+            nomes: ['fileiras', 'cadeiras em cada fileira'],
+          },
           'Isso! 8 vezes 5 são 40, menos 3 são 37.',
           {
             cartao: {
+              cena: { fileiras: TEATRO },
               brinquedo: 'Monte as 8 fileiras com 5 cadeiras. Depois pense nas quebradas.',
               opcoes: [
                 [10, 'Somou 8 e 5 e tirou 3. São 8 grupos de 5.'],
@@ -731,11 +757,18 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
         'Jogo um dado de 6 faces. O que é mais provável?',
         'Conte quantas faces servem em cada caso.',
         rodadaDoAno(
-          { tipo: 'pintar', forma: 'barra', partes: 6, alvo: 5 },
+          {
+            tipo: 'pintar',
+            forma: 'malha',
+            partes: 6,
+            alvo: 5,
+            colunas: 6,
+            nomes: ['1', '2', '3', '4', '5', '6'],
+          },
           'Isso! 1, 2, 3, 4 e 5 servem: são 5 das 6 faces.',
           {
             cartao: {
-              brinquedo: 'Cada parte é uma face do dado. Pinte as que são menores que 6.',
+              brinquedo: 'Estas são as 6 faces do dado. Pinte as que são menores que 6.',
               opcoes: [
                 ['sair o 6', 'Só uma face serve.'],
                 ['sair o 7', 'O dado não tem 7: é impossível.'],
@@ -810,6 +843,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
           'Isso! De 4 até 8 faltam 4.',
           {
             cartao: {
+              cena: { valores: [8, 5, 4] },
               brinquedo: 'Monte o gráfico e compare as colunas do gato e do peixe.',
               opcoes: [
                 [1, 'Comparou com o cachorro.'],

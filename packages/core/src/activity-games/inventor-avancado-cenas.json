@@ -1235,7 +1235,7 @@
       },
       {
         "kind": "review",
-        "q": "Gui tem R$ 100. O jogo custa R$ 85 à vista ou duas de R$ 45. Amanhã precisa de R$ 30.",
+        "q": "Dedé tem R$ 100. O jogo custa R$ 85 à vista ou duas parcelas de R$ 45. Amanhã ele precisa de R$ 30.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Confira o total e as datas de todos os pagamentos.",
         "init": [0, 0, 0],
@@ -1255,7 +1255,8 @@
           "Agora vou marcar outra conclusão.",
           "Uma marca sozinha não basta. Na sua vez, confirme as conclusões usando os dados do caso."
         ],
-        "ask": "A segunda parcela vence antes de outra entrada. O que preserva os R$ 30?",
+        "cue": "Tire dos R$ 100 a primeira parcela e os R$ 30 de amanhã. O que sobra paga a segunda parcela?",
+        "ask": "Dedé não vai receber mais dinheiro. Qual escolha paga os R$ 30 de amanhã e não deixa nenhuma parcela sem dinheiro?",
         "proof": ["Adiar a compra.", "Pagar à vista.", "Parcelar mesmo assim."],
         "speech": [
           "À vista custa R$ 5 a menos.",
@@ -2670,7 +2671,7 @@
           "Distribuição · R$ 1. Resultado · -R$ 10.",
           "Retirei a distribuição. Observe como ela afeta o resultado."
         ],
-        "ask": "E se o preço de venda permanecesse igual, mas não houvesse distribuição?",
+        "ask": "E se a venda continuasse em R$ 74, mas sem os R$ 6 de distribuição?",
         "proof": ["Empate.", "Ganho de R$ 6.", "Perda de R$ 6."],
         "evidence": "A ação foi comprada por R$ 80, distribuiu R$ 6 e foi vendida por R$ 74.",
         "cue": "Compare a venda isolada com a compra.",
@@ -3671,7 +3672,7 @@
     "skill": "Distinguir funções e condições: Tesouro Reserva e condições próprias",
     "words": [
       "Tesouro Reserva e condições próprias",
-      "Resgate é a retirada do investimento. Verifique os horários, os limites e o prazo de crédito nas condições oficiais do título.",
+      "Resgate é pedir o dinheiro de volta. O Tesouro Reserva rende a Selic, e o preço dele não cai no resgate.",
       "Referência · Taxa usada. Acesso · Prazo para receber. Condições · Outras regras",
       "Pense no dia em que o dinheiro será usado. O que precisa estar certo até lá?"
     ],
@@ -3713,7 +3714,7 @@
       },
       {
         "kind": "pair",
-        "q": "Um colega quer usar o dinheiro no sábado. Compare uma promessa genérica e o regulamento.",
+        "q": "O anúncio do Título X promete acesso amplo. Um colega quer usar o dinheiro no sábado.",
         "goal": "Compare as fichas e decida em cada linha.",
         "h": "Confirme as condições atuais na fonte oficial antes de contar com o recurso.",
         "init": [-1, -1],
@@ -3734,14 +3735,14 @@
           "Marquei uma possibilidade. Vou trocar pela outra.",
           "A segunda linha continua vazia. Confira as pistas para decidir cada linha por conta própria."
         ],
-        "ask": "O pedido pode ser feito hoje, mas o crédito só chega na segunda. Serve para sábado?",
+        "ask": "O Tesouro Reserva entrega o dinheiro até no sábado. O Título X, só na segunda. Qual dos dois serve para guardar dinheiro de imprevisto?",
         "proof": [
-          "Sim, basta fazer o pedido.",
-          "Sim, porque acompanha a Selic.",
-          "Não, se o dinheiro precisa estar disponível no sábado."
+          "O Título X, porque o anúncio promete acesso amplo.",
+          "Nenhum. Título público não paga no fim de semana.",
+          "O Tesouro Reserva, que paga também no fim de semana."
         ],
-        "evidence": "O anúncio promete acesso amplo. O regulamento descreve o crédito.",
-        "cue": "Diferencie pedir o resgate e receber o dinheiro.",
+        "evidence": "O anúncio do Título X promete acesso amplo. O regulamento diz que o dinheiro só chega na segunda.",
+        "cue": "Um imprevisto pode acontecer em qualquer dia. Qual dos dois paga nesse dia?",
         "forecast": ["Uma frase curta garante acesso em qualquer situação?", "Não", "Sim"],
         "speech": [
           "Anúncio. Frase de divulgação",
@@ -3792,7 +3793,7 @@
     "skill": "Distinguir funções e condições: LCI e LCA",
     "words": [
       "LCI e LCA",
-      "LCI é letra de crédito imobiliário. LCA é letra de crédito do agronegócio. Lastro é o conjunto de créditos que dá suporte ao título.",
+      "LCI é letra de crédito imobiliário. LCA é letra de crédito do agronegócio. Quem compra espera pelo menos 6 meses e não paga imposto de renda sobre o ganho. Lastro é o conjunto de créditos que dá suporte ao título.",
       "LCI · Imobiliário. LCA · Agronegócio. Carência · Espera mínima",
       "Se a data de uso chega antes, o que pode impedir de ter o dinheiro?"
     ],
@@ -3834,30 +3835,30 @@
       },
       {
         "kind": "pair",
-        "q": "O projeto usa o dinheiro no dia 40. Considere somente as datas indicadas.",
+        "q": "A LCI libera no mês 12 e a LCA, no mês 6. O projeto usa o dinheiro no mês 9.",
         "goal": "Compare as fichas e decida em cada linha.",
         "h": "Saiba a partir de quando pode pedir o dinheiro e quando ele chega.",
         "init": [-1, -1],
         "bounds": [[-1, 1], [-1, 1]],
         "visual": {
-          "cards": [["house", "LCI", "Libera no dia 60"], ["plant", "LCA", "Libera no dia 30"]],
-          "rows": ["Qual pode chegar antes do dia 40?", "Qual perde o prazo do projeto?"]
+          "cards": [["house", "LCI", "Libera no mês 12"], ["plant", "LCA", "Libera no mês 6"]],
+          "rows": ["Qual pode chegar antes do mês 9?", "Qual perde o prazo do projeto?"]
         },
         "example": [["set", 0, 0], ["set", 0, 1]],
         "lines": [
-          "Veja o primeiro pedido. Qual pode chegar antes do dia 40?",
+          "Veja o primeiro pedido. Qual pode chegar antes do mês 9?",
           "Marquei uma possibilidade. Vou trocar pela outra.",
           "A segunda linha continua vazia. Confira as pistas para decidir cada linha por conta própria."
         ],
-        "ask": "Se o projeto mudar para o dia 70, quais atendem ao novo prazo?",
+        "ask": "Se o projeto mudar para o mês 14, quais atendem ao novo prazo?",
         "proof": ["Só a LCA.", "As duas.", "Só a LCI."],
-        "evidence": "Uma LCI libera no dia 60 e uma LCA no dia 30.",
-        "cue": "Compare cada data de liberação com o dia 70.",
+        "evidence": "A LCI libera no mês 12 e a LCA, no mês 6.",
+        "cue": "Compare cada mês de liberação com o mês 14.",
         "forecast": ["O setor imobiliário garante acesso mais rápido?", "Sim", "Não"],
         "speech": [
-          "LCI. Libera no dia 60",
-          "LCA. Libera no dia 30",
-          "Qual pode chegar antes do dia 40?",
+          "LCI. Libera no mês 12",
+          "LCA. Libera no mês 6",
+          "Qual pode chegar antes do mês 9?",
           "Qual perde o prazo do projeto?"
         ]
       },
@@ -4537,7 +4538,7 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "A paga 0,5% ao mês. B equivale a 5,6% ao ano. Taxas constantes, sem TR neste recorte.",
+        "q": "A paga 0,5% ao mês. B equivale a 5,6% ao ano. As taxas não mudam. Aqui não vamos contar a TR.",
         "goal": "Leve as duas taxas ao prazo de doze meses.",
         "h": "Use o mesmo período antes de comparar os percentuais.",
         "init": [0],
@@ -4563,9 +4564,9 @@
       },
       {
         "kind": "lab",
-        "q": "A paga 0,5% ao mês. B equivale a 5,6% ao ano. Taxas constantes, sem TR neste recorte.",
-        "goal": "Encontre a taxa mensal equivalente de B, arredondada a duas casas.",
-        "h": "Busque o resultado anual mais próximo de 5,6%. O arredondamento mensal muda um pouco o anual.",
+        "q": "A paga 0,5% ao mês. B equivale a 5,6% ao ano. As taxas não mudam. Aqui não vamos contar a TR.",
+        "goal": "Suba a taxa mensal aos poucos. Qual é a primeira que chega a 5,6% ao ano ou passa?",
+        "h": "Compare o resultado do ano com 5,6%. Se ainda faltou, mesmo um pouquinho, suba mais um passo.",
         "init": [0],
         "bounds": [[0, 6]],
         "visual": {
@@ -5149,7 +5150,7 @@
     "words": [
       "O recurso chega a tempo?",
       "O saldo líquido é o que sobra depois das cobranças. Para usar esse dinheiro, a data de crédito também precisa servir.",
-      "Use a tabela. Neste exercício há imposto de 15% sobre o ganho positivo, além da tarifa.",
+      "No imposto de renda, quanto mais tempo o dinheiro fica, menor a parte cobrada do ganho. Começa em 22,5% e vai até 15%.",
       "Relacione valor líquido, data de crédito e risco à necessidade."
     ],
     "rounds": [
@@ -5157,7 +5158,7 @@
         "kind": "lab",
         "q": "Meta de R$ 1.020 no mês 4. O resgate só fica disponível a partir do mês 6.",
         "goal": "Projete R$ 1.000 por 6 meses a 1% ao mês. Inclua a tarifa de R$ 5.",
-        "h": "Use a tabela. Neste exercício há imposto de 15% sobre o ganho positivo, além da tarifa.",
+        "h": "Abra Ver cálculo. Tire do ganho o imposto e depois a tarifa.",
         "init": [0, 0],
         "bounds": [[0, 10], [0, 2]],
         "visual": {
@@ -5176,13 +5177,15 @@
             }
           ],
           "table": true,
-          "hear": ["O imposto simulado é de 15% só sobre o ganho."]
+          "hear": [
+            "Imposto de renda, só sobre o ganho: 22,5% antes de 6 meses e 20% de 6 a 11 meses."
+          ]
         },
         "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
         "lines": [
           "Observe o ponto de partida. Líquido · R$ 1.000.",
-          "Meses · 1. Líquido · R$ 1.008,50.",
-          "Tarifa · R$ 5. Líquido · R$ 1.003,50.",
+          "Meses · 1. Líquido · R$ 1.007,75.",
+          "Tarifa · R$ 5. Líquido · R$ 1.002,75.",
           "Retirei a tarifa. O saldo aumentou. O prazo de resgate mudou?"
         ],
         "ask": "A meta é no mês 4. Como avaliar a proposta?",
@@ -5192,9 +5195,9 @@
           "A rentabilidade elimina todo risco."
         ],
         "evidence": "O valor líquido passa de R$ 1.020. A liberação só começa no mês 6.",
-        "cue": "Use a tabela. Neste exercício há imposto de 15% sobre o ganho positivo, além da tarifa.",
+        "cue": "Compare o mês em que o dinheiro fica livre com o mês da meta.",
         "speech": [
-          "O imposto simulado é de 15% só sobre o ganho.",
+          "Imposto de renda, só sobre o ganho: 22,5% antes de 6 meses e 20% de 6 a 11 meses.",
           "Meses. 0.",
           "Tarifa. R$ 0.",
           "Líquido · R$ 1.000"
@@ -5204,7 +5207,7 @@
         "kind": "lab",
         "q": "Meta de R$ 1.600 no mês 9. O resgate só fica disponível a partir do mês 8.",
         "goal": "Projete R$ 1.500 por 9 meses a 1,5% ao mês. Inclua a tarifa de R$ 5.",
-        "h": "Use a tabela. Neste exercício há imposto de 15% sobre o ganho positivo, além da tarifa.",
+        "h": "Abra Ver cálculo. Tire do ganho o imposto e depois a tarifa.",
         "init": [0, 0],
         "bounds": [[0, 10], [0, 2]],
         "visual": {
@@ -5223,13 +5226,15 @@
             }
           ],
           "table": true,
-          "hear": ["O imposto simulado é de 15% só sobre o ganho."]
+          "hear": [
+            "Imposto de renda, só sobre o ganho: 22,5% antes de 6 meses e 20% de 6 a 11 meses."
+          ]
         },
         "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
         "lines": [
           "Observe o ponto de partida. Líquido · R$ 1.500.",
-          "Meses · 1. Líquido · R$ 1.519,12.",
-          "Tarifa · R$ 5. Líquido · R$ 1.514,12.",
+          "Meses · 1. Líquido · R$ 1.517,44.",
+          "Tarifa · R$ 5. Líquido · R$ 1.512,44.",
           "Retirei a tarifa. O saldo aumentou. O prazo de resgate mudou?"
         ],
         "ask": "A meta é no mês 9. Como avaliar a proposta?",
@@ -5239,10 +5244,10 @@
           "Cobre a meta no prazo. Ainda preciso verificar riscos."
         ],
         "evidence": "O valor líquido passa de R$ 1.600. A liberação começa no mês 8.",
-        "cue": "Use a tabela. Neste exercício há imposto de 15% sobre o ganho positivo, além da tarifa.",
+        "cue": "Confira três coisas: o valor, a data e o risco.",
         "forecast": ["O dinheiro chegará a tempo e em valor suficiente?", "Não", "Sim"],
         "speech": [
-          "O imposto simulado é de 15% só sobre o ganho.",
+          "Imposto de renda, só sobre o ganho: 22,5% antes de 6 meses e 20% de 6 a 11 meses.",
           "Meses. 0.",
           "Tarifa. R$ 0.",
           "Líquido · R$ 1.500"

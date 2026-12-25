@@ -431,7 +431,7 @@ describe('Ilha 2: formas, caminhos e medidas', () => {
 })
 
 describe('Ilha 3: tempo, pistas e todas as chances', () => {
-  test('noites e os dois dias seguidos ao sábado', () => {
+  test('noites e os dois dias vizinhos do sábado', () => {
     const nights = at(9, 0)
     expect(check(nights, { answer: 4 }).result).toBe('passed')
     expect(check(nights, { answer: 5 }).feedback).toBe(
@@ -484,7 +484,7 @@ describe('Ilha 3: tempo, pistas e todas as chances', () => {
       'Com lua dentro, pode sair lua! Tire as luas.',
     )
     expect(check(box, { box: ['estrela'] }).feedback).toBe(
-      'Só estrela: assim sai com certeza, e aqui é só “pode ser”. Ponha outra coisa junto.',
+      'Assim a estrela sai sempre. Eu pedi talvez. Ponha outra coisa junto.',
     )
     expect(check(box, { box: [] }).feedback).toBe('A caixa está vazia. Ponha coisas dentro!')
     const socks = at(11, 1)

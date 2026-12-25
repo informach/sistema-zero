@@ -84,6 +84,16 @@ export const ANO_FIGURAS = [
   'letra-a',
   'letra-f',
   'letra-f-espelhada',
+  'carrinho',
+  'roda',
+  'cadeira',
+  'cadeira-quebrada',
+  'pacote-lapis',
+  'camisa-azul',
+  'camisa-verde',
+  'camisa-vermelha',
+  'camisa-amarela',
+  'espelho',
 ] as const
 export type AnoFigura = (typeof ANO_FIGURAS)[number]
 
@@ -101,12 +111,12 @@ export const paperMark = z
   .strictObject({ shape: z.enum(FAISCA_PAPER_SHAPES), x: int(0, 7), y: int(0, 4) })
   .readonly()
 const cardOption = z.discriminatedUnion('kind', [
-  /** Educação financeira: uma compra do planejamento (uma ou duas peças). */
+  /** Educação financeira: uma compra do planejamento (de uma a três peças). */
   z
     .strictObject({
       kind: z.literal('compra'),
       label: shortText,
-      pieces: z.array(pecaDoPlano).min(1).max(2).readonly(),
+      pieces: z.array(pecaDoPlano).min(1).max(3).readonly(),
     })
     .readonly(),
   /**

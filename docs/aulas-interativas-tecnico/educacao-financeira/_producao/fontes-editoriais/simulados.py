@@ -66,7 +66,7 @@ def explorador():
            emprestado+meses*juro, [juro*meses, emprestado+meses, emprestado+juro, emprestado+meses*juro+1],
            f'O juro simples é sempre igual: {juro} reais por mês. Em {meses} meses, são {meses*juro} reais a mais.'),
         *conceitos('ex-aniversario ex-tesouro ex-prefixada'),
-        nq('O CDI rendeu 40 reais. Um combinado paga 50% do CDI. Quanto ele rendeu?',
+        nq('A Debinha e o Dedé aplicaram o mesmo valor. A Debinha ganhou 40 reais com 100% do CDI. O Dedé tem 50% do CDI. Quanto o Dedé ganhou?',
            20, [10, 40, 50, 90], 'Cinquenta por cento é a metade. A metade de 40 é 20.'),
         *conceitos('ex-fgc ex-dividendo ex-ibovespa'),
     ]

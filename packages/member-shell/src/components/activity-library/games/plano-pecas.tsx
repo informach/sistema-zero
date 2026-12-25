@@ -83,7 +83,26 @@ const extras = {
       <path d="M71 86l8 8 15-16" stroke="#fff" strokeWidth="7" />
     </g>
   ),
+  /** A bolsa de valores: o painel do preço que sobe e desce, e a troca da moeda pela ação. */
   bolsa: (
+    <g>
+      <rect x="10" y="8" width="100" height="66" rx="12" fill="#24345c" />
+      <rect x="17" y="15" width="86" height="52" rx="7" fill="#e6f1ff" />
+      <path d="M26 56 44 36l14 12 18-24" stroke="#37b36c" strokeWidth="7" />
+      <path d="M66 22h12v12" stroke="#37b36c" strokeWidth="7" />
+      <path d="M84 30v22m-8-8 8 9 8-9" stroke="#ef4444" strokeWidth="7" />
+      <circle cx="28" cy="96" r="17" fill="#e89a14" />
+      <circle cx="28" cy="94" r="16" fill="#ffc02e" />
+      <path d="m28 84 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="#fff3c4" />
+      <path d="M50 88h20m-6-6 7 6-7 6M70 104H50m6-6-7 6 7 6" stroke="#5b7bb5" strokeWidth="5" />
+      <rect x="78" y="78" width="32" height="36" rx="6" fill="#fff3cf" />
+      <circle cx="94" cy="93" r="10" fill="#ffb02e" />
+      <path d="M95 92V82a10 10 0 0 1 10 10z" fill="#f9669f" />
+      <path d="M86 108h16" stroke="#d9a53a" />
+    </g>
+  ),
+  /** A loja e a barraca da feira. */
+  loja: (
     <g>
       <path d="M16 40h88v64q0 6-6 6H22q-6 0-6-6Z" fill="#ffd66b" />
       <path d="M64 64h26v46H64z" fill="#2f6bea" />
@@ -146,6 +165,53 @@ const extras = {
       <path d="M24 38Q24 6 60 6T96 38Z" fill="#2f6bea" />
       <path d="M52 34h54q6 0 6 5t-6 5H52Z" fill="#1c4cb8" />
       <circle cx="60" cy="8" r="5" fill="#ffc928" />
+    </g>
+  ),
+  chuva: (
+    <g>
+      <path d="M36 84l-8 18m33-18-8 18m33-18-8 18" stroke="#38a3f5" strokeWidth={8} />
+      <path d="M30 78C-2 78 0 38 27 36 38 2 80 8 86 37 121 34 119 78 91 78Z" fill="#c3d5ec" />
+      <path d="M86 37c35-3 33 41 5 41H50q38-6 36-41Z" fill="#a6bfdf" />
+      <path d="M36 40q6-16 20-18" stroke="#fff" strokeWidth={6} opacity={0.8} />
+    </g>
+  ),
+  /** Duas maçãs num saquinho só: quem leva, leva as duas. */
+  saquinho: (
+    <g>
+      {[34, 74].map((x) => (
+        <g key={x} transform={`translate(${x - 26} 2) scale(.46)`}>
+          <path d="M60 34q0-16 7-24" stroke="#7a4a21" strokeWidth="9" />
+          <path d="M67 24q10-19 34-14-7 21-34 14z" fill="#4cb857" />
+          <path
+            d="M60 36q-19-14-36 0-19 19-5 48 15 29 31 26 10-3 20 0 16 3 31-26 14-29-5-48-17-14-36 0z"
+            fill="#ef4444"
+          />
+          <ellipse cx="33" cy="56" rx="7" ry="12" fill="#ff9d95" transform="rotate(20 33 56)" />
+        </g>
+      ))}
+      <path
+        d="M14 42l8-7 9 7 9-7 10 7 10-7 10 7 10-7 9 7 9-7 8 7-6 64q-1 8-9 8H29q-8 0-9-8Z"
+        fill="#dcae6e"
+      />
+      <path d="M16 58l88 0-5 48q-1 8-9 8H29q-8 0-9-8Z" fill="#cf9b57" />
+    </g>
+  ),
+  sim: (
+    <g>
+      <circle cx="60" cy="60" r="50" fill="#37b36c" />
+      <path d="M36 62l17 17 32-36" stroke="#fff" strokeWidth="13" />
+    </g>
+  ),
+  nao: (
+    <g>
+      <circle cx="60" cy="60" r="50" fill="#ef4444" />
+      <path d="M42 42l36 36M78 42 42 78" stroke="#fff" strokeWidth="13" />
+    </g>
+  ),
+  ninguem: (
+    <g>
+      <circle cx="60" cy="60" r="46" fill="#f1f6fd" stroke="#8aa0c2" strokeDasharray="12 12" />
+      <path d="M42 60h36" stroke="#8aa0c2" strokeWidth="11" />
     </g>
   ),
   conta: (

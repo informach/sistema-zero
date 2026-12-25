@@ -531,10 +531,10 @@
       {
         "mode": "budget",
         "p": [10, 4, 7],
-        "ask": "Reserve o gasto de amanhã. Teste o pagamento à vista.",
-        "q": "Qual opção custa menos no total?",
+        "ask": "Some as duas parcelas de 4. Depois reserve o gasto de amanhã e teste a compra à vista.",
+        "q": "O que custa menos no total: 7 à vista ou as parcelas?",
         "opts": ["Parcelas", "Empate", "À vista"],
-        "hint": "Compare o preço à vista com o que sobra depois de reservar.",
+        "hint": "Some as duas parcelas de 4. Compare esse total com 7.",
         "proof": []
       },
       {
@@ -780,7 +780,7 @@
     "title": "Dois planos e dois prazos",
     "dictionary": [
       ["calendar", "Prazo", "Quando vou precisar do dinheiro?"],
-      ["shield", "Risco", "O que pode dar errado?"]
+      ["alerta", "Risco", "O que pode dar errado?"]
     ],
     "fact": "Para cada objetivo, confira a data, o valor e o que pode dar errado. Um plano pode servir para uma data e falhar em outra.",
     "intro": "Lia precisa de dinheiro no dia 2.",
@@ -837,10 +837,10 @@
     "title": "O escudo e o preço",
     "terms": ["Crédito", "Mercado"],
     "labels": ["Risco de não receber", "Risco de queda do preço"],
-    "art": ["shield", "graph"],
+    "art": ["alerta", "graph"],
     "fact": "Crédito. Risco de não receber. Mercado. Risco de queda do preço.",
     "dictionary": [
-      ["shield", "Crédito", "Risco de não receber."],
+      ["alerta", "Crédito", "Risco de não receber."],
       ["graph", "Mercado", "Risco de queda do preço."],
       ["bank", "Emissor", "Quem se compromete a devolver o dinheiro do título."]
     ],
@@ -1390,7 +1390,7 @@
         "proof": ["A foto pode ter sido copiada", "A foto prova quem é"],
         "cards": [
           ["people", "Foto", "Parece alguém da turma."],
-          ["shield", "Novo pedido", "Só quero seu código por um minuto."]
+          ["alerta", "Novo pedido", "Só quero seu código por um minuto."]
         ]
       }
     ],

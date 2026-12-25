@@ -187,7 +187,7 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     rounds: [
       round(
         'Que conta vem agora? Toque nas contas de baixo.',
-        'Diga em voz alta: amarela, azul, amarela, azul… E agora?',
+        'Diga em voz alta: sol, lua, sol, lua… E agora?',
         {
           mechanic: 'colar',
           colors: ['amarelo', 'azul'],
@@ -197,12 +197,12 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         {
           mechanic: 'colar',
           block: ['amarelo', 'azul'],
-          explanation: 'Isso! Amarela, azul, amarela, azul…',
+          explanation: 'Isso! Sol, lua, sol, lua…',
         },
       ),
       round(
         'Complete o colar. Depois corte onde o pedaço que se repete termina.',
-        'Repita junto: amarela, azul, azul. Amarela, azul, azul…',
+        'Repita junto: sol, lua, lua. Sol, lua, lua…',
         {
           mechanic: 'colar',
           colors: ['amarelo', 'azul', 'rosa'],
@@ -213,7 +213,7 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           mechanic: 'colar',
           block: ['amarelo', 'azul', 'azul'],
           cutAfter: 3,
-          explanation: 'Isso! O pedaço tem três contas: amarela, azul, azul.',
+          explanation: 'Isso! O pedaço tem três contas: sol, lua, lua.',
         },
       ),
       round(
@@ -229,7 +229,7 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         {
           mechanic: 'colar',
           block: ['amarelo', 'azul', 'rosa'],
-          explanation: 'Isso! Embaixo da folha estavam a azul e a rosa.',
+          explanation: 'Isso! Embaixo da folha estavam a lua e a estrela.',
         },
       ),
     ],
@@ -258,8 +258,8 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'Outra peça! Quantas vezes precisa girar?',
-        'Gire duas vezes e compare com o buraco.',
+        'Gire a peça até ela caber no buraco. Conte os giros com o Zappy!',
+        'Gire uma vez e olhe. Ainda não? Gire de novo.',
         {
           mechanic: 'encaixe',
           piece: T_PIECE,
@@ -269,7 +269,7 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         {
           mechanic: 'encaixe',
           hole: 'buraco',
-          explanation: 'Encaixou! Duas voltas e a peça ficou de cabeça para baixo.',
+          explanation: 'Isso! Foram dois giros. A peça ficou de cabeça para baixo.',
         },
       ),
       round(
@@ -483,7 +483,7 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     rounds: [
       round(
         'Encoste as duas cobrinhas na parede. Qual é a maior?',
-        'Arraste as cobrinhas até encostar na parede.',
+        'Leve as duas cobrinhas até a parede. Toque nas setas.',
         {
           mechanic: 'medir',
           snakes: [
@@ -551,7 +551,7 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     home: 'Ordenar acontecimentos é contar uma história com começo, meio e fim. Peça para a criança contar a história com as figuras.',
     rounds: [
       round(
-        'Conte a história da plantinha. O que acontece primeiro?',
+        'Conte a história da plantinha. Toque na figura que vem primeiro. Depois toque na casinha 1.',
         'O que vem primeiro: a sementinha ou a flor?',
         {
           mechanic: 'sequencia',
@@ -571,7 +571,7 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
       ),
       round(
         'Arrume o dia do Zappy: do amanhecer até a noite.',
-        'Quando o sol aparece? E quando chega a lua?',
+        'O dia começa quando o sol nasce. O Zappy está tomando café. Ache essa figura.',
         {
           mechanic: 'sequencia',
           cards: [
@@ -589,15 +589,15 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'Conte a história da borboleta. Cuidado: uma figura não é dessa história!',
-        'A borboleta nasce de um ovinho na folha. E o pintinho?',
+        'Conte a história da borboleta. Ela começa num ovinho bem pequeno, na folha. Uma figura não é dessa história!',
+        'Do ovinho na folha sai uma lagarta. Que figura vem depois dela?',
         {
           mechanic: 'sequencia',
           cards: [
             { id: 'casulo', picture: 'casulo' },
             { id: 'pintinho', picture: 'pintinho' },
             { id: 'borboleta', picture: 'borboleta' },
-            { id: 'ovos', picture: 'ovos' },
+            { id: 'ovos', picture: 'ovinhos' },
             { id: 'lagarta', picture: 'lagarta' },
           ],
           slots: 4,

@@ -511,7 +511,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Lia tem um cartão de débito. A conta está vazia.",
+        "startingInstructions": "Debinha tem um cartão de débito. A conta está vazia.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -741,19 +741,19 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Lia já tem uma capa. Ela quer uma bola.",
+        "startingInstructions": "Debinha já tem uma capa. Ela quer uma bola.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O que falta na mochila de Lia?",
+          "O que falta na mochila da Debinha?",
           "Deixe a criança tocar e tentar de novo: o jogo mostra onde olhar. Se ela pedir, toque em Dica juntos; não conte a resposta.",
           "Usem tampinhas para representar as fichas da história."
         ],
         "professionalGuidance": [
           "Escolher entre duas opções por uma necessidade visível na história.",
           "Preparação para a OLITEF. Observe como a criança revê uma escolha quando uma condição muda.",
-          "O que falta na mochila de Lia?"
+          "O que falta na mochila da Debinha?"
         ],
         "variants": [
           {
@@ -783,8 +783,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Descubra se Lia já guardou o preço da bola.",
-                    "hints": ["Veja se Lia está protegida e se guardou o suficiente."],
+                    "prompt": "Descubra se Debinha já guardou o preço da bola.",
+                    "hints": ["Veja se Debinha está protegida e se guardou o suficiente."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "decisoes",
@@ -794,7 +794,7 @@
                     "solution": {
                       "mechanic": "decisoes",
                       "accepted": [0],
-                      "hint": "Veja se Lia está protegida e se guardou o suficiente.",
+                      "hint": "Veja se Debinha está protegida e se guardou o suficiente.",
                       "explanation": "Com a capa e as fichas guardadas, a bola já é uma opção."
                     }
                   }
@@ -817,7 +817,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as pistas do material que Lia ganhou.",
+                    "prompt": "Abra as pistas do material que Debinha ganhou.",
                     "hints": [
                       "Ela já tem caderno e lápis. Qual brincadeira pode ficar para depois?"
                     ],
@@ -1768,7 +1768,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Guarde as duas e abra a caixa depois.",
-                    "hints": ["Conte as quatro de antes e as duas que Lia colocou."],
+                    "hints": ["Conte as quatro de antes e as duas que Debinha colocou."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "decisoes",
@@ -1778,8 +1778,8 @@
                     "solution": {
                       "mechanic": "decisoes",
                       "accepted": [4],
-                      "hint": "Conte as quatro de antes e as duas que Lia colocou.",
-                      "explanation": "Agora são seis. A diferença veio das duas que Lia guardou."
+                      "hint": "Conte as quatro de antes e as duas que Debinha colocou.",
+                      "explanation": "Agora são seis. A diferença veio das duas que Debinha guardou."
                     }
                   }
                 },
@@ -2801,19 +2801,19 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Lia emprestou fichas ao governo num título público.",
+        "startingInstructions": "Debinha emprestou fichas ao governo num título público.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Quem recebeu as fichas de Lia?",
+          "Quem recebeu as fichas da Debinha?",
           "Deixe a criança tocar e tentar de novo: o jogo mostra onde olhar. Se ela pedir, toque em Dica juntos; não conte a resposta.",
           "Usem tampinhas para representar as fichas da história."
         ],
         "professionalGuidance": [
           "Identificar quem recebeu um empréstimo no desenho de um título público.",
           "Preparação para a OLITEF. Observe como a criança revê uma escolha quando uma condição muda.",
-          "Quem recebeu as fichas de Lia?"
+          "Quem recebeu as fichas da Debinha?"
         ],
         "variants": [
           {
@@ -2878,7 +2878,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Leve a ficha a quem pediu desta vez.",
-                    "hints": ["Siga o novo pedido. Quem ficou com a ficha de Lia?"],
+                    "hints": ["Siga o novo pedido. Quem ficou com a ficha da Debinha?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "decisoes",
@@ -2888,7 +2888,7 @@
                     "solution": {
                       "mechanic": "decisoes",
                       "accepted": [1],
-                      "hint": "Siga o novo pedido. Quem ficou com a ficha de Lia?",
+                      "hint": "Siga o novo pedido. Quem ficou com a ficha da Debinha?",
                       "explanation": "O banco recebeu. Mudou quem precisa devolver."
                     }
                   }
@@ -3257,7 +3257,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Na bolsa, Lia compra uma ação de Léo.",
+        "startingInstructions": "Esta bolsa não é de carregar. É o lugar onde as pessoas compram e vendem ações.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3368,7 +3368,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Faça a troca e abra a nova etiqueta.",
-                    "hints": ["Compare o que Lia pagou com o que receberia agora."],
+                    "hints": ["Compare o que Debinha pagou com o que receberia agora."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "decisoes",
@@ -3378,7 +3378,7 @@
                     "solution": {
                       "mechanic": "decisoes",
                       "accepted": [2],
-                      "hint": "Compare o que Lia pagou com o que receberia agora.",
+                      "hint": "Compare o que Debinha pagou com o que receberia agora.",
                       "explanation": "Pagou cinco. Receberia três. A diferença é de duas fichas."
                     }
                   }

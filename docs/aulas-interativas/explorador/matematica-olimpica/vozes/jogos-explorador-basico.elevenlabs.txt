@@ -244,11 +244,11 @@
 
 [cheerful, celebrating voice] Quatro e quatro! Cada saco pesa 4 cubos.
 
-[warm, playful voice] Um melão pesa o mesmo que três laranjas. Equilibre os dois melões só com laranjas.
+[warm, playful voice] Uma melancia pesa o mesmo que três laranjas. Equilibre as duas melancias só com laranjas.
 
-[gentle, encouraging voice] Cada melão vale 3 laranjas. São dois melões.
+[gentle, encouraging voice] Cada melancia pesa 3 laranjas. São duas melancias.
 
-[cheerful, celebrating voice] Seis laranjas! Três para cada melão.
+[cheerful, celebrating voice] Seis laranjas! Três para cada melancia.
 
 [warm, playful voice] Três bolas iguais pesam o mesmo que 12 cubos. Quanto pesa uma bola?
 
@@ -334,7 +334,7 @@
 
 [cheerful, celebrating voice] Isso! Oito cubos. Cada figura ganha dois: 2, 4, 6, 8.
 
-[warm, playful voice] As casinhas de palitos crescem. Monte a figura 4: toque nos tracejados.
+[warm, playful voice] Cada figura tem um quadrado de palitos a mais. Monte a figura 4: toque nos tracejados.
 
 [gentle, encouraging voice] O quadrado novo usa o palito do vizinho. Quantos palitos ele precisa?
 
@@ -418,27 +418,27 @@
 
 [cheerful, celebrating voice] Isso! O coração vale 5, e 5 mais 3 dá 8.
 
-[warm, playful voice] Ponha 6 bolinhos em cada bandeja. Depois conte quantos são ao todo.
+[warm, playful voice] Ponha 6 biscoitos em cada bandeja. Depois conte quantos são ao todo.
 
-[gentle, encouraging voice] Toque nos bolinhos: eles vão para a bandeja que ainda não tem 6. Depois conte de 6 em 6.
+[gentle, encouraging voice] Toque nos biscoitos: eles vão para a bandeja que ainda não tem 6. Depois conte de 6 em 6.
 
-[cheerful, celebrating voice] Isso! Quatro bandejas de 6: 24 bolinhos.
+[cheerful, celebrating voice] Isso! Quatro bandejas de 6: 24 biscoitos.
 
-[warm, playful voice] São 23 bolinhos e cada caixa leva 4. Guarde todos os bolinhos.
+[warm, playful voice] São 23 biscoitos e cada caixa leva 4. Guarde todos os biscoitos.
 
 [gentle, encouraging voice] Encha as caixas. Os que sobram também precisam de uma caixa!
 
 [cheerful, celebrating voice] Isso! Cinco caixas cheias e mais uma para os 3 que sobraram: 6 caixas.
 
-[warm, playful voice] Dezessete bolinhos em caixas de 5. Quantas caixas, no mínimo, para guardar todos?
+[warm, playful voice] Dezessete biscoitos em caixas de 5. Quantas caixas, no mínimo, para guardar todos?
 
 [warm, clear voice, reading options slowly] A, três. B, quatro. C, dois. D, doze. E, 22.
 
-[warm, playful voice] Guarde os 17 bolinhos nas caixas de 5. Pegue mais caixas se precisar.
+[warm, playful voice] Guarde os 17 biscoitos nas caixas de 5. Pegue mais caixas se precisar.
 
 [gentle, encouraging voice] Encha as caixas de 5. Sobrou algum? Ele precisa de caixa também.
 
-[gentle, encouraging voice] Ficam 2 bolinhos de fora!
+[gentle, encouraging voice] Ficam 2 biscoitos de fora!
 
 [gentle, encouraging voice] Duas caixas guardam só 10.
 
@@ -574,7 +574,7 @@
 
 [cheerful, celebrating voice] Isso! Sete saltos de 10 chegam ao 70.
 
-[warm, playful voice] Monte três contas de mais diferentes que dão 10.
+[warm, playful voice] Monte três contas de mais que dão 10. 4 + 6 e 6 + 4 contam como a mesma.
 
 [gentle, encouraging voice] Comece com 9. Quanto falta para 10?
 
@@ -610,7 +610,7 @@
 
 [cheerful, celebrating voice] Isso! 13 menos 8 dá 5, e 3 dezenas menos 1 dão 2. Ficam 25.
 
-[warm, playful voice] Lia tinha 36 figurinhas e ganhou 28. Com quantas ela ficou?
+[warm, playful voice] A Debinha tinha 36 figurinhas e ganhou 28. Com quantas ela ficou?
 
 [warm, clear voice, reading options slowly] A, oito. B, 54. C, 63. D, 64. E, 514.
 

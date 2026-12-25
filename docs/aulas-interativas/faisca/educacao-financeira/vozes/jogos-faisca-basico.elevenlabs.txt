@@ -40,11 +40,11 @@
 
 [cheerful, celebrating voice] Na chuva, capa, guarda-chuva e bota deixam você seco.
 
-[warm, playful voice] Hora do lanche! Cabem duas coisas. O que mata a fome?
+[warm, playful voice] Hora do lanche! Escolha duas coisas para comer ou beber. Doce fica para outra hora.
 
-[gentle, encouraging voice] Pense no que a gente come e bebe no lanche.
+[gentle, encouraging voice] Uma coisa é para brincar ou para lanchar? Leve só o que é do lanche.
 
-[cheerful, celebrating voice] Suco, maçã ou pão: duas coisas que alimentam no lanche.
+[cheerful, celebrating voice] Isso! Suco, maçã e pão são do lanche. Você levou dois deles.
 
 [warm, playful voice] Agora tem preço! Três moedinhas e lugar para duas coisas do lanche.
 
@@ -88,21 +88,21 @@
 
 [cheerful, celebrating voice] Dois, quatro, seis, oito: seis ainda não paga sete, então são quatro dias.
 
-[warm, playful voice] Hoje dá para o pirulito. Esperando um dia, dá para a pipa. Qual você escolhe?
+[warm, playful voice] Você quer a pipa. Ela custa quatro. Hoje é melhor comprar o pirulito ou guardar?
 
-[gentle, encouraging voice] A pipa custa quatro. Se guardar hoje, amanhã chegam mais duas.
+[gentle, encouraging voice] Hoje você tem duas moedinhas. Amanhã chegam mais duas. Dá para a pipa se você guardar?
 
-[cheerful, celebrating voice] Esperando um dia, as duas de hoje e as duas de amanhã compram a pipa.
+[cheerful, celebrating voice] Isso! Duas de hoje e duas de amanhã: quatro moedinhas. A pipa é sua!
 
-[warm, playful voice] Amanhã vai chover. O guarda-chuva custa três. E o sorvete de hoje?
+[warm, playful voice] Amanhã vai chover. Junte três moedinhas para o guarda-chuva.
 
-[gentle, encouraging voice] Pense no amanhã: com chuva, o que você vai precisar?
+[gentle, encouraging voice] Hoje você tem duas moedinhas. Amanhã chega mais uma. Guarde as de hoje.
 
-[cheerful, celebrating voice] Guardando o sorvete de hoje, amanhã dá para o guarda-chuva da chuva.
+[cheerful, celebrating voice] Isso! Duas de hoje e uma de amanhã: três moedinhas. Você não vai se molhar!
 
-[warm, playful voice] Três dias até a festa! O bolo custa quatro. Cuidado: no caminho tem pirulito e sorvete.
+[warm, playful voice] A festa é no terceiro dia. Junte quatro moedinhas para o bolo.
 
-[gentle, encouraging voice] Uma, mais uma, mais duas. Se gastar no caminho, o bolo chega?
+[gentle, encouraging voice] Guarde um dia de cada vez. Conte as moedinhas do cofrinho.
 
 [cheerful, celebrating voice] Guardando tudo: uma, mais uma, mais duas. No terceiro dia, quatro moedinhas pagam o bolo.
 

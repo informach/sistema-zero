@@ -4306,7 +4306,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "Duas ideias: grupos iguais + repartir com resto; arranjo + comparar. R1 objeto (2 etapas): 3 caixas de 8 e mais 5: 29 bolinhos em pratos de 6 → 4 pratos cheios. R2 desenho (2 etapas): 6 fileiras de 8 cadeiras para 50 crianças: faltam 2. R3 cartão (2 etapas): 3 turmas de 25, vans de 10 → 8 vans.",
+          "Duas ideias: grupos iguais + repartir com resto; arranjo + comparar. R1 objeto (2 etapas): 3 caixas de 8 e mais 5: 29 biscoitos em pratos de 6 → 4 pratos cheios. R2 desenho (2 etapas): 6 fileiras de 8 cadeiras para 50 crianças: faltam 2. R3 cartão (2 etapas): 3 turmas de 25, vans de 10 → 8 vans.",
           "Objetivo olímpico: Divisão com resto em duas etapas (“no mínimo”).",
           "Observe: Conta tudo antes de repartir? Esquece a última van, com 5?"
         ],
@@ -4338,7 +4338,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Vamos pôr TODOS os bolinhos em pratos de 6. Quantos pratos ficam cheios? Primeiro toque nas caixas.",
+                    "prompt": "Vamos pôr TODOS os biscoitos em pratos de 6. Quantos pratos ficam cheios? Primeiro toque nas caixas.",
                     "hints": ["Primeiro abra as caixas e conte tudo."],
                     "kind": "faisca_game",
                     "config": {
@@ -4362,16 +4362,16 @@
                         },
                         {
                           "value": 29,
-                          "text": "Vinte e nove são todos os bolinhos.",
+                          "text": "Vinte e nove são todos os biscoitos.",
                           "marca": "contador"
                         },
                         {
                           "value": 24,
-                          "text": "Vinte e quatro são os bolinhos nos pratos. A pergunta é quantos pratos.",
+                          "text": "Vinte e quatro são os biscoitos nos pratos. A pergunta é quantos pratos.",
                           "marca": "cheios"
                         }
                       ],
-                      "explanation": "29 bolinhos: 4 pratos cheios e sobram 5."
+                      "explanation": "29 biscoitos: 4 pratos cheios e sobram 5."
                     }
                   }
                 },
@@ -6112,6 +6112,24 @@
                         "alvo": 356,
                         "casas": 3
                       },
+                      "cena": {
+                        "fileiras": [
+                          [
+                            {
+                              "texto": "tinha 245",
+                              "figura": "livro"
+                            },
+                            {
+                              "texto": "chegaram 138",
+                              "figura": "livro"
+                            },
+                            {
+                              "texto": "emprestou 27",
+                              "figura": "livro"
+                            }
+                          ]
+                        ]
+                      },
                       "card": {
                         "options": [
                           {
@@ -6386,10 +6404,151 @@
                       "mechanic": "aula_exp_ano",
                       "quadro": {
                         "tipo": "grupos",
-                        "figura": "quadrado",
+                        "figura": "cadeira",
                         "grupos": 8,
                         "cada": 5,
-                        "mexe": "ambos"
+                        "mexe": "ambos",
+                        "nomes": ["fileiras", "cadeiras em cada fileira"]
+                      },
+                      "cena": {
+                        "fileiras": [
+                          [
+                            {
+                              "figura": "cadeira"
+                            },
+                            {
+                              "figura": "cadeira"
+                            },
+                            {
+                              "figura": "cadeira"
+                            },
+                            {
+                              "figura": "cadeira"
+                            },
+                            {
+                              "figura": "cadeira"
+                            }
+                          ],
+                          [
+                            {
+                              "figura": "cadeira"
+                            },
+                            {
+                              "figura": "cadeira"
+                            },
+                            {
+                              "figura": "cadeira"
+                            },
+                            {
+                              "figura": "cadeira-quebrada"
+                            },
+                            {
+                              "figura": "cadeira"
+                            }
+                          ],
+                          [
+                            {
+                              "figura": "cadeira"
+                            },
+                            {
+                              "figura": "cadeira"
+                            },
+                            {
+                              "figura": "cadeira"
+                            },
+                            {
+                              "figura": "cadeira"
+                            },
+                            {
+                              "figura": "cadeira"
+                            }
+                          ],
+                          [
+                            {
+                              "figura": "cadeira"
+                            },
+                            {
+                              "figura": "cadeira"
+                            },
+                            {
+                              "figura": "cadeira"
+                            },
+                            {
+                              "figura": "cadeira"
+                            },
+                            {
+                              "figura": "cadeira"
+                            }
+                          ],
+                          [
+                            {
+                              "figura": "cadeira-quebrada"
+                            },
+                            {
+                              "figura": "cadeira"
+                            },
+                            {
+                              "figura": "cadeira"
+                            },
+                            {
+                              "figura": "cadeira"
+                            },
+                            {
+                              "figura": "cadeira"
+                            }
+                          ],
+                          [
+                            {
+                              "figura": "cadeira"
+                            },
+                            {
+                              "figura": "cadeira"
+                            },
+                            {
+                              "figura": "cadeira"
+                            },
+                            {
+                              "figura": "cadeira"
+                            },
+                            {
+                              "figura": "cadeira"
+                            }
+                          ],
+                          [
+                            {
+                              "figura": "cadeira"
+                            },
+                            {
+                              "figura": "cadeira"
+                            },
+                            {
+                              "figura": "cadeira-quebrada"
+                            },
+                            {
+                              "figura": "cadeira"
+                            },
+                            {
+                              "figura": "cadeira"
+                            }
+                          ],
+                          [
+                            {
+                              "figura": "cadeira"
+                            },
+                            {
+                              "figura": "cadeira"
+                            },
+                            {
+                              "figura": "cadeira"
+                            },
+                            {
+                              "figura": "cadeira"
+                            },
+                            {
+                              "figura": "cadeira"
+                            }
+                          ]
+                        ]
                       },
                       "card": {
                         "options": [
@@ -8775,9 +8934,11 @@
                       "mechanic": "aula_exp_ano",
                       "quadro": {
                         "tipo": "pintar",
-                        "forma": "barra",
+                        "forma": "malha",
                         "partes": 6,
-                        "alvo": 5
+                        "alvo": 5,
+                        "colunas": 6,
+                        "nomes": ["1", "2", "3", "4", "5", "6"]
                       },
                       "card": {
                         "options": [
@@ -8802,7 +8963,7 @@
                             "label": "sair menos que 6"
                           }
                         ],
-                        "toyPrompt": "Cada parte é uma face do dado. Pinte as que são menores que 6."
+                        "toyPrompt": "Estas são as 6 faces do dado. Pinte as que são menores que 6."
                       }
                     },
                     "solution": {
@@ -9089,6 +9250,9 @@
                           }
                         ],
                         "respostas": [0, 0, 0, 1, 1, 2, 0, 0, 0, 1, 2, 2, 0, 0, 1, 1, 2]
+                      },
+                      "cena": {
+                        "valores": [8, 5, 4]
                       },
                       "card": {
                         "options": [

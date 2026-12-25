@@ -23,8 +23,8 @@ import type { FaiscaAvGameProps } from './faisca-av-kit'
 
 /**
  * 09 · Quantas noites faltam? A faixa de dias (as placas da roda) com as luas entre eles.
- * `noites`: tocar nas luas entre hoje e o dia da festa e escolher a carta. `vizinhos`: marcar
- * TODOS os dias seguidos ao dia da praia (Achei todos). `dia` (o brinquedo do cartão): ontem já
+ * `noites`: tocar nas luas entre hoje e o dia da festa e escolher a carta. `vizinhos`: marcar os
+ * dois dias vizinhos do sábado, um antes e um depois (Achei todos). `dia` (o brinquedo do cartão): ontem já
  * marcado; tocar no hoje, no amanhã e no depois de amanhã.
  */
 
@@ -177,11 +177,11 @@ export function NoitesGameC({
       )
   }
 
-  // ── vizinhos: marcar todos os dias seguidos ao dia da praia ─────────────────────────────────
+  // ── vizinhos: marcar o dia antes e o dia depois ──────────────────────────────────────────────
   const certos = config.ask === 'vizinhos' ? faiscaNeighborDays(config) : []
   function marcarVizinho(pos: number) {
     if (pos === config.today) {
-      onSay(`${naDoDia(dia(pos))} ela já foi! Qual é o outro dia?`)
+      onSay(`${naDoDia(dia(pos))} não é. O passeio é um dia antes ou um dia depois.`)
       return
     }
     if (play.marked.includes(pos)) {
@@ -204,7 +204,7 @@ export function NoitesGameC({
     onPlay({ ...play, marked })
     if (achados.length < certos.length)
       onSay(
-        `${Dia(pos)} e ${nomeDoDia(dia(config.today))}: dois dias seguidos! Esse serve. Tem mais algum?`,
+        `${Dia(pos)} é um dia ${pos < config.today ? 'antes' : 'depois'}. Esse serve! Qual é o outro?`,
       )
   }
 
@@ -263,10 +263,10 @@ export function NoitesGameC({
       else if (pos === config.today) anel = `0 0 0 5px ${COR.amarelo}`
     } else if (ask === 'vizinhos') {
       const marcado = play.marked.includes(pos)
-      if (pos === config.today || (marcado && certos.includes(pos))) icone = 'praia'
+      if (marcado && certos.includes(pos)) icone = 'praia'
       if (pos === config.today) {
         anel = `0 0 0 5px ${COR.amarelo}`
-        rotulo += ', o dia da praia'
+        rotulo += ', não é o dia do passeio'
       } else if (marcado) {
         const certo = certos.includes(pos)
         anel = `0 0 0 6px ${certo ? COR.verde : COR.vermelho}`
@@ -478,6 +478,27 @@ export function NoitesGameC({
                 >
                   <PlacaDia day={dia(a)} largura={96} altura={84} raio={20} icone={30} fonte={20} />
                   <PlacaDia day={dia(b)} largura={96} altura={84} raio={20} icone={30} fonte={20} />
+                </div>
+              ))}
+              {certos.slice(achados.length).map((pos) => (
+                <div
+                  key={`falta-${pos}`}
+                  role="img"
+                  aria-label="Falta achar um dia"
+                  style={{
+                    width: px(236),
+                    height: px(120),
+                    borderRadius: px(26),
+                    background: '#fff',
+                    boxShadow: `0 0 0 3px ${COR.linha}`,
+                    display: 'grid',
+                    placeItems: 'center',
+                    fontWeight: 800,
+                    fontSize: px(48),
+                    color: COR.ilha,
+                  }}
+                >
+                  ?
                 </div>
               ))}
             </div>

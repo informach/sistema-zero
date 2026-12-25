@@ -2501,7 +2501,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Dedé tem sempre o triplo. A Debinha diz: passar 5 sempre deixa iguais. Vale sempre?",
+                    "prompt": "O Dedé começa com o triplo da Debinha. Ela diz: se ele passar 5 para mim, ficamos iguais. Vale sempre?",
                     "hints": ["Teste 4 no pote da Debinha. Depois procure o que dá certo."],
                     "kind": "faisca_game",
                     "config": {
@@ -6226,7 +6226,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1: De 500, tire 236. Não há dezenas nem unidades: abra 1 centena. → Isso! 500 menos 236 são 264. E 264 mais 236 volta para 500. R2: Monte três contas de mais diferentes que dão 500. → Isso! Se um número ganha 50 e o outro perde 50, o total não muda. R3: Pensei num número, somei 58 e deu 134. Em que número pensei? → Isso! 134 menos 58 são 76. E 76 mais 58 são 134.",
+          "R1: De 500, tire 236. Não há dezenas nem unidades: abra 1 centena. → Isso! 500 menos 236 são 264. E 264 mais 236 volta para 500. R2: Monte três contas de mais que dão 500. 300 + 200 e 200 + 300 contam como a mesma. → Isso! Se um número ganha 50 e o outro perde 50, o total não muda. R3: Pensei num número, somei 58 e deu 134. Em que número pensei? → Isso! 134 menos 58 são 76. E 76 mais 58 são 134.",
           "Objetivo olímpico: adição e subtração com troca, conferência e estimativa (EF02MA05 e 06, EF03MA03, 05 e 06); problemas de uma e de duas contas na Mirim 1 e no Canguru P.",
           "Observe: Troca dez unidades por uma dezena ou escreve dois algarismos numa casa só? Quando falta unidade para tirar, abre uma dezena ou inverte os algarismos?"
         ],
@@ -6299,7 +6299,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Monte três contas de mais diferentes que dão 500.",
+                    "prompt": "Monte três contas de mais que dão 500. 300 + 200 e 200 + 300 contam como a mesma.",
                     "hints": ["Aumente um número e diminua o outro do mesmo tanto."],
                     "kind": "faisca_game",
                     "config": {
@@ -6364,6 +6364,15 @@
                           "b": 58,
                           "op": "-"
                         }
+                      },
+                      "cena": {
+                        "fileiras": [
+                          [
+                            {
+                              "texto": "? + 58 = 134"
+                            }
+                          ]
+                        ]
                       },
                       "card": {
                         "options": [
@@ -6598,7 +6607,7 @@
                         "tipo": "problema",
                         "partes": [
                           {
-                            "opcoes": ["A Debinha", "O Dedé", "A Lia"]
+                            "opcoes": ["A Debinha", "O Dedé", "O Zappy"]
                           },
                           {
                             "texto": "comprou"
@@ -6636,13 +6645,14 @@
                       "mechanic": "aula_exp_ano",
                       "porItem": [
                         "",
-                        "A conta começa com 4 vezes: são 4 bolas.",
-                        "Depois do vezes vem o preço de cada bola.",
+                        "A conta é 4 vezes 6. Confira quantas bolas são.",
+                        "A conta é 4 vezes 6. Confira o preço de cada bola.",
                         "A segunda conta é de menos. A entrega aumenta o total.",
                         "O desconto é o número que vem depois do menos.",
                         "Isso a história já diz. Pergunte quanto a pessoa pagou."
                       ],
                       "aceita": [[0, 1, 2], [0], [2], [1], [1], [0]],
+                      "outroJeito": [[0, 1, 2], [1], [0], [1], [1], [0]],
                       "resposta": 1,
                       "porques": [
                         "Somou 4 e 6 e depois tirou 5. A primeira conta é de vezes.",
@@ -6679,10 +6689,14 @@
                       "mechanic": "aula_exp_ano",
                       "quadro": {
                         "tipo": "grupos",
-                        "figura": "caixa",
+                        "figura": "pacote-lapis",
                         "grupos": 4,
                         "cada": 3,
-                        "mexe": "ambos"
+                        "mexe": "ambos",
+                        "nomes": ["caixas", "pacotes em cada caixa"]
+                      },
+                      "cena": {
+                        "valores": [4, 3]
                       },
                       "card": {
                         "options": [
@@ -6707,7 +6721,7 @@
                             "value": 60
                           }
                         ],
-                        "toyPrompt": "Cada figura é um pacote com 5 lápis. Monte as 4 caixas."
+                        "toyPrompt": "Cada fileira é uma caixa. Cada pacote tem 5 lápis. Monte as 4 caixas."
                       }
                     },
                     "solution": {
@@ -8485,6 +8499,9 @@
                           }
                         ]
                       },
+                      "cena": {
+                        "valores": [2, 0]
+                      },
                       "card": {
                         "options": [
                           {
@@ -8638,7 +8655,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1: Iguale a balança: 3 quilos e 250 gramas. → Isso! 1 grama tem 1000 miligramas: 2 gramas são 2000 miligramas. R2: Encha o balde de 3 litros com potes de 500 mL. → Isso! O copo é a metade do pote: precisa do dobro, 12. R3: Uma trilha tem 2 quilômetros. Lia já andou 1 quilômetro e 400 metros. Quantos metros faltam? → Isso! 2000 menos 1400 são 600 metros.",
+          "R1: Iguale a balança: 3 quilos e 250 gramas. → Isso! 1 grama tem 1000 miligramas: 2 gramas são 2000 miligramas. R2: Encha o balde de 3 litros com potes de 500 mL. → Isso! O copo é a metade do pote: precisa do dobro, 12. R3: Uma trilha tem 2 quilômetros. A Debinha já andou 1 quilômetro e 400 metros. Quantos metros faltam? → Isso! 2000 menos 1400 são 600 metros.",
           "Objetivo olímpico: comprimento, capacidade e massa com as unidades usuais (EF02MA16 e 17, EF03MA17 a 21); km, m, cm, kg e g no Canguru P.",
           "Observe: Escolhe a unidade que combina com o que está medindo? Põe tudo na mesma unidade antes de comparar?"
         ],
@@ -8774,7 +8791,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma trilha tem 2 quilômetros. Lia já andou 1 quilômetro e 400 metros. Quantos metros faltam?",
+                    "prompt": "Uma trilha tem 2 quilômetros. A Debinha já andou 1 quilômetro e 400 metros. Quantos metros faltam?",
                     "hints": ["1 quilômetro são 1000 metros."],
                     "kind": "faisca_game",
                     "config": {
@@ -8794,6 +8811,9 @@
                             "rotulo": "200 m"
                           }
                         ]
+                      },
+                      "cena": {
+                        "valores": [1, 2]
                       },
                       "card": {
                         "options": [
@@ -9409,6 +9429,39 @@
                         ],
                         "respostas": [0, 0, 1, 0, 0, 1, 0, 1]
                       },
+                      "cena": {
+                        "fileiras": [
+                          [
+                            {
+                              "figura": "maca"
+                            },
+                            {
+                              "figura": "maca"
+                            },
+                            {
+                              "figura": "maca"
+                            },
+                            {
+                              "figura": "maca"
+                            },
+                            {
+                              "figura": "maca"
+                            }
+                          ],
+                          [
+                            {
+                              "figura": "uva"
+                            },
+                            {
+                              "figura": "uva"
+                            },
+                            {
+                              "figura": "uva"
+                            }
+                          ]
+                        ],
+                        "legenda": "Cada desenho vale 2 votos."
+                      },
                       "card": {
                         "options": [
                           {
@@ -9704,7 +9757,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Quatro times jogam um campeonato. Cada time joga uma vez com cada um dos outros. Quantos jogos há?",
-                    "hints": ["O jogo de A com B é o mesmo de B com A."],
+                    "hints": ["O jogo do azul com o verde é o mesmo do verde com o azul."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -9714,6 +9767,28 @@
                         "grupos": 4,
                         "cada": 3,
                         "mexe": "ambos"
+                      },
+                      "cena": {
+                        "fileiras": [
+                          [
+                            {
+                              "texto": "azul",
+                              "figura": "camisa-azul"
+                            },
+                            {
+                              "texto": "verde",
+                              "figura": "camisa-verde"
+                            },
+                            {
+                              "texto": "vermelho",
+                              "figura": "camisa-vermelha"
+                            },
+                            {
+                              "texto": "amarelo",
+                              "figura": "camisa-amarela"
+                            }
+                          ]
+                        ]
                       },
                       "card": {
                         "options": [
@@ -9750,7 +9825,7 @@
                           "Esses são os jogos de um time só.",
                           "Quatro são os times.",
                           "",
-                          "Conte assim: A joga com B, C e D. B ainda joga com C e D. C ainda joga com D.",
+                          "O azul joga 3 vezes. O jogo do verde com o azul já foi contado. Conte de novo.",
                           "Contou cada jogo duas vezes."
                         ]
                       }

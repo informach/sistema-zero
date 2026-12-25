@@ -14,7 +14,7 @@ export const investigationStyles = `#trail .groupStars{display:block;font:900 14
 .squares i,.spanTime i{font-style:normal;background:white;padding:7px 3px;border-radius:8px;border:2px solid var(--edge)}
 .squares i{height:22px}.squares .done{background:#27c3ac;border-color:#086854}
 .squares.ref .done:nth-child(n+11){background:#ffba56;border-color:#be6300}
-.spanTime i{flex:1;text-align:center}.spanTime .off{background:#ffcf89;color:#703100}.spanTime .on{outline:3px solid var(--dark)}
+.spanTime i{flex:1;text-align:center}.spanTime .off{background:#ffcf89;color:#703100}.spanTime .on{outline:3px solid var(--dark);color:var(--dark)}
 .contrastLab .legend{font-size:.89em}.contrastLab .legend+span{font-size:.9em}
 #inside:has(.chart) .side{gap:10px}.contrastLab:has(.chart){gap:4px}
 #play .receipts strong{font-variant-numeric:tabular-nums}
@@ -348,10 +348,10 @@ export function investigationLab(n, r, x, v, strip) {
           .map(
             (i) =>
               '<i class="' +
-              (i === 1 || i === 2 ? 'off ' : '') +
+              (i === 2 ? 'off ' : '') +
               (Math.floor(x / 2) === i ? 'on' : '') +
               '">' +
-              (i + 12) +
+              ((i + 22) % 24) +
               'h</i>',
           )
           .join('') +

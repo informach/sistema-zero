@@ -2391,7 +2391,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1 objeto: 2 sacos + 3 = 11; tirar dos dois lados e repartir → 4 em cada saco. R2 desenho: 1 melão = 3 laranjas; 2 melões → 6 laranjas. R3 cartão: 3 bolas = 12 cubos → 4.",
+          "R1 objeto: 2 sacos + 3 = 11; tirar dos dois lados e repartir → 4 em cada saco. R2 desenho: 1 melancia = 3 laranjas; 2 melancias → 6 laranjas. R3 cartão: 3 bolas = 12 cubos → 4.",
           "Objetivo olímpico: igualdade e balança.",
           "Observe: tirou de um lado só?"
         ],
@@ -2459,8 +2459,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um melão pesa o mesmo que três laranjas. Equilibre os dois melões só com laranjas.",
-                    "hints": ["Cada melão vale 3 laranjas. São dois melões."],
+                    "prompt": "Uma melancia pesa o mesmo que três laranjas. Equilibre as duas melancias só com laranjas.",
+                    "hints": ["Cada melancia pesa 3 laranjas. São duas melancias."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "pesos",
@@ -2473,7 +2473,7 @@
                     "solution": {
                       "mechanic": "pesos",
                       "answer": 6,
-                      "explanation": "Seis laranjas! Três para cada melão."
+                      "explanation": "Seis laranjas! Três para cada melancia."
                     }
                   }
                 },
@@ -3303,7 +3303,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As casinhas de palitos crescem. Monte a figura 4: toque nos tracejados.",
+                    "prompt": "Cada figura tem um quadrado de palitos a mais. Monte a figura 4: toque nos tracejados.",
                     "hints": [
                       "O quadrado novo usa o palito do vizinho. Quantos palitos ele precisa?"
                     ],
@@ -4094,7 +4094,7 @@
         ],
         "skillsPracticed": ["raciocinar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Na fábrica, os bolinhos vão em bandejas e caixas iguais. Nenhum pode ficar de fora!",
+        "startingInstructions": "Na fábrica, os biscoitos vão em bandejas e caixas iguais. Nenhum pode ficar de fora!",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4104,7 +4104,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1 objeto: 4 bandejas de 6 → 24. R2 desenho: 23 bolinhos em caixas de 4 → 6 caixas (5 = esqueceu os 3 que sobram). R3 cartão: 17 em caixas de 5 → 4.",
+          "R1 objeto: 4 bandejas de 6 → 24. R2 desenho: 23 biscoitos em caixas de 4 → 6 caixas (5 = esqueceu os 3 que sobram). R3 cartão: 17 em caixas de 5 → 4.",
           "Objetivo olímpico: divisão com resto e “no mínimo”.",
           "Observe: o que fez com os que sobraram?"
         ],
@@ -4136,9 +4136,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ponha 6 bolinhos em cada bandeja. Depois conte quantos são ao todo.",
+                    "prompt": "Ponha 6 biscoitos em cada bandeja. Depois conte quantos são ao todo.",
                     "hints": [
-                      "Toque nos bolinhos: eles vão para a bandeja que ainda não tem 6. Depois conte de 6 em 6."
+                      "Toque nos biscoitos: eles vão para a bandeja que ainda não tem 6. Depois conte de 6 em 6."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -4164,7 +4164,7 @@
                           "text": "Dezoito são só 3 bandejas. Falta a última!"
                         }
                       ],
-                      "explanation": "Isso! Quatro bandejas de 6: 24 bolinhos."
+                      "explanation": "Isso! Quatro bandejas de 6: 24 biscoitos."
                     }
                   }
                 },
@@ -4186,7 +4186,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "São 23 bolinhos e cada caixa leva 4. Guarde todos os bolinhos.",
+                    "prompt": "São 23 biscoitos e cada caixa leva 4. Guarde todos os biscoitos.",
                     "hints": ["Encha as caixas. Os que sobram também precisam de uma caixa!"],
                     "kind": "faisca_game",
                     "config": {
@@ -4209,7 +4209,7 @@
                         },
                         {
                           "value": 3,
-                          "text": "Três são os bolinhos que sobram. Conte as caixas."
+                          "text": "Três são os biscoitos que sobram. Conte as caixas."
                         }
                       ],
                       "explanation": "Isso! Cinco caixas cheias e mais uma para os 3 que sobraram: 6 caixas."
@@ -4234,7 +4234,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dezessete bolinhos em caixas de 5. Quantas caixas, no mínimo, para guardar todos?",
+                    "prompt": "Dezessete biscoitos em caixas de 5. Quantas caixas, no mínimo, para guardar todos?",
                     "hints": ["Encha as caixas de 5. Sobrou algum? Ele precisa de caixa também."],
                     "kind": "faisca_game",
                     "config": {
@@ -4268,7 +4268,7 @@
                             "value": 22
                           }
                         ],
-                        "toyPrompt": "Guarde os 17 bolinhos nas caixas de 5. Pegue mais caixas se precisar."
+                        "toyPrompt": "Guarde os 17 biscoitos nas caixas de 5. Pegue mais caixas se precisar."
                       }
                     },
                     "solution": {
@@ -4278,7 +4278,7 @@
                       "card": {
                         "answer": 1,
                         "reasons": [
-                          "Ficam 2 bolinhos de fora!",
+                          "Ficam 2 biscoitos de fora!",
                           "",
                           "Duas caixas guardam só 10.",
                           "Doze é tirar 5 de 17.",
@@ -5534,7 +5534,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1: Leve o pino até o 70. → Isso! Sete saltos de 10 chegam ao 70. R2: Monte três contas de mais diferentes que dão 10. → Isso! Contas diferentes podem dar o mesmo resultado: 10. R3: O pino está no 50. Ele anda 50 e depois mais 30. Onde ele para? → Isso! De 50 para 100 e de 100 para 130.",
+          "R1: Leve o pino até o 70. → Isso! Sete saltos de 10 chegam ao 70. R2: Monte três contas de mais que dão 10. 4 + 6 e 6 + 4 contam como a mesma. → Isso! Contas diferentes podem dar o mesmo resultado: 10. R3: O pino está no 50. Ele anda 50 e depois mais 30. Onde ele para? → Isso! De 50 para 100 e de 100 para 130.",
           "Objetivo olímpico: número e lugar na reta, vizinhos, estimativa e contas diferentes com o mesmo resultado (EF02MA02, EF03MA04 e 11); distância e meio do caminho no Canguru P.",
           "Observe: Usa primeiro o salto grande e depois o pequeno? Olha de quanto em quanto vão as marcas antes de começar?"
         ],
@@ -5606,7 +5606,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Monte três contas de mais diferentes que dão 10.",
+                    "prompt": "Monte três contas de mais que dão 10. 4 + 6 e 6 + 4 contam como a mesma.",
                     "hints": ["Comece com 9. Quanto falta para 10?"],
                     "kind": "faisca_game",
                     "config": {
@@ -5812,7 +5812,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1: 27 mais 15. Troque 10 unidades por 1 dezena. → Isso! 7 mais 5 dá 12: fica 2 e vai 1 dezena. São 42. R2: De 43, tire 18. Abra 1 dezena para tirar as 8 unidades. → Isso! 13 menos 8 dá 5, e 3 dezenas menos 1 dão 2. Ficam 25. R3: Lia tinha 36 figurinhas e ganhou 28. Com quantas ela ficou? → Isso! 6 mais 8 dá 14: fica 4 e vai 1 dezena. São 64.",
+          "R1: 27 mais 15. Troque 10 unidades por 1 dezena. → Isso! 7 mais 5 dá 12: fica 2 e vai 1 dezena. São 42. R2: De 43, tire 18. Abra 1 dezena para tirar as 8 unidades. → Isso! 13 menos 8 dá 5, e 3 dezenas menos 1 dão 2. Ficam 25. R3: A Debinha tinha 36 figurinhas e ganhou 28. Com quantas ela ficou? → Isso! 6 mais 8 dá 14: fica 4 e vai 1 dezena. São 64.",
           "Objetivo olímpico: adição e subtração com troca, conferência e estimativa (EF02MA05 e 06, EF03MA03, 05 e 06); problemas de uma e de duas contas na Mirim 1 e no Canguru P.",
           "Observe: Troca dez unidades por uma dezena ou escreve dois algarismos numa casa só? Quando falta unidade para tirar, abre uma dezena ou inverte os algarismos?"
         ],
@@ -5926,7 +5926,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lia tinha 36 figurinhas e ganhou 28. Com quantas ela ficou?",
+                    "prompt": "A Debinha tinha 36 figurinhas e ganhou 28. Com quantas ela ficou?",
                     "hints": ["Junte as unidades: passou de 10?"],
                     "kind": "faisca_game",
                     "config": {
@@ -6137,7 +6137,8 @@
                         "figura": "flor",
                         "grupos": 3,
                         "cada": 4,
-                        "mexe": "ambos"
+                        "mexe": "ambos",
+                        "nomes": ["fileiras", "flores em cada fileira"]
                       }
                     },
                     "solution": {
@@ -6173,7 +6174,7 @@
                         "tipo": "problema",
                         "partes": [
                           {
-                            "opcoes": ["A Debinha", "O Dedé", "A Lia"]
+                            "opcoes": ["A Debinha", "O Dedé", "O Zappy"]
                           },
                           {
                             "texto": "plantou"
@@ -6246,10 +6247,32 @@
                       "mechanic": "aula_exp_ano",
                       "quadro": {
                         "tipo": "grupos",
-                        "figura": "bolinha",
+                        "figura": "roda",
                         "grupos": 5,
                         "cada": 4,
-                        "mexe": "ambos"
+                        "mexe": "ambos",
+                        "nomes": ["carrinhos", "rodas em cada carrinho"]
+                      },
+                      "cena": {
+                        "fileiras": [
+                          [
+                            {
+                              "figura": "carrinho"
+                            },
+                            {
+                              "figura": "carrinho"
+                            },
+                            {
+                              "figura": "carrinho"
+                            },
+                            {
+                              "figura": "carrinho"
+                            },
+                            {
+                              "figura": "carrinho"
+                            }
+                          ]
+                        ]
                       },
                       "card": {
                         "options": [
@@ -7765,6 +7788,15 @@
                         "modelo": [2, 7, 13, 14, 19, 25],
                         "eixo": "v"
                       },
+                      "cena": {
+                        "fileiras": [
+                          [
+                            {
+                              "figura": "espelho"
+                            }
+                          ]
+                        ]
+                      },
                       "card": {
                         "options": [
                           {
@@ -8620,6 +8652,9 @@
                         "regra": "mais",
                         "cor": 0
                       },
+                      "cena": {
+                        "valores": [6, 1]
+                      },
                       "card": {
                         "options": [
                           {
@@ -8922,6 +8957,9 @@
                           }
                         ],
                         "respostas": [0, 0, 1, 1, 2, 0, 1, 1, 2, 0, 1, 1, 2]
+                      },
+                      "cena": {
+                        "valores": [4, 6, 3]
                       },
                       "card": {
                         "options": [

@@ -3480,9 +3480,9 @@
     "skill": "Distinguir funções e condições: Tesouro Reserva e condições próprias",
     "words": [
       "Tesouro Reserva e condições próprias",
-      "Confira as regras de cada título. O prazo para pedir um resgate pode ser diferente do prazo para receber o dinheiro.",
-      "Se o sistema pausa às 13h e o pedido precisa ser feito até as 14h, confira o horário de reabertura.",
-      "Separe o horário do pedido do horário do recebimento."
+      "O Tesouro Reserva rende a Selic e o preço não cai no resgate. Serve para o dinheiro que pode ser preciso a qualquer hora.",
+      "O Tesouro Reserva faz uma pausa curta por dia, de madrugada. Quem precisa do dinheiro nessa hora pede antes.",
+      "1h10 vem antes ou depois do fim da pausa?"
     ],
     "rounds": [
       {
@@ -3522,52 +3522,52 @@
       },
       {
         "kind": "test",
-        "q": "Nesta simulação do Tesouro Reserva há pausa das 13h às 15h. São 12h e cada passo vale meia hora.",
-        "goal": "Encontre o primeiro horário de volta após a pausa.",
-        "h": "Separe o horário do pedido do horário do recebimento.",
+        "q": "São 22h. O Tesouro Reserva para à meia-noite. Qual é o primeiro horário de volta?",
+        "goal": "Avance de meia em meia hora até o serviço abrir de novo.",
+        "h": "Passe da meia-noite e leia o aviso de cada horário. Quando ele volta a dizer que está aberto?",
         "init": [0],
         "bounds": [[0, 10]],
         "visual": {
           "label": "Hora do pedido",
-          "rule": "Os horários são fictícios.",
+          "rule": "A pausa acontece uma vez por dia.",
           "lo": 0,
           "hi": 10,
           "art": "clock",
           "readings": [
-            ["12h00", "0 minutos após o meio-dia", "Serviço aberto"],
-            ["12h30", "30 minutos após o meio-dia", "Serviço aberto"],
-            ["13h00", "60 minutos após o meio-dia", "Em manutenção"],
-            ["13h30", "90 minutos após o meio-dia", "Em manutenção"],
-            ["14h00", "120 minutos após o meio-dia", "Em manutenção"],
-            ["14h30", "150 minutos após o meio-dia", "Em manutenção"],
-            ["15h00", "180 minutos após o meio-dia", "Serviço aberto"],
-            ["15h30", "210 minutos após o meio-dia", "Serviço aberto"],
-            ["16h00", "240 minutos após o meio-dia", "Serviço aberto"],
-            ["16h30", "270 minutos após o meio-dia", "Serviço aberto"],
-            ["17h00", "300 minutos após o meio-dia", "Serviço aberto"]
+            ["22h00", "0 minutos depois das 22h", "Serviço aberto"],
+            ["22h30", "30 minutos depois das 22h", "Serviço aberto"],
+            ["23h00", "60 minutos depois das 22h", "Serviço aberto"],
+            ["23h30", "90 minutos depois das 22h", "Serviço aberto"],
+            ["0h00", "120 minutos depois das 22h", "Em manutenção"],
+            ["0h30", "150 minutos depois das 22h", "Em manutenção"],
+            ["1h00", "180 minutos depois das 22h", "Serviço aberto"],
+            ["1h30", "210 minutos depois das 22h", "Serviço aberto"],
+            ["2h00", "240 minutos depois das 22h", "Serviço aberto"],
+            ["2h30", "270 minutos depois das 22h", "Serviço aberto"],
+            ["3h00", "300 minutos depois das 22h", "Serviço aberto"]
           ]
         },
         "example": [["inc", 0, 1], ["inc", 0, 1], ["inc", 0, -1]],
         "lines": [
           "Vou avançar uma posição.",
-          "12h30. Serviço aberto. Avanço de novo.",
-          "13h00. Em manutenção. Vou voltar um passo.",
+          "22h30. Serviço aberto. Avanço de novo.",
+          "23h00. Serviço aberto. Vou voltar um passo.",
           "Voltei ao primeiro teste. Agora experimente outros valores."
         ],
-        "forecast": ["Às 14h30 o serviço estará aberto?", "Não", "Sim"],
+        "forecast": ["À meia-noite e meia o serviço estará aberto?", "Não", "Sim"],
         "speech": [
           "Hora do pedido",
-          "12h00",
-          "Os horários são fictícios.",
-          "0 minutos após o meio-dia",
+          "22h00",
+          "A pausa acontece uma vez por dia.",
+          "0 minutos depois das 22h",
           "Serviço aberto"
         ]
       },
       {
         "kind": "review",
-        "q": "No simulador do Tesouro Reserva há manutenção das 13h às 15h. A turma quer pedir resgate às 14h.",
+        "q": "O Tesouro Reserva para da meia-noite à 1h. A turma quer pedir o resgate à meia-noite e meia.",
         "goal": "Selecione as duas evidências confiáveis para o relatório.",
-        "h": "Separe o horário do pedido do horário do recebimento.",
+        "h": "Meia-noite e meia fica dentro ou fora da pausa?",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
@@ -3575,7 +3575,7 @@
           "items": [
             "O pedido está dentro da pausa.",
             "É preciso procurar outro horário disponível.",
-            "A disponibilidade ampla elimina a manutenção."
+            "Quem abre todos os dias não tem pausa."
           ]
         },
         "example": [["flip", 0], ["flip", 0], ["flip", 1]],
@@ -3585,16 +3585,16 @@
           "Agora vou marcar a segunda frase.",
           "Antes de conferir, procure as frases sustentadas pelo caso."
         ],
-        "ask": "A pausa termina às 15h. Um pedido às 15h10 pode ser feito?",
+        "ask": "A pausa termina à 1h. Um pedido à 1h10 pode ser feito?",
         "proof": [
-          "Sim, se o serviço voltou. Confira também quando o dinheiro chega.",
-          "Sim, e isso garante o dinheiro antes das 14h.",
+          "Sim. O serviço já voltou, e o dinheiro cai por Pix.",
+          "Sim, e isso garante o dinheiro antes da 1h.",
           "Só no dia seguinte, mesmo com o serviço aberto."
         ],
         "speech": [
           "O pedido está dentro da pausa.",
           "É preciso procurar outro horário disponível.",
-          "A disponibilidade ampla elimina a manutenção."
+          "Quem abre todos os dias não tem pausa."
         ]
       }
     ]
@@ -3605,7 +3605,7 @@
     "skill": "Distinguir funções e condições: LCI e LCA",
     "words": [
       "LCI e LCA",
-      "LCI se liga ao setor imobiliário. LCA, ao agronegócio, como títulos de instituições financeiras.",
+      "LCI ajuda a financiar imóveis. LCA ajuda a financiar o agronegócio. Quem compra espera pelo menos 6 meses e não paga imposto de renda sobre o ganho.",
       "Quem compra uma LCA tem um direito de crédito perante o emissor. O título não dá a propriedade de uma fazenda.",
       "O setor do crédito e a propriedade são relações diferentes."
     ],
@@ -3669,7 +3669,7 @@
       },
       {
         "kind": "review",
-        "q": "Lia comprou uma LCI emitida por um banco. Leo comprou uma casa com escritura registrada.",
+        "q": "Helena comprou uma LCI emitida por um banco. Júlio comprou uma casa com escritura registrada.",
         "goal": "Selecione as duas evidências confiáveis para o relatório.",
         "h": "O setor do crédito e a propriedade são relações diferentes.",
         "init": [0, 0, 0],
@@ -3677,9 +3677,9 @@
         "visual": {
           "img": "house",
           "items": [
-            "Lia tem um título de crédito.",
-            "Leo tem a propriedade do imóvel.",
-            "Lia pode morar na casa por ter comprado a LCI."
+            "Helena tem um título de crédito.",
+            "Júlio tem a propriedade do imóvel.",
+            "Helena pode morar na casa por ter comprado a LCI."
           ]
         },
         "example": [["flip", 0], ["flip", 0], ["flip", 1]],
@@ -3689,17 +3689,14 @@
           "Agora vou marcar a segunda frase.",
           "Antes de conferir, procure as frases sustentadas pelo caso."
         ],
-        "ask": "O que muda se Lia adquirir uma LCA?",
-        "proof": [
-          "Ela se torna dona de uma fazenda.",
-          "Ela se torna acionista do banco.",
-          "O setor de referência passa a ser o agronegócio. Continua sendo crédito."
-        ],
+        "ask": "Em 9 meses, a LCI rendeu R$ 40, sem imposto. O CDB rendeu R$ 45 e paga 20% de imposto sobre o ganho. Qual deixou mais dinheiro?",
+        "proof": ["O CDB, com R$ 45.", "Os dois deixaram o mesmo.", "A LCI, com R$ 40."],
         "speech": [
-          "Lia tem um título de crédito.",
-          "Leo tem a propriedade do imóvel.",
-          "Lia pode morar na casa por ter comprado a LCI."
-        ]
+          "Helena tem um título de crédito.",
+          "Júlio tem a propriedade do imóvel.",
+          "Helena pode morar na casa por ter comprado a LCI."
+        ],
+        "cue": "Tire do CDB os 20% de imposto. Depois compare com a LCI."
       }
     ]
   },

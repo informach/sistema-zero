@@ -90,7 +90,7 @@ A, zero. B, um. C, dois. D, três. E, quatro.
 
 [cheerful, celebrating voice] Uma para a maçã e três para a viagem. Sobrou uma.
 
-[warm, playful voice] Lia quer comprar um suco. Será que o cartão vai funcionar?
+[warm, playful voice] A Debinha quer comprar um suco. Será que o cartão vai funcionar?
 
 [warm, playful voice] Toque no cartão para pagar o suco.
 
@@ -136,15 +136,15 @@ A, zero. B, dois. C, quatro. D, três. E, um.
 
 [cheerful, celebrating voice] Havia quatro na conta. O suco custou três. Ficou uma.
 
-[warm, playful voice] Choveu no parque. Lia tem quatro moedas para se proteger.
+[warm, playful voice] Choveu no parque. A Debinha tem quatro moedas para se proteger.
 
-[warm, playful voice] O que protege a Lia da chuva?
+[warm, playful voice] O que protege a Debinha da chuva?
 
 Sobra 1
 
 Sobra 0
 
-Lia já tem capa e guardou para brincar. O que comprar?
+A Debinha já tem capa. Agora ela quer brincar. O que comprar?
 
 Sobra 1
 
@@ -152,9 +152,9 @@ Sobra 0
 
 [gentle, encouraging voice] Veja se ela já tem uma capa.
 
-[cheerful, celebrating voice] No primeiro passeio, Lia se protegeu. No outro, comprou a bola!
+[cheerful, celebrating voice] Na chuva, a Debinha comprou a capa. Depois, comprou a bola!
 
-[warm, playful voice] Lia ainda não tem capa. Ela precisa de uma moeda para voltar. O que protege da chuva e deixa a passagem paga?
+[warm, playful voice] A Debinha ainda não tem capa. Ela precisa de uma moeda para voltar. O que protege da chuva e deixa a passagem paga?
 
 O que protege da chuva e deixa a passagem paga?
 
@@ -166,13 +166,13 @@ O guarda-chuva protege e sobra uma para voltar.
 
 [gentle, encouraging voice] Confira a proteção e a moeda da volta.
 
-[cheerful, celebrating voice] Lia ficou protegida e ainda pode voltar para casa!
+[cheerful, celebrating voice] A Debinha ficou protegida e ainda pode voltar para casa!
 
-[warm, playful voice] Se Lia já tiver capa, o que pode comprar para brincar e ainda pagar a volta?
+[warm, playful voice] Se a Debinha já tiver capa, o que pode comprar para brincar e ainda pagar a volta?
 
 Duas para a bola e uma para voltar. Ainda sobra uma.
 
-A capa custa quatro. E Lia já está protegida.
+A capa custa quatro. E a Debinha já está protegida.
 
 Três para o guarda-chuva e uma para voltar. Faltou o brinquedo.
 
@@ -222,9 +222,9 @@ A, dois. B, três. C, quatro. D, cinco. E, seis.
 
 [cheerful, celebrating voice] O total é cinco. O preço do suco era só uma parte.
 
-[warm, playful voice] Na feira tem maçã avulsa e pacote com duas.
+[warm, playful voice] Uma barraca vende uma maçã só. A outra vende o saquinho com duas.
 
-[warm, playful voice] Queremos uma maçã. Onde sobra mais?
+[warm, playful voice] Queremos uma maçã. Na barraca verde só vende o saquinho com duas. Onde sobra mais?
 
 Sobra 1
 
@@ -236,9 +236,9 @@ Sobra 1
 
 Sobra 0
 
-[gentle, encouraging voice] Veja quantos pacotes são precisos. Conte a entrega também.
+[gentle, encouraging voice] Teste as duas barracas. Conte também a moeda da entrega.
 
-[cheerful, celebrating voice] Uma maçã saiu mais em conta na azul. Duas, na verde!
+[cheerful, celebrating voice] Para uma maçã, sobrou mais na azul. Para duas, sobrou mais na verde!
 
 [warm, playful voice] Agora precisamos de três maçãs para três amigos. Onde dá para levar três maçãs gastando menos?
 
@@ -432,13 +432,13 @@ Tarde demais
 
 A festa mudou para o dia cinco. Quais caixas abrem a tempo?
 
-Caixa A
+A caixa A abre no dia um.
 
-Caixa B
+A caixa B abre no dia quatro.
 
-Os dois?
+As duas caixas
 
-[gentle, encouraging voice] Mais moedas ajudam se a caixa ainda estiver fechada?
+[gentle, encouraging voice] Olhe o dia de cada caixa. Ela já abriu no dia da festa?
 
 [cheerful, celebrating voice] No dia cinco, as duas caixas já estão abertas!
 
@@ -456,19 +456,19 @@ Abre no dia dois e tem quatro. Dá para o bolo.
 
 [cheerful, celebrating voice] O bolo está garantido! Você conferiu o valor e a data.
 
-[warm, playful voice] Se a festa for no dia cinco, quantas caixas terão as quatro moedas ou mais?
+[warm, playful voice] A festa é no dia cinco e o bolo custa quatro. Que caixas servem?
 
 Abriu no dia um, mas tem só três. Falta uma.
 
-Agora a do dia quatro já abriu. Cinco pagam o bolo.
+Abriu no dia quatro e tem cinco. Dá para o bolo.
 
-Esta abriu no dia dois e tem as quatro do bolo.
+Abriu no dia dois e tem quatro. Dá para o bolo.
 
-A, zero. B, um. C, dois. D, três. E, quatro.
+A, Só a caixa A. B, Só a caixa B. C, Só a caixa C. D, As três. E, Caixas B e C.
 
-[gentle, encouraging voice] No dia cinco todas abrem. Quais têm pelo menos quatro?
+[gentle, encouraging voice] No dia cinco as três já abriram. Agora conte as moedas de cada uma.
 
-[cheerful, celebrating voice] As caixas com quatro e cinco moedas servem. São duas.
+[cheerful, celebrating voice] A caixa B tem cinco e a C tem quatro. As duas pagam o bolo!
 
 [warm, playful voice] O passeio é no dia quatro. As duas caixas abrem antes.
 
@@ -496,45 +496,45 @@ Devolve as três no próprio dia do passeio.
 
 [cheerful, celebrating voice] As três voltam bem no dia do passeio!
 
-[warm, playful voice] No dia dois, quantos combinados já terão devolvido as três moedas?
+[warm, playful voice] Hoje é o dia dois. Quem já devolveu as três moedas?
 
-Voltam três só no dia quatro.
+Devolve as três só no dia quatro. Ainda não chegou.
 
-Voltam duas no dia um. Falta uma.
+Já devolveu no dia um, mas foram só duas.
 
-No dia dois, as três ainda não voltaram.
+Devolve as três só no dia três. Ainda não chegou.
 
-A, zero. B, um. C, dois. D, três. E, quatro.
+A, Só o A. B, Só o B. C, Só o C. D, Ninguém ainda. E, Os três.
 
-[gentle, encouraging voice] Só um devolve antes do dia dois. Ele devolve as três?
+[gentle, encouraging voice] Veja quem devolve até o dia dois. Depois conte as moedas dele.
 
-[cheerful, celebrating voice] Nenhum. O único que chega antes devolve só duas.
+[cheerful, celebrating voice] Ninguém ainda! O B já devolveu, mas foram só duas moedas.
 
-[warm, playful voice] Lia pode emprestar até o dia da feira.
+[warm, playful voice] A Debinha pode emprestar as moedas. Ela precisa delas de volta para a feira.
 
-[warm, playful voice] A feira é no dia três. Qual combinado serve?
+[warm, playful voice] A feira é no dia três. Qual combinado devolve as moedas a tempo?
 
 Depois
 
 Antes
 
-A feira mudou para o dia cinco. Quais combinados servem?
+A feira mudou para o dia cinco. Quais combinados devolvem a tempo?
 
-A
+Esse devolve no dia quatro.
 
-B
+Esse devolve no dia dois.
 
-Os dois?
+Os dois combinados
 
 [gentle, encouraging voice] Confira o dia de devolver. O valor é o mesmo.
 
 [cheerful, celebrating voice] Com a feira no dia cinco, os dois combinados servem!
 
-[warm, playful voice] A feira é no dia quatro. Lia precisa de duas moedas de volta. Qual combinado devolve as duas antes do dia da feira?
+[warm, playful voice] A feira é no dia quatro. A Debinha precisa de duas moedas de volta. Qual combinado devolve as duas antes do dia da feira?
 
 Qual combinado devolve as duas antes do dia da feira?
 
-Voltam duas no dia da feira. Lia precisa antes.
+Voltam duas no dia da feira. A Debinha precisa antes.
 
 Voltam duas no dia três, antes da feira.
 
@@ -542,67 +542,67 @@ Volta só uma no dia dois. Falta outra.
 
 [gentle, encouraging voice] Antes do dia quatro é até o dia três. Confira o valor.
 
-[cheerful, celebrating voice] Lia vai receber as duas antes da feira!
+[cheerful, celebrating voice] A Debinha vai receber as duas antes da feira!
 
-[warm, playful voice] Se Lia puder receber as duas até o dia quatro, quantos combinados servem?
+[warm, playful voice] A Debinha precisa das duas moedas até o dia quatro. Que combinados servem?
 
-As duas chegam no dia quatro. Agora serve!
+Devolve as duas no dia quatro. Dá tempo!
 
-As duas chegam no dia três. Serve também!
+Devolve as duas no dia três. Dá tempo!
 
-Chega uma no dia dois. E a outra?
+Devolve só uma no dia dois. Falta uma.
 
-A, um. B, três. C, zero. D, quatro. E, dois.
+A, Só o A. B, Só o B. C, Só o C. D, A e B. E, Os três.
 
-[gentle, encouraging voice] Veja quais devolvem duas até o dia quatro.
+[gentle, encouraging voice] O dia quatro também vale. Conte as moedas de cada combinado.
 
-[cheerful, celebrating voice] Dia três e dia quatro servem. São dois combinados.
+[cheerful, celebrating voice] O A devolve as duas no dia quatro. O B devolve as duas no dia três. Os dois servem!
 
 [warm, playful voice] Num título público, a pessoa empresta ao governo.
 
-[warm, playful voice] Leve a moeda de Lia até quem recebe o empréstimo.
+[warm, playful voice] O governo pediu uma moeda emprestada. Leve a moeda da Debinha até ele.
 
-A moeda ficou em casa. Quem recebe o empréstimo?
+A moeda foi para o cofrinho.
 
-O governo recebeu a moeda emprestada de Lia.
+A moeda foi para o governo.
 
-Quem combinou devolver a moeda para Lia?
+Quem combinou devolver a moeda para a Debinha?
 
-Lia
+Debinha
 
 Governo
 
-[gentle, encouraging voice] O cofrinho guarda. Quem recebe e combina devolver?
+[gentle, encouraging voice] Veja quem pediu a moeda emprestada. Quem pede emprestado devolve.
 
-[cheerful, celebrating voice] Lia emprestou ao governo. O governo se comprometeu a devolver.
+[cheerful, celebrating voice] A Debinha emprestou ao governo. O governo combinou devolver!
 
-[warm, playful voice] Agora chegou o dia de devolver o empréstimo do título público. Qual caminho mostra a devolução para Lia?
+[warm, playful voice] Agora chegou o dia de devolver o empréstimo do título público. Qual caminho mostra a devolução para a Debinha?
 
-Qual caminho mostra a devolução para Lia?
+Qual caminho mostra a devolução para a Debinha?
 
-De Lia para o governo foi o empréstimo.
+Da Debinha para o governo foi o empréstimo.
 
-Do governo para Lia é a devolução.
+Do governo para a Debinha é a devolução.
 
-De Lia para o cofrinho é guardar em casa.
+Da Debinha para o cofrinho é guardar.
 
-[gentle, encouraging voice] Lia emprestou. Na volta a moeda chega a ela.
+[gentle, encouraging voice] A Debinha emprestou. Na volta a moeda chega até ela.
 
 [cheerful, celebrating voice] Na devolução a moeda faz o caminho de volta.
 
-[warm, playful voice] Lia comprou um título público. Quem assumiu o compromisso de devolver?
+[warm, playful voice] A Debinha comprou um título público. Quem combinou devolver a moeda?
 
-De Lia para o governo foi o empréstimo.
+Da Debinha para o governo foi o empréstimo.
 
-Do governo para Lia é a devolução.
+Do governo para a Debinha é a devolução.
 
-De Lia para o cofrinho é guardar em casa.
+Da Debinha para o cofrinho é guardar.
 
-A, Lia. B, Bolsa. C, Governo. D, Cofrinho. E, Léo.
+A, Debinha. B, Bolsa. C, Governo. D, Cofrinho. E, Dedé.
 
 [gentle, encouraging voice] Siga a seta da devolução até descobrir de onde a moeda sai.
 
-[cheerful, celebrating voice] O governo recebeu o empréstimo de Lia e combinou devolver.
+[cheerful, celebrating voice] O governo recebeu o empréstimo da Debinha e combinou devolver.
 
 [warm, playful voice] Uma ação representa uma pequena parte de uma empresa.
 
@@ -650,19 +650,19 @@ A, dois. B, três. C, quatro. D, cinco. E, seis.
 
 [cheerful, celebrating voice] Cinco menos uma são quatro. Esse é o caminho da queda.
 
-[warm, playful voice] A bolsa é o lugar onde se compram e vendem ações.
+[warm, playful voice] Esta bolsa não é de carregar. É o lugar onde as pessoas compram e vendem ações.
 
-[warm, playful voice] Leve a ação de Lia para a bolsa.
+[warm, playful voice] Leve a ação da Debinha para a bolsa.
 
-O governo não é a bolsa. Experimente o outro lugar.
+A ação foi para o governo.
 
-Lia colocou sua ação à venda na bolsa.
+A ação foi para a bolsa.
 
-Lia recebeu cinco moedas. Quem comprou a ação?
+A Debinha vendeu a ação e recebeu cinco moedas. Quem comprou a ação?
 
-Lia
+Debinha
 
-Léo
+Dedé
 
 A bolsa garante que uma ação sempre vai subir?
 
@@ -670,41 +670,41 @@ Sim
 
 Não
 
-[gentle, encouraging voice] Mova o cartão da ação. A bolsa é o lugar da troca.
+[gentle, encouraging voice] Na bolsa, uma pessoa vende e outra compra. Olhe quem ficou com cada coisa.
 
-[cheerful, celebrating voice] A bolsa organizou a troca. O preço ainda pôde cair!
+[cheerful, celebrating voice] A troca aconteceu na bolsa. Depois, o preço caiu!
 
-[warm, playful voice] Léo comprou uma ação de Lia na bolsa por cinco moedas. Na hora da compra, quem ficou com a ação?
+[warm, playful voice] O Dedé comprou uma ação da Debinha na bolsa por cinco moedas. Na hora da compra, quem ficou com a ação?
 
 Na hora da compra, quem ficou com a ação?
 
-Léo pagou cinco e ficou com a ação.
+O Dedé pagou cinco moedas.
 
-Lia vendeu a ação e recebeu cinco.
+A Debinha vendeu a ação e recebeu cinco.
 
 A bolsa é o lugar da troca. Ela não comprou a ação.
 
-[gentle, encouraging voice] Quem comprou a pequena parte da loja?
+[gentle, encouraging voice] Quem pagou as cinco moedas? Foi essa pessoa que comprou.
 
-[cheerful, celebrating voice] Lia ficou com as moedas e Léo ficou com a ação.
+[cheerful, celebrating voice] A Debinha ficou com as moedas e o Dedé ficou com a ação.
 
-[warm, playful voice] Léo comprou a ação de Lia. Se ela cair para quatro, quem terá essa ação?
+[warm, playful voice] O Dedé comprou a ação da Debinha. Depois, o preço caiu para quatro. De quem é a ação agora?
 
-Quem comprou ficou com a ação, que caiu para quatro.
+O Dedé comprou a ação por cinco.
 
-Lia já tinha vendido por cinco.
+A Debinha vendeu a ação por cinco.
 
 A bolsa é o lugar da troca.
 
-A, Lia. B, Governo. C, Bolsa. D, Léo. E, Cofrinho.
+A, Debinha. B, Governo. C, Bolsa. D, Dedé. E, Cofrinho.
 
 [gentle, encouraging voice] Quem comprou continua com a ação no outro dia.
 
-[cheerful, celebrating voice] Léo tem a ação. A parte dele agora vale uma moeda a menos.
+[cheerful, celebrating voice] A ação é do Dedé. Agora ela vale uma moeda a menos.
 
 [warm, playful voice] Vamos comparar um empréstimo e uma pequena parte da loja.
 
-[warm, playful voice] No empréstimo ou na ação? Qual tem compromisso de devolução?
+[warm, playful voice] Empréstimo ou ação? Em qual deles alguém combina devolver a moeda?
 
 Ação
 
@@ -720,7 +720,7 @@ Não
 
 [cheerful, celebrating voice] O empréstimo tem devolução combinada. O preço da ação pode mudar!
 
-[warm, playful voice] Lia quer participar de uma loja e aceita que o valor mude. O que representa uma pequena parte da loja?
+[warm, playful voice] A Debinha quer ter um pedacinho de uma loja. Ela sabe que o preço pode mudar. O que representa uma pequena parte da loja?
 
 O que representa uma pequena parte da loja?
 
@@ -728,23 +728,23 @@ O empréstimo tem devolução combinada.
 
 A ação representa uma parte da loja. Pode subir ou cair.
 
-Guardar em casa não dá uma parte da loja.
+Guardar no cofrinho não dá uma parte da loja.
 
 [gentle, encouraging voice] Procure a parte da loja que pode mudar de preço.
 
-[cheerful, celebrating voice] Agora Lia participa da loja. O valor dessa parte pode mudar.
+[cheerful, celebrating voice] Agora a Debinha tem um pedacinho da loja. O preço dele pode mudar.
 
-[warm, playful voice] O que escolher para ter um compromisso de devolução?
+[warm, playful voice] Em qual destes alguém combina devolver a moeda?
 
 O empréstimo tem devolução combinada.
 
 A ação representa uma parte da loja. Pode subir ou cair.
 
-Guardar em casa não dá uma parte da loja.
+Guardar no cofrinho não dá uma parte da loja.
 
 A, Cofrinho. B, Ação. C, Moeda. D, Bolsa. E, Empréstimo.
 
-[gentle, encouraging voice] Pense no combinado de devolver, em vez de participar da loja.
+[gentle, encouraging voice] Quem pede emprestado combina devolver.
 
 [cheerful, celebrating voice] No empréstimo se combina a devolução. Na ação o preço pode variar.
 

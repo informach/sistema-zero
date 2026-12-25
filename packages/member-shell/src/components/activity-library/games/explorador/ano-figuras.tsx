@@ -47,6 +47,17 @@ function bloco(w: number, h: number, d: number, cores: readonly [string, string,
     </>
   )
 }
+const camisa = (cor: string) => (
+  <path d="M34 12q16 12 32 0l26 16-12 20-10-5v45H30V43l-10 5L8 28z" fill={cor} {...traco} />
+)
+/** A cadeira do teatro, de frente. */
+const poltrona = (
+  <>
+    <path d="M28 78v16M72 78v16" fill="none" {...traco} strokeWidth={6} />
+    <rect x="22" y="8" width="56" height="54" rx="14" fill="#ef4444" {...traco} />
+    <rect x="18" y="56" width="64" height="24" rx="9" fill="#b91c1c" {...traco} />
+  </>
+)
 const quadrados = (
   l: number,
   casas: readonly (readonly [number, number])[],
@@ -313,6 +324,85 @@ const DESENHOS: Readonly<Record<AnoFigura, ReactNode>> = {
       <path d="M26 12h60L70 32l16 20H26z" fill="#ef4444" {...traco} />
     </>
   ),
+  // De cima, para as 4 rodas aparecerem.
+  carrinho: (
+    <>
+      {[
+        [14, 16],
+        [72, 16],
+        [14, 62],
+        [72, 62],
+      ].map(([x, y]) => (
+        <rect key={`${x},${y}`} x={x} y={y} width="14" height="22" rx="5" fill={TINTA} />
+      ))}
+      <rect x="24" y="5" width="52" height="90" rx="17" fill="#ef4444" {...traco} />
+      <path d="M32 34q18-10 36 0l-4 12H36z" fill="#bfe3ff" {...traco} />
+      <path d="M36 72h28l4 10q-18 7-36 0z" fill="#bfe3ff" {...traco} />
+      <path d="M36 50h28v18H36z" fill="#b91c1c" />
+    </>
+  ),
+  roda: (
+    <>
+      <circle cx="50" cy="50" r="42" fill={TINTA} />
+      <circle cx="50" cy="50" r="24" fill="#cbd5e1" />
+      <circle cx="50" cy="50" r="7" fill={TINTA} />
+    </>
+  ),
+  cadeira: poltrona,
+  'cadeira-quebrada': (
+    <>
+      <g transform="rotate(-14 50 60)" opacity="0.45">
+        {poltrona}
+      </g>
+      <path
+        d="M14 14l72 72M86 14L14 86"
+        fill="none"
+        stroke="#dc2626"
+        strokeWidth="11"
+        strokeLinecap="round"
+      />
+    </>
+  ),
+  'pacote-lapis': (
+    <>
+      {['#ef4444', '#facc15', '#22c55e', '#3b82f6', '#8b5cf6'].map((cor, i) => (
+        <g key={cor} transform={`translate(${6 + i * 18} 0)`}>
+          <path d="M0 30L8 8l8 22v62H0z" fill="#fde7c4" {...traco} />
+          <path d="M0 30h16v62H0z" fill={cor} {...traco} />
+          <path d="M5 16L8 8l3 8z" fill={TINTA} />
+        </g>
+      ))}
+      <rect x="2" y="54" width="96" height="22" rx="5" fill="#fff" {...traco} />
+    </>
+  ),
+  'camisa-azul': camisa('#3b82f6'),
+  'camisa-verde': camisa('#22c55e'),
+  'camisa-vermelha': camisa('#ef4444'),
+  'camisa-amarela': camisa('#facc15'),
+  // O espelho em pé, de corpo inteiro.
+  espelho: (
+    <>
+      <path d="M22 96l8-12M78 96l-8-12" fill="none" {...traco} strokeWidth={6} />
+      <rect x="22" y="3" width="56" height="86" rx="26" fill="#d98f45" {...traco} />
+      <rect
+        x="30"
+        y="11"
+        width="40"
+        height="70"
+        rx="19"
+        fill="#dff1ff"
+        {...traco}
+        strokeWidth={2}
+      />
+      <path
+        d="M38 48l22-24M42 62l22-24"
+        fill="none"
+        stroke="#fff"
+        strokeWidth="6"
+        strokeLinecap="round"
+      />
+    </>
+  ),
   'letra-a': letra('M20 88L50 12l30 76M31 62h38'),
   'letra-f': letra('M30 88V14h46M30 50h34'),
   'letra-f-espelhada': letra('M70 88V14H24M70 50H36'),
@@ -369,6 +459,16 @@ export const ANO_NOME: Readonly<Record<AnoFigura, string>> = {
   'letra-a': 'letra A',
   'letra-f': 'letra F',
   'letra-f-espelhada': 'letra F virada',
+  carrinho: 'carrinho com 4 rodas',
+  roda: 'roda',
+  cadeira: 'cadeira',
+  'cadeira-quebrada': 'cadeira quebrada',
+  'pacote-lapis': 'pacote com 5 lápis',
+  'camisa-azul': 'camisa azul',
+  'camisa-verde': 'camisa verde',
+  'camisa-vermelha': 'camisa vermelha',
+  'camisa-amarela': 'camisa amarela',
+  espelho: 'espelho em pé',
 }
 
 export function FiguraDoAno({

@@ -16,7 +16,7 @@
 
 [warm, playful voice] 3
 
-[warm, playful voice] Toque de novo para devolver. Compare a etiqueta com a carteira.
+[warm, playful voice] A maçã custa 2. Na carteira havia 6 moedas. Conte as que ficaram.
 
 [warm, playful voice] Você trocou 2 moedas pelo lanche. Ficaram 4 na carteira.
 
@@ -322,7 +322,7 @@
 
 [warm, playful voice] Somar as parcelas ajuda a comparar. Uma parte pode devolver o valor emprestado e outra pode pagar os juros pelo uso do dinheiro.
 
-[warm, playful voice] Vire cada mês e junte as parcelas.
+[warm, playful voice] Toque em Somar parcela até pagar todos os meses.
 
 [warm, playful voice] Quanto custa parcelado?
 

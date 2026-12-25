@@ -78,7 +78,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
         ),
       ],
       [
-        'Monte três contas de mais diferentes que dão 10.',
+        'Monte três contas de mais que dão 10. 4 + 6 e 6 + 4 contam como a mesma.',
         'Comece com 9. Quanto falta para 10?',
         rodadaDoAno(
           { tipo: 'contas', op: '+', alvo: 10, quantas: 3, max: 10, passo: 1 },
@@ -148,7 +148,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
         ),
       ],
       [
-        'Lia tinha 36 figurinhas e ganhou 28. Com quantas ela ficou?',
+        'A Debinha tinha 36 figurinhas e ganhou 28. Com quantas ela ficou?',
         'Junte as unidades: passou de 10?',
         rodadaDoAno(
           {
@@ -182,7 +182,14 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
         'Plante 3 fileiras com 4 flores em cada uma.',
         'Primeiro as fileiras, depois as flores de cada uma.',
         rodadaDoAno(
-          { tipo: 'grupos', figura: 'flor', grupos: 3, cada: 4, mexe: 'ambos' },
+          {
+            tipo: 'grupos',
+            figura: 'flor',
+            grupos: 3,
+            cada: 4,
+            mexe: 'ambos',
+            nomes: ['fileiras', 'flores em cada fileira'],
+          },
           'Isso! 4 mais 4 mais 4: 3 vezes 4 são 12.',
         ),
       ],
@@ -193,7 +200,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
           {
             tipo: 'problema',
             partes: historia(
-              ['A Debinha', 'O Dedé', 'A Lia'],
+              ['A Debinha', 'O Dedé', 'O Zappy'],
               'plantou',
               ['5 vasos', '3 vasos'],
               'com',
@@ -226,10 +233,18 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
         'Cada carrinho tem 4 rodas. Quantas rodas têm 5 carrinhos?',
         'Cada carrinho é um grupo de 4.',
         rodadaDoAno(
-          { tipo: 'grupos', figura: 'bolinha', grupos: 5, cada: 4, mexe: 'ambos' },
+          {
+            tipo: 'grupos',
+            figura: 'roda',
+            grupos: 5,
+            cada: 4,
+            mexe: 'ambos',
+            nomes: ['carrinhos', 'rodas em cada carrinho'],
+          },
           'Isso! 4, 8, 12, 16, 20. Cinco vezes 4 são 20.',
           {
             cartao: {
+              cena: { fileiras: [figuras(...Array<'carrinho'>(5).fill('carrinho'))] },
               brinquedo: 'Cada fileira é um carrinho. Ponha as rodas.',
               opcoes: [
                 [9, 'Somou 5 e 4. São 5 grupos de 4.'],
@@ -543,6 +558,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
           'Isso! Os dois lados do A são iguais: ele tem um eixo de simetria no meio.',
           {
             cartao: {
+              cena: { fileiras: [figuras('espelho')] },
               brinquedo: 'Pinte o outro lado e veja que letra aparece.',
               opcoes: [
                 ['A', ''],
@@ -721,6 +737,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
           'Isso! Há mais vermelhas. A verde também pode sair, mas é menos provável.',
           {
             cartao: {
+              cena: { valores: [6, 1] },
               brinquedo: 'Monte o saco com 6 vermelhas e 1 verde.',
               opcoes: [
                 ['sair verde', 'Só há uma verde.'],
@@ -786,6 +803,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
           'Isso! 4 mais 6 mais 3 são 13 crianças.',
           {
             cartao: {
+              cena: { valores: [4, 6, 3] },
               brinquedo: 'Monte o gráfico e junte as três colunas.',
               opcoes: [
                 [3, 'Três são as colunas.'],

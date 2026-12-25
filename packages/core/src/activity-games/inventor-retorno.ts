@@ -82,6 +82,14 @@ export function orientarInventor(c: InventorConfig, p: InventorPlay, s: Inventor
           return y !== b
             ? 'Confira quanto foi distribuído neste período.'
             : 'O valor da venda ainda precisa de ajuste.'
+        case 39: {
+          if (!second) return h
+          const controls = scene.visual.controls as { labels: string[] }[] | undefined
+          const rate = controls?.[0]?.labels[x] ?? 'essa taxa'
+          return x < a
+            ? 'Com ' + rate + ' ao mês, o ano ainda não chega a 5,6%. Suba mais um passo.'
+            : 'Com ' + rate + ' ao mês, o ano passa de 5,6%. Há uma taxa menor que também passa?'
+        }
         case 41:
           return y < b
             ? 'O plano precisa manter o lazer combinado.'
@@ -92,6 +100,13 @@ export function orientarInventor(c: InventorConfig, p: InventorPlay, s: Inventor
           return x < a
             ? 'O prazo ainda não terminou. Avance mais um pouco.'
             : 'O prazo já passou. Volte até o mês indicado.'
+        case 44:
+          return x !== a
+            ? 'A tela conta ' +
+                x +
+                (x === 1 ? ' mês' : ' meses') +
+                '. Quantos meses o pedido conta?'
+            : 'Os meses estão certos. Confira o valor da tarifa.'
         case 45:
           return x < a
             ? 'A ainda não rende o pedido completo.'
@@ -240,10 +255,20 @@ export function orientarInventor(c: InventorConfig, p: InventorPlay, s: Inventor
       return v.includes(-1)
         ? 'Falta uma escolha.'
         : (x === a ? 'Reveja a segunda linha. ' : 'Reveja a primeira linha. ') + h
-    case 'result':
-      return x !== 3
-        ? 'Abra os dois finais.'
-        : (y < b ? 'Aumente' : 'Diminua') + ' o resultado. Confira o sinal dos custos.'
+    case 'result': {
+      if (x !== 3) return 'Abra os dois finais.'
+      const div = scene.visual.div ?? 0,
+        fee = Number(scene.visual.fee ?? 0)
+      if (div && (y === b - div || y === b - div + fee))
+        return 'Você somou o dinheiro que a ação distribuiu? Ele também entrou no bolso.'
+      if (fee && (y === b + fee || y === b - fee)) return 'Tire os custos uma vez só.'
+      if (y === -b) return 'Confira o sinal. Com mais, a ação deu ganho. Com menos, deu perda.'
+      return (
+        (y < b ? 'O resultado é maior que esse. ' : 'O resultado é menor que esse. ') +
+        'Junte a venda e a distribuição. Depois tire a compra' +
+        (fee ? ' e os custos.' : '.')
+      )
+    }
     case 'rent':
       return total(v.slice(0, 3)) === 2
         ? 'Compare a renda atual com os R$ 30 iniciais.'

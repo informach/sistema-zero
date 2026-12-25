@@ -5,6 +5,7 @@ import type { ReactNode } from 'react'
 import { cn } from '../../../../lib/cn'
 import { ZappyOuvirButton } from '../../../zappy-ouvir-button'
 import {
+  CenaDoCartao,
   type PropsDoQuadro,
   QuadroBlocos,
   QuadroContas,
@@ -72,11 +73,14 @@ export function AulaExpAno({
     mode === 'play' &&
     (quadro.tipo === 'mostra' || feito || marks.has('etapa-2') || play.resposta !== null)
   const Quadro = QUADROS[quadro.tipo] as (props: PropsDoQuadro<QuadroDoAno['tipo']>) => ReactNode
+  // No cartão parado, a figura traz os dados da pergunta; o quadro vazio diria “zero”.
+  const cena = mode === 'still' ? config.cena : undefined
+  if (cena && 'fileiras' in cena) return <CenaDoCartao cena={cena} />
   return (
     <div className="flex flex-col items-center gap-5" data-ano={quadro.tipo}>
       <Quadro
         q={quadro}
-        v={play.valores}
+        v={cena?.valores ?? play.valores}
         travado={disabled || segunda || mode === 'still'}
         parado={segunda || mode === 'still'}
         marks={marks}

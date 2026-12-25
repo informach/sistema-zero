@@ -9,6 +9,10 @@ const M = (x) =>
 const diff = (x) =>
   Math.abs(x) < 0.001 ? 'Valor exato' : (x < 0 ? 'Faltam ' : 'Sobram ') + M(Math.abs(x))
 const interest = (p, i, x) => [p * (1 + i * x), p * (1 + i) ** x]
+// Imposto de renda da renda fixa, só sobre o ganho: 22,5% até 180 dias e 20% de 181 a 360. Seis meses de
+// calendário já têm de 181 a 184 dias. O jogo 44 vai até o mês 10.
+const incomeTax = (month) => (month < 6 ? 0.225 : 0.2)
+const months = (k) => k + (k === 1 ? ' mês' : ' meses')
 function read(n, r, [x, y]) {
   switch (n) {
     case 1: {
@@ -173,7 +177,7 @@ function read(n, r, [x, y]) {
       return r
         ? [
             'Equivalente anual · ' + pct(100 * ((1 + x / 100) ** 12 - 1)),
-            'Meta · 5,6% ao ano  •  Compare a aproximação.',
+            'Meta · 5,6% ao ano  •  Já chegou?',
             100 * ((1 + x / 100) ** 12 - 1),
             5.6,
           ]
@@ -182,7 +186,7 @@ function read(n, r, [x, y]) {
               pct(100 * (1.005 ** x - 1)) +
               '   /   B · ' +
               pct(100 * (1.056 ** (x / 12) - 1)),
-            'Capitalização por ' + x + ' mês(es)',
+            'Capitalização por ' + months(x),
             100 * (1.005 ** x - 1),
             100 * (1.056 ** (x / 12) - 1),
           ]
@@ -221,15 +225,16 @@ function read(n, r, [x, y]) {
         due = r ? 9 : 4,
         access = r ? 8 : 6,
         goal = r ? 1600 : 1020
-      const gain = p * ((1 + i) ** x - 1)
+      const gain = p * ((1 + i) ** x - 1),
+        net = p + (1 - incomeTax(x)) * gain - y
       return [
-        'Líquido · ' + M(p + 0.85 * gain - y),
+        'Líquido · ' + M(net),
         x < access
           ? 'Ainda bloqueado'
           : x <= due
             ? 'Disponível no prazo'
             : 'Disponível após a data',
-        p + 0.85 * gain - y,
+        net,
         goal,
       ]
     }
@@ -332,18 +337,19 @@ export function ledgerView({ m, S, n, r, $, btn }) {
     note = 'Multiplique cada taxa pela fração inicial do grupo. Depois some as duas contribuições.'
   } else if (n === 44) {
     const p = r ? 1500 : 1000,
-      g = p * ((1 + (r ? 0.015 : 0.01)) ** x - 1)
+      g = p * ((1 + (r ? 0.015 : 0.01)) ** x - 1),
+      tax = incomeTax(x)
     rows = [
       ['Capital', M(p)],
-      ['Ganho bruto em ' + x + ' mês(es)', M(g)],
-      ['Imposto simulado · 15% do ganho', M(0.15 * g)],
+      ['Ganho bruto em ' + months(x), M(g)],
+      ['Imposto de renda · ' + pct(100 * tax) + ' do ganho', M(tax * g)],
       ['Tarifa', M(y)],
-      ['Valor líquido', M(p + 0.85 * g - y)],
+      ['Valor líquido', M(p + (1 - tax) * g - y)],
       ['Resgate a partir do mês', r ? 8 : 6],
       ['Prazo da meta', r ? 9 : 4],
     ]
     note =
-      'Sem aportes. A taxa e os custos são fictícios. Antes de decidir, investigue risco de perda e prazo de crédito.'
+      'Sem aportes. A taxa de juros e a tarifa são inventadas. O imposto segue a regra: 22,5% do ganho até 180 dias e 20% de 181 a 360 dias. Antes de decidir, confira o risco e o dia em que o dinheiro cai.'
   } else if (n === 45) {
     const a = r ? 15 : 12,
       b = r ? 16 : 15
@@ -572,7 +578,7 @@ export function labView({ n, r, m, S, btn, pr, bg, title, pic, ico, demo }) {
     n === 45
       ? 'A · 750 g, perda de 10%, ' + M(r ? 15 : 12) + ' + R$ 4 de frete.'
       : n === 44
-        ? 'Imposto simulado de 15% só sobre o ganho.'
+        ? 'Imposto de renda, só sobre o ganho: 22,5% antes de 6 meses e 20% de 6 a 11 meses.'
         : m.money
           ? 'O banco de troca entrega notas de R$ 5 e R$ 10.'
           : ''

@@ -980,7 +980,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Lia quer comprar um suco. Será que o cartão vai funcionar?",
+        "startingInstructions": "A Debinha quer comprar um suco. Será que o cartão vai funcionar?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1446,7 +1446,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Choveu no parque. Lia tem quatro moedas para se proteger.",
+        "startingInstructions": "Choveu no parque. A Debinha tem quatro moedas para se proteger.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1488,7 +1488,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O que protege a Lia da chuva?",
+                    "prompt": "O que protege a Debinha da chuva?",
                     "hints": ["Veja se ela já tem uma capa."],
                     "kind": "faisca_game",
                     "config": {
@@ -1496,13 +1496,13 @@
                       "steps": [
                         {
                           "mode": "escolha",
-                          "ask": "O que protege a Lia da chuva?",
+                          "ask": "O que protege a Debinha da chuva?",
                           "scene": [
                             {
                               "icon": "lia"
                             },
                             {
-                              "icon": "guardachuva"
+                              "icon": "chuva"
                             },
                             {
                               "icon": "carteira",
@@ -1536,7 +1536,7 @@
                         },
                         {
                           "mode": "escolha",
-                          "ask": "Lia já tem capa e guardou para brincar. O que comprar?",
+                          "ask": "A Debinha já tem capa. Agora ela quer brincar. O que comprar?",
                           "scene": [
                             {
                               "icon": "protegida"
@@ -1578,14 +1578,14 @@
                       "rules": [
                         {
                           "accepted": [[0]],
-                          "hint": "O brinquedo não protege da chuva. O que vestir?"
+                          "hint": "A bola não protege da chuva. O que a Debinha veste?"
                         },
                         {
                           "accepted": [[1]],
-                          "hint": "Já temos capa. Veja o brinquedo que cabe nas moedas guardadas."
+                          "hint": "A Debinha já tem uma capa. O que serve para brincar?"
                         }
                       ],
-                      "explanation": "No primeiro passeio, Lia se protegeu. No outro, comprou a bola!"
+                      "explanation": "Na chuva, a Debinha comprou a capa. Depois, comprou a bola!"
                     }
                   }
                 },
@@ -1607,7 +1607,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lia ainda não tem capa. Ela precisa de uma moeda para voltar. O que protege da chuva e deixa a passagem paga?",
+                    "prompt": "A Debinha ainda não tem capa. Ela precisa de uma moeda para voltar. O que protege da chuva e deixa a passagem paga?",
                     "hints": ["Confira a proteção e a moeda da volta."],
                     "kind": "faisca_game",
                     "config": {
@@ -1672,7 +1672,7 @@
                           "hint": "Confira a proteção e a moeda da volta."
                         }
                       ],
-                      "explanation": "Lia ficou protegida e ainda pode voltar para casa!"
+                      "explanation": "A Debinha ficou protegida e ainda pode voltar para casa!"
                     }
                   }
                 },
@@ -1694,7 +1694,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se Lia já tiver capa, o que pode comprar para brincar e ainda pagar a volta?",
+                    "prompt": "Se a Debinha já tiver capa, o que pode comprar para brincar e ainda pagar a volta?",
                     "hints": ["A proteção já está resolvida. Procure o brinquedo."],
                     "kind": "faisca_game",
                     "config": {
@@ -1702,7 +1702,7 @@
                       "steps": [
                         {
                           "mode": "comparar",
-                          "ask": "Se Lia já tiver capa, o que pode comprar para brincar e ainda pagar a volta?",
+                          "ask": "Se a Debinha já tiver capa, o que pode comprar para brincar e ainda pagar a volta?",
                           "scene": [
                             {
                               "icon": "protegida"
@@ -1737,7 +1737,7 @@
                               ],
                               "label": "B",
                               "effect": "Falta 1",
-                              "speech": "A capa custa quatro. E Lia já está protegida."
+                              "speech": "A capa custa quatro. E a Debinha já está protegida."
                             },
                             {
                               "pieces": [
@@ -1801,7 +1801,7 @@
                             ]
                           }
                         ],
-                        "toyPrompt": "Se Lia já tiver capa, o que pode comprar para brincar e ainda pagar a volta?"
+                        "toyPrompt": "Se a Debinha já tiver capa, o que pode comprar para brincar e ainda pagar a volta?"
                       }
                     },
                     "solution": {
@@ -2349,7 +2349,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Na feira tem maçã avulsa e pacote com duas.",
+        "startingInstructions": "Uma barraca vende uma maçã só. A outra vende o saquinho com duas.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2391,15 +2391,15 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Queremos uma maçã. Onde sobra mais?",
-                    "hints": ["Veja quantos pacotes são precisos. Conte a entrega também."],
+                    "prompt": "Queremos uma maçã. Na barraca verde só vende o saquinho com duas. Onde sobra mais?",
+                    "hints": ["Teste as duas barracas. Conte também a moeda da entrega."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
                       "steps": [
                         {
                           "mode": "comparar",
-                          "ask": "Queremos uma maçã. Onde sobra mais?",
+                          "ask": "Queremos uma maçã. Na barraca verde só vende o saquinho com duas. Onde sobra mais?",
                           "scene": [
                             {
                               "icon": "carteira",
@@ -2410,12 +2410,8 @@
                             {
                               "pieces": [
                                 {
-                                  "icon": "maca",
-                                  "value": 2
-                                },
-                                {
-                                  "icon": "maca",
-                                  "value": 2
+                                  "icon": "saquinho",
+                                  "value": 4
                                 },
                                 {
                                   "icon": "carrinho",
@@ -2456,12 +2452,8 @@
                             {
                               "pieces": [
                                 {
-                                  "icon": "maca",
-                                  "value": 2
-                                },
-                                {
-                                  "icon": "maca",
-                                  "value": 2
+                                  "icon": "saquinho",
+                                  "value": 4
                                 },
                                 {
                                   "icon": "carrinho",
@@ -2500,14 +2492,14 @@
                       "rules": [
                         {
                           "accepted": [[1]],
-                          "hint": "Conte a entrega também. Onde sobra mais?"
+                          "hint": "Na verde, o saquinho custa quatro e a entrega custa uma. Sobra só uma. E na azul?"
                         },
                         {
                           "accepted": [[0]],
-                          "hint": "Conte a entrega também. Onde sobra mais?"
+                          "hint": "Na azul, cada maçã custa três. Com duas maçãs não sobra nada. E na verde?"
                         }
                       ],
-                      "explanation": "Uma maçã saiu mais em conta na azul. Duas, na verde!"
+                      "explanation": "Para uma maçã, sobrou mais na azul. Para duas, sobrou mais na verde!"
                     }
                   }
                 },
@@ -3999,7 +3991,7 @@
                         },
                         {
                           "accepted": [[0]],
-                          "hint": "Conte só as moedas que ficaram na carteira."
+                          "hint": "Eram cinco. Duas foram para o suco e duas para a pipa. Quantas ficaram na carteira?"
                         },
                         {
                           "accepted": [[3, 2]],
@@ -4007,7 +3999,7 @@
                         },
                         {
                           "accepted": [[0]],
-                          "hint": "Conte só as moedas que ficaram na carteira."
+                          "hint": "Eram seis. Três foram para o bolo e duas para a pipa. Quantas ficaram na carteira?"
                         }
                       ],
                       "explanation": "O que foi usado ou guardado saiu da carteira!"
@@ -4397,7 +4389,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A festa é no dia dois. Qual caixa abre a tempo?",
-                    "hints": ["Mais moedas ajudam se a caixa ainda estiver fechada?"],
+                    "hints": ["Olhe o dia de cada caixa. Ela já abriu no dia da festa?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
@@ -4473,7 +4465,7 @@
                               ],
                               "label": "Caixa A",
                               "effect": "Caixa A",
-                              "speech": "Caixa A"
+                              "speech": "A caixa A abre no dia um."
                             },
                             {
                               "pieces": [
@@ -4488,18 +4480,22 @@
                               ],
                               "label": "Caixa B",
                               "effect": "Caixa B",
-                              "speech": "Caixa B"
+                              "speech": "A caixa B abre no dia quatro."
                             },
                             {
                               "pieces": [
                                 {
-                                  "icon": "dia",
-                                  "value": 5
+                                  "icon": "bau",
+                                  "value": 3
+                                },
+                                {
+                                  "icon": "bau",
+                                  "value": 4
                                 }
                               ],
-                              "label": "Os dois",
-                              "effect": "Os dois?",
-                              "speech": "Os dois?"
+                              "label": "As duas caixas",
+                              "effect": "As duas caixas",
+                              "speech": "As duas caixas"
                             }
                           ]
                         }
@@ -4510,11 +4506,11 @@
                       "rules": [
                         {
                           "accepted": [[0]],
-                          "hint": "Essa caixa ainda está fechada. Veja o dia da festa."
+                          "hint": "Essa caixa só abre no dia quatro. A festa é antes, no dia dois."
                         },
                         {
                           "accepted": [[2]],
-                          "hint": "Já passou o dia de abrir as duas caixas. E agora?"
+                          "hint": "Essa caixa abre a tempo. Olhe o dia da outra. Ela também abre até o dia cinco?"
                         }
                       ],
                       "explanation": "No dia cinco, as duas caixas já estão abertas!"
@@ -4638,15 +4634,17 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se a festa for no dia cinco, quantas caixas terão as quatro moedas ou mais?",
-                    "hints": ["No dia cinco todas abrem. Quais têm pelo menos quatro?"],
+                    "prompt": "A festa é no dia cinco e o bolo custa quatro. Que caixas servem?",
+                    "hints": [
+                      "No dia cinco as três já abriram. Agora conte as moedas de cada uma."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
                       "steps": [
                         {
                           "mode": "comparar",
-                          "ask": "Se a festa for no dia cinco, quantas caixas terão as quatro moedas ou mais?",
+                          "ask": "A festa é no dia cinco e o bolo custa quatro. Que caixas servem?",
                           "scene": [
                             {
                               "icon": "bolo",
@@ -4686,7 +4684,7 @@
                               ],
                               "label": "B",
                               "effect": "A tempo",
-                              "speech": "Agora a do dia quatro já abriu. Cinco pagam o bolo."
+                              "speech": "Abriu no dia quatro e tem cinco. Dá para o bolo."
                             },
                             {
                               "pieces": [
@@ -4701,7 +4699,7 @@
                               ],
                               "label": "C",
                               "effect": "A tempo",
-                              "speech": "Esta abriu no dia dois e tem as quatro do bolo."
+                              "speech": "Abriu no dia dois e tem quatro. Dá para o bolo."
                             }
                           ]
                         }
@@ -4709,41 +4707,78 @@
                       "card": {
                         "options": [
                           {
-                            "kind": "numero",
-                            "value": 0
+                            "kind": "compra",
+                            "label": "Só a caixa A",
+                            "pieces": [
+                              {
+                                "icon": "bau",
+                                "value": 3
+                              }
+                            ]
                           },
                           {
-                            "kind": "numero",
-                            "value": 1
+                            "kind": "compra",
+                            "label": "Só a caixa B",
+                            "pieces": [
+                              {
+                                "icon": "bau",
+                                "value": 5
+                              }
+                            ]
                           },
                           {
-                            "kind": "numero",
-                            "value": 2
+                            "kind": "compra",
+                            "label": "Só a caixa C",
+                            "pieces": [
+                              {
+                                "icon": "bau",
+                                "value": 4
+                              }
+                            ]
                           },
                           {
-                            "kind": "numero",
-                            "value": 3
+                            "kind": "compra",
+                            "label": "As três",
+                            "pieces": [
+                              {
+                                "icon": "bau"
+                              },
+                              {
+                                "icon": "bau"
+                              },
+                              {
+                                "icon": "bau"
+                              }
+                            ]
                           },
                           {
-                            "kind": "numero",
-                            "value": 4
+                            "kind": "compra",
+                            "label": "Caixas B e C",
+                            "pieces": [
+                              {
+                                "icon": "bau"
+                              },
+                              {
+                                "icon": "bau"
+                              }
+                            ]
                           }
                         ],
-                        "toyPrompt": "Se a festa for no dia cinco, quantas caixas terão as quatro moedas ou mais?"
+                        "toyPrompt": "A festa é no dia cinco e o bolo custa quatro. Que caixas servem?"
                       }
                     },
                     "solution": {
                       "mechanic": "planejamento",
                       "rules": [],
-                      "explanation": "As caixas com quatro e cinco moedas servem. São duas.",
+                      "explanation": "A caixa B tem cinco e a C tem quatro. As duas pagam o bolo!",
                       "card": {
-                        "answer": 2,
+                        "answer": 4,
                         "reasons": [
-                          "No dia cinco todas abrem. Quais têm pelo menos quatro?",
-                          "No dia cinco todas abrem. Quais têm pelo menos quatro?",
-                          "",
-                          "No dia cinco todas abrem. Quais têm pelo menos quatro?",
-                          "No dia cinco todas abrem. Quais têm pelo menos quatro?"
+                          "No dia cinco as três já abriram. Agora conte as moedas de cada uma.",
+                          "No dia cinco as três já abriram. Agora conte as moedas de cada uma.",
+                          "No dia cinco as três já abriram. Agora conte as moedas de cada uma.",
+                          "No dia cinco as três já abriram. Agora conte as moedas de cada uma.",
+                          ""
                         ]
                       }
                     }
@@ -5074,15 +5109,15 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No dia dois, quantos combinados já terão devolvido as três moedas?",
-                    "hints": ["Só um devolve antes do dia dois. Ele devolve as três?"],
+                    "prompt": "Hoje é o dia dois. Quem já devolveu as três moedas?",
+                    "hints": ["Veja quem devolve até o dia dois. Depois conte as moedas dele."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
                       "steps": [
                         {
                           "mode": "comparar",
-                          "ask": "No dia dois, quantos combinados já terão devolvido as três moedas?",
+                          "ask": "Hoje é o dia dois. Quem já devolveu as três moedas?",
                           "scene": [
                             {
                               "icon": "carrinho",
@@ -5107,7 +5142,7 @@
                               ],
                               "label": "A",
                               "effect": "Depois",
-                              "speech": "Voltam três só no dia quatro."
+                              "speech": "Devolve as três só no dia quatro. Ainda não chegou."
                             },
                             {
                               "pieces": [
@@ -5122,7 +5157,7 @@
                               ],
                               "label": "B",
                               "effect": "Falta 1",
-                              "speech": "Voltam duas no dia um. Falta uma."
+                              "speech": "Já devolveu no dia um, mas foram só duas."
                             },
                             {
                               "pieces": [
@@ -5137,7 +5172,7 @@
                               ],
                               "label": "C",
                               "effect": "Depois",
-                              "speech": "No dia dois, as três ainda não voltaram."
+                              "speech": "Devolve as três só no dia três. Ainda não chegou."
                             }
                           ]
                         }
@@ -5145,41 +5180,87 @@
                       "card": {
                         "options": [
                           {
-                            "kind": "numero",
-                            "value": 0
+                            "kind": "compra",
+                            "label": "Só o A",
+                            "pieces": [
+                              {
+                                "icon": "emprestimo",
+                                "value": 3
+                              },
+                              {
+                                "icon": "dia",
+                                "value": 4
+                              }
+                            ]
                           },
                           {
-                            "kind": "numero",
-                            "value": 1
+                            "kind": "compra",
+                            "label": "Só o B",
+                            "pieces": [
+                              {
+                                "icon": "emprestimo",
+                                "value": 2
+                              },
+                              {
+                                "icon": "dia",
+                                "value": 1
+                              }
+                            ]
                           },
                           {
-                            "kind": "numero",
-                            "value": 2
+                            "kind": "compra",
+                            "label": "Só o C",
+                            "pieces": [
+                              {
+                                "icon": "emprestimo",
+                                "value": 3
+                              },
+                              {
+                                "icon": "dia",
+                                "value": 3
+                              }
+                            ]
                           },
                           {
-                            "kind": "numero",
-                            "value": 3
+                            "kind": "compra",
+                            "label": "Ninguém ainda",
+                            "pieces": [
+                              {
+                                "icon": "ninguem"
+                              }
+                            ]
                           },
                           {
-                            "kind": "numero",
-                            "value": 4
+                            "kind": "compra",
+                            "label": "Os três",
+                            "pieces": [
+                              {
+                                "icon": "emprestimo"
+                              },
+                              {
+                                "icon": "emprestimo"
+                              },
+                              {
+                                "icon": "emprestimo"
+                              }
+                            ]
                           }
                         ],
-                        "toyPrompt": "No dia dois, quantos combinados já terão devolvido as três moedas?"
+                        "toyPrompt": "Hoje é o dia dois. Quem já devolveu as três moedas?"
                       }
                     },
                     "solution": {
                       "mechanic": "planejamento",
                       "rules": [],
-                      "explanation": "Nenhum. O único que chega antes devolve só duas.",
+                      "explanation": "Ninguém ainda! O B já devolveu, mas foram só duas moedas.",
                       "card": {
-                        "answer": 0,
+                        "answer": 3,
                         "reasons": [
+                          "Veja quem devolve até o dia dois. Depois conte as moedas dele.",
+                          "Veja quem devolve até o dia dois. Depois conte as moedas dele.",
+                          "Veja quem devolve até o dia dois. Depois conte as moedas dele.",
                           "",
-                          "Só um devolve antes do dia dois. Ele devolve as três?",
-                          "Só um devolve antes do dia dois. Ele devolve as três?",
-                          "Só um devolve antes do dia dois. Ele devolve as três?",
-                          "Só um devolve antes do dia dois. Ele devolve as três?"
+                          "Veja quem devolve até o dia dois. Depois conte as moedas dele."
                         ]
                       }
                     }
@@ -5287,7 +5368,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Lia pode emprestar até o dia da feira.",
+        "startingInstructions": "A Debinha pode emprestar as moedas. Ela precisa delas de volta para a feira.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5329,7 +5410,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A feira é no dia três. Qual combinado serve?",
+                    "prompt": "A feira é no dia três. Qual combinado devolve as moedas a tempo?",
                     "hints": ["Confira o dia de devolver. O valor é o mesmo."],
                     "kind": "faisca_game",
                     "config": {
@@ -5337,10 +5418,10 @@
                       "steps": [
                         {
                           "mode": "escolha",
-                          "ask": "A feira é no dia três. Qual combinado serve?",
+                          "ask": "A feira é no dia três. Qual combinado devolve as moedas a tempo?",
                           "scene": [
                             {
-                              "icon": "bolsa",
+                              "icon": "loja",
                               "value": 2
                             },
                             {
@@ -5383,10 +5464,10 @@
                         },
                         {
                           "mode": "escolha",
-                          "ask": "A feira mudou para o dia cinco. Quais combinados servem?",
+                          "ask": "A feira mudou para o dia cinco. Quais combinados devolvem a tempo?",
                           "scene": [
                             {
-                              "icon": "bolsa",
+                              "icon": "loja",
                               "value": 2
                             },
                             {
@@ -5407,8 +5488,8 @@
                                 }
                               ],
                               "label": "A",
-                              "effect": "A",
-                              "speech": "A"
+                              "effect": "Dia 4",
+                              "speech": "Esse devolve no dia quatro."
                             },
                             {
                               "pieces": [
@@ -5422,19 +5503,23 @@
                                 }
                               ],
                               "label": "B",
-                              "effect": "B",
-                              "speech": "B"
+                              "effect": "Dia 2",
+                              "speech": "Esse devolve no dia dois."
                             },
                             {
                               "pieces": [
                                 {
-                                  "icon": "dia",
-                                  "value": 5
+                                  "icon": "emprestimo",
+                                  "value": 2
+                                },
+                                {
+                                  "icon": "emprestimo",
+                                  "value": 2
                                 }
                               ],
-                              "label": "Os dois",
-                              "effect": "Os dois?",
-                              "speech": "Os dois?"
+                              "label": "Os dois combinados",
+                              "effect": "Os dois combinados",
+                              "speech": "Os dois combinados"
                             }
                           ]
                         }
@@ -5445,11 +5530,11 @@
                       "rules": [
                         {
                           "accepted": [[1]],
-                          "hint": "O dinheiro voltaria depois da feira. Tente outro dia."
+                          "hint": "Esse só devolve no dia quatro. A feira é antes, no dia três."
                         },
                         {
                           "accepted": [[2]],
-                          "hint": "Esse serve. Veja se o outro também serve agora."
+                          "hint": "Esse serve. Olhe o dia do outro. Ele também devolve até o dia cinco?"
                         }
                       ],
                       "explanation": "Com a feira no dia cinco, os dois combinados servem!"
@@ -5474,7 +5559,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A feira é no dia quatro. Lia precisa de duas moedas de volta. Qual combinado devolve as duas antes do dia da feira?",
+                    "prompt": "A feira é no dia quatro. A Debinha precisa de duas moedas de volta. Qual combinado devolve as duas antes do dia da feira?",
                     "hints": ["Antes do dia quatro é até o dia três. Confira o valor."],
                     "kind": "faisca_game",
                     "config": {
@@ -5485,7 +5570,7 @@
                           "ask": "Qual combinado devolve as duas antes do dia da feira?",
                           "scene": [
                             {
-                              "icon": "bolsa",
+                              "icon": "loja",
                               "value": 2
                             },
                             {
@@ -5507,7 +5592,7 @@
                               ],
                               "label": "A",
                               "effect": "No mesmo dia",
-                              "speech": "Voltam duas no dia da feira. Lia precisa antes."
+                              "speech": "Voltam duas no dia da feira. A Debinha precisa antes."
                             },
                             {
                               "pieces": [
@@ -5551,7 +5636,7 @@
                           "hint": "Antes do dia quatro é até o dia três. Confira o valor."
                         }
                       ],
-                      "explanation": "Lia vai receber as duas antes da feira!"
+                      "explanation": "A Debinha vai receber as duas antes da feira!"
                     }
                   }
                 },
@@ -5573,18 +5658,18 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se Lia puder receber as duas até o dia quatro, quantos combinados servem?",
-                    "hints": ["Veja quais devolvem duas até o dia quatro."],
+                    "prompt": "A Debinha precisa das duas moedas até o dia quatro. Que combinados servem?",
+                    "hints": ["O dia quatro também vale. Conte as moedas de cada combinado."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
                       "steps": [
                         {
                           "mode": "comparar",
-                          "ask": "Se Lia puder receber as duas até o dia quatro, quantos combinados servem?",
+                          "ask": "A Debinha precisa das duas moedas até o dia quatro. Que combinados servem?",
                           "scene": [
                             {
-                              "icon": "bolsa",
+                              "icon": "loja",
                               "value": 2
                             },
                             {
@@ -5606,7 +5691,7 @@
                               ],
                               "label": "A",
                               "effect": "No dia",
-                              "speech": "As duas chegam no dia quatro. Agora serve!"
+                              "speech": "Devolve as duas no dia quatro. Dá tempo!"
                             },
                             {
                               "pieces": [
@@ -5621,7 +5706,7 @@
                               ],
                               "label": "B",
                               "effect": "Antes",
-                              "speech": "As duas chegam no dia três. Serve também!"
+                              "speech": "Devolve as duas no dia três. Dá tempo!"
                             },
                             {
                               "pieces": [
@@ -5636,7 +5721,7 @@
                               ],
                               "label": "C",
                               "effect": "Falta 1",
-                              "speech": "Chega uma no dia dois. E a outra?"
+                              "speech": "Devolve só uma no dia dois. Falta uma."
                             }
                           ]
                         }
@@ -5644,41 +5729,92 @@
                       "card": {
                         "options": [
                           {
-                            "kind": "numero",
-                            "value": 1
+                            "kind": "compra",
+                            "label": "Só o A",
+                            "pieces": [
+                              {
+                                "icon": "emprestimo",
+                                "value": 2
+                              },
+                              {
+                                "icon": "dia",
+                                "value": 4
+                              }
+                            ]
                           },
                           {
-                            "kind": "numero",
-                            "value": 3
+                            "kind": "compra",
+                            "label": "Só o B",
+                            "pieces": [
+                              {
+                                "icon": "emprestimo",
+                                "value": 2
+                              },
+                              {
+                                "icon": "dia",
+                                "value": 3
+                              }
+                            ]
                           },
                           {
-                            "kind": "numero",
-                            "value": 0
+                            "kind": "compra",
+                            "label": "Só o C",
+                            "pieces": [
+                              {
+                                "icon": "emprestimo",
+                                "value": 1
+                              },
+                              {
+                                "icon": "dia",
+                                "value": 2
+                              }
+                            ]
                           },
                           {
-                            "kind": "numero",
-                            "value": 4
+                            "kind": "compra",
+                            "label": "A e B",
+                            "pieces": [
+                              {
+                                "icon": "emprestimo",
+                                "value": 2
+                              },
+                              {
+                                "icon": "emprestimo",
+                                "value": 2
+                              }
+                            ]
                           },
                           {
-                            "kind": "numero",
-                            "value": 2
+                            "kind": "compra",
+                            "label": "Os três",
+                            "pieces": [
+                              {
+                                "icon": "emprestimo"
+                              },
+                              {
+                                "icon": "emprestimo"
+                              },
+                              {
+                                "icon": "emprestimo"
+                              }
+                            ]
                           }
                         ],
-                        "toyPrompt": "Se Lia puder receber as duas até o dia quatro, quantos combinados servem?"
+                        "toyPrompt": "A Debinha precisa das duas moedas até o dia quatro. Que combinados servem?"
                       }
                     },
                     "solution": {
                       "mechanic": "planejamento",
                       "rules": [],
-                      "explanation": "Dia três e dia quatro servem. São dois combinados.",
+                      "explanation": "O A devolve as duas no dia quatro. O B devolve as duas no dia três. Os dois servem!",
                       "card": {
-                        "answer": 4,
+                        "answer": 3,
                         "reasons": [
-                          "Veja quais devolvem duas até o dia quatro.",
-                          "Veja quais devolvem duas até o dia quatro.",
-                          "Veja quais devolvem duas até o dia quatro.",
-                          "Veja quais devolvem duas até o dia quatro.",
-                          ""
+                          "O dia quatro também vale. Conte as moedas de cada combinado.",
+                          "O dia quatro também vale. Conte as moedas de cada combinado.",
+                          "O dia quatro também vale. Conte as moedas de cada combinado.",
+                          "",
+                          "O dia quatro também vale. Conte as moedas de cada combinado."
                         ]
                       }
                     }
@@ -5828,15 +5964,15 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Leve a moeda de Lia até quem recebe o empréstimo.",
-                    "hints": ["O cofrinho guarda. Quem recebe e combina devolver?"],
+                    "prompt": "O governo pediu uma moeda emprestada. Leve a moeda da Debinha até ele.",
+                    "hints": ["Veja quem pediu a moeda emprestada. Quem pede emprestado devolve."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
                       "steps": [
                         {
                           "mode": "transferir",
-                          "ask": "Leve a moeda de Lia até quem recebe o empréstimo.",
+                          "ask": "O governo pediu uma moeda emprestada. Leve a moeda da Debinha até ele.",
                           "scene": [
                             {
                               "icon": "moeda"
@@ -5849,9 +5985,9 @@
                                   "icon": "cofrinho"
                                 }
                               ],
-                              "label": "Em casa",
-                              "effect": "Em casa",
-                              "speech": "A moeda ficou em casa. Quem recebe o empréstimo?"
+                              "label": "Cofrinho",
+                              "effect": "Cofrinho",
+                              "speech": "A moeda foi para o cofrinho."
                             },
                             {
                               "pieces": [
@@ -5861,13 +5997,13 @@
                               ],
                               "label": "Governo",
                               "effect": "Governo",
-                              "speech": "O governo recebeu a moeda emprestada de Lia."
+                              "speech": "A moeda foi para o governo."
                             }
                           ]
                         },
                         {
                           "mode": "escolha",
-                          "ask": "Quem combinou devolver a moeda para Lia?",
+                          "ask": "Quem combinou devolver a moeda para a Debinha?",
                           "scene": [
                             {
                               "icon": "lia"
@@ -5886,9 +6022,9 @@
                                   "icon": "lia"
                                 }
                               ],
-                              "label": "Lia",
-                              "effect": "Lia",
-                              "speech": "Lia"
+                              "label": "Debinha",
+                              "effect": "Debinha",
+                              "speech": "Debinha"
                             },
                             {
                               "pieces": [
@@ -5909,14 +6045,14 @@
                       "rules": [
                         {
                           "accepted": [[1]],
-                          "hint": "Em casa, Lia só guardou a moeda. Tente emprestar ao governo."
+                          "hint": "No cofrinho a moeda só fica guardada. Quem pediu a moeda emprestada?"
                         },
                         {
                           "accepted": [[1]],
-                          "hint": "A moeda saiu de Lia. Quem recebeu e prometeu devolver?"
+                          "hint": "A Debinha emprestou a moeda. Quem recebeu e combinou devolver?"
                         }
                       ],
-                      "explanation": "Lia emprestou ao governo. O governo se comprometeu a devolver."
+                      "explanation": "A Debinha emprestou ao governo. O governo combinou devolver!"
                     }
                   }
                 },
@@ -5938,15 +6074,15 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agora chegou o dia de devolver o empréstimo do título público. Qual caminho mostra a devolução para Lia?",
-                    "hints": ["Lia emprestou. Na volta a moeda chega a ela."],
+                    "prompt": "Agora chegou o dia de devolver o empréstimo do título público. Qual caminho mostra a devolução para a Debinha?",
+                    "hints": ["A Debinha emprestou. Na volta a moeda chega até ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
                       "steps": [
                         {
                           "mode": "comparar",
-                          "ask": "Qual caminho mostra a devolução para Lia?",
+                          "ask": "Qual caminho mostra a devolução para a Debinha?",
                           "scene": [
                             {
                               "icon": "lia"
@@ -5970,7 +6106,7 @@
                               ],
                               "label": "A",
                               "effect": "Empréstimo",
-                              "speech": "De Lia para o governo foi o empréstimo."
+                              "speech": "Da Debinha para o governo foi o empréstimo."
                             },
                             {
                               "pieces": [
@@ -5983,7 +6119,7 @@
                               ],
                               "label": "B",
                               "effect": "Devolução",
-                              "speech": "Do governo para Lia é a devolução."
+                              "speech": "Do governo para a Debinha é a devolução."
                             },
                             {
                               "pieces": [
@@ -5996,7 +6132,7 @@
                               ],
                               "label": "C",
                               "effect": "Reserva",
-                              "speech": "De Lia para o cofrinho é guardar em casa."
+                              "speech": "Da Debinha para o cofrinho é guardar."
                             }
                           ]
                         }
@@ -6007,7 +6143,7 @@
                       "rules": [
                         {
                           "accepted": [[1]],
-                          "hint": "Lia emprestou. Na volta a moeda chega a ela."
+                          "hint": "A Debinha emprestou. Na volta a moeda chega até ela."
                         }
                       ],
                       "explanation": "Na devolução a moeda faz o caminho de volta."
@@ -6032,7 +6168,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lia comprou um título público. Quem assumiu o compromisso de devolver?",
+                    "prompt": "A Debinha comprou um título público. Quem combinou devolver a moeda?",
                     "hints": ["Siga a seta da devolução até descobrir de onde a moeda sai."],
                     "kind": "faisca_game",
                     "config": {
@@ -6040,7 +6176,7 @@
                       "steps": [
                         {
                           "mode": "comparar",
-                          "ask": "Lia comprou um título público. Quem assumiu o compromisso de devolver?",
+                          "ask": "A Debinha comprou um título público. Quem combinou devolver a moeda?",
                           "scene": [
                             {
                               "icon": "lia"
@@ -6064,7 +6200,7 @@
                               ],
                               "label": "A",
                               "effect": "Empréstimo",
-                              "speech": "De Lia para o governo foi o empréstimo."
+                              "speech": "Da Debinha para o governo foi o empréstimo."
                             },
                             {
                               "pieces": [
@@ -6077,7 +6213,7 @@
                               ],
                               "label": "B",
                               "effect": "Devolução",
-                              "speech": "Do governo para Lia é a devolução."
+                              "speech": "Do governo para a Debinha é a devolução."
                             },
                             {
                               "pieces": [
@@ -6090,7 +6226,7 @@
                               ],
                               "label": "C",
                               "effect": "Reserva",
-                              "speech": "De Lia para o cofrinho é guardar em casa."
+                              "speech": "Da Debinha para o cofrinho é guardar."
                             }
                           ]
                         }
@@ -6099,7 +6235,7 @@
                         "options": [
                           {
                             "kind": "compra",
-                            "label": "Lia",
+                            "label": "Debinha",
                             "pieces": [
                               {
                                 "icon": "lia"
@@ -6135,7 +6271,7 @@
                           },
                           {
                             "kind": "compra",
-                            "label": "Léo",
+                            "label": "Dedé",
                             "pieces": [
                               {
                                 "icon": "leo"
@@ -6143,13 +6279,13 @@
                             ]
                           }
                         ],
-                        "toyPrompt": "Lia comprou um título público. Quem assumiu o compromisso de devolver?"
+                        "toyPrompt": "A Debinha comprou um título público. Quem combinou devolver a moeda?"
                       }
                     },
                     "solution": {
                       "mechanic": "planejamento",
                       "rules": [],
-                      "explanation": "O governo recebeu o empréstimo de Lia e combinou devolver.",
+                      "explanation": "O governo recebeu o empréstimo da Debinha e combinou devolver.",
                       "card": {
                         "answer": 2,
                         "reasons": [
@@ -6362,7 +6498,7 @@
                             {
                               "pieces": [
                                 {
-                                  "icon": "acao"
+                                  "icon": "sim"
                                 }
                               ],
                               "label": "Sim",
@@ -6372,7 +6508,7 @@
                             {
                               "pieces": [
                                 {
-                                  "icon": "acao"
+                                  "icon": "nao"
                                 }
                               ],
                               "label": "Não",
@@ -6392,7 +6528,7 @@
                         },
                         {
                           "accepted": [[1]],
-                          "hint": "Olhe o caminho em que o valor caiu."
+                          "hint": "Olhe os dois preços. Um subiu para seis. O outro caiu para quatro."
                         }
                       ],
                       "explanation": "O valor pode subir ou cair. Ninguém garante que vai subir!"
@@ -6697,7 +6833,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A bolsa é o lugar onde se compram e vendem ações.",
+        "startingInstructions": "Esta bolsa não é de carregar. É o lugar onde as pessoas compram e vendem ações.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6739,15 +6875,17 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Leve a ação de Lia para a bolsa.",
-                    "hints": ["Mova o cartão da ação. A bolsa é o lugar da troca."],
+                    "prompt": "Leve a ação da Debinha para a bolsa.",
+                    "hints": [
+                      "Na bolsa, uma pessoa vende e outra compra. Olhe quem ficou com cada coisa."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
                       "steps": [
                         {
                           "mode": "transferir",
-                          "ask": "Leve a ação de Lia para a bolsa.",
+                          "ask": "Leve a ação da Debinha para a bolsa.",
                           "scene": [
                             {
                               "icon": "acao"
@@ -6762,7 +6900,7 @@
                               ],
                               "label": "Governo",
                               "effect": "Governo",
-                              "speech": "O governo não é a bolsa. Experimente o outro lugar."
+                              "speech": "A ação foi para o governo."
                             },
                             {
                               "pieces": [
@@ -6772,13 +6910,13 @@
                               ],
                               "label": "Bolsa",
                               "effect": "Bolsa",
-                              "speech": "Lia colocou sua ação à venda na bolsa."
+                              "speech": "A ação foi para a bolsa."
                             }
                           ]
                         },
                         {
                           "mode": "escolha",
-                          "ask": "Lia recebeu cinco moedas. Quem comprou a ação?",
+                          "ask": "A Debinha vendeu a ação e recebeu cinco moedas. Quem comprou a ação?",
                           "scene": [
                             {
                               "icon": "lia",
@@ -6795,9 +6933,9 @@
                                   "icon": "lia"
                                 }
                               ],
-                              "label": "Lia",
-                              "effect": "Lia",
-                              "speech": "Lia"
+                              "label": "Debinha",
+                              "effect": "Debinha",
+                              "speech": "Debinha"
                             },
                             {
                               "pieces": [
@@ -6805,9 +6943,9 @@
                                   "icon": "leo"
                                 }
                               ],
-                              "label": "Léo",
-                              "effect": "Léo",
-                              "speech": "Léo"
+                              "label": "Dedé",
+                              "effect": "Dedé",
+                              "speech": "Dedé"
                             }
                           ]
                         },
@@ -6828,7 +6966,7 @@
                             {
                               "pieces": [
                                 {
-                                  "icon": "acao"
+                                  "icon": "sim"
                                 }
                               ],
                               "label": "Sim",
@@ -6838,7 +6976,7 @@
                             {
                               "pieces": [
                                 {
-                                  "icon": "acao"
+                                  "icon": "nao"
                                 }
                               ],
                               "label": "Não",
@@ -6854,18 +6992,18 @@
                       "rules": [
                         {
                           "accepted": [[1]],
-                          "hint": "Mova o cartão da ação. A bolsa é o lugar da troca."
+                          "hint": "Aí é o governo. A bolsa é o lugar que tem a seta de sobe e desce."
                         },
                         {
                           "accepted": [[1]],
-                          "hint": "Quem comprou ficou com a ação. Toque em outro dia."
+                          "hint": "A Debinha ficou com as moedas. Quem ficou com a ação?"
                         },
                         {
                           "accepted": [[1]],
-                          "hint": "Na troca valia cinco. Depois, quatro. Veja o que aconteceu."
+                          "hint": "A ação valia cinco e depois passou a valer quatro. Ela subiu ou caiu?"
                         }
                       ],
-                      "explanation": "A bolsa organizou a troca. O preço ainda pôde cair!"
+                      "explanation": "A troca aconteceu na bolsa. Depois, o preço caiu!"
                     }
                   }
                 },
@@ -6887,8 +7025,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Léo comprou uma ação de Lia na bolsa por cinco moedas. Na hora da compra, quem ficou com a ação?",
-                    "hints": ["Quem comprou a pequena parte da loja?"],
+                    "prompt": "O Dedé comprou uma ação da Debinha na bolsa por cinco moedas. Na hora da compra, quem ficou com a ação?",
+                    "hints": ["Quem pagou as cinco moedas? Foi essa pessoa que comprou."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
@@ -6917,7 +7055,7 @@
                               ],
                               "label": "A",
                               "effect": "Comprou",
-                              "speech": "Léo pagou cinco e ficou com a ação."
+                              "speech": "O Dedé pagou cinco moedas."
                             },
                             {
                               "pieces": [
@@ -6927,7 +7065,7 @@
                               ],
                               "label": "B",
                               "effect": "Vendeu",
-                              "speech": "Lia vendeu a ação e recebeu cinco."
+                              "speech": "A Debinha vendeu a ação e recebeu cinco."
                             },
                             {
                               "pieces": [
@@ -6948,10 +7086,10 @@
                       "rules": [
                         {
                           "accepted": [[0]],
-                          "hint": "Quem comprou a pequena parte da loja?"
+                          "hint": "Quem pagou as cinco moedas? Foi essa pessoa que comprou."
                         }
                       ],
-                      "explanation": "Lia ficou com as moedas e Léo ficou com a ação."
+                      "explanation": "A Debinha ficou com as moedas e o Dedé ficou com a ação."
                     }
                   }
                 },
@@ -6973,7 +7111,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Léo comprou a ação de Lia. Se ela cair para quatro, quem terá essa ação?",
+                    "prompt": "O Dedé comprou a ação da Debinha. Depois, o preço caiu para quatro. De quem é a ação agora?",
                     "hints": ["Quem comprou continua com a ação no outro dia."],
                     "kind": "faisca_game",
                     "config": {
@@ -6981,7 +7119,7 @@
                       "steps": [
                         {
                           "mode": "comparar",
-                          "ask": "Léo comprou a ação de Lia. Se ela cair para quatro, quem terá essa ação?",
+                          "ask": "O Dedé comprou a ação da Debinha. Depois, o preço caiu para quatro. De quem é a ação agora?",
                           "scene": [
                             {
                               "icon": "lia"
@@ -7003,7 +7141,7 @@
                               ],
                               "label": "A",
                               "effect": "Tem a ação",
-                              "speech": "Quem comprou ficou com a ação, que caiu para quatro."
+                              "speech": "O Dedé comprou a ação por cinco."
                             },
                             {
                               "pieces": [
@@ -7013,7 +7151,7 @@
                               ],
                               "label": "B",
                               "effect": "Recebeu 5",
-                              "speech": "Lia já tinha vendido por cinco."
+                              "speech": "A Debinha vendeu a ação por cinco."
                             },
                             {
                               "pieces": [
@@ -7032,7 +7170,7 @@
                         "options": [
                           {
                             "kind": "compra",
-                            "label": "Lia",
+                            "label": "Debinha",
                             "pieces": [
                               {
                                 "icon": "lia"
@@ -7059,7 +7197,7 @@
                           },
                           {
                             "kind": "compra",
-                            "label": "Léo",
+                            "label": "Dedé",
                             "pieces": [
                               {
                                 "icon": "leo"
@@ -7076,13 +7214,13 @@
                             ]
                           }
                         ],
-                        "toyPrompt": "Léo comprou a ação de Lia. Se ela cair para quatro, quem terá essa ação?"
+                        "toyPrompt": "O Dedé comprou a ação da Debinha. Depois, o preço caiu para quatro. De quem é a ação agora?"
                       }
                     },
                     "solution": {
                       "mechanic": "planejamento",
                       "rules": [],
-                      "explanation": "Léo tem a ação. A parte dele agora vale uma moeda a menos.",
+                      "explanation": "A ação é do Dedé. Agora ela vale uma moeda a menos.",
                       "card": {
                         "answer": 3,
                         "reasons": [
@@ -7240,7 +7378,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No empréstimo ou na ação? Qual tem compromisso de devolução?",
+                    "prompt": "Empréstimo ou ação? Em qual deles alguém combina devolver a moeda?",
                     "hints": [
                       "Emprestar tem combinado de devolução. Uma ação pode mudar de valor."
                     ],
@@ -7250,7 +7388,7 @@
                       "steps": [
                         {
                           "mode": "escolha",
-                          "ask": "No empréstimo ou na ação? Qual tem compromisso de devolução?",
+                          "ask": "Empréstimo ou ação? Em qual deles alguém combina devolver a moeda?",
                           "scene": [
                             {
                               "icon": "moeda"
@@ -7296,7 +7434,7 @@
                             {
                               "pieces": [
                                 {
-                                  "icon": "acao"
+                                  "icon": "sim"
                                 }
                               ],
                               "label": "Sim",
@@ -7306,7 +7444,7 @@
                             {
                               "pieces": [
                                 {
-                                  "icon": "acao"
+                                  "icon": "nao"
                                 }
                               ],
                               "label": "Não",
@@ -7322,11 +7460,11 @@
                       "rules": [
                         {
                           "accepted": [[1]],
-                          "hint": "A ação representa uma parte da loja. Quem combinou devolver?"
+                          "hint": "A ação é um pedacinho da loja. Nela ninguém combina devolver a moeda. E no outro?"
                         },
                         {
                           "accepted": [[1]],
-                          "hint": "Um exemplo é só uma vez. O preço pode mudar de novo."
+                          "hint": "Ela subiu de cinco para seis. Amanhã o preço pode mudar de novo."
                         }
                       ],
                       "explanation": "O empréstimo tem devolução combinada. O preço da ação pode mudar!"
@@ -7351,7 +7489,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lia quer participar de uma loja e aceita que o valor mude. O que representa uma pequena parte da loja?",
+                    "prompt": "A Debinha quer ter um pedacinho de uma loja. Ela sabe que o preço pode mudar. O que representa uma pequena parte da loja?",
                     "hints": ["Procure a parte da loja que pode mudar de preço."],
                     "kind": "faisca_game",
                     "config": {
@@ -7365,7 +7503,7 @@
                               "icon": "lia"
                             },
                             {
-                              "icon": "bolsa"
+                              "icon": "loja"
                             }
                           ],
                           "options": [
@@ -7397,7 +7535,7 @@
                               ],
                               "label": "C",
                               "effect": "Reserva",
-                              "speech": "Guardar em casa não dá uma parte da loja."
+                              "speech": "Guardar no cofrinho não dá uma parte da loja."
                             }
                           ]
                         }
@@ -7411,7 +7549,7 @@
                           "hint": "Procure a parte da loja que pode mudar de preço."
                         }
                       ],
-                      "explanation": "Agora Lia participa da loja. O valor dessa parte pode mudar."
+                      "explanation": "Agora a Debinha tem um pedacinho da loja. O preço dele pode mudar."
                     }
                   }
                 },
@@ -7433,21 +7571,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O que escolher para ter um compromisso de devolução?",
-                    "hints": ["Pense no combinado de devolver, em vez de participar da loja."],
+                    "prompt": "Em qual destes alguém combina devolver a moeda?",
+                    "hints": ["Quem pede emprestado combina devolver."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
                       "steps": [
                         {
                           "mode": "comparar",
-                          "ask": "O que escolher para ter um compromisso de devolução?",
+                          "ask": "Em qual destes alguém combina devolver a moeda?",
                           "scene": [
                             {
                               "icon": "lia"
                             },
                             {
-                              "icon": "bolsa"
+                              "icon": "loja"
                             }
                           ],
                           "options": [
@@ -7479,7 +7617,7 @@
                               ],
                               "label": "C",
                               "effect": "Reserva",
-                              "speech": "Guardar em casa não dá uma parte da loja."
+                              "speech": "Guardar no cofrinho não dá uma parte da loja."
                             }
                           ]
                         }
@@ -7532,7 +7670,7 @@
                             ]
                           }
                         ],
-                        "toyPrompt": "O que escolher para ter um compromisso de devolução?"
+                        "toyPrompt": "Em qual destes alguém combina devolver a moeda?"
                       }
                     },
                     "solution": {
@@ -7542,10 +7680,10 @@
                       "card": {
                         "answer": 4,
                         "reasons": [
-                          "Pense no combinado de devolver, em vez de participar da loja.",
-                          "Pense no combinado de devolver, em vez de participar da loja.",
-                          "Pense no combinado de devolver, em vez de participar da loja.",
-                          "Pense no combinado de devolver, em vez de participar da loja.",
+                          "Quem pede emprestado combina devolver.",
+                          "Quem pede emprestado combina devolver.",
+                          "Quem pede emprestado combina devolver.",
+                          "Quem pede emprestado combina devolver.",
                           ""
                         ]
                       }

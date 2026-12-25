@@ -719,25 +719,12 @@ function CertezaFigura({ config }: Readonly<{ config: Config }>) {
       <rect x={x + 5} y={y + 5} width={w - 10} height="10" rx="5" fill="#c99a5a" />
     </g>
   )
-  const bola = (x: number, y: number, r: number, i: number) => {
-    const [fill, stroke] = COR[CORES_CAIXA[i % 4] ?? 'azul']
-    return (
-      <g key={`b${i}`}>
-        <circle cx={x} cy={y} r={r} fill={fill} stroke={stroke} strokeWidth={Math.max(2, r / 6)} />
-        <path
-          d={`M${x - r * 0.5} ${y - r * 0.2}q${r * 0.2} ${-r * 0.35} ${r * 0.6} ${-r * 0.4}`}
-          stroke="#fff"
-          strokeWidth={Math.max(2, r / 5)}
-          fill="none"
-          strokeLinecap="round"
-          opacity=".5"
-        />
-      </g>
-    )
-  }
   return (
     <div ref={medida}>
-      <FiguraI4 retrato={retrato} label={`${q} ${n} caixas vazias e um monte de bolas.`}>
+      <FiguraI4
+        retrato={retrato}
+        label={`${q} ${n} caixas vazias e um saco fechado com um ponto de interrogação.`}
+      >
         {retrato ? (
           <>
             <TextoSvg x={171} y={28} size={17}>
@@ -750,20 +737,9 @@ function CertezaFigura({ config }: Readonly<{ config: Config }>) {
               {`pelo menos ${limite}?`}
             </TextoSvg>
             {Array.from({ length: n }, (_, i) => caixa(14 + i * 66, 104, 56, 46, i))}
-            <rect
-              x="40"
-              y="172"
-              width="262"
-              height="58"
-              rx="29"
-              fill="#fff"
-              stroke={I4.linha}
-              strokeWidth="3"
-              strokeDasharray="9 7"
-            />
-            {Array.from({ length: 18 }, (_, i) =>
-              bola(60 + (i % 9) * 28, 192 + Math.floor(i / 9) * 24, 11, i),
-            )}
+            <svg x="126" y="160" width="90" height="82" aria-hidden="true">
+              <Saco />
+            </svg>
           </>
         ) : (
           <>
@@ -774,20 +750,9 @@ function CertezaFigura({ config }: Readonly<{ config: Config }>) {
             <TextoSvg x={340} y={218} size={26} baloo cor={I4.marrom}>
               {`${n} caixas`}
             </TextoSvg>
-            <rect
-              x="690"
-              y="80"
-              width="340"
-              height="140"
-              rx="40"
-              fill="#fff"
-              stroke={I4.linha}
-              strokeWidth="4"
-              strokeDasharray="12 10"
-            />
-            {Array.from({ length: 24 }, (_, i) =>
-              bola(720 + (i % 8) * 40, 108 + Math.floor(i / 8) * 38, 16, i),
-            )}
+            <svg x="772" y="60" width="176" height="162" aria-hidden="true">
+              <Saco />
+            </svg>
             <TextoSvg x={860} y={248} size={24} baloo cor={I4.marrom}>
               quantas bolas?
             </TextoSvg>

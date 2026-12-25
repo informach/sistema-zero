@@ -3,6 +3,7 @@ import { resolve } from 'node:path'
 import {
   createFaiscaGameState,
   isFaiscaGameAnswered,
+  PARTE_CERTA,
   parseFaiscaGameState,
 } from '../src/activity-games'
 import {
@@ -116,7 +117,20 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
               expect(why).toBeDefined()
               const draft = { ...start, play: { ...choice, proving: true } }
               expect(parseFaiscaGameState(config, draft)).toEqual(draft)
-              expect(isFaiscaGameAnswered(config, draft)).toBe(false)
+              // A resposta é conferida antes da pista: a errada volta sem falar de pista.
+              expect(isFaiscaGameAnswered(config, draft)).toBe(true)
+              const half = evaluateFaiscaGame(config, solution, draft)
+              expect(half.result).toBe('not_yet')
+              expect(half.marks).toEqual(['justificativa', PARTE_CERTA])
+              const { proving: _, ...open } = draft.play
+              const total = vilaScene(config).opts.length
+              const missed = evaluateFaiscaGame(config, solution, {
+                ...start,
+                play: { ...open, answer: (choice.answer + 1) % total },
+              })
+              expect(missed.result).toBe('not_yet')
+              expect(missed.marks).toBeUndefined()
+              expect(missed.feedback).toBe(solution.hint)
               const retry = evaluateFaiscaGame(config, solution, {
                 ...start,
                 play: { ...choice, why: why === 1 ? 0 : 1 },

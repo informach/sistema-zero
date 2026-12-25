@@ -6,6 +6,7 @@ import {
   gastoDoPlano,
   type Movimento,
   movimentoVazio,
+  NOMES_DO_PLANO,
   prontoNoPlano,
 } from '@sistemazero/core/activity-games'
 import { ArrowLeft, ArrowRight, Pause, Play, Plus, RotateCcw, X } from 'lucide-react'
@@ -279,7 +280,7 @@ function Board({ step, move, id, disabled, still, onMove }: Props) {
                 {...drag.bind('money', disabled)}
               >
                 <FiguraPlano icon="lia" size={64} />
-                Lia
+                {NOMES_DO_PLANO.lia}
                 {!move.picks.length && <PecasPlano pieces={step.scene} />}
               </button>
             ) : (
@@ -387,7 +388,12 @@ export function PlanoGame({
   marks,
   id,
   footerHelp,
-}: FaiscaGameProps<'planejamento'> & { footerHelp?: boolean }) {
+  onContinue,
+}: FaiscaGameProps<'planejamento'> & {
+  footerHelp?: boolean
+  /** No palco, ir adiante confere a parte aberta (o mesmo “Continuar” do pé). */
+  onContinue?: () => void
+}) {
   const [example, setExample] = useState(false)
   const i = play.step,
     step = config.steps[i],
@@ -430,7 +436,7 @@ export function PlanoGame({
                     }))
                 }
                 type="button"
-                onClick={() => jump(j)}
+                onClick={() => (onContinue && j > i ? onContinue() : jump(j))}
                 className={cn(
                   small,
                   i === j && 'bg-blue-700 text-white',

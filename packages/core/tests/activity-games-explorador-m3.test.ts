@@ -169,19 +169,19 @@ describe('E09 A balança dos pesos escondidos', () => {
     expect(() => parseFaiscaGameState(item.config, stateOf(item, { taken: [2, 0] }))).toThrow()
   })
 
-  test('R2: seis laranjas equilibram dois melões; três é um melão só', () => {
+  test('R2: seis laranjas equilibram duas melancias; três é uma melancia só', () => {
     const item = at(9, 1)
     expect(check(item, { pan: 6 })).toMatchObject({
       result: 'passed',
-      feedback: 'Seis laranjas! Três para cada melão.',
+      feedback: 'Seis laranjas! Três para cada melancia.',
     })
     expect(check(item, { pan: 3 })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Três é um melão só. São dois!',
+      feedback: 'Três laranjas equilibram uma melancia só. Quantas melancias há no prato?',
       marks: ['escondido-1'],
     })
     expect(check(item, { pan: 5 })).toMatchObject({
-      feedback: 'Ainda pende para os melões. Ponha mais laranjas.',
+      feedback: 'O lado das melancias ainda está mais pesado. Ponha mais laranjas.',
     })
     expect(check(item, { pan: 8 })).toMatchObject({
       feedback: 'Passou! Agora o lado das laranjas desceu.',

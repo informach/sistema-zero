@@ -66,7 +66,7 @@
   {
     "title": "Saldo, Pix e seguro",
     "img": "phone",
-    "scenes": ["bike", "Pneu furado", "paper", "Contrato de seguro"],
+    "scenes": ["car", "Pneu furado", "paper", "Contrato de seguro"],
     "words": [
       "Saldo e Pix",
       "Saldo é quanto está na conta. O Pix transfere dinheiro de uma conta para outra.",
@@ -130,7 +130,7 @@
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
         ],
-        "ask": "O seguro da bicicleta cobre roubo. E se o pneu furar?",
+        "ask": "A proteção do carro cobre roubo. E se o pneu furar?",
         "proof": [
           "É preciso conferir se esse dano está coberto.",
           "O Pix paga o conserto automaticamente.",
@@ -303,12 +303,12 @@
   {
     "title": "O frete muda tudo",
     "img": "juice",
-    "scenes": ["car", "Frete aumenta R$ 5", "tag", "A economizava R$ 2"],
+    "scenes": ["car", "A · R$ 95, com R$ 5 a menos", "tag", "B · R$ 92"],
     "words": [
       "Frete",
       "É o preço de levar um produto até você. Confira se é cobrado por pedido ou por pacote.",
       "Uma compra de R$ 12 com R$ 4 de frete custa R$ 16.",
-      "Compare o aumento da entrega com a vantagem que A tinha."
+      "Tire R$ 5 do total da loja A. Depois compare com o total da B."
     ],
     "rounds": [
       {
@@ -349,8 +349,8 @@
         "bounds": [[0, 7], [0, 7], [-1, 1]],
         "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
         "visual": { "offers": [[1, 40, 15], [1, 46, 0]], "need": 2, "fruit": "book" },
-        "ask": "A entrega de A aumenta R$ 5. Ela custava R$ 2 a menos. Qual loja fica mais barata?",
-        "proof": ["B, por R$ 3.", "A, por R$ 7.", "As duas empatam."]
+        "ask": "E se a entrega da loja A caísse R$ 5? Qual loja ficaria mais barata?",
+        "proof": ["B, por R$ 3.", "A, por R$ 2.", "As duas empatam."]
       }
     ]
   },
@@ -397,8 +397,12 @@
         "bounds": [[0, 8]],
         "example": [["inc", 0, 1], ["inc", 0, 1], ["inc", 0, -1]],
         "visual": { "a": 150, "b": 35, "d": 30 },
-        "ask": "A meta é R$ 110 e já há R$ 95. Quanto guardar se puder reduzir o último depósito?",
-        "proof": ["R$ 25 ainda são obrigatórios.", "Já há o suficiente.", "R$ 15 completam a meta."]
+        "ask": "Agora imagine outra meta: R$ 110, com R$ 95 já guardados. De quanto deve ser o último depósito?",
+        "proof": [
+          "R$ 30, como nas outras semanas.",
+          "Já há o suficiente.",
+          "R$ 15 completam a meta."
+        ]
       }
     ]
   },
@@ -442,7 +446,7 @@
         "bounds": [[0, 1], [0, 1], [0, 1], [0, 1]],
         "example": [["flip", 0], ["flip", 0], ["flip", 1]],
         "visual": { "a": 160, "d": 4, "t": 40 },
-        "ask": "A metade de 80 e um quarto de 160 representam a mesma quantidade?",
+        "ask": "Agora compare: metade de 80 e um quarto de 160 dão a mesma quantidade?",
         "proof": [
           "Sim. As duas partes valem 80.",
           "Sim. As duas partes valem 40.",
@@ -692,7 +696,7 @@
         "bounds": [[0, 6]],
         "example": [["inc", 0, 1], ["inc", 0, 1], ["inc", 0, -1]],
         "visual": { "p": 220, "a": 5, "b": 45, "c": 25 },
-        "ask": "Um pagamento de R$ 50 inclui R$ 8 de juros. Quanto reduz a dívida original?",
+        "ask": "Agora olhe outra parcela: R$ 50, com R$ 8 de juros. Quanto diminui a dívida?",
         "proof": ["R$ 42 reduzem a dívida.", "Os R$ 50 inteiros.", "Só os R$ 8."]
       }
     ]
@@ -1165,10 +1169,13 @@
           ["bank", "Selic", "Taxa básica de juros."],
           ["dial", "CDI", "Referência ligada a operações entre bancos."]
         ],
-        "facts": ["O CDB segue 95% desta taxa.", "A cesta das famílias mudou."],
+        "facts": [
+          "O CDB segue 95% da taxa que os bancos cobram entre si.",
+          "A cesta das famílias mudou."
+        ],
         "ids": [1, 0, 2],
         "lines": [
-          "Leia o bilhete. O CDB segue 95% desta taxa.",
+          "Leia o bilhete. O CDB segue 95% da taxa que os bancos cobram entre si.",
           "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
@@ -1197,13 +1204,13 @@
           ["dial", "CDI", "Referência ligada a operações entre bancos."]
         ],
         "facts": [
-          "Referência usada na oferta de um banco.",
-          "Referência da política de juros.",
+          "A aplicação rende 100% da taxa entre bancos.",
+          "O Copom decidiu a taxa básica do país.",
           "Qual é o índice de inflação?"
         ],
         "ids": [2, 0, 1],
         "lines": [
-          "Leia o bilhete. Referência usada na oferta de um banco.",
+          "Leia o bilhete. A aplicação rende 100% da taxa entre bancos.",
           "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
@@ -1936,7 +1943,7 @@
       {
         "kind": "link",
         "q": "Separe a referência usada em cada regra.",
-        "h": "TR significa Taxa Referencial. O CDI é referência de juros. O IPCA acompanha preços.",
+        "h": "A TR entra na conta da poupança. O IPCA acompanha preços. E a taxa que os bancos cobram entre si?",
         "goal": "Toque na ficha e depois no bilhete. Uma ficha vai sobrar.",
         "init": [-1, -1],
         "bounds": [[-1, 2], [-1, 2]],
@@ -1946,10 +1953,13 @@
           ["basket", "IPCA", "Índice de inflação."],
           ["paper", "TR", "Taxa Referencial."]
         ],
-        "facts": ["O banco paga 90% desta taxa.", "A correção acompanha preços."],
+        "facts": [
+          "O CDB paga 90% da taxa que os bancos cobram entre si.",
+          "A correção acompanha preços."
+        ],
         "ids": [2, 0, 1],
         "lines": [
-          "Leia o bilhete. O banco paga 90% desta taxa.",
+          "Leia o bilhete. O CDB paga 90% da taxa que os bancos cobram entre si.",
           "Escolhi uma ficha para testar. Vou colocá-la no bilhete.",
           "A ficha entrou. Agora veja como retirá-la.",
           "A ficha voltou ao lugar. Agora é sua vez."
@@ -2183,7 +2193,7 @@
     "words": [
       "Resgate",
       "É a retirada de dinheiro de uma aplicação. A disponibilidade depende das regras do produto e do horário.",
-      "O Tesouro Reserva e o Tesouro Selic podem ter condições de acesso diferentes.",
+      "O Tesouro Reserva só para da meia-noite à 1h. Outras aplicações podem parar em outros horários.",
       "A pausa mudou de horário. O plano antigo ainda serve?"
     ],
     "rounds": [
@@ -2211,7 +2221,7 @@
       },
       {
         "kind": "window",
-        "q": "Pausa das 14h às 16h. A conta vence às 15h. Qual é a última hora cheia para resgatar?",
+        "q": "Uma aplicação do Banco Sol para das 14h às 16h. A conta vence às 15h. Qual é a última hora cheia para resgatar?",
         "h": "Durante a pausa não há resgate. Procure o último horário aberto antes da conta vencer.",
         "goal": "Teste os horários. Aqui, o resgate entra na hora quando o serviço está aberto.",
         "init": [0, -1],
@@ -2746,7 +2756,7 @@
             [6, "Distribuição", "coin"]
           ]
         },
-        "ask": "Venda por R$ 46 e compra por R$ 50. Qual distribuição deixa o resultado bruto em zero?",
+        "ask": "E se não houvesse custos? Com compra por R$ 50 e venda por R$ 46, que distribuição deixa o resultado em zero?",
         "proof": [
           "R$ 4 compensam a queda.",
           "R$ 6 compensam exatamente.",
@@ -2817,7 +2827,7 @@
     "rounds": [
       {
         "kind": "race",
-        "q": "As contas começam com R$ 100 a 10% por rodada. Que valor rende na 2ª rodada dos juros compostos?",
+        "q": "As contas começam com R$ 100. Nos juros compostos, sobre qual valor são calculados os 10% da 2ª rodada?",
         "h": "Nos juros compostos, veja o saldo logo antes da rodada. Nos simples, a base fica igual.",
         "goal": "Avance até a 2ª rodada. Marque o valor que gerou o último ganho.",
         "init": [0, -1],
@@ -2827,7 +2837,7 @@
       },
       {
         "kind": "race",
-        "q": "As contas começam com R$ 200 a 5% por rodada. Que valor rende na 2ª rodada dos juros compostos?",
+        "q": "As contas começam com R$ 200. Nos juros compostos, sobre qual valor são calculados os 5% da 2ª rodada?",
         "h": "Nos juros compostos, veja o saldo logo antes da rodada. Nos simples, a base fica igual.",
         "goal": "Avance até a 2ª rodada. Marque o valor que gerou o último ganho.",
         "init": [0, -1],
@@ -2837,7 +2847,7 @@
       },
       {
         "kind": "race",
-        "q": "As contas começam com R$ 100 a 10% por rodada. Que valor rende na 3ª rodada dos juros compostos?",
+        "q": "As contas começam com R$ 100. Nos juros compostos, sobre qual valor são calculados os 10% da 3ª rodada?",
         "h": "Nos juros compostos, veja o saldo logo antes da rodada. Nos simples, a base fica igual.",
         "goal": "Avance até a 3ª rodada. Marque o valor que gerou o último ganho.",
         "init": [0, -1],
@@ -2956,7 +2966,7 @@
   },
   {
     "title": "Quantos pacotes?",
-    "img": "apple",
+    "img": "ball",
     "scenes": ["basket", "Pacote fechado", "car", "Entrega cobrada"],
     "words": [
       "Preço por unidade",
@@ -2968,35 +2978,35 @@
       {
         "kind": "shop",
         "speech": ["Loja A. 2 por R$ 18. Entrega de R$ 2.", "Loja B. 1 por R$ 11. Entrega grátis."],
-        "q": "Você precisa de 1 maçã. Qual loja sai mais barata com a entrega?",
+        "q": "Você precisa de 1 bola. Qual loja sai mais barata com a entrega?",
         "h": "Pacotes são fechados. Some a entrega só uma vez por loja.",
         "goal": "Monte a menor cesta suficiente em cada loja e escolha a mais barata.",
         "init": [0, 0, -1],
         "bounds": [[0, 7], [0, 7], [-1, 1]],
         "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
-        "visual": { "offers": [[2, 18, 2], [1, 11, 0]], "need": 1, "fruit": "apple" }
+        "visual": { "offers": [[2, 18, 2], [1, 11, 0]], "need": 1, "fruit": "ball" }
       },
       {
         "kind": "shop",
         "speech": ["Loja A. 2 por R$ 18. Entrega de R$ 2.", "Loja B. 1 por R$ 11. Entrega grátis."],
-        "q": "Você precisa de 3 maçãs. Qual loja sai mais barata com a entrega?",
+        "q": "Você precisa de 3 bolas. Qual loja sai mais barata com a entrega?",
         "h": "Pacotes são fechados. Some a entrega só uma vez por loja.",
         "goal": "Monte a menor cesta suficiente em cada loja e escolha a mais barata.",
         "init": [0, 0, -1],
         "bounds": [[0, 7], [0, 7], [-1, 1]],
         "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
-        "visual": { "offers": [[2, 18, 2], [1, 11, 0]], "need": 3, "fruit": "apple" }
+        "visual": { "offers": [[2, 18, 2], [1, 11, 0]], "need": 3, "fruit": "ball" }
       },
       {
         "kind": "shop",
         "speech": ["Loja A. 2 por R$ 18. Entrega de R$ 2.", "Loja B. 1 por R$ 11. Entrega grátis."],
-        "q": "Você precisa de 4 maçãs. Qual loja sai mais barata com a entrega?",
+        "q": "Você precisa de 4 bolas. Qual loja sai mais barata com a entrega?",
         "h": "Pacotes são fechados. Some a entrega só uma vez por loja.",
         "goal": "Monte a menor cesta suficiente em cada loja e escolha a mais barata.",
         "init": [0, 0, -1],
         "bounds": [[0, 7], [0, 7], [-1, 1]],
         "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
-        "visual": { "offers": [[2, 18, 2], [1, 11, 0]], "need": 4, "fruit": "apple" },
+        "visual": { "offers": [[2, 18, 2], [1, 11, 0]], "need": 4, "fruit": "ball" },
         "ask": "Por que um pacote com menor preço por unidade pode custar mais na compra?",
         "proof": [
           "Dá sempre para comprar metade do pacote.",

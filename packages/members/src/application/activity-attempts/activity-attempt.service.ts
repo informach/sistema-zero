@@ -1395,7 +1395,9 @@ export class ActivityAttemptService {
       state,
       feedback: evaluation?.feedback ?? '',
       summary: evaluation?.summary ?? '',
-      submitted: command.action === 'submit' && answered,
+      // A parte certa de um jogo em partes é guardada, mas ainda não é a resposta do jogo.
+      submitted:
+        command.action === 'submit' && answered && !evaluation?.marks?.includes('parte-certa'),
       ...(evaluation?.review ? { review: evaluation.review } : {}),
       ...(evaluation?.marks ? { marks: evaluation.marks } : {}),
     })

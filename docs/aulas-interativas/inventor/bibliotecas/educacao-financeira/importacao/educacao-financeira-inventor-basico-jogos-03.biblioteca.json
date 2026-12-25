@@ -6089,7 +6089,7 @@
                     "version": 1,
                     "prompt": "A pessoa sacou todo o depósito no dia 25 de abril. Como fica aquele ciclo?",
                     "hints": [
-                      "Marque no calendário o dia do saque e a data de aniversário. Qual vem primeiro?"
+                      "O que vem primeiro: o dia 25 de abril, do saque, ou o dia 10 de maio, do aniversário?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 29, "round": 2 },
@@ -6698,7 +6698,7 @@
                       "accepted": [[0, 1, 2]],
                       "reason": -1,
                       "explanation": "Você relacionou os três registros ao caso.",
-                      "lesson": "Os horários são do exercício. Consulte as condições próprias de cada título."
+                      "lesson": "O Tesouro Reserva só para da meia-noite à 1h. Cada título tem os próprios horários."
                     }
                   }
                 },
@@ -6720,9 +6720,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A janela de manutenção simulada vai das 13h até antes das 15h. O pedido precisa sair antes das 14h.",
+                    "prompt": "O Tesouro Reserva para da meia-noite à 1h. São 22h. Qual é o último horário para pedir antes da pausa?",
                     "hints": [
-                      "Teste os horários e leia o aviso de cada um. Qual é o último que ainda dá certo?"
+                      "Teste os horários e leia o aviso de cada um. Qual é o último antes de o serviço parar?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 32, "round": 2 },
@@ -6730,8 +6730,8 @@
                       "mechanic": "fin_inventor",
                       "accepted": [[3]],
                       "reason": -1,
-                      "explanation": "Às 12h30 o serviço está aberto e ainda há tempo.",
-                      "lesson": "Os horários são do exercício. Consulte as condições próprias de cada título."
+                      "explanation": "Às 23h30 o serviço ainda está aberto. À meia-noite começa a pausa.",
+                      "lesson": "O Tesouro Reserva só para da meia-noite à 1h. Cada título tem os próprios horários."
                     }
                   }
                 },
@@ -6753,7 +6753,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tela do Tesouro Reserva indica pausa até as 15h. Outra tela mostra o Tesouro Selic sem informar horários.",
+                    "prompt": "O Tesouro Reserva para da meia-noite à 1h. A tela do Tesouro Selic não mostra os horários.",
                     "hints": ["Para cada frase, pergunte: o que as duas telas mostram de verdade?"],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_inventor", "game": 32, "round": 3 },
@@ -6762,7 +6762,7 @@
                       "accepted": [[1, 1, 0]],
                       "reason": 0,
                       "explanation": "Relatório conferido.",
-                      "lesson": "Ainda falta saber quando o dinheiro ficará disponível."
+                      "lesson": "Cada título tem os próprios horários. Confira os do Tesouro Selic antes de contar com o dinheiro."
                     }
                   }
                 },

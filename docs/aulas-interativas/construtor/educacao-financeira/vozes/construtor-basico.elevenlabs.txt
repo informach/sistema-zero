@@ -218,13 +218,15 @@
 
 [warm, playful voice] Trocar notas por moedas muda as peças, mas mantém o total.
 
-[warm, playful voice] Você só tem R$ 8. Dá para levar o suco de R$ 9?
+[warm, playful voice] Agora imagine outra carteira, com só R$ 8. Dá para levar o suco de R$ 9?
 
 [warm, playful voice] Sim, pois escolhi o suco mais barato.
 
 [warm, playful voice] Ainda falta R$ 1, mesmo trocando as notas.
 
 [warm, playful voice] Sim, se eu usar nove peças de qualquer valor.
+
+[warm, playful voice] Conte até 9. Os R$ 8 chegam lá?
 
 [warm, playful voice] Envie R$ 3 da conta de Lia para a de Leo por Pix.
 
@@ -706,6 +708,8 @@
 
 [warm, playful voice] O preço de uma ação mudou no mercado.
 
+[warm, playful voice] Crédito é confiar que alguém vai pagar. O que pode dar errado?
+
 [warm, playful voice] Reconstrua o combinado de cada aplicação.
 
 [warm, playful voice] Na renda fixa, a regra é acertada no início. Se ela segue um índice, o valor final ainda pode variar.
@@ -758,7 +762,7 @@
 
 [warm, playful voice] Pesquisa com materiais de obra e atacado.
 
-[warm, playful voice] Um banco compara juros com outros bancos.
+[warm, playful voice] A taxa que um banco cobra de outro banco.
 
 [warm, playful voice] CDI. Referência de juros entre instituições.
 
@@ -870,7 +874,7 @@
 
 [warm, playful voice] O aplicativo que mostrou a oferta.
 
-[warm, playful voice] Quem aplicou suas economias?
+[warm, playful voice] Helena aplicou suas economias.
 
 [warm, playful voice] Corretora. Intermediária da compra neste caso.
 
@@ -883,6 +887,8 @@
 [warm, playful voice] Sim. Todo produto é uma dívida de banco.
 
 [warm, playful voice] Não. É um depósito na cooperativa.
+
+[warm, playful voice] RDC quer dizer recibo de depósito cooperativo. O que a pessoa fez com o dinheiro?
 
 [warm, playful voice] Ligou o cliente ao banco que emitiu o CDB.
 
@@ -966,13 +972,15 @@
 
 [warm, playful voice] O dividendo é uma distribuição ao sócio. Aqui ele só compensou parte da queda.
 
-[warm, playful voice] A ação caiu R$ 3 e pagou R$ 1 de dividendo. Sem custos, qual o resultado?
+[warm, playful voice] Agora imagine outra ação: o preço caiu R$ 3 e a empresa pagou R$ 1 de dividendo. Sem custos, qual foi o resultado?
 
 [warm, playful voice] Perda de R$ 2.
 
 [warm, playful voice] Ganho de R$ 1.
 
 [warm, playful voice] Perda de R$ 4.
+
+[warm, playful voice] Comece pela queda de R$ 3. Depois some o R$ 1 recebido.
 
 [warm, playful voice] Complete o guia da bolsa brasileira.
 
@@ -1046,6 +1054,8 @@
 
 [warm, playful voice] O segundo, pois R$ 5 é menor que R$ 12.
 
+[warm, playful voice] No primeiro livro, some a entrega. No segundo, conte os 4 pagamentos.
+
 [warm, playful voice] Aceitar antes que acabe
 
 [warm, playful voice] Chamar um adulto
@@ -1077,6 +1087,8 @@
 [warm, playful voice] Trocar a resposta sem olhar os dados.
 
 [warm, playful voice] Usar todos os números, mesmo os de ontem.
+
+[warm, playful voice] Que dados a pergunta pediu? Veja se você usou só esses.
 
 [warm, playful voice] Encaminhe cada assunto à instituição certa.
 
@@ -1130,7 +1142,7 @@
 
 [warm, playful voice] Referência de juros.
 
-[warm, playful voice] O CDB compara juros entre bancos.
+[warm, playful voice] Este CDB rende 100% da taxa que os bancos cobram entre si.
 
 [warm, playful voice] O contrato acompanha preços para as famílias.
 
@@ -1612,7 +1624,7 @@
 
 [warm, playful voice] O prazo de acesso precisa combinar com o dia do pagamento.
 
-[warm, playful voice] O outro plano rende mais e libera o dinheiro no dia 4. Ele serve?
+[warm, playful voice] A conta vence no dia 3. O plano A rende mais, mas só libera no dia 4. Ele serve?
 
 [warm, playful voice] Sim. O rendimento antecipa a data.
 
@@ -1620,25 +1632,27 @@
 
 [warm, playful voice] Não. A conta vence antes da liberação.
 
-[warm, playful voice] Leve pelo menos 1 maçã de uma só loja. Gaste o mínimo possível.
+[warm, playful voice] Compare o dia 4 com o dia em que a conta vence.
+
+[warm, playful voice] Leve pelo menos 1 livro de uma só loja. Gaste o mínimo possível.
 
 [warm, playful voice] Na A, R$ 18. Na B, R$ 11. A economia é de R$ 7.
 
-[warm, playful voice] Leve pelo menos 3 maçãs de uma só loja. Gaste o mínimo possível.
+[warm, playful voice] Leve pelo menos 3 livros de uma só loja. Gaste o mínimo possível.
 
 [warm, playful voice] Na A, R$ 36. Na B, R$ 33. A economia é de R$ 3.
 
-[warm, playful voice] Leve pelo menos 2 maçãs de uma só loja. Gaste o mínimo possível.
+[warm, playful voice] Leve pelo menos 2 livros de uma só loja. Gaste o mínimo possível.
 
 [warm, playful voice] Na A, R$ 18. Na B, R$ 24. A economia é de R$ 6.
 
-[warm, playful voice] O par de R$ 18 tem preço menor por maçã, mas o gasto mínimo na A é R$ 18.
+[warm, playful voice] O par de R$ 18 tem preço menor por livro, mas o gasto mínimo na A é R$ 18.
 
-[warm, playful voice] Se fosse apenas uma maçã com entrega grátis, qual loja teria menor gasto?
+[warm, playful voice] Se fosse apenas um livro com entrega grátis, qual loja teria menor gasto?
 
-[warm, playful voice] A. O preço por maçã sempre decide.
+[warm, playful voice] A. O preço por livro sempre decide.
 
-[warm, playful voice] B. Uma maçã sai por R$ 11.
+[warm, playful voice] B. Um livro sai por R$ 11.
 
 [warm, playful voice] A. Eu poderia pagar só metade do pacote.
 

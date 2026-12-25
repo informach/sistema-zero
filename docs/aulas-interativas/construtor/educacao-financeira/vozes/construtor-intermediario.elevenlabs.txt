@@ -314,7 +314,7 @@
 
 [warm, playful voice] Uma compra de R$ 12 com R$ 4 de frete custa R$ 16.
 
-[warm, playful voice] Compare o aumento da entrega com a vantagem que A tinha.
+[warm, playful voice] Tire R$ 5 do total da loja A. Depois compare com o total da B.
 
 [warm, playful voice] Loja A. 1 por R$ 35. Entrega de R$ 9.
 
@@ -490,9 +490,9 @@
 
 [warm, playful voice] O que teríamos que observar nas lojas para conhecer a inflação?
 
-[warm, playful voice] Leia o bilhete. O CDB segue 95% desta taxa.
+[warm, playful voice] Leia o bilhete. O CDB segue 95% da taxa que os bancos cobram entre si.
 
-[warm, playful voice] Leia o bilhete. Referência usada na oferta de um banco.
+[warm, playful voice] Leia o bilhete. A aplicação rende 100% da taxa entre bancos.
 
 [warm, playful voice] Poupar e poupança
 
@@ -674,7 +674,7 @@
 
 [warm, playful voice] Qual é a sigla que aparece depois de 90% na nova regra?
 
-[warm, playful voice] Leia o bilhete. O banco paga 90% desta taxa.
+[warm, playful voice] Leia o bilhete. O CDB paga 90% da taxa que os bancos cobram entre si.
 
 [warm, playful voice] A regra começa com IPCA de 4% e parte fixa de 3% ao ano.
 
@@ -716,7 +716,7 @@
 
 [warm, playful voice] É a retirada de dinheiro de uma aplicação. A disponibilidade depende das regras do produto e do horário.
 
-[warm, playful voice] O Tesouro Reserva e o Tesouro Selic podem ter condições de acesso diferentes.
+[warm, playful voice] O Tesouro Reserva só para da meia-noite à 1h. Outras aplicações podem parar em outros horários.
 
 [warm, playful voice] A pausa mudou de horário. O plano antigo ainda serve?
 
@@ -952,7 +952,7 @@
 
 [warm, playful voice] É preciso conferir se esse dano está coberto.
 
-[warm, playful voice] O seguro da bicicleta cobre roubo. E se o pneu furar?
+[warm, playful voice] A proteção do carro cobre roubo. E se o pneu furar?
 
 [warm, playful voice] O Pix paga o conserto automaticamente.
 
@@ -1038,11 +1038,13 @@
 
 [warm, playful voice] A loja B custa R$ 3 a menos. Você comparou as duas compras completas.
 
+[warm, playful voice] A, por R$ 2. A loja A passa a custar R$ 90, e a B continua em R$ 92.
+
+[warm, playful voice] E se a entrega da loja A caísse R$ 5? Qual loja ficaria mais barata?
+
 [warm, playful voice] B, por R$ 3.
 
-[warm, playful voice] A entrega de A aumenta R$ 5. Ela custava R$ 2 a menos. Qual loja fica mais barata?
-
-[warm, playful voice] A, por R$ 7.
+[warm, playful voice] A, por R$ 2.
 
 [warm, playful voice] As duas empatam.
 
@@ -1064,9 +1066,9 @@
 
 [warm, playful voice] R$ 15 completam a meta.
 
-[warm, playful voice] A meta é R$ 110 e já há R$ 95. Quanto guardar se puder reduzir o último depósito?
+[warm, playful voice] Agora imagine outra meta: R$ 110, com R$ 95 já guardados. De quanto deve ser o último depósito?
 
-[warm, playful voice] R$ 25 ainda são obrigatórios.
+[warm, playful voice] R$ 30, como nas outras semanas.
 
 [warm, playful voice] Já há o suficiente.
 
@@ -1090,7 +1092,7 @@
 
 [warm, playful voice] Sim. As duas partes valem 40.
 
-[warm, playful voice] A metade de 80 e um quarto de 160 representam a mesma quantidade?
+[warm, playful voice] Agora compare: metade de 80 e um quarto de 160 dão a mesma quantidade?
 
 [warm, playful voice] Sim. As duas partes valem 80.
 
@@ -1182,7 +1184,7 @@
 
 [warm, playful voice] R$ 42 reduzem a dívida.
 
-[warm, playful voice] Um pagamento de R$ 50 inclui R$ 8 de juros. Quanto reduz a dívida original?
+[warm, playful voice] Agora olhe outra parcela: R$ 50, com R$ 8 de juros. Quanto diminui a dívida?
 
 [warm, playful voice] Os R$ 50 inteiros.
 
@@ -1374,7 +1376,7 @@
 
 [warm, playful voice] CDI e IPCA. Cada bilhete ganhou a ficha certa!
 
-[warm, playful voice] O CDB segue 95% desta taxa.
+[warm, playful voice] O CDB segue 95% da taxa que os bancos cobram entre si.
 
 [warm, playful voice] A cesta das famílias mudou.
 
@@ -1398,9 +1400,9 @@
 
 [warm, playful voice] Sim, o IPCA é sempre metade do CDI.
 
-[warm, playful voice] Referência usada na oferta de um banco.
+[warm, playful voice] A aplicação rende 100% da taxa entre bancos.
 
-[warm, playful voice] Referência da política de juros.
+[warm, playful voice] O Copom decidiu a taxa básica do país.
 
 [warm, playful voice] Qual é o índice de inflação?
 
@@ -1678,9 +1680,11 @@
 
 [warm, playful voice] Separe a referência usada em cada regra.
 
+[warm, playful voice] A TR entra na conta da poupança. O IPCA acompanha preços. E a taxa que os bancos cobram entre si?
+
 [warm, playful voice] TR significa Taxa Referencial. O CDI é referência de juros. O IPCA acompanha preços.
 
-[warm, playful voice] O banco paga 90% desta taxa.
+[warm, playful voice] O CDB paga 90% da taxa que os bancos cobram entre si.
 
 [warm, playful voice] A correção acompanha preços.
 
@@ -1816,7 +1820,7 @@
 
 [warm, playful voice] Planejamento. Antecipa a necessidade.
 
-[warm, playful voice] Pausa das 14h às 16h. A conta vence às 15h. Qual é a última hora cheia para resgatar?
+[warm, playful voice] Uma aplicação do Banco Sol para das 14h às 16h. A conta vence às 15h. Qual é a última hora cheia para resgatar?
 
 [warm, playful voice] Teste os horários. Aqui, o resgate entra na hora quando o serviço está aberto.
 
@@ -2032,7 +2036,7 @@
 
 [warm, playful voice] R$ 4 compensam a queda.
 
-[warm, playful voice] Venda por R$ 46 e compra por R$ 50. Qual distribuição deixa o resultado bruto em zero?
+[warm, playful voice] E se não houvesse custos? Com compra por R$ 50 e venda por R$ 46, que distribuição deixa o resultado em zero?
 
 [warm, playful voice] R$ 6 compensam exatamente.
 
@@ -2062,7 +2066,7 @@
 
 [warm, playful voice] De uma moeda guardada, sem mudar a meta.
 
-[warm, playful voice] As contas começam com R$ 100 a 10% por rodada. Que valor rende na 2ª rodada dos juros compostos?
+[warm, playful voice] As contas começam com R$ 100. Nos juros compostos, sobre qual valor são calculados os 10% da 2ª rodada?
 
 [warm, playful voice] Avance até a 2ª rodada. Marque o valor que gerou o último ganho.
 
@@ -2070,11 +2074,11 @@
 
 [warm, playful voice] A base foi R$ 110. Os juros anteriores também renderam.
 
-[warm, playful voice] As contas começam com R$ 200 a 5% por rodada. Que valor rende na 2ª rodada dos juros compostos?
+[warm, playful voice] As contas começam com R$ 200. Nos juros compostos, sobre qual valor são calculados os 5% da 2ª rodada?
 
 [warm, playful voice] A base foi R$ 210. Os juros anteriores também renderam.
 
-[warm, playful voice] As contas começam com R$ 100 a 10% por rodada. Que valor rende na 3ª rodada dos juros compostos?
+[warm, playful voice] As contas começam com R$ 100. Nos juros compostos, sobre qual valor são calculados os 10% da 3ª rodada?
 
 [warm, playful voice] Avance até a 3ª rodada. Marque o valor que gerou o último ganho.
 
@@ -2124,15 +2128,15 @@
 
 [warm, playful voice] Só se B render mais.
 
-[warm, playful voice] Você precisa de 1 maçã. Qual loja sai mais barata com a entrega?
+[warm, playful voice] Você precisa de 1 bola. Qual loja sai mais barata com a entrega?
 
 [warm, playful voice] A loja B custa R$ 9 a menos. Você comparou as duas compras completas.
 
-[warm, playful voice] Você precisa de 3 maçãs. Qual loja sai mais barata com a entrega?
+[warm, playful voice] Você precisa de 3 bolas. Qual loja sai mais barata com a entrega?
 
 [warm, playful voice] A loja B custa R$ 5 a menos. Você comparou as duas compras completas.
 
-[warm, playful voice] Você precisa de 4 maçãs. Qual loja sai mais barata com a entrega?
+[warm, playful voice] Você precisa de 4 bolas. Qual loja sai mais barata com a entrega?
 
 [warm, playful voice] A loja A custa R$ 6 a menos. Você comparou as duas compras completas.
 

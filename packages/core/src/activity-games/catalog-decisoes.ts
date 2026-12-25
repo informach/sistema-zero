@@ -84,7 +84,7 @@ const games = [
     answers: [
       {
         accepted: [0],
-        hint: 'Veja se Lia está protegida e se guardou o suficiente.',
+        hint: 'Veja se Debinha está protegida e se guardou o suficiente.',
         explanation: 'Com a capa e as fichas guardadas, a bola já é uma opção.',
       },
       {
@@ -186,8 +186,8 @@ const games = [
       },
       {
         accepted: [4],
-        hint: 'Conte as quatro de antes e as duas que Lia colocou.',
-        explanation: 'Agora são seis. A diferença veio das duas que Lia guardou.',
+        hint: 'Conte as quatro de antes e as duas que Debinha colocou.',
+        explanation: 'Agora são seis. A diferença veio das duas que Debinha guardou.',
       },
     ],
   },
@@ -296,7 +296,7 @@ const games = [
       },
       {
         accepted: [1],
-        hint: 'Siga o novo pedido. Quem ficou com a ficha de Lia?',
+        hint: 'Siga o novo pedido. Quem ficou com a ficha da Debinha?',
         explanation: 'O banco recebeu. Mudou quem precisa devolver.',
       },
       {
@@ -347,7 +347,7 @@ const games = [
       },
       {
         accepted: [2],
-        hint: 'Compare o que Lia pagou com o que receberia agora.',
+        hint: 'Compare o que Debinha pagou com o que receberia agora.',
         explanation: 'Pagou cinco. Receberia três. A diferença é de duas fichas.',
       },
     ],

@@ -5,8 +5,10 @@ import {
   faiscaGameDecides,
   faiscaGameHasCheckButton,
   faiscaPagina,
+  faltaNoPlano,
   isFaiscaGameAnswered,
   movimentoVazio,
+  PARTE_CERTA,
   parseFaiscaGameState,
 } from '../src/activity-games'
 import {
@@ -129,6 +131,68 @@ test('as 51 rodadas validam no servidor, sem gabarito no conteúdo infantil', ()
     }
   }
 })
+test('cada parte é conferida antes da seguinte: errada, volta com o recado dela', () => {
+  let erros = 0
+  for (const { number, rounds } of PLANOS_FINANCEIROS) {
+    const { config, solution } = rounds[0]
+    if (config.mechanic !== 'planejamento' || solution.mechanic !== 'planejamento')
+      throw Error('Mecânica incorreta')
+    const mover = (i: number, answer: readonly number[]) => {
+      const step = config.steps[i]
+      if (!step) throw Error('Etapa')
+      return step.mode === 'dividir'
+        ? { ...movimentoVazio(), amounts: answer }
+        : {
+            ...movimentoVazio(),
+            picks: answer,
+            trials: step.mode === 'comparar' ? step.options.map((_, k) => k) : [],
+          }
+    }
+    const conferir = (step: number, answers: (readonly number[])[]) => {
+      const start = createFaiscaGameState(config)
+      const moves = config.steps.map((_, i) => {
+        const answer = answers[i]
+        return answer ? mover(i, answer) : movimentoVazio()
+      })
+      const state = parseFaiscaGameState(config, {
+        ...start,
+        play: { mechanic: 'planejamento', step, moves },
+      })
+      return {
+        pode: isFaiscaGameAnswered(config, state),
+        ...evaluateFaiscaGame(config, solution, state),
+      }
+    }
+    const certas = solution.rules.map((rule) => rule.accepted[0] ?? [])
+    for (const [i, step] of config.steps.entries()) {
+      expect(conferir(i, certas.slice(0, i)).pode).toBe(false)
+      expect(faltaNoPlano(step, movimentoVazio())).toBeTruthy()
+      const certa = conferir(i, certas.slice(0, i + 1))
+      expect(certa.pode).toBe(true)
+      if (i + 1 < config.steps.length) {
+        expect(certa.result).toBe('not_yet')
+        expect(certa.marks).toEqual([`etapa-${i + 1}`, PARTE_CERTA])
+      } else expect(certa.result).toBe('passed')
+      if (!['escolha', 'comparar', 'transferir'].includes(step.mode)) continue
+      for (const [k] of step.options.entries()) {
+        if (solution.rules[i]?.accepted.some((row) => row[0] === k)) continue
+        const errada = conferir(i, [...certas.slice(0, i), [k]])
+        expect(errada.marks).toEqual([`etapa-${i}`])
+        expect(errada.feedback).toBe(solution.rules[i]?.hint ?? '')
+        erros++
+      }
+    }
+    // Duas partes do mesmo jogo nunca dividem o mesmo recado de erro.
+    const recados = config.steps.flatMap((step, i) =>
+      ['escolha', 'comparar', 'transferir'].includes(step.mode)
+        ? [solution.rules[i]?.hint ?? '']
+        : [],
+    )
+    expect([number, new Set(recados).size]).toEqual([number, recados.length])
+  }
+  expect(erros).toBeGreaterThan(15)
+})
+
 test('recusa cesta fora do saldo, duas frutas, índice desconhecido e comparação sem segundo teste', () => {
   const game = PLANOS_FINANCEIROS[0]
   if (!game) throw Error('Mercadinho')

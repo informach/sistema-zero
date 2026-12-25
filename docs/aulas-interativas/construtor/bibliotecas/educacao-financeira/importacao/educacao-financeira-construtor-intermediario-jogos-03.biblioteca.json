@@ -1103,9 +1103,9 @@
                     "solution": {
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 2, 1]],
-                      "reason": 0,
+                      "reason": 1,
                       "explanation": "A loja B custa R$ 3 a menos. Você comparou as duas compras completas.",
-                      "lesson": "B, por R$ 3."
+                      "lesson": "A, por R$ 2. A loja A passa a custar R$ 90, e a B continua em R$ 92."
                     }
                   }
                 },
@@ -6343,7 +6343,7 @@
                     "version": 1,
                     "prompt": "Separe a referência usada em cada regra.",
                     "hints": [
-                      "TR significa Taxa Referencial. O CDI é referência de juros. O IPCA acompanha preços."
+                      "A TR entra na conta da poupança. O IPCA acompanha preços. E a taxa que os bancos cobram entre si?"
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -7293,7 +7293,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pausa das 14h às 16h. A conta vence às 15h. Qual é a última hora cheia para resgatar?",
+                    "prompt": "Uma aplicação do Banco Sol para das 14h às 16h. A conta vence às 15h. Qual é a última hora cheia para resgatar?",
                     "hints": [
                       "Durante a pausa não há resgate. Procure o último horário aberto antes da conta vencer."
                     ],
@@ -9051,7 +9051,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "As contas começam com R$ 100 a 10% por rodada. Que valor rende na 2ª rodada dos juros compostos?",
+        "startingInstructions": "As contas começam com R$ 100. Nos juros compostos, sobre qual valor são calculados os 10% da 2ª rodada?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -9095,7 +9095,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As contas começam com R$ 100 a 10% por rodada. Que valor rende na 2ª rodada dos juros compostos?",
+                    "prompt": "As contas começam com R$ 100. Nos juros compostos, sobre qual valor são calculados os 10% da 2ª rodada?",
                     "hints": [
                       "Nos juros compostos, veja o saldo logo antes da rodada. Nos simples, a base fica igual."
                     ],
@@ -9133,7 +9133,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As contas começam com R$ 200 a 5% por rodada. Que valor rende na 2ª rodada dos juros compostos?",
+                    "prompt": "As contas começam com R$ 200. Nos juros compostos, sobre qual valor são calculados os 5% da 2ª rodada?",
                     "hints": [
                       "Nos juros compostos, veja o saldo logo antes da rodada. Nos simples, a base fica igual."
                     ],
@@ -9171,7 +9171,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As contas começam com R$ 100 a 10% por rodada. Que valor rende na 3ª rodada dos juros compostos?",
+                    "prompt": "As contas começam com R$ 100. Nos juros compostos, sobre qual valor são calculados os 10% da 3ª rodada?",
                     "hints": [
                       "Nos juros compostos, veja o saldo logo antes da rodada. Nos simples, a base fica igual."
                     ],
@@ -9735,7 +9735,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Você precisa de 1 maçã. Qual loja sai mais barata com a entrega?",
+        "startingInstructions": "Você precisa de 1 bola. Qual loja sai mais barata com a entrega?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -9779,7 +9779,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você precisa de 1 maçã. Qual loja sai mais barata com a entrega?",
+                    "prompt": "Você precisa de 1 bola. Qual loja sai mais barata com a entrega?",
                     "hints": ["Pacotes são fechados. Some a entrega só uma vez por loja."],
                     "kind": "faisca_game",
                     "config": {
@@ -9815,7 +9815,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você precisa de 3 maçãs. Qual loja sai mais barata com a entrega?",
+                    "prompt": "Você precisa de 3 bolas. Qual loja sai mais barata com a entrega?",
                     "hints": ["Pacotes são fechados. Some a entrega só uma vez por loja."],
                     "kind": "faisca_game",
                     "config": {
@@ -9851,7 +9851,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você precisa de 4 maçãs. Qual loja sai mais barata com a entrega?",
+                    "prompt": "Você precisa de 4 bolas. Qual loja sai mais barata com a entrega?",
                     "hints": ["Pacotes são fechados. Some a entrega só uma vez por loja."],
                     "kind": "faisca_game",
                     "config": {

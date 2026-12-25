@@ -105,7 +105,10 @@ export function vilaSteps(scene: ReturnType<typeof vilaScene>) {
       return 2
   }
 }
-/** Separa o que cabe na mesa do que resolve a pergunta. Dá para salvar uma tentativa incompleta. */
+/**
+ * Separa o que cabe na mesa do que resolve a pergunta. Dá para salvar uma tentativa incompleta.
+ * `decided`: a resposta já pode ser conferida. `ready`: a rodada toda, com a pista que explica.
+ */
 export function vilaBoard(config: VilaConfig, play: VilaPlay) {
   const scene = vilaScene(config)
   const {
@@ -132,7 +135,8 @@ export function vilaBoard(config: VilaConfig, play: VilaPlay) {
     (idea === -1 || (third && !['bag', 'offer', 'file', 'proof', 'read', 'path'].includes(mode)))
   if (pair) {
     valid = valid && a + b + c === 0 && answer === -1 && (left < 0 || left !== right)
-    return { valid, ready: valid && left >= 0 && right >= 0 }
+    const matched = valid && left >= 0 && right >= 0
+    return { valid, decided: matched, ready: matched }
   }
   valid = valid && left === -1 && right === -1 && (c === 0 || mode === 'bag')
   let ready = false
@@ -182,5 +186,6 @@ export function vilaBoard(config: VilaConfig, play: VilaPlay) {
       ready = a + b === 2
   }
   valid = valid && (answer === -1 || ready)
-  return { valid, ready: valid && ready && answer !== -1 && (!explain || play.why !== undefined) }
+  const decided = valid && ready && answer !== -1
+  return { valid, decided, ready: decided && (!explain || play.why !== undefined) }
 }

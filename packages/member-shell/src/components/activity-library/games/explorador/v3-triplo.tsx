@@ -494,7 +494,7 @@ export function TriploGame({
         cor="#46536e"
         style={{ ...em(L.leg.x, L.leg.y, L.leg.w), textAlign: 'center' }}
       >
-        sempre o triplo
+        {play.passou ? 'antes era o triplo' : 'começa com o triplo'}
       </I3Texto>
       <I3Botao
         label={`Passar ${P}`}

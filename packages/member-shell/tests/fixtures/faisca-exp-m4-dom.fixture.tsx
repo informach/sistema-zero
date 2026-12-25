@@ -280,17 +280,17 @@ test('E15 R1: 6 em cada bandeja e contar de 6 em 6 até 24', async () => {
   const game = await mount(round(15, 0))
   game.noDots()
   expect(exploradorCardFigure(round(15, 0).config)).toBeNull()
-  await game.tap('Bolinho da mesa', 7)
+  await game.tap('Biscoito da mesa', 7)
   expect(game.state().play).toMatchObject({ fill: [6, 1, 0, 0] })
-  await game.tap('Tirar um bolinho da bandeja 2')
+  await game.tap('Tirar um biscoito da bandeja 2')
   expect(game.evaluate()).toMatchObject({
     result: 'not_yet',
-    feedback: 'Ainda há 18 bolinhos na mesa.',
+    feedback: 'Ainda há 18 biscoitos na mesa.',
     marks: ['mesa'],
   })
-  await game.tap('Bolinho da mesa', 18)
+  await game.tap('Biscoito da mesa', 18)
   expect(game.said.at(-1)).toBe(
-    'Seis em cada bandeja! Conte de 6 em 6: 6, 12, 18, 24. Quantos bolinhos ao todo?',
+    'Seis em cada bandeja! Conte de 6 em 6: 6, 12, 18, 24. Quantos biscoitos ao todo?',
   )
   await game.tap('Carta 18')
   expect(game.evaluate()).toMatchObject({
@@ -303,7 +303,7 @@ test('E15 R1: 6 em cada bandeja e contar de 6 em 6 até 24', async () => {
   await game.tap('Carta 24')
   expect(game.evaluate()).toMatchObject({
     result: 'passed',
-    feedback: 'Isso! Quatro bandejas de 6: 24 bolinhos.',
+    feedback: 'Isso! Quatro bandejas de 6: 24 biscoitos.',
   })
   await game.close()
 })
@@ -311,7 +311,7 @@ test('E15 R1: 6 em cada bandeja e contar de 6 em 6 até 24', async () => {
 test('E15 R2: cinco caixas cheias e sobram 3; mais uma caixa, 6', async () => {
   const game = await mount(round(15, 1))
   game.noDots()
-  await game.tap('Monte com 23 bolinhos')
+  await game.tap('Monte com 23 biscoitos')
   expect(game.state().play).toMatchObject({ fill: [1, 0, 0, 0, 0] })
   await game.tap('Encher a próxima caixa', 5)
   expect(game.state().play).toMatchObject({ fill: [4, 4, 4, 4, 4] })
@@ -342,7 +342,7 @@ test('E15 R2: cinco caixas cheias e sobram 3; mais uma caixa, 6', async () => {
 
 test('E15 R3: o cartão (4) e o brinquedo das caixas de 5', async () => {
   const item = round(15, 2)
-  expectCard(item, 1, 0, 'Ficam 2 bolinhos de fora!')
+  expectCard(item, 1, 0, 'Ficam 2 biscoitos de fora!')
   await expectStill(item)
   const toy = await mount(item, 'toy')
   toy.noDots()

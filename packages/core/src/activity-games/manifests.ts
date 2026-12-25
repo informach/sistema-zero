@@ -445,7 +445,7 @@ const TEAM_AVANCADO: Record<number, readonly [string, string, string]> = {
     'Observe se a criança conta as marcas ou os pulinhos e se separa “quantos quadradinhos” de “quanto mede a volta”.',
   ],
   9: [
-    'Faixa de dias com luas entre eles (as noites). Rodadas: de quinta até segunda, quantas noites (4); marcar TODOS os dias seguidos ao sábado (sexta e domingo); cartão “ontem foi sexta: que dia é depois de amanhã?” (segunda).',
+    'Faixa de dias com luas entre eles (as noites). Rodadas: de quinta até segunda, quantas noites (4); marcar os dois dias vizinhos do sábado, um antes e um depois (sexta e domingo); cartão “ontem foi sexta: que dia é depois de amanhã?” (segunda).',
     'Objetivo olímpico: contar intervalos e não pontos, e procurar todas as respostas possíveis, frequentes na OBMEP Mirim.',
     'Observe se a criança conta as luas (noites) e não os dias, e se procura dos dois lados do sábado.',
   ],
@@ -455,7 +455,7 @@ const TEAM_AVANCADO: Record<number, readonly [string, string, string]> = {
     'Observe se a criança escolhe perguntas que tiram vários de uma vez e se aceita que “dois jeitos” quer dizer que falta pista.',
   ],
   11: [
-    'Caixa para montar e gaveta para tirar sem olhar, com o botão “E se der azar?”. Rodadas: montar duas caixas em que estrela PODE sair e lua é IMPOSSÍVEL; meias 3 azuis e 3 vermelhas, quantas para ter certeza de um par (3); cartão “2 vermelhas e 3 azuis: quantas para ter as duas cores?” (4).',
+    'Caixa para montar e gaveta para tirar sem olhar, com o botão “E se der azar?”. Rodadas: montar duas caixas diferentes em que a estrela talvez saia e a lua nunca sai; meias 3 azuis e 3 vermelhas, quantas para ter certeza de um par (3); cartão “2 vermelhas e 3 azuis: quantas para ter as duas cores?” (4).',
     'Objetivo olímpico: possível, certo e impossível e o pior caso (princípio da casa dos pombos), clássicos da OBMEP.',
     'Observe se a criança diferencia “pode” de “com certeza” e se pensa no maior azar antes de escolher a carta.',
   ],
@@ -594,7 +594,7 @@ const TEAM_EXPLORADOR: Record<number, readonly [string, string, string]> = {
     'Observe: olhou a legenda antes de completar?',
   ],
   9: [
-    'R1 objeto: 2 sacos + 3 = 11; tirar dos dois lados e repartir → 4 em cada saco. R2 desenho: 1 melão = 3 laranjas; 2 melões → 6 laranjas. R3 cartão: 3 bolas = 12 cubos → 4.',
+    'R1 objeto: 2 sacos + 3 = 11; tirar dos dois lados e repartir → 4 em cada saco. R2 desenho: 1 melancia = 3 laranjas; 2 melancias → 6 laranjas. R3 cartão: 3 bolas = 12 cubos → 4.',
     'Objetivo olímpico: igualdade e balança.',
     'Observe: tirou de um lado só?',
   ],
@@ -624,7 +624,7 @@ const TEAM_EXPLORADOR: Record<number, readonly [string, string, string]> = {
     'Observe: começou pela pista certa?',
   ],
   15: [
-    'R1 objeto: 4 bandejas de 6 → 24. R2 desenho: 23 bolinhos em caixas de 4 → 6 caixas (5 = esqueceu os 3 que sobram). R3 cartão: 17 em caixas de 5 → 4.',
+    'R1 objeto: 4 bandejas de 6 → 24. R2 desenho: 23 biscoitos em caixas de 4 → 6 caixas (5 = esqueceu os 3 que sobram). R3 cartão: 17 em caixas de 5 → 4.',
     'Objetivo olímpico: divisão com resto e “no mínimo”.',
     'Observe: o que fez com os que sobraram?',
   ],
@@ -762,7 +762,7 @@ const TEAM_EXPLORADOR_INTERMEDIARIO: Record<number, readonly [string, string, st
     'Observe: Testa as duas pistas ao mesmo tempo? Acha que “todo triângulo é listrado” quer dizer “todo listrado é triângulo”?',
   ],
   15: [
-    'Duas ideias: grupos iguais + repartir com resto; arranjo + comparar. R1 objeto (2 etapas): 3 caixas de 8 e mais 5: 29 bolinhos em pratos de 6 → 4 pratos cheios. R2 desenho (2 etapas): 6 fileiras de 8 cadeiras para 50 crianças: faltam 2. R3 cartão (2 etapas): 3 turmas de 25, vans de 10 → 8 vans.',
+    'Duas ideias: grupos iguais + repartir com resto; arranjo + comparar. R1 objeto (2 etapas): 3 caixas de 8 e mais 5: 29 biscoitos em pratos de 6 → 4 pratos cheios. R2 desenho (2 etapas): 6 fileiras de 8 cadeiras para 50 crianças: faltam 2. R3 cartão (2 etapas): 3 turmas de 25, vans de 10 → 8 vans.',
     'Objetivo olímpico: Divisão com resto em duas etapas (“no mínimo”).',
     'Observe: Conta tudo antes de repartir? Esquece a última van, com 5?',
   ],

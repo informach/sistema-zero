@@ -146,9 +146,9 @@ test('09 R1: conta as quatro luas e escolhe 4; a lua fora e a carta dos dias', a
 test('09 R2: os dois vizinhos do sábado; o dia errado e o Achei cedo', async () => {
   const game = await mount(round(9, 1))
   await game.tap('Sábado')
-  expect(game.said.at(-1)).toBe('No sábado ela já foi! Qual é o outro dia?')
+  expect(game.said.at(-1)).toBe('No sábado não é. O passeio é um dia antes ou um dia depois.')
   await game.tap('Sexta')
-  expect(game.said.at(-1)).toBe('Sexta e sábado: dois dias seguidos! Esse serve. Tem mais algum?')
+  expect(game.said.at(-1)).toBe('Sexta é um dia antes. Esse serve! Qual é o outro?')
   await game.tap('Achei todos')
   expect(game.state().done).toBe(1)
   expect(game.evaluate()).toMatchObject({
@@ -293,12 +293,12 @@ test('11 R1: duas caixas em que estrela pode sair; a lua e a caixa repetida', as
   await game.tap('Lua na caixa: tirar')
   await game.tap('Conferir a caixa')
   expect(game.said.at(-1)).toBe(
-    'Só estrela: assim sai com certeza, e aqui é só “pode ser”. Ponha outra coisa junto.',
+    'Assim a estrela sai sempre. Eu pedi talvez. Ponha outra coisa junto.',
   )
   await game.tap('Pôr coração na caixa')
   expect(game.state().play).toMatchObject({ box: ['estrela', 'coracao'] })
   await game.tap('Conferir a caixa')
-  expect(game.said.at(-1)).toBe('Deu certo! Agora monte OUTRA caixa, diferente.')
+  expect(game.said.at(-1)).toBe('Essa caixa serve! Agora monte outra caixa, diferente dessa.')
   expect(game.state().found).toHaveLength(1)
   await game.tap('Pôr coração na caixa')
   await game.tap('Pôr estrela na caixa')

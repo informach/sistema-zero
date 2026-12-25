@@ -434,6 +434,8 @@
 
 [warm, curious voice] À vista faltam R$ 15 para amanhã.
 
+[warm, curious voice] Tire dos R$ 100 a primeira parcela e os R$ 30 de amanhã. O que sobra paga a segunda parcela?
+
 [warm, curious voice] O mesmo dinheiro compra a mesma coisa?
 
 [warm, curious voice] Ganho real é a variação do poder de compra. Divida o fator de crescimento do saldo pelo fator de aumento dos preços.
@@ -1224,7 +1226,7 @@
 
 [warm, curious voice] Tesouro Reserva e condições próprias
 
-[warm, curious voice] Resgate é a retirada do investimento. Verifique os horários, os limites e o prazo de crédito nas condições oficiais do título.
+[warm, curious voice] Resgate é pedir o dinheiro de volta. O Tesouro Reserva rende a Selic, e o preço dele não cai no resgate.
 
 [warm, curious voice] Referência · Taxa usada. Acesso · Prazo para receber. Condições · Outras regras
 
@@ -1256,9 +1258,9 @@
 
 [warm, curious voice] Uma frase curta garante acesso em qualquer situação?
 
-[warm, curious voice] O anúncio promete acesso amplo. O regulamento descreve o crédito.
+[warm, curious voice] O anúncio do Título X promete acesso amplo. O regulamento diz que o dinheiro só chega na segunda.
 
-[warm, curious voice] Diferencie pedir o resgate e receber o dinheiro.
+[warm, curious voice] Um imprevisto pode acontecer em qualquer dia. Qual dos dois paga nesse dia?
 
 [warm, curious voice] A referência aparece no anúncio.
 
@@ -1268,7 +1270,7 @@
 
 [warm, curious voice] LCI e LCA
 
-[warm, curious voice] LCI é letra de crédito imobiliário. LCA é letra de crédito do agronegócio. Lastro é o conjunto de créditos que dá suporte ao título.
+[warm, curious voice] LCI é letra de crédito imobiliário. LCA é letra de crédito do agronegócio. Quem compra espera pelo menos 6 meses e não paga imposto de renda sobre o ganho. Lastro é o conjunto de créditos que dá suporte ao título.
 
 [warm, curious voice] LCI · Imobiliário. LCA · Agronegócio. Carência · Espera mínima
 
@@ -1288,21 +1290,21 @@
 
 [warm, curious voice] LCA. Agronegócio
 
-[warm, curious voice] Veja o primeiro pedido. Qual pode chegar antes do dia 40?
+[warm, curious voice] Veja o primeiro pedido. Qual pode chegar antes do mês 9?
 
-[warm, curious voice] LCI. Libera no dia 60
+[warm, curious voice] LCI. Libera no mês 12
 
-[warm, curious voice] LCA. Libera no dia 30
+[warm, curious voice] LCA. Libera no mês 6
 
-[warm, curious voice] Qual pode chegar antes do dia 40?
+[warm, curious voice] Qual pode chegar antes do mês 9?
 
 [warm, curious voice] Qual perde o prazo do projeto?
 
 [warm, curious voice] O setor imobiliário garante acesso mais rápido?
 
-[warm, curious voice] Uma LCI libera no dia 60 e uma LCA no dia 30.
+[warm, curious voice] A LCI libera no mês 12 e a LCA, no mês 6.
 
-[warm, curious voice] Compare cada data de liberação com o dia 70.
+[warm, curious voice] Compare cada mês de liberação com o mês 14.
 
 [warm, curious voice] As letras indicam setores diferentes.
 
@@ -1708,19 +1710,19 @@
 
 [warm, curious voice] O saldo líquido é o que sobra depois das cobranças. Para usar esse dinheiro, a data de crédito também precisa servir.
 
-[warm, curious voice] Use a tabela. Neste exercício há imposto de 15% sobre o ganho positivo, além da tarifa.
+[warm, curious voice] No imposto de renda, quanto mais tempo o dinheiro fica, menor a parte cobrada do ganho. Começa em 22,5% e vai até 15%.
 
 [warm, curious voice] Relacione valor líquido, data de crédito e risco à necessidade.
 
 [warm, curious voice] Observe o ponto de partida. Líquido · R$ 1.000.
 
-[warm, curious voice] Meses · 1. Líquido · R$ 1.008,50.
+[warm, curious voice] Meses · 1. Líquido · R$ 1.007,75.
 
-[warm, curious voice] Tarifa · R$ 5. Líquido · R$ 1.003,50.
+[warm, curious voice] Tarifa · R$ 5. Líquido · R$ 1.002,75.
 
 [warm, curious voice] Retirei a tarifa. O saldo aumentou. O prazo de resgate mudou?
 
-[warm, curious voice] O imposto simulado é de 15% só sobre o ganho.
+[warm, curious voice] Imposto de renda, só sobre o ganho: 22,5% antes de 6 meses e 20% de 6 a 11 meses.
 
 [warm, curious voice] Tarifa. R$ 0.
 
@@ -1728,17 +1730,21 @@
 
 [warm, curious voice] O valor líquido passa de R$ 1.020. A liberação só começa no mês 6.
 
+[warm, curious voice] Compare o mês em que o dinheiro fica livre com o mês da meta.
+
 [warm, curious voice] Observe o ponto de partida. Líquido · R$ 1.500.
 
-[warm, curious voice] Meses · 1. Líquido · R$ 1.519,12.
+[warm, curious voice] Meses · 1. Líquido · R$ 1.517,44.
 
-[warm, curious voice] Tarifa · R$ 5. Líquido · R$ 1.514,12.
+[warm, curious voice] Tarifa · R$ 5. Líquido · R$ 1.512,44.
 
 [warm, curious voice] Líquido · R$ 1.500
 
 [warm, curious voice] O dinheiro chegará a tempo e em valor suficiente?
 
 [warm, curious voice] O valor líquido passa de R$ 1.600. A liberação começa no mês 8.
+
+[warm, curious voice] Confira três coisas: o valor, a data e o risco.
 
 [warm, curious voice] B serve só porque paga mais.
 
@@ -2046,11 +2052,13 @@
 
 [warm, curious voice] Separe a metade de cada coleção.
 
-[warm, curious voice] Com uma coleção duas vezes maior, metade do percentual separa o mesmo número de peças.
+[warm, curious voice] Metade de 80 são 40. Metade de 160 são 80. A porcentagem é igual e a quantidade não.
 
 [warm, curious voice] Separe 40 peças em cada coleção.
 
 [warm, curious voice] Descubra quantas peças vale um quarto de cada coleção. Depois junte quartos até 40.
+
+[warm, curious voice] Com uma coleção duas vezes maior, metade do percentual separa o mesmo número de peças.
 
 [warm, curious voice] Por que as porcentagens ficaram diferentes?
 
@@ -2176,11 +2184,11 @@
 
 [warm, curious voice] Faltam R$ 20 no vencimento.
 
-[warm, curious voice] Gui tem R$ 100. O jogo custa R$ 85 à vista ou duas de R$ 45. Amanhã precisa de R$ 30.
+[warm, curious voice] Dedé tem R$ 100. O jogo custa R$ 85 à vista ou duas parcelas de R$ 45. Amanhã ele precisa de R$ 30.
 
-[warm, curious voice] Adiar a compra. Confira o total e as datas de todos os pagamentos.
+[warm, curious voice] Adiar a compra. Com a primeira parcela e os R$ 30 de amanhã, sobrariam R$ 25. A segunda parcela é de R$ 45.
 
-[warm, curious voice] A segunda parcela vence antes de outra entrada. O que preserva os R$ 30?
+[warm, curious voice] Dedé não vai receber mais dinheiro. Qual escolha paga os R$ 30 de amanhã e não deixa nenhuma parcela sem dinheiro?
 
 [warm, curious voice] Adiar a compra.
 
@@ -2494,7 +2502,9 @@
 
 [warm, curious voice] Ajuste a venda para recuperar exatamente o que foi pago.
 
-[warm, curious voice] E se o preço de venda permanecesse igual, mas não houvesse distribuição?
+[warm, curious voice] A venda por R$ 74 fica R$ 6 abaixo da compra por R$ 80. Sem a distribuição, há perda de R$ 6.
+
+[warm, curious voice] E se a venda continuasse em R$ 74, mas sem os R$ 6 de distribuição?
 
 [warm, curious voice] Ganho de R$ 6.
 
@@ -2708,15 +2718,17 @@
 
 [warm, curious voice] Confirme as condições atuais na fonte oficial antes de contar com o recurso.
 
-[warm, curious voice] Um colega quer usar o dinheiro no sábado. Compare uma promessa genérica e o regulamento.
+[warm, curious voice] O anúncio do Título X promete acesso amplo. Um colega quer usar o dinheiro no sábado.
 
-[warm, curious voice] O pedido pode ser feito hoje, mas o crédito só chega na segunda. Serve para sábado?
+[warm, curious voice] O Tesouro Reserva funciona todos os dias e só para da meia-noite à 1h. Serve para o dinheiro que pode ser preciso a qualquer hora.
 
-[warm, curious voice] Sim, basta fazer o pedido.
+[warm, curious voice] O Tesouro Reserva entrega o dinheiro até no sábado. O Título X, só na segunda. Qual dos dois serve para guardar dinheiro de imprevisto?
 
-[warm, curious voice] Sim, porque acompanha a Selic.
+[warm, curious voice] O Título X, porque o anúncio promete acesso amplo.
 
-[warm, curious voice] Não, se o dinheiro precisa estar disponível no sábado.
+[warm, curious voice] Nenhum. Título público não paga no fim de semana.
+
+[warm, curious voice] O Tesouro Reserva, que paga também no fim de semana.
 
 [warm, curious voice] Uma oferta de Tesouro Reserva cita 100% da Selic e acesso amplo.
 
@@ -2734,9 +2746,11 @@
 
 [warm, curious voice] Saiba a partir de quando pode pedir o dinheiro e quando ele chega.
 
-[warm, curious voice] O projeto usa o dinheiro no dia 40. Considere somente as datas indicadas.
+[warm, curious voice] A LCI libera no mês 12 e a LCA, no mês 6. O projeto usa o dinheiro no mês 9.
 
-[warm, curious voice] Se o projeto mudar para o dia 70, quais atendem ao novo prazo?
+[warm, curious voice] A LCI libera no mês 12 e a LCA, no mês 6. As duas chegam antes do mês 14.
+
+[warm, curious voice] Se o projeto mudar para o mês 14, quais atendem ao novo prazo?
 
 [warm, curious voice] Só a LCA.
 
@@ -2882,15 +2896,15 @@
 
 [warm, curious voice] Resultado zero.
 
-[warm, curious voice] A paga 0,5% ao mês. B equivale a 5,6% ao ano. Taxas constantes, sem TR neste recorte.
+[warm, curious voice] A paga 0,5% ao mês. B equivale a 5,6% ao ano. As taxas não mudam. Aqui não vamos contar a TR.
 
 [warm, curious voice] Leve as duas taxas ao prazo de doze meses.
 
 [warm, curious voice] 5,6% ao ano equivalem a cerca de 0,46% ao mês. Compare também as condições e a TR.
 
-[warm, curious voice] Encontre a taxa mensal equivalente de B, arredondada a duas casas.
+[warm, curious voice] Suba a taxa mensal aos poucos. Qual é a primeira que chega a 5,6% ao ano ou passa?
 
-[warm, curious voice] Busque o resultado anual mais próximo de 5,6%. O arredondamento mensal muda um pouco o anual.
+[warm, curious voice] Compare o resultado do ano com 5,6%. Se ainda faltou, mesmo um pouquinho, suba mais um passo.
 
 [warm, curious voice] O que ainda precisa ser conferido além dessa parcela?
 
@@ -3044,7 +3058,9 @@
 
 [warm, curious voice] Projete R$ 1.000 por 6 meses a 1% ao mês. Inclua a tarifa de R$ 5.
 
-[warm, curious voice] Compare o saldo líquido e o mês de acesso. Também é preciso conhecer os riscos do produto.
+[warm, curious voice] Abra Ver cálculo. Tire do ganho o imposto e depois a tarifa.
+
+[warm, curious voice] O valor líquido chega a R$ 1.044,22, mas o dinheiro só fica livre no mês 6. A meta era no mês 4.
 
 [warm, curious voice] A meta é no mês 4. Como avaliar a proposta?
 
@@ -3057,6 +3073,8 @@
 [warm, curious voice] Meta de R$ 1.600 no mês 9. O resgate só fica disponível a partir do mês 8.
 
 [warm, curious voice] Projete R$ 1.500 por 9 meses a 1,5% ao mês. Inclua a tarifa de R$ 5.
+
+[warm, curious voice] No mês 9, o valor líquido é R$ 1.667,07, e o dinheiro já está livre desde o mês 8. Falta conhecer os riscos.
 
 [warm, curious voice] A meta é no mês 9. Como avaliar a proposta?
 

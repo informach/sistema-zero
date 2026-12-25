@@ -1,6 +1,12 @@
 'use client'
 
-import { CASAS_DO_ANO, type QuadroDoAno, relogioDigital } from '@sistemazero/core/activity-games'
+import {
+  CASAS_DO_ANO,
+  type CenaDoAno,
+  type QuadroDoAno,
+  relogioDigital,
+  valorDosBlocos,
+} from '@sistemazero/core/activity-games'
 import { type CSSProperties, type ReactNode, useState } from 'react'
 import { cn } from '../../../../lib/cn'
 import { ZappyOuvirButton } from '../../../zappy-ouvir-button'
@@ -597,13 +603,23 @@ function ContaArmada({
   conta,
   v,
   casas,
+  parado,
 }: Readonly<{
   conta: Readonly<{ a: number; b: number; op: '+' | '-' }>
   v: readonly number[]
   casas: number
+  parado: boolean
 }>) {
   const linha = (n: number) => String(n).padStart(casas, ' ').split('')
-  const resultado = v.slice(4 - casas).map((d) => (d > 9 ? '?' : String(d)))
+  const total = conta.op === '+' ? conta.a + conta.b : conta.a - conta.b
+  const pronta = v.every((d) => d < 10) && valorDosBlocos(v) === total
+  // Embaixo do traço mora o resultado. Na conta de menos o quadro começa com o número inteiro, e no
+  // cartão nada se mexe: ali fica o “?” até a conta dar certo. Na de mais, cada casa entra pronta.
+  const resultado = pronta
+    ? linha(total)
+    : conta.op === '-' || parado
+      ? linha(0).map((d) => (d === '0' ? '?' : d))
+      : v.slice(4 - casas).map((d) => (d > 9 ? '?' : String(d)))
   const celula: CSSProperties = {
     ...BALOO,
     fontSize: 36,
@@ -652,11 +668,14 @@ export function QuadroBlocos({ q, v, travado, parado, marks, mudar }: PropsDoQua
   const abrir = (i: number) => mudar(v.map((n, j) => (j === i ? n - 1 : j === i + 1 ? n + 10 : n)))
   return (
     <div className="flex flex-wrap items-center justify-center gap-4">
-      {q.conta ? <ContaArmada conta={q.conta} v={v} casas={q.casas} /> : null}
+      {q.conta ? <ContaArmada conta={q.conta} v={v} casas={q.casas} parado={parado} /> : null}
       <div className="flex flex-wrap justify-center gap-3">
         {CASAS_DO_ANO.map((nome, i) => {
           if (i < primeira) return null
           const n = v[i] ?? 0
+          const abre = i < 3 && n > 0 && (v[i + 1] ?? 0) < 10
+          // Na conta de menos, a casa que acabou de receber dez abre a próxima (203 − 85).
+          const troca10 = i > primeira && n >= 10 && !(abre && q.conta?.op === '-')
           return (
             <div
               key={nome}
@@ -678,7 +697,7 @@ export function QuadroBlocos({ q, v, travado, parado, marks, mudar }: PropsDoQua
                     onChange={(novo) => mudar(troca(v, i, novo))}
                   />
                   <div className="flex min-h-14 gap-2">
-                    {i > primeira && n >= 10 ? (
+                    {troca10 ? (
                       <Botao
                         label={`Trocar 10 de ${nome} por 1 de ${CASAS_DO_ANO[i - 1]}`}
                         disabled={travado || (v[i - 1] ?? 0) > 18}
@@ -691,7 +710,7 @@ export function QuadroBlocos({ q, v, travado, parado, marks, mudar }: PropsDoQua
                       >
                         ← Trocar 10
                       </Botao>
-                    ) : i < 3 && n > 0 && (v[i + 1] ?? 0) < 10 ? (
+                    ) : abre ? (
                       <Botao
                         label={`Abrir 1 de ${nome} em 10 de ${CASAS_DO_ANO[i + 1]}`}
                         claro
@@ -807,6 +826,7 @@ export function QuadroGrupos({ q, v, travado, parado, marks, mudar }: PropsDoQua
   const grupos = v[0] ?? 0
   const cada = v[1] ?? 0
   const lado = grupos > 6 || cada > 7 ? 30 : 42
+  const [nomeDosGrupos, nomeDeCada] = q.nomes ?? ['grupos', 'em cada grupo']
   return (
     <div className="flex w-full flex-col items-center gap-4">
       <div
@@ -845,9 +865,9 @@ export function QuadroGrupos({ q, v, travado, parado, marks, mudar }: PropsDoQua
                 ...(marks.has('grupos') ? { boxShadow: ANEL_ACESO } : {}),
               }}
             >
-              <Legenda>grupos</Legenda>
+              <Legenda>{nomeDosGrupos}</Legenda>
               <Contador
-                nome="grupos"
+                nome={nomeDosGrupos}
                 valor={grupos}
                 min={0}
                 max={10}
@@ -861,9 +881,9 @@ export function QuadroGrupos({ q, v, travado, parado, marks, mudar }: PropsDoQua
               className="flex flex-col items-center gap-1 p-2"
               style={{ borderRadius: 18, ...(marks.has('cada') ? { boxShadow: ANEL_ACESO } : {}) }}
             >
-              <Legenda>em cada grupo</Legenda>
+              <Legenda>{nomeDeCada}</Legenda>
               <Contador
-                nome="em cada grupo"
+                nome={nomeDeCada}
                 valor={cada}
                 min={0}
                 max={10}
@@ -1023,7 +1043,7 @@ export function QuadroPintar({ q, v, travado, marks, mudar }: PropsDoQuadro<'pin
             // biome-ignore lint/suspicious/noArrayIndexKey: partes fixas
             key={i}
             type="button"
-            aria-label={`Parte ${i + 1}`}
+            aria-label={q.nomes?.[i] ?? `Parte ${i + 1}`}
             aria-pressed={v.includes(i)}
             disabled={travado}
             onClick={() => toca(i)}
@@ -1039,8 +1059,11 @@ export function QuadroPintar({ q, v, travado, marks, mudar }: PropsDoQuadro<'pin
                       'inset 6px 6px 0 rgb(255 255 255 / 0.28), inset -6px -6px 0 rgb(0 0 0 / 0.14)',
                   }
                 : {}),
+              ...(q.nomes ? { ...BALOO, fontSize: 36, color: COR.tinta } : {}),
             }}
-          />
+          >
+            {q.nomes?.[i]}
+          </button>
         ))}
       </div>
     </div>
@@ -1718,6 +1741,64 @@ export function QuadroMostra({ q }: PropsDoQuadro<'mostra'>) {
           <DesenhoDoItem item={item} lado={lado} />
         </span>
       ))}
+    </div>
+  )
+}
+
+/** O cartão A–E parado: as coisas da pergunta em fileiras, só para olhar. */
+export function CenaDoCartao({
+  cena,
+}: Readonly<{ cena: Extract<CenaDoAno, { fileiras: unknown }> }>) {
+  const { fileiras, legenda } = cena
+  const maior = Math.max(...fileiras.map((fileira) => fileira.length))
+  const lado =
+    fileiras.length > 4 ? 34 : maior > 4 || fileiras.length > 2 ? 72 : maior > 1 ? 104 : 190
+  const nomes =
+    fileiras.length > 4
+      ? `${fileiras.length} fileiras com ${maior} em cada uma, como na pergunta`
+      : fileiras.map((fileira) => fileira.map(nomeDoItem).join(', ')).join('. ')
+  return (
+    <div
+      className="flex flex-col items-center gap-2 p-4"
+      style={cartao}
+      role="img"
+      aria-label={legenda ? `${nomes}. ${legenda}` : nomes}
+    >
+      {/* Alinhadas à esquerda: as fileiras se comparam uma embaixo da outra. */}
+      <div className={cn('flex flex-col items-start', fileiras.length > 4 ? 'gap-0.5' : 'gap-2')}>
+        {fileiras.map((fileira, f) => (
+          <div
+            // biome-ignore lint/suspicious/noArrayIndexKey: fileiras na ordem
+            key={f}
+            className={cn('flex', fileira.some((i) => i.texto && i.figura) ? 'gap-7' : 'gap-3')}
+          >
+            {fileira.map((item, i) => (
+              <span
+                // biome-ignore lint/suspicious/noArrayIndexKey: coisas na ordem
+                key={i}
+                className="flex flex-col items-center gap-1"
+              >
+                {item.figura ? (
+                  <FiguraDoAno nome={item.figura} lado={lado} gira={item.gira} />
+                ) : null}
+                {item.texto ? (
+                  <span
+                    style={{
+                      ...BALOO,
+                      fontSize: item.figura ? 28 : 48,
+                      lineHeight: 1.1,
+                      color: COR.tinta,
+                    }}
+                  >
+                    {item.texto}
+                  </span>
+                ) : null}
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+      {legenda ? <Legenda>{legenda}</Legenda> : null}
     </div>
   )
 }

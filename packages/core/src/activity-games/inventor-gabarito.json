@@ -852,21 +852,21 @@
         "accepted": [[0, 1, 2]],
         "reason": -1,
         "explanation": "Você relacionou os três registros ao caso.",
-        "lesson": "Os horários são do exercício. Consulte as condições próprias de cada título."
+        "lesson": "O Tesouro Reserva só para da meia-noite à 1h. Cada título tem os próprios horários."
       },
       {
         "mechanic": "fin_inventor",
         "accepted": [[3]],
         "reason": -1,
-        "explanation": "Às 12h30 o serviço está aberto e ainda há tempo.",
-        "lesson": "Os horários são do exercício. Consulte as condições próprias de cada título."
+        "explanation": "Às 23h30 o serviço ainda está aberto. À meia-noite começa a pausa.",
+        "lesson": "O Tesouro Reserva só para da meia-noite à 1h. Cada título tem os próprios horários."
       },
       {
         "mechanic": "fin_inventor",
         "accepted": [[1, 1, 0]],
         "reason": 0,
         "explanation": "Relatório conferido.",
-        "lesson": "Ainda falta saber quando o dinheiro ficará disponível."
+        "lesson": "Cada título tem os próprios horários. Confira os do Tesouro Selic antes de contar com o dinheiro."
       }
     ]
   },

@@ -8,12 +8,14 @@ import {
   faiscaCapitalize,
   faiscaFinCofrinhoRun,
   faiscaFinCount,
+  faiscaFinProductWithArticle,
   faiscaFinSpent,
   faiscaNumberWord,
 } from '@sistemazero/core/activity-games'
 import { CloudRain, Minus, Plus, RotateCcw, ShoppingBag, Sun, Utensils } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { cn } from '../../../lib/cn'
+import { LuaArte, SolArte } from './faisca-arte'
 import { FaiscaFinArt } from './faisca-fin-art'
 import { AnswerCards, type FaiscaGameProps, GameButton, useFaiscaDrag } from './faisca-game-kit'
 
@@ -205,7 +207,12 @@ export function MercadoGame({
             )}
           >
             {group.stall ? (
-              <p className="w-full text-center text-sm font-black text-slate-700">
+              <p className="flex w-full items-center justify-center gap-2 text-center text-sm font-black text-slate-700">
+                {group.stall === 'sol' ? (
+                  <SolArte className="size-14" />
+                ) : (
+                  <LuaArte className="size-14" />
+                )}
                 {faiscaCapitalize(FAISCA_FIN_STALL_NAMES[group.stall])}
               </p>
             ) : null}
@@ -439,6 +446,15 @@ export function CofrinhoGame({
   const target = config.items.find((item) => item.id === config.target)
   const predicting = config.ask === 'dias'
 
+  /** O que ficou hoje e o que ainda chega não pagam mais o que a criança quer. */
+  const chegam = (from: number) =>
+    config.income.slice(from).reduce((total, coins) => total + coins, 0)
+  const perdeu =
+    run.bought === null &&
+    run.short === null &&
+    run.tempted.length > 0 &&
+    run.balance + chegam(today) < (target?.price ?? 0)
+
   function save() {
     onPlay({ ...play, days: [...play.days, null] })
     onSay(`Guardou! O cofrinho tem ${coinWord(available)}.`)
@@ -451,6 +467,18 @@ export function CofrinhoGame({
       return
     }
     onPlay({ ...play, days: [...play.days, itemId] })
+    if (!target || itemId === target.id) return
+    const depois = available - item.price + chegam(today + 1)
+    if (depois >= target.price) return
+    const faltam = config.income.length - today - 1
+    const quando =
+      faltam === 0 ? 'Agora só tem' : `${faltam === 1 ? 'Amanhã' : 'No último dia'} só vai ter`
+    const [comprou, queria] = [item, target].map((entry) =>
+      faiscaFinProductWithArticle(entry.product),
+    )
+    onSay(
+      `Você ficou com ${comprou}. ${quando} ${coinWord(depois)}, e ${queria} custa ${faiscaNumberWord(target.price, true)}. Volte o dia e tente de novo.`,
+    )
   }
 
   return (
@@ -541,6 +569,7 @@ export function CofrinhoGame({
               label="Começar os dias de novo"
               tone="sky"
               disabled={disabled || !play.days.length}
+              className={perdeu ? 'animate-pulse' : undefined}
               onClick={() => onPlay({ ...play, days: [] })}
             >
               <RotateCcw className="size-6" aria-hidden="true" />

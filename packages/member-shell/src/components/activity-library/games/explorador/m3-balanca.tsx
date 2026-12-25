@@ -26,7 +26,7 @@ import type { ExploradorGameProps } from './tipos'
  * contra 11 cubos; tocar num cubo tira só dele (a balança pende e o cubo vai para “fora”), “Tirar
  * dos dois” tira um de cada lado (continua reta). Sem cubos soltos à esquerda, os sacos abrem e a
  * criança reparte os cubos da direita (tocar no saco, ou arrastar o cubo até ele); Conferir.
- * Desenho: dois melões e a dica travada (1 melão = 3 laranjas); a cesta de laranjas vai para o
+ * Desenho: duas melancias e a dica travada (1 melancia = 3 laranjas); a cesta de laranjas vai para o
  * prato; Conferir. Brinquedo do cartão: três bolas abertas e 12 cubos para repartir (apoio).
  */
 
@@ -156,7 +156,12 @@ function retrato(config: Config): Geo {
 
 const ESCONDIDO = {
   saco: { um: 'saco', varios: 'sacos', num: 'num saco', iguais: 'Os sacos são iguais' },
-  melao: { um: 'melão', varios: 'melões', num: 'num melão', iguais: 'Os melões são iguais' },
+  melao: {
+    um: 'melancia',
+    varios: 'melancias',
+    num: 'numa melancia',
+    iguais: 'As melancias são iguais',
+  },
   bola: { um: 'bola', varios: 'bolas', num: 'numa bola', iguais: 'As bolas são iguais' },
 } as const
 
@@ -531,8 +536,9 @@ export function PesosGame({
             {MELAO}
           </svg>,
           {
-            label: 'Melão',
-            onTap: () => onSay(`Um melão pesa o mesmo que ${m3Extenso(config.per ?? 0)} laranjas.`),
+            label: 'Melancia',
+            onTap: () =>
+              onSay(`Uma melancia pesa o mesmo que ${m3Extenso(config.per ?? 0)} laranjas.`),
             className: tremendo(`escondido-${k}`) ? 'fg-m3-pisca' : undefined,
           },
         )
@@ -839,7 +845,7 @@ export function PesosGame({
           <M3Quadro largura={330} altura={150}>
             <div
               role="img"
-              aria-label={`Dica: um melão pesa o mesmo que ${m3Extenso(config.per ?? 0)} laranjas`}
+              aria-label={`Dica: uma melancia pesa o mesmo que ${m3Extenso(config.per ?? 0)} laranjas`}
               style={{
                 width: 330,
                 height: 150,

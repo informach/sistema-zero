@@ -148,6 +148,7 @@ export function mountVila(element, host) {
     r,
     selected = -1,
     notice = '',
+    noticeKind = '',
     demo = 0,
     running = false,
     timer = 0,
@@ -200,8 +201,12 @@ export function mountVila(element, host) {
   function header() {
     return `<header>${view === 'map' ? `${button('map', I.ArrowLeft, 'white back', host.exitLabel ?? 'Voltar às bibliotecas')}<div class="brand">${art('coin', 58)}<div><h1>Vila das Moedas</h1><small>Educação Financeira · Explorador · Nível ${advanced ? 'avançado' : guided ? 'intermediário' : 'básico'}</small></div></div><div class="spacer"></div>${meter()}` : `${button('map', I.ArrowLeft, 'white back', 'Voltar ao mapa')}<div class="brand gamebrand"><span>${art(g.icon, 46)}</span><div><h1>${g.title}</h1><small>Explorador · Nível ${advanced ? 'avançado' : guided ? 'intermediário' : 'básico'}</small></div></div><nav aria-label="Rodadas">${list(3, (i) => button('round:' + i, passed(id, i) ? star : i + 1, (i === level ? 'here ' : '') + (passed(id, i) ? 'done' : ''), 'Rodada ' + (i + 1) + ' · ' + roundNames[i], i === level ? 'aria-current="step"' : ''))}</nav>`}${controls()}</header>`
   }
-  function guide(t, pose = 'ztalk') {
-    return `<div class="guide">${art(pose, 83, 'Zappy')}<div class="bubble" role="status">${t}</div></div>`
+  /** A pergunta fica no alto do balão o tempo todo. O recado (pista, acerto ou quase) entra embaixo. */
+  function guide(t, pose = 'ztalk', aviso = '', tipo = '') {
+    const fala = aviso
+      ? `<div>${small(t)}<div role="status"${tipo ? ` data-resposta="${tipo}"` : ''}>${aviso}</div></div>`
+      : `<div role="status">${t}</div>`
+    return `<div class="guide">${art(pose, 83, 'Zappy')}<div class="bubble">${fala}</div></div>`
   }
   function mission(i, chosen) {
     const item = D[i - 1],
@@ -516,7 +521,7 @@ export function mountVila(element, host) {
     if (n === 33 && k === 2) return day(i ? 6 : 9)
     if (n === 31 && k === 2) return chips(i ? 2 : 3)
     if ([36, 38].includes(n) && d.match(/\d/)) return chips(Number(d.match(/\d/)[0]))
-    if (n === 25) return row(art('shield', 35), marker(call[n][k - 1][i], 'warn'))
+    if (n === 25) return row(art('alerta', 35), marker(call[n][k - 1][i], 'warn'))
     return marker(call[n]?.[k - 1]?.[i] || t)
   }
 
@@ -865,7 +870,8 @@ export function mountVila(element, host) {
     if (v.practice && r.cards) return ready(v) ? g.whyHint : 'Abra a outra comparação.'
     if (r.mode === 'notes' && !ready(v)) return 'Toque nas notas que ainda estão fora da carteira.'
     if (r.mode === 'budget' && v.a && v.b && r.p[0] - r.p[1] < r.p[2])
-      return 'O dinheiro não saiu. Falta uma moeda.'
+      // Na 11.1 a pergunta compara preços: ali a compra que não coube não é o assunto.
+      return (id === 11 && !level ? '' : 'A compra não coube no dinheiro livre. ') + r.hint
     if (r.mode === 'budget' && !v.a) return 'Primeiro separe a reserva.'
     if (r.mode === 'split' && level < 2 && (v.a > r.p[1] || v.b > r.p[2]))
       return 'Separe apenas as moedas pedidas. Retire uma do grupo que passou da marca.'
@@ -1521,7 +1527,7 @@ export function mountVila(element, host) {
             capt(i ? fee : 'Reserva') +
             badge(i ? z : y) +
             (done
-              ? flag(i ? (ok ? 'Pago!' : 'Falta ' + -after) : 'Separei', i && !ok ? 'warn' : '')
+              ? flag(i ? (ok ? 'Pago!' : 'Não coube') : 'Separei', i && !ok ? 'warn' : '')
               : flag(i ? 'Testar compra' : 'Separar', 'blue')),
           'wide ' + lit(done),
           drop(i),
@@ -1640,7 +1646,7 @@ export function mountVila(element, host) {
             face('tag', 45),
             capt('Anúncio'),
             badge(x),
-            level === 2 && !tutorial ? flag(face('shield', 26) + 'Pede senha', 'warn') : '',
+            level === 2 && !tutorial ? flag(face('alerta', 26) + 'Pede senha', 'warn') : '',
           ),
           row(
             tile(
@@ -1859,7 +1865,7 @@ export function mountVila(element, host) {
           list(
             size(),
             (i) =>
-              `<div class="slip ${i < a ? 'used' : ''}">${face(parts ? 'calendar' : 'tag', 60)}${small(parts ? 'Mês ' + (i + 1) : advanced ? (i ? 'Aumento' : 'Desconto') : level === 2 ? (i ? 'Sobe 50%' : 'Cai 50%') : 'Etiqueta ' + (i + 1))}${capt(parts ? z + ' moedas' : (p[i + 1] > 0 ? '+' : '') + p[i + 1])}${i < a ? I.Check : ''}</div>`,
+              `<div class="slip ${i < a ? 'used' : ''}">${face(parts ? 'calendar' : p[i + 1] > 0 ? 'aumento' : 'desconto', 60)}${small(parts ? 'Mês ' + (i + 1) : advanced ? (i ? 'Aumento' : 'Desconto') : level === 2 ? (i ? 'Sobe 50%' : 'Cai 50%') : 'Etiqueta ' + (i + 1))}${capt(parts ? z + ' moedas' : (p[i + 1] > 0 ? '+' : '') + p[i + 1])}${i < a ? I.Check : ''}</div>`,
           ),
         ),
         tile(
@@ -2315,7 +2321,7 @@ export function mountVila(element, host) {
           list(
             size(),
             (i) =>
-              `<div class="slip ${i < a ? 'used' : ''}">${face(parts ? 'calendar' : 'tag', 60)}${small(parts ? 'Mês ' + (i + 1) : level === 2 ? (i ? 'Sobe 50%' : 'Cai 50%') : 'Etiqueta ' + (i + 1))}${capt(parts ? z + ' moedas' : (p[i + 1] > 0 ? '+' : '') + p[i + 1])}${i < a ? I.Check : ''}</div>`,
+              `<div class="slip ${i < a ? 'used' : ''}">${face(parts ? 'calendar' : p[i + 1] > 0 ? 'aumento' : 'desconto', 60)}${small(parts ? 'Mês ' + (i + 1) : level === 2 ? (i ? 'Sobe 50%' : 'Cai 50%') : 'Etiqueta ' + (i + 1))}${capt(parts ? z + ' moedas' : (p[i + 1] > 0 ? '+' : '') + p[i + 1])}${i < a ? I.Check : ''}</div>`,
           ),
         ),
         tile(0, (parts ? 'Somar parcela' : 'Aplicar etiqueta') + arrow, 'horizontal'),
@@ -2441,7 +2447,17 @@ export function mountVila(element, host) {
             : file
               ? g.cards[i]
               : null
-        const k = file ? card[0] : offer ? (i ? 'shield' : 'tag') : i ? 'basket' : 'wallet'
+        const k = file
+          ? card[0]
+          : offer
+            ? i
+              ? level === 2
+                ? 'alerta'
+                : 'phone'
+              : 'tag'
+            : i
+              ? 'basket'
+              : 'wallet'
         const title = file
           ? card[1]
           : offer
@@ -2553,9 +2569,9 @@ export function mountVila(element, host) {
   }
   function play() {
     const possible = v.prove ? v.why >= 0 : pair() ? ready(v) : ready(v) && v.answer >= 0
-    return `<section class="playing ${wasWrong ? 'wrong' : ''} ${v.predict ? 'predicting' : ''}">${guide(notice || ask(), notice ? 'zlook' : 'ztalk')}<div class="card toy">${table(v)}</div>
+    return `<section class="playing ${wasWrong ? 'wrong' : ''} ${v.predict ? 'predicting' : ''}">${guide(ask(), notice ? 'zlook' : 'ztalk', notice, noticeKind)}<div class="card toy">${table(v)}</div>
  <div class="tools">${notice ? button('ask', I.Volume2 + 'Missão', 'soft') : `<span class="tip">${I.MousePointerClick} ${v.practice ? 'Experimente sem perder a escolha.' : v.prove ? 'Mostre por quê.' : v.predict ? 'O palpite não vale ponto.' : ready(v) && v.idea >= 0 ? 'Sua ideia era ' + r.opts[v.idea] + '. E agora?' : pair() ? 'Toque ou arraste.' : ready(v) ? 'Escolha e confira.' : 'Toque nas figuras para testar.'}</span>`}
- ${button('fact', I.BookOpen + 'Descoberta', 'white')}${button('hint', I.Lightbulb + 'Pista', 'white')}${button('reset', I.RotateCcw + 'Reiniciar', 'white')}${button('help', I.Play + 'Ver como', 'white')}${v.practice || v.predict ? '' : button('check', I.Check + (guided && level === 2 && !v.prove ? (advanced ? 'Conferir' : 'Explicar') : 'Pronto!'), 'blueBtn primary', 'Conferir', possible ? '' : 'disabled')}</div></section>`
+ ${button('fact', I.BookOpen + 'Descoberta', 'white')}${button('hint', I.Lightbulb + 'Pista', 'white')}${button('reset', I.RotateCcw + 'Reiniciar', 'white')}${button('help', I.Play + 'Ver como', 'white')}${v.practice || v.predict ? '' : button('check', I.Check + (guided && level === 2 && !v.prove ? 'Conferir' : 'Pronto!'), 'blueBtn primary', 'Conferir', possible ? '' : 'disabled')}</div></section>`
   }
   function proofRow() {
     return (
@@ -2996,6 +3012,7 @@ export function mountVila(element, host) {
               ? victory()
               : notice || ask()
     let text = view === 'intro' && running && !panel && !force ? [t, demoTexts[demoType()][0]] : [t]
+    if (view === 'play' && !panel && notice) text.push(ask(), ...(v.prove ? r.proof : []))
     if (view === 'play' && !panel && !notice) {
       if (guided) {
         if (force && !v.prove && !v.predict && !v.practice && g.story[level] !== t)
@@ -3324,9 +3341,10 @@ export function mountVila(element, host) {
       fly(get('[data-n="0"]'), get('.paytray'), '<span class="money d0">1</span>')
   }
 
-  function notify(t, error = false) {
+  function notify(t, kind = '') {
     notice = t
-    wasWrong = error
+    noticeKind = kind
+    wasWrong = kind === 'quase'
     render()
     announce(t)
   }
@@ -3666,6 +3684,7 @@ export function mountVila(element, host) {
             : v.prove
               ? feedback()
               : clue(),
+        'dica',
       )
       if (advanced) return visualHint()
       const target =
@@ -3828,6 +3847,7 @@ export function mountVila(element, host) {
     if (cmd === 'select' || cmd === 'pick') {
       selected = cmd === 'select' ? 3 : i
       wasWrong = false
+      noticeKind = ''
       notice =
         cmd === 'pick'
           ? g.terms[i] +
@@ -3868,18 +3888,22 @@ export function mountVila(element, host) {
         if (v[k]) v[k]--
       })
     if (cmd === 'check' && !v.predict && !v.practice) {
-      if (guided && level === 2 && !v.prove) {
-        v.prove = true
-        v.why = -1
-        notice = ''
-        wasWrong = false
-        remember()
-        render()
-        readAloud()
-        return
-      }
+      // Na prévia (sem servidor) a mesa só mostra a pergunta da pista.
+      if (guided && level === 2 && !v.prove && field) return askWhy()
       return submit()
     }
+  }
+  /** A resposta está certa: agora a criança escolhe a pista que explica. */
+  function askWhy() {
+    v.prove = true
+    v.why = -1
+    remember()
+    notice = 'Isso! Agora escolha a pista que explica.'
+    noticeKind = 'certa'
+    wasWrong = false
+    render()
+    $('#sr').textContent = notice
+    readAloud()
   }
   async function submit() {
     const reply = await host.submit(level, playState())
@@ -3887,12 +3911,18 @@ export function mountVila(element, host) {
     dirty = false
     if (!reply.passed) {
       prefs.won = prefs.won.filter((star) => star !== key())
+      if (guided && !v.prove && reply.retryReason) return askWhy()
       if (guided && v.prove && !reply.retryReason) {
         v.prove = false
         v.why = -1
         remember()
       }
-      notify(safe(reply.retryReason ? reply.feedback : feedback() || reply.feedback), true)
+      notify(
+        reply.retryReason
+          ? safe(reply.feedback)
+          : 'Ainda não. ' + safe(feedback() || reply.feedback),
+        'quase',
+      )
       return
     }
     celebration = reply.feedback || 'Rodada completa!'
@@ -3981,7 +4011,7 @@ export function mountVila(element, host) {
     if (src.startsWith('note') && dest?.startsWith('bill') && root.contains(d.el) && !panel)
       return canDrop(src, dest)
         ? action(d.el.dataset.a)
-        : notify('Essa nota pertence à outra carteira.', true)
+        : notify('Essa nota pertence à outra carteira.', 'quase')
     if (!dest || !canDrop(src, dest) || !root.contains(d.el) || panel) return
     if ((src === 'money' && dest === 'pay') || (src === 'bid' && dest === 'leo'))
       action(d.el.dataset.a)

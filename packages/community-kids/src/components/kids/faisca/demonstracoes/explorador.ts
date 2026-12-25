@@ -293,7 +293,7 @@ export const DEMONSTRACOES_DO_EXPLORADOR: RoteirosPorMecanica = {
   }),
   bandejas: (config) => ({
     exemplo: { ...config, total: 6, size: 3, start: 2, max: 2, options: [6, 3, 5] },
-    passos: [toca('Bolinho da mesa', 'Toque num bolinho. Ele vai para a bandeja!')],
+    passos: [toca('Biscoito da mesa', 'Toque num biscoito. Ele vai para a bandeja!')],
   }),
   jarras: (config) => ({
     exemplo: {
@@ -419,7 +419,7 @@ export const DEMONSTRACOES_DO_EXPLORADOR: RoteirosPorMecanica = {
       options: [2, 3, 9, 5],
     },
     passos: [
-      toca(/^Caixa com/, 'Toque na caixa: os bolinhos saem.'),
+      toca(/^Caixa com/, 'Toque na caixa: os biscoitos saem.'),
       toca(/^Prato 1/, 'Toque num prato: ele fica cheio.'),
     ],
   }),

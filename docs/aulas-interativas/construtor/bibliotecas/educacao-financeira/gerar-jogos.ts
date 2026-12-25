@@ -137,6 +137,7 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
                 lines.add(line)
               if ('ask' in scene && scene.ask && scene.proof)
                 for (const text of [scene.ask, ...scene.proof]) lines.add(text)
+              if ('cue' in scene && scene.cue) lines.add(scene.cue)
               if ('rows' in scene && scene.rows && scene.facts) {
                 for (const text of scene.facts) lines.add(text)
                 for (const [, title, desc] of scene.rows) lines.add(title + '. ' + desc)

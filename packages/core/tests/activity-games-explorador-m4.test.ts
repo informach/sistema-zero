@@ -257,7 +257,7 @@ describe('E15 As caixas da fábrica', () => {
       marks: ['bandeja-0', 'bandeja-1'],
     })
     expect(check(item, { fill: [6, 6, 6, 2], answer: null }).feedback).toBe(
-      'Ainda há 4 bolinhos na mesa.',
+      'Ainda há 4 biscoitos na mesa.',
     )
     expect(check(item, { fill: [6, 6, 6, 6], answer: null }).feedback).toBe(
       'Escolha o número nas cartas.',
@@ -285,7 +285,7 @@ describe('E15 As caixas da fábrica', () => {
       marks: ['mais'],
     })
     expect(check(item, { fill: [4, 4, 0, 0, 0], answer: null }).feedback).toBe(
-      'Ainda sobram 15 bolinhos. Guarde todos.',
+      'Ainda sobram 15 biscoitos. Guarde todos.',
     )
     expect(() =>
       parseFaiscaGameState(item.config, stateOf(item, { fill: [5, 0, 0, 0, 0] })),

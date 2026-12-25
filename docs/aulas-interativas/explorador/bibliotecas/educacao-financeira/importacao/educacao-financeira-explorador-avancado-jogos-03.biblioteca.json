@@ -2482,8 +2482,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Reserve o gasto de amanhã. Teste o pagamento à vista.",
-                    "hints": ["Compare o preço à vista com o que sobra depois de reservar."],
+                    "prompt": "Some as duas parcelas de 4. Depois reserve o gasto de amanhã e teste a compra à vista.",
+                    "hints": ["Some as duas parcelas de 4. Compare esse total com 7."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "tier": "avancado", "game": 11, "round": 1 },
                     "solution": {
@@ -2500,7 +2500,7 @@
                         }
                       ],
                       "explanation": "À vista custa menos, mas deixa menos de 4 para amanhã.",
-                      "hint": "Compare o preço à vista com o que sobra depois de reservar."
+                      "hint": "Some as duas parcelas de 4. Compare esse total com 7."
                     }
                   }
                 },

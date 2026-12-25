@@ -159,7 +159,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
         ),
       ],
       [
-        'Monte três contas de mais diferentes que dão 500.',
+        'Monte três contas de mais que dão 500. 300 + 200 e 200 + 300 contam como a mesma.',
         'Aumente um número e diminua o outro do mesmo tanto.',
         rodadaDoAno(
           { tipo: 'contas', op: '+', alvo: 500, quantas: 3, max: 500, passo: 50 },
@@ -188,6 +188,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
           'Isso! 134 menos 58 são 76. E 76 mais 58 são 134.',
           {
             cartao: {
+              cena: { fileiras: [textos('? + 58 = 134')] },
               brinquedo: 'De 134, tire 58. Abra o que precisar.',
               opcoes: [
                 [76, ''],
@@ -220,7 +221,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
           {
             tipo: 'problema',
             partes: historia(
-              ['A Debinha', 'O Dedé', 'A Lia'],
+              ['A Debinha', 'O Dedé', 'O Zappy'],
               'comprou',
               ['4 bolas', '6 bolas', '5 bolas'],
               'de',
@@ -235,10 +236,12 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
           'Isso! 4 vezes 6 são 24. Com o desconto de 5, são 19 reais.',
           {
             aceita: [[0, 1, 2], [0], [2], [1], [1], [0]],
+            // 6 bolas de 4 reais também dão 24.
+            outroJeito: [[0, 1, 2], [1], [0], [1], [1], [0]],
             porItem: [
               '',
-              'A conta começa com 4 vezes: são 4 bolas.',
-              'Depois do vezes vem o preço de cada bola.',
+              'A conta é 4 vezes 6. Confira quantas bolas são.',
+              'A conta é 4 vezes 6. Confira o preço de cada bola.',
               'A segunda conta é de menos. A entrega aumenta o total.',
               'O desconto é o número que vem depois do menos.',
               'Isso a história já diz. Pergunte quanto a pessoa pagou.',
@@ -257,11 +260,19 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
         'São 4 caixas. Cada caixa tem 3 pacotes, e cada pacote tem 5 lápis. Quantos lápis há?',
         'Primeiro os pacotes, depois os lápis.',
         rodadaDoAno(
-          { tipo: 'grupos', figura: 'caixa', grupos: 4, cada: 3, mexe: 'ambos' },
+          {
+            tipo: 'grupos',
+            figura: 'pacote-lapis',
+            grupos: 4,
+            cada: 3,
+            mexe: 'ambos',
+            nomes: ['caixas', 'pacotes em cada caixa'],
+          },
           'Isso! 4 vezes 3 são 12 pacotes. 12 vezes 5 são 60 lápis.',
           {
             cartao: {
-              brinquedo: 'Cada figura é um pacote com 5 lápis. Monte as 4 caixas.',
+              cena: { valores: [4, 3] },
+              brinquedo: 'Cada fileira é uma caixa. Cada pacote tem 5 lápis. Monte as 4 caixas.',
               opcoes: [
                 [12, 'Esses são os pacotes.'],
                 [20, 'Faltaram os 3 pacotes de cada caixa.'],
@@ -643,6 +654,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
           'Isso! 40 mais 20 são 60 segundos: completa 1 minuto.',
           {
             cartao: {
+              cena: { valores: [2, 0] },
               brinquedo: 'Monte 1 minuto. Já passaram 40 segundos: quanto falta?',
               opcoes: [
                 [1, 'Falta menos que 1 minuto. A pergunta é em segundos.'],
@@ -705,7 +717,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
         ),
       ],
       [
-        'Uma trilha tem 2 quilômetros. Lia já andou 1 quilômetro e 400 metros. Quantos metros faltam?',
+        'Uma trilha tem 2 quilômetros. A Debinha já andou 1 quilômetro e 400 metros. Quantos metros faltam?',
         '1 quilômetro são 1000 metros.',
         rodadaDoAno(
           {
@@ -718,6 +730,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
           'Isso! 2000 menos 1400 são 600 metros.',
           {
             cartao: {
+              cena: { valores: [1, 2] },
               brinquedo:
                 'Ponha 1 km e pedaços de 200 m até completar 2 km. Dois pedaços ela já andou.',
               opcoes: [
@@ -855,6 +868,13 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
           'Isso! 2 desenhos a mais, cada um vale 2: são 4 votos.',
           {
             cartao: {
+              cena: {
+                fileiras: [
+                  figuras('maca', 'maca', 'maca', 'maca', 'maca'),
+                  figuras('uva', 'uva', 'uva'),
+                ],
+                legenda: 'Cada desenho vale 2 votos.',
+              },
               brinquedo: 'Cada bloco da coluna vale 2 votos. Monte e compare.',
               opcoes: [
                 [2, 'São 2 desenhos. Cada um vale 2 votos.'],
@@ -921,12 +941,22 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Quatro times jogam um campeonato. Cada time joga uma vez com cada um dos outros. Quantos jogos há?',
-        'O jogo de A com B é o mesmo de B com A.',
+        'O jogo do azul com o verde é o mesmo do verde com o azul.',
         rodadaDoAno(
           { tipo: 'grupos', figura: 'bola', grupos: 4, cada: 3, mexe: 'ambos' },
           'Isso! 4 vezes 3 são 12, mas cada jogo foi contado duas vezes: são 6.',
           {
             cartao: {
+              cena: {
+                fileiras: [
+                  [
+                    { figura: 'camisa-azul', texto: 'azul' },
+                    { figura: 'camisa-verde', texto: 'verde' },
+                    { figura: 'camisa-vermelha', texto: 'vermelho' },
+                    { figura: 'camisa-amarela', texto: 'amarelo' },
+                  ],
+                ],
+              },
               brinquedo:
                 'Cada fileira é um time, com 3 bolas: uma para cada jogo dele. Cada jogo aparece em duas fileiras.',
               opcoes: [
@@ -935,7 +965,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
                 [6, ''],
                 [
                   8,
-                  'Conte assim: A joga com B, C e D. B ainda joga com C e D. C ainda joga com D.',
+                  'O azul joga 3 vezes. O jogo do verde com o azul já foi contado. Conte de novo.',
                 ],
                 [12, 'Contou cada jogo duas vezes.'],
               ],

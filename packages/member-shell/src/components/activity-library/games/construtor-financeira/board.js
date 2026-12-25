@@ -25,6 +25,7 @@ import IC from '../vila/icons.json'
 import { arquitetoStyles, mountArquiteto } from './arquiteto'
 import { mountInvestigation } from './arquiteto-intermediario'
 import { advancedBoard, advancedModel, advancedStyles } from './avancado'
+import { feito } from './feito'
 import {
   extraArt,
   extraStyles,
@@ -445,6 +446,9 @@ export function mountFinance(element, host) {
     timer,
     record = '',
     stage = 0
+  // O que o Zappy já disse e as respostas já testadas nesta rodada: errar de novo não repete a frase.
+  const ditos = new Set(),
+    testadas = new Set()
   const key = () => n + '-' + r,
     won = (j, i) => !!book.done[j + '-' + i],
     count = (j) => range3.filter((i) => won(j, i)).length
@@ -594,18 +598,6 @@ export function mountFinance(element, host) {
         tone = 'ok'
       } else if (p.proving) {
         phase = 'why'
-        msg = advancedInventor
-          ? m.evidence
-            ? 'Use o resultado da simulação para decidir.'
-            : 'Agora, teste sua conclusão com uma mudança.'
-          : m.evidence
-            ? 'Mudou uma condição. O que acontece agora?'
-            : inventor
-              ? 'Dados conferidos. Qual conclusão combina com eles?'
-              : advanced
-                ? 'Você conferiu o caso. Agora, o que muda?'
-                : 'A montagem deu certo! Agora escolha a explicação.'
-        tone = 'ok'
       }
     }
     host.onRound?.(r)
@@ -617,6 +609,8 @@ export function mountFinance(element, host) {
     chosen = reason = -1
     phase = 'work'
     msg = tone = record = ''
+    ditos.clear()
+    testadas.clear()
     historyList = []
     S = m.init.slice()
     first = null
@@ -883,30 +877,11 @@ export function mountFinance(element, host) {
         break
     }
     if (m.kind === 'link' && phase !== 'work')
-      sub = m.facts
-        .map(
-          (t, i) => '<span class="summaryPair">' + t + ' <b>→ ' + m.rows[S[i]][1] + '</b></span>',
-        )
-        .join('')
+      sub = pares()
     return [h + '<div class="sumline">' + sub + '</div>', c]
   }
   function reasons() {
     return m.proof
-  }
-  function summary() {
-    return (
-      '<div class="recap"><div>' +
-      pic(DATA[n - 1][1]) +
-      '<b>Antes</b></div><p>' +
-      m.q +
-      '</p><div>' +
-      pic('graph') +
-      '<b>' +
-      (inventor ? 'Pergunta final' : 'O que mudou?') +
-      '</b></div><p>' +
-      m.ask +
-      '</p></div>'
-    )
   }
   function prediction(final = false) {
     if (!m.forecast) return ''
@@ -940,30 +915,16 @@ export function mountFinance(element, host) {
       '</div></div>'
     )
   }
-  function casesCard(done) {
-    return (
-      '<div class="evidenceFile resultFile"><div>' +
-      pic(DATA[n - 1][1]) +
-      '<strong>' +
-      (done ? 'Sua decisão' : 'Você descobriu') +
-      '</strong></div><p>' +
-      (done ? m.ask : m.evidence) +
-      '</p><b>' +
-      ico('Check') +
-      (done ? m.proof[reason] : 'Montagem conferida') +
-      '</b></div>'
-    )
-  }
+  // A segunda pergunta tem o caso à vista: o enunciado e o que a criança montou.
   function evidence() {
-    if (m.evidence) return casesCard(false)
+    const linha = (t) => '<b>' + ico('Check') + t + '</b>'
     if (advanced) {
-      const facts =
-        inventor && m.kind === 'compare'
-          ? m.visual.rows.map(
-              ([label], i) => label + ' · ' + m.visual.show(m.visual.values(S)[i], i),
-            )
-          : m.kind === 'review'
-            ? m.visual.items.filter((_, i) => S[i])
+      const facts = m.evidence
+        ? decisoes()
+        : m.kind === 'review'
+          ? m.visual.items.filter((_, i) => S[i])
+          : inventor
+            ? []
             : scenes[n - 1]
       return (
         '<div class="evidenceFile"><div>' +
@@ -971,25 +932,61 @@ export function mountFinance(element, host) {
         '<strong>O caso que você conferiu</strong></div><p>' +
         m.q +
         '</p>' +
-        facts.map((t) => '<b>' + ico('Check') + t + '</b>').join('') +
+        facts.map(linha).join('') +
         '</div>'
       )
     }
-
     const [a, cap, b, cap2] = scenes[n - 1]
-    return `<div class="evidence">${[
+    return `<div class="boxy"><strong>O caso que você conferiu</strong><span>${m.q}</span></div>${m.kind === 'link' ? '<div class="sumline">' + pares() + '</div>' : ''}<div class="evidence">${[
       [a, cap],
       [b, cap2],
     ]
       .map(([k, label]) => `<div>${pic(k)}<b>${label}</b></div>`)
       .join('')}</div>`
   }
+  function decisoes() {
+    if (m.kind === 'pair')
+      return m.visual.rows.map((row, i) => row + ' ' + m.visual.cards[S[i]].slice(1).join('. '))
+    return [snapshot()]
+  }
+  const pares = () =>
+    m.facts
+      .map((t, i) => '<span class="summaryPair">' + t + ' <b>→ ' + m.rows[S[i]][1] + '</b></span>')
+      .join('')
+  // Rodada de duas perguntas: a feita vira a linha com ✓ e a de agora fica logo abaixo, até o fim.
+  const segunda = () =>
+    !!m.proof && !exploring && (phase === 'why' || (phase === 'win' && reason >= 0))
+  const pergunta = () => (segunda() ? m.ask : m.q)
+  const recado = () => (phase === 'win' && segunda() ? m.proof[reason] : msg)
+  const RECADOS = { ok: 'certa', warn: 'quase', hinting: 'dica' }
+  const reais = (t) => escapeText(t).replaceAll('R$ ', 'R$\u00a0')
+  const doBalao = () =>
+    [...(segunda() ? [feito({ m, n, S, first })] : []), pergunta(), recado()].filter(Boolean)
+  function balao() {
+    if (demo) return '<span>' + reais(innerWidth < 741 ? demoText() : m.q) + '</span>'
+    const aviso = recado()
+    return (
+      '<div>' +
+      (segunda() ? '<small>' + (field ? '' : '✓ ') + reais(feito({ m, n, S, first })) + '</small>' : '') +
+      '<div>' +
+      reais(pergunta()) +
+      '</div>' +
+      (aviso
+        ? '<div role="status" aria-live="off" data-resposta="' +
+          (RECADOS[tone] || 'dica') +
+          '">' +
+          (phase === 'win' && segunda() ? '✓ ' : '') +
+          reais(aviso) +
+          '</div>'
+        : '') +
+      '</div>'
+    )
+  }
   function paint() {
     const [board, extra] = bench(),
       [name] = DATA[n - 1],
       wonNow = phase === 'win',
-      isWhy = phase === 'why',
-      text = demo ? (innerWidth < 741 ? demoText() : m.q) : msg || m.q
+      isWhy = phase === 'why'
     const active = root.activeElement?.dataset.do,
       scroll = $('play').scrollTop
     $('play').innerHTML = `<div class="top">
@@ -997,10 +994,9 @@ export function mountFinance(element, host) {
  <div class="identity"><span id="no">${n}</span><div class="labels"><span class="libraryName">${band}</span><h1>${name}</h1></div></div>
  <div id="progress"><div class="stars">${range3.map((i) => (i ? '<i></i>' : '') + btn('level:' + i, ico('Star'), (won(n, i) ? 'won ' : '') + (i === r ? 'current' : ''), title('Estrela ' + (i + 1) + ' · ' + levels[i] + (won(n, i) ? ' · conquistada' : '')) + (i === r ? ' aria-current="step"' : ''))).join('')}</div></div>
  ${btn('adult', ico('Users'), '', title('Para a família') + ' id="adultButton"')}${btn('listen', ico('Volume2') + '<span>Ouvir</span>', '', title('Ouvir a atividade') + ' id="audio"')}</div>
- <div class="talk">${btn('prompt', pic(wonNow ? 'zwin' : tone === 'warn' ? 'zlook' : 'ztalk'), '', title('Ouvir a missão'))}<div id="speech" class="${tone}" aria-live="off"><span>${escapeText(text)}</span>${btn('voice', ico('Volume2'), '', title('Ouvir o Zappy') + ' id="readagain"')}</div></div>
- <article><div id="inside"><div id="work" data-phase="${phase}" ${!isWhy && (wonNow || demo) ? 'inert' : ''}>${isWhy ? evidence() : wonNow && m.evidence ? casesCard(true) : advanced && wonNow && r === 2 ? summary() : board}</div>
- <div class="side"><div class="meta">${demo ? 'Exemplo · ' + (stage + 1) + ' de ' + (demoEnd() + 1) : wonNow ? '★ Estrela conquistada' : isWhy ? (advancedInventor ? (m.evidence ? 'Decisão' : 'E se…') : m.evidence ? 'E se…' : inventor ? 'Sua conclusão' : 'E se mudar?') : r + 1 + ' de 3 · ' + levels[r]}${!demo && !wonNow && !isWhy ? btn('demo', ico('Play') + ' Ver exemplo', 'example') : ''}</div>
- ${msg && phase === 'work' && m.kind !== 'link' ? '<div class="reminder">' + m.q + '</div>' : ''}
+ <div class="talk">${btn('prompt', pic(wonNow ? 'zwin' : tone === 'warn' ? 'zlook' : 'ztalk'), '', title('Ouvir a missão'))}<div id="speech" class="${tone}" aria-live="off">${balao()}${btn('voice', ico('Volume2'), '', title('Ouvir o Zappy') + ' id="readagain"')}</div></div>
+ <article><div id="inside"><div id="work" data-phase="${phase}" ${!isWhy && (wonNow || demo) ? 'inert' : ''}>${isWhy || (wonNow && advanced && segunda()) ? evidence() : board}</div>
+ <div class="side"><div class="meta">${demo ? 'Exemplo · ' + (stage + 1) + ' de ' + (demoEnd() + 1) : wonNow ? '★ Estrela conquistada' : isWhy ? 'Segunda pergunta' : r + 1 + ' de 3 · ' + levels[r]}${!demo && !wonNow && !isWhy ? btn('demo', ico('Play') + ' Ver exemplo', 'example') : ''}</div>
  ${
    demo
      ? demoPanel() +
@@ -1008,11 +1004,11 @@ export function mountFinance(element, host) {
        extra +
        '</div>'
      : isWhy
-       ? `<h2>${m.ask || 'Como você explicaria o resultado?'}</h2><div class="choices">${reasons()
-           .map((v, i) => btn('why:' + i, v, bg(reason === i), pr(reason === i)))
+       ? `<div class="choices" role="group" aria-label="${escapeText(m.ask).replaceAll('"', '&quot;')}">${reasons()
+           .map((v, i) => btn('why:' + i, reais(v), bg(reason === i), pr(reason === i)))
            .join('')}</div>`
        : wonNow
-         ? `<h2>${Object.keys(book.done).length === games.length * 3 ? 'Mapa completo · ' + games.length * 3 + ' estrelas!' : count(n) === 3 ? 'Atividade completa!' : 'Você conseguiu!'}</h2><div>${escapeText(m.why || '')}</div>${prediction(true) || (m.evidence || ['link', 'trade', 'race'].includes(m.kind) || (r === 2 && m.kind !== 'pay') ? '' : extra)}${btn('map', ico('Map') + ' Voltar ao mapa', 'example')}`
+         ? `<h2>${Object.keys(book.done).length === games.length * 3 ? 'Mapa completo · ' + games.length * 3 + ' estrelas!' : count(n) === 3 ? 'Atividade completa!' : 'Você conseguiu!'}</h2>${segunda() && !advanced ? '<div>' + reais(m.success) + '</div>' : ''}<div>${reais(m.why || '')}</div>${prediction(true) || (m.evidence || ['link', 'trade', 'race'].includes(m.kind) || (r === 2 && m.kind !== 'pay') ? '' : extra)}${btn('map', ico('Map') + ' Voltar ao mapa', 'example')}`
          : `<h2>${m.goal}</h2>${extra}${m.forecast && !record && !msg ? btn('words', ico('BookOpen') + (logbook().guess ? ' Rever previsão' : ' Fazer previsão'), 'example predict') : inventor && r === 1 && !record && !msg && !historyList.length && !logbook().text && !logbook().tests.length && S.join() === m.init.join() ? '<small class="predict">O que vai mudar? Se quiser, anote sua previsão no caderno.</small>' : ''}${record && (!inventor || (record !== snapshot() && !['ledger', 'pair', 'inspect'].includes(m.kind))) && m.kind !== 'review' && m.kind !== 'link' ? '<small class="previous">Última tentativa · ' + record + '</small>' : ''}`
 }</div></div></article>
  <div class="bottom">${demo ? btn('endDemo', 'Minha vez ' + ico('ArrowRight'), 'primary', 'id="check"') : (intermediate ? btn('words', ico('BookOpen') + (inventor ? '<span class="labText">Caderno</span>' : ''), '', title(inventor ? 'Caderno de investigação' : 'Caderno de palavras') + ' id="notebook"') : '') + btn('hint', ico('Lightbulb'), '', title('Dica') + ' id="bulb"') + btn('restart', ico('RotateCcw'), '', title('Recomeçar') + ' id="retry"') + (!wonNow ? btn('undo', ico('Undo2'), '', title(isWhy ? 'Rever montagem' : 'Desfazer') + (historyList.length || isWhy ? '' : ' disabled')) : '') + btn(wonNow ? 'next' : 'check', wonNow ? nextLabel() + ' ' + ico('ArrowRight') : ico('Check') + ' Conferir', 'primary ' + (wonNow ? 'passed' : ''), 'id="check"')}</div>`
@@ -1135,13 +1131,9 @@ export function mountFinance(element, host) {
       if (el && !el.closest('[inert]')) el.focus({ preventScroll: true })
     }
     $('announce').textContent =
-      (msg || m.q) +
+      (recado() || (segunda() ? feito({ m, n, S, first }) + ' ' : '') + pergunta()) +
       ' ' +
-      (phase === 'work' && !demo
-        ? $('work').querySelector('.sumline')?.innerText || ''
-        : phase === 'why'
-          ? m.ask
-          : '')
+      (phase === 'work' && !demo ? $('work').querySelector('.sumline')?.innerText || '' : '')
   }
   function nextLabel() {
     return Object.keys(book.done).length === games.length * 3
@@ -1176,9 +1168,27 @@ export function mountFinance(element, host) {
     }
   }
 
+  // As pistas da pergunta que está na tela, da mais simples à mais direta.
+  function pistas() {
+    const words = games[n - 1].words || []
+    return (
+      phase === 'why'
+        ? [m.cue || words[3] || m.h, inventor ? words[1] : intermediate && !advanced ? words[2] : '']
+        : [m.h, advanced ? (advancedInventor && words[2] === m.h ? words[1] : words[2]) : '']
+    ).filter(Boolean)
+  }
+  // A primeira frase que ainda não apareceu nesta rodada. Depois de todas, volta à primeira.
+  function novaFrase(frases) {
+    const semAinda = (t) => t.replace(/^Ainda não\. /, '')
+    const frase = frases.find((t) => t && !ditos.has(semAinda(t))) || frases.find(Boolean)
+    ditos.add(semAinda(frase))
+    return frase
+  }
   function check() {
     if (exploring) return enter(n, r)
-    if (phase === 'why' && reason < 0) return feedback('Escolha uma explicação antes de conferir.')
+    if (phase === 'why' && reason < 0) return feedback('Falta escolher uma resposta.')
+    if (phase === 'why' && testadas.has(reason))
+      return feedback('Essa resposta você já testou. Escolha outra.')
     if (m.kind === 'link' && S.includes(-1))
       return feedback(
         'Falta o bilhete ' + (S.indexOf(-1) + 1) + '. Toque em uma ficha e depois nesse bilhete.',
@@ -1203,7 +1213,8 @@ export function mountFinance(element, host) {
       save()
       return paint()
     }
-    if (S.every((v, i) => m.init[i] === v)) return feedback(m.goal)
+    if (S.every((v, i) => m.init[i] === v))
+      return feedback('Primeiro, ' + m.goal[0].toLowerCase() + m.goal.slice(1))
     return transact(async () => {
       clearTimeout(delay)
       await queue.catch(() => {})
@@ -1223,15 +1234,22 @@ export function mountFinance(element, host) {
       }
       if (reply.marks?.includes('justificar')) {
         phase = 'why'
+        ditos.clear()
         save()
-        return feedback(reply.feedback, 'ok')
+        return feedback('', 'ok')
       }
       if (!reply.marks?.includes('justificativa')) {
         phase = 'work'
         reason = -1
         record = inventor ? snapshot() : m.calc(S)
+        return feedback(novaFrase([reply.feedback, ...pistas()]))
       }
-      feedback(reply.feedback || m.h)
+      testadas.add(reason)
+      feedback(
+        testadas.size > 1
+          ? 'Sobrou uma resposta. Leia por que ela combina com o caso.'
+          : novaFrase([reply.feedback, ...pistas()]),
+      )
     })
   }
   function change([a, i, j]) {
@@ -1941,17 +1959,12 @@ export function mountFinance(element, host) {
       return say(
         phase === 'why'
           ? [
-              ...(advanced ? [m.evidence || m.q] : []),
-              ...(advancedInventor && m.kind === 'review'
-                ? m.visual.items.filter((_, i) => S[i])
-                : []),
-              m.ask || 'Como você explicaria o resultado?',
+              ...doBalao().slice(0, 2),
               ...reasons(),
+              msg,
             ]
           : phase === 'win'
-            ? m.evidence
-              ? [m.ask, m.proof[reason], m.why]
-              : [advanced && r === 2 ? m.ask : m.success, m.why]
+            ? [...doBalao(), m.why]
             : [
                 m.q,
                 m.goal,
@@ -1966,11 +1979,12 @@ export function mountFinance(element, host) {
                     : (m.visual?.facts || m.visual?.items || m.visual?.goods || []).map(
                         (t) => t[1],
                       )),
+                msg,
               ],
       )
     }
     if (a === 'voice' || a === 'prompt')
-      return say(a === 'prompt' ? (phase === 'why' ? m.ask : m.q) : msg || m.q)
+      return say(a === 'prompt' ? pergunta() : doBalao())
     if (a === 'endDemo') return endDemo(true)
     if (a === 'againDemo') {
       const voice = narrated
@@ -1995,29 +2009,9 @@ export function mountFinance(element, host) {
     if (a === 'hint') {
       if (!exploring) host.onHint?.(r)
       if (!field) save()
-      const words = games[n - 1].words
-      feedback(
-        m.cue && phase === 'why'
-          ? msg === m.cue
-            ? words[1]
-            : m.cue
-          : inventor && phase === 'why' && msg === words[3]
-            ? words[1]
-            : advanced
-              ? phase === 'why'
-                ? words[3]
-                : msg === m.h
-                  ? advancedInventor && words[2] === m.h
-                    ? words[1]
-                    : words[2]
-                  : m.h
-              : intermediate && phase === 'why'
-                ? msg === words[3]
-                  ? words[2]
-                  : words[3]
-                : m.h,
-        'hinting',
-      )
+      const frases = pistas()
+      if (frases.every((t) => ditos.has(t))) for (const t of frases) ditos.delete(t)
+      feedback(novaFrase(frases), 'hinting')
       return
     }
     if (a === 'restart') {
@@ -2049,12 +2043,7 @@ export function mountFinance(element, host) {
     }
     if (a === 'why') {
       reason = i
-      msg = advanced
-        ? 'Confira sua escolha com os dados do caso.'
-        : intermediate
-          ? 'Confira se a explicação combina com as duas pistas.'
-          : ''
-      tone = ''
+      msg = tone = ''
       save()
       paint()
       return

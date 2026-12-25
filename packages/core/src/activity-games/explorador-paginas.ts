@@ -187,7 +187,7 @@ export const EXPLORADOR_BASICO_PAGINAS: Readonly<Record<number, FaiscaPagina>> =
     ],
   },
   15: {
-    fala: 'Na fábrica, os bolinhos vão em bandejas e caixas iguais. Nenhum pode ficar de fora!',
+    fala: 'Na fábrica, os biscoitos vão em bandejas e caixas iguais. Nenhum pode ficar de fora!',
     rodadas: ['Bandejas de 6', 'Caixas de 4', 'Cartão A–E'],
     ajudar: [
       'Pergunte: “E os que sobraram, onde vão?”.',
@@ -407,7 +407,7 @@ export const EXPLORADOR_INTERMEDIARIO_PAGINAS: Readonly<Record<number, FaiscaPag
     fala: 'Primeiro juntar, depois repartir. Quantos cabem, quantos sobram?',
     rodadas: ['Pratos de 6', 'Sobram ou faltam?', 'Cartão A–E'],
     ajudar: [
-      'Pergunte: “Quantos bolinhos há ao todo antes de repartir?”.',
+      'Pergunte: “Quantos biscoitos há ao todo antes de repartir?”.',
       'No auditório, contem as fileiras de 8 em 8.',
       'No cartão, pergunte para onde vão os que sobram.',
     ],

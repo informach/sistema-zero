@@ -58,10 +58,8 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
       if ('lines' in scene && scene.lines) for (const t of scene.lines) lines.add(t)
       for (const t of scene.speech) lines.add(t)
       if ('forecast' in scene && scene.forecast) for (const t of scene.forecast) lines.add(t)
-      if ('evidence' in scene && scene.evidence) {
-        lines.add(scene.evidence)
-        if (scene.cue) lines.add(scene.cue)
-      }
+      if ('evidence' in scene && scene.evidence) lines.add(scene.evidence)
+      if ('cue' in scene && scene.cue) lines.add(scene.cue)
       if (mid && 'readings' in scene.visual && scene.visual.readings)
         for (const line of scene.visual.readings.flat()) lines.add(line)
     }

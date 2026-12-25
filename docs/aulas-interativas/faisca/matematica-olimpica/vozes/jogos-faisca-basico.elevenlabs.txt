@@ -54,21 +54,21 @@
 
 [warm, playful voice] Que conta vem agora? Toque nas contas de baixo.
 
-[gentle, encouraging voice] Diga em voz alta: amarela, azul, amarela, azul… E agora?
+[gentle, encouraging voice] Diga em voz alta: sol, lua, sol, lua… E agora?
 
-[cheerful, celebrating voice] Isso! Amarela, azul, amarela, azul…
+[cheerful, celebrating voice] Isso! Sol, lua, sol, lua…
 
 [warm, playful voice] Complete o colar. Depois corte onde o pedaço que se repete termina.
 
-[gentle, encouraging voice] Repita junto: amarela, azul, azul. Amarela, azul, azul…
+[gentle, encouraging voice] Repita junto: sol, lua, lua. Sol, lua, lua…
 
-[cheerful, celebrating voice] Isso! O pedaço tem três contas: amarela, azul, azul.
+[cheerful, celebrating voice] Isso! O pedaço tem três contas: sol, lua, lua.
 
 [warm, playful voice] Uma folha caiu no colar! Quais contas estão embaixo dela?
 
 [gentle, encouraging voice] Comece do início e vá contando até chegar na folha.
 
-[cheerful, celebrating voice] Isso! Embaixo da folha estavam a azul e a rosa.
+[cheerful, celebrating voice] Isso! Embaixo da folha estavam a lua e a estrela.
 
 [warm, playful voice] Gire a peça e encaixe no buraco.
 
@@ -76,11 +76,11 @@
 
 [cheerful, celebrating voice] Encaixou! A peça girou e ficou igual ao buraco.
 
-[warm, playful voice] Outra peça! Quantas vezes precisa girar?
+[warm, playful voice] Gire a peça até ela caber no buraco. Conte os giros com o Zappy!
 
-[gentle, encouraging voice] Gire duas vezes e compare com o buraco.
+[gentle, encouraging voice] Gire uma vez e olhe. Ainda não? Gire de novo.
 
-[cheerful, celebrating voice] Encaixou! Duas voltas e a peça ficou de cabeça para baixo.
+[cheerful, celebrating voice] Isso! Foram dois giros. A peça ficou de cabeça para baixo.
 
 [warm, playful voice] Duas peças parecidas. Só uma cabe no buraco!
 
@@ -126,7 +126,7 @@
 
 [warm, playful voice] Encoste as duas cobrinhas na parede. Qual é a maior?
 
-[gentle, encouraging voice] Arraste as cobrinhas até encostar na parede.
+[gentle, encouraging voice] Leve as duas cobrinhas até a parede. Toque nas setas.
 
 [cheerful, celebrating voice] Isso! A laranja tem sete blocos, a verde tem cinco.
 
@@ -142,7 +142,7 @@
 
 [cheerful, celebrating voice] Isso! A verde ia mais longe, mas a laranja é maior: tem dois blocos a mais.
 
-[warm, playful voice] Conte a história da plantinha. O que acontece primeiro?
+[warm, playful voice] Conte a história da plantinha. Toque na figura que vem primeiro. Depois toque na casinha 1.
 
 [gentle, encouraging voice] O que vem primeiro: a sementinha ou a flor?
 
@@ -150,13 +150,13 @@
 
 [warm, playful voice] Arrume o dia do Zappy: do amanhecer até a noite.
 
-[gentle, encouraging voice] Quando o sol aparece? E quando chega a lua?
+[gentle, encouraging voice] O dia começa quando o sol nasce. O Zappy está tomando café. Ache essa figura.
 
 [cheerful, celebrating voice] Isso! Manhã, meio-dia, tarde e noite.
 
-[warm, playful voice] Conte a história da borboleta. Cuidado: uma figura não é dessa história!
+[warm, playful voice] Conte a história da borboleta. Ela começa num ovinho bem pequeno, na folha. Uma figura não é dessa história!
 
-[gentle, encouraging voice] A borboleta nasce de um ovinho na folha. E o pintinho?
+[gentle, encouraging voice] Do ovinho na folha sai uma lagarta. Que figura vem depois dela?
 
 [cheerful, celebrating voice] Isso! Ovinhos, lagarta, casulo e borboleta. O pintinho é de outra história.
 

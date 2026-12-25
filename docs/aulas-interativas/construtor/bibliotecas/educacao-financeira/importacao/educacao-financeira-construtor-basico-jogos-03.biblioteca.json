@@ -9072,7 +9072,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Leve pelo menos 1 maçã de uma só loja. Gaste o mínimo possível.",
+        "startingInstructions": "Leve pelo menos 1 livro de uma só loja. Gaste o mínimo possível.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -9115,7 +9115,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Leve pelo menos 1 maçã de uma só loja. Gaste o mínimo possível.",
+                    "prompt": "Leve pelo menos 1 livro de uma só loja. Gaste o mínimo possível.",
                     "hints": [
                       "Pacotes são inteiros. Confira a quantidade de cada cesta e some a entrega uma vez por loja."
                     ],
@@ -9148,7 +9148,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Leve pelo menos 3 maçãs de uma só loja. Gaste o mínimo possível.",
+                    "prompt": "Leve pelo menos 3 livros de uma só loja. Gaste o mínimo possível.",
                     "hints": [
                       "Pacotes são inteiros. Confira a quantidade de cada cesta e some a entrega uma vez por loja."
                     ],
@@ -9181,7 +9181,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Leve pelo menos 2 maçãs de uma só loja. Gaste o mínimo possível.",
+                    "prompt": "Leve pelo menos 2 livros de uma só loja. Gaste o mínimo possível.",
                     "hints": [
                       "Pacotes são inteiros. Confira a quantidade de cada cesta e some a entrega uma vez por loja."
                     ],
@@ -9192,7 +9192,7 @@
                       "accepted": [[1, 2, 0]],
                       "reason": 1,
                       "explanation": "Na A, R$ 18. Na B, R$ 24. A economia é de R$ 6.",
-                      "lesson": "O par de R$ 18 tem preço menor por maçã, mas o gasto mínimo na A é R$ 18."
+                      "lesson": "O par de R$ 18 tem preço menor por livro, mas o gasto mínimo na A é R$ 18."
                     }
                   }
                 },

@@ -794,7 +794,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Que conta vem agora? Toque nas contas de baixo.",
-                    "hints": ["Diga em voz alta: amarela, azul, amarela, azul… E agora?"],
+                    "hints": ["Diga em voz alta: sol, lua, sol, lua… E agora?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "colar",
@@ -815,7 +815,7 @@
                     "solution": {
                       "mechanic": "colar",
                       "block": ["amarelo", "azul"],
-                      "explanation": "Isso! Amarela, azul, amarela, azul…"
+                      "explanation": "Isso! Sol, lua, sol, lua…"
                     }
                   }
                 },
@@ -838,7 +838,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Complete o colar. Depois corte onde o pedaço que se repete termina.",
-                    "hints": ["Repita junto: amarela, azul, azul. Amarela, azul, azul…"],
+                    "hints": ["Repita junto: sol, lua, lua. Sol, lua, lua…"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "colar",
@@ -860,7 +860,7 @@
                       "mechanic": "colar",
                       "block": ["amarelo", "azul", "azul"],
                       "cutAfter": 3,
-                      "explanation": "Isso! O pedaço tem três contas: amarela, azul, azul."
+                      "explanation": "Isso! O pedaço tem três contas: sol, lua, lua."
                     }
                   }
                 },
@@ -905,7 +905,7 @@
                     "solution": {
                       "mechanic": "colar",
                       "block": ["amarelo", "azul", "rosa"],
-                      "explanation": "Isso! Embaixo da folha estavam a azul e a rosa."
+                      "explanation": "Isso! Embaixo da folha estavam a lua e a estrela."
                     }
                   }
                 },
@@ -1091,8 +1091,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Outra peça! Quantas vezes precisa girar?",
-                    "hints": ["Gire duas vezes e compare com o buraco."],
+                    "prompt": "Gire a peça até ela caber no buraco. Conte os giros com o Zappy!",
+                    "hints": ["Gire uma vez e olhe. Ainda não? Gire de novo."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "encaixe",
@@ -1108,7 +1108,7 @@
                     "solution": {
                       "mechanic": "encaixe",
                       "hole": "buraco",
-                      "explanation": "Encaixou! Duas voltas e a peça ficou de cabeça para baixo."
+                      "explanation": "Isso! Foram dois giros. A peça ficou de cabeça para baixo."
                     }
                   }
                 },
@@ -1884,7 +1884,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Encoste as duas cobrinhas na parede. Qual é a maior?",
-                    "hints": ["Arraste as cobrinhas até encostar na parede."],
+                    "hints": ["Leve as duas cobrinhas até a parede. Toque nas setas."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "medir",
@@ -2153,7 +2153,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Conte a história da plantinha. O que acontece primeiro?",
+                    "prompt": "Conte a história da plantinha. Toque na figura que vem primeiro. Depois toque na casinha 1.",
                     "hints": ["O que vem primeiro: a sementinha ou a flor?"],
                     "kind": "faisca_game",
                     "config": {
@@ -2204,7 +2204,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Arrume o dia do Zappy: do amanhecer até a noite.",
-                    "hints": ["Quando o sol aparece? E quando chega a lua?"],
+                    "hints": [
+                      "O dia começa quando o sol nasce. O Zappy está tomando café. Ache essa figura."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "sequencia",
@@ -2253,8 +2255,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Conte a história da borboleta. Cuidado: uma figura não é dessa história!",
-                    "hints": ["A borboleta nasce de um ovinho na folha. E o pintinho?"],
+                    "prompt": "Conte a história da borboleta. Ela começa num ovinho bem pequeno, na folha. Uma figura não é dessa história!",
+                    "hints": ["Do ovinho na folha sai uma lagarta. Que figura vem depois dela?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "sequencia",
@@ -2273,7 +2275,7 @@
                         },
                         {
                           "id": "ovos",
-                          "picture": "ovos"
+                          "picture": "ovinhos"
                         },
                         {
                           "id": "lagarta",

@@ -182,7 +182,7 @@ export const PAGINAS_FINANCEIRAS: Readonly<Record<number, FaiscaPagina>> = {
     ],
   },
   '3': {
-    fala: 'Lia quer comprar um suco. Será que o cartão vai funcionar?',
+    fala: 'A Debinha quer comprar um suco. Será que o cartão vai funcionar?',
     rodadas: ['Conferir o saldo', 'Saldo inicial', 'Cartão de desafio'],
     ajudar: [
       'O cartão usa o dinheiro da conta. Experimente pagar.',
@@ -194,7 +194,7 @@ export const PAGINAS_FINANCEIRAS: Readonly<Record<number, FaiscaPagina>> = {
     ],
   },
   '4': {
-    fala: 'Choveu no parque. Lia tem quatro moedas para se proteger.',
+    fala: 'Choveu no parque. A Debinha tem quatro moedas para se proteger.',
     rodadas: ['Priorizar uma necessidade', 'Chuva e passagem', 'Cartão de desafio'],
     ajudar: ['Veja se ela já tem uma capa.', 'Confira a proteção e a moeda da volta.'],
     observar: ['O que mudou na segunda vez?', 'Consegue rever o plano quando uma condição muda?'],
@@ -212,10 +212,10 @@ export const PAGINAS_FINANCEIRAS: Readonly<Record<number, FaiscaPagina>> = {
     ],
   },
   '6': {
-    fala: 'Na feira tem maçã avulsa e pacote com duas.',
+    fala: 'Uma barraca vende uma maçã só. A outra vende o saquinho com duas.',
     rodadas: ['Comparar por quantidade', 'Três maçãs', 'Cartão de desafio'],
     ajudar: [
-      'Veja quantos pacotes são precisos. Conte a entrega também.',
+      'Teste as duas barracas. Conte também a moeda da entrega.',
       'Veja primeiro se há três maçãs. Depois compare os preços.',
     ],
     observar: [
@@ -263,7 +263,7 @@ export const PAGINAS_FINANCEIRAS: Readonly<Record<number, FaiscaPagina>> = {
     fala: 'A festa está chegando. Cada caixa abre num dia diferente.',
     rodadas: ['Conferir a data de acesso', 'Preço e data', 'Cartão de desafio'],
     ajudar: [
-      'Mais moedas ajudam se a caixa ainda estiver fechada?',
+      'Olhe o dia de cada caixa. Ela já abriu no dia da festa?',
       'Olhe o dia de abrir e conte as moedas da caixa.',
     ],
     observar: [
@@ -284,7 +284,7 @@ export const PAGINAS_FINANCEIRAS: Readonly<Record<number, FaiscaPagina>> = {
     ],
   },
   '12': {
-    fala: 'Lia pode emprestar até o dia da feira.',
+    fala: 'A Debinha pode emprestar as moedas. Ela precisa delas de volta para a feira.',
     rodadas: ['Comparar devoluções', 'Antes da feira', 'Cartão de desafio'],
     ajudar: [
       'Confira o dia de devolver. O valor é o mesmo.',
@@ -299,8 +299,8 @@ export const PAGINAS_FINANCEIRAS: Readonly<Record<number, FaiscaPagina>> = {
     fala: 'Num título público, a pessoa empresta ao governo.',
     rodadas: ['Entender o título público', 'O caminho de volta', 'Cartão de desafio'],
     ajudar: [
-      'O cofrinho guarda. Quem recebe e combina devolver?',
-      'Lia emprestou. Na volta a moeda chega a ela.',
+      'Veja quem pediu a moeda emprestada. Quem pede emprestado devolve.',
+      'A Debinha emprestou. Na volta a moeda chega até ela.',
     ],
     observar: [
       'Mostre como seria guardar em casa.',
@@ -320,11 +320,11 @@ export const PAGINAS_FINANCEIRAS: Readonly<Record<number, FaiscaPagina>> = {
     ],
   },
   '15': {
-    fala: 'A bolsa é o lugar onde se compram e vendem ações.',
+    fala: 'Esta bolsa não é de carregar. É o lugar onde as pessoas compram e vendem ações.',
     rodadas: ['Distinguir ação e bolsa', 'Quem comprou?', 'Cartão de desafio'],
     ajudar: [
-      'Mova o cartão da ação. A bolsa é o lugar da troca.',
-      'Quem comprou a pequena parte da loja?',
+      'Na bolsa, uma pessoa vende e outra compra. Olhe quem ficou com cada coisa.',
+      'Quem pagou as cinco moedas? Foi essa pessoa que comprou.',
     ],
     observar: [
       'Mostre o que foi vendido e onde aconteceu a troca.',

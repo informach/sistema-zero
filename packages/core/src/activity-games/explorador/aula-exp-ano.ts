@@ -106,6 +106,8 @@ const quadro = z.discriminatedUnion('tipo', [
     grupos: xint(1, 10),
     cada: xint(1, 10),
     mexe: z.enum(['grupos', 'cada', 'ambos']),
+    /** Como a pergunta chama os grupos e o que há em cada um (“fileiras”, “flores em cada fileira”). */
+    nomes: z.tuple([curto, curto]).readonly().optional(),
   }),
   /** Repartir em partes iguais. */
   z.strictObject({ tipo: z.literal('partes'), figura, total: xint(2, 40), partes: xint(2, 10) }),
@@ -116,6 +118,8 @@ const quadro = z.discriminatedUnion('tipo', [
     partes: xint(2, 20),
     alvo: xint(1, 20),
     colunas: xint(1, 10).optional(),
+    /** O que está escrito em cada parte (as faces do dado, de 1 a 6). */
+    nomes: z.array(curto).min(2).max(20).readonly().optional(),
   }),
   /** Levar cada item ao seu grupo. Com `pistas` e `unico`, vira o quadro de quem é quem. */
   z.strictObject({
@@ -272,10 +276,26 @@ const quadro = z.discriminatedUnion('tipo', [
 ])
 export type QuadroDoAno = z.infer<typeof quadro>
 
+/**
+ * O que o cartão A–E mostra parado, no lugar do quadro ainda vazio: os dados que a pergunta já deu,
+ * nunca a resposta. `valores` preenche o próprio quadro; `fileiras` desenha as coisas da pergunta.
+ */
+const cena = z.union([
+  z.strictObject({ valores: z.array(xint(0, 20)).min(1).max(10).readonly() }).readonly(),
+  z
+    .strictObject({
+      fileiras: z.array(z.array(item).min(1).max(8).readonly()).min(1).max(8).readonly(),
+      legenda: curto.optional(),
+    })
+    .readonly(),
+])
+export type CenaDoAno = z.infer<typeof cena>
+
 const config = z
   .strictObject({
     mechanic,
     quadro,
+    cena: cena.optional(),
     /** A pergunta depois do quadro certo (o Zappy fala) e as cartas dela. */
     depois: xshortText.optional(),
     cartas: z.array(curto).min(2).max(4).refine(xunique).readonly().optional(),
@@ -298,6 +318,13 @@ const solution = z
     porItem: z.array(z.string().trim().max(300)).max(8).readonly().optional(),
     /** `problema`: as escolhas que servem em cada lacuna (todas, quando é gosto da criança). */
     aceita: z
+      .array(z.array(xint(0, 3)).min(1).max(4).readonly())
+      .min(1)
+      .max(8)
+      .readonly()
+      .optional(),
+    /** `problema`: outra história que dá a mesma conta (6 bolas de 4 reais também são 24). */
+    outroJeito: z
       .array(z.array(xint(0, 3)).min(1).max(4).readonly())
       .min(1)
       .max(8)
@@ -558,7 +585,7 @@ const soma = (v: readonly number[]) => v.reduce((a, b) => a + b, 0)
 /** O que falta no quadro, na fala do Zappy; `null` = está certo. */
 function falta(
   q: QuadroDoAno,
-  s: Pick<Solution, 'certo' | 'porItem' | 'aceita'>,
+  s: Pick<Solution, 'certo' | 'porItem' | 'aceita' | 'outroJeito'>,
   v: readonly number[],
 ): Falta | null {
   switch (q.tipo) {
@@ -590,15 +617,31 @@ function falta(
       return null
     }
     case 'blocos': {
+      const valor = valorDosBlocos(v)
+      const errada = PESO.findIndex((peso, i) => Math.floor(q.alvo / peso) % 10 !== (v[i] ?? 0))
+      // Na conta de menos, abrir deixa dez ou mais numa casa de propósito: o que falta é tirar.
+      if (q.conta?.op === '-' && valor !== q.alvo) {
+        const { a, b } = q.conta
+        const saiu = a - valor
+        return {
+          fala:
+            saiu > b
+              ? `Saíram ${saiu}, mais do que ${b}. Ponha de volta o que passou.`
+              : saiu > 0
+                ? `Até agora saíram ${saiu}. A conta pede para tirar ${b}.`
+                : saiu === 0
+                  ? `Ainda não saiu nada. A conta pede para tirar ${b}.`
+                  : `Agora há ${valor}, mais do que os ${a} do começo. Tire o que entrou.`,
+          marks: [`casa-${errada}`],
+        }
+      }
       const cheia = v.findIndex((n) => n > 9)
       if (cheia > 0)
         return {
           fala: `Há ${v[cheia]} ${CASAS_NO_PLURAL[cheia]}. Dez ${CASAS_NO_PLURAL[cheia]} viram 1 ${CASAS_DO_ANO[cheia - 1]}: toque em Trocar.`,
           marks: [`casa-${cheia}`],
         }
-      const valor = valorDosBlocos(v)
       if (valor === q.alvo) return null
-      const errada = PESO.findIndex((peso, i) => Math.floor(q.alvo / peso) % 10 !== (v[i] ?? 0))
       return {
         fala: `Olhe a casa das ${CASAS_NO_PLURAL[errada]} e conte de novo.`,
         marks: [`casa-${errada}`],
@@ -615,9 +658,19 @@ function falta(
     }
     case 'grupos': {
       if (v[0] !== q.grupos)
-        return { fala: 'Conte os grupos: cada fileira é um grupo.', marks: ['grupos'] }
+        return {
+          fala: q.nomes
+            ? `Confira o número de ${q.nomes[0]}. Leia a pergunta de novo.`
+            : 'Conte os grupos: cada fileira é um grupo.',
+          marks: ['grupos'],
+        }
       if (v[1] !== q.cada)
-        return { fala: 'Agora confira quantos ficam em cada grupo.', marks: ['cada'] }
+        return {
+          fala: q.nomes
+            ? `Agora confira o número de ${q.nomes[1]}.`
+            : 'Agora confira quantos ficam em cada grupo.',
+          marks: ['cada'],
+        }
       return null
     }
     case 'partes': {
@@ -828,8 +881,13 @@ function falta(
       const vazia = v.indexOf(-1)
       if (vazia >= 0)
         return { fala: 'Ainda falta escolher um pedaço da história.', marks: [`lacuna-${vazia}`] }
-      const errada = v.findIndex((n, i) => !s.aceita?.[i]?.includes(n))
-      return errada < 0
+      const erradas = (jeito: Solution['aceita']) =>
+        v.flatMap((n, i) => (jeito?.[i]?.includes(n) ? [] : [i]))
+      const um = erradas(s.aceita)
+      const outro = s.outroJeito ? erradas(s.outroJeito) : um
+      // O recado segue o jeito de que a criança está mais perto.
+      const errada = (outro.length < um.length ? outro : um)[0]
+      return errada === undefined
         ? null
         : {
             fala: s.porItem?.[errada] || 'Este pedaço não combina com a conta. Leia de novo.',
@@ -844,7 +902,7 @@ function falta(
 /** Uma jogada certa (as provas e o gerador usam para jogar a rodada). */
 export function jogadaCertaDoAno(
   c: Config,
-  s: Pick<Solution, 'certo' | 'porItem' | 'aceita'>,
+  s: Pick<Solution, 'certo' | 'porItem' | 'aceita' | 'outroJeito'>,
 ): number[] | null {
   const q = c.quadro
   switch (q.tipo) {
@@ -946,6 +1004,17 @@ const logica = defineExplorador(
       const q = c.quadro
       if (Boolean(c.depois) !== Boolean(c.cartas))
         return [['depois'], 'A pergunta e as cartas vêm juntas.']
+      if (c.cena && !c.card) return [['cena'], 'A cena é a figura do cartão A–E.']
+      if (c.cena && 'valores' in c.cena && impossivel(q, c.cena.valores))
+        return [['cena', 'valores'], 'Esses valores não cabem no quadro.']
+      if (
+        c.cena &&
+        'fileiras' in c.cena &&
+        c.cena.fileiras.flat().some((i) => !i.texto && !i.figura)
+      )
+        return [['cena', 'fileiras'], 'Cada coisa da cena tem desenho ou texto.']
+      if (q.tipo === 'pintar' && q.nomes && q.nomes.length !== q.partes)
+        return [['quadro', 'nomes'], 'Um nome para cada parte.']
       if (c.card && c.cartas) return [['card'], 'O cartão A–E já é a pergunta da rodada.']
       if (q.tipo === 'mostra' && !c.cartas && !c.card)
         return [['quadro'], 'A figura parada precisa de uma pergunta.']
@@ -1034,11 +1103,14 @@ const logica = defineExplorador(
       if (q.tipo === 'problema') {
         const lacunas = lacunasDoProblema(q)
         if (
-          s.aceita?.length !== lacunas.length ||
-          s.aceita.some((certas, i) => certas.some((n) => n >= (lacunas[i]?.length ?? 0)))
+          [s.aceita, s.outroJeito ?? s.aceita].some(
+            (jeito) =>
+              jeito?.length !== lacunas.length ||
+              jeito.some((certas, i) => certas.some((n) => n >= (lacunas[i]?.length ?? 0))),
+          )
         )
           return 'Diga o que serve em cada lacuna do problema.'
-      } else if (s.aceita) return 'Só o problema inventado tem escolhas que servem.'
+      } else if (s.aceita || s.outroJeito) return 'Só o problema inventado tem escolhas que servem.'
       const certa = jogadaCertaDoAno(c, s)
       if (!certa || impossivel(q, certa) || falta(q, s, certa)) return 'O quadro não tem solução.'
       if (q.tipo !== 'mostra' && !falta(q, s, inicial(q))) return 'O quadro já começa resolvido.'

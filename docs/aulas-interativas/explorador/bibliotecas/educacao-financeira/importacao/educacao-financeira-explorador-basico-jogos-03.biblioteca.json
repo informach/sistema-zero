@@ -97,7 +97,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Coloque a maçã na cesta e veja a carteira.",
-                    "hints": ["Toque de novo para devolver. Compare a etiqueta com a carteira."],
+                    "hints": ["A maçã custa 2. Na carteira havia 6 moedas. Conte as que ficaram."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 1, "round": 1 },
                     "solution": {
@@ -114,7 +114,7 @@
                         }
                       ],
                       "explanation": "Você trocou 2 moedas pelo lanche. Ficaram 4 na carteira.",
-                      "hint": "Toque de novo para devolver. Compare a etiqueta com a carteira."
+                      "hint": "A maçã custa 2. Na carteira havia 6 moedas. Conte as que ficaram."
                     }
                   }
                 },
@@ -2480,7 +2480,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Vire cada mês e junte as parcelas.",
+                    "prompt": "Toque em Somar parcela até pagar todos os meses.",
                     "hints": ["Conte todas as parcelas, mesmo as que serão pagas depois."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 11, "round": 1 },
@@ -2520,7 +2520,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Vire cada mês e junte as parcelas.",
+                    "prompt": "Toque em Somar parcela até pagar todos os meses.",
                     "hints": ["Conte todas as parcelas, mesmo as que serão pagas depois."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 11, "round": 2 },
@@ -2560,7 +2560,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Vire cada mês e junte as parcelas.",
+                    "prompt": "Toque em Somar parcela até pagar todos os meses.",
                     "hints": ["Conte todas as parcelas, mesmo as que serão pagas depois."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 11, "round": 3 },

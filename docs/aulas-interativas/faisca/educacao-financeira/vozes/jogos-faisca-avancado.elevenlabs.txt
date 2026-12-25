@@ -136,7 +136,7 @@
 
 [cheerful, celebrating voice] Você planejou a volta e o pão. Ainda tem duas!
 
-[warm, playful voice] Lia tem um cartão de débito. A conta está vazia.
+[warm, playful voice] Debinha tem um cartão de débito. A conta está vazia.
 
 [warm, playful voice] Passe o cartão para tentar comprar o suco.
 
@@ -158,7 +158,7 @@
 
 [warm, playful voice] Pague o suco com o cartão.
 
-[warm, playful voice] Entraram cinco fichas na conta de Lia.
+[warm, playful voice] Entraram cinco fichas na conta da Debinha.
 
 [warm, playful voice] Quanto ficou na conta?
 
@@ -204,9 +204,9 @@
 
 [cheerful, celebrating voice] Restaram quatro. Falta uma para o bolo e a conta continua com quatro.
 
-[warm, playful voice] Lia já tem uma capa. Ela quer uma bola.
+[warm, playful voice] Debinha já tem uma capa. Ela quer uma bola.
 
-[warm, playful voice] Descubra se Lia já guardou o preço da bola.
+[warm, playful voice] Descubra se Debinha já guardou o preço da bola.
 
 [warm, playful voice] Ela já pode escolher a bola?
 
@@ -214,19 +214,19 @@
 
 [warm, playful voice] Não
 
-[warm, playful voice] Abra uma pista para descobrir o que Lia tem.
+[warm, playful voice] Abra uma pista para descobrir o que Debinha tem.
 
 [warm, playful voice] A primeira pista apareceu!
 
 [warm, playful voice] Na sua vez, abra também a outra.
 
-[gentle, encouraging voice] Veja se Lia está protegida e se guardou o suficiente.
+[gentle, encouraging voice] Veja se Debinha está protegida e se guardou o suficiente.
 
 [cheerful, celebrating voice] Com a capa e as fichas guardadas, a bola já é uma opção.
 
-[warm, playful voice] Abra as pistas do material que Lia ganhou.
+[warm, playful voice] Abra as pistas do material que Debinha ganhou.
 
-[warm, playful voice] Lia ganhou o material de aula de presente.
+[warm, playful voice] Debinha ganhou o material de aula de presente.
 
 [warm, playful voice] Qual brinquedo pode esperar?
 
@@ -236,7 +236,7 @@
 
 [warm, playful voice] Caderno
 
-[warm, playful voice] Abra uma pista para descobrir o que Lia tem.
+[warm, playful voice] Abra uma pista para descobrir o que Debinha tem.
 
 [warm, playful voice] A primeira pista apareceu!
 
@@ -248,7 +248,7 @@
 
 [warm, playful voice] Abra as pistas da saída da escola.
 
-[warm, playful voice] Vai chover na saída e Lia está sem capa.
+[warm, playful voice] Vai chover na saída e Debinha está sem capa.
 
 [warm, playful voice] O que levar primeiro para ficar seca?
 
@@ -262,7 +262,7 @@
 
 [warm, playful voice] Carrinho
 
-[warm, playful voice] Abra uma pista para descobrir o que Lia tem.
+[warm, playful voice] Abra uma pista para descobrir o que Debinha tem.
 
 [warm, playful voice] A primeira pista apareceu!
 
@@ -520,7 +520,7 @@
 
 [warm, playful voice] Guarde as duas e abra a caixa depois.
 
-[warm, playful voice] Lia trouxe mais duas fichas para a caixa.
+[warm, playful voice] Debinha trouxe mais duas fichas para a caixa.
 
 [warm, playful voice] Quantas ficaram na caixa?
 
@@ -536,13 +536,13 @@
 
 [warm, playful voice] Veja as quatro fichas da caixa.
 
-[warm, playful voice] Lia colocou mais duas. Toque na caixa.
+[warm, playful voice] Debinha colocou mais duas. Toque na caixa.
 
 [warm, playful voice] Agora veja o que entrou.
 
-[gentle, encouraging voice] Conte as quatro de antes e as duas que Lia colocou.
+[gentle, encouraging voice] Conte as quatro de antes e as duas que Debinha colocou.
 
-[cheerful, celebrating voice] Agora são seis. A diferença veio das duas que Lia guardou.
+[cheerful, celebrating voice] Agora são seis. A diferença veio das duas que Debinha guardou.
 
 [warm, playful voice] Há sete fichas. A bola custa duas.
 
@@ -814,7 +814,7 @@
 
 [cheerful, celebrating voice] Os dois prazos servem. B combina devolver seis em vez de cinco.
 
-[warm, playful voice] Lia emprestou fichas ao governo num título público.
+[warm, playful voice] Debinha emprestou fichas ao governo num título público.
 
 [warm, playful voice] Siga a seta do título e veja quem recebeu.
 
@@ -824,7 +824,7 @@
 
 [warm, playful voice] Não
 
-[warm, playful voice] Toque na ficha de Lia.
+[warm, playful voice] Toque na ficha da Debinha.
 
 [warm, playful voice] A ficha está pronta. Siga a seta.
 
@@ -844,25 +844,25 @@
 
 [warm, playful voice] Banco
 
-[warm, playful voice] Lia
+[warm, playful voice] Debinha
 
-[warm, playful voice] Toque na ficha de Lia.
+[warm, playful voice] Toque na ficha da Debinha.
 
 [warm, playful voice] A ficha está pronta. Siga a seta.
 
 [warm, playful voice] Veja onde a ficha chegou.
 
-[gentle, encouraging voice] Siga o novo pedido. Quem ficou com a ficha de Lia?
+[gentle, encouraging voice] Siga o novo pedido. Quem ficou com a ficha da Debinha?
 
 [cheerful, celebrating voice] O banco recebeu. Mudou quem precisa devolver.
 
 [warm, playful voice] Mostre quem recebe no novo combinado.
 
-[warm, playful voice] Lia trocou o empréstimo ao banco por um título público.
+[warm, playful voice] Debinha trocou o empréstimo ao banco por um título público.
 
-[warm, playful voice] Quem deve devolver as fichas a Lia?
+[warm, playful voice] Quem deve devolver as fichas para Debinha?
 
-[warm, playful voice] Lia
+[warm, playful voice] Debinha
 
 [warm, playful voice] Loja
 
@@ -872,7 +872,7 @@
 
 [warm, playful voice] Ninguém
 
-[warm, playful voice] Toque na ficha de Lia.
+[warm, playful voice] Toque na ficha da Debinha.
 
 [warm, playful voice] A ficha está pronta. Siga a seta.
 
@@ -948,7 +948,7 @@
 
 [cheerful, celebrating voice] De seis para três, perdeu três de valor. Sete era outra possibilidade.
 
-[warm, playful voice] Na bolsa, Lia compra uma ação de Léo.
+[warm, playful voice] Esta bolsa não é de carregar. É o lugar onde as pessoas compram e vendem ações.
 
 [warm, playful voice] Faça a troca e veja o novo preço.
 
@@ -960,7 +960,7 @@
 
 [warm, playful voice] Veja quem tem a ação e quem tem as fichas.
 
-[warm, playful voice] Olhe a troca. A ação foi para Lia.
+[warm, playful voice] Olhe a troca. A ação foi para Debinha.
 
 [warm, playful voice] Na sua vez, descubra o novo preço.
 
@@ -970,7 +970,7 @@
 
 [warm, playful voice] Troque a ação e confira a nova etiqueta.
 
-[warm, playful voice] Léo vendeu por seis. O preço caiu depois.
+[warm, playful voice] Dedé vendeu por seis. O preço caiu depois.
 
 [warm, playful voice] O que mudou de valor?
 
@@ -980,7 +980,7 @@
 
 [warm, playful voice] Veja quem tem a ação e quem tem as fichas.
 
-[warm, playful voice] Olhe a troca. A ação foi para Lia.
+[warm, playful voice] Olhe a troca. A ação foi para Debinha.
 
 [warm, playful voice] Na sua vez, descubra o novo preço.
 
@@ -990,7 +990,7 @@
 
 [warm, playful voice] Faça a troca e abra a nova etiqueta.
 
-[warm, playful voice] Lia pagou cinco. Depois apareceu outro preço.
+[warm, playful voice] Debinha pagou cinco. Depois apareceu outro preço.
 
 [warm, playful voice] Se vendesse por três, quantas fichas perderia?
 
@@ -1006,11 +1006,11 @@
 
 [warm, playful voice] Veja quem tem a ação e quem tem as fichas.
 
-[warm, playful voice] Olhe a troca. A ação foi para Lia.
+[warm, playful voice] Olhe a troca. A ação foi para Debinha.
 
 [warm, playful voice] Na sua vez, descubra o novo preço.
 
-[gentle, encouraging voice] Compare o que Lia pagou com o que receberia agora.
+[gentle, encouraging voice] Compare o que Debinha pagou com o que receberia agora.
 
 [cheerful, celebrating voice] Pagou cinco. Receberia três. A diferença é de duas fichas.
 
@@ -1056,7 +1056,7 @@
 
 [warm, playful voice] Veja o valor combinado e os dois caminhos da ação.
 
-[warm, playful voice] Lia pode emprestar quatro ou comprar uma participação.
+[warm, playful voice] Debinha pode emprestar quatro ou comprar uma participação.
 
 [warm, playful voice] Quem emprestou espera receber quantas fichas?
 

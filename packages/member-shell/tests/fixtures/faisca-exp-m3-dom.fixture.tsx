@@ -162,17 +162,17 @@ test('E09 R1: tira 3 de cada lado, os sacos abrem e 8 cubos viram 4 e 4', async 
   await game.close()
 })
 
-test('E09 R2: seis laranjas equilibram dois melões; três é um melão só', async () => {
+test('E09 R2: seis laranjas equilibram duas melancias; três é uma melancia só', async () => {
   const item = round(9, 1)
   const game = await mount(item)
   game.noDots()
-  await game.tap('Melão')
-  expect(game.said.at(-1)).toBe('Um melão pesa o mesmo que três laranjas.')
+  await game.tap('Melancia')
+  expect(game.said.at(-1)).toBe('Uma melancia pesa o mesmo que três laranjas.')
   await game.tap('Laranja na cesta', 3)
   expect(game.state().play).toMatchObject({ pan: 3 })
   expect(game.evaluate()).toMatchObject({
     result: 'not_yet',
-    feedback: 'Três é um melão só. São dois!',
+    feedback: 'Três laranjas equilibram uma melancia só. Quantas melancias há no prato?',
     marks: ['escondido-1'],
   })
   await game.mark(['escondido-1'])
