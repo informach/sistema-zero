@@ -121,7 +121,7 @@ function recordPorts() {
     })
   }
   // Sem os tipos do DOM nos argumentos: o registro só repassa o que o quadro pediu.
-  type Loose = (this: MessagePort, ...args: unknown[]) => unknown
+  type Loose = (this: unknown, ...args: unknown[]) => unknown
   const add = MessagePort.prototype.addEventListener as unknown as Loose
   MessagePort.prototype.addEventListener = function (this: MessagePort, ...args: unknown[]) {
     if (args[0] === 'message' && args[1])
