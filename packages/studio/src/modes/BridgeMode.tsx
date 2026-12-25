@@ -1,3 +1,4 @@
+import { CodeXml } from 'lucide-react'
 import type { JSX } from 'react'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels'
@@ -643,7 +644,14 @@ export function BridgeMode(): JSX.Element {
         </p>
       ) : null}
       <div className="min-h-0 flex-1">
-        <Suspense fallback={<EditorSkeleton message="Carregando editor de código…" />}>
+        <Suspense
+          fallback={
+            <EditorSkeleton
+              message="Carregando editor de código…"
+              kids={{ titulo: 'Abrindo o código', icone: CodeXml }}
+            />
+          }
+        >
           <BridgeCodeEditor
             files={filesArray}
             readOnly={guidedCodeReadOnly}

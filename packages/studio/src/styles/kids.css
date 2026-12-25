@@ -366,6 +366,22 @@
     }
   }
 
+  /* ── O Estúdio, ou uma parte dele, abrindo ou que não abriu ── */
+  .sz-tela-do-estudio {
+    display: grid;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    padding: var(--fx-vao);
+    background: var(--sz-ground);
+    color: var(--sz-ink);
+  }
+  .sz-tela-do-estudio > * {
+    max-width: 100%;
+    margin: auto;
+  }
+
   /* ── Um problema, na gaveta de baixo ── */
   .sz-problema {
     display: flex;

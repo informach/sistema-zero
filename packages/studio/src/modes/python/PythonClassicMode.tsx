@@ -1,4 +1,5 @@
 import { selectStudioRuntimeRelease } from '@sistemazero/core/studio/runtime-catalog'
+import { Puzzle } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { EditorSkeleton } from '../../components/layout/LoadingViews'
 import { isPythonProject } from '../../core/editableProject'
@@ -113,7 +114,10 @@ function PythonClassicProjectMode({ mode }: { mode: 'blocks' | 'bridge' }) {
         </button>
       </div>
     ) : !owner?.value || !selection?.palette ? (
-      <EditorSkeleton message="Carregando os blocos Python…" />
+      <EditorSkeleton
+        message="Carregando os blocos Python…"
+        kids={{ titulo: 'Abrindo os blocos', icone: Puzzle }}
+      />
     ) : undefined
   return (
     <PythonClassicWorkspace

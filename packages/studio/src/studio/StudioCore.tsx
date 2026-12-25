@@ -19,6 +19,7 @@ import { type IDEMode, modesForKind } from '#core'
 import { ErrorBoundary } from '#ui'
 import { RootErrorFallback } from '../components/layout/ErrorViews'
 import { Shell } from '../components/layout/Shell'
+import { EstudioBloqueado, EstudioPreparando } from '../components/layout/TelasDoEstudio'
 import { isPythonProject, type EditableStudioProject as Project } from '../core/editableProject'
 import { PRIVATE_REGIONAL_PROJECT } from '../core/pintaRegionalReference'
 import { captureAndStoreProjectThumb } from '../cover/thumbCapture'
@@ -832,42 +833,12 @@ function StudioCoreBody({
                                                   }}
                                                 >
                                                   {sanitized === null ? (
-                                                    <div className="flex h-full flex-col items-center justify-center gap-2 bg-sz-bg text-sz-fg-soft">
-                                                      <p className="text-sm">
-                                                        {preparationError ??
-                                                          'Preparando seu projeto…'}
-                                                      </p>
-                                                      {preparationError && onExit ? (
-                                                        <button
-                                                          type="button"
-                                                          className="rounded-lg bg-sz-accent px-4 py-2 font-semibold text-sm text-white"
-                                                          onClick={onExit}
-                                                        >
-                                                          Voltar
-                                                        </button>
-                                                      ) : null}
-                                                    </div>
+                                                    <EstudioPreparando
+                                                      erro={preparationError}
+                                                      onExit={onExit}
+                                                    />
                                                   ) : projectAccessBlocked ? (
-                                                    <div className="flex h-full flex-col items-center justify-center gap-3 bg-sz-bg px-6 text-center text-sz-fg-soft">
-                                                      <p className="text-base font-semibold text-sz-fg">
-                                                        Este projeto usa ferramentas que você ainda
-                                                        vai conquistar
-                                                      </p>
-                                                      <p className="max-w-md text-sm">
-                                                        Continue avançando na Jornada do Criador. O
-                                                        projeto ficou guardado e abrirá normalmente
-                                                        quando essas ferramentas forem liberadas.
-                                                      </p>
-                                                      {onExit ? (
-                                                        <button
-                                                          type="button"
-                                                          className="rounded-lg bg-sz-accent px-4 py-2 font-semibold text-sm text-white"
-                                                          onClick={onExit}
-                                                        >
-                                                          Voltar
-                                                        </button>
-                                                      ) : null}
-                                                    </div>
+                                                    <EstudioBloqueado onExit={onExit} />
                                                   ) : hasProject ? (
                                                     <ErrorBoundary
                                                       fallback={(p) => (
