@@ -15,7 +15,7 @@
 - Os cadernos de prova impressos (`cadernos-de-prova`, `correcao-comentada`) são das provas v1, que não estão na plataforma.
 
 ## Para a sessão do desenho (junto com o aviso de "telas prontas")
-- Em 1000×650, quadros que rolam por dentro não mostram que há mais embaixo (visionario-matematica-1#15 e -2#31).
+- FEITO em 25/12: na Matemática do Construtor ao Realizador (`public/mat-construtor/comum.js` e `tela.css`), quando o jogo é mais alto que o quadro, os espaços e o desenho encolhem antes dos controles; se ainda sobrar algo, aparece a sombra com o botão "Mais embaixo" (`#maisEmbaixo`; no celular, só a sombra).
 - Marcas "Tem isto / Falta isto" coladas umas nas outras (Visionário avançado 22.3, Básico 10.2).
 - Matemática ganhou o botão "Ver exemplo" ao lado da Dica (Inventor pronto; Visionário, Arquiteto e Construtor em seguida). Computação também ("Ver exemplo" nas seis faixas; na Faísca, "Veja como joga").
 - Avisar a usuária: a frente fin-maiores sugeriu atualizar packages/core/CLAUDE.md (linhas 144 e 191: orientarArquiteto devolve engano e passo; recados da segunda pergunta em *-enganos.json). Só com o ok dela.
@@ -36,5 +36,5 @@
 - Explorador: palpite no B1.1, sapo que volta no B2.2, nomes das faixas no B4, fila com Dedé no A4, álbum de 24 no A18, roleta, vidro, pistas, termômetro, figuras sobrepostas e cinco caixas nas provas.
 - Provas do Explorador: em tela deitada e baixa, os botões ficam ao lado do balão do Zappy; na correção, valor em reais vai em linha.
 - Rosto e corpo oficiais (flat 2D) de Debinha, Dedé, Helena, Júlio e Zappy em todos os jogos da Faísca, nas provas do Explorador e na Computação da Faísca: `rostos-da-familia.ts` (member-shell) e `ilhas.js` (`friend`, `inteira`). Quem gera os arquivos é `scripts/cursos/estudio/ilustra-das-atividades.ts`.
-- Tamanhos que ficaram para o desenho: faisca#29 (botões da rodinha), explorador-matematica#11 (letras do cartão na rodada 3) e #30 (peças pequenas).
+- FEITO em 25/12 (a usuária pediu para não deixar nada): cartão de desafio da Faísca e do Explorador com "Testar" e "Ouvir" em coluna ao lado da figura (tela deitada) ou numa linha (tablet em pé e celular), sem a etiqueta "Cartão de desafio"; no brinquedo, "Voltar ao cartão" na mesma coluna. Botão e letra desfazem a escala do palco pela variável `--fg-escala` (`faisca-game-stage.tsx`, `faixa-aula.css`). Peças do Explorador maiores e botões do desenhar ao lado da folha. Em tela de até 700 px de altura, Zappy, balão e margens encolhem um pouco.
 - Explorador, resultado do simulado em 1000×650: a grade das questões fica com 5 por linha e empurra “Vale treinar” e “Ver a correção” para baixo da dobra. Em 1280×800 cabe tudo.
