@@ -2250,6 +2250,24 @@ jobs:
             output/cenarios-reforma
           retention-days: 7
 
+  members-image:
+    name: members-image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Construir a imagem final do Members
+        run: docker build --progress=plain -f packages/members/Dockerfile -t sz-members-qa:closure .
+
+      - name: Verificar dependências, migrador e manutenção sem banco ou rede
+        run: |
+          docker run --rm --network none --read-only \
+            --tmpfs /tmp:rw,noexec,nosuid,size=128m --memory 1536m --cpus 1 --pids-limit 128 \
+            --cap-drop ALL --security-opt no-new-privileges \
+            --mount "type=bind,source=$PWD/packages/members/qa,target=/qa,readonly" \
+            sz-members-qa:closure timeout 90s bun --no-env-file /qa/image-smoke.mjs
+
   # MP-57 por emulação (decisão de 24/12/2026, sem aparelhos reais): a criança num tablet e o
   # convidado num celular, com toque, cada um numa rede emulada (Wi-Fi boa e móvel fraca), a queda e a
   # volta da rede da criança, os tempos e o Axe, com a sala online de verdade e o build de produção do
@@ -2352,24 +2370,6 @@ jobs:
           path: packages/studio/.cache/multiplayer-online-dispositivos-results
           retention-days: 7
           include-hidden-files: true
-
-  members-image:
-    name: members-image
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v5
-
-      - name: Construir a imagem final do Members
-        run: docker build --progress=plain -f packages/members/Dockerfile -t sz-members-qa:closure .
-
-      - name: Verificar dependências, migrador e manutenção sem banco ou rede
-        run: |
-          docker run --rm --network none --read-only \
-            --tmpfs /tmp:rw,noexec,nosuid,size=128m --memory 1536m --cpus 1 --pids-limit 128 \
-            --cap-drop ALL --security-opt no-new-privileges \
-            --mount "type=bind,source=$PWD/packages/members/qa,target=/qa,readonly" \
-            sz-members-qa:closure timeout 90s bun --no-env-file /qa/image-smoke.mjs
 
   deploy-staging:
     name: deploy-staging
