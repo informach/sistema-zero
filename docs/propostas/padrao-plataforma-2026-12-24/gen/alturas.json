@@ -28,7 +28,7 @@
  "Parada": 1577,
  "Recado": 1357,
  "Selo": 623,
- "RodapeDaAula": 860,
+ "RodapeDaAula": 917,
  "SeloDaTrilha": 1052,
  "TelaDoAdulto": 677,
  "Voltar": 720,
@@ -104,7 +104,7 @@
  "MesaDosBlocos": 680,
  "Nota": 623,
  "NotaEmEstrelas": 720,
- "Objetivos": 1818,
+ "Objetivos": 2126,
  "PainelDaFerramenta": 1086,
  "Procurar": 964,
  "Progresso": 272,
@@ -113,5 +113,6 @@
  "RotuloDaAtividade": 610,
  "TabelaDeCriacoes": 937,
  "TelaCheia": 979,
- "VerMais": 408
+ "VerMais": 408,
+ "OQueFalta": 1843
 }

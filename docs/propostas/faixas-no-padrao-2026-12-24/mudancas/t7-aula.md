@@ -27,13 +27,28 @@ Os caminhos `kids/`, `aulas/` e `shell/` querem dizer `packages/community-kids/s
 | Trazer a outra versão? | Visionário | Igual ao Construtor | A mesma mudança | "Ensinar o fluxo de arquivos, versões, publicação e recuperação" | A recuperação fica clara na própria janela | Recupera o trabalho com segurança |
 | Trazer a outra versão? | Realizador | Igual ao Construtor | A mesma mudança | "Encontra a versão pretendida" | Não exige saber como a plataforma guarda | Acha a versão que queria e continua |
 
+### O que falta, os objetivos e a ajuda (25/12/2026)
+
+A Helena pediu avisos e objetivos que a Faísca e o Explorador entendam sem ler, viu as telas prontas e aprovou. Também aprovou a ajuda no pé nas sete faixas. As tabelas valem para as sete, com a Faísca.
+
+| Página | Faixa | Como era | O que muda | O que o Guia diz | Razão de design | O que melhora |
+|---|---|---|---|---|---|---|
+| O que falta para seguir (pé da aula) | Faísca | A frase "Para seguir: veja o vídeo até o fim (você já viu 40%)", com Ouvir | Um caminho de desenhos, com a palavra do bloco embaixo e o Ouvir. O trilho enche com o vídeo | "manter imagens visíveis"; não fazer "da leitura a porta de acesso à tarefa" | O desenho do pé é o mesmo do bloco na tela: a criança liga um ao outro | Sabe o que fazer sem ler |
+| O que falta para seguir | Explorador | A mesma frase | O mesmo caminho, menor | "encontre o objetivo em uma imagem ou demonstração, antes de testar a leitura da instrução" | A palavra fica embaixo do desenho, como apoio a quem está aprendendo a ler | Vê o que já fez e o que vem depois |
+| O que falta para seguir | Construtor | A frase com a porcentagem | O caminho e uma frase curta, sem porcentagem | Não presumir "domínio completo de frações ou porcentagem" | A barra mostra a quantidade que o número escondia | Entende quanto falta do vídeo |
+| O que falta para seguir | Inventor ao Realizador | Só a frase com a porcentagem | O caminho, a frase e a porcentagem | "Faça mentoria por marcos de trabalho" (Visionário) | Os passos da parte ficam à vista de uma vez | Planeja a parte, em vez de descobrir um passo por vez |
+| Falta ver o vídeo (aviso em cima da atividade) | Faísca, Explorador e Construtor | "Você já viu 40% do vídeo" | Uma barra que enche. O número entra no Inventor | Os mesmos trechos | A mesma medida, no aviso e no pé | Não depende de porcentagem |
+| Objetivos do projeto | Faísca e Explorador | Frases com um círculo e a conta "1 de 2" | Cada objetivo em figuras: o personagem e os blocos. Um Ouvir em cada um. A figura nunca entrega a seta nem o número certo | Os mesmos trechos do caminho | As figuras são as dos blocos que a criança usa na mesa | Acha o bloco pela figura, sem ler a frase |
+| Objetivos do projeto | Construtor ao Realizador | Frases com a conta | Entra a barra com uma parte por objetivo, e "Passou" ou "Ainda não" | "Ofereça devolutivas sobre critérios" (Visionário) | O que falta aparece antes de abrir a lista | Vê de longe quanto o projeto já cumpre |
+| Pedir ajuda | Explorador, Construtor e Inventor | No alto da aula | No pé, ao lado do botão de seguir, como já era na Faísca e do Arquiteto em diante | Muda só o lugar | O mesmo botão no mesmo lugar nas sete faixas, perto de onde a criança trava | Não precisa procurar a ajuda quando muda de faixa |
+
 ## 2. O que ficou como está
 
 Aqui só o desenho melhora. A função é a de hoje.
 
 | Página | Faixas | Onde conferi |
 |---|---|---|
-| Vídeo, atividade e "Para seguir" | As seis | `aulas/lesson-player-client.tsx:276-650`, `shell/components/lesson-section-status.tsx:90-99` |
+| Vídeo e atividade | As seis | `aulas/lesson-player-client.tsx:276-650` |
 | Falta ver o vídeo | As seis | `shell/components/lesson-video-gate.tsx`, `shell/lib/video-gate-copy.ts` |
 | Aula em preparo | As seis | `shell/components/lesson-ui/blocks.tsx:261-290` |
 | Resposta da atividade | As seis. A resposta já existe dentro da atividade e passa para o pé | `aulas/lesson-player-client.tsx:652-680` |

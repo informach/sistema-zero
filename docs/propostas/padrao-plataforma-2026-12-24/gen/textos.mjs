@@ -82,7 +82,7 @@ entre elas. O porquê de cada escolha está em "Do Guia de Perfis Pedagógicos a
 
 - No Mural, o recadinho passa de figura para frase pronta.
 - Entram os números: dias, moedas e o número de cada parada.
-- A aula troca as estrelas pela barra dividida em partes.
+- A aula troca as estrelas pela barra dividida em partes. O que falta e os objetivos continuam em desenhos, com Ouvir.
 - Nas ferramentas entram Refazer, mudar o nome e ver a caixa de 30 dias.
 - A busca aparece quando há mais de 12 criações. Meu espaço tem seis portas.
 
@@ -92,7 +92,7 @@ entre elas. O porquê de cada escolha está em "Do Guia de Perfis Pedagógicos a
 - O Mural passa a fazer parte da Comunidade, com Clube e Nossa turma. "Me ajuda" passa a se chamar "Como fazer".
 - "Chamar um adulto" aparece só quando algo está fechado.
 - O Zappy entra nas ferramentas para conversar e ajudar. O Pinta ganha as funções completas e o Molda, o nível intermediário.
-- A aula mostra "Parte 2 de 5", e a resposta vem com explicação.
+- O que falta para seguir ganha uma frase curta ao lado dos desenhos, e os objetivos trocam as figuras pela conta e pela barra. A resposta vem com explicação.
 - Nas ferramentas entram Plano, Versões e Conferir; nas galerias, filtros e a vista em tabela.
 - Nas bibliotecas entra o caderno. A abertura do jogo aparece só na primeira vez.
 
@@ -204,7 +204,13 @@ Voltar, lugar na trilha, um bloco com um botão, as aulas e o que se ganha no fi
 
 ## Aula
 
-O ambiente já é igual nas sete faixas: Fechar, barra das partes, conteúdo, faixa de resposta e pé com Próxima parte. Muda só a medida.
+O ambiente é igual nas sete faixas: Fechar, barra das partes, conteúdo, faixa de resposta e pé. Muda a medida e o que cada idade consegue ler.
+
+O pé tem sempre a mesma ordem: à esquerda, Anterior e o que falta para seguir; à direita, a ajuda e o botão de seguir, juntos. O pedido de ajuda mora só ali, nas sete faixas.
+
+O que falta aparece num lugar só, como um caminho de desenhos. Cada desenho é o mesmo do bloco que pede aquilo, com a mesma cor e a mesma palavra. A Faísca e o Explorador veem o desenho, a palavra e o Ouvir. O Construtor vê o desenho e uma frase. A porcentagem do vídeo entra no Inventor.
+
+Os objetivos do projeto seguem a mesma ideia. Na Faísca e no Explorador cada objetivo é contado com figuras: o personagem e os blocos do jogo. Do Construtor em diante, a barra tem uma parte por objetivo, e a lista diz "Passou" ou "Ainda não".
 
 ## Bibliotecas
 
@@ -277,6 +283,9 @@ ${tabela(['Peça', 'Estreita', 'Celular'], [
   ['Filtro', 'Até o Explorador, à vista; depois, lista que abre (abaixo de 768)', 'Igual'],
   ['Procurar', 'Ocupa a linha toda (abaixo de 768)', 'Igual'],
   ['Partes da aula', 'No Explorador fica escrito só o nome da parte de agora', 'O nome da parte de agora'],
+  ['Alto da aula', 'Entra "Aulas", que abre a lista de aulas', 'Igual, com a palavra embaixo do desenho'],
+  ['Pé da aula', 'O caminho do que falta sobe para uma linha só dele quando não cabe ao lado', 'O caminho em cima; embaixo, a ajuda, com a palavra embaixo do desenho, e o botão de seguir'],
+  ['Objetivos do projeto', 'O título e Verificar projeto numa linha, a barra inteira embaixo', 'As figuras em cima e a frase embaixo, em cada objetivo'],
   ['Barra das ferramentas', 'O nome do projeto é o último a encurtar: antes dele, Guardado fica só com o desenho e a miniatura sai (na Faísca ela fica). Versões, Apoios e ajuda entram em "Mais opções" (abaixo de 896)', 'Voltar, nome, "Mais opções" e o último botão'],
   ['Painel do editor', 'Abre por cima do trabalho, do lado direito', 'Sobe de baixo e deixa o trabalho à vista na metade de cima'],
   ['Espera, aviso e festa', 'Desenho em cima, texto embaixo', 'Igual, com o desenho menor'],

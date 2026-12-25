@@ -12,5 +12,5 @@ for p in json.loads(sys.stdin.buffer.read().decode('utf8')):
     for k, im in ims: o.paste(im, (0, k))
     o.save(f"{pasta}/{p['arq']}.webp", quality=80, method=4); res[p['arq']] = m
 for a in os.listdir(pasta):
-    if a.endswith('.webp') and a[:-5] not in res: os.remove(f'{pasta}/{a}')
+    if '--so' not in sys.argv and a.endswith('.webp') and a[:-5] not in res: os.remove(f'{pasta}/{a}')
 print(json.dumps(res))

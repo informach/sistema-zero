@@ -47,6 +47,9 @@ computador grande.
 | Filtro | Até o Explorador, à vista; depois, lista que abre (abaixo de 768) | Igual |
 | Procurar | Ocupa a linha toda (abaixo de 768) | Igual |
 | Partes da aula | No Explorador fica escrito só o nome da parte de agora | O nome da parte de agora |
+| Alto da aula | Entra "Aulas", que abre a lista de aulas | Igual, com a palavra embaixo do desenho |
+| Pé da aula | O caminho do que falta sobe para uma linha só dele quando não cabe ao lado | O caminho em cima; embaixo, a ajuda, com a palavra embaixo do desenho, e o botão de seguir |
+| Objetivos do projeto | O título e Verificar projeto numa linha, a barra inteira embaixo | As figuras em cima e a frase embaixo, em cada objetivo |
 | Barra das ferramentas | O nome do projeto é o último a encurtar: antes dele, Guardado fica só com o desenho e a miniatura sai (na Faísca ela fica). Versões, Apoios e ajuda entram em "Mais opções" (abaixo de 896) | Voltar, nome, "Mais opções" e o último botão |
 | Painel do editor | Abre por cima do trabalho, do lado direito | Sobe de baixo e deixa o trabalho à vista na metade de cima |
 | Espera, aviso e festa | Desenho em cima, texto embaixo | Igual, com o desenho menor |

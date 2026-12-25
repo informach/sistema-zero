@@ -170,7 +170,7 @@ entre elas. O porquê de cada escolha está em "Do Guia de Perfis Pedagógicos a
 
 - No Mural, o recadinho passa de figura para frase pronta.
 - Entram os números: dias, moedas e o número de cada parada.
-- A aula troca as estrelas pela barra dividida em partes.
+- A aula troca as estrelas pela barra dividida em partes. O que falta e os objetivos continuam em desenhos, com Ouvir.
 - Nas ferramentas entram Refazer, mudar o nome e ver a caixa de 30 dias.
 - A busca aparece quando há mais de 12 criações. Meu espaço tem seis portas.
 
@@ -180,7 +180,7 @@ entre elas. O porquê de cada escolha está em "Do Guia de Perfis Pedagógicos a
 - O Mural passa a fazer parte da Comunidade, com Clube e Nossa turma. "Me ajuda" passa a se chamar "Como fazer".
 - "Chamar um adulto" aparece só quando algo está fechado.
 - O Zappy entra nas ferramentas para conversar e ajudar. O Pinta ganha as funções completas e o Molda, o nível intermediário.
-- A aula mostra "Parte 2 de 5", e a resposta vem com explicação.
+- O que falta para seguir ganha uma frase curta ao lado dos desenhos, e os objetivos trocam as figuras pela conta e pela barra. A resposta vem com explicação.
 - Nas ferramentas entram Plano, Versões e Conferir; nas galerias, filtros e a vista em tabela.
 - Nas bibliotecas entra o caderno. A abertura do jogo aparece só na primeira vez.
 
@@ -277,7 +277,13 @@ Voltar, lugar na trilha, um bloco com um botão, as aulas e o que se ganha no fi
 
 ### Aula
 
-O ambiente já é igual nas sete faixas: Fechar, barra das partes, conteúdo, faixa de resposta e pé com Próxima parte. Muda só a medida.
+O ambiente é igual nas sete faixas: Fechar, barra das partes, conteúdo, faixa de resposta e pé. Muda a medida e o que cada idade consegue ler.
+
+O pé tem sempre a mesma ordem: à esquerda, Anterior e o que falta para seguir; à direita, a ajuda e o botão de seguir, juntos. O pedido de ajuda mora só ali, nas sete faixas.
+
+O que falta aparece num lugar só, como um caminho de desenhos. Cada desenho é o mesmo do bloco que pede aquilo, com a mesma cor e a mesma palavra. A Faísca e o Explorador veem o desenho, a palavra e o Ouvir. O Construtor vê o desenho e uma frase. A porcentagem do vídeo entra no Inventor.
+
+Os objetivos do projeto seguem a mesma ideia. Na Faísca e no Explorador cada objetivo é contado com figuras: o personagem e os blocos do jogo. Do Construtor em diante, a barra tem uma parte por objetivo, e a lista diz "Passou" ou "Ainda não".
 
 ### Bibliotecas
 
@@ -352,6 +358,9 @@ computador grande.
 | Filtro | Até o Explorador, à vista; depois, lista que abre (abaixo de 768) | Igual |
 | Procurar | Ocupa a linha toda (abaixo de 768) | Igual |
 | Partes da aula | No Explorador fica escrito só o nome da parte de agora | O nome da parte de agora |
+| Alto da aula | Entra "Aulas", que abre a lista de aulas | Igual, com a palavra embaixo do desenho |
+| Pé da aula | O caminho do que falta sobe para uma linha só dele quando não cabe ao lado | O caminho em cima; embaixo, a ajuda, com a palavra embaixo do desenho, e o botão de seguir |
+| Objetivos do projeto | O título e Verificar projeto numa linha, a barra inteira embaixo | As figuras em cima e a frase embaixo, em cada objetivo |
 | Barra das ferramentas | O nome do projeto é o último a encurtar: antes dele, Guardado fica só com o desenho e a miniatura sai (na Faísca ela fica). Versões, Apoios e ajuda entram em "Mais opções" (abaixo de 896) | Voltar, nome, "Mais opções" e o último botão |
 | Painel do editor | Abre por cima do trabalho, do lado direito | Sobe de baixo e deixa o trabalho à vista na metade de cima |
 | Espera, aviso e festa | Desenho em cima, texto embaixo | Igual, com o desenho menor |
@@ -729,11 +738,11 @@ Assistir, fazer e seguir, sem sair do lugar.
 
 #### De cima para baixo
 
-1. Alto: sair, partes da aula e ajuda
+1. Alto: sair, partes da aula e os números da faixa
 2. Coluna da esquerda: Assista e O Zappy fala
 3. Linha no meio
-4. Coluna da direita, um pouco maior: Faça você
-5. Pé: Anterior, o que falta para seguir e Próxima parte
+4. Coluna da direita, um pouco maior: Jogue ou Faça você
+5. Pé: Anterior, o que falta para seguir, a ajuda e Próxima parte
 6. Alças nas bordas: menu à esquerda, lista de aulas à direita
 
 #### O que muda por faixa
@@ -741,10 +750,10 @@ Assistir, fazer e seguir, sem sair do lugar.
 | Faixa | O que muda |
 | --- | --- |
 | Faísca | Uma coluna só, com o vídeo dentro da atividade. A barra do alto é inteira. |
-| Explorador | Entram as duas colunas e as partes na barra. O que falta fica numa faixa com Ouvir. |
-| Construtor | Entra o nome da aula no alto. O que falta vira uma linha no pé. |
-| Inventor | Igual à anterior. |
-| Arquiteto | Entram “Parte 1 de 5”, o XP da aula e “Como fazer” no alto. As moedas saem. “Preciso de ajuda” vai para o pé. Sai o Ouvir de cada bloco. |
+| Explorador | Entram as duas colunas e as partes na barra. O que falta continua em desenhos, com a palavra e o Ouvir. |
+| Construtor | Entra o nome da aula no alto. No pé, uma frase curta toma o lugar das palavras embaixo dos desenhos. |
+| Inventor | Entra a porcentagem do vídeo no pé. |
+| Arquiteto | Entram “Parte 1 de 5”, o XP da aula e “Como fazer” no alto. As moedas saem. Sai o Ouvir de cada bloco. |
 | Visionário | Igual à anterior, sem o XP no alto. |
 | Realizador | Igual à anterior. |
 
@@ -753,7 +762,8 @@ Assistir, fazer e seguir, sem sair do lugar.
 - O ambiente é o mesmo nas seis faixas. Só o tamanho e estes detalhes mudam.
 - A resposta aparece sempre na faixa do pé: verde quando deu certo, amarela quando falta algo. Nunca vermelha.
 - O que a pessoa montou continua no lugar depois do “Quase!”.
-- Próxima parte só fica verde quando a parte está pronta, e o pé diz o que falta.
+- Próxima parte só fica verde quando a parte está pronta, e o pé mostra o que falta. O desenho do pé é o mesmo do título do bloco.
+- O pedido de ajuda fica sempre no pé, ao lado do botão de seguir.
 - No tablet e no celular, uma coluna embaixo da outra.
 
 #### Outros estados desta página
@@ -2425,7 +2435,7 @@ São as ações que ajudam sem ser a principal: dica, recomeçar, desfazer, fala
 
 - **Partes:** Botão branco com o quadradinho da cor da função e a palavra.
 - **Texto:** Dica, Recomeçar, Desfazer, Me ajuda, Falar, Tirar. A palavra aparece sempre.
-- **Para todos usarem:** Nunca só o desenho, a não ser no celular, onde o nome fica para o leitor de tela.
+- **Para todos usarem:** Nunca só o desenho. No celular, numa linha apertada, a palavra fica embaixo dele: `emPeNoCelular`.
 
 ##### O que muda por faixa
 
@@ -2948,12 +2958,12 @@ Guarda o que ajuda sem precisar ficar à vista.
 
 ##### Quando usar
 
-- **Usar:** Em Como aprender, em Explorar outros percursos e em Relembrar por onde continuar.
+- **Usar:** Em Como aprender, em Explorar outros percursos, em Relembrar por onde continuar e nas perguntas do adulto da ajuda para entrar.
 - **Não usar:** Para esconder o que a pessoa precisa para continuar.
 
 ##### Como é
 
-- **Partes:** O quadradinho, o nome e a seta para baixo. Dentro de um cartão, só o nome em azul e a seta. Numa lista dentro do cartão, `conta` diz quanto há em cada linha.
+- **Partes:** O quadradinho, o nome e a seta para baixo. Dentro de um cartão, só o nome em azul e a seta. Numa lista dentro do cartão, `conta` diz quanto há em cada linha. As perguntas do adulto, na ajuda para entrar, são linhas sem quadradinho (`emLinha`).
 - **Texto:** O nome diz o que há dentro.
 - **Para todos usarem:** Abre pelo teclado e diz se está aberto.
 
@@ -3507,11 +3517,11 @@ Mostra a saída e quanto falta, igual em toda aula.
 ##### Quando usar
 
 - **Usar:** Em toda aula, de curso de jogo ou de biblioteca de vídeo.
-- **Não usar:** Na página do curso.
+- **Não usar:** Na página do curso. Para pedir ajuda, que mora no pé.
 
 ##### Como é
 
-- **Partes:** Fechar, barra das partes e ajuda. É o alto que já existe hoje; muda o Fechar, que passa a ser o mesmo quadrado de toda a plataforma.
+- **Partes:** Fechar, barra das partes e os números da faixa. Em tela menor entra "Aulas", que abre a lista; do Arquiteto em diante, também "Como fazer". No celular a palavra fica embaixo do desenho.
 - **Texto:** "Sair da aula", "Parte 2 de 5".
 - **Para todos usarem:** A barra diz em que parte está. A parte de agora tem contorno, e não só cor.
 
@@ -3519,9 +3529,9 @@ Mostra a saída e quanto falta, igual em toda aula.
 
 | Faixa | O que muda |
 | --- | --- |
-| Faísca | Barra inteira e três estrelas. A ajuda fica no pé. |
-| Explorador | A barra é dividida em partes. Entram as moedas e "Me ajuda". |
-| Construtor | Entra o nome da aula. O botão vira "Preciso de ajuda". |
+| Faísca | Barra inteira e três estrelas. |
+| Explorador | A barra é dividida em partes. Entram as moedas. |
+| Construtor | Entra o nome da aula. |
 | Inventor | Igual ao Construtor. |
 | Arquiteto | Embaixo do nome entra "Parte 2 de 5". Entram os pontos da aula e "Como fazer". |
 | Visionário | Igual ao Arquiteto. |
@@ -3534,27 +3544,67 @@ Mostra a saída e quanto falta, igual em toda aula.
 
 #### Pé da aula
 
-Leva para a próxima parte e diz o que falta para seguir.
+Diz o que falta e leva para a próxima parte. É aqui que se pede ajuda.
 
 ##### Quando usar
 
-- **Usar:** Em toda aula.
-- **Não usar:** Com a ajuda repetida se ela já está no alto.
+- **Usar:** Em toda aula, preso embaixo da tela.
+- **Não usar:** Com outro pedido de ajuda no alto ou no meio da aula.
 
 ##### Como é
 
-- **Partes:** O que falta, Anterior, Próxima parte ou Concluir aula.
-- **Texto:** "Próxima parte", "Concluir aula". O aviso diz a ação: "Assista ao vídeo para seguir."
-- **Para todos usarem:** Quando a Próxima está desligada, o motivo está escrito.
+- **Partes:** À esquerda, Anterior e o que falta para seguir. À direita, juntos, a ajuda e o botão de seguir. No celular, e no tablet quando não cabe, o caminho sobe para uma linha só dele.
+- **Texto:** "Próxima parte", "Concluir aula", "Me ajuda", "Preciso de ajuda".
+- **Para todos usarem:** O seguir desligado aponta para o que falta. No celular a palavra da ajuda fica embaixo do desenho.
 
 ##### O que muda por faixa
 
-Só o tamanho. O aviso do que falta vem com Ouvir até o Explorador e em uma linha depois.
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | "Me ajuda", com a figura amarela. |
+| Explorador | Igual à Faísca. |
+| Construtor | A palavra vira "Preciso de ajuda". A figura amarela continua. |
+| Inventor | Igual ao Construtor. |
+| Arquiteto | "Preciso de ajuda" em botão branco, sem a figura. |
+| Visionário | Igual ao Arquiteto. |
+| Realizador | Igual ao Arquiteto. |
 
 ##### No código
 
 - **Peça:** `packages/member-shell/src/components/lesson-section-nav.tsx`, com `packages/community-kids/src/app/aula.css`
-- **Substitui:** A Próxima azul do Arquiteto e o verde claro (#58a700), que não dá para ler bem
+- **Substitui:** A ajuda no alto do Explorador ao Inventor, a Próxima azul do Arquiteto e o verde claro (#58a700), que não dá para ler bem
+
+#### O que falta para seguir
+
+Um caminho com um desenho por passo: a pessoa vê o que já fez, o que é agora e o que vem depois.
+
+##### Quando usar
+
+- **Usar:** No pé da aula, à esquerda do botão de seguir. É o único lugar que diz o que falta.
+- **Não usar:** Repetido em cima do bloco. Com um desenho diferente do que está no título do bloco.
+
+##### Como é
+
+- **Partes:** Um desenho por passo, com o desenho e a cor do bloco que pede aquilo. O feito fica verde, com o certo. O de agora ganha o contorno amarelo. O trilho entre eles enche; no vídeo, enche enquanto a pessoa assiste. Sem passo nenhum, sobra a frase com um desenho.
+- **Texto:** A palavra é a do bloco: "Assista", "Jogue", "Objetivos", "Envie". A frase diz a ação: "Veja o vídeo até o fim."
+- **Para todos usarem:** É uma lista: cada passo é lido com "feito", "é a vez deste" ou "depois". O Ouvir lê a frase do passo da vez.
+
+##### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Desenhos com a palavra embaixo e Ouvir. Sem frase e sem número. |
+| Explorador | Igual à Faísca, menor. |
+| Construtor | No lugar das palavras entra uma frase curta ao lado. O Ouvir sai. |
+| Inventor | Entra a porcentagem do vídeo: "Veja o vídeo até o fim. 40%". |
+| Arquiteto | O caminho encolhe e a frase continua. |
+| Visionário | Igual ao Arquiteto. |
+| Realizador | Igual ao Arquiteto. |
+
+##### No código
+
+- **Peça:** `OQueFalta`, em `packages/ui/src/kids/o-que-falta.tsx`. Os passos saem de `packages/member-shell/src/lib/passos-da-parte.ts`
+- **Substitui:** As frases "Para seguir: …" e a barra solta do vídeo, que pediam leitura na Faísca e no Explorador
 
 #### Faixa de resposta
 
@@ -3600,7 +3650,7 @@ Diz, em uma palavra, o que a pessoa faz naquela parte da aula.
 ##### Como é
 
 - **Partes:** Pílula em maiúsculas, com desenho e verbo.
-- **Texto:** O verbo, nunca o nome do formato: "Assista", "Faça você", "Responda", "Crie".
+- **Texto:** O verbo, nunca o nome do formato: "Assista", "Jogue", "Faça você", "Responda", "Crie". O mesmo desenho aparece no pé, em "O que falta".
 - **Para todos usarem:** A cor repete o que a palavra já diz.
 
 ##### O que muda por faixa
@@ -3643,21 +3693,21 @@ Diz o que o projeto precisa ter e confere cada item.
 ##### Quando usar
 
 - **Usar:** Embaixo da ferramenta, na atividade "Crie" que pede uma conferência.
-- **Não usar:** Para o passo a passo, que fica na aula.
+- **Não usar:** Para o passo a passo, que fica na aula. Com uma figura que entregue a resposta, como a seta ou o número certo.
 
 ##### Como é
 
-- **Partes:** O título com a conta ("1 de 2 cumpridos"), a lista que abre e fecha e "Verificar projeto". Depois de verificar, cada objetivo vira um cartão: verde quando passou, amarelo com a dica quando ainda falta. O extra diz "Não precisa para seguir. Vale XP!". Na tela toda, fica no pé e a lista sobe por cima do trabalho.
+- **Partes:** O título, que abre e fecha a lista, "Verificar projeto" e a barra com uma parte por objetivo. Na Faísca e no Explorador cada parte tem as figuras do objetivo: o personagem e os blocos. Depois de verificar a lista abre: o que passou fica branco com o certo; o que falta fica amarelo, com a dica. O extra diz "Não precisa para seguir. Vale XP!". Na tela toda, fica no pé e a lista sobe por cima do trabalho.
 - **Texto:** Cada objetivo diz o que tem que acontecer: "O robô chegou ao foguete."
-- **Para todos usarem:** O resultado é lido junto do objetivo, e não depende da cor.
+- **Para todos usarem:** As figuras vêm dos mesmos blocos que a criança usa. O resultado é lido junto do objetivo, e não depende da cor.
 
 ##### O que muda por faixa
 
 | Faixa | O que muda |
 | --- | --- |
-| Faísca | A conta fica embaixo do título, com Ouvir. |
+| Faísca | Figuras no lugar da conta, e um Ouvir em cada objetivo. |
 | Explorador | Igual à Faísca. |
-| Construtor | Entra "Passou" ou "Ainda não" escrito em cada objetivo. |
+| Construtor | As figuras saem. Entram a conta ("1 de 2 cumpridos"), a barra e "Passou" ou "Ainda não" em cada objetivo. |
 | Inventor | Igual ao Construtor. |
 | Arquiteto | Igual ao Construtor. |
 | Visionário | Igual ao Construtor. |
@@ -3665,7 +3715,7 @@ Diz o que o projeto precisa ter e confere cada item.
 
 ##### No código
 
-- **Peça:** `ObjetivosDoProjeto`, em `packages/ui/src/kids/objetivos.tsx`
+- **Peça:** `ObjetivosDoProjeto`, em `packages/ui/src/kids/objetivos.tsx`. As figuras saem de `packages/core/src/learning/objective-symbols.ts`
 - **Substitui:** O cartão de objetivos do Estúdio na aula e os selos do Explorador
 
 #### Certificado na aula

@@ -11,7 +11,7 @@ São as ações que ajudam sem ser a principal: dica, recomeçar, desfazer, fala
 
 - **Partes:** Botão branco com o quadradinho da cor da função e a palavra.
 - **Texto:** Dica, Recomeçar, Desfazer, Me ajuda, Falar, Tirar. A palavra aparece sempre.
-- **Para todos usarem:** Nunca só o desenho, a não ser no celular, onde o nome fica para o leitor de tela.
+- **Para todos usarem:** Nunca só o desenho. No celular, numa linha apertada, a palavra fica embaixo dele: `emPeNoCelular`.
 
 ## O que muda por faixa
 
