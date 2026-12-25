@@ -24,7 +24,7 @@ Aprovado pela Helena em 24/12/2026: visual das sete faixas, lista do que muda de
 | 3 | Mural da Faísca e baú fora do limite | pronto na branch `qa/padrao-plataforma-20261224`: servidor, menu, baú e as telas do Mural, as mesmas para a Faísca e o Explorador |
 | 4 | Início, Aprender, trilha, curso e aula | a fazer |
 | 5 | Bibliotecas: mapas, jogos, simulados | espera o aviso da sessão dos conteúdos |
-| 6 | Criar, galerias e dentro das ferramentas | a fazer |
+| 6 | Criar, galerias e dentro das ferramentas | em andamento na branch: Estúdio do Explorador (página 7c) e a atividade "Crie" da aula nas sete faixas prontos |
 | 7 | Meu espaço, Mural, Recados, ajuda e Oficinas | a fazer |
 | 8 | Entrada, área fechada e limpeza final das peças antigas | a fazer |
 

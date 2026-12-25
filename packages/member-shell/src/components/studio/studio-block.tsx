@@ -1570,7 +1570,7 @@ function LessonStudioBlockView({
         // A lista já tem rolagem própria. Deixe espaço para o palco após a verificação.
         expanded &&
           'fixed inset-0 z-50 overflow-y-auto rounded-none [&_.sz-lesson-objectives-details]:max-h-[clamp(5rem,100dvh-46rem,12rem)]',
-        expanded && kids && 'gap-0 overflow-hidden',
+        expanded && kids && 'gap-0',
         // Modo guiada: o card cresce p/ preencher a coluna (pai = flex column com altura).
         fillHeight && !expanded && 'min-h-0 flex-1',
       )}

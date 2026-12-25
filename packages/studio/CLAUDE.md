@@ -51,22 +51,25 @@ Recibo: `docs/qa/multiplayer/MP-51-REFERENCIAS-20261224.md`; guia da equipe:
   dinâmico de um módulo que o modo já carrega vira um pedaço próprio.
 - Texto da tela da criança: "a sala", "a sua vez", sem "servidor" nem "pais" (o teste confere).
 
-## O Estúdio do Explorador com o desenho novo da Faísca (24/12/2026)
+## O Estúdio do Explorador no design system (25/12/2026)
 
-Pedido dela: a tela do Explorador estava diferente da da Faísca. Vale no Estúdio livre e no bloco de aula.
-- **Igual nas duas** (`cenaDrawerCss`, escopo `ambas`): mesa com pontinhos, coluna branca de cantos redondos,
-  zoom em botões redondos (o Explorador tem também o "centralizar", `dressZoomButtons`), lixeira sem cartão, o
-  retorno do encaixe e o "Começar" tracejado na mesa vazia (`attachExploradorEditor`: com a palavra e sem falar
-  sozinho).
-- **Próprio do Explorador:** o nome embaixo da gaveta (quadrado de 72 px; 64 em tela baixa), a palavra nas
-  miniaturas, Blocos e Ponte, Zappy, Versões, ⋯ e "Mais blocos".
-- ⚠️ **A barra de cima tem duas camadas de regra.** Na plataforma o `<html data-band>` aplica as regras
-  `[data-band] .sz-bar …`, mais fortes que as da faixa: por isso as do Explorador usam `.sz-bar.sz-bar` e vêm
-  depois. O playground não tem `data-band`: conferir a tela só nele engana. Ponha
-  `document.documentElement.dataset.band` e o `regua.css` do Kids (`packages/ui/src/kids`) antes de olhar.
-- **"Uma mudança, um teste" é uma linha** (`.sz-lembrete`): frase curta e dois botões redondos (Ouvir, Versões).
-- **Painel de arrumação:** as duas faixas usam `.sz-cena-arrumacao--faixa`; tirar o cenário fica no cartão. No
-  tablet deitado (`--explorador`) os títulos vão ao lado das figuras, e nada rola em 1024 × 768.
+É a página 7c do canvas do Explorador. Vale no Estúdio livre e no bloco de aula, com as peças de
+`@sistemazero/ui/kids`. O jogo escuro continua só na Faísca.
+- **Barra:** `layout/topbar/BarraDaFaixa.tsx` sobre a peça `BarraDoEditor`; a `Topbar` guarda o que cada botão
+  faz. Sem espaço, os botões entram em "Mais opções": abaixo de 896px Versões, Apoios e a ajuda; abaixo de 640px,
+  também Desfazer e Refazer (`layoutBreakpoints.ts`). "Mais opções" e a ajuda abrem no lugar do jogo.
+- **Mesa:** Achar os blocos, Aumentar, Diminuir e Lixeira são botões de verdade (`BotoesDaMesa`), fora do SVG. Os
+  controles do Blockly ficam escondidos. A lixeira é `[data-sz-lixeira]`: roteiro e teste procuram por ela, e não
+  por `.blocklyTrash`, que continua nas outras faixas.
+- **Jogo:** `.sz-jogo` em `styles/explorador.css`. O selo é `[data-sz-selo-do-jogo]`; o lembrete é o `.sz-lembrete`;
+  Personagens e Cenários estão em `ArrumacaoExplorador.tsx`, com as ações escritas ao lado do título. Quando falta
+  altura, quem diminui é a cena.
+- **Recados por cima do jogo:** `AvisoDaPrevia` (travou, preparando, não abriu) e `ProStageState` (parou). No Kids
+  usam a peça `AvisoNoPalco`; no admin e na Família, o cartão de sempre.
+- **Primeiros passos** (`FirstStepsTour`): dois balões, um ao lado das gavetas e outro ao lado do jogo.
+- **Na aula**, a atividade põe Recomeçar, Reduzir e Enviar na barra pelo `useStudioHostChrome().actions`; depois do
+  envio, "Compartilhar" chama `StudioHandle.openShare()`, só quando a aula deixa compartilhar.
+- ⚠️ O playground só fica igual ao app com `?faixa=explorador`, que liga o `PecasDoKids`, o `data-band` e a régua.
 - ⚠️ O "Começar" pulsa sem parar: no Playwright, toque no ponto da tela (`page.mouse.click`).
 
 ## MP-50: a cópia exportada de um jogo com Multiplayer (24/12/2026)
@@ -533,8 +536,8 @@ palavra) e as palavras TAMBÉM na Faísca (antes a Faísca era só figura e voz)
   das gavetas branca com os cantos da direita redondos e gavetas de 86 px. O zoom vira botões
   redondos desenhados ATRÁS da figura do Blockly, dentro do grupo de cada botão
   (`dressZoomButtons` em `blockly/workspaceControls.ts`; a figura fica transparente e continua
-  recebendo o toque), com um traço até a lixeira (`sz-dock-traco`) e sem o cartão (desde 24/12/2026
-  também no Explorador).
+  recebendo o toque), com um traço até a lixeira (`sz-dock-traco`) e sem o cartão. O Explorador tem
+  botões próprios (`BotoesDaMesa`).
 - **Barra de cima da Faísca** (`Topbar.tsx` + `[data-sz-faisca] .sz-bar` em `studio.css`): os apoios
   (`CreatorPresentationControls lado="fim"`) saem da esquerda e vão para a direita, entre o som e o
   desfazer; quadrados brancos de cantos 16 com fio e degrau; marca de 2rem; nome e "Salvo" em
@@ -607,8 +610,8 @@ palavra) e as palavras TAMBÉM na Faísca (antes a Faísca era só figura e voz)
 - **Parado** (F2): o Parar e o Começo do palco mandam `{acao: 'parar'}`; a prévia guarda
   `cenaHeld` e publica `ProRunState.held` (pílula "Parado", botão "Rodar", sem o cartão por cima).
   Arrumar, pelo palco ou pelo painel (a prévia escuta as filas), também segura o jogo.
-- **Controles do Blockly** (A6): na Faísca e no Explorador, zoom e lixeira num cartão
-  (`DockCard`, `.sz-dock-card`); a Faísca sem o botão de centralizar. **Tocar para pôr** (F5):
+- **Controles do Blockly** (A6): na Faísca, zoom e lixeira sem o botão de centralizar; no Explorador,
+  `BotoesDaMesa`. **Tocar para pôr** (F5):
   `revealBox` rola o mínimo, fora do cartão, e numa pilha mais alta que a tela mostra o fim dela.
 - **Som** (F10): o botão de som da barra da Faísca (`uiStore.soundOff`) só aparece quando o host
   não passa `projectMuted` (que continua mandando; `StudioExecutionPolicy.soundControl`).
@@ -1509,7 +1512,8 @@ hosts. Só CSS e API pública do Blockly 12 dentro dos blocos.
   selo "Salvo"
   (único; a frase da nuvem do host vai na dica, e a nuvem só aparece com aviso/erro), rótulos do
   Compartilhar, `iframe[title="Pré-visualização"]`, "Organizar blocos", o TEXTO dos rótulos das
-  categorias (ícones vêm por classe/`::before`, nunca no texto), `.blocklyTrash`, um
+  categorias (ícones vêm por classe/`::before`, nunca no texto), `.blocklyTrash` (no Explorador,
+  `[data-sz-lixeira]`), um
   `studio-run` e um `studio-stop` visíveis.
 - **Gaveta** `ClassicDock` (sempre à vista, fechada com contadores; no estreito vira a aba
   "Mensagens"): Mensagens do jogo (sem os erros, no JS) e Problemas (erro do jogo, código da

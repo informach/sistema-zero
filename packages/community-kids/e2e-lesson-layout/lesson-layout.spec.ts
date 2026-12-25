@@ -62,15 +62,16 @@ test('compact objectives preserve creation height and expanded overflow remains 
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')
   const tool = page.locator('[data-panel-id="lesson-tool"]')
-  const objectives = tool.locator('.sz-lesson-objectives')
+  const objectives = tool.locator('.kz-objetivos')
   const toggle = objectives.locator('button[aria-expanded]')
   await expect(toggle).toHaveAttribute('aria-expanded', 'false')
-  expect((await objectives.boundingBox())!.height).toBeLessThan(110)
+  // Ao lado da aula, duas linhas: o título com a conta e o botão de verificar.
+  expect((await objectives.boundingBox())!.height).toBeLessThan(160)
   const viewport = tool.locator('.isolate.overflow-hidden').first()
   const normalHeight = (await viewport.boundingBox())!.height
   expect(normalHeight).toBeGreaterThanOrEqual(576)
   await toggle.click()
-  await expect(objectives.getByText('Revele o personagem tocado.', { exact: true })).toBeVisible()
+  await expect(objectives.getByText('Revele o personagem tocado.')).toBeVisible()
   expect((await viewport.boundingBox())!.height).toBe(normalHeight)
   await toggle.click()
   await page.getByRole('button', { name: 'Expandir', exact: true }).click()
@@ -81,8 +82,8 @@ test('compact objectives preserve creation height and expanded overflow remains 
   await page.setViewportSize({ width: 1366, height: 840 })
   expect((await viewport.boundingBox())!.height).toBeGreaterThanOrEqual(576)
   expect(
-    (await objectives.locator('.sz-lesson-objectives-details').boundingBox())!.height,
-  ).toBeLessThanOrEqual(105)
+    (await objectives.locator('.kz-objetivos__miolo').boundingBox())!.height,
+  ).toBeLessThanOrEqual(120)
   await page.setViewportSize({ width: 1440, height: 900 })
   await toggle.click()
   expect((await viewport.boundingBox())!.height).toBeGreaterThanOrEqual(expandedHeight - 1)
