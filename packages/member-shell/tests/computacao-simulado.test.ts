@@ -2,7 +2,10 @@ import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { activityAssessmentReport } from '@sistemazero/core/activity-learning'
+import {
+  type ActivityAssessmentReport,
+  activityAssessmentReport,
+} from '@sistemazero/core/activity-learning'
 import { ActivityPublicationContentSchema } from '@sistemazero/core/activity-library'
 import {
   materializeActivityManifestContent,
@@ -329,7 +332,7 @@ test('o resumo do Realizador em Computação: a matéria certa, o que rever e na
     createElement(ResumoDoRealizador, {
       titulo: 'Simulado final de Computação',
       completedAt: '2026-12-24T12:30:00.000Z',
-      report,
+      report: report as ActivityAssessmentReport,
     }),
   )
   expect(html).toContain('Computação · Realizador')

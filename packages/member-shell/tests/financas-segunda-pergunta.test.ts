@@ -31,6 +31,7 @@ import {
   comEscala,
   usarEscalaDoJogo,
 } from '../src/components/activity-library/games/construtor-financeira/escala-do-dinheiro'
+import type { FinancePlay } from '../src/components/activity-library/games/construtor-financeira/screen'
 
 const ligouOHappyDom = typeof document === 'undefined'
 beforeAll(() => {
@@ -78,7 +79,11 @@ for (const [tier, jogos, gabarito] of FAIXAS)
         level: 1,
         progress: {
           done: {},
-          draft: { [`${g + 1}-1`]: { play: { values, reason: -1, proving: true, trials: [] } } },
+          draft: {
+            [`${g + 1}-1`]: {
+              play: { values, reason: -1, proving: true, trials: [] } as unknown as FinancePlay,
+            },
+          },
           last: g + 1,
           rounds: {},
         },

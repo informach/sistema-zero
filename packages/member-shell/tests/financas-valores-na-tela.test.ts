@@ -13,6 +13,7 @@ import {
   inventorGames,
   inventorIntermediateGames,
 } from '@sistemazero/core/activity-games/inventor-financas'
+import type { FinanceEdition } from '../src/components/activity-library/games/construtor-financeira/screen'
 
 const ligouOHappyDom = typeof document === 'undefined'
 beforeAll(() => {
@@ -31,7 +32,12 @@ afterEach(() => {
 
 type Resposta = { passed: boolean; marks: string[]; feedback: string }
 
-async function abrir(tier: string, game: number, level: number, submit?: () => Promise<Resposta>) {
+async function abrir(
+  tier: FinanceEdition,
+  game: number,
+  level: number,
+  submit?: () => Promise<Resposta>,
+) {
   const { mountFinance } = await import(
     '../src/components/activity-library/games/construtor-financeira/board.js'
   )
