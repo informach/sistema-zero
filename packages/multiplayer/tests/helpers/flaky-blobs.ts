@@ -41,7 +41,9 @@ export class FlakyBlobs implements CheckpointBlobStore {
     return new Proxy(store, {
       get: (target, property, receiver) => {
         const value = Reflect.get(target, property, receiver)
-        if (property !== 'appendJournal' || typeof value !== 'function') return value
+        if (typeof value !== 'function') return value
+        // Sempre no objeto de verdade: os campos privados do store não existem no Proxy.
+        if (property !== 'appendJournal') return value.bind(target)
         return async (...args: unknown[]) => {
           if (this.down) this.#refuse()
           return value.apply(target, args)
