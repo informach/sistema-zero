@@ -3,9 +3,10 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { CircleHelp, Ellipsis, Redo2, TriangleAlert, Undo2 } from 'lucide-react'
 import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Botao, BotaoComFigura } from './botao'
 import { AvisoDaBarra, BarraDoEditor, BotaoDePainel } from './editor'
-import { PainelDaPlataforma } from './lugar-do-painel'
+import { PainelDaPlataforma, useLugarDoFim } from './lugar-do-painel'
 import { Opcao, Opcoes, PainelDoEditor } from './painel'
 import { BotaoDeDesenho, Voltar } from './quadrado'
 import { type CorDeFuncao, desde } from './regua'
@@ -53,8 +54,8 @@ interface Volta {
 
 /** Abaixo disto a barra é a do celular. */
 const CELULAR = 640
-/** Abaixo disto os painéis entram em "Mais opções". */
-const COM_PAINEIS = 1000
+/** Abaixo disto os painéis, os Apoios e a ajuda entram em "Mais opções". */
+const TABLET = 896
 
 /** A largura que a barra tem: a ferramenta também abre dentro da aula. */
 function useLargura() {
@@ -102,7 +103,8 @@ function EstadoDaCriacao({
 /**
  * A barra do alto do Pinta, do Molda e do Pensa com uma criação aberta, na ordem das quatro
  * ferramentas. Sem espaço, os botões entram no painel "Mais opções": primeiro os painéis, os Apoios
- * e a ajuda; no celular, também o que é da criação e o Refazer.
+ * e a ajuda; no celular, também o Refazer. O que é da criação e o último botão vão, no celular, para
+ * o `LugarDoFim` da ferramenta; se ela não marcou um, "Carinhas" entra em "Mais opções".
  */
 export function BarraDaFerramenta({
   faixa,
@@ -157,8 +159,32 @@ export function BarraDaFerramenta({
   const [caixa, largura] = useLargura()
   const [mais, setMais] = useState(false)
   const celular = largura < CELULAR
-  const estreita = celular || (paineis.length > 0 && largura < COM_PAINEIS)
+  const estreita = celular || largura < TABLET
   const jovem = desde(faixa, 'construtor')
+  const lugarDoFim = useLugarDoFim()
+  const embaixo = celular ? lugarDoFim : null
+  const botoesDaCriacao = comandos.map((comando) => (
+    <BotaoComFigura
+      key={comando.id}
+      icone={comando.icone}
+      cor={comando.cor}
+      aria-haspopup="dialog"
+      onClick={comando.onClick}
+    >
+      {comando.nome}
+    </BotaoComFigura>
+  ))
+  const ultimo = fim ? (
+    <Botao
+      papel="terminar"
+      ocupado={fim.ocupado}
+      disabled={parada || Boolean(fim.ocupado)}
+      aria-label={fim.rotulo}
+      onClick={fim.onClick}
+    >
+      {fim.rotulo}
+    </Botao>
+  ) : null
   const painelDosApoios = ehPainel(apoios) ? apoios : null
   const botaoDosApoios = painelDosApoios ? (
     <BotaoDeDesenho
@@ -203,34 +229,8 @@ export function BarraDaFerramenta({
         nome={nome}
         onAbrirNome={onMudarNome}
         guardado={<EstadoDaCriacao estado={estado} conta={conta} />}
-        meio={
-          comandos.length && !celular
-            ? comandos.map((comando) => (
-                <BotaoComFigura
-                  key={comando.id}
-                  icone={comando.icone}
-                  cor={comando.cor}
-                  aria-haspopup="dialog"
-                  onClick={comando.onClick}
-                >
-                  {comando.nome}
-                </BotaoComFigura>
-              ))
-            : undefined
-        }
-        fim={
-          fim ? (
-            <Botao
-              papel="terminar"
-              ocupado={fim.ocupado}
-              disabled={parada || Boolean(fim.ocupado)}
-              aria-label={fim.rotulo}
-              onClick={fim.onClick}
-            >
-              {fim.rotulo}
-            </Botao>
-          ) : null
-        }
+        meio={comandos.length && !celular ? botoesDaCriacao : undefined}
+        fim={embaixo ? null : ultimo}
         aviso={
           estado === 'falhou' && naoGuardou ? (
             <AvisoDaBarra
@@ -283,12 +283,20 @@ export function BarraDaFerramenta({
             )}
           </>
         )}
-        <BotaoDeDesenho
-          rotulo="Desfazer"
-          icone={Undo2}
-          disabled={!desfazer.pode || parada}
-          onClick={desfazer.onClick}
-        />
+        {faixa === 'faisca' && !estreita ? (
+          <BotaoComFigura
+            acao="desfazer"
+            disabled={!desfazer.pode || parada}
+            onClick={desfazer.onClick}
+          />
+        ) : (
+          <BotaoDeDesenho
+            rotulo="Desfazer"
+            icone={Undo2}
+            disabled={!desfazer.pode || parada}
+            onClick={desfazer.onClick}
+          />
+        )}
         {refazer && !celular ? (
           <BotaoDeDesenho
             rotulo="Refazer"
@@ -307,11 +315,20 @@ export function BarraDaFerramenta({
         ) : null}
         {extra}
       </BarraDoEditor>
+      {embaixo
+        ? createPortal(
+            <>
+              {botoesDaCriacao}
+              {ultimo}
+            </>,
+            embaixo,
+          )
+        : null}
       {mais && estreita ? (
         <PainelDaPlataforma aoCeder={() => setMais(false)}>
           <PainelDoEditor titulo="Mais opções" onFechar={() => setMais(false)}>
             <Opcoes nome="Nesta criação">
-              {celular
+              {celular && !embaixo
                 ? comandos.map((comando) => (
                     <Opcao
                       key={comando.id}

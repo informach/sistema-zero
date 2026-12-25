@@ -5480,6 +5480,88 @@
   .kz-lugar-do-painel > .kz-painel {
     align-self: stretch;
   }
+  /* No fim da coluna da direita, embaixo do que a ferramenta tem nela. */
+  .kz-zappy-da-ferramenta {
+    --fx-zappy: 4.5rem;
+    margin-top: auto;
+  }
+  .kz-zappy-da-ferramenta :is(.kz-balao, .kz-balao__caixa) {
+    box-sizing: border-box;
+    width: 100%;
+  }
+  .kz-zappy-da-ferramenta .kz-balao__caixa {
+    font-size: var(--fx-texto);
+  }
+  .kz-rodape-da-ferramenta {
+    --fx-toque: 2.75rem;
+    --fx-ouvir: 2.75rem;
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.375rem 1rem 0.5rem;
+    background: var(--sz-card);
+    box-shadow: 0 -2px 0 var(--sz-line);
+    font-size: 0.875rem;
+    font-weight: 800;
+  }
+  .kz-rodape-da-ferramenta > p {
+    min-width: 0;
+    margin: 0;
+  }
+  .kz-rodape-da-ferramenta > .kz-botao {
+    font-size: 0.875rem;
+  }
+  .kz-rodape-da-ferramenta > :is(.kz-rodape-da-ferramenta__teclas, .kz-botao:last-child) {
+    flex: none;
+    margin-inline-start: auto;
+  }
+  .kz-rodape-da-ferramenta > .kz-rodape-da-ferramenta__teclas + .kz-botao {
+    margin-inline-start: 0;
+  }
+  .kz-rodape-da-ferramenta__teclas {
+    display: flex;
+    gap: 0.875rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--sz-ink-muted);
+    white-space: nowrap;
+  }
+  .kz-rodape-da-ferramenta__teclas > li > kbd {
+    display: inline-grid;
+    min-width: 1.375rem;
+    place-items: center;
+    padding: 0.125rem 0.3125rem;
+    border-radius: 0.375rem;
+    background: var(--sz-ground);
+    color: var(--sz-ink);
+    font: 900 0.75rem / 1.2 inherit;
+    font-family: inherit;
+  }
+  /* Em tela estreita não há teclado à mão, e o espaço é da dica. */
+  @media (width < 64rem) {
+    .kz-rodape-da-ferramenta__teclas {
+      display: none;
+    }
+  }
+  @media (width < 40rem) {
+    .kz-rodape-da-ferramenta__teclas + .kz-botao {
+      display: none;
+    }
+  }
+  /* No celular, "Carinhas" e "Pronto!" ficam largos, perto do trabalho. */
+  .kz-lugar-do-fim {
+    display: flex;
+    gap: calc(var(--fx-vao) * 0.5);
+    padding: calc(var(--fx-vao) * 0.3) calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.5);
+  }
+  .kz-lugar-do-fim:empty {
+    display: none;
+  }
+  .kz-lugar-do-fim > .kz-botao {
+    flex: 1 1 auto;
+  }
   /* No celular o painel sobe de baixo, e o trabalho continua à vista na metade de cima. */
   @media (width < 40rem) {
     .kz-lugar-do-painel > .kz-painel {
