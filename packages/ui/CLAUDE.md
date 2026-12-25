@@ -26,6 +26,10 @@ O design system "Sistema Zero Kids" (fonte: `docs/propostas/padrao-plataforma-20
   `className` só posiciona.
 - **Peças que o Kids divide com o Família e a Escola** (o Ouvir, os blocos da aula) olham
   `usePecasDoKids()`: o `Providers` do Kids liga, e fora dele fica o desenho da casa.
+- **Tela menor:** o que fica lado a lado no computador vira partes com `AbasDaTela`, e a barra guarda o
+  resto em "Mais opções". O desenho das partes, só a palavra do Arquiteto em diante e a letra saem da peça;
+  a tela só passa nome, ícone e, na Faísca e no Explorador, o Ouvir em `aoLado`. Regra inteira em
+  "Telas menores" (`design-system/project/8-telas-menores.md`).
 - **Falta uma peça ou uma variação?** Primeiro na proposta (`gen/pecas.mjs` e a ficha), depois aqui,
   e só então na tela. Nunca um componente com nome de faixa.
 - **Conferir:** `bun run pecas:amostra` monta a página com tudo nas sete faixas (`.cache/pecas/`);
