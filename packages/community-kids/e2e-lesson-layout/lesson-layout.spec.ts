@@ -65,8 +65,8 @@ test('compact objectives preserve creation height and expanded overflow remains 
   const objectives = tool.locator('.kz-objetivos')
   const toggle = objectives.locator('button[aria-expanded]')
   await expect(toggle).toHaveAttribute('aria-expanded', 'false')
-  // Ao lado da aula, duas linhas: o título com a conta e o botão de verificar.
-  expect((await objectives.boundingBox())!.height).toBeLessThan(160)
+  // Ao lado da aula, três linhas: o título com a conta, a barra do que já passou e o botão de verificar.
+  expect((await objectives.boundingBox())!.height).toBeLessThan(200)
   const viewport = tool.locator('.isolate.overflow-hidden').first()
   const normalHeight = (await viewport.boundingBox())!.height
   expect(normalHeight).toBeGreaterThanOrEqual(576)
@@ -94,7 +94,12 @@ test('compact objectives preserve creation height and expanded overflow remains 
   expect((await viewport.boundingBox())!.height).toBeGreaterThanOrEqual(195)
   await objectives.locator('.sz-lesson-objectives-action').scrollIntoViewIfNeeded()
   await expect(objectives.locator('.sz-lesson-objectives-action')).toBeVisible()
+  // Numa linha só, a barra do que já passou cabe inteira na janela.
+  const progresso = (await objectives.locator('.kz-objetivos__barra').boundingBox())!
+  expect(progresso.x + progresso.width).toBeLessThanOrEqual(844)
   await page.screenshot({ path: testInfo.outputPath('expanded-low-window.png') })
+  // A lista abre por cima do trabalho: fechada, os botões do alto voltam a ficar livres.
+  await toggle.click()
   await page.getByRole('button', { name: 'Reduzir', exact: true }).click()
 })
 
