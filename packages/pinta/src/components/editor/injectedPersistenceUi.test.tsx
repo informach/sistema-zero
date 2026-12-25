@@ -7,9 +7,10 @@
  * significar "salvamento desligado", senão o desenho da criança nunca chega ao professor.
  */
 import { beforeEach, describe, expect, it } from 'bun:test'
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import type { PintaWorkshopAsset } from '../../core/assetMemory'
 import { COPY } from '../../core/copy'
+import { PintaLocalConflictError } from '../../core/localStorageErrors'
 import { createPixelSpriteAsset, type PintaAsset } from '../../core/project'
 import { clearIdbMock } from '../../testing/idbMock'
 
@@ -102,6 +103,34 @@ describe('armazenamento injetado', () => {
       },
       { timeout: 5000 },
     )
+  })
+})
+
+describe('o mesmo desenho mudou em outra janela', () => {
+  it('os dois ficam guardados, e a janela mostra qual está aberto', async () => {
+    const nave = createPixelSpriteAsset({ name: 'nave', frameSize: 32 })
+    const memoria = createMemoryPersistence([nave])
+    let conflitos = 1
+    const persistence: typeof memoria = {
+      ...memoria,
+      persistAssets: async (assets, ...resto) => {
+        if (conflitos-- <= 0) return memoria.persistAssets(assets, ...resto)
+        const copia = { ...(assets[0] as PintaAsset), id: 'copia', name: 'nave-copia' }
+        await memoria.persistAssets([copia])
+        throw new PintaLocalConflictError(new Map([[nave.id, copia]]))
+      },
+    }
+    render(<PintaApp persistence={persistence} />)
+    await abrirNave()
+    redimensionar([32, 32], ['128', '32'])
+    const C = COPY.editor.doisDesenhos
+    const janela = within(await screen.findByRole('dialog', { name: C.titulo }, { timeout: 5000 }))
+    expect(janela.getByRole('region', { name: `Nave copia, ${C.este}` })).toBeTruthy()
+    expect(janela.getByRole('region', { name: `Nave, ${C.outro}` })).toBeTruthy()
+    fireEvent.click(janela.getByRole('button', { name: C.continuar }))
+    expect(screen.queryByRole('dialog') === null).toBe(true)
+    // O que segue aberto é a cópia, com a mudança feita aqui.
+    expect(screen.getByRole('button', { name: COPY.editor.resize.button(128, 32) })).toBeTruthy()
   })
 })
 

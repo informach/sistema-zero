@@ -587,6 +587,10 @@ describe('pecas.css', () => {
       '--kz-chao',
       '--kz-painel',
       '--kz-rosto',
+      '--kz-trilho',
+      '--kz-papel',
+      '--kz-marcado',
+      '--kz-coluna',
     ]
     const faltam = [...usadas].filter(
       (nome) => nome && !daPeca.includes(nome) && !regua.includes(`${nome}:`),

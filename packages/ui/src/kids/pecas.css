@@ -5746,6 +5746,29 @@
   .kz-painel__alto > :last-child {
     margin-inline-start: auto;
   }
+  /* ── A mesma criação em duas versões, lado a lado na janela ── */
+  .kz-duas-versoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: calc(var(--fx-vao) * 0.8);
+    width: 100%;
+  }
+  .kz-duas-versoes > section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 0.875rem;
+    border-radius: var(--fx-raio-carta);
+    background: var(--sz-ground);
+    text-align: start;
+  }
+  .kz-duas-versoes .kz-foto {
+    background: var(--sz-card);
+  }
+  .kz-duas-versoes .kz-botao {
+    margin-top: auto;
+  }
   .kz-painel__pe {
     display: grid;
     gap: calc(var(--fx-vao) * 0.6);

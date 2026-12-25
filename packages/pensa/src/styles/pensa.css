@@ -3605,24 +3605,6 @@
     background: #fff;
     object-fit: contain;
   }
-  .pz-dois-quadros {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-    gap: calc(var(--fx-vao) * 0.8);
-    width: 100%;
-  }
-  .pz-dois-quadros > section {
-    display: flex;
-    flex-direction: column;
-    gap: 0.625rem;
-    padding: 0.875rem;
-    border-radius: var(--fx-raio-carta);
-    background: var(--sz-ground);
-    text-align: start;
-  }
-  .pz-dois-quadros .kz-botao {
-    margin-top: auto;
-  }
 
   /* ── As figuras da história: o tamanho é o do lugar em volta ── */
   .pz-acao {

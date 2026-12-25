@@ -578,6 +578,16 @@ export const COPY = {
   /** Rótulos por POSIÇÃO nas listas de tamanho de cenário/desenho livre/mapa. */
   sizeScale: ['Pequeno', 'Médio', 'Grande', 'Bem grande', 'Gigante'],
   editor: {
+    /** O mesmo desenho mudou em outra janela: os dois ficam guardados. */
+    doisDesenhos: {
+      titulo: 'Guardei os dois desenhos',
+      frase: 'Você mudou o mesmo desenho em outra janela. O que você fez aqui virou uma cópia.',
+      este: 'este, aberto aqui',
+      outro: 'o outro, em Meus desenhos',
+      outroNaAula: 'o da outra janela',
+      continuar: 'Continuar aqui',
+      verTodos: 'Meus desenhos',
+    },
     back: 'Voltar',
     undo: 'Desfazer',
     redo: 'Refazer',

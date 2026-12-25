@@ -4,6 +4,7 @@ import {
   Ajustes,
   CampoDeLista,
   CoresDaFerramenta,
+  DuasVersoes,
   Instrumento,
   Instrumentos,
   LadoDaFerramenta,
@@ -144,4 +145,18 @@ describe('a tela de uma ferramenta', () => {
     const nota = document.getElementById(lista.getAttribute('aria-describedby') ?? '')
     expect(nota?.textContent).toBe('A que vai mudar')
   })
+})
+
+test('as duas versões de uma criação: cada uma com o nome, qual é e o botão dela', () => {
+  render(
+    <DuasVersoes
+      versoes={[
+        { nome: 'Sapo 2', apoio: 'este, aberto aqui', foto: <i /> },
+        { nome: 'Sapo', apoio: 'o outro', foto: <i />, acao: <button type="button">Ficar</button> },
+      ]}
+    />,
+  )
+  const [daqui, outro] = screen.getAllByRole('region')
+  expect(daqui?.getAttribute('aria-label')).toBe('Sapo 2, este, aberto aqui')
+  expect(within(outro as HTMLElement).getByRole('button', { name: 'Ficar' })).toBeTruthy()
 })

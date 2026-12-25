@@ -1,11 +1,12 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { PensaBoardDocument } from '@sistemazero/core/pensa'
-import { Botao, desde, Janela, quandoFoi } from '@sistemazero/ui/kids'
+import { Botao, DuasVersoes, desde, Janela, quandoFoi } from '@sistemazero/ui/kids'
 import { Dizer } from '@sistemazero/ui/kids/galeria'
 import { Check, Download } from 'lucide-react'
-import type { ReactNode } from 'react'
 import { contagem } from './tipos-de-registro'
 import { QuadroDeLonge } from './VersoesDoQuadro'
+
+const quanto = ({ nodes, links }: PensaBoardDocument) => contagem(nodes.length, links.length)
 
 /** O mesmo quadro mudou em outra janela: as duas edições lado a lado, e a escolha de uma. */
 export function QuadroMudou({
@@ -48,41 +49,30 @@ export function QuadroMudou({
         </Botao>
       }
     >
-      <div className="pz-dois-quadros">
-        <UmDosQuadros nome="Sua edição" quando="agora" document={daqui}>
-          <Botao papel="projeto" icone={Check} cheio onClick={() => aoFicar(true)}>
-            Ficar com este
-          </Botao>
-        </UmDosQuadros>
-        <UmDosQuadros nome={guardadoEm} quando={quandoFoi(quando, { hora: true })} document={deLa}>
-          <Botao papel="outro" icone={Check} cheio onClick={() => aoFicar(false)}>
-            Ficar com este
-          </Botao>
-        </UmDosQuadros>
-      </div>
+      <DuasVersoes
+        versoes={[
+          {
+            nome: 'Sua edição',
+            apoio: `agora · ${quanto(daqui)}`,
+            foto: <QuadroDeLonge document={daqui} />,
+            acao: (
+              <Botao papel="projeto" icone={Check} cheio onClick={() => aoFicar(true)}>
+                Ficar com este
+              </Botao>
+            ),
+          },
+          {
+            nome: guardadoEm,
+            apoio: `${quandoFoi(quando, { hora: true })} · ${quanto(deLa)}`,
+            foto: <QuadroDeLonge document={deLa} />,
+            acao: (
+              <Botao papel="outro" icone={Check} cheio onClick={() => aoFicar(false)}>
+                Ficar com este
+              </Botao>
+            ),
+          },
+        ]}
+      />
     </Janela>
-  )
-}
-
-function UmDosQuadros({
-  nome,
-  quando,
-  document,
-  children,
-}: {
-  nome: string
-  quando: string
-  document: PensaBoardDocument
-  children: ReactNode
-}) {
-  return (
-    <section aria-label={nome}>
-      <QuadroDeLonge document={document} />
-      <h3 className="kz-nome">{nome}</h3>
-      <p className="kz-apoio">
-        {quando} · {contagem(document.nodes.length, document.links.length)}
-      </p>
-      {children}
-    </section>
   )
 }

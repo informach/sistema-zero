@@ -33,7 +33,7 @@ import { SaveBadge } from './EditorSaveBadge'
  */
 
 import type { JSX } from 'react'
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from 'zustand'
 import {
   isPintaMemoryAsset,
@@ -128,6 +128,8 @@ import { VectorStage } from './vector/VectorStage'
 import { VectorToolbox } from './vector/VectorToolbox'
 import { TOOLS as VECTOR_TOOLS } from './vector/vectorTools'
 import { ZoomControls } from './ZoomControls'
+
+const DoisDesenhos = lazy(() => import('./DoisDesenhos'))
 
 /** Os desenhos cujo corpo é o `EditorBody`: com a moldura, o zoom deles sai da faixa para o rodapé. */
 const FRAME_ZOOM_KINDS: ReadonlySet<PintaAsset['kind']> = new Set<PintaAsset['kind']>([
@@ -822,6 +824,9 @@ export function EditorScreen({
   const { showToast } = useToast()
   const band = useCreatorPresentation()?.band
   const frame = useEditorFrame()
+  /** O desenho ficou em duas versões: a de outra janela e a daqui, que segue aberta. */
+  const [emDois, setEmDois] = useState<{ daqui: PintaWorkshopAsset; deLa: string } | null>(null)
+  const naTela = useRef(true)
   const [stores] = useState(() => {
     const asset = gallery.getState().assets.find((a) => a.id === assetId)
     if (!asset) return null
@@ -873,7 +878,9 @@ export function EditorScreen({
           const copy = copies.get(sourceId),
             linked = [...copies.values()].filter((a) => a.id !== copy?.id)
           if (!copy || !accepts(copy) || !linked.every(accepts)) return null
-          showToast(COPY.gallery.recoveredLocal)
+          // Saindo do desenho, a janela não daria tempo de ler: fica o recado curto.
+          if (naTela.current) setEmDois({ daqui: copy, deLa: sourceId })
+          else showToast(COPY.gallery.recoveredLocal)
           gallery.getState().acknowledgeRecovery()
           return { asset: copy, linked }
         },
@@ -992,7 +999,9 @@ export function EditorScreen({
       void stores.editor.getState().flush()
     }
     window.addEventListener('pagehide', flush)
+    naTela.current = true
     return () => {
+      naTela.current = false
       window.removeEventListener('pagehide', flush)
       flush()
     }
@@ -1044,6 +1053,7 @@ export function EditorScreen({
   const back = (): void => {
     if (closing) return
     setClosing(true)
+    naTela.current = false
     void stores.editor
       .getState()
       .flush()
@@ -1053,6 +1063,7 @@ export function EditorScreen({
           return
         }
         setClosing(false)
+        naTela.current = true
         showToast(result.error)
       })
   }
@@ -1141,6 +1152,15 @@ export function EditorScreen({
         )}
         {framedFooter}
       </div>
+      {emDois ? (
+        <Suspense fallback={null}>
+          <DoisDesenhos
+            {...emDois}
+            aoVerTodos={lesson ? null : back}
+            onFechar={() => setEmDois(null)}
+          />
+        </Suspense>
+      ) : null}
     </>
   )
   // A curadoria vale em todo editor, inclusive no cenário grande e no mapa projetado.

@@ -16,7 +16,6 @@ import {
   BotaoComFigura,
   Escolhas,
   EsperaCurta,
-  Foto,
   Janela,
   Ladrilho,
   Linha,
