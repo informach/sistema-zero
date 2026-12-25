@@ -4415,6 +4415,19 @@
     width: calc(var(--fx-toque) * 0.46);
     height: calc(var(--fx-toque) * 0.46);
   }
+  /* No Realizador, com lugar, a palavra fica ao lado do desenho, como nos outros botões da barra. */
+  @container kz-editor (width >= 80rem) {
+    [data-palavras] > .kz-editor .kz-ouvir--apoios {
+      gap: 0.45em;
+      width: auto;
+      padding: 0 0.8em;
+      font-size: calc(var(--fx-letra) * 0.92);
+    }
+    [data-palavras] > .kz-editor .kz-ouvir--apoios > svg {
+      width: var(--fx-icone);
+      height: var(--fx-icone);
+    }
+  }
   /*
    * Tablet: saem o lápis (o nome continua tocável) e a palavra dos botões compridos, que fica no nome
    * lido pelo leitor de tela. A palavra dos painéis desce para baixo do desenho.

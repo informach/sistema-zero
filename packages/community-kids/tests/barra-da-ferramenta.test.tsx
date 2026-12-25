@@ -6,7 +6,7 @@ import {
   LugarDoPainel,
 } from '@sistemazero/ui/kids'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { SmilePlus } from 'lucide-react'
+import { Archive, Download, SmilePlus } from 'lucide-react'
 import type { ComponentProps } from 'react'
 
 type Props = ComponentProps<typeof BarraDaFerramenta>
@@ -149,6 +149,49 @@ describe('BarraDaFerramenta', () => {
     })
     fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
     expect(tentar).toHaveBeenCalledTimes(1)
+  })
+
+  test('uma ação fica ao lado dos painéis e, sem espaço, vai para "Mais opções"', () => {
+    const baixar = mock(() => {})
+    const acoes = [{ id: 'baixar', nome: 'Baixar', icone: Download, onClick: baixar }]
+    abrir({ acoes })
+    expect(nomes().slice(-6)).toEqual([
+      'Plano',
+      'Baixar',
+      'Como fazer',
+      'Desfazer',
+      'Refazer',
+      'Pronto!',
+    ])
+    fireEvent.click(screen.getByRole('button', { name: 'Baixar' }))
+    cleanup()
+    largura = 768
+    abrir({ acoes })
+    expect(nomes()).not.toContain('Baixar')
+    fireEvent.click(screen.getByRole('button', { name: 'Mais opções' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Baixar' }))
+    expect(baixar).toHaveBeenCalledTimes(2)
+  })
+
+  test('o que mora em "Mais opções" está lá em qualquer largura, e só isso com espaço', () => {
+    const tirar = mock(() => {})
+    abrir({ mais: [{ id: 'tirar', nome: 'Tirar daqui', icone: Archive, onClick: tirar }] })
+    fireEvent.click(screen.getByRole('button', { name: 'Mais opções' }))
+    expect(screen.queryByText('Ajuda e apoios') === null).toBe(true)
+    fireEvent.click(screen.getByRole('button', { name: 'Tirar daqui' }))
+    expect(tirar).toHaveBeenCalledTimes(1)
+    expect(screen.queryByRole('button', { name: 'Tirar daqui' }) === null).toBe(true)
+  })
+
+  test('no Realizador, Desfazer, Refazer e Mais têm a palavra ao lado do desenho', () => {
+    const mais = [{ id: 'tirar', nome: 'Tirar daqui', icone: Archive, onClick: () => {} }]
+    abrir({ faixa: 'realizador', mais })
+    for (const [name, palavra] of [
+      ['Desfazer', 'Desfazer'],
+      ['Refazer', 'Refazer'],
+      ['Mais opções', 'Mais'],
+    ])
+      expect(screen.getByRole('button', { name }).textContent).toBe(palavra ?? '')
   })
 
   test('com a criação indo para outro lugar, nada muda aqui', () => {

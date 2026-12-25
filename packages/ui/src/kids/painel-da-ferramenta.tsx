@@ -49,21 +49,36 @@ export interface PaineisDaBarra {
 /** O painel aberto por um botão da barra, no lugar da coluna da direita. Um de cada vez. */
 export function PainelDaFerramenta({
   titulo,
+  ouvir,
   largo,
+  quieto,
   selo,
+  pe,
   onFechar,
   children,
 }: {
   titulo: string
+  ouvir?: ReactNode
   largo?: boolean
+  /** O foco vai para um campo de dentro, ou fica onde está. */
+  quieto?: boolean
   /** Embaixo do título: "Guardadas 3 de 12". */
   selo?: ReactNode
+  /** No fim do painel: "Guardar a ideia". */
+  pe?: ReactNode
   onFechar: () => void
   children: ReactNode
 }) {
   return (
     <PainelDaPlataforma aoCeder={onFechar}>
-      <PainelDoEditor titulo={titulo} largo={largo} onFechar={onFechar}>
+      <PainelDoEditor
+        titulo={titulo}
+        ouvir={ouvir}
+        largo={largo}
+        quieto={quieto}
+        pe={pe}
+        onFechar={onFechar}
+      >
         {selo}
         {children}
       </PainelDoEditor>
