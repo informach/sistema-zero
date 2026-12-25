@@ -245,6 +245,31 @@ describe('host do navegador (MP-21): a sala online pela borda', () => {
     }
   })
 
+  test('fim do direito com a tela aberta: a recusa da sala antes do encerramento acaba como direito perdido', async () => {
+    // A sala tira a pessoa (expulsão, direito vencido, responsável que desaprova) ou acaba por
+    // direito do autor: recusa a vaga com o código do contrato e fecha a conexão como encerrada.
+    for (const code of ['SPACE_FORBIDDEN', 'ACCESS_ENDED', 'HOSTING_UNAVAILABLE']) {
+      const r = rig()
+      const session = await createHostSession(r.config)
+      r.connections[0]!.emit(ROOM_SERVER_MESSAGES.refused, { code, operationId: null })
+      r.connections[0]!.drop(ROOM_CLOSE_CODES.ended)
+      expect(await session.closed).toBe('access-ended')
+      expect(r.admissions).toEqual([1])
+    }
+    // A recusa de um pedido (com operação) ou outro código não muda o encerramento da sala.
+    for (const refusal of [
+      { code: 'SPACE_FORBIDDEN', operationId: 'op-1' },
+      { code: 'RATE_LIMITED', operationId: null },
+      { code: 'PUBLICATION_HIDDEN', operationId: null },
+    ]) {
+      const r = rig()
+      const session = await createHostSession(r.config)
+      r.connections[0]!.emit(ROOM_SERVER_MESSAGES.refused, refusal)
+      r.connections[0]!.drop(ROOM_CLOSE_CODES.ended)
+      expect(await session.closed).toBe('ended')
+    }
+  })
+
   test('posse perdida (eleição, retomada ou drenagem, 6.6) volta com admissão nova: a sala segue em outro nó', async () => {
     const r = rig()
     const session = await createHostSession(r.config)

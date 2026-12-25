@@ -402,6 +402,12 @@ export async function createHostSession(config: HostSessionConfig): Promise<Host
 
   function attach(next: HostRoomConnection) {
     connection = next
+    /**
+     * A sala recusou a vaga desta conexão com um código de direito (a pessoa foi tirada, o direito
+     * dela ou o do autor acabou): o encerramento que vem em seguida é o fim do direito, não a sala
+     * que alguém encerrou. Recusa de um pedido (com operação) não conta.
+     */
+    let accessRefused = false
     next.onMessage(ROOM_SERVER_MESSAGES.snapshot, (payload) => {
       if (connection !== next || !isConfirmedSnapshot(payload)) return
       latest = payload
@@ -422,6 +428,7 @@ export async function createHostSession(config: HostSessionConfig): Promise<Host
     next.onMessage(ROOM_SERVER_MESSAGES.refused, (payload) => {
       if (connection !== next || !isRefusal(payload)) return
       lastRefusal = payload
+      if (payload.operationId === null && ACCESS_ENDED.has(payload.code)) accessRefused = true
       notify()
     })
     next.onMessage(ROOM_SERVER_MESSAGES.ack, () => {})
@@ -441,6 +448,7 @@ export async function createHostSession(config: HostSessionConfig): Promise<Host
       connection = null
       if (closing) return finish('left')
       const terminal = terminalClose(code)
+      if (terminal === 'ended' && accessRefused) return finish('access-ended')
       if (terminal) return finish(terminal)
       void reconnect()
     })

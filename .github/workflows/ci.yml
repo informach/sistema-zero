@@ -2078,6 +2078,83 @@ jobs:
           retention-days: 7
           include-hidden-files: true
 
+  # MP-34 a MP-38: a sala online dos cinco motores JavaScript em turnos e em ação, com a queda da
+  # borda no meio da partida e o fim do direito com a tela aberta, nos três navegadores. Fica à parte
+  # do `multiplayer-online-browser`, que já usa os 75 minutos dele.
+  multiplayer-online-modos:
+    name: multiplayer-online-modos
+    needs: [multiplayer-kernel]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+
+      - name: Preparar fontes Ubuntu assinadas antes das instalações
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+
+      - name: Instalar dependências (lockfile congelado)
+        run: bun install --frozen-lockfile
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Instalar Chromium, Firefox e WebKit do Playwright
+        working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium firefox webkit
+
+      # O WebGL do WebKit e do Firefox no runner sem placa de vídeo: com janela, no xvfb com o GL do
+      # Mesa (docs/qa/multiplayer/WEBKIT-ONLINE-20261223.md).
+      - name: GL por software e tela virtual para o WebGL do WebKit e do Firefox
+        run: sudo apt-get install -y --no-install-recommends libgl1 libegl1 libegl-mesa0 libglx-mesa0 libgl1-mesa-dri libgbm1 xvfb
+
+      # Mundo 3D: a foto do mundo roda no driver real do studio-runtime (`world3d-map.mjs`).
+      - name: Instalar o executor da foto do Mundo 3D fora da imagem
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
+          node packages/studio-runtime/runtime/node_modules/playwright-core/cli.js install --with-deps chromium --only-shell
+
+      - name: Imagem do serviço de salas com o Python do analisador
+        run: |
+          docker build --target analisador -t sz-mp-analisador -f packages/multiplayer/Dockerfile "$(mktemp -d)"
+          docker run --rm sz-mp-analisador sh -c '"$MP_PYTHON_EXECUTABLE" -I -B -c "import ast, json, sys; assert sys.version_info[:3] == (3, 14, 2)"'
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiplayer-kernel-${{ github.sha }}
+          path: .cache/multiplayer-sim
+      - name: Conferir o kernel recebido para a sala
+        run: bun --no-env-file scripts/multiplayer/qualified-kernel.ts
+
+      - name: Compilar o playground de produção antes da prontidão do servidor
+        working-directory: packages/studio
+        timeout-minutes: 5
+        env:
+          E2E_PORT: '5196'
+        run: node scripts/serve-e2e.ts --build-only
+
+      - name: Sala online dos motores JavaScript em turnos e em ação
+        working-directory: packages/studio
+        env:
+          E2E_PREBUILT: '1'
+          E2E_PORT: '5196'
+          PLAYWRIGHT_WEBGL_WINDOW: '1'
+        run: xvfb-run -a -s "-screen 0 1440x1000x24" bunx playwright test --config playwright.multiplayer-online-modes.config.ts
+
+      - name: Publicar diagnóstico Playwright
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: multiplayer-online-modos
+          path: packages/studio/.cache/multiplayer-online-modes-results
+          retention-days: 7
+          include-hidden-files: true
+
   # Os ensaios Python do Multiplayer no navegador que ficavam fora do CI (Passo 3, MP-30/32/39 a 43):
   # a autoria no editor real (quadro e Worker), o laboratório de quatro telas do Turtle nos três
   # navegadores, a partida do Turtle e do Pygame Zero na bancada, o laboratório do pygame-ce (sem
