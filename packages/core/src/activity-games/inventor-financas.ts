@@ -119,7 +119,7 @@ export function inventorBoard(c: InventorConfig, p: InventorPlay) {
       case 'growth':
         return x === -1 ? y === 0 : (y & (1 << x)) !== 0
       case 'inspect':
-        return y === -1 || (x & (1 << y)) !== 0
+        return y === -1 || x === 7
       case 'discount':
         return x === 1 || y === -1
       default:

@@ -121,7 +121,7 @@ test('Inventor · Intermediário · 138 rodadas, alternativas válidas e revisã
         ).toThrow()
       }
     }
-  expect(passed).toBe(158)
+  expect(passed).toBe(154)
 })
 
 test('Previsões não valem pontos. A nova decisão não pode ser pulada. Anotações livres ficam fora do servidor.', () => {
@@ -155,7 +155,7 @@ test('Previsões não valem pontos. A nova decisão não pode ser pulada. Anota�
   }
   expect(changes).toBe(19)
 })
-test('Não troca níveis nem compra a bola com saldo insuficiente. Os seis pares de figurinhas valem.', () => {
+test('Não troca níveis nem compra a bola com saldo insuficiente. As quatro formas de marcar três quartos valem.', () => {
   const first = catalogue[0]?.rounds[1]
   if (!first) throw Error('Sem feira')
   const { config, solution } = first
@@ -173,5 +173,5 @@ test('Não troca níveis nem compra a bola com saldo insuficiente. Os seis pares
       config: { ...config, tier: undefined },
     }),
   ).toThrow()
-  expect(catalogue[6]?.rounds[1]?.solution.accepted).toHaveLength(6)
+  expect(catalogue[6]?.rounds[1]?.solution.accepted).toHaveLength(4)
 })

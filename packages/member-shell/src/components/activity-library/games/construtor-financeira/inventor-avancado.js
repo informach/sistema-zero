@@ -13,10 +13,34 @@ const interest = (p, i, x) => [p * (1 + i * x), p * (1 + i) ** x]
 // calendário já têm de 181 a 184 dias. O jogo 44 vai até o mês 10.
 const incomeTax = (month) => (month < 6 ? 0.225 : 0.2)
 const months = (k) => k + (k === 1 ? ' mês' : ' meses')
+// Os números de cada simulador na 1ª e na 2ª rodada. São os mesmos do enunciado e do gabarito.
+const CASOS = {
+  40: [{ usado: 620 }, { usado: 800 }],
+  42: [
+    { p: 2000, i: 0.02 },
+    { p: 3000, i: 0.01 },
+  ],
+  43: [
+    { p: 1000, a: 10, b: -5 },
+    { p: 2000, a: 7, b: -3 },
+  ],
+  45: [
+    { a: 12, b: 13, meta: 3500 },
+    { a: 14, b: 15, meta: 4000 },
+  ],
+}
 function read(n, r, [x, y]) {
   switch (n) {
     case 1: {
-      const budget = r ? 30 : 20
+      // A 1ª rodada compara dólares e euros. A 2ª monta notas.
+      if (!r)
+        return [
+          'Dólares · ' + M(5 * x) + '   /   Euros · ' + M(6 * y),
+          x + ' × R$ 5   •   ' + y + ' × R$ 6',
+          5 * x,
+          6 * y,
+        ]
+      const budget = 55
       return [
         M(5 * x + 10 * y) +
           ' · ' +
@@ -135,7 +159,7 @@ function read(n, r, [x, y]) {
     case 35:
     case 40: {
       const global = n === 40,
-        used = r ? 800 : 900,
+        used = CASOS[40][r].usado,
         owed = global ? 250 : r ? 350 : 300
       if (global)
         return [
@@ -202,15 +226,12 @@ function read(n, r, [x, y]) {
       ]
     }
     case 42: {
-      const p = r ? 1500 : 1000,
-        i = r ? 0.015 : 0.01
+      const { p, i } = CASOS[42][r]
       const [a, b] = interest(p, i, x)
       return ['Compostos · ' + M(b), 'Simples · ' + M(a) + '  •  Diferença · ' + M(b - a), a, b]
     }
     case 43: {
-      const p = r ? 1500 : 1000,
-        a = r ? 15 : 10,
-        b = r ? -10 : -5
+      const { p, a, b } = CASOS[43][r]
       const w = (a * x + b * (100 - x)) / 100
       return [
         'Cesta · ' + M(p * (1 + w / 100)) + '  •  ' + pct(w),
@@ -239,13 +260,12 @@ function read(n, r, [x, y]) {
       ]
     }
     case 45: {
-      const a = r ? 15 : 12,
-        b = r ? 16 : 15
+      const { a, b } = CASOS[45][r]
       return [
         'A · ' + M(x ? a * x + 4 : 0) + '   /   B · ' + M(y ? b * y + 8 : 0),
-        'A · ' + num(675 * x) + ' g úteis   /   B · ' + num(800 * y) + ' g úteis',
-        675 * x,
-        800 * y,
+        'A · ' + num(760 * x) + ' g úteis   /   B · ' + num(900 * y) + ' g úteis',
+        760 * x,
+        900 * y,
       ]
     }
     case 46: {
@@ -272,7 +292,7 @@ export function labModel(scene, n, r) {
   const values = (s) => s.map((index, i) => controls[i].values[index])
   const result = (s) => read(n, r, values(s))
   const rates = (capital, t) =>
-    n === 42 ? interest(r ? 1500 : 1000, r ? 0.015 : 0.01, t) : interest(capital, 0.1, t)
+    n === 42 ? interest(CASOS[42][r].p, CASOS[42][r].i, t) : interest(capital, 0.1, t)
   return { ...scene, ...v, controls, values, rates, read: result, calc: (s) => result(s)[0] }
 }
 export function labSpeech(m, n, s) {
@@ -320,9 +340,7 @@ export function ledgerView({ m, S, n, r, $, btn }) {
     note =
       'No modelo, o mês tem quatro semanas. Já há R$ 200 guardados. Mais lazer reduz o dinheiro que fica livre para a meta ou imprevistos.'
   } else if (n === 43) {
-    const p = r ? 1500 : 1000,
-      a = r ? 15 : 10,
-      b = r ? -10 : -5
+    const { p, a, b } = CASOS[43][r]
     head = ['Grupo', 'Peso', 'Antes', 'Depois']
     rows = [
       ['Comida', pct(x), M((p * x) / 100), M(((p * x) / 100) * (1 + a / 100))],
@@ -351,13 +369,12 @@ export function ledgerView({ m, S, n, r, $, btn }) {
     note =
       'Sem aportes. A taxa de juros e a tarifa são inventadas. O imposto segue a regra: 22,5% do ganho até 180 dias e 20% de 181 a 360 dias. Antes de decidir, confira o risco e o dia em que o dinheiro cai.'
   } else if (n === 45) {
-    const a = r ? 15 : 12,
-      b = r ? 16 : 15
+    const { a, b } = CASOS[45][r]
     head = ['Por oferta', 'A', 'B']
     rows = [
-      ['Pacote', '750 g', '1.000 g'],
-      ['Perda', '10%', '20%'],
-      ['Parte útil', '675 g', '800 g'],
+      ['Pacote', '800 g', '1.000 g'],
+      ['Perda', '5%', '10%'],
+      ['Parte útil', '760 g', '900 g'],
       ['Preço', M(a), M(b)],
       ['Frete único', M(4), M(8)],
       ['Pacotes', x, y],
@@ -576,7 +593,7 @@ export function labView({ n, r, m, S, btn, pr, bg, title, pic, ico, demo }) {
     .join('')
   const msgA =
     n === 45
-      ? 'A · 750 g, perda de 10%, ' + M(r ? 15 : 12) + ' + R$ 4 de frete.'
+      ? 'A · 800 g, perda de 5%, ' + M(CASOS[45][r].a) + ' + R$ 4 de frete.'
       : n === 44
         ? 'Imposto de renda, só sobre o ganho: 22,5% antes de 6 meses e 20% de 6 a 11 meses.'
         : m.money
@@ -587,8 +604,8 @@ export function labView({ n, r, m, S, btn, pr, bg, title, pic, ico, demo }) {
     (n === 45
       ? '<div class="first">' +
         msgA +
-        '<br>B · 1.000 g, perda de 20%, ' +
-        M(r ? 16 : 15) +
+        '<br>B · 1.000 g, perda de 10%, ' +
+        M(CASOS[45][r].b) +
         ' + R$ 8 de frete.</div>'
       : msgA
         ? '<div class="first">' + msgA + '</div>'
@@ -614,7 +631,7 @@ export function labView({ n, r, m, S, btn, pr, bg, title, pic, ico, demo }) {
         : n === 11
           ? 'Saldo após cada compromisso'
           : n === 45
-            ? 'Meta útil por oferta · ' + (r ? '2.200' : '1.600') + ' g'
+            ? 'Meta útil por oferta · ' + num(CASOS[45][r].meta) + ' g'
             : n === 46
               ? 'Queda sobre ' + M(a) + ' · ' + M(a - b)
               : n === 8
@@ -682,7 +699,7 @@ function visualOutcome(x, y, a, b, n, r, pic, ico) {
     )
   }
   if (n === 45) {
-    const required = r ? 2200 : 1600
+    const required = CASOS[45][r].meta
     return (
       '<div class="outbars cargo">' +
       [a, b]
@@ -726,6 +743,7 @@ function visualOutcome(x, y, a, b, n, r, pic, ico) {
       '</span></div>'
     )
   }
+  if (n === 1 && !r) return pair('Dólares · ' + M(a), a, 'Euros · ' + M(b), b, 75)
   if (n === 7) return pair('A · ' + a + ' de 80', a, 'B · ' + b + ' de 160', b, 160)
   if (n === 12) return pair('Saldo · ' + M(a), a, 'Cesta · ' + M(b), b, 115)
   if ([8, 46].includes(n)) {

@@ -159,7 +159,7 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
             ).toThrow()
           }
         }
-      expect(passed).toBe(tier === 'basico' ? 160 : tier === 'avancado' ? 148 : 164)
+      expect(passed).toBe(tier === 'basico' ? 162 : tier === 'avancado' ? 148 : 162)
     },
   )
 }

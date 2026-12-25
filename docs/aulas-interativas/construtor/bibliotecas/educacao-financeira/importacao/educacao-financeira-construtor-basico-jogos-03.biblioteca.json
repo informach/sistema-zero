@@ -84,6 +84,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -104,7 +105,7 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 2, 0], [2, 1, 0], [4, 0, 0]],
                       "reason": -1,
-                      "explanation": "A troca deu certo. O dinheiro no caixa vale exatamente o preço do produto.",
+                      "explanation": "Você entregou R$ 4, o preço da maçã. A troca deu certo, sem troco.",
                       "lesson": "O dinheiro permite trocar um valor pelo produto."
                     }
                   }
@@ -135,7 +136,7 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1, 1], [2, 0, 1]],
                       "reason": -1,
-                      "explanation": "A troca deu certo. O dinheiro no caixa vale exatamente o preço do produto.",
+                      "explanation": "Suas peças somam R$ 7, o preço do pão. A troca deu certo.",
                       "lesson": "Notas diferentes podem formar o mesmo valor."
                     }
                   }
@@ -158,8 +159,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O mesmo suco custa R$ 11 ou R$ 9. Pague o menor preço de dois jeitos.",
-                    "hints": ["Você pode trocar uma nota de dois por duas moedas de um."],
+                    "prompt": "O suco custa R$ 11. Debinha pagou com uma nota de R$ 20. Monte o troco dela de dois jeitos.",
+                    "hints": ["Conte de 11 até 20. É isso que volta para Debinha."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 1, "round": 3 },
                     "solution": {
@@ -174,9 +175,9 @@
                         [7, 1, 0],
                         [9, 0, 0]
                       ],
-                      "reason": 1,
-                      "explanation": "Você pagou o menor preço com duas combinações diferentes.",
-                      "lesson": "Trocar notas por moedas muda as peças, mas mantém o total."
+                      "reason": 0,
+                      "explanation": "De 11 até 20 faltam 9. O troco é R$ 9, e dá para montar com peças diferentes.",
+                      "lesson": "R$ 11 + R$ 9 = R$ 20. O preço mais o troco dá o valor da nota."
                     }
                   }
                 },
@@ -272,7 +273,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Envie R$ 3 da conta de Lia para a de Leo por Pix.",
+        "startingInstructions": "Envie R$ 3 da conta de Debinha para a de Dedé por Pix.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -303,6 +304,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -315,9 +317,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Envie R$ 3 da conta de Lia para a de Leo por Pix.",
+                    "prompt": "Envie R$ 3 da conta de Debinha para a de Dedé por Pix.",
                     "hints": [
-                      "Cada real que sai de Lia entra na conta de Leo. O total das duas contas se mantém."
+                      "Cada real que sai de Debinha entra na conta de Dedé. O total das duas contas se mantém."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 2, "round": 1 },
@@ -325,7 +327,7 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[3]],
                       "reason": -1,
-                      "explanation": "Lia enviou R$ 3. Juntos, os dois ainda têm R$ 10.",
+                      "explanation": "Debinha enviou R$ 3. Juntos, os dois ainda têm R$ 10.",
                       "lesson": "O Pix mudou os saldos das duas contas."
                     }
                   }
@@ -348,9 +350,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lia quer deixar as duas contas com o mesmo saldo.",
+                    "prompt": "Debinha quer deixar as duas contas com o mesmo saldo.",
                     "hints": [
-                      "Cada real que sai de Lia entra na conta de Leo. O total das duas contas se mantém."
+                      "Cada real que sai de Debinha entra na conta de Dedé. O total das duas contas se mantém."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 2, "round": 2 },
@@ -358,8 +360,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[4]],
                       "reason": -1,
-                      "explanation": "Lia enviou R$ 4. Juntos, os dois ainda têm R$ 16.",
-                      "lesson": "O Pix mudou os saldos das duas contas."
+                      "explanation": "Debinha enviou R$ 4. Juntos, os dois ainda têm R$ 16.",
+                      "lesson": "A diferença era de R$ 8. Com metade dela, R$ 4, as duas contas ficam com R$ 8."
                     }
                   }
                 },
@@ -381,9 +383,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois do Pix, Leo precisa ter R$ 11. Quanto Lia deve enviar?",
+                    "prompt": "Depois do Pix, Dedé precisa ter R$ 11. Quanto Debinha deve enviar?",
                     "hints": [
-                      "Cada real que sai de Lia entra na conta de Leo. O total das duas contas se mantém."
+                      "Cada real que sai de Debinha entra na conta de Dedé. O total das duas contas se mantém."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 2, "round": 3 },
@@ -391,7 +393,7 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[5]],
                       "reason": 0,
-                      "explanation": "Lia enviou R$ 5. Juntos, os dois ainda têm R$ 22.",
+                      "explanation": "Debinha enviou R$ 5. Juntos, os dois ainda têm R$ 22.",
                       "lesson": "A conta guarda o dinheiro. O Pix transfere."
                     }
                   }
@@ -519,6 +521,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -735,6 +738,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -791,7 +795,7 @@
                       "accepted": [[1, 1, 1]],
                       "reason": -1,
                       "explanation": "O caixa terminou o dia com R$ 10.",
-                      "lesson": "Entradas menos saídas de hoje dão o saldo de hoje."
+                      "lesson": "R$ 20 − R$ 7 − R$ 3 = R$ 10. As frutas também saíram do caixa."
                     }
                   }
                 },
@@ -951,6 +955,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -1165,6 +1170,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -1221,7 +1227,7 @@
                       "accepted": [[3]],
                       "reason": -1,
                       "explanation": "Na semana 3 já dá para comprar. Sobra R$ 0.",
-                      "lesson": "O que já estava guardado diminui o que falta."
+                      "lesson": "Faltavam R$ 12. Guardando R$ 4 por semana, são 3 semanas."
                     }
                   }
                 },
@@ -1381,6 +1387,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -1426,7 +1433,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Separe 50% das 12 moedas.",
+                    "prompt": "Separe 25% das 16 moedas.",
                     "hints": [
                       "50% é metade. 25% é uma de quatro partes iguais. Confira qual é o total de agora."
                     ],
@@ -1434,10 +1441,10 @@
                     "config": { "mechanic": "fin_construtor", "game": 7, "round": 2 },
                     "solution": {
                       "mechanic": "fin_construtor",
-                      "accepted": [[0, 1], [1, 0]],
+                      "accepted": [[0, 0, 0, 1], [0, 0, 1, 0], [0, 1, 0, 0], [1, 0, 0, 0]],
                       "reason": -1,
-                      "explanation": "R$ 6 de R$ 12 correspondem a 50%.",
-                      "lesson": "A fração depende do total que foi dividido."
+                      "explanation": "R$ 4 de R$ 16 correspondem a 25%.",
+                      "lesson": "25% é uma de quatro partes iguais."
                     }
                   }
                 },
@@ -1459,18 +1466,18 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Separe 25% das 16 moedas.",
+                    "prompt": "Separe 75% das 20 moedas.",
                     "hints": [
-                      "50% é metade. 25% é uma de quatro partes iguais. Confira qual é o total de agora."
+                      "50% é metade. 25% é uma de quatro partes iguais. Quantos quartos formam 75%?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 7, "round": 3 },
                     "solution": {
                       "mechanic": "fin_construtor",
-                      "accepted": [[0, 0, 0, 1], [0, 0, 1, 0], [0, 1, 0, 0], [1, 0, 0, 0]],
+                      "accepted": [[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 1, 1, 0]],
                       "reason": 1,
-                      "explanation": "R$ 4 de R$ 16 correspondem a 25%.",
-                      "lesson": "25 de cada 100 é o mesmo que 1 de cada 4."
+                      "explanation": "R$ 15 de R$ 20 correspondem a 75%.",
+                      "lesson": "75 de cada 100 é o mesmo que 3 de cada 4."
                     }
                   }
                 },
@@ -1597,6 +1604,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -1653,7 +1661,7 @@
                       "accepted": [[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 1, 1, 0]],
                       "reason": -1,
                       "explanation": "R$ 40 − R$ 10 = R$ 30. Esse é o preço final.",
-                      "lesson": "O desconto é retirado do preço inicial."
+                      "lesson": "Quem tira um quarto fica com três quartos. Três quartos de R$ 40 são R$ 30."
                     }
                   }
                 },
@@ -1813,6 +1821,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -1858,7 +1867,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O saldo começou em R$ 200. Juros simples de 5% por rodada. Qual é a base da 2ª rodada?",
+                    "prompt": "O saldo começou em R$ 200. Juros simples de 5% por rodada. Qual é a base da 3ª rodada?",
                     "hints": [
                       "A base é o valor usado para calcular os juros. Nos simples, use o valor inicial. Nos compostos, inclua o que já rendeu."
                     ],
@@ -1868,8 +1877,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "Saldo de R$ 210 mais R$ 10 de juros. Agora há R$ 220.",
-                      "lesson": "A taxa sempre incide sobre o valor inicial."
+                      "explanation": "Saldo de R$ 220 mais R$ 10 de juros. Agora há R$ 230.",
+                      "lesson": "5% de R$ 200 são R$ 10. O ganho da 3ª rodada é igual ao da 1ª."
                     }
                   }
                 },
@@ -1998,7 +2007,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "O saldo começou em R$ 50. Juros compostos de 10% por rodada. Qual é a base da 2ª rodada?",
+        "startingInstructions": "O saldo começou em R$ 100. Juros compostos de 20% por rodada. Qual é a base da 2ª rodada?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2029,6 +2038,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -2041,7 +2051,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O saldo começou em R$ 50. Juros compostos de 10% por rodada. Qual é a base da 2ª rodada?",
+                    "prompt": "O saldo começou em R$ 100. Juros compostos de 20% por rodada. Qual é a base da 2ª rodada?",
                     "hints": [
                       "A base é o valor usado para calcular os juros. Nos simples, use o valor inicial. Nos compostos, inclua o que já rendeu."
                     ],
@@ -2051,7 +2061,7 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1]],
                       "reason": -1,
-                      "explanation": "Saldo de R$ 55 mais R$ 5,50 de juros. Agora há R$ 60,50.",
+                      "explanation": "Saldo de R$ 120 mais R$ 24 de juros. Agora há R$ 144.",
                       "lesson": "O saldo atualizado vira a nova base."
                     }
                   }
@@ -2074,7 +2084,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O saldo começou em R$ 100. Juros compostos de 20% por rodada. Qual é a base da 2ª rodada?",
+                    "prompt": "O saldo começou em R$ 50. Juros compostos de 10% por rodada. Qual é a base da 2ª rodada?",
                     "hints": [
                       "A base é o valor usado para calcular os juros. Nos simples, use o valor inicial. Nos compostos, inclua o que já rendeu."
                     ],
@@ -2084,8 +2094,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1]],
                       "reason": -1,
-                      "explanation": "Saldo de R$ 120 mais R$ 24 de juros. Agora há R$ 144.",
-                      "lesson": "O saldo atualizado vira a nova base."
+                      "explanation": "Saldo de R$ 55 mais R$ 5,50 de juros. Agora há R$ 60,50.",
+                      "lesson": "10% de R$ 55 são R$ 5,50. Na 1ª rodada, eram R$ 5."
                     }
                   }
                 },
@@ -2245,6 +2255,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -2266,7 +2277,7 @@
                       "accepted": [[3]],
                       "reason": -1,
                       "explanation": "O total parcelado é R$ 24. São R$ 2 a mais que à vista.",
-                      "lesson": "O compromisso inclui todas as parcelas e a entrada."
+                      "lesson": "3 × R$ 8 = R$ 24. Olhe o total, e não só a parcela."
                     }
                   }
                 },
@@ -2297,7 +2308,7 @@
                       "accepted": [[4]],
                       "reason": -1,
                       "explanation": "O total parcelado é R$ 40. É o mesmo valor à vista.",
-                      "lesson": "O compromisso inclui todas as parcelas e a entrada."
+                      "lesson": "R$ 4 + 4 × R$ 9 = R$ 40. A entrada também conta no total."
                     }
                   }
                 },
@@ -2455,6 +2466,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -2671,6 +2683,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -2887,6 +2900,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -3103,6 +3117,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -3148,18 +3163,18 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Separe 3 moedas para o lanche e guarde 5 para o passeio.",
+                    "prompt": "Você tem 12 moedas. Use um quarto delas no lanche e guarde metade das 12 para o passeio.",
                     "hints": [
-                      "O que você usa e o que guarda saem do mesmo total. Use o botão de menos para devolver uma peça."
+                      "Para achar um quarto de 12, divida 12 por 4. Para a metade, divida por 2."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 15, "round": 2 },
                     "solution": {
                       "mechanic": "fin_construtor",
-                      "accepted": [[3, 5]],
+                      "accepted": [[3, 6]],
                       "reason": -1,
-                      "explanation": "Você pagou o lanche e reservou o suficiente para o passeio.",
-                      "lesson": "Moeda guardada não está mais livre para gastar."
+                      "explanation": "Um quarto de 12 é 3. Metade de 12 é 6. Sobraram 3 moedas livres.",
+                      "lesson": "Um quarto mais metade são três quartos. Sobra livre um quarto das moedas."
                     }
                   }
                 },
@@ -3181,17 +3196,15 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Separe 4 moedas para o lanche e guarde pelo menos 6 para o passeio.",
-                    "hints": [
-                      "O que você usa e o que guarda saem do mesmo total. Use o botão de menos para devolver uma peça."
-                    ],
+                    "prompt": "O lanche custa 4 moedas. No passeio, cada ingresso custa 3, e você vai com Dedé. Pague o lanche e guarde o bastante para os dois ingressos.",
+                    "hints": ["Quanto custam dois ingressos? Esse é o mínimo para guardar."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 15, "round": 3 },
                     "solution": {
                       "mechanic": "fin_construtor",
                       "accepted": [[4, 6], [4, 7], [4, 8]],
                       "reason": 2,
-                      "explanation": "Você pagou o lanche e reservou o suficiente para o passeio.",
+                      "explanation": "O lanche levou 4 moedas. Dois ingressos custam 6, e você guardou o bastante.",
                       "lesson": "Antes de olhar o ganho, veja o dia em que você vai precisar do dinheiro."
                     }
                   }
@@ -3319,6 +3332,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -3535,6 +3549,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -3720,7 +3735,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A pesquisa olhou a comida e o transporte das famílias. Que índice é esse?",
+        "startingInstructions": "O jornal quer saber quanto subiu o que as pessoas compram no mês. Que índice mostra isso?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3751,6 +3766,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -3763,7 +3779,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A pesquisa olhou a comida e o transporte das famílias. Que índice é esse?",
+                    "prompt": "O jornal quer saber quanto subiu o que as pessoas compram no mês. Que índice mostra isso?",
                     "hints": [
                       "IPCA e IGP-M medem preços de formas diferentes. O CDI é uma referência de juros."
                     ],
@@ -3967,6 +3983,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -4045,18 +4062,18 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De 12 moedas, use 4 no lanche e poupe pelo menos 6 para o passeio.",
+                    "prompt": "Das 15 moedas, use 5 no lanche. Guarde pelo menos 8 na reserva de emergência.",
                     "hints": [
-                      "Poupar é reservar dinheiro. O cofrinho mostra esse hábito, mesmo sem uma conta no banco."
+                      "O lanche leva 5 moedas. Das que sobraram, quantas vão para o cofrinho?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 19, "round": 3 },
                     "solution": {
                       "mechanic": "fin_construtor",
-                      "accepted": [[4, 6], [4, 7], [4, 8]],
+                      "accepted": [[5, 8], [5, 9], [5, 10]],
                       "reason": 1,
-                      "explanation": "Você poupou para uma meta. A caderneta de poupança é um produto que pode ser usado para guardar dinheiro.",
-                      "lesson": "Na caderneta, o banco paga um rendimento. No cofrinho, ninguém paga."
+                      "explanation": "Você pagou o lanche e guardou pelo menos 8 moedas para uma emergência.",
+                      "lesson": "Reserva de emergência é o dinheiro guardado para um gasto que ninguém esperava."
                     }
                   }
                 },
@@ -4152,7 +4169,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A família comprou um título federal. Quem deve devolver o dinheiro?",
+        "startingInstructions": "Júlio comprou um título público. Quem deve devolver o dinheiro dele?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4183,6 +4200,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -4195,7 +4213,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A família comprou um título federal. Quem deve devolver o dinheiro?",
+                    "prompt": "Júlio comprou um título público. Quem deve devolver o dinheiro dele?",
                     "hints": [
                       "Num título público federal, você empresta ao governo federal. O Tesouro Nacional assume a dívida."
                     ],
@@ -4397,6 +4415,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -4486,7 +4505,7 @@
                       "accepted": [[2, 1, 0]],
                       "reason": 2,
                       "explanation": "Isso! A corretora liga, a investidora empresta e o banco emissor devolve.",
-                      "lesson": "Quem recebe o depósito é quem devolve. O recibo da cooperativa se chama RDC."
+                      "lesson": "R$ 125 − R$ 110 = R$ 15. O banco junta o dinheiro de quem guarda e empresta a quem precisa."
                     }
                   }
                 },
@@ -4613,6 +4632,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -4825,6 +4845,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -5041,6 +5062,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -5257,6 +5279,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -5471,6 +5494,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -5527,7 +5551,7 @@
                       "accepted": [[0, 1, 1]],
                       "reason": -1,
                       "explanation": "A turma gastou R$ 13. O sinal de menos nos recibos indica saída.",
-                      "lesson": "Só os gastos pedidos entram nessa conta."
+                      "lesson": "R$ 9 + R$ 4 = R$ 13. A venda de sucos é entrada e fica de fora."
                     }
                   }
                 },
@@ -5687,6 +5711,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -5732,7 +5757,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma dúvida é sobre a bolsa. A outra é sobre os bancos. Quem cuida de cada uma?",
+                    "prompt": "Uma dúvida é sobre a bolsa. A outra é sobre um banco. Quem cuida de cada uma?",
                     "hints": [
                       "A CVM fiscaliza o mercado de ações e de fundos. O Banco Central fiscaliza os bancos. A bolsa organiza as negociações."
                     ],
@@ -5870,7 +5895,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A regra da aplicação cita a Taxa Referencial. Qual é a sigla?",
+        "startingInstructions": "A caderneta de poupança soma uma taxa ao rendimento do mês. Qual é a sigla dela?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5901,6 +5926,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -5913,9 +5939,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A regra da aplicação cita a Taxa Referencial. Qual é a sigla?",
+                    "prompt": "A caderneta de poupança soma uma taxa ao rendimento do mês. Qual é a sigla dela?",
                     "hints": [
-                      "CDI é a taxa entre os bancos. IPCA é a inflação das famílias. TR é a Taxa Referencial, usada na conta da poupança."
+                      "O CDI mostra os juros que um banco cobra de outro. A poupança usa outra taxa."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 28, "round": 1 },
@@ -5947,9 +5973,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Uma regra olha os juros entre os bancos. A outra olha os preços. Qual é a sigla de cada uma?",
-                    "hints": [
-                      "CDI é a taxa entre os bancos. IPCA é a inflação das famílias. TR é a Taxa Referencial, usada na conta da poupança."
-                    ],
+                    "hints": ["Cada bilhete fala de juros entre bancos ou de preços?"],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 28, "round": 2 },
                     "solution": {
@@ -5981,7 +6005,7 @@
                     "version": 1,
                     "prompt": "Agora são três regras. Que sigla cada uma acompanha?",
                     "hints": [
-                      "CDI é a taxa entre os bancos. IPCA é a inflação das famílias. TR é a Taxa Referencial, usada na conta da poupança."
+                      "Um bilhete fala de juros entre bancos, outro de preços e outro da poupança."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 28, "round": 3 },
@@ -6115,6 +6139,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -6296,7 +6321,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Um título do Tesouro segue a Selic. Descubra qual é.",
+        "startingInstructions": "O Copom mudou a taxa básica, e um título passou a render outro valor. Qual é ele?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6327,6 +6352,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -6339,9 +6365,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um título do Tesouro segue a Selic. Descubra qual é.",
+                    "prompt": "O Copom mudou a taxa básica, e um título passou a render outro valor. Qual é ele?",
                     "hints": [
-                      "Leia o combinado para o vencimento. Vender antes pode mudar o resultado."
+                      "Um dos títulos já nasce com a taxa escrita. O outro segue os juros do país."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 30, "round": 1 },
@@ -6541,6 +6567,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -6586,7 +6613,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um plano paga por 240 meses. O outro ainda nem começou a pagar. Qual ficha é de cada um?",
+                    "prompt": "Vovó se aposentou: parou de trabalhar. Que título paga a renda dela? E como se chama a espera antes de pagar?",
                     "hints": [
                       "A partir da data de conversão, Educa+ paga renda mensal por 5 anos e RendA+ por 20. Antes disso há uma fase de acumulação."
                     ],
@@ -6596,8 +6623,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 1]],
                       "reason": -1,
-                      "explanation": "Isso! 240 meses são 20 anos: é o RendA+. Antes de pagar, o título só junta dinheiro.",
-                      "lesson": "Esse tempo de juntar se chama acumulação."
+                      "explanation": "Isso! Dos 60 aos 80 são 20 anos: é o RendA+. Antes de pagar, o título só junta dinheiro.",
+                      "lesson": "Aposentadoria é a fase de parar de trabalhar. Quem guarda antes tem com o que pagar as contas depois."
                     }
                   }
                 },
@@ -6724,7 +6751,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "O dinheiro está no Tesouro Reserva. Que regra você consulta?",
+        "startingInstructions": "A geladeira quebrou, e o dinheiro precisa sair hoje. De qual título?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6755,6 +6782,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -6767,9 +6795,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O dinheiro está no Tesouro Reserva. Que regra você consulta?",
+                    "prompt": "A geladeira quebrou, e o dinheiro precisa sair hoje. De qual título?",
                     "hints": [
-                      "Resgatar é pedir o dinheiro de volta. Tesouro Reserva e Tesouro Selic podem ter horários e prazos diferentes."
+                      "Dia útil é dia de trabalho: de segunda a sexta, sem feriado. Domingo entra nessa conta?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 32, "round": 1 },
@@ -6777,8 +6805,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "Isso! Para o Reserva, leia a regra do Reserva.",
-                      "lesson": "Resgatar é pedir o dinheiro de volta."
+                      "explanation": "Isso! No domingo, só o Tesouro Reserva devolve o dinheiro.",
+                      "lesson": "Resgatar é pedir o dinheiro de volta. Cada título tem os seus dias."
                     }
                   }
                 },
@@ -6800,18 +6828,16 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agora há duas dúvidas. Que regra responde a cada uma?",
-                    "hints": [
-                      "Resgatar é pedir o dinheiro de volta. Tesouro Reserva e Tesouro Selic podem ter horários e prazos diferentes."
-                    ],
+                    "prompt": "Dois resgates demoraram. Que regra explica cada um?",
+                    "hints": ["Olhe a hora do primeiro resgate e o dia da semana do segundo."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 32, "round": 2 },
                     "solution": {
                       "mechanic": "fin_construtor",
-                      "accepted": [[1, 2]],
+                      "accepted": [[0, 1]],
                       "reason": -1,
-                      "explanation": "Isso! Para o Selic, leia a regra do Selic. Para escolher, compare as duas na mesma data.",
-                      "lesson": "O horário de um título não vale para o outro."
+                      "explanation": "Isso! O Tesouro Reserva para da meia-noite à 1h. O Tesouro Selic devolve em dia útil.",
+                      "lesson": "Antes de contar com o dinheiro, veja a hora e o dia em que ele sai."
                     }
                   }
                 },
@@ -6938,7 +6964,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Este dinheiro ajuda a comprar casas. É LCI ou LCA?",
+        "startingInstructions": "O banco pegou o seu dinheiro emprestado e já tem um plano para ele. É LCI ou LCA?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6969,6 +6995,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -6981,7 +7008,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Este dinheiro ajuda a comprar casas. É LCI ou LCA?",
+                    "prompt": "O banco pegou o seu dinheiro emprestado e já tem um plano para ele. É LCI ou LCA?",
                     "hints": [
                       "LCI e LCA são títulos emitidos por instituições financeiras. O setor ligado ao crédito é diferente."
                     ],
@@ -7152,7 +7179,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "O recibo veio da cooperativa. Qual é a sigla?",
+        "startingInstructions": "Júlio guarda dinheiro em um lugar e também vota nas decisões de lá. Que lugar é esse?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7183,6 +7210,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -7195,9 +7223,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O recibo veio da cooperativa. Qual é a sigla?",
+                    "prompt": "Júlio guarda dinheiro em um lugar e também vota nas decisões de lá. Que lugar é esse?",
                     "hints": [
-                      "O RDC é da cooperativa e o RDB é do banco. O FGCoop protege os depósitos das cooperativas associadas, até um limite."
+                      "Quem vota nas decisões de uma empresa: quem é dono ou quem só compra?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 34, "round": 1 },
@@ -7205,8 +7233,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "Isso! RDC é o recibo de depósito cooperativo.",
-                      "lesson": "O C lembra a cooperativa."
+                      "explanation": "Isso! Na cooperativa, quem guarda dinheiro também é dono. Por isso vota.",
+                      "lesson": "A cooperativa guarda dinheiro e empresta, como o banco."
                     }
                   }
                 },
@@ -7228,9 +7256,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agora há um recibo do banco e uma proteção da cooperativa. Qual é a sigla de cada um?",
+                    "prompt": "Duas pessoas pagam um pouco todo mês. Onde cada uma está?",
                     "hints": [
-                      "O RDC é da cooperativa e o RDB é do banco. O FGCoop protege os depósitos das cooperativas associadas, até um limite."
+                      "No primeiro caso, o dinheiro compra algo. No segundo, ele protege de um problema."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 34, "round": 2 },
@@ -7238,8 +7266,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 2]],
                       "reason": -1,
-                      "explanation": "Isso! O RDB é do banco. O FGCoop protege os depósitos das cooperativas.",
-                      "lesson": "O B lembra o banco. O Coop lembra a cooperativa."
+                      "explanation": "Isso! No consórcio, o grupo paga junto e cada um recebe na sua vez. A seguradora paga o prejuízo combinado.",
+                      "lesson": "No consórcio, a sua vez pode demorar. Ele não serve para quem precisa do carro hoje."
                     }
                   }
                 },
@@ -7262,9 +7290,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Três pistas misturam banco e cooperativa. Qual ficha é de cada uma?",
-                    "hints": [
-                      "Neste exemplo, o RDC é da cooperativa e o RDB é do banco. Cada fundo garantidor tem regras próprias."
-                    ],
+                    "hints": ["Olhe a última letra das siglas: B de banco e C de cooperativa."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 34, "round": 3 },
                     "solution": {
@@ -7397,6 +7423,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -7611,6 +7638,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -7656,7 +7684,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Este fundo é ligado à safra. E quem compra uma parte dele, como se chama?",
+                    "prompt": "Veja o que este fundo fez. E quem põe dinheiro nele, como se chama?",
                     "hints": [
                       "FII e Fiagro são fundos. Suas cotas podem variar de preço e o rendimento não é garantido."
                     ],
@@ -7666,7 +7694,7 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 2]],
                       "reason": -1,
-                      "explanation": "Isso! O fundo ligado à safra é o Fiagro. Quem compra uma cota é cotista.",
+                      "explanation": "Isso! O fundo que empresta para o campo é o Fiagro. Quem compra uma cota é cotista.",
                       "lesson": "Cota é uma parte do fundo."
                     }
                   }
@@ -7825,6 +7853,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -8039,6 +8068,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -8084,7 +8114,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma ação custou R$ 30. Compare os dois finais. Registre o menor resultado em reais.",
+                    "prompt": "Uma ação custou R$ 35. Compare os dois finais. Registre o menor resultado em reais.",
                     "hints": [
                       "Comece pela venda. Some o dividendo, que é a parte do lucro paga aos sócios. Depois, tire a compra e os custos."
                     ],
@@ -8092,10 +8122,10 @@
                     "config": { "mechanic": "fin_construtor", "game": 38, "round": 2 },
                     "solution": {
                       "mechanic": "fin_construtor",
-                      "accepted": [[3, 1]],
+                      "accepted": [[3, -3]],
                       "reason": -1,
-                      "explanation": "Entraram R$ 28 da venda e R$ 4 de dividendo. Saíram R$ 30 da compra e R$ 1 de custo. Ganho de R$ 1.",
-                      "lesson": "O preço caiu, mas o dividendo cobriu a queda e o custo."
+                      "explanation": "Entraram R$ 30 da venda e R$ 3 de dividendo. Saíram R$ 35 da compra e R$ 1 de custo. Perda de R$ 3.",
+                      "lesson": "O dividendo diminuiu a perda, mas não cobriu a queda inteira."
                     }
                   }
                 },
@@ -8253,6 +8283,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -8276,7 +8307,7 @@
                       "accepted": [[3, 2]],
                       "reason": -1,
                       "explanation": "Ficaram 3 moedas livres. Nenhuma foi usada duas vezes.",
-                      "lesson": "Moeda guardada não está mais livre para gastar."
+                      "lesson": "3 + 2 + 3 = 8. As três partes juntas dão todas as moedas."
                     }
                   }
                 },
@@ -8298,17 +8329,15 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Das 10 moedas, use 4 e guarde 2. Veja quantas sobram livres.",
-                    "hints": [
-                      "O que você usa e o que guarda saem do mesmo total. Use o botão de menos para devolver uma peça."
-                    ],
+                    "prompt": "Use metade das 10 moedas no lanche e guarde 3. Veja quantas sobram livres.",
+                    "hints": ["Metade de 10 vai para o lanche. Depois, guarde 3 das que ficaram."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 39, "round": 2 },
                     "solution": {
                       "mechanic": "fin_construtor",
-                      "accepted": [[4, 2]],
+                      "accepted": [[5, 3]],
                       "reason": -1,
-                      "explanation": "Ficaram 4 moedas livres. Nenhuma foi usada duas vezes.",
+                      "explanation": "Metade de 10 é 5. Tirando mais 3, ficaram 2 moedas livres.",
                       "lesson": "Moeda guardada não está mais livre para gastar."
                     }
                   }
@@ -8331,18 +8360,16 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Das 12 moedas, use 5 e guarde 4. Veja quantas sobram livres.",
-                    "hints": [
-                      "O que você usa e o que guarda saem do mesmo total. Use o botão de menos para devolver uma peça."
-                    ],
+                    "prompt": "Use um terço das 12 moedas no lanche. Depois, guarde metade do que sobrou.",
+                    "hints": ["Divida 12 por 3 para achar o lanche. A metade é só do que ficou."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 39, "round": 3 },
                     "solution": {
                       "mechanic": "fin_construtor",
-                      "accepted": [[5, 4]],
-                      "reason": 2,
-                      "explanation": "Ficaram 3 moedas livres. Nenhuma foi usada duas vezes.",
-                      "lesson": "Cada moeda tem um destino só."
+                      "accepted": [[4, 4]],
+                      "reason": 1,
+                      "explanation": "Um terço de 12 é 4. Sobraram 8, e metade de 8 é 4. Ficaram 4 moedas livres.",
+                      "lesson": "Na caderneta, o banco paga um rendimento. No cofrinho, ninguém paga."
                     }
                   }
                 },
@@ -8438,7 +8465,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "O saldo começou em R$ 100. Juros compostos de 10% por rodada. Qual é a base da 2ª rodada?",
+        "startingInstructions": "O saldo começou em R$ 300. Juros simples de 10% por rodada. Qual é a base da 3ª rodada?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -8469,6 +8496,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -8481,7 +8509,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O saldo começou em R$ 100. Juros compostos de 10% por rodada. Qual é a base da 2ª rodada?",
+                    "prompt": "O saldo começou em R$ 300. Juros simples de 10% por rodada. Qual é a base da 3ª rodada?",
                     "hints": [
                       "A base é o valor usado para calcular os juros. Nos simples, use o valor inicial. Nos compostos, inclua o que já rendeu."
                     ],
@@ -8489,10 +8517,10 @@
                     "config": { "mechanic": "fin_construtor", "game": 40, "round": 1 },
                     "solution": {
                       "mechanic": "fin_construtor",
-                      "accepted": [[1]],
+                      "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "Saldo de R$ 110 mais R$ 11 de juros. Agora há R$ 121.",
-                      "lesson": "O saldo atualizado vira a nova base."
+                      "explanation": "Saldo de R$ 360 mais R$ 30 de juros. Agora há R$ 390.",
+                      "lesson": "Nos juros simples, a base é sempre a do começo."
                     }
                   }
                 },
@@ -8514,7 +8542,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O saldo começou em R$ 200. Juros compostos de 5% por rodada. Qual é a base da 2ª rodada?",
+                    "prompt": "Agora os mesmos R$ 300 rendem juros compostos de 10% por rodada. Qual é a base da 3ª rodada?",
                     "hints": [
                       "A base é o valor usado para calcular os juros. Nos simples, use o valor inicial. Nos compostos, inclua o que já rendeu."
                     ],
@@ -8524,8 +8552,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1]],
                       "reason": -1,
-                      "explanation": "Saldo de R$ 210 mais R$ 10,50 de juros. Agora há R$ 220,50.",
-                      "lesson": "O saldo atualizado vira a nova base."
+                      "explanation": "Saldo de R$ 363 mais R$ 36,30 de juros. Agora há R$ 399,30.",
+                      "lesson": "Nos simples, o fim era R$ 390. Nos compostos, os juros também renderam: R$ 399,30."
                     }
                   }
                 },
@@ -8650,7 +8678,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Antes, R$ 100 compravam 10 livros de R$ 10. Hoje há R$ 110 e cada livro custa R$ 12.",
+        "startingInstructions": "Antes, R$ 100 compravam 10 livros de R$ 10. Hoje há R$ 120 e cada livro custa R$ 10.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -8681,6 +8709,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -8693,15 +8722,15 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes, R$ 100 compravam 10 livros de R$ 10. Hoje há R$ 110 e cada livro custa R$ 12.",
+                    "prompt": "Antes, R$ 100 compravam 10 livros de R$ 10. Hoje há R$ 120 e cada livro custa R$ 10.",
                     "hints": ["Teste mais um livro. Se o total passar do saldo, retire o último."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 41, "round": 1 },
                     "solution": {
                       "mechanic": "fin_construtor",
-                      "accepted": [[9]],
+                      "accepted": [[12]],
                       "reason": -1,
-                      "explanation": "Agora cabem 9 livros. Um a menos, apesar de haver mais reais.",
+                      "explanation": "Agora cabem 12 livros. Dois a mais, pois o preço não mudou.",
                       "lesson": "O poder de compra depende do saldo e dos preços."
                     }
                   }
@@ -8724,16 +8753,16 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes, R$ 100 compravam 10 livros de R$ 10. Hoje há R$ 120 e cada livro custa R$ 10.",
+                    "prompt": "Antes, R$ 100 compravam 10 livros de R$ 10. Hoje há R$ 110 e cada livro custa R$ 12.",
                     "hints": ["Teste mais um livro. Se o total passar do saldo, retire o último."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 41, "round": 2 },
                     "solution": {
                       "mechanic": "fin_construtor",
-                      "accepted": [[12]],
+                      "accepted": [[9]],
                       "reason": -1,
-                      "explanation": "Agora cabem 12 livros. Dois a mais, pois o preço não mudou.",
-                      "lesson": "O poder de compra depende do saldo e dos preços."
+                      "explanation": "Agora cabem 9 livros. Um a menos, apesar de haver mais reais.",
+                      "lesson": "O dinheiro subiu 10%, e o preço subiu 20%. O preço subiu mais."
                     }
                   }
                 },
@@ -8889,6 +8918,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -8911,7 +8941,7 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "O plano A libera o dinheiro a tempo.",
+                      "explanation": "O plano A libera no dia 1, antes do dia 2. O B só libera no dia 4.",
                       "lesson": "O dinheiro precisa estar disponível até o pagamento."
                     }
                   }
@@ -8945,7 +8975,7 @@
                       "accepted": [[0], [1]],
                       "reason": -1,
                       "explanation": "Os dois servem. A libera no dia 1 e B no dia 4, ambos antes do dia 5.",
-                      "lesson": "O dinheiro precisa estar disponível até o pagamento."
+                      "lesson": "Com um prazo maior, mais planos servem."
                     }
                   }
                 },
@@ -8977,7 +9007,7 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1]],
                       "reason": 2,
-                      "explanation": "O plano B libera o dinheiro a tempo.",
+                      "explanation": "O plano B libera no próprio dia 3. O A só libera no dia 4.",
                       "lesson": "O prazo de acesso precisa combinar com o dia do pagamento."
                     }
                   }
@@ -9103,6 +9133,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -9126,7 +9157,7 @@
                       "accepted": [[1, 1, 1]],
                       "reason": -1,
                       "explanation": "Na A, R$ 18. Na B, R$ 11. A economia é de R$ 7.",
-                      "lesson": "A quantidade necessária e a entrega mudam o custo final."
+                      "lesson": "A loja A só vende de 2 em 2. Para levar 1 livro, você pagaria os 2."
                     }
                   }
                 },
@@ -9159,7 +9190,7 @@
                       "accepted": [[2, 3, 1]],
                       "reason": -1,
                       "explanation": "Na A, R$ 36. Na B, R$ 33. A economia é de R$ 3.",
-                      "lesson": "A quantidade necessária e a entrega mudam o custo final."
+                      "lesson": "Na loja A, você levaria 4 livros para usar 3."
                     }
                   }
                 },
@@ -9288,7 +9319,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Uma ação custou R$ 50. Compare os dois finais. Registre o maior resultado em reais.",
+        "startingInstructions": "O gráfico mostra o preço de uma ação em cinco dias. Em que dia ela custou mais caro?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -9319,6 +9350,7 @@
             ],
             "supports": [
               "Demonstração passo a passo, leitura em voz alta e pistas.",
+              "Caderno de palavras.",
               "Toque como alternativa ao arraste."
             ],
             "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
@@ -9331,18 +9363,18 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma ação custou R$ 50. Compare os dois finais. Registre o maior resultado em reais.",
+                    "prompt": "O gráfico mostra o preço de uma ação em cinco dias. Em que dia ela custou mais caro?",
                     "hints": [
-                      "Comece pela venda. Some o dividendo, que é a parte do lucro paga aos sócios. Depois, tire a compra e os custos."
+                      "Cada ponto é o preço de um dia. O ponto mais alto é o preço mais alto."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 44, "round": 1 },
                     "solution": {
                       "mechanic": "fin_construtor",
-                      "accepted": [[3, 4]],
+                      "accepted": [[3]],
                       "reason": -1,
-                      "explanation": "Vendeu por R$ 54 o que custou R$ 50. Ganho de R$ 4.",
-                      "lesson": "Ser sócio envolve risco. O preço pode cair ou subir."
+                      "explanation": "No dia 4, a ação custou R$ 27. No dia 5, já tinha caído para R$ 22.",
+                      "lesson": "O preço de uma ação sobe e desce. Quem compra pode ganhar ou perder."
                     }
                   }
                 },
@@ -9364,18 +9396,18 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma ação custou R$ 60. Compare os dois finais. Registre o menor resultado em reais.",
+                    "prompt": "Helena tem R$ 40 para comprar ações. Quanto sobra em cada plano?",
                     "hints": [
-                      "Comece pela venda. Some o dividendo, que é a parte do lucro paga aos sócios. Depois, tire a compra e os custos."
+                      "No segundo plano, só R$ 20 perdem a metade. Os outros R$ 20 ficam iguais."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 44, "round": 2 },
                     "solution": {
                       "mechanic": "fin_construtor",
-                      "accepted": [[3, -5]],
+                      "accepted": [[0, 1]],
                       "reason": -1,
-                      "explanation": "Vendeu por R$ 55 o que custou R$ 60. Perda de R$ 5.",
-                      "lesson": "Ser sócio envolve risco. O preço pode cair ou subir."
+                      "explanation": "Isso! Tudo em uma loja: metade de 40 é 20. Em duas lojas: 20 mais metade de 20 dá 30.",
+                      "lesson": "Dividir o dinheiro se chama diversificar. O tombo fica menor, mas o risco não acaba."
                     }
                   }
                 },

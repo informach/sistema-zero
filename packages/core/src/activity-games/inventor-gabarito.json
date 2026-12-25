@@ -19,7 +19,7 @@
       },
       {
         "mechanic": "fin_inventor",
-        "accepted": [[1, 2]],
+        "accepted": [[1, 0]],
         "reason": 1,
         "explanation": "Dados conferidos.",
         "lesson": "Com os dois preços em reais, dá para ver qual vale mais."
@@ -32,16 +32,16 @@
     "rounds": [
       {
         "mechanic": "fin_inventor",
-        "accepted": [[0, 1, 2]],
+        "accepted": [[2, 0, 1]],
         "reason": -1,
-        "explanation": "O que mudou foi o saldo. O Pix levou o dinheiro. A instituição guardou o registro.",
-        "lesson": "A instituição mantém a conta. O Pix é o meio usado para transferir o dinheiro."
+        "explanation": "Na troca, os dois precisam querer. A moeda resolveu isso, mas pesa. O Pix leva o dinheiro pelo celular.",
+        "lesson": "O dinheiro mudou de forma. A ideia ficou: um valor que todos aceitam."
       },
       {
         "mechanic": "fin_inventor",
         "accepted": [[9]],
         "reason": -1,
-        "explanation": "O saldo da loja subiu R$ 18 e o seu caiu para R$ 12.",
+        "explanation": "A loja recebeu R$ 18. Debinha ficou com R$ 12.",
         "lesson": "Sem tarifa, o que sai de uma conta entra na outra. R$ 12 + R$ 18 = R$ 30."
       },
       {
@@ -66,9 +66,9 @@
       },
       {
         "mechanic": "fin_inventor",
-        "accepted": [[3, 1]],
+        "accepted": [[7, 0]],
         "reason": -1,
-        "explanation": "A capa de R$ 18 protege a câmera da chuva. Os adesivos só enfeitam.",
+        "explanation": "Vai chover na hora da gravação. A capa protege a câmera e cabe nos R$ 20.",
         "lesson": "Com a câmera funcionando, protegê-la da chuva atende à necessidade do projeto."
       },
       {
@@ -103,7 +103,7 @@
         "accepted": [[0, 2]],
         "reason": 1,
         "explanation": "Dados conferidos.",
-        "lesson": "O saldo de abril fica em R$ 130. Separando R$ 50, sobram R$ 80."
+        "lesson": "R$ 130 − R$ 50 = R$ 80. A compra entra no orçamento de abril, mesmo que o dinheiro só saia em maio."
       }
     ]
   },
@@ -130,7 +130,7 @@
         "accepted": [[1, 2]],
         "reason": 0,
         "explanation": "Dados conferidos.",
-        "lesson": "4 × R$ 4 = R$ 16. O pacote custa R$ 14."
+        "lesson": "Dois pacotes: R$ 28. Um pacote e quatro avulsas: R$ 30. Oito avulsas: R$ 32."
       }
     ]
   },
@@ -147,10 +147,10 @@
       },
       {
         "mechanic": "fin_inventor",
-        "accepted": [[6]],
+        "accepted": [[7]],
         "reason": -1,
-        "explanation": "Foram seis depósitos. O aumento veio dos aportes.",
-        "lesson": "Faltavam R$ 210. Mesmo guardando menos por semana, a equipe também chega à meta em seis semanas."
+        "explanation": "Foram sete depósitos de R$ 300.",
+        "lesson": "Faltavam R$ 2.100. A reserva é para o que ninguém espera, como um conserto."
       },
       {
         "mechanic": "fin_inventor",
@@ -203,15 +203,15 @@
         "mechanic": "fin_inventor",
         "accepted": [[1, 1]],
         "reason": -1,
-        "explanation": "A nova base levou o preço a R$ 99.",
-        "lesson": "O aumento foi de R$ 10. O desconto sobre R$ 110 foi de R$ 11."
+        "explanation": "R$ 100 + R$ 10 = R$ 110. Depois, R$ 110 − R$ 11 = R$ 99.",
+        "lesson": "O desconto usou um preço maior do que o aumento. Por isso tirou mais do que entrou."
       },
       {
         "mechanic": "fin_inventor",
         "accepted": [[1, 1]],
         "reason": -1,
-        "explanation": "A nova base levou o preço a R$ 99.",
-        "lesson": "O desconto foi de R$ 10. O aumento sobre R$ 90 foi de R$ 9."
+        "explanation": "R$ 100 − R$ 10 = R$ 90. Depois, R$ 90 + R$ 9 = R$ 99.",
+        "lesson": "10% de R$ 90 são só R$ 9. Para voltar a R$ 100, faltou R$ 1."
       },
       {
         "mechanic": "fin_inventor",
@@ -230,7 +230,7 @@
         "mechanic": "fin_inventor",
         "accepted": [[4]],
         "reason": -1,
-        "explanation": "Os juros somaram R$ 40. O total é R$ 290.",
+        "explanation": "Os juros somaram R$ 40. O saldo chegou a R$ 290.",
         "lesson": "No regime simples, cada ganho usa o valor inicial."
       },
       {
@@ -238,7 +238,7 @@
         "accepted": [[2, 5], [2, 6], [2, 7]],
         "reason": -1,
         "explanation": "O segundo ganho é R$ 20.",
-        "lesson": "No regime simples, cada ganho usa o valor inicial."
+        "lesson": "4% de R$ 500 são R$ 20. Os juros do primeiro mês não entram na conta."
       },
       {
         "mechanic": "fin_inventor",
@@ -265,7 +265,7 @@
         "accepted": [[1, 3], [1, 6], [1, 7]],
         "reason": -1,
         "explanation": "O segundo ganho é R$ 20,80.",
-        "lesson": "No segundo mês, inclua os juros anteriores na base."
+        "lesson": "4% de R$ 520 são R$ 20,80. São R$ 0,80 a mais que no primeiro mês."
       },
       {
         "mechanic": "fin_inventor",
@@ -292,14 +292,14 @@
         "accepted": [[5]],
         "reason": -1,
         "explanation": "A compra a prazo custa R$ 90 a mais.",
-        "lesson": "R$ 90 + 5 × R$ 80 = R$ 490. A entrada também conta."
+        "lesson": "R$ 90 + 5 × R$ 80 = R$ 490. Só as parcelas já dão os R$ 400 do preço à vista."
       },
       {
         "mechanic": "fin_inventor",
-        "accepted": [[2, 0]],
+        "accepted": [[1, 0]],
         "reason": 0,
         "explanation": "Dados conferidos.",
-        "lesson": "R$ 60 + 7 × R$ 70 = R$ 550. São R$ 100 a mais do que R$ 450."
+        "lesson": "R$ 200 − R$ 150 = R$ 50. E 10% de R$ 50 são R$ 5."
       }
     ]
   },
@@ -338,15 +338,15 @@
         "mechanic": "fin_inventor",
         "accepted": [[0, 1, 2]],
         "reason": -1,
-        "explanation": "A meta é da Selic. Os preços aparecem no IPCA. A taxa DI é o CDI.",
-        "lesson": "A meta Selic, a taxa DI e o IPCA descrevem aspectos diferentes da economia."
+        "explanation": "A meta da Selic é decidida pelo Copom. A compra do mercado mostra a inflação, o IPCA. A taxa entre os bancos é o CDI.",
+        "lesson": "A Selic e o CDI são taxas de juros. O IPCA mede a alta dos preços."
       },
       {
         "mechanic": "fin_inventor",
-        "accepted": [[3, 0]],
+        "accepted": [[7, 1]],
         "reason": -1,
-        "explanation": "A meta baixou, mas cada contrato tem as próprias condições. Ninguém garante parcelas menores amanhã.",
-        "lesson": "A taxa de referência influencia o crédito. Verifique também contrato, prazo e risco."
+        "explanation": "Um banco baixou a taxa e o outro não. A meta influencia os dois, mas cada um decide.",
+        "lesson": "A Selic influencia os empréstimos novos. A taxa de cada um está no contrato."
       },
       {
         "mechanic": "fin_inventor",
@@ -372,7 +372,7 @@
         "mechanic": "fin_inventor",
         "accepted": [[1, 1, 0]],
         "reason": -1,
-        "explanation": "Você separou os fatos da suposição.",
+        "explanation": "Os 8% podem vir só de preços maiores. E ninguém contou quanto cada pessoa recebeu.",
         "lesson": "Separe o efeito do preço do efeito da quantidade."
       },
       {
@@ -424,10 +424,10 @@
       },
       {
         "mechanic": "fin_inventor",
-        "accepted": [[3, 0]],
+        "accepted": [[7, 0]],
         "reason": -1,
-        "explanation": "O preço de venda caiu: é risco de mercado. O emissor continua pagando.",
-        "lesson": "Mesmo que o emissor cumpra o contrato, o preço de venda antecipada pode cair."
+        "explanation": "O emissor paga em dia e o dinheiro sai na hora. O que caiu foi o preço: de R$ 100 para R$ 92.",
+        "lesson": "O título pode pagar certinho no fim. Mas, se a venda é antes, vale o preço do dia."
       },
       {
         "mechanic": "fin_inventor",
@@ -446,8 +446,8 @@
         "mechanic": "fin_inventor",
         "accepted": [[2, 0, 1]],
         "reason": -1,
-        "explanation": "IPCA mais 4% junta duas partes. Os 10% já são conhecidos. 100% do CDI segue uma referência.",
-        "lesson": "Na renda fixa, a regra é combinada. O resultado e o risco dependem das condições."
+        "explanation": "Inflação mais 4% junta duas partes: é híbrida. Os 10% já são certos: é prefixada. A de Júlio segue o CDI: é pós-fixada.",
+        "lesson": "Na renda fixa, a regra é combinada no começo. O valor final pode ser conhecido ou não."
       },
       {
         "mechanic": "fin_inventor",
@@ -474,14 +474,14 @@
         "accepted": [[2, 1, 0]],
         "reason": -1,
         "explanation": "O CDB segue o CDI. O IGP-M olha também produtores e obras. O IPCA olha as famílias.",
-        "lesson": "O percentual incide na referência. Em contratos reais, confira a forma de acumular a taxa."
+        "lesson": "Cada índice mede uma coisa. O contrato diz qual deles vale na conta."
       },
       {
         "mechanic": "fin_inventor",
-        "accepted": [[3, 0]],
+        "accepted": [[7, 2]],
         "reason": -1,
-        "explanation": "Os 110% são da taxa do CDI, e não do dinheiro aplicado.",
-        "lesson": "110% de 10% equivalem a 11% no modelo simplificado."
+        "explanation": "110% de 10% são 11%. E 11% de R$ 200 são R$ 22.",
+        "lesson": "Os 110% são da taxa do CDI, e não do dinheiro aplicado."
       },
       {
         "mechanic": "fin_inventor",
@@ -501,14 +501,14 @@
         "accepted": [[1, 0, 2]],
         "reason": -1,
         "explanation": "A caderneta é a poupança. Deixar R$ 20 para depois é poupar. O ciclo completo é o aniversário.",
-        "lesson": "O hábito pode existir sem a contratação de um produto."
+        "lesson": "Poupar é guardar. Investir é colocar esse dinheiro em uma aplicação."
       },
       {
         "mechanic": "fin_inventor",
-        "accepted": [[3, 1]],
+        "accepted": [[7, 0]],
         "reason": -1,
-        "explanation": "Os R$ 15 foram guardados. Nenhuma aplicação foi contratada.",
-        "lesson": "O hábito pode existir sem a contratação de um produto."
+        "explanation": "Guardar os R$ 15 para depois já é poupar. Sem aplicação, não há juros.",
+        "lesson": "Daqui a um mês, o envelope ainda terá R$ 15. Para render, o dinheiro precisa ir para uma aplicação."
       },
       {
         "mechanic": "fin_inventor",
@@ -527,15 +527,15 @@
         "mechanic": "fin_inventor",
         "accepted": [[1, 2, 0]],
         "reason": -1,
-        "explanation": "Quem compra é o credor. O Tesouro recebe e fica devendo. O vencimento é a data de pagar.",
-        "lesson": "O canal de compra pode mudar sem alterar o emissor."
+        "explanation": "Helena comprou: ela é a credora. Março de 2030 é o vencimento. O Tesouro recebeu e ficou devendo.",
+        "lesson": "Quem recebe o dinheiro é quem tem de devolver. No título público, é o Tesouro."
       },
       {
         "mechanic": "fin_inventor",
-        "accepted": [[3, 1]],
+        "accepted": [[7, 2]],
         "reason": -1,
-        "explanation": "O aplicativo só mostra a oferta. Quem deve é o governo, que emitiu o título.",
-        "lesson": "O canal de compra pode mudar sem alterar o emissor."
+        "explanation": "O aplicativo só fez a compra. Quem emitiu o título, e por isso deve, é o Tesouro Nacional.",
+        "lesson": "Comprar por outro aplicativo não muda quem deve."
       },
       {
         "mechanic": "fin_inventor",
@@ -554,15 +554,15 @@
         "mechanic": "fin_inventor",
         "accepted": [[0, 1, 2]],
         "reason": -1,
-        "explanation": "O CDB é dívida do banco. A debênture é dívida da empresa. Quem compra ação vira sócio.",
+        "explanation": "O Banco Lua deve a Helena: é um CDB. A fábrica deve a Júlio: é uma debênture. Sócia tem ação.",
         "lesson": "Na dívida, quem emprestou tem um valor a receber. Na ação, não há essa promessa."
       },
       {
         "mechanic": "fin_inventor",
-        "accepted": [[1, 0]],
+        "accepted": [[1, 0, 1, 0]],
         "reason": -1,
-        "explanation": "O tipo de contrato determina a relação com a empresa.",
-        "lesson": "Com a ação, entra um sócio. Com a debênture, a empresa só fica devendo."
+        "explanation": "R$ 3 − R$ 1 = R$ 2. Essa diferença fica com o banco.",
+        "lesson": "O banco paga a quem guarda e cobra mais de quem pega emprestado. Os R$ 100 continuam sendo de Helena."
       },
       {
         "mechanic": "fin_inventor",
@@ -581,14 +581,14 @@
         "mechanic": "fin_inventor",
         "accepted": [[0, 2, 1]],
         "reason": -1,
-        "explanation": "O produto é o tipo de aplicação. O limite é quanto cabe. A instituição é quem emitiu.",
-        "lesson": "A cobertura depende do emissor e do produto. Ela não evita perdas de mercado."
+        "explanation": "CDB ou cota: é o produto. Os R$ 200 mil contam no limite. Banco associado: é a instituição.",
+        "lesson": "A proteção depende do produto, do banco e do valor. Ela não cobre queda de preço."
       },
       {
         "mechanic": "fin_inventor",
-        "accepted": [[3, 1]],
+        "accepted": [[7, 1]],
         "reason": -1,
-        "explanation": "O CDB é depósito em um banco associado. A ação é parte de uma empresa, sem FGC.",
+        "explanation": "Só os R$ 30 mil do CDB são depósito em banco associado. Ações e cotas ficam de fora.",
         "lesson": "O FGC protege certos depósitos em bancos. Quem compra ação aceita que o preço pode cair."
       },
       {
@@ -635,15 +635,15 @@
         "mechanic": "fin_inventor",
         "accepted": [[0, 1, 2]],
         "reason": -1,
-        "explanation": "A B3 é onde se negocia. O Ibovespa mede. O ETF tenta seguir o índice.",
-        "lesson": "Uma instituição organiza o mercado. Um índice mede a evolução de uma carteira."
+        "explanation": "A compra e a venda foram na B3. Os 130 mil pontos são do Ibovespa. O fundo que copia a lista é o ETF.",
+        "lesson": "A bolsa é o lugar das compras e vendas. O índice mostra se um grupo de ações subiu ou caiu."
       },
       {
         "mechanic": "fin_inventor",
-        "accepted": [[1, 0]],
+        "accepted": [[1, 0, 2]],
         "reason": -1,
-        "explanation": "A bolsa e o indicador têm funções diferentes.",
-        "lesson": "Uma instituição organiza o mercado. Um índice mede a evolução de uma carteira."
+        "explanation": "O nome veio de Bruges. As primeiras ações foram as dos navios, em Amsterdã. A B3 nasceu em 2017.",
+        "lesson": "A bolsa mudou de lugar e de jeito. A ideia é a mesma: juntar quem compra e quem vende."
       },
       {
         "mechanic": "fin_inventor",
@@ -667,9 +667,9 @@
       },
       {
         "mechanic": "fin_inventor",
-        "accepted": [[3, 1]],
+        "accepted": [[7, 2]],
         "reason": -1,
-        "explanation": "Quem abre o site oficial por conta própria não depende do link. E o código fica só com você.",
+        "explanation": "Pressa, pedido de código e endereço trocado: são três sinais de golpe.",
         "lesson": "Desconfie da pressa. Nunca envie o código recebido para outra pessoa."
       },
       {
@@ -721,9 +721,9 @@
       },
       {
         "mechanic": "fin_inventor",
-        "accepted": [[3, 1]],
+        "accepted": [[7, 0]],
         "reason": -1,
-        "explanation": "A Previc cuida da previdência fechada. A Susep, da previdência aberta.",
+        "explanation": "Só os empregados entram: a previdência é fechada. Quem cuida dela é a Previc.",
         "lesson": "A fechada é só para um grupo, como os empregados de uma empresa. A aberta é para qualquer pessoa."
       },
       {
@@ -743,14 +743,14 @@
         "mechanic": "fin_inventor",
         "accepted": [[2, 0, 1]],
         "reason": -1,
-        "explanation": "A inflação é o IPCA. A poupança usa a TR. A taxa DI é o CDI.",
+        "explanation": "Feira e ônibus são preços: é o IPCA. Na poupança entra a TR. De um banco a outro, é o CDI.",
         "lesson": "O contrato diz qual índice ou taxa ele segue. É essa referência que muda o rendimento."
       },
       {
         "mechanic": "fin_inventor",
-        "accepted": [[3, 1]],
+        "accepted": [[7, 2]],
         "reason": -1,
-        "explanation": "O contrato segue o CDI. O IPCA pode mudar sem mexer nele.",
+        "explanation": "90% de 10% são 9%. O IPCA mudou, mas este contrato segue o CDI.",
         "lesson": "Só a referência escrita no contrato muda o rendimento dele."
       },
       {
@@ -771,13 +771,13 @@
         "accepted": [[2, 1, 0]],
         "reason": -1,
         "explanation": "O depósito foi em 10 de abril e a retirada, em 25 de abril. O aniversário seria em 10 de maio.",
-        "lesson": "Poder sacar hoje e completar o ciclo de remuneração são condições diferentes."
+        "lesson": "Dá para sacar em qualquer dia. Mas o rendimento só entra no aniversário."
       },
       {
         "mechanic": "fin_inventor",
-        "accepted": [[3, 0]],
+        "accepted": [[7, 2]],
         "reason": -1,
-        "explanation": "O saque foi em 25 de abril, antes de 10 de maio.",
+        "explanation": "No dia 10 de maio, a conta já estava vazia. Sem dinheiro no aniversário, não há rendimento.",
         "lesson": "Com o saque total antes do aniversário, o depósito não completa o ciclo de rendimento."
       },
       {
@@ -798,14 +798,14 @@
         "accepted": [[0, 2, 1]],
         "reason": -1,
         "explanation": "O Selic segue a taxa básica. O IPCA+ junta inflação e taxa. O Prefixado já tem a taxa na compra.",
-        "lesson": "O preço antes do vencimento depende do mercado."
+        "lesson": "Só o Prefixado já mostra a taxa hoje. Nos outros dois, falta saber a Selic ou a inflação."
       },
       {
         "mechanic": "fin_inventor",
-        "accepted": [[3, 1]],
+        "accepted": [[7, 1]],
         "reason": -1,
-        "explanation": "A taxa combinada vale para quem espera até o vencimento. Antes disso, vale o preço do dia.",
-        "lesson": "O preço antes do vencimento depende do mercado."
+        "explanation": "Antes do vencimento, vale o preço do dia: R$ 96. Os R$ 121 são para quem espera até 2028.",
+        "lesson": "R$ 100 − R$ 96 = R$ 4 de perda. Antes do vencimento, o preço pode cair."
       },
       {
         "mechanic": "fin_inventor",
@@ -824,15 +824,15 @@
         "mechanic": "fin_inventor",
         "accepted": [[1, 2, 0]],
         "reason": -1,
-        "explanation": "O RendA+ paga por 20 anos. O Educa+, por 5. A acumulação vem antes dos pagamentos.",
+        "explanation": "Dos 65 aos 85 são 20 anos: RendA+. 60 meses são 5 anos: Educa+. Só guardar é a acumulação.",
         "lesson": "5 × 12 = 60 pagamentos. 20 × 12 = 240 pagamentos."
       },
       {
         "mechanic": "fin_inventor",
-        "accepted": [[5]],
+        "accepted": [[2]],
         "reason": -1,
-        "explanation": "Cinco anos formam 60 pagamentos mensais.",
-        "lesson": "Cada ano tem 12 pagamentos. Multiplique 5 por 12 para achar a duração da renda em meses."
+        "explanation": "Faltam 24 pagamentos: dois anos de 12.",
+        "lesson": "60 − 36 = 24. E 24 ÷ 12 = 2 anos."
       },
       {
         "mechanic": "fin_inventor",
@@ -852,14 +852,14 @@
         "accepted": [[0, 1, 2]],
         "reason": -1,
         "explanation": "Disponibilidade é poder pedir. Manutenção é a pausa. Liquidação é o dinheiro na conta.",
-        "lesson": "O Tesouro Reserva só para da meia-noite à 1h. Cada título tem os próprios horários."
+        "lesson": "Poder pedir e receber são coisas diferentes. Confira as duas antes de contar com o dinheiro."
       },
       {
         "mechanic": "fin_inventor",
         "accepted": [[3]],
         "reason": -1,
         "explanation": "Às 23h30 o serviço ainda está aberto. À meia-noite começa a pausa.",
-        "lesson": "O Tesouro Reserva só para da meia-noite à 1h. Cada título tem os próprios horários."
+        "lesson": "A pausa dura só uma hora. Quem precisa do dinheiro à noite pede antes da meia-noite."
       },
       {
         "mechanic": "fin_inventor",
@@ -879,14 +879,14 @@
         "accepted": [[0, 2, 1]],
         "reason": -1,
         "explanation": "LCI é de imóveis. LCA é do agronegócio. Quem deve pagar é o emissor.",
-        "lesson": "O setor de referência não transfere a propriedade do imóvel ou da produção."
+        "lesson": "O nome da letra diz quem o crédito ajuda: imóveis ou campo. Quem compra não vira dono deles."
       },
       {
         "mechanic": "fin_inventor",
-        "accepted": [[3, 1]],
+        "accepted": [[7, 0]],
         "reason": -1,
-        "explanation": "Quem compra a LCA tem um valor a receber do banco, e não um pedaço da fazenda.",
-        "lesson": "O setor de referência não transfere a propriedade do imóvel ou da produção."
+        "explanation": "Helena emprestou ao banco. É ele que deve os R$ 500 e os juros.",
+        "lesson": "O nome da letra diz quem o crédito ajuda. Helena não vira dona da fazenda nem do milho."
       },
       {
         "mechanic": "fin_inventor",
@@ -905,14 +905,14 @@
         "mechanic": "fin_inventor",
         "accepted": [[1, 2, 0]],
         "reason": -1,
-        "explanation": "O RDB é do banco. O RDC é da cooperativa. O FGCoop protege depósitos de cooperativas associadas.",
+        "explanation": "O papel do Banco Sol é um RDB. Onde Helena vota é uma cooperativa: RDC. Quem devolve é o FGCoop.",
         "lesson": "Cooperativa: RDC e FGCoop. Banco: RDB e FGC."
       },
       {
         "mechanic": "fin_inventor",
-        "accepted": [[3, 0]],
+        "accepted": [[7, 1]],
         "reason": -1,
-        "explanation": "RDC é de cooperativa: a proteção fica no FGCoop. O FGC é dos bancos.",
+        "explanation": "O RDC é de uma cooperativa associada. Quem protege é o FGCoop.",
         "lesson": "O tipo de instituição mostra qual fundo consultar."
       },
       {
@@ -930,17 +930,17 @@
     "rounds": [
       {
         "mechanic": "fin_inventor",
-        "accepted": [[1, 0, 2]],
+        "accepted": [[1, 2, 0]],
         "reason": -1,
-        "explanation": "A ação oscila e não tem FGC. O CDB pode ter. A cota é uma parte do fundo.",
-        "lesson": "O mesmo aplicativo pode vender produtos com proteções diferentes."
+        "explanation": "O conserto foi pago pela seguradora. A geladeira, com dinheiro da financeira. A moto, com o dinheiro do grupo.",
+        "lesson": "Nenhum dos três é um depósito. Por isso, o FGC não entra nesses casos."
       },
       {
         "mechanic": "fin_inventor",
-        "accepted": [[3, 1]],
+        "accepted": [[7, 2]],
         "reason": -1,
-        "explanation": "A ficha mostra o produto, o banco, o grupo e a associação. A cor do aplicativo não protege nada.",
-        "lesson": "Com esses quatro dados dá para saber se o CDB tem FGC e quanto do limite já foi usado."
+        "explanation": "O CDB é depósito em banco associado: pode ter FGC. A cota do fundo não tem.",
+        "lesson": "Olhe cada produto e quem o emitiu. Uma cota de fundo não é depósito."
       },
       {
         "mechanic": "fin_inventor",
@@ -959,8 +959,8 @@
         "mechanic": "fin_inventor",
         "accepted": [[2, 0, 1]],
         "reason": -1,
-        "explanation": "A cota é a parte de cada investidor. O FII investe em imóveis. O Fiagro, no agronegócio.",
-        "lesson": "A política e os ativos distinguem os fundos. O último rendimento não garante o próximo."
+        "explanation": "O pedaço de Júlio é a cota. Aluguel de galpão é do FII. Colheita de soja é do Fiagro.",
+        "lesson": "O FII investe em imóveis. O Fiagro investe no campo. Quem compra uma cota tem um pedaço do fundo."
       },
       {
         "mechanic": "fin_inventor",
@@ -987,14 +987,14 @@
         "accepted": [[2, 1, 0]],
         "reason": -1,
         "explanation": "O BDR representa um ativo de fora. O ETF segue um índice. O índice só mede.",
-        "lesson": "Leia qual índice o fundo segue. Um BDR, por sua vez, representa outro ativo."
+        "lesson": "O índice só mostra um número. O ETF e o BDR são investimentos que dá para comprar."
       },
       {
         "mechanic": "fin_inventor",
-        "accepted": [[3, 0]],
+        "accepted": [[7, 1]],
         "reason": -1,
-        "explanation": "Este ETF segue títulos públicos. Nem todo ETF é de ações.",
-        "lesson": "A sigla ETF indica o tipo de fundo. O índice acompanhado informa a exposição da carteira."
+        "explanation": "A ação ficou em 10 dólares. Com o dólar mais caro, ela passou de R$ 50 para R$ 55.",
+        "lesson": "Quem tem BDR olha duas coisas: o preço da ação lá fora e o preço do dólar."
       },
       {
         "mechanic": "fin_inventor",
@@ -1021,7 +1021,7 @@
         "accepted": [[3, 6]],
         "reason": -1,
         "explanation": "Ganho de R$ 6 depois de reunir os valores.",
-        "lesson": "R$ 44 + R$ 5 = R$ 49. Tirando R$ 40 da compra e R$ 3 de custos, sobram R$ 6."
+        "lesson": "R$ 44 + R$ 5 − R$ 40 − R$ 3 = R$ 6. Com custos de R$ 1, seriam R$ 8."
       },
       {
         "mechanic": "fin_inventor",
@@ -1040,15 +1040,15 @@
         "mechanic": "fin_inventor",
         "accepted": [[2, 0, 1]],
         "reason": -1,
-        "explanation": "Acima de 8,5%, são 0,5% ao mês. Até 8,5%, são 70% da Selic.",
+        "explanation": "10% passa de 8,5%: são 0,5% ao mês. 6% não passa: são 70% de 6%, ou 4,2% ao ano.",
         "lesson": "Com a Selic em 8,5% exatos, vale a regra dos 70%. A TR entra nas duas."
       },
       {
         "mechanic": "fin_inventor",
-        "accepted": [[3, 0]],
+        "accepted": [[7, 1]],
         "reason": -1,
-        "explanation": "8,5% exatos entram na faixa “até 8,5%”. A conta usa 70% da meta ao ano.",
-        "lesson": "A palavra “até” inclui o próprio número. A TR também entra na remuneração."
+        "explanation": "8,5% exatos entram na faixa “até 8,5%”. O adicional é 70% da Selic.",
+        "lesson": "A palavra “até” inclui o próprio número. Depois, ainda se soma a TR."
       },
       {
         "mechanic": "fin_inventor",
@@ -1101,8 +1101,8 @@
         "mechanic": "fin_inventor",
         "accepted": [[5]],
         "reason": -1,
-        "explanation": "Depois do aporte, sobram R$ 295.",
-        "lesson": "Dos R$ 420 livres, R$ 125 vão para a meta. O restante pode atender a outras necessidades."
+        "explanation": "R$ 420 − R$ 295 = R$ 125. É o máximo para a meta.",
+        "lesson": "Dos R$ 420 livres, R$ 125 vão para a meta. Os outros R$ 295 atendem a outras necessidades."
       },
       {
         "mechanic": "fin_inventor",
@@ -1234,10 +1234,10 @@
       },
       {
         "mechanic": "fin_inventor",
-        "accepted": [[1, 1, 0]],
+        "accepted": [[2, 0]],
         "reason": -1,
-        "explanation": "Você separou os fatos da suposição.",
-        "lesson": "Na dívida, há compromisso de pagamento. Na participação, o investidor compartilha os resultados da empresa."
+        "explanation": "O plano A perdeu R$ 270. O plano B perdeu R$ 60.",
+        "lesson": "Dividir diminui o tombo. Não acaba com o risco."
       },
       {
         "mechanic": "fin_inventor",

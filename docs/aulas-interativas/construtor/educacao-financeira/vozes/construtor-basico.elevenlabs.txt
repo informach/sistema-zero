@@ -52,6 +52,12 @@
 
 [warm, playful voice] Observe em qual conta o ganho passa a render.
 
+[warm, playful voice] Cada ponto é o preço de um dia.
+
+[warm, playful voice] O ponto do dia 1 está na altura de R$ 6.
+
+[warm, playful voice] O do dia 2 está mais baixo, em R$ 5. Compare a altura dos pontos.
+
 [warm, playful voice] Toque na nota de dois reais.
 
 [warm, playful voice] A nota entrou no caixa. Agora acrescente uma moeda.
@@ -78,7 +84,7 @@
 
 [warm, playful voice] Envie um real.
 
-[warm, playful voice] O saldo de Leo aumentou. Envie mais um.
+[warm, playful voice] O saldo de Dedé aumentou. Envie mais um.
 
 [warm, playful voice] Agora devolva um real.
 
@@ -170,13 +176,289 @@
 
 [warm, playful voice] No exemplo, o todo é R$ 12, em quatro partes iguais.
 
+[warm, playful voice] No exemplo, a coleção tem 20 figurinhas, em quatro partes iguais.
+
+[warm, playful voice] No exemplo, o pão custa R$ 4. O pagamento foi com uma nota de R$ 10.
+
+[warm, playful voice] A nota entrou no troco. 4 mais 2 são 6. Agora ponha uma moeda.
+
+[warm, playful voice] 4 mais 3 são 7. Para tirar a moeda, toque nela no troco.
+
+[warm, playful voice] A moeda saiu. O preço e o troco, juntos, têm de dar o valor da nota.
+
+[warm, playful voice] No exemplo, a linha mostra o preço do pão em cinco dias.
+
 [warm, playful voice] No exemplo, há uma venda de picolés e um gasto com palitos.
 
 [warm, playful voice] No exemplo, o saldo foi de R$ 70 para R$ 45 e depois para R$ 65.
 
+[warm, playful voice] Troco
+
+[warm, playful voice] É o que volta quando você paga com mais do que o preço.
+
+[warm, playful voice] O pão de R$ 7 foi pago com R$ 10: voltam R$ 3. Antes do dinheiro, as pessoas trocavam coisas. Depois vieram as moedas, as notas, os cartões e o Pix.
+
+[warm, playful voice] Pix
+
+[warm, playful voice] É um jeito de mandar dinheiro de uma conta para outra na hora.
+
+[warm, playful voice] Debinha envia R$ 2. A conta dela perde R$ 2, e a de Dedé ganha R$ 2.
+
+[warm, playful voice] Necessidade e desejo
+
+[warm, playful voice] Necessidade é o que faz falta hoje. Desejo é o que seria bom ter.
+
+[warm, playful voice] No frio, o casaco é necessidade. O chaveiro novo é desejo.
+
+[warm, playful voice] Saldo
+
+[warm, playful voice] É o que sobra depois de somar as entradas e tirar as saídas.
+
+[warm, playful voice] Entraram R$ 9 e saíram R$ 2. O saldo é R$ 7.
+
+[warm, playful voice] Preço por unidade
+
+[warm, playful voice] É quanto custa cada um. Divida o preço do pacote pela quantidade.
+
+[warm, playful voice] 4 sucos por R$ 20: cada um sai por R$ 5.
+
+[warm, playful voice] Meta
+
+[warm, playful voice] É o valor que você quer juntar.
+
+[warm, playful voice] Faltam R$ 12, e você guarda R$ 3 por semana. São 4 semanas.
+
+[warm, playful voice] Porcentagem
+
+[warm, playful voice] É uma parte de cada 100.
+
+[warm, playful voice] 100% é o total inteiro. 50% é a metade. 25% é uma de quatro partes iguais.
+
+[warm, playful voice] Desconto
+
+[warm, playful voice] É o valor que sai do preço.
+
+[warm, playful voice] 10% de desconto em R$ 50: saem R$ 5, e você paga R$ 45.
+
+[warm, playful voice] Juros simples
+
+[warm, playful voice] Juros são um valor a mais, pago por quem usa o dinheiro de outra pessoa. Nos simples, a conta usa sempre o valor do começo.
+
+[warm, playful voice] R$ 100 a 3% ao mês: entram R$ 3 em cada mês.
+
+[warm, playful voice] Juros compostos
+
+[warm, playful voice] O ganho entra na conta e também passa a render.
+
+[warm, playful voice] R$ 100 a 3% viram R$ 103. Na rodada seguinte, os 3% são de R$ 103.
+
+[warm, playful voice] Parcela e fatura
+
+[warm, playful voice] Parcela é cada parte de uma compra paga aos poucos. Fatura é a conta do cartão de crédito: junta as compras do mês.
+
+[warm, playful voice] R$ 5 de entrada e 3 parcelas de R$ 10 dão R$ 35. Quem não paga a fatura inteira paga juros.
+
+[warm, playful voice] Inflação
+
+[warm, playful voice] É a alta geral dos preços. O mesmo dinheiro passa a comprar menos.
+
+[warm, playful voice] O pão, o ônibus e a luz subiram no ano: é inflação. Só o tomate subiu: ainda não é.
+
+[warm, playful voice] Selic
+
+[warm, playful voice] É a taxa básica de juros do Brasil. O Copom, um grupo do Banco Central, decide a meta dela.
+
+[warm, playful voice] Quando a Selic sobe, os empréstimos costumam ficar mais caros.
+
+[warm, playful voice] PIB
+
+[warm, playful voice] É a soma do que foi produzido em um lugar, em um tempo, e está pronto para usar.
+
+[warm, playful voice] A vila fez R$ 20 de bolos e R$ 10 de consertos. O PIB é R$ 30. A farinha já está no preço do bolo.
+
+[warm, playful voice] Orçamento
+
+[warm, playful voice] É o plano do dinheiro: quanto usar e quanto guardar.
+
+[warm, playful voice] De 10 moedas: 4 para o lanche, 5 para o passeio e 1 livre.
+
+[warm, playful voice] Liquidez
+
+[warm, playful voice] É conseguir usar o dinheiro na hora em que você precisa.
+
+[warm, playful voice] O dinheiro da conta sai hoje. O de um título pode sair só no mês que vem.
+
+[warm, playful voice] Renda fixa
+
+[warm, playful voice] Você empresta dinheiro, e a regra do ganho é combinada antes.
+
+[warm, playful voice] Prefixada: a taxa já está escrita. Pós-fixada: segue uma taxa que muda. Híbrida: junta as duas.
+
+[warm, playful voice] Índice
+
+[warm, playful voice] É um número que mede uma coisa ao longo do tempo.
+
+[warm, playful voice] IPCA: os preços que as famílias pagam. IGP-M: preços do atacado, das lojas e das obras. CDI: os juros que um banco cobra de outro.
+
+[warm, playful voice] Poupar
+
+[warm, playful voice] É guardar uma parte do dinheiro para depois.
+
+[warm, playful voice] Você pode guardar para uma compra, para uma reserva de emergência ou na caderneta de poupança, que paga um rendimento.
+
+[warm, playful voice] Título
+
+[warm, playful voice] É um papel que mostra quem pegou dinheiro emprestado e tem de devolver com juros.
+
+[warm, playful voice] Título público: você empresta ao governo. CDB: ao banco. Debênture: a uma empresa.
+
+[warm, playful voice] CDB
+
+[warm, playful voice] Você empresta dinheiro ao banco, e ele devolve com juros.
+
+[warm, playful voice] A corretora mostra a oferta, como uma loja. Quem deve é o banco que fez o CDB.
+
+[warm, playful voice] FGC
+
+[warm, playful voice] É um fundo que devolve o dinheiro, até um limite, se o banco quebrar.
+
+[warm, playful voice] Vale para conta, poupança e CDB. Não vale para ações.
+
+[warm, playful voice] Sócio e credor
+
+[warm, playful voice] Sócio é dono de uma parte da empresa. Credor emprestou dinheiro e tem a receber.
+
+[warm, playful voice] Dividendo é a parte do lucro que a empresa paga aos sócios.
+
+[warm, playful voice] Bolsa
+
+[warm, playful voice] É onde as ações são compradas e vendidas. A bolsa do Brasil se chama B3.
+
+[warm, playful voice] Antes havia várias, como a do Rio e a de São Paulo. Elas se juntaram até virar a B3. O Ibovespa mede como andam as ações mais negociadas.
+
+[warm, playful voice] Golpe
+
+[warm, playful voice] É uma mentira para pegar o seu dinheiro ou os seus dados.
+
+[warm, playful voice] Os sinais são pressa, segredo, ganho fácil e pedido de senha ou código.
+
+[warm, playful voice] Entrada e saída
+
+[warm, playful voice] Entrada é o dinheiro que chega. Saída é o dinheiro que vai embora.
+
+[warm, playful voice] Vender um suco é entrada. Comprar copos é saída.
+
+[warm, playful voice] Quem fiscaliza
+
+[warm, playful voice] Fiscalizar é conferir se as regras são seguidas.
+
+[warm, playful voice] O Banco Central fiscaliza os bancos. A CVM fiscaliza o mercado de ações e de fundos. A B3 organiza as compras e as vendas.
+
+[warm, playful voice] TR, CDI e IPCA
+
+[warm, playful voice] O IPCA diz quanto os preços subiram. O CDI mostra os juros que os bancos cobram entre si. A TR entra na conta da poupança.
+
+[warm, playful voice] Um título de 100% do CDI rende o mesmo que o CDI. Se o CDI cai, o rendimento cai junto.
+
+[warm, playful voice] Aniversário da poupança
+
+[warm, playful voice] É o dia em que o depósito completa mais um mês. O rendimento entra nesse dia.
+
+[warm, playful voice] Depósito no dia 5: o rendimento entra no dia 5 do mês seguinte.
+
+[warm, playful voice] Tesouro Direto
+
+[warm, playful voice] É por onde as pessoas emprestam dinheiro ao governo federal.
+
+[warm, playful voice] Tesouro Selic: segue a taxa básica. Prefixado: a taxa já vem escrita. IPCA+: a inflação mais uma taxa fixa.
+
+[warm, playful voice] Educa+ e RendA+
+
+[warm, playful voice] São títulos do Tesouro que pagam um valor todo mês.
+
+[warm, playful voice] Educa+: 5 anos, para ajudar nos estudos. RendA+: 20 anos, para a aposentadoria.
+
+[warm, playful voice] Resgate
+
+[warm, playful voice] É pedir de volta o dinheiro que estava em um título.
+
+[warm, playful voice] Cada título tem os seus dias e os seus horários. Dia útil é dia de trabalho: de segunda a sexta, sem feriado.
+
+[warm, playful voice] LCI e LCA
+
+[warm, playful voice] Você empresta dinheiro a um banco.
+
+[warm, playful voice] Na LCI, o crédito é de casas e prédios. Na LCA, o crédito é do campo.
+
+[warm, playful voice] Cooperativa
+
+[warm, playful voice] Guarda dinheiro e empresta, como o banco. Os donos são os próprios clientes.
+
+[warm, playful voice] RDC é o recibo da cooperativa. RDB é o do banco. O FGCoop protege os depósitos das cooperativas, até um limite.
+
+[warm, playful voice] Cobertura
+
+[warm, playful voice] É o que a proteção do FGC alcança.
+
+[warm, playful voice] Faça três perguntas: que produto é? Quem emitiu? O valor cabe no limite?
+
+[warm, playful voice] Fundo e cota
+
+[warm, playful voice] Muitas pessoas juntam dinheiro e compram coisas juntas. Cada parte se chama cota.
+
+[warm, playful voice] FII: fundo de prédios, lojas e outros imóveis. Fiagro: fundo do campo.
+
+[warm, playful voice] ETF e BDR
+
+[warm, playful voice] ETF é um fundo que segue um índice. BDR é um papel vendido no Brasil que acompanha um investimento de fora.
+
+[warm, playful voice] Com uma cota de ETF, você segue muitas ações de uma vez.
+
+[warm, playful voice] Ganho e perda
+
+[warm, playful voice] É quanto sobrou ou faltou depois de vender.
+
+[warm, playful voice] Venda mais dividendo, menos compra e custos. Se faltar, foi perda.
+
+[warm, playful voice] Destino
+
+[warm, playful voice] É para onde vai cada parte do dinheiro.
+
+[warm, playful voice] De 9 moedas, 4 pagam o lanche e 3 ficam guardadas. Sobram 2 livres.
+
+[warm, playful voice] Base
+
+[warm, playful voice] É o valor usado para calcular os juros.
+
+[warm, playful voice] Nos juros simples, a base não muda. Nos compostos, ela cresce a cada rodada.
+
+[warm, playful voice] Poder de compra
+
+[warm, playful voice] É quanto o seu dinheiro consegue comprar.
+
+[warm, playful voice] Se o preço sobe mais do que o dinheiro, você compra menos.
+
+[warm, playful voice] Prazo
+
+[warm, playful voice] É o último dia para fazer alguma coisa.
+
+[warm, playful voice] A conta vence no dia 8, e o dinheiro sai no dia 9: chegou tarde.
+
+[warm, playful voice] Preço total
+
+[warm, playful voice] É tudo o que você paga: os produtos mais a entrega.
+
+[warm, playful voice] Um livro de R$ 12 com R$ 5 de entrega custa R$ 17.
+
+[warm, playful voice] Diversificar
+
+[warm, playful voice] É dividir o dinheiro em lugares diferentes.
+
+[warm, playful voice] Se um deles cai, os outros podem segurar. O tombo fica menor, mas o risco não acaba.
+
 [warm, playful voice] Escolha uma atividade no mapa. Cada uma tem três estrelas. Você pode começar por qualquer uma.
 
-[warm, playful voice] Lia vai desenhar. Escolha o que ela precisa.
+[warm, playful voice] Debinha vai desenhar. Escolha o que ela precisa.
 
 [warm, playful voice] No exemplo, o pão custa seis reais.
 
@@ -194,7 +476,7 @@
 
 [warm, playful voice] Sobrou uma resposta. Leia por que ela combina com o caso.
 
-[warm, playful voice] Primeiro pagamento certo. Agora use outra combinação de peças.
+[warm, playful voice] Primeiro troco certo. Agora monte com outras peças.
 
 [warm, playful voice] Na feira, pague R$ 4 pela maçã. Não precisa de troco.
 
@@ -202,7 +484,7 @@
 
 [warm, playful voice] Duas moedas de um real valem o mesmo que uma nota de dois.
 
-[warm, playful voice] A troca deu certo. O dinheiro no caixa vale exatamente o preço do produto.
+[warm, playful voice] Você entregou R$ 4, o preço da maçã. A troca deu certo, sem troco.
 
 [warm, playful voice] O dinheiro permite trocar um valor pelo produto.
 
@@ -210,51 +492,55 @@
 
 [warm, playful voice] Comece com a maior nota que cabe no preço.
 
+[warm, playful voice] Suas peças somam R$ 7, o preço do pão. A troca deu certo.
+
 [warm, playful voice] Notas diferentes podem formar o mesmo valor.
 
-[warm, playful voice] O mesmo suco custa R$ 11 ou R$ 9. Pague o menor preço de dois jeitos.
+[warm, playful voice] O suco custa R$ 11. Debinha pagou com uma nota de R$ 20. Monte o troco dela de dois jeitos.
 
-[warm, playful voice] Monte um pagamento. Confira e tente outra combinação.
+[warm, playful voice] Toque no dinheiro para montar o troco. Confira e monte de outro jeito.
 
-[warm, playful voice] Você pode trocar uma nota de dois por duas moedas de um.
+[warm, playful voice] Conte de 11 até 20. É isso que volta para Debinha.
 
-[warm, playful voice] Você pagou o menor preço com duas combinações diferentes.
+[warm, playful voice] De 11 até 20 faltam 9. O troco é R$ 9, e dá para montar com peças diferentes.
 
-[warm, playful voice] Trocar notas por moedas muda as peças, mas mantém o total.
+[warm, playful voice] R$ 11 + R$ 9 = R$ 20. O preço mais o troco dá o valor da nota.
 
-[warm, playful voice] Agora imagine outra carteira, com só R$ 8. Dá para levar o suco de R$ 9?
+[warm, playful voice] Debinha quer conferir se o troco está certo. Que conta ela pode fazer?
 
-[warm, playful voice] Sim, pois escolhi o suco mais barato.
+[warm, playful voice] Somar o preço e o troco. Tem de dar R$ 20.
 
-[warm, playful voice] Ainda falta R$ 1, mesmo trocando as notas.
+[warm, playful voice] Somar a nota e o troco. Tem de dar R$ 11.
 
-[warm, playful voice] Sim, se eu usar nove peças de qualquer valor.
+[warm, playful voice] Ver se o troco é igual ao preço.
 
-[warm, playful voice] Conte até 9. Os R$ 8 chegam lá?
+[warm, playful voice] O preço e o troco, juntos, têm de dar quanto?
 
-[warm, playful voice] Ainda não. Conte até 9. Os R$ 8 chegam lá?
+[warm, playful voice] Ainda não. O preço e o troco, juntos, têm de dar quanto?
 
-[warm, playful voice] Envie R$ 3 da conta de Lia para a de Leo por Pix.
+[warm, playful voice] Envie R$ 3 da conta de Debinha para a de Dedé por Pix.
 
 [warm, playful voice] Transfira um real por vez. Observe as duas contas.
 
-[warm, playful voice] Cada real que sai de Lia entra na conta de Leo. O total das duas contas se mantém.
+[warm, playful voice] Cada real que sai de Debinha entra na conta de Dedé. O total das duas contas se mantém.
 
-[warm, playful voice] Lia enviou R$ 3. Juntos, os dois ainda têm R$ 10.
+[warm, playful voice] Debinha enviou R$ 3. Juntos, os dois ainda têm R$ 10.
 
 [warm, playful voice] O Pix mudou os saldos das duas contas.
 
-[warm, playful voice] Lia quer deixar as duas contas com o mesmo saldo.
+[warm, playful voice] Debinha quer deixar as duas contas com o mesmo saldo.
 
-[warm, playful voice] Lia enviou R$ 4. Juntos, os dois ainda têm R$ 16.
+[warm, playful voice] Debinha enviou R$ 4. Juntos, os dois ainda têm R$ 16.
 
-[warm, playful voice] Depois do Pix, Leo precisa ter R$ 11. Quanto Lia deve enviar?
+[warm, playful voice] A diferença era de R$ 8. Com metade dela, R$ 4, as duas contas ficam com R$ 8.
 
-[warm, playful voice] Lia enviou R$ 5. Juntos, os dois ainda têm R$ 22.
+[warm, playful voice] Depois do Pix, Dedé precisa ter R$ 11. Quanto Debinha deve enviar?
+
+[warm, playful voice] Debinha enviou R$ 5. Juntos, os dois ainda têm R$ 22.
 
 [warm, playful voice] A conta guarda o dinheiro. O Pix transfere.
 
-[warm, playful voice] O Pix já terminou. Onde fica guardado o saldo de Lia?
+[warm, playful voice] O Pix já terminou. Onde fica guardado o saldo de Debinha?
 
 [warm, playful voice] Na conta dela. O Pix só leva o dinheiro.
 
@@ -340,6 +626,8 @@
 
 [warm, playful voice] O caixa terminou o dia com R$ 10.
 
+[warm, playful voice] R$ 20 − R$ 7 − R$ 3 = R$ 10. As frutas também saíram do caixa.
+
 [warm, playful voice] O caixa começou o dia zerado. Um dos recibos é de ontem. Quanto o caixa fez só hoje?
 
 [warm, playful voice] O caixa terminou o dia com R$ 11.
@@ -408,6 +696,8 @@
 
 [warm, playful voice] Na semana 3 já dá para comprar. Sobra R$ 0.
 
+[warm, playful voice] Faltavam R$ 12. Guardando R$ 4 por semana, são 3 semanas.
+
 [warm, playful voice] Já há R$ 8 para a bicicleta de brinquedo de R$ 25. Guarde R$ 5 por semana.
 
 [warm, playful voice] Na semana 4 já dá para comprar. Sobra R$ 3.
@@ -436,21 +726,25 @@
 
 [warm, playful voice] A fração depende do total que foi dividido.
 
-[warm, playful voice] Separe 50% das 12 moedas.
-
-[warm, playful voice] R$ 6 de R$ 12 correspondem a 50%.
-
 [warm, playful voice] Separe 25% das 16 moedas.
 
 [warm, playful voice] R$ 4 de R$ 16 correspondem a 25%.
 
-[warm, playful voice] 25 de cada 100 é o mesmo que 1 de cada 4.
+[warm, playful voice] 25% é uma de quatro partes iguais.
 
-[warm, playful voice] Qual escrita também representa 25% do total?
+[warm, playful voice] Separe 75% das 20 moedas.
 
-[warm, playful voice] O total inteiro, ou 1.
+[warm, playful voice] 50% é metade. 25% é uma de quatro partes iguais. Quantos quartos formam 75%?
+
+[warm, playful voice] R$ 15 de R$ 20 correspondem a 75%.
+
+[warm, playful voice] 75 de cada 100 é o mesmo que 3 de cada 4.
+
+[warm, playful voice] Qual escrita também representa 75% do total?
 
 [warm, playful voice] Um quarto, ou 0,25.
+
+[warm, playful voice] Três quartos, ou 0,75.
 
 [warm, playful voice] Metade, ou 0,50.
 
@@ -467,6 +761,8 @@
 [warm, playful voice] Depois do desconto de 25% em R$ 40, marque o preço que fica.
 
 [warm, playful voice] R$ 40 − R$ 10 = R$ 30. Esse é o preço final.
+
+[warm, playful voice] Quem tira um quarto fica com três quartos. Três quartos de R$ 40 são R$ 30.
 
 [warm, playful voice] O preço caiu de R$ 60 para R$ 30. Agora sobe 50%. Marque o aumento sobre o preço novo.
 
@@ -496,9 +792,11 @@
 
 [warm, playful voice] A taxa sempre incide sobre o valor inicial.
 
-[warm, playful voice] O saldo começou em R$ 200. Juros simples de 5% por rodada. Qual é a base da 2ª rodada?
+[warm, playful voice] O saldo começou em R$ 200. Juros simples de 5% por rodada. Qual é a base da 3ª rodada?
 
-[warm, playful voice] Saldo de R$ 210 mais R$ 10 de juros. Agora há R$ 220.
+[warm, playful voice] Saldo de R$ 220 mais R$ 10 de juros. Agora há R$ 230.
+
+[warm, playful voice] 5% de R$ 200 são R$ 10. O ganho da 3ª rodada é igual ao da 1ª.
 
 [warm, playful voice] O saldo começou em R$ 400. Juros simples de 10% por rodada. Qual é a base da 3ª rodada?
 
@@ -518,15 +816,17 @@
 
 [warm, playful voice] Ainda não. Some um ganho para cada rodada. São três rodadas.
 
+[warm, playful voice] O saldo começou em R$ 100. Juros compostos de 20% por rodada. Qual é a base da 2ª rodada?
+
+[warm, playful voice] Saldo de R$ 120 mais R$ 24 de juros. Agora há R$ 144.
+
+[warm, playful voice] O saldo atualizado vira a nova base.
+
 [warm, playful voice] O saldo começou em R$ 50. Juros compostos de 10% por rodada. Qual é a base da 2ª rodada?
 
 [warm, playful voice] Saldo de R$ 55 mais R$ 5,50 de juros. Agora há R$ 60,50.
 
-[warm, playful voice] O saldo atualizado vira a nova base.
-
-[warm, playful voice] O saldo começou em R$ 100. Juros compostos de 20% por rodada. Qual é a base da 2ª rodada?
-
-[warm, playful voice] Saldo de R$ 120 mais R$ 24 de juros. Agora há R$ 144.
+[warm, playful voice] 10% de R$ 55 são R$ 5,50. Na 1ª rodada, eram R$ 5.
 
 [warm, playful voice] O saldo começou em R$ 200. Juros compostos de 10% por rodada. Qual é a base da 3ª rodada?
 
@@ -554,11 +854,13 @@
 
 [warm, playful voice] O total parcelado é R$ 24. São R$ 2 a mais que à vista.
 
-[warm, playful voice] O compromisso inclui todas as parcelas e a entrada.
+[warm, playful voice] 3 × R$ 8 = R$ 24. Olhe o total, e não só a parcela.
 
 [warm, playful voice] Compare R$ 40 à vista com R$ 4 de entrada e 4 parcelas de R$ 9.
 
 [warm, playful voice] O total parcelado é R$ 40. É o mesmo valor à vista.
+
+[warm, playful voice] R$ 4 + 4 × R$ 9 = R$ 40. A entrada também conta no total.
 
 [warm, playful voice] Compare R$ 64 à vista com R$ 10 de entrada e 5 parcelas de R$ 12.
 
@@ -674,11 +976,11 @@
 
 [warm, playful voice] Ainda não. A Selic é a taxa básica. Que outros juros ela costuma puxar?
 
-[warm, playful voice] A referência de juros da economia.
+[warm, playful voice] Caiu de 10% para 9% ao ano depois da reunião.
 
 [warm, playful voice] O grupo que se reúne para decidir.
 
-[warm, playful voice] A instituição responsável pela política monetária.
+[warm, playful voice] Cuida do dinheiro do país e é chamado de banco dos bancos.
 
 [warm, playful voice] A vila fez a conta do que produziu neste ano. Em qual ficha fica o pão?
 
@@ -746,9 +1048,19 @@
 
 [warm, playful voice] Moeda guardada não está mais livre para gastar.
 
-[warm, playful voice] Separe 3 moedas para o lanche e guarde 5 para o passeio.
+[warm, playful voice] Você tem 12 moedas. Use um quarto delas no lanche e guarde metade das 12 para o passeio.
 
-[warm, playful voice] Separe 4 moedas para o lanche e guarde pelo menos 6 para o passeio.
+[warm, playful voice] Para achar um quarto de 12, divida 12 por 4. Para a metade, divida por 2.
+
+[warm, playful voice] Um quarto de 12 é 3. Metade de 12 é 6. Sobraram 3 moedas livres.
+
+[warm, playful voice] Um quarto mais metade são três quartos. Sobra livre um quarto das moedas.
+
+[warm, playful voice] O lanche custa 4 moedas. No passeio, cada ingresso custa 3, e você vai com Dedé. Pague o lanche e guarde o bastante para os dois ingressos.
+
+[warm, playful voice] Quanto custam dois ingressos? Esse é o mínimo para guardar.
+
+[warm, playful voice] O lanche levou 4 moedas. Dois ingressos custam 6, e você guardou o bastante.
 
 [warm, playful voice] Antes de olhar o ganho, veja o dia em que você vai precisar do dinheiro.
 
@@ -814,6 +1126,8 @@
 
 [warm, playful voice] O cartão diz 6% ao ano até o vencimento. Que regra é essa?
 
+[warm, playful voice] Escolha uma ficha e toque onde ela combina. Palavra nova? Abra o Caderno (o livro azul).
+
 [warm, playful voice] Na renda fixa, a regra é acertada no início. Se ela segue um índice, o valor final ainda pode variar.
 
 [warm, playful voice] Isso! A taxa já está escrita: 6% ao ano. É prefixada.
@@ -832,7 +1146,7 @@
 
 [warm, playful voice] Na híbrida, uma parte muda e a outra fica parada.
 
-[warm, playful voice] Inflação mais uma taxa fixa.
+[warm, playful voice] Rende a inflação do ano mais 4%.
 
 [warm, playful voice] Rende 100% do CDI, a taxa entre os bancos.
 
@@ -862,7 +1176,7 @@
 
 [warm, playful voice] O ganho acompanha uma taxa que pode mudar.
 
-[warm, playful voice] A pesquisa olhou a comida e o transporte das famílias. Que índice é esse?
+[warm, playful voice] O jornal quer saber quanto subiu o que as pessoas compram no mês. Que índice mostra isso?
 
 [warm, playful voice] IPCA e IGP-M medem preços de formas diferentes. O CDI é uma referência de juros.
 
@@ -870,7 +1184,7 @@
 
 [warm, playful voice] Ele é o índice oficial da inflação no Brasil.
 
-[warm, playful voice] Alimentação e transporte das famílias.
+[warm, playful voice] A pesquisa olhou o preço do arroz, do ônibus e da conta de luz.
 
 [warm, playful voice] IPCA. Preços no consumo das famílias.
 
@@ -936,27 +1250,27 @@
 
 [warm, playful voice] Meta. Para que guardar.
 
-[warm, playful voice] De 12 moedas, use 4 no lanche e poupe pelo menos 6 para o passeio.
+[warm, playful voice] Das 15 moedas, use 5 no lanche. Guarde pelo menos 8 na reserva de emergência.
 
-[warm, playful voice] Poupar é reservar dinheiro. O cofrinho mostra esse hábito, mesmo sem uma conta no banco.
+[warm, playful voice] O lanche leva 5 moedas. Das que sobraram, quantas vão para o cofrinho?
 
-[warm, playful voice] Você poupou para uma meta. A caderneta de poupança é um produto que pode ser usado para guardar dinheiro.
+[warm, playful voice] Você pagou o lanche e guardou pelo menos 8 moedas para uma emergência.
 
-[warm, playful voice] Na caderneta, o banco paga um rendimento. No cofrinho, ninguém paga.
+[warm, playful voice] Reserva de emergência é o dinheiro guardado para um gasto que ninguém esperava.
 
-[warm, playful voice] E se as moedas guardadas ficassem no cofrinho, e não na caderneta? Elas renderiam?
+[warm, playful voice] Depois aparecem três gastos. Qual deles é para a reserva de emergência?
 
-[warm, playful voice] Sim. Toda moeda ganha juros em casa.
+[warm, playful voice] Um jogo que entrou em promoção.
 
-[warm, playful voice] Não. Elas ficam guardadas, mas não rendem.
+[warm, playful voice] O conserto dos óculos, que quebraram hoje.
 
-[warm, playful voice] Sim. Guardar e aplicar são sempre iguais.
+[warm, playful voice] O lanche de todos os dias.
 
-[warm, playful voice] Quem paga o rendimento da caderneta é o banco. E no cofrinho, quem pagaria?
+[warm, playful voice] Qual destes gastos ninguém esperava?
 
-[warm, playful voice] Ainda não. Quem paga o rendimento da caderneta é o banco. E no cofrinho, quem pagaria?
+[warm, playful voice] Ainda não. Qual destes gastos ninguém esperava?
 
-[warm, playful voice] A família comprou um título federal. Quem deve devolver o dinheiro?
+[warm, playful voice] Júlio comprou um título público. Quem deve devolver o dinheiro dele?
 
 [warm, playful voice] Num título público federal, você empresta ao governo federal. O Tesouro Nacional assume a dívida.
 
@@ -964,7 +1278,7 @@
 
 [warm, playful voice] Título público é um empréstimo para o governo.
 
-[warm, playful voice] A família comprou um título federal.
+[warm, playful voice] Júlio emprestou R$ 50 ao governo do Brasil.
 
 [warm, playful voice] Tesouro Nacional. Emite títulos públicos federais.
 
@@ -976,9 +1290,9 @@
 
 [warm, playful voice] Para saber quem paga, veja quem emitiu o título.
 
-[warm, playful voice] Helena comprou um CDB do Banco Sol.
+[warm, playful voice] Helena emprestou R$ 100 ao Banco Sol e vai receber de volta com juros.
 
-[warm, playful voice] Uma fábrica emitiu uma debênture.
+[warm, playful voice] A fábrica Lua pegou dinheiro emprestado de muitas pessoas para comprar máquinas.
 
 [warm, playful voice] Banco. A dívida dele pode ser um CDB.
 
@@ -1004,9 +1318,9 @@
 
 [warm, playful voice] Ainda não. Vender o título não é pegar emprestado. De quem é a dívida?
 
-[warm, playful voice] Uma dívida do governo federal.
+[warm, playful voice] O Brasil pegou dinheiro emprestado para construir uma estrada.
 
-[warm, playful voice] O dono da dívida de um certificado de depósito bancário.
+[warm, playful voice] Júlio comprou um CDB de R$ 500.
 
 [warm, playful voice] Uma loja pegou dinheiro emprestado com muitas pessoas.
 
@@ -1040,19 +1354,19 @@
 
 [warm, playful voice] Isso! A corretora liga, a investidora empresta e o banco emissor devolve.
 
-[warm, playful voice] Quem recebe o depósito é quem devolve. O recibo da cooperativa se chama RDC.
+[warm, playful voice] R$ 125 − R$ 110 = R$ 15. O banco junta o dinheiro de quem guarda e empresta a quem precisa.
 
-[warm, playful voice] E se Helena tivesse guardado o dinheiro em uma cooperativa, e não no banco? Quem teria de devolver?
+[warm, playful voice] Helena emprestou R$ 100 ao banco e vai receber R$ 110. O banco emprestou os R$ 100 a Júlio, que vai pagar R$ 125. Quanto fica com o banco?
 
-[warm, playful voice] O banco que fez o CDB.
+[warm, playful voice] R$ 25, tudo o que Júlio paga a mais.
 
-[warm, playful voice] O aplicativo da corretora.
+[warm, playful voice] R$ 10, os juros de Helena.
 
-[warm, playful voice] A cooperativa que recebeu o dinheiro.
+[warm, playful voice] R$ 15, a diferença entre os dois.
 
-[warm, playful voice] Quem recebe o depósito fica com a dívida. Quem recebeu agora?
+[warm, playful voice] Do que Júlio paga, tire o que o banco deve a Helena.
 
-[warm, playful voice] Ainda não. Quem recebe o depósito fica com a dívida. Quem recebeu agora?
+[warm, playful voice] Ainda não. Do que Júlio paga, tire o que o banco deve a Helena.
 
 [warm, playful voice] Ligou o cliente ao banco que emitiu o CDB.
 
@@ -1184,9 +1498,9 @@
 
 [warm, playful voice] Medir e investir são coisas diferentes.
 
-[warm, playful voice] Qual índice apareceu no jornal da bolsa brasileira?
+[warm, playful voice] O jornal disse que as ações mais negociadas subiram 2% hoje.
 
-[warm, playful voice] Várias pessoas investem juntas em cotas.
+[warm, playful voice] Mil pessoas juntaram dinheiro para comprar ações juntas.
 
 [warm, playful voice] Fundo. Reúne recursos em uma carteira.
 
@@ -1278,6 +1592,8 @@
 
 [warm, playful voice] A turma gastou R$ 13. O sinal de menos nos recibos indica saída.
 
+[warm, playful voice] R$ 9 + R$ 4 = R$ 13. A venda de sucos é entrada e fica de fora.
+
 [warm, playful voice] Quais movimentos mostram o saldo de hoje, se a turma começou com zero?
 
 [warm, playful voice] O caixa terminou o dia com R$ 15.
@@ -1304,21 +1620,21 @@
 
 [warm, playful voice] CVM quer dizer Comissão de Valores Mobiliários.
 
-[warm, playful voice] Quem fiscaliza ofertas públicas de ações?
+[warm, playful voice] A fábrica Lua vai vender pedacinhos dela a muita gente. Quem fiscaliza?
 
 [warm, playful voice] CVM. Fiscaliza o mercado de ações e de fundos.
 
 [warm, playful voice] Banco Central. Supervisão de bancos.
 
-[warm, playful voice] Uma dúvida é sobre a bolsa. A outra é sobre os bancos. Quem cuida de cada uma?
+[warm, playful voice] Uma dúvida é sobre a bolsa. A outra é sobre um banco. Quem cuida de cada uma?
 
 [warm, playful voice] Isso! As ações são negociadas na B3. Quem acompanha os bancos é o Banco Central.
 
 [warm, playful voice] Cada instituição cuida de um assunto.
 
-[warm, playful voice] Onde as ações são negociadas?
+[warm, playful voice] Em que lugar as ações são compradas e vendidas?
 
-[warm, playful voice] Quem acompanha o funcionamento dos bancos?
+[warm, playful voice] O Banco Sol seguiu as regras e tem dinheiro para pagar os clientes?
 
 [warm, playful voice] B3. Opera a bolsa brasileira.
 
@@ -1342,27 +1658,29 @@
 
 [warm, playful voice] Ainda não. Olhe o assunto, e não o lugar. O que está sendo vendido?
 
-[warm, playful voice] Qual instituição organiza o ambiente da bolsa?
+[warm, playful voice] Helena comprou uma ação. Quem organizou essa negociação?
 
-[warm, playful voice] Quem fiscaliza instituições bancárias?
+[warm, playful voice] O Banco Lua abriu contas novas. Quem confere se ele segue as regras?
 
-[warm, playful voice] Quem supervisiona fundos de investimento?
+[warm, playful voice] Mil pessoas juntaram dinheiro para investir. Quem confere se tudo foi feito certo?
 
-[warm, playful voice] A regra da aplicação cita a Taxa Referencial. Qual é a sigla?
+[warm, playful voice] A caderneta de poupança soma uma taxa ao rendimento do mês. Qual é a sigla dela?
 
-[warm, playful voice] CDI é a taxa entre os bancos. IPCA é a inflação das famílias. TR é a Taxa Referencial, usada na conta da poupança.
+[warm, playful voice] O CDI mostra os juros que um banco cobra de outro. A poupança usa outra taxa.
 
 [warm, playful voice] Isso! TR é a Taxa Referencial. Ela entra na conta da poupança.
 
 [warm, playful voice] Cada sigla aponta para uma regra diferente.
 
-[warm, playful voice] A regra cita a Taxa Referencial.
+[warm, playful voice] O banco paga 0,5% ao mês mais esta taxa.
 
-[warm, playful voice] TR. Entra na conta da poupança.
+[warm, playful voice] TR. Taxa Referencial.
 
-[warm, playful voice] CDI. Referência de juros.
+[warm, playful voice] CDI. Taxa entre os bancos.
 
 [warm, playful voice] Uma regra olha os juros entre os bancos. A outra olha os preços. Qual é a sigla de cada uma?
+
+[warm, playful voice] Cada bilhete fala de juros entre bancos ou de preços?
 
 [warm, playful voice] Isso! O CDI é a taxa entre os bancos. O IPCA acompanha os preços.
 
@@ -1370,11 +1688,13 @@
 
 [warm, playful voice] Este CDB rende 100% da taxa que os bancos cobram entre si.
 
-[warm, playful voice] O contrato acompanha preços para as famílias.
+[warm, playful voice] O aluguel sobe junto com o preço da comida, da luz e do ônibus.
 
-[warm, playful voice] IPCA. Inflação ao consumidor.
+[warm, playful voice] IPCA. Inflação das famílias.
 
 [warm, playful voice] Agora são três regras. Que sigla cada uma acompanha?
+
+[warm, playful voice] Um bilhete fala de juros entre bancos, outro de preços e outro da poupança.
 
 [warm, playful voice] Isso! O CDI fala de juros, o IPCA fala de preços e a TR entra na poupança.
 
@@ -1392,11 +1712,11 @@
 
 [warm, playful voice] Ainda não. O que o IPCA mede? E a TR, entra em qual conta?
 
-[warm, playful voice] A aplicação rende 90% da taxa entre bancos.
+[warm, playful voice] A aplicação rende 90% dos juros que um banco cobra de outro.
 
-[warm, playful voice] A correção segue a inflação oficial do Brasil.
+[warm, playful voice] O prêmio aumenta todo ano, igual ao custo de vida.
 
-[warm, playful voice] A poupança rende 0,5% ao mês mais esta taxa.
+[warm, playful voice] Dedé tem uma caderneta. O que o banco soma aos 0,5% do mês?
 
 [warm, playful voice] O depósito faz aniversário no dia 12 de cada mês. O dinheiro saiu no dia 10. O rendimento já tinha chegado?
 
@@ -1446,21 +1766,23 @@
 
 [warm, playful voice] Ainda não. No dia 10, o mês do depósito já estava completo?
 
-[warm, playful voice] Um título do Tesouro segue a Selic. Descubra qual é.
+[warm, playful voice] O Copom mudou a taxa básica, e um título passou a render outro valor. Qual é ele?
 
-[warm, playful voice] Leia o combinado para o vencimento. Vender antes pode mudar o resultado.
+[warm, playful voice] Um dos títulos já nasce com a taxa escrita. O outro segue os juros do país.
 
 [warm, playful voice] Isso! O Tesouro Selic acompanha a taxa básica.
 
 [warm, playful voice] Se a Selic muda, o rendimento dele muda junto.
 
-[warm, playful voice] Segue a Selic ao longo do tempo.
+[warm, playful voice] Os juros do Brasil subiram, e o rendimento deste título subiu junto.
 
 [warm, playful voice] Tesouro Selic. Acompanha a taxa básica.
 
 [warm, playful voice] Tesouro Prefixado. Taxa anual definida.
 
 [warm, playful voice] Um título combina 8% ao ano. O outro segue os preços. Qual é qual?
+
+[warm, playful voice] Leia o combinado para o vencimento. Vender antes pode mudar o resultado.
 
 [warm, playful voice] Isso! Taxa de 8% já conhecida é o Prefixado. Preços mais 4% é o IPCA+.
 
@@ -1492,11 +1814,11 @@
 
 [warm, playful voice] Ainda não. O combinado vale para o fim. Antes disso, o preço fica parado?
 
-[warm, playful voice] A referência de juros é a taxa básica.
+[warm, playful voice] Quando o Copom muda os juros, o rendimento muda também.
 
-[warm, playful voice] Combina correção pela inflação e juros fixos.
+[warm, playful voice] Protege do aumento dos preços e ainda paga 4% ao ano.
 
-[warm, playful voice] A taxa é conhecida desde a compra.
+[warm, playful voice] No dia da compra, já se sabe a taxa até o fim.
 
 [warm, playful voice] Uma pessoa quer uma renda para estudar por 60 meses. Qual título combina?
 
@@ -1512,15 +1834,15 @@
 
 [warm, playful voice] RendA+. 20 anos de renda mensal.
 
-[warm, playful voice] Um plano paga por 240 meses. O outro ainda nem começou a pagar. Qual ficha é de cada um?
+[warm, playful voice] Vovó se aposentou: parou de trabalhar. Que título paga a renda dela? E como se chama a espera antes de pagar?
 
-[warm, playful voice] Isso! 240 meses são 20 anos: é o RendA+. Antes de pagar, o título só junta dinheiro.
+[warm, playful voice] Isso! Dos 60 aos 80 são 20 anos: é o RendA+. Antes de pagar, o título só junta dinheiro.
 
-[warm, playful voice] Esse tempo de juntar se chama acumulação.
+[warm, playful voice] Aposentadoria é a fase de parar de trabalhar. Quem guarda antes tem com o que pagar as contas depois.
 
 [warm, playful voice] Ainda faltam dois anos para o início dos pagamentos.
 
-[warm, playful voice] Complemento por 240 meses.
+[warm, playful voice] Vovó quer receber todo mês, dos 60 aos 80 anos.
 
 [warm, playful voice] Acumulação. Antes de começar a renda.
 
@@ -1546,31 +1868,37 @@
 
 [warm, playful voice] Ainda não. O Educa+ paga por 5 anos. Quanto tempo já passou?
 
-[warm, playful voice] O dinheiro está no Tesouro Reserva. Que regra você consulta?
+[warm, playful voice] A geladeira quebrou, e o dinheiro precisa sair hoje. De qual título?
 
-[warm, playful voice] Resgatar é pedir o dinheiro de volta. Tesouro Reserva e Tesouro Selic podem ter horários e prazos diferentes.
+[warm, playful voice] Dia útil é dia de trabalho: de segunda a sexta, sem feriado. Domingo entra nessa conta?
 
-[warm, playful voice] Isso! Para o Reserva, leia a regra do Reserva.
+[warm, playful voice] Isso! No domingo, só o Tesouro Reserva devolve o dinheiro.
 
-[warm, playful voice] Resgatar é pedir o dinheiro de volta.
+[warm, playful voice] Resgatar é pedir o dinheiro de volta. Cada título tem os seus dias.
 
-[warm, playful voice] Quero ver os horários do Tesouro Reserva.
+[warm, playful voice] Hoje é domingo. O conserto tem de ser pago agora.
 
-[warm, playful voice] Regra do Reserva. Condições próprias deste título.
+[warm, playful voice] Tesouro Reserva. Devolve em qualquer dia da semana.
 
-[warm, playful voice] Regra do Selic. Condições do Tesouro Selic.
+[warm, playful voice] Tesouro Selic. Devolve só em dia útil.
 
-[warm, playful voice] Agora há duas dúvidas. Que regra responde a cada uma?
+[warm, playful voice] Dois resgates demoraram. Que regra explica cada um?
 
-[warm, playful voice] Isso! Para o Selic, leia a regra do Selic. Para escolher, compare as duas na mesma data.
+[warm, playful voice] Olhe a hora do primeiro resgate e o dia da semana do segundo.
 
-[warm, playful voice] O horário de um título não vale para o outro.
+[warm, playful voice] Isso! O Tesouro Reserva para da meia-noite à 1h. O Tesouro Selic devolve em dia útil.
 
-[warm, playful voice] Quando posso retirar o dinheiro do Tesouro Selic?
+[warm, playful voice] Antes de contar com o dinheiro, veja a hora e o dia em que ele sai.
 
-[warm, playful voice] Qual deles atende ao prazo de hoje?
+[warm, playful voice] Meia-noite e meia. O Tesouro Reserva pediu para esperar um pouco.
 
-[warm, playful voice] Comparar os dois. Conferir as duas regras na mesma data.
+[warm, playful voice] Pedido no sábado. O dinheiro do Tesouro Selic só veio na segunda.
+
+[warm, playful voice] Pausa da noite. Da meia-noite à 1h, todos os dias.
+
+[warm, playful voice] Dia útil. De segunda a sexta, sem feriado.
+
+[warm, playful voice] Vencimento. O último dia do título.
 
 [warm, playful voice] Dois títulos fictícios têm regras diferentes. A conta vence no dia 2.
 
@@ -1590,7 +1918,7 @@
 
 [warm, playful voice] Ainda não. As duas regras que você abriu eram iguais?
 
-[warm, playful voice] Este dinheiro ajuda a comprar casas. É LCI ou LCA?
+[warm, playful voice] O banco pegou o seu dinheiro emprestado e já tem um plano para ele. É LCI ou LCA?
 
 [warm, playful voice] LCI e LCA são títulos emitidos por instituições financeiras. O setor ligado ao crédito é diferente.
 
@@ -1598,7 +1926,7 @@
 
 [warm, playful voice] O I de LCI vem de imobiliário.
 
-[warm, playful voice] Financiamento para moradias.
+[warm, playful voice] O banco vai emprestar este dinheiro a quem quer comprar um apartamento.
 
 [warm, playful voice] LCI. Crédito imobiliário.
 
@@ -1610,9 +1938,9 @@
 
 [warm, playful voice] O A de LCA vem de agronegócio.
 
-[warm, playful voice] Quem emitiu essas duas letras?
+[warm, playful voice] Quem recebeu o dinheiro e tem de devolver?
 
-[warm, playful voice] Recursos ligados à safra de milho.
+[warm, playful voice] O banco emprestou este dinheiro a quem planta milho.
 
 [warm, playful voice] Emissor. Instituição financeira.
 
@@ -1634,41 +1962,45 @@
 
 [warm, playful voice] Ainda não. Quem compra a LCI empresta dinheiro ou compra um imóvel?
 
-[warm, playful voice] Quem assume o pagamento dos títulos?
+[warm, playful voice] Quem devolve o dinheiro a quem comprou a letra?
 
-[warm, playful voice] Crédito para a produção no campo.
+[warm, playful voice] Com este dinheiro, uma fazenda comprou um trator.
 
-[warm, playful voice] Crédito ligado à construção de casas.
+[warm, playful voice] Com este dinheiro, uma família construiu dois quartos.
 
-[warm, playful voice] O recibo veio da cooperativa. Qual é a sigla?
+[warm, playful voice] Júlio guarda dinheiro em um lugar e também vota nas decisões de lá. Que lugar é esse?
 
-[warm, playful voice] O RDC é da cooperativa e o RDB é do banco. O FGCoop protege os depósitos das cooperativas associadas, até um limite.
+[warm, playful voice] Quem vota nas decisões de uma empresa: quem é dono ou quem só compra?
 
-[warm, playful voice] Isso! RDC é o recibo de depósito cooperativo.
+[warm, playful voice] Isso! Na cooperativa, quem guarda dinheiro também é dono. Por isso vota.
 
-[warm, playful voice] O C lembra a cooperativa.
+[warm, playful voice] A cooperativa guarda dinheiro e empresta, como o banco.
 
-[warm, playful voice] Depósito a prazo na cooperativa.
+[warm, playful voice] Cada pessoa que guarda dinheiro aqui tem um voto.
 
-[warm, playful voice] RDC. Recibo de depósito cooperativo.
+[warm, playful voice] Cooperativa. Os clientes também são os donos.
 
-[warm, playful voice] RDB. Aqui, depósito no banco.
+[warm, playful voice] Banco. Os donos são outras pessoas.
 
-[warm, playful voice] Agora há um recibo do banco e uma proteção da cooperativa. Qual é a sigla de cada um?
+[warm, playful voice] Duas pessoas pagam um pouco todo mês. Onde cada uma está?
 
-[warm, playful voice] Isso! O RDB é do banco. O FGCoop protege os depósitos das cooperativas.
+[warm, playful voice] No primeiro caso, o dinheiro compra algo. No segundo, ele protege de um problema.
 
-[warm, playful voice] O B lembra o banco. O Coop lembra a cooperativa.
+[warm, playful voice] Isso! No consórcio, o grupo paga junto e cada um recebe na sua vez. A seguradora paga o prejuízo combinado.
 
-[warm, playful voice] Recibo de depósito bancário.
+[warm, playful voice] No consórcio, a sua vez pode demorar. Ele não serve para quem precisa do carro hoje.
 
-[warm, playful voice] Proteção para os depósitos da cooperativa.
+[warm, playful voice] Cinquenta pessoas pagam juntas. A cada mês, uma delas recebe o carro.
 
-[warm, playful voice] FGCoop. Fundo garantidor do cooperativismo.
+[warm, playful voice] Helena paga todo mês. Se o carro dela bater, alguém paga o conserto.
+
+[warm, playful voice] Consórcio. Um grupo junta dinheiro para comprar.
+
+[warm, playful voice] Seguradora. Cobre um prejuízo combinado.
 
 [warm, playful voice] Três pistas misturam banco e cooperativa. Qual ficha é de cada uma?
 
-[warm, playful voice] Neste exemplo, o RDC é da cooperativa e o RDB é do banco. Cada fundo garantidor tem regras próprias.
+[warm, playful voice] Olhe a última letra das siglas: B de banco e C de cooperativa.
 
 [warm, playful voice] Isso! O RDB é do banco, o RDC é da cooperativa e o FGCoop protege os depósitos dela.
 
@@ -1686,11 +2018,17 @@
 
 [warm, playful voice] Ainda não. Uma proteção responde a duas perguntas: cobre o quê? Até quanto?
 
-[warm, playful voice] Recibo emitido pelo banco do exemplo.
+[warm, playful voice] Júlio guardou R$ 500 no Banco Lua e recebeu este recibo.
 
-[warm, playful voice] Mecanismo da cooperativa que tem regras e limites.
+[warm, playful voice] A cooperativa ficou sem dinheiro. Quem devolve os depósitos, até um limite?
 
-[warm, playful voice] Recibo emitido pela cooperativa do bairro.
+[warm, playful voice] Helena guardou R$ 500 na cooperativa do bairro e recebeu este recibo.
+
+[warm, playful voice] RDC. Recibo de Depósito Cooperativo.
+
+[warm, playful voice] RDB. Recibo de Depósito Bancário.
+
+[warm, playful voice] FGCoop. Protege quem guarda na cooperativa.
 
 [warm, playful voice] O aplicativo vende um CDB. Ele pode ter a proteção do FGC?
 
@@ -1700,7 +2038,7 @@
 
 [warm, playful voice] O aplicativo só mostra a oferta. Quem deve é o banco.
 
-[warm, playful voice] CDB de banco associado, dentro do limite.
+[warm, playful voice] Helena guardou R$ 1.000 em um CDB do Banco Sol, que faz parte do FGC.
 
 [warm, playful voice] Pode ter FGC. Depósito em banco associado.
 
@@ -1754,21 +2092,21 @@
 
 [warm, playful voice] O dinheiro do aluguel pode mudar de um mês para outro.
 
-[warm, playful voice] Carteira de prédios para aluguel.
+[warm, playful voice] O fundo tem três prédios e recebe o aluguel deles.
 
 [warm, playful voice] FII. Fundo de investimento imobiliário.
 
 [warm, playful voice] Fiagro. Fundo das cadeias do agronegócio.
 
-[warm, playful voice] Este fundo é ligado à safra. E quem compra uma parte dele, como se chama?
+[warm, playful voice] Veja o que este fundo fez. E quem põe dinheiro nele, como se chama?
 
-[warm, playful voice] Isso! O fundo ligado à safra é o Fiagro. Quem compra uma cota é cotista.
+[warm, playful voice] Isso! O fundo que empresta para o campo é o Fiagro. Quem compra uma cota é cotista.
 
 [warm, playful voice] Cota é uma parte do fundo.
 
-[warm, playful voice] Carteira de créditos da safra.
+[warm, playful voice] O fundo emprestou dinheiro para a colheita de soja.
 
-[warm, playful voice] Comprou uma cota do fundo.
+[warm, playful voice] Júlio pôs R$ 100 no fundo. Ele ganha ou perde junto com o fundo.
 
 [warm, playful voice] Cotista. Quem tem uma parte do fundo.
 
@@ -1792,11 +2130,11 @@
 
 [warm, playful voice] Ainda não. A cota é comprada e vendida todo dia. O aluguel decide esse preço sozinho?
 
-[warm, playful voice] Fundo ligado a imóveis comerciais urbanos.
+[warm, playful voice] O fundo comprou duas lojas no centro da cidade.
 
-[warm, playful voice] Participa dos resultados e riscos da carteira.
+[warm, playful voice] Helena recebe uma fatia do que o fundo ganhar.
 
-[warm, playful voice] Fundo ligado à produção agrícola.
+[warm, playful voice] O fundo ajuda quem cria gado e quem planta café.
 
 [warm, playful voice] Este fundo tenta acompanhar o Ibovespa. É ETF ou BDR?
 
@@ -1818,9 +2156,9 @@
 
 [warm, playful voice] Com o BDR, a negociação acontece no Brasil.
 
-[warm, playful voice] A referência que o fundo tenta seguir.
+[warm, playful voice] É só um número. Mostra se um grupo de ações subiu ou caiu.
 
-[warm, playful voice] Um certificado no Brasil ligado a uma ação estrangeira.
+[warm, playful voice] Helena comprou no Brasil um papel que sobe e desce com uma empresa do Japão.
 
 [warm, playful voice] Índice. Medida de desempenho.
 
@@ -1844,11 +2182,11 @@
 
 [warm, playful voice] Ainda não. O que o ETF tenta fazer em relação ao índice?
 
-[warm, playful voice] Papel local que representa um ativo de fora.
+[warm, playful voice] Júlio quer, sem sair do Brasil, um papel ligado a uma empresa dos Estados Unidos.
 
-[warm, playful voice] Cotas de um fundo que acompanha um índice.
+[warm, playful voice] Com uma cota só, Helena segue todas as ações do Ibovespa.
 
-[warm, playful voice] O indicador usado para comparar a carteira.
+[warm, playful voice] Subiu 2% hoje, mas ninguém pode comprar este número.
 
 [warm, playful voice] Uma ação custou R$ 20. Compare os dois finais. Registre o maior resultado em reais.
 
@@ -1858,9 +2196,11 @@
 
 [warm, playful voice] Preço, dividendo e custo entram no resultado.
 
-[warm, playful voice] Uma ação custou R$ 30. Compare os dois finais. Registre o menor resultado em reais.
+[warm, playful voice] Uma ação custou R$ 35. Compare os dois finais. Registre o menor resultado em reais.
 
-[warm, playful voice] O preço caiu, mas o dividendo cobriu a queda e o custo.
+[warm, playful voice] Entraram R$ 30 da venda e R$ 3 de dividendo. Saíram R$ 35 da compra e R$ 1 de custo. Perda de R$ 3.
+
+[warm, playful voice] O dividendo diminuiu a perda, mas não cobriu a queda inteira.
 
 [warm, playful voice] Uma ação custou R$ 40. Compare os dois finais. Registre o menor resultado em reais.
 
@@ -1884,33 +2224,45 @@
 
 [warm, playful voice] Ficaram 3 moedas livres. Nenhuma foi usada duas vezes.
 
-[warm, playful voice] Das 10 moedas, use 4 e guarde 2. Veja quantas sobram livres.
+[warm, playful voice] 3 + 2 + 3 = 8. As três partes juntas dão todas as moedas.
 
-[warm, playful voice] Ficaram 4 moedas livres. Nenhuma foi usada duas vezes.
+[warm, playful voice] Use metade das 10 moedas no lanche e guarde 3. Veja quantas sobram livres.
 
-[warm, playful voice] Das 12 moedas, use 5 e guarde 4. Veja quantas sobram livres.
+[warm, playful voice] Metade de 10 vai para o lanche. Depois, guarde 3 das que ficaram.
 
-[warm, playful voice] Cada moeda tem um destino só.
+[warm, playful voice] Metade de 10 é 5. Tirando mais 3, ficaram 2 moedas livres.
 
-[warm, playful voice] E se a mesma moeda pagasse o lanche e ficasse guardada? Dá para contar duas vezes?
+[warm, playful voice] Use um terço das 12 moedas no lanche. Depois, guarde metade do que sobrou.
 
-[warm, playful voice] Sim. Basta marcar dois destinos.
+[warm, playful voice] Divida 12 por 3 para achar o lanche. A metade é só do que ficou.
 
-[warm, playful voice] Sim. Guardar cria outra moeda.
+[warm, playful voice] Um terço de 12 é 4. Sobraram 8, e metade de 8 é 4. Ficaram 4 moedas livres.
 
-[warm, playful voice] Não. Ela já foi usada no lanche.
+[warm, playful voice] Na caderneta, o banco paga um rendimento. No cofrinho, ninguém paga.
 
-[warm, playful voice] A moeda do lanche já saiu. Ela ainda está no cofrinho?
+[warm, playful voice] E se as 4 moedas guardadas ficassem no cofrinho, e não na caderneta de poupança? Elas renderiam?
 
-[warm, playful voice] Ainda não. A moeda do lanche já saiu. Ela ainda está no cofrinho?
+[warm, playful voice] Sim. Toda moeda guardada ganha juros.
 
-[warm, playful voice] O saldo começou em R$ 100. Juros compostos de 10% por rodada. Qual é a base da 2ª rodada?
+[warm, playful voice] Não. Elas ficam guardadas, mas não rendem.
 
-[warm, playful voice] Saldo de R$ 110 mais R$ 11 de juros. Agora há R$ 121.
+[warm, playful voice] Sim. Cofrinho e caderneta são iguais.
 
-[warm, playful voice] O saldo começou em R$ 200. Juros compostos de 5% por rodada. Qual é a base da 2ª rodada?
+[warm, playful voice] Quem paga o rendimento da caderneta é o banco. E no cofrinho, quem pagaria?
 
-[warm, playful voice] Saldo de R$ 210 mais R$ 10,50 de juros. Agora há R$ 220,50.
+[warm, playful voice] Ainda não. Quem paga o rendimento da caderneta é o banco. E no cofrinho, quem pagaria?
+
+[warm, playful voice] O saldo começou em R$ 300. Juros simples de 10% por rodada. Qual é a base da 3ª rodada?
+
+[warm, playful voice] Saldo de R$ 360 mais R$ 30 de juros. Agora há R$ 390.
+
+[warm, playful voice] Nos juros simples, a base é sempre a do começo.
+
+[warm, playful voice] Agora os mesmos R$ 300 rendem juros compostos de 10% por rodada. Qual é a base da 3ª rodada?
+
+[warm, playful voice] Saldo de R$ 363 mais R$ 36,30 de juros. Agora há R$ 399,30.
+
+[warm, playful voice] Nos simples, o fim era R$ 390. Nos compostos, os juros também renderam: R$ 399,30.
 
 [warm, playful voice] Duas contas começaram com R$ 100 e rendem 10% por rodada. Quando os saldos ficam diferentes pela primeira vez?
 
@@ -1934,19 +2286,21 @@
 
 [warm, playful voice] Ainda não. Na composta, os juros ficam na conta. Quanto havia no fim da primeira rodada?
 
-[warm, playful voice] Antes, R$ 100 compravam 10 livros de R$ 10. Hoje há R$ 110 e cada livro custa R$ 12.
+[warm, playful voice] Antes, R$ 100 compravam 10 livros de R$ 10. Hoje há R$ 120 e cada livro custa R$ 10.
 
 [warm, playful voice] Monte a maior pilha de livros que cabe no dinheiro de hoje.
 
 [warm, playful voice] Teste mais um livro. Se o total passar do saldo, retire o último.
 
-[warm, playful voice] Agora cabem 9 livros. Um a menos, apesar de haver mais reais.
+[warm, playful voice] Agora cabem 12 livros. Dois a mais, pois o preço não mudou.
 
 [warm, playful voice] O poder de compra depende do saldo e dos preços.
 
-[warm, playful voice] Antes, R$ 100 compravam 10 livros de R$ 10. Hoje há R$ 120 e cada livro custa R$ 10.
+[warm, playful voice] Antes, R$ 100 compravam 10 livros de R$ 10. Hoje há R$ 110 e cada livro custa R$ 12.
 
-[warm, playful voice] Agora cabem 12 livros. Dois a mais, pois o preço não mudou.
+[warm, playful voice] Agora cabem 9 livros. Um a menos, apesar de haver mais reais.
+
+[warm, playful voice] O dinheiro subiu 10%, e o preço subiu 20%. O preço subiu mais.
 
 [warm, playful voice] Antes, R$ 100 compravam 10 livros de R$ 10. Hoje há R$ 120 e cada livro custa R$ 12.
 
@@ -1972,7 +2326,7 @@
 
 [warm, playful voice] Uma liberação no próprio dia do pagamento ainda serve neste exemplo.
 
-[warm, playful voice] O plano A libera o dinheiro a tempo.
+[warm, playful voice] O plano A libera no dia 1, antes do dia 2. O B só libera no dia 4.
 
 [warm, playful voice] O dinheiro precisa estar disponível até o pagamento.
 
@@ -1980,9 +2334,11 @@
 
 [warm, playful voice] Os dois servem. A libera no dia 1 e B no dia 4, ambos antes do dia 5.
 
+[warm, playful voice] Com um prazo maior, mais planos servem.
+
 [warm, playful voice] Você precisa pagar até o dia 3. Escolha um plano que libere o dinheiro a tempo.
 
-[warm, playful voice] O plano B libera o dinheiro a tempo.
+[warm, playful voice] O plano B libera no próprio dia 3. O A só libera no dia 4.
 
 [warm, playful voice] O prazo de acesso precisa combinar com o dia do pagamento.
 
@@ -2002,9 +2358,13 @@
 
 [warm, playful voice] Na A, R$ 18. Na B, R$ 11. A economia é de R$ 7.
 
+[warm, playful voice] A loja A só vende de 2 em 2. Para levar 1 livro, você pagaria os 2.
+
 [warm, playful voice] Leve pelo menos 3 livros de uma só loja. Gaste o mínimo possível.
 
 [warm, playful voice] Na A, R$ 36. Na B, R$ 33. A economia é de R$ 3.
+
+[warm, playful voice] Na loja A, você levaria 4 livros para usar 3.
 
 [warm, playful voice] Leve pelo menos 2 livros de uma só loja. Gaste o mínimo possível.
 
@@ -2024,15 +2384,35 @@
 
 [warm, playful voice] Ainda não. Na loja A, dá para comprar um livro só?
 
-[warm, playful voice] Uma ação custou R$ 50. Compare os dois finais. Registre o maior resultado em reais.
+[warm, playful voice] O gráfico mostra o preço de uma ação em cinco dias. Em que dia ela custou mais caro?
 
-[warm, playful voice] Vendeu por R$ 54 o que custou R$ 50. Ganho de R$ 4.
+[warm, playful voice] Leia a linha e toque no dia.
 
-[warm, playful voice] Ser sócio envolve risco. O preço pode cair ou subir.
+[warm, playful voice] Cada ponto é o preço de um dia. O ponto mais alto é o preço mais alto.
 
-[warm, playful voice] Uma ação custou R$ 60. Compare os dois finais. Registre o menor resultado em reais.
+[warm, playful voice] No dia 4, a ação custou R$ 27. No dia 5, já tinha caído para R$ 22.
 
-[warm, playful voice] Vendeu por R$ 55 o que custou R$ 60. Perda de R$ 5.
+[warm, playful voice] O preço de uma ação sobe e desce. Quem compra pode ganhar ou perder.
+
+[warm, playful voice] Helena tem R$ 40 para comprar ações. Quanto sobra em cada plano?
+
+[warm, playful voice] Organize dois bilhetes. Faça a conta de cada plano.
+
+[warm, playful voice] No segundo plano, só R$ 20 perdem a metade. Os outros R$ 20 ficam iguais.
+
+[warm, playful voice] Isso! Tudo em uma loja: metade de 40 é 20. Em duas lojas: 20 mais metade de 20 dá 30.
+
+[warm, playful voice] Dividir o dinheiro se chama diversificar. O tombo fica menor, mas o risco não acaba.
+
+[warm, playful voice] Os R$ 40 vão para uma loja só, e as ações dela caem pela metade.
+
+[warm, playful voice] São R$ 20 em cada loja, e só as ações de uma caem pela metade.
+
+[warm, playful voice] Sobram R$ 20. Perdeu R$ 20.
+
+[warm, playful voice] Sobram R$ 30. Perdeu R$ 10.
+
+[warm, playful voice] Sobram R$ 35. Perdeu R$ 5.
 
 [warm, playful voice] Uma ação custou R$ 80. Compare os dois finais. Registre o menor resultado em reais.
 

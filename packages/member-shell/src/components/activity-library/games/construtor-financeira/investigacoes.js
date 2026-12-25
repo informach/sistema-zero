@@ -153,7 +153,8 @@ export function investigationModel(m) {
         s[0] + s[1] === 1 ? '1 plano selecionado' : s[0] + s[1] + ' planos selecionados'
       break
     case 'bill':
-      m.calc = ([x]) => (x < 4 ? 'Já somou ' + M(x * v.b) : 'Diferença · ' + M(x * v.b - v.p))
+      m.calc = ([x]) =>
+        x < v.a ? 'Já somou ' + M(v.c + x * v.b) : 'Diferença · ' + M(v.c + x * v.b - v.p)
       break
     case 'result': {
       const prev = m.calc
@@ -315,13 +316,13 @@ export function investigationLab(n, r, x, v, strip) {
   if (n === 45)
     return wrap(
       '<b>Meta · ' +
-        num(r ? 1600 : 1350) +
+        num(v.meta) +
         ' g úteis</b>' +
-        strip(x * 675, r ? 1600 : 1350) +
+        strip(x * v.util, v.meta) +
         '<span>' +
-        num(Math.abs(x * 675 - (r ? 1600 : 1350))) +
+        num(Math.abs(x * v.util - v.meta)) +
         ' g ' +
-        (x * 675 >= (r ? 1600 : 1350) ? 'de sobra' : 'a completar') +
+        (x * v.util >= v.meta ? 'de sobra' : 'a completar') +
         '</span>',
     )
   if (n === 40)
@@ -360,7 +361,7 @@ export function investigationLab(n, r, x, v, strip) {
   if (n === 20 || n === 31)
     return wrap(
       '<b>Renda mensal</b><div class="squares">' +
-        range(20)
+        range(v.hi)
           .map((i) => '<i class="' + (i < x ? 'done' : '') + '"></i>')
           .join('') +
         '</div><small>Cada bloco representa 12 pagamentos.</small>',
@@ -448,15 +449,24 @@ export function detailNotes(S, m, detail) {
       m.calc(S)
     )
   if (m.kind === 'weeks')
-    return S[0] + ' sem. · ' + M(v.b + S[0] * v.d) + ' guardados · ' + m.calc(S)
+    return (
+      S[0] +
+      (v.unit !== 'meses' ? ' sem.' : S[0] === 1 ? ' mês' : ' meses') +
+      ' · ' +
+      M(v.b + S[0] * v.d) +
+      ' guardados · ' +
+      m.calc(S)
+    )
   if (m.kind === 'bill')
-    return S[0] + (S[0] === 1 ? ' parcela' : ' parcelas') + ' · ' + M(S[0] * v.b) + ' no total.'
+    return (
+      S[0] + (S[0] === 1 ? ' parcela' : ' parcelas') + ' · ' + M(v.c + S[0] * v.b) + ' no total.'
+    )
   if (m.kind === 'inspect' && S[1] < 0)
     return (
       (v.items
         .filter((row, i) => S[0] & (1 << i))
         .map((row) => row[1])
-        .join(' + ') || 'Nenhuma pista aberta') + ' · Sem escolha'
+        .join(' + ') || 'Nenhuma pista aberta') + ' · Sem resposta'
     )
   if (m.kind === 'basket')
     return (

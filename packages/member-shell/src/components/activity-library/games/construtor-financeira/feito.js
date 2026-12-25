@@ -1,7 +1,7 @@
 // A frase com ✓ que resume a primeira parte da rodada, com os números da mesa da criança. Ela fica no
 // alto do balão enquanto a segunda pergunta está na tela (24/12/2026). Só descreve o que foi feito: quem
 // diz se está certo é o servidor.
-import { M } from './intermediario'
+import { M, taxas } from './intermediario'
 
 const conta = (n, um, varios) => n + ' ' + (n === 1 ? um : varios)
 export const emLista = (itens) =>
@@ -24,6 +24,16 @@ export function feito({ m, n, S, first }) {
     [x, y] = S
   switch (m.kind) {
     case 'pay':
+      if (v.note)
+        return first
+          ? 'Você montou o troco de ' +
+              M(v.p) +
+              ' de dois jeitos: com ' +
+              pecas(first) +
+              ', e com ' +
+              pecas(S) +
+              '.'
+          : 'Você montou o troco de ' + M(v.p) + ' com ' + pecas(S) + '.'
       return first
         ? 'Você pagou ' +
             M(v.p) +
@@ -35,8 +45,16 @@ export function feito({ m, n, S, first }) {
         : 'Você pagou ' + M(v.p) + ' com ' + pecas(S) + '.'
     case 'pix':
       return (
-        'Lia enviou ' + M(x) + '. Agora ela tem ' + M(v.a - x) + ' e Leo tem ' + M(v.b + x) + '.'
+        'Debinha enviou ' +
+        M(x) +
+        '. Agora ela tem ' +
+        M(v.a - x) +
+        ' e Dedé tem ' +
+        M(v.b + x) +
+        '.'
       )
+    case 'chart':
+      return 'Você marcou o dia ' + (x + 1) + ': ' + M(v.prices[x]) + '.'
     case 'pack': {
       const itens = v.items.filter((_, i) => S[i]),
         total = M(itens.reduce((soma, item) => soma + item[2], 0)),
@@ -52,10 +70,12 @@ export function feito({ m, n, S, first }) {
         total = valores.reduce((soma, t) => soma + t, 0)
       return (
         'Você marcou ' +
-        conta(valores.length, 'recibo', 'recibos') +
+        (valores.some((t) => t % 1)
+          ? conta(valores.length, 'moeda', 'moedas')
+          : conta(valores.length, 'recibo', 'recibos')) +
         ': ' +
         valores
-          .map((t, i) => (t < 0 ? '− ' : i ? '+ ' : '') + Math.abs(t).toLocaleString('pt-BR'))
+          .map((t, i) => (t < 0 ? '− ' : i ? '+ ' : '') + M(Math.abs(t)).replace('R$ ', ''))
           .join(' ') +
         ' = ' +
         (total < 0 ? '−' : '') +
@@ -122,12 +142,12 @@ export function feito({ m, n, S, first }) {
     }
     case 'discount':
       return (
-        'O preço subiu de ' +
+        (v.reverse ? 'O preço caiu de ' : 'O preço subiu de ') +
         M(v.a) +
         ' para ' +
         M(v.b) +
-        '. O desconto tirou ' +
-        M(y ? v.discount : v.inc) +
+        (v.reverse ? '. O aumento somou ' : '. O desconto tirou ') +
+        M(((y ? v.b : v.a) * taxas(v)[1]) / 100) +
         '.'
       )
     case 'bill':

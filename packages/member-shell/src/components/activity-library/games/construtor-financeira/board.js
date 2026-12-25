@@ -8,10 +8,13 @@ import {
 } from '@sistemazero/core/activity-games/construtor-financas'
 import {
   CASO_DA_BASE,
+  CASO_DA_COLECAO,
   CASO_DAS_PARTES,
   CASO_DO_BILHETE,
+  CASO_DO_GRAFICO,
   CASO_DO_MENOR_SALDO,
   CASO_DO_PRAZO,
+  CASO_DO_TROCO,
   CASO_DOS_RECIBOS,
 } from '@sistemazero/core/activity-games/exemplos-financas'
 import {
@@ -32,6 +35,7 @@ import {
   intermediateBoard,
   intermediateModel,
   readData,
+  wordStyles,
 } from './intermediario'
 import {
   detail,
@@ -82,6 +86,34 @@ const escapeText = (s) =>
 const cash = (x) =>
   x.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }).replace(/,00$/, '')
 const M = (x) => 'R$ ' + x
+// O preço de cada dia, em uma linha. Os preços ao lado são os da escala.
+function linhaDoPreco(precos) {
+  const passo = Math.max(...precos) > 12 ? 5 : 2,
+    piso = Math.floor((Math.min(...precos) - 1) / passo) * passo,
+    teto = Math.ceil((Math.max(...precos) + 1) / passo) * passo,
+    px = (i) => 62 + i * 60,
+    py = (v) => 122 - ((v - piso) / (teto - piso)) * 108,
+    linhas = Array.from({ length: (teto - piso) / passo + 1 }, (_, i) => piso + i * passo)
+  return (
+    '<svg viewBox="0 0 324 146" width="100%" role="img" aria-label="Preço em cada dia. ' +
+    precos.map((v, i) => 'Dia ' + (i + 1) + ', ' + M(v)).join('. ') +
+    '." font-size="13" font-weight="800">' +
+    linhas
+      .map(
+        (v) =>
+          `<path d="M42 ${py(v)}H318" stroke="#d3def4"/><text x="37" y="${py(v) + 4}" text-anchor="end" fill="#33415f">${M(v)}</text>`,
+      )
+      .join('') +
+    `<polyline points="${precos.map((v, i) => px(i) + ',' + py(v)).join(' ')}" fill="none" stroke="#265eff" stroke-width="4" stroke-linejoin="round"/>` +
+    precos
+      .map(
+        (v, i) =>
+          `<circle cx="${px(i)}" cy="${py(v)}" r="6" fill="#265eff" stroke="#fff" stroke-width="2"/><text x="${px(i)}" y="141" text-anchor="middle" fill="#33415f">Dia ${i + 1}</text>`,
+      )
+      .join('') +
+    '</svg>'
+  )
+}
 function model(n, r, s = basicGames[n - 1].rounds[r]) {
   const v = { ...s.visual }
   if (v.offers) v.cost = (i, x) => (x ? v.offers[i][1] * x + v.offers[i][2] : 0)
@@ -124,6 +156,7 @@ function calculate(n, m, v, s) {
             (x < 12 ? 'Ciclo em andamento' : x === 12 ? 'Crédito do mês' : 'Crédito já realizado')
     case 'pay': {
       const paid = x + 2 * y + 5 * z
+      if (v.note) return M(v.price) + ' + ' + M(paid) + ' de troco = ' + M(v.price + paid)
       return (
         M(paid) +
         ' no caixa · ' +
@@ -134,6 +167,8 @@ function calculate(n, m, v, s) {
             : 'Passou ' + M(paid - v.p))
       )
     }
+    case 'chart':
+      return x < 0 ? 'Nenhum dia marcado' : 'Dia marcado · ' + (x + 1)
     case 'pix':
       return M(a - x) + ' + ' + M(b + x) + ' = ' + M(a + b)
     case 'ledger': {
@@ -235,7 +270,16 @@ export function mountFinance(element, host) {
   }
   const investigating = host.tier === 'inventor-intermediario'
   // Jogos do Inventor básico em que a estrela 2 muda um número do mesmo caso.
-  const MUDA_NUMERO = [1, 4, 6, 8, 9, 10, 42]
+  const MUDA_NUMERO = [8, 10]
+  // Jogos que citam regra que muda com o tempo: imposto de renda, FGC, poupança, prazo mínimo e
+  // regras do Tesouro. A data aparece em "Para a família".
+  const REGRAS = {
+    intermediario: [20, 31, 32, 35],
+    avancado: [19, 20, 32, 33],
+    inventor: [22, 31, 32, 33, 35, 39, 40],
+    'inventor-intermediario': [18, 20, 22, 31, 32, 33, 34, 35, 39, 40],
+    'inventor-avancado': [17, 19, 20, 22, 31, 32, 33, 35, 40, 44],
+  }[host.tier] ?? [32]
   const advancedInventor = host.tier === 'inventor-avancado'
   const research = investigating || advancedInventor
   const inventor = research || host.tier === 'inventor'
@@ -266,7 +310,7 @@ export function mountFinance(element, host) {
   root.innerHTML =
     '<style>' +
     styles +
-    (intermediate ? extraStyles : '') +
+    (intermediate ? extraStyles : wordStyles) +
     (advanced ? advancedStyles : '') +
     (inventor ? inventorStyles : '') +
     (research ? investigationStyles : '') +
@@ -730,6 +774,14 @@ export function mountFinance(element, host) {
           .map((i) => `<i class="${i < x ? 'spent' : 'free'}">${i < x ? '✓' : ''}</i>`)
           .join('')}</div>${steps(0, x, 'blocos', 0, 10, x + ' de 10')}</div>`
         break
+      case 'chart':
+        h =
+          '<div class="calendarBox">' +
+          linhaDoPreco(v.prices) +
+          '<div class="move">' +
+          v.prices.map((_, i) => set(0, i, 'Dia ' + (i + 1))).join('') +
+          '</div></div>'
+        break
       case 'race':
         h = `<div class="race">${['Simples', 'Compostos']
           .map((t, i) => {
@@ -766,8 +818,8 @@ export function mountFinance(element, host) {
         c = `<div class="tickets">${m.facts.map((text, i) => btn('place:' + i, `<b>${i + 1}</b><span>${text}<strong>${S[i] < 0 ? 'Encaixe aqui' : m.rows[S[i]][1] + ' ×'}</strong></span>${S[i] >= 0 ? pic(m.rows[S[i]][0]) : ico('ArrowDown')}`, S[i] >= 0 ? 'placed' : '')).join('')}</div>`
         break
       case 'pay': {
-        h = `<div class="store"><div class="awning"></div><div class="stand">${pic(v.a)}<span>${v.item}<strong>${r === 2 && !demo ? 'R$ 11 ou ' : ''}R$ ${v.p}</strong></span></div>
- <div class="till" data-drop="pay"><strong>Caixa</strong><div>${
+        h = `<div class="store"><div class="awning"></div><div class="stand">${pic(v.a)}<span>${v.item}<strong>R$ ${v.note ? v.price : v.p}</strong></span></div>
+ <div class="till" data-drop="pay"><strong>${v.note ? 'Troco' : 'Caixa'}</strong><div>${
    S.map((num, i) =>
      range(num)
        .map(() =>
@@ -779,24 +831,26 @@ export function mountFinance(element, host) {
          ),
        )
        .join(''),
-   ).join('') || '<span>Coloque o dinheiro aqui</span>'
+   ).join('') || '<span>' + (v.note ? 'Monte o troco aqui' : 'Coloque o dinheiro aqui') + '</span>'
 }</div></div></div>
- <div class="purse">${pic('wallet')}${m.labels.map((p, i) => btn('inc:' + i + ':1', money(p, i), 'walletButton', title('Pagar ' + cash(p)) + (S[0] + 2 * S[1] + 5 * S[2] + p > 12 ? ' disabled' : ''))).join('')}</div>`
+ <div class="purse">${pic('wallet')}${m.labels.map((p, i) => btn('inc:' + i + ':1', money(p, i), 'walletButton', title((v.note ? 'Pôr no troco ' : 'Pagar ') + cash(p)) + (S[0] + 2 * S[1] + 5 * S[2] + p > 12 ? ' disabled' : ''))).join('')}</div>`
         c =
-          '<div class="first">Carteira · ' +
-          cash(12 - S[0] - 2 * S[1] - 5 * S[2]) +
-          ' disponíveis</div>'
+          '<div class="first">' +
+          (v.note
+            ? 'Pagou com uma nota de ' + cash(v.note)
+            : 'Carteira · ' + cash(12 - S[0] - 2 * S[1] - 5 * S[2]) + ' disponíveis') +
+          '</div>'
         if (first)
           c +=
-            '<div class="first">Primeiro pagamento' +
+            '<div class="first">Primeiro troco' +
             first.map((v, i) => (v ? ' · ' + v + ' × R$ ' + m.labels[i] : '')).join('') +
             '</div>'
         break
       }
       case 'pix':
-        h = `<div class="duo">${panel('lia', 'Lia · ' + cash(a - x), strip(a - x, a + b))}${panel('leo', 'Leo · ' + cash(b + x), strip(b + x, a + b))}</div>
+        h = `<div class="duo">${panel('lia', 'Debinha · ' + cash(a - x), strip(a - x, a + b))}${panel('leo', 'Dedé · ' + cash(b + x), strip(b + x, a + b))}</div>
  <div class="move">${btn('inc:0:-1', ico('ArrowLeft') + ' Devolver', '', !x ? 'disabled' : '')}${btn('inc:0:1', 'Enviar R$ 1 ' + ico('ArrowRight'), 'primary', x === a ? 'disabled' : '')}</div>`
-        c = '<div class="first">Pix de Lia para Leo · ' + cash(x) + '</div>'
+        c = '<div class="first">Pix de Debinha para Dedé · ' + cash(x) + '</div>'
         break
       case 'ledger':
         h = `<div class="receipts">${v.arr.map(([val, name, img], i) => btn('flip:' + i, pic(img) + '<span>' + name + '<strong>' + (val < 0 ? '−' : '+') + ' R$ ' + Math.abs(val).toLocaleString('pt-BR') + '</strong></span>' + (S[i] ? ico('CircleCheck') : ico('Plus')), bg(S[i]), pr(S[i]))).join('')}</div>`
@@ -1014,7 +1068,7 @@ export function mountFinance(element, host) {
          ? `<h2>${Object.keys(book.done).length === games.length * 3 ? 'Mapa completo · ' + games.length * 3 + ' estrelas!' : count(n) === 3 ? 'Atividade completa!' : 'Você conseguiu!'}</h2>${segunda() && !inventor ? '<div>' + reais(m.success) + '</div>' : ''}<div>${reais(m.why || '')}</div>${prediction(true) || (m.evidence || ['link', 'trade', 'race'].includes(m.kind) || (r === 2 && m.kind !== 'pay') ? '' : extra)}${btn('map', ico('Map') + ' Voltar ao mapa', 'example')}`
          : `<h2>${m.goal}</h2>${extra}${m.forecast && !record && !msg ? btn('words', ico('BookOpen') + (logbook().guess ? ' Rever previsão' : ' Fazer previsão'), 'example predict') : inventor && r === 1 && !record && !msg && !historyList.length && !logbook().text && !logbook().tests.length && S.join() === m.init.join() ? '<small class="predict">' + (host.tier !== 'inventor' || MUDA_NUMERO.includes(n) ? 'O que vai mudar? Se quiser, anote sua previsão no caderno.' : 'Qual é o seu palpite? Se quiser, anote no caderno.') + '</small>' : ''}${record && (!inventor || (record !== snapshot() && !['ledger', 'pair', 'inspect'].includes(m.kind))) && m.kind !== 'review' && m.kind !== 'link' ? '<small class="previous">Última tentativa · ' + record + '</small>' : ''}`
 }</div></div></article>
- <div class="bottom">${demo ? btn('endDemo', 'Minha vez ' + ico('ArrowRight'), 'primary', 'id="check"') : (intermediate ? btn('words', ico('BookOpen') + (inventor ? '<span class="labText">Caderno</span>' : ''), '', title(inventor ? 'Caderno de investigação' : 'Caderno de palavras') + ' id="notebook"') : '') + btn('hint', ico('Lightbulb'), '', title('Dica') + ' id="bulb"') + btn('restart', ico('RotateCcw'), '', title('Recomeçar') + ' id="retry"') + (!wonNow ? btn('undo', ico('Undo2'), '', title(isWhy ? 'Rever montagem' : 'Desfazer') + (historyList.length || isWhy ? '' : ' disabled')) : '') + btn(wonNow ? 'next' : 'check', wonNow ? nextLabel() + ' ' + ico('ArrowRight') : ico('Check') + ' Conferir', 'primary ' + (wonNow ? 'passed' : ''), 'id="check"')}</div>`
+ <div class="bottom">${demo ? btn('endDemo', 'Minha vez ' + ico('ArrowRight'), 'primary', 'id="check"') : (intermediate || !field ? btn('words', ico('BookOpen') + (inventor ? '<span class="labText">Caderno</span>' : ''), '', title(inventor ? 'Caderno de investigação' : 'Caderno de palavras') + ' id="notebook"') : '') + btn('hint', ico('Lightbulb'), '', title('Dica') + ' id="bulb"') + btn('restart', ico('RotateCcw'), '', title('Recomeçar') + ' id="retry"') + (!wonNow ? btn('undo', ico('Undo2'), '', title(isWhy ? 'Rever montagem' : 'Desfazer') + (historyList.length || isWhy ? '' : ' disabled')) : '') + btn(wonNow ? 'next' : 'check', wonNow ? nextLabel() + ' ' + ico('ArrowRight') : ico('Check') + ' Conferir', 'primary ' + (wonNow ? 'passed' : ''), 'id="check"')}</div>`
     if (m.kind === 'lab') {
       const side = root.querySelector('#play .side')
       if (isWhy && m.kind === 'lab' && (m.curve || m.table)) {
@@ -1105,7 +1159,9 @@ export function mountFinance(element, host) {
               ? '.report button'
               : type === 'linha'
                 ? '.pairlist>div'
-                : '#work .boxy',
+                : type === 'pista'
+                  ? '#work .cards button'
+                  : '#work .boxy',
         )[Number(index)]
         box?.classList.add('revisit')
         box?.setAttribute('aria-invalid', 'true')
@@ -1127,13 +1183,7 @@ export function mountFinance(element, host) {
             : active === 'pauseDemo' && demo && stage === demoEnd()
               ? 'againDemo'
               : 'check'
-      const el =
-        (inventor && active?.startsWith('see:') && m.kind === 'inspect'
-          ? find('set:1:' + (active === 'see:1' ? 0 : 1))
-          : null) ||
-        find(active) ||
-        find(counterpart) ||
-        find(next)
+      const el = find(active) || find(counterpart) || find(next)
       if (el && !el.closest('[inert]')) el.focus({ preventScroll: true })
     }
     $('announce').textContent =
@@ -1204,13 +1254,13 @@ export function mountFinance(element, host) {
       )
     if (!intermediate && n === 1 && r === 2) {
       const value = S[0] + 2 * S[1] + 5 * S[2]
-      if (value !== 9) return feedback(m.calc(S))
+      if (value !== 9) return feedback(m.calc(S) + '. Tem de dar ' + M(m.visual.note) + '.')
       if (!first) {
         first = S.slice()
         S = m.init.slice()
         historyList = []
         save()
-        return feedback('Primeiro pagamento certo. Agora use outra combinação de peças.', 'ok')
+        return feedback('Primeiro troco certo. Agora monte com outras peças.', 'ok')
       }
       if (first.join() === S.join())
         return feedback(
@@ -1716,7 +1766,12 @@ export function mountFinance(element, host) {
         if ([12, 43, 46].includes(n))
           tip = 'Compare a variação. ' + m.calc(old) + ' → ' + m.calc(recent) + '.'
         if (n === 45)
-          tip = 'A massa útil mudou de ' + num(a * 675) + ' g para ' + num(b * 675) + ' g.'
+          tip =
+            'A massa útil mudou de ' +
+            num(a * m.visual.util) +
+            ' g para ' +
+            num(b * m.visual.util) +
+            ' g.'
       }
       if (m.kind === 'basket')
         tip = moneyDiff(
@@ -1801,7 +1856,7 @@ export function mountFinance(element, host) {
   })
   function adult() {
     $('library').innerHTML =
-      `<h2>Para a família</h2><strong>${n}. ${DATA[n - 1][0]}</strong><p>${inventor ? games[n - 1].skill : advanced ? games[n - 1].objective : m.h}</p><p><b>Para conversar</b><br>${games[n - 1].rounds[2].ask}</p><p>Peça à criança que mostre o que mudaria se tentasse outra opção. Depois, convide-a a explicar como conferiu o resultado.</p><p>As estrelas abrem três desafios. A lâmpada dá uma pista, a seta curva desfaz e o botão rosa recomeça o desafio. Ouvir lê a atividade em voz alta.</p><small>Simulação educativa com valores fictícios. </small>${btn('close', 'Voltar à atividade', 'primary')}`
+      `<h2>Para a família</h2><strong>${n}. ${DATA[n - 1][0]}</strong><p>${inventor ? games[n - 1].skill : advanced ? games[n - 1].objective : m.h}</p><p><b>Para conversar</b><br>${games[n - 1].rounds[2].ask}</p><p>Peça à criança que mostre o que mudaria se tentasse outra opção. Depois, convide-a a explicar como conferiu o resultado.</p><p>As estrelas abrem três desafios. A lâmpada dá uma pista, a seta curva desfaz e o botão rosa recomeça o desafio. Ouvir lê a atividade em voz alta.</p><small>Simulação educativa com valores fictícios. ${REGRAS.includes(n) ? 'Regras conferidas em dezembro de 2026. ' : ''}</small>${btn('close', 'Voltar à atividade', 'primary')}`
     $('library').showModal()
   }
   function run(str) {
@@ -2009,7 +2064,7 @@ export function mountFinance(element, host) {
           ? leave()
           : transact(() => host.open(n + 1))
     if (a === 'barter')
-      return feedback('Leo não quer a pipa. Procure uma pessoa que queira comprá-la.')
+      return feedback('Dedé não quer a pipa. Procure uma pessoa que queira comprá-la.')
     if (a === 'hint') {
       if (!exploring) host.onHint?.(r)
       if (!field) save()
@@ -2219,9 +2274,11 @@ export function mountFinance(element, host) {
           ...m,
           q: investigating
             ? 'Veja como o dinheiro da venda entra na carteira.'
-            : 'No exemplo, Lia testa a venda da pipa. A compra fica com você.',
+            : 'No exemplo, Debinha testa a venda da pipa. A compra fica com você.',
         }
       if (m.kind === 'link') m = { ...m, ...CASO_DO_BILHETE }
+      if (m.kind === 'fraction')
+        m = ownCase({ q: CASO_DA_COLECAO.q, visual: CASO_DA_COLECAO.visual })
     } else {
       if (m.kind === 'fraction')
         m = ownCase({
@@ -2264,16 +2321,28 @@ export function mountFinance(element, host) {
           },
         }
       if (m.kind === 'pay')
-        m = {
-          ...m,
-          visual: { p: 6, a: 'bread', item: 'pão' },
-          q: 'No exemplo, o pão custa seis reais.',
-          calc: ([a, b, c]) => 'No caixa · ' + cash(a + 2 * b + 5 * c),
-        }
+        m = m.visual.note
+          ? ownCase({
+              q: CASO_DO_TROCO.q,
+              visual: CASO_DO_TROCO.visual,
+              lines: CASO_DO_TROCO.lines,
+            })
+          : {
+              ...m,
+              visual: { p: 6, a: 'bread', item: 'pão' },
+              q: 'No exemplo, o pão custa seis reais.',
+              calc: ([a, b, c]) => 'No caixa · ' + cash(a + 2 * b + 5 * c),
+            }
+      if (m.kind === 'chart')
+        m = ownCase({
+          q: CASO_DO_GRAFICO.q,
+          visual: CASO_DO_GRAFICO.visual,
+          lines: CASO_DO_GRAFICO.lines,
+        })
       if (m.kind === 'link')
         m = {
           ...m,
-          q: 'Lia vai desenhar. Escolha o que ela precisa.',
+          q: 'Debinha vai desenhar. Escolha o que ela precisa.',
           ids: [1, 0],
           rows: [
             ['pencil', 'Lápis', 'Serve para escrever e desenhar.'],

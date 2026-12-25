@@ -35,13 +35,15 @@ const edicoes = [
   ['inventor-avancado', inventorAdvancedGames],
 ] as const
 
+// Um teste por jogo: o limite de tempo vale para as três rodadas do jogo, e não para a coleção inteira
+// (132 a 138 rodadas num teste só ficavam a 20% do limite e caíam com a máquina cheia).
 for (const [tier, games] of edicoes)
-  test(tier + ' · o Ver exemplo de cada rodada vai do primeiro passo à fala final', async () => {
-    const { mountFinance } = await import(
-      '../src/components/activity-library/games/construtor-financeira/board.js'
-    )
-    const falhas: string[] = []
-    for (const [gi, game] of games.entries())
+  for (const [gi, game] of games.entries())
+    test(`${tier} ${gi + 1} · o Ver exemplo de cada rodada vai do primeiro passo à fala final`, async () => {
+      const { mountFinance } = await import(
+        '../src/components/activity-library/games/construtor-financeira/board.js'
+      )
+      const falhas: string[] = []
       for (const [ri] of game.rounds.entries()) {
         const element = document.createElement('div')
         document.body.append(element)
@@ -80,5 +82,5 @@ for (const [tier, games] of edicoes)
         board.destroy()
         element.remove()
       }
-    expect(falhas).toEqual([])
-  })
+      expect(falhas).toEqual([])
+    })

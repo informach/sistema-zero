@@ -21,8 +21,8 @@
         "mechanic": "fin_construtor",
         "accepted": [[1, 2]],
         "reason": 1,
-        "explanation": "4 × R$ 5 = R$ 20. As duas carteiras valem o mesmo.",
-        "lesson": "R$ 20 − R$ 10 = R$ 10. A troca ficaria pela metade."
+        "explanation": "3 × R$ 20 = R$ 60. R$ 50 + R$ 10 = R$ 60. As duas carteiras valem o mesmo.",
+        "lesson": "R$ 60 − R$ 50 = R$ 10. A troca ficaria incompleta."
       }
     ]
   },
@@ -127,10 +127,10 @@
       },
       {
         "mechanic": "fin_construtor",
-        "accepted": [[1, 1, 1]],
+        "accepted": [[2, 5, 1]],
         "reason": 0,
-        "explanation": "O par custa R$ 79. Um caderno só custa R$ 40 na loja B: R$ 39 a menos.",
-        "lesson": "Dois avulsos custam R$ 80. O par custa R$ 79."
+        "explanation": "A: 2 pacotes por R$ 150, e sobra um caderno. B: 5 × R$ 28 = R$ 140. A loja B custa R$ 10 a menos.",
+        "lesson": "Seis avulsos custam R$ 168. Os dois pacotes custam R$ 150."
       }
     ]
   },
@@ -140,9 +140,9 @@
     "rounds": [
       {
         "mechanic": "fin_construtor",
-        "accepted": [[5]],
+        "accepted": [[3]],
         "reason": -1,
-        "explanation": "R$ 20 do começo + 5 depósitos de R$ 20 = R$ 120. Deu em 5 semanas.",
+        "explanation": "R$ 30 do começo + 3 depósitos de R$ 20 = R$ 90. Deu em 3 semanas.",
         "lesson": "O dinheiro do começo já conta para a meta."
       },
       {
@@ -154,10 +154,10 @@
       },
       {
         "mechanic": "fin_construtor",
-        "accepted": [[5]],
+        "accepted": [[6]],
         "reason": 2,
-        "explanation": "R$ 20 do começo + 5 depósitos de R$ 20 = R$ 120. Dá para comprar a bola.",
-        "lesson": "O cofrinho chega a R$ 110, e a bola custa R$ 120."
+        "explanation": "R$ 40 do começo + 6 depósitos de R$ 15 = R$ 130. Dá para comprar a bola.",
+        "lesson": "O cofrinho chega a R$ 125, e a bola custa R$ 130."
       }
     ]
   },
@@ -183,8 +183,8 @@
         "mechanic": "fin_construtor",
         "accepted": [[0, 1]],
         "reason": 1,
-        "explanation": "120 ÷ 2 = 60 e 240 ÷ 2 = 120. A segunda metade é o dobro da primeira.",
-        "lesson": "240 ÷ 4 = 60. É o mesmo que metade de 120."
+        "explanation": "120 ÷ 4 = 30 e 240 ÷ 10 = 24. A caixa menor doou mais, porque a porcentagem dela é maior.",
+        "lesson": "20% são duas vezes 10%: 2 × 24 = 48."
       }
     ]
   },
@@ -196,22 +196,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[1, 1]],
         "reason": -1,
-        "explanation": "R$ 200 + R$ 20 = R$ 220. Depois, R$ 220 − R$ 22 = R$ 198.",
+        "explanation": "R$ 200 + R$ 40 = R$ 240. Depois, R$ 240 − R$ 48 = R$ 192.",
         "lesson": "O desconto foi calculado sobre um preço maior do que o do aumento."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1, 1]],
         "reason": -1,
-        "explanation": "R$ 200 − R$ 20 = R$ 180. Depois, R$ 180 + R$ 18 = R$ 198.",
-        "lesson": "O aumento foi calculado sobre um preço menor do que o do desconto."
+        "explanation": "R$ 200 − R$ 100 = R$ 100. Depois, R$ 100 + R$ 50 = R$ 150.",
+        "lesson": "Metade de R$ 200 são R$ 100. Metade de R$ 100 são só R$ 50."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[0, 0]],
         "reason": 0,
-        "explanation": "O aumento foi de R$ 20 e o desconto foi de R$ 22. O preço ficou em R$ 198.",
-        "lesson": "R$ 220 − R$ 20 = R$ 200. Um valor fixo não depende do preço."
+        "explanation": "O aumento foi de R$ 60 e o desconto foi de R$ 36. O preço ficou em R$ 324.",
+        "lesson": "R$ 360 − R$ 60 = R$ 300. Um valor fixo não depende do preço."
       }
     ]
   },
@@ -223,22 +223,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[1, 2], [1, 3], [1, 6], [1, 7]],
         "reason": -1,
-        "explanation": "A base é R$ 200. Após duas rodadas há R$ 240.",
+        "explanation": "A base é R$ 500. Após duas rodadas há R$ 700.",
         "lesson": "Nos juros simples, a base é sempre o dinheiro do início."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[2, 5], [2, 6], [2, 7]],
         "reason": -1,
-        "explanation": "A base é R$ 400. Após duas rodadas há R$ 440.",
-        "lesson": "Nos juros simples, a base é sempre o dinheiro do início."
+        "explanation": "A base é R$ 400. Após três rodadas há R$ 460.",
+        "lesson": "5% de R$ 400 são R$ 20. O terceiro ganho é igual ao primeiro."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1, 0]],
         "reason": 2,
-        "explanation": "R$ 110 − R$ 100 = R$ 10 e R$ 120 − R$ 110 = R$ 10. Os dois ganhos são iguais.",
-        "lesson": "A base não muda, e o ganho também não: R$ 120 + R$ 10 = R$ 130."
+        "explanation": "R$ 345 − R$ 300 = R$ 45 e R$ 390 − R$ 345 = R$ 45. Os dois ganhos são iguais.",
+        "lesson": "A base não muda, e o ganho também não: R$ 390 + R$ 45 = R$ 435."
       }
     ]
   },
@@ -250,22 +250,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[0, 1], [0, 3], [0, 5], [0, 7]],
         "reason": -1,
-        "explanation": "A base é R$ 220. Após duas rodadas há R$ 242.",
+        "explanation": "A base é R$ 600. Após duas rodadas há R$ 720.",
         "lesson": "O primeiro ganho ficou na conta e também rendeu."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1, 3], [1, 6], [1, 7]],
         "reason": -1,
-        "explanation": "A base é R$ 420. Após duas rodadas há R$ 441.",
-        "lesson": "O primeiro ganho ficou na conta e também rendeu."
+        "explanation": "A base é R$ 441. Após três rodadas há R$ 463,05.",
+        "lesson": "5% de R$ 441 são R$ 22,05. No primeiro ganho, eram R$ 20."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[2, 0]],
         "reason": 1,
-        "explanation": "O primeiro ganho foi de R$ 10. O segundo foi de R$ 11, porque a base era R$ 110.",
-        "lesson": "Sem o ganho na conta, sobram os R$ 100 do início para render."
+        "explanation": "O primeiro ganho foi de R$ 60. O segundo foi de R$ 72, porque a base era R$ 360.",
+        "lesson": "Sem o ganho na conta, sobram os R$ 300 do início para render."
       }
     ]
   },
@@ -289,10 +289,10 @@
       },
       {
         "mechanic": "fin_construtor",
-        "accepted": [[0, 0]],
+        "accepted": [[0, 1]],
         "reason": 0,
-        "explanation": "Livre: R$ 90 − R$ 50 = R$ 40. Em parcelas, a bike custa R$ 90, e não R$ 75.",
-        "lesson": "Os R$ 40 livres não pagam os R$ 75. Esperar protege a conta."
+        "explanation": "R$ 200 − R$ 50 = R$ 150 sem pagar. 10% de R$ 150 são R$ 15 de juros.",
+        "lesson": "R$ 150 + R$ 15 = R$ 165. Quem paga a fatura inteira no dia certo não paga juros."
       }
     ]
   },
@@ -302,24 +302,24 @@
     "rounds": [
       {
         "mechanic": "fin_construtor",
-        "accepted": [[2]],
+        "accepted": [[5]],
         "reason": -1,
-        "explanation": "R$ 10 ÷ R$ 5 = 2 livros. São 3 a menos.",
-        "lesson": "Os mesmos R$ 10 compram menos quando o preço sobe."
+        "explanation": "Cabem 5 livros, que custam R$ 30. Sobram R$ 2. É 1 livro a menos.",
+        "lesson": "Os R$ 2 que sobram não pagam outro livro. O preço subiu mais que o dinheiro."
       },
       {
         "mechanic": "fin_construtor",
-        "accepted": [[3]],
+        "accepted": [[6]],
         "reason": -1,
-        "explanation": "R$ 12 ÷ R$ 4 = 3 livros. São 2 a menos.",
-        "lesson": "O dinheiro aumentou, mas o preço aumentou mais."
+        "explanation": "Cabem 6 livros, que custam R$ 42. Sobram R$ 3. A quantidade não mudou.",
+        "lesson": "O dinheiro quase dobrou, e a cesta continuou do mesmo tamanho. O preço também quase dobrou."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[0, 2]],
         "reason": 2,
-        "explanation": "Antes: 10 ÷ 5 = 2 fichas. Hoje: 10 ÷ 2 = 5 fichas. O suco ficou mais caro.",
-        "lesson": "3 sucos custam 9 fichas. A que sobra não paga outro."
+        "explanation": "Antes: 60 ÷ 12 = 5 fichas. Hoje: 60 ÷ 4 = 15 fichas. O suco ficou três vezes mais caro.",
+        "lesson": "7 sucos custam 56 fichas. As 4 que sobram não pagam outro."
       }
     ]
   },
@@ -370,10 +370,10 @@
       },
       {
         "mechanic": "fin_construtor",
-        "accepted": [[2, 2]],
+        "accepted": [[2, 1]],
         "reason": 0,
-        "explanation": "Eram R$ 20 e agora são R$ 30, com os mesmos 10 pães.",
-        "lesson": "8 × R$ 4 = R$ 32. São 2 pães a menos e R$ 2 a mais."
+        "explanation": "Eram R$ 20 e agora são R$ 36. Subiram os pães e o preço.",
+        "lesson": "8 × R$ 5 = R$ 40. São 4 pães a menos e R$ 4 a mais."
       }
     ]
   },
@@ -709,7 +709,7 @@
         "mechanic": "fin_construtor",
         "accepted": [[0, 1, 2]],
         "reason": -1,
-        "explanation": "Bancos, ações e seguros: cada um tem quem fiscaliza.",
+        "explanation": "Banco é com o Banco Central, ações com a CVM e seguro com a Susep.",
         "lesson": "Vender um produto é uma tarefa. Fiscalizar é outra."
       },
       {
@@ -750,8 +750,8 @@
         "mechanic": "fin_construtor",
         "accepted": [[0, 1]],
         "reason": 1,
-        "explanation": "Neste teste, a oferta paga 10 + 1 = 11 pontos.",
-        "lesson": "Os 10 pontos eram só um teste. O CDI de verdade ainda vai aparecer."
+        "explanation": "Neste teste, a oferta paga 20 + 6 = 26 pontos.",
+        "lesson": "Os 20 pontos eram só um teste. O CDI de verdade ainda vai aparecer."
       }
     ]
   },
@@ -775,10 +775,10 @@
       },
       {
         "mechanic": "fin_construtor",
-        "accepted": [[1, 1]],
+        "accepted": [[1, 2]],
         "reason": 0,
-        "explanation": "O saldo subiu R$ 20, e os R$ 20 vieram do depósito. O rendimento foi zero.",
-        "lesson": "R$ 83 − R$ 60 − R$ 20 = R$ 3."
+        "explanation": "O saldo subiu R$ 35, e R$ 20 vieram do depósito. O rendimento foi de R$ 15.",
+        "lesson": "R$ 80 − R$ 60 − R$ 20 = zero. O saldo pode subir sem render nada."
       }
     ]
   },
@@ -831,8 +831,8 @@
         "mechanic": "fin_construtor",
         "accepted": [[0, 1]],
         "reason": 1,
-        "explanation": "R$ 40 − R$ 32 = R$ 8 de rendimento.",
-        "lesson": "R$ 40 − R$ 35 = R$ 5."
+        "explanation": "R$ 75 − R$ 57 = R$ 18 de rendimento.",
+        "lesson": "R$ 75 − R$ 62 = R$ 13."
       }
     ]
   },
@@ -937,10 +937,10 @@
       },
       {
         "mechanic": "fin_construtor",
-        "accepted": [[0, 0]],
+        "accepted": [[0, 2]],
         "reason": 0,
-        "explanation": "6 + 5 = 11 blocos. Passa 1 do teto.",
-        "lesson": "6 + 4 = 10 blocos. É exatamente o teto."
+        "explanation": "6 + 5 + 4 = 15 blocos. Passam 5 do teto. Os 3 do grupo Lua não entram nesta soma.",
+        "lesson": "No grupo Sol ficam 6 + 4 = 10 blocos. No grupo Lua, 3 + 5 = 8. Nenhum passa de 10."
       }
     ]
   },
@@ -1031,9 +1031,9 @@
     "rounds": [
       {
         "mechanic": "fin_construtor",
-        "accepted": [[5, 6]],
+        "accepted": [[4, 6]],
         "reason": -1,
-        "explanation": "5 + 6 = 11 moedas com destino. Ficou 1 livre.",
+        "explanation": "Um terço de 12 é 4 e metade de 12 é 6. Ficaram 2 livres.",
         "lesson": "Cada moeda só pode ter um destino."
       },
       {
@@ -1045,10 +1045,10 @@
       },
       {
         "mechanic": "fin_construtor",
-        "accepted": [[5, 6]],
+        "accepted": [[5, 9]],
         "reason": 2,
-        "explanation": "5 + 6 = 11. Das 12 moedas, ficou 1 livre.",
-        "lesson": "5 + 8 = 13 moedas. Só há 12."
+        "explanation": "Um terço de 15 é 5. Três quintos de 15 são 9. Das 15 moedas, ficou 1 livre.",
+        "lesson": "5 + 11 = 16 moedas. Só há 15."
       }
     ]
   },
@@ -1060,22 +1060,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[2, 0]],
         "reason": -1,
-        "explanation": "A base foi R$ 220. Os juros anteriores também renderam.",
-        "lesson": "Nos juros simples, a base continuaria em R$ 200."
+        "explanation": "A base foi R$ 330. Os juros anteriores também renderam.",
+        "lesson": "Nos juros simples, a base continuaria em R$ 300."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[3, 2]],
         "reason": -1,
-        "explanation": "A base foi R$ 121. Os juros anteriores também renderam.",
-        "lesson": "A base cresceu a cada rodada: R$ 100, R$ 110 e R$ 121."
+        "explanation": "A base foi R$ 242. Os juros anteriores também renderam.",
+        "lesson": "A base cresceu a cada rodada: R$ 200, R$ 220 e R$ 242."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[0, 1]],
         "reason": 1,
-        "explanation": "Simples: R$ 120. Compostos: R$ 121. O R$ 1 a mais veio do ganho que rendeu.",
-        "lesson": "Nos juros compostos, o saldo inteiro rende: R$ 110 + R$ 11 = R$ 121."
+        "explanation": "Simples: R$ 280. Compostos: R$ 288. Os R$ 8 a mais vieram do ganho que rendeu.",
+        "lesson": "Nos juros compostos, o saldo inteiro rende: R$ 240 + R$ 48 = R$ 288."
       }
     ]
   },
@@ -1101,8 +1101,8 @@
         "mechanic": "fin_construtor",
         "accepted": [[1, 1]],
         "reason": 0,
-        "explanation": "Antes cabiam 10 frutas. Hoje cabem 8, mesmo com mais dinheiro.",
-        "lesson": "R$ 24 ÷ R$ 2 = 12."
+        "explanation": "Antes cabiam 15 frutas. Hoje cabem 14, mesmo com mais dinheiro.",
+        "lesson": "R$ 42 ÷ R$ 2 = 21."
       }
     ]
   },
@@ -1128,8 +1128,8 @@
         "mechanic": "fin_construtor",
         "accepted": [[1, 0]],
         "reason": 2,
-        "explanation": "O plano A libera no dia 4. O plano B atrasa dois dias.",
-        "lesson": "Dia 4 e dia 7 vêm antes do dia 8."
+        "explanation": "O plano A libera no dia 7. O plano B atrasa dois dias.",
+        "lesson": "Dia 7 e dia 11 vêm antes do dia 12."
       }
     ]
   },
@@ -1153,10 +1153,10 @@
       },
       {
         "mechanic": "fin_construtor",
-        "accepted": [[2, 3, 1]],
+        "accepted": [[3, 5, 0]],
         "reason": 1,
-        "explanation": "A: 2 pares por R$ 16. B: 3 maçãs por R$ 15. A loja B custa R$ 1 a menos.",
-        "lesson": "2 pares × R$ 8 = R$ 16. Quatro avulsas custam R$ 20."
+        "explanation": "A: 3 pares por R$ 24. B: 5 maçãs por R$ 25. A loja A custa R$ 1 a menos, e ainda sobra uma maçã.",
+        "lesson": "R$ 24 + R$ 3 = R$ 27. As cinco avulsas custam R$ 25."
       }
     ]
   },

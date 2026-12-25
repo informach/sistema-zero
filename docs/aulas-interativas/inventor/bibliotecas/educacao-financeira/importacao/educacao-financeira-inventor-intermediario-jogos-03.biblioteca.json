@@ -53,7 +53,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Lia quer a bola de Leo, que custa R$ 6. Leo não quer a pipa dela, mas a banca quer.",
+        "startingInstructions": "Debinha quer a bola de Dedé, que custa R$ 6. Dedé não quer a pipa dela, mas a banca quer.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -97,7 +97,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lia quer a bola de Leo, que custa R$ 6. Leo não quer a pipa dela, mas a banca quer.",
+                    "prompt": "Debinha quer a bola de Dedé, que custa R$ 6. Dedé não quer a pipa dela, mas a banca quer.",
                     "hints": ["Primeiro transforme a pipa em dinheiro. Depois faça a compra."],
                     "kind": "faisca_game",
                     "config": {
@@ -111,7 +111,7 @@
                       "tier": "intermediario",
                       "accepted": [[1, 1]],
                       "reason": -1,
-                      "explanation": "A banca comprou a pipa. Lia pagou a bola sem precisar trocar diretamente.",
+                      "explanation": "A banca comprou a pipa. Debinha pagou a bola sem precisar trocar diretamente.",
                       "lesson": "O dinheiro resolve quando um não quer o que o outro oferece."
                     }
                   }
@@ -134,7 +134,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Leo pede R$ 8 pela bola. Lia tem R$ 1 e uma pipa. Duas bancas oferecem preços diferentes.",
+                    "prompt": "Dedé pede R$ 8 pela bola. Debinha tem R$ 1 e uma pipa. Duas bancas oferecem preços diferentes.",
                     "hints": ["Compare o que cada banca paga com o que falta para a bola."],
                     "kind": "faisca_game",
                     "config": {
@@ -172,7 +172,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lia quer a bola de Leo. Leo prefere um livro. Bia quer a pipa de Lia e pode pagar por ela.",
+                    "prompt": "Debinha quer a bola de Dedé. Dedé prefere um livro. Helena quer a pipa de Debinha e pode pagar por ela.",
                     "hints": ["Confira se cada pessoa quer o que a outra oferece."],
                     "kind": "faisca_game",
                     "config": {
@@ -283,7 +283,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "O extrato da oficina registra um pagamento de R$ 45. Separe o valor, o meio e a instituição.",
+        "startingInstructions": "Cada pessoa precisa de um serviço diferente. Onde cada uma deve ir?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -327,10 +327,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O extrato da oficina registra um pagamento de R$ 45. Separe o valor, o meio e a instituição.",
-                    "hints": [
-                      "O bilhete fala do que sobrou, do jeito de pagar ou de quem guarda a conta?"
-                    ],
+                    "prompt": "Cada pessoa precisa de um serviço diferente. Onde cada uma deve ir?",
+                    "hints": ["Quem vota no lugar? Quem compra ações? Quem paga em grupo?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -341,10 +339,10 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "accepted": [[0, 1, 2]],
+                      "accepted": [[1, 0, 2]],
                       "reason": -1,
-                      "explanation": "Os R$ 15 são o saldo. O Pix levou o pagamento. O banco mantém a conta.",
-                      "lesson": "O Pix é um jeito de pagar. A conta é onde o dinheiro fica."
+                      "explanation": "Ação se compra por uma corretora. Quem vota é dono: é a cooperativa. O grupo da moto é um consórcio.",
+                      "lesson": "Cada instituição faz um serviço. Antes de escolher, pense no que você precisa."
                     }
                   }
                 },
@@ -515,7 +513,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Lia não tem outro transporte. Leo já tem uma bicicleta e gostou da nova cor do modelo em exposição.",
+        "startingInstructions": "Debinha não tem outro transporte. Dedé já tem uma bicicleta e gostou da nova cor do modelo em exposição.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -559,7 +557,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lia não tem outro transporte. Leo já tem uma bicicleta e gostou da nova cor do modelo em exposição.",
+                    "prompt": "Debinha não tem outro transporte. Dedé já tem uma bicicleta e gostou da nova cor do modelo em exposição.",
                     "hints": ["Compare a finalidade e as alternativas de cada pessoa."],
                     "kind": "faisca_game",
                     "config": {
@@ -573,7 +571,7 @@
                       "tier": "intermediario",
                       "accepted": [[1, 0]],
                       "reason": -1,
-                      "explanation": "A finalidade altera a prioridade da mesma compra.",
+                      "explanation": "Debinha não tem outro jeito de ir ao curso: é necessidade. Dedé já pedala até lá e gostou da cor: é preferência.",
                       "lesson": "Necessidade depende da finalidade e das alternativas disponíveis."
                     }
                   }
@@ -596,7 +594,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Bia precisa ir à escola de bicicleta. A corrente quebrou e ela tem R$ 35. Compare os serviços.",
+                    "prompt": "Debinha precisa ir à escola de bicicleta. A corrente quebrou e ela tem R$ 35. Compare os serviços.",
                     "hints": ["Compare a finalidade e as alternativas de cada pessoa."],
                     "kind": "faisca_game",
                     "config": {
@@ -634,7 +632,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Iara só chega ao treino de bicicleta. Caio já tem uma em bom estado e quer outra de cor diferente.",
+                    "prompt": "Debinha só chega ao treino de bicicleta. Dedé já tem uma em bom estado e quer outra de cor diferente.",
                     "hints": ["Compare a finalidade e as alternativas de cada pessoa."],
                     "kind": "faisca_game",
                     "config": {
@@ -864,8 +862,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A mostra recebeu R$ 220, pagou R$ 110 e recebeu mais R$ 5. Outro grupo recebeu R$ 240, pagou R$ 120 e recebeu R$ 10.",
-                    "hints": ["Identifique se o dinheiro entrou ou saiu."],
+                    "prompt": "Em maio, a mostra recebeu R$ 640 e gastou 75% disso. Em junho, recebeu o mesmo e gastou R$ 90 a mais que em maio. Quanto sobrou em cada mês?",
+                    "hints": [
+                      "Ache primeiro o gasto de maio. Um quarto de 640 é 160. Quanto são três quartos?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -876,10 +876,10 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "accepted": [[0, 2]],
+                      "accepted": [[0, 1]],
                       "reason": 1,
-                      "explanation": "Dados conferidos.",
-                      "lesson": "R$ 240 − R$ 120 − R$ 10 = R$ 110."
+                      "explanation": "O gasto de maio foi R$ 480. O de junho foi R$ 570.",
+                      "lesson": "R$ 160 + R$ 70 = R$ 230. Para R$ 300, faltam R$ 70."
                     }
                   }
                 },
@@ -1098,8 +1098,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A cobra R$ 35 e frete de R$ 9. Em B, o preço entregue é R$ 46.",
-                    "hints": ["Inclua o frete uma única vez."],
+                    "prompt": "A loja A vende 6 cadernos por R$ 45, mais R$ 9 de entrega. A loja B vende 8 cadernos iguais por R$ 68, já com a entrega. Quanto custa cada caderno?",
+                    "hints": ["Some a entrega antes de dividir pelo número de cadernos."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -1110,10 +1110,10 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "accepted": [[1, 2]],
+                      "accepted": [[1, 0]],
                       "reason": 0,
-                      "explanation": "Dados conferidos.",
-                      "lesson": "A passa a R$ 47. B continua em R$ 46."
+                      "explanation": "Com a entrega, o caderno sai por R$ 9 em A e por R$ 8,50 em B.",
+                      "lesson": "R$ 45 ÷ 6 = R$ 7,50. Fica abaixo dos R$ 8,50 de B."
                     }
                   }
                 },
@@ -1207,7 +1207,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Meta de R$ 100. Já há R$ 20 e entram R$ 20 por semana, sem juros.",
+        "startingInstructions": "A meta é R$ 480. Já há R$ 90 e entram R$ 45 por semana. Na semana 3, a equipe gasta R$ 30. Em que semana a meta é atingida?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1251,8 +1251,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Meta de R$ 100. Já há R$ 20 e entram R$ 20 por semana, sem juros.",
-                    "hints": ["Pare assim que o saldo atingir a meta ou passar dela."],
+                    "prompt": "A meta é R$ 480. Já há R$ 90 e entram R$ 45 por semana. Na semana 3, a equipe gasta R$ 30. Em que semana a meta é atingida?",
+                    "hints": ["O gasto de R$ 30 acontece uma vez só. Ele atrasa a meta?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -1263,10 +1263,10 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "accepted": [[4]],
+                      "accepted": [[10]],
                       "reason": -1,
-                      "explanation": "Quatro aportes de R$ 20 completam os R$ 100.",
-                      "lesson": "R$ 20 + 4 × R$ 20 = R$ 100."
+                      "explanation": "Na semana 10, há R$ 510. Na semana 9, eram só R$ 465.",
+                      "lesson": "R$ 90 + 10 × R$ 45 − R$ 30 = R$ 510. Sem o gasto, a meta chegaria na semana 9."
                     }
                   }
                 },
@@ -1288,8 +1288,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Meta de R$ 110. Já há R$ 20 e entram R$ 25 por semana, sem juros.",
-                    "hints": ["Pare assim que o saldo atingir a meta ou passar dela."],
+                    "prompt": "A reserva de emergência deve cobrir 3 meses de gastos de R$ 800. Já há R$ 900 e entram R$ 250 por mês. Quando ela fica pronta?",
+                    "hints": ["De quanto deve ser a reserva? Quanto ainda falta?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -1301,10 +1301,10 @@
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
                       "prediction": "Ainda falta",
-                      "accepted": [[4]],
+                      "accepted": [[6]],
                       "reason": 1,
-                      "explanation": "Em três semanas há R$ 95. Na quarta, R$ 120.",
-                      "lesson": "R$ 95 + R$ 10 = R$ 105. O atraso depende do valor que entrar depois."
+                      "explanation": "A reserva precisa ter R$ 2.400. Faltavam R$ 1.500: são seis depósitos de R$ 250.",
+                      "lesson": "O conserto levou o depósito de um mês. Falta mais um: mês 7. É para isso que a reserva existe."
                     }
                   }
                 },
@@ -1326,8 +1326,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A equipe tem R$ 20, quer R$ 110 e guarda R$ 25 por semana, sem juros.",
-                    "hints": ["Se a divisão deixar resto, confira a semana seguinte."],
+                    "prompt": "A equipe quer R$ 640 em 12 semanas e já tem R$ 100. Quanto deve guardar por semana, sem juros?",
+                    "hints": ["Tire o que já existe. Depois divida pelas semanas."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -1338,10 +1338,10 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "accepted": [[1, 0]],
-                      "reason": 2,
-                      "explanation": "Dados conferidos.",
-                      "lesson": "3 × R$ 30 = R$ 90. Com os R$ 20 já guardados, dá R$ 110."
+                      "accepted": [[0, 1]],
+                      "reason": 1,
+                      "explanation": "Faltam R$ 540. Em 12 semanas, são R$ 45 por semana.",
+                      "lesson": "15 × R$ 36 = R$ 540. São três semanas a mais."
                     }
                   }
                 },
@@ -1437,7 +1437,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Há 80 figurinhas. O clube quer separar metade para a exposição.",
+        "startingInstructions": "O clube tem 120 figurinhas. 25% são repetidas e vão para a troca. Separe as que ficam no clube.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1481,8 +1481,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 80 figurinhas. O clube quer separar metade para a exposição.",
-                    "hints": ["Metade é 50% do total."],
+                    "prompt": "O clube tem 120 figurinhas. 25% são repetidas e vão para a troca. Separe as que ficam no clube.",
+                    "hints": ["Se 25% saem, que porcentagem fica?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -1493,17 +1493,10 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "accepted": [
-                        [0, 0, 1, 1],
-                        [0, 1, 0, 1],
-                        [0, 1, 1, 0],
-                        [1, 0, 0, 1],
-                        [1, 0, 1, 0],
-                        [1, 1, 0, 0]
-                      ],
+                      "accepted": [[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 1, 1, 0]],
                       "reason": -1,
-                      "explanation": "Duas partes formam metade da coleção, ou 40 figurinhas.",
-                      "lesson": "Qualquer dupla de partes iguais forma a metade."
+                      "explanation": "Ficam 75%, ou 90 figurinhas.",
+                      "lesson": "100% − 25% = 75%. Três partes de 30 são 90."
                     }
                   }
                 },
@@ -1525,8 +1518,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 120 figurinhas. O clube quer separar metade para a exposição.",
-                    "hints": ["Metade é 50% do total."],
+                    "prompt": "De 160 figurinhas, três quartos vão para a exposição. Separe essa parte.",
+                    "hints": ["Um quarto é uma das quatro partes iguais."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -1537,18 +1530,11 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "prediction": "Aumenta",
-                      "accepted": [
-                        [0, 0, 1, 1],
-                        [0, 1, 0, 1],
-                        [0, 1, 1, 0],
-                        [1, 0, 0, 1],
-                        [1, 0, 1, 0],
-                        [1, 1, 0, 0]
-                      ],
+                      "prediction": "Mais",
+                      "accepted": [[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 1, 1, 0]],
                       "reason": 0,
-                      "explanation": "Duas partes formam metade da coleção, ou 60 figurinhas.",
-                      "lesson": "A metade de 150 é 75. Das 75, você já separou 60."
+                      "explanation": "Três quartos de 160 são 120 figurinhas.",
+                      "lesson": "Metade de 120 é 60. A metade é das separadas, e não das 160."
                     }
                   }
                 },
@@ -1570,8 +1556,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um clube tem 80 figurinhas e o outro tem 120. Ambos reservam metade para a exposição.",
-                    "hints": ["Divida cada total em duas partes iguais."],
+                    "prompt": "O clube A tem 150 figurinhas e expõe 40%. O clube B tem 90 e expõe três quintos. Quantas cada um expõe?",
+                    "hints": ["10% de 150 são 15. Um quinto de 90 são 18."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -1582,10 +1568,10 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "accepted": [[2, 0]],
+                      "accepted": [[1, 0]],
                       "reason": 1,
-                      "explanation": "Dados conferidos.",
-                      "lesson": "40 é metade de 80. Em 120, o 40 cabe três vezes: é um terço."
+                      "explanation": "A expõe 60 figurinhas. B expõe 54.",
+                      "lesson": "Três quintos são 60%. É mais que os 40% de A, mesmo com menos figurinhas."
                     }
                   }
                 },
@@ -1681,7 +1667,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Uma peça de R$ 100 sobe 10% e depois recebe desconto de 10%.",
+        "startingInstructions": "Uma peça de R$ 250 sobe 20% e depois recebe desconto de 20%. Quanto ela custa no fim?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1725,7 +1711,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma peça de R$ 100 sobe 10% e depois recebe desconto de 10%.",
+                    "prompt": "Uma peça de R$ 250 sobe 20% e depois recebe desconto de 20%. Quanto ela custa no fim?",
                     "hints": [
                       "Aplique o aumento. Depois compare o desconto calculado em cada base."
                     ],
@@ -1741,8 +1727,8 @@
                       "tier": "intermediario",
                       "accepted": [[1, 1]],
                       "reason": -1,
-                      "explanation": "O desconto de R$ 11 deixou o preço em R$ 99.",
-                      "lesson": "O desconto incide sobre o preço com aumento."
+                      "explanation": "O desconto de R$ 60 deixou o preço em R$ 240.",
+                      "lesson": "O aumento foi 20% de R$ 250. O desconto foi 20% de R$ 300. Por isso o preço não voltou."
                     }
                   }
                 },
@@ -1764,9 +1750,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma peça de R$ 200 sobe 10% e depois recebe desconto de 10%.",
+                    "prompt": "Uma peça de R$ 400 recebe desconto de 20% e depois sobe 20%. Quanto ela custa no fim?",
                     "hints": [
-                      "Aplique o aumento. Depois compare o desconto calculado em cada base."
+                      "Aplique o desconto. Depois compare o aumento calculado em cada base."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -1780,9 +1766,9 @@
                       "tier": "intermediario",
                       "prediction": "Fica abaixo",
                       "accepted": [[1, 1]],
-                      "reason": 2,
-                      "explanation": "O desconto de R$ 22 deixou o preço em R$ 198.",
-                      "lesson": "O cupom tira R$ 20. O desconto anterior tirava R$ 22."
+                      "reason": 1,
+                      "explanation": "O aumento de R$ 64 levou o preço a R$ 384.",
+                      "lesson": "Faltam R$ 80. E R$ 80 são um quarto de R$ 320: 25%."
                     }
                   }
                 },
@@ -1804,8 +1790,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois preços, R$ 100 e R$ 200, sobem 10% e depois caem 10% sobre o valor atualizado.",
-                    "hints": ["O desconto incide sobre o preço com aumento."],
+                    "prompt": "Um tablet custa R$ 500 em duas lojas. A loja A dá 20% de desconto e depois mais 10%. A loja B dá 30% de uma vez. Quanto fica em cada uma?",
+                    "hints": ["Na loja A, o segundo desconto é sobre o preço que já caiu."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -1816,10 +1802,10 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "accepted": [[0, 2]],
-                      "reason": 0,
-                      "explanation": "Dados conferidos.",
-                      "lesson": "O aumento foi 10% de R$ 100. O desconto foi 10% de R$ 110."
+                      "accepted": [[1, 2]],
+                      "reason": 2,
+                      "explanation": "Em A: R$ 500, R$ 400, R$ 360. Em B: R$ 350.",
+                      "lesson": "O preço caiu R$ 140. E R$ 140 de R$ 500 são 28%."
                     }
                   }
                 },
@@ -1915,7 +1901,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "R$ 100 a juros simples de 10% por mês, durante dois meses. Sem aportes.",
+        "startingInstructions": "R$ 350 a juros simples de 3% por mês, durante dois meses. Sem aportes.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1959,7 +1945,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "R$ 100 a juros simples de 10% por mês, durante dois meses. Sem aportes.",
+                    "prompt": "R$ 350 a juros simples de 3% por mês, durante dois meses. Sem aportes.",
                     "hints": [
                       "Releia a regra do regime simples no caderno. Depois teste cada base."
                     ],
@@ -1975,7 +1961,7 @@
                       "tier": "intermediario",
                       "accepted": [[0, 1], [0, 3], [0, 5], [0, 7]],
                       "reason": -1,
-                      "explanation": "Segundo ganho de R$ 10. Montante de R$ 120.",
+                      "explanation": "Segundo ganho de R$ 10,50. Montante de R$ 371.",
                       "lesson": "No simples, calcule os dois ganhos sobre o capital inicial."
                     }
                   }
@@ -1998,7 +1984,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "R$ 200 a juros simples de 10% por mês, durante dois meses. Sem aportes.",
+                    "prompt": "R$ 600 a juros simples de 5% por mês, durante dois meses. Sem aportes.",
                     "hints": [
                       "Releia a regra do regime simples no caderno. Depois teste cada base."
                     ],
@@ -2015,8 +2001,8 @@
                       "prediction": "Será igual",
                       "accepted": [[2, 5], [2, 6], [2, 7]],
                       "reason": 1,
-                      "explanation": "Segundo ganho de R$ 20. Montante de R$ 240.",
-                      "lesson": "A base continua em R$ 200. Os três ganhos juntos somam R$ 60."
+                      "explanation": "Segundo ganho de R$ 30. Montante de R$ 660.",
+                      "lesson": "A base continua em R$ 600. Os três ganhos juntos somam R$ 90."
                     }
                   }
                 },
@@ -2038,7 +2024,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Juros simples de 10% por período sobre R$ 200, por dois períodos, sem outros movimentos.",
+                    "prompt": "R$ 350 rendem juros simples de 3% ao mês, durante cinco meses. Não há outros movimentos.",
                     "hints": [
                       "Releia a regra do regime simples. Qual valor serve de base em cada período?"
                     ],
@@ -2053,9 +2039,9 @@
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
                       "accepted": [[0, 1]],
-                      "reason": 2,
-                      "explanation": "Dados conferidos.",
-                      "lesson": "10% de R$ 200 são R$ 20. A base não muda."
+                      "reason": 1,
+                      "explanation": "Cada mês rende R$ 10,50. Em cinco meses, são R$ 52,50.",
+                      "lesson": "8 × R$ 10,50 = R$ 84. No simples, cada mês soma a mesma quantia."
                     }
                   }
                 },
@@ -2151,7 +2137,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "R$ 100 a juros compostos de 10% por mês, durante dois meses. Sem aportes.",
+        "startingInstructions": "R$ 1.000 a juros compostos de 2% por mês, durante dois meses. Sem aportes.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2195,7 +2181,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "R$ 100 a juros compostos de 10% por mês, durante dois meses. Sem aportes.",
+                    "prompt": "R$ 1.000 a juros compostos de 2% por mês, durante dois meses. Sem aportes.",
                     "hints": [
                       "Releia a regra do regime composto no caderno. Depois teste cada base."
                     ],
@@ -2211,7 +2197,7 @@
                       "tier": "intermediario",
                       "accepted": [[2, 4], [2, 5], [2, 6], [2, 7]],
                       "reason": -1,
-                      "explanation": "Segundo ganho de R$ 11. Montante de R$ 121.",
+                      "explanation": "Segundo ganho de R$ 20,40. Montante de R$ 1.040,40.",
                       "lesson": "O primeiro ganho ficou na conta e também rendeu."
                     }
                   }
@@ -2234,7 +2220,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "R$ 200 a juros compostos de 10% por mês, durante dois meses. Sem aportes.",
+                    "prompt": "R$ 800 a juros compostos de 5% por mês, durante dois meses. Sem aportes.",
                     "hints": [
                       "Releia a regra do regime composto no caderno. Depois teste cada base."
                     ],
@@ -2251,8 +2237,8 @@
                       "prediction": "Será maior",
                       "accepted": [[1, 3], [1, 6], [1, 7]],
                       "reason": 0,
-                      "explanation": "Segundo ganho de R$ 22. Montante de R$ 242.",
-                      "lesson": "A base passou a R$ 242. Um décimo desse saldo é R$ 24,20."
+                      "explanation": "Segundo ganho de R$ 42. Montante de R$ 882.",
+                      "lesson": "A base passou a R$ 882. E 5% de R$ 882 são R$ 44,10."
                     }
                   }
                 },
@@ -2274,10 +2260,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "R$ 200 rendem 10% por período, no regime composto. Após um período o saldo é R$ 220.",
-                    "hints": [
-                      "Releia a regra do regime composto. Qual valor serve de base no segundo período?"
-                    ],
+                    "prompt": "R$ 600 rendem juros compostos de 10% ao mês. Quanto há no fim do mês 2 e no fim do mês 3?",
+                    "hints": ["No fim do mês 1, há R$ 660. Qual é a base do mês 2?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -2288,10 +2272,10 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "accepted": [[1, 0]],
-                      "reason": 1,
-                      "explanation": "Dados conferidos.",
-                      "lesson": "Nos juros simples, o segundo ganho seria de R$ 20, e não de R$ 22."
+                      "accepted": [[1, 2]],
+                      "reason": 0,
+                      "explanation": "R$ 660 + R$ 66 = R$ 726. Depois, R$ 726 + R$ 72,60 = R$ 798,60.",
+                      "lesson": "No simples, são três ganhos de R$ 60: R$ 780. O composto rendeu R$ 18,60 a mais."
                     }
                   }
                 },
@@ -2387,7 +2371,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "À vista, R$ 180. A prazo, quatro parcelas de R$ 50 sem entrada.",
+        "startingInstructions": "À vista, R$ 720. A prazo, R$ 120 de entrada e oito parcelas de R$ 85.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2431,8 +2415,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "À vista, R$ 180. A prazo, quatro parcelas de R$ 50 sem entrada.",
-                    "hints": ["Some as parcelas e desconte o preço à vista."],
+                    "prompt": "À vista, R$ 720. A prazo, R$ 120 de entrada e oito parcelas de R$ 85.",
+                    "hints": ["Some a entrada e as parcelas. Depois tire o preço à vista."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -2443,10 +2427,10 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "accepted": [[4]],
+                      "accepted": [[8]],
                       "reason": -1,
-                      "explanation": "Parcelar custa R$ 20 a mais. A diferença é nominal.",
-                      "lesson": "4 × R$ 50 = R$ 200. À vista eram R$ 180."
+                      "explanation": "A prazo, a compra custa R$ 800. São R$ 80 a mais.",
+                      "lesson": "R$ 120 + 8 × R$ 85 = R$ 800. À vista eram R$ 720."
                     }
                   }
                 },
@@ -2468,8 +2452,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "À vista, R$ 200. A prazo, quatro parcelas de R$ 60 sem entrada.",
-                    "hints": ["Some as parcelas e desconte o preço à vista."],
+                    "prompt": "À vista, R$ 430. A prazo, R$ 50 de entrada e cinco parcelas de R$ 90.",
+                    "hints": ["Some a entrada e as parcelas. Depois tire o preço à vista."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -2481,10 +2465,10 @@
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
                       "prediction": "Sim",
-                      "accepted": [[4]],
+                      "accepted": [[5]],
                       "reason": 2,
-                      "explanation": "Parcelar custa R$ 40 a mais. A diferença é nominal.",
-                      "lesson": "R$ 60 − R$ 15 = R$ 45. A parte que diminui a dívida se chama amortização."
+                      "explanation": "A prazo, a compra custa R$ 500. São R$ 70 a mais.",
+                      "lesson": "R$ 90 − R$ 22 = R$ 68. A parte que diminui a dívida se chama amortização."
                     }
                   }
                 },
@@ -2506,8 +2490,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um equipamento custa R$ 200 à vista ou quatro parcelas de R$ 60. Não há entrada.",
-                    "hints": ["Some todas as parcelas antes de comparar."],
+                    "prompt": "A fatura do cartão de crédito é de R$ 300. A pessoa paga R$ 180. O cartão cobra 12% de juros sobre o que falta. Quanto são os juros?",
+                    "hints": ["Os juros são só sobre a parte que ficou sem pagar."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -2518,10 +2502,10 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "accepted": [[2, 0]],
-                      "reason": 0,
-                      "explanation": "Dados conferidos.",
-                      "lesson": "5 × R$ 60 = R$ 300. São R$ 100 a mais do que R$ 200."
+                      "accepted": [[1, 0]],
+                      "reason": 1,
+                      "explanation": "Faltaram R$ 120. E 12% de R$ 120 são R$ 14,40.",
+                      "lesson": "R$ 120 + R$ 14,40 = R$ 134,40. Quem paga a fatura inteira não paga esses juros."
                     }
                   }
                 },
@@ -2617,7 +2601,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "O saldo de R$ 100 cresceu 10%. A cesta antes custava R$ 100.",
+        "startingInstructions": "O saldo é de R$ 110. A cesta custava R$ 100 e vai subir. Até que alta ainda sobram R$ 5 depois da compra?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2661,8 +2645,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O saldo de R$ 100 cresceu 10%. A cesta antes custava R$ 100.",
-                    "hints": ["Compare o novo preço com o saldo de R$ 110."],
+                    "prompt": "O saldo é de R$ 110. A cesta custava R$ 100 e vai subir. Até que alta ainda sobram R$ 5 depois da compra?",
+                    "hints": ["Tire os R$ 5 do saldo. Que preço a cesta pode ter?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -2675,8 +2659,8 @@
                       "tier": "intermediario",
                       "accepted": [[5]],
                       "reason": -1,
-                      "explanation": "Ganho real · 4,76%. Veja quanto o saldo compra agora.",
-                      "lesson": "O saldo subiu mais do que a cesta. O dinheiro compra um pouco mais."
+                      "explanation": "Com 5% de alta, a cesta custa R$ 105. Sobram R$ 5.",
+                      "lesson": "R$ 110 − R$ 5 = R$ 105. De R$ 100 a R$ 105, são 5%."
                     }
                   }
                 },
@@ -2736,8 +2720,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um saldo de R$ 100 cresce 10%. Uma cesta de R$ 100 sobe 5% no mesmo período.",
-                    "hints": ["Compare a evolução dos dois valores no mesmo período."],
+                    "prompt": "Na cesta da cidade, a comida pesa 60% e subiu 10%. O transporte pesa 40% e subiu 5%. Quanto a cesta toda subiu?",
+                    "hints": ["Cada alta conta conforme o peso. Ache as duas partes e some."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -2748,10 +2732,10 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "accepted": [[2, 1]],
-                      "reason": 2,
-                      "explanation": "Dados conferidos.",
-                      "lesson": "Saldo e cesta iriam a R$ 110. O dinheiro compraria uma cesta, como antes."
+                      "accepted": [[0, 2]],
+                      "reason": 1,
+                      "explanation": "A comida puxou 6% e o transporte, 2%. A cesta subiu 8%.",
+                      "lesson": "O dinheiro e a cesta subiram os mesmos 8%. O ganho real foi zero."
                     }
                   }
                 },
@@ -2892,7 +2876,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A redação da escola precisa corrigir três legendas. Relacione cada termo à notícia.",
-                    "hints": ["Um é a taxa. Um mede preços. Um é o grupo que decide."],
+                    "hints": ["Quem votou? O que mudou de 10% para 11%? E quem olhou a cesta?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -2905,7 +2889,7 @@
                       "tier": "intermediario",
                       "accepted": [[1, 2, 0]],
                       "reason": -1,
-                      "explanation": "A Selic teve a meta elevada. O IPCA mostrou os preços. O Copom decidiu.",
+                      "explanation": "As nove pessoas são o Copom. A taxa que passou a 11% é a Selic. A cesta mais cara é o IPCA.",
                       "lesson": "O Copom define a meta da Selic no Banco Central."
                     }
                   }
@@ -2928,8 +2912,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A meta Selic subiu. Qual manchete distingue os indicadores?",
-                    "hints": ["Identifique o que se mede e por quanto tempo."],
+                    "prompt": "A Selic subiu 1 ponto em maio. O que os dados mostram sobre os preços?",
+                    "hints": ["Subir 0,3% ainda é subir. Compare maio com junho."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -2941,10 +2925,10 @@
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
                       "prediction": "Não",
-                      "accepted": [[3, 0]],
+                      "accepted": [[7, 2]],
                       "reason": -1,
-                      "explanation": "A meta mexe nos juros. Os preços, só o IPCA vai medir.",
-                      "lesson": "O Copom define a meta da Selic no Banco Central."
+                      "explanation": "0,4% e 0,3% são altas. A de junho foi menor.",
+                      "lesson": "A Selic e o IPCA medem coisas diferentes. Um não copia o número do outro."
                     }
                   }
                 },
@@ -3077,7 +3061,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Na vila, o moinho vendeu farinha ao padeiro. Pão e cortes de cabelo foram vendidos às famílias.",
+        "startingInstructions": "No ano 1, a oficina fez 40 peças de R$ 5. No ano 2, fez 50 peças de R$ 6. Quanto subiu o valor da produção?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3121,10 +3105,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na vila, o moinho vendeu farinha ao padeiro. Pão e cortes de cabelo foram vendidos às famílias.",
-                    "hints": [
-                      "Para cada valor, pergunte: é produção final ou já foi contado em outro?"
-                    ],
+                    "prompt": "No ano 1, a oficina fez 40 peças de R$ 5. No ano 2, fez 50 peças de R$ 6. Quanto subiu o valor da produção?",
+                    "hints": ["Ache o valor do ano 1. Depois calcule o ano 2 com cada preço."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -3135,10 +3117,10 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "accepted": [[0, 1, 1]],
+                      "accepted": [[1, 0]],
                       "reason": -1,
-                      "explanation": "A produção final soma R$ 420.",
-                      "lesson": "O preço do pão já inclui a farinha. Somar os dois contaria duas vezes."
+                      "explanation": "O valor foi de R$ 200 para R$ 300. Com o preço de antes, iria só a R$ 250.",
+                      "lesson": "Dos R$ 100 de alta, R$ 50 apareceriam mesmo com o preço de antes. O resto vem do preço novo."
                     }
                   }
                 },
@@ -3175,7 +3157,7 @@
                       "prediction": "Não",
                       "accepted": [[1, 1, 0]],
                       "reason": -1,
-                      "explanation": "Você separou os fatos da suposição.",
+                      "explanation": "O relatório não mostra a renda de ninguém. “Toda família recebeu 8%” é só um palpite.",
                       "lesson": "Crescer em reais pode ser só preço. E o total não mostra quem recebeu."
                     }
                   }
@@ -3198,8 +3180,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A produção da vila aumentou. De dez famílias, três seguem com renda baixa.",
-                    "hints": ["Para saber quem recebeu, compare os grupos."],
+                    "prompt": "A produção da vila passou de R$ 600 mil para R$ 660 mil. A população passou de 100 para 120 pessoas. Quanto dá por pessoa?",
+                    "hints": ["Divida cada produção pelas pessoas do mesmo ano."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -3210,10 +3192,10 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "accepted": [[1, 1, 0]],
+                      "accepted": [[1, 0]],
                       "reason": 0,
-                      "explanation": "Relatório conferido.",
-                      "lesson": "Comparando os grupos, dá para ver quem passou a ganhar mais."
+                      "explanation": "Antes, R$ 6.000 por pessoa. Depois, R$ 5.500.",
+                      "lesson": "Mais 10% de produção para mais 20% de pessoas dá menos para cada uma. E é só uma média."
                     }
                   }
                 },
@@ -3309,7 +3291,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A caixa tinha R$ 10 e recebeu um aporte de R$ 5, sem juros.",
+        "startingInstructions": "A caixa tinha R$ 240 e recebeu R$ 35 da equipe. No fim, havia R$ 281. Quanto foi rendimento?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3353,8 +3335,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A caixa tinha R$ 10 e recebeu um aporte de R$ 5, sem juros.",
-                    "hints": ["Inclua só os movimentos do enunciado."],
+                    "prompt": "A caixa tinha R$ 240 e recebeu R$ 35 da equipe. No fim, havia R$ 281. Quanto foi rendimento?",
+                    "hints": ["Do saldo final, tire tudo o que veio das pessoas."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -3365,10 +3347,10 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "accepted": [[1, 1, 0, 0]],
+                      "accepted": [[1, 1, 1, 0]],
                       "reason": -1,
-                      "explanation": "O depósito explica todo o crescimento.",
-                      "lesson": "Dinheiro que alguém coloca não é juros."
+                      "explanation": "R$ 281 − R$ 240 − R$ 35 = R$ 6.",
+                      "lesson": "O dinheiro que a equipe colocou é aporte. Só os R$ 6 nasceram da aplicação."
                     }
                   }
                 },
@@ -3390,8 +3372,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A caixa tinha R$ 10, recebeu R$ 5 da equipe e R$ 2 de juros.",
-                    "hints": ["Inclua só os movimentos do enunciado."],
+                    "prompt": "A caixa tinha R$ 300. A equipe pôs R$ 45. O banco pagou R$ 9 e cobrou R$ 4. Quanto há?",
+                    "hints": ["Inclua só o que já aconteceu."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -3403,10 +3385,10 @@
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
                       "prediction": "Não",
-                      "accepted": [[1, 1, 1, 0]],
-                      "reason": 1,
-                      "explanation": "De R$ 17, só R$ 2 vieram de juros.",
-                      "lesson": "R$ 10 + R$ 5 + R$ 3 = R$ 18. Só R$ 3 seriam rendimento."
+                      "accepted": [[1, 1, 1, 1, 0]],
+                      "reason": 2,
+                      "explanation": "R$ 300 + R$ 45 + R$ 9 − R$ 4 = R$ 350.",
+                      "lesson": "R$ 9 − R$ 4 = R$ 5. Os R$ 45 vieram da equipe, e não da aplicação."
                     }
                   }
                 },
@@ -3428,8 +3410,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa começou com R$ 10. A equipe colocou mais R$ 5. Não há regra de rendimento.",
-                    "hints": ["Separe o que veio da equipe do que foi gerado pela aplicação."],
+                    "prompt": "Uma caixa começou com R$ 400. A equipe colocou mais R$ 50. No fim, há R$ 468. Quanto é rendimento?",
+                    "hints": [
+                      "Junte tudo o que as pessoas colocaram. O que passar disso é rendimento."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -3440,10 +3424,10 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "accepted": [[1, 2]],
-                      "reason": 2,
-                      "explanation": "Dados conferidos.",
-                      "lesson": "R$ 10 + R$ 5 + R$ 2 = R$ 17."
+                      "accepted": [[0, 2]],
+                      "reason": 1,
+                      "explanation": "As pessoas colocaram R$ 450. O resto, R$ 18, é rendimento.",
+                      "lesson": "1% de R$ 450 são R$ 4,50. E 4 × R$ 4,50 = R$ 18."
                     }
                   }
                 },
@@ -3539,7 +3523,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A escola adiou uma compra. Associe cada obstáculo ao risco mais diretamente ligado a ele.",
+        "startingInstructions": "A escola adiou uma compra. Que risco explica cada problema?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3583,8 +3567,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A escola adiou uma compra. Associe cada obstáculo ao risco mais diretamente ligado a ele.",
-                    "hints": ["O problema foi a data, o preço da venda ou a falta de pagamento?"],
+                    "prompt": "A escola adiou uma compra. Que risco explica cada problema?",
+                    "hints": ["O problema foi a data, a falta de pagamento ou o preço do dia?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -3597,8 +3581,8 @@
                       "tier": "intermediario",
                       "accepted": [[0, 1, 2]],
                       "reason": -1,
-                      "explanation": "Chegar tarde é risco de liquidez. Não pagar é de crédito. Vender na baixa é de mercado.",
-                      "lesson": "Liquidez indica com que facilidade e em quanto tempo você consegue transformar um ativo em dinheiro."
+                      "explanation": "Chegar tarde é risco de liquidez. Não devolver é de crédito. Vender por menos é de mercado.",
+                      "lesson": "Liquidez é a facilidade de transformar o investimento em dinheiro na hora em que você precisa."
                     }
                   }
                 },
@@ -3620,7 +3604,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O dinheiro é necessário no fim do dia 1. Cada plano libera no fim da data indicada.",
+                    "prompt": "A conta vence no fim do dia 30. Cada plano libera o dinheiro no fim do dia indicado.",
                     "hints": ["Na linha, a liberação deve ficar antes ou em cima do prazo."],
                     "kind": "faisca_game",
                     "config": {
@@ -3633,10 +3617,10 @@
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
                       "prediction": "Não",
-                      "accepted": [[0, 1]],
+                      "accepted": [[1, 0]],
                       "reason": -1,
-                      "explanation": "B é o único plano que libera a tempo.",
-                      "lesson": "90 dias passam do prazo. O plano B libera no próprio dia 1."
+                      "explanation": "O plano A libera no dia 28. O B só libera no dia 32, depois do dia 30.",
+                      "lesson": "O plano B passa do prazo por dois dias. Um atraso pequeno também deixa a conta sem pagar."
                     }
                   }
                 },
@@ -3865,8 +3849,8 @@
                       "prediction": "Sol",
                       "accepted": [[0, 1]],
                       "reason": -1,
-                      "explanation": "O índice futuro ainda pode mudar.",
-                      "lesson": "Na renda fixa, a regra da remuneração é conhecida na contratação."
+                      "explanation": "Mar já diz 8% hoje. Em Sol, a taxa só aparece quando o índice do ano fechar.",
+                      "lesson": "A regra dos dois já está escrita. O valor da taxa, só o de Mar."
                     }
                   }
                 },
@@ -3999,7 +3983,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "O CDI simulado é de 8% ao ano. Calcule em um único período.",
+        "startingInstructions": "O CDI é de 8% ao ano. Um contrato rendeu 6,4% no ano. Que parte do CDI ele pagou?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4043,10 +4027,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O CDI simulado é de 8% ao ano. Calcule em um único período.",
-                    "hints": [
-                      "Cada bloco vale um décimo do CDI. Quantos blocos formam o CDI inteiro?"
-                    ],
+                    "prompt": "O CDI é de 8% ao ano. Um contrato rendeu 6,4% no ano. Que parte do CDI ele pagou?",
+                    "hints": ["Cada bloco é um décimo do CDI: 0,8%. Quantos blocos dão 6,4%?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -4057,10 +4039,10 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "accepted": [[10]],
+                      "accepted": [[8]],
                       "reason": -1,
-                      "explanation": "A taxa calculada é 8% ao ano.",
-                      "lesson": "Cem por cento do CDI é o próprio CDI do período."
+                      "explanation": "Oito blocos de 0,8% dão 6,4%. O contrato pagou 80% do CDI.",
+                      "lesson": "6,4 ÷ 8 = 0,8. Ou seja, 80%."
                     }
                   }
                 },
@@ -4120,8 +4102,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No primeiro modelo, a taxa de referência é 8%. No segundo é 10%. Considere um só período.",
-                    "hints": ["110% da taxa equivale à taxa inteira mais um décimo dela."],
+                    "prompt": "O CDI do ano foi 12%. Helena aplicou R$ 2.000 em uma LCI, que paga 90% do CDI. Júlio aplicou R$ 2.000 em um CDB, que paga 105%. Quanto cada um ganhou, antes do imposto?",
+                    "hints": ["Ache primeiro a taxa de cada um. 90% de 12% são 10,8%."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -4132,10 +4114,10 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "accepted": [[0, 2]],
+                      "accepted": [[0, 1]],
                       "reason": 2,
-                      "explanation": "Dados conferidos.",
-                      "lesson": "10% de 10% é 1%. Nove partes dessas são 9%."
+                      "explanation": "A LCI rendeu 10,8%: R$ 216. O CDB rendeu 12,6%: R$ 252.",
+                      "lesson": "R$ 252 − R$ 44,10 = R$ 207,90. É menos que os R$ 216 da LCI."
                     }
                   }
                 },
@@ -4314,8 +4296,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há uma despesa amanhã e a poupança faz aniversário na outra semana. O que se sabe?",
-                    "hints": ["Observe a data e quanto permaneceu depositado."],
+                    "prompt": "Helena precisa de R$ 80 amanhã. O que acontece se ela tirar da poupança?",
+                    "hints": ["Dá para sacar? E o que falta para o dinheiro render?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -4327,10 +4309,10 @@
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
                       "prediction": "Sim",
-                      "accepted": [[3, 1]],
+                      "accepted": [[7, 1]],
                       "reason": -1,
-                      "explanation": "Dá para sacar amanhã. A parte sacada não completa o ciclo, que fecha na outra semana.",
-                      "lesson": "Na poupança, o rendimento entra no aniversário do depósito."
+                      "explanation": "O saque é livre. Mas os R$ 80 saem antes do aniversário e não rendem.",
+                      "lesson": "Os outros R$ 120 ficam até o aniversário e rendem."
                     }
                   }
                 },
@@ -4463,7 +4445,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "O projeto quer renda para estudos. Diferencie quem emite, o período de guardar e a fase de receber.",
+        "startingInstructions": "Uma família guarda dinheiro para a faculdade. Que nome tem cada parte da história?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4507,9 +4489,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O projeto quer renda para estudos. Diferencie quem emite, o período de guardar e a fase de receber.",
+                    "prompt": "Uma família guarda dinheiro para a faculdade. Que nome tem cada parte da história?",
                     "hints": [
-                      "Primeiro a equipe junta. Depois recebe. E quem tem de pagar o título?"
+                      "Em uma fase a família só paga. Em outra, só recebe. E quem ficou devendo?"
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -4523,7 +4505,7 @@
                       "tier": "intermediario",
                       "accepted": [[1, 2, 0]],
                       "reason": -1,
-                      "explanation": "Primeiro vem a acumulação. Depois, o Educa+ paga por cinco anos. Quem deve é o Tesouro.",
+                      "explanation": "Só comprar é a acumulação. Receber por cinco anos é o Educa+. Quem deve é o Tesouro.",
                       "lesson": "O Tesouro Educa+ organiza o recebimento de renda mensal por cinco anos após a acumulação."
                     }
                   }
@@ -4546,10 +4528,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Educa+ paga por 5 anos. O RendA+ paga por 20 anos. São pagamentos mensais.",
-                    "hints": [
-                      "Cada ano acrescenta 12 pagamentos. Confira a duração do título pedido."
-                    ],
+                    "prompt": "O Educa+ de Dedé faz 60 pagamentos, um por mês. Ele já recebeu 24. Quantos anos de renda faltam?",
+                    "hints": ["Quantos pagamentos faltam? Cada ano tem 12."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -4560,11 +4540,11 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "prediction": "60",
-                      "accepted": [[5]],
+                      "prediction": "Ainda não",
+                      "accepted": [[3]],
                       "reason": -1,
-                      "explanation": "A fase de renda dura 60 meses.",
-                      "lesson": "5 × 12 = 60 pagamentos."
+                      "explanation": "Faltam 36 pagamentos: três anos de 12.",
+                      "lesson": "60 − 24 = 36. E 36 ÷ 12 = 3 anos."
                     }
                   }
                 },
@@ -4697,7 +4677,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Um fabricante quer ampliar a oficina. Separe as partes da emissão de dívida.",
+        "startingInstructions": "Uma fábrica pediu dinheiro emprestado para uma obra. Quem é quem?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4741,8 +4721,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um fabricante quer ampliar a oficina. Separe as partes da emissão de dívida.",
-                    "hints": ["Quem emprestou? Quem recebeu? E qual é o nome do documento?"],
+                    "prompt": "Uma fábrica pediu dinheiro emprestado para uma obra. Quem é quem?",
+                    "hints": [
+                      "Quem pegou o dinheiro? Quem entregou? E onde está escrito o combinado?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -4755,8 +4737,8 @@
                       "tier": "intermediario",
                       "accepted": [[0, 1, 2]],
                       "reason": -1,
-                      "explanation": "A emissora recebe e fica devendo. A debênture é o documento. O credor tem a receber.",
-                      "lesson": "A debênture comum é uma dívida da empresa com o comprador. Uma ação representa parte da empresa."
+                      "explanation": "A fábrica pegou o dinheiro: é a emissora. O papel é a debênture. Helena tem a receber: é a credora.",
+                      "lesson": "A debênture comum é uma dívida da empresa com quem comprou."
                     }
                   }
                 },
@@ -4795,8 +4777,8 @@
                       "prediction": "Ação",
                       "accepted": [[1, 0]],
                       "reason": -1,
-                      "explanation": "O título comprado muda o papel do investidor.",
-                      "lesson": "A debênture comum é uma dívida da empresa com o comprador. Uma ação representa parte da empresa."
+                      "explanation": "Quem compra a ação vira sócio. Quem compra a debênture empresta e vira credor.",
+                      "lesson": "O credor tem valor e data combinados. O sócio ganha ou perde com a empresa."
                     }
                   }
                 },
@@ -4931,7 +4913,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Uma corretora oferece três instrumentos. Descubra qual depende de cada documento.",
+        "startingInstructions": "Júlio fez três aplicações no mesmo aplicativo. O que é cada uma?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4975,10 +4957,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma corretora oferece três instrumentos. Descubra qual depende de cada documento.",
-                    "hints": [
-                      "O dinheiro virou depósito em banco, parte de um fundo ou empréstimo a uma empresa?"
-                    ],
+                    "prompt": "Júlio fez três aplicações no mesmo aplicativo. O que é cada uma?",
+                    "hints": ["Quem recebeu o dinheiro: um banco, uma fábrica ou um grupo?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -4991,8 +4971,8 @@
                       "tier": "intermediario",
                       "accepted": [[0, 2, 1]],
                       "reason": -1,
-                      "explanation": "O CDB pode ter FGC. O fundo e a debênture não têm.",
-                      "lesson": "Cobertura depende de produto, instituição e regras."
+                      "explanation": "O Banco Sol deve: é um CDB. A fábrica deve: é uma debênture. O dinheiro de muita gente junta é um fundo.",
+                      "lesson": "Só o CDB pode ter FGC. O fundo e a debênture ficam de fora."
                     }
                   }
                 },
@@ -5014,8 +4994,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O aplicativo oferece um CDB de um banco associado e uma cota de fundo. Qual informação é confiável?",
-                    "hints": ["Leia quem emite o produto e qual regra o abrange."],
+                    "prompt": "Helena tem três aplicações no mesmo aplicativo. Quanto desse dinheiro o FGC pode proteger?",
+                    "hints": [
+                      "O FGC cobre depósitos e letras de bancos associados. Quais das três são assim?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -5027,10 +5009,10 @@
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
                       "prediction": "Não",
-                      "accepted": [[3, 1]],
+                      "accepted": [[7, 2]],
                       "reason": -1,
-                      "explanation": "O FGC depende do banco e dos limites. A cota de fundo fica sem FGC.",
-                      "lesson": "Cobertura depende de produto, instituição e regras."
+                      "explanation": "O CDB e a LCI são do banco associado: R$ 40 mil + R$ 25 mil. A cota do fundo fica de fora.",
+                      "lesson": "Os R$ 65 mil ficam bem abaixo do limite de R$ 250 mil por grupo."
                     }
                   }
                 },
@@ -5280,8 +5262,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas ações custaram R$ 50 e R$ 60. As vendas renderam R$ 46 e R$ 56. Os dividendos foram de R$ 6 e R$ 8.",
-                    "hints": ["Conte a compra, a venda e o dividendo uma vez cada."],
+                    "prompt": "Helena comprou 20 ações por R$ 15 cada. Cada uma pagou R$ 1,50 de dividendo. Ela vendeu todas por R$ 14 cada, com R$ 4 de custos. Quanto ganhou?",
+                    "hints": [
+                      "Multiplique por 20 a venda e o dividendo. Depois tire a compra e os custos."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -5292,10 +5276,10 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "accepted": [[1, 2]],
-                      "reason": 0,
-                      "explanation": "Dados conferidos.",
-                      "lesson": "O ganho era de R$ 4. Tirando R$ 4 de custos, fica R$ 0."
+                      "accepted": [[0, 1]],
+                      "reason": 1,
+                      "explanation": "Entraram R$ 310. Saíram R$ 304. O ganho foi de R$ 6.",
+                      "lesson": "R$ 260 + R$ 30 = R$ 290. Faltam R$ 14 para os R$ 304."
                     }
                   }
                 },
@@ -5474,8 +5458,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O clube quer investir seguindo um índice.",
-                    "hints": ["Acompanhar uma referência também expõe a quedas."],
+                    "prompt": "As bolsas têm história. Que caso aconteceu em cada lugar?",
+                    "hints": ["Um caso fala de navios. Outro, de uma árvore. Outro, do Brasil."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -5486,11 +5470,11 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "prediction": "ETF",
-                      "accepted": [[1, 0]],
+                      "prediction": "Viagens de navio",
+                      "accepted": [[1, 0, 2]],
                       "reason": -1,
-                      "explanation": "O fundo procura acompanhar o indicador.",
-                      "lesson": "Um ETF é um fundo negociado em bolsa que busca acompanhar um índice."
+                      "explanation": "Os navios são de Amsterdã. A árvore, de Nova York. A brasileira é a B3.",
+                      "lesson": "Desde 1602, a ideia é a mesma: muita gente compra partes e ajuda a pagar um projeto."
                     }
                   }
                 },
@@ -5746,8 +5730,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A cobra R$ 20, frete de R$ 5 e três mensalidades de R$ 6. B custa R$ 39 no total.",
-                    "hints": ["Some a taxa por mês pelo número de cobranças."],
+                    "prompt": "Um jogo é grátis por 7 dias. Depois, cobra R$ 15 por mês até alguém cancelar. Júlio esqueceu e pagou quatro meses.",
+                    "hints": ["Grátis até quando? E quem precisa cancelar?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -5760,8 +5744,8 @@
                       "tier": "intermediario",
                       "accepted": [[1, 0, 1]],
                       "reason": 1,
-                      "explanation": "Relatório conferido.",
-                      "lesson": "R$ 20 + R$ 5 + R$ 6 = R$ 31. B continua em R$ 39."
+                      "explanation": "4 × R$ 15 = R$ 60. O teste era grátis só por 7 dias.",
+                      "lesson": "Oito meses custam R$ 120, igual ao plano. Com nove, o mensal já passa: R$ 135."
                     }
                   }
                 },
@@ -5953,7 +5937,7 @@
                       "prediction": "Sim",
                       "accepted": [[0, 1]],
                       "reason": -1,
-                      "explanation": "A pergunta decide qual valor informar.",
+                      "explanation": "O montante é tudo o que há no fim: R$ 168. Os juros são só o que cresceu: R$ 18.",
                       "lesson": "Capital é o valor de partida. O montante inclui os juros acumulados."
                     }
                   }
@@ -5976,8 +5960,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Sem depósitos nem retiradas, um capital de R$ 150 virou R$ 168. O problema pede apenas os juros.",
-                    "hints": ["O montante inclui o dinheiro que já existia."],
+                    "prompt": "Um capital de R$ 250 virou R$ 285 em dois meses de juros simples. O problema pede a taxa por mês.",
+                    "hints": ["Ache os juros de um mês só. Quanto por cento de R$ 250 é isso?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -5988,10 +5972,10 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "accepted": [[0, 2]],
+                      "accepted": [[0, 1]],
                       "reason": 0,
-                      "explanation": "Dados conferidos.",
-                      "lesson": "R$ 168 é tudo o que está na conta: o capital mais os juros."
+                      "explanation": "São R$ 35 em dois meses: R$ 17,50 por mês. E R$ 17,50 são 7% de R$ 250.",
+                      "lesson": "Montante é o capital mais os juros. Leia o que foi pedido antes de responder."
                     }
                   }
                 },
@@ -6146,7 +6130,7 @@
                       "accepted": [[0, 2, 1]],
                       "reason": -1,
                       "explanation": "Bancos são com o Banco Central. Apólice de seguro, com a Susep. Ações, com a CVM.",
-                      "lesson": "A supervisão depende da atividade. O Banco Central supervisiona bancos e a CVM atua no mercado de valores mobiliários."
+                      "lesson": "É o assunto que mostra o supervisor, e não o nome da empresa."
                     }
                   }
                 },
@@ -6183,8 +6167,8 @@
                       "prediction": "Não",
                       "accepted": [[1, 0]],
                       "reason": -1,
-                      "explanation": "O tipo de entidade muda o órgão responsável.",
-                      "lesson": "A supervisão depende da atividade. O Banco Central supervisiona bancos e a CVM atua no mercado de valores mobiliários."
+                      "explanation": "O fundo de pensão fechado é com a Previc. O plano aberto ao público é com a Susep.",
+                      "lesson": "O plano fechado é só para um grupo, como quem trabalha numa empresa. O aberto é para qualquer pessoa."
                     }
                   }
                 },
@@ -6398,8 +6382,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um contrato paga 95% do CDI. Neste modelo, só o IPCA mudou. Como ficou a referência do contrato?",
-                    "hints": ["Confira qual indicador aparece em cada cláusula."],
+                    "prompt": "Os dois contratos duraram o mesmo ano. Qual rendeu mais?",
+                    "hints": [
+                      "Ache a taxa de A. Em B, some os 5% da inflação e os 4%. Isso dá quase a taxa certa."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -6410,11 +6396,11 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "prediction": "Não",
-                      "accepted": [[3, 1]],
+                      "prediction": "O contrato B",
+                      "accepted": [[7, 0]],
                       "reason": -1,
-                      "explanation": "O contrato continua em 95% do CDI. O IPCA mudou, mas não está nessa regra.",
-                      "lesson": "O CDI é uma referência de juros. O IPCA mede a inflação ao consumidor. A TR é a Taxa Referencial."
+                      "explanation": "A rendeu 9,5%. B rendeu cerca de 9,2%.",
+                      "lesson": "95% de 10% são 9,5%. Em B, 1,05 × 1,04 = 1,092."
                     }
                   }
                 },
@@ -6606,7 +6592,7 @@
                       "accepted": [[0, 2, 1]],
                       "reason": -1,
                       "explanation": "Em 8 de junho, o depósito. Em 22 de junho, já dava para sacar. Em 8 de julho, o aniversário.",
-                      "lesson": "A data prevista para um rendimento e a entrada do dinheiro no extrato são informações diferentes."
+                      "lesson": "Em 22 de junho dava para sacar, mas o valor retirado perderia o rendimento daquele ciclo."
                     }
                   }
                 },
@@ -6628,8 +6614,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O aniversário é amanhã. Qual registro mostra dinheiro já creditado, em vez de uma previsão?",
-                    "hints": ["Abra os dois cartões. Qual deles registra algo que já aconteceu?"],
+                    "prompt": "Hoje é 20 de maio. Quanto de juros já entrou na conta?",
+                    "hints": ["Que pista conta o que já aconteceu? Quais só preveem?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -6641,10 +6627,10 @@
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
                       "prediction": "Não",
-                      "accepted": [[3, 0]],
+                      "accepted": [[7, 0]],
                       "reason": -1,
-                      "explanation": "O lançamento mostra o que já entrou. A data de amanhã ainda é previsão.",
-                      "lesson": "A data prevista para um rendimento e a entrada do dinheiro no extrato são informações diferentes."
+                      "explanation": "Só o extrato mostra dinheiro que entrou: R$ 1,20. O resto é previsão.",
+                      "lesson": "Os R$ 14 são uma conta para um ano inteiro. Esse dinheiro ainda não entrou."
                     }
                   }
                 },
@@ -6836,7 +6822,7 @@
                       "accepted": [[1, 2, 0]],
                       "reason": -1,
                       "explanation": "O Tesouro Selic segue a taxa básica. O IPCA+ junta preços e taxa. O Prefixado já diz 9%.",
-                      "lesson": "O Tesouro Selic segue a taxa Selic. O Prefixado fixa a taxa. O IPCA+ combina inflação e taxa fixa."
+                      "lesson": "No Selic e no IPCA+, uma parte da taxa só se conhece depois. No Prefixado, ela já está na compra."
                     }
                   }
                 },
@@ -6858,8 +6844,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com a taxa de referência ainda variando, qual contrato já informa a taxa bruta nominal até o vencimento?",
-                    "hints": ["Compare taxas para o mesmo período, após aplicar a regra."],
+                    "prompt": "Júlio quer saber hoje a taxa que vai receber até o vencimento. Que oferta serve?",
+                    "hints": ["Que oferta não depende de um número do futuro?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -6870,11 +6856,11 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "prediction": "Sul",
-                      "accepted": [[3, 1]],
+                      "prediction": "Não",
+                      "accepted": [[7, 2]],
                       "reason": -1,
-                      "explanation": "Os 9% já estão no contrato. Os 100% da DI dependem do que ainda vai acontecer.",
-                      "lesson": "O Tesouro Selic segue a taxa Selic. O Prefixado fixa a taxa. O IPCA+ combina inflação e taxa fixa."
+                      "explanation": "Os 9% já estão escritos. As outras dependem do CDI ou da inflação que ainda vai acontecer.",
+                      "lesson": "Taxa conhecida nem sempre é a maior. Ela só tira a dúvida sobre o que vem."
                     }
                   }
                 },
@@ -7088,10 +7074,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Educa+ paga por 5 anos. O RendA+ paga por 20 anos. São pagamentos mensais.",
-                    "hints": [
-                      "Cada ano acrescenta 12 pagamentos. Confira a duração do título pedido."
-                    ],
+                    "prompt": "O RendA+ de uma aposentada faz 240 pagamentos, um por mês. Ela já recebeu 96. Quantos anos de renda faltam?",
+                    "hints": ["Quantos pagamentos faltam? Divida por 12."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -7102,11 +7086,11 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "prediction": "Sim",
-                      "accepted": [[20]],
+                      "prediction": "Ainda não",
+                      "accepted": [[12]],
                       "reason": -1,
-                      "explanation": "A fase de renda dura 240 meses.",
-                      "lesson": "20 × 12 = 240 pagamentos."
+                      "explanation": "Faltam 144 pagamentos: 12 anos.",
+                      "lesson": "240 − 96 = 144. E 144 ÷ 12 = 12 anos."
                     }
                   }
                 },
@@ -7552,8 +7536,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O clube comprou uma LCI. Que documento expressa sua posição?",
-                    "hints": ["O setor do crédito e a propriedade são relações diferentes."],
+                    "prompt": "Júlio vai usar o dinheiro daqui a 4 meses. A LCI serve?",
+                    "hints": ["O que Júlio mais precisa: ganho, proteção ou data?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -7564,11 +7548,11 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "prediction": "Não",
-                      "accepted": [[3, 1]],
+                      "prediction": "Não dá",
+                      "accepted": [[7, 1]],
                       "reason": -1,
-                      "explanation": "O clube emprestou ao banco e tem a receber. A casa nunca foi do clube.",
-                      "lesson": "LCI se liga ao setor imobiliário. LCA, ao agronegócio. As duas são títulos de instituições financeiras."
+                      "explanation": "Ele precisa do dinheiro no mês 4. A LCI só libera depois do mês 6.",
+                      "lesson": "Não pagar imposto é bom. Mas não adianta se o dinheiro chega tarde."
                     }
                   }
                 },
@@ -7699,7 +7683,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Uma família compara dois recibos e quer localizar a garantia cooperativa.",
+        "startingInstructions": "Helena e Júlio guardaram R$ 100, cada um em um lugar. Que nome tem cada coisa?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7743,10 +7727,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma família compara dois recibos e quer localizar a garantia cooperativa.",
-                    "hints": [
-                      "Veja quem emitiu o recibo: um banco ou uma cooperativa. E qual ficha é um fundo?"
-                    ],
+                    "prompt": "Helena e Júlio guardaram R$ 100, cada um em um lugar. Que nome tem cada coisa?",
+                    "hints": ["Onde os clientes são donos: no banco ou na cooperativa?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -7759,8 +7741,8 @@
                       "tier": "intermediario",
                       "accepted": [[0, 2, 1]],
                       "reason": -1,
-                      "explanation": "O RDC é da cooperativa. O RDB é do banco. O FGCoop cobre o depósito cooperativo.",
-                      "lesson": "No caso estudado, o RDC é um depósito na cooperativa e o RDB, no banco. Confira sempre o emissor."
+                      "explanation": "Onde os clientes são donos é uma cooperativa: RDC. No banco, é um RDB. Quem paga se a cooperativa quebrar é o FGCoop.",
+                      "lesson": "A última letra ajuda: B de banco, C de cooperativa."
                     }
                   }
                 },
@@ -7782,8 +7764,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa tem um RDB do banco e um RDC da cooperativa. Qual plano de pesquisa faz sentido?",
-                    "hints": ["Confira se a instituição é um banco ou uma cooperativa."],
+                    "prompt": "Uma pessoa tem dois recibos. Quem protege cada parte do dinheiro?",
+                    "hints": [
+                      "Um recibo é de banco. O outro é de cooperativa. Cada um tem o seu fundo."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -7795,10 +7779,10 @@
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
                       "prediction": "Não",
-                      "accepted": [[3, 0]],
+                      "accepted": [[7, 2]],
                       "reason": -1,
-                      "explanation": "RDB é de banco: FGC. RDC é de cooperativa: FGCoop. O aplicativo não garante nada.",
-                      "lesson": "No caso estudado, o RDC é um depósito na cooperativa e o RDB, no banco. Confira sempre o emissor."
+                      "explanation": "O RDB é do banco: FGC. O RDC é da cooperativa: FGCoop. Os dois cabem no limite.",
+                      "lesson": "Cada valor tem o seu fundo, e nenhum passa de R$ 250 mil."
                     }
                   }
                 },
@@ -7929,7 +7913,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "No mesmo aplicativo, identifique as três perguntas que antecedem uma análise de cobertura.",
+        "startingInstructions": "Júlio quer saber se o FGC cobre a compra dele. O que cada frase ajuda a conferir?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7973,9 +7957,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No mesmo aplicativo, identifique as três perguntas que antecedem uma análise de cobertura.",
+                    "prompt": "Júlio quer saber se o FGC cobre a compra dele. O que cada frase ajuda a conferir?",
                     "hints": [
-                      "A pergunta é sobre quem deve, sobre um valor ou sobre o tipo de aplicação?"
+                      "A frase fala de quem deve, de quanto já existe ou do que foi comprado?"
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -7989,8 +7973,8 @@
                       "tier": "intermediario",
                       "accepted": [[1, 2, 0]],
                       "reason": -1,
-                      "explanation": "Emissor é quem recebeu o depósito. Limite é quanto já há no grupo. Produto é o tipo de aplicação.",
-                      "lesson": "O canal de venda não transforma toda aplicação em produto coberto pelo FGC."
+                      "explanation": "O Banco Sol é o emissor. Os R$ 240 mil contam no limite. CDB ou ação é o produto.",
+                      "lesson": "Com R$ 240 mil no mesmo grupo, só mais R$ 10 mil cabem no limite de R$ 250 mil."
                     }
                   }
                 },
@@ -8012,8 +7996,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O CDB e a ação foram emitidos pelo mesmo banco. Qual frase é sustentada pelas regras?",
-                    "hints": ["A cobertura depende do instrumento, além do emissor."],
+                    "prompt": "Júlio tem CDB e ações do Banco Sol. As ações caíram pela metade. Quanto o FGC paga?",
+                    "hints": ["O FGC paga quando um banco quebra. Isso aconteceu?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -8025,10 +8009,10 @@
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
                       "prediction": "Não",
-                      "accepted": [[3, 1]],
+                      "accepted": [[7, 2]],
                       "reason": -1,
-                      "explanation": "O CDB pode ter FGC, dentro dos limites. A ação do mesmo banco não tem.",
-                      "lesson": "O canal de venda não transforma toda aplicação em produto coberto pelo FGC."
+                      "explanation": "O banco não quebrou, e o CDB continua valendo. A queda da ação é um risco de quem é sócio.",
+                      "lesson": "O FGC só entra quando o banco não paga um depósito. Aqui, só o preço das ações caiu."
                     }
                   }
                 },
@@ -8204,9 +8188,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A feira de projetos recebeu documentos de dois fundos e de um investidor.",
-                    "hints": [
-                      "A carteira tem imóveis ou créditos do campo? E quem tem uma parte do fundo?"
-                    ],
+                    "hints": ["De onde vem a renda: de um prédio ou do campo? E quem é a pessoa?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -8219,8 +8201,8 @@
                       "tier": "intermediario",
                       "accepted": [[0, 2, 1]],
                       "reason": -1,
-                      "explanation": "Galpões são do FII. Créditos do campo, do Fiagro. Quem tem cotas é o cotista.",
-                      "lesson": "FII se liga a ativos imobiliários. Fiagro, às cadeias do agronegócio."
+                      "explanation": "Aluguel de shopping é de um FII. Tratores e sementes são de um Fiagro. Helena é a cotista.",
+                      "lesson": "O FII investe em imóveis. O Fiagro investe no campo."
                     }
                   }
                 },
@@ -8257,8 +8239,8 @@
                       "prediction": "FII",
                       "accepted": [[1, 0]],
                       "reason": -1,
-                      "explanation": "A política do fundo mostra a origem dos riscos.",
-                      "lesson": "FII se liga a ativos imobiliários. Fiagro, às cadeias do agronegócio."
+                      "explanation": "Crédito a produtores rurais é de um Fiagro. Galpões para locação são de um FII.",
+                      "lesson": "O nome do fundo ajuda, mas é a carteira que mostra de onde vem o risco."
                     }
                   }
                 },
@@ -8487,8 +8469,8 @@
                       "prediction": "Verde",
                       "accepted": [[1, 0]],
                       "reason": -1,
-                      "explanation": "A sigla ETF não identifica a carteira sozinha.",
-                      "lesson": "Um ETF busca acompanhar um índice. Um BDR é um certificado negociado no Brasil que representa um ativo emitido no exterior."
+                      "explanation": "O Azul segue renda fixa, como os títulos públicos. O Verde segue ações.",
+                      "lesson": "As três letras são iguais nos dois. O que muda é o índice que cada um segue."
                     }
                   }
                 },
@@ -8738,8 +8720,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma ação custou R$ 40 e foi vendida por R$ 37. Enquanto isso, pagou R$ 5 de dividendo, sem custos.",
-                    "hints": ["O dividendo pode cobrir uma queda no preço."],
+                    "prompt": "Uma ação custou R$ 80. O preço caiu 15% e ela pagou R$ 9 de dividendo. Vendida hoje, quanto foi a perda, sem custos?",
+                    "hints": ["Quanto são 15% de R$ 80? Depois junte o dividendo à venda."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -8750,10 +8732,10 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "accepted": [[2, 1]],
-                      "reason": 0,
-                      "explanation": "Dados conferidos.",
-                      "lesson": "R$ 37 + R$ 1 = R$ 38. Faltam R$ 2 para os R$ 40."
+                      "accepted": [[0, 1]],
+                      "reason": 1,
+                      "explanation": "A venda deu R$ 68. Com o dividendo, voltaram R$ 77. Faltaram R$ 3.",
+                      "lesson": "A queda foi de R$ 12. Um dividendo de R$ 12 cobre tudo."
                     }
                   }
                 },
@@ -8847,7 +8829,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A meta Selic simulada é de 8% ao ano. Primeiro represente a meta inteira.",
+        "startingInstructions": "A meta Selic do exemplo é de 8% ao ano. Que parte dela dá 4,8%?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -8891,10 +8873,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A meta Selic simulada é de 8% ao ano. Primeiro represente a meta inteira.",
-                    "hints": [
-                      "Quantos blocos formam a referência inteira? Ainda não aplique a regra da poupança."
-                    ],
+                    "prompt": "A meta Selic do exemplo é de 8% ao ano. Que parte dela dá 4,8%?",
+                    "hints": ["Cada bloco vale 0,8%. Quantos blocos dão 4,8%?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -8905,10 +8885,10 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "accepted": [[10]],
+                      "accepted": [[6]],
                       "reason": -1,
-                      "explanation": "Dez blocos formam os 8% anuais da meta Selic.",
-                      "lesson": "Essa é a referência. Na próxima estrela você vai calcular a parte usada pela poupança."
+                      "explanation": "Seis blocos de 0,8% dão 4,8%.",
+                      "lesson": "4,8% são 60% de 8%. Na próxima estrela, você calcula a parte que a poupança usa."
                     }
                   }
                 },
@@ -8968,8 +8948,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na regra nova da poupança, a meta Selic é de 8% ao ano. Calcule 70% dela, sem passar para o mês e sem a TR.",
-                    "hints": ["Sete décimos da meta anual ainda são uma referência anual."],
+                    "prompt": "Na regra nova da poupança, a meta Selic é de 7% ao ano. Calcule 70% dela, sem passar para o mês e sem a TR.",
+                    "hints": ["Ache um décimo de 7%. Depois junte sete décimos."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -8982,8 +8962,8 @@
                       "tier": "intermediario",
                       "accepted": [[2, 0]],
                       "reason": 2,
-                      "explanation": "Dados conferidos.",
-                      "lesson": "5,6% é a conta de um ano inteiro. O crédito de um mês é bem menor."
+                      "explanation": "Um décimo de 7% é 0,7%. Sete décimos são 4,9%.",
+                      "lesson": "4,9% é a conta de um ano inteiro. O crédito de um mês é bem menor."
                     }
                   }
                 },
@@ -9178,9 +9158,9 @@
                       "tier": "intermediario",
                       "prediction": "Sim",
                       "accepted": [[9]],
-                      "reason": 0,
+                      "reason": 1,
                       "explanation": "Do total de R$ 270 mil, R$ 20 mil ficam acima do limite.",
-                      "lesson": "R$ 1 milhão − R$ 900 mil = R$ 100 mil, mesmo que o grupo tenha R$ 250 mil."
+                      "lesson": "R$ 1 milhão − R$ 870 mil = R$ 130 mil, mesmo que o grupo tenha R$ 250 mil."
                     }
                   }
                 },
@@ -9202,10 +9182,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa tem CDB de R$ 180 mil e RDB de R$ 90 mil no mesmo grupo de bancos. O limite é de R$ 250 mil por grupo.",
-                    "hints": [
-                      "Some tudo o que a pessoa tem no mesmo grupo de bancos. Depois compare com o limite."
-                    ],
+                    "prompt": "Helena tem R$ 320 mil em CDB no grupo Sol e R$ 140 mil no grupo Lua. O FGC protege até R$ 250 mil por grupo. Quanto fica protegido?",
+                    "hints": ["Olhe um grupo de cada vez. Algum passa do limite?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -9216,10 +9194,10 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "accepted": [[0, 2]],
-                      "reason": 1,
-                      "explanation": "Dados conferidos.",
-                      "lesson": "São R$ 180 mil em um grupo e R$ 90 mil no outro. Os dois cabem no limite."
+                      "accepted": [[1, 0]],
+                      "reason": 0,
+                      "explanation": "No Sol, R$ 250 mil. No Lua, os R$ 140 mil. Ao todo, R$ 390 mil.",
+                      "lesson": "O Sol ficaria com R$ 250 mil e o Lua com R$ 210 mil. Os dois cabem no limite."
                     }
                   }
                 },
@@ -9436,10 +9414,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A equipe quer R$ 1.200 em oito meses. Já tem R$ 200. Sem juros, todos os aportes são iguais.",
-                    "hints": [
-                      "Considere só o que falta. Se sobrarem frações de centavo, arredonde para cima."
-                    ],
+                    "prompt": "A turma quer R$ 950 em seis meses e já tem R$ 230. Quanto deve guardar por mês, sem juros?",
+                    "hints": ["Tire o que já existe. Depois divida pelos meses."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -9450,10 +9426,10 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "accepted": [[1, 2]],
-                      "reason": 0,
-                      "explanation": "Dados conferidos.",
-                      "lesson": "R$ 1.000 ÷ 6 = 166,66… Com R$ 166,66 por mês, faltariam 4 centavos."
+                      "accepted": [[1, 0]],
+                      "reason": 1,
+                      "explanation": "Faltam R$ 720. Em seis meses, são R$ 120 por mês.",
+                      "lesson": "R$ 720 ÷ 7 = 102,857… Com R$ 102,85 por mês, faltariam 5 centavos."
                     }
                   }
                 },
@@ -9549,7 +9525,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "R$ 1.000 a 1% ao mês. Compare juros simples e compostos, sem depósitos.",
+        "startingInstructions": "R$ 1.000 rendem 1% ao mês. Em que mês os juros compostos passam os simples pela primeira vez?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -9593,7 +9569,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "R$ 1.000 a 1% ao mês. Compare juros simples e compostos, sem depósitos.",
+                    "prompt": "R$ 1.000 rendem 1% ao mês. Em que mês os juros compostos passam os simples pela primeira vez?",
                     "hints": [
                       "Compare o que rendeu no mês. No composto, os juros também passam a render."
                     ],
@@ -9609,7 +9585,7 @@
                       "tier": "intermediario",
                       "accepted": [[2]],
                       "reason": -1,
-                      "explanation": "Diferença · R$ 0,10. O saldo composto é R$ 1.020,10.",
+                      "explanation": "No mês 2, os compostos têm R$ 0,10 a mais.",
                       "lesson": "No composto, cada saldo passa a ser a base do mês seguinte."
                     }
                   }
@@ -9632,7 +9608,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agora avance mais tempo. São os mesmos R$ 1.000 a 1% ao mês, com juros simples e compostos.",
+                    "prompt": "São os mesmos R$ 1.000 a 1% ao mês. Em que mês a diferença passa de R$ 1 pela primeira vez?",
                     "hints": [
                       "Compare o que rendeu no mês. No composto, os juros também passam a render."
                     ],
@@ -9647,10 +9623,10 @@
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
                       "prediction": "Composto",
-                      "accepted": [[6]],
+                      "accepted": [[5]],
                       "reason": 1,
-                      "explanation": "Diferença · R$ 1,52. O saldo composto é R$ 1.061,52.",
-                      "lesson": "O simples ganha R$ 10. O composto ganha cerca de R$ 10,62. A distância cresce."
+                      "explanation": "No mês 5, a diferença é de R$ 1,01.",
+                      "lesson": "O simples ganha R$ 10. O composto ganha cerca de R$ 10,51. A distância cresce."
                     }
                   }
                 },
@@ -9783,7 +9759,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "O saldo rende 1% e a cesta sobe 0,5% ao mês. Ambos partem de R$ 100.",
+        "startingInstructions": "O saldo rende 1% e a cesta sobe 0,5% ao mês. Os dois partem de R$ 100. Em que mês o ganho real chega a 2%?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -9827,8 +9803,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O saldo rende 1% e a cesta sobe 0,5% ao mês. Ambos partem de R$ 100.",
-                    "hints": ["Compare quantas cestas o saldo compra no início e no mês pedido."],
+                    "prompt": "O saldo rende 1% e a cesta sobe 0,5% ao mês. Os dois partem de R$ 100. Em que mês o ganho real chega a 2%?",
+                    "hints": ["O ganho real compara quantas cestas o saldo compra."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -9839,10 +9815,10 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "accepted": [[2]],
+                      "accepted": [[4]],
                       "reason": -1,
-                      "explanation": "Ganho real · 1%. Compare os fatores antes de arredondar.",
-                      "lesson": "R$ 102,01 ÷ R$ 101,00 dá cerca de 1,01: 1 cesta e mais 1 centésimo de cesta."
+                      "explanation": "No mês 4, o ganho real é de 2%.",
+                      "lesson": "R$ 104,06 ÷ R$ 102,02 dá cerca de 1,02: 1 cesta e mais 2 centésimos de cesta."
                     }
                   }
                 },
@@ -9864,7 +9840,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agora olhe mais longe. O saldo rende 1% e a cesta sobe 0,5% ao mês, os dois a partir de R$ 100.",
+                    "prompt": "Agora olhe mais longe. Em que mês o saldo passa a comprar pelo menos 3% a mais do que no começo?",
                     "hints": ["Compare quantas cestas o saldo compra no início e no mês pedido."],
                     "kind": "faisca_game",
                     "config": {
@@ -9876,10 +9852,10 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "prediction": "Sim",
+                      "prediction": "Ainda falta",
                       "accepted": [[6]],
                       "reason": 0,
-                      "explanation": "Ganho real · 3,02%. Compare os fatores antes de arredondar.",
+                      "explanation": "No mês 6, o ganho real é de 3,02%. No mês 5, ainda era 2,51%.",
                       "lesson": "Com a mesma taxa e o mesmo prazo, o saldo compra a mesma quantidade de cestas."
                     }
                   }
@@ -10239,7 +10215,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A turma precisa de 1.350 g úteis. Cada pacote A custa R$ 12 e tem 750 g, com perda de 10%.",
+        "startingInstructions": "A turma precisa de 1.440 g úteis. Cada pacote A custa R$ 9 e tem 600 g, com perda de 20%.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -10283,10 +10259,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A turma precisa de 1.350 g úteis. Cada pacote A custa R$ 12 e tem 750 g, com perda de 10%.",
-                    "hints": [
-                      "Cada pacote deixa 675 g para uso. Observe o que ainda falta para a meta."
-                    ],
+                    "prompt": "A turma precisa de 1.440 g úteis. Cada pacote A custa R$ 9 e tem 600 g, com perda de 20%.",
+                    "hints": ["Quanto se perde em cada pacote? Quanto sobra para usar?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -10297,10 +10271,10 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "accepted": [[2]],
+                      "accepted": [[3]],
                       "reason": -1,
-                      "explanation": "2 pacotes custam R$ 28 com frete.",
-                      "lesson": "2 × 675 g = 1.350 g, exatamente o que a turma precisa."
+                      "explanation": "3 pacotes custam R$ 32 com frete.",
+                      "lesson": "3 × 480 g = 1.440 g, exatamente o que a turma precisa."
                     }
                   }
                 },
@@ -10322,9 +10296,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A turma precisa de 1.600 g úteis. Cada pacote A custa R$ 12 e tem 750 g, com perda de 10%.",
+                    "prompt": "A turma precisa de 2.000 g úteis. Cada pacote A custa R$ 9 e tem 600 g, com perda de 20%.",
                     "hints": [
-                      "Cada pacote deixa 675 g para uso. Observe o que ainda falta para a meta."
+                      "Cada pacote deixa 480 g para uso. Observe o que ainda falta para a meta."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -10337,10 +10311,10 @@
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
                       "prediction": "Não",
-                      "accepted": [[3]],
+                      "accepted": [[5]],
                       "reason": 1,
-                      "explanation": "3 pacotes custam R$ 40 com frete.",
-                      "lesson": "Dois pacotes de B atingem 1.600 g e economizam R$ 2, apesar da etiqueta maior."
+                      "explanation": "5 pacotes custam R$ 50 com frete.",
+                      "lesson": "Dois pacotes de B dão 2.000 g e economizam R$ 4, apesar da etiqueta maior."
                     }
                   }
                 },
@@ -10362,8 +10336,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A turma precisa de 1.600 g. Cada pacote de 750 g perde 10%, custa R$ 12 e há R$ 4 de frete por pedido.",
-                    "hints": ["Conte pacotes inteiros e cobre o frete uma única vez."],
+                    "prompt": "Agora a turma precisa de 3.300 g úteis. Cada pacote deixa 480 g, custa R$ 9, e o frete do pedido é R$ 5. Quantos pacotes e quanto custa?",
+                    "hints": ["Pacote não se compra pela metade. Conte o frete uma vez só."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -10374,10 +10348,10 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "accepted": [[0, 1]],
+                      "accepted": [[1, 0]],
                       "reason": 2,
-                      "explanation": "Dados conferidos.",
-                      "lesson": "2 × 675 g = 1.350 g. E 2 × R$ 12 + R$ 4 = R$ 28."
+                      "explanation": "6 pacotes dão 2.880 g e não bastam. 7 dão 3.360 g e custam R$ 68.",
+                      "lesson": "3.360 g − 3.300 g = 60 g."
                     }
                   }
                 },
@@ -10473,7 +10447,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Uma participação custou R$ 1.000. Mude a venda de R$ 50 em R$ 50. Sem custos nem dividendos.",
+        "startingInstructions": "Uma participação custou R$ 1.000. Por quanto vender para ter um retorno de 10%? Não há custos nem dividendos.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -10517,8 +10491,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma participação custou R$ 1.000. Mude a venda de R$ 50 em R$ 50. Sem custos nem dividendos.",
-                    "hints": ["Compare a diferença com R$ 1.000."],
+                    "prompt": "Uma participação custou R$ 1.000. Por quanto vender para ter um retorno de 10%? Não há custos nem dividendos.",
+                    "hints": ["Quanto são 10% de R$ 1.000? A referência é o preço de compra."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -10531,7 +10505,7 @@
                       "tier": "intermediario",
                       "accepted": [[6]],
                       "reason": -1,
-                      "explanation": "Retorno · 10%. A compra é a referência.",
+                      "explanation": "A venda por R$ 1.100 dá retorno de 10%.",
                       "lesson": "R$ 100 de ganho sobre R$ 1.000 são 10%."
                     }
                   }
@@ -10554,8 +10528,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agora procure uma perda. A participação custou os mesmos R$ 1.000, sem custos nem dividendos.",
-                    "hints": ["Compare a diferença com R$ 1.000."],
+                    "prompt": "Agora procure uma perda. A mesma participação de R$ 1.000 foi vendida com perda de 10%. Qual foi o preço?",
+                    "hints": ["Quanto são 10% de R$ 1.000? Tire isso do preço de compra."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -10566,11 +10540,11 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "prediction": "Negativo",
+                      "prediction": "Abaixo",
                       "accepted": [[2]],
-                      "reason": 0,
-                      "explanation": "Retorno · -10%. A compra é a referência.",
-                      "lesson": "5% de R$ 1.000 são R$ 50. R$ 1.000 − R$ 50 = R$ 950."
+                      "reason": 1,
+                      "explanation": "A venda por R$ 900 dá perda de 10%.",
+                      "lesson": "5% de R$ 600 são R$ 30. E R$ 600 − R$ 30 = R$ 570. A perda é sobre o preço de compra."
                     }
                   }
                 },
@@ -10592,8 +10566,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma participação custou R$ 1.000 e foi vendida por R$ 1.100, sem dividendos, tarifas ou impostos.",
-                    "hints": ["A referência para o retorno é o preço inicial."],
+                    "prompt": "No plano 1, R$ 1.200 vão para uma ação. No plano 2, R$ 600 vão para a ação e R$ 600 para um título. A ação caiu 25% e o título rendeu 8%. Quanto cada plano perdeu?",
+                    "hints": ["No plano 2, a ação perde e o título ganha. Junte os dois."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_inventor",
@@ -10604,10 +10578,10 @@
                     "solution": {
                       "mechanic": "fin_inventor",
                       "tier": "intermediario",
-                      "accepted": [[1, 0]],
-                      "reason": 1,
-                      "explanation": "Dados conferidos.",
-                      "lesson": "R$ 100 de perda sobre R$ 1.000 são 10%. A base é o preço de compra."
+                      "accepted": [[0, 1]],
+                      "reason": 0,
+                      "explanation": "O plano 1 perdeu R$ 300. O plano 2 perdeu R$ 150 e ganhou R$ 48: perda de R$ 102.",
+                      "lesson": "O plano 1 ganharia R$ 300 e o 2, R$ 198. Dividir diminui o tombo e também o ganho grande."
                     }
                   }
                 },

@@ -7,14 +7,14 @@
         "mechanic": "fin_construtor",
         "accepted": [[0, 2, 0], [2, 1, 0], [4, 0, 0]],
         "reason": -1,
-        "explanation": "A troca deu certo. O dinheiro no caixa vale exatamente o preço do produto.",
+        "explanation": "Você entregou R$ 4, o preço da maçã. A troca deu certo, sem troco.",
         "lesson": "O dinheiro permite trocar um valor pelo produto."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[0, 1, 1], [2, 0, 1]],
         "reason": -1,
-        "explanation": "A troca deu certo. O dinheiro no caixa vale exatamente o preço do produto.",
+        "explanation": "Suas peças somam R$ 7, o preço do pão. A troca deu certo.",
         "lesson": "Notas diferentes podem formar o mesmo valor."
       },
       {
@@ -29,9 +29,9 @@
           [7, 1, 0],
           [9, 0, 0]
         ],
-        "reason": 1,
-        "explanation": "Você pagou o menor preço com duas combinações diferentes.",
-        "lesson": "Trocar notas por moedas muda as peças, mas mantém o total."
+        "reason": 0,
+        "explanation": "De 11 até 20 faltam 9. O troco é R$ 9, e dá para montar com peças diferentes.",
+        "lesson": "R$ 11 + R$ 9 = R$ 20. O preço mais o troco dá o valor da nota."
       }
     ]
   },
@@ -43,21 +43,21 @@
         "mechanic": "fin_construtor",
         "accepted": [[3]],
         "reason": -1,
-        "explanation": "Lia enviou R$ 3. Juntos, os dois ainda têm R$ 10.",
+        "explanation": "Debinha enviou R$ 3. Juntos, os dois ainda têm R$ 10.",
         "lesson": "O Pix mudou os saldos das duas contas."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[4]],
         "reason": -1,
-        "explanation": "Lia enviou R$ 4. Juntos, os dois ainda têm R$ 16.",
-        "lesson": "O Pix mudou os saldos das duas contas."
+        "explanation": "Debinha enviou R$ 4. Juntos, os dois ainda têm R$ 16.",
+        "lesson": "A diferença era de R$ 8. Com metade dela, R$ 4, as duas contas ficam com R$ 8."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[5]],
         "reason": 0,
-        "explanation": "Lia enviou R$ 5. Juntos, os dois ainda têm R$ 22.",
+        "explanation": "Debinha enviou R$ 5. Juntos, os dois ainda têm R$ 22.",
         "lesson": "A conta guarda o dinheiro. O Pix transfere."
       }
     ]
@@ -105,7 +105,7 @@
         "accepted": [[1, 1, 1]],
         "reason": -1,
         "explanation": "O caixa terminou o dia com R$ 10.",
-        "lesson": "Entradas menos saídas de hoje dão o saldo de hoje."
+        "lesson": "R$ 20 − R$ 7 − R$ 3 = R$ 10. As frutas também saíram do caixa."
       },
       {
         "mechanic": "fin_construtor",
@@ -159,7 +159,7 @@
         "accepted": [[3]],
         "reason": -1,
         "explanation": "Na semana 3 já dá para comprar. Sobra R$ 0.",
-        "lesson": "O que já estava guardado diminui o que falta."
+        "lesson": "Faltavam R$ 12. Guardando R$ 4 por semana, são 3 semanas."
       },
       {
         "mechanic": "fin_construtor",
@@ -183,17 +183,17 @@
       },
       {
         "mechanic": "fin_construtor",
-        "accepted": [[0, 1], [1, 0]],
+        "accepted": [[0, 0, 0, 1], [0, 0, 1, 0], [0, 1, 0, 0], [1, 0, 0, 0]],
         "reason": -1,
-        "explanation": "R$ 6 de R$ 12 correspondem a 50%.",
-        "lesson": "A fração depende do total que foi dividido."
+        "explanation": "R$ 4 de R$ 16 correspondem a 25%.",
+        "lesson": "25% é uma de quatro partes iguais."
       },
       {
         "mechanic": "fin_construtor",
-        "accepted": [[0, 0, 0, 1], [0, 0, 1, 0], [0, 1, 0, 0], [1, 0, 0, 0]],
+        "accepted": [[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 1, 1, 0]],
         "reason": 1,
-        "explanation": "R$ 4 de R$ 16 correspondem a 25%.",
-        "lesson": "25 de cada 100 é o mesmo que 1 de cada 4."
+        "explanation": "R$ 15 de R$ 20 correspondem a 75%.",
+        "lesson": "75 de cada 100 é o mesmo que 3 de cada 4."
       }
     ]
   },
@@ -213,7 +213,7 @@
         "accepted": [[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 1, 1, 0]],
         "reason": -1,
         "explanation": "R$ 40 − R$ 10 = R$ 30. Esse é o preço final.",
-        "lesson": "O desconto é retirado do preço inicial."
+        "lesson": "Quem tira um quarto fica com três quartos. Três quartos de R$ 40 são R$ 30."
       },
       {
         "mechanic": "fin_construtor",
@@ -239,8 +239,8 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "Saldo de R$ 210 mais R$ 10 de juros. Agora há R$ 220.",
-        "lesson": "A taxa sempre incide sobre o valor inicial."
+        "explanation": "Saldo de R$ 220 mais R$ 10 de juros. Agora há R$ 230.",
+        "lesson": "5% de R$ 200 são R$ 10. O ganho da 3ª rodada é igual ao da 1ª."
       },
       {
         "mechanic": "fin_construtor",
@@ -259,15 +259,15 @@
         "mechanic": "fin_construtor",
         "accepted": [[1]],
         "reason": -1,
-        "explanation": "Saldo de R$ 55 mais R$ 5,50 de juros. Agora há R$ 60,50.",
+        "explanation": "Saldo de R$ 120 mais R$ 24 de juros. Agora há R$ 144.",
         "lesson": "O saldo atualizado vira a nova base."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1]],
         "reason": -1,
-        "explanation": "Saldo de R$ 120 mais R$ 24 de juros. Agora há R$ 144.",
-        "lesson": "O saldo atualizado vira a nova base."
+        "explanation": "Saldo de R$ 55 mais R$ 5,50 de juros. Agora há R$ 60,50.",
+        "lesson": "10% de R$ 55 são R$ 5,50. Na 1ª rodada, eram R$ 5."
       },
       {
         "mechanic": "fin_construtor",
@@ -287,14 +287,14 @@
         "accepted": [[3]],
         "reason": -1,
         "explanation": "O total parcelado é R$ 24. São R$ 2 a mais que à vista.",
-        "lesson": "O compromisso inclui todas as parcelas e a entrada."
+        "lesson": "3 × R$ 8 = R$ 24. Olhe o total, e não só a parcela."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[4]],
         "reason": -1,
         "explanation": "O total parcelado é R$ 40. É o mesmo valor à vista.",
-        "lesson": "O compromisso inclui todas as parcelas e a entrada."
+        "lesson": "R$ 4 + 4 × R$ 9 = R$ 40. A entrada também conta no total."
       },
       {
         "mechanic": "fin_construtor",
@@ -399,16 +399,16 @@
       },
       {
         "mechanic": "fin_construtor",
-        "accepted": [[3, 5]],
+        "accepted": [[3, 6]],
         "reason": -1,
-        "explanation": "Você pagou o lanche e reservou o suficiente para o passeio.",
-        "lesson": "Moeda guardada não está mais livre para gastar."
+        "explanation": "Um quarto de 12 é 3. Metade de 12 é 6. Sobraram 3 moedas livres.",
+        "lesson": "Um quarto mais metade são três quartos. Sobra livre um quarto das moedas."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[4, 6], [4, 7], [4, 8]],
         "reason": 2,
-        "explanation": "Você pagou o lanche e reservou o suficiente para o passeio.",
+        "explanation": "O lanche levou 4 moedas. Dois ingressos custam 6, e você guardou o bastante.",
         "lesson": "Antes de olhar o ganho, veja o dia em que você vai precisar do dinheiro."
       }
     ]
@@ -514,10 +514,10 @@
       },
       {
         "mechanic": "fin_construtor",
-        "accepted": [[4, 6], [4, 7], [4, 8]],
+        "accepted": [[5, 8], [5, 9], [5, 10]],
         "reason": 1,
-        "explanation": "Você poupou para uma meta. A caderneta de poupança é um produto que pode ser usado para guardar dinheiro.",
-        "lesson": "Na caderneta, o banco paga um rendimento. No cofrinho, ninguém paga."
+        "explanation": "Você pagou o lanche e guardou pelo menos 8 moedas para uma emergência.",
+        "lesson": "Reserva de emergência é o dinheiro guardado para um gasto que ninguém esperava."
       }
     ]
   },
@@ -571,7 +571,7 @@
         "accepted": [[2, 1, 0]],
         "reason": 2,
         "explanation": "Isso! A corretora liga, a investidora empresta e o banco emissor devolve.",
-        "lesson": "Quem recebe o depósito é quem devolve. O recibo da cooperativa se chama RDC."
+        "lesson": "R$ 125 − R$ 110 = R$ 15. O banco junta o dinheiro de quem guarda e empresta a quem precisa."
       }
     ]
   },
@@ -699,7 +699,7 @@
         "accepted": [[0, 1, 1]],
         "reason": -1,
         "explanation": "A turma gastou R$ 13. O sinal de menos nos recibos indica saída.",
-        "lesson": "Só os gastos pedidos entram nessa conta."
+        "lesson": "R$ 9 + R$ 4 = R$ 13. A venda de sucos é entrada e fica de fora."
       },
       {
         "mechanic": "fin_construtor",
@@ -833,8 +833,8 @@
         "mechanic": "fin_construtor",
         "accepted": [[2, 1]],
         "reason": -1,
-        "explanation": "Isso! 240 meses são 20 anos: é o RendA+. Antes de pagar, o título só junta dinheiro.",
-        "lesson": "Esse tempo de juntar se chama acumulação."
+        "explanation": "Isso! Dos 60 aos 80 são 20 anos: é o RendA+. Antes de pagar, o título só junta dinheiro.",
+        "lesson": "Aposentadoria é a fase de parar de trabalhar. Quem guarda antes tem com o que pagar as contas depois."
       },
       {
         "mechanic": "fin_construtor",
@@ -853,15 +853,15 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "Isso! Para o Reserva, leia a regra do Reserva.",
-        "lesson": "Resgatar é pedir o dinheiro de volta."
+        "explanation": "Isso! No domingo, só o Tesouro Reserva devolve o dinheiro.",
+        "lesson": "Resgatar é pedir o dinheiro de volta. Cada título tem os seus dias."
       },
       {
         "mechanic": "fin_construtor",
-        "accepted": [[1, 2]],
+        "accepted": [[0, 1]],
         "reason": -1,
-        "explanation": "Isso! Para o Selic, leia a regra do Selic. Para escolher, compare as duas na mesma data.",
-        "lesson": "O horário de um título não vale para o outro."
+        "explanation": "Isso! O Tesouro Reserva para da meia-noite à 1h. O Tesouro Selic devolve em dia útil.",
+        "lesson": "Antes de contar com o dinheiro, veja a hora e o dia em que ele sai."
       },
       {
         "mechanic": "fin_construtor",
@@ -907,15 +907,15 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "Isso! RDC é o recibo de depósito cooperativo.",
-        "lesson": "O C lembra a cooperativa."
+        "explanation": "Isso! Na cooperativa, quem guarda dinheiro também é dono. Por isso vota.",
+        "lesson": "A cooperativa guarda dinheiro e empresta, como o banco."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1, 2]],
         "reason": -1,
-        "explanation": "Isso! O RDB é do banco. O FGCoop protege os depósitos das cooperativas.",
-        "lesson": "O B lembra o banco. O Coop lembra a cooperativa."
+        "explanation": "Isso! No consórcio, o grupo paga junto e cada um recebe na sua vez. A seguradora paga o prejuízo combinado.",
+        "lesson": "No consórcio, a sua vez pode demorar. Ele não serve para quem precisa do carro hoje."
       },
       {
         "mechanic": "fin_construtor",
@@ -968,7 +968,7 @@
         "mechanic": "fin_construtor",
         "accepted": [[1, 2]],
         "reason": -1,
-        "explanation": "Isso! O fundo ligado à safra é o Fiagro. Quem compra uma cota é cotista.",
+        "explanation": "Isso! O fundo que empresta para o campo é o Fiagro. Quem compra uma cota é cotista.",
         "lesson": "Cota é uma parte do fundo."
       },
       {
@@ -1020,10 +1020,10 @@
       },
       {
         "mechanic": "fin_construtor",
-        "accepted": [[3, 1]],
+        "accepted": [[3, -3]],
         "reason": -1,
-        "explanation": "Entraram R$ 28 da venda e R$ 4 de dividendo. Saíram R$ 30 da compra e R$ 1 de custo. Ganho de R$ 1.",
-        "lesson": "O preço caiu, mas o dividendo cobriu a queda e o custo."
+        "explanation": "Entraram R$ 30 da venda e R$ 3 de dividendo. Saíram R$ 35 da compra e R$ 1 de custo. Perda de R$ 3.",
+        "lesson": "O dividendo diminuiu a perda, mas não cobriu a queda inteira."
       },
       {
         "mechanic": "fin_construtor",
@@ -1043,21 +1043,21 @@
         "accepted": [[3, 2]],
         "reason": -1,
         "explanation": "Ficaram 3 moedas livres. Nenhuma foi usada duas vezes.",
-        "lesson": "Moeda guardada não está mais livre para gastar."
+        "lesson": "3 + 2 + 3 = 8. As três partes juntas dão todas as moedas."
       },
       {
         "mechanic": "fin_construtor",
-        "accepted": [[4, 2]],
+        "accepted": [[5, 3]],
         "reason": -1,
-        "explanation": "Ficaram 4 moedas livres. Nenhuma foi usada duas vezes.",
+        "explanation": "Metade de 10 é 5. Tirando mais 3, ficaram 2 moedas livres.",
         "lesson": "Moeda guardada não está mais livre para gastar."
       },
       {
         "mechanic": "fin_construtor",
-        "accepted": [[5, 4]],
-        "reason": 2,
-        "explanation": "Ficaram 3 moedas livres. Nenhuma foi usada duas vezes.",
-        "lesson": "Cada moeda tem um destino só."
+        "accepted": [[4, 4]],
+        "reason": 1,
+        "explanation": "Um terço de 12 é 4. Sobraram 8, e metade de 8 é 4. Ficaram 4 moedas livres.",
+        "lesson": "Na caderneta, o banco paga um rendimento. No cofrinho, ninguém paga."
       }
     ]
   },
@@ -1067,17 +1067,17 @@
     "rounds": [
       {
         "mechanic": "fin_construtor",
-        "accepted": [[1]],
+        "accepted": [[0]],
         "reason": -1,
-        "explanation": "Saldo de R$ 110 mais R$ 11 de juros. Agora há R$ 121.",
-        "lesson": "O saldo atualizado vira a nova base."
+        "explanation": "Saldo de R$ 360 mais R$ 30 de juros. Agora há R$ 390.",
+        "lesson": "Nos juros simples, a base é sempre a do começo."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1]],
         "reason": -1,
-        "explanation": "Saldo de R$ 210 mais R$ 10,50 de juros. Agora há R$ 220,50.",
-        "lesson": "O saldo atualizado vira a nova base."
+        "explanation": "Saldo de R$ 363 mais R$ 36,30 de juros. Agora há R$ 399,30.",
+        "lesson": "Nos simples, o fim era R$ 390. Nos compostos, os juros também renderam: R$ 399,30."
       },
       {
         "mechanic": "fin_construtor",
@@ -1094,17 +1094,17 @@
     "rounds": [
       {
         "mechanic": "fin_construtor",
-        "accepted": [[9]],
-        "reason": -1,
-        "explanation": "Agora cabem 9 livros. Um a menos, apesar de haver mais reais.",
-        "lesson": "O poder de compra depende do saldo e dos preços."
-      },
-      {
-        "mechanic": "fin_construtor",
         "accepted": [[12]],
         "reason": -1,
         "explanation": "Agora cabem 12 livros. Dois a mais, pois o preço não mudou.",
         "lesson": "O poder de compra depende do saldo e dos preços."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[9]],
+        "reason": -1,
+        "explanation": "Agora cabem 9 livros. Um a menos, apesar de haver mais reais.",
+        "lesson": "O dinheiro subiu 10%, e o preço subiu 20%. O preço subiu mais."
       },
       {
         "mechanic": "fin_construtor",
@@ -1123,7 +1123,7 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "O plano A libera o dinheiro a tempo.",
+        "explanation": "O plano A libera no dia 1, antes do dia 2. O B só libera no dia 4.",
         "lesson": "O dinheiro precisa estar disponível até o pagamento."
       },
       {
@@ -1131,13 +1131,13 @@
         "accepted": [[0], [1]],
         "reason": -1,
         "explanation": "Os dois servem. A libera no dia 1 e B no dia 4, ambos antes do dia 5.",
-        "lesson": "O dinheiro precisa estar disponível até o pagamento."
+        "lesson": "Com um prazo maior, mais planos servem."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1]],
         "reason": 2,
-        "explanation": "O plano B libera o dinheiro a tempo.",
+        "explanation": "O plano B libera no próprio dia 3. O A só libera no dia 4.",
         "lesson": "O prazo de acesso precisa combinar com o dia do pagamento."
       }
     ]
@@ -1151,14 +1151,14 @@
         "accepted": [[1, 1, 1]],
         "reason": -1,
         "explanation": "Na A, R$ 18. Na B, R$ 11. A economia é de R$ 7.",
-        "lesson": "A quantidade necessária e a entrega mudam o custo final."
+        "lesson": "A loja A só vende de 2 em 2. Para levar 1 livro, você pagaria os 2."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[2, 3, 1]],
         "reason": -1,
         "explanation": "Na A, R$ 36. Na B, R$ 33. A economia é de R$ 3.",
-        "lesson": "A quantidade necessária e a entrega mudam o custo final."
+        "lesson": "Na loja A, você levaria 4 livros para usar 3."
       },
       {
         "mechanic": "fin_construtor",
@@ -1175,17 +1175,17 @@
     "rounds": [
       {
         "mechanic": "fin_construtor",
-        "accepted": [[3, 4]],
+        "accepted": [[3]],
         "reason": -1,
-        "explanation": "Vendeu por R$ 54 o que custou R$ 50. Ganho de R$ 4.",
-        "lesson": "Ser sócio envolve risco. O preço pode cair ou subir."
+        "explanation": "No dia 4, a ação custou R$ 27. No dia 5, já tinha caído para R$ 22.",
+        "lesson": "O preço de uma ação sobe e desce. Quem compra pode ganhar ou perder."
       },
       {
         "mechanic": "fin_construtor",
-        "accepted": [[3, -5]],
+        "accepted": [[0, 1]],
         "reason": -1,
-        "explanation": "Vendeu por R$ 55 o que custou R$ 60. Perda de R$ 5.",
-        "lesson": "Ser sócio envolve risco. O preço pode cair ou subir."
+        "explanation": "Isso! Tudo em uma loja: metade de 40 é 20. Em duas lojas: 20 mais metade de 20 dá 30.",
+        "lesson": "Dividir o dinheiro se chama diversificar. O tombo fica menor, mas o risco não acaba."
       },
       {
         "mechanic": "fin_construtor",

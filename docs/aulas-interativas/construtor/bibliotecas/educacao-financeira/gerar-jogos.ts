@@ -66,19 +66,21 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
       ...FALAS_DA_SEGUNDA_PERGUNTA,
     ])
       lines.add(line)
-  } else
+  } else {
+    for (const game of constructorGames) for (const line of game.words) lines.add(line)
     for (const line of [
       'Escolha uma atividade no mapa. Cada uma tem três estrelas. Você pode começar por qualquer uma.',
-      'Lia vai desenhar. Escolha o que ela precisa.',
+      'Debinha vai desenhar. Escolha o que ela precisa.',
       'No exemplo, o pão custa seis reais.',
       'No exemplo, teste quanto custam dois produtos.',
       'No exemplo, avance as duas contas e compare os ganhos.',
       'No exemplo, acompanhe os dias depois do crédito.',
       'No exemplo, pratique marcar e desmarcar opções.',
       ...FALAS_DA_SEGUNDA_PERGUNTA,
-      'Primeiro pagamento certo. Agora use outra combinação de peças.',
+      'Primeiro troco certo. Agora monte com outras peças.',
     ])
       lines.add(line)
+  }
   const activities = games.map(({ key, title, source: original, rounds }, i) => {
     const old = source[i],
       game = scenes[i]
@@ -122,7 +124,9 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
             authorialContribution: 'Manipular os objetos, fazer escolhas e conferir o resultado.',
             supports: [
               'Demonstração passo a passo, leitura em voz alta e pistas.',
-              ...(intermediate ? ['Caderno de palavras e exemplo com narração opcional.'] : []),
+              intermediate
+                ? 'Caderno de palavras e exemplo com narração opcional.'
+                : 'Caderno de palavras.',
               'Toque como alternativa ao arraste.',
             ],
             steps: rounds.map((round, j) => {
