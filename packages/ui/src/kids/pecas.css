@@ -4765,11 +4765,15 @@
       padding: calc(var(--fx-vao) * 0.8) var(--fx-margem) var(--fx-margem);
     }
   }
+  /* No tablet em pé o Ouvir da barra dá o lugar ao nome inteiro; o do painel continua. */
+  @container kz-montar (width < 56rem) {
+    .kz-montar:not([data-fechada]) .kz-editor__comeco > .kz-ouvir {
+      display: none;
+    }
+  }
   /* No celular o nome desce para o miolo, e o último botão da barra volta a ter a palavra. */
   @container kz-montar (width < 40rem) {
-    .kz-montar:not([data-fechada])
-      .kz-editor
-      :is(.kz-editor__nome, .kz-editor__comeco > .kz-ouvir, .kz-moedas) {
+    .kz-montar:not([data-fechada]) .kz-editor :is(.kz-editor__nome, .kz-moedas) {
       display: none;
     }
     .kz-montar .kz-editor__fim > .kz-botao:last-child {
@@ -4777,6 +4781,11 @@
       gap: calc(var(--fx-icone) * 0.42);
       padding: 0.35em 1.1em;
       font-size: var(--fx-letra);
+    }
+    /* Os botões com palavra dividem uma linha só, para não cobrir o quarto. */
+    .kz-montar__em-baixo > .kz-botao {
+      flex: 1 1 0;
+      padding-inline: 0.5em;
     }
     .kz-montar__ferramentas > .kz-botao {
       width: var(--fx-toque);
