@@ -7,8 +7,13 @@ import {
 import type { FaiscaCatalogRound } from '@sistemazero/core/activity-games/catalog'
 import { EXPLORADOR_M4_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador-m4'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
+import { rodadaAntiga } from '../../../core/tests/fixtures/explorador-rodadas-antigas'
 import { exploradorCardFigure } from '../../src/components/activity-library/games/explorador'
 import { SEMOLHAR_PACE } from '../../src/components/activity-library/games/explorador/m4-semolhar'
+import {
+  PedidoDaVez,
+  type PedidosDoJogo,
+} from '../../src/components/activity-library/games/explorador/pedido-da-vez'
 import { FaiscaGameFields } from '../../src/components/activity-library/games/faisca-game-fields'
 import type { FaiscaGameMode } from '../../src/components/activity-library/games/faisca-game-kit'
 
@@ -34,22 +39,29 @@ async function mount(item: FaiscaCatalogRound, mode: FaiscaGameMode = 'play') {
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)
+  // A pergunta da vez vai para o balão do Zappy; aqui ela fica guardada para conferir.
+  const pedidos: Record<keyof PedidosDoJogo, string | null> = { parte: null, porque: null }
+  const dizer = (qual: keyof PedidosDoJogo, pergunta: string | null) => {
+    pedidos[qual] = pergunta
+  }
   const render = () =>
     root.render(
-      <FaiscaGameFields
-        id="jogo"
-        config={item.config}
-        state={state}
-        disabled={false}
-        marks={marks}
-        mode={mode}
-        onChange={(next) => {
-          state = next
-          marks = new Set()
-          render()
-        }}
-        onSay={(text) => said.push(text)}
-      />,
+      <PedidoDaVez.Provider value={dizer}>
+        <FaiscaGameFields
+          id="jogo"
+          config={item.config}
+          state={state}
+          disabled={false}
+          marks={marks}
+          mode={mode}
+          onChange={(next) => {
+            state = next
+            marks = new Set()
+            render()
+          }}
+          onSay={(text) => said.push(text)}
+        />
+      </PedidoDaVez.Provider>,
     )
   await act(async () => render())
   const buttons = () => [...container.querySelectorAll<HTMLButtonElement>('button')]
@@ -82,6 +94,7 @@ async function mount(item: FaiscaCatalogRound, mode: FaiscaGameMode = 'play') {
   }
   const wrong = () => container.querySelectorAll('.fg-wrong').length
   return {
+    pedido: () => pedidos.porque ?? pedidos.parte,
     container,
     buttons,
     tap,
@@ -200,9 +213,10 @@ test('E13 R3: o cartão (6) e o brinquedo da caixa', async () => {
 // ── E14 · O código dos símbolos ──────────────────────────────────────────────────────────
 
 test('E14 R1: 8 e 6 não são iguais; 7 e 7 abrem a lua, que leva 4', async () => {
-  const game = await mount(round(14, 0))
+  const item = rodadaAntiga('b14.1')
+  const game = await mount(item)
   game.noDots()
-  expect(exploradorCardFigure(round(14, 0).config)).toBeNull()
+  expect(exploradorCardFigure(item.config)).toBeNull()
   await game.tap('Cubo da mesa', 8)
   await game.tap('Saquinho 2')
   await game.tap('Cubo da mesa', 6)
@@ -280,18 +294,17 @@ test('E15 R1: 6 em cada bandeja e contar de 6 em 6 até 24', async () => {
   const game = await mount(round(15, 0))
   game.noDots()
   expect(exploradorCardFigure(round(15, 0).config)).toBeNull()
-  await game.tap('Bolinho da mesa', 7)
+  await game.tap('Biscoito da mesa', 7)
   expect(game.state().play).toMatchObject({ fill: [6, 1, 0, 0] })
-  await game.tap('Tirar um bolinho da bandeja 2')
+  await game.tap('Tirar um biscoito da bandeja 2')
   expect(game.evaluate()).toMatchObject({
     result: 'not_yet',
-    feedback: 'Ainda há 18 bolinhos na mesa.',
+    feedback: 'Ainda há 18 biscoitos na mesa.',
     marks: ['mesa'],
   })
-  await game.tap('Bolinho da mesa', 18)
-  expect(game.said.at(-1)).toBe(
-    'Seis em cada bandeja! Conte de 6 em 6: 6, 12, 18, 24. Quantos bolinhos ao todo?',
-  )
+  await game.tap('Biscoito da mesa', 18)
+  expect(game.said.at(-1)).toBe('Seis em cada bandeja! Conte de 6 em 6.')
+  expect(game.pedido()).toBe('Quantos biscoitos são ao todo?')
   await game.tap('Carta 18')
   expect(game.evaluate()).toMatchObject({
     result: 'not_yet',
@@ -303,7 +316,7 @@ test('E15 R1: 6 em cada bandeja e contar de 6 em 6 até 24', async () => {
   await game.tap('Carta 24')
   expect(game.evaluate()).toMatchObject({
     result: 'passed',
-    feedback: 'Isso! Quatro bandejas de 6: 24 bolinhos.',
+    feedback: 'Isso! Quatro bandejas de 6: 24 biscoitos.',
   })
   await game.close()
 })
@@ -311,7 +324,7 @@ test('E15 R1: 6 em cada bandeja e contar de 6 em 6 até 24', async () => {
 test('E15 R2: cinco caixas cheias e sobram 3; mais uma caixa, 6', async () => {
   const game = await mount(round(15, 1))
   game.noDots()
-  await game.tap('Monte com 23 bolinhos')
+  await game.tap('Monte com 23 biscoitos')
   expect(game.state().play).toMatchObject({ fill: [1, 0, 0, 0, 0] })
   await game.tap('Encher a próxima caixa', 5)
   expect(game.state().play).toMatchObject({ fill: [4, 4, 4, 4, 4] })
@@ -331,7 +344,8 @@ test('E15 R2: cinco caixas cheias e sobram 3; mais uma caixa, 6', async () => {
   expect(game.said.at(-1)).toBe('Mais uma caixa! Guarde os que sobraram.')
   await game.tap('Encher a próxima caixa')
   expect(game.state().play).toMatchObject({ fill: [4, 4, 4, 4, 4, 3], answer: null })
-  expect(game.said.at(-1)).toBe('Todos guardados! Quantas caixas para guardar todos?')
+  expect(game.said.at(-1)).toBe('Todos guardados!')
+  expect(game.pedido()).toBe('Quantas caixas são para guardar todos os biscoitos?')
   await game.tap('Carta 6')
   expect(game.evaluate()).toMatchObject({
     result: 'passed',
@@ -342,7 +356,7 @@ test('E15 R2: cinco caixas cheias e sobram 3; mais uma caixa, 6', async () => {
 
 test('E15 R3: o cartão (4) e o brinquedo das caixas de 5', async () => {
   const item = round(15, 2)
-  expectCard(item, 1, 0, 'Ficam 2 bolinhos de fora!')
+  expectCard(item, 1, 0, 'Ficam 2 biscoitos de fora!')
   await expectStill(item)
   const toy = await mount(item, 'toy')
   toy.noDots()

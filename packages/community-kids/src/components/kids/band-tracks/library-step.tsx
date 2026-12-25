@@ -1,3 +1,4 @@
+import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { bandTrackLibraryProgress, type LearnerTrackItemView } from '@sistemazero/core/band-tracks'
 import { Botao, desde, Numero, Progresso, Selo } from '@sistemazero/member-shell/components/kids'
@@ -56,14 +57,15 @@ export function LibraryStep({
             {library.activities.map((activity, index) => {
               const feita = states[index] === 'feita'
               const agora = states[index] === 'agora'
+              const titulo = activityLearnerTitle(activity.title)
               return (
                 <li key={activity.id} className="kz-carta kz-carta--cheia kz-etapa-linha">
                   <Numero numero={index + 1} suave={!agora} />
                   <div className="kz-etapa-linha__texto">
-                    <h2 className="kz-nome">{activity.title}</h2>
+                    <h2 className="kz-nome">{titulo}</h2>
                   </div>
                   {desde(faixa, 'construtor') ? null : (
-                    <ZappyOuvirButton textos={[activity.title]} compacto />
+                    <ZappyOuvirButton textos={[titulo]} compacto />
                   )}
                   {feita ? (
                     <Selo tipo="feito" icone={Check}>
@@ -76,7 +78,7 @@ export function LibraryStep({
                     prefetch={false}
                     papel={agora ? 'seguir' : 'outro'}
                     icone={feita ? RotateCcw : Play}
-                    aria-label={`${feita ? 'Fazer de novo' : 'Começar'}: ${activity.title}`}
+                    aria-label={`${feita ? 'Fazer de novo' : 'Começar'}: ${titulo}`}
                   >
                     {feita ? 'Fazer de novo' : 'Começar'}
                   </Botao>

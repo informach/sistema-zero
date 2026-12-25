@@ -228,6 +228,8 @@ Pedido dela: a mesa era 3D e os personagens prontos eram figuras planas em pé. 
   rosto do Carinha. O balão roxo só aparece em quem não tem aquele rosto (Molda e Zappy).
 - **Dois na mesma casa** ficam lado a lado (`sideBySide`, `LADO_A_LADO`), cada um do lado de onde veio. É só o
   desenho: a casa, o Encostar e o estado são os de sempre.
+- **No palco 2D, quem anda passa na frente** (decisão dela, 25/12/2026): `P.frente` é a ordem de desenho e de
+  toque durante o jogo. `P.order` é a ordem da criança ("Pôr atrás", "Pôr na frente"), que volta no recomeço.
 - ⚠️ `runtimeStage.ts` e `runtimeView3D.ts` viram UM texto só, no mesmo escopo: função com o mesmo nome nas duas
   substitui a outra em silêncio (um `animate` da vista apagou a estrela que voa e o pulso dos botões).
 - ⚠️ No Windows, o Chromium do Playwright trava quando é aberto pelo Bun: os roteiros de navegador rodam no Node.

@@ -18,6 +18,7 @@ export const INTERMEDIARIA: ProvaDoRealizador = {
     {
       tema: 'Preço por quilo',
       aula: 49,
+      treino: { nivel: 'basico', jogo: 3, caso: 'mo.realizador.multiplicar-decompor.basic.3' },
       enunciado:
         'No mercado, o arroz vem em pacote de 1 kg por R$ 6,50 ou de 5 kg por R$ 29,00. Quanto o quilo sai mais barato no pacote de 5 kg?',
       figura: {
@@ -65,6 +66,7 @@ export const INTERMEDIARIA: ProvaDoRealizador = {
     {
       tema: 'Receita na proporção',
       aula: 21,
+      treino: { nivel: 'basico', jogo: 8, caso: 'mo.realizador.proporcao.basic.2' },
       enunciado:
         'Uma receita para 6 pessoas leva 450 g de farinha. Quantos gramas de farinha são necessários para fazer a mesma receita para 10 pessoas?',
       figura: {
@@ -112,6 +114,7 @@ export const INTERMEDIARIA: ProvaDoRealizador = {
     {
       tema: 'A base da porcentagem',
       aula: 20,
+      treino: { nivel: 'intermediario', jogo: 7, caso: 'mo.realizador.porcentagem.intermediate.1' },
       enunciado:
         'Um produto de R$ 250 subiu 20%. No mês seguinte, teve um desconto de 20% sobre o novo preço. Quanto ele custa agora?',
       figura: {
@@ -159,6 +162,7 @@ export const INTERMEDIARIA: ProvaDoRealizador = {
     {
       tema: 'Média e mediana',
       aula: 58,
+      treino: { nivel: 'basico', jogo: 10, caso: 'mo.realizador.conjuntos.basic.3' },
       enunciado:
         'Num prédio, os 7 aluguéis mensais são 1.200, 900, 4.670, 980, 1.100, 950 e 1.050 reais. Qual é a mediana desses aluguéis?',
       figura: {
@@ -206,6 +210,11 @@ export const INTERMEDIARIA: ProvaDoRealizador = {
     {
       tema: 'Unidades na conta de luz',
       aula: 14,
+      treino: {
+        nivel: 'intermediario',
+        jogo: 6,
+        caso: 'mo.realizador.medidas-unidades.intermediate.3',
+      },
       enunciado:
         'A conta de luz cobra R$ 0,80 por kWh. Um chuveiro de 5.000 W fica ligado 30 minutos por dia. Quanto ele custa em 30 dias?',
       figura: {
@@ -256,6 +265,7 @@ export const INTERMEDIARIA: ProvaDoRealizador = {
     {
       tema: 'Chance e o que se espera',
       aula: 31,
+      treino: { nivel: 'basico', jogo: 13, caso: 'mo.realizador.probabilidade.basic.2' },
       enunciado:
         'Numa linha de produção, 1 de cada 20 peças sai com defeito. Num lote de 400 peças, o que se espera?',
       figura: {
@@ -308,6 +318,7 @@ export const INTERMEDIARIA: ProvaDoRealizador = {
     {
       tema: 'Escala e área',
       aula: 36,
+      treino: { nivel: 'intermediario', jogo: 8, caso: 'mo.realizador.proporcao.intermediate.4' },
       enunciado:
         'Numa planta na escala 1:50, um quarto retangular mede 8 cm por 6 cm. Qual é a área real do quarto?',
       figura: {
@@ -355,6 +366,7 @@ export const INTERMEDIARIA: ProvaDoRealizador = {
     {
       tema: 'Gráfico com eixo cortado',
       aula: 8,
+      treino: { nivel: 'intermediario', jogo: 10, caso: 'mo.realizador.dados.intermediate.4' },
       enunciado:
         'Um gráfico de jornal mostra as vendas subindo de 980 para 1.000 unidades, de um mês para o outro. O eixo começa em 970. Quanto as vendas cresceram, em porcentagem?',
       figura: {
@@ -402,6 +414,7 @@ export const INTERMEDIARIA: ProvaDoRealizador = {
     {
       tema: 'Custo total do parcelado',
       aula: 34,
+      treino: { nivel: 'intermediario', jogo: 7, caso: 'mo.realizador.porcentagem.intermediate.4' },
       enunciado:
         'Uma geladeira custa R$ 1.200 à vista ou 12 parcelas de R$ 125. Quanto se paga a mais no parcelado, em porcentagem do preço à vista?',
       figura: {
@@ -448,6 +461,11 @@ export const INTERMEDIARIA: ProvaDoRealizador = {
     {
       tema: 'Dose por peso',
       aula: 50,
+      treino: {
+        nivel: 'intermediario',
+        jogo: 6,
+        caso: 'mo.realizador.medidas-unidades.intermediate.2',
+      },
       enunciado:
         'A receita indica 2 mg do remédio por kg de peso em cada dose. A pessoa pesa 60 kg, e o frasco tem 200 mg em cada 5 mL. Quantos mL por dose?',
       figura: {
@@ -498,6 +516,7 @@ export const INTERMEDIARIA: ProvaDoRealizador = {
     {
       tema: 'Área e material',
       aula: 17,
+      treino: { nivel: 'intermediario', jogo: 9, caso: 'mo.realizador.area.intermediate.3' },
       enunciado:
         'Uma sala de 4,5 m por 8 m vai receber piso. Cada caixa cobre 2 m², e é bom comprar 10% a mais por causa dos recortes e das quebras. Quantas caixas comprar?',
       figura: {
@@ -549,6 +568,7 @@ export const INTERMEDIARIA: ProvaDoRealizador = {
     {
       tema: 'Custo fixo e por km',
       aula: 35,
+      treino: { nivel: 'intermediario', jogo: 16, caso: 'mo.realizador.funcao.intermediate.2' },
       enunciado:
         'A locadora A cobra R$ 150 por dia, km livre. A B cobra R$ 90 por dia mais R$ 0,75 por km. Acima de quantos km rodados num dia a locadora A fica mais barata?',
       figura: {
@@ -601,6 +621,7 @@ export const INTERMEDIARIA: ProvaDoRealizador = {
     {
       tema: 'Ciclos de horários',
       aula: 51,
+      treino: { nivel: 'intermediario', jogo: 4, caso: 'mo.realizador.mdc.intermediate.2' },
       enunciado:
         'Um ônibus sai do terminal a cada 25 minutos e um trem a cada 40 minutos. Os dois saíram juntos às 6h10. Quando saem juntos de novo?',
       figura: {
@@ -652,6 +673,7 @@ export const INTERMEDIARIA: ProvaDoRealizador = {
     {
       tema: 'Quem respondeu à pesquisa',
       aula: 58,
+      treino: { nivel: 'intermediario', jogo: 10, caso: 'mo.realizador.conjuntos.intermediate.4' },
       enunciado:
         'Uma página de academia perguntou aos seguidores se fazem exercício toda semana. Das 200 pessoas que responderam, 160 disseram sim. Uma reportagem escreveu: “80% dos brasileiros fazem exercício toda semana”. O que está errado?',
       figura: {
@@ -706,6 +728,7 @@ export const INTERMEDIARIA: ProvaDoRealizador = {
     {
       tema: 'Volume em litros',
       aula: 66,
+      treino: { nivel: 'intermediario', jogo: 6, caso: 'mo.realizador.regua.intermediate.3' },
       enunciado:
         'Uma caixa d’água mede 1,2 m por 1 m por 0,8 m. Uma pessoa que mora sozinha gasta cerca de 160 litros por dia. Cheia, quantos dias a caixa dura sem reabastecer?',
       figura: {
@@ -755,6 +778,7 @@ export const INTERMEDIARIA: ProvaDoRealizador = {
     {
       tema: 'Triângulo retângulo',
       aula: 37,
+      treino: { nivel: 'basico', jogo: 23, caso: 'mo.realizador.pitagoras.basic.2' },
       enunciado:
         'Uma escada de 5 m está apoiada numa parede reta, com o pé no chão plano, a 1,4 m da parede. A que altura da parede chega o topo da escada?',
       figura: {
@@ -806,6 +830,7 @@ export const INTERMEDIARIA: ProvaDoRealizador = {
     {
       tema: 'Juros sobre juros',
       aula: 62,
+      treino: { nivel: 'intermediario', jogo: 7, caso: 'mo.realizador.porcentagem.intermediate.2' },
       enunciado:
         'Uma dívida de R$ 2.000 no cheque especial cresce 7% ao mês sobre o total, sem pagamentos. Em que mês ela passa a ser mais que o dobro?',
       figura: {
@@ -868,6 +893,7 @@ export const INTERMEDIARIA: ProvaDoRealizador = {
     {
       tema: 'A maior área possível',
       aula: 11,
+      treino: { nivel: 'intermediario', jogo: 9, caso: 'mo.realizador.extremos.intermediate.1' },
       enunciado:
         'Uma pessoa tem 32 m de tela para cercar uma horta retangular encostada num muro, que fecha um dos lados. Qual é a maior área que a horta pode ter?',
       figura: {
@@ -930,6 +956,7 @@ export const INTERMEDIARIA: ProvaDoRealizador = {
     {
       tema: 'Acréscimo fixo ou por fator',
       aula: 26,
+      treino: { nivel: 'avancado', jogo: 7, caso: 'mo.realizador.fracoes.advanced.4' },
       enunciado:
         'Um negócio tem 200 clientes. No plano A, ganha 70 clientes por mês. No B, cresce 20% ao mês sobre o total. Em que mês o B passa o A?',
       figura: {
@@ -1002,6 +1029,11 @@ export const INTERMEDIARIA: ProvaDoRealizador = {
     {
       tema: 'Chance depois de um teste',
       aula: 45,
+      treino: {
+        nivel: 'intermediario',
+        jogo: 13,
+        caso: 'mo.realizador.condicional.intermediate.1',
+      },
       enunciado:
         'Num lote, 2% das peças têm defeito. Um teste aponta 90% das defeituosas e, por engano, 5% das boas. Se uma peça foi apontada, qual é a chance de ter defeito?',
       figura: {
@@ -1026,7 +1058,7 @@ export const INTERMEDIARIA: ProvaDoRealizador = {
         '4': 'relacao',
       },
       comoPensar:
-        'Pense em 1.000 peças: 20 com defeito, e o teste aponta 18 delas. Das 980 boas, aponta 49 por engano. São 67 apontadas, e 18 têm defeito: 18 ÷ 67 ≈ 27%. Por isso um exame de triagem positivo costuma pedir um segundo exame; quem interpreta é o médico.',
+        'Pense em 1.000 peças: 20 com defeito, e o teste aponta 18 delas. Das 980 boas, aponta 49 por engano. São 67 apontadas, e 18 têm defeito: 18 ÷ 67 ≈ 27%. Por isso vale testar de novo a peça apontada antes de jogar fora.',
       outroCaminho: {
         rotulo: 'em símbolos',
         texto: '0,02 · 0,9 = 0,018 e 0,98 · 0,05 = 0,049. Chance = 0,018 ÷ (0,018 + 0,049) ≈ 0,27.',

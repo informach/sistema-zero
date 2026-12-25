@@ -16,6 +16,12 @@ import {
   type Simulado,
 } from './modelo'
 import { ehCanguru, rotulosDosPassos, textosDaAberturaDoArquiteto } from './modelo-arquiteto-telas'
+import {
+  CARTOES_COM_CONSULTA,
+  ehDeComputacao,
+  MOTIVOS_DE_COMPUTACAO,
+  semEstimativaNemCalculadora,
+} from './modelo-computacao'
 import { duracaoDaProva, nn, unidadesDaProva } from './modelo-inventor-telas'
 
 /**
@@ -132,14 +138,21 @@ export const MOTIVOS_DE_PULAR: readonly (readonly [ActivitySkipReason, string])[
   ['think', 'Quero pensar mais'],
   ['none', 'Só pular'],
 ]
-export const nomeDoMotivo = (motivo: ActivitySkipReason) =>
-  MOTIVOS_DE_PULAR.find(([id]) => id === motivo)?.[1] ?? ''
+/** Os motivos da prova: em Computação não há conta ("O texto é longo"). */
+export const motivosDaProva = (simulado: Simulado) =>
+  ehDeComputacao(simulado) ? MOTIVOS_DE_COMPUTACAO : MOTIVOS_DE_PULAR
+export const nomeDoMotivo = (motivo: ActivitySkipReason, motivos = MOTIVOS_DE_PULAR) =>
+  motivos.find(([id]) => id === motivo)?.[1] ?? ''
 
 /**
  * A dica da segunda volta para cada motivo (um jeito de retomar). Em "Só pular", a regra da prova:
- * na OBMEP errar não desconta; no Canguru, a errada desconta.
+ * na OBMEP (`obmep`) e nas provas da plataforma errar não desconta; no Canguru, a errada desconta.
  */
-export function dicaDaSegundaVolta(motivo: ActivitySkipReason, canguru: boolean): string {
+export function dicaDaSegundaVolta(
+  motivo: ActivitySkipReason,
+  canguru: boolean,
+  obmep = true,
+): string {
   switch (motivo) {
     case 'start':
       return 'Abra a folha de consulta ou teste um caso pequeno: o que o enunciado dá e o que pede?'
@@ -150,7 +163,7 @@ export function dicaDaSegundaVolta(motivo: ActivitySkipReason, canguru: boolean)
     case 'none':
       return canguru
         ? 'Risque o que não faz sentido. No Canguru, a errada desconta: só arrisque se tiver descartado alternativas.'
-        : 'Risque o que não faz sentido e escolha entre as que sobram: na OBMEP, errar não desconta.'
+        : `Risque o que não faz sentido e escolha entre as que sobram: ${obmep ? 'na OBMEP' : 'aqui'}, errar não desconta.`
   }
 }
 
@@ -158,13 +171,14 @@ export function dicaDaSegundaVolta(motivo: ActivitySkipReason, canguru: boolean)
 export function lembreteDaSegundaVolta(
   motivo: ActivitySkipReason,
   canguru: boolean,
+  obmep = true,
 ): Readonly<{ titulo: string; dica: string }> {
   return {
     titulo:
       motivo === 'none'
         ? 'Segunda volta · você pulou esta'
         : `Segunda volta · você pulou: ${nomeDoMotivo(motivo).toLowerCase()}`,
-    dica: dicaDaSegundaVolta(motivo, canguru),
+    dica: dicaDaSegundaVolta(motivo, canguru, obmep),
   }
 }
 
@@ -175,11 +189,12 @@ export function textoDaPrimeiraVoltaDoVisionario(
   motivos: readonly (ActivitySkipReason | null)[],
 ): string {
   const rotulos = rotulosDosPassos(simulado)
+  const nomesDosMotivos = motivosDaProva(simulado)
   const nomes = pendentes.map((i) => {
     const motivo = motivos[i]
     const rotulo = rotulos[i] ?? String(i + 1)
     return motivo && motivo !== 'none'
-      ? `${rotulo} (${nomeDoMotivo(motivo).toLowerCase()})`
+      ? `${rotulo} (${nomeDoMotivo(motivo, nomesDosMotivos).toLowerCase()})`
       : rotulo
   })
   const n = nomes.length
@@ -226,30 +241,41 @@ export function textosDaAberturaDoVisionario(simulado: Simulado) {
   const comItens = unidadesDaProva(simulado).some((u) => u.itens)
   const subtitulo = comPlanoDoDia
     ? arquiteto.subtitulo.replace(
-        'Escolha como vai fazer;',
-        'Escolha como vai fazer e quanto faz hoje;',
+        'Escolha como vai fazer',
+        'Escolha como vai fazer e quanto faz hoje',
       )
     : arquiteto.subtitulo
-  const cartoes: [string, string][] = [
-    ['Folha de consulta', 'Fórmulas e convenções à mão, sem decorar. Consultar não tira ponto.'],
-    comItens
-      ? [
-          'O item c em três partes',
-          'Monte o argumento em partes e revise com os critérios antes de guardar.',
-        ]
-      : [
-          'Estime antes da conta',
-          'Quanto deve dar, mais ou menos? Na correção, você vê se acertou a faixa.',
+  const cartoes: readonly (readonly [string, string])[] = ehDeComputacao(simulado)
+    ? CARTOES_COM_CONSULTA
+    : [
+        [
+          'Folha de consulta',
+          'Fórmulas e convenções à mão, sem decorar. Consultar não tira ponto.',
         ],
-    [
-      'Riscar, conferir, pular com motivo',
-      'Risque o que descartou, diga como conferiu e por que pulou.',
-    ],
-    [
-      'Correção com Investigue',
-      'Dois caminhos, o “E se…?” e, em algumas, um valor para mexer e ver a resposta mudar.',
-    ],
-  ]
+        comItens
+          ? [
+              'O item c em três partes',
+              'Monte o argumento em partes e revise com os critérios antes de guardar.',
+            ]
+          : [
+              'Estime antes da conta',
+              'Quanto deve dar, mais ou menos? Na correção, você vê se acertou a faixa.',
+            ],
+        // Na 2ª fase não há alternativa para riscar.
+        comItens
+          ? [
+              'Pular com motivo',
+              'Diga por que pulou. Na segunda volta, a questão lembra o motivo e traz uma dica.',
+            ]
+          : [
+              'Riscar, conferir, pular com motivo',
+              'Risque o que descartou, diga como conferiu e por que pulou.',
+            ],
+        [
+          'Correção com Investigue',
+          'Dois caminhos, o “E se…?” e, em algumas, um valor para mexer e ver a resposta mudar.',
+        ],
+      ]
   const guardado = 'Dá para sair e continuar outro dia.'
   const ouvir = [
     arquiteto.ouvir[0] ?? '',
@@ -296,9 +322,12 @@ export const nivelQueVale = (
   nivel: AssessmentShareLevel | null | undefined,
 ): AssessmentShareLevel => nivel ?? 'scores'
 /** A frase da privacidade, que segue o nível. */
-export function textoDoNivel(nivel: AssessmentShareLevel | null | undefined): string {
+export function textoDoNivel(
+  nivel: AssessmentShareLevel | null | undefined,
+  computacao = false,
+): string {
   const texto = NIVEIS_DO_ADULTO.find(([id]) => id === nivelQueVale(nivel))?.[2] ?? ''
-  return `${texto} Dá para mudar depois.`
+  return `${computacao ? semEstimativaNemCalculadora(texto) : texto} Dá para mudar depois.`
 }
 
 // ── O resultado ───────────────────────────────────────────────────────────────────────────
@@ -343,7 +372,7 @@ export function puladasPorMotivo(
   motivos: readonly (ActivitySkipReason | null)[],
 ): string[] {
   const rotulos = rotulosDosPassos(simulado)
-  return MOTIVOS_DE_PULAR.flatMap(([id, nome]) => {
+  return motivosDaProva(simulado).flatMap(([id, nome]) => {
     if (id === 'none') return []
     const daqui = simulado.questoes.flatMap((_, i) => (motivos[i] === id ? [i] : []))
     if (!daqui.length) return []

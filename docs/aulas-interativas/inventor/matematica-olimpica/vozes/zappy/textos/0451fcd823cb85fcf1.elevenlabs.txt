@@ -1,0 +1,1 @@
+[engaging, conversational voice] Não muda. 7 é ímpar e 7 menos 2 é igual a 5 também é ímpar. 8 é par e 8 menos 2 é igual a 6 também é par. Sai um par inteiro, então a peça que sobrava continua sobrando.

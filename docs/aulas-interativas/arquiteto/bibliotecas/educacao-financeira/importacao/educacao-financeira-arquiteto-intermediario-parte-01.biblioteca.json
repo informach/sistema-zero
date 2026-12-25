@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-arquiteto-intermediario",
     "title": "Educação financeira • Arquiteto • Intermediário",
     "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "A Conta Não Fecha",
+      "invitation": "O extra no caixa, a promessa do anúncio, a etiqueta que mudou. Descubra o erro.",
+      "label": "Educação financeira · 2 de 3"
+    }
   },
   "activities": [
     {

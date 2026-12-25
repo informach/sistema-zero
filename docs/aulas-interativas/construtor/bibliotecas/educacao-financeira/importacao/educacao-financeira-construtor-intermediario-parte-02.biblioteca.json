@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-construtor-intermediario",
     "title": "Educação financeira • Construtor • Intermediário",
     "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "O Caixa do Clube",
+      "invitation": "O frete muda tudo e o desconto nem sempre desfaz o aumento. Confira o caixa!",
+      "label": "Educação financeira · 2 de 3"
+    }
   },
   "activities": [
     {

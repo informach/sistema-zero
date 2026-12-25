@@ -7,7 +7,7 @@
       "atividade": "computacao-visionario-basico-fila",
       "titulo": "A previsão da fila",
       "bncc": ["EM13CO11", "EM13CO13"],
-      "rodadas": ["Um turno de cada vez", "Chuva no festival", "A pausa que faltava"],
+      "rodadas": ["Um turno de cada vez", "Chuva no festival", "A diferença apareceu"],
       "evidencias": [
         "Ordena as operações e acompanha os quatro saldos.",
         "Isola uma variável e compara a previsão com a execução.",
@@ -91,11 +91,11 @@
       "atividade": "computacao-visionario-basico-atencao",
       "titulo": "Atenção e bem-estar",
       "bncc": ["EM13CO24"],
-      "rodadas": ["Foco com um canal aberto", "Pausas no ensaio", "Depois do evento"],
+      "rodadas": ["Foco com um canal aberto", "Pausas no ensaio", "O que a tela quer?"],
       "evidencias": [
         "Relaciona notificações, interrupção e disponibilidade.",
         "Planeja pausas e interpreta a maior duração contínua de uso.",
-        "Relaciona uso noturno e descanso sem deduzir um diagnóstico."
+        "Relaciona recursos do aplicativo ao tempo de tela e à comparação com os outros."
       ]
     }
   ]

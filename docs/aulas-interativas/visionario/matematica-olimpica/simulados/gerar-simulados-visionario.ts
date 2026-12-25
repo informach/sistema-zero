@@ -5,7 +5,8 @@
  * questões ficam em `provas/*.ts`: de escolha (cinco alternativas e o branco), de número (o teclado
  * da tela) ou, na 2ª fase da OBMEP, em itens (a e b de número; c um argumento ou um limite em três
  * partes com os rótulos da questão, com a nota que a pessoa se dá), cada item um passo, agrupados
- * pela família `simulado-visionario:<prova>:qN:a|b|c`.
+ * pela família `simulado-visionario:<prova>:treino-<nível>-<jogo>:qN:a|b|c`, em que o trecho do treino diz
+ * o jogo que o botão “Treinar” da correção abre.
  *
  * Toda questão leva, na correção: o porquê e o TIPO de cada errada (`errorKindByChoiceId`, os erros
  * típicos com `kind`), dois caminhos (`explanation` pelo caso e `alternatePath`), o "E se…?"
@@ -26,6 +27,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { deriveCompletionPolicy } from '../../../../../packages/core/src/activity-attempts'
+import { trechoDoTreino } from '../../../../../packages/core/src/activity-games/jogos-de-matematica'
 import { JOGO_DA_AULA_DO_VISIONARIO } from '../../../../../packages/core/src/activity-games/visionario-basico'
 import {
   ActivityInteractionFigureSchema,
@@ -86,9 +88,12 @@ const BRANCO = 'Deixar esta questão em branco'
 
 const aqui = (caminho: string) => fileURLToPath(new URL(caminho, import.meta.url))
 const biome = aqui('../../../../../node_modules/@biomejs/biome/bin/biome')
+/** "409 600" não se parte no fim da linha: o espaço do milhar não quebra. */
+const milharJunto = (texto: string) => texto.replace(/(?<=\d) (?=\d{3}(?!\d))/g, '\u00a0')
 function formatar(path: string, value: unknown) {
+  const texto = milharJunto(`${JSON.stringify(value, null, 2)}\n`)
   const formatted = Bun.spawnSync([process.execPath, biome, 'format', '--stdin-file-path', path], {
-    stdin: new TextEncoder().encode(`${JSON.stringify(value, null, 2)}\n`),
+    stdin: new TextEncoder().encode(texto),
     stdout: 'pipe',
     stderr: 'pipe',
   })
@@ -385,7 +390,7 @@ function passos(prova: ProvaDoVisionario): Passo[] {
   prova.questoes.forEach((q, i) => {
     const learning = (sufixo: string, item: string) => ({
       skillKey: `visionario-aula-${nn(q.aula)}`,
-      problemFamilyKey: `simulado-visionario:${prova.arquivo}${sufixo}`,
+      problemFamilyKey: `simulado-visionario:${prova.arquivo}${trechoDoTreino(q.treino)}${sufixo}`,
       purpose: 'assessment',
       domain: 'common',
       sourceItemId: `exam.mo.${prova.arquivo}.v2.${i + 1}${item}`,
@@ -473,9 +478,9 @@ function manifesto(prova: ProvaDoVisionario) {
   const todos = passos(prova)
   const trechos = prova.pausas.length + 1
   const descricao = canguru
-    ? `Simulado autoral no formato do ${prova.titulo}, na linguagem do Visionário: ${n} questões em 3 blocos, com figura, folha de consulta, estimativa antes da conta, plano da prova e do dia, duas voltas e leitura pelo Zappy. Os pontos e o desconto do Canguru ficam só no relatório do adulto. Não é prova oficial nem tem nota de corte.`
+    ? `Simulado autoral no formato do ${prova.titulo}, na linguagem do Visionário: ${n} questões em 3 blocos, com figura, folha de consulta, estimativa antes da conta, plano da prova e do dia, duas voltas e leitura pelo Zappy. Os pontos e o desconto do Canguru ficam só no relatório. Não é prova oficial nem tem nota de corte.`
     : emItens
-      ? `Simulado autoral no formato da prova ${prova.titulo}: ${n} questões com figura, cada uma com os itens a e b (resposta em número) e c (um argumento ou um limite em três partes, escrito, desenhado ou falado, revisado com os critérios; o adulto dá a nota pela rubrica), com a folha de consulta à mão. Até 20 pontos por questão. Não é prova oficial nem tem nota de corte.`
+      ? `Simulado autoral no formato da prova ${prova.titulo}: ${n} questões com figura, cada uma com os itens a e b (resposta em número) e c (um argumento ou um limite em três partes, escrito, desenhado ou falado, revisado pela própria pessoa com os critérios), com a folha de consulta à mão. Até 20 pontos por questão. Não é prova oficial nem tem nota de corte.`
       : `Simulado autoral no formato da prova ${prova.titulo}: ${n} questões com figura${numericas ? ' e resposta em número' : ''}, em ${trechos} trechos com pausa, folha de consulta, estimativa antes da conta, plano da prova e do dia, duas voltas e leitura pelo Zappy. A correção traz dois caminhos, o que cada engano indica, um "E se…?" e, em algumas, um valor para mexer. Não é prova oficial nem tem nota de corte.`
   const instrucoes = emItens
     ? `São ${n} questões, cada uma com os itens a, b e c, em trechos com pausa. Nos itens a e b a resposta é um número, no teclado da tela. No item c, monte a resposta nas três partes que a questão pede, do seu jeito: escrevendo, desenhando ou falando, e revise com os critérios antes de guardar. A folha de consulta fica no topo e consultar não tira ponto. O Zappy lê cada item. A correção aparece depois de entregar. A prova de verdade tem ${minutos / 60} horas.`
@@ -521,6 +526,7 @@ function privado(prova: ProvaDoVisionario) {
       tema: q.tema,
       aula: q.aula,
       jogo: JOGO_DA_AULA_DO_VISIONARIO[q.aula],
+      ...(q.treino ? { treino: q.treino } : {}),
       prompt: q.enunciado,
       ...(ehItens(q)
         ? {

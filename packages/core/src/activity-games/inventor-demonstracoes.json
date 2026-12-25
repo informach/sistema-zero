@@ -7,14 +7,15 @@
   ],
   "inspect": [
     "Abra a primeira pista.",
-    "Abra a segunda para comparar.",
-    "As duas pistas estão abertas. Compare e marque a sua escolha."
+    "Abra a segunda. Cada pista traz um fato.",
+    "Falta a terceira.",
+    "As três pistas estão abertas. Junte os fatos e marque a resposta."
   ],
   "ledger": [
-    "Marque um recibo.",
+    "Marque um valor.",
     "Toque de novo para retirar.",
-    "Agora marque outro movimento.",
-    "Veja como cada recibo muda a conta."
+    "Agora marque outro valor.",
+    "Veja como cada valor muda a conta."
   ],
   "shop": [
     "Acrescente um pacote à loja A.",

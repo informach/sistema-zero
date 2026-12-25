@@ -1,0 +1,1 @@
+[engaging, conversational voice] A está em (1, 2) e B está em (4, 6). Qual é a distância de A até B em linha reta?

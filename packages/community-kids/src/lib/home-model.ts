@@ -1,4 +1,5 @@
 import { type ActivityAttemptCard, isOpenAttemptState } from '@sistemazero/core/activity-attempts'
+import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
 import type { CreativeToolId } from '@sistemazero/core/journey'
 import { type HomeEvidence, kidsHomeState } from '@sistemazero/core/kids-platform'
@@ -58,7 +59,7 @@ function courseAction(course: HomeCourse, resume: boolean): HomeAction {
 }
 const attemptAction = (attempt: ActivityAttemptCard): HomeAction => ({
   kind: 'activity',
-  title: attempt.activityTitle,
+  title: activityLearnerTitle(attempt.activityTitle),
   href: `/bibliotecas/tentativa/${attempt.attemptId}`,
   description:
     attempt.state === 'completed'

@@ -99,14 +99,14 @@ await runKidsComponentBrowser(
     entry: 'tests/fixtures/jornada-browser.tsx',
     artifacts: 'jornada',
     sessionId: '11111111-1111-4111-8111-111111111111',
+    emPartes: true,
     api: (_req, _url, send) => send({ error: { code: 'NOT_USED' } }, 404),
   },
-  async ({ page, origin, artifacts }) => {
+  async ({ novaPagina, origin, artifacts }) => {
     const falhas = []
-    page.setDefaultTimeout(8000)
-    for (const faixa of FAIXAS)
+    const conferir = async (page, faixa) => {
       for (const [tela, cena, nome, quais, { vista, abrir, tocar = [], ate } = {}] of ROTEIROS) {
-        if ((so && !so.includes(tela)) || (soFaixa && !soFaixa.includes(faixa))) continue
+        if (so && !so.includes(tela)) continue
         if (quais && !quais.includes(faixa)) continue
         for (const [medida, largura, altura] of TELAS) {
           if (ate && largura > ate) continue
@@ -228,6 +228,19 @@ await runKidsComponentBrowser(
             })
         }
       }
+    }
+    // Três faixas por vez, cada uma na sua página: uma por vez passava de 50 minutos no CI.
+    const fila = FAIXAS.filter((faixa) => !soFaixa || soFaixa.includes(faixa))
+    const seguir = async () => {
+      const page = await novaPagina()
+      page.setDefaultTimeout(8000)
+      for (let faixa = fila.shift(); faixa; faixa = fila.shift()) {
+        const antes = Date.now()
+        await conferir(page, faixa)
+        console.log(`${faixa}: ${Math.round((Date.now() - antes) / 1000)} s`)
+      }
+    }
+    await Promise.all([seguir(), seguir(), seguir()])
     assert.deepEqual(falhas, [])
   },
 )

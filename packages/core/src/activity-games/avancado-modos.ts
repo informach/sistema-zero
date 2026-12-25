@@ -108,9 +108,7 @@ function wayOf(config: FaiscaGameConfig, play: FaiscaGamePlay): FaiscaWayCheck {
     const mayName = CHANCE_NAMES[may] ?? may
     if (!box.includes(may)) return no(`Sem ${mayName}, não tem como sair ${mayName}.`)
     if (box.every((item) => item === may))
-      return no(
-        `Só ${mayName}: assim sai com certeza, e aqui é só “pode ser”. Ponha outra coisa junto.`,
-      )
+      return no(`Assim a ${mayName} sai sempre. Eu pedi talvez. Ponha outra coisa junto.`)
     const counts = config.bag.map((kind) => box.filter((item) => item === kind).length)
     return yes(counts.join(','))
   }

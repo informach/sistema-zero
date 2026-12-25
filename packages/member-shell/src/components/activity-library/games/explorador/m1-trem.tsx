@@ -8,18 +8,9 @@ import {
 import { type ReactNode, useState } from 'react'
 import { cn } from '../../../../lib/cn'
 import { useFaiscaDrag } from '../faisca-game-kit'
-import {
-  BALOO,
-  BotaoDaCena,
-  COR,
-  em,
-  Frase,
-  NUNITO,
-  Quadro,
-  SOMBRA_ERRADO,
-  useRetrato,
-} from './m1-pecas'
+import { BALOO, BotaoDaCena, COR, em, NUNITO, Quadro, SOMBRA_ERRADO, useRetrato } from './m1-pecas'
 import type { ExploradorGameProps } from './tipos'
+import { FiguraDoTrem } from './trem-figuras'
 
 /**
  * E02 · O trem que se repete (protótipo `E02-Trem`). O trem (R1 e o brinquedo do cartão): os
@@ -29,26 +20,6 @@ import type { ExploradorGameProps } from './tipos'
  */
 export function TremView(props: ExploradorGameProps<'trem'>) {
   return props.config.stage === 'desenho' ? <Reta {...props} /> : <Trem {...props} />
-}
-
-/** As figuras do trem e do cartão (viewBox 60 × 60), com as cores do protótipo. */
-export const FIGURAS: Record<TremShape, { d: string; cor: string }> = {
-  estrela: {
-    d: 'M30 5l7.4 15 16.6 2.3-12 11.6 2.9 16.4L30 42.5l-14.9 7.8 2.9-16.4-12-11.6 16.6-2.3z',
-    cor: '#ffc02e',
-  },
-  bola: { d: 'M30 8a22 22 0 1 0 0.01 0z', cor: '#f368a6' },
-  quadrado: { d: 'M10 10h40v40H10z', cor: '#0f9a55' },
-  triangulo: { d: 'M30 6l25 45H5z', cor: '#ff8a3d' },
-  coracao: {
-    d: 'M30 52C12 40 4 30 4 20a12 12 0 0 1 26-6a12 12 0 0 1 26 6c0 10-8 20-26 32z',
-    cor: '#e0413a',
-  },
-}
-
-function FiguraPath({ shape }: Readonly<{ shape: TremShape }>) {
-  const f = FIGURAS[shape]
-  return <path d={f.d} fill={f.cor} stroke={COR.tinta} strokeWidth="3" strokeLinejoin="round" />
 }
 
 const vx = (i: number) => 128 + i * 84
@@ -207,9 +178,6 @@ function Trem({
   return (
     <div ref={medida}>
       <Quadro largura={W} altura={H}>
-        <Frase tamanho={retrato ? 26 : 30} style={em(retrato ? 22 : 28, retrato ? 12 : 22)}>
-          {`Complete o trem até o vagão ${wagons.length}.`}
-        </Frase>
         <BotaoDaCena
           label={blocos ? 'Tirar marcas' : 'Marcar blocos'}
           disabled={disabled}
@@ -218,7 +186,7 @@ function Trem({
             if (!blocos) onSay(`Cada bloco tem ${block.length} vagões: ${nomes}.`)
           }}
           style={{
-            ...(retrato ? em(W - 22 - 250, 54, 250, 72) : em(872, 14, 252, 64)),
+            ...(retrato ? em(W - 22 - 250, 54, 250, 72) : em(872, 8, 252, 76)),
             position: 'absolute',
           }}
         >
@@ -333,7 +301,7 @@ function Trem({
                   />
                   {shape ? (
                     <g transform="translate(14 17) scale(0.83)">
-                      <FiguraPath shape={shape} />
+                      <FiguraDoTrem shape={shape} />
                     </g>
                   ) : null}
                   <circle cx="20" cy="98" r="11" fill={COR.tinta} />
@@ -402,7 +370,7 @@ function Trem({
                 viewBox="0 0 60 60"
                 aria-hidden="true"
               >
-                <FiguraPath shape={shape} />
+                <FiguraDoTrem shape={shape} />
               </svg>
             </button>
           )
@@ -443,7 +411,7 @@ function Sapo() {
 }
 
 function Reta({ config, play, disabled, marks, onPlay, onSay }: ExploradorGameProps<'trem'>) {
-  const line = config.line ?? { step: 5, end: 30, hidden: [] }
+  const line: NonNullable<typeof config.line> = config.line ?? { step: 5, end: 30, hidden: [] }
   const options = config.options ?? []
   const holes = play.holes ?? []
   const errado = (i: number) => marks.has(`buraco-${i}`)
@@ -465,7 +433,7 @@ function Reta({ config, play, disabled, marks, onPlay, onSay }: ExploradorGamePr
     }
     onPlay({ ...play, holes: holes.map((item, k) => (k === i ? null : item)) })
   }
-  /** O toque leva a carta para o buraco vazio (ou o que tremeu) mais à esquerda. */
+  /** O toque leva a carta para o primeiro buraco vazio (ou o que tremeu), na ordem dos pulos. */
   const alvo = holes.findIndex((value, i) => value === null || errado(i))
   const drag = useFaiscaDrag((item, target) => {
     if (target.startsWith('buraco-')) colocar(Number(item.slice(6)), Number(target.slice(7)))
@@ -479,9 +447,14 @@ function Reta({ config, play, disabled, marks, onPlay, onSay }: ExploradorGamePr
     const i = line.hidden.indexOf(n)
     return i < 0 || holes[i] === n
   }
-  let ate = 0
-  while (ate < line.end && sabe(ate + line.step)) ate += line.step
-  const arcoAceso = line.hidden.find((_, i) => errado(i))
+  // Na volta, o sapo sai do fim da reta e pula para trás.
+  let ate = line.volta ? line.end : 0
+  if (line.volta) while (ate > 0 && sabe(ate - line.step)) ate -= line.step
+  else while (ate < line.end && sabe(ate + line.step)) ate += line.step
+  /** O pulo que chega ao buraco errado, pelo número maior das duas pontas. */
+  const buracoErrado = line.hidden.find((_, i) => errado(i))
+  const arcoAceso =
+    buracoErrado !== undefined && line.volta ? buracoErrado + line.step : buracoErrado
   const passos = arcoAceso === undefined ? [] : Array.from({ length: line.step }, (_, j) => j + 1)
 
   // Deitada (computador), uma reta só. Em pé (celular), a reta quebra no meio em dois trechos:
@@ -524,10 +497,6 @@ function Reta({ config, play, disabled, marks, onPlay, onSay }: ExploradorGamePr
   return (
     <div ref={medida}>
       <Quadro largura={W} altura={H}>
-        <Frase
-          tamanho={retrato ? 26 : 30}
-          style={retrato ? em(22, 12, 456) : em(28, 22)}
-        >{`O sapo pula de ${line.step} em ${line.step}. Complete os buracos.`}</Frase>
         <svg
           aria-hidden="true"
           width={W}
@@ -574,7 +543,7 @@ function Reta({ config, play, disabled, marks, onPlay, onSay }: ExploradorGamePr
             const a = X(n - line.step, t)
             const b = X(n, t)
             const aceso = arcoAceso === n
-            const feito = n <= ate
+            const feito = line.volta ? n - line.step >= ate : n <= ate
             return (
               <path
                 key={n}
@@ -597,7 +566,12 @@ function Reta({ config, play, disabled, marks, onPlay, onSay }: ExploradorGamePr
                   aria-hidden="true"
                   className="fg-pop"
                   style={{
-                    ...em(X(arcoAceso - line.step + j, t) - bola / 2, Yt(t) - 50, bola, bola),
+                    ...em(
+                      X(line.volta ? arcoAceso - j : arcoAceso - line.step + j, t) - bola / 2,
+                      Yt(t) - 50,
+                      bola,
+                      bola,
+                    ),
                     ...BALOO,
                     borderRadius: '50%',
                     background: COR.amarelo,
@@ -652,7 +626,7 @@ function Reta({ config, play, disabled, marks, onPlay, onSay }: ExploradorGamePr
               onClick={() => tirar(i)}
               className={cn(ruim && 'fg-wrong')}
               style={{
-                ...em(X(n, t) - 42, Y + 20, 84, 64),
+                ...em(X(n, t) - 42, Y + 18, 84, 72),
                 ...BALOO,
                 borderRadius: 16,
                 boxSizing: 'border-box',
@@ -770,26 +744,14 @@ export function TremCartao({
     </g>
   )
   const nomes = mostra.map((shape, i) => `vagão ${i + 1} ${TREM_SHAPE_NAMES[shape]}`).join(', ')
-  const bloco = (tremBlock(given) ?? given).map((shape) => TREM_SHAPE_NAMES[shape])
   return (
     <svg
       role="img"
       aria-label={`Um trem: ${nomes}, depois reticências e o vagão ${cars} com um ponto de interrogação.`}
-      viewBox="0 0 1104 262"
+      viewBox="0 67 1104 195"
       className="h-auto w-full"
     >
-      <rect x="0" y="0" width="1104" height="262" rx="22" fill={COR.fundo} />
-      <text
-        x="552"
-        y="44"
-        textAnchor="middle"
-        fontFamily="Nunito, sans-serif"
-        fontWeight="900"
-        fontSize="28"
-        fill={COR.tinta}
-      >
-        {`${bloco.map((nome, i) => (i ? nome : nome.charAt(0).toUpperCase() + nome.slice(1))).join(', ')} se repetem. Que figura está no vagão ${cars}?`}
-      </text>
+      <rect y="67" width="1104" height="195" rx="22" fill={COR.fundo} />
       <path d="M20 212 L1084 212" stroke="#8a5a2b" strokeWidth="5" />
       <path d="M120 150 L1010 150" stroke={COR.tinta} strokeWidth="4" />
       {mostra.map((shape, i) =>
@@ -797,7 +759,7 @@ export function TremCartao({
           130 + i * 110,
           i + 1,
           <g transform="translate(18 18)">
-            <FiguraPath shape={shape} />
+            <FiguraDoTrem shape={shape} />
           </g>,
         ),
       )}

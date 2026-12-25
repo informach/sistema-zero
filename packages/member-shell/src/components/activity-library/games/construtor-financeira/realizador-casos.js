@@ -8,7 +8,8 @@
 // com a posição da prática no teste ((prática − mínimo) ÷ passo) ou com a posição do documento certo nas
 // fontes (`reverse` em realizador.js). Cada teste novo tem o MESMO número de posições (`testLimit` da rodada)
 // e a prática no MESMO índice de antes, então o gabarito não muda; o teste do member-shell
-// (tests/realizador-basico-laboratorios.test.ts) confere os dois.
+// (tests/realizador-basico-laboratorios.test.ts) confere os dois. Os jogos 30, 31, 42 e 44 a 47 são só do
+// Realizador (25/12/2026): neles o gabarito e o `testLimit` foram escritos junto com o caso.
 //
 // TESTES_R[n] = [rótulo do controle, mínimo, máximo, passo, inicial, formato, contexto (lido no Ouvir),
 //   ler(x) → [nome do resultado, resultado, conta, sentido]]
@@ -38,7 +39,7 @@ export const TESTES_R = {
     50,
     300,
     M,
-    'Duas mesas e duas cadeiras de R$ 150. Marcos tem R$ 900.',
+    'Duas mesas e duas cadeiras de R$ 150. Júlio tem R$ 900.',
     (x) => ['Custo da compra', M(2 * x + 300), `2 × ${M(x)} + R$ 300`, saldo(600 - 2 * x)],
   ],
   2: [
@@ -48,7 +49,7 @@ export const TESTES_R = {
     100,
     0,
     M,
-    'Renata pagou R$ 1.200 por Pix à oficina, sem tarifa.',
+    'Helena pagou R$ 1.200 por Pix à oficina, sem tarifa.',
     (x) => [
       'Saída líquida',
       M(1200 - x),
@@ -176,7 +177,7 @@ export const TESTES_R = {
     1,
     1,
     num,
-    'R$ 1.000 no rotativo a 10% ao mês, com juros compostos.',
+    'Empréstimo de R$ 1.000 a juros compostos de 10% ao mês, sem pagamentos.',
     (x) => [
       'Dívida ao fim do período',
       M(1000 * 1.1 ** x),
@@ -206,7 +207,7 @@ export const TESTES_R = {
     40,
     800,
     M,
-    'Marina tem R$ 800 para as compras do mês.',
+    'Helena tem R$ 800 para as compras do mês.',
     (x) => ['Saldo após as compras', M(800 - x), `R$ 800 − ${M(x)}`, saldo(800 - x)],
   ],
   14: [
@@ -246,7 +247,7 @@ export const TESTES_R = {
     1,
     4,
     num,
-    'A matrícula de Tânia vence no fim do mês 5.',
+    'A matrícula de Helena vence no fim do mês 5.',
     (x) => [
       'Liberação',
       `Mês ${x}`,
@@ -262,7 +263,7 @@ export const TESTES_R = {
     100,
     400,
     M,
-    'Kelly separou R$ 1.200 para a reserva. O que não vai para a poupança fica numa conta sem rendimento.',
+    'Helena separou R$ 1.200 para a reserva. O que não vai para a poupança fica numa conta sem rendimento.',
     (x) => [
       'Na conta sem rendimento',
       M(1200 - x),
@@ -278,7 +279,7 @@ export const TESTES_R = {
     30,
     90,
     M,
-    'Eduardo comprou as ações por R$ 1.800 e vendeu por R$ 1.650, sem custos.',
+    'Júlio comprou as ações por R$ 1.800 e vendeu por R$ 1.650, sem custos.',
     (x) => [
       'Resultado total',
       M(x - 150),
@@ -353,20 +354,22 @@ export const TESTES_R = {
     'Passagem de R$ 480. Compare a economia com o valor a pagar.',
     (x) => ['Economia', M(4.8 * x), `R$ 480 × ${pct(x)}`, `A pagar · ${M(480 - 4.8 * x)}`],
   ],
-  // testLimit 19, investigation 11: (12 − 1) ÷ 1 = 11. Crédito em 12 de outubro.
+  // testLimit 10, investigation 5: (6.500 − 4.000) ÷ 500 = 5. Ano de R$ 78.000, sobram R$ 3.000.
   31: [
-    'Dia do saque em outubro',
-    1,
-    20,
-    1,
-    5,
-    num,
-    'Depósito em 12 de setembro. O rendimento é creditado em 12 de outubro.',
+    'Faturamento por mês',
+    4000,
+    9000,
+    500,
+    5000,
+    M,
+    'Em 2026, o MEI pode faturar até R$ 81 mil no ano. A loja abre os 12 meses.',
     (x) => [
-      'Ciclos completos',
-      x >= 12 ? '1' : '0',
-      `Saque em ${x} de outubro`,
-      x < 12 ? 'Saque antes do aniversário.' : 'O depósito recebeu o primeiro rendimento.',
+      'Faturamento do ano',
+      M(12 * x),
+      `12 × ${M(x)}`,
+      12 * x > 81000
+        ? `Passa do limite em ${M(12 * x - 81000)}.`
+        : `Cabe no limite. Sobram ${M(81000 - 12 * x)}.`,
     ],
   ],
   33: [
@@ -376,7 +379,7 @@ export const TESTES_R = {
     1,
     5,
     num,
-    'Depois da conversão, o título de Rogério paga 12 parcelas por ano.',
+    'Depois da conversão, o título de Júlio paga 12 parcelas por ano.',
     (x) => [
       'Parcelas mensais',
       num(x * 12),
@@ -391,7 +394,7 @@ export const TESTES_R = {
     5,
     12,
     M,
-    'Luana comprou 10 cotas por R$ 850, vendeu por R$ 810 e recebeu R$ 72 de rendimentos.',
+    'Helena comprou 10 cotas por R$ 850, vendeu por R$ 810 e recebeu R$ 72 de rendimentos.',
     (x) => [
       'Resultado líquido',
       M(32 - x),
@@ -399,19 +402,24 @@ export const TESTES_R = {
       'Compare os custos com o ganho bruto de R$ 32.',
     ],
   ],
+  // testLimit 10, investigation 6: (840 − 600) ÷ 40 = 6. 35% de 2.400 = 840.
   42: [
-    'Janela global livre',
-    130,
-    330,
-    10,
-    330,
-    mil,
-    'Heloísa tem R$ 300 mil elegíveis no mesmo conglomerado. Teto ordinário de R$ 250 mil.',
+    'Nova parcela',
+    600,
+    1000,
+    40,
+    720,
+    M,
+    'Renda de R$ 2.400 depois dos descontos. Margem de 35%, sem outra parcela.',
     (x) => [
-      'Cobertura máxima',
-      mil(Math.min(250, x)),
-      `Menor entre R$ 300 mil, R$ 250 mil e ${mil(x)}`,
-      `${mil(300 - Math.min(250, x))} ficam fora do limite que vale.`,
+      'Fica para o mês',
+      M(2400 - x),
+      `R$ 2.400 − ${M(x)}`,
+      x === 840
+        ? 'A parcela usa a margem inteira.'
+        : x < 840
+          ? `Ainda sobram ${M(840 - x)} de margem.`
+          : `Passa da margem em ${M(x - 840)}.`,
     ],
   ],
   43: [
@@ -421,87 +429,67 @@ export const TESTES_R = {
     20,
     0,
     M,
-    'Ricardo tem R$ 3.100, com R$ 2.200 de fixos, R$ 400 da reserva e R$ 300 do curso já separados.',
+    'Júlio tem R$ 3.100, com R$ 2.200 de fixos, R$ 400 da reserva e R$ 300 do curso já separados.',
     (x) => ['Saldo livre', M(200 - x), `R$ 200 − ${M(x)}`, saldo(200 - x)],
   ],
+  // testLimit 8, investigation 2: (200 − 150) ÷ 25 = 2. 12 × 200 = 2.400, desconto de 1.600.
   44: [
-    'Meses',
-    0,
-    8,
-    1,
-    0,
-    num,
-    'Dívida de R$ 2.500 a 2% ao mês, sem pagamentos.',
-    (x) => {
-      const a = 2500 + 50 * x,
-        b = 2500 * 1.02 ** x
-      return [
-        'Diferença',
-        M(b - a),
-        `Compostos ${M(b)} − simples ${M(a)}`,
-        x < 2
-          ? 'Os saldos ainda coincidem.'
-          : 'No composto, os juros que já entraram também rendem juros.',
-      ]
-    },
+    'Parcela do acordo',
+    150,
+    350,
+    25,
+    250,
+    M,
+    'Dívida de R$ 4.000. O acordo tem 12 parcelas iguais.',
+    (x) => [
+      'Total do acordo',
+      M(12 * x),
+      `12 × ${M(x)}`,
+      12 * x < 4000
+        ? `São ${M(4000 - 12 * x)} a menos que a dívida.`
+        : `São ${M(12 * x - 4000)} a mais que a dívida.`,
+    ],
   ],
+  // testLimit 10, investigation 4: 4% de 1.500 = 60, aluguel de 1.560 e 720 a mais no ano.
   45: [
-    'Reajuste da verba',
+    'Reajuste',
     0,
     10,
     1,
     0,
     pct,
-    'Verba de R$ 2.000. Moradia de R$ 1.500 sobe 6%. Transporte de R$ 500 cai 4%.',
+    'Aluguel de R$ 1.500. O novo valor vale por 12 meses.',
     (x) => [
-      'Saldo depois das contas',
-      M(20 * x - 70),
-      `${M(2000 + 20 * x)} − (R$ 1.590 + R$ 480)`,
-      saldo(20 * x - 70),
+      'Novo aluguel',
+      M(1500 + 15 * x),
+      `R$ 1.500 + ${M(15 * x)}`,
+      x ? `No ano, são ${M(180 * x)} a mais.` : 'O aluguel não muda.',
     ],
   ],
+  // testLimit 10, investigation 5: (7.000 − 2.000) ÷ 1.000 = 5. Multa de 2.800, 9.800 ao todo.
   46: [
-    'Meses de liberação',
-    0,
-    4,
-    1,
-    2,
-    num,
-    'Carência até o fim do mês 5. Entrada do apartamento no fim do mês 6.',
-    (x) => ['Mês em que o dinheiro chega', String(5 + x), `5 + ${x}`, prazo(5 + x, 6)],
-  ],
-  47: [
-    'Perda na limpeza',
-    20,
-    60,
-    5,
-    20,
-    pct,
-    'Rodrigo precisa de 2,4 kg limpos. A peça de 1,5 kg custa R$ 75. Entrega de R$ 10 por pedido.',
-    (x) => {
-      const a = 1500 - 15 * x,
-        b = Math.ceil(2400 / a)
-      return [
-        'Peças necessárias',
-        String(b),
-        `${num(a)} g limpos por peça · ${num(a * b)} g no pedido`,
-        `Pedido com entrega · ${M(b * 75 + 10)}`,
-      ]
-    },
+    'Depósitos no FGTS',
+    2000,
+    12000,
+    1000,
+    3000,
+    M,
+    'Demissão sem justa causa. A multa é de 40% dos depósitos, e quem paga é a empresa.',
+    (x) => ['Multa', M(0.4 * x), `40% de ${M(x)}`, `Com os depósitos, são ${M(1.4 * x)}.`],
   ],
 }
 
 /** @type {Record<number, [number, string]>} */
 export const PRATICA_R = {
   1: [350, 'Teste a compra com cada mesa a R$ 350.'],
-  2: [300, 'Simule uma devolução de R$ 300 e confira o que saiu da conta de Renata.'],
-  3: [36, 'Confira quanto Ítalo economiza comprando só a câmara de R$ 36.'],
+  2: [300, 'Simule uma devolução de R$ 300 e confira o que saiu da conta de Helena.'],
+  3: [36, 'Confira quanto Júlio economiza comprando só a câmara de R$ 36.'],
   4: [500, 'Teste uma fatura de R$ 500 sem contar com a restituição.'],
   5: [20, 'Compare os dois pedidos para uma equipe de 20 pessoas.'],
-  6: [2, 'Encurte o prazo para dois meses. Quanto Bruno precisa guardar por mês?'],
+  6: [2, 'Encurte o prazo para dois meses. Quanto Júlio precisa guardar por mês?'],
   7: [50, 'Mande metade para o cartão. Confira quanto vai para a reserva.'],
   8: [25, 'Encontre a alta que devolve a mensalidade a R$ 150.'],
-  9: [5, 'Leve a simulação de Gustavo até o fim do mês 5.'],
+  9: [5, 'Leve a simulação de Júlio até o fim do mês 5.'],
   10: [2, 'Descubra a base do terceiro mês pela dívida ao fim do segundo.'],
   11: [72, 'Teste uma primeira parcela com R$ 72 de juros.'],
   12: [880, 'Veja se R$ 800 ainda pagam compras de R$ 880.'],
@@ -512,17 +500,16 @@ export const PRATICA_R = {
   23: [150, 'Encontre o valor de dividendos que deixa o resultado em zero.'],
   25: [4000, 'Deixe a cesta no preço do início e confira o ganho real.'],
   26: [2200, 'Compare a proposta de R$ 2.200 com o valor de hoje levado ao mês 2.'],
-  27: [3, 'Confira quanto Luana gasta nos três meses da fidelidade.'],
+  27: [3, 'Confira quanto Helena gasta nos três meses da fidelidade.'],
   28: [25, 'Aplique 25% de desconto e separe a economia do valor a pagar.'],
-  31: [12, 'Teste um saque em 12 de outubro e veja quantos ciclos se completam.'],
+  31: [6500, 'Teste R$ 6.500 por mês e veja se o ano cabe no limite.'],
   33: [20, 'Conte as parcelas dos 20 anos de renda do RendA+.'],
   40: [27, 'Teste o resultado com R$ 27 de custos totais.'],
-  42: [220, 'Reduza a janela global livre para R$ 220 mil e confira a cobertura.'],
+  42: [840, 'Procure a parcela que usa a margem inteira.'],
   43: [340, 'Confira o saldo livre com um conserto de R$ 340.'],
-  44: [2, 'Compare os dois regimes no fim do mês 2.'],
-  45: [3, 'Simule um reajuste de 3% na verba de Otávio.'],
-  46: [1, 'Procure o maior tempo de liberação que ainda cabe antes do mês 6.'],
-  47: [40, 'Simule uma perda de 40% na limpeza.'],
+  44: [200, 'Teste uma parcela de R$ 200 e veja o desconto sobre a dívida.'],
+  45: [4, 'Aplique um reajuste de 4% e veja quanto o aluguel sobe no ano.'],
+  46: [7000, 'Calcule a multa de quem tem R$ 7.000 de depósitos no FGTS.'],
 }
 
 export const FONTES_R = {
@@ -551,15 +538,15 @@ export const FONTES_R = {
     'Os números mostram a diferença. O que cada índice mede ajuda a explicar por quê.',
   ],
   20: [
-    'Quem paga o Prefixado de Rogério no vencimento?',
+    'Quem paga o Prefixado de Júlio no vencimento?',
     'Ficha do título',
     'Título público federal emitido pelo Tesouro Nacional, com vencimento em 2031.',
     'Nota de negociação',
-    'Compra registrada pelo aplicativo do banco digital, que guarda o título em nome de Rogério.',
+    'Compra registrada pelo aplicativo do banco digital, que guarda o título em nome de Júlio.',
     'Quem emite o título assume a dívida. O banco só executou a compra.',
   ],
   21: [
-    'O CDB torna Tatiane sócia do banco?',
+    'O CDB torna Helena sócia do banco?',
     'Termo do CDB',
     'Certificado de Depósito Bancário emitido pelo Banco Ipê, com vencimento em dois anos.',
     'Página da corretora',
@@ -591,15 +578,15 @@ export const FONTES_R = {
     'Procure a atividade fiscalizada. A palavra banco não decide uma questão sobre ações.',
   ],
   30: [
-    'Qual índice corrige o financiamento de Silvana?',
-    'Cláusula de correção',
-    'O saldo devedor é corrigido pela Taxa Referencial, mais juros de 8% ao ano.',
-    'Notícia de inflação',
-    'O IPCA do mês foi divulgado hoje pelo IBGE.',
-    'O nome do índice está escrito no contrato.',
+    'O que foi descontado da segunda parcela de Helena?',
+    'Contracheque de dezembro',
+    'Décimo terceiro de R$ 3.000. Adiantado em novembro, R$ 1.500. INSS, R$ 248,60.',
+    'Aviso da empresa',
+    'A segunda parcela cai na conta até o dia 20 de dezembro.',
+    'O contracheque mostra cada desconto. O aviso só diz a data do pagamento.',
   ],
   32: [
-    'Por quanto o Prefixado de Débora pode ser vendido hoje?',
+    'Por quanto o Prefixado de Helena pode ser vendido hoje?',
     'Preço de resgate do dia',
     'Valor de venda disponível agora · R$ 1.164 por título.',
     'Nota da compra',
@@ -609,13 +596,13 @@ export const FONTES_R = {
   34: [
     'O dinheiro do Tesouro Reserva cai na conta no feriado?',
     'Regras de resgate',
-    'Neste exemplo, pedidos em feriado são aceitos e o crédito sai no dia útil seguinte.',
+    'Dá para resgatar todos os dias, também em feriado, menos entre 0h e 1h.',
     'Resumo do rendimento',
-    'O título acompanha a Selic nas condições descritas.',
-    'O rendimento não diz quando o dinheiro chega. As datas deste exemplo são fictícias.',
+    'O título rende 100% da Selic.',
+    'O rendimento não diz quando o dinheiro chega. Quem diz é a regra de resgate, aqui a de dezembro de 2026.',
   ],
   35: [
-    'Quem tem a obrigação de pagar as letras de Tiago?',
+    'Quem tem a obrigação de pagar as letras de Júlio?',
     'Termo de emissão',
     'Letras emitidas pelo Banco Aurora, que paga no vencimento conforme o contrato.',
     'Destino dos recursos',
@@ -623,7 +610,7 @@ export const FONTES_R = {
     'O destino do dinheiro não muda quem emitiu a letra.',
   ],
   36: [
-    'Onde ver a garantia do RDC de Vânia?',
+    'Onde ver a garantia do RDC de Helena?',
     'Termo de adesão do RDC',
     'Depósito na Cooperativa Vale Forte, associada ao FGCoop, nas condições de cobertura do fundo.',
     'Mensagem do banco',
@@ -631,15 +618,15 @@ export const FONTES_R = {
     'A mensagem do banco trata de outro produto, em outra instituição.',
   ],
   37: [
-    'Wesley já tem outros depósitos que usam o mesmo limite?',
-    'Extrato consolidado do CPF',
-    'Wesley já tem R$ 120 mil em depósitos elegíveis em outro banco do mesmo conglomerado.',
-    'Vitrine da corretora',
-    'A tela mostra CDB, fundo multimercado e Tesouro.',
-    'A vitrine mostra o que está à venda, não o que Wesley já tem no grupo.',
+    'Quanto o empréstimo novo custa no total?',
+    'Proposta do banco',
+    'Custo efetivo total de 3,4% ao mês, com juros, imposto e tarifa.',
+    'Anúncio no aplicativo',
+    'Dinheiro na hora, com parcela que cabe no bolso.',
+    'O custo efetivo total junta tudo o que se paga. O anúncio não diz esse número.',
   ],
   38: [
-    'De onde vem a receita do Fiagro de Kelly?',
+    'De onde vem a receita do Fiagro de Helena?',
     'Relatório gerencial',
     'Neste exemplo, a carteira reúne créditos de cooperativas e produtores de grãos.',
     'Tabela de rendimentos',
@@ -647,7 +634,7 @@ export const FONTES_R = {
     'O relatório mostra os ativos. Um pagamento passado, sozinho, não diz de onde vem o dinheiro.',
   ],
   39: [
-    'Qual empresa está por trás do BDR de Fábio?',
+    'Qual empresa está por trás do BDR de Júlio?',
     'Documento do programa de BDR',
     'Cada certificado do exemplo representa uma fração de ação da empresa americana Orbe.',
     'Lâmina do ETF',
@@ -655,15 +642,23 @@ export const FONTES_R = {
     'Para saber o que o BDR representa, leia o documento do próprio certificado.',
   ],
   41: [
-    'Que meta Selic define a faixa da simulação de Sandra?',
+    'Que meta Selic define a faixa da simulação de Helena?',
     'Comunicado do Copom',
     'Meta Selic em vigor no início do período · 8,5% ao ano.',
     'Extrato da poupança',
     'Saldo no início do mês · R$ 3.400.',
     'O saldo serve para calcular reais. A faixa depende da meta anual.',
   ],
+  47: [
+    'Para quem vai o dinheiro do boleto da mensagem?',
+    'Tela de confirmação do banco',
+    'Quem recebe · RF Cobranças, com um CNPJ que não está no contrato de Júlio.',
+    'Mensagem recebida',
+    'Sua internet vence no dia 5. Pague hoje para não ficar sem sinal.',
+    'A tela do banco mostra quem recebe. A mensagem só tenta apressar.',
+  ],
   48: [
-    'Se o banco quebrar, Mariana recebe o dinheiro no dia seguinte?',
+    'Se o banco quebrar, Helena recebe o dinheiro no dia seguinte?',
     'Regras da garantia',
     'O pagamento depende da conferência dos créditos e não tem prazo de um dia.',
     'Projeção do emissor',

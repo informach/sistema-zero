@@ -1,6 +1,7 @@
 /** Autoria privada: os manifestos incluem rubricas e nunca são importados pelo player. */
 
 import { INTERACTIVE_CRITERION_RULE_REF } from '../activity-library/criteria'
+import { libraryLearnerName } from '../activity-library/learner-names'
 import type { ActivityAreaId } from '../activity-library/record'
 import {
   ACTIVITY_MANIFEST_ACTIVITIES_MAX,
@@ -209,6 +210,7 @@ export function createActivityLabManifestFiles(): readonly ManifestFile[] {
         description:
           'Investigações de matemática com dois casos, previsão, montagens, observação e explicação. Anos e faixas seguem os vínculos da fonte e precisam de revisão editorial antes de publicar.',
         curriculumFramework: null,
+        learner: libraryLearnerName(libraryKey),
       },
     }
     let part = 1

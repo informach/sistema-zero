@@ -2,182 +2,182 @@ Simulado de educação financeira
 
 Escute a situação e cada alternativa antes de escolher.
 
-Questão 1. Duas compras juntas ultrapassam o dinheiro disponível. Qual plano respeita o limite?
+Questão 1. Debinha tem R$ 40. O material da escola custa R$ 28 e a capinha custa R$ 19. Qual plano cabe no dinheiro e garante o material?
 
-Alternativa A. Contar o mesmo dinheiro em duas carteiras.
+Alternativa A. Comprar os dois, pois cada um custa menos de R$ 40.
 
-Alternativa B. Tirar as etiquetas para resolver a falta.
+Alternativa B. Comprar o material e guardar R$ 9.
 
-Alternativa C. Pagar a compra necessária e adiar a outra.
+Alternativa C. Comprar o material e guardar R$ 12 para a capinha.
 
-Alternativa D. Pagar a compra menos importante e esquecer a necessária.
+Alternativa D. Comprar a capinha e guardar R$ 21.
 
-Alternativa E. Somar ao dinheiro um crédito que ninguém combinou.
+Alternativa E. Comprar os dois e ficar com R$ 7.
 
-Questão 2. O comprador manda um comprovante de Pix e pede que você entregue o produto imediatamente. O que confirma que o dinheiro está disponível?
+Questão 2. Helena vende uma pulseira na feira. A pessoa mostra a foto de um comprovante de Pix e quer levar na hora. O que confirma que o dinheiro entrou?
 
-Alternativa A. O valor digitado pelo comprador no aplicativo dele.
+Alternativa A. O valor digitado no celular da pessoa.
 
-Alternativa B. A imagem do comprovante, mesmo sem entrada registrada.
+Alternativa B. A foto do comprovante.
 
-Alternativa C. A entrada registrada no extrato da sua conta.
+Alternativa C. O Pix no extrato da conta de Helena.
 
-Alternativa D. O nome do banco escrito no comprovante.
+Alternativa D. O limite do cartão de crédito de Helena.
 
-Alternativa E. O limite de crédito disponível para você.
+Alternativa E. O nome do banco escrito no comprovante.
 
-Questão 3. O caixa da turma começou com 56 reais. Entraram mais 13 e saíram 18. Qual é o novo saldo?
+Questão 3. Quatro cadernos avulsos custam R$ 9 cada. O kit com quatro custa R$ 30, mais R$ 2 de entrega. Quanto se economiza com o kit?
 
-Alternativa A. R$ 38,00
+Alternativa A. R$ 9
 
-Alternativa B. R$ 51,00
+Alternativa B. R$ 4
 
-Alternativa C. R$ 31,00
+Alternativa C. R$ 6
 
-Alternativa D. R$ 25,00
+Alternativa D. R$ 2
 
-Alternativa E. R$ 69,00
+Alternativa E. R$ 32
 
-Questão 4. Quatro cadernos avulsos custam 9 reais cada. O kit com quatro custa 30 reais mais 2 de entrega. Quanto se economiza com o kit?
+Questão 4. No ano passado, R$ 60 compravam 12 cadernos. Hoje, cada caderno custa R$ 6. O que mudou para quem tem os mesmos R$ 60?
 
-Alternativa A. R$ 9,00
+Alternativa A. Compra 6 cadernos a menos.
 
-Alternativa B. R$ 32,00
+Alternativa B. Compra 10 cadernos a menos.
 
-Alternativa C. R$ 6,00
+Alternativa C. Compra a mesma quantidade.
 
-Alternativa D. R$ 4,00
+Alternativa D. Compra 2 cadernos a menos.
 
-Alternativa E. R$ 2,00
+Alternativa E. Compra 2 cadernos a mais.
 
-Questão 5. Um jogo de 36 reais teve desconto de 7 reais. Debinha pagou com uma nota de 50. Qual foi o troco?
+Questão 5. Um jogo de R$ 36 teve desconto de R$ 7. Debinha pagou com uma nota de R$ 50. Qual foi o troco?
 
-Alternativa A. R$ 14,00
+Alternativa A. R$ 29
 
-Alternativa B. R$ 21,00
+Alternativa B. R$ 21
 
-Alternativa C. R$ 29,00
+Alternativa C. R$ 43
 
-Alternativa D. R$ 43,00
+Alternativa D. R$ 7
 
-Alternativa E. R$ 7,00
+Alternativa E. R$ 14
 
-Questão 6. Um colega oferece ajuda para pagar um jogo e pede sua senha. Como pedir ajuda sem entregar o controle da conta?
+Questão 6. Uma bola custa R$ 90 à vista. A prazo, são R$ 15 de entrada e mais 4 parcelas de R$ 20. Quanto se paga a mais a prazo?
 
-Alternativa A. Dizer a senha e pedir que ele esqueça.
+Alternativa A. R$ 15
 
-Alternativa B. Mostrar uma foto do cartão e da senha.
+Alternativa B. R$ 20
 
-Alternativa C. Escrever a senha no chat da turma.
+Alternativa C. R$ 10
 
-Alternativa D. Deixar a conta aberta para ele usar depois.
+Alternativa D. R$ 95
 
-Alternativa E. Chamar um adulto de confiança e manter a senha em segredo.
+Alternativa E. R$ 5
 
-Questão 7. A turma quer juntar 63 reais. Já tem 27 e guarda 9 no fim de cada semana, exceto na segunda semana, quando não guarda nada. Em quantas semanas alcança a meta?
+Questão 7. A turma tem R$ 56 no caixa e separou R$ 18 para a tinta. Também vai comprar madeira por R$ 31, mais a entrega. Quanto a entrega pode custar, no máximo, sem mexer no dinheiro da tinta?
 
-Alternativa A. 5 semanas
+Alternativa A. R$ 7
 
-Alternativa B. 2 semanas
+Alternativa B. R$ 18
 
-Alternativa C. 4 semanas
+Alternativa C. R$ 31
 
-Alternativa D. 3 semanas
+Alternativa D. R$ 25
 
-Alternativa E. 7 semanas
+Alternativa E. R$ 38
 
-Questão 8. Dos 56 reais do caixa, 18 estão reservados para tinta. A madeira custa 31 reais. Quanto pode custar a entrega, no máximo, para a turma manter a reserva e comprar a madeira?
+Questão 8. Júlio emprestou R$ 200. Todo mês, ele recebe 5% de juros simples sobre esse valor. Quanto recebe só de juros em 3 meses?
 
-Alternativa A. R$ 7,00
+Alternativa A. R$ 30
 
-Alternativa B. R$ 18,00
+Alternativa B. R$ 10
 
-Alternativa C. R$ 25,00
+Alternativa C. R$ 15
 
-Alternativa D. R$ 38,00
+Alternativa D. R$ 230
 
-Alternativa E. R$ 31,00
+Alternativa E. R$ 210
 
-Questão 9. A turma compara dois papéis. Um é um título público federal e o outro é um CDB de um banco. Em qual deles a pessoa empresta ao governo federal?
+Questão 9. Júlio tem um título do Tesouro e um CDB de um banco. Em qual deles o dinheiro emprestado vai para o governo?
 
 Alternativa A. Nos dois, porque valem em reais.
 
-Alternativa B. No título público federal.
+Alternativa B. No título do Tesouro.
 
-Alternativa C. Só no papel com o prazo mais longo.
+Alternativa C. Em nenhum dos dois.
 
-Alternativa D. Em nenhum, porque os dois podem aparecer no banco.
+Alternativa D. No que tiver o prazo mais longo.
 
 Alternativa E. No CDB.
 
-Questão 10. Uma ficha do banco diz que o dinheiro só pode ser retirado na sexta. A turma precisa dele na quinta. O que acontece?
+Questão 10. Um anúncio promete dobrar o dinheiro até amanhã e pede segredo. O que fazer?
 
-Alternativa A. Basta pedir na quinta para receber antes.
+Alternativa A. Pagar pouco, só para testar.
 
-Alternativa B. O valor dobra para cobrir a espera.
+Alternativa B. Pagar logo, antes que a oferta acabe.
 
-Alternativa C. O prazo começa a valer só depois de quinta.
+Alternativa C. Ver se o anúncio tem muitas curtidas.
 
-Alternativa D. Esse dinheiro fica disponível tarde demais.
+Alternativa D. Não pagar nada e contar para a família.
 
-Alternativa E. O dinheiro fica disponível assim que a turma faz planos.
+Alternativa E. Aceitar, se aparecer o nome de um banco.
 
-Questão 11. Uma ficha promete pagar dez moedas no fim do jogo. Outra paga duas por rodada durante quatro rodadas. Qual entrega mais até o final, se as regras forem cumpridas?
+Questão 11. Helena depositou R$ 100 na poupança no dia 5. No dia 2 do mês seguinte, tirou tudo. O que aconteceu com o rendimento desse mês?
 
-Alternativa A. A primeira, com duas moedas a mais.
+Alternativa A. Não recebeu, pois faltou chegar ao dia 5.
 
-Alternativa B. A segunda, com duas moedas a mais.
+Alternativa B. Recebeu o rendimento inteiro.
 
-Alternativa C. A primeira, com oito a mais.
+Alternativa C. Recebeu no dia em que tirou o dinheiro.
 
-Alternativa D. A segunda, com quatro a mais.
+Alternativa D. Vai receber no dia 5, mesmo sem saldo.
 
-Alternativa E. As duas entregam dez.
+Alternativa E. Recebeu metade do rendimento.
 
-Questão 12. Um anúncio diz que o dinheiro vai dobrar amanhã e pede segredo. Como investigar com segurança?
+Questão 12. O investimento A rende 8% ao ano. O B rende 100% do CDI. O C rende o IPCA mais 3% ao ano. Em qual deles já se conhece a taxa inteira no dia da aplicação?
 
-Alternativa A. Decidir pelo número de curtidas.
+Alternativa A. Só no C.
 
-Alternativa B. Mandar o anúncio a todos os colegas.
+Alternativa B. No A e no C.
 
-Alternativa C. Aceitar se o nome parecer conhecido.
+Alternativa C. Nos três.
 
-Alternativa D. Pagar pouco para testar a promessa.
+Alternativa D. Só no B.
 
-Alternativa E. Mostrar o anúncio a um adulto de confiança antes de fazer qualquer pagamento.
+Alternativa E. Só no A.
 
-Questão 13. Uma placa diz que a proteção do jogo cobre fichas perdidas até cinco moedas. Perderam-se oito. Quantas ficam fora da proteção?
+Questão 13. Júlio tem R$ 200 mil em um CDB do Banco Sol e R$ 100 mil em outro CDB do mesmo banco. O FGC protege até R$ 250 mil de cada pessoa em cada grupo de bancos. Sem contar os juros, quanto fica de fora?
 
-Alternativa A. Oito moedas.
+Alternativa A. R$ 100 mil
 
-Alternativa B. Nenhuma moeda.
+Alternativa B. R$ 300 mil
 
-Alternativa C. Cinco moedas.
+Alternativa C. R$ 0
 
-Alternativa D. Três moedas.
+Alternativa D. R$ 50 mil
 
-Alternativa E. Uma moeda.
+Alternativa E. R$ 250 mil
 
-Questão 14. Na simulação da turma, quem compra uma ação vira dono de uma pequena parte da loja. Se a loja perde clientes, o que pode acontecer com o valor da ação?
+Questão 14. Júlio comprou ações de uma loja. Agora a loja está perdendo muitos clientes. O que pode acontecer com o preço dessas ações?
 
-Alternativa A. Fica igual ao preço de um produto da loja.
+Alternativa A. Não muda, pois a ação já foi comprada.
 
-Alternativa B. Passa a valer sempre o dobro.
+Alternativa B. Fica igual ao preço de um produto da loja.
 
-Alternativa C. Aumenta toda vez que se perde um cliente.
+Alternativa C. Sobe, pois sobram mais produtos na loja.
 
-Alternativa D. A loja tem de devolver o preço inicial.
+Alternativa D. Volta ao preço da compra, pois a loja garante.
 
-Alternativa E. Pode cair se as pessoas esperarem vendas menores.
+Alternativa E. Pode cair, pois a loja deve vender menos.
 
-Questão 15. O índice acompanha uma cesta de ações. Hoje ele subiu, mas uma das ações caiu. Como isso é possível?
+Questão 15. O Ibovespa mostra como anda um grupo de ações da bolsa. Hoje ele subiu, mas uma ação do grupo caiu. Como isso é possível?
 
-Alternativa A. Uma ação que cai sai da cesta na hora.
+Alternativa A. O Ibovespa mede só a ação que mais subiu.
 
-Alternativa B. O índice mostra quanto cada loja vendeu.
+Alternativa B. É um engano, pois todas mudam juntas.
 
-Alternativa C. Outras ações da cesta podem ter subido o bastante.
+Alternativa C. Outras ações do grupo subiram o bastante.
 
-Alternativa D. O índice mede só a ação que caiu.
+Alternativa D. A ação que caiu saiu do grupo na hora.
 
-Alternativa E. Todas as ações precisam mudar do mesmo jeito.
+Alternativa E. O Ibovespa mede quanto cada loja vendeu.

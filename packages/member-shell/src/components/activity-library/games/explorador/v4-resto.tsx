@@ -1,6 +1,7 @@
 'use client'
 
 import type { FaiscaGameConfigOf } from '@sistemazero/core/activity-games'
+import { exploradorPrimeiroAPlaca } from '@sistemazero/core/activity-games/explorador/base'
 import { cn } from '../../../../lib/cn'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import {
@@ -18,9 +19,10 @@ import {
   TextoSvg,
 } from './i4-comum'
 import { em, useRetrato } from './m1-pecas'
+import { usePedidoDaVez } from './pedido-da-vez'
 import { PlacaConferir } from './placa-conferir'
 import type { ExploradorGameProps } from './tipos'
-import { PorqueV4, TituloV4, useMomento } from './v4-comum'
+import { PorqueV4, useMomento } from './v4-comum'
 
 /**
  * V15 · O resto que não pode (protótipos `V15-Resto` e `V15-Resto-celular`). R1 os 4 pratos de 3,
@@ -139,16 +141,23 @@ function PratosR1({
   const fase = play.veredito == null ? 'placa' : !quinto ? 'mexer' : 'cartas'
   const W = retrato ? PALCO.retrato.W : PALCO.largo.W
   const escolha = play.escolha ?? null
+  usePedidoDaVez(
+    quinto
+      ? 'Quantos pratos ficaram cheios? E quantas balas sobram?'
+      : fase === 'mexer'
+        ? `As ${soltasDoDede} balas soltas dão para mais um prato? Mostre.`
+        : null,
+  )
 
   function fazerPrato() {
     if (disabled) return
     if (fase === 'placa') {
-      onSay('Primeiro diga: vale sempre ou não vale?')
+      onSay(exploradorPrimeiroAPlaca(config.placa))
       return
     }
     if (quinto) return
     onPlay({ ...play, quinto: true, escolha: null })
-    onSay('Mais um prato! Quantos pratos e quantas sobram?')
+    onSay('Mais um prato!')
   }
   const drag = useFaiscaDrag((item, target) => {
     if (item === 'soltas' && target === 'prato') fazerPrato()
@@ -207,7 +216,6 @@ function PratosR1({
 
   return (
     <Palco4 medida={medida} largura={W} altura={PALCO.largo.H}>
-      <TituloV4 retrato={retrato}>{`${total} balas em pratinhos de ${grupo}`}</TituloV4>
       {Array.from({ length: cheios }, (_, i) => {
         const R = L.prato(i)
         const ultimo = i === cheios - 1
@@ -437,11 +445,6 @@ function AlbumR2({
 
   return (
     <Palco4 medida={medida} largura={W} altura={PALCO.largo.H}>
-      <TituloV4 retrato={retrato}>
-        {retrato
-          ? `Quais restos podem sobrar em grupos de ${grupo}?`
-          : `Quais restos podem sobrar repartindo em grupos de ${grupo}?`}
-      </TituloV4>
       {retrato ? null : (
         <Texto x={36} y={190} size={24} cor={I4.marrom}>
           Restos guardados:
@@ -575,10 +578,10 @@ function AlbumR2({
         disabled={disabled}
         onClick={guardar}
         x={retrato ? 8 : 36}
-        y={retrato ? 366 : 324}
+        y={retrato ? 366 : 318}
         w={retrato ? 350 : 300}
-        h={retrato ? 60 : 68}
-        size={retrato ? 20 : 22}
+        h={retrato ? 60 : 80}
+        size={retrato ? 20 : 26}
       />
       <Botao4
         label="Achei todos"
@@ -667,9 +670,6 @@ function GrupoBrinquedo({
 
   return (
     <Palco4 medida={medida} largura={W} altura={retrato ? 340 : 380}>
-      <TituloV4 retrato={retrato}>
-        {`Toque num resto. As soltas fazem um grupo de ${grupo}?`}
-      </TituloV4>
       {restos.map((v, i) => (
         <button
           key={v}
@@ -771,15 +771,9 @@ function RestoFigura({ config }: Readonly<{ config: Config }>) {
   const label = `${q} Três grupos de ${g} balas e as soltas com um ponto de interrogação.`
   return (
     <div ref={medida}>
-      <FiguraI4 retrato={retrato} label={label}>
+      <FiguraI4 retrato={retrato} recorte={retrato ? [39, 236] : [55, 262]} label={label}>
         {retrato ? (
           <>
-            <TextoSvg x={171} y={26} size={17}>
-              {`Repartindo balas em grupos de ${g},`}
-            </TextoSvg>
-            <TextoSvg x={171} y={48} size={17}>
-              qual destes restos pode sobrar?
-            </TextoSvg>
             {grupoFig(14, 64, 200, 44, 0.8, g)}
             {grupoFig(14, 116, 200, 44, 0.8, g)}
             {grupoFig(14, 168, 200, 44, 0.8, g)}
@@ -803,9 +797,6 @@ function RestoFigura({ config }: Readonly<{ config: Config }>) {
           </>
         ) : (
           <>
-            <TextoSvg x={552} y={44} size={27}>
-              {q}
-            </TextoSvg>
             {grupoFig(80, 80, 380, 70, 1.3, g)}
             {grupoFig(80, 166, 380, 70, 1.3, g)}
             {grupoFig(490, 80, 380, 70, 1.3, g)}
@@ -826,7 +817,7 @@ function RestoFigura({ config }: Readonly<{ config: Config }>) {
             <TextoSvg x={975} y={180} size={90} baloo cor="#b98100">
               ?
             </TextoSvg>
-            <TextoSvg x={975} y={226} size={22} baloo cor={I4.marrom}>
+            <TextoSvg x={975} y={226} size={24} baloo cor={I4.marrom}>
               soltas
             </TextoSvg>
           </>

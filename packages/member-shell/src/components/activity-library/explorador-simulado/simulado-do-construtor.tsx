@@ -5,19 +5,22 @@ import { type ReactNode, type Ref, useMemo } from 'react'
 import { FONTE_NUNITO, useRetrato } from '../games/explorador/m1-pecas'
 import { type FalasDoSimulado, type PropsDoSimulado, useSimulado } from './estado'
 import {
+  chaveDoTreino,
   leituraDaQuestao,
   lerSimulado,
   type Questao,
   type Simulado,
   textoDosPontos,
 } from './modelo'
+import { rotuloDeSeguir } from './modelo-computacao'
 import {
-  avisoDeEntrega,
+  avisoDaProva,
   marcadasNaPausa,
   suaRespostaNoConstrutor,
   textosDaAberturaDoConstrutor,
   valeTreinarNoConstrutor,
 } from './modelo-construtor'
+import { type AcaoDaProva, useOutraProva } from './outra-prova'
 import {
   BarraDoConstrutor,
   BotaoC,
@@ -162,6 +165,7 @@ function Casca({
 
 export function PlayerDoConstrutor({
   abrirTreino,
+  outraProva,
   simulado,
   ...props
 }: PropsDoSimulado & Readonly<{ simulado: Simulado }>) {
@@ -192,6 +196,7 @@ export function PlayerDoConstrutor({
     correcao,
     faltam,
   } = estado
+  const outra = useOutraProva(!!correcao, outraProva)
   const questao = simulado.questoes[q] as Questao
   const trechos = simulado.trechos.length
   const comQuestao = tela === 'questao' || tela === 'correcao'
@@ -217,7 +222,7 @@ export function PlayerDoConstrutor({
   const explicacao = quantasMarcadas
     ? 'As com bolinha amarela você marcou para revisar. Toque numa questão para ver ou mudar.'
     : 'Toque numa questão para ver ou mudar. Quando quiser, entregue.'
-  const aviso = avisoDeEntrega(faltam, quantasMarcadas)
+  const aviso = avisoDaProva(simulado, resp, faltam, quantasMarcadas)
   const pontosDaProva = textoDosPontos(correcao)
   const acertos = correcao?.filter((c) => c.acertou).length ?? 0
   const treinos = correcao ? valeTreinarNoConstrutor(simulado, correcao, retrato ? 3 : 4) : []
@@ -301,6 +306,7 @@ export function PlayerDoConstrutor({
         correcao={correcao}
         treinos={treinos}
         onVer={estado.verCorrecao}
+        outraProva={outra.acao}
       />
     ) : corr ? (
       <TelaCorrecaoDoConstrutor
@@ -309,7 +315,7 @@ export function PlayerDoConstrutor({
         total={total}
         correcao={corr}
         suaResposta={suaResposta}
-        treino={corr.aula !== null ? (treino?.[corr.aula] ?? null) : null}
+        treino={treino?.[chaveDoTreino(corr)] ?? null}
         onTreinar={(href) => (abrirTreino ? abrirTreino(href) : globalThis.location?.assign(href))}
       />
     ) : null
@@ -322,7 +328,7 @@ export function PlayerDoConstrutor({
         : 'Ir para o plano'
       : questao.tipo === 'numero' && resp[q]
         ? 'Guardar e seguir'
-        : 'Próxima'
+        : rotuloDeSeguir(simulado, !!resp[q], retrato)
   const botoes =
     tela === 'questao' ? (
       <>
@@ -408,7 +414,7 @@ export function PlayerDoConstrutor({
       retrato={retrato}
       tela={tela}
       fala={fala}
-      aviso={estado.aviso}
+      aviso={estado.aviso ?? outra.erro}
       botoes={botoes}
       barra={
         <BarraDoConstrutor
@@ -443,16 +449,19 @@ export function PlayerDoConstrutor({
 
 /**
  * A ficha do simulado do Construtor (a abertura fora da tentativa): a mesma casca, com a ação de
- * quem hospeda (Começar, Continuar ou Ver o resultado) e o plano vazio.
+ * quem hospeda (Começar, Continuar ou Ver o resultado) e o plano vazio. Com a prova entregue,
+ * `outraProva` põe o segundo botão ao lado ("Fazer de novo" ou "Fazer outra prova").
  */
 export function AberturaDoConstrutor({
   content,
   acao,
+  outraProva,
   mensagem,
   onSair,
 }: Readonly<{
   content: ActivityPlayerView['content']
-  acao: Readonly<{ rotulo: string; onClick: () => void; disabled?: boolean }> | null
+  acao: AcaoDaProva | null
+  outraProva?: AcaoDaProva | null
   mensagem?: string | null
   onSair: () => void
 }>) {
@@ -503,6 +512,7 @@ export function AberturaDoConstrutor({
         cartoes={abertura.cartoes}
         relogio={retrato ? abertura.relogio : abertura.relogioLongo}
         acao={acao}
+        outraProva={outraProva}
         mensagem={mensagem}
       />
     </Casca>

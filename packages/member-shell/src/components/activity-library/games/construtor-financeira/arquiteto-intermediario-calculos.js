@@ -1,9 +1,12 @@
+import { lerLaboratorioProprio } from '@sistemazero/core/activity-games/laboratorios-proprios'
 import { escalaDoDinheiro } from './escala-do-dinheiro'
 
 const percent = (x, y) => num(100 * (x / y - 1)) + '%'
+// O "+ 0" tira o sinal do zero: sem ele, a tela mostrava "-0%".
 const roundedVI = (x) =>
   (Math.sign(x) * Math.round((Math.abs(x) + Number.EPSILON * Math.max(1, Math.abs(x)) * 4) * 100)) /
-  100
+    100 +
+  0
 export const M = (x) =>
   roundedVI(x * escalaDoDinheiro())
     .toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
@@ -11,7 +14,7 @@ export const M = (x) =>
     .replace(/\u00a0/g, ' ')
 export const num = (x) => roundedVI(x).toLocaleString('pt-BR', { maximumFractionDigits: 2 })
 export const pct = (x) => num(x) + '%'
-export const mil = (x) => (x ? M(x) + ' mil' : M(0))
+export const mil = (x) => (x ? (M(x) + ' mil').replace(/^R\$ 1\.000 mil$/, 'R$ 1 milhão') : M(0))
 const diff = (x) =>
   Math.abs(x) < 0.001 ? 'Valor exato' : (x < 0 ? 'Faltam ' : 'Sobram ') + M(Math.abs(x))
 const interest = (p, i, x) => [p * (1 + i * x), p * (1 + i) ** x]
@@ -345,9 +348,11 @@ export function model(scene, n, r, simulate = calculate, vision = false) {
   const controls = v.controls.map((c) => ({ ...c, show: (x) => c.labels[c.values.indexOf(x)] }))
   const values = (s) => s.map((j, i) => controls[i].values[j])
   const read = (s) =>
-    vision
-      ? calculate(n, r, ...values(s), true, scene.visual.opening)
-      : simulate(n, r, ...values(s))
+    v.conta
+      ? lerLaboratorioProprio(v.conta, v.dados, ...values(s))
+      : vision
+        ? calculate(n, r, ...values(s), true, scene.visual.opening)
+        : simulate(n, r, ...values(s))
   const advanced = simulate !== calculate
   const comparison = n === 44
   const advancedSeries = (x, j) =>
@@ -355,6 +360,7 @@ export function model(scene, n, r, simulate = calculate, vision = false) {
   return {
     ...scene,
     table: true,
+    propria: Boolean(v.conta),
     weights: advanced && n === 45,
     turn: Boolean(scene.evidence),
     id: n,

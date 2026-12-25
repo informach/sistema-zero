@@ -1,0 +1,1 @@
+[engaging, conversational voice] P(x) é igual a (x menos 1)(x menos 2) vezes Q(x) mais ax mais b. Com x é igual a 1: a mais b é igual a 4. Com x é igual a 2: 2a mais b é igual a 7. Então a é igual a 3 e b é igual a 1. O resto é 3x mais 1.

@@ -8350,7 +8350,7 @@
         },
         "status": "reviewed",
         "rationale": "Coordena caminhos alternativos e alteração do espaço amostral com ou sem reposição, evitando duplicações.",
-        "objective": "Investigar a situação proposta: Qual é a probabilidade de exatamente uma R em duas retiradas? Una os caminhos R–A e A–R sem esquecer a regra de reposição.",
+        "objective": "Investigar a situação proposta: Em duas retiradas, qual é a probabilidade de sair exatamente uma vermelha? Ela pode vir primeiro ou por último.",
         "prerequisites": [
           "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
         ],
@@ -8376,7 +8376,7 @@
     ],
     "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
     "contentNotes": [],
-    "reviewedContentSha256": "248715b324443dd959bb151f7abb767d4c2a84549bd9c5052e2356479a387eb5"
+    "reviewedContentSha256": "af01a9a26bfb90b2dfbbb1f599a08d3fa62990a50008099377f4b3cb87b8d0ab"
   },
   {
     "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -8432,7 +8432,7 @@
         },
         "status": "reviewed",
         "rationale": "Compara proporções em urnas com totais diferentes, distinguindo quantidade favorável de chance.",
-        "objective": "Investigar a situação proposta: Mude as quantidades das duas cores e compare a razão R/total. Qual é a chance de uma R na urna atual?",
+        "objective": "Investigar a situação proposta: Mude as quantidades e compare as vermelhas com o total. Na urna que está na tela, qual é a chance de sair uma vermelha?",
         "prerequisites": [
           "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
         ],
@@ -8453,7 +8453,7 @@
     ],
     "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
     "contentNotes": [],
-    "reviewedContentSha256": "3ca5ee26eca35d5a60326942a27c808cd46d5d9a3c98069fa53a0a0d80f3f67d"
+    "reviewedContentSha256": "15ee6b846f4a421e6c38042848c2e9a9e3a5493fcbbb03b6379230747c774273"
   },
   {
     "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -8468,7 +8468,7 @@
         },
         "status": "reviewed",
         "rationale": "Atualiza o espaço de possibilidades diante da informação sobre a primeira retirada.",
-        "objective": "Investigar a situação proposta: A primeira ficha foi A. Qual é a probabilidade de a segunda ser R? O denominador agora considera somente os caminhos que começam com A.",
+        "objective": "Investigar a situação proposta: A primeira ficha foi azul. Qual é a probabilidade de a segunda ser vermelha?",
         "prerequisites": [
           "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
         ],
@@ -8494,7 +8494,7 @@
     ],
     "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
     "contentNotes": [],
-    "reviewedContentSha256": "437b4c3100832d0e097498fa010c0f61f82cf5e5f5726dc6e73a259d1b311ce9"
+    "reviewedContentSha256": "b17218d071fbf4559f0e18a9227815ac57a9dd90213e5ee0ac1560e70814fefd"
   },
   {
     "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -8509,7 +8509,7 @@
         },
         "status": "reviewed",
         "rationale": "Relaciona contagem ordenada e não ordenada ao mesmo evento e preserva o espaço amostral de retiradas sem reposição.",
-        "objective": "Investigar a situação proposta: Sem reposição, duas fichas são escolhidas. Qual é a chance de ambas serem R? Compare os pares ordenados com as duplas sem ordem.",
+        "objective": "Investigar a situação proposta: Duas fichas saem, e nenhuma volta para a urna. Qual é a chance de as duas serem vermelhas?",
         "prerequisites": [
           "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
         ],
@@ -8535,7 +8535,7 @@
     ],
     "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
     "contentNotes": [],
-    "reviewedContentSha256": "75b502d70c6e531fe921b1fd7962de06f2faf57a0d7a6dae0a6aa7fe6678f790"
+    "reviewedContentSha256": "144bffb4b729571795012ad2c0851156955a09f065f3b21e59c0e4b98d4a7a2b"
   },
   {
     "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -8627,7 +8627,7 @@
         },
         "status": "reviewed",
         "rationale": "Coordena dois resultados sucessivos e distingue probabilidade de cada par físico da probabilidade de uma categoria de cores.",
-        "objective": "Investigar a situação proposta: Retire duas fichas. Qual é a probabilidade de sair exatamente uma R? Observe que resultados de cores podem ter probabilidades diferentes.",
+        "objective": "Investigar a situação proposta: Retire duas fichas. Qual é a probabilidade de sair exatamente uma vermelha?",
         "prerequisites": [
           "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
         ],
@@ -8653,7 +8653,7 @@
     ],
     "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
     "contentNotes": [],
-    "reviewedContentSha256": "4db2e9b14f280e3e2a2fbdd6f062676f8a1457e140be8d1a7df003d5a5437580"
+    "reviewedContentSha256": "dcdd60c82d9675380fb871431ed41894277d6ad0273e23c6f7cbee41bd1b6fff"
   },
   {
     "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -8704,7 +8704,7 @@
         },
         "status": "reviewed",
         "rationale": "A equiprobabilidade das fichas é explícita; conta favoráveis e total para formar a razão.",
-        "objective": "Investigar a situação proposta: Uma ficha é retirada ao acaso. Todas as fichas físicas têm a mesma chance. Qual é a probabilidade de sair uma ficha R?",
+        "objective": "Investigar a situação proposta: Uma ficha sai da urna ao acaso, e todas têm a mesma chance. Qual é a probabilidade de sair uma vermelha?",
         "prerequisites": [
           "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
         ],
@@ -8725,7 +8725,7 @@
     ],
     "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
     "contentNotes": [],
-    "reviewedContentSha256": "a35bbcbdf46a99ca8f5b0452feff7c989b539e86767ad2494176bfa48b258b6a"
+    "reviewedContentSha256": "1a5f00370db6a28c966682089b3d65e6d83586f22bbe147ce222691f97a0ee74"
   },
   {
     "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -8740,7 +8740,7 @@
         },
         "status": "reviewed",
         "rationale": "Compara um modelo teórico a resultados simulados sem confundir variação da amostra com mudança da chance.",
-        "objective": "Investigar a situação proposta: Simule várias retiradas e compare a frequência observada com o modelo. Informe a probabilidade teórica de R; a amostra não precisa coincidir com ela.",
+        "objective": "Investigar a situação proposta: Simule várias retiradas e compare com a conta. Pela conta, qual é a probabilidade de sair uma vermelha?",
         "prerequisites": [
           "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
         ],
@@ -8766,7 +8766,7 @@
     ],
     "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
     "contentNotes": [],
-    "reviewedContentSha256": "c87a51d184295c40723c7fb6c4dcd960b10045fdbe8f3f08d0a32c352b86dd32"
+    "reviewedContentSha256": "50daf10890530481b547fa9f40a62f4acbe1a36cdc7c248136e536b9c1c16b0f"
   },
   {
     "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -8853,7 +8853,7 @@
         },
         "status": "reviewed",
         "rationale": "Coordena a primeira e a segunda retirada e compara a mudança do denominador com ou sem reposição.",
-        "objective": "Investigar a situação proposta: Qual é a probabilidade de duas R seguidas? Compare retirar com reposição e sem reposição. As fichas são distinguidas por número.",
+        "objective": "Investigar a situação proposta: Qual é a probabilidade de saírem duas vermelhas seguidas? Compare devolver e não devolver a primeira ficha.",
         "prerequisites": [
           "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
         ],
@@ -8874,7 +8874,7 @@
     ],
     "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
     "contentNotes": [],
-    "reviewedContentSha256": "0f4e020003ca81dc506ec9778e08e86994cfafac42f8cab148193004e3baa21e"
+    "reviewedContentSha256": "7e2f33f89a3c3f67c16069df54badac2dffb66a21f861e16ad24744077b8f89f"
   },
   {
     "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -8889,7 +8889,7 @@
         },
         "status": "reviewed",
         "rationale": "Compara estratégias por união e complementar, corrige interseções e verifica quando a independência pode ser usada.",
-        "objective": "Investigar a situação proposta: Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.",
+        "objective": "Investigar a situação proposta: Em duas retiradas, qual é a probabilidade de sair pelo menos uma vermelha?",
         "prerequisites": [
           "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
         ],
@@ -8915,7 +8915,7 @@
     ],
     "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
     "contentNotes": [],
-    "reviewedContentSha256": "da857d0cfafd82a89eed0ad371b14abfe5837eee278fa556bc4e24c6ddc51991"
+    "reviewedContentSha256": "ec71d0c7d82af63824778b4b0dcaa70d460bb4b85ab08b764fd06979e15260fc"
   },
   {
     "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -8930,7 +8930,7 @@
         },
         "status": "reviewed",
         "rationale": "Coordena prêmio, custo certo e chance de ganhar e interpreta média sem prometer resultado de uma rodada.",
-        "objective": "Investigar a situação proposta: Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.",
+        "objective": "Investigar a situação proposta: Cada rodada retira duas fichas. O prêmio só sai se as duas forem vermelhas, e a entrada é paga sempre. Em média, quanto se ganha ou se perde por rodada, em reais?",
         "prerequisites": [
           "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
         ],
@@ -8956,7 +8956,7 @@
     ],
     "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
     "contentNotes": [],
-    "reviewedContentSha256": "4f127f51e7680aa20a97168fae17195ade088f20d048369cfd856e30900ffe78"
+    "reviewedContentSha256": "ffa00b8478eca316377a950f8396b48a1c6f94f748cf717b6c56b24274af28d1"
   },
   {
     "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -9270,7 +9270,7 @@
         },
         "status": "reviewed",
         "rationale": "Coordena exclusões e correspondência de um para um para deduzir uma associação que respeite todas as pistas.",
-        "objective": "Investigar a situação proposta: Cada pessoa tem exatamente um animal diferente. Ana não tem o gato. Bruno tem o peixe. Monte a associação e conclua quem tem o gato.",
+        "objective": "Investigar a situação proposta: Cada pessoa tem exatamente um animal diferente. Helena não tem o gato. Júlio tem o peixe. Monte a associação e conclua quem tem o gato.",
         "prerequisites": [
           "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
         ],
@@ -9291,7 +9291,7 @@
     ],
     "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
     "contentNotes": [],
-    "reviewedContentSha256": "fb21ca666ba97ed24401f2f955c2ce4b9c78bed21041fce4dbdc4ca4ef2374fc"
+    "reviewedContentSha256": "2b5fec1a59746ee3858c9cf6fd77150bec375afe059fb8e0514c0cce44149c51"
   },
   {
     "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -9306,7 +9306,7 @@
         },
         "status": "reviewed",
         "rationale": "Analisa consistência entre valores de verdade e enunciados que se referem aos próprios falantes.",
-        "objective": "Investigar a situação proposta: Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
+        "objective": "Investigar a situação proposta: Helena diz “eu sempre minto”; Júlio diz “Helena fala a verdade”. P afirma que Helena fala a verdade e Q que Júlio fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
         "prerequisites": [
           "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
         ],
@@ -9327,7 +9327,7 @@
     ],
     "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
     "contentNotes": [],
-    "reviewedContentSha256": "ccdba6b2720a50f3efbd18ce9cdf888c82d4568411458b611f1b46013a6c6d9b"
+    "reviewedContentSha256": "b8221816d18a43e5cfdcf82711a6c7a97f0cb26c4e8c3da38406ad1563c64637"
   },
   {
     "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -10009,7 +10009,7 @@
         },
         "status": "reviewed",
         "rationale": "Compara todas as configurações compatíveis com uma pista e distingue uma afirmação possível de uma necessária.",
-        "objective": "Investigar a situação proposta: Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?",
+        "objective": "Investigar a situação proposta: Siga as pistas da tela. O Panda ficar no meio é necessário, só possível ou impossível?",
         "prerequisites": [
           "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
         ],
@@ -10030,7 +10030,7 @@
     ],
     "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
     "contentNotes": [],
-    "reviewedContentSha256": "7e00879f7fa0c96ea6c7fe6cc5dcdf4c2f4b3ef3c9da274c8cd6fe6be0c9abcd"
+    "reviewedContentSha256": "e1d1a8b787a5dc2e811c617913655b267034b7a836353d44125fdc6b66b95246"
   },
   {
     "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -10571,7 +10571,7 @@
     ],
     "bnccNote": "O código de Computação registra as operações sobre sentenças e valores lógicos mobilizadas. Quantificação, implicação e validade formal aprofundam esse recorte; a marcação não afirma que toda essa lógica esteja explicitada no código.",
     "contentNotes": [],
-    "reviewedContentSha256": "0c457b82319790288868cbc33f981ada80f71b2da4dab2b34fe5352a44452724"
+    "reviewedContentSha256": "dd63e837e31b6efc7a312407469783a3218909f3432ea696dab6a0b2d4647ae6"
   },
   {
     "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -10607,7 +10607,7 @@
     ],
     "bnccNote": "O código de Computação registra as operações sobre sentenças e valores lógicos mobilizadas. Quantificação, implicação e validade formal aprofundam esse recorte; a marcação não afirma que toda essa lógica esteja explicitada no código.",
     "contentNotes": [],
-    "reviewedContentSha256": "99510b046fc37cefa93ada9f5054a02ddb1884c86b78e3c66e97a40dc63d49a8"
+    "reviewedContentSha256": "22414e8e6446d36a2008464fd4ec903561aca25e5635519c9ee0850ad870fd28"
   },
   {
     "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -10812,7 +10812,7 @@
         },
         "status": "reviewed",
         "rationale": "Relaciona a veracidade dos falantes aos conteúdos negados ou conjuntos de suas falas e testa consistência simultânea.",
-        "objective": "Investigar a situação proposta: Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?",
+        "objective": "Investigar a situação proposta: Helena diz: “Júlio mente”. Júlio diz: “Helena e eu mentimos”. P indica que Helena fala a verdade e Q indica que Júlio fala a verdade. A atribuição selecionada é coerente com as duas falas?",
         "prerequisites": [
           "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
         ],
@@ -10833,7 +10833,7 @@
     ],
     "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
     "contentNotes": [],
-    "reviewedContentSha256": "8e25af2c30928d2db20d384d1903a6235fb5d6568add8c6663cca5905a3c0820"
+    "reviewedContentSha256": "59f6bb0550e7d65fbfd3847880c1e19163ee2114837eeec51b8e803f87fe647a"
   },
   {
     "sourceNamespace": "informach.missao-saber.laboratorios",

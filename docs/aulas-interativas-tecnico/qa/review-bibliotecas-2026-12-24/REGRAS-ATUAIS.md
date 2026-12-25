@@ -12,3 +12,13 @@
 - **Tesouro Educa+:** 60 parcelas mensais (5 anos). **Tesouro RendA+:** 240 parcelas mensais (20 anos). Corrigidos pelo IPCA. Fonte: tesourodireto.com.br, B3.
 - **INSS do empregado em 2026:** por faixas: 7,5% até R$ 1.621,00 (salário mínimo); 9% até R$ 2.902,84; 12% até R$ 4.354,27; 14% até o teto de R$ 8.475,55. Cada alíquota vale só para o pedaço do salário dentro da faixa. Fonte: brasilindicadores.com.br/inss/2026/contribuinte.
 - **Juro entre pessoas (não bancos):** a lei limita. Não achei fonte atual do valor; não afirmar número.
+
+## Reconferidas antes dos consertos (24/12/2026, à noite)
+
+Nada mudou. O que usar nos textos, sem interpretar:
+
+- **Renda fixa:** 22,5% até 180 dias; 20% de 181 a 360; 17,5% de 361 a 720; 15% acima de 720. Seis meses de calendário têm de 181 a 184 dias: 20%. Fontes: infinitepay.io/blog/tabela-ir-cdb, patrimo.app/tabelas/ir-regressivo-renda-fixa.
+- **LCI e LCA:** isentas para pessoa física. Sem índice de preços, prazo mínimo de 6 meses, sem resgate antes (Resolução CMN 5.215/2025, sem alteração até 26/11/2026). Nos jogos, usar dia 190 ou "depois de 6 meses", nunca "dia 180". Fontes: blog.ativainvestimentos.com.br/lci-e-lca, sabz.com.br.
+- **Tesouro Reserva:** compra e resgate todos os dias, inclusive fim de semana e feriado, com pausa só entre 0h e 1h; o dinheiro cai por Pix. Fontes: investidor10.com.br, tesourodireto.com.br, borainvestir.b3.com.br.
+- **INSS 2026:** 7,5% até R$ 1.621,00; 9% até R$ 2.902,84; 12% até R$ 4.354,27; 14% até R$ 8.475,55, cada uma só sobre o seu pedaço. A tabela muda todo janeiro: escrever sempre "tabela de 2026". Fonte: contabilizei.com.br, soubrasilia.com.
+- **Imposto de renda do salário em 2026:** quem ganha até R$ 5.000 por mês não paga (Lei 15.270/2025). Fonte: borainvestir.b3.com.br.

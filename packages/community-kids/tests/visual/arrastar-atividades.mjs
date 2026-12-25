@@ -88,7 +88,7 @@ async function abrir(page, t) {
     .catch(() => null)
   await page.waitForTimeout(80)
   // No cartão, a peça que se arrasta mora no brinquedo.
-  const testar = page.getByRole('button', { name: 'Testar no brinquedo' })
+  const testar = page.getByRole('button', { name: /^Testar/ })
   if (await testar.count()) {
     await testar.click()
     await page.waitForTimeout(150)

@@ -17,7 +17,15 @@ import {
 } from '../../../../../packages/core/src/activity-games/construtor-financas'
 import { FALAS_DOS_CASOS_PROPRIOS } from '../../../../../packages/core/src/activity-games/exemplos-financas'
 import { INTERACTIVE_CRITERION_RULE_REF } from '../../../../../packages/core/src/activity-library/criteria'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { ActivityManifestSchema } from '../../../../../packages/core/src/activity-manifests'
+
+// O que o Zappy diz na segunda pergunta de qualquer jogo. O resumo com ✓ sai da mesa da criança.
+const FALAS_DA_SEGUNDA_PERGUNTA = [
+  'Falta escolher uma resposta.',
+  'Essa resposta você já testou. Escolha outra.',
+  'Sobrou uma resposta. Leia por que ela combina com o caso.',
+]
 
 for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
   const advanced = tier === 'avancado'
@@ -56,28 +64,24 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
     }
     for (const line of [
       'Escolha uma atividade no mapa. Cada uma tem três estrelas. Você pode começar por qualquer uma.',
-      advanced
-        ? 'Você conferiu o caso. Agora, o que muda?'
-        : 'A montagem deu certo! Agora escolha a explicação.',
-      advanced
-        ? 'Confira sua escolha com os dados do caso.'
-        : 'Confira se a explicação combina com as duas pistas.',
-      'Escolha uma explicação antes de conferir.',
+      ...FALAS_DA_SEGUNDA_PERGUNTA,
     ])
       lines.add(line)
-  } else
+  } else {
+    for (const game of constructorGames) for (const line of game.words) lines.add(line)
     for (const line of [
       'Escolha uma atividade no mapa. Cada uma tem três estrelas. Você pode começar por qualquer uma.',
-      'Lia vai desenhar. Escolha o que ela precisa.',
+      'Debinha vai desenhar. Escolha o que ela precisa.',
       'No exemplo, o pão custa seis reais.',
       'No exemplo, teste quanto custam dois produtos.',
       'No exemplo, avance as duas contas e compare os ganhos.',
       'No exemplo, acompanhe os dias depois do crédito.',
       'No exemplo, pratique marcar e desmarcar opções.',
-      'A montagem deu certo! Agora escolha a explicação.',
-      'Primeiro pagamento certo. Agora use outra combinação de peças.',
+      ...FALAS_DA_SEGUNDA_PERGUNTA,
+      'Primeiro troco certo. Agora monte com outras peças.',
     ])
       lines.add(line)
+  }
   const activities = games.map(({ key, title, source: original, rounds }, i) => {
     const old = source[i],
       game = scenes[i]
@@ -121,7 +125,9 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
             authorialContribution: 'Manipular os objetos, fazer escolhas e conferir o resultado.',
             supports: [
               'Demonstração passo a passo, leitura em voz alta e pistas.',
-              ...(intermediate ? ['Caderno de palavras e exemplo com narração opcional.'] : []),
+              intermediate
+                ? 'Caderno de palavras e exemplo com narração opcional.'
+                : 'Caderno de palavras.',
               'Toque como alternativa ao arraste.',
             ],
             steps: rounds.map((round, j) => {
@@ -137,6 +143,7 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
                 lines.add(line)
               if ('ask' in scene && scene.ask && scene.proof)
                 for (const text of [scene.ask, ...scene.proof]) lines.add(text)
+              if ('cue' in scene && scene.cue) lines.add(scene.cue).add('Ainda não. ' + scene.cue)
               if ('rows' in scene && scene.rows && scene.facts) {
                 for (const text of scene.facts) lines.add(text)
                 for (const [, title, desc] of scene.rows) lines.add(title + '. ' + desc)
@@ -187,6 +194,7 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
       description:
         '44 atividades para planejar, comparar e explicar decisões. Três estrelas por atividade, com exemplos, pistas e novas tentativas.',
       curriculumFramework: null,
+      learner: libraryLearnerName(slug),
     },
     activities,
   })

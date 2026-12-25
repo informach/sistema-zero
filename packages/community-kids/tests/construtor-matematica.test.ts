@@ -23,10 +23,16 @@ const docs = resolve(
   import.meta.dirname,
   '../../../docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica',
 )
-test('Matemática do Construtor só troca a lista pelo mapa quando os 120 títulos estão presentes', () => {
-  const items = Array.from(new Set(cases.map((c) => c.atividade)), (title) => ({
-    title,
-    ageBand: 'construtor',
+/** A visão da primeira partida do Básico (o caso 0). */
+const daPrimeiraPartida = (view: ActivityPlayerView): ActivityPlayerView => ({
+  ...view,
+  attempt: { ...view.attempt, activityId: cases[0]!.id },
+})
+test('Matemática do Construtor só troca a lista pelo mapa quando as 120 atividades estão presentes', () => {
+  // O nome da partida não entra no reconhecimento: ele é da criança e pode mudar.
+  const items = Array.from(new Set(cases.map((c) => c.id)), (activityId) => ({
+    activityId,
+    title: 'Um nome qualquer',
   })) as ActivityCataloguePage['items']
   expect(items.length).toBe(120)
   expect(possibleConstructorLibrary(items.slice(0, 20))).toBe(true)
@@ -48,6 +54,12 @@ test('os 25 jogos cobrem as 137 etapas uma vez e a montagem é conferida pelo av
       }
     }
   }
+  const receipt = JSON.parse(
+    await readFile(resolve(docs, 'cadastro-staging.json'), 'utf8'),
+  ).libraries.find((x: { slug: string }) => x.slug === 'matematica-construtor-basico')
+  const ids = new Map<string, string>(
+    receipt.items.map((x: { key: string; activityId: string }) => [x.key, x.activityId]),
+  )
   let n = 0
   for (let index = 1; index <= 4; index++) {
     const lib = parseActivityManifestJson(
@@ -68,13 +80,14 @@ test('os 25 jogos cobrem as 137 etapas uma vez e a montagem é conferida pelo av
         expect(links.get(n)?.chave).toBe(activity.key)
         expect(links.get(n)?.etapa).toBe(j + 1)
         expect(cases[n]).toEqual({
+          id: ids.get(activity.key)!,
           atividade: activity.content.title,
           etapa: j,
           tipo: step.workspace.interaction.kind,
         })
         if (n === 135 || n === 0 || n === 1) {
           const view = {
-            activityTitle: activity.content.title,
+            attempt: { activityId: cases[n]!.id },
             content: variant,
           } as unknown as ActivityPlayerView
           const state = answerState(view, {
@@ -109,7 +122,7 @@ test('a licença e a revisão vêm do catálogo. Um erro e um acerto usam a mesm
   if (!home) throw Error()
   const ids = PLAYER_IDS
   const item = {
-    activityId: ids.activity,
+    activityId: cases[0]!.id,
     revisionId: ids.revision,
     variants: [{ id: home.variantId, title: home.variantTitle }],
     title: home.title,
@@ -119,7 +132,7 @@ test('a licença e a revisão vêm do catálogo. Um erro e um acerto usam a mesm
   }
   const before = globalThis.fetch
   const commands: unknown[] = []
-  const view = playerView({ content: home, activityTitle: home.title })
+  const view = daPrimeiraPartida(playerView({ content: home, activityTitle: home.title }))
   const calls = async (url: RequestInfo | URL, init?: RequestInit) => {
     const path = String(url)
     if (path.endsWith('/acesso/' + ids.library))
@@ -175,14 +188,97 @@ test('a licença e a revisão vêm do catálogo. Um erro e um acerto usam a mesm
   }
 })
 
+test('com a partida aberta numa edição anterior, a jogada recomeça na edição nova', async () => {
+  const lib = parseActivityManifestJson(
+    await readFile(resolve(docs, 'importacao/matematica-construtor-basico-01.json'), 'utf8'),
+  )
+  if (lib.kind !== 'library' || !lib.activities[0]) throw Error()
+  const draft = materializeActivityManifestContent(lib.activities[0].content, () =>
+    crypto.randomUUID(),
+  )
+  const { content } = diagnoseActivityDraft(draft, { curriculumFramework: null })
+  if (!content?.variants[0]) throw Error()
+  const home = toLearnerActivityContent(content, content.variants[0].id)
+  if (!home) throw Error()
+  const ids = PLAYER_IDS
+  const nova = '7c0e6f0a-4d5b-4f58-9a56-0f6a5f3f9c11'
+  const recomecada = '0b5f6a77-6f1d-4a39-8e0c-6f7f1f0f2a22'
+  const item = {
+    activityId: cases[0]!.id,
+    revisionId: nova,
+    variants: [{ id: home.variantId, title: home.variantTitle }],
+    title: home.title,
+  } as unknown as ActivityCataloguePage['items'][number]
+  const antiga = daPrimeiraPartida(playerView({ content: home, activityTitle: home.title }))
+  const atual = {
+    ...antiga,
+    attempt: { ...antiga.attempt, id: recomecada, revisionId: nova, version: 1 },
+  }
+  const before = globalThis.fetch
+  const recomecos: unknown[] = []
+  const calls = async (url: RequestInfo | URL, init?: RequestInit) => {
+    const path = String(url)
+    if (path.endsWith('/acesso/' + ids.library))
+      return Response.json({
+        libraryId: ids.library,
+        title: 'Matemática',
+        description: '',
+        libraryLicenseId: ids.license,
+      })
+    if (path.endsWith(`/tentativas?libraryId=${ids.library}`))
+      return Response.json([
+        {
+          activityId: cases[0]!.id,
+          activityTitle: home.title,
+          libraryId: ids.library,
+          attemptId: ids.attempt,
+          updatedAt: new Date().toISOString(),
+          sharedSessionId: null,
+          state: 'in_progress',
+        },
+      ])
+    if (path.endsWith(`/tentativas/${ids.attempt}`)) return Response.json(antiga)
+    if (path.endsWith(`/tentativas/${ids.attempt}/restarts`)) {
+      recomecos.push(JSON.parse(String(init?.body)))
+      return Response.json(atual)
+    }
+    if (!path.endsWith(`/tentativas/${recomecada}/interactions`)) throw Error('Rota inesperada')
+    const command = RecordActivityInteractionCommandSchema.parse(JSON.parse(String(init?.body)))
+    return Response.json({
+      ...atual,
+      interactions: [
+        {
+          stepId: command.stepId,
+          state: command.state,
+          feedback: 'Confira',
+          summary: 'Contagem',
+          withSupport: false,
+          recordedAt: new Date().toISOString(),
+          result: 'passed',
+        },
+      ],
+    })
+  }
+  try {
+    globalThis.fetch = Object.assign(calls, { preconnect: before.preconnect })
+    const api = await connect(ids.library, [item], new AbortController().signal)
+    const reply = await api.submit({ id: 0, answer: '12', pieces: [], helped: false })
+    expect(reply.passed).toBe(true)
+    expect(recomecos).toHaveLength(1)
+    expect(recomecos[0]).toMatchObject({ expectedVersion: antiga.attempt.version })
+  } finally {
+    globalThis.fetch = before
+  }
+})
+
 test('ao reabrir o mapa, só o laboratório individual ativo da biblioteca volta como atalho', async () => {
   const ids = PLAYER_IDS
   const item = {
-    activityId: ids.activity,
+    activityId: cases[20]!.id,
     title: cases[20]!.atividade,
   } as ActivityCataloguePage['items'][number]
   const card = {
-    activityId: ids.activity,
+    activityId: item.activityId,
     activityTitle: item.title,
     libraryId: ids.library,
     attemptId: ids.attempt,

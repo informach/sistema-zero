@@ -94,6 +94,8 @@ export async function conectar(
     .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))
   const opened = new Map<number, string>(),
     starts = new Map<number, string>()
+  /** Partidas abertas numa edição anterior da atividade, por jogo. */
+  const antigas = new Map<number, { id: string; version: number }>()
   // O primeiro cartão de cada etapa confirmada identifica o sinal escolhido.
   const signs: { gesture?: 'clap' | 'hand'; drawing?: 'leaf' | 'star' } = {}
   const memoria: { plan?: readonly string[]; stamp?: number } = {}
@@ -197,7 +199,12 @@ export async function conectar(
       for (const card of mine) {
         if (!active.has(card.state)) continue
         const view = await api.get(card.attemptId)
-        if (view.attempt.revisionId !== item.revisionId) continue
+        if (view.attempt.revisionId !== item.revisionId) {
+          // A atividade ganhou uma edição nova com esta partida aberta: a próxima jogada recomeça.
+          if (!view.attempt.sharedSessionId && !antigas.has(game))
+            antigas.set(game, { id: card.attemptId, version: view.attempt.version })
+          continue
+        }
         validate(view, item)
         if (item.title === intermediario[5]) {
           const chosen = item.variants.find((v) => v.id === view.attempt.variantId)
@@ -256,6 +263,16 @@ export async function conectar(
         : item.variants[0]
     if (!variant) throw Error()
     let id = opened.get(game)
+    const antiga = antigas.get(game)
+    if (!id && antiga) {
+      // Só o "Recomeçar" abre a edição nova quando há uma partida aberta na anterior.
+      const restartId = starts.get(game) ?? crypto.randomUUID()
+      starts.set(game, restartId)
+      id = (await api.restart(antiga.id, antiga.version, restartId)).attempt.id
+      starts.delete(game)
+      antigas.delete(game)
+      opened.set(game, id)
+    }
     if (!id) {
       // O servidor associa o operationId ao corpo completo. Se a resposta se
       // perder, recupere a abertura original antes de trocar a variante vazia.

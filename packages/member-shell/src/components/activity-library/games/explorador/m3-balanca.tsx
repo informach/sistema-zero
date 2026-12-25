@@ -26,7 +26,7 @@ import type { ExploradorGameProps } from './tipos'
  * contra 11 cubos; tocar num cubo tira só dele (a balança pende e o cubo vai para “fora”), “Tirar
  * dos dois” tira um de cada lado (continua reta). Sem cubos soltos à esquerda, os sacos abrem e a
  * criança reparte os cubos da direita (tocar no saco, ou arrastar o cubo até ele); Conferir.
- * Desenho: dois melões e a dica travada (1 melão = 3 laranjas); a cesta de laranjas vai para o
+ * Desenho: duas melancias e a dica travada (1 melancia = 3 laranjas); a cesta de laranjas vai para o
  * prato; Conferir. Brinquedo do cartão: três bolas abertas e 12 cubos para repartir (apoio).
  */
 
@@ -36,7 +36,8 @@ type Play = FaiscaGamePlayOf<'pesos'>
 const CUBO = 56
 
 /**
- * As medidas do desenho da balança. `LARGO` é o do canvas (960 × 370, os pratos a 300 do eixo);
+ * As medidas do desenho da balança. `LARGO` é o de tela larga (960 × 352, as peças de 74, para elas
+ * terem pelo menos 48 px num tablet deitado);
  * no contêiner estreito (celular em pé) vale o `retrato`: 310 de largura, pratos juntos, as peças
  * de 46 em fileiras de 3 e o prato fundo o bastante para a pilha mais alta.
  */
@@ -60,7 +61,6 @@ type Geo = Readonly<{
   bolaPasso: number
   melao: readonly [number, number]
   melaoPasso: number
-  melX: number
   mini: number
   miniPasso: readonly [number, number]
   miniDx: number
@@ -77,38 +77,37 @@ type Geo = Readonly<{
 }>
 const LARGO: Geo = {
   W: 960,
-  H: 370,
+  H: 352,
   px: 480,
-  py: 70,
-  braco: 300,
-  fundo: 210,
-  prato: 320,
-  cubo: CUBO,
-  passo: 58,
+  py: 46,
+  braco: 285,
+  fundo: 240,
+  prato: 390,
+  cubo: 74,
+  passo: 76,
   porLinha: 5,
-  dirX: -146,
-  esqX: 92,
-  escX: -148,
-  saco: [116, 138],
-  sacoPasso: 120,
-  bola: 92,
-  bolaPasso: 100,
-  melao: [130, 90],
-  melaoPasso: 136,
-  melX: -140,
-  mini: 22,
-  miniPasso: [26, 25],
-  miniDx: 37,
-  miniDy: 38,
-  posteFim: 336,
-  baseY: [326, 366],
+  dirX: -189,
+  esqX: 102,
+  escX: -186,
+  saco: [128, 153],
+  sacoPasso: 132,
+  bola: 108,
+  bolaPasso: 118,
+  melao: [124, 86],
+  melaoPasso: 128,
+  mini: 24,
+  miniPasso: [28, 27],
+  miniDx: 40,
+  miniDy: 41,
+  posteFim: 322,
+  baseY: [312, 350],
   baseMeia: [80, 44],
   poste: 20,
-  bracoMeio: 310,
+  bracoMeio: 295,
   bracoAltura: 18,
   pivo: 28,
-  statusDy: 52,
-  statusFonte: 24,
+  statusDy: 44,
+  statusFonte: 28,
 }
 function retrato(config: Config): Geo {
   const direita =
@@ -137,7 +136,6 @@ function retrato(config: Config): Geo {
     bolaPasso: 48,
     melao: [68, 47],
     melaoPasso: 70,
-    melX: -69,
     mini: 9,
     miniPasso: [11, 10],
     miniDx: 16,
@@ -156,7 +154,12 @@ function retrato(config: Config): Geo {
 
 const ESCONDIDO = {
   saco: { um: 'saco', varios: 'sacos', num: 'num saco', iguais: 'Os sacos são iguais' },
-  melao: { um: 'melão', varios: 'melões', num: 'num melão', iguais: 'Os melões são iguais' },
+  melao: {
+    um: 'melancia',
+    varios: 'melancias',
+    num: 'numa melancia',
+    iguais: 'As melancias são iguais',
+  },
   bola: { um: 'bola', varios: 'bolas', num: 'numa bola', iguais: 'As bolas são iguais' },
 } as const
 
@@ -523,7 +526,7 @@ export function PesosGame({
       for (let k = 0; k < config.count; k++)
         peca(
           `m${k}`,
-          ponta.L.x + g.melX + k * g.melaoPasso,
+          ponta.L.x + k * g.melaoPasso - (config.count * g.melaoPasso) / 2,
           prato.L - g.melao[1],
           g.melao[0],
           g.melao[1],
@@ -531,8 +534,9 @@ export function PesosGame({
             {MELAO}
           </svg>,
           {
-            label: 'Melão',
-            onTap: () => onSay(`Um melão pesa o mesmo que ${m3Extenso(config.per ?? 0)} laranjas.`),
+            label: 'Melancia',
+            onTap: () =>
+              onSay(`Uma melancia pesa o mesmo que ${m3Extenso(config.per ?? 0)} laranjas.`),
             className: tremendo(`escondido-${k}`) ? 'fg-m3-pisca' : undefined,
           },
         )
@@ -550,7 +554,10 @@ export function PesosGame({
         const bola = config.hidden === 'bola'
         const w = bola ? g.bola : g.saco[0]
         const h = bola ? g.bola : g.saco[1]
-        const x = ponta.L.x + g.escX + k * (bola ? g.bolaPasso : g.sacoPasso)
+        const passo = bola ? g.bolaPasso : g.sacoPasso
+        // Com cubos soltos no prato, os escondidos começam na ponta; sozinhos, ficam no meio.
+        const x =
+          ponta.L.x + k * passo + ((config.leftCubes ?? 0) ? g.escX : -(config.count * passo) / 2)
         const y = prato.L - h
         const n = play.fill[k] ?? 0
         const desenho = bola ? (
@@ -738,7 +745,7 @@ export function PesosGame({
   }
   const balanca = (
     <>
-      <div className="w-full @max-[599px]/m3:hidden">{desenhar(LARGO)}</div>
+      <div className="w-full min-w-0 @max-[599px]/m3:hidden">{desenhar(LARGO)}</div>
       <div className="hidden w-full @max-[599px]/m3:block" data-m3-retrato="">
         {desenhar(retrato(config))}
       </div>
@@ -749,8 +756,13 @@ export function PesosGame({
   let baixo: ReactNode = null
   if (config.stage === 'objeto' && !aberto) {
     const bandeja = (lado: 'L' | 'R') => (
-      <div className="flex flex-col items-center gap-1">
-        <span style={{ fontFamily: M3_NUNITO, fontWeight: 900, fontSize: 18, color: M3_COR.cinza }}>
+      <div
+        className={cn(
+          'flex items-center gap-2 @max-[599px]/m3:flex-col @max-[599px]/m3:gap-1',
+          lado === 'R' && 'flex-row-reverse',
+        )}
+      >
+        <span style={{ fontFamily: M3_NUNITO, fontWeight: 900, fontSize: 24, color: M3_COR.cinza }}>
           fora
         </span>
         <div
@@ -831,15 +843,12 @@ export function PesosGame({
   } else if (config.stage === 'desenho') {
     const naCesta = (config.basket ?? 0) - play.pan
     baixo = (
-      <div
-        className="flex w-full flex-wrap items-end justify-between gap-4"
-        style={{ maxWidth: LARGO.W }}
-      >
+      <div className="flex w-full flex-wrap items-end justify-between gap-4 @min-[600px]/m3:w-[356px] @min-[600px]/m3:shrink-0 @min-[600px]/m3:justify-center @min-[600px]/m3:gap-3">
         <div className="w-[330px] max-w-full @max-[599px]/m3:w-[120px]">
           <M3Quadro largura={330} altura={150}>
             <div
               role="img"
-              aria-label={`Dica: um melão pesa o mesmo que ${m3Extenso(config.per ?? 0)} laranjas`}
+              aria-label={`Dica: uma melancia pesa o mesmo que ${m3Extenso(config.per ?? 0)} laranjas`}
               style={{
                 width: 330,
                 height: 150,
@@ -898,13 +907,13 @@ export function PesosGame({
         </div>
         <div className="flex flex-col items-center gap-1">
           <span
-            style={{ fontFamily: M3_NUNITO, fontWeight: 900, fontSize: 18, color: M3_COR.cinza }}
+            style={{ fontFamily: M3_NUNITO, fontWeight: 900, fontSize: 21, color: M3_COR.cinza }}
           >
             cesta de laranjas
           </span>
           <div
             data-fg-drop="cesta"
-            className="flex min-h-[132px] w-[316px] flex-wrap content-start gap-1 rounded-[22px] p-2 @max-[599px]/m3:min-h-0 @max-[599px]/m3:w-[170px]"
+            className="flex min-h-[132px] w-[354px] flex-wrap content-start gap-1 rounded-[22px] p-2 @max-[599px]/m3:min-h-0 @max-[599px]/m3:w-[170px]"
             style={{
               background: '#fbe6c8',
               boxShadow: 'inset 0 0 0 3px #e0b77a',
@@ -921,7 +930,7 @@ export function PesosGame({
                   disabled={disabled}
                   {...bind}
                   onClick={drag.tap(() => laranja(true))}
-                  className="grid size-14 touch-none place-items-center rounded-2xl border-0 bg-transparent p-0 @max-[599px]/m3:size-[48px]"
+                  className="grid size-16 touch-none place-items-center rounded-2xl border-0 bg-transparent p-0 @max-[599px]/m3:size-[48px]"
                   style={bind.style}
                 >
                   <Laranja />
@@ -946,9 +955,17 @@ export function PesosGame({
   }
 
   return (
-    <M3Cena className="flex flex-col items-center gap-3">
-      {balanca}
-      {baixo}
+    <M3Cena>
+      {/* Na tela larga, a dica e a cesta ficam ao lado da balança: embaixo, tudo encolhia para caber. */}
+      <div
+        className={cn(
+          'flex flex-col items-center gap-3',
+          config.stage === 'desenho' && '@min-[600px]/m3:flex-row',
+        )}
+      >
+        {balanca}
+        {baixo}
+      </div>
     </M3Cena>
   )
 }
@@ -962,7 +979,7 @@ export function figuraPesos(config: Config): ReactNode {
   return (
     <M3FiguraCartao
       label={`Balança equilibrada: ${m3Extenso(n)} bolas iguais de um lado e ${cubos} cubos do outro.`}
-      pergunta={`${m3Maiuscula(m3Extenso(n))} bolas iguais pesam o mesmo que ${cubos} cubos. Quanto pesa uma bola?`}
+      topo={45}
     >
       <path
         d="M552 80 V 236"

@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-faisca-intermediario",
     "title": "Educação financeira • Faísca • Intermediário",
     "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "O Passeio das Moedinhas",
+      "invitation": "As moedinhas vão ao parque! O que comprar e o que deixar para depois?",
+      "label": "Educação financeira · 2 de 3"
+    }
   },
   "activities": [
     {

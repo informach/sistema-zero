@@ -1,6 +1,7 @@
 import type { AnoFigura } from '@sistemazero/core/activity-games'
 import type { ReactNode } from 'react'
 import { ANO_NOME, FiguraDoAno } from '../../games/explorador/ano-figuras'
+import { rostoDaFamilia } from '../../rostos-da-familia'
 import {
   AZUL,
   AZUL_CLARO,
@@ -373,7 +374,16 @@ function Conta({ v }: Readonly<{ v: Valores }>) {
   )
 }
 
-function Rosto({ x, y, r, cor }: Readonly<{ x: number; y: number; r: number; cor: string }>) {
+function Rosto({
+  x,
+  y,
+  r,
+  cor,
+  nome = '',
+}: Readonly<{ x: number; y: number; r: number; cor: string; nome?: string }>) {
+  const oficial = rostoDaFamilia(nome)
+  if (oficial)
+    return <image href={oficial} x={x - r} y={y - r} width={2 * r} height={2 * r} aria-hidden />
   return (
     <g>
       <path
@@ -422,13 +432,18 @@ function Baloes({ v }: Readonly<{ v: Valores }>) {
               transform={`translate(${x} 0) scale(0.86 1) translate(${-x} 0)`}
             />
             {quebra(fala).map((parte, l, partes) => (
-              <Txt key={parte} x={x} y={81 + (l - (partes.length - 1) / 2) * 28} size={24}>
+              <Txt
+                key={parte}
+                x={x}
+                y={81 + (l - (partes.length - 1) / 2) * 28}
+                size={parte.length > 7 ? 21 : 24}
+              >
                 {parte}
               </Txt>
             ))}
           </>
         ) : null}
-        <Rosto x={x} y={196} r={40} cor={CABELOS[i % CABELOS.length] ?? TINTA} />
+        <Rosto x={x} y={196} r={46} cor={CABELOS[i % CABELOS.length] ?? TINTA} nome={nome} />
         <Txt x={x} y={276} size={28}>
           {nome}
         </Txt>
@@ -668,6 +683,7 @@ function Compras({ v }: Readonly<{ v: Valores }>) {
 /** Figuras coladas no vidro, vistas de dentro; a outra criança está lá fora. */
 function Vidro({ v }: Readonly<{ v: Valores }>) {
   const formas = lista<string>(v, 'formas', []).slice(0, 4)
+  const nome = txt(v, 'nome', 'Debinha')
   return (
     <>
       <rect
@@ -690,9 +706,9 @@ function Vidro({ v }: Readonly<{ v: Valores }>) {
           escala={2}
         />
       ))}
-      <Rosto x={196} y={246} r={38} cor={CABELOS[0] ?? TINTA} />
-      <Txt x={248} y={258} size={25} anchor="start">
-        {txt(v, 'nome', 'Bia')}, do lado de dentro
+      <Rosto x={92} y={252} r={42} cor={CABELOS[0] ?? TINTA} nome={nome} />
+      <Txt x={148} y={260} size={25} anchor="start">
+        {nome}, do lado de dentro
       </Txt>
     </>
   )

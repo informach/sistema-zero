@@ -448,6 +448,7 @@ let phrases = [],
 const data = { stars: [...initial.stars], drafts: {}, last: initial.last, plan: ['R', 'R', 'U'] }
 const goodPlan = (a) => Array.isArray(a) && a.length === 3 && [...a].sort().join('') === 'RRU'
 const stampOK = (n) => Number.isInteger(n) && n >= 0 && n < 3
+const aparelhos = ['desktop', 'tabletd', 'printer']
 function cleanDraft(i, d) {
   if (!d || !Number.isInteger(d.r) || d.r < 0 || d.r > 2 || !Array.isArray(d.arr)) return
   const n = d.r,
@@ -460,7 +461,7 @@ function cleanDraft(i, d) {
         ['write', 'app'],
         ['screen', 'keyboard', 'app'],
       ][n],
-      ['mic', 'pen', 'camera'],
+      i === 4 && n === 2 && d.wrote !== true ? aparelhos : ['mic', 'pen', 'camera'],
       ['years', 'degrees', 'items', ''],
     ][i]
   const limit = [n ? 3 : 1, n < 2 ? 3 : 2, n === 1 ? 3 : 2, 1, n === 2 ? 2 : 1, n === 2 ? 2 : 1][i]
@@ -482,6 +483,7 @@ function cleanDraft(i, d) {
   return {
     helped: d.helped === true,
     r: n,
+    wrote: i === 4 && n === 2 && d.wrote === true,
     arr: d.arr.slice(),
     selected,
     target: [2, 5].includes(d.target) ? d.target : -1,
@@ -626,19 +628,11 @@ function listen() {
   if (modal.open && modal.dataset.kind === 'won')
     return speak(missions[id][0], missions[id][1], ...(total() === 18 ? [done] : []))
   if (view === 'map') return speak(say, ...games.map((g) => g.title))
-  if (state.won) return speak(say, r === 2 ? words.end : words.next)
+  if (state.won) return speak(...fala.ler(ask(), say, r === 2 ? words.end : words.next))
   const opts = Array.from(
     root.querySelectorAll('.pickable:not(:disabled),.stampTap,.desk button,.model strong'),
   ).map((x) => x.dataset.voice || x.getAttribute('aria-label'))
-  speak(
-    ...new Set([
-      row()[0],
-      row()[1],
-      say,
-      ...opts.filter(Boolean),
-      ready() ? (id === 0 || id === 2 ? words.test : words.check) : '',
-    ]),
-  )
+  speak(...fala.ler(row()[0], ask(), say, opts, id === 0 || id === 2 ? words.test : words.check))
 }
 function map() {
   stop()
@@ -654,7 +648,11 @@ function map() {
     back() +
     '<div class="brand">' +
     art(computer) +
-    '<div><h1>Vila dos Comandos</h1><small>Computação · Explorador · Básico</small></div></div><div class="space"></div><div class="meter">' +
+    '<div><h1>' +
+    roteiro.title +
+    '</h1><small>' +
+    roteiro.label +
+    '</small></div></div><div class="space"></div><div class="meter">' +
     star(true) +
     total() +
     ' <small>/ 18</small></div>' +
@@ -784,6 +782,57 @@ modal.addEventListener('change', (e) => {
 function prize() {
   return [mailbox, paperMap, printer(2), stampArt(data.stamp ?? 0), bird, temp][id]
 }
+// "Escreva na tela" pergunta uma coisa por vez: onde se escreve e, depois, onde aparece.
+// O passeio na praça também: primeiro o aparelho e, depois, os registros.
+const ask = () =>
+  state.wrote ? [fala.feita(row()[1]), id === 4 ? msg.registros : msg.where] : [row()[1]]
+const hint = () =>
+  id === 3 && r === 1 && state.arr[0] === 'app'
+    ? msg.stampHint
+    : state.selected >= 0 && (id === 0 || id === 2)
+      ? msg.same
+      : state.wrote
+        ? id === 4
+          ? msg.registrosHint
+          : msg.whereHint
+        : row()[2]
+/** O que falta fazer antes de testar ou conferir. */
+function falta() {
+  const { arr, selected } = state
+  if (id === 0 || id === 2) {
+    if (selected >= 0) return msg.swap
+    if (arr.length < lengthOfPlan())
+      return id ? 'Falta colocar um comando no plano.' : 'Falta colocar uma seta no plano.'
+    return msg.target
+  }
+  if (id === 1)
+    return r < 2
+      ? 'Falta desligar um detalhe do mapa.'
+      : arr[0] == null
+        ? 'Falta tocar em uma casa do mapa um.'
+        : 'Falta tocar em uma casa do mapa dois.'
+  if (id === 3) {
+    if (r === 1)
+      return arr[0] === 'app' ? 'Falta escolher um carimbo.' : 'Falta escolher um programa.'
+    if (r === 2) return 'Falta escolher o que trocar.'
+    return state.wrote
+      ? 'Falta tocar na peça onde dá para ler Oi!'
+      : 'Falta tocar em uma das peças.'
+  }
+  if (id === 4)
+    return r === 2 && !state.wrote
+      ? 'Falta escolher o aparelho.'
+      : r < 2
+        ? 'Falta escolher uma ferramenta do tablet.'
+        : arr.length
+          ? msg.pairFirst
+          : 'Falta escolher os dois registros.'
+  return r < 2
+    ? 'Falta escolher a legenda do cartão.'
+    : arr[0]
+      ? 'Falta escolher a legenda do cartão da festa.'
+      : 'Falta escolher a legenda do cartão do termômetro.'
+}
 function draft() {
   if (!state.won && data.stars[id] < 3) {
     data.drafts[id] = {
@@ -793,6 +842,7 @@ function draft() {
       selected: state.selected,
       target: state.target,
       stamp: state.stamp,
+      wrote: !!state.wrote,
       history: state.history.slice(),
     }
     data.last = id
@@ -835,6 +885,8 @@ function start(d) {
     err: -1,
     ...(d ? structuredClone(d) : {}),
   }
+  // A segunda pergunta de "Escreva na tela" só existe depois do teclado.
+  if (!(id === 4 && r === 2) && (id !== 3 || r || state.arr[0] !== 'keyboard')) state.wrote = false
   say =
     d && state.selected >= 0 && (id === 0 || id === 2)
       ? msg.swap
@@ -842,15 +894,14 @@ function start(d) {
         ? state.stamp < 0
           ? msg.stamp
           : msg.stampOk
-        : row()[1]
+        : ''
   tone = ''
   render()
-  if (auto) speak(row()[0], say)
+  if (auto) speak(...fala.ler(row()[0], ask(), say))
   if (keyboard) root.querySelector('.stage h2')?.focus({ preventScroll: true })
 }
 function render() {
   const { won } = state,
-    ok = ready(),
     plan = id === 0 || id === 2
   root.className = 'play g' + id + ' r' + r
   const focus = document.activeElement?.dataset?.go
@@ -863,11 +914,20 @@ function render() {
     stars(r + (won ? 1 : 0), !won) +
     '<div class="heading"><h1>' +
     game().title +
-    '</h1><small>Computação · Explorador · Básico</small></div><div class="space"></div>' +
+    '</h1><small>' +
+    roteiro.title +
+    '</small></div><div class="space"></div>' +
     btn(
       'hint',
       'Dica',
       icon('lightbulb') + '<span>Dica</span>',
+      'btn hint',
+      won || busy || pending ? 'disabled' : '',
+    ) +
+    btn(
+      'exemplo',
+      'Ver exemplo',
+      icon('play') + '<span>Ver exemplo</span>',
       'btn hint',
       won || busy || pending ? 'disabled' : '',
     ) +
@@ -880,14 +940,14 @@ function render() {
     tone +
     '">' +
     zappy(won ? 'celebrating' : tone ? 'thinking' : 'speaking') +
-    '<p role="status">' +
-    say +
+    '<p>' +
+    fala.balao(ask(), say, tone) +
     '</p><div class="space"></div>' +
     (pending
       ? cta('retry', saving ? 'Guardando…' : words.again, 'rotate-ccw', saving)
       : won
         ? cta('next', r === 2 ? words.end : words.next)
-        : cta('check', plan ? words.test : words.check, plan ? 'play' : 'check', busy || !ok)) +
+        : cta('check', plan ? words.test : words.check, plan ? 'play' : 'check', busy)) +
     '</footer>'
   if (busy && initial.narracao) root.querySelector('.listen').disabled = true
   if (saving) root.querySelector('.back').disabled = true
@@ -910,8 +970,9 @@ function feedback(t, kind = 'tip', speakIt = true) {
   say = t
   tone = kind
   render()
-  if (speakIt && auto) speak(t)
+  if (speakIt && auto) speak(...[].concat(t))
 }
+const exemplo = () => game().exemplos[r]
 // O núcleo valida a rota, a ordem ou a escolha concreta, inclusive nos planos alternativos.
 function answer(game, round, arr, stamp) {
   if (game === 0) return arr.map((dir) => ({ U: 'N', R: 'E', D: 'S', L: 'W' })[dir])
@@ -922,7 +983,7 @@ function answer(game, round, arr, stamp) {
     const choices = ['house', 'bird', 'star']
     return [choices[stamp], ...choices.filter((_, i) => i !== stamp), 'stamp']
   }
-  if (game === 4 && round === 2) return [...arr].sort().join('-')
+  if (game === 4 && round === 2) return ['tablet', ...[...arr].sort()].join('-')
   if (game === 5 && round === 2) return arr.join('-')
   return arr[0]
 }
@@ -963,7 +1024,7 @@ port.onmessage = ({ data: reply }) => {
 function result(err = '') {
   busy = false
   if (err) {
-    feedback(err, 'oops')
+    feedback(fala.engano(id + '.' + r + '.' + !!state.wrote, err, hint(), exemplo()), 'oops')
     if (keyboard)
       (root.querySelector('.bad') || root.querySelector('.stage button:not(:disabled)'))?.focus({
         preventScroll: true,
@@ -1051,16 +1112,16 @@ function handle(command) {
   if (cmd === 'hint') {
     state.helped = true
     draft()
-    return feedback(
-      id === 3 && r === 1 && state.arr[0] === 'app'
-        ? msg.stampHint
-        : state.selected >= 0 && (id === 0 || id === 2)
-          ? msg.same
-          : row()[2],
-    )
+    return feedback(hint())
+  }
+  if (cmd === 'exemplo') {
+    state.helped = true
+    draft()
+    return feedback(exemplo())
   }
   if (cmd === 'check') {
     if (ready()) check()
+    else feedback(falta(), '')
     return
   }
   if (cmd === 'reset') return startFresh()
@@ -1136,7 +1197,7 @@ function ready() {
       ? s.arr[0] != null && s.arr[1] != null
       : !(s.arr[0] && s.arr[1] && s.arr[2] === (r === 0))
   if (id === 5 && r === 2) return s.arr.every(Boolean)
-  return s.arr.length === (id === 4 && r === 2 ? 2 : 1)
+  return s.arr.length === (s.wrote ? 2 : 1)
 }
 function queue() {
   const s = state,
@@ -1304,6 +1365,7 @@ function stampArt(n) {
 function desk() {
   const s = state,
     k = s.arr[0],
+    chosen = s.wrote ? s.arr[1] : k,
     fixed = r !== 2 || k === 'screen',
     painting = r === 1 && k === 'app',
     seal = r === 2 ? (data.stamp ?? 0) : s.stamp
@@ -1350,8 +1412,8 @@ function desk() {
           'pick:' + part,
           words[part],
           inside,
-          part + ' ' + (k === part ? 'chosen' : ''),
-          'aria-pressed="' + (k === part) + '"',
+          part + ' ' + (chosen === part ? 'chosen' : ''),
+          'aria-pressed="' + (chosen === part) + '"',
         )
   const keys = [
     'Q',
@@ -1451,6 +1513,13 @@ function landscape(park, still = false) {
     'land',
   )
 }
+const computador =
+  rect(8, 8, 84, 58, 6, ink) +
+  rect(14, 14, 72, 46, 3, '#cbe9fd') +
+  rect(43, 66, 14, 12, 1, '#7a8fb8') +
+  rect(22, 78, 56, 12, 4, ink)
+const tabletArt =
+  rect(20, 2, 60, 96, 9, ink) + rect(26, 10, 48, 76, 4, '#cbe9fd') + ball(50, 92, 3, white)
 function tablet() {
   const item = (k) =>
     btn(
@@ -1460,6 +1529,25 @@ function tablet() {
         ? landscape(r > 0, true)
         : icon(k === 'mic' ? 'volume-2' : 'pencil') + (k === 'pen' ? 'ABC' : icon('audio-lines')),
       'mini ' + k,
+    )
+  if (r === 2 && !state.wrote)
+    return (
+      '<div class="cards">' +
+      aparelhos
+        .map((k) =>
+          btn(
+            'pick:' + k,
+            words[k],
+            '<span class="source">' +
+              words[k] +
+              '</span>' +
+              art(k === 'desktop' ? computador : k === 'printer' ? printer(0) : tabletArt),
+            'card ' + (state.arr[0] === k ? 'chosen' : ''),
+            'aria-pressed="' + (state.arr[0] === k) + '"',
+          ),
+        )
+        .join('') +
+      '</div>'
     )
   return (
     '<div class="tablet"><div class="lens" role="img" aria-label="' +
@@ -1491,7 +1579,7 @@ function labels() {
       const text = a ? { years: 'anos', degrees: '°C', items: 'livros' }[a] : '?'
       const content =
         '<span class="source">' +
-        (hot ? 'Termômetro' : 'Festa da Lia') +
+        (hot ? 'Termômetro' : 'Festa da Debinha') +
         '</span>' +
         art(hot ? measure(r === 2 ? 12 : 8) : partyNumber(r === 2 ? 12 : 8)) +
         '<div class="unit"><b>' +
@@ -1586,7 +1674,7 @@ function move(cmd, a, b) {
     } else if (id === 1) {
       const i = ['bell', 'paint', 'flower'].indexOf(a)
       A[i] = !A[i]
-    } else if (id === 4) {
+    } else if (id === 4 && (r < 2 || s.wrote)) {
       if (A.includes(a)) {
         A.splice(A.indexOf(a), 1)
         voice = ''
@@ -1603,7 +1691,7 @@ function move(cmd, a, b) {
         t = msg.otherTag
       } else t = msg.readyTwo
     } else {
-      s.arr = [a]
+      s.arr = s.wrote ? [A[0], a] : [a]
       if (id === 3 && r === 1 && a === 'app') {
         t = msg.stamp
       }
@@ -1611,7 +1699,7 @@ function move(cmd, a, b) {
   }
   Object.assign(s, { step: -1, err: -1, trail: [], loc: null, distance: 0, sheet: 0 })
   draft()
-  say = t || row()[1]
+  say = t
   tone = ''
   render()
   if (id === 4 && cmd === 'pick' && a === 'mic' && A.includes('mic')) {
@@ -1640,12 +1728,25 @@ async function check() {
               ? msg.extra
               : '',
     )
+  if (id === 3 && !r && k === 'keyboard') {
+    if (s.wrote) return result(A[1] === 'screen' ? '' : msg.whereWrong)
+    s.wrote = true
+    draft()
+    return feedback(msg.where, 'yes')
+  }
   if (id === 3)
     return result(
       k === ['keyboard', 'app', 'screen'][r]
         ? ''
         : [msg.type, msg.soft, k === 'keyboard' ? msg.wrongKeyboard : msg.wrongScreen][r],
     )
+  if (id === 4 && r === 2 && !s.wrote) {
+    if (k !== 'tabletd') return result(msg[k])
+    s.wrote = true
+    s.arr = []
+    draft()
+    return feedback(msg.registros, 'yes')
+  }
   if (id === 4)
     return result(
       (r === 0 ? k === 'camera' : r === 1 ? k === 'mic' : A.includes('camera') && A.includes('mic'))

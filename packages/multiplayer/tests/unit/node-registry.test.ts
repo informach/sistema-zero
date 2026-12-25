@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
   type DrainingRoom,
+  HandOffRefused,
   NodeDrainService,
 } from '../../src/application/operations/drain-node.service'
 import { NodeRoutingService } from '../../src/application/operations/node-routing.service'
@@ -196,7 +197,7 @@ describe('6.6: o socket só vai ao dono que o banco e o registro confirmam', () 
       self: { node: self, binding: () => 'proc_self' },
       clock: () => now,
     })
-    return { service, owner, presence, roomId: ownership?.roomId ?? randomUUID() }
+    return { service, owner, presence, registry, roomId: ownership?.roomId ?? randomUUID() }
   }
 
   test('geração velha, sala fechada, sala voltando e binding de outro nó: nenhuma rota', async () => {
@@ -259,7 +260,7 @@ describe('6.6: o socket só vai ao dono que o banco e o registro confirmam', () 
     })
   })
 
-  test('o dono confirmado vira rota (ou "aqui mesmo")', async () => {
+  test('o dono confirmado vira rota, com o endereço dele, mesmo quando é o próprio processo', async () => {
     const remote = await routing({})
     const decision = await remote.service.socketRoute({
       binding: remote.owner.binding,
@@ -269,16 +270,51 @@ describe('6.6: o socket só vai ao dono que o banco e o registro confirmam', () 
     expect(decision.ok && decision.route !== 'self' && decision.route.address).toBe(
       'http://10.0.0.7:3019',
     )
+    // Staging, 25/12: o `self` mandava a borda abrir o túnel pelo nome do serviço, que o Railway
+    // espalha entre as réplicas: o socket caía em outra réplica e fechava com 4503 por até 40 s.
+    // Com várias réplicas (registro), o próprio processo responde com o IP privado dele.
     const self = randomUUID()
     const local = await routing({ processId: self }, self)
+    await local.registry.announce(
+      announcement({ node: self, binding: 'proc_self', address: 'http://10.0.0.8:3019' }),
+    )
+    const own = await local.service.socketRoute({
+      binding: 'proc_self',
+      roomId: local.roomId,
+      generation: 2,
+    })
+    expect(own.ok && own.route !== 'self' && own.route.address).toBe('http://10.0.0.8:3019')
+    // O próprio anúncio vencido ou fora (Redis): recusa clara, nunca o nome do serviço ao acaso.
+    local.presence.down = true
     expect(
       await local.service.socketRoute({
         binding: 'proc_self',
         roomId: local.roomId,
         generation: 2,
       }),
-    ).toEqual({ ok: true, route: 'self' })
+    ).toMatchObject({ ok: false, status: 503, reason: 'registry-unavailable' })
+    local.presence.down = false
+    // As rotas HTTP do dono continuam no próprio processo (o encaminhamento é aqui dentro).
     expect(await local.service.owner(local.roomId)).toEqual({ ok: true, owner: 'self' })
+    // Uma réplica só (sem registro): o upstream é o próprio processo.
+    const single = new NodeRoutingService({
+      store: {
+        ownership: async () => ({
+          roomId: local.roomId,
+          processId: self,
+          generation: 2,
+          status: 'running',
+          leaseUntil: new Date(1_000_000 + 10_000),
+          kernelHash: KERNEL,
+        }),
+      },
+      registry: null,
+      self: { node: self, binding: () => 'proc_self' },
+      clock: () => new Date(1_000_000),
+    })
+    expect(
+      await single.socketRoute({ binding: 'proc_self', roomId: local.roomId, generation: 2 }),
+    ).toEqual({ ok: true, route: 'self' })
   })
 })
 
@@ -379,6 +415,40 @@ describe('6.6: drenagem', () => {
     const report = await service.drainNode('self-node')
     expect(report).toMatchObject({ released: [pinned.roomId], transferred: [], closed: [] })
     expect(events).toEqual(['stop', `release:${pinned.roomId}`])
+  })
+
+  test('o par que recusa a retomada: o log diz o nó, o status e o código; o próximo par tenta', async () => {
+    const one = room()
+    const logs: { event: string; details?: Record<string, unknown> }[] = []
+    const refusing = peer({ release: 'recusa', capacity: 40 })
+    const accepting = peer({ release: 'aceita', capacity: 10 })
+    const service = new NodeDrainService({
+      nodeId: 'self-node',
+      stopAdmissions: async () => {},
+      rooms: async () => [one],
+      durable: true,
+      release: async () => true,
+      peers: async () => [refusing, accepting],
+      handOff: async (target, drained) => {
+        if (target === refusing) throw new HandOffRefused(409, 'STALE_GENERATION')
+        return { status: 'restored', generation: drained.generation + 1 }
+      },
+      close: async () => {},
+      formats: { checkpoint: 1, journal: 1 },
+      graceMs: 0,
+      log: (event, details) => logs.push({ event, ...(details ? { details } : {}) }),
+    })
+    const report = await service.drainNode('self-node')
+    expect(logs.find((entry) => entry.event === 'node.drain_handoff_failed')?.details).toEqual({
+      roomId: one.roomId,
+      node: refusing.node,
+      name: 'HandOffRefused',
+      status: 409,
+      code: 'STALE_GENERATION',
+    })
+    expect(report.transferred).toEqual([
+      { roomId: one.roomId, node: accepting.node, generation: 2 },
+    ])
   })
 
   test('sem durabilidade: as salas seguem até acabar; as que sobram no prazo fecham com motivo', async () => {

@@ -151,7 +151,7 @@ test('01 R2: a placa do Zappy e os pares; sobra uma embaixo', async () => {
   expect(placa?.textContent).not.toContain('O Zappy diz')
   expect(placa?.textContent).not.toContain('A fila de cima')
   await game.tap('Criança 1 de cima')
-  expect(game.said.at(-1)).toBe('Primeiro me diga se acertei.')
+  expect(game.said.at(-1)).toBe('Primeiro me diga: está certo ou não está?')
   await game.tap('Não está')
   expect(game.state().verdict).toBe('errado')
   // Duas de cima não fazem par.

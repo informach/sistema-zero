@@ -1,12 +1,14 @@
 'use client'
 
 import type { FaiscaGameConfigOf } from '@sistemazero/core/activity-games'
+import { exploradorPrimeiroAPlaca } from '@sistemazero/core/activity-games/explorador/base'
 import {
   EXPLORADOR_MEDIDAS_ACHADOS,
   exploradorMedidasFecha,
 } from '@sistemazero/core/activity-games/explorador/v2'
 import { cn } from '../../../../lib/cn'
 import { useRetratoI2 } from './i2-comum'
+import { usePedidoDaVez } from './pedido-da-vez'
 import { PlacaConferir } from './placa-conferir'
 import type { ExploradorGameProps } from './tipos'
 import {
@@ -277,6 +279,7 @@ function Mesa({ config, play, disabled, marks, onPlay, onDecide, onSay, retrato 
   const pecas = config.pecas ?? [10, 15]
   const trilhas = play.trilhas ?? [0, 0]
   const liberado = play.veredito != null
+  usePedidoDaVez(liberado ? 'Meça a mesa com as duas peças. Alguém errou?' : null)
   const cheias = trilhas.every((n, i) => n * (pecas[i] ?? 1) === mesa)
   const decide = onDecide ?? onPlay
   const k = retrato ? 480 / mesa : 840 / mesa
@@ -284,7 +287,7 @@ function Mesa({ config, play, disabled, marks, onPlay, onDecide, onSay, retrato 
   function porPeca(i: number) {
     if (disabled) return
     if (!liberado) {
-      onSay('Primeiro responda: o que o Dedé diz vale sempre?')
+      onSay(exploradorPrimeiroAPlaca(config.placa))
       return
     }
     if (cheias) {
@@ -687,9 +690,6 @@ function Reta({ config, play, disabled, marks, onPlay, onDecide, onSay, retrato 
     <Palco retrato={retrato}>
       {retrato ? (
         <>
-          <Rotulo at={P(150, 116)} largura={222} tamanho={19}>
-            Invente uma peça que meça a mesa certinho, sem sobrar.
-          </Rotulo>
           <Rotulo at={P(150, 192)} tamanho={16} nunito cor={COR_V.cinza}>
             A mesa mede {mesa} cm.
           </Rotulo>
@@ -698,14 +698,9 @@ function Reta({ config, play, disabled, marks, onPlay, onDecide, onSay, retrato 
           </Rotulo>
         </>
       ) : (
-        <>
-          <Rotulo at={P(60, 124)} tamanho={28}>
-            Invente uma peça que meça a mesa certinho, sem sobrar.
-          </Rotulo>
-          <Rotulo at={P(150, 384)} tamanho={22} nunito>
-            Achados:
-          </Rotulo>
-        </>
+        <Rotulo at={P(150, 384)} tamanho={22} nunito>
+          Achados:
+        </Rotulo>
       )}
       <RetaDesenho retrato={retrato} mesa={mesa} />
       {pecas.map(({ i, R, passa }) => (
@@ -843,14 +838,9 @@ function Porta({ config, play, disabled, onPlay, onSay, retrato }: Props) {
           Pai: {pai}
         </Rotulo>
       ) : (
-        <>
-          <Rotulo at={P(800, 150)} largura={350} tamanho={26}>
-            A porta mede {palmos} palmos do Dedé.
-          </Rotulo>
-          <Rotulo at={P(800, 250)} tamanho={28} vivo>
-            Palmos do pai: {pai}
-          </Rotulo>
-        </>
+        <Rotulo at={P(800, 250)} tamanho={28} vivo>
+          Palmos do pai: {pai}
+        </Rotulo>
       )}
       {pode ? (
         <AcaoV
@@ -945,20 +935,6 @@ export function MedidasCartao({ config }: Readonly<{ config: FaiscaGameConfigOf<
       </g>
     )
   }
-  const linha = (x: number, y: number, fs: number, txt: string) => (
-    <text
-      key={txt}
-      x={x}
-      y={y}
-      textAnchor="middle"
-      fontFamily={NUNITO}
-      fontWeight={900}
-      fontSize={fs}
-      fill={TINTA}
-    >
-      {txt}
-    </text>
-  )
   const legenda = (
     x: number,
     y: number,
@@ -984,31 +960,20 @@ export function MedidasCartao({ config }: Readonly<{ config: FaiscaGameConfigOf<
         <svg
           role="img"
           aria-label={aria}
-          viewBox="0 0 342 236"
+          viewBox="0 74 342 162"
           className="mx-auto h-auto w-full max-w-[342px]"
         >
-          <rect width={342} height={236} rx={18} fill="#f2f8f4" />
-          {linha(171, 22, 16, `A porta mede ${palmos} palmos do Dedé.`)}
-          {linha(171, 42, 16, 'O palmo do pai é o dobro do palmo')}
-          {linha(171, 62, 16, 'do Dedé. Quantos palmos do pai')}
-          {linha(171, 82, 16, 'mede a porta?')}
+          <rect y={74} width={342} height={162} rx={18} fill="#f2f8f4" />
           {desenho(150, 92, 54, 120, 108, 36, 222)}
           {legenda(126, 228, 12, 'Dedé', 'middle')}
           {legenda(244, 228, 12, 'pai', 'middle')}
         </svg>
       ) : (
-        <svg role="img" aria-label={aria} viewBox="0 0 1104 262" className="h-auto w-full">
-          <rect width={1104} height={262} rx={22} fill="#f2f8f4" />
-          {linha(
-            552,
-            38,
-            24,
-            `A porta mede ${palmos} palmos do Dedé. O palmo do pai é o dobro do palmo do Dedé.`,
-          )}
-          {linha(552, 70, 24, 'Quantos palmos do pai mede a porta?')}
+        <svg role="img" aria-label={aria} viewBox="0 61 1104 201" className="h-auto w-full">
+          <rect y={61} width={1104} height={201} rx={22} fill="#f2f8f4" />
           {desenho(520, 86, 110, 168, 466, 46, 650)}
-          {legenda(420, 176, 20, 'palmos do Dedé', 'end')}
-          {legenda(716, 220, 20, 'palmo do pai', 'start')}
+          {legenda(420, 176, 24, 'palmos do Dedé', 'end')}
+          {legenda(716, 220, 24, 'palmo do pai', 'start')}
         </svg>
       )}
     </div>

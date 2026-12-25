@@ -221,14 +221,14 @@ function FilaDuasPistas({ v }: Readonly<{ v: Valores }>) {
         ),
       )}
       <Txt x={xa} y={58} size={24} fill="#c0267a">
-        {txt(v, 'nomeA', 'Ana')}
+        {txt(v, 'nomeA', 'Debinha')}
       </Txt>
       <Txt x={xb} y={58} size={24} fill="#a16207">
-        {txt(v, 'nomeB', 'Bia')}
+        {txt(v, 'nomeB', 'Dedé')}
       </Txt>
       {meio > 0 ? (
         <Txt x={(xa + xb) / 2} y={58} size={20} fill={CINZA}>
-          {`${meio} entre elas`}
+          {`${meio} no meio`}
         </Txt>
       ) : null}
       <path

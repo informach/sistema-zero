@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-visionario-avancado",
     "title": "Educação financeira • Visionário • Avançado",
     "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Jogo Longo",
+      "invitation": "Começar cedo, esperar ou vender? Teste decisões que só aparecem anos depois.",
+      "label": "Educação financeira · 3 de 3"
+    }
   },
   "activities": [
     {

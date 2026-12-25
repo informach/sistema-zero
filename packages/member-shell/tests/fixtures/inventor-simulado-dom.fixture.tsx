@@ -2,7 +2,12 @@ import { afterEach, expect, test } from 'bun:test'
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
 import type { MidiaDaExplicacao } from '../../src/components/activity-library/explorador-simulado/midia-da-explicacao'
-import { simuladoDoInventorDeTeste, tentativaDoSimulado } from '../support/simulado-falso'
+import { chaveDoJogo } from '../../src/components/activity-library/explorador-simulado/treino-computacao'
+import {
+  simuladoDoInventorDeTeste,
+  simuladoPublicado,
+  tentativaDoSimulado,
+} from '../support/simulado-falso'
 
 if (typeof document === 'undefined') GlobalRegistrator.register()
 ;(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true
@@ -60,8 +65,16 @@ const certa = (i: number) => {
 const errada = (i: number) => ['a', 'b', 'c', 'd', 'e'].find((id) => id !== certa(i)) as string
 const LETRA = ['A', 'B', 'C', 'D', 'E'] as const
 const letraDe = (id: string) => LETRA[['a', 'b', 'c', 'd', 'e'].indexOf(id)] as string
+// Os endereços do Básico: pelo número (a questão sem destino) e pela chave do nível e do jogo (a
+// questão que escreve o próprio "Treinar", como as da prova publicada).
 const JOGOS = Object.fromEntries(
-  Array.from({ length: 25 }, (_, i) => [i + 1, `#jogo-${String(i + 1).padStart(2, '0')}`]),
+  Array.from({ length: 25 }, (_, i) => i + 1).flatMap((n) => {
+    const href = `#jogo-${String(n).padStart(2, '0')}`
+    return [
+      [n, href],
+      [chaveDoJogo('basico', n), href],
+    ]
+  }),
 )
 
 /** A mídia do item c, falsa: anota o que foi enviado e devolve a referência da rota. */
@@ -269,7 +282,7 @@ test('só com toques: conferi e vou verificar, o relógio, o plano, a questão e
   // O Ouvir lê o enunciado, a figura descrita e as alternativas.
   falado.length = 0
   await p.tocar('Ouvir')
-  expect(falado.join(' ')).toContain('Na figura: Duas barras iguais')
+  expect(falado.join(' ')).toContain('Na figura: Dois painéis do mesmo tamanho')
   await p.tocar('Próxima')
 
   // 3 · Número: sem resposta, as marcas saem.
@@ -361,12 +374,17 @@ test('só com toques: conferi e vou verificar, o relógio, o plano, a questão e
   // 8 · O resultado: o que conferiu e o que supôs, o tempo (o relógio esteve à vista).
   expect(p.tela()).toBe('resultado')
   expect(p.tem('Acertou 3 de 8')).toBe(true)
-  expect(p.tem('O item c o adulto confere pela rubrica.')).toBe(true)
+  // O item c é a própria pessoa que confere: nada de adulto na tela.
+  const comparar = 'na correção, compare com “Um jeito de resolver”.'
+  expect(p.tem(`Falta a sua nota no item c: ${comparar}`)).toBe(true)
+  expect(p.tem('adulto')).toBe(false)
   expect(p.tem('em 6 min, de 150')).toBe(true)
   expect(p.tem('Das que você conferiu, acertou 1 de 1.')).toBe(true)
   expect(p.tem('Nenhuma ficou para verificar.')).toBe(true)
   expect(p.tem('1. Comparar frações de um mesmo inteiro · jogo 01')).toBe(true)
-  expect(p.achar('Questão 4, item c, o adulto confere') !== undefined).toBe(true)
+  expect(p.achar('Questão 4, item c, falta a sua nota') !== undefined).toBe(true)
+  // Com a e b certos e o c sem nota, a questão ainda não é verde.
+  expect(p.plano()[3]).toBe('Questão 4, itens a, b e c, acertou a e b, falta a sua nota no c')
 
   // 9 · A correção: "Em símbolos" e o Treinar no jogo do Básico do Inventor.
   await p.tocar('Ver a correção')
@@ -379,11 +397,13 @@ test('só com toques: conferi e vou verificar, o relógio, o plano, a questão e
   expect(p.tem('A resposta:68 reais')).toBe(true)
   expect(p.tem('Sua resposta:70 reais. Contou duas a mais.')).toBe(true)
   expect(p.tem('Em símbolos:80 × 0,85 = 68')).toBe(true)
-  // A questão em itens: um jeito de resolver e a rubrica do adulto.
-  await p.tocar('Questão 4, itens a, b e c, acertou')
+  // A questão em itens: um jeito de resolver e a rubrica para comparar com a sua.
+  await p.tocar('Questão 4, itens a, b e c, acertou a e b, falta a sua nota no c')
   expect(p.tem('Correção · Questão 4 de 7')).toBe(true)
   expect(p.tem('Um jeito de resolver')).toBe(true)
-  expect(p.tem('Como o adulto confere')).toBe(true)
+  expect(p.tem('Compare com a sua')).toBe(true)
+  expect(p.tem('você confere')).toBe(true)
+  expect(p.tem('adulto')).toBe(false)
   expect(p.tem('10 pts')).toBe(true)
   expect(p.tem('Responde que não e explica por que o total é sempre par.')).toBe(true)
   expect(p.tem('Sua explicação:Não dá: as cadeiras vêm de 2 em 2.')).toBe(true)
@@ -394,7 +414,80 @@ test('só com toques: conferi e vou verificar, o relógio, o plano, a questão e
   expect(falado.join(' ')).toContain('Um jeito de resolver: Não.')
   // Nada do que a criança escreveu.
   expect(falado.join(' ')).not.toContain('as cadeiras vêm de 2 em 2.')
+  expect(falado.join(' ')).toContain('Compare com a sua. Leia “Um jeito de resolver”.')
   expect(p.tem('Treinar: jogo 11 · Ache a regra')).toBe(true)
+
+  // 10 · A nota: tocar na linha que combina; muda na hora, fica no aparelho e não vai ao servidor.
+  const DEZ = 'Me dou 10: Responde que não e explica por que o total é sempre par.'
+  const DOIS = 'Me dou 2: Responde só "não", sem mostrar como sabe.'
+  const notaNaTela = () => p.container.querySelector('[data-sua-nota]')?.textContent
+  expect(notaNaTela()).toBe('Falta a sua nota.')
+  const chamadas = tentativa.chamadas.length
+  await p.tocar(DEZ)
+  expect(p.achar(DEZ)?.getAttribute('aria-pressed')).toBe('true')
+  expect(notaNaTela()).toBe('Você se deu 10 de 10. Dá para mudar quando quiser.')
+  expect(p.plano()[3]).toBe('Questão 4, itens a, b e c, acertou')
+  await p.tocar(DOIS)
+  expect(p.achar(DEZ)?.getAttribute('aria-pressed')).toBe('false')
+  expect(p.plano()[3]).toBe('Questão 4, itens a, b e c, vale treinar')
+  expect(tentativa.chamadas).toHaveLength(chamadas)
+  await p.tocar('Resultado')
+  expect(p.tem('Item c: 2 de 10 pontos, pela sua revisão.')).toBe(true)
+  expect(p.achar('Questão 4, item c, você se deu 2') !== undefined).toBe(true)
+  expect(p.tem('4c. Mesas em fila · jogo 11')).toBe(true)
+  await p.desmontar()
+  const p2 = await montar(await tentativa.api.get(tentativa.attemptId), tentativa.api, { midia })
+  expect(p2.tem('Item c: 2 de 10 pontos, pela sua revisão.')).toBe(true)
+})
+
+test('a 2ª fase publicada: as contas certas não bastam; a soma vai até 120 com a nota de cada item c', async () => {
+  const prova = simuladoPublicado('inventor/obmep-1-fase-2')
+  const tentativa = tentativaDoSimulado(prova)
+  const p = await montar(tentativa.view(), tentativa.api, { pularAbertura: true })
+  // A pergunta do item vem logo embaixo da história, antes da figura.
+  const antes = (a: Element | null, b: Element | null) =>
+    !!a && !!b && !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)
+  const painel = p.container.querySelector('[role="tabpanel"]')
+  expect(painel?.textContent?.startsWith('a) ')).toBe(true)
+  expect(antes(painel, p.container.querySelector('[data-rabisco]'))).toBe(true)
+  const passosDaProva = prova.variants[0]?.steps ?? []
+  for (const step of passosDaProva) {
+    const d = step.workspace.kind === 'interactive' ? step.workspace.interaction : null
+    if (d?.kind === 'numeric') await p.digitar(String(d.solution.value))
+    else await p.escrever('Não sei explicar.')
+    const seguir = ['Próximo item', 'Guardar e seguir', 'Ir para o plano'].find((r) => p.achar(r))
+    await p.tocar(seguir as string)
+    if (p.tela() === 'pausa') await p.tocar('Continuar')
+  }
+  await p.tocar('Entregar o simulado')
+  if (p.achar('Entregar assim')) await p.tocar('Entregar assim')
+  expect(p.tela()).toBe('resultado')
+  expect(p.tem('Itens a e b: 12 de 12 · 60 de 120 pontos')).toBe(true)
+  expect(p.tem('Falta a sua nota nos 6 itens c')).toBe(true)
+  const convite = 'Você acertou os 12 itens de conta. Agora compare as suas 6 explicações.'
+  expect(p.tem(convite)).toBe(true)
+  expect(p.tem('Você acertou todas!')).toBe(false)
+  expect(p.plano().filter((n) => n.endsWith('acertou'))).toHaveLength(0)
+  // Cada item c recebe a sua nota: 10, 10, 6, 10, 2 e 0.
+  await p.tocar('Ver a correção')
+  for (const [k, nota] of [10, 10, 6, 10, 2, 0].entries()) {
+    const linha = p.botoes().find((b) => p.nome(b).startsWith(`Me dou ${nota}:`))
+    if (!linha) throw new Error(`Sem a linha de ${nota} na questão ${k + 1}.`)
+    await p.tocar(p.nome(linha))
+    if (k < 5) await p.tocar('Próxima')
+  }
+  await p.tocar('Resultado')
+  expect(p.tem('Itens a e b: 12 de 12 · 98 de 120 pontos')).toBe(true)
+  expect(p.tem('Itens c: 38 de 60 pontos, pela sua revisão.')).toBe(true)
+  expect(p.tem(convite)).toBe(false)
+  expect(p.plano().map((n) => n.split(', ').at(-1))).toEqual([
+    'acertou',
+    'acertou',
+    'acertou',
+    'acertou',
+    'vale treinar',
+    'vale treinar',
+  ])
 })
 
 test('ao reabrir: as marcas voltam do servidor e o relógio do aparelho; o item c em branco e o Falar só com a permissão', async () => {

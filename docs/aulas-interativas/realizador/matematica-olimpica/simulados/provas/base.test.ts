@@ -1,5 +1,4 @@
 import { describe, expect, test } from 'bun:test'
-import { JOGO_DA_AULA_DO_REALIZADOR } from '../../../../../../packages/core/src/activity-games/realizador-basico'
 import { REALIZADOR_DESENHOS_BASE } from '../../../../../../packages/core/src/activity-interactions/explorador-desenhos-realizador-base'
 import {
   EXPLORADOR_DESENHOS,
@@ -465,12 +464,15 @@ describe('Prova de base do Realizador', () => {
     expect(porLetra).toEqual([3, 3, 3, 3, 3])
   })
 
-  test('a aula do curso tem o jogo do tema (as aulas podem repetir entre as provas)', () => {
-    const jogos = QUESTOES.map((q) => JOGO_DA_AULA_DO_REALIZADOR[q.aula])
-    expect(jogos.every((jogo) => typeof jogo === 'number')).toBe(true)
-    // Troco, desconto, medidas, horários, leitura de dados, piso, escala, calendário, divisão,
-    // média, receita, preço por quilo, parcelado, gráfico e estimativa.
-    expect(jogos).toEqual([2, 7, 6, 5, 10, 9, 8, 5, 4, 10, 8, 3, 7, 10, 3])
+  test('o “Treinar” de cada questão leva ao jogo da mesma conta, sem passar do intermediário', () => {
+    // Troco, desconto, litros e copos, turno, viagem, piso, mapa, vencimento, vans, média, receita,
+    // preço por quilo, parcelado, gráfico e estimativa.
+    expect(QUESTOES.map((q) => q.treino.jogo)).toEqual([
+      2, 7, 6, 5, 5, 9, 8, 5, 4, 10, 8, 3, 7, 10, 2,
+    ])
+    expect(QUESTOES.map((q) => q.treino.nivel).filter((nivel) => nivel !== 'basico')).toEqual([
+      'intermediario',
+    ])
   })
 
   test('uma figura por questão, todas as da lista e todas desenhadas', () => {

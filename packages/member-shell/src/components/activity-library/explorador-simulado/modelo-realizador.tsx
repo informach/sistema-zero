@@ -5,9 +5,24 @@ import type {
   ActivityEstimateBand,
   ActivitySkipReason,
 } from '@sistemazero/core/activity-interactions'
-import type { AssessmentShareLinkLevel } from '@sistemazero/core/activity-learning'
-import type { Correcao, Questao, Simulado } from './modelo'
-import { ehCanguru, type Meta } from './modelo-arquiteto-telas'
+import {
+  ASSESSMENT_PLAN_DEFAULT,
+  ASSESSMENT_PLAN_FINANCE_GOAL,
+  type AssessmentShareLinkLevel,
+} from '@sistemazero/core/activity-learning'
+import {
+  type Correcao,
+  type Questao,
+  quantasAlternativas,
+  type Simulado,
+  TITULO_DE_FINANCAS,
+} from './modelo'
+import { METAS, METAS_DE_FINANCAS, type Meta } from './modelo-arquiteto-telas'
+import {
+  CARTOES_COM_CONSULTA,
+  ehDeComputacao,
+  semEstimativaNemCalculadora,
+} from './modelo-computacao'
 import { nn, unidadesDaProva } from './modelo-inventor-telas'
 import { type CartaoDaConsulta, nomeDoMotivo, type TrechosDeHoje } from './modelo-visionario'
 
@@ -348,10 +363,25 @@ export function leituraDasPartes(questao: Questao): string[] {
 
 /** As metas do Realizador: sem meta (o padrão), 30 ou 45 minutos por trecho. */
 export const METAS_DO_REALIZADOR: readonly Meta[] = [0, 30, 45]
+/** A prova de Educação financeira (a mesma do Arquiteto ao Realizador). */
+export const ehDeFinancas = (simulado: Readonly<{ titulo: string }>) =>
+  simulado.titulo === TITULO_DE_FINANCAS
+/** As metas que a prova oferece e a de quem ainda não escolheu. */
+export function metasDaProva(
+  prova: Readonly<{ realizador: boolean; financas: boolean }>,
+): Readonly<{ metas: readonly Meta[]; padrao: Meta }> {
+  if (prova.realizador)
+    return { metas: prova.financas ? [0, ...METAS_DE_FINANCAS] : METAS_DO_REALIZADOR, padrao: 0 }
+  return prova.financas
+    ? { metas: METAS_DE_FINANCAS, padrao: ASSESSMENT_PLAN_FINANCE_GOAL }
+    : { metas: METAS, padrao: ASSESSMENT_PLAN_DEFAULT.goalMinutes }
+}
 export const rotuloDaMeta = (meta: Meta) => (meta ? `${meta} min` : 'Sem meta')
-/** A meta lida do servidor, na régua do Realizador (fora dela, sem meta). */
-export const metaDoRealizador = (meta: number | null | undefined): Meta =>
-  meta === 30 || meta === 45 ? meta : 0
+/** A meta lida do servidor, na régua da prova (fora dela, a de quem ainda não escolheu). */
+export const metaNaProva = (
+  { metas, padrao }: ReturnType<typeof metasDaProva>,
+  meta: number | null | undefined,
+): Meta => metas.find((m) => m === meta) ?? padrao
 export const falaDaMeta = (meta: Meta) =>
   meta ? `Meta de ${meta} minutos por trecho.` : 'Sem meta de tempo: o tempo é seu.'
 export const falaDoTempoDoRealizador = (ligado: boolean) =>
@@ -396,7 +426,7 @@ export function textosDaAberturaDoRealizador(simulado: Simulado, comPlanoDoDia: 
   const formato = comItens
     ? `${total} ${total === 1 ? 'questão' : 'questões'} com os itens a, b e c`
     : escolhas === simulado.questoes.length
-      ? `${total} questões com cinco alternativas`
+      ? `${total} questões com ${quantasAlternativas(simulado)} alternativas`
       : `${total} questões`
   const emTrechos =
     trechos > 1 ? `em ${trechos} trechos${iguais ? ` de ${porTrecho[0]}` : ''}` : 'num trecho só'
@@ -407,29 +437,33 @@ export function textosDaAberturaDoRealizador(simulado: Simulado, comPlanoDoDia: 
   }`
   const curto = comItens ? formato : `${total} questões ${emTrechos}`
   // Na olímpica, a calculadora é uma escolha (logo abaixo).
-  const subtituloCurto = `${curto}. ${SEM_PRESSA}${olimpica ? '' : ' Calculadora permitida.'}`
-  const cartoes: [string, string][] = [
-    [
-      'Calculadora e consulta',
-      'A calculadora e as fórmulas à mão, sem decorar. Usar não tira ponto.',
-    ],
-    comItens
-      ? [
-          'O item c em três partes',
-          'Monte a resposta em partes e revise com os critérios antes de guardar.',
-        ]
-      : [
-          'Antes da calculadora',
-          'Quanto deve dar, mais ou menos? Estimar ajuda a conferir a conta.',
+  // A prova de Computação não tem conta: nem calculadora, nem estimativa.
+  const computacao = ehDeComputacao(simulado)
+  const subtituloCurto = `${curto}. ${SEM_PRESSA}${olimpica || computacao ? '' : ' Calculadora permitida.'}`
+  const cartoes: readonly (readonly [string, string])[] = computacao
+    ? CARTOES_COM_CONSULTA
+    : [
+        [
+          'Calculadora e consulta',
+          'A calculadora e as fórmulas à mão, sem decorar. Usar não tira ponto.',
         ],
-    simulado.questoes.some((q) => q.leitura)
-      ? ['Ler em partes', 'O enunciado separado em “o que eu sei” e “o que pede”, e o Ouvir.']
-      : ['Sem pressa', 'O tempo não entra no resultado. Dá para parar e continuar outro dia.'],
-    [
-      'Correção com o porquê',
-      'Dois caminhos, por que as outras não, onde a conta aparece e, em algumas, um valor para mexer.',
-    ],
-  ]
+        comItens
+          ? [
+              'O item c em três partes',
+              'Monte a resposta em partes e revise com os critérios antes de guardar.',
+            ]
+          : [
+              'Antes da calculadora',
+              'Quanto deve dar, mais ou menos? Estimar ajuda a conferir a conta.',
+            ],
+        simulado.questoes.some((q) => q.leitura)
+          ? ['Ler em partes', 'O enunciado separado em “o que eu sei” e “o que pede”, e o Ouvir.']
+          : ['Sem pressa', 'O tempo não entra no resultado. Dá para parar e continuar outro dia.'],
+        [
+          'Correção com o porquê',
+          'Dois caminhos, por que as outras não, onde a conta aparece e, em algumas, um valor para mexer.',
+        ],
+      ]
   const guardado = 'Dá para sair e continuar outro dia.'
   const ouvir = [
     tituloDaAberturaDoRealizador(simulado, false),
@@ -486,13 +520,6 @@ export function lembreteDaSegundaVoltaDoRealizador(
   }
 }
 
-/** O aviso de entrega: errar não desconta (aqui) ou, no Canguru, a errada desconta. */
-export function regraDaEntregaDoRealizador(simulado: Simulado): string {
-  return ehCanguru(simulado)
-    ? 'No Canguru, a errada tira um quarto dos pontos da questão: só arrisque se tiver descartado alternativas.'
-    : 'Aqui, errar não desconta: nas que faltam, risque o que não faz sentido e escolha entre as que sobram.'
-}
-
 // ── Quem vê o seu resumo ──────────────────────────────────────────────────────────────────
 
 /** "Só você" (o padrão: nada é criado) ou um link para quem acompanha, com ou sem o processo. */
@@ -510,9 +537,9 @@ export const NIVEIS_DO_RESUMO: readonly (readonly [NivelDoResumo, string, string
     'O link leva também como você conferiu, as estimativas, a calculadora, a consulta e por que pulou.',
   ],
 ]
-export function textoDoNivelDoResumo(nivel: NivelDoResumo): string {
+export function textoDoNivelDoResumo(nivel: NivelDoResumo, computacao = false): string {
   const texto = NIVEIS_DO_RESUMO.find(([id]) => id === nivel)?.[2] ?? ''
-  return `${texto} Dá para mudar depois.`
+  return `${computacao ? semEstimativaNemCalculadora(texto) : texto} Dá para mudar depois.`
 }
 export const SEM_LINK_AGORA = 'Não deu para gerar o link agora. Tente de novo.'
 export const SEM_DESFAZER_AGORA = 'Não deu para desfazer o link agora. Tente de novo.'

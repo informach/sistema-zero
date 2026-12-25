@@ -615,27 +615,26 @@
   ],
   [
     {
-      "q": "O problema pede os juros; a pessoa respondeu o montante. Qual revisão resolve o tipo de erro?",
-      "a": 2,
+      "q": "Uma pessoa teve renda de R$ 40.000 no ano e tem R$ 9.000 de gastos aceitos. No modelo simplificado, o desconto é de 20% da renda. Qual modelo desconta mais?",
+      "a": 1,
       "opts": [
-        "Somar todos os dados novamente, sem ler a pergunta.",
-        "Trocar a letra sem rever a conta.",
-        "Separar capital e juros e responder à grandeza pedida."
+        "O simplificado, por R$ 1.000.",
+        "O completo, por R$ 1.000.",
+        "Os dois descontam o mesmo."
       ],
-      "why": "A resposta precisa ter significado e unidade coerentes com o pedido.",
+      "why": "20% de R$ 40.000 são R$ 8.000. Os R$ 9.000 passam desse valor em R$ 1.000.",
       "unit": "",
       "rubric": []
     },
     {
-      "q": "O problema pede os juros; a pessoa respondeu o montante. Qual revisão resolve o tipo de erro? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
-      "a": "Separar capital e juros e responder à grandeza pedida.",
+      "q": "Uma pessoa teve renda de R$ 40.000 no ano e tem R$ 9.000 de gastos aceitos. No modelo simplificado, o desconto é de 20% da renda. Qual modelo desconta mais? Explique a escolha e diga o que faria você trocar de modelo.",
+      "a": "O completo desconta R$ 1.000 a mais. Com menos de R$ 8.000 de gastos aceitos, o simplificado passaria a descontar mais.",
       "opts": [],
-      "why": "A resposta precisa ter significado e unidade coerentes com o pedido.",
+      "why": "20% de R$ 40.000 são R$ 8.000. Os R$ 9.000 passam desse valor em R$ 1.000.",
       "unit": "",
       "rubric": [
-        "Relacionar a resposta aos dados ou às funções explicadas.",
-        "Apontar uma condição pertinente que alteraria a análise; não basta trocar nomes.",
-        "Distinguir o que a situação informa daquilo que não permite concluir."
+        "Comparar os 20% da renda com a soma dos gastos aceitos.",
+        "Dizer uma mudança na renda ou nos gastos que trocaria a escolha."
       ]
     }
   ],
@@ -693,27 +692,22 @@
   ],
   [
     {
-      "q": "Uma pessoa pode sacar hoje, mas o crédito do rendimento tem data própria. Conseguir sacar prova que todo rendimento do ciclo já foi recebido?",
-      "a": 2,
-      "opts": [
-        "O hábito de poupar obriga usar uma caderneta.",
-        "Liquidez garante todo rendimento de um ciclo incompleto.",
-        "Não. Acesso ao recurso e momento do rendimento são aspectos diferentes."
-      ],
-      "why": "Poder retirar não significa receber integralmente um ciclo ainda não encerrado.",
-      "unit": "",
+      "q": "Uma dívida de R$ 1.500 tem juros de 8% ao mês. Quanto a pessoa precisa pagar por mês só para a dívida não crescer?",
+      "a": 120,
+      "opts": [],
+      "why": "8% de R$ 1.500 são R$ 120. Quem paga só isso cobre os juros, e a dívida fica parada.",
+      "unit": "reais",
       "rubric": []
     },
     {
-      "q": "Uma pessoa pode sacar hoje, mas o crédito do rendimento tem data própria. Conseguir sacar prova que todo rendimento do ciclo já foi recebido? Explique qual dado ou função sustenta a resposta desta situação.",
-      "a": "Poder retirar não significa receber integralmente um ciclo ainda não encerrado.",
+      "q": "Uma dívida de R$ 1.500 tem juros de 8% ao mês. Quanto a pessoa precisa pagar por mês só para a dívida não crescer? Explique o que acontece quando o pagamento é um pouco maior.",
+      "a": "R$ 120 cobrem os juros. O que passar disso diminui a dívida, e os juros do mês seguinte ficam menores.",
       "opts": [],
-      "why": "Uma pessoa pode sacar hoje, mas o crédito do rendimento tem data própria. Conseguir sacar prova que todo rendimento do ciclo já foi recebido? Não. Acesso ao recurso e momento do rendimento são aspectos diferentes.",
+      "why": "8% de R$ 1.500 são R$ 120. Quem paga só isso cobre os juros, e a dívida fica parada.",
       "unit": "",
       "rubric": [
-        "Conservar a diferença de função ou condição ensinada.",
-        "Usar os dados do caso, com quadro disponível no estudo.",
-        "Aceitar demonstração ou fala sem exigir memorização de siglas."
+        "Calcular os juros de um mês.",
+        "Explicar que só a parte acima dos juros diminui a dívida."
       ]
     }
   ],
@@ -849,27 +843,27 @@
   ],
   [
     {
-      "q": "Uma ação e um CDB aparecem no mesmo aplicativo. Isso demonstra que os dois recebem a mesma garantia ordinária?",
+      "q": "Uma dívida tem 10 parcelas de R$ 260. Outro banco oferece 12 parcelas de R$ 230, sem tarifa. A troca deixa a dívida mais barata?",
       "a": 1,
       "opts": [
-        "Um logotipo elimina qualquer limite de cobertura.",
-        "Não. A cobertura depende do produto, da instituição e das regras.",
-        "Tudo que aparece no aplicativo de banco tem FGC."
+        "Sim. A parcela cai R$ 30.",
+        "Não. O total sobe de R$ 2.600 para R$ 2.760.",
+        "Sim. O total cai R$ 160."
       ],
-      "why": "O canal de venda não transforma toda aplicação em produto coberto pelo FGC.",
+      "why": "10 vezes R$ 260 dá R$ 2.600. 12 vezes R$ 230 dá R$ 2.760. A parcela menor veio com mais meses.",
       "unit": "",
       "rubric": []
     },
     {
-      "q": "Uma ação e um CDB aparecem no mesmo aplicativo. Isso demonstra que os dois recebem a mesma garantia ordinária? Explique qual dado ou função sustenta a resposta desta situação.",
-      "a": "O canal de venda não transforma toda aplicação em produto coberto pelo FGC.",
+      "q": "Um consignado costuma ter juros menores que os do cartão. Explique por que isso acontece e diga um cuidado antes de assinar.",
+      "a": "A parcela sai direto do salário, e o banco corre menos risco de não receber. Por isso, sobra menos salário no mês até o fim do contrato.",
       "opts": [],
-      "why": "Uma ação e um CDB aparecem no mesmo aplicativo. Isso demonstra que os dois recebem a mesma garantia ordinária? Não. A cobertura depende do produto, da instituição e das regras.",
+      "why": "O juro menor tem um preço: o desconto vem todo mês, mesmo quando aparece um imprevisto.",
       "unit": "",
       "rubric": [
-        "Conservar a diferença de função ou condição ensinada.",
-        "Usar os dados do caso, com quadro disponível no estudo.",
-        "Aceitar demonstração ou fala sem exigir memorização de siglas."
+        "Ligar o juro menor ao desconto direto no salário.",
+        "Dizer que o salário fica menor durante todo o contrato.",
+        "Citar um cuidado, como comparar o custo total ou guardar uma reserva."
       ]
     }
   ],
@@ -953,7 +947,7 @@
   ],
   [
     {
-      "q": "Num cenário fictício com meta Selic de 8% ao ano, qual é a referência adicional anual correspondente a 70% dessa meta, antes da mensalização e da TR? Responda em porcentagem ao ano, sem calcular a taxa mensal.",
+      "q": "Num cenário fictício com meta Selic de 8% ao ano, qual é a referência adicional anual correspondente a 70% dessa meta, antes de passar para o mês e de somar a TR? Responda em porcentagem ao ano, sem calcular a taxa mensal.",
       "a": 5.6,
       "opts": [],
       "why": "70% de 8% = 0,70 × 8% = 5,6% ao ano. Isso ainda não é a taxa mensal creditada: respeite o período e a composição com a TR.",
@@ -961,7 +955,7 @@
       "rubric": []
     },
     {
-      "q": "Num cenário fictício com meta Selic de 8% ao ano, qual é a referência adicional anual correspondente a 70% dessa meta, antes da mensalização e da TR? Responda em porcentagem ao ano, sem calcular a taxa mensal. Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga uma condição que precisaria ser conferida em outro caso.",
+      "q": "Num cenário fictício com meta Selic de 8% ao ano, qual é a referência adicional anual correspondente a 70% dessa meta, antes de passar para o mês e de somar a TR? Responda em porcentagem ao ano, sem calcular a taxa mensal. Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga uma condição que precisaria ser conferida em outro caso.",
       "a": "70% de 8% = 0,70 × 8% = 5,6% ao ano. Isso ainda não é a taxa mensal creditada: respeite o período e a composição com a TR.",
       "opts": [],
       "why": "70% de 8% = 0,70 × 8% = 5,6% ao ano. Isso ainda não é a taxa mensal creditada: respeite o período e a composição com a TR.",
@@ -974,22 +968,22 @@
   ],
   [
     {
-      "q": "Uma pessoa fictícia tem R$ 180.000 em CDB e R$ 90.000 em RDB elegíveis no mesmo conglomerado. Neste modelo, as demais condições estão atendidas e o teto global não foi usado. Qual parcela da soma está dentro do limite ordinário de R$ 250.000?",
-      "a": 250000,
+      "q": "Uma pessoa com salário de R$ 2.400 sai do emprego com 6 meses de décimo terceiro para receber. Quanto é essa parte, antes dos descontos?",
+      "a": 1200,
       "opts": [],
-      "why": "Os créditos somam R$ 270.000. O teto ordinário informado limita a parcela coberta deste modelo a R$ 250.000; R$ 20.000 excedem esse teto. Não se trata de promessa de prazo de pagamento.",
+      "why": "R$ 2.400 dividido por 12 dá R$ 200. 6 vezes R$ 200 dá R$ 1.200.",
       "unit": "reais",
       "rubric": []
     },
     {
-      "q": "Uma pessoa fictícia tem R$ 180.000 em CDB e R$ 90.000 em RDB elegíveis no mesmo conglomerado. Neste modelo, as demais condições estão atendidas e o teto global não foi usado. Qual parcela da soma está dentro do limite ordinário de R$ 250.000? Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga uma condição que precisaria ser conferida em outro caso.",
-      "a": "Os créditos somam R$ 270.000. O teto ordinário informado limita a parcela coberta deste modelo a R$ 250.000; R$ 20.000 excedem esse teto. Não se trata de promessa de prazo de pagamento.",
+      "q": "Uma pessoa com salário de R$ 2.400 sai do emprego com 6 meses de décimo terceiro para receber. Quanto é essa parte, antes dos descontos? Explique por que as férias dela podem contar um número diferente de meses.",
+      "a": "O décimo terceiro recomeça em janeiro. As férias contam a partir do dia em que a pessoa entrou na empresa.",
       "opts": [],
-      "why": "Os créditos somam R$ 270.000. O teto ordinário informado limita a parcela coberta deste modelo a R$ 250.000; R$ 20.000 excedem esse teto. Não se trata de promessa de prazo de pagamento.",
+      "why": "R$ 2.400 dividido por 12 dá R$ 200. 6 vezes R$ 200 dá R$ 1.200.",
       "unit": "",
       "rubric": [
-        "Usar a regra e os dados do caso.",
-        "Distinguir referência, período ou agrupamento; não repetir só o número."
+        "Dizer que o décimo terceiro conta só os meses do ano.",
+        "Dizer que as férias contam a partir da contratação."
       ]
     }
   ],

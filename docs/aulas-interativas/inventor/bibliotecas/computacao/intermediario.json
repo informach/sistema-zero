@@ -8,7 +8,12 @@
     "slug": "computacao-inventor-intermediario",
     "title": "Computação • Inventor • Intermediário",
     "description": "Missão Órbita para 11 e 12 anos. Depure um jogo, programe buscas, explore redes, recupere arquivos e pratique segurança e convivência digital.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Missão Órbita",
+      "invitation": "Ache a falha do jogo, proteja a conta e descubra o que há por dentro da internet.",
+      "label": "Computação · 2 de 3"
+    }
   },
   "activities": [
     {
@@ -556,7 +561,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Ligue Caio a Duda para unir os dois grupos. Depois marque o grau de Caio, ou seja, quantos vizinhos diretos ele tem.",
+        "startingInstructions": "Ligue Helena a Júlio para unir os dois grupos. Depois marque o grau da Helena, ou seja, quantos vizinhos diretos ela tem.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -597,9 +602,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos vizinhos? Ligue Caio a Duda para unir os dois grupos. Depois marque o grau de Caio, ou seja, quantos vizinhos diretos ele tem.",
+                    "prompt": "Quantos vizinhos? Ligue Helena a Júlio para unir os dois grupos. Depois marque o grau da Helena, ou seja, quantos vizinhos diretos ela tem.",
                     "hints": [
-                      "Toque nos dois nomes para criar a ligação. Para achar o grau, conte só as linhas que chegam a Caio."
+                      "Toque nos dois nomes para criar a ligação. Para achar o grau, conte só as linhas que chegam à Helena."
                     ],
                     "kind": "choice",
                     "config": {
@@ -610,7 +615,7 @@
                         },
                         {
                           "id": "degree",
-                          "label": "Ligar Caio e Duda e contar três vizinhos de Caio"
+                          "label": "Ligar Helena e Júlio e contar três vizinhos da Helena"
                         },
                         {
                           "id": "neighbors",
@@ -621,10 +626,10 @@
                     "solution": {
                       "answerId": "degree",
                       "feedbackByChoiceId": {
-                        "edge": "Toque nos dois nomes para criar a ligação. Para achar o grau, conte só as linhas que chegam a Caio.",
-                        "neighbors": "Toque nos dois nomes para criar a ligação. Para achar o grau, conte só as linhas que chegam a Caio."
+                        "edge": "Toque nos dois nomes para criar a ligação. Para achar o grau, conte só as linhas que chegam à Helena.",
+                        "neighbors": "Toque nos dois nomes para criar a ligação. Para achar o grau, conte só as linhas que chegam à Helena."
                       },
-                      "explanation": "Caio tem três vizinhos diretos. A nova ligação também permite alcançar quem está no outro grupo."
+                      "explanation": "Helena tem três vizinhos diretos. A nova ligação também permite alcançar quem está no outro grupo."
                     }
                   }
                 },
@@ -633,33 +638,33 @@
               },
               {
                 "key": "rodada-2",
-                "title": "Uma mensagem para Eva",
+                "title": "Uma mensagem para o Zappy",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma mensagem para Eva Toque nos nomes para levar uma mensagem de Ana até Eva usando o menor número de ligações.",
+                    "prompt": "Uma mensagem para o Zappy Toque nos nomes para levar uma mensagem da Debinha até o Zappy usando o menor número de ligações.",
                     "hints": [
-                      "Siga as linhas. Observe se é preciso passar por Beto antes de chegar a Caio."
+                      "Siga as linhas. Observe se é preciso passar por Dedé antes de chegar à Helena."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "shortest",
-                          "label": "Ana → Caio → Duda → Eva"
+                          "label": "Debinha → Helena → Júlio → Zappy"
                         },
                         {
                           "id": "detour",
-                          "label": "Fazer um desvio por Beto ou Fábio"
+                          "label": "Fazer um desvio por Dedé ou Robô"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "shortest",
                       "feedbackByChoiceId": {
-                        "detour": "Siga as linhas. Observe se é preciso passar por Beto antes de chegar a Caio."
+                        "detour": "Siga as linhas. Observe se é preciso passar por Dedé antes de chegar à Helena."
                       },
                       "explanation": "O caminho mais curto usa três ligações. Um caminho pode passar por vários vértices sem precisar visitar todos."
                     }
@@ -689,11 +694,11 @@
                         },
                         {
                           "id": "bridge",
-                          "label": "Retirar Caio – Duda e prever dois grupos"
+                          "label": "Retirar Helena – Júlio e prever dois grupos"
                         },
                         {
                           "id": "prediction",
-                          "label": "Retirar Caio – Duda e prever outra quantidade"
+                          "label": "Retirar Helena – Júlio e prever outra quantidade"
                         }
                       ]
                     },
@@ -703,7 +708,7 @@
                         "linked": "Se houver outro caminho entre as pontas, a rede continuará unida. Procure a ligação que não tem desvio.",
                         "prediction": "Se houver outro caminho entre as pontas, a rede continuará unida. Procure a ligação que não tem desvio."
                       },
-                      "explanation": "A ligação entre Caio e Duda era a única passagem. Ao retirá-la, a rede ficou com dois componentes, cada um conectado por dentro."
+                      "explanation": "A ligação entre Helena e Júlio era a única passagem. Ao retirá-la, a rede ficou com dois componentes, cada um conectado por dentro."
                     }
                   }
                 },
@@ -929,7 +934,7 @@
                         },
                         {
                           "id": "restored",
-                          "label": "Extrair, abrir a rota de Iara e identificar a cratera Azul"
+                          "label": "Extrair, abrir a rota da Debinha e identificar a cratera Azul"
                         }
                       ]
                     },
@@ -938,7 +943,7 @@
                       "feedbackByChoiceId": {
                         "wrong": "Extraia a cópia da nuvem. Abra rota.txt e compare o campo de autoria com o texto recuperado."
                       },
-                      "explanation": "A versão recuperada é de Iara e leva à cratera Azul. A cópia preservou o conteúdo e os metadados."
+                      "explanation": "A versão recuperada é da Debinha e leva à cratera Azul. A cópia preservou o conteúdo e os metadados."
                     }
                   }
                 },
@@ -1007,7 +1012,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Experimenta a revogação de uma sessão e a ativação de uma segunda etapa.",
+            "statement": "Encerra uma sessão, escolhe uma senha difícil de adivinhar e ativa a segunda etapa.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1114,9 +1119,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Revise os acessos Proteja a conta simulada. Mantenha só o tablet da equipe conectado e exija uma confirmação nas próximas entradas.",
+                    "prompt": "Revise os acessos Proteja a conta do jogo. Deixe conectado só o tablet da equipe, escolha uma senha difícil de adivinhar e ative as duas etapas.",
                     "hints": [
-                      "Encerrar uma sessão retira o acesso atual. A segunda etapa protege entradas futuras. Faça as duas coisas."
+                      "Compare cada senha com o perfil público. Lembre também: se uma senha vaza em um jogo, ela pode ser testada em outro."
                     ],
                     "kind": "choice",
                     "config": {
@@ -1127,21 +1132,21 @@
                         },
                         {
                           "id": "secured",
-                          "label": "Manter apenas o tablet e ativar duas etapas"
+                          "label": "Manter apenas o tablet, criar uma senha difícil e ativar duas etapas"
                         },
                         {
                           "id": "password",
-                          "label": "Depender apenas da senha"
+                          "label": "Usar uma senha fácil ou repetida, ou ficar sem duas etapas"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "secured",
                       "feedbackByChoiceId": {
-                        "session": "Encerrar uma sessão retira o acesso atual. A segunda etapa protege entradas futuras. Faça as duas coisas.",
-                        "password": "Encerrar uma sessão retira o acesso atual. A segunda etapa protege entradas futuras. Faça as duas coisas."
+                        "session": "Compare cada senha com o perfil público. Lembre também: se uma senha vaza em um jogo, ela pode ser testada em outro.",
+                        "password": "Compare cada senha com o perfil público. Lembre também: se uma senha vaza em um jogo, ela pode ser testada em outro."
                       },
-                      "explanation": "A sessão estranha foi encerrada e a verificação extra ficou ativa. A equipe manteve o próprio acesso."
+                      "explanation": "O aparelho desconhecido saiu. A senha nova não usa dados do perfil e só vale aqui. Com as duas etapas, saber a senha não basta para entrar."
                     }
                   }
                 },
@@ -1339,7 +1344,7 @@
                       "feedbackByChoiceId": {
                         "other": "Uma crítica ao desenho pode ajudar. Procure momentos que expõem a pessoa, continuam depois de um pedido para parar e causam sofrimento."
                       },
-                      "explanation": "A exposição de Lia continuou mesmo depois do pedido para parar. A repetição e o constrangimento são sinais de cyberbullying."
+                      "explanation": "A exposição da Debinha continuou mesmo depois do pedido para parar. A repetição e o constrangimento são sinais de cyberbullying."
                     }
                   }
                 },
@@ -1354,7 +1359,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Apoie sem espalhar Prepare uma resposta de apoio a Lia. Simule o envio e confira quem receberia a mensagem.",
+                    "prompt": "Apoie sem espalhar Prepare uma resposta de apoio à Debinha. Simule o envio e confira quem receberia a mensagem.",
                     "hints": [
                       "Fale em particular, acolha a pessoa e ofereça companhia. Encaminhar o conteúdo para mais gente pode ampliar o dano."
                     ],
@@ -1367,7 +1372,7 @@
                         },
                         {
                           "id": "blame",
-                          "label": "Responsabilizar Lia"
+                          "label": "Responsabilizar a Debinha"
                         },
                         {
                           "id": "support",
@@ -1381,7 +1386,7 @@
                         "public": "Fale em particular, acolha a pessoa e ofereça companhia. Encaminhar o conteúdo para mais gente pode ampliar o dano.",
                         "blame": "Fale em particular, acolha a pessoa e ofereça companhia. Encaminhar o conteúdo para mais gente pode ampliar o dano."
                       },
-                      "explanation": "A mensagem ficou só com Lia. Você ofereceu apoio sem responsabilizá-la nem repetir a imagem."
+                      "explanation": "A mensagem ficou só com a Debinha. Você ofereceu apoio sem responsabilizá-la nem repetir a imagem."
                     }
                   }
                 },
@@ -1396,9 +1401,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma decisão em grupo Compare as ideias de Davi e Mel. Escolha por onde começar, justifique e combine a próxima ação.",
+                    "prompt": "Uma decisão em grupo Compare as ideias do Dedé e de outra pessoa da turma. Escolha por onde começar, justifique e combine a próxima ação.",
                     "hints": [
-                      "Acolher Lia e pedir ajuda podem acontecer em qualquer ordem. Compartilhar a imagem com a turma aumenta a exposição."
+                      "Acolher a Debinha e pedir ajuda podem acontecer em qualquer ordem. Compartilhar a imagem com a turma aumenta a exposição."
                     ],
                     "kind": "choice",
                     "config": {
@@ -1420,10 +1425,10 @@
                     "solution": {
                       "answerId": "protect",
                       "feedbackByChoiceId": {
-                        "spread": "Acolher Lia e pedir ajuda podem acontecer em qualquer ordem. Compartilhar a imagem com a turma aumenta a exposição.",
-                        "reason": "Acolher Lia e pedir ajuda podem acontecer em qualquer ordem. Compartilhar a imagem com a turma aumenta a exposição."
+                        "spread": "Acolher a Debinha e pedir ajuda podem acontecer em qualquer ordem. Compartilhar a imagem com a turma aumenta a exposição.",
+                        "reason": "Acolher a Debinha e pedir ajuda podem acontecer em qualquer ordem. Compartilhar a imagem com a turma aumenta a exposição."
                       },
-                      "explanation": "Você escolheu apoiar Lia em particular e pedir ajuda pelo canal oficial. Se a imagem continuar circulando, procure um adulto de confiança."
+                      "explanation": "Você escolheu apoiar a Debinha em particular e pedir ajuda pelo canal oficial. Se a imagem continuar circulando, procure um adulto de confiança."
                     }
                   }
                 },
@@ -1456,6 +1461,476 @@
               "status": "reviewed",
               "rationale": "Leia o caso fictício. Discuta o efeito de uma denúncia reservada e de uma resposta pública. Não peça experiências pessoais. Se houver uma situação real, procure um adulto de confiança.",
               "objective": "Reconhecer o cyberbullying, apoiar a pessoa em particular e justificar no caso simulado como buscar ajuda sem ampliar a exposição.",
+              "prerequisites": [
+                "Ler instruções curtas, comparar informações e somar números naturais pequenos."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-inventor-intermediario-internet",
+      "contentVersion": 1,
+      "content": {
+        "title": "Por dentro da internet",
+        "description": "Seguir um pedido do aparelho ao servidor, corrigir um endereço errado e usar testes para achar a parte da internet que falhou.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Seguir um pedido do aparelho ao servidor, corrigir um endereço errado e usar testes para achar a parte da internet que falhou.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Ordena aparelho, roteador, provedor e servidor no caminho de um pedido.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Descobre que um endereço errado leva a outro servidor e corrige antes de digitar qualquer dado.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Compara três testes e localiza a falha no servidor do site.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF69CO10",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Dedé abriu um site de jogos no tablet. Ponha as partes na ordem em que o pedido passa, do tablet até o site.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Uma primeira ideia de como a internet é montada: aparelho, roteador de casa, provedor e servidor. O estudante segue um pedido, vê o que acontece com um endereço errado e usa testes para achar a parte que falhou. Os sites são inventados.",
+          "Quando um site não abre, que testes ajudam a descobrir onde está o problema?"
+        ],
+        "professionalGuidance": [
+          "Seguir um pedido do aparelho ao servidor, corrigir um endereço errado e usar testes para achar a parte da internet que falhou.",
+          "Uma primeira ideia de como a internet é montada: aparelho, roteador de casa, provedor e servidor. O estudante segue um pedido, vê o que acontece com um endereço errado e usa testes para achar a parte que falhou. Os sites são inventados.",
+          "Quando um site não abre, que testes ajudam a descobrir onde está o problema?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Missão Órbita",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O caminho do pedido",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O caminho do pedido Dedé abriu um site de jogos no tablet. Ponha as partes na ordem em que o pedido passa, do tablet até o site.",
+                    "hints": [
+                      "O pedido sai do aparelho e passa primeiro pelo que fica dentro de casa."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Deixar um passo fora do lugar"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Pôr os passos na ordem que funciona no teste"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "O pedido sai do aparelho e passa primeiro pelo que fica dentro de casa."
+                      },
+                      "explanation": "O pedido saiu do tablet, passou pelo roteador e pelo provedor e chegou ao servidor, o computador onde o site fica guardado."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Uma letra a menos",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma letra a menos Debinha queria abrir jogos.exemplo e digitou jogo.exemplo. Para onde vai o pedido, e o que ela faz agora?",
+                    "hints": [
+                      "Procure na lista o endereço igual ao que foi digitado, letra por letra."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Servidor C · Corrige o endereço e abre de novo"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Procure na lista o endereço igual ao que foi digitado, letra por letra."
+                      },
+                      "explanation": "O pedido foi para o servidor C, de outro dono. A internet segue o endereço que foi digitado. Debinha corrigiu a letra e chegou ao site certo."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Só um site não abre",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Só um site não abre O site de jogos não abre no tablet. Faça os três testes. Em que parte está a falha?",
+                    "hints": [
+                      "Risque da lista as partes por onde um pedido passou e funcionou. O que sobrou?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "No tablet"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "No roteador de casa"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "No provedor"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "No servidor do site de jogos"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Risque da lista as partes por onde um pedido passou e funcionou. O que sobrou?",
+                        "opcao-2": "Risque da lista as partes por onde um pedido passou e funcionou. O que sobrou?",
+                        "opcao-3": "Risque da lista as partes por onde um pedido passou e funcionou. O que sobrou?"
+                      },
+                      "explanation": "Os outros sites passam pelo mesmo roteador e pelo mesmo provedor, e abrem. A falha está no servidor do site de jogos."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Uma primeira ideia de como a internet é montada: aparelho, roteador de casa, provedor e servidor. O estudante segue um pedido, vê o que acontece com um endereço errado e usa testes para achar a parte que falhou. Os sites são inventados.",
+              "objective": "Seguir um pedido do aparelho ao servidor, corrigir um endereço errado e usar testes para achar a parte da internet que falhou.",
+              "prerequisites": [
+                "Ler instruções curtas, comparar informações e somar números naturais pequenos."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-inventor-intermediario-paralelo",
+      "contentVersion": 1,
+      "content": {
+        "title": "Duas tarefas ao mesmo tempo",
+        "description": "Comparar o tempo de uma e de duas máquinas, prever a espera por uma impressora dividida e juntar as partes de um vídeo.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Comparar o tempo de uma e de duas máquinas, prever a espera por uma impressora dividida e juntar as partes de um vídeo.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Calcula 12 segundos para uma máquina e 6 segundos para duas que trabalham ao mesmo tempo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Reconhece que duas tarefas disputam a mesma impressora e calcula a espera: a última acaba aos 8 segundos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Junta as quatro partes do vídeo pela numeração, mesmo que tenham ficado prontas fora de ordem.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF69CO09",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "O clube vai aplicar um filtro em 6 fotos. Cada foto leva 2 segundos. Quanto tempo leva com uma máquina? E com duas trabalhando ao mesmo tempo?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Uma primeira ideia de trabalho em paralelo: dividir as fotos entre duas máquinas, esperar quando só há uma impressora e juntar as partes prontas na ordem certa. Os tempos são inventados e valem só para este caso.",
+          "Que tarefa do seu dia dá para dividir entre duas pessoas? E qual precisa esperar a outra acabar?"
+        ],
+        "professionalGuidance": [
+          "Comparar o tempo de uma e de duas máquinas, prever a espera por uma impressora dividida e juntar as partes de um vídeo.",
+          "Uma primeira ideia de trabalho em paralelo: dividir as fotos entre duas máquinas, esperar quando só há uma impressora e juntar as partes prontas na ordem certa. Os tempos são inventados e valem só para este caso.",
+          "Que tarefa do seu dia dá para dividir entre duas pessoas? E qual precisa esperar a outra acabar?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Missão Órbita",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Seis fotos, duas máquinas",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Seis fotos, duas máquinas O clube vai aplicar um filtro em 6 fotos. Cada foto leva 2 segundos. Quanto tempo leva com uma máquina? E com duas trabalhando ao mesmo tempo?",
+                    "hints": [
+                      "Com uma máquina, as fotos ficam em fila. Com duas, cada máquina cuida de metade das fotos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "12 segundos · 6 segundos"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Com uma máquina, as fotos ficam em fila. Com duas, cada máquina cuida de metade das fotos."
+                      },
+                      "explanation": "Uma máquina levou 12 segundos. Duas máquinas fizeram 3 fotos cada uma e acabaram em 6 segundos."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Uma impressora só",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma impressora só As máquinas A e B mandaram uma foto para a mesma impressora. O pedido de B chegou primeiro. Cada impressão leva 4 segundos. Quem espera, e quando a última foto fica pronta?",
+                    "hints": [
+                      "A impressora faz uma foto por vez. A segunda só começa quando a primeira acaba."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "A máquina A · 8 segundos"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "A impressora faz uma foto por vez. A segunda só começa quando a primeira acaba."
+                      },
+                      "explanation": "B imprimiu de 0 a 4 segundos. A esperou e imprimiu de 4 a 8. Duas máquinas ajudam pouco quando dividem uma impressora só."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Juntar as partes",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Juntar as partes Duas máquinas aplicaram o filtro no vídeo do foguete. As partes ficaram prontas fora de ordem. Monte o vídeo com o filtro, da parte 1 à parte 4.",
+                    "hints": [
+                      "O número diz o lugar de cada parte no vídeo. Veja também se a parte já tem o filtro."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Deixar um passo fora do lugar"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Pôr os passos na ordem que funciona no teste"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "O número diz o lugar de cada parte no vídeo. Veja também se a parte já tem o filtro."
+                      },
+                      "explanation": "O número recompôs o vídeo. Não importa qual máquina acabou primeiro."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Uma primeira ideia de trabalho em paralelo: dividir as fotos entre duas máquinas, esperar quando só há uma impressora e juntar as partes prontas na ordem certa. Os tempos são inventados e valem só para este caso.",
+              "objective": "Comparar o tempo de uma e de duas máquinas, prever a espera por uma impressora dividida e juntar as partes de um vídeo.",
               "prerequisites": [
                 "Ler instruções curtas, comparar informações e somar números naturais pequenos."
               ],

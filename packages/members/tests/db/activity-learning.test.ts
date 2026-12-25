@@ -33,7 +33,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       await h?.close()
     }, 30_000)
 
-    async function fixture(mode: 'practice' | 'assessment') {
+    async function fixture(
+      mode: 'practice' | 'assessment',
+      problemFamilyKey = 'sequencia-do-projeto',
+      kid = h.child(),
+    ) {
       const base = interactiveFixture()
       const sourceItemId = randomUUID()
       const publication = ActivityPublicationContentSchema.parse({
@@ -54,7 +58,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
             learning: {
               skillKey: 'sequencia',
               sourceItemId,
-              problemFamilyKey: 'sequencia-do-projeto',
+              problemFamilyKey,
               purpose: mode === 'assessment' ? 'assessment' : 'independent-practice',
               domain: 'common',
             },
@@ -78,7 +82,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         expectedVersion: library.version,
         action: 'publish',
       })
-      const kid = h.child()
       await h.grantLibrary(library.id, kid.profileId)
       const listed = await h.call(h.studentHeaders(kid), 'GET', '/members/activity-libraries')
       const license = LearnerLibraryPageSchema.parse(listed.body).items.find(
@@ -229,6 +232,30 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         accessSupportedResponses: 1,
         mastery: 'not_inferred',
       })
+    })
+
+    test('o jogo que treina, escrito na família da questão, não faz da prova uma prova nova', async () => {
+      const familia = 'simulado-construtor:mirim-2-fase-1'
+      const antes = await fixture('assessment', familia)
+      await antes.start()
+      const comTreino = await fixture('assessment', `${familia}:treino-intermediario-07`, antes.kid)
+      const [lista] = (await candidates(antes.kid, comTreino.library.id)).items
+      expect(lista?.novelty).toBe('practice')
+      await comTreino.start()
+      expect((await report(antes.kid)).assessments.items[0]?.novelty).toBe('practice')
+      const financas = 'simulado-construtor:educacao-financeira:avaliacao:peso-4'
+      const semMissao = await fixture('assessment', financas, antes.kid)
+      await semMissao.start()
+      const comMissao = await fixture('assessment', `${financas}:missao-07`, antes.kid)
+      const [missao] = (await candidates(antes.kid, comMissao.library.id)).items
+      expect(missao?.novelty).toBe('practice')
+      const outra = await fixture(
+        'assessment',
+        'simulado-construtor:mirim-2-fase-2:treino-intermediario-07',
+        antes.kid,
+      )
+      const [nova] = (await candidates(antes.kid, outra.library.id)).items
+      expect(nova?.novelty).toBe('fresh')
     })
 
     test('erro seguido de acerto e nova tentativa não vira primeiro acerto independente', async () => {

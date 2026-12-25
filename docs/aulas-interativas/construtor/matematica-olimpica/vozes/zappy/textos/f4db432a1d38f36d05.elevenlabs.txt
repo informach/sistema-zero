@@ -1,0 +1,1 @@
+[engaging, conversational voice] Uma senha usa os algarismos 0, 5 e 6, sem repetir nenhum. Numa senha, o zero pode ficar na frente. Quantas senhas diferentes existem?

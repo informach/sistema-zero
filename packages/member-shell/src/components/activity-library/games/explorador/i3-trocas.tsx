@@ -13,18 +13,17 @@ import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { cn } from '../../../../lib/cn'
 import {
   em,
-  I3_COR,
   I3_NUNITO,
   I3_RETRATO,
   I3Botao,
   I3Cartas,
   I3Cena,
   I3Figura,
-  I3FiguraTexto,
   I3Quadro,
   I3Texto,
   useRetrato,
 } from './i3-pecas'
+import { usePedidoDaVez } from './pedido-da-vez'
 import type { ExploradorGameProps } from './tipos'
 
 /**
@@ -347,21 +346,6 @@ const listaFalada = (lista: readonly Peca[]) =>
     .map(([t, n]) => `${n === 1 ? umDe(t) : n} ${nomeDe(t, n)}`)
     .join(' e ')
 
-/** A fala do cartão em linhas curtas (a figura em pé do celular). */
-function quebrar(texto: string, max: number) {
-  const linhas: string[] = []
-  let linha = ''
-  for (const palavra of texto.split(' ')) {
-    const junto = linha ? `${linha} ${palavra}` : palavra
-    if (junto.length > max && linha) {
-      linhas.push(linha)
-      linha = palavra
-    } else linha = junto
-  }
-  if (linha) linhas.push(linha)
-  return linhas
-}
-
 // ── Medidas por formato (as de `L()` no protótipo) ──
 type Geo = Readonly<{
   W: number
@@ -540,6 +524,7 @@ export function TrocasGame({
   const dif = desenho ? (torto === 'L' ? 4 : torto === 'R' ? -4 : 0) : pesoEsq - play.direita
   const lados = exploradorTrocasLados(config, play)
   const sozinho = desenho && exploradorTrocasSozinho(config, play)
+  usePedidoDaVez(sozinho ? 'Quanto pesa um saco?' : null)
   const decidir = onDecide ?? onPlay
 
   // ── Objeto e brinquedo: trocar pela dica, pôr e tirar da direita ──
@@ -599,7 +584,7 @@ export function TrocasGame({
     onPlay(next)
     if (exploradorTrocasSozinho(config, next))
       onSay(
-        `Sobrou um saco sozinho. Do outro lado, ${lados.direita.cubos - (qual === 1 ? 1 : 0)} cubos. Quanto pesa um saco?`,
+        `Sobrou um saco sozinho. Do outro lado, ${lados.direita.cubos - (qual === 1 ? 1 : 0)} cubos.`,
       )
     else
       onSay(
@@ -994,12 +979,7 @@ export function TrocasGame({
         {balanca(g)}
         {desenho ? (
           sozinho ? (
-            <>
-              <I3Texto nunito tamanho={19} style={{ ...em(0, 236, g.W), textAlign: 'center' }}>
-                Quanto pesa um saco?
-              </I3Texto>
-              <div style={em(0, 268)}>{cartas(76, 76, 36, 8)}</div>
-            </>
+            <div style={em(0, 268)}>{cartas(76, 76, 36, 8)}</div>
           ) : (
             <div style={{ ...em(0, 240, g.W), display: 'flex', flexDirection: 'column', gap: 10 }}>
               <I3Botao
@@ -1035,25 +1015,12 @@ export function TrocasGame({
           <>
             {dica(0, 24, 24, 300, 150)}
             {dica(1, 24, 194, 300, 150)}
-            <I3Texto
-              nunito
-              tamanho={18}
-              cor={I3_COR.cinza}
-              style={{ ...em(28, 358, 300), fontWeight: 800, lineHeight: 1.25 }}
-            >
-              Toque numa peça da esquerda para trocar pela dica.
-            </I3Texto>
           </>
         )}
         {balanca(g)}
         {desenho ? (
           sozinho ? (
-            <>
-              <I3Texto nunito tamanho={22} style={em(24, 238, 300)}>
-                Quanto pesa um saco?
-              </I3Texto>
-              <div style={em(24, 280)}>{cartas(142, 100, 50, 16, 2)}</div>
-            </>
+            <div style={em(24, 280)}>{cartas(142, 100, 50, 16, 2)}</div>
           ) : (
             <div style={{ ...em(24, 38, 300), display: 'flex', flexDirection: 'column', gap: 18 }}>
               <I3Botao
@@ -1125,29 +1092,20 @@ export function figuraTrocas(config: Config): ReactNode {
   const empe = mini(108, 128, 0.5)
   return (
     <I3Figura
+      topo={[55, 81]}
       label={texto}
-      largo={
-        <>
-          <I3FiguraTexto linhas={[dicas.map(frase).join(' '), pergunta]} retrato={false} />
-          {largos.map((m, i) => (
-            // biome-ignore lint/suspicious/noArrayIndexKey: as três balancinhas, na ordem
-            <g key={i} transform={`translate(${18 + i * 369} 80)`}>
-              {m}
-            </g>
-          ))}
-        </>
-      }
-      retrato={
-        <>
-          <I3FiguraTexto linhas={quebrar(texto, 36)} retrato />
-          {empe.map((m, i) => (
-            // biome-ignore lint/suspicious/noArrayIndexKey: as três balancinhas, na ordem
-            <g key={i} transform={`translate(${3 + i * 114} 100)`}>
-              {m}
-            </g>
-          ))}
-        </>
-      }
+      largo={largos.map((m, i) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: as três balancinhas, na ordem
+        <g key={i} transform={`translate(${18 + i * 369} 80)`}>
+          {m}
+        </g>
+      ))}
+      retrato={empe.map((m, i) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: as três balancinhas, na ordem
+        <g key={i} transform={`translate(${3 + i * 114} 100)`}>
+          {m}
+        </g>
+      ))}
     />
   )
 }

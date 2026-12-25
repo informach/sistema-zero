@@ -55,9 +55,9 @@
       "atividade": "computacao-construtor-intermediario-paleta",
       "titulo": "Paleta em números",
       "bncc": ["EF04CO05"],
-      "rodadas": ["Leia os bits", "Acenda um pixel", "Misture uma nova cor"],
+      "rodadas": ["Letras em números", "Acenda um pixel", "Misture uma nova cor"],
       "evidencias": [
-        "Decodifica uma imagem binária.",
+        "Transforma uma palavra em números com a tabela de letras.",
         "Seleciona um pixel por coordenadas e mistura luzes.",
         "Produz uma cor pelo código RGB."
       ]
@@ -120,6 +120,18 @@
         "Relaciona aplicativo e dispositivo.",
         "Organiza a transferência de uso.",
         "Diferencia criação e gestão do equipamento."
+      ]
+    },
+    {
+      "numero": 11,
+      "atividade": "computacao-construtor-intermediario-bordado",
+      "titulo": "Bordado do robô",
+      "bncc": ["EF04CO03"],
+      "rodadas": ["Quantos pontos?", "Monte a fileira", "Conserte a escada"],
+      "evidencias": [
+        "Prevê o total de pontos de uma repetição dentro de outra.",
+        "Separa o que se repete na fileira do que acontece uma vez em cada fileira.",
+        "Encontra a ordem que ficou na repetição errada e corrige o programa."
       ]
     }
   ]

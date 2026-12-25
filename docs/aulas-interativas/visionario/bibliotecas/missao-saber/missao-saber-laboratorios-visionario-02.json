@@ -8,7 +8,12 @@
     "slug": "missao-saber-laboratorios-visionario",
     "title": "Missão Saber · Laboratórios · Visionário",
     "description": "Investigações de matemática com dois casos, previsão, montagens, observação e explicação. Anos e faixas seguem os vínculos da fonte e precisam de revisão editorial antes de publicar.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Laboratório das Grandes Ideias",
+      "invitation": "Uma hipótese, dois casos e a sua explicação para o que se repete.",
+      "label": "Matemática · laboratório"
+    }
   },
   "activities": [
     {
@@ -3487,7 +3492,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Resultados físicos e cores",
-        "description": "Probabilidade e simulação. Retire duas fichas. Qual é a probabilidade de sair exatamente uma R? Observe que resultados de cores podem ter probabilidades diferentes.",
+        "description": "Probabilidade e simulação. Retire duas fichas. Qual é a probabilidade de sair exatamente uma vermelha?",
         "objectives": [
           {
             "key": "investigar",
@@ -3520,7 +3525,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Retire duas fichas. Qual é a probabilidade de sair exatamente uma R? Observe que resultados de cores podem ter probabilidades diferentes.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Retire duas fichas. Qual é a probabilidade de sair exatamente uma vermelha?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3571,7 +3576,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Retire duas fichas. Qual é a probabilidade de sair exatamente uma R? Observe que resultados de cores podem ter probabilidades diferentes.",
+                    "prompt": "Retire duas fichas. Qual é a probabilidade de sair exatamente uma vermelha?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -3583,7 +3588,7 @@
                       },
                       "activity": {
                         "title": "Resultados físicos e cores",
-                        "prompt": "Retire duas fichas. Qual é a probabilidade de sair exatamente uma R? Observe que resultados de cores podem ter probabilidades diferentes.",
+                        "prompt": "Retire duas fichas. Qual é a probabilidade de sair exatamente uma vermelha?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3609,7 +3614,7 @@
                         },
                         "activity": {
                           "title": "Resultados físicos e cores",
-                          "prompt": "Retire duas fichas. Qual é a probabilidade de sair exatamente uma R? Observe que resultados de cores podem ter probabilidades diferentes.",
+                          "prompt": "Retire duas fichas. Qual é a probabilidade de sair exatamente uma vermelha?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3698,7 +3703,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Retire duas fichas. Qual é a probabilidade de sair exatamente uma R? Observe que resultados de cores podem ter probabilidades diferentes.",
+                    "prompt": "Retire duas fichas. Qual é a probabilidade de sair exatamente uma vermelha?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -3710,7 +3715,7 @@
                       },
                       "activity": {
                         "title": "Resultados físicos e cores",
-                        "prompt": "Retire duas fichas. Qual é a probabilidade de sair exatamente uma R? Observe que resultados de cores podem ter probabilidades diferentes.",
+                        "prompt": "Retire duas fichas. Qual é a probabilidade de sair exatamente uma vermelha?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3736,7 +3741,7 @@
                         },
                         "activity": {
                           "title": "Resultados físicos e cores",
-                          "prompt": "Retire duas fichas. Qual é a probabilidade de sair exatamente uma R? Observe que resultados de cores podem ter probabilidades diferentes.",
+                          "prompt": "Retire duas fichas. Qual é a probabilidade de sair exatamente uma vermelha?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3814,7 +3819,7 @@
               },
               "status": "reviewed",
               "rationale": "Coordena dois resultados sucessivos e distingue probabilidade de cada par físico da probabilidade de uma categoria de cores.",
-              "objective": "Investigar a situação proposta: Retire duas fichas. Qual é a probabilidade de sair exatamente uma R? Observe que resultados de cores podem ter probabilidades diferentes.",
+              "objective": "Investigar a situação proposta: Retire duas fichas. Qual é a probabilidade de sair exatamente uma vermelha?",
               "prerequisites": [
                 "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
               ],
@@ -3849,7 +3854,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Contar duplas para calcular chances",
-        "description": "Probabilidade e simulação. Sem reposição, duas fichas são escolhidas. Qual é a chance de ambas serem R? Compare os pares ordenados com as duplas sem ordem.",
+        "description": "Probabilidade e simulação. Duas fichas saem, e nenhuma volta para a urna. Qual é a chance de as duas serem vermelhas?",
         "objectives": [
           {
             "key": "investigar",
@@ -3882,7 +3887,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Sem reposição, duas fichas são escolhidas. Qual é a chance de ambas serem R? Compare os pares ordenados com as duplas sem ordem.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Duas fichas saem, e nenhuma volta para a urna. Qual é a chance de as duas serem vermelhas?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3933,7 +3938,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Sem reposição, duas fichas são escolhidas. Qual é a chance de ambas serem R? Compare os pares ordenados com as duplas sem ordem.",
+                    "prompt": "Duas fichas saem, e nenhuma volta para a urna. Qual é a chance de as duas serem vermelhas?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -3945,7 +3950,7 @@
                       },
                       "activity": {
                         "title": "Contar duplas para calcular chances",
-                        "prompt": "Sem reposição, duas fichas são escolhidas. Qual é a chance de ambas serem R? Compare os pares ordenados com as duplas sem ordem.",
+                        "prompt": "Duas fichas saem, e nenhuma volta para a urna. Qual é a chance de as duas serem vermelhas?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3971,7 +3976,7 @@
                         },
                         "activity": {
                           "title": "Contar duplas para calcular chances",
-                          "prompt": "Sem reposição, duas fichas são escolhidas. Qual é a chance de ambas serem R? Compare os pares ordenados com as duplas sem ordem.",
+                          "prompt": "Duas fichas saem, e nenhuma volta para a urna. Qual é a chance de as duas serem vermelhas?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4060,7 +4065,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Sem reposição, duas fichas são escolhidas. Qual é a chance de ambas serem R? Compare os pares ordenados com as duplas sem ordem.",
+                    "prompt": "Duas fichas saem, e nenhuma volta para a urna. Qual é a chance de as duas serem vermelhas?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -4072,7 +4077,7 @@
                       },
                       "activity": {
                         "title": "Contar duplas para calcular chances",
-                        "prompt": "Sem reposição, duas fichas são escolhidas. Qual é a chance de ambas serem R? Compare os pares ordenados com as duplas sem ordem.",
+                        "prompt": "Duas fichas saem, e nenhuma volta para a urna. Qual é a chance de as duas serem vermelhas?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4098,7 +4103,7 @@
                         },
                         "activity": {
                           "title": "Contar duplas para calcular chances",
-                          "prompt": "Sem reposição, duas fichas são escolhidas. Qual é a chance de ambas serem R? Compare os pares ordenados com as duplas sem ordem.",
+                          "prompt": "Duas fichas saem, e nenhuma volta para a urna. Qual é a chance de as duas serem vermelhas?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4176,7 +4181,7 @@
               },
               "status": "reviewed",
               "rationale": "Relaciona contagem ordenada e não ordenada ao mesmo evento e preserva o espaço amostral de retiradas sem reposição.",
-              "objective": "Investigar a situação proposta: Sem reposição, duas fichas são escolhidas. Qual é a chance de ambas serem R? Compare os pares ordenados com as duplas sem ordem.",
+              "objective": "Investigar a situação proposta: Duas fichas saem, e nenhuma volta para a urna. Qual é a chance de as duas serem vermelhas?",
               "prerequisites": [
                 "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
               ],
@@ -4211,7 +4216,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Pelo menos uma, pela união ou pelo complemento",
-        "description": "Probabilidade e simulação. Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.",
+        "description": "Probabilidade e simulação. Em duas retiradas, qual é a probabilidade de sair pelo menos uma vermelha?",
         "objectives": [
           {
             "key": "investigar",
@@ -4244,7 +4249,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Em duas retiradas, qual é a probabilidade de sair pelo menos uma vermelha?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4295,7 +4300,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.",
+                    "prompt": "Em duas retiradas, qual é a probabilidade de sair pelo menos uma vermelha?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -4307,7 +4312,7 @@
                       },
                       "activity": {
                         "title": "Pelo menos uma, pela união ou pelo complemento",
-                        "prompt": "Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.",
+                        "prompt": "Em duas retiradas, qual é a probabilidade de sair pelo menos uma vermelha?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4333,7 +4338,7 @@
                         },
                         "activity": {
                           "title": "Pelo menos uma, pela união ou pelo complemento",
-                          "prompt": "Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.",
+                          "prompt": "Em duas retiradas, qual é a probabilidade de sair pelo menos uma vermelha?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4422,7 +4427,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.",
+                    "prompt": "Em duas retiradas, qual é a probabilidade de sair pelo menos uma vermelha?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -4434,7 +4439,7 @@
                       },
                       "activity": {
                         "title": "Pelo menos uma, pela união ou pelo complemento",
-                        "prompt": "Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.",
+                        "prompt": "Em duas retiradas, qual é a probabilidade de sair pelo menos uma vermelha?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4460,7 +4465,7 @@
                         },
                         "activity": {
                           "title": "Pelo menos uma, pela união ou pelo complemento",
-                          "prompt": "Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.",
+                          "prompt": "Em duas retiradas, qual é a probabilidade de sair pelo menos uma vermelha?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4538,7 +4543,7 @@
               },
               "status": "reviewed",
               "rationale": "Compara estratégias por união e complementar, corrige interseções e verifica quando a independência pode ser usada.",
-              "objective": "Investigar a situação proposta: Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.",
+              "objective": "Investigar a situação proposta: Em duas retiradas, qual é a probabilidade de sair pelo menos uma vermelha?",
               "prerequisites": [
                 "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
               ],
@@ -4572,8 +4577,8 @@
       "key": "laboratorio.l13.condicional-arvore-tabela",
       "contentVersion": 3,
       "content": {
-        "title": "Sabemos que a primeira foi A",
-        "description": "Probabilidade e simulação. A primeira ficha foi A. Qual é a probabilidade de a segunda ser R? O denominador agora considera somente os caminhos que começam com A.",
+        "title": "Sabemos que a primeira foi azul",
+        "description": "Probabilidade e simulação. A primeira ficha foi azul. Qual é a probabilidade de a segunda ser vermelha?",
         "objectives": [
           {
             "key": "investigar",
@@ -4606,7 +4611,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "A primeira ficha foi A. Qual é a probabilidade de a segunda ser R? O denominador agora considera somente os caminhos que começam com A.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "A primeira ficha foi azul. Qual é a probabilidade de a segunda ser vermelha?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4657,7 +4662,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A primeira ficha foi A. Qual é a probabilidade de a segunda ser R? O denominador agora considera somente os caminhos que começam com A.",
+                    "prompt": "A primeira ficha foi azul. Qual é a probabilidade de a segunda ser vermelha?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -4668,8 +4673,8 @@
                         "variant": 0
                       },
                       "activity": {
-                        "title": "Sabemos que a primeira foi A",
-                        "prompt": "A primeira ficha foi A. Qual é a probabilidade de a segunda ser R? O denominador agora considera somente os caminhos que começam com A.",
+                        "title": "Sabemos que a primeira foi azul",
+                        "prompt": "A primeira ficha foi azul. Qual é a probabilidade de a segunda ser vermelha?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4694,8 +4699,8 @@
                           "variant": 1
                         },
                         "activity": {
-                          "title": "Sabemos que a primeira foi A",
-                          "prompt": "A primeira ficha foi A. Qual é a probabilidade de a segunda ser R? O denominador agora considera somente os caminhos que começam com A.",
+                          "title": "Sabemos que a primeira foi azul",
+                          "prompt": "A primeira ficha foi azul. Qual é a probabilidade de a segunda ser vermelha?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4784,7 +4789,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A primeira ficha foi A. Qual é a probabilidade de a segunda ser R? O denominador agora considera somente os caminhos que começam com A.",
+                    "prompt": "A primeira ficha foi azul. Qual é a probabilidade de a segunda ser vermelha?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -4795,8 +4800,8 @@
                         "variant": 0
                       },
                       "activity": {
-                        "title": "Sabemos que a primeira foi A",
-                        "prompt": "A primeira ficha foi A. Qual é a probabilidade de a segunda ser R? O denominador agora considera somente os caminhos que começam com A.",
+                        "title": "Sabemos que a primeira foi azul",
+                        "prompt": "A primeira ficha foi azul. Qual é a probabilidade de a segunda ser vermelha?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4821,8 +4826,8 @@
                           "variant": 1
                         },
                         "activity": {
-                          "title": "Sabemos que a primeira foi A",
-                          "prompt": "A primeira ficha foi A. Qual é a probabilidade de a segunda ser R? O denominador agora considera somente os caminhos que começam com A.",
+                          "title": "Sabemos que a primeira foi azul",
+                          "prompt": "A primeira ficha foi azul. Qual é a probabilidade de a segunda ser vermelha?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4900,7 +4905,7 @@
               },
               "status": "reviewed",
               "rationale": "Atualiza o espaço de possibilidades diante da informação sobre a primeira retirada.",
-              "objective": "Investigar a situação proposta: A primeira ficha foi A. Qual é a probabilidade de a segunda ser R? O denominador agora considera somente os caminhos que começam com A.",
+              "objective": "Investigar a situação proposta: A primeira ficha foi azul. Qual é a probabilidade de a segunda ser vermelha?",
               "prerequisites": [
                 "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
               ],
@@ -4935,7 +4940,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Resultado médio e resultado de uma rodada",
-        "description": "Probabilidade e simulação. Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.",
+        "description": "Probabilidade e simulação. Cada rodada retira duas fichas. O prêmio só sai se as duas forem vermelhas, e a entrada é paga sempre. Em média, quanto se ganha ou se perde por rodada, em reais?",
         "objectives": [
           {
             "key": "investigar",
@@ -4968,7 +4973,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Cada rodada retira duas fichas. O prêmio só sai se as duas forem vermelhas, e a entrada é paga sempre. Em média, quanto se ganha ou se perde por rodada, em reais?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5019,7 +5024,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.",
+                    "prompt": "Cada rodada retira duas fichas. O prêmio só sai se as duas forem vermelhas, e a entrada é paga sempre. Em média, quanto se ganha ou se perde por rodada, em reais?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -5031,7 +5036,7 @@
                       },
                       "activity": {
                         "title": "Resultado médio e resultado de uma rodada",
-                        "prompt": "Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.",
+                        "prompt": "Cada rodada retira duas fichas. O prêmio só sai se as duas forem vermelhas, e a entrada é paga sempre. Em média, quanto se ganha ou se perde por rodada, em reais?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5057,7 +5062,7 @@
                         },
                         "activity": {
                           "title": "Resultado médio e resultado de uma rodada",
-                          "prompt": "Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.",
+                          "prompt": "Cada rodada retira duas fichas. O prêmio só sai se as duas forem vermelhas, e a entrada é paga sempre. Em média, quanto se ganha ou se perde por rodada, em reais?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5146,7 +5151,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.",
+                    "prompt": "Cada rodada retira duas fichas. O prêmio só sai se as duas forem vermelhas, e a entrada é paga sempre. Em média, quanto se ganha ou se perde por rodada, em reais?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -5158,7 +5163,7 @@
                       },
                       "activity": {
                         "title": "Resultado médio e resultado de uma rodada",
-                        "prompt": "Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.",
+                        "prompt": "Cada rodada retira duas fichas. O prêmio só sai se as duas forem vermelhas, e a entrada é paga sempre. Em média, quanto se ganha ou se perde por rodada, em reais?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5184,7 +5189,7 @@
                         },
                         "activity": {
                           "title": "Resultado médio e resultado de uma rodada",
-                          "prompt": "Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.",
+                          "prompt": "Cada rodada retira duas fichas. O prêmio só sai se as duas forem vermelhas, e a entrada é paga sempre. Em média, quanto se ganha ou se perde por rodada, em reais?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5262,7 +5267,7 @@
               },
               "status": "reviewed",
               "rationale": "Coordena prêmio, custo certo e chance de ganhar e interpreta média sem prometer resultado de uma rodada.",
-              "objective": "Investigar a situação proposta: Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.",
+              "objective": "Investigar a situação proposta: Cada rodada retira duas fichas. O prêmio só sai se as duas forem vermelhas, e a entrada é paga sempre. Em média, quanto se ganha ou se perde por rodada, em reais?",
               "prerequisites": [
                 "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
               ],
@@ -7031,7 +7036,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Uma fala sobre quem a diz",
-        "description": "Lógica, argumentos e provas. Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
+        "description": "Lógica, argumentos e provas. Helena diz “eu sempre minto”; Júlio diz “Helena fala a verdade”. P afirma que Helena fala a verdade e Q que Júlio fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
         "objectives": [
           {
             "key": "investigar",
@@ -7058,7 +7063,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Helena diz “eu sempre minto”; Júlio diz “Helena fala a verdade”. P afirma que Helena fala a verdade e Q que Júlio fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7109,7 +7114,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
+                    "prompt": "Helena diz “eu sempre minto”; Júlio diz “Helena fala a verdade”. P afirma que Helena fala a verdade e Q que Júlio fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -7121,7 +7126,7 @@
                       },
                       "activity": {
                         "title": "Uma fala sobre quem a diz",
-                        "prompt": "Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
+                        "prompt": "Helena diz “eu sempre minto”; Júlio diz “Helena fala a verdade”. P afirma que Helena fala a verdade e Q que Júlio fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -7143,7 +7148,7 @@
                         },
                         "activity": {
                           "title": "Uma fala sobre quem a diz",
-                          "prompt": "Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
+                          "prompt": "Helena diz “eu sempre minto”; Júlio diz “Helena fala a verdade”. P afirma que Helena fala a verdade e Q que Júlio fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -7228,7 +7233,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
+                    "prompt": "Helena diz “eu sempre minto”; Júlio diz “Helena fala a verdade”. P afirma que Helena fala a verdade e Q que Júlio fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -7240,7 +7245,7 @@
                       },
                       "activity": {
                         "title": "Uma fala sobre quem a diz",
-                        "prompt": "Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
+                        "prompt": "Helena diz “eu sempre minto”; Júlio diz “Helena fala a verdade”. P afirma que Helena fala a verdade e Q que Júlio fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -7262,7 +7267,7 @@
                         },
                         "activity": {
                           "title": "Uma fala sobre quem a diz",
-                          "prompt": "Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
+                          "prompt": "Helena diz “eu sempre minto”; Júlio diz “Helena fala a verdade”. P afirma que Helena fala a verdade e Q que Júlio fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -7336,7 +7341,7 @@
               },
               "status": "reviewed",
               "rationale": "Analisa consistência entre valores de verdade e enunciados que se referem aos próprios falantes.",
-              "objective": "Investigar a situação proposta: Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
+              "objective": "Investigar a situação proposta: Helena diz “eu sempre minto”; Júlio diz “Helena fala a verdade”. P afirma que Helena fala a verdade e Q que Júlio fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],
@@ -8387,7 +8392,7 @@
       "contentVersion": 3,
       "content": {
         "title": "As falas combinam com os falantes?",
-        "description": "Lógica, argumentos e provas. Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?",
+        "description": "Lógica, argumentos e provas. Helena diz: “Júlio mente”. Júlio diz: “Helena e eu mentimos”. P indica que Helena fala a verdade e Q indica que Júlio fala a verdade. A atribuição selecionada é coerente com as duas falas?",
         "objectives": [
           {
             "key": "investigar",
@@ -8414,7 +8419,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Helena diz: “Júlio mente”. Júlio diz: “Helena e eu mentimos”. P indica que Helena fala a verdade e Q indica que Júlio fala a verdade. A atribuição selecionada é coerente com as duas falas?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -8465,7 +8470,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?",
+                    "prompt": "Helena diz: “Júlio mente”. Júlio diz: “Helena e eu mentimos”. P indica que Helena fala a verdade e Q indica que Júlio fala a verdade. A atribuição selecionada é coerente com as duas falas?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -8477,7 +8482,7 @@
                       },
                       "activity": {
                         "title": "As falas combinam com os falantes?",
-                        "prompt": "Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?",
+                        "prompt": "Helena diz: “Júlio mente”. Júlio diz: “Helena e eu mentimos”. P indica que Helena fala a verdade e Q indica que Júlio fala a verdade. A atribuição selecionada é coerente com as duas falas?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -8499,7 +8504,7 @@
                         },
                         "activity": {
                           "title": "As falas combinam com os falantes?",
-                          "prompt": "Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?",
+                          "prompt": "Helena diz: “Júlio mente”. Júlio diz: “Helena e eu mentimos”. P indica que Helena fala a verdade e Q indica que Júlio fala a verdade. A atribuição selecionada é coerente com as duas falas?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -8584,7 +8589,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?",
+                    "prompt": "Helena diz: “Júlio mente”. Júlio diz: “Helena e eu mentimos”. P indica que Helena fala a verdade e Q indica que Júlio fala a verdade. A atribuição selecionada é coerente com as duas falas?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -8596,7 +8601,7 @@
                       },
                       "activity": {
                         "title": "As falas combinam com os falantes?",
-                        "prompt": "Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?",
+                        "prompt": "Helena diz: “Júlio mente”. Júlio diz: “Helena e eu mentimos”. P indica que Helena fala a verdade e Q indica que Júlio fala a verdade. A atribuição selecionada é coerente com as duas falas?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -8618,7 +8623,7 @@
                         },
                         "activity": {
                           "title": "As falas combinam com os falantes?",
-                          "prompt": "Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?",
+                          "prompt": "Helena diz: “Júlio mente”. Júlio diz: “Helena e eu mentimos”. P indica que Helena fala a verdade e Q indica que Júlio fala a verdade. A atribuição selecionada é coerente com as duas falas?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -8692,7 +8697,7 @@
               },
               "status": "reviewed",
               "rationale": "Relaciona a veracidade dos falantes aos conteúdos negados ou conjuntos de suas falas e testa consistência simultânea.",
-              "objective": "Investigar a situação proposta: Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?",
+              "objective": "Investigar a situação proposta: Helena diz: “Júlio mente”. Júlio diz: “Helena e eu mentimos”. P indica que Helena fala a verdade e Q indica que Júlio fala a verdade. A atribuição selecionada é coerente com as duas falas?",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],
@@ -12116,7 +12121,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Cruzar pessoas, animais e pistas",
-        "description": "Lógica, argumentos e provas. Cada pessoa tem exatamente um animal diferente. Ana não tem o gato. Bruno tem o peixe. Monte a associação e conclua quem tem o gato.",
+        "description": "Lógica, argumentos e provas. Cada pessoa tem exatamente um animal diferente. Helena não tem o gato. Júlio tem o peixe. Monte a associação e conclua quem tem o gato.",
         "objectives": [
           {
             "key": "investigar",
@@ -12143,7 +12148,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Cada pessoa tem exatamente um animal diferente. Ana não tem o gato. Bruno tem o peixe. Monte a associação e conclua quem tem o gato.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Cada pessoa tem exatamente um animal diferente. Helena não tem o gato. Júlio tem o peixe. Monte a associação e conclua quem tem o gato.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -12194,7 +12199,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cada pessoa tem exatamente um animal diferente. Ana não tem o gato. Bruno tem o peixe. Monte a associação e conclua quem tem o gato.",
+                    "prompt": "Cada pessoa tem exatamente um animal diferente. Helena não tem o gato. Júlio tem o peixe. Monte a associação e conclua quem tem o gato.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -12206,12 +12211,12 @@
                       },
                       "activity": {
                         "title": "Cruzar pessoas, animais e pistas",
-                        "prompt": "Cada pessoa tem exatamente um animal diferente. Ana não tem o gato. Bruno tem o peixe. Monte a associação e conclua quem tem o gato.",
+                        "prompt": "Cada pessoa tem exatamente um animal diferente. Helena não tem o gato. Júlio tem o peixe. Monte a associação e conclua quem tem o gato.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                         "answerLabel": "Quem tem o gato?",
-                        "choices": ["Ana", "Bruno", "Caio"]
+                        "choices": ["Helena", "Júlio", "Dedé"]
                       },
                       "initialState": {
                         "pets": ["gato", "cão", "peixe"],
@@ -12226,12 +12231,12 @@
                         },
                         "activity": {
                           "title": "Cruzar pessoas, animais e pistas",
-                          "prompt": "Cada pessoa tem exatamente um animal diferente. Fábio não tem o cão. Duda tem o peixe. Monte a associação e conclua quem tem o gato.",
+                          "prompt": "Cada pessoa tem exatamente um animal diferente. Júlio não tem o cão. Debinha tem o peixe. Monte a associação e conclua quem tem o gato.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                           "answerLabel": "Quem tem o gato?",
-                          "choices": ["Duda", "Eli", "Fábio"]
+                          "choices": ["Debinha", "Helena", "Júlio"]
                         },
                         "initialState": {
                           "pets": ["gato", "cão", "peixe"],
@@ -12309,7 +12314,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cada pessoa tem exatamente um animal diferente. Ana não tem o gato. Bruno tem o peixe. Monte a associação e conclua quem tem o gato.",
+                    "prompt": "Cada pessoa tem exatamente um animal diferente. Helena não tem o gato. Júlio tem o peixe. Monte a associação e conclua quem tem o gato.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -12321,12 +12326,12 @@
                       },
                       "activity": {
                         "title": "Cruzar pessoas, animais e pistas",
-                        "prompt": "Cada pessoa tem exatamente um animal diferente. Ana não tem o gato. Bruno tem o peixe. Monte a associação e conclua quem tem o gato.",
+                        "prompt": "Cada pessoa tem exatamente um animal diferente. Helena não tem o gato. Júlio tem o peixe. Monte a associação e conclua quem tem o gato.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                         "answerLabel": "Quem tem o gato?",
-                        "choices": ["Ana", "Bruno", "Caio"]
+                        "choices": ["Helena", "Júlio", "Dedé"]
                       },
                       "initialState": {
                         "pets": ["gato", "cão", "peixe"],
@@ -12341,12 +12346,12 @@
                         },
                         "activity": {
                           "title": "Cruzar pessoas, animais e pistas",
-                          "prompt": "Cada pessoa tem exatamente um animal diferente. Fábio não tem o cão. Duda tem o peixe. Monte a associação e conclua quem tem o gato.",
+                          "prompt": "Cada pessoa tem exatamente um animal diferente. Júlio não tem o cão. Debinha tem o peixe. Monte a associação e conclua quem tem o gato.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                           "answerLabel": "Quem tem o gato?",
-                          "choices": ["Duda", "Eli", "Fábio"]
+                          "choices": ["Debinha", "Helena", "Júlio"]
                         },
                         "initialState": {
                           "pets": ["gato", "cão", "peixe"],
@@ -12413,7 +12418,7 @@
               },
               "status": "reviewed",
               "rationale": "Coordena exclusões e correspondência de um para um para deduzir uma associação que respeite todas as pistas.",
-              "objective": "Investigar a situação proposta: Cada pessoa tem exatamente um animal diferente. Ana não tem o gato. Bruno tem o peixe. Monte a associação e conclua quem tem o gato.",
+              "objective": "Investigar a situação proposta: Cada pessoa tem exatamente um animal diferente. Helena não tem o gato. Júlio tem o peixe. Monte a associação e conclua quem tem o gato.",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],

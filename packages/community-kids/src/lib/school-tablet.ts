@@ -2,6 +2,7 @@
  * Lote K (Sistema Zero Escola, 05/12/2026): as réguas puras do tablet da escola no Kids. Rodam no
  * navegador e no servidor, sem nada de rede.
  */
+import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import type {
   SchoolActivityContentView,
   SchoolStudentActivityView,
@@ -39,7 +40,8 @@ export function schoolIdleStep(input: {
 
 /** O nome da atividade como o aluno lê: "A Chave do Farol · aula 3: A luz do farol". */
 export function schoolActivityTitle(content: SchoolActivityContentView): string {
-  if (content.kind === 'biblioteca_atividade') return `${content.parentTitle} · ${content.title}`
+  if (content.kind === 'biblioteca_atividade')
+    return `${content.parentTitle} · ${activityLearnerTitle(content.title)}`
   const aula = content.number ? `aula ${content.number}: ` : ''
   return `${content.parentTitle} · ${aula}${content.title}`
 }

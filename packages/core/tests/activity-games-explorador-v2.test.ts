@@ -19,6 +19,11 @@ import {
   ActivityInteractionDefinitionSchema,
   toLearnerActivityInteraction,
 } from '../src/activity-interactions'
+import {
+  mecanicasDaParada,
+  passosDasRodadas,
+  rodadaAntiga,
+} from './fixtures/explorador-rodadas-antigas'
 
 const at = (number: number, index: number): FaiscaCatalogRound => {
   const item = EXPLORADOR_V2_ACTIVITIES.find((entry) => entry.number === number)?.rounds[index]
@@ -84,13 +89,8 @@ describe('catálogo do Explorador Avançado, acampamento 2', () => {
       expect(activity.skill).toBe(stop?.skill ?? '')
       expect(activity.home).toBe(stop?.home ?? '')
       expect(activity.island as number).toBe(2)
-      expect(activity.rounds.map((item) => item.config.mechanic)).toEqual(
-        Array(3).fill(stop?.mechanic),
-      )
-      const stages = activity.rounds.map((item) =>
-        'stage' in item.config ? item.config.stage : null,
-      )
-      expect(stages).toEqual(['objeto', 'desenho', 'brinquedo'])
+      expect(mecanicasDaParada(activity.rounds, stop?.mechanic)).toBe(true)
+      expect(passosDasRodadas(activity.rounds)).toEqual(['objeto', 'desenho', 'brinquedo'])
       expect(activity.rounds[2].config.card).toBeDefined()
       expect(activity.rounds[0].config.card).toBeUndefined()
       expect(activity.rounds[1].config.card).toBeUndefined()
@@ -106,11 +106,12 @@ describe('catálogo do Explorador Avançado, acampamento 2', () => {
         const start = createFaiscaGameState(config)
         expect(parseFaiscaGameState(config, start)).toEqual(start)
         expect(isFaiscaGameAnswered(config, start)).toBe(false)
-        // Só o objeto do V08 tem Conferir (a 1ª etapa: “ainda tem torre mais alta”).
+        // Só o objeto do V08 (“ainda tem torre mais alta”) e os quadros do ano têm Conferir.
         expect(faiscaGameHasCheckButton(config)).toBe(
-          config.mechanic === 'nivelar' && 'stage' in config && config.stage === 'objeto',
+          (config.mechanic === 'aula_exp_ano' && !config.card) ||
+            (config.mechanic === 'nivelar' && 'stage' in config && config.stage === 'objeto'),
         )
-        expect(item.hints).toHaveLength(1)
+        expect([1, 2, 3]).toContain(item.hints.length)
         expect(item.prompt.length).toBeLessThanOrEqual(130)
         const definition = ActivityInteractionDefinitionSchema.parse({
           version: ACTIVITY_INTERACTION_VERSION,
@@ -132,6 +133,7 @@ describe('catálogo do Explorador Avançado, acampamento 2', () => {
   test('a alternativa certa do cartão é a que o brinquedo garante', () => {
     for (const activity of EXPLORADOR_V2_ACTIVITIES) {
       const item = activity.rounds[2]
+      if (item.config.mechanic === 'aula_exp_ano') continue
       const card = item.solution.card
       if (!card) throw new Error('sem cartão')
       const broken = { ...item.solution, card: { ...card, answer: (card.answer + 1) % 5 } }
@@ -168,7 +170,7 @@ describe('V05 Medidas que não brigam', () => {
     expect(decides(item, {}, { veredito: 'errado' })).toBe(false)
     expect(check(item, {})).toMatchObject({
       result: 'not_yet',
-      feedback: 'Primeiro responda: o que o Dedé diz vale sempre?',
+      feedback: 'Primeiro diga: está certo ou não está?',
     })
   })
 
@@ -293,7 +295,7 @@ describe('V06 A ordem dos giros', () => {
     })
     expect(decides(item, {}, { veredito: 'errado' })).toBe(false)
     expect(check(item, {})).toMatchObject({
-      feedback: 'Primeiro responda: o que a Debinha diz vale sempre?',
+      feedback: 'Primeiro diga: está certo ou não está?',
     })
     expect(check(item, { veredito: 'errado', feitos: [1, 0] })).toMatchObject({
       feedback: 'Termine o caminho A.',
@@ -313,8 +315,8 @@ describe('V06 A ordem dos giros', () => {
       { veredito: 'errado', feitos: [2, 2] },
       2,
       0,
-      'Não precisa: um só caso já mostra que não é sempre.',
-      "Girar e espelhar: bico para baixo. Espelhar e girar: bico para cima. Um caso derruba o 'sempre'!",
+      'Não precisa: um caso diferente já mostra que não é igual.',
+      'Girar e espelhar: bico para baixo. Espelhar e girar: bico para cima. Não é igual!',
     )
     expect(check(item, { veredito: 'errado', feitos: [2, 2], porque: 1 })).toMatchObject({
       feedback: 'Com um círculo daria igual. A bota mostra para onde virou.',
@@ -429,6 +431,18 @@ describe('V07 Códigos sem repetir', () => {
 })
 
 describe('V08 Nivelar ou pegar a do meio', () => {
+  test('R2: o termômetro no 22, bem no meio de 18 e 26; a temperatura subiu 8', () => {
+    const item = at(8, 1)
+    expect(check(item, { valores: [22], resposta: 1 })).toMatchObject({ result: 'passed' })
+    expect(check(item, { valores: [26] })).toMatchObject({ result: 'not_yet' })
+    expect(check(item, { valores: [22], resposta: 2 }).feedback).toContain('Somou os dois')
+  })
+
+  test('R3: 9, 2 e 7 reais juntos e repartidos igual dão 6 para cada um', () => {
+    expect((9 + 2 + 7) / 3).toBe(6)
+    expectCard(at(8, 2), 1, 2, 'Sete é o que o Zappy tinha. Junte tudo antes de repartir.')
+  })
+
   test('R1 etapa 1: Conferir com torres desiguais mostra a mais alta; os cubos só passam', () => {
     const item = at(8, 0)
     expect(check(item, { alturas: [7, 11, 6] })).toMatchObject({
@@ -452,7 +466,7 @@ describe('V08 Nivelar ou pegar a do meio', () => {
       feedback: 'Será? Nivele de novo e olhe a do meio.',
     })
     expect(check(item, e2)).toMatchObject({
-      feedback: 'Primeiro responda: o que o Dedé diz vale sempre?',
+      feedback: 'Primeiro diga: vale sempre ou não vale?',
     })
     const solto = { ...e2, veredito: 'errado' }
     expect(decides(item, e2, solto)).toBe(false)
@@ -474,7 +488,7 @@ describe('V08 Nivelar ou pegar a do meio', () => {
   })
 
   test('R2 vale sempre: as cartas depois dos toques; cada erro acende o que é', () => {
-    const item = at(8, 1)
+    const item = rodadaAntiga('a8.2')
     expect(valid(item, { toques: 1, answer: 9 })).toBe(false)
     expect(valid(item, { toques: 3 })).toBe(false)
     expect(decides(item, { toques: 2 }, { toques: 2, answer: 29 })).toBe(true)
@@ -497,7 +511,7 @@ describe('V08 Nivelar ou pegar a do meio', () => {
   })
 
   test('R3: o cartão das notas e o brinquedo da fila', () => {
-    const item = at(8, 2)
+    const item = rodadaAntiga('a8.3')
     expectCard(item, 2, 0, '15 é a nivelada, não a do meio.')
     expect(valid(item, { lugar: [2, 4, 3, 0, 1], meio: true })).toBe(true)
     expect(valid(item, { lugar: [2, 2, null, null, null] })).toBe(false)

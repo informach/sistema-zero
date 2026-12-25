@@ -11,7 +11,7 @@ import {
 } from 'react'
 import { cn } from '../../../../lib/cn'
 import { FaiscaEscala } from '../faisca-game-kit'
-import { BALOO, Botao, Cartas, NUNITO, Pergunta, TINTA, useDepois, VERDE } from './m2-comum'
+import { BALOO, Botao, Cartas, NUNITO, TINTA, useDepois, VERDE } from './m2-comum'
 import type { ExploradorGameProps } from './tipos'
 import { useToqueAposArrasto } from './use-arrasto'
 
@@ -142,7 +142,6 @@ function Fitas({
 
   return (
     <div className="@container flex w-full flex-col gap-6 py-1">
-      <Pergunta className="px-1">Qual fita é mais comprida? Toque nela.</Pergunta>
       <div className="flex items-stretch gap-3 @min-[40rem]:gap-5">
         <div className="flex shrink-0 flex-col items-center gap-1">
           <div
@@ -346,7 +345,6 @@ function Regua({
   const fim = ini + L
   return (
     <div className="@container flex w-full flex-col gap-4 py-1">
-      <Pergunta className="px-1">{lapis ? 'Quanto mede o lápis?' : 'Quanto mede a fita?'}</Pergunta>
       <div className="px-4 @min-[40rem]:px-10">
         <div ref={faixa} className="relative h-[230px]">
           {/* O objeto em cima da régua (arrasta pela régua). */}
@@ -500,21 +498,10 @@ export function FitasCartao({ config }: Readonly<{ config: FaiscaGameConfigOf<'f
     <svg
       role="img"
       aria-label={`Uma régua de 0 a ${ruler.size} centímetros. ${objeto} começa no ${ruler.from} e termina no ${ruler.to}.`}
-      viewBox="0 0 1104 262"
+      viewBox="0 67 1104 195"
       className="h-auto w-full"
     >
-      <rect x="0" y="0" width="1104" height="262" rx="22" fill="#f2f8f4" />
-      <text
-        x="552"
-        y="42"
-        textAnchor="middle"
-        fontFamily={NUNITO}
-        fontWeight="900"
-        fontSize="28"
-        fill={TINTA}
-      >
-        {`${objeto} começa no ${ruler.from} e termina no ${ruler.to}. Quanto mede?`}
-      </text>
+      <rect y="67" width="1104" height="195" rx="22" fill="#f2f8f4" />
       <ReguaSvg x0={X0} y={Y} cm={CM} n={ruler.size} />
       {ruler.object === 'lapis' ? (
         <>
@@ -584,7 +571,7 @@ function ReguaSvg({ x0, y, cm, n }: Readonly<{ x0: number; y: number; cm: number
       <rect
         x={x0 - 36}
         y={y}
-        width={n * cm + 72}
+        width={n * cm + 98}
         height="94"
         rx="10"
         fill="#ffd666"
@@ -609,11 +596,11 @@ function ReguaSvg({ x0, y, cm, n }: Readonly<{ x0: number; y: number; cm: number
         </text>
       ))}
       <text
-        x={x0 + n * cm + 22}
+        x={x0 + n * cm + 23}
         y={y + 76}
         fontFamily={NUNITO}
         fontWeight="900"
-        fontSize="18"
+        fontSize="24"
         fill="#7a5a2b"
       >
         cm

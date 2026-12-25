@@ -81,6 +81,7 @@ export function VilaMap({
   extra,
   voltar = '/bibliotecas',
   origin,
+  jogo = null,
 }: {
   library: string
   tier: VilaTier
@@ -90,6 +91,8 @@ export function VilaMap({
   voltar?: string
   /** O `?de=` das missões (o mapa aberto por dentro de uma trilha). */
   origin?: string
+  /** Abrir direto nesta missão, vindo do "Treinar" do simulado. */
+  jogo?: number | null
 }) {
   const router = useRouter()
   const [state, set] = useState<VilaProgress | null>(null)
@@ -108,7 +111,12 @@ export function VilaMap({
       })
     return () => request.abort()
   }, [library, items])
-  if (!state) return loading
+  // A missão pedida no endereço troca de lugar com o mapa: o voltar dela não a reabre.
+  const pedida = items.find((i) => vilaNumber(i.title) === jogo)
+  useEffect(() => {
+    if (pedida) router.replace(href(library, pedida, origin))
+  }, [pedida, library, origin, router])
+  if (!state || pedida) return loading
   return (
     <VilaScreen
       screen="map"

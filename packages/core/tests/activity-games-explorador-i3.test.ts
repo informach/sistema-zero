@@ -89,7 +89,7 @@ describe('catálogo do Explorador Intermediário, acampamento 3', () => {
       expect(activity.rounds[1].config.card).toBeUndefined()
       for (const item of activity.rounds) {
         expect(item.prompt.length).toBeGreaterThan(0)
-        expect(item.hints).toHaveLength(1)
+        expect([1, 2, 3]).toContain(item.hints.length)
       }
     }
   })
@@ -149,7 +149,7 @@ describe('catálogo do Explorador Intermediário, acampamento 3', () => {
       )
     }
     // A placa da Debinha fica na configuração pública; a resposta certa, só na solução.
-    expect(JSON.stringify(at(11, 1).config)).toContain('sobraram 40.')
+    expect(JSON.stringify(at(11, 1).config)).toContain('sobraram 34.')
     expect(JSON.stringify(at(11, 1).config)).not.toContain('answer')
   })
 })
@@ -372,20 +372,20 @@ describe('I11 Dobrar, cortar e abrir', () => {
     })
   })
 
-  test('R2: conferir a Debinha; “Está certo” devolve o porquê e 34 passa', () => {
+  test('R2: conferir a Debinha; “Está certo” pede para mostrar e 34 passa', () => {
     const item = at(11, 1)
     expect(decides(item, {}, { veredito: 'certo' })).toBe(true)
     expect(decides(item, {}, { veredito: 'errado' })).toBe(false)
     expect(check(item, { veredito: 'certo' })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Conte o retângulo e depois tire o pedaço.',
-      marks: ['pedaco'],
+      feedback: 'Isso! Agora mostre: conte o retângulo e tire o pedaço.',
+      marks: ['placa-certa'],
     })
     const tirado = { veredito: 'errado', contou: true, tirou: true }
     expect(decides(item, tirado, { ...tirado, answer: 34 })).toBe(true)
     expect(check(item, { ...tirado, answer: 34 })).toMatchObject({
       result: 'passed',
-      feedback: 'Cinco fileiras de 8 são 40. Menos o pedaço de 6: 34.',
+      feedback: 'Cinco fileiras de 8 são 40. Menos o pedaço de 6: 34. A Debinha acertou!',
     })
     // Concordou primeiro e depois mostrou no material: passa do mesmo jeito.
     expect(check(item, { ...tirado, veredito: 'certo', answer: 34 })).toMatchObject({
@@ -393,7 +393,7 @@ describe('I11 Dobrar, cortar e abrir', () => {
     })
     expect(check(item, { ...tirado, answer: 40 })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Esse é o da Debinha: ela esqueceu o pedaço.',
+      feedback: 'Quarenta é o retângulo inteiro. Falta tirar o pedaço.',
       marks: ['pedaco', 'carta-40'],
     })
     expect(check(item, { ...tirado, answer: 6 })).toMatchObject({

@@ -6,6 +6,12 @@ import {
 } from '../activity-games/arquiteto-basico'
 import { EXPLORADOR_BASICO_STOPS } from '../activity-games/explorador-basico'
 import {
+  JOGOS_DE_MATEMATICA,
+  NIVEIS_DE_MATEMATICA,
+  TrainingGameSchema,
+  trainingGameOf,
+} from '../activity-games/jogos-de-matematica'
+import {
   jogoDaAulaDoRealizador,
   paradaDoJogoDoRealizador,
   realizadorLessonOf,
@@ -287,6 +293,10 @@ export const ACTIVITY_CHECK_METHOD_LABELS: Readonly<Record<ActivityCheckMethod, 
   'other-way': 'Fez por outro caminho',
   case: 'Testou um caso',
 }
+/** A prova de Computação não tem conta: conferir é refazer o raciocínio (o que a tela oferece). */
+export const ACTIVITY_CHECK_METHOD_LABELS_COMPUTACAO: Readonly<
+  Record<ActivityCheckMethod, string>
+> = { ...ACTIVITY_CHECK_METHOD_LABELS, back: 'Refez o raciocínio' }
 
 /** O prefixo das famílias das provas do Arquiteto, cujo processo é privado por padrão. */
 export const ARQUITETO_SIMULADO_FAMILY_PREFIX = 'simulado-arquiteto:'
@@ -317,8 +327,12 @@ function lessonOfSkill(skillKey: string | null | undefined): number | null {
  */
 export const ASSESSMENT_PLAN_STRATEGIES = ['order', 'two_passes'] as const
 /** A meta por trecho; `0` = sem meta (só no Realizador, o padrão dele: o tempo não entra no
- * resultado). Quem confere a faixa é o serviço. */
-export const ASSESSMENT_PLAN_GOALS = [0, 30, 38, 45] as const
+ * resultado). Quem confere a faixa é o serviço. 20 e 25 são da prova de Educação financeira, que
+ * leva 100 minutos em quatro trechos; 33 e 40, do Canguru (três trechos); 60 e 75, da 2ª fase da
+ * OBMEP (três horas em três trechos). */
+export const ASSESSMENT_PLAN_GOALS = [0, 20, 25, 30, 33, 38, 40, 45, 60, 75] as const
+/** A meta de quem ainda não escolheu na prova de Educação financeira (100 minutos em 4 trechos). */
+export const ASSESSMENT_PLAN_FINANCE_GOAL = 25
 /**
  * O que o adulto vê (Visionário, o acompanhamento combinado): só que fez a prova (`done`), os
  * acertos e o tempo (`scores`, o padrão) ou também o processo (`process`).
@@ -326,7 +340,7 @@ export const ASSESSMENT_PLAN_GOALS = [0, 30, 38, 45] as const
 export const ASSESSMENT_SHARE_LEVELS = ['done', 'scores', 'process'] as const
 export type AssessmentShareLevel = (typeof ASSESSMENT_SHARE_LEVELS)[number]
 const planStrategy = z.enum(ASSESSMENT_PLAN_STRATEGIES)
-const planGoal = z.union([z.literal(0), z.literal(30), z.literal(38), z.literal(45)])
+const planGoal = z.literal(ASSESSMENT_PLAN_GOALS)
 /** A calculadora na prova olímpica do Realizador: ligada (o padrão) ou "como na OBMEP" (`off`). */
 export const ASSESSMENT_PLAN_CALCULATOR = ['on', 'off'] as const
 export type AssessmentPlanCalculator = (typeof ASSESSMENT_PLAN_CALCULATOR)[number]
@@ -539,6 +553,8 @@ function assessmentReportSchemas<Explained extends z.ZodType>(explained: Explain
       number: z.number().int().positive(),
       theme: z.string().min(1).max(300),
       lesson: lessonNumber.nullable(),
+      /** Matemática: o jogo que treina a questão; ausente nas provas sem destino (vale a aula). */
+      training: TrainingGameSchema.optional(),
       outcome: ActivityAssessmentQuestionOutcomeSchema,
       /** null é "em branco". */
       answer: z
@@ -653,6 +669,8 @@ function assessmentReportSchemas<Explained extends z.ZodType>(explained: Explain
         })
         .nullable()
         .optional(),
+      /** Só na prova de Computação: ela não oferece a meta de tempo nem a conta de volta. */
+      subject: z.literal('computacao').optional(),
       /** Arquiteto: a criança escolheu mostrar o processo; null nas provas sem processo privado. */
       processShared: z.boolean().nullable().optional(),
       /** Visionário: o nível que a pessoa escolheu. Com `done`, o relatório é só a entrega. */
@@ -725,6 +743,8 @@ export const ActivityAssessmentPracticeSchema = z.strictObject({
   lesson: lessonNumber,
   /** O número do jogo do Básico, quando difere da aula (Arquiteto); ausente = o da aula. */
   game: z.number().int().min(1).max(99).optional(),
+  /** O nível do jogo, quando não é o Básico. */
+  level: z.enum(NIVEIS_DE_MATEMATICA).exclude(['basico']).optional(),
   title: z.string().min(1).max(200),
   skill: z.string().min(1).max(200).nullable(),
   home: z.string().min(1).max(600),
@@ -859,10 +879,12 @@ const isSkipReason = (value: unknown): value is (typeof ACTIVITY_SKIP_REASONS)[n
 function questionOutcome(fact: ActivityAssessmentStepFact, number: number) {
   const struck = fact.response?.struck
   const method = fact.response?.checkMethod
+  const training = trainingGameOf(fact.problemFamilyKey)
   const base = {
     number,
     theme: themeOf(fact, number),
     lesson: lessonOfSkill(fact.skillKey),
+    ...(training ? { training } : {}),
     points: canguruQuestionPoints(fact.problemFamilyKey),
     activeSeconds: measured(fact.response?.activeSeconds, 7_200),
     readAloud: measured(fact.response?.readAloud, 99),
@@ -1158,22 +1180,40 @@ export function activityAssessmentReport(input: {
   const reads = questions.flatMap((question) =>
     question.readAloud === null ? [] : [question.readAloud],
   )
-  // O jogo do Básico de cada aula com erro (Arquiteto e Visionário); várias aulas levam ao mesmo
-  // jogo: fica a primeira.
+  // O jogo de cada aula com erro (Arquiteto ao Realizador): o destino escrito na questão ou, sem
+  // ele, o do Básico da aula. Várias questões levam ao mesmo jogo: fica a primeira. A ideia para o
+  // dia a dia é sempre a da aula.
   const jogos = (
+    faixa: 'arquiteto' | 'visionario' | 'realizador',
     jogoDaAula: (aula: number) => number | null,
     parada: (jogo: number) => Readonly<{ title: string; home: string }> | null,
-  ) =>
-    lessons.reduce<{ lesson: number; game: number; title: string; skill: null; home: string }[]>(
-      (list, lesson) => {
-        const game = jogoDaAula(lesson)
-        const stop = game ? parada(game) : null
-        if (game && stop && !list.some((item) => item.game === game))
-          list.push({ lesson, game, title: stop.title, skill: null, home: stop.home })
-        return list
-      },
-      [],
-    )
+  ) => {
+    const list: ActivityAssessmentPractice[] = []
+    for (const lesson of lessons) {
+      const daAula = jogoDaAula(lesson)
+      const stop = daAula ? parada(daAula) : null
+      if (!daAula || !stop) continue
+      const destinos = questions.flatMap((question) =>
+        question.lesson === lesson && (question.outcome === 'wrong' || question.outcome === 'blank')
+          ? [question.training ?? { level: 'basico' as const, game: daAula }]
+          : [],
+      )
+      for (const { level, game } of destinos) {
+        const title = JOGOS_DE_MATEMATICA[faixa][level][game - 1]
+        const nivel = level === 'basico' ? undefined : level
+        if (!title || list.some((item) => item.game === game && item.level === nivel)) continue
+        list.push({
+          lesson,
+          game,
+          ...(nivel ? { level: nivel } : {}),
+          title,
+          skill: null,
+          home: stop.home,
+        })
+      }
+    }
+    return list
+  }
   const comCampo = <K extends 'estimateInBand' | 'consulted' | 'skipReason' | 'calculator'>(
     campo: K,
   ) =>
@@ -1203,11 +1243,11 @@ export function activityAssessmentReport(input: {
         ),
         questions,
         practice: arquiteto
-          ? jogos(jogoDaAulaDoArquiteto, paradaDoJogoDoArquiteto)
+          ? jogos('arquiteto', jogoDaAulaDoArquiteto, paradaDoJogoDoArquiteto)
           : visionario
-            ? jogos(jogoDaAulaDoVisionario, paradaDoJogoDoVisionario)
+            ? jogos('visionario', jogoDaAulaDoVisionario, paradaDoJogoDoVisionario)
             : realizador
-              ? jogos(jogoDaAulaDoRealizador, paradaDoJogoDoRealizador)
+              ? jogos('realizador', jogoDaAulaDoRealizador, paradaDoJogoDoRealizador)
               : lessons.flatMap((lesson) => {
                   const stop = EXPLORADOR_BASICO_STOPS.find((entry) => entry.number === lesson)
                   return stop?.home
@@ -1271,6 +1311,11 @@ export function activityAssessmentReport(input: {
             })
           : null,
         plan,
+        subject:
+          input.steps.length > 0 &&
+          input.steps.every((fact) => fact.problemFamilyKey?.includes(':computacao:'))
+            ? ('computacao' as const)
+            : null,
         processShared,
         shareLevel,
         estimates: comCampo('estimateInBand')
@@ -1314,6 +1359,7 @@ export function activityAssessmentReport(input: {
         'struckCorrectQuestions',
         'errorKinds',
         'plan',
+        'subject',
         'processShared',
         'shareLevel',
         'estimates',

@@ -59,7 +59,10 @@ const auth = {
 }
 const answer = () => auth.answers.shift() ?? auth.holds
 
-function setup(outcome: { coverageEnd: Date | null } | Error = { coverageEnd: null }): {
+/** O direito do editor: o fim da cobertura e os blocos conquistados (`null`: prévia da equipe). */
+type EditorOutcome = { coverageEnd: Date | null; blocks?: readonly string[] | null }
+
+function setup(outcome: EditorOutcome | Error = { coverageEnd: null }): {
   service: MultiplayerHostingService
   calls: { actor: FreeStudioActor; language: string }[]
 } {
@@ -96,7 +99,10 @@ function setup(outcome: { coverageEnd: Date | null } | Error = { coverageEnd: nu
         expect(purpose).toBe('creation')
         calls.push({ actor, language: language ?? 'javascript' })
         if (outcome instanceof Error) throw outcome
-        return { access: { pro: false, modes: ['blocks'], blocks: [] }, ...outcome }
+        return {
+          access: { pro: false, modes: ['blocks'], blocks: outcome.blocks ?? [] },
+          coverageEnd: outcome.coverageEnd,
+        }
       },
     },
     clock: () => NOW,
@@ -388,6 +394,71 @@ describe('quem pode hospedar, pela regra do editor', () => {
   test('falha que não é recusa (leitura indisponível) sobe: nunca vira liberado', async () => {
     const { service } = setup(new Error('banco fora'))
     await expect(service.decide(ask())).rejects.toThrow('banco fora')
+  })
+})
+
+describe('extensão que a criança ainda vai ganhar (prova da staging de 25/12/2026)', () => {
+  /** Um bloco do Jogo 2D e um do Multiplayer, do catálogo do Estúdio (a régua do editor). */
+  const GAME_2D_BLOCK = 'sz_g2d_create_ship'
+  const MULTIPLAYER_BLOCK = 'multiplayer_when_started'
+  const multiplayerProject = ['game-2d', 'multiplayer']
+
+  test('sem o Multiplayer conquistado, a criança não abre sala do projeto que o usa', async () => {
+    const { service } = setup({ coverageEnd: null, blocks: [GAME_2D_BLOCK] })
+    expect(await service.decide(ask({ extensions: multiplayerProject }))).toEqual({
+      allowed: false,
+      reason: 'extension_locked',
+    })
+    // Nada mais é perguntado: a recusa vem antes das chaves dos pais e do limite do dia.
+    expect(family.reads).toBe(0)
+  })
+
+  test('com o Multiplayer conquistado nos cursos, abre como sempre', async () => {
+    const { service } = setup({ coverageEnd: null, blocks: [GAME_2D_BLOCK, MULTIPLAYER_BLOCK] })
+    expect(await service.decide(ask({ extensions: multiplayerProject }))).toMatchObject({
+      allowed: true,
+    })
+  })
+
+  test('projeto sem extensão a ganhar e pedido sem a lista (antes desta regra) seguem iguais', async () => {
+    const { service } = setup({ coverageEnd: null, blocks: [GAME_2D_BLOCK] })
+    expect(await service.decide(ask({ extensions: ['game-2d'] }))).toMatchObject({ allowed: true })
+    expect(await service.decide(ask({ extensions: [] }))).toMatchObject({ allowed: true })
+    expect(await service.decide(ask())).toMatchObject({ allowed: true })
+  })
+
+  test('a reconferência do prazo não muda (a regra vale na abertura)', async () => {
+    const { service } = setup({ coverageEnd: null, blocks: [] })
+    expect(await service.decide(ask({ edge: null, extensions: multiplayerProject }))).toMatchObject(
+      { allowed: true },
+    )
+  })
+
+  test('Python: a extensão vem dos cursos Python, como no editor', async () => {
+    const { service } = setup({ coverageEnd: null, blocks: [GAME_2D_BLOCK, MULTIPLAYER_BLOCK] })
+    // O bloco do Multiplayer dos cursos JavaScript não libera a extensão no projeto Python.
+    expect(await service.decide(ask({ language: 'python', extensions: ['multiplayer'] }))).toEqual({
+      allowed: false,
+      reason: 'extension_locked',
+    })
+  })
+
+  test('a prévia da equipe abre com o catálogo inteiro', async () => {
+    const { service } = setup({ coverageEnd: null, blocks: [] })
+    const staff = {
+      'x-auth-user-id': ACCOUNT,
+      'x-auth-user-role': 'admin',
+      'x-auth-user-status': 'active',
+    }
+    expect(
+      await service.decide(
+        ask({
+          author: { accountId: ACCOUNT, profileId: ACCOUNT, audience: 'kids' },
+          edge: staff,
+          extensions: multiplayerProject,
+        }),
+      ),
+    ).toMatchObject({ allowed: true })
   })
 })
 

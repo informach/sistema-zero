@@ -1,0 +1,1 @@
+[engaging, conversational voice] Em uma malha, saia de (0, 0) e chegue a (2, 2), só para a direita ou para cima. Quantos caminhos passam por (1, 1)?

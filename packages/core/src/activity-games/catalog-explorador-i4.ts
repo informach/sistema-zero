@@ -12,10 +12,16 @@ import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './s
  */
 const round = (
   prompt: string,
-  hint: string,
+  /** A dica; com mais de uma parte na rodada, uma lista: a da primeira, a da segunda… */
+  hint: string | readonly string[],
   config: FaiscaGameConfig,
   solution: FaiscaGameSolution,
-): FaiscaCatalogRound => ({ prompt, hints: [hint], config, solution })
+): FaiscaCatalogRound => ({
+  prompt,
+  hints: typeof hint === 'string' ? [hint] : hint,
+  config,
+  solution,
+})
 
 const numbers = (...values: number[]): FaiscaCardOption[] =>
   values.map((value) => ({ kind: 'numero', value }))
@@ -60,7 +66,7 @@ export const EXPLORADOR_I4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
       ),
       round(
         'Toque numa caixa para pôr uma bola. Ponha o máximo de bolas sem nenhuma caixa ficar com 4.',
-        'Espalhe igual: 3 em cada.',
+        ['Espalhe igual: 3 em cada.', 'Cada caixa já tem 3. Onde a próxima bola pode cair?'],
         { mechanic: 'certeza', stage: 'desenho', caixas: 3, limite: 4, options: [9, 10, 12, 4] },
         {
           mechanic: 'certeza',
@@ -97,7 +103,7 @@ export const EXPLORADOR_I4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
               '',
               'Vinte é cada caixa com 4: dá com menos.',
               'Quatro bolas podem ir para caixas diferentes.',
-              'Passou: com 16 já é certo.',
+              'Com 21 funciona, mas dá com menos.',
             ],
           },
         },
@@ -200,7 +206,7 @@ export const EXPLORADOR_I4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     ...stop(15, 'agrupar-e-repartir'),
     rounds: [
       round(
-        'Vamos pôr TODOS os bolinhos em pratos de 6. Quantos pratos ficam cheios? Primeiro toque nas caixas.',
+        'Vamos pôr TODOS os biscoitos em pratos de 6. Quantos pratos ficam cheios? Primeiro toque nas caixas.',
         'Primeiro abra as caixas e conte tudo.',
         {
           mechanic: 'agrupar',
@@ -217,14 +223,14 @@ export const EXPLORADOR_I4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           resposta: 4,
           whys: [
             { value: 5, text: 'O quinto prato fica com 5: não está cheio.', marca: 'parcial' },
-            { value: 29, text: 'Vinte e nove são todos os bolinhos.', marca: 'contador' },
+            { value: 29, text: 'Vinte e nove são todos os biscoitos.', marca: 'contador' },
             {
               value: 24,
-              text: 'Vinte e quatro são os bolinhos nos pratos. A pergunta é quantos pratos.',
+              text: 'Vinte e quatro são os biscoitos nos pratos. A pergunta é quantos pratos.',
               marca: 'cheios',
             },
           ],
-          explanation: '29 bolinhos: 4 pratos cheios e sobram 5.',
+          explanation: '29 biscoitos: 4 pratos cheios e sobram 5.',
         },
       ),
       round(

@@ -10,7 +10,7 @@ import {
 } from '@sistemazero/core/activity-games/explorador/m2'
 import { useState } from 'react'
 import { cn } from '../../../../lib/cn'
-import { BALOO, Botao, M2_PACE, NUNITO, palavra, TINTA, useDepois, VERDE } from './m2-comum'
+import { BALOO, Botao, M2_PACE, palavra, TINTA, useDepois, VERDE } from './m2-comum'
 import type { ExploradorGameProps } from './tipos'
 
 /**
@@ -447,12 +447,6 @@ function Bairro({
 
   const lateral = desenho ? (
     <div className="hidden w-[300px] flex-col gap-3 @min-[44rem]:flex">
-      <p
-        className="sz-display text-[26px] leading-[1.15] font-extrabold"
-        style={{ color: VERDE.texto }}
-      >
-        O robô vem na sua direção.
-      </p>
       <ol className="flex flex-col gap-2.5">
         {program.map((command, index) => (
           <li
@@ -502,7 +496,7 @@ function Bairro({
           className="sz-display min-w-0 flex-1 text-[20px] leading-[1.15] font-extrabold"
           style={{ color: VERDE.texto }}
         >
-          O robô vem na sua direção. Toque na casa onde ele para.
+          Toque na casa onde ele vai parar.
         </p>
         <Maos pisca={marks.has('maos')} deitada />
       </div>
@@ -774,21 +768,10 @@ export function RoboCartao({ config }: Readonly<{ config: FaiscaGameConfigOf<'ro
     <svg
       role="img"
       aria-label={`Uma seta apontando ${RUMO[arrow.from]}. ${palavraMaiuscula(arrow.turns)} quartos de volta para a direita.`}
-      viewBox="0 0 1104 262"
+      viewBox="0 22 1104 240"
       className="h-auto w-full"
     >
-      <rect x="0" y="0" width="1104" height="262" rx="22" fill="#f3faf6" />
-      <text
-        x="552"
-        y="40"
-        textAnchor="middle"
-        fontFamily={NUNITO}
-        fontWeight="900"
-        fontSize="27"
-        fill={TINTA}
-      >
-        {`A seta aponta ${RUMO[arrow.from]}. Ela dá ${arrow.turns} quartos de volta para a direita.`}
-      </text>
+      <rect y="22" width="1104" height="240" rx="22" fill="#f3faf6" />
       <g transform={`translate(300 64) scale(7.5) rotate(${grau(arrow.from)} 12 13)`}>
         <path
           d="M12 24V3M5 10L12 2l7 8"

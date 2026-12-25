@@ -1,0 +1,1 @@
+[engaging, conversational voice] O último passo vem de 1 ou de 2 degraus antes. Por isso cada valor é a soma dos dois anteriores: 1, 2, 3, 5, 8, 13, 21, 34, 55, 89.

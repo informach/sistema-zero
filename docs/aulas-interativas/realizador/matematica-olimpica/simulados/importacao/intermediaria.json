@@ -8,7 +8,12 @@
     "slug": "avaliacao-realizador-intermediaria",
     "title": "Avaliação reservada · Prova intermediária · Realizador",
     "description": "A prova intermediária do Realizador: comparar e decidir (custos, escalas, gráficos, chances e crescimento). 20 questões em 4 trechos, com figura, calculadora e consulta, \"Antes da calculadora: quanto deve dar?\", \"Ler em partes\", plano da prova e do dia, duas voltas e leitura pelo Zappy. A correção traz dois caminhos, o que cada engano indica, um \"E se…?\" e onde a conta aparece na vida. Simulado autoral da plataforma. Não é prova oficial nem tem nota de corte.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Prova intermediária: comparar e decidir",
+      "invitation": "Custos, escalas, gráficos, chances e crescimento. Escolha e justifique.",
+      "label": "Matemática · simulado"
+    }
   },
   "activities": [
     {
@@ -333,7 +338,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-49",
-                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "problemFamilyKey": "simulado-realizador:intermediaria:treino-basico-03",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.intermediaria.1"
@@ -429,7 +434,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-21",
-                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "problemFamilyKey": "simulado-realizador:intermediaria:treino-basico-08",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.intermediaria.2"
@@ -525,7 +530,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-20",
-                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "problemFamilyKey": "simulado-realizador:intermediaria:treino-intermediario-07",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.intermediaria.3"
@@ -620,7 +625,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-58",
-                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "problemFamilyKey": "simulado-realizador:intermediaria:treino-basico-10",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.intermediaria.4"
@@ -716,7 +721,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-14",
-                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "problemFamilyKey": "simulado-realizador:intermediaria:treino-intermediario-06",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.intermediaria.5"
@@ -808,7 +813,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-31",
-                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "problemFamilyKey": "simulado-realizador:intermediaria:treino-basico-13",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.intermediaria.6"
@@ -900,7 +905,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-36",
-                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "problemFamilyKey": "simulado-realizador:intermediaria:treino-intermediario-08",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.intermediaria.7"
@@ -995,7 +1000,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-08",
-                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "problemFamilyKey": "simulado-realizador:intermediaria:treino-intermediario-10",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.intermediaria.8"
@@ -1087,7 +1092,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-34",
-                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "problemFamilyKey": "simulado-realizador:intermediaria:treino-intermediario-07",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.intermediaria.9"
@@ -1183,7 +1188,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-50",
-                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "problemFamilyKey": "simulado-realizador:intermediaria:treino-intermediario-06",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.intermediaria.10"
@@ -1279,7 +1284,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-17",
-                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "problemFamilyKey": "simulado-realizador:intermediaria:treino-intermediario-09",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.intermediaria.11"
@@ -1374,7 +1379,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-35",
-                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "problemFamilyKey": "simulado-realizador:intermediaria:treino-intermediario-16",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.intermediaria.12"
@@ -1470,7 +1475,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-51",
-                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "problemFamilyKey": "simulado-realizador:intermediaria:treino-intermediario-04",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.intermediaria.13"
@@ -1562,7 +1567,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-58",
-                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "problemFamilyKey": "simulado-realizador:intermediaria:treino-intermediario-10",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.intermediaria.14"
@@ -1657,7 +1662,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-66",
-                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "problemFamilyKey": "simulado-realizador:intermediaria:treino-intermediario-06",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.intermediaria.15"
@@ -1753,7 +1758,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-37",
-                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "problemFamilyKey": "simulado-realizador:intermediaria:treino-basico-23",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.intermediaria.16"
@@ -1860,7 +1865,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-62",
-                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "problemFamilyKey": "simulado-realizador:intermediaria:treino-intermediario-07",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.intermediaria.17"
@@ -1967,7 +1972,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-11",
-                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "problemFamilyKey": "simulado-realizador:intermediaria:treino-intermediario-09",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.intermediaria.18"
@@ -2077,7 +2082,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-26",
-                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "problemFamilyKey": "simulado-realizador:intermediaria:treino-avancado-07",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.intermediaria.19"
@@ -2144,7 +2149,7 @@
                         "d": "6,7% é a chance de uma peça qualquer ser apontada.",
                         "e": "Dividiu as 18 defeituosas apontadas por todas as 1.000 peças, não só pelas 67 apontadas."
                       },
-                      "explanation": "Pense em 1.000 peças: 20 com defeito, e o teste aponta 18 delas. Das 980 boas, aponta 49 por engano. São 67 apontadas, e 18 têm defeito: 18 ÷ 67 ≈ 27%. Por isso um exame de triagem positivo costuma pedir um segundo exame; quem interpreta é o médico.",
+                      "explanation": "Pense em 1.000 peças: 20 com defeito, e o teste aponta 18 delas. Das 980 boas, aponta 49 por engano. São 67 apontadas, e 18 têm defeito: 18 ÷ 67 ≈ 27%. Por isso vale testar de novo a peça apontada antes de jogar fora.",
                       "errorKindByChoiceId": {
                         "b": "relation",
                         "c": "test",
@@ -2173,7 +2178,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-45",
-                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "problemFamilyKey": "simulado-realizador:intermediaria:treino-intermediario-13",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.intermediaria.20"

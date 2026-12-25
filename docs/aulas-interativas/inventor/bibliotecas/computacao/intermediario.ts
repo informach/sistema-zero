@@ -6,11 +6,13 @@ import {
   evidence,
   games,
 } from '../../../../../packages/community-kids/public/computacao-inventor/intermediario/roteiro.json'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { diagnoseActivityDraft } from '../../../../../packages/core/src/activity-library/publication-readiness'
 import {
   ActivityManifestSchema,
   materializeActivityManifestContent,
 } from '../../../../../packages/core/src/activity-manifests'
+import { respostasDaRodada } from './rodadas'
 
 const key = 'computacao-inventor-intermediario'
 const sourceNamespace = 'informach.computacao'
@@ -46,6 +48,16 @@ const temas = [
     'pc-logica-decisoes',
     'Reconhecer o cyberbullying, apoiar a pessoa em particular e justificar no caso simulado como buscar ajuda sem ampliar a exposição.',
   ],
+  [
+    'internet',
+    'pc-codigos-maquinas',
+    'Seguir um pedido do aparelho ao servidor, corrigir um endereço errado e usar testes para achar a parte da internet que falhou.',
+  ],
+  [
+    'paralelo',
+    'pc-logica-decisoes',
+    'Comparar o tempo de uma e de duas máquinas, prever a espera por uma impressora dividida e juntar as partes de um vídeo.',
+  ],
 ] as const
 function interaction(i: number, j: number, row: string[]) {
   const [title, prompt, hint, explanation] = row
@@ -66,6 +78,8 @@ function interaction(i: number, j: number, row: string[]) {
       },
     }
   }
+  const nova = respostasDaRodada(games[i]!, j)
+  if (nova) return choice(nova.certa, nova.opcoes)
   switch (i) {
     case 0:
       if (!j)
@@ -103,18 +117,18 @@ function interaction(i: number, j: number, row: string[]) {
       if (!j)
         return choice('degree', {
           edge: 'Ligar outro par',
-          degree: 'Ligar Caio e Duda e contar três vizinhos de Caio',
+          degree: 'Ligar Helena e Júlio e contar três vizinhos da Helena',
           neighbors: 'Ligar os dois e contar vizinhos indiretos',
         })
       if (j === 1)
         return choice('shortest', {
-          shortest: 'Ana → Caio → Duda → Eva',
-          detour: 'Fazer um desvio por Beto ou Fábio',
+          shortest: 'Debinha → Helena → Júlio → Zappy',
+          detour: 'Fazer um desvio por Dedé ou Robô',
         })
       return choice('bridge', {
         linked: 'Retirar uma aresta que possui desvio',
-        bridge: 'Retirar Caio – Duda e prever dois grupos',
-        prediction: 'Retirar Caio – Duda e prever outra quantidade',
+        bridge: 'Retirar Helena – Júlio e prever dois grupos',
+        prediction: 'Retirar Helena – Júlio e prever outra quantidade',
       })
     case 3:
       if (!j)
@@ -130,7 +144,7 @@ function interaction(i: number, j: number, row: string[]) {
         })
       return choice('restored', {
         wrong: 'Escolher outro autor ou outro destino',
-        restored: 'Extrair, abrir a rota de Iara e identificar a cratera Azul',
+        restored: 'Extrair, abrir a rota da Debinha e identificar a cratera Azul',
       })
     case 4:
       if (!j)
@@ -142,8 +156,8 @@ function interaction(i: number, j: number, row: string[]) {
       if (j === 1)
         return choice('secured', {
           session: 'Encerrar a sessão errada ou manter a desconhecida',
-          secured: 'Manter apenas o tablet e ativar duas etapas',
-          password: 'Depender apenas da senha',
+          secured: 'Manter apenas o tablet, criar uma senha difícil e ativar duas etapas',
+          password: 'Usar uma senha fácil ou repetida, ou ficar sem duas etapas',
         })
       return choice('deny', {
         approve: 'Aprovar a solicitação',
@@ -159,7 +173,7 @@ function interaction(i: number, j: number, row: string[]) {
       if (j === 1)
         return choice('support', {
           public: 'Expor o caso ao grupo',
-          blame: 'Responsabilizar Lia',
+          blame: 'Responsabilizar a Debinha',
           support: 'Oferecer companhia para pedir ajuda em conversa particular',
         })
       return choice('protect', {
@@ -183,6 +197,7 @@ const manifest = ActivityManifestSchema.parse({
     description:
       'Missão Órbita para 11 e 12 anos. Depure um jogo, programe buscas, explore redes, recupere arquivos e pratique segurança e convivência digital.',
     curriculumFramework: 'BNCC',
+    learner: libraryLearnerName(key),
   },
   activities: games.map((game, i) => {
     const [slug, primaryArea, goal] = temas[i]!

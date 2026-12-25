@@ -32,6 +32,7 @@ import {
   toLearnerActivityInteraction,
 } from '../src/activity-interactions'
 import { evaluateActivityInteraction } from '../src/activity-interactions/evaluate'
+import { rodadaAntigaDaFaisca } from './fixtures/faisca-rodadas-antigas'
 
 const at = (number: number, index: number): FaiscaCatalogRound => {
   const item = FAISCA_AVANCADO_ACTIVITIES.find((entry) => entry.number === number)?.rounds[index]
@@ -431,13 +432,13 @@ describe('Ilha 2: formas, caminhos e medidas', () => {
 })
 
 describe('Ilha 3: tempo, pistas e todas as chances', () => {
-  test('noites e os dois dias seguidos ao sábado', () => {
+  test('noites e os dois dias vizinhos do sábado', () => {
     const nights = at(9, 0)
     expect(check(nights, { answer: 4 }).result).toBe('passed')
     expect(check(nights, { answer: 5 }).feedback).toBe(
       'Cinco são os dias, contando hoje. Conte as luas!',
     )
-    const near = at(9, 1)
+    const near = rodadaAntigaDaFaisca('a9.2')
     expect(check(near, { marked: [4, 6] }).result).toBe('passed')
     expect(check(near, { marked: [3] }).feedback).toBe('Quinta não fica do lado do sábado.')
     expect(check(near, { marked: [4] }, { done: 1 }).feedback).toBe(
@@ -465,7 +466,9 @@ describe('Ilha 3: tempo, pistas e todas as chances', () => {
     const first = playOf(houses, { slotOf: [1, 0, 2] })
     const won = check(houses, { slotOf: [2, 0, 1] }, { found: [first], verdict: 'errado' })
     expect(won.result).toBe('passed')
-    expect(won.feedback).toBe('Viu? Dois jeitos. Falta pista! Eu me enganei.')
+    expect(won.feedback).toBe(
+      'Isso! Eu acertei: a pista serve para mais de um jeito. Falta outra pista.',
+    )
     expect(check(houses, { slotOf: [0, 1, 2] }).feedback).toBe(
       'A pista ficou vermelha: o gato está na casa azul.',
     )
@@ -484,7 +487,7 @@ describe('Ilha 3: tempo, pistas e todas as chances', () => {
       'Com lua dentro, pode sair lua! Tire as luas.',
     )
     expect(check(box, { box: ['estrela'] }).feedback).toBe(
-      'Só estrela: assim sai com certeza, e aqui é só “pode ser”. Ponha outra coisa junto.',
+      'Assim a estrela sai sempre. Eu pedi talvez. Ponha outra coisa junto.',
     )
     expect(check(box, { box: [] }).feedback).toBe('A caixa está vazia. Ponha coisas dentro!')
     const socks = at(11, 1)
@@ -588,7 +591,7 @@ describe('quando o Avançado responde', () => {
       ),
     ).toBe(true)
 
-    const near = at(9, 1)
+    const near = rodadaAntigaDaFaisca('a9.2')
     const nearStart = createFaiscaGameState(near.config)
     expect(faiscaGameDecides(near.config, nearStart, stateOf(near, { marked: [4] }))).toBe(false)
     expect(faiscaGameDecides(near.config, nearStart, stateOf(near, { marked: [3] }))).toBe(true)

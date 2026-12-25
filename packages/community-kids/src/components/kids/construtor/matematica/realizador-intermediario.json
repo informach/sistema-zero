@@ -1,1337 +1,1337 @@
 [
   {
     "id": "6292bc00-46f1-5d90-9ee9-5db6d51e045c",
-    "atividade": "Intermediário · Desafio 01",
+    "atividade": "Três algarismos, o maior possível",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "75a83403-42fe-53e0-8be7-5495c09a232d",
-    "atividade": "Intermediário · Desafio 02",
+    "atividade": "O menor código possível",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "6a4f3dea-ecca-5fc2-9c28-f262194854a6",
-    "atividade": "Intermediário · Desafio 03",
+    "atividade": "Arquivos de tamanhos bem diferentes",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "79843cbf-68d4-55ac-b690-4dfa5fcf11f6",
-    "atividade": "Intermediário · Desafio 04",
+    "atividade": "Algarismos que trocam de lugar",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "09a60c92-c17b-5a54-89fd-105b905f4911",
-    "atividade": "Intermediário · Desafio 13",
+    "atividade": "Entre A e B na fila",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "707b03c7-be1b-5941-b9ae-97b01755cc7e",
-    "atividade": "Intermediário · Desafio 14",
+    "atividade": "Décima de cada ponta",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "ad4b6cd3-034d-5d39-9b4f-443fe1b36c59",
-    "atividade": "Intermediário · Desafio 15",
+    "atividade": "Frente a frente na roda",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "a61badb2-1c6f-539d-a9ec-38d8a2897e44",
-    "atividade": "Intermediário · Desafio 16",
+    "atividade": "Debinha e Dedé na mesma fila",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "050cacb4-aece-5e57-a228-5681d0f83da4",
-    "atividade": "Intermediário · Desafio 05",
+    "atividade": "Quanto vale cada peça?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "eea02682-0548-5c3d-ae42-75c034cbf9cb",
-    "atividade": "Intermediário · Desafio 06",
+    "atividade": "Pesos dos dois lados da balança",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "c1c3471a-1691-53c4-8a29-074b96ffd3ba",
-    "atividade": "Intermediário · Desafio 07",
+    "atividade": "Entrada e mais cinco parcelas",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "eccaa309-f62a-5782-90c0-9d6b1c669840",
-    "atividade": "Intermediário · Desafio 08",
+    "atividade": "Três parcelas, nenhuma igual",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "b0e3f944-1668-50f6-9f8a-4f6f0b969ea5",
-    "atividade": "Intermediário · Desafio 86",
+    "atividade": "Subtração com zeros no meio",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "cfbc8f77-52ab-5d64-bf55-2029d7ebbe46",
-    "atividade": "Intermediário · Desafio 87",
+    "atividade": "Entrou, saiu, quanto ficou?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "8ae7c0d0-e1f7-50a4-b2a8-253231e6640a",
-    "atividade": "Intermediário · Desafio 88",
+    "atividade": "Saldo que encolhe todo mês",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "e066c0bc-7f5a-583b-8ac2-c554a157ee5c",
-    "atividade": "Intermediário · Desafio 89",
+    "atividade": "Pagar só parte do cartão",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "427e688e-7266-59d4-b039-67ad840291b3",
-    "atividade": "Intermediário · Desafio 90",
+    "atividade": "Retângulo partido em quatro",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "b61d7428-e1fb-5029-8e18-09276f573728",
-    "atividade": "Intermediário · Desafio 91",
+    "atividade": "Perto de cinquenta vezes cinquenta",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "c166e303-9488-5cce-947a-023a98c43966",
-    "atividade": "Intermediário · Desafio 92",
+    "atividade": "Caixas da manhã e da tarde",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "0d5c65a7-f5bf-5cc8-9002-4f059be544a3",
-    "atividade": "Intermediário · Desafio 93",
+    "atividade": "O número que fecha o quadrado",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "c64c505f-184f-57d0-aae9-b9285ceac375",
-    "atividade": "Intermediário · Desafio 45",
+    "atividade": "Caixas de no máximo seis",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "87742d6f-6661-5adb-ad36-350dbfc55220",
-    "atividade": "Intermediário · Desafio 46",
+    "atividade": "O operador sobe com a carga",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "1d9b244f-7643-5484-a9e0-946f3b19a161",
-    "atividade": "Intermediário · Desafio 47",
+    "atividade": "Impressoras trabalhando juntas",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "55236c70-6c71-5a72-a660-85822e456a18",
-    "atividade": "Intermediário · Desafio 48",
+    "atividade": "Concentrado em 36 litros de suco",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "b0da0b4f-d8cc-5db4-86be-52075bb79e37",
-    "atividade": "Intermediário · Desafio 94",
+    "atividade": "Divide por sete e sobra quanto?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "23c7bc9a-eab7-5d33-915e-402b9a6e143e",
-    "atividade": "Intermediário · Desafio 95",
+    "atividade": "O final das potências de três",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "564d56ae-2d94-5f92-b51d-ab6d15044587",
-    "atividade": "Intermediário · Desafio 96",
+    "atividade": "Que número foi dividido?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "b177b9c1-12dc-50f9-bfa5-5b0c9314d863",
-    "atividade": "Intermediário · Desafio 97",
+    "atividade": "De um a cem, por seis",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "0d53a7ba-03ca-5ab3-a3d0-2e2d075ee1c6",
-    "atividade": "Intermediário · Desafio 102",
+    "atividade": "Resto do triplo mais um",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "0bede56f-5f76-5046-8e67-8005917cdf8d",
-    "atividade": "Intermediário · Desafio 103",
+    "atividade": "Dois sinais, o mesmo instante",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "280bade9-6f11-5748-8e19-21e8fab2a380",
-    "atividade": "Intermediário · Desafio 104",
+    "atividade": "Três avisos às oito horas",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "c5d83f83-f96b-5c76-841d-576780e9d3d0",
-    "atividade": "Intermediário · Desafio 105",
+    "atividade": "Postes em volta do terreno",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "1117e6c8-181e-5f8e-aa1e-292c3b29f2fc",
-    "atividade": "Intermediário · Desafio 106",
+    "atividade": "Sempre sobra um",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "c337c3fc-3f1c-583c-a12b-aecf3aee0c0b",
-    "atividade": "Intermediário · Desafio 17",
+    "atividade": "Quanto dura a sessão?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "71bf425e-549e-5298-8101-cdb3cf53d54f",
-    "atividade": "Intermediário · Desafio 18",
+    "atividade": "Voo que atravessa a meia-noite",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "2ef18363-191e-5f02-b34d-3633901007a1",
-    "atividade": "Intermediário · Desafio 19",
+    "atividade": "Voo de três horas, outro fuso",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "d9d5ae5e-7d70-5580-a54f-f480cb757868",
-    "atividade": "Intermediário · Desafio 20",
+    "atividade": "Quarenta e dois quilômetros correndo",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "f4e897f8-a42f-59fe-8690-f88dcacc0d6f",
-    "atividade": "Intermediário · Desafio 53",
+    "atividade": "Evento que passa das dez",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "28082b35-b6cd-5ec5-98d5-ecd18a6f80b6",
-    "atividade": "Intermediário · Desafio 54",
+    "atividade": "Plantão na segunda-feira",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "3cb6f158-6125-5a41-b710-0e1c69f5b8b3",
-    "atividade": "Intermediário · Desafio 55",
+    "atividade": "Quintas-feiras de março",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "a02c7b60-2513-58f6-b8ba-dbe631b734ae",
-    "atividade": "Intermediário · Desafio 56",
+    "atividade": "Cinco dias sim, dois não",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "a7f16c00-628b-5250-8a1c-75d2d70c9770",
-    "atividade": "Intermediário · Desafio 09",
+    "atividade": "Estrela, círculo, quadrado",
     "etapa": 0,
     "tipo": "justification",
     "transferencia": false
   },
   {
     "id": "7268b618-3b9f-560c-bffb-d4e0b69925ff",
-    "atividade": "Intermediário · Desafio 10",
+    "atividade": "Cabine no minuto dezenove",
     "etapa": 0,
     "tipo": "justification",
     "transferencia": false
   },
   {
     "id": "87d131c0-87a6-5617-a441-ed1e54666604",
-    "atividade": "Intermediário · Desafio 11",
+    "atividade": "Um, três, dois, sem parar",
     "etapa": 0,
     "tipo": "justification",
     "transferencia": false
   },
   {
     "id": "ec0d9833-3a64-5002-9ad8-651064926614",
-    "atividade": "Intermediário · Desafio 12",
+    "atividade": "Duas luzes piscando juntas",
     "etapa": 0,
     "tipo": "justification",
     "transferencia": false
   },
   {
     "id": "f98d9094-3d0e-5866-aac7-14d03b5d8e92",
-    "atividade": "Intermediário · Desafio 21",
+    "atividade": "Fita em metros, fita em centímetros",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "852b429c-c3bf-5c04-8a8e-5e7d03526cf3",
-    "atividade": "Intermediário · Desafio 22",
+    "atividade": "Parafuso no limite do erro",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "798f36a4-d71b-5458-bb4e-e23dd3a2812f",
-    "atividade": "Intermediário · Desafio 23",
+    "atividade": "Esvaziando a piscina",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "ceb8aa9c-6111-5c2a-9b8e-7b4b13c3599a",
-    "atividade": "Intermediário · Desafio 24",
+    "atividade": "Um segundo a noventa por hora",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "180b2a6d-18ef-5f52-97db-407b8d177c95",
-    "atividade": "Intermediário · Desafio 49",
+    "atividade": "Quanto peso ainda cabe?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "8bb33d5f-8a7f-51f1-a1d4-9ef36b46034b",
-    "atividade": "Intermediário · Desafio 50",
+    "atividade": "Gotas conforme o peso",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "640e45c5-509b-5ce6-9bad-0d3f88f8f2c7",
-    "atividade": "Intermediário · Desafio 51",
+    "atividade": "Meia hora de chuveiro",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "fe855f77-41ce-5eac-b203-ae01346f0e20",
-    "atividade": "Intermediário · Desafio 52",
+    "atividade": "Fotos em dois gigabytes",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "c81341dc-11d7-52bb-81e0-3addcd3e01fb",
-    "atividade": "Intermediário · Desafio 66",
+    "atividade": "Metade e um terço do resto",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "575f2dba-f601-5ca8-b2c7-0a4296149d6a",
-    "atividade": "Intermediário · Desafio 67",
+    "atividade": "Fração de uma fração de tinta",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "565af09a-9468-5a56-9d3d-35113ca9896c",
-    "atividade": "Intermediário · Desafio 68",
+    "atividade": "Quantas doses tem a garrafa?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "cf95e114-f7ad-5872-9516-3e0b6e341c3a",
-    "atividade": "Intermediário · Desafio 69",
+    "atividade": "Um terço não apareceu",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "5d80e7ab-c9c9-5241-9f40-3cdfcffd3a24",
-    "atividade": "Intermediário · Desafio 70",
+    "atividade": "Sobe vinte, desce vinte e cinco",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "4c4571e2-5168-54db-a4f1-02fdbfc7d4f6",
-    "atividade": "Intermediário · Desafio 71",
+    "atividade": "Dívida que cresce todo mês",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "592427a7-7e06-528e-9d88-e9ed763dadee",
-    "atividade": "Intermediário · Desafio 72",
+    "atividade": "De oitenta para noventa e dois",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "f9ad4359-6948-57d4-a183-2fc2f6c376b4",
-    "atividade": "Intermediário · Desafio 73",
+    "atividade": "Quanto custa parcelar o celular?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "f47b818a-a7c9-548b-979b-e2e77fcb29fe",
-    "atividade": "Intermediário · Desafio 74",
+    "atividade": "Escala de um para cinco mil",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "3fa41bfb-c022-5a46-adce-30c225b90b0f",
-    "atividade": "Intermediário · Desafio 75",
+    "atividade": "Trilha no mapa, trilha no chão",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "e5a32b3a-59b0-534a-91e3-e3c1b22b444b",
-    "atividade": "Intermediário · Desafio 76",
+    "atividade": "A sala dentro da maquete",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "8b4143ae-847c-563f-b33a-b00ffdcb41f0",
-    "atividade": "Intermediário · Desafio 77",
+    "atividade": "Jardim em escala",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "49a960e4-92cd-5aa7-b928-498ccd7be9e6",
-    "atividade": "Intermediário · Desafio 146",
+    "atividade": "Um triângulo e sua cópia maior",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "26e6e755-cb5d-530d-aa6a-e2287d5985f1",
-    "atividade": "Intermediário · Desafio 147",
+    "atividade": "Nove vezes a área",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "6724fd5d-5b59-5478-986b-944af5a5deb1",
-    "atividade": "Intermediário · Desafio 148",
+    "atividade": "Caixa-d’água em miniatura",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "1b391a0d-8528-5087-8acb-984bac1297b3",
-    "atividade": "Intermediário · Desafio 149",
+    "atividade": "Quantos comem da pizza grande?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "c6cd2a2c-5b94-5938-a8b6-a01cba295a69",
-    "atividade": "Intermediário · Desafio 78",
+    "atividade": "Quadrados colados por um lado",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "db34327c-ad33-5f35-b075-1babf01b986e",
-    "atividade": "Intermediário · Desafio 79",
+    "atividade": "Cerca num terreno em L",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "ee27e161-0ced-5860-960b-60002dba3f6e",
-    "atividade": "Intermediário · Desafio 80",
+    "atividade": "Retas e meias-voltas da pista",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "ca843f68-1416-56e1-8840-72feae28258c",
-    "atividade": "Intermediário · Desafio 81",
+    "atividade": "Quarenta metros de cerca",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "c0bb68fd-ec6b-5368-b91d-c29027362435",
-    "atividade": "Intermediário · Desafio 58",
+    "atividade": "Depois do recorte, quanto sobra?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "e3aa6869-c27b-51dd-83d7-b435cf20d34d",
-    "atividade": "Intermediário · Desafio 59",
+    "atividade": "Telhado em forma de trapézio",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "6d93426b-4132-599c-94ce-9b14433e5239",
-    "atividade": "Intermediário · Desafio 60",
+    "atividade": "Dez por cento para as perdas",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "d26589fb-eca8-564c-8de7-502e0a13ce14",
-    "atividade": "Intermediário · Desafio 61",
+    "atividade": "Triângulo marcado por coordenadas",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "f387b002-5de9-5f99-8477-3db9259f39d0",
-    "atividade": "Intermediário · Desafio 57",
+    "atividade": "Um muro no lugar da cerca",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "54f9a3df-f825-5138-8763-03597d3643ac",
-    "atividade": "Intermediário · Desafio 41",
+    "atividade": "Medida que fica no meio",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "af35d78e-7124-5e59-bd6c-79f28abb43e1",
-    "atividade": "Intermediário · Desafio 42",
+    "atividade": "Média e mediana dos salários",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "287c6510-4b76-5084-b30f-04d8e806bc87",
-    "atividade": "Intermediário · Desafio 43",
+    "atividade": "Prova pesa três, trabalho pesa dois",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "63e27e96-07bb-5358-ba6c-c8fefb794b49",
-    "atividade": "Intermediário · Desafio 44",
+    "atividade": "O gráfico que exagera",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "acc71530-7e06-5523-b6ff-3cb172a74615",
-    "atividade": "Intermediário · Desafio 82",
+    "atividade": "Quem usa A ou B",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "88d046fa-225b-55bd-8856-654e712a693d",
-    "atividade": "Intermediário · Desafio 83",
+    "atividade": "Notícias, podcast ou os dois",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "dbf9deea-b122-55cb-92ec-557724287016",
-    "atividade": "Intermediário · Desafio 84",
+    "atividade": "Jovens que não gostaram do filme",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "253141c7-eaad-5cb5-acad-0ba6ab074e18",
-    "atividade": "Intermediário · Desafio 85",
+    "atividade": "Cinquenta respondem por oitocentos",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "cf498b7d-13b1-5a11-a8b9-9bae493065aa",
-    "atividade": "Intermediário · Desafio 25",
+    "atividade": "Uma combinação em falta",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "a3d19c28-b682-5b82-9065-fcfbda548359",
-    "atividade": "Intermediário · Desafio 26",
+    "atividade": "Pares com algarismos diferentes",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "6a5db882-e74f-5669-8d9a-f77fe7aaf29a",
-    "atividade": "Intermediário · Desafio 27",
+    "atividade": "Duas cadeiras lado a lado",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "66a04ca1-8c94-5375-b298-75f5748c3793",
-    "atividade": "Intermediário · Desafio 28",
+    "atividade": "Embaralhando a palavra BANANA",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "7e15061e-de84-5977-aa94-88075f5cb79a",
-    "atividade": "Intermediário · Desafio 158",
+    "atividade": "Pode sobrar caixa vazia",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "c5b1f47e-2187-581b-bce9-9a61d6552a5c",
-    "atividade": "Intermediário · Desafio 159",
+    "atividade": "Sete pessoas, grupos de três",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "0ca8e40e-99b7-5679-81f7-2e10e1a9f28a",
-    "atividade": "Intermediário · Desafio 160",
+    "atividade": "Dois do atendimento, um da entrega",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "0c5a87ad-069c-52b0-b1ab-c802bd9e9928",
-    "atividade": "Intermediário · Desafio 161",
+    "atividade": "Helena e Júlio já se viram",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "725c06b7-1529-5cd9-8ceb-4222c026c30e",
-    "atividade": "Intermediário · Desafio 62",
+    "atividade": "Pastas em cinco gavetas",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "76116a8d-a842-52dc-b32e-78e80776ee1b",
-    "atividade": "Intermediário · Desafio 63",
+    "atividade": "Três cartões da mesma cor",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "3b81e8f3-89e8-5b21-bc63-f812c8b444de",
-    "atividade": "Intermediário · Desafio 64",
+    "atividade": "Até sair um verde",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "70e50606-0d28-527e-95a9-9291cade6854",
-    "atividade": "Intermediário · Desafio 65",
+    "atividade": "Cabos entre quatro bairros",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "5542424b-ceef-5404-a7cc-39c8058bba17",
-    "atividade": "Intermediário · Desafio 184",
+    "atividade": "Seis plantões para três pessoas",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "2d5a8e93-2b75-5801-87c8-30ad080cb060",
-    "atividade": "Intermediário · Desafio 185",
+    "atividade": "Vinte reais sem moedas",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "431d1d7d-62d1-5e39-b6c0-bd839977a73f",
-    "atividade": "Intermediário · Desafio 186",
+    "atividade": "Caminhão de doze toneladas",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "8516c10b-c77e-5891-9ae4-4fc3c115ce5c",
-    "atividade": "Intermediário · Desafio 187",
+    "atividade": "Quatro tarefas, duas máquinas",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "d5eb65c0-3797-5650-92ac-17ecbd4c56c1",
-    "atividade": "Intermediário · Desafio 128",
+    "atividade": "Dois prêmios seguidos",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "8fd84ba3-21ca-516c-b781-de5853f6672b",
-    "atividade": "Intermediário · Desafio 129",
+    "atividade": "Ao menos uma cara",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "1466232d-7488-5aeb-a018-50ac6e2fe1eb",
-    "atividade": "Intermediário · Desafio 130",
+    "atividade": "Vale a pena a rifa?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "417edc0c-da2f-5e5c-a5bd-9cf098a41ef0",
-    "atividade": "Intermediário · Desafio 131",
+    "atividade": "Duas tentativas, algum prêmio",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "53556b27-060f-5986-9bb7-cb899c7f6c07",
-    "atividade": "Intermediário · Desafio 171",
+    "atividade": "Peça acusada, peça com defeito?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "acbcaf06-df10-5331-9117-e53f3dedc4fd",
-    "atividade": "Intermediário · Desafio 40",
+    "atividade": "Listrado, logo triangular?",
     "etapa": 0,
     "tipo": "justification",
     "transferencia": false
   },
   {
     "id": "148aaa99-02a4-51f0-945f-2e0819a83c3d",
-    "atividade": "Intermediário · Desafio 107",
+    "atividade": "Três ímpares somando par?",
     "etapa": 0,
     "tipo": "justification",
     "transferencia": false
   },
   {
     "id": "06c6bd82-48de-5b26-9518-19414356d93f",
-    "atividade": "Intermediário · Desafio 132",
+    "atividade": "De cinco até doze peças",
     "etapa": 0,
     "tipo": "justification",
     "transferencia": false
   },
   {
     "id": "c2b0be4d-91be-5aca-9933-3bbe6da923b6",
-    "atividade": "Intermediário · Desafio 29",
+    "atividade": "Cinco passos em qualquer ordem",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "40d29b40-d847-5100-890c-1e6644135057",
-    "atividade": "Intermediário · Desafio 30",
+    "atividade": "Cruzamento fechado no caminho",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "ff2fb505-be42-5255-8b83-cda58be9f052",
-    "atividade": "Intermediário · Desafio 31",
+    "atividade": "Estradas de A até D",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "4a97aaca-f4be-59b4-9920-e7e07b5c74b2",
-    "atividade": "Intermediário · Desafio 32",
+    "atividade": "Roda em quartos de volta",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "ada508d7-eee6-50d3-adc7-7dbb967936b7",
-    "atividade": "Intermediário · Desafio 33",
+    "atividade": "Um quarto de volta no ponto",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "451d7cbe-fc41-521f-a840-2c90a3c81647",
-    "atividade": "Intermediário · Desafio 34",
+    "atividade": "Dedé encosta no rio e segue",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "ef441641-1856-5176-83d1-8e5b367bb5c6",
-    "atividade": "Intermediário · Desafio 35",
+    "atividade": "Onde dobrar o hexágono?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "d7c06b06-86b8-5522-bb4a-08b96dca398e",
-    "atividade": "Intermediário · Desafio 124",
+    "atividade": "Em linha reta até B",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "82c356a2-241d-5f8e-847b-6d2273ac7fb4",
-    "atividade": "Intermediário · Desafio 125",
+    "atividade": "Distância entre dois pontos",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "1070a4dd-c4e8-5fae-9b3c-92f42aebdc29",
-    "atividade": "Intermediário · Desafio 126",
+    "atividade": "Quanto a reta sobe?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "15b05144-5fa5-5972-9a24-f4a0c277d37f",
-    "atividade": "Intermediário · Desafio 127",
+    "atividade": "Um ponto na borda do círculo",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "6a92abc1-6ac5-5626-bb81-65a42d545fe9",
-    "atividade": "Intermediário · Desafio 134",
+    "atividade": "Saiu dezesseis da máquina",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "a23ed4cb-24b9-57f9-ac33-03fb5ef9eee1",
-    "atividade": "Intermediário · Desafio 135",
+    "atividade": "Metades até ficar abaixo de dez",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "d59b3630-979d-5dc5-a8f9-772d415f8f92",
-    "atividade": "Intermediário · Desafio 136",
+    "atividade": "Luz mais cara depois dos cem",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "0cc92fc2-d14a-5bbd-86dd-92005b5e2758",
-    "atividade": "Intermediário · Desafio 137",
+    "atividade": "Quadrado menos cinco na máquina",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "d244f7ec-47b1-561f-a40a-fbd1feee07cb",
-    "atividade": "Intermediário · Desafio 150",
+    "atividade": "Plano A ou plano B",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "76e66802-06ef-5a28-8073-c4647136ac7b",
-    "atividade": "Intermediário · Desafio 151",
+    "atividade": "Por dia ou por quilômetro",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "49fc1f51-a44b-5c7f-b215-85cd9b7b0329",
-    "atividade": "Intermediário · Desafio 152",
+    "atividade": "Peças que pagam o mês",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "8402cc9b-b449-5509-a9cf-abda7e8c8db9",
-    "atividade": "Intermediário · Desafio 153",
+    "atividade": "Carro que perde valor",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "1277aeeb-72e9-5d4e-ab29-3c3744198388",
-    "atividade": "Intermediário · Desafio 108",
+    "atividade": "Dois números quase iguais",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "04e60d93-82f4-598d-9d8a-b8dfbe34a83a",
-    "atividade": "Intermediário · Desafio 109",
+    "atividade": "Metade é um terço mais oito",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "420c5693-304d-5088-86b8-486d9e76ced9",
-    "atividade": "Intermediário · Desafio 110",
+    "atividade": "O dobro da idade de Dedé",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "f35eb8aa-5944-557a-9814-43599cae968b",
-    "atividade": "Intermediário · Desafio 111",
+    "atividade": "Entrada, brinquedos e cinquenta reais",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "e698bfcc-3fed-5677-a70c-79c5456c3700",
-    "atividade": "Intermediário · Desafio 162",
+    "atividade": "Ingressos inteiros e reduzidos",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "178cf75d-594e-5006-9b1b-a777a4dcba50",
-    "atividade": "Intermediário · Desafio 163",
+    "atividade": "Mais água no suco",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "f74192ff-1062-5e6c-a204-590b9ff570a5",
-    "atividade": "Intermediário · Desafio 164",
+    "atividade": "Terreno mais comprido que largo",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "72d68d95-ead3-57d8-93d1-65111b4af078",
-    "atividade": "Intermediário · Desafio 165",
+    "atividade": "Somam vinte, e os quadrados?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "944c89b3-b5bd-5009-a898-3afd19b2c83a",
-    "atividade": "Intermediário · Desafio 112",
+    "atividade": "Ele vezes ele dá cem",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "5ca0303f-27a4-5425-8213-8a0463f288d1",
-    "atividade": "Intermediário · Desafio 113",
+    "atividade": "Raiz de dois vezes outra raiz",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "56e19762-f9a0-5778-ae94-74b78115611b",
-    "atividade": "Intermediário · Desafio 114",
+    "atividade": "Raiz de 75 em outra forma",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "bdf54df5-8221-5ddb-a4cb-1f0e6e9b5730",
-    "atividade": "Intermediário · Desafio 115",
+    "atividade": "Descendo abaixo do expoente zero",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "60b17092-55b8-5094-ae3d-4a1d9317a7c4",
-    "atividade": "Intermediário · Desafio 188",
+    "atividade": "Raiz quadrada que não fecha",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "0257bfa0-37d0-58f7-ae13-9a88dfadb573",
-    "atividade": "Intermediário · Desafio 189",
+    "atividade": "Aviso que dobra a cada hora",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "fcd2ca9f-262a-567f-8a6b-ae41707a79a1",
-    "atividade": "Intermediário · Desafio 190",
+    "atividade": "Quinhentos segundos de luz",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "7e83e6c5-d4f9-5c93-97a1-4499c8a49f0f",
-    "atividade": "Intermediário · Desafio 191",
+    "atividade": "Quatro pontos a mais no tremor",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "50d42d9b-6729-5974-8c1b-acffc6e3cb93",
-    "atividade": "Intermediário · Desafio 154",
+    "atividade": "Resto sem fazer a divisão",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "0240dd8a-503c-57b1-b5b2-f68864dbd0fe",
-    "atividade": "Intermediário · Desafio 155",
+    "atividade": "Quadrados grandes, conta curta",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "c5608a80-bbc0-54df-92c2-fa35ba5fa6b3",
-    "atividade": "Intermediário · Desafio 156",
+    "atividade": "O x do menor resultado",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "6c1bbfd4-5cdd-5964-8e59-df7ce55ad2c7",
-    "atividade": "Intermediário · Desafio 157",
+    "atividade": "Somam nove, multiplicadas dão vinte",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "149595fc-0026-53b7-9557-708072acf59e",
-    "atividade": "Intermediário · Desafio 180",
+    "atividade": "Se f de um vale cinco",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "6ff9f135-40fa-5965-ad62-fff93d302dce",
-    "atividade": "Intermediário · Desafio 181",
+    "atividade": "Uma função dentro dela mesma",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "ce235f39-b432-51fe-865e-29459c545fb4",
-    "atividade": "Intermediário · Desafio 182",
+    "atividade": "Função com duas regras",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "d91d1537-1dfb-57a9-a1ed-f923f1bc061b",
-    "atividade": "Intermediário · Desafio 183",
+    "atividade": "Parábola que mudou de lugar",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "620fa706-9358-5318-be4f-c410134c10e2",
-    "atividade": "Intermediário · Desafio 133",
+    "atividade": "Três linhas, a mesma soma",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "a5eeac75-b01f-599c-9bae-b3dfa5b3f956",
-    "atividade": "Intermediário · Desafio 166",
+    "atividade": "Cada termo soma dois anteriores",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "4dd776c9-283f-5972-9505-27652de3f700",
-    "atividade": "Intermediário · Desafio 167",
+    "atividade": "Cadeiras de um teatro inteiro",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "6f5d5ca0-f185-5185-8954-405106370177",
-    "atividade": "Intermediário · Desafio 168",
+    "atividade": "Quinta batida da bola",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "2421db99-ca35-55cf-b42d-bffe858a5239",
-    "atividade": "Intermediário · Desafio 169",
+    "atividade": "Latas empilhadas em triângulo",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "f9362c1f-6ab0-505f-a2df-697a3f44b730",
-    "atividade": "Intermediário · Desafio 170",
+    "atividade": "Chega o próximo ímpar",
     "etapa": 0,
     "tipo": "justification",
     "transferencia": false
   },
   {
     "id": "254ae76a-1fab-5f95-9432-8c1d50517f34",
-    "atividade": "Intermediário · Desafio 98",
+    "atividade": "Por dentro do octógono",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "2c2a3290-f89e-57bf-a2a2-bb817af1a5db",
-    "atividade": "Intermediário · Desafio 99",
+    "atividade": "Robô que vira em cada canto",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "e6063aab-7116-58e9-92e6-46868f99e010",
-    "atividade": "Intermediário · Desafio 100",
+    "atividade": "Doze ângulos iguais",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "b03764c7-cd3a-5568-b16e-8fe3a61be5c4",
-    "atividade": "Intermediário · Desafio 101",
+    "atividade": "Duas paralelas e um corte",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "8e93a6e3-9fb2-5af4-94db-77658279c790",
-    "atividade": "Intermediário · Desafio 116",
+    "atividade": "Ângulos proporcionais no triângulo",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "611e339f-68ff-5d56-a081-3e65c6db4ec1",
-    "atividade": "Intermediário · Desafio 117",
+    "atividade": "Dois octógonos e mais uma peça",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "4edc5f41-294c-5611-bd69-6d67f93380e5",
-    "atividade": "Intermediário · Desafio 118",
+    "atividade": "Do centro e da borda",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "806cb580-7710-503d-8821-ed2d784899b6",
-    "atividade": "Intermediário · Desafio 119",
+    "atividade": "Uma ponta cortada do pentágono",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "0562480d-f7a1-51f9-bc0e-2755f2087629",
-    "atividade": "Intermediário · Desafio 120",
+    "atividade": "Fatia de noventa graus",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "ad09745d-0fa4-5234-a141-b58bf2483d0b",
-    "atividade": "Intermediário · Desafio 121",
+    "atividade": "Pista em curva",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "824154e2-2a1d-5251-aa00-379359fdbad6",
-    "atividade": "Intermediário · Desafio 122",
+    "atividade": "Maior círculo numa chapa quadrada",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "ae8ffaf2-70e9-50f4-a531-1aa40299574a",
-    "atividade": "Intermediário · Desafio 123",
+    "atividade": "Trezentas voltas da roda",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "e1a00200-a728-53b8-8772-872ce764acae",
-    "atividade": "Intermediário · Desafio 142",
+    "atividade": "Um lado e a diagonal",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "585df37f-d1f5-59cd-b89a-14696ddf603f",
-    "atividade": "Intermediário · Desafio 143",
+    "atividade": "Altura de um telhado",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "21a68bcf-68ad-55a9-af33-337142641a0e",
-    "atividade": "Intermediário · Desafio 144",
+    "atividade": "A reta que só encosta",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "7da7d1de-9cde-59b5-872e-9f5497255c98",
-    "atividade": "Intermediário · Desafio 145",
+    "atividade": "Cabo entre dois postes",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "0ff4eafd-70a2-5877-9007-a83365a3db29",
-    "atividade": "Intermediário · Desafio 172",
+    "atividade": "Dois lados e trinta graus",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "96f7fc37-2008-51c2-bb38-b6b67d063e2c",
-    "atividade": "Intermediário · Desafio 173",
+    "atividade": "Altura do prédio sem subir",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "3f44e92e-bfc2-5186-8702-1557ffd1caf5",
-    "atividade": "Intermediário · Desafio 174",
+    "atividade": "Sessenta graus entre dois lados",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "59452310-f54d-5916-a717-c64d26df57cb",
-    "atividade": "Intermediário · Desafio 175",
+    "atividade": "Água mais alta no porto",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "09b5a091-3cfd-562b-b2f6-1f42e339f736",
-    "atividade": "Intermediário · Desafio 36",
+    "atividade": "Colunas de cubinhos na mesa",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "1ae64aaf-0d06-5111-9c34-c92557c44df6",
-    "atividade": "Intermediário · Desafio 37",
+    "atividade": "Três furos no cubo",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "83d35b82-cfe9-56ed-a8d0-52e15ca5405e",
-    "atividade": "Intermediário · Desafio 38",
+    "atividade": "Papel para forrar a caixa",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "7641752c-68a6-52d2-b3de-e4608719c09a",
-    "atividade": "Intermediário · Desafio 39",
+    "atividade": "Uma folha vira caixa",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "f660bc8f-87cc-5122-a01a-6f079dac0248",
-    "atividade": "Intermediário · Desafio 138",
+    "atividade": "Pirâmide larga e baixa",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "6a8c899c-80ab-5061-86c6-49c6bce50804",
-    "atividade": "Intermediário · Desafio 139",
+    "atividade": "Do cone para o copo",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "4c55571e-3069-5461-9ad9-584116822aad",
-    "atividade": "Intermediário · Desafio 140",
+    "atividade": "Pedra no fundo do aquário",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "c382b89d-15fa-59e6-88ee-588054d18f1a",
-    "atividade": "Intermediário · Desafio 141",
+    "atividade": "Arestas de doze pentágonos",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "f7b870a9-ebb9-5707-b7b3-f4d586bdedb9",
-    "atividade": "Intermediário · Desafio 176",
+    "atividade": "Um ponto em três direções",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "13c3556c-8209-509e-985b-382173db00ac",
-    "atividade": "Intermediário · Desafio 177",
+    "atividade": "Distância até o drone",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "789dd2df-6d66-5130-98ab-1935a6fec2d1",
-    "atividade": "Intermediário · Desafio 178",
+    "atividade": "A formiga na caixa",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "e4b6da82-2d6b-5e2d-910d-902620162cd7",
-    "atividade": "Intermediário · Desafio 179",
+    "atividade": "Um ponto na superfície da esfera",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false

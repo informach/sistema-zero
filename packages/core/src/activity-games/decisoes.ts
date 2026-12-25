@@ -107,6 +107,106 @@ export function prontaDecisao(s: CenaDecisao, counts: ContagemDecisao): boolean 
       return !!(a && b)
   }
 }
+
+const NOMES: Readonly<Record<string, string>> = {
+  apple: 'a maçã',
+  juice: 'o suco',
+  cake: 'o bolo',
+  bread: 'o pão',
+  bus: 'a volta',
+  pig: 'o cofrinho',
+}
+const nome = (icon: string) => NOMES[icon] ?? 'essa parte'
+/** “o suco” → “no suco”. */
+const no = (icon: string) => nome(icon).replace(/^a /, 'na ').replace(/^o /, 'no ')
+const fichas = (n: number) => (n === 1 ? 'uma ficha' : n === 2 ? 'duas fichas' : `${n} fichas`)
+
+/** O “Conferir” fica ligado e diz o que falta na mesa, com o nome da coisa. */
+export function faltaNaDecisao(s: CenaDecisao, counts: ContagemDecisao): string | null {
+  if (prontaDecisao(s, counts)) return null
+  const [a, b, c] = counts
+  switch (s.mode) {
+    case 'bag': {
+      const fora = s.products.filter((_, i) => !counts[i])
+      if (s.reserve === null)
+        return `Falta colocar ${fora.map(({ icon }) => nome(icon)).join(' e ')} na cesta.`
+      const n = a + b + c
+      if (n === 0) return 'Falta colocar duas coisas na cesta.'
+      if (n === 1) return 'Falta colocar mais uma coisa na cesta.'
+      if (n === 3) return 'Tem três coisas na cesta. Tire uma.'
+      const sobra = s.balance - custoCesta(s.products, counts)
+      return sobra < s.reserve
+        ? `Não ficou ${fichas(s.reserve)} para a volta. Troque uma coisa da cesta.`
+        : `Sobrou mais do que ${fichas(s.reserve)}. Troque uma coisa da cesta.`
+    }
+    case 'pay': {
+      const falta = s.products.find((_, i) => !counts[i])
+      return falta ? `Falta passar o cartão ${no(falta.icon)}.` : null
+    }
+    case 'split': {
+      const i = a === s.goals[0] ? 1 : 0
+      const falta = s.goals[i] - (i ? b : a)
+      if (falta < 0) return 'Passou da marca. Tire uma ficha.'
+      return `Falta separar ${fichas(falta)} para ${nome(s.icons[i])}.`
+    }
+    case 'goal':
+      return `Falta guardar ${fichas(s.target - s.initial - a * s.step)} no cofrinho.`
+    case 'need':
+      return a || b ? `Falta abrir a pista ${a ? 2 : 1}.` : 'Falta abrir as duas pistas.'
+    case 'deal':
+      return `Falta juntar a entrega na barraca ${a ? 'B' : 'A'}.`
+    case 'pack':
+      return `Falta completar o pedido na barraca ${
+        a < limitePacotes(s.order, s.offers[0].quantity) ? 'A' : 'B'
+      }.`
+    case 'hold':
+      if (a) return 'Falta abrir a caixa.'
+      return s.deposit ? 'Falta guardar as duas fichas na caixa.' : 'Falta tocar no relógio.'
+    case 'time':
+      if (a && b) return `Falta separar ${fichas(2 - c)} para a volta. Toque no ônibus.`
+      return `Falta tocar na caixa ${a ? 'B' : 'A'}.`
+    case 'loan':
+      return `Falta tocar no papel ${a ? 'B' : 'A'}.`
+    case 'route':
+      return `Falta levar a ficha para o ${s.recipient === 'bank' ? 'governo' : 'banco'}.`
+    case 'path':
+      return `Falta descobrir ${a ? 'o segundo caminho' : 'o primeiro caminho'}.`
+    case 'trade':
+      return a ? 'Falta ver o novo preço da ação.' : 'Falta fazer a troca na bolsa.'
+    case 'pair':
+      return a ? 'Falta ver os caminhos da ação.' : 'Falta ver o combinado do empréstimo.'
+  }
+}
+
+/**
+ * O número da mesa que já responde à pergunta da rodada. Ele fica em “?” até a criança acertar; as
+ * fichas continuam à vista, para contar.
+ */
+export type SegredoDaDecisao = 'resto' | 'soma' | 'falta' | 'total' | 'chegada'
+const SEGREDOS: Readonly<Record<string, SegredoDaDecisao>> = {
+  '1.1': 'falta',
+  '1.2': 'resto',
+  '1.3': 'soma',
+  '2.1': 'resto',
+  '2.2': 'resto',
+  '2.3': 'resto',
+  '3.2': 'resto',
+  '3.3': 'falta',
+  '5.2': 'total',
+  '5.3': 'total',
+  '8.1': 'resto',
+  '9.1': 'resto',
+  '9.2': 'resto',
+  '9.3': 'resto',
+  '14.3': 'chegada',
+  '17.1': 'soma',
+  '17.2': 'resto',
+  '17.3': 'resto',
+}
+export function segredoDaDecisao(game: number, round: number): SegredoDaDecisao | null {
+  return SEGREDOS[`${game}.${round}`] ?? null
+}
+
 export function decisaoValida(
   scene: CenaDecisao,
   play: z.infer<typeof jogadaDecisao>,

@@ -15,11 +15,11 @@ import {
   I3Cartas,
   I3Cena,
   I3Figura,
-  I3FiguraTexto,
   I3Texto,
   useRetrato,
 } from './i3-pecas'
 import { M3Quadro, m3Extenso, m3Maiuscula } from './m3-pecas'
+import { usePedidoDaVez } from './pedido-da-vez'
 import { PlacaConferir } from './placa-conferir'
 import type { ExploradorGameProps } from './tipos'
 
@@ -479,11 +479,11 @@ function Recorte({
   }
   const tirarPeca = () => {
     onPlay({ ...play, tirou: true })
-    onSay(`Saíram ${pw * ph} casas. Quantas sobraram?`)
+    onSay(`Saíram ${pw * ph} casas.`)
   }
   const c = emPe ? 36 : 56
   const gx = emPe ? 4 : 46
-  const gy = emPe ? 50 : 88
+  const gy = emPe ? 50 : 108
   const ehPeca = (i: number, j: number) => i >= w - pw && j < ph
   const casas: ReactNode[] = []
   for (let j = 0; j < h; j++)
@@ -519,6 +519,13 @@ function Recorte({
     }
   const pisca = marks.has('pedaco')
   const placaAberta = play.veredito === null
+  usePedidoDaVez(
+    placaAberta
+      ? null
+      : play.tirou
+        ? 'Quantas casas sobraram?'
+        : 'Conte o retângulo inteiro. Depois tire o pedaço cortado.',
+  )
   const cartas = (cw: number, ch: number, fonte: number, gap: number) => (
     <I3Cartas
       options={config.options ?? []}
@@ -539,7 +546,7 @@ function Recorte({
   let acao: ReactNode = null
   if (placaAberta && config.placa)
     acao = (
-      <div style={{ ...em(bx, by - (emPe ? 0 : 6), emPe ? I3_RETRATO : 510), zIndex: 30 }}>
+      <div style={{ ...(emPe ? em(bx, by, I3_RETRATO) : em(24, 4, 1104)), zIndex: 30 }}>
         <PlacaConferir placa={config.placa} disabled={disabled} onResponder={responder} />
       </div>
     )
@@ -570,30 +577,12 @@ function Recorte({
     )
   else
     acao = (
-      <>
-        <I3Texto
-          nunito
-          tamanho={emPe ? 19 : 26}
-          style={{ ...em(bx, by, emPe ? I3_RETRATO : 510), textAlign: emPe ? 'center' : 'left' }}
-        >
-          Quantas casas sobraram?
-        </I3Texto>
-        <div style={{ ...em(emPe ? 1 : bx, by + (emPe ? 32 : 56)), zIndex: 30 }}>
-          {emPe ? cartas(76, 76, 36, 8) : cartas(114, 100, 48, 16)}
-        </div>
-      </>
+      <div style={{ ...em(emPe ? 1 : bx, by + (emPe ? 32 : 56)), zIndex: 30 }}>
+        {emPe ? cartas(76, 76, 36, 8) : cartas(114, 100, 48, 16)}
+      </div>
     )
   return (
     <M3Quadro largura={emPe ? I3_RETRATO : 1152} altura={emPe ? 400 : 400}>
-      <I3Texto
-        nunito={emPe}
-        tamanho={emPe ? 17 : 28}
-        style={emPe ? { ...em(0, 0, I3_RETRATO), lineHeight: 1.2 } : em(46, 20)}
-      >
-        {emPe
-          ? `Retângulo de ${w} por ${h}. Cortei um pedaço de ${pw} por ${ph}.`
-          : `Retângulo de ${w} por ${h} · cortei um pedaço de ${pw} por ${ph}`}
-      </I3Texto>
       {casas}
       <span
         aria-hidden="true"
@@ -754,13 +743,6 @@ export function figuraDobrar(config: Config): ReactNode {
     )
     return (
       <>
-        <I3FiguraTexto
-          linhas={[
-            'Dobro a folha ao meio duas vezes e corto um triângulo assim.',
-            'Quando abro, como fica?',
-          ]}
-          retrato={false}
-        />
         <rect
           x={sx}
           y={sy}
@@ -796,17 +778,17 @@ export function figuraDobrar(config: Config): ReactNode {
         {seta(sx + 12 * u + 84)}
         <text
           x={sx + 4 * u}
-          y={sy + 5 * u + 34}
+          y={sy + 5 * u + 36}
           textAnchor="middle"
-          style={{ ...nunito, fontSize: 18, fill: '#46536e' }}
+          style={{ ...nunito, fontSize: 24, fill: '#46536e' }}
         >
           a folha
         </text>
         <text
           x={sx + 8 * u + 64 + 2 * u}
-          y={sy + 5 * u + 34}
+          y={sy + 5 * u + 36}
           textAnchor="middle"
-          style={{ ...nunito, fontSize: 18, fill: '#46536e' }}
+          style={{ ...nunito, fontSize: 24, fill: '#46536e' }}
         >
           1 dobra
         </text>
@@ -827,17 +809,17 @@ export function figuraDobrar(config: Config): ReactNode {
           strokeLinecap="round"
         />
         <path d={tri(cx, cy, direita, bu, bx, by)} fill={FURO} />
-        <text x={bx + 4 * bu + 24} y={by + 30} style={{ ...nunito, fontSize: 18, fill: '#8b6cc4' }}>
+        <text x={bx + 4 * bu + 24} y={by + 34} style={{ ...nunito, fontSize: 24, fill: '#8b6cc4' }}>
           dobras: em cima
         </text>
-        <text x={bx + 4 * bu + 24} y={by + 54} style={{ ...nunito, fontSize: 18, fill: '#8b6cc4' }}>
+        <text x={bx + 4 * bu + 24} y={by + 64} style={{ ...nunito, fontSize: 24, fill: '#8b6cc4' }}>
           e à esquerda
         </text>
         <text
           x={bx + 2 * bu}
           y={by + 2.5 * bu + 26}
           textAnchor="middle"
-          style={{ ...nunito, fontSize: 18, fill: '#46536e' }}
+          style={{ ...nunito, fontSize: 24, fill: '#46536e' }}
         >
           2 dobras e o corte
         </text>
@@ -853,14 +835,6 @@ export function figuraDobrar(config: Config): ReactNode {
     const by = 88
     return (
       <>
-        <I3FiguraTexto
-          linhas={[
-            'Dobro a folha ao meio duas vezes',
-            'e corto um triângulo assim.',
-            'Quando abro, como fica?',
-          ]}
-          retrato
-        />
         <rect
           x={sx}
           y={sy}
@@ -929,6 +903,7 @@ export function figuraDobrar(config: Config): ReactNode {
   })()
   return (
     <I3Figura
+      topo={[62, 59]}
       label="Dobro a folha ao meio duas vezes e corto um triângulo apontando para a direita no meio do papel dobrado. Quando abro, como fica?"
       largo={largo}
       retrato={retrato}

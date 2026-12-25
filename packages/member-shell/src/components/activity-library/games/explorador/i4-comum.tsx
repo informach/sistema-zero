@@ -295,18 +295,26 @@ export function arrastavel(
 export function FiguraI4({
   retrato,
   label,
+  recorte,
   children,
-}: Readonly<{ retrato: boolean; label: string; children: ReactNode }>) {
-  const [w, h] = retrato ? [342, 236] : [1104, 262]
+}: Readonly<{
+  retrato: boolean
+  label: string
+  /** O pedaço desenhado (de onde a onde, na altura): a pergunta fica só no balão do Zappy. */
+  recorte: readonly [de: number, ate: number]
+  children: ReactNode
+}>) {
+  const w = retrato ? 342 : 1104
+  const [topo, fim] = recorte
   return (
     <svg
       role="img"
       aria-label={label}
-      viewBox={`0 0 ${w} ${h}`}
+      viewBox={`0 ${topo} ${w} ${fim - topo}`}
       className="mx-auto block h-auto w-full"
       style={{ maxWidth: w }}
     >
-      <rect width={w} height={h} rx={retrato ? 18 : 22} fill={I4.fundo} />
+      <rect y={topo} width={w} height={fim - topo} rx={retrato ? 18 : 22} fill={I4.fundo} />
       {children}
     </svg>
   )

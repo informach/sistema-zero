@@ -1,4 +1,6 @@
 import type { FaiscaTrail } from '@sistemazero/core/activity-games'
+import type { LibraryLearnerPresentation } from '@sistemazero/core/activity-library'
+import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import type { IlhaVisual } from './faisca-cores'
 
 /**
@@ -239,11 +241,27 @@ export function fundoDoMapa({ perfil, level }: QualMapa): string {
   return perfil === 'explorador' ? '#c9ebb5' : FUNDO_DO_MAPA[level]
 }
 
-/** O nome do mapa, para quem lê a tela: o da biblioteca (Faísca) ou o da expedição (Explorador). */
-export function nomeDoMapa({ perfil, level }: QualMapa): string {
-  return perfil === 'explorador'
-    ? `Mapa da expedição · ${NOME_DO_NIVEL[level]}`
-    : `Mapa da biblioteca · ${NOME_DO_NIVEL[level]}`
+/** O nome que a criança lê (“A Ilha dos Bichinhos”), com a matéria e a ordem (“Matemática · 1 de 3”). */
+export function nomeParaCrianca({ perfil, level }: QualMapa): LibraryLearnerPresentation {
+  const [materia, nivel] = level.startsWith('financas-')
+    ? ['educacao-financeira', level.slice('financas-'.length)]
+    : ['matematica', level]
+  const nome = libraryLearnerName(`${materia}-${perfil}-${nivel}`)
+  if (!nome) throw new Error(`Biblioteca sem nome para a criança: ${materia}-${perfil}-${nivel}`)
+  return nome
+}
+
+/** O nome curto de cada mapa de Matemática, no seletor que troca de um para o outro. */
+export const NOME_CURTO: Readonly<
+  Record<QualMapa['perfil'], Readonly<Record<'basico' | 'intermediario' | 'avancado', string>>>
+> = {
+  faisca: { basico: 'Bichinhos', intermediario: 'Surpresas', avancado: 'Mistérios' },
+  explorador: { basico: 'Floresta', intermediario: 'Rio', avancado: 'Montanha' },
+}
+
+/** O nome do mapa, para quem lê a tela. */
+export function nomeDoMapa(qual: QualMapa): string {
+  return `Mapa · ${nomeParaCrianca(qual).title}`
 }
 
 /** O nome que o perfil tem no título das bibliotecas (“Matemática · Explorador · Básico”). */
@@ -252,14 +270,14 @@ export const NOME_DO_PERFIL: Readonly<Record<FaiscaTrail['perfil'], string>> = {
   explorador: 'Explorador',
 }
 
-/** O título publicado da biblioteca de Matemática de um perfil e nível. */
+/** O nome interno da biblioteca de Matemática, para reconhecê-la quando ela vem sem o endereço. */
 export function tituloDaBiblioteca({ perfil, level }: QualMapa): string {
   return `Matemática · ${NOME_DO_PERFIL[perfil]} · ${NOME_DO_NIVEL[level]}`
 }
 
 /**
- * O nome do mapa do Explorador, no alto (proposta de 24/12/2026): um lugar, como a Vila das Moedas
- * e a Vila dos Comandos. O nível vem embaixo, no nome da biblioteca (`tituloDaBiblioteca`).
+ * A expedição do Explorador (proposta de 24/12/2026): os três mapas de Matemática são partes dela.
+ * No alto vai o nome do mapa (“A Floresta dos Números”); a expedição e a ordem vêm embaixo.
  */
 export const NOME_DA_EXPEDICAO = 'Expedição dos Números'
 

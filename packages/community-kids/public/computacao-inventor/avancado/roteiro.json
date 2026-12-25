@@ -14,7 +14,7 @@
         [
           "Da nuvem ao chão",
           "Crie uma gota, faça a queda e retire só o que chegou ao chão. Monte o programa com três blocos.",
-          "Minha hipótese é que a gota vai se acumular se eu só criar e mover. Experimente cada bloco e confira o chão.",
+          "Rode só com criar e descer. O que acontece com as gotas no chão? Falta uma rotina para resolver isso.",
           "As três rotinas funcionam juntas. A gota apareceu, desceu e saiu ao chegar ao chão."
         ],
         [
@@ -29,6 +29,11 @@
           "Procure um intervalo que caiba quatro vezes em doze. Confira qual canteiro a limpeza vai atingir.",
           "C usou intervalo três. A continuou com as próprias gotas. O mesmo programa serviu para os três canteiros."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: num jogo de bolhas, uma rotina cria, outra faz subir e a terceira apaga as que saíram da tela. Sem a terceira, as bolhas se amontoam.",
+        "Exemplo: em 20 pulsos, com intervalo 5, as gotas saem nos pulsos 5, 10, 15 e 20. São 4 gotas, porque 20 ÷ 5 = 4.",
+        "Exemplo: 10 gotas em 20 pulsos pedem intervalo 2, porque 20 ÷ 10 = 2. A limpeza só mexe no canteiro escolhido."
       ]
     },
     {
@@ -37,13 +42,13 @@
       "bncc": "EF07CO03",
       "stops": ["Organizar", "Programar", "Integrar"],
       "icons": ["list-ordered", "code-xml", "users"],
-      "adult": "Os dados são simulados. O limite de 40% pertence a este experimento. O estudante integra a regra de chuva à de umidade e compara as previsões. Em uma extensão opcional, observe como incorpora uma sugestão real e explica o efeito.",
+      "adult": "Os dados são simulados. O limite de 40% pertence a este experimento. O estudante testa a sugestão de um ajudante de IA, corrige a regra e compara as previsões.",
       "ask": "Por que guardar os dados de cada canteiro? Qual teste mostra o efeito de incluir a previsão de chuva?",
       "rounds": [
         [
           "Fichas do solo",
           "Monte uma ficha para cada canteiro. Escolha os dois campos que ligam o local à umidade.",
-          "Se eu guardar só a média, não sei onde regar. Preciso do nome do canteiro e de sua medida.",
+          "Pense em quem vai abrir a água. Que duas informações essa pessoa precisa ler na ficha?",
           "A lista de fichas mantém cada leitura ligada ao canteiro certo."
         ],
         [
@@ -53,11 +58,16 @@
           "Só A e C estavam abaixo do limite. B ficou exatamente em quarenta e não recebeu água."
         ],
         [
-          "Rega sem desperdício",
-          "Regue só abaixo de 40% e pule os canteiros com chuva. Escolha uma regra e preveja onde a válvula vai abrir.",
-          "Leia os dois dados de cada ficha. C está seco, mas já recebe chuva. B não está abaixo do limite.",
-          "A recebeu água. B já estava no limite e C recebeu chuva. A regra nova evitou uma rega desnecessária."
+          "Teste a sugestão",
+          "Um ajudante de IA sugeriu: “abra se estiver abaixo de 40% OU sem chuva”. Vamos regar só terra seca e sem chuva. Escolha a regra e preveja onde a válvula abre.",
+          "Aplique a regra em cada ficha. Quem passa com OU? E quem passa com E?",
+          "A recebeu água. B já estava no limite e C recebeu chuva. A sugestão da IA parecia boa, e o teste mostrou a falha."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: numa ficha de remédio, o nome da pessoa e a dose dizem a quem dar e quanto. Só a dose não serve.",
+        "Exemplo: avise quem tem nota menor que 7. Olhe as fichas uma por uma: 5 recebe aviso, 8 não, e 7 também não, porque 7 não é menor que 7.",
+        "Exemplo: só entra quem tem menos de 12 anos E está com um adulto. 10 anos sem adulto não entra. 13 com adulto também não. 9 com adulto entra."
       ]
     },
     {
@@ -66,7 +76,7 @@
       "bncc": "EF07CO06",
       "stops": ["Montar", "Recuperar", "Confirmar"],
       "icons": ["package", "rotate-ccw", "radio"],
-      "adult": "O estudante pode simular a transmissão com cartões. Basta numerar as partes, conferir o identificador e testar a perda da última confirmação.",
+      "adult": "O estudante lê o código do envio e a posição de cada parte, pede só o que falta e testa a perda da última confirmação.",
       "ask": "Como saber se faltou uma parte ou se a mensagem chegou e só a confirmação se perdeu?",
       "rounds": [
         [
@@ -77,9 +87,9 @@
         ],
         [
           "Uma parte sumiu",
-          "Chegaram dois pacotes H8. Selecione o que falta e faça um pedido de reenvio ao transmissor.",
-          "O receptor já tem o primeiro e o terceiro pacotes. Peça a parte ausente do mesmo envio.",
-          "O transmissor reenviou só H8, parte dois. O receptor completou a mensagem e pode confirmar."
+          "O envio H8 tem cinco partes, e cinco pacotes chegaram fora de ordem. Mesmo assim, a mensagem não abre. O que pedir de volta?",
+          "Leia o código antes da posição. Todos os pacotes são do envio H8?",
+          "Um dos cinco era do envio H7. O transmissor reenviou H8, parte três, e a mensagem ficou completa."
         ],
         [
           "Recebido duas vezes",
@@ -87,6 +97,11 @@
           "Compare o identificador com o registro. O receptor já executou H9, mas o transmissor ainda espera uma resposta.",
           "O receptor reconheceu H9, não repetiu a rega e confirmou o recebimento. O transmissor parou de enviar."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: chegaram K2 1/2, M5 1/3 e K2 2/2. A mensagem K2 usa só os pacotes K2, do 1/2 para o 2/2. O M5 é de outro envio.",
+        "Exemplo: do envio M5, com 4 partes, chegaram M5 4/4, K2 3/4, M5 1/4 e M5 2/4. O K2 é de outro envio. Falta M5 3/4.",
+        "Exemplo: a encomenda 31 já foi entregue, mas o recibo sumiu e ela voltou. O registro mostra 31. Não entregue outra vez e mande um novo recibo."
       ]
     },
     {
@@ -116,6 +131,11 @@
           "Sem correções de segurança, não reconecte o sensor à rede. Existe uma função local segura neste modelo.",
           "O uso local aprovado prolongou a vida útil sem acesso à rede. O que não serve mais segue para coleta adequada."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: a árvore vira madeira, a madeira vira lápis e o lápis vai para a escola. Cada etapa usa o que veio da anterior.",
+        "Exemplo: trocar a lanterna inteira joga fora 90 g. Trocar só a lâmpada joga fora 15 g. A diferença é 90 − 15 = 75 g.",
+        "Exemplo: um celular antigo, sem atualização, pode virar despertador sem internet. As peças que sobram vão para a coleta de eletrônicos."
       ]
     },
     {
@@ -124,8 +144,8 @@
       "bncc": "EF07CO10",
       "stops": ["Separar", "Investigar", "Verificar"],
       "icons": ["recycle", "search", "map-pin"],
-      "adult": "Os pontos do exercício são fictícios. Como extensão opcional com um adulto, consultem um localizador de verdade, confirmem o material aceito e anotem o ponto público, a fonte e a data. Não informem o endereço da criança nem manuseiem pilhas danificadas.",
-      "ask": "Qual ponto da simulação aceita o material? Como conferir essa informação em uma fonte oficial com um adulto?",
+      "adult": "Os pontos do exercício são fictícios. A criança compara quem publicou, quando publicou e que materiais cada ponto aceita. A pesquisa extra é opcional.",
+      "ask": "Qual ponto da simulação aceita o material? Como conferir essa informação em uma fonte oficial?",
       "rounds": [
         [
           "Cada peça no seu lugar",
@@ -145,6 +165,11 @@
           "Procure quem mantém a informação e como confirmar o ponto. Descarte incorreto pode liberar substâncias no solo e na água.",
           "A consulta deve ser confirmada com o ponto. A coleta adequada reduz riscos de contaminação e permite recuperar materiais."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: a régua inteira volta para o estojo. A lâmpada queimada vai para o ponto que recebe lâmpadas.",
+        "Exemplo: quero entregar papel e vidro na sexta. O ponto 1 aceita os dois, mas fecha na sexta. O ponto 2 abre e aceita os dois. Escolho o 2.",
+        "Exemplo: um panfleto sem data fala de uma coleta. A página da prefeitura tem telefone e data. É nela que dá para confirmar."
       ]
     },
     {
@@ -174,6 +199,377 @@
           "Só a turma está autorizada. Confira a prévia antes de publicar. A publicação deste exercício fica neste aparelho.",
           "Edição salva no mural local. Você pode baixar a página para rever a imagem, a descrição e o texto."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: a pauta é “A feira de livros”. A imagem de uma pilha de livros combina. A de uma piscina conta outra história.",
+        "Exemplo: “Três vasos em fila. O do meio é o mais alto.” Quem não vê a imagem entende. “O verde é maior” não ajuda.",
+        "Exemplo: o convite é só para o 6º ano. Confira o texto, escolha o 6º ano como público e só então publique."
+      ]
+    },
+    {
+      "title": "Peças que se repetem",
+      "area": "Programação",
+      "bncc": "EF06CO04 · EF06CO06 · EF07CO05",
+      "stops": ["Criar", "Usar", "Mudar"],
+      "icons": ["blocks", "home", "pencil"],
+      "adult": "O estudante cria a rotina “janela”, usa a mesma rotina nas três casas e muda todas as janelas mexendo num lugar só. No fim, decide que valor a rotina precisa receber para servir também à janela grande.",
+      "ask": "Que parte de um jogo que você conhece poderia ser uma rotina usada várias vezes?",
+      "rounds": [
+        [
+          "A rotina janela",
+          "Monte a rotina que desenha uma janela de quatro vidros coloridos. Um dos passos não faz parte dela.",
+          "Pinte só depois que os quatro vidros existirem. E procure o passo que desenha outra parte da casa.",
+          "A rotina “janela” ficou pronta: desenha o quadrado, divide e pinta. Agora ela pode ser chamada pelo nome."
+        ],
+        [
+          "Três casas na rua",
+          "As casas têm 2, 3 e 1 janelas. O programa chama a rotina “janela” para cada uma. Quantas vezes ela é escrita, e quantas vezes é usada?",
+          "Escrever a rotina é ensinar o desenho. Usar é chamar pelo nome, uma vez para cada janela.",
+          "A rotina foi escrita 1 vez e usada 6 vezes: 2 mais 3 mais 1. Sem ela, seriam 6 cópias dos mesmos passos."
+        ],
+        [
+          "Mude todas de uma vez",
+          "A rua inteira vai ter janelas redondas, e a da casa 3 vai ser maior. Onde mexer, e o que a rotina precisa receber?",
+          "Procure o lugar que vale para as 6 janelas. Depois pense no que muda de uma janela para outra.",
+          "Uma mudança na rotina valeu para as 6 janelas. Recebendo o tamanho, a mesma rotina faz a pequena e a grande."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: a rotina “sanduíche” é pegar o pão, pôr o recheio e fechar. Lavar o copo não faz parte dela.",
+        "Exemplo: a rotina “roda” é escrita 1 vez. Num carro de 4 rodas e numa moto de 2, ela é usada 6 vezes.",
+        "Exemplo: a rotina “estrela” recebe a cor. Com azul, faz uma estrela azul. Com verde, faz uma verde. O desenho é um só."
+      ],
+      "telas": [
+        {
+          "desenho": "janela",
+          "acao": "Executar",
+          "passos": 3,
+          "ordem": {
+            "titulo": "Rotina “janela”",
+            "vaga": "Escolha um passo",
+            "fichas": [
+              "Pintar cada vidro de uma cor",
+              "Desenhar o telhado",
+              "Desenhar o quadrado",
+              "Dividir em quatro vidros"
+            ],
+            "certa": [2, 3, 0],
+            "intrusos": {
+              "1": "O telhado é da casa. A rotina faria um telhado em cada janela."
+            },
+            "enganos": [
+              "Ainda não há quadrado na tela. Não dá para dividir nem pintar.",
+              "O quadrado ainda é um vidro só, e ficou todo de uma cor."
+            ]
+          }
+        },
+        {
+          "desenho": "rua",
+          "acao": "Executar",
+          "passos": 6,
+          "grupos": [
+            {
+              "nome": "A rotina é escrita…",
+              "opcoes": ["1 vez", "3 vezes", "6 vezes"],
+              "certa": 0,
+              "enganos": [
+                null,
+                "As três casas usam a mesma janela. Não é preciso ensinar o desenho em cada casa.",
+                "São 6 janelas iguais. Não é preciso ensinar o desenho 6 vezes."
+              ]
+            },
+            {
+              "nome": "A rotina é usada…",
+              "opcoes": ["3 vezes", "5 vezes", "6 vezes"],
+              "certa": 2,
+              "enganos": [
+                "3 é o número de casas. A casa do meio, sozinha, já tem 3 janelas.",
+                "5 são as janelas das duas primeiras casas. A casa 3 também tem uma.",
+                null
+              ]
+            }
+          ]
+        },
+        {
+          "desenho": "reforma",
+          "acao": "Executar",
+          "passos": 6,
+          "ritmo": 260,
+          "grupos": [
+            {
+              "nome": "Onde mexer?",
+              "forma": "vertical",
+              "opcoes": [
+                "Em cada janela, uma por uma",
+                "Dentro da rotina “janela”",
+                "Só na primeira casa"
+              ],
+              "certa": 1,
+              "enganos": [
+                "Dá certo, mas são 6 mudanças, e é fácil esquecer uma.",
+                null,
+                "As janelas das outras duas casas continuariam quadradas."
+              ]
+            },
+            {
+              "nome": "O que a rotina precisa receber?",
+              "forma": "vertical",
+              "opcoes": [
+                "O nome de quem mora na casa",
+                "Nada. É melhor copiar a rotina",
+                "O tamanho da janela"
+              ],
+              "certa": 2,
+              "enganos": [
+                "O nome de quem mora não muda o desenho da janela.",
+                "Com duas rotinas quase iguais, a próxima mudança teria de ser feita nas duas.",
+                null
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Termômetro da cidade",
+      "area": "Dados e ciências",
+      "bncc": "EF07CO03 · EF07CO01",
+      "stops": ["Guardar", "Calcular", "Avisar"],
+      "icons": ["list-ordered", "calculator", "bell"],
+      "adult": "Um problema de Geografia e Ciências: guardar as temperaturas da semana numa lista, calcular a média e avisar quando ela passar de 30 graus. Os dados são inventados. A média usa soma e divisão, que o jogo mostra na tela.",
+      "ask": "Que outra medida da sua cidade caberia numa lista? O que o programa calcularia com ela?",
+      "rounds": [
+        [
+          "Cinco dias, uma lista",
+          "O termômetro da praça mediu 28, 31, 33, 29 e 34 graus, de segunda a sexta. Como guardar para calcular a média depois? E o que fica na posição 3?",
+          "Para calcular a média, o programa precisa das cinco medidas. A posição 1 é a de segunda.",
+          "A lista guarda as cinco medidas na ordem dos dias. A posição 3 é quarta, com 33 graus."
+        ],
+        [
+          "A média da semana",
+          "Monte o programa que calcula a média das cinco temperaturas. Um dos passos não serve.",
+          "A média é a soma de todas as medidas dividida por quantas elas são.",
+          "A soma deu 155. Dividida por 5 medidas, a média da semana é 31 graus."
+        ],
+        [
+          "O aviso de calor",
+          "O aviso liga quando a média passa de 30 graus. Escolha a regra. Depois, preveja: noutra semana a média foi de 30 graus. O aviso liga?",
+          "Passar de 30 é ser mais do que 30. Teste a regra com 31 e com 30.",
+          "Com média 31 o aviso ligou. Com média 30 ele ficou desligado, porque 30 não passa de 30."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: para guardar quantos livros a turma leu em cada mês, use uma lista: 4, 7, 5. A posição 2 guarda o 7.",
+        "Exemplo: as notas são 6, 8 e 10. A soma é 24. São 3 notas, e 24 dividido por 3 é 8.",
+        "Exemplo: “passar de 10 pontos” é ter 11 ou mais. Quem tem 10 ainda não passou."
+      ],
+      "telas": [
+        {
+          "desenho": "medidas",
+          "grupos": [
+            {
+              "nome": "Como guardar?",
+              "forma": "vertical",
+              "opcoes": [
+                "Só a maior: 34",
+                "Uma lista com as cinco medidas",
+                "Os cinco números somados: 155"
+              ],
+              "certa": 1,
+              "enganos": [
+                "Só com 34, o programa não sabe como foram os outros quatro dias.",
+                null,
+                "Com 155, o programa não sabe mais quanto fez em cada dia nem quantos dias foram."
+              ]
+            },
+            {
+              "nome": "Na lista, a posição 3 guarda…",
+              "opcoes": ["31", "33", "3"],
+              "certa": 1,
+              "enganos": [
+                "31 é a medida de terça, na posição 2.",
+                null,
+                "3 é o número da posição. Leia a medida guardada nela."
+              ]
+            }
+          ]
+        },
+        {
+          "desenho": "media",
+          "acao": "Executar",
+          "passos": 4,
+          "ritmo": 620,
+          "ordem": {
+            "titulo": "Programa da média",
+            "vaga": "Escolha um passo",
+            "fichas": [
+              "Dividir a soma por 5",
+              "Somar cada medida da lista",
+              "Mostrar a média",
+              "Dividir a soma por 2",
+              "Começar a soma em 0"
+            ],
+            "certa": [4, 1, 0, 2],
+            "intrusos": {
+              "3": "Dividir por 2 serve quando são duas medidas. A lista tem cinco."
+            },
+            "enganos": [
+              "O programa ainda não sabe em que número a soma começa.",
+              "A soma ainda está em 0. Falta juntar as cinco medidas.",
+              "O programa mostrou 155 graus, que é a soma e não a média."
+            ]
+          }
+        },
+        {
+          "desenho": "aviso",
+          "acao": "Executar",
+          "passos": 2,
+          "ritmo": 650,
+          "grupos": [
+            {
+              "nome": "O aviso liga se…",
+              "forma": "vertical",
+              "opcoes": [
+                "A média for 30 ou mais",
+                "Algum dia passar de 30",
+                "A média for maior que 30"
+              ],
+              "certa": 2,
+              "enganos": [
+                "Assim o aviso liga com 30 graus, e 30 ainda não passou de 30.",
+                "Terça teve 31 graus, mas o pedido fala da média da semana, e não de um dia só.",
+                null
+              ]
+            },
+            {
+              "nome": "Com média de 30 graus, o aviso…",
+              "opcoes": ["Liga", "Fica desligado"],
+              "certa": 1,
+              "enganos": [
+                "30 é igual a 30. Para ligar, a média precisa ser mais do que isso.",
+                null
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Senha forte, programa suspeito",
+      "area": "Segurança",
+      "bncc": "EF07CO07",
+      "stops": ["Adivinhar", "Trocar", "Verificar"],
+      "icons": ["search", "key-round", "file-warning"],
+      "adult": "Três cuidados que o estudante já pode ter sozinho: senha que não sai do perfil público, uma senha para cada conta e verificação antes de abrir um programa recebido. As senhas e a conversa são inventadas. O jogo nunca pede uma senha de verdade.",
+      "ask": "Por que uma senha com palavras sem ligação entre si é mais difícil de adivinhar do que o nome do cachorro?",
+      "rounds": [
+        [
+          "Dá para adivinhar?",
+          "Esta é a ficha pública do Dedé no jogo. Separe as quatro senhas inventadas: quais dá para adivinhar e qual é difícil?",
+          "Procure cada pedaço da senha na ficha. Pense também nas senhas que muita gente usa.",
+          "Nome do cachorro, ano e time estão na ficha, e 123456 é das primeiras que se tenta. Palavras sem ligação entre si formam uma senha difícil. Invente a sua e não conte a ninguém."
+        ],
+        [
+          "Uma senha, três contas",
+          "Dedé usa a mesma senha no jogo, no e-mail e na escola. A lista de senhas do jogo vazou. Quais ele troca, e como escolhe as novas?",
+          "Quem tem a senha do jogo pode testar a mesma senha em outros lugares. Onde ela abriria?",
+          "Cada conta ganhou a sua senha. Se uma vazar, as outras continuam protegidas."
+        ],
+        [
+          "Um jogo grátis na conversa",
+          "Da conta da Debinha chegou para o Dedé: “Kkk abre logo, é só hoje!”, com o arquivo jogo_gratis.exe. O que fazer antes de abrir, e por que esse arquivo pede mais cuidado?",
+          "A mensagem veio da conta da Debinha. Isso prova que foi ela quem escreveu?",
+          "Debinha contou que não mandou nada: entraram na conta dela. O arquivo não foi aberto. Agora é apagar a mensagem e avisar que a conta dela precisa de uma senha nova."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: a senha “bolinha2013” usa o nome do gato e o ano do perfil. “vela-trem-azul-61” não usa nada do perfil. Não copie essas: elas já são conhecidas.",
+        "Exemplo: a mesma chave abre a casa, o armário e a bicicleta. Se alguém copia a chave, é preciso trocar os três cadeados, com chaves diferentes.",
+        "Exemplo: chegou um pedido estranho por mensagem no nome da sua tia. Ligue para ela, no número que você já tem, antes de fazer o que a mensagem pede."
+      ],
+      "telas": [
+        {
+          "desenho": "perfil",
+          "titulo": "Senhas inventadas",
+          "itens": ["pipoca2014", "falcoes123", "ponte-limao-vento-73", "123456"],
+          "nome": "Esta senha é…",
+          "destinos": ["Fácil de adivinhar", "Difícil de adivinhar"],
+          "certa": [0, 0, 1, 0],
+          "enganos": [
+            "Pipoca é o cachorro do Dedé, e 2014 é o ano em que ele nasceu. Os dois estão na ficha.",
+            "O time do Dedé está na ficha, e 123 é um final muito comum.",
+            "Nenhum pedaço dessa senha está na ficha, e as palavras não têm ligação entre si.",
+            "123456 não está na ficha, mas é uma das senhas mais usadas do mundo."
+          ]
+        },
+        {
+          "desenho": "contas",
+          "passos": 1,
+          "grupos": [
+            {
+              "nome": "Quais senhas trocar?",
+              "forma": "vertical",
+              "opcoes": ["Só a do jogo, que vazou", "As três", "Nenhuma, até alguém entrar"],
+              "certa": 1,
+              "enganos": [
+                "A mesma senha ainda abre o e-mail e a conta da escola.",
+                null,
+                "Quando alguém entrar, pode mudar a senha e deixar Dedé de fora."
+              ]
+            },
+            {
+              "nome": "Como escolher as novas?",
+              "forma": "vertical",
+              "opcoes": [
+                "A antiga com um 1 no fim",
+                "A mesma senha nova nas três",
+                "Uma diferente para cada conta"
+              ],
+              "certa": 2,
+              "enganos": [
+                "Quem tem a antiga testa finais simples como 1 e 123.",
+                "Se a nova vazar numa conta, as três ficam abertas outra vez.",
+                null
+              ]
+            }
+          ]
+        },
+        {
+          "desenho": "mensagem",
+          "passos": 1,
+          "grupos": [
+            {
+              "nome": "Antes de abrir…",
+              "forma": "vertical",
+              "opcoes": [
+                "Perguntar ali mesmo se é seguro",
+                "Falar com a Debinha por outro caminho",
+                "Abrir rápido e fechar logo"
+              ],
+              "certa": 1,
+              "enganos": [
+                "Se alguém entrou na conta da Debinha, é essa pessoa que vai responder que é seguro.",
+                null,
+                "Um programa começa a agir assim que é aberto."
+              ]
+            },
+            {
+              "nome": "O final .exe avisa que…",
+              "forma": "vertical",
+              "opcoes": [
+                "É um programa e pode mexer no computador",
+                "É um arquivo grande",
+                "É um jogo já aprovado"
+              ],
+              "certa": 0,
+              "enganos": [
+                null,
+                "O tamanho não aparece no nome do arquivo.",
+                "Qualquer pessoa pode dar esse final a um programa. Ele não prova que o arquivo é seguro."
+              ]
+            }
+          ]
+        }
       ]
     }
   ],
@@ -207,15 +603,33 @@
       "Compõe uma publicação escolhendo uma pauta e uma ilustração coerente.",
       "Documenta a origem dos dados e adiciona alternativas acessíveis ao produto.",
       "Publica uma versão no mural local e prepara a circulação em ambiente autorizado."
+    ],
+    [
+      "Monta a rotina “janela” com três passos na ordem e deixa de fora o passo que não é da janela.",
+      "Conta que a rotina é escrita 1 vez e usada 6 vezes na rua.",
+      "Muda a rotina num lugar só e informa o tamanho para ela servir a janelas diferentes."
+    ],
+    [
+      "Guarda as cinco temperaturas numa lista, na ordem dos dias, e lê a posição 3.",
+      "Monta o programa que soma as cinco medidas e divide por 5: média de 31 graus.",
+      "Escolhe a regra “maior que 30” e prevê que a média 30 não liga o aviso."
+    ],
+    [
+      "Usa a ficha pública para separar três senhas fáceis de adivinhar de uma difícil.",
+      "Troca as três senhas iguais depois de um vazamento e cria uma diferente para cada conta.",
+      "Antes de abrir um programa recebido, confirma por outro caminho com quem parece ter enviado."
     ]
   ],
   "msg": {
-    "intro": "Escolha uma das seis atividades da Horta em Rede. Cada uma tem três rodadas.",
-    "finish": "Você completou as dezoito rodadas da Horta em Rede.",
+    "intro": "Escolha uma atividade da Horta em Rede. Cada uma tem três rodadas.",
+    "finish": "Você completou todas as atividades da Horta em Rede.",
     "run": "Acompanhe o teste.",
     "restart": "Rodada reiniciada. Se foi por engano, toque em Desfazer.",
     "order": "Observe o primeiro bloco marcado. Qual ação precisa vir antes dele? Toque nele para retirar e experimente outra ordem.",
-    "rain": "Compare as gotas criadas com a meta. Para ter mais gotas, diminua o intervalo entre elas.",
+    "rainA": "A ficou abaixo da meta de 6 gotas.",
+    "rainB": "B ficou abaixo da meta de 3 gotas.",
+    "rainC": "C ficou abaixo da meta de 4 gotas.",
+    "clearPick": "Falta escolher o que limpar no fim.",
     "clear": "Compare o total antes de limpar e o que sobrou em cada cena. A deve ficar como estava e C deve ficar vazio.",
     "field": "Falta relacionar uma medida com o lugar de onde ela veio. Troque um dos campos da ficha.",
     "limit": "Atenção à igualdade. Se a regra incluir quarenta, o canteiro B também vai receber água.",
@@ -226,7 +640,7 @@
     "offline": "Revise a conexão e o destino das peças. Manter um aparelho inseguro na rede pode trazer riscos.",
     "waste": "Comece pelo item marcado. Se ainda funciona, pode ter outro uso. Pilhas e eletrônicos precisam de coleta adequada.",
     "visit": "Confira os dois materiais e o dia de atendimento na ficha escolhida.",
-    "source": "Uma postagem sem autoria não confirma a coleta. Procure o responsável pela informação e pense no risco para a água e o solo.",
+    "source": "Essa página é antiga, e os pontos podem ter mudado. Qual fonte é mantida por quem faz a coleta?",
     "cover": "A cena de chuva mostra as gotas. A cena de rega mostra os canteiros. Qual delas ilustra sua pauta?",
     "credit": "Confira de onde vieram as medidas e se a descrição explica a figura para quem não consegue vê-la.",
     "audience": "Esta edição só tem autorização para a turma. Uma página pública pode alcançar pessoas de fora.",
@@ -245,9 +659,12 @@
     "closed": "Esse ponto aceita os dois materiais. Confira se abre no dia da viagem.",
     "damage": "A fonte está certa. Pense no que pode acontecer quando substâncias de uma pilha chegam à terra.",
     "creditAlt": "A fonte está certa. Compare o número de canteiros e o que aconteceu em cada um com a descrição escolhida.",
-    "more": "Uma das metas passou do ponto. Aumente o intervalo no canteiro que criou gotas demais.",
+    "moreA": "A passou da meta de 6 gotas.",
+    "moreB": "B passou da meta de 3 gotas.",
+    "moreC": "C passou da meta de 4 gotas.",
     "stopAll": "Apagar tudo também afetaria outras gotas. Procure um bloco que só retire a gota ao chegar ao chão.",
-    "pair": "Teste cada parte e depois confira o resultado do programa inteiro."
+    "pair": "Teste cada parte e depois confira o resultado do programa inteiro.",
+    "none": "São cinco pacotes, mas um deles é de outro envio. Compare os códigos."
   },
   "articles": [
     "Em doze pulsos, a rotina criou seis gotas em A e três em B. A mesma rotina usou intervalos diferentes.",

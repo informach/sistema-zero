@@ -8,7 +8,12 @@
     "slug": "matematica-arquiteto-basico",
     "title": "Matemática · Arquiteto · Básico",
     "description": "25 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Atalhos e Armadilhas",
+      "invitation": "Contas que encurtam o caminho e porcentagens que enganam. Aprenda a ver a diferença.",
+      "label": "Matemática · 1 de 3"
+    }
   },
   "activities": [
     {
@@ -16,12 +21,12 @@
       "key": "mo.arquiteto.decimal.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 89",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "title": "Um milésimo como potência de dez",
+        "description": "Escrever números grandes e pequenos com potências de 10.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Escrever números grandes e pequenos com potências de 10.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -36,7 +41,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 1 · Casas e ordens. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -85,10 +103,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um número tem 3 centenas, 6 dezenas e 2 unidades. Qual é ele?",
+                    "prompt": "0,001 = 10 elevado a quanto?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "10 elevado a 0 é 1. Quantas vezes você divide 1 por 10 até chegar em 0,001?",
+                      "Dividir por 10 uma vez dá 0,1, que é 10 elevado a −1. Continue."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,170 +114,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 362.0,
+                      "value": -3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×100+6×10+2=362."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um número tem 3 centenas, 6 dezenas e 2 unidades. Qual é ele?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [40, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
+                          "value": 3,
+                          "feedback": "10³ = 1.000, que é grande. Para dividir por 10, o número do alto é negativo."
                         },
                         {
-                          "shape": "text",
-                          "origin": [44, 124],
-                          "text": "100",
-                          "size": 22,
-                          "color": "ink"
+                          "value": -2,
+                          "feedback": "10⁻² = 0,01. Falta mais uma divisão por 10."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [145, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
+                          "value": -4,
+                          "feedback": "10⁻⁴ = 0,0001. Você dividiu uma vez a mais."
                         },
                         {
-                          "shape": "text",
-                          "origin": [149, 124],
-                          "text": "100",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [250, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [254, 124],
-                          "text": "100",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [40, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [48, 254],
-                          "text": "10",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [145, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [153, 254],
-                          "text": "10",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [250, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [258, 254],
-                          "text": "10",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [355, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [363, 254],
-                          "text": "10",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [460, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [468, 254],
-                          "text": "10",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [565, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [573, 254],
-                          "text": "10",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [65, 355],
-                          "radius": 18,
-                          "color": "amber",
-                          "outline": false
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [170, 355],
-                          "radius": 18,
-                          "color": "amber",
-                          "outline": false
+                          "value": 0.001,
+                          "feedback": "Esse é o valor do número. A pergunta pede o número do alto."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "1 ÷ 10 ÷ 10 ÷ 10 = 0,001. São 3 divisões por 10: 10⁻³."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -291,7 +168,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -327,12 +204,12 @@
       "key": "mo.arquiteto.decimal.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 90",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "title": "Zeros demais antes do quatro",
+        "description": "Escrever números grandes e pequenos com potências de 10.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Escrever números grandes e pequenos com potências de 10.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -347,7 +224,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 1 · Casas e ordens. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -396,10 +286,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um número tem 4 centenas, 3 dezenas e 2 unidades. Qual é ele?",
+                    "prompt": "0,00045 = 4,5 × 10 elevado a quanto?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A vírgula de 0,00045 anda até ficar entre o 4 e o 5. Quantas casas são?",
+                      "O 4,5 é maior que 0,00045. Então o 4,5 precisa ser dividido por 10 várias vezes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -407,140 +297,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 432.0,
+                      "value": -4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4×100+3×10+2=432."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um número tem 4 centenas, 3 dezenas e 2 unidades. Qual é ele?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [40, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
+                          "value": 4,
+                          "feedback": "Com 4 positivo, dá 45.000. O número é pequeno, então o do alto é negativo."
                         },
                         {
-                          "shape": "text",
-                          "origin": [44, 124],
-                          "text": "100",
-                          "size": 22,
-                          "color": "ink"
+                          "value": -3,
+                          "feedback": "Com −3, dá 0,0045. Falta uma casa."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [145, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
+                          "value": -5,
+                          "feedback": "Com −5, dá 0,000045. O 5 é a última casa, mas a vírgula fica antes dele."
                         },
                         {
-                          "shape": "text",
-                          "origin": [149, 124],
-                          "text": "100",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [250, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [254, 124],
-                          "text": "100",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [355, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [359, 124],
-                          "text": "100",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [40, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [48, 254],
-                          "text": "10",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [145, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [153, 254],
-                          "text": "10",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [250, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [258, 254],
-                          "text": "10",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [65, 355],
-                          "radius": 18,
-                          "color": "amber",
-                          "outline": false
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [170, 355],
-                          "radius": 18,
-                          "color": "amber",
-                          "outline": false
+                          "value": 5,
+                          "feedback": "São 5 casas até o fim, mas a vírgula para antes do 5. E o número é pequeno."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "A vírgula de 4,5 anda 4 casas para a esquerda: 4,5 × 10⁻⁴ = 0,00045."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -572,7 +351,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -608,12 +387,12 @@
       "key": "mo.arquiteto.igualdade.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 91",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "title": "Do menos sete ao quatro",
+        "description": "Somar e subtrair números negativos, decimais e frações para completar uma igualdade.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Somar e subtrair números negativos, decimais e frações para completar uma igualdade.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -628,7 +407,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 2 · Trocas na soma. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -677,10 +463,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "6+□=10. Qual é o número escondido?",
+                    "prompt": "−7 + □ = 4. Que número vai no □?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Na reta, saia do −7. Quantos passos até o 0?",
+                      "São 7 passos até o 0. E do 0 até o 4?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -688,10 +474,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 11,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "10−6=4."
+                      "misreads": [
+                        {
+                          "value": -3,
+                          "feedback": "Você somou −7 com 4. O 4 já é o resultado."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Você fez 7 − 4. O −7 fica do outro lado do zero."
+                        },
+                        {
+                          "value": -11,
+                          "feedback": "O tamanho está certo, mas somar −11 leva para a esquerda."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Com 7, você chega só ao 0."
+                        }
+                      ],
+                      "explanation": "Do −7 ao 0 são 7. Do 0 ao 4 são mais 4. 7 + 4 = 11."
                     },
                     "representationTools": "math-board"
                   }
@@ -725,7 +528,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -761,12 +564,12 @@
       "key": "mo.arquiteto.igualdade.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 92",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "title": "Somou e ficou negativo",
+        "description": "Somar e subtrair números negativos, decimais e frações para completar uma igualdade.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Somar e subtrair números negativos, decimais e frações para completar uma igualdade.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -781,7 +584,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 2 · Trocas na soma. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -830,10 +640,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "2+□=7. Qual é o número escondido?",
+                    "prompt": "5 + □ = −3. Que número vai no □?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O resultado é menor que 5. Para que lado você anda na reta?",
+                      "Do 5 ao 0 são 5 passos para a esquerda. E do 0 ao −3?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -841,10 +651,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": -8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "7−2=5."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "O tamanho está certo, mas 5 + 8 = 13. O resultado é menor que 5."
+                        },
+                        {
+                          "value": -2,
+                          "feedback": "Com −2, você chega em 3. Falta passar do zero."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "5 + 2 = 7. O resultado precisa ser negativo."
+                        },
+                        {
+                          "value": -3,
+                          "feedback": "−3 é onde você chega. A pergunta é o tamanho do salto."
+                        }
+                      ],
+                      "explanation": "Do 5 ao −3 são 5 + 3 = 8 passos para a esquerda. O número é −8."
                     },
                     "representationTools": "math-board"
                   }
@@ -878,7 +705,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -914,12 +741,12 @@
       "key": "mo.arquiteto.igualdade.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 93",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "title": "Saindo de menos dois e meio",
+        "description": "Somar e subtrair números negativos, decimais e frações para completar uma igualdade.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Somar e subtrair números negativos, decimais e frações para completar uma igualdade.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -934,7 +761,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 2 · Trocas na soma. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -983,10 +817,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "3+□=9. Qual é o número escondido?",
+                    "prompt": "−2,5 + □ = 1. Que número vai no □?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto falta de −2,5 até o 0?",
+                      "São 2,5 até o 0. Agora falta ir do 0 ao 1."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -994,10 +828,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 3.5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "9−3=6."
+                      "misreads": [
+                        {
+                          "value": 1.5,
+                          "feedback": "Você fez 2,5 − 1. O −2,5 fica do outro lado do zero."
+                        },
+                        {
+                          "value": -1.5,
+                          "feedback": "Você somou −2,5 com 1. O 1 já é o resultado."
+                        },
+                        {
+                          "value": -3.5,
+                          "feedback": "O tamanho está certo, mas o salto é para a direita."
+                        },
+                        {
+                          "value": 2.5,
+                          "feedback": "Com 2,5, você chega só ao 0."
+                        }
+                      ],
+                      "explanation": "2,5 até o zero e mais 1: 2,5 + 1 = 3,5."
                     },
                     "representationTools": "math-board"
                   }
@@ -1031,7 +882,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1067,12 +918,12 @@
       "key": "mo.arquiteto.igualdade.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 94",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "title": "Tirar um número negativo",
+        "description": "Somar e subtrair números negativos, decimais e frações para completar uma igualdade.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Somar e subtrair números negativos, decimais e frações para completar uma igualdade.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -1087,7 +938,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 2 · Trocas na soma. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1136,10 +994,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "4+□=7. Qual é o número escondido?",
+                    "prompt": "Quanto é −9 − (−4)?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tirar um número negativo é o mesmo que somar o oposto dele. Qual é o oposto de −4?",
+                      "A conta vira −9 + 4. Saia do −9 e ande 4 para a direita."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1147,10 +1005,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": -5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "7−4=3."
+                      "misreads": [
+                        {
+                          "value": -13,
+                          "feedback": "Você fez −9 − 4. Os dois sinais de menos juntos viram uma soma."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "O tamanho está certo. O 9 negativo é maior que o 4 positivo, então o total fica negativo."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Você somou 9 + 4. O 9 tem sinal de menos."
+                        }
+                      ],
+                      "explanation": "Tirar −4 é somar 4: −9 + 4 = −5."
                     },
                     "representationTools": "math-board"
                   }
@@ -1184,7 +1055,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1220,12 +1091,12 @@
       "key": "mo.arquiteto.fila.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 95",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "title": "Quem está à esquerda de Dedé?",
+        "description": "Contar posições sem esquecer as pontas e usar o pior caso para ter certeza.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Contar posições sem esquecer as pontas e usar o pior caso para ter certeza.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -1289,10 +1160,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 16 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+                    "prompt": "Numa fila de 12 pessoas, Dedé é o 5º contando da direita. Quantas pessoas estão à esquerda dele?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantas pessoas estão à direita dele?",
+                      "São 4 à direita, e mais o Dedé. Tire das 12."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1300,10 +1171,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 7,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Antes da terceira posição existem duas posições."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8º é o lugar dele, contando da esquerda. Antes dele há uma pessoa a menos."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é quantas estão à direita."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é o lugar dele, contando da direita."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você tirou uma pessoa a mais."
+                        }
+                      ],
+                      "explanation": "À direita há 4 pessoas. 12 − 4 − 1 = 7 pessoas à esquerda."
                     },
                     "representationTools": "math-board"
                   }
@@ -1337,7 +1225,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1373,12 +1261,12 @@
       "key": "mo.arquiteto.fila.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 96",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "title": "Seis pessoas separam Dedé e Debinha",
+        "description": "Contar posições sem esquecer as pontas e usar o pior caso para ter certeza.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Contar posições sem esquecer as pontas e usar o pior caso para ter certeza.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -1442,10 +1330,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 12 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+                    "prompt": "Numa fila de 20 pessoas, Dedé é o 5º da esquerda. Debinha está à direita dele, com 6 pessoas entre os dois. Qual é o lugar dela, contando da esquerda?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quem está logo depois do Dedé é o 6º. Conte 6 pessoas a partir daí.",
+                      "As 6 pessoas são do 6º ao 11º. Quem vem depois?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1453,10 +1341,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Antes da terceira posição existem duas posições."
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "O 11º é a última pessoa entre os dois."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Assim ficam 7 pessoas entre eles."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você contou da direita: 20 − 12 + 1. A pergunta é da esquerda."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é quantas pessoas há entre eles."
+                        }
+                      ],
+                      "explanation": "As 6 pessoas ocupam do 6º ao 11º lugar. Debinha é a 12ª: 5 + 6 + 1."
                     },
                     "representationTools": "math-board"
                   }
@@ -1490,7 +1395,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1526,12 +1431,12 @@
       "key": "mo.arquiteto.fila.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 97",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "title": "Postes ao longo da cerca",
+        "description": "Contar posições sem esquecer as pontas e usar o pior caso para ter certeza.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Contar posições sem esquecer as pontas e usar o pior caso para ter certeza.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -1595,10 +1500,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 13 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+                    "prompt": "Uma cerca reta tem 30 m, com um poste a cada 5 m e um poste em cada ponta. Quantos postes são?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos espaços de 5 m cabem em 30 m?",
+                      "São 6 espaços. Quantos postes seguram 1 espaço? E 2 espaços?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1606,10 +1511,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 7,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Antes da terceira posição existem duas posições."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 são os espaços. Falta o poste da ponta."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 m é a distância entre dois postes."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você contou um a mais. São as duas pontas e os do meio."
+                        }
+                      ],
+                      "explanation": "30 ÷ 5 = 6 espaços. Há sempre um poste a mais que os espaços: 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -1643,7 +1561,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1679,12 +1597,12 @@
       "key": "mo.arquiteto.fila.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 98",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "title": "A caixa mais cheia",
+        "description": "Contar posições sem esquecer as pontas e usar o pior caso para ter certeza.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Contar posições sem esquecer as pontas e usar o pior caso para ter certeza.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -1748,10 +1666,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 14 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+                    "prompt": "Você guarda 13 peças em 6 caixas. De qualquer jeito, a caixa mais cheia tem pelo menos quantas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Reparta do jeito mais igual. Quantas ficam em cada caixa?",
+                      "Ficam 2 em cada uma e sobra 1. Onde ela entra?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1759,10 +1677,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Antes da terceira posição existem duas posições."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "Com 2 em cada uma, cabem só 12. Falta guardar a 13ª."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Isso pode acontecer, mas não é obrigado."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Isso pode acontecer, mas reparta do jeito mais igual."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Com 1 em cada, sobram 7 peças."
+                        }
+                      ],
+                      "explanation": "6 × 2 = 12. A 13ª peça entra em alguma caixa, que fica com 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -1796,7 +1731,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1832,12 +1767,12 @@
       "key": "mo.arquiteto.fracoes.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 99",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Litros dentro da caixa",
+        "description": "Usar litro, metro cúbico e unidades muito grandes ou muito pequenas em problemas de medida.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar litro, metro cúbico e unidades muito grandes ou muito pequenas em problemas de medida.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -1852,7 +1787,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 6 · Medidas e cortes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1901,24 +1855,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 36 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+                    "prompt": "Uma caixa mede 50 cm × 40 cm × 30 cm por dentro. Quantos litros cabem nela? Um cubo de 10 cm de lado guarda 1 litro.",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos cubos de 10 cm cabem em cada medida?",
+                      "Cabem 5 × 4 cubos no fundo. São quantas camadas?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "L"
                       }
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 60,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "36÷6=6 cm."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "20 cubos cobrem só o fundo. São 3 camadas."
+                        },
+                        {
+                          "value": 60000,
+                          "feedback": "60.000 é o volume em centímetros cúbicos. 1.000 deles fazem 1 litro."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você somou 5 + 4 + 3. Para volume, multiplique."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "Você somou as medidas. Para volume, multiplique."
+                        },
+                        {
+                          "value": 600,
+                          "feedback": "Um cubo de 10 cm tem 1.000 centímetros cúbicos, e não 100."
+                        }
+                      ],
+                      "explanation": "50, 40 e 30 cm são 5, 4 e 3 cubos de 10 cm. 5 × 4 × 3 = 60 litros."
                     },
                     "representationTools": "math-board"
                   }
@@ -1952,7 +1927,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1988,12 +1963,12 @@
       "key": "mo.arquiteto.fracoes.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 100",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Um metro de cada lado",
+        "description": "Usar litro, metro cúbico e unidades muito grandes ou muito pequenas em problemas de medida.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar litro, metro cúbico e unidades muito grandes ou muito pequenas em problemas de medida.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2008,7 +1983,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 6 · Medidas e cortes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2057,24 +2051,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 12 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+                    "prompt": "Um cubo de 1 metro de lado guarda quantos litros? Um cubo de 10 cm de lado guarda 1 litro.",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "1 metro tem quantos pedaços de 10 cm?",
+                      "São 10 em cada direção. Quantos cubos há no fundo?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "L"
                       }
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 1000,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "12÷6=2 cm."
+                      "misreads": [
+                        {
+                          "value": 100,
+                          "feedback": "100 cubos cobrem só o fundo. São 10 camadas."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é só uma fileira."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Você somou 10 + 10 + 10. Para volume, multiplique."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 é a quantidade de metros cúbicos. A pergunta é em litros."
+                        }
+                      ],
+                      "explanation": "10 × 10 = 100 cubos no fundo, em 10 camadas: 1.000 litros. Por isso 1 m³ = 1.000 L."
                     },
                     "representationTools": "math-board"
                   }
@@ -2108,7 +2119,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2144,12 +2155,12 @@
       "key": "mo.arquiteto.fracoes.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 101",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Cubo medido em mililitros",
+        "description": "Usar litro, metro cúbico e unidades muito grandes ou muito pequenas em problemas de medida.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar litro, metro cúbico e unidades muito grandes ou muito pequenas em problemas de medida.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2164,7 +2175,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 6 · Medidas e cortes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2213,24 +2243,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 18 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+                    "prompt": "Um cubo tem 5 cm de lado por dentro. Quantos mililitros (mL) cabem nele? Um cubinho de 1 cm guarda 1 mL.",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos cubinhos de 1 cm cobrem o fundo?",
+                      "São 25 no fundo. Quantas camadas?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "mL"
                       }
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 125,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "18÷6=3 cm."
+                      "misreads": [
+                        {
+                          "value": 25,
+                          "feedback": "25 cobrem só o fundo. São 5 camadas."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Você fez 5 + 5 + 5. Para volume, multiplique."
+                        },
+                        {
+                          "value": 150,
+                          "feedback": "150 é a área das 6 faces."
+                        },
+                        {
+                          "value": 0.125,
+                          "feedback": "0,125 é o volume em litros. A pergunta é em mL."
+                        }
+                      ],
+                      "explanation": "5 × 5 = 25 cubinhos no fundo, em 5 camadas: 125 mL."
                     },
                     "representationTools": "math-board"
                   }
@@ -2264,7 +2311,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2300,12 +2347,12 @@
       "key": "mo.arquiteto.fracoes.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 102",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Um metro e meio de água",
+        "description": "Usar litro, metro cúbico e unidades muito grandes ou muito pequenas em problemas de medida.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar litro, metro cúbico e unidades muito grandes ou muito pequenas em problemas de medida.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2320,7 +2367,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 6 · Medidas e cortes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2369,24 +2435,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 24 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+                    "prompt": "Um tanque mede 2 m × 1 m no fundo. A água está a 1,5 m de altura. Quantos litros de água há nele? 1 m³ tem 1.000 litros.",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos metros cúbicos de água são?",
+                      "2 × 1 × 1,5 = 3 m³. Passe para litros."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "L"
                       }
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 3000,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "24÷6=4 cm."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 são os metros cúbicos. Cada um tem 1.000 litros."
+                        },
+                        {
+                          "value": 2000,
+                          "feedback": "Com 2.000 litros, a água fica a 1 m. Ela está a 1,5 m."
+                        },
+                        {
+                          "value": 4500,
+                          "feedback": "Você somou as medidas. Para volume, multiplique."
+                        },
+                        {
+                          "value": 300,
+                          "feedback": "1 m³ tem 1.000 litros, e não 100."
+                        }
+                      ],
+                      "explanation": "2 × 1 × 1,5 = 3 m³. 3 × 1.000 = 3.000 litros."
                     },
                     "representationTools": "math-board"
                   }
@@ -2420,7 +2503,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2456,12 +2539,12 @@
       "key": "mo.arquiteto.ciclo.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 103",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "Subindo de quatro em quatro",
+        "description": "Achar um termo distante de uma sequência ou de um ciclo pela regra.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Achar um termo distante de uma sequência ou de um ciclo pela regra.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2476,7 +2559,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 13 · Passos e ciclos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2525,10 +2621,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A sequência começa em 6 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+                    "prompt": "Uma sequência começa em 5 e aumenta de 4 em 4. Qual é o 10º número?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O 1º número já é 5. Quantos passos faltam até o 10º?",
+                      "São 9 passos de 4. Some tudo a 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2536,10 +2632,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 41,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Existem três saltos: 6+3×3=15."
+                      "misreads": [
+                        {
+                          "value": 45,
+                          "feedback": "Você deu 10 passos. Do 1º ao 10º são 9."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "Você fez 10 × 4. A sequência começa em 5."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36 são só os passos. Falta o 5 do começo."
+                        },
+                        {
+                          "value": 37,
+                          "feedback": "37 é o 9º número."
+                        }
+                      ],
+                      "explanation": "Do 1º ao 10º são 9 passos: 5 + 9 × 4 = 41."
                     },
                     "representationTools": "math-board"
                   }
@@ -2573,7 +2686,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2609,12 +2722,12 @@
       "key": "mo.arquiteto.ciclo.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 104",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "Direto ao vigésimo número",
+        "description": "Achar um termo distante de uma sequência ou de um ciclo pela regra.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Achar um termo distante de uma sequência ou de um ciclo pela regra.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2629,7 +2742,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 13 · Passos e ciclos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2678,10 +2804,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A sequência começa em 2 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+                    "prompt": "Numa sequência, o número da posição n é 3 × n + 2. Qual é o 20º número?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Na 1ª posição, 3 × 1 + 2 = 5. Que n você usa para a 20ª?",
+                      "Troque o n por 20."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2689,10 +2815,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 11.0,
+                      "value": 62,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Existem três saltos: 2+3×3=11."
+                      "misreads": [
+                        {
+                          "value": 60,
+                          "feedback": "Faltou somar 2."
+                        },
+                        {
+                          "value": 66,
+                          "feedback": "Você somou antes de multiplicar. Primeiro 3 × 20."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Você somou 3 + 20 + 2. O 3 multiplica o n."
+                        },
+                        {
+                          "value": 59,
+                          "feedback": "59 é o 19º número."
+                        }
+                      ],
+                      "explanation": "3 × 20 + 2 = 62."
                     },
                     "representationTools": "math-board"
                   }
@@ -2726,7 +2869,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2762,12 +2905,12 @@
       "key": "mo.arquiteto.ciclo.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 105",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "Cada número nasce de dois",
+        "description": "Achar um termo distante de uma sequência ou de um ciclo pela regra.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Achar um termo distante de uma sequência ou de um ciclo pela regra.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2782,7 +2925,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 13 · Passos e ciclos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2831,21 +2987,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A sequência começa em 3 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
-                    "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "1, 1, 2, 3, 5, 8, □. Cada número nasce dos dois que vêm antes. Que número vai no □?",
+                    "hints": ["Olhe o 8: ele é 3 + 5. E o 5?", "Some os dois últimos: 5 e 8."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 13,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Existem três saltos: 3+3×3=12."
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "De 5 para 8 são 3, mas o passo muda a cada vez."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Você dobrou o 8. A regra usa os dois últimos."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você somou 8 + 2. Use o 8 e o 5."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Você somou todos. São só os dois últimos."
+                        }
+                      ],
+                      "explanation": "Cada número é a soma dos dois de antes: 5 + 8 = 13."
                     },
                     "representationTools": "math-board"
                   }
@@ -2879,7 +3049,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2915,12 +3085,12 @@
       "key": "mo.arquiteto.ciclo.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 106",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "Palitos para dez quadrados",
+        "description": "Achar um termo distante de uma sequência ou de um ciclo pela regra.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Achar um termo distante de uma sequência ou de um ciclo pela regra.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2935,7 +3105,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 13 · Passos e ciclos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2984,10 +3167,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A sequência começa em 4 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+                    "prompt": "1 quadrado usa 4 palitos. 2 quadrados lado a lado usam 7, e 3 usam 10. Quantos palitos usam 10 quadrados?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos palitos cada novo quadrado acrescenta?",
+                      "O primeiro usa 4. Os outros 9 usam 3 cada um, porque dividem um lado."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2995,10 +3178,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 13.0,
+                      "value": 31,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Existem três saltos: 4+3×3=13."
+                      "misreads": [
+                        {
+                          "value": 40,
+                          "feedback": "Você contou 4 por quadrado. Os vizinhos dividem um palito."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Faltou 1 palito. O primeiro usa 4."
+                        },
+                        {
+                          "value": 34,
+                          "feedback": "34 é para 11 quadrados."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "27 são os palitos dos 9 últimos. Falta o primeiro."
+                        }
+                      ],
+                      "explanation": "4 + 9 × 3 = 31. Outro jeito: 3 × 10 + 1."
                     },
                     "representationTools": "math-board"
                   }
@@ -3032,7 +3232,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3068,12 +3268,12 @@
       "key": "mo.arquiteto.contagem.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 107",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "Senha sem algarismo repetido",
+        "description": "Contar possibilidades multiplicando as opções de cada escolha.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Contar possibilidades multiplicando as opções de cada escolha.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3088,7 +3288,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 18 · Rotas e códigos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3137,10 +3344,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 6 símbolos e 4 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                    "prompt": "Uma senha tem 3 algarismos, de 0 a 9, todos diferentes. Quantas senhas existem?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "No 1º lugar servem 10. E no 2º, sem repetir?",
+                      "São 10, depois 9. E no 3º lugar?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3148,220 +3355,33 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 24.0,
+                      "value": 720,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Para cada símbolo há 4 molduras; 6×4=24."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Há 6 símbolos e 4 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [170.0, 80.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
+                          "value": 1000,
+                          "feedback": "Isso é com repetição. Aqui os três são diferentes."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 80.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
+                          "value": 27,
+                          "feedback": "Você somou 10 + 9 + 8. As escolhas se combinam."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 80.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
+                          "value": 504,
+                          "feedback": "Você começou em 9. A senha pode começar com 0."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [315.0, 80.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
+                          "value": 900,
+                          "feedback": "No 3º lugar, dois algarismos já foram usados."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [170.0, 128.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 128.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 128.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [315.0, 128.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 176.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 176.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 176.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [315.0, 176.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 225.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 225.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 225.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [315.0, 225.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 273.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 273.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 273.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [315.0, 273.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 321.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 321.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 321.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [315.0, 321.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [100, 400],
-                          "text": "Uma possibilidade por casa. Confira as regras.",
-                          "size": 24,
-                          "color": "ink"
+                          "value": 120,
+                          "feedback": "A ordem importa: 123 e 321 são senhas diferentes."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "10 × 9 × 8 = 720 senhas."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -3429,12 +3449,12 @@
       "key": "mo.arquiteto.contagem.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 108",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "Ímpares sem algarismo repetido",
+        "description": "Contar possibilidades multiplicando as opções de cada escolha.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Contar possibilidades multiplicando as opções de cada escolha.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3449,7 +3469,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 18 · Rotas e códigos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3498,10 +3525,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 2 símbolos e 5 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                    "prompt": "Quantos números de dois algarismos são ímpares e têm os algarismos diferentes?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pelas unidades. Quantos algarismos ímpares há?",
+                      "São 5 nas unidades. Na dezena não entra o 0 nem o que já foi usado."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3509,108 +3536,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 40,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Para cada símbolo há 5 molduras; 2×5=10."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Há 2 símbolos e 5 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [170.0, 80.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
+                          "value": 45,
+                          "feedback": "Você contou também 11, 33, 55, 77 e 99."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [228.0, 80.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
+                          "value": 50,
+                          "feedback": "A dezena não pode ser 0 nem repetir a unidade."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [286.0, 80.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
+                          "value": 36,
+                          "feedback": "Se a unidade é ímpar, ela tira só um algarismo da dezena."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [344.0, 80.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [402.0, 80.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 138.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [228.0, 138.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [286.0, 138.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [344.0, 138.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [402.0, 138.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [100, 400],
-                          "text": "Uma possibilidade por casa. Confira as regras.",
-                          "size": 24,
-                          "color": "ink"
+                          "value": 81,
+                          "feedback": "Você contou os pares também."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "Unidade: 1, 3, 5, 7 ou 9, são 5. Dezena: 9 menos o já usado, são 8. 5 × 8 = 40."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -3678,12 +3626,12 @@
       "key": "mo.arquiteto.contagem.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 109",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "Quatro algarismos trocando de lugar",
+        "description": "Contar possibilidades multiplicando as opções de cada escolha.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Contar possibilidades multiplicando as opções de cada escolha.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3698,7 +3646,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 18 · Rotas e códigos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3747,10 +3702,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 3 símbolos e 6 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                    "prompt": "Quantos números de 4 algarismos você forma com 1, 2, 3 e 4, usando cada um uma vez?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantas opções há no 1º lugar? E no 2º, sem repetir?",
+                      "4 opções, depois 3, depois 2…"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3758,172 +3713,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 24,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Para cada símbolo há 6 molduras; 3×6=18."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Há 3 símbolos e 6 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [170.0, 80.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
+                          "value": 256,
+                          "feedback": "Você deixou repetir. Cada algarismo entra uma vez só."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 80.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
+                          "value": 10,
+                          "feedback": "Você somou 4 + 3 + 2 + 1. As escolhas se combinam."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 80.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
+                          "value": 16,
+                          "feedback": "Você fez 4 × 4. São quatro lugares."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [315.0, 80.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [363.33333333333337, 80.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [411.6666666666667, 80.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 128.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 128.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 128.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [315.0, 128.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [363.33333333333337, 128.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [411.6666666666667, 128.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 176.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 176.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 176.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [315.0, 176.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [363.33333333333337, 176.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [411.6666666666667, 176.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [100, 400],
-                          "text": "Uma possibilidade por casa. Confira as regras.",
-                          "size": 24,
-                          "color": "ink"
+                          "value": 12,
+                          "feedback": "Faltaram os dois últimos lugares."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "4 × 3 × 2 × 1 = 24 números."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -3991,12 +3803,12 @@
       "key": "mo.arquiteto.contagem.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 110",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "Códigos que começam com vogal",
+        "description": "Contar possibilidades multiplicando as opções de cada escolha.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Contar possibilidades multiplicando as opções de cada escolha.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4011,7 +3823,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 18 · Rotas e códigos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4060,10 +3879,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 4 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                    "prompt": "Um código tem 1 vogal e depois 2 algarismos diferentes, de 0 a 9. Quantos códigos existem?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantas são as vogais? E o 1º algarismo?",
+                      "São 5 vogais e 10 algarismos. E no 2º algarismo, sem repetir?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4071,124 +3890,33 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 450,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Para cada símbolo há 3 molduras; 4×3=12."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Há 4 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [170, 80],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
+                          "value": 500,
+                          "feedback": "Os dois algarismos são diferentes: no 2º lugar há 9."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [230, 80],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
+                          "value": 24,
+                          "feedback": "Você somou 5 + 10 + 9. As escolhas se combinam."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [290, 80],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
+                          "value": 225,
+                          "feedback": "A ordem dos algarismos importa: A12 e A21 são diferentes."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [170, 140],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
+                          "value": 405,
+                          "feedback": "O 0 também serve no 1º algarismo."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [230, 140],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [290, 140],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170, 200],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [230, 200],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [290, 200],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170, 260],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [230, 260],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [290, 260],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [100, 400],
-                          "text": "Uma possibilidade por casa. Confira as regras.",
-                          "size": 24,
-                          "color": "ink"
+                          "value": 90,
+                          "feedback": "Faltaram as 5 vogais."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "5 × 10 × 9 = 450 códigos."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -4256,12 +3984,12 @@
       "key": "mo.arquiteto.caminhos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 111",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "Da escola ao museu, pelo parque",
+        "description": "Contar possibilidades multiplicando as opções de cada escolha.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Contar possibilidades multiplicando as opções de cada escolha.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4276,7 +4004,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 18 · Rotas e códigos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4325,10 +4060,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+                    "prompt": "Da escola ao parque há 3 caminhos. Do parque ao museu há 4. De quantos jeitos dá para ir da escola ao museu passando pelo parque?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha o 1º caminho. Com quantos do outro trecho ele combina?",
+                      "Cada um dos 3 combina com os 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4336,10 +4071,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4+2=6."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "Você somou os caminhos. Cada um do começo combina com todos do fim."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Você usou só um caminho no começo. São 3."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Você usou só um caminho no fim. São 4."
+                        }
+                      ],
+                      "explanation": "3 caminhos × 4 caminhos = 12 trajetos."
                     },
                     "representationTools": "math-board"
                   }
@@ -4409,12 +4157,12 @@
       "key": "mo.arquiteto.caminhos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 112",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "Bonés, óculos e mochilas do Zappy",
+        "description": "Contar possibilidades multiplicando as opções de cada escolha.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Contar possibilidades multiplicando as opções de cada escolha.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4429,7 +4177,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 18 · Rotas e códigos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4478,10 +4233,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+                    "prompt": "Zappy tem 4 bonés, 3 óculos e 2 mochilas. De quantos jeitos ele se arruma, usando um de cada?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Boné e óculos juntos: quantas duplas dá?",
+                      "São 12 duplas. Cada uma combina com 2 mochilas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4489,10 +4244,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 24,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2+2=4."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Você somou as peças. As escolhas se combinam."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Faltou a mochila: são 2 opções."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Faltaram os óculos: são 3 opções."
+                        }
+                      ],
+                      "explanation": "4 × 3 × 2 = 24."
                     },
                     "representationTools": "math-board"
                   }
@@ -4562,12 +4330,12 @@
       "key": "mo.arquiteto.caminhos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 113",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "Senha que aceita repetição",
+        "description": "Contar possibilidades multiplicando as opções de cada escolha.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Contar possibilidades multiplicando as opções de cada escolha.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4582,7 +4350,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 18 · Rotas e códigos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4631,10 +4406,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um trajeto tem 3 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+                    "prompt": "Uma senha tem 3 algarismos, de 0 a 9, e pode repetir. Quantas senhas existem?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos algarismos servem no 1º lugar?",
+                      "São 10 em cada um dos 3 lugares."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4642,10 +4417,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 1000,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3+2=5."
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "Você somou 10 + 10 + 10. As escolhas se combinam."
+                        },
+                        {
+                          "value": 999,
+                          "feedback": "Faltou uma: a senha 000 também conta."
+                        },
+                        {
+                          "value": 729,
+                          "feedback": "Você usou 9 em cada lugar. O 0 também serve."
+                        },
+                        {
+                          "value": 720,
+                          "feedback": "Isso é sem repetir. Aqui pode repetir."
+                        },
+                        {
+                          "value": 900,
+                          "feedback": "A senha pode começar com 0."
+                        }
+                      ],
+                      "explanation": "10 × 10 × 10 = 1.000 senhas, de 000 a 999."
                     },
                     "representationTools": "math-board"
                   }
@@ -4715,12 +4511,12 @@
       "key": "mo.arquiteto.porcentagem.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 114",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "Quinze por cento de cabeça",
+        "description": "Calcular porcentagens, taxas e aumentos.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Calcular porcentagens, taxas e aumentos.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4735,7 +4531,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 7 · Além dos 100%. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4784,21 +4593,39 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 25% de 120?",
-                    "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Quanto é 15% de 120?",
+                    "hints": ["Quanto é 10% de 120?", "10% são 12. E 5% são a metade disso."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 30.0,
+                      "value": 18,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "25% é um quarto: 120÷4=30."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 são só os 10%. Faltam os 5%."
+                        },
+                        {
+                          "value": 1800,
+                          "feedback": "Você fez 15 × 120. Falta dividir por 100."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você fez 120 ÷ 15. 15% são 15 partes de 100."
+                        },
+                        {
+                          "value": 105,
+                          "feedback": "Você tirou 15 de 120. A pergunta é quanto valem os 15%."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 são 20%."
+                        }
+                      ],
+                      "explanation": "10% de 120 = 12 e 5% = 6. 12 + 6 = 18."
                     },
                     "representationTools": "math-board"
                   }
@@ -4868,12 +4695,12 @@
       "key": "mo.arquiteto.porcentagem.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 115",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "Doze em quarenta e oito",
+        "description": "Calcular porcentagens, taxas e aumentos.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Calcular porcentagens, taxas e aumentos.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4888,7 +4715,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 7 · Além dos 100%. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4937,21 +4777,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 25% de 40?",
-                    "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "12 é quantos por cento de 48?",
+                    "hints": ["48 são 100%. Quanto são 50%?", "50% são 24. Ainda é o dobro de 12."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 25,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "25% é um quarto: 40÷4=10."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é quantas vezes o 12 cabe em 48. São 4 partes de 25%."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é o valor. A pergunta é que parte de 48 ele é."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Você fez 48 − 12."
+                        },
+                        {
+                          "value": 0.25,
+                          "feedback": "0,25 é a fração em decimal. Em porcentagem, multiplique por 100."
+                        }
+                      ],
+                      "explanation": "12 ÷ 48 = 0,25, que é 25%. Outro jeito: 24 é 50%, e a metade é 25%."
                     },
                     "representationTools": "math-board"
                   }
@@ -5021,12 +4875,12 @@
       "key": "mo.arquiteto.porcentagem.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 116",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "O jogo ficou mais caro",
+        "description": "Calcular porcentagens, taxas e aumentos.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Calcular porcentagens, taxas e aumentos.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -5041,7 +4895,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 7 · Além dos 100%. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5090,21 +4957,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 25% de 60?",
-                    "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Um jogo custa R$ 80 e aumenta 5%. Qual é o novo preço, em reais?",
+                    "hints": ["Quanto é 5% de 80?", "5% de 80 são 4. Some ao preço."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 84,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "25% é um quarto: 60÷4=15."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é só o aumento. A pergunta é o novo preço."
+                        },
+                        {
+                          "value": 85,
+                          "feedback": "Você somou 5 reais. São 5% de 80."
+                        },
+                        {
+                          "value": 76,
+                          "feedback": "Você tirou. O preço aumentou."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "Você somou 50%. São só 5%."
+                        }
+                      ],
+                      "explanation": "5% de 80 = 4. 80 + 4 = 84 reais. É o mesmo que 105% de 80."
                     },
                     "representationTools": "math-board"
                   }
@@ -5174,12 +5055,12 @@
       "key": "mo.arquiteto.porcentagem.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 117",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "Debinha e as 36 perguntas",
+        "description": "Calcular porcentagens, taxas e aumentos.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Calcular porcentagens, taxas e aumentos.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -5194,7 +5075,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 7 · Além dos 100%. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5243,10 +5137,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 25% de 80?",
+                    "prompt": "Debinha acertou 27 de 36 perguntas. Quantos por cento ela acertou?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "36 são 100%. Quanto vale 25%?",
+                      "25% de 36 são 9. Quantas vezes o 9 cabe em 27?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5254,10 +5148,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 20.0,
+                      "value": 75,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "25% é um quarto: 80÷4=20."
+                      "misreads": [
+                        {
+                          "value": 27,
+                          "feedback": "27 é a quantidade de acertos."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25% é a parte que ela errou: 9 de 36."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é quantas ela errou."
+                        },
+                        {
+                          "value": 0.75,
+                          "feedback": "0,75 é a fração em decimal. Em porcentagem, multiplique por 100."
+                        },
+                        {
+                          "value": 63,
+                          "feedback": "Você somou 27 e 36."
+                        }
+                      ],
+                      "explanation": "27 ÷ 36 = 3/4 = 75%."
                     },
                     "representationTools": "math-board"
                   }
@@ -5327,12 +5242,12 @@
       "key": "mo.arquiteto.proporcao.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 118",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Uma hora dessa viagem",
+        "description": "Calcular razões entre grandezas diferentes, como velocidade e densidade.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Calcular razões entre grandezas diferentes, como velocidade e densidade.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -5347,7 +5262,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 9 · Taxas e consumo. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5396,21 +5324,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para cada 6 peças claras há 4 escuras. Se há 12 claras, quantas escuras mantêm a razão?",
-                    "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Um carro anda 150 km em 2 horas, sempre na mesma velocidade. Quantos quilômetros ele anda em 1 hora?",
+                    "hints": ["Reparta os 150 km em 2 horas iguais.", "Quanto é a metade de 150?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 75,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Dobrar uma quantidade exige dobrar a outra para conservar a razão."
+                      "misreads": [
+                        {
+                          "value": 300,
+                          "feedback": "Você multiplicou por 2. 150 km já são as 2 horas."
+                        },
+                        {
+                          "value": 150,
+                          "feedback": "150 km são as 2 horas."
+                        },
+                        {
+                          "value": 148,
+                          "feedback": "Você tirou 2. Aqui é para repartir."
+                        }
+                      ],
+                      "explanation": "150 ÷ 2 = 75 km em cada hora. A velocidade é 75 km/h."
                     },
                     "representationTools": "math-board"
                   }
@@ -5444,7 +5382,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5480,12 +5418,12 @@
       "key": "mo.arquiteto.proporcao.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 119",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Gente por quilômetro quadrado",
+        "description": "Calcular razões entre grandezas diferentes, como velocidade e densidade.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Calcular razões entre grandezas diferentes, como velocidade e densidade.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -5500,7 +5438,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 9 · Taxas e consumo. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5549,10 +5500,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para cada 2 peças claras há 5 escuras. Se há 4 claras, quantas escuras mantêm a razão?",
+                    "prompt": "Uma cidade tem 90.000 habitantes em 300 km². Qual é a densidade, ou seja, quantos habitantes há em cada km², em média?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Reparta os habitantes entre os quilômetros quadrados.",
+                      "90.000 ÷ 300. Tire dois zeros de cada um: 900 ÷ 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5560,10 +5511,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 300,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Dobrar uma quantidade exige dobrar a outra para conservar a razão."
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "Falta um zero: 30 × 300 = 9.000."
+                        },
+                        {
+                          "value": 3000,
+                          "feedback": "Sobrou um zero: 3.000 × 300 = 900.000."
+                        },
+                        {
+                          "value": 27000000,
+                          "feedback": "Você multiplicou. É para repartir."
+                        }
+                      ],
+                      "explanation": "90.000 ÷ 300 = 300 habitantes por km²."
                     },
                     "representationTools": "math-board"
                   }
@@ -5597,7 +5561,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5633,12 +5597,12 @@
       "key": "mo.arquiteto.proporcao.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 120",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Quarenta minutos de ônibus",
+        "description": "Calcular razões entre grandezas diferentes, como velocidade e densidade.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Calcular razões entre grandezas diferentes, como velocidade e densidade.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -5653,7 +5617,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 9 · Taxas e consumo. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5702,10 +5679,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para cada 3 peças claras há 6 escuras. Se há 6 claras, quantas escuras mantêm a razão?",
+                    "prompt": "Um ônibus anda a 90 km/h. Quantos quilômetros ele percorre em 40 minutos?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "90 km/h são 90 km em 60 minutos. Quanto em 10 minutos?",
+                      "São 15 km em 10 minutos. Quantas vezes 10 cabe em 40?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5713,10 +5690,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 60,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Dobrar uma quantidade exige dobrar a outra para conservar a razão."
+                      "misreads": [
+                        {
+                          "value": 36,
+                          "feedback": "Você usou 0,4 hora. 40 minutos são 40 de 60, e não de 100."
+                        },
+                        {
+                          "value": 3600,
+                          "feedback": "Você fez 90 × 40. Os 90 km são por hora, não por minuto."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "Você fez 90 − 40."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "45 km é meia hora. São 40 minutos."
+                        },
+                        {
+                          "value": 135,
+                          "feedback": "Em 40 minutos ele anda menos do que em 1 hora."
+                        }
+                      ],
+                      "explanation": "90 km em 60 min são 15 km a cada 10 min. 4 × 15 = 60 km."
                     },
                     "representationTools": "math-board"
                   }
@@ -5750,7 +5748,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5786,12 +5784,12 @@
       "key": "mo.arquiteto.proporcao.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 121",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Bateria caindo hora a hora",
+        "description": "Calcular razões entre grandezas diferentes, como velocidade e densidade.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Calcular razões entre grandezas diferentes, como velocidade e densidade.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -5806,7 +5804,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 9 · Taxas e consumo. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5855,10 +5866,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para cada 4 peças claras há 3 escuras. Se há 8 claras, quantas escuras mantêm a razão?",
+                    "prompt": "A bateria estava em 78% e perde 12% da carga total por hora. Em quantas horas ela chega a 18%?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto a bateria perde ao todo, de 78 a 18?",
+                      "Perde 60. Quantas vezes 12 cabe em 60?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5866,10 +5877,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Dobrar uma quantidade exige dobrar a outra para conservar a razão."
+                      "misreads": [
+                        {
+                          "value": 6.5,
+                          "feedback": "Você fez 78 ÷ 12, até zerar. Ela para em 18%."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Em 6 horas, ela já está em 6%."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "60 é a perda total. Falta dividir por 12."
+                        },
+                        {
+                          "value": 1.5,
+                          "feedback": "Você fez 18 ÷ 12. Use a perda, de 78 até 18."
+                        }
+                      ],
+                      "explanation": "78 − 18 = 60. 60 ÷ 12 = 5 horas."
                     },
                     "representationTools": "math-board"
                   }
@@ -5903,7 +5931,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5939,12 +5967,12 @@
       "key": "mo.arquiteto.area.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 122",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "title": "Quanto ocupa o paralelogramo?",
+        "description": "Calcular áreas cortando e juntando figuras.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Calcular áreas cortando e juntando figuras.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -5959,7 +5987,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 24 · Área em movimento. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6008,10 +6043,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 6 linhas e 4 colunas de quadradinhos unitários. Qual é a área?",
+                    "prompt": "Um paralelogramo tem base de 8 cm e altura de 5 cm. Qual é a área, em cm²?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Corte a ponta e leve para o outro lado. Que figura aparece?",
+                      "Vira um retângulo de 8 por 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6019,213 +6054,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 24.0,
+                      "value": 40,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6×4=24 unidades quadradas."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem 6 linhas e 4 colunas de quadradinhos unitários. Qual é a área?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [100.0, 70.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
+                          "value": 20,
+                          "feedback": "Você dividiu por 2. Isso é do triângulo."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 70.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
+                          "value": 26,
+                          "feedback": "26 é o contorno do retângulo."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 70.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [245.0, 70.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 118.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 118.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 118.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [245.0, 118.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 166.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 166.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 166.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [245.0, 166.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 215.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 215.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 215.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [245.0, 215.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 263.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 263.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 263.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [245.0, 263.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 311.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 311.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 311.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [245.0, 311.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
+                          "value": 13,
+                          "feedback": "Você somou 8 + 5. Para área, multiplique."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "Cortando e juntando, vira um retângulo: 8 × 5 = 40 cm²."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -6257,7 +6104,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -6293,12 +6140,12 @@
       "key": "mo.arquiteto.area.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 123",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "title": "Um triângulo de altura seis",
+        "description": "Calcular áreas cortando e juntando figuras.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Calcular áreas cortando e juntando figuras.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -6313,7 +6160,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 24 · Área em movimento. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6362,10 +6216,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 2 linhas e 5 colunas de quadradinhos unitários. Qual é a área?",
+                    "prompt": "Um triângulo tem base de 10 cm e altura de 6 cm. Qual é a área, em cm²?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Desenhe por fora um retângulo de 10 por 6. Que parte dele é o triângulo?",
+                      "O retângulo tem 60 cm². O triângulo é a metade."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6373,101 +6227,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 30,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2×5=10 unidades quadradas."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem 2 linhas e 5 colunas de quadradinhos unitários. Qual é a área?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [100.0, 70.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
+                          "value": 60,
+                          "feedback": "60 é o retângulo. O triângulo é a metade."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [158.0, 70.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
+                          "value": 16,
+                          "feedback": "Você somou 10 + 6. Para área, multiplique."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [216.0, 70.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
+                          "value": 8,
+                          "feedback": "Você somou e dividiu. Multiplique a base pela altura."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [274.0, 70.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [332.0, 70.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 128.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [158.0, 128.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [216.0, 128.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [274.0, 128.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [332.0, 128.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
+                          "value": 15,
+                          "feedback": "Você dividiu por 2 duas vezes."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "10 × 6 = 60 e a metade é 30 cm²."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -6499,7 +6281,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"

@@ -1,5 +1,6 @@
 /** Adaptado de informach-apps/apps/missao-saber reasoning/count-component.tsx; fonte e26917c48774e10cd3587b060056de831790f597. Interface com componentes e tokens do Sistema Zero. */
 'use client'
+import { casoDoInventor } from '@sistemazero/core/activity-labs/client/inventor'
 import {
   countCases,
   countDefinition,
@@ -11,8 +12,20 @@ import type { LabToolProps } from '@sistemazero/core/activity-labs/types'
 import { Button } from '@sistemazero/ui/button'
 import { buttonClass, Controls, NumberField, panelClass, Stat, Toggle } from './controls'
 import { EnumerationTool } from './enumeration-component'
+import { LaboratorioDoInventor } from './inventor-component'
 
 export function CountTool({ launch, state: raw, onChange, hideResults = false }: LabToolProps) {
+  const caso = casoDoInventor(launch)
+  if (caso)
+    return (
+      <LaboratorioDoInventor
+        caso={caso}
+        launch={launch}
+        state={raw}
+        onChange={onChange}
+        hideResults={hideResults}
+      />
+    )
   if (enumerationTool.modes.includes(launch.mode))
     return (
       <EnumerationTool launch={launch} state={raw} onChange={onChange} hideResults={hideResults} />

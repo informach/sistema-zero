@@ -8,7 +8,12 @@
     "slug": "computacao-arquiteto-basico",
     "title": "Computação • Arquiteto • Básico",
     "description": "Festival em Código para 13 e 14 anos. Programe reservas, teste regras, proteja os dados da turma e negocie horários.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Festival em Código",
+      "invitation": "Faça a fila andar, trate um alerta inesperado e decida para que serve cada dado.",
+      "label": "Computação · 1 de 3"
+    }
   },
   "activities": [
     {
@@ -60,7 +65,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Já há duas reservas. Programe a entrada de Bia 42 e depois de Caio 57, sem furar a fila nem perder a outra Bia.",
+        "startingInstructions": "Já há duas reservas. Programe a entrada de Debinha 42 e depois de Dedé 57, sem furar a fila nem perder a outra Debinha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -101,7 +106,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quem chegou primeiro? Já há duas reservas. Programe a entrada de Bia 42 e depois de Caio 57, sem furar a fila nem perder a outra Bia.",
+                    "prompt": "Quem chegou primeiro? Já há duas reservas. Programe a entrada de Debinha 42 e depois de Dedé 57, sem furar a fila nem perder a outra Debinha.",
                     "hints": [
                       "Confira as duas pontas da fila. O código distingue pessoas com o mesmo nome."
                     ],
@@ -128,7 +133,7 @@
                         "front": "Confira as duas pontas da fila. O código distingue pessoas com o mesmo nome.",
                         "overwrite": "Confira as duas pontas da fila. O código distingue pessoas com o mesmo nome."
                       },
-                      "explanation": "A lista cresceu na ordem de chegada. Bia 17 e Bia 42 mantiveram posições próprias."
+                      "explanation": "A lista cresceu na ordem de chegada. Debinha 17 e Debinha 42 mantiveram posições próprias."
                     }
                   }
                 },
@@ -143,7 +148,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cancelar uma reserva Bia 42 cancelou. Monte a rotina em três blocos para retirar só essa reserva. Observe a busca.",
+                    "prompt": "Cancelar uma reserva Debinha 42 cancelou. Monte a rotina em três blocos para retirar só essa reserva. Observe a busca.",
                     "hints": [
                       "Primeiro percorra a fila. Compare algo que não se repete antes de retirar."
                     ],
@@ -170,7 +175,7 @@
                         "name": "Primeiro percorra a fila. Compare algo que não se repete antes de retirar.",
                         "order": "Primeiro percorra a fila. Compare algo que não se repete antes de retirar."
                       },
-                      "explanation": "A busca passou por Bia 17 e por Rui. Só o código 42 saiu. Caio avançou uma posição."
+                      "explanation": "A busca passou por Debinha 17 e por Júlio. Só o código 42 saiu. Dedé avançou uma posição."
                     }
                   }
                 },
@@ -348,7 +353,7 @@
                     "version": 1,
                     "prompt": "Que tipo de dado é esse? Selecione cada campo e atribua seu tipo. O código precisa manter os zeros. A quantidade entra em contas.",
                     "hints": [
-                      "Texto preserva a escrita. Inteiro serve para contar. Lógico registra sim ou não."
+                      "Se 007 virasse número, o que aconteceria com os zeros? E qual campo só tem duas respostas possíveis?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -366,7 +371,7 @@
                     "solution": {
                       "answerId": "typed",
                       "feedbackByChoiceId": {
-                        "other": "Texto preserva a escrita. Inteiro serve para contar. Lógico registra sim ou não."
+                        "other": "Se 007 virasse número, o que aconteceria com os zeros? E qual campo só tem duas respostas possíveis?"
                       },
                       "explanation": "O código manteve os zeros, os lugares podem ser somados e a confirmação tem dois valores possíveis."
                     }
@@ -588,7 +593,7 @@
                     "version": 1,
                     "prompt": "O que a função recebe? Defina os tipos das duas entradas e da saída. A função vai responder se o grupo inteiro cabe na oficina.",
                     "hints": [
-                      "Conte vagas e pessoas com números inteiros. A resposta pode ser só sim ou não."
+                      "Olhe o exemplo: 3 vagas, 2 pessoas, Sim. Quantas respostas diferentes podem sair dessa função?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -606,7 +611,7 @@
                     "solution": {
                       "answerId": "contract",
                       "feedbackByChoiceId": {
-                        "other": "Conte vagas e pessoas com números inteiros. A resposta pode ser só sim ou não."
+                        "other": "Olhe o exemplo: 3 vagas, 2 pessoas, Sim. Quantas respostas diferentes podem sair dessa função?"
                       },
                       "explanation": "Duas contagens entram. A função devolve um valor lógico, que indica se o pedido cabe."
                     }
@@ -870,7 +875,7 @@
                     "version": 1,
                     "prompt": "Riscos diferentes Relacione cada dado ao tipo de informação que ele pode revelar. Use uma descrição por campo.",
                     "hints": [
-                      "Uma alergia informa sobre saúde. Um endereço pode localizar a pessoa. Um apelido ligado à conta também pode identificar."
+                      "Imagine que só esse dado vazou. O que alguém passa a saber da pessoa?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -888,7 +893,7 @@
                     "solution": {
                       "answerId": "risks",
                       "feedbackByChoiceId": {
-                        "other": "Uma alergia informa sobre saúde. Um endereço pode localizar a pessoa. Um apelido ligado à conta também pode identificar."
+                        "other": "Imagine que só esse dado vazou. O que alguém passa a saber da pessoa?"
                       },
                       "explanation": "Um apelido pode identificar alguém. A localização pode expor sua rotina. Informações de saúde são dados sensíveis."
                     }
@@ -1001,7 +1006,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Diferencia o efeito de um programa malicioso de uma tentativa de engano por mensagem.",
+            "statement": "Reconhece ransomware, spyware e excesso de pedidos pelo efeito de cada um.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1067,9 +1072,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Reconstrua o incidente Organize os relatos do computador do palco, da primeira ocorrência ao alerta. Não há arquivos reais aqui.",
-                    "hints": [
-                      "O convite antecede a abertura. O aviso de comportamento suspeito veio depois da abertura."
-                    ],
+                    "hints": ["Qual relato não poderia acontecer sem outro antes dele?"],
                     "kind": "ordering",
                     "config": {
                       "steps": [
@@ -1099,35 +1102,35 @@
               },
               {
                 "key": "rodada-2",
-                "title": "Dois caminhos de risco",
+                "title": "Que ataque foi esse?",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois caminhos de risco Examine os dois relatos. Associe cada um ao mecanismo que melhor explica o risco.",
+                    "prompt": "Que ataque foi esse? Leia os três relatos. Escolha o nome do ataque em cada um.",
                     "hints": [
-                      "Um programa pode alterar arquivos. Uma mensagem pode induzir a própria pessoa a entregar dados."
+                      "Veja o efeito de cada ataque. O que ficou preso, o que vazou e o que parou de funcionar?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "other",
-                          "label": "Confundir os dois mecanismos"
+                          "label": "Trocar o nome de um ou mais ataques"
                         },
                         {
                           "id": "cases",
-                          "label": "Indício de programa malicioso em A e engano por mensagem em B"
+                          "label": "Sequestro de arquivos em A, programa espião em B e excesso de pedidos em C"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "cases",
                       "feedbackByChoiceId": {
-                        "other": "Um programa pode alterar arquivos. Uma mensagem pode induzir a própria pessoa a entregar dados."
+                        "other": "Veja o efeito de cada ataque. O que ficou preso, o que vazou e o que parou de funcionar?"
                       },
-                      "explanation": "No primeiro relato há indícios de software malicioso. No segundo, o engano tenta obter um código sem instalar nada."
+                      "explanation": "O ransomware tranca e cobra. O spyware copia em segredo. No DDoS ninguém invadiu o site. Ele parou porque recebeu pedidos demais."
                     }
                   }
                 },
@@ -1345,9 +1348,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Reescreva a crítica Monte uma resposta com o problema e uma proposta respeitosa. Use a prévia para revisar antes de enviar à comissão simulada.",
+                    "prompt": "Reescreva a crítica Monte uma resposta com o problema e uma proposta que resolva. Use a prévia para revisar antes de enviar à comissão simulada.",
                     "hints": [
-                      "Diga o que coincide e convide a equipe a testar outra opção. Evite rótulos ou conversas privadas."
+                      "Diga o que coincide e proponha um horário em que ninguém precise escolher."
                     ],
                     "kind": "choice",
                     "config": {
@@ -1358,19 +1361,19 @@
                         },
                         {
                           "id": "attack",
-                          "label": "Culpar a equipe"
+                          "label": "Reclamar sem dizer qual é o problema"
                         },
                         {
                           "id": "expose",
-                          "label": "Divulgar a conversa"
+                          "label": "Propor um horário que mantém as oficinas juntas"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "proposal",
                       "feedbackByChoiceId": {
-                        "attack": "Diga o que coincide e convide a equipe a testar outra opção. Evite rótulos ou conversas privadas.",
-                        "expose": "Diga o que coincide e convide a equipe a testar outra opção. Evite rótulos ou conversas privadas."
+                        "attack": "Diga o que coincide e proponha um horário em que ninguém precise escolher.",
+                        "expose": "Diga o que coincide e proponha um horário em que ninguém precise escolher."
                       },
                       "explanation": "A mensagem saiu no grupo simulado. Ela aponta o conflito e propõe uma ação que a comissão pode discutir."
                     }
@@ -1396,7 +1399,7 @@
                       "choices": [
                         {
                           "id": "dismiss",
-                          "label": "Ignorar o embarque"
+                          "label": "Prometer pressa em vez de reservar o tempo de embarque"
                         },
                         {
                           "id": "late",

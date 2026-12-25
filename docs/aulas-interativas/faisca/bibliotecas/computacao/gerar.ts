@@ -9,6 +9,7 @@ import {
   games as basico,
   label,
 } from '../../../../../packages/community-kids/public/computacao-faisca/roteiro.json'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { diagnoseActivityDraft } from '../../../../../packages/core/src/activity-library/publication-readiness'
 import {
   ActivityManifestSchema,
@@ -176,6 +177,7 @@ for (const { nivel, games, slugs, areas, difficulty, titulo, description } of ni
       title: 'Computação • Faísca • ' + titulo,
       description,
       curriculumFramework: 'BNCC',
+      learner: libraryLearnerName(key),
     },
     activities: games.map((game, i) => {
       const criteria = game.steps.map((_, j) => 'rodada-' + (j + 1))

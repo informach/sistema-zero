@@ -1,5 +1,6 @@
 'use client'
 
+import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import type {
   SchoolStudentActivityView,
   SchoolStudentAttemptView,
@@ -140,7 +141,7 @@ export function SchoolActivityView({
             rotulo="Voltar às atividades"
           />
         }
-        titulo={activity.content.title}
+        titulo={activityLearnerTitle(activity.content.title)}
         frase={subtitle}
         ouvir={null}
       />

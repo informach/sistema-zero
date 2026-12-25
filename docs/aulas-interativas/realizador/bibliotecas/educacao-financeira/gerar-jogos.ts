@@ -13,6 +13,7 @@ import {
   realizadorIntermediateCatalogue,
 } from '../../../../../packages/core/src/activity-games/catalog-realizador'
 import { INTERACTIVE_CRITERION_RULE_REF } from '../../../../../packages/core/src/activity-library/criteria'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { ActivityManifestSchema } from '../../../../../packages/core/src/activity-manifests'
 import advancedPractice from '../../../../../packages/member-shell/src/components/activity-library/games/construtor-financeira/realizador-avancado-pratica.json'
 // A prova da 3ª rodada do básico usa os casos próprios do Realizador (revisão de 22/12/2026).
@@ -344,6 +345,7 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
       description:
         '48 atividades para investigar escolhas financeiras. Três estrelas por atividade, com demonstrações, caderno e comparação de resultados.',
       curriculumFramework: null,
+      learner: libraryLearnerName(slug),
     },
     activities,
   })

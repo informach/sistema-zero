@@ -1,3 +1,4 @@
+import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import type { SchoolStudentActivityView } from '@sistemazero/core/institutions'
 import type { SchoolClassRooms } from '@sistemazero/core/multiplayer/school-rooms'
 import {
@@ -92,7 +93,7 @@ export function SchoolHome({
               : 'A sua professora respondeu'}
           </b>
           {unread.length === 1
-            ? `Recado novo em ${respondida.content.title}.`
+            ? `Recado novo em ${activityLearnerTitle(respondida.content.title)}.`
             : `Recados novos em ${unread.length} atividades.`}
         </Lembrete>
       ) : null}

@@ -3,17 +3,14 @@
 // jogos_casos_intermediario*.ts). Antes o Visionário usava os testes do Arquiteto, presos aos casos do Arquiteto.
 // Só o Visionário lê este arquivo: o Arquiteto e o Realizador continuam com os testes de antes.
 // Formato do teste: [rótulo, valores, índice inicial, formato, rótulo do resultado, resultado(valor), nota].
-import {
-  mil as milNaEscala,
-  num,
-  pct,
-  M as reaisNaEscala,
-} from './arquiteto-intermediario-calculos'
+import { num, pct, M as reaisNaEscala } from './arquiteto-intermediario-calculos'
 import { comEscala } from './escala-do-dinheiro'
 
 // Os valores daqui são os do próprio caso: nunca passam pela escala do laboratório.
 const M = (x) => comEscala(1, () => reaisNaEscala(x))
-const mil = (x) => comEscala(1, () => milNaEscala(x))
+
+// Quanto do ganho vira imposto de renda, em %, pelo tempo de aplicação.
+const impostoPorPrazo = (dias) => (dias <= 180 ? 22.5 : dias <= 360 ? 20 : dias <= 720 ? 17.5 : 15)
 
 export const EXPERIMENTOS_VI = {
   1: [
@@ -53,13 +50,13 @@ export const EXPERIMENTOS_VI = {
     'R$ 470 depois de três meses + depósito do quarto mês',
   ],
   7: [
-    'Camisetas separadas',
-    [40, 80, 100, 120, 160],
-    1,
+    'Meses trabalhados',
+    [1, 2, 3, 6, 12],
+    0,
     num,
-    'Camisetas vendidas',
-    (v) => num(v * 0.25),
-    '25% das camisetas separadas',
+    'FGTS guardado',
+    (v) => M(160 * v),
+    'R$ 160 depositados pela empresa em cada mês, sem contar o rendimento.',
   ],
   8: [
     'Desconto em reais',
@@ -107,13 +104,13 @@ export const EXPERIMENTOS_VI = {
     'R$ 327 divididos pelo novo preço da cesta de R$ 300',
   ],
   15: [
-    'Parte da alta que veio de juros',
-    [0, 12, 25, 50, 75, 100],
+    'Meses sem depósito',
+    [0, 1, 2, 3, 6],
     0,
-    M,
-    'Taxa sobre o saldo inicial',
-    (v) => pct((100 * v) / 400),
-    'Só os juros divididos pelos R$ 400 iniciais. O resto da alta de R$ 100 é depósito.',
+    num,
+    'Saldo',
+    (v) => M(606.02 * 1.01 ** v),
+    'R$ 606,02 rendendo 1% ao mês, sem novos depósitos.',
   ],
   18: [
     'CDI do período',
@@ -143,13 +140,13 @@ export const EXPERIMENTOS_VI = {
     'Some o dividendo aos R$ 74 da venda e desconte o preço de compra. Compare o resultado com os R$ 80 investidos.',
   ],
   25: [
-    'Taxa',
-    [0, 5, 10, 15, 20, 25],
+    'Dia do resgate',
+    [100, 180, 190, 350, 370, 730],
     3,
-    M,
-    'Variação real',
-    (v) => pct(((560 - v) / 545 - 1) * 100),
-    'Saldo de R$ 560 menos a taxa. Divida por R$ 545 e compare com uma cesta inteira.',
+    (v) => 'Dia ' + v,
+    'Imposto sobre R$ 100 de ganho',
+    (v) => M(impostoPorPrazo(v)),
+    'Procure o dia na tabela do imposto. A taxa vale só sobre o ganho.',
   ],
   27: [
     'Mensalidades de A',
@@ -161,31 +158,31 @@ export const EXPERIMENTOS_VI = {
     'R$ 110 de curso e matrícula + R$ 35 por mês. B custa R$ 240.',
   ],
   28: [
-    'Montante',
-    [1200, 1248, 1272, 1296, 1320],
-    3,
-    M,
-    'Juros e taxa do período',
-    (v) => M(v - 1200) + ' · ' + pct(((v - 1200) / 1200) * 100),
-    'Subtraia o capital de R$ 1.200. Para a taxa, divida o ganho pelo capital. Confira a unidade pedida.',
-  ],
-  33: [
-    'Meses pagos',
-    [0, 12, 24, 36, 48, 60, 84],
-    3,
-    num,
-    'Parcelas restantes ao todo',
-    (v) => num(Math.max(0, 60 - v) + 240 - v),
-    'Duas séries que começaram juntas, com 60 e 240 parcelas.',
-  ],
-  40: [
-    'Rendimento da cota',
-    [0, 4, 6, 10, 14, 16],
+    'Começo da régua',
+    [0, 50, 90, 95, 99],
     4,
     M,
-    'Resultado bruto',
-    (v) => M(110 - 120 + v),
-    'R$ 110 da venda + rendimento − R$ 120 da compra',
+    'Junho comparado com janeiro',
+    (v) => num((104 - v) / (100 - v)) + ' vezes a altura',
+    'Barras de R$ 100 e R$ 104. Meça cada uma a partir do começo da régua.',
+  ],
+  33: [
+    'Viagens no mês',
+    [5, 8, 10, 12, 15, 20],
+    2,
+    num,
+    'Planos A e B',
+    (v) => M(36 + v) + ' e ' + M(4 * v),
+    'Plano A: R$ 36 mais R$ 1 por viagem. Plano B: R$ 4 por viagem.',
+  ],
+  40: [
+    'Dias do colega em casa',
+    [0, 10, 15, 30],
+    0,
+    num,
+    'Parte de Dedé',
+    (v) => M(2700 / (45 + v)),
+    'R$ 180 divididos pelos dias somados. Dedé ficou 15 dias.',
   ],
   41: [
     'Meta Selic anual',
@@ -197,83 +194,80 @@ export const EXPERIMENTOS_VI = {
     'Depósitos novos. ¹ A referência anual ainda precisa virar mensal. Observe quando a unidade muda.',
   ],
   42: [
-    'Limite global restante',
-    [160, 190, 220, 250, 270, 290, 320],
-    2,
-    (v) => M(v) + ' mil',
-    'Fora da cobertura',
-    (v) => (v >= 290 ? 'R$ 0' : M(290 - v) + ' mil'),
-    'Em grupos independentes, cada depósito respeita o seu teto. Compare os R$ 290 mil somados com o limite global ainda livre.',
+    'Consumo em kWh',
+    [90, 100, 120, 150, 180],
+    3,
+    num,
+    'Conta de luz',
+    (v) => M(0.8 * Math.min(v, 100) + Math.max(0, v - 100)),
+    'R$ 0,80 por kWh até 100 e R$ 1 só no que passa.',
   ],
   43: [
-    'Prazo em meses',
-    [8, 9, 10, 11, 12, 13, 14],
-    4,
-    num,
-    'Aporte mínimo mensal',
-    (v) => M(Math.ceil(180000 / v) / 100),
-    'R$ 1.800 divididos pelo prazo. Arredonde para cima no centavo.',
+    'Salário na CLT',
+    [1200, 1500, 1800, 2000],
+    0,
+    M,
+    'FGTS em 1 mês e em 12',
+    (v) => M(v * 0.08) + ' e ' + M(v * 0.96),
+    'A empresa deposita 8% do salário por mês.',
   ],
   44: [
-    'Base dos juros',
-    ['Inicial', 'Atualizada'],
-    1,
-    String,
-    'Saldo em três meses',
-    (v) => M(v === 'Inicial' ? 2120 : 2000 * 1.02 ** 3),
-    'R$ 2.000 a 2% ao mês, sem novos movimentos. Subtraia os saldos para comparar.',
+    'Ponto do gráfico',
+    [1, 2, 3, 4, 5, 6],
+    3,
+    num,
+    'Saldo',
+    (v) => M(200 * 1.1 ** (v - 1)),
+    'O primeiro ponto é R$ 200. A cada mês, multiplique por 1,1.',
   ],
   45: [
-    'Alta dos preços',
-    [0, 3, 5, 8, 10, 12],
+    'Pagamento da fatura',
+    [100, 200, 300, 400, 500],
     1,
-    pct,
-    'Variação real',
-    (v) => pct((108 / (100 + v) - 1) * 100),
-    'O saldo cresce 8%. Compare o fator 1,08 com o fator dos preços.',
+    M,
+    'Próxima fatura',
+    (v) => M((500 - v) * 1.15),
+    'O que faltou pagar dos R$ 500, com 15% de juros.',
   ],
   46: [
-    'Atraso em meses',
-    [0, 1, 2, 3, 4],
+    'Pessoas enganadas',
+    [1, 10, 50, 100, 500],
     0,
     num,
-    'Crédito disponível',
-    (v) => 'Mês ' + (5 + v),
-    'A mensalidade vence no fim do mês 6. Compare o mês em que o dinheiro cai com o vencimento e com a margem de um mês.',
+    'Dinheiro do golpista',
+    (v) => M(90 * v),
+    'R$ 90 de cada pessoa. A vaga nunca existiu.',
   ],
   47: [
-    'Perda por saco',
-    [0, 2, 5, 10, 15, 20],
-    0,
-    pct,
-    'Sacos e custo com frete',
-    (v) => {
-      const q = Math.ceil(2600 / (900 * (1 - v / 100)))
-      return q + ' × 900 g · ' + M(q * 22 + 6)
-    },
-    'Desconte a perda de cada saco. Divida 2.600 g pelo peso útil e arredonde para cima. Some R$ 6 uma vez, além dos R$ 22 por saco.',
+    'Valor da bicicleta',
+    [400, 800, 1200, 1600, 2000],
+    4,
+    M,
+    'Indenização',
+    (v) => M(v - 400),
+    'Valor da bicicleta menos a franquia de R$ 400.',
   ],
   48: [
-    'Alta após a perda',
-    [0, 10, 15, 20, 25, 30],
+    'Preço no aplicativo',
+    [80, 90, 92, 95, 110],
     0,
-    pct,
-    'Preço recuperado',
-    (v) => M(40 * (1 + v / 100)),
-    'A alta parte de R$ 40. A meta é voltar ao preço de compra, R$ 50.',
+    M,
+    'Lucro por bolo',
+    (v) => M(v * 0.85 - 40),
+    '85% do preço, que é o que o aplicativo repassa, menos R$ 40 de custo.',
   ],
 }
 
 // O "Outro cenário" (bônus) dos jogos 1 e 19 muda a pergunta e pede outro teste.
 export const OUTROS_TESTES_VI = {
   1: [
-    'O que Bia aceita',
+    'O que Debinha aceita',
     ['Só dinheiro', 'O patinete'],
     0,
     String,
     'Como conseguir o fone',
     (a) => (a === 'O patinete' ? 'Troca direta' : 'Vender e pagar'),
-    'Compare os caminhos antes de vender. Se Rafa entregar o patinete a Bia, não poderá vendê-lo ao vizinho.',
+    'Compare os caminhos antes de vender. Se Dedé entregar o patinete a Debinha, não poderá vendê-lo ao vizinho.',
   ],
   19: [
     'Momento do saque',
@@ -313,6 +307,12 @@ export const GRAFICOS_VI = {
       ['Meta', 560],
     ],
   }),
+  7: (v) => ({
+    rows: [
+      ['FGTS', 160 * v],
+      ['Um salário', 2000],
+    ],
+  }),
   8: (v) => ({
     rows: [
       ['Início', 400],
@@ -340,8 +340,8 @@ export const GRAFICOS_VI = {
   }),
   15: (v) => ({
     rows: [
-      ['Juros', v],
-      ['Depósito', 100 - v],
+      ['Depositado', 600],
+      ['Saldo', 606.02 * 1.01 ** v],
     ],
   }),
   19: (v) => ({
@@ -358,9 +358,10 @@ export const GRAFICOS_VI = {
   }),
   25: (v) => ({
     rows: [
-      ['Líquido', 560 - v],
-      ['Cesta', 545],
+      ['Imposto', impostoPorPrazo(v)],
+      ['Fica', 100 - impostoPorPrazo(v)],
     ],
+    tip: 'Divisão de R$ 100 de ganho',
   }),
   26: (v) => ({
     rows: [
@@ -376,72 +377,66 @@ export const GRAFICOS_VI = {
   }),
   28: (v) => ({
     rows: [
-      ['Capital', 1200],
-      ['Saldo', v],
+      ['Janeiro', 100 - v],
+      ['Junho', 104 - v],
     ],
+    tip: 'Altura das barras no desenho',
+    fmt: num,
   }),
   33: (v) => ({
     rows: [
-      ['Educa+', Math.max(0, 60 - v)],
-      ['RendA+', 240 - v],
+      ['Plano A', 36 + v],
+      ['Plano B', 4 * v],
     ],
-    tip: 'Parcelas restantes',
-    fmt: num,
   }),
   40: (v) => ({
     rows: [
-      ['Compra', 120],
-      ['Recebido', 110 + v],
+      ['Dedé', 2700 / (45 + v)],
+      ['Os outros', 180 - 2700 / (45 + v)],
     ],
   }),
   42: (v) => ({
     rows: [
-      ['Total', 290],
-      ['Coberto', typeof v === 'number' ? Math.min(v, 290) : v === 'Mesmo grupo' ? 250 : 290],
+      ['Até 100', 0.8 * Math.min(v, 100)],
+      ['O que passa', Math.max(0, v - 100)],
     ],
-    fmt: mil,
   }),
   43: (v) => ({
     rows: [
-      ['Aportes', (Math.ceil(180000 / v) * v) / 100],
-      ['Faltava', 1800],
+      ['Na CLT', v * 0.08],
+      ['De aprendiz', v * 0.02],
     ],
-    tip: 'Total de ' + v + ' aportes, com arredondamento para cima',
+    tip: 'Depósito do FGTS em um mês',
   }),
-  44: () => ({
+  44: (v) => ({
     rows: [
-      ['Simples', 120],
-      ['Compostos', 2000 * 1.02 ** 3 - 2000],
+      ['Curva', 200 * 1.1 ** (v - 1)],
+      ['Reta', 180 + 20 * v],
     ],
-    tip: 'Juros acumulados em três meses',
+    tip: 'A reta soma R$ 20 por mês',
   }),
   45: (v) => ({
     rows: [
-      ['Saldo', 108],
-      ['Preços', 100 + v],
+      ['Faltou pagar', 500 - v],
+      ['Próxima', (500 - v) * 1.15],
     ],
-    tip: 'Índices com base 100',
-    fmt: num,
   }),
   46: (v) => ({
     rows: [
-      ['Crédito', 5 + v],
-      ['Vencimento', 6],
+      ['Cada pessoa', 90],
+      ['Golpista', 90 * v],
     ],
-    fmt: (x) => 'Mês ' + x,
   }),
   47: (v) => ({
     rows: [
-      ['3 sacos', 2700 * (1 - v / 100)],
-      ['Pedido', 2600],
+      ['Bicicleta', v],
+      ['Indenização', v - 400],
     ],
-    tip: 'Peso útil depois das perdas',
-    fmt: (x) => num(x) + ' g',
   }),
   48: (v) => ({
     rows: [
-      ['Compra', 50],
-      ['Após alta', 40 * (1 + v / 100)],
+      ['Preço', v],
+      ['Lucro', v * 0.85 - 40],
     ],
   }),
 }

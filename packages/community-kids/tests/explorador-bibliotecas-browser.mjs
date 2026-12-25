@@ -119,7 +119,7 @@ await runKidsComponentBrowser(
         ['parque', 'Parque das Descobertas'],
       ]) {
         await abrir(mapa(nivel, true), largura, altura)
-        const quadro = page.frameLocator('iframe[title^="Computação"]')
+        const quadro = page.frameLocator(`iframe[title="${nome}"]`)
         await quadro.getByRole('heading', { name: nome }).waitFor()
         await conferirLargura(`${nivel}/${largura}`)
         const cores = await quadro.locator('header .brand').evaluate((el) => ({
@@ -168,9 +168,12 @@ await runKidsComponentBrowser(
       }
 
       // ── Matemática: a Expedição ──
-      for (const nome of ['expedicao', 'expedicaoLonga']) {
+      for (const [nome, lugar] of [
+        ['expedicao', 'A Floresta dos Números'],
+        ['expedicaoLonga', 'A Montanha dos Enigmas'],
+      ]) {
         await abrir(mapa(nome, true), largura, altura)
-        await page.getByRole('heading', { name: 'Expedição dos Números' }).waitFor()
+        await page.getByRole('heading', { name: lugar }).waitFor()
         const comecar = page.getByRole('link', { name: /^Começar: / })
         await comecar.waitFor()
         await page.waitForTimeout(fotos ? 500 : 100)

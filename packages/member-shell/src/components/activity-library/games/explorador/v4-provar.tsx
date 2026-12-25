@@ -1,6 +1,7 @@
 'use client'
 
 import type { FaiscaGameConfigOf } from '@sistemazero/core/activity-games'
+import { exploradorPrimeiroAPlaca } from '@sistemazero/core/activity-games/explorador/base'
 import {
   PROVAR_FORMA_NOME,
   provarCachorros,
@@ -22,9 +23,10 @@ import {
   TextoSvg,
 } from './i4-comum'
 import { em, useRetrato } from './m1-pecas'
+import { usePedidoDaVez } from './pedido-da-vez'
 import { PlacaConferir } from './placa-conferir'
 import type { ExploradorGameProps } from './tipos'
-import { PorqueV4, TituloV4 } from './v4-comum'
+import { PorqueV4 } from './v4-comum'
 
 /**
  * V14 · Pistas que se provam (protótipos `V14-Pistas` e `V14-Pistas-celular`). R1 o quintal: 5
@@ -189,9 +191,6 @@ function QuintalR1({
 
   return (
     <Palco4 medida={medida} largura={W} altura={PALCO.largo.H}>
-      <TituloV4 retrato={retrato}>
-        {`${config.animais} animais e ${alvo} patas. Quantos cachorros?`}
-      </TituloV4>
       {tabela ? (
         <>
           {retrato ? (
@@ -353,11 +352,16 @@ function CartoesR2({
   const fase = play.veredito == null ? 'placa' : achado !== undefined ? 'porque' : 'virar'
   const W = retrato ? PALCO.retrato.W : PALCO.largo.W
   const nome = PROVAR_FORMA_NOME[regra.forma]
+  usePedidoDaVez(
+    fase === 'virar' && config.placa
+      ? `${config.placa.quem === 'dede' ? 'O Dedé' : 'A Debinha'} diz: ${config.placa.texto} Vire e procure um cartão que derruba essa frase.`
+      : null,
+  )
 
   function virar(i: number) {
     if (disabled) return
     if (fase === 'placa') {
-      onSay('Primeiro diga: vale sempre ou não vale?')
+      onSay(exploradorPrimeiroAPlaca(config.placa))
       return
     }
     if (fase === 'porque') {
@@ -386,7 +390,7 @@ function CartoesR2({
       return
     }
     onPlay({ ...play, veredito })
-    onSay('Então procure: vire os cartões e ache o caso.')
+    onSay('Então procure. Vire os cartões, um por um.')
   }
 
   const carta = (i: number) =>
@@ -428,9 +432,7 @@ function CartoesR2({
         >
           {`Achei: este ${PROVAR_FORMA_NOME[achadoCartao.forma].um} é ${achadoCartao.listrado ? 'listrado' : 'liso'}!`}
         </div>
-      ) : (
-        <TituloV4 retrato={retrato}>Procure um caso que derruba a frase.</TituloV4>
-      )}
+      ) : null}
       {cartoes.map((k, i) => {
         const R = carta(i)
         const vir = virados.includes(i)
@@ -564,9 +566,6 @@ function IdadesBrinquedo({
 
   return (
     <Palco4 medida={medida} largura={W} altura={retrato ? 380 : 450}>
-      <TituloV4 retrato={retrato}>
-        {`Juntos ${total} anos. O mais velho tem ${dif} a mais.`}
-      </TituloV4>
       {retrato ? (
         <>
           <Texto x={10} y={48} size={17} cor={I4.marrom}>
@@ -708,19 +707,10 @@ function ProvarFigura({ config }: Readonly<{ config: Config }>) {
   )
   return (
     <div ref={medida}>
-      <FiguraI4 retrato={retrato} label={label}>
+      <FiguraI4 retrato={retrato} recorte={retrato ? [65, 236] : [78, 262]} label={label}>
         {defs}
         {retrato ? (
           <>
-            <TextoSvg x={171} y={26} size={16}>
-              {`Dois irmãos têm juntos ${total} anos.`}
-            </TextoSvg>
-            <TextoSvg x={171} y={48} size={16}>
-              {`Um tem ${dif} anos a mais que o outro.`}
-            </TextoSvg>
-            <TextoSvg x={171} y={70} size={16}>
-              Quantos anos tem o mais novo?
-            </TextoSvg>
             <TextoSvg x={14} y={116} size={16} anchor="start" baloo cor={I4.marrom}>
               novo
             </TextoSvg>
@@ -777,12 +767,6 @@ function ProvarFigura({ config }: Readonly<{ config: Config }>) {
           </>
         ) : (
           <>
-            <TextoSvg x={552} y={40} size={25}>
-              {`Dois irmãos têm juntos ${total} anos. Um tem ${dif} anos a mais que o outro.`}
-            </TextoSvg>
-            <TextoSvg x={552} y={74} size={25}>
-              Quantos anos tem o mais novo?
-            </TextoSvg>
             <TextoSvg x={210} y={140} size={26} anchor="end" baloo cor={I4.marrom}>
               mais novo
             </TextoSvg>

@@ -815,9 +815,9 @@ com a linha das partes no Família e na Escola; cena no Kids) e recebe `voltar` 
 e `capa`. Toda espera tem `aria-busy="true"`: é por ele que o robô de gravação sabe esperar.
 
 Aula do Explorador (24/12/2026): o app pode desenhar o "Preciso de ajuda" pelo `renderHelpForm` do
-player (`LessonHelpFormView`; o envio continua no `LessonSections`, que recebe o texto em `send`) e
-abrir de fora pelo `helpOpener`; sem ele, tudo como antes. `LessonSectionStatus` com `ouvir` mostra só
-o que falta.
+player (`LessonHelpFormView`; o envio continua no `LessonSections`, que recebe o texto em `send`).
+O botão de ajuda mora sempre no pé, ao lado do de seguir, nas sete faixas (25/12/2026): nada abre a
+ajuda pelo alto da aula.
 
 No Kids (`usePecasDoKids()`), o quiz, o certificado, a avaliação do curso e o balão do Zappy usam as peças
 do design system nas sete faixas: `lesson-ui/quiz-do-kids.tsx`, `certificado-do-kids.tsx`,
@@ -840,7 +840,10 @@ enviar), usadas pela galeria de sempre (`LessonGalleryDelivery`) e pelos trabalh
   (`StudioHostChrome.actions`) e o selo "Guardado" vai junto. Fora da tela toda, ficam na linha do
   "Crie", com o selo.
 - "Objetivos do projeto" usa `ObjetivosDoProjeto` no Kids. Na tela toda é uma barra no pé e a lista
-  sobe por cima do trabalho. As classes `sz-lesson-objectives-action` e `sz-lesson-objectives-feedback`
+  sobe por cima do trabalho. Na Faísca e no Explorador cada objetivo leva figuras
+  (`studio/figuras-do-objetivo.tsx`, com os símbolos que o servidor tira da regra em
+  `core/src/learning/objective-symbols.ts`: o personagem e os blocos, sem dizer seta nem quantidade);
+  do Construtor em diante é uma barra com uma parte por objetivo. As classes `sz-lesson-objectives-action` e `sz-lesson-objectives-feedback`
   (com `data-tone`) não têm estilo no Kids: são os ganchos do palco de gravação (`palco-gravacao`).
 
 Parte 2 (16/12/2026): `SeloDeSalvarDaFaixa` (peça opcional `Selo` do provedor) embrulha a pílula do
@@ -5218,6 +5221,13 @@ O `next-themes` saiu dos dois apps de aluno. A preferência de cor é do PERFIL 
 
 ## "O que falta para seguir": a faixa do rodapé da aula (30/09/2026)
 
+⭐ **No Kids é um caminho de passos (25/12/2026).** Com `usePecasDoKids()`, `LessonSectionStatus`
+desenha `OQueFalta` (`@sistemazero/ui/kids`): um passo por pedido, feito ou por fazer, com o mesmo
+desenho do título do bloco (`lib/passos-da-parte.ts`). Faísca e Explorador: desenho, palavra e Ouvir;
+Construtor: desenho e frase; do Inventor em diante entra a porcentagem do vídeo. Os passos chegam em
+`sectionProgress.sections[].steps` (core), só na parte aberta: os pedidos na ordem de fazer e o envio
+por último. Família, Escola e o ensaio do admin seguem com a faixa descrita abaixo.
+
 ⭐⭐ Pedido dela: as mensagens do que a criança ainda precisa fazer eram `<p>` soltos no fim do
 conteúdo da seção (um por string de `sectionProgress.sections[i].pending`), mais um
 `completionMessage` do player no pé, sem ícone, sem cartão e sem estado. Decisão dela: UMA faixa
@@ -5302,7 +5312,8 @@ cursos de quem está começando; o members manda `false` para a equipe.
   atividade (que continua à vista) + cartão `sticky` com o mascote (`videoGateMascot` do
   contexto: o kids passa o Zappy, o adulto fica sem), título, frase, a pílula "Você já viu N% do
   vídeo" (some no 0%) e "Ver o vídeo" (leva o foco ao bloco do vídeo e
-  tenta o play). O conteúdo da ferramenta fica `inert`, então o botão de ampliar é inalcançável
+  tenta o play). No Kids a pílula é uma barra que enche, com o número só do Inventor em diante
+  (`comConta`), e o botão é o amarelo de seguir. O conteúdo da ferramenta fica `inert`, então o botão de ampliar é inalcançável
   sem tocar nos quatro componentes de ampliar. ⚠️⚠️ O invólucro existe SEMPRE (desligado só passa
   os filhos): ele embrulha os editores da aula, e ligar/desligar a árvore os remontaria.
 - Não é segurança: nenhuma rota confere. Testes: `tests/video-gate.test.ts` e, na aula de verdade,

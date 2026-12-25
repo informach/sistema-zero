@@ -246,8 +246,8 @@ const CAPAS: Readonly<Record<NivelDoAno, readonly Capa[]>> = {
     ],
     [
       'A máquina de trocar',
-      'Esta máquina troca dez unidades por uma dezena. Vamos somar com ela?',
-      ['Junte e troque', 'Abra uma dezena para tirar', 'Cartão A–E'],
+      'Dez unidades viram uma dezena, e o valor não muda. Vamos trocar?',
+      ['Troque os 10 reais', 'Junte e troque', 'Cartão A–E'],
     ],
     [
       'A horta em fileiras',
@@ -277,7 +277,7 @@ const CAPAS: Readonly<Record<NivelDoAno, readonly Capa[]>> = {
     [
       'A sala dos espelhos',
       'O espelho desenha o outro lado. Onde cai cada casa?',
-      ['Pinte o outro lado', 'O papel dobrado', 'Cartão A–E'],
+      ['Pinte o outro lado', 'Do outro lado do vidro', 'Cartão A–E'],
     ],
     [
       'A oficina de relógios',
@@ -297,7 +297,7 @@ const CAPAS: Readonly<Record<NivelDoAno, readonly Capa[]>> = {
     [
       'O jornal da turma',
       'O jornal quer saber do que a turma gosta. Vamos contar as respostas?',
-      ['Gato ou cachorro?', 'A fruta mais votada', 'Cartão A–E'],
+      ['Os meses dos aniversários', 'A fruta mais votada', 'Cartão A–E'],
     ],
     [
       'O caso das pistas',
@@ -314,7 +314,7 @@ const CAPAS: Readonly<Record<NivelDoAno, readonly Capa[]>> = {
     [
       'A estrada dos números',
       'A estrada vai do 0 ao 1000. Você sabe onde o ônibus para?',
-      ['Leve o pino ao 730', 'Três contas que dão 50', 'Cartão A–E'],
+      ['Perto de quanto?', 'Três contas que dão 50', 'Cartão A–E'],
     ],
     [
       'Duas trocas na conta',
@@ -374,7 +374,7 @@ const CAPAS: Readonly<Record<NivelDoAno, readonly Capa[]>> = {
     [
       'O clube dos detetives',
       'Detetive bom confere todas as pistas. Vamos resolver?',
-      ['Um dia para cada um', 'O caminho na planta', 'Cartão A–E'],
+      ['Quem chegou primeiro?', 'O caminho na planta', 'Cartão A–E'],
     ],
   ],
   avancado: [
@@ -401,17 +401,17 @@ const CAPAS: Readonly<Record<NivelDoAno, readonly Capa[]>> = {
     [
       'A herança das moedas',
       'E quando sobra? Vamos repartir e olhar o resto.',
-      ['Reparta 36', 'O que sobra?', 'Cartão A–E'],
+      ['Que valores dá para pagar?', 'O que sobra?', 'Cartão A–E'],
     ],
     [
       'O mapa do terreno',
       'Partes de partes: um pedaço também pode ser repartido.',
-      ['A terça parte do terreno', 'Duas décimas partes', 'Cartão A–E'],
+      ['A décima parte', 'A metade do que sobrou', 'Cartão A–E'],
     ],
     [
       'A torre do arquiteto',
       'Faces, arestas e vértices: o arquiteto conta tudo. E você?',
-      ['Quatro caixas abertas', 'Conte os vértices', 'Cartão A–E'],
+      ['Quais formam um prisma?', 'Conte os vértices', 'Cartão A–E'],
     ],
     [
       'O detetive dos lados',
@@ -421,7 +421,7 @@ const CAPAS: Readonly<Record<NivelDoAno, readonly Capa[]>> = {
     [
       'A dobra dupla',
       'Dobrar duas vezes dá quatro camadas. O que acontece com o furo?',
-      ['O reflexo na água', 'Furos e mais dobras', 'Cartão A–E'],
+      ['O reflexo na água', 'Duas dobras, três furos', 'Cartão A–E'],
     ],
     [
       'A agenda do maquinista',
@@ -441,7 +441,7 @@ const CAPAS: Readonly<Record<NivelDoAno, readonly Capa[]>> = {
     [
       'A reportagem',
       'Um gráfico responde muitas perguntas. Você sabe qual é a certa?',
-      ['A pesquisa dos bichos', 'E se mais três votarem?', 'Cartão A–E'],
+      ['A pesquisa dos bichos', 'O tempo em 20 dias', 'Cartão A–E'],
     ],
     [
       'O tribunal das pistas',

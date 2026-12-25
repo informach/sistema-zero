@@ -5,6 +5,7 @@ import {
   type ActivityInteractionState,
   createActivityInteractionState,
 } from '@sistemazero/core/activity-interactions'
+import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import { ActivityInteractionFields } from '@sistemazero/member-shell/components/activity-library/activity-interaction-fields'
 import {
   ActivityRequestError,
@@ -378,7 +379,7 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
       <header className="flex flex-col gap-2">
         <span className="sz-kicker">Atividade da biblioteca de {child.name}</span>
         <h2 id="demonstracao-titulo" className="sz-h3">
-          {demo.content.title}
+          {activityLearnerTitle(demo.content.title)}
         </h2>
         <p className="sz-card-sm p-3 text-sm">
           Você está experimentando como adulto. Nada daqui conta como trabalho de {child.name}: não
@@ -546,7 +547,7 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
             ) : latest && latest.revision > 0 ? (
               <ActivityStudioPlayStage
                 project={JSON.parse(latest.text)}
-                title={demo.content.title}
+                title={activityLearnerTitle(demo.content.title)}
               />
             ) : (
               <p role="status" className="text-sm">

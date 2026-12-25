@@ -6,6 +6,7 @@ import {
   visionarioAdvancedGames,
   visionarioIntermediateGames,
 } from '@sistemazero/core/activity-games/arquiteto-financas'
+import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import IC from '../vila/icons.json'
 import { advancedChart, advancedStyles, mountSearch } from './arquiteto-avancado'
 import {
@@ -14,6 +15,14 @@ import {
 } from './arquiteto-avancado-calculos'
 import { M, model, num, pct, readData } from './arquiteto-intermediario-calculos'
 import { usarEscalaDoJogo } from './escala-do-dinheiro'
+import {
+  faltaNaMesa,
+  manterValoresInteiros,
+  montarFala,
+  painelDoAcerto,
+  paraVoz,
+  pistaDaMesa,
+} from './fala-das-maiores'
 import { realizadorStyles } from './realizador'
 import { mountAdultAdvanced, stylesRA } from './realizador-avancado'
 import { EXPERIMENTOS_RA } from './realizador-avancado-casos'
@@ -194,6 +203,10 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     ...images,
     ...Object.fromEntries(
       Object.entries({
+        coop: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" stroke="#0f1a33" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="4"><path d="M15 28h90v75H15z" fill="#ffd15a"/><rect x="8" y="15" width="104" height="29" rx="7" fill="#25c38f"/><path d="M42 103V63h36v40M60 64v36M9 104h102" fill="#fff"/><text x="60" y="34" font-size="14" font-weight="bold" text-anchor="middle" textLength="94" lengthAdjust="spacingAndGlyphs" font-family="sans-serif" fill="#0f1a33" stroke="none">COOPERATIVA</text></svg>',
+        laptop:
+          '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" stroke="#132647" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect fill="#2765eb" x="24" y="24" width="72" height="54" rx="7"/><rect fill="#eaf2ff" x="32" y="32" width="56" height="38" rx="3"/><path fill="none" d="M42 44h24M42 56h34"/><path fill="#ffd15a" d="M10 82h100l-8 16H18z"/><path fill="none" d="M50 90h20"/></svg>',
+        moto: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" stroke="#132647" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><circle fill="#8fa3c7" cx="28" cy="82" r="18"/><circle fill="#8fa3c7" cx="92" cy="82" r="18"/><circle fill="#fff" cx="28" cy="82" r="7"/><circle fill="#fff" cx="92" cy="82" r="7"/><path fill="none" d="M92 82 78 34h-12"/><path fill="#2765eb" d="M28 82l12-28h40l6 16-20 16H46z"/><path fill="#ffd15a" d="M22 46h34l6 12H34z"/><circle fill="#fff" cx="84" cy="44" r="6"/></svg>',
         cinemaRA:
           '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" stroke="#132647" stroke-width="4" stroke-linejoin="round"><rect fill="#2765eb" x="12" y="40" width="96" height="62" rx="9"/><path fill="#fff" d="M12 40h96v16H12z"/><path fill="#193256" d="M22 40h16L25 56H12zM52 40h16L55 56H39zM82 40h16L85 56H69z"/><g transform="rotate(-14 12 40)"><rect fill="#fff" x="12" y="24" width="96" height="16" rx="3"/><path fill="#193256" d="M12 24h16l10 16H22zM42 24h16l10 16H52zM72 24h16l10 16H82z"/></g><path d="M50 65l24 13-24 14z" fill="#ffca2c" stroke="#102350"/></svg>',
         gamepad:
@@ -221,6 +234,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
           ? advancedStyles
           : '') +
     '</style><div id="surface"><main id="trail" hidden></main><main id="play" hidden></main><dialog id="library"></dialog><div id="notice" role="status" hidden></div></div>'
+  manterValoresInteiros(root, life.signal)
   const frame = root.getElementById('surface')
   const field = host.screen === 'field'
   if (field) frame.classList.add('field')
@@ -238,9 +252,6 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     delay,
     queue = Promise.resolve()
   let marks = []
-  function referenceLine() {
-    return m.kind === 'pair' ? m.visual.rows[0] : m.q
-  }
   function decisionFiles() {
     const d = $('library'),
       info = (bonus && practice[n - 1].sources) || evidenceSets[n],
@@ -304,16 +315,16 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     d.scrollTop = 0
   }
   function syncProof() {
+    if (logbook().verified && msg.startsWith(ANTES)) {
+      msg = ''
+      $('speech').querySelector('[data-resposta]')?.remove()
+    }
     if (adultAdvanced) return notebook.adult.syncProof()
     if (visionAdvanced) {
       const out = $('proofResult')
       if (!out) return
       const checked = logbook().verified
       $('check').innerHTML = checked ? ico('Check') + ' Conferir' : ico('Search') + ' Investigar'
-      if (checked && $('speech').textContent.includes('Investigue a mudança')) {
-        $('speech').querySelector('span').textContent = msg =
-          'Confira sua escolha com os dados do caso.'
-      }
       const e = logbook(),
         line = checked && !e.lastVerified ? e.previousCase : e.savedCase
       out.hidden = false
@@ -467,6 +478,12 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     if (advanced && !vision) mountSearch(d, active, done, { $, ico, games })
     d.showModal()
     d.scrollTop = 0
+  }
+  // O nome do botão da terceira estrela segue o que ele abre: o teste com o controle ou as fontes do caso.
+  function temTeste() {
+    if (!vision || advanced) return Boolean(experiments[n])
+    const teste = experimentVI(n, experiments, bonus, casosDoVisionario)
+    return Boolean(teste && (proof || !evidenceSets[n]))
   }
   function trialTools() {
     const d = $('library'),
@@ -747,7 +764,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
           pct,
           'Adicional antes da TR',
           (v) => (v > 8.5 ? '0,5% ao mês' : pct(v * 0.7) + ' ao ano¹'),
-          'Depósitos novos. ¹ A referência anual precisa ser mensalizada. Observe quando a unidade muda.',
+          'Depósitos novos. ¹ A referência anual precisa ser passada para o mês. Observe quando a unidade muda.',
         ],
         42: [
           'Organização dos emissores',
@@ -756,7 +773,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
           String,
           'Total dentro dos limites',
           (v) => (v === 'Mesmo grupo' ? 'R$ 250 mil' : 'R$ 270 mil'),
-          'R$ 180 mil e R$ 90 mil elegíveis. Teto de R$ 250 mil por grupo, janela global livre.',
+          'R$ 180 mil e R$ 90 mil elegíveis. Teto de R$ 250 mil por grupo, limite global livre.',
         ],
         43: [
           'Prazo em meses',
@@ -903,13 +920,20 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     $('library').showModal()
     $('library').scrollTop = 0
   }
+  const [quemEnvia, quemRecebe] = realizador ? ['Júlio', 'Helena'] : ['Dedé', 'Debinha']
   function pixView() {
     const d = $('library')
     d.setAttribute('aria-label', 'Simular Pix')
     d.innerHTML =
       '<div class="wordTitle">' +
       pic('phone') +
-      '<div><small>Contas fictícias · sem tarifa</small><h2 autofocus tabindex="-1">Simular Pix</h2></div></div><p>Acompanhe a mesma transferência nas duas contas. Depois, experimente devolver uma parte.</p><div id="twoway"></div><div class="pixControl"><label for="credit">Pix de Lia para Iara <output id="sent"></output></label><input id="credit" type="range" min="0" max="28" value="0"><label for="backVal">Devolução para Lia <output id="ref"></output></label><input id="backVal" type="range" min="0" value="0" max="28"></div><div class="pixSteps">' +
+      '<div><small>Contas fictícias · sem tarifa</small><h2 autofocus tabindex="-1">Simular Pix</h2></div></div><p>Acompanhe a mesma transferência nas duas contas. Depois, experimente devolver uma parte.</p><div id="twoway"></div><div class="pixControl"><label for="credit">Pix de ' +
+      quemEnvia +
+      ' para ' +
+      quemRecebe +
+      ' <output id="sent"></output></label><input id="credit" type="range" min="0" max="28" value="0"><label for="backVal">Devolução para ' +
+      quemEnvia +
+      ' <output id="ref"></output></label><input id="backVal" type="range" min="0" value="0" max="28"></div><div class="pixSteps">' +
       btn('transfer', 'Enviar R$ 28', 'example') +
       btn('payback', 'Devolver R$ 8', 'example') +
       btn('startPix', 'Zerar', 'example') +
@@ -941,9 +965,13 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     $('backVal').setAttribute('aria-valuetext', M(b))
     $('library').querySelector('[data-do=payback]').disabled = t < 8
     $('twoway').innerHTML =
-      '<div class="amounts"><b>Lia · ' +
+      '<div class="amounts"><b>' +
+      quemEnvia +
+      ' · ' +
       M(j) +
-      '</b><b>Iara · ' +
+      '</b><b>' +
+      quemRecebe +
+      ' · ' +
       M(i) +
       '</b></div><div class="bseg"><i style="width:' +
       j / 1.1 +
@@ -1012,15 +1040,17 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   const $ = (id) => root.getElementById(id),
     ico = (k) => IC[k].replace('<svg', '<svg aria-hidden="true"'),
     pic = (k, cl = '') => `<img alt="" draggable="false" class="pic ${cl}" src="${ART[k]}">`
-  const band = adultAdvanced
-    ? 'Educação Financeira · Realizador · Avançado'
+  const mapa = adultAdvanced
+    ? 'realizador-avancado'
     : realizador
-      ? 'Educação Financeira · Realizador · Intermediário'
+      ? 'realizador-intermediario'
       : visionAdvanced
-        ? 'Educação Financeira · Visionário · Avançado'
+        ? 'visionario-avancado'
         : vision
-          ? 'Educação Financeira · Visionário · Intermediário'
-          : 'Educação Financeira · Arquiteto · ' + (advanced ? 'Avançado' : 'Intermediário')
+          ? 'visionario-intermediario'
+          : 'arquiteto-' + (advanced ? 'avancado' : 'intermediario')
+  /** O nome que a criança lê, com a matéria e a ordem. */
+  const nome = libraryLearnerName('educacao-financeira-' + mapa)
   const groups = [
     [1, 5, advanced ? 'Valor e consumo' : 'Feira e consumo'],
     [6, 5, 'Metas e taxas'],
@@ -1033,6 +1063,60 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     [38, 5, 'Carteiras e limites'],
     [43, 6, 'Laboratórios'],
   ]
+  // O Visionário e o Realizador têm jogos próprios (25/12/2026): as partes do mapa levam o nome dos assuntos.
+  const partesDaFaixa = {
+    'visionario-intermediario': [
+      'Valor e consumo',
+      'Salário, metas e juros',
+      'Crédito, preços e PIB',
+      'Poupar e investir',
+      'Ativos e riscos',
+      'Imposto e decisão',
+      'Regras e escolhas',
+      'Proteção e câmbio',
+      'Carteiras e contas de casa',
+      'Trabalho, cartão e negócios',
+    ],
+    'visionario-avancado': [
+      'Valor e receita',
+      'Metas, taxas e atrasos',
+      'Crédito e preços',
+      'Poupar e investir',
+      'Ativos e riscos',
+      'Custo e decisão',
+      'Risco e tempo',
+      'Proteção e desgaste',
+      'Cotas, dólar e prazos',
+      'Compras, títulos e golpes',
+    ],
+    'realizador-intermediario': [
+      'Compras e contas',
+      'Metas e juros',
+      'Crédito e preços',
+      'Poupar e investir',
+      'Ativos e riscos',
+      'Valor, oferta e imposto',
+      'Regras, dívida e prazos',
+      'Emissão e dívida',
+      'Carteiras e rescisão',
+      'INSS, Pix e aluguel',
+    ],
+    'realizador-avancado': [
+      'Valor e consumo',
+      'Metas e taxas',
+      'Crédito e preços',
+      'Poupar e investir',
+      'Ativos e riscos',
+      'Valor e decisão',
+      'Dívidas, regras e prazos',
+      'Proteção e aposentadoria',
+      'Carteiras e MEI',
+      'Previdência, INSS e crédito',
+    ],
+  }[host.tier]
+  partesDaFaixa?.forEach((nome, i) => {
+    groups[i][2] = nome
+  })
   const pages = ['Fundamentos', 'Aplicações'],
     levels = advanced
       ? ['Investigar', 'Comparar', 'Defender']
@@ -1042,28 +1126,38 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   const title = (t) => `title="${t}" aria-label="${t}"`,
     range = (k) => Array.from({ length: k }, (_, i) => i),
     range3 = range(3)
+  // O passo que vem antes da segunda pergunta na terceira estrela do Realizador e do Visionário avançado.
+  // Fica embaixo da pergunta e sai quando os registros estão no caderno.
+  const ANTES = 'Antes de responder, '
   function forwardMsg() {
-    if (adultAdvanced && r === 2)
-      return logbook().verified
-        ? 'Agora escolha a conclusão que os dados sustentam.'
-        : 'Agora, teste sua conclusão com uma mudança.'
-    if (realizador && r === 2)
-      return proof.readyRI()
-        ? 'Agora escolha a conclusão que os dados sustentam.'
-        : 'Registre duas condições diferentes. Compare os resultados antes de justificar.'
-    return m.turn
-      ? 'Use o resultado do teste para decidir.'
-      : 'Agora, teste sua conclusão com uma mudança.'
+    if (r !== 2 || phase !== 'why') return ''
+    if (adultAdvanced || proof)
+      return (adultAdvanced ? logbook().verified : proof.readyRI())
+        ? ''
+        : ANTES + 'registre as duas condições no caderno.'
+    return visionAdvanced && !bonus && !logbook().verified
+      ? ANTES + 'investigue a mudança e registre um teste.'
+      : ''
   }
   function labEvidence() {
     return advanced && (n === 1 || n === 43) ? snapshot() : m.evidence
   }
-  function casesCard(done) {
-    if (m.kind === 'pair' && !done)
+  // Na segunda pergunta, o caso continua à vista (24/12/2026): o enunciado, o que a pessoa decidiu e o
+  // resultado. Sem isso, a conta pedia números que já tinham saído da tela. A pergunta fica no balão.
+  function casesCard() {
+    const topo = (nome, classe) =>
+      '<div class="evidenceFile ' +
+      classe +
+      '"><div>' +
+      pic(DATA[n - 1][1]) +
+      '<strong>' +
+      nome +
+      '</strong></div><p>' +
+      m.q +
+      '</p>'
+    if (m.kind === 'pair')
       return (
-        '<div class="evidenceFile pairResult"><div>' +
-        pic(DATA[n - 1][1]) +
-        '<strong>Suas decisões</strong></div>' +
+        topo('Suas decisões', 'pairResult') +
         m.visual.rows
           .map(
             (row, i) =>
@@ -1073,28 +1167,22 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
               row +
               '</span><b>' +
               ico('Check') +
-              m.visual.cards[S[i]][1] +
+              m.visual.cards[S[i]].slice(1).join(' · ') +
               '</b></section>',
           )
           .join('') +
         '</div>'
       )
-    const img = pic(DATA[n - 1][1])
     return (
-      '<div class="evidenceFile resultFile"><div>' +
-      img +
-      '<strong>' +
-      (done ? 'Sua decisão' : 'Você descobriu') +
-      '</strong></div><p>' +
-      (done ? m.ask : labEvidence()) +
-      '</p><b>' +
+      topo('O caso que você conferiu', 'resultFile') +
+      '<b>' +
       ico('Check') +
-      (done ? m.why : 'Montagem conferida') +
+      labEvidence() +
       '</b></div>'
     )
   }
   function helpForReason() {
-    return m.turn || (vision && !advanced && r === 2) ? m.cue : vocab[n][3]
+    return m.cue || vocab[n][3]
   }
   function announceRead(t) {
     const live = $('announce')
@@ -1126,6 +1214,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     timer,
     record = '',
     stage = 0
+  const fala = montarFala(() => ({ m, S, phase, reason, msg, tone, field, bonus }))
   const key = () => n + '-' + r,
     won = (j, i) => !!book.done[j + '-' + i],
     count = (j) => range3.filter((i) => won(j, i)).length
@@ -1315,7 +1404,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
         Math.max(4500, demoText().length * 85),
       )
     audioUI(true)
-    host.speak([texts].flat().filter(Boolean))
+    host.speak([texts].flat().filter(Boolean).map(paraVoz))
   }
   const jump = (j) => groups.findIndex(([a, c]) => j >= a && j < a + c) % 5
   function menu(t = tab) {
@@ -1338,7 +1427,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       total = Object.keys(book.done).length,
       ix = resume(focus)
     $('trail').innerHTML =
-      `<div class="mapTop">${btn('map', ico('ArrowLeft'), 'exitMap', title('Voltar às bibliotecas'))}<div><strong>${band}</strong><h1>Mapa de atividades</h1></div>
+      `<div class="mapTop">${btn('map', ico('ArrowLeft'), 'exitMap', title(host.exitLabel ?? 'Voltar às bibliotecas'))}<div><strong>${nome.label}</strong><h1>${nome.title}</h1></div>
  ${btn(suggestion?.action ?? 'enter:' + focus, pic('ztalk') + '<span>' + (count(focus) === 3 ? 'Rever' : suggestion || book.draft[focus + '-' + ix] || count(focus) ? 'Continuar' : 'Começar') + ' · ' + focus + '<br><b>' + DATA[focus - 1][0] + '</b></span>' + ico('ArrowRight'), '', 'id="goMap"')}
  <button class="score" data-do="summaryMap" title="Meu percurso" aria-label="${total} / 144 estrelas · Meu percurso"><span>★</span> ${total} / 144 <span class="down">⌄</span></button>
  ${btn('listen', ico('Volume2') + '<span>Ouvir</span>', 'mapAudio', title('Ouvir o mapa'))}</div>
@@ -1474,6 +1563,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
         phase = 'why'
         msg = forwardMsg()
         tone = 'ok'
+        fala.limpar()
       }
     }
     host.onRound?.(r)
@@ -1485,6 +1575,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     chosen = reason = -1
     phase = 'work'
     msg = tone = record = ''
+    fala.limpar()
     historyList = []
     S = m.init.slice()
     first = null
@@ -1708,6 +1799,8 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   }
 
   function extraChart(x, y, a, b, bars) {
+    // O laboratório com conta própria mostra as duas barras, sem o desenho do caso do Arquiteto.
+    if (m.propria) return bars
     if (m.series) return seriesView(x, y)
     if (advanced)
       return advancedChart(n, r, x, y, a, b, bars, {
@@ -1719,6 +1812,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
         range,
         strip,
         exchange: adultAdvanced && demo ? stage : null,
+        carteira: !visionAdvanced,
       })
     if (n === 1) {
       const t = m.start + x * 18 + y * 6,
@@ -2009,18 +2103,19 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   function extraAdvice() {
     if (proof?.gateRI()) return proof.requestRI()
     if (m.kind === 'link') {
-      const index = marks.find((t) => t.startsWith('bilhete-'))
-      const i = index ? Number(index.split('-')[1]) : Math.max(0, S.indexOf(-1))
-      // A descrição da ficha certa entregava o bilhete (revisão de 22/12/2026).
-      return 'Bilhete ' + (i + 1) + ' · De que ele fala? Compare com a descrição de cada ficha.'
+      return fala.novaFrase([pistaDaMesa(m, S, marks), vocab[n][1]])
     }
-    if (phase === 'why') return msg === helpForReason() ? vocab[n][1] : helpForReason()
-    return msg === m.h ? vocab[n][1] : m.h
+    return fala.novaFrase([
+      phase === 'why' ? helpForReason() : pistaDaMesa(m, S, marks),
+      vocab[n][1],
+    ])
   }
   function progressHint() {
     if (phase !== 'work' || demo || tone !== 'warn') return
     for (const mark of marks) {
       const [type, index] = mark.split('-')
+      // Apontar a frase no primeiro erro entregava a resposta (25/12/2026).
+      if (type === 'frase' && fala.errosNaMesa() < 2) continue
       const button = {
         frase: '.report button',
         linha: '.pairlist>div',
@@ -2198,18 +2293,9 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       '</div>'
     )
   }
+  // Depois do acerto, a mesma tela da pergunta: o caso e, no Realizador, os dois registros.
   function summary() {
-    return (
-      '<div class="recap"><div>' +
-      pic(DATA[n - 1][1]) +
-      '<b>Antes</b></div><p>' +
-      m.q +
-      '</p><div>' +
-      pic('graph') +
-      '<b>Pergunta final</b></div><p>' +
-      m.ask +
-      '</p></div>'
-    )
+    return evidence() + (proof && r === 2 ? proof.briefRI() : '')
   }
   function compareNow() {
     return !demo && phase === 'work' ? comparePreview() : ''
@@ -2287,29 +2373,28 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       [name] = DATA[n - 1],
       wonNow = phase === 'win',
       isWhy = phase === 'why',
-      text = demo ? (innerWidth < 741 ? demoText() : m.q) : msg || (isWhy ? forwardMsg() : m.q)
+      pedido = isWhy ? forwardMsg() : ''
     const active = root.activeElement?.dataset?.do,
       scroll = $('play').scrollTop
     $('play').innerHTML = `<div class="top">
  ${btn('map', ico('ArrowLeft'), '', title('Voltar ao mapa') + ' id="back"')}
- <div class="identity"><span id="no">${n}</span><div class="labels"><span class="libraryName">${band}</span><h1>${name}</h1></div></div>
+ <div class="identity"><span id="no">${n}</span><div class="labels"><span class="libraryName">${nome.title}</span><h1>${name}</h1></div></div>
  <div id="progress"><div class="stars">${range3.map((i) => (i ? '<i></i>' : '') + btn('level:' + i, ico('Star'), (won(n, i) ? 'won ' : '') + (i === r ? 'current' : ''), title('Estrela ' + (i + 1) + ' · ' + levels[i] + (won(n, i) ? ' · conquistada' : '')) + (i === r ? ' aria-current="step"' : ''))).join('')}</div></div>
  ${btn('adult', ico(realizador ? 'CircleHelp' : 'Users'), '', title(realizador ? 'Como praticar' : 'Para a família') + ' id="adultButton"')}${btn('listen', ico('Volume2') + '<span>Ouvir</span>', '', title('Ouvir a atividade') + ' id="audio"')}</div>
- <div class="talk">${btn('prompt', pic(wonNow ? 'zwin' : tone === 'warn' ? 'zlook' : 'ztalk'), '', title('Ouvir a missão'))}<div id="speech" class="${tone}" aria-live="off"><span>${text}</span>${btn('voice', ico('Volume2'), '', title('Ouvir o Zappy') + ' id="readagain"')}</div></div>
- <article><div id="inside"><div id="work" data-phase="${phase}" ${!isWhy && (wonNow || demo) ? 'inert' : ''}>${isWhy ? evidence() : wonNow && m.turn ? casesCard(true) : wonNow && r === 2 ? summary() : board}</div>
- <div class="side"><div class="meta">${demo ? 'Exemplo · ' + (stage + 1) + ' de 4' : wonNow ? '★ Estrela conquistada' : isWhy ? (m.turn ? 'Decisão' : realizador ? (proof?.gateRI() || (adultAdvanced && !logbook().verified) ? 'Investigar' : 'Justificar') : 'E se…') : r + 1 + ' de 3 · ' + levels[r]}${!demo && !wonNow && !isWhy ? btn('demo', ico('Play') + ' Ver exemplo', 'example') : ''}</div>
- ${msg && phase === 'work' && m.kind !== 'link' ? '<div class="reminder">' + m.q + '</div>' : ''}
+ <div class="talk">${btn('prompt', pic(wonNow ? 'zwin' : tone === 'warn' ? 'zlook' : 'ztalk'), '', title('Ouvir a missão'))}<div id="speech" class="${tone}" aria-live="off">${demo ? '<span>' + (innerWidth < 741 ? demoText() : m.q) + '</span>' : fala.balao()}${btn('voice', ico('Volume2'), '', title('Ouvir o Zappy') + ' id="readagain"')}</div></div>
+ <article><div id="inside"><div id="work" data-phase="${phase}" ${!isWhy && (wonNow || demo) ? 'inert' : ''}>${isWhy ? evidence() : wonNow && fala.segunda() ? summary() : board}</div>
+ <div class="side"><div class="meta">${demo ? 'Exemplo · ' + (stage + 1) + ' de 4' : wonNow ? '★ Estrela conquistada' : isWhy ? (pedido ? 'Investigar' : 'Segunda pergunta') : r + 1 + ' de 3 · ' + levels[r]}${!demo && !wonNow && !isWhy ? btn('demo', ico('Play') + ' Ver exemplo', 'example') : ''}</div>
  ${
    demo
      ? demoPanel() + '<div class="demoDetail" inert>' + extra + '</div>'
      : proof?.gateRI()
        ? proof.proofSide()
        : isWhy
-         ? `<h2>${m.ask || 'Como você explicaria o resultado?'}</h2><div class="choices">${reasons()
+         ? `<div class="choices" role="group" aria-label="${escapeText(m.ask).replaceAll('"', '&quot;')}">${reasons()
              .map((v, i) => btn('why:' + i, v, bg(reason === i), pr(reason === i)))
              .join('')}</div>`
          : wonNow
-           ? `<h2>${Object.keys(book.done).length === 144 ? 'Mapa completo · 144 estrelas!' : count(n) === 3 ? 'Atividade completa!' : realizador ? 'Etapa concluída' : 'Você conseguiu!'}</h2><div>${m.conclusion === m.success ? vocab[n][1] : m.conclusion || m.why}</div>${prediction(true) || (['link', 'race', 'trade'].includes(m.kind) || m.turn || r === 2 ? '' : extra)}${btn('map', ico('Map') + ' Voltar ao mapa', 'example')}`
+           ? `<h2>${Object.keys(book.done).length === 144 ? 'Mapa completo · 144 estrelas!' : count(n) === 3 ? 'Atividade completa!' : realizador ? 'Etapa concluída' : 'Você conseguiu!'}</h2><div>${painelDoAcerto(m, fala.segunda(), vocab[n][1])}</div>${prediction(true) || (['link', 'race', 'trade'].includes(m.kind) || m.turn || r === 2 ? '' : extra)}${btn('map', ico('Map') + ' Voltar ao mapa', 'example')}`
            : `<h2>${m.goal}</h2>${extra}${r === 1 && !record && !msg ? btn('forecastPage', ico('BookOpen') + (logbook().guess ? ' Rever previsão' : ' Fazer previsão'), 'example predict') : ''}${record && record !== snapshot() && !['review', 'link', 'ledger', 'pair', 'inspect'].includes(m.kind) ? '<small class="previous">Última tentativa · ' + record + '</small>' : ''}`
 }</div></div></article>
  <div class="bottom">${demo ? btn('endDemo', 'Minha vez ' + ico('ArrowRight'), 'primary', 'id="check"') : btn('words', ico('BookOpen') + '<span class="labText">Caderno</span>', '', title('Caderno de investigação') + ' id="notebook"') + btn('hint', ico('Lightbulb'), '', title('Dica') + ' id="bulb"') + btn('restart', ico('RotateCcw'), '', title('Recomeçar') + ' id="retry"') + (!wonNow ? btn('undo', ico('Undo2'), '', title(isWhy ? 'Rever montagem' : 'Desfazer') + (historyList.length || isWhy ? '' : ' disabled')) : '') + btn(wonNow ? 'next' : 'check', wonNow ? nextLabel() + ' ' + ico('ArrowRight') : ico('Check') + ' Conferir', 'primary ' + (wonNow ? 'passed' : ''), 'id="check"')}</div>`
@@ -2391,7 +2476,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
         'beforeend',
         btn(
           'tryIt',
-          ico('Search') + (experiments[n] ? ' Testar mudança' : ' Investigar o caso'),
+          ico('Search') + (temTeste() ? ' Testar mudança' : ' Investigar o caso'),
           'example examine',
         ),
       )
@@ -2430,12 +2515,14 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
           '</details>'
       $('work').insertAdjacentHTML('beforeend', proof.briefRI())
     }
-    if (isWhy && r === 2 && !proof?.gateRI())
+    // No Realizador intermediário os dois registros já estão no quadro. O botão a mais empurrava o
+    // Conferir para fora da tela de 800 de altura (25/12/2026).
+    if (isWhy && r === 2 && !proof)
       $('work').insertAdjacentHTML(
         'beforeend',
         btn(
           'tryIt',
-          ico('Search') + (experiments[n] ? ' Testar mudança' : ' Investigar o caso'),
+          ico('Search') + (temTeste() ? ' Testar mudança' : ' Investigar o caso'),
           'example examine',
         ),
       )
@@ -2452,7 +2539,8 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       slot.before(Object.assign(document.createElement('aside'), { id: 'proofResult' }))
       syncProof()
     }
-    if (isWhy && m.kind === 'lab' && (m.curve || m.table)) {
+    // Nos jogos 12 e 25 a segunda pergunta pede a própria conta que esse quadro mostra (25/12/2026).
+    if (isWhy && m.kind === 'lab' && (m.curve || m.table) && n !== 12 && n !== 25) {
       $('work').insertAdjacentHTML(
         'beforeend',
         btn('table', ico('BookOpen') + ' Consultar dados', 'example'),
@@ -2540,11 +2628,10 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     }
     if (!demo)
       announceRead(
-        phase === 'why'
-          ? (msg || '') + ' ' + m.ask
-          : phase === 'win'
-            ? msg + ' ' + m.conclusion
-            : msg || $('work').querySelector('.sumline')?.innerText || m.q,
+        phase === 'work'
+          ? msg || $('work').querySelector('.sumline')?.innerText || m.q
+          : fala.anuncio() +
+              (phase === 'win' && m.conclusion !== fala.recado() ? ' ' + m.conclusion : ''),
       )
   }
   function nextLabel() {
@@ -2565,12 +2652,8 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     $('play').scrollTop = 0
     if (phase === 'win') $('play').querySelector('[data-do=next]')?.focus({ preventScroll: true })
     if (phase === 'why' && type === 'ok') {
-      if (proof?.gateRI())
-        $('check')
-          .focus({ preventScroll: true })(
-            root.querySelector('.choices:not([hidden]) button') || $('check'),
-          )
-          ?.focus({ preventScroll: true })
+      const target = proof?.gateRI() ? null : root.querySelector('.choices:not([hidden]) button')
+      ;(target || $('check'))?.focus({ preventScroll: true })
       if (innerWidth < 741)
         root.querySelector('#play .side h2')?.scrollIntoView({ block: 'nearest' })
     }
@@ -2595,8 +2678,10 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     if (visionAdvanced && phase === 'why' && r === 2 && !logbook().verified && !exploring)
       return run('tryIt')
     if (bonus) {
-      if (reason < 0) return feedback('Escolha uma alternativa antes de conferir.')
-      if (m.proof[reason] !== practice[n - 1].explain) return feedback(m.cue)
+      if (reason < 0) return feedback('Falta escolher uma resposta.')
+      if (fala.jaTestada(reason)) return feedback('Essa resposta você já testou. Escolha outra.')
+      if (m.proof[reason] !== practice[n - 1].explain)
+        return feedback(fala.erroNaSegunda(reason, 'Ainda não. ' + m.cue, ''))
       phase = 'win'
       m.success = 'Você usou evidências para justificar sua decisão.'
       m.conclusion = m.proof[reason]
@@ -2604,18 +2689,20 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       return feedback(m.success, 'ok')
     }
     if (exploring) return enter(n, r)
-    if (phase === 'why' && reason < 0) return feedback('Escolha uma explicação antes de conferir.')
-    if (m.kind === 'link' && S.includes(-1))
-      return feedback(
-        'Falta o bilhete ' + (S.indexOf(-1) + 1) + '. Toque na ficha e depois no bilhete.',
-      )
+    if (phase === 'why' && reason < 0) return feedback('Falta escolher uma resposta.')
+    if (phase === 'why' && fala.jaTestada(reason))
+      return feedback('Essa resposta você já testou. Escolha outra.')
+    const falta = phase === 'work' && (!field || m.kind === 'link') && faltaNaMesa(m, S)
+    if (falta) {
+      marks = []
+      return feedback(falta)
+    }
     if (field) {
       phase = 'why'
       save()
       paint()
       return
     }
-    if (same(S, m.init)) return feedback(m.goal)
     return transact(async () => {
       clearTimeout(delay)
       await queue.catch(() => {})
@@ -2631,18 +2718,21 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
         result(reply.feedback)
         return feedback(m.success, 'ok')
       }
-      const message = escapeText(reply.feedback || m.h)
+      const [engano, passo] = escapeText(reply.feedback || m.h).split('\n')
       if (marks.includes('justificar')) {
         phase = 'why'
+        fala.limpar()
         save()
-        return feedback(realizador && r === 2 ? forwardMsg() : message, 'ok')
+        return feedback(forwardMsg(), 'ok')
       }
-      if (!marks.includes('justificativa')) {
-        phase = 'work'
-        reason = -1
-        record = snapshot()
-      }
-      feedback(message)
+      // Marca `parte-certa`: a resposta está guardada e falta um passo. Não é engano.
+      if (marks.includes('parte-certa')) return feedback(forwardMsg() || engano, 'hinting')
+      if (marks.includes('justificativa'))
+        return feedback(fala.erroNaSegunda(reason, engano, helpForReason()))
+      phase = 'work'
+      reason = -1
+      record = snapshot()
+      feedback(fala.erroNaMesa(engano, passo, [pistaDaMesa(m, S, marks)]))
     })
   }
   function change([a, i, j]) {
@@ -2874,14 +2964,15 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       return chosen && correct
         ? '<div class="testSummary"><b>' +
             (m.forecast[chosen] === correct
-              ? 'Seu teste confirmou a previsão.'
-              : 'O teste mudou sua previsão.') +
+              ? 'Sua previsão se confirmou.'
+              : 'O caso mostrou outra coisa.') +
             '</b><p>' +
-            (m.kind === 'pair' ? referenceLine() : prompt) +
+            prompt +
             '</p><div>Minha previsão · ' +
             m.forecast[chosen] +
             '</div><div>Resultado · ' +
             correct +
+            (m.kind === 'pair' ? '. ' + m.detail : '') +
             '</div></div>'
         : ''
     if (phase === 'why')
@@ -2895,8 +2986,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     const order = [1, 2]
     return (
       '<div class="forecast"><p class="contextLine">' +
-      (m.kind === 'pair' ? 'A · ' : '') +
-      referenceLine() +
+      m.q +
       '</p><b>' +
       prompt +
       '</b><div class="move">' +
@@ -3048,12 +3138,14 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
         m = { ...m, ask: alt.ask, proof: alt.opts, cue: alt.h }
         phase = 'why'
         reason = -1
+        fala.limpar()
         return feedback(forwardMsg(), 'ok')
       }
       if (bonus && ['undo', 'returnVI'].includes(str)) return enter(n, r)
       if (bonus && str === 'restart') {
         phase = 'why'
         reason = -1
+        fala.limpar()
         return feedback(forwardMsg(), 'ok')
       }
       if (str === 'memoVI') return notebook.download(key(), logbook())
@@ -3078,9 +3170,13 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
             M(t) +
             ' · devolução de ' +
             M(b) +
-            '. Lia ficou com ' +
+            '. ' +
+            quemEnvia +
+            ' ficou com ' +
             M(100 - t + b) +
-            ' e Iara com ' +
+            ' e ' +
+            quemRecebe +
+            ' com ' +
             M(10 + t - b) +
             '.'
         if (entry.savedCase !== line) {
@@ -3228,7 +3324,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       const spoken = [...$('library').querySelectorAll('.forecast button')].map(
         (k) => k.textContent,
       )
-      const prompt = r === 1 ? [referenceLine(), m.forecast[0], ...spoken] : []
+      const prompt = r === 1 ? [m.q, m.forecast[0], ...spoken] : []
       return say([
         ...(a === 'readWord'
           ? [...vocab[n].slice(0, 2), ...(r === 2 ? [m.q] : [m.kind === 'lab' ? m.h : vocab[n][2]])]
@@ -3284,7 +3380,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       (proof?.gateRI() || (adultAdvanced && phase === 'why' && r === 2 && !logbook().verified)) &&
       !$('play').hidden
     )
-      return say([m.ask, forwardMsg()])
+      return say(fala.partes())
     if (a === 'listen') {
       if (realizador && !$('trail').hidden)
         return say(
@@ -3297,36 +3393,22 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       return say(
         phase === 'why'
           ? [
-              ...(m.turn ? [labEvidence()] : [m.q, ...m.visual.items.filter((_, i) => S[i])]),
-              m.ask || 'Como você explicaria o resultado?',
+              m.q,
+              ...(m.turn ? [labEvidence()] : m.visual.items.filter((_, i) => S[i])),
+              m.ask,
               ...reasons(),
+              msg,
             ]
           : phase === 'win'
             ? [
-                ...(m.turn
-                  ? [m.ask, m.why, m.result]
-                  : r === 2
-                    ? [m.ask, m.why]
-                    : [...new Set([m.success, m.conclusion])]),
-                ...(r === 1 && logbook().guess ? [m.forecast[0], m.prediction] : []),
+                ...new Set([...fala.partes(), painelDoAcerto(m, fala.segunda(), vocab[n][1])]),
+                ...(r === 1 && logbook().guess ? [m.forecast[0], m.prediction, m.detail] : []),
               ]
-            : [m.q, m.goal, ...readData(m, S)],
+            : [m.q, m.goal, ...readData(m, S), msg],
       )
     }
     if (a === 'voice' || a === 'prompt')
-      return say(
-        a === 'prompt'
-          ? phase === 'why'
-            ? m.ask
-            : phase === 'win'
-              ? m.turn
-                ? m.result
-                : r === 2
-                  ? m.why
-                  : m.success
-              : m.q
-          : msg || m.q,
-      )
+      return say(a === 'prompt' ? fala.pergunta() : fala.partes())
     if (a === 'endDemo') return endDemo(true)
     if (a === 'againDemo') {
       const voice = narrated

@@ -17,7 +17,7 @@ export default async function BibliotecaPage({
   const session = await getSession()
   if (!session) redirect('/login')
   const { libraryId } = await params
-  // O "Treinar: jogo NN" do simulado do Construtor e do Inventor abre o mapa do Básico direto no jogo.
+  // O "Treinar: jogo NN" do simulado abre o mapa direto no jogo.
   const jogo = jogoPedido((await searchParams)?.jogo)
   if (!UUID.test(libraryId)) notFound()
   // A biblioteca dos jogos da Faísca abre no mapa (com a barra dela); as outras, na lista.

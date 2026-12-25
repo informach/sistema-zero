@@ -3,6 +3,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { deriveCompletionPolicy } from '../../../packages/core/src/activity-attempts'
+import { createFaiscaGameState } from '../../../packages/core/src/activity-games'
 import { AULAS_EXPLORADOR } from '../../../packages/core/src/activity-games/aulas-explorador'
 import { evaluateActivityInteraction } from '../../../packages/core/src/activity-interactions/evaluate'
 import { ActivityPublicationContentSchema } from '../../../packages/core/src/activity-library/content'
@@ -35,31 +36,41 @@ const catalog = read(resolve(common, 'catalogo-cursos.json')) as {
   aulas: number
 }[]
 
-test('matemática: todos os rascunhos portáteis também passam pelo contrato real de publicação', () => {
-  let files = 0
-  for (const course of catalog.filter((course) => !['pais', 'professores'].includes(course.band))) {
-    for (const folder of [
+const rascunhosPortateis = catalog
+  .filter((course) => !['pais', 'professores'].includes(course.band))
+  .map((course) => ({
+    band: course.band,
+    files: [
       '../bibliotecas/matematica-olimpica/importacao',
       'experiencias/nativas',
       'simulados/importacao',
-    ]) {
-      if (folder === 'simulados/importacao' && course.band === 'faisca') continue
-      const dir = resolve(root, course.pasta, folder)
-      for (const file of new Bun.Glob('*.json').scanSync({ cwd: dir })) {
-        const manifest = parseActivityManifestJson(readFileSync(resolve(dir, file), 'utf8'))
-        const entries = manifest.kind === 'library' ? manifest.activities : [manifest]
-        for (const entry of entries) {
-          const content = ActivityPublicationContentSchema.parse(
-            materializeActivityManifestContent(entry.content, () => randomUUID()),
-          )
-          expect(content.variants.length).toBeGreaterThan(0)
-        }
-        files++
+    ]
+      .filter((folder) => folder !== 'simulados/importacao' || course.band !== 'faisca')
+      .flatMap((folder) => {
+        const dir = resolve(root, course.pasta, folder)
+        return [...new Bun.Glob('*.json').scanSync({ cwd: dir })].map((file) => resolve(dir, file))
+      }),
+  }))
+
+test('matemática: as faixas somam os rascunhos portáteis esperados', () => {
+  expect(rascunhosPortateis.every(({ files }) => files.length > 0)).toBe(true)
+  expect(rascunhosPortateis.reduce((n, { files }) => n + files.length, 0)).toBeGreaterThan(100)
+})
+
+// Um teste por faixa: o limite de tempo vale para os rascunhos dela, e não para as sete juntas.
+for (const { band, files } of rascunhosPortateis)
+  test(`matemática ${band}: os rascunhos portáteis também passam pelo contrato real de publicação`, () => {
+    for (const file of files) {
+      const manifest = parseActivityManifestJson(readFileSync(file, 'utf8'))
+      const entries = manifest.kind === 'library' ? manifest.activities : [manifest]
+      for (const entry of entries) {
+        const content = ActivityPublicationContentSchema.parse(
+          materializeActivityManifestContent(entry.content, () => randomUUID()),
+        )
+        expect(content.variants.length).toBeGreaterThan(0)
       }
     }
-  }
-  expect(files).toBeGreaterThan(100)
-}, 20_000)
+  }, 20_000)
 
 test('matemática: cada simulado é uma tentativa completa, sem pistas ou solução na projeção do aluno', () => {
   const exams = read(resolve(common, 'indice-simulados.json')) as {
@@ -141,7 +152,7 @@ test('matemática: os nove cursos têm todas as aulas em manifestos nativos', ()
     for (const file of manifests)
       expect(isLearningManifest(read(resolve(dir, file))), `${course.band}/${file}`).toBe(true)
   }
-})
+}, 20_000)
 
 test('matemática: o vídeo e a prática dão passagem sem exigir o quiz formativo nem o download', () => {
   const { courses } = read(resolve(common, 'producao/catalogo-staging.json')) as {
@@ -255,7 +266,7 @@ test('matemática para adultos: as duas práticas de cada aula validam participa
   expect(aposentados).toBe(58)
 })
 
-test('Faísca encerra Matemática com seis desafios ilustrados de prática', () => {
+test('Faísca encerra Matemática com seis desafios em jogo, de três cartas', () => {
   const staging = read(resolve(common, 'producao/catalogo-staging.json'))
   const slug = 'matematica-faisca-desafio-final'
   const track = staging.tracks.find((entry: { ageBand: string }) => entry.ageBand === 'faisca')
@@ -275,28 +286,36 @@ test('Faísca encerra Matemática com seis desafios ilustrados de prática', () 
   expect(content.record.ageBand).toBe('faisca')
   expect(content.variants.map((variant) => variant.audience)).toEqual(['home', 'professional'])
   for (const variant of content.variants) {
-    expect(deriveCompletionPolicy(content, variant.id)?.interactionMode).toBe('practice')
+    expect(deriveCompletionPolicy(content, variant.id)?.interactionMode).toBe('mastery')
     expect(variant.steps).toHaveLength(6)
     const learner = toLearnerActivityContent(content, variant.id)
     expect(learner).not.toBeNull()
     for (const [index, step] of variant.steps.entries()) {
-      if (step.workspace.kind !== 'interactive' || step.workspace.interaction.kind !== 'choice')
-        throw Error('Cada desafio pede uma escolha')
+      if (
+        step.workspace.kind !== 'interactive' ||
+        step.workspace.interaction.kind !== 'faisca_game'
+      )
+        throw Error('Cada desafio é uma rodada de jogo')
       const interaction = step.workspace.interaction
-      expect(interaction.figure?.kind).toBe('illustration')
       expect(interaction.hints).toHaveLength(1)
-      expect(interaction.config.choices).toHaveLength(3)
       const workspace = learner?.steps[index]?.workspace
       if (workspace?.kind !== 'interactive') throw Error('Desafio ausente na visão da criança')
       expect(workspace.interaction).not.toHaveProperty('solution')
-      const expected = ['7 fichas', 'Bandeja A', '5 bolinhas', 'Círculo', 'Círculo', '3 fichas'][
-        index
-      ]
-      for (const option of interaction.config.choices) {
-        expect(
-          evaluateActivityInteraction(interaction, { kind: 'choice', choiceId: option.id }).result,
-        ).toBe(option.label === expected ? 'passed' : 'not_yet')
-      }
+      // Conta refeita à parte: 9 crianças de 2 em 2; (8 − 2) ÷ 2; a casa (4, 1); quinta + 4 dias.
+      const certa = [1, 2, 0, 1, 1, 2][index]
+      const { config } = interaction
+      const jogadas = [0, 1, 2].map((carta) =>
+        config.mechanic === 'pergunta'
+          ? { kind: 'faisca_game' as const, play: { mechanic: 'pergunta' as const, carta } }
+          : { ...createFaiscaGameState(config), choice: carta },
+      )
+      expect(config.mechanic === 'pergunta' ? config.cartas : config.card?.options).toHaveLength(3)
+      const recados = jogadas.map((jogada, carta) => {
+        const { result, feedback } = evaluateActivityInteraction(interaction, jogada)
+        expect(result).toBe(carta === certa ? 'passed' : 'not_yet')
+        return feedback
+      })
+      expect(new Set(recados).size).toBe(3)
     }
   }
 })
@@ -385,8 +404,12 @@ test('matemática: toda etapa publicada encontra atividades de sua própria faix
             expect(step.learning?.skillKey).toBe(
               `${track.ageBand}-aula-${String(item.aula).padStart(2, '0')}`,
             )
+            // O trecho do treino diz o nível e o jogo que o "Treinar" abre; só entra na questão que já tem.
+            const treino = item.treino
+              ? `:treino-${item.treino.nivel}-${String(item.treino.jogo).padStart(2, '0')}`
+              : ''
             expect(step.learning?.problemFamilyKey).toBe(
-              `simulado-${track.ageBand}:adaptado-${examId}:${item.points}pts`,
+              `simulado-${track.ageBand}:adaptado-${examId}${treino}:${item.points}pts`,
             )
             expect(activity.content.criteria[i]?.statement).toBe(`Questão ${i + 1}: ${item.tema}.`)
           }

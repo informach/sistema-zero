@@ -269,11 +269,16 @@ baixo), como o Criar; só a criação aberta recolhe. Quem diz é o `galleryNav`
   `isConstructorBasicTitle`; "Construtor" no nome primeiro; o reconhecimento é importado sob
   demanda) e devolve `aula → /bibliotecas/<biblioteca>?jogo=NN`. Falha ou nada achado: o
   "Treinar" some.
-- **`?jogo=NN` no mapa do Básico do Construtor**: a página da biblioteca lê o parâmetro
-  (`jogoPedido`, de `construtor/matematica/tela.ts`: 1–25, o resto é nada) e passa por
-  `LibraryActivities` ao `ConstructorMap`, que manda `jogo` na mensagem inicial ao iframe só no
-  nível `basico`; `public/mat-construtor/jogos.js` (o da raiz, o do Básico) chama
-  `resumeGame(jogo - 1)` depois do `menu()`. Os outros níveis ignoram.
+- **`?jogo=NN` nos mapas de Matemática do Construtor em diante, em todos os níveis**: a página da
+  biblioteca lê o parâmetro (`jogoPedido`, de `construtor/matematica/tela.ts`: 1–48, o resto é nada)
+  e passa por `LibraryActivities` ao `ConstructorMap`, que manda `jogo` na mensagem inicial ao iframe.
+  Nos Básicos o `jogos.js` chama `resumeGame(jogo - 1)`; nos outros quem abre é o
+  `public/mat-construtor/comum.js`, que o `gameDocument` põe no fim dos 15 mapas. Número que o nível
+  não tem deixa a criança no mapa. Em Educação financeira (`FinanceMap` e `VilaMap`) o endereço troca
+  o mapa pela missão; `missoesDeFinancas` (`lib/simulado-treino.ts`) acha as do Básico da faixa.
+- **A pergunta não sai do balão**: em `tela.html` ela mora no `#normal`; a dica e o retorno moram no
+  `#reply` (`role="status"`), e o `comum.js` marca nele `data-resposta` = `dica`, `certa` ou `quase`
+  (nunca "errada"). O visual lê esse atributo; não crie outra marca por nível.
 - Prévia: `bun tests/visual/serve-activity-interactive-preview.ts` e `/?simulado=mirim-1-fase-1`
   (`&entregue=1`, `&tela=ficha`, `&pular=1`; aceita `mirim-1-fase-2` e `adaptado-canguru-p` quando o
   `.v2.json` existir). Construtor: `/?simulado=construtor/mirim-2-fase-1` (e
@@ -392,14 +397,16 @@ fica dentro da peça, por `desde(faixa, …)` ou `medidaDaFaixa`. As contas são
 - **Aula** (`components/kids/aula/`): o alto (`AltoDaAula`, um pedaço por parte, e a barra inteira na
   Faísca), a resposta do projeto (`RespostaDoProjeto`), a pergunta do fim (`Conte`), o fim
   (`FimDaAula`) e a aula trancada. O pé é do member-shell (`lesson-section-nav.tsx`) e o miolo dos
-  blocos também: aqui só entram os rótulos e os tamanhos (`app/aula.css`).
+  blocos também: aqui só entram os rótulos e os tamanhos (`app/aula.css`). No pé ficam o caminho do que
+  falta, a ajuda e o botão de seguir, nas sete faixas; o alto não tem ajuda.
 - ⚠️ O player põe `data-band` no próprio contêiner, porque a faixa das ferramentas (`creatorBand`) pode
   ser diferente da faixa da plataforma. O CSS da aula lê dali.
 - ⚠️ `app/aula.css` fica FORA de camada: ele ajusta o pé da aula, que vem do tema sem camada.
 - `LessonCelebration` e `KidsLessonProgress` ficam para o tablet da escola e o palco de gravação.
 - Testes: `tests/{inicio,aprender,trilha,curso,aula}.test.tsx`. No navegador:
   `node tests/jornada-browser.mjs` (`--so=trilha`, `--faixa=faisca`, `--larguras=1440,390`; `--fotos`
-  guarda em `.cache/fase1-familias/jornada/`).
+  guarda em `.cache/fase1-familias/jornada/`). Roda três faixas por vez, com `emPartes` no
+  `runKidsComponentBrowser`: o Estúdio inteiro num arquivo só (118 MB) era relido a cada tela.
 
 ## Explorador: plataforma no desenho de 24/12/2026
 
@@ -422,6 +429,14 @@ Canvas D4LynS8T4XhUbqWrAtQAgj; a cópia (geradores e uma foto por prancha) fica 
   uma só atividade, abre a atividade.
 - A origem `mapa-<trilha>` no `?de=` faz o jogo voltar ao mapa e o mapa à trilha. Nessas telas use
   `explorador/volta-ao-mapa.ts`, não `lib/activity-return`.
+- Do Construtor em diante vale o mesmo (24/12/2026): `temMapaDoConstrutorEmDiante`
+  (`construtor/mapa-da-etapa.ts`) reconhece no servidor os mapas de Matemática (pelos ids e títulos de
+  `matematica/niveis.ts`, sem importar o cliente das tentativas) e de Educação financeira. Se o acervo
+  mudar no meio do caminho, `semMapa` mostra a lista da etapa. Em Matemática o botão "Voltar para a trilha"
+  fica acima do quadro e some durante o jogo (o iframe avisa `{ type: 'tela', jogo }`).
+- **Biblioteca atualizada com partida aberta**: a partida guarda a edição em que nasceu, e o servidor
+  recusa abrir outra enquanto ela existir. Matemática e Computação recomeçam na edição nova
+  (`api.restart`) na primeira jogada; sem isso a criança ficava presa num erro para sempre.
 - O simulado de Computação usa a tela do de Matemática (`explorador-simulado`, no member-shell). Sem
   `ageBand` no publicado, vale a BNCC dos critérios (EF02CO/EF03CO).
 - Prova: `node tests/explorador-bibliotecas-browser.mjs [--fotos]`.
@@ -3215,6 +3230,9 @@ este arquivo), e os dois únicos testes que exercitam o caminho do kids estão e
 adulto. Chips das atividades em cor sólida (Crie/Brinque/Desenhe no
 verde, sem o gradiente) e o quiz sem cartão dentro de cartão (painel `bg-background`; aprovado =
 bloco azul chapado). O fundo da aula ficou liso (a `.kids-field` de pontinhos saiu).
+
+⭐ **Desde 25/12/2026 a faixa do pé é um caminho de passos** (`OQueFalta`, ver o CLAUDE.md do
+member-shell). O parágrafo abaixo é a história de como ela foi parar no pé.
 
 ⭐⭐ **E em 30/09/2026 o "o que falta" ganhou uma casa nova: a faixa do RODAPÉ FIXO.** Não é o
 cartão de cima voltando: é UMA linha acima dos botões, com o ícone da razão num ladrilho colorido

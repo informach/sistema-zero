@@ -1,0 +1,1 @@
+[engaging, conversational voice] Fique em um vértice só. Ligue esse vértice a cada um que não é vizinho dele.

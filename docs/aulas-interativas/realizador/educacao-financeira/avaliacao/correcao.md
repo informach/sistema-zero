@@ -4,120 +4,120 @@ Faixa Realizador. Use depois da tentativa.
 
 ## Questão 1 • D
 
-Planejar as despesas fixas com um valor conservador e ajustar o restante após receber.
+Planejar os gastos fixos pelo mês mais fraco.
 
-Separar dinheiro recebido de valores esperados ajuda a ajustar compromissos quando a renda oscila.
+Quando a renda muda, os gastos fixos precisam caber no mês fraco. O que passar disso vira folga ou reserva.
 
 ## Questão 2 • D
 
-Como valor a receber, separado do saldo disponível.
+Contestar o Pix no aplicativo do banco.
 
-A emissão documenta a operação. O caixa aumenta quando o dinheiro efetivamente entra.
+O banco abre o pedido de devolução, chamado MED, e tenta bloquear o dinheiro na conta de quem recebeu. Depois, guarde as provas e registre o boletim de ocorrência.
 
 ## Questão 3 • B
 
-R$ 570,00
+R$ 420
 
-Além dos 115 reais já pagos, outros 115 estão comprometidos. Restam 570 reais livres.
+Tudo o que já tem destino soma 1.460 + 920 + 400 = R$ 2.780. Livres, ficam 3.200 − 2.780 = R$ 420.
 
 ## Questão 4 • E
 
 5%
 
-O total é de 168 reais. Os 8 reais a mais representam 5% de 160 reais.
+6 × 28 = R$ 168. São R$ 8 a mais. 8 ÷ 160 = 5%.
 
 ## Questão 5 • C
 
-20%
+No cartão, que cobra a taxa maior.
 
-A redução de 40 reais é calculada sobre 200 reais. A base do desconto é o preço novo.
+R$ 300 a menos no cartão evitam R$ 36 de juros no mês seguinte. Na loja, evitariam R$ 9.
 
 ## Questão 6 • E
 
-R$ 896,00
+R$ 896
 
-Cada mês acrescenta 16 reais. Em seis meses, o total é de 800 mais 96 reais.
+2% de R$ 800 são R$ 16 por mês. Em seis meses, R$ 96. 800 + 96 = R$ 896.
 
 ## Questão 7 • A
 
-R$ 124,00
+20%
 
-Depois do primeiro ano há 840 reais. O segundo acrescenta 84 reais. O ganho somado é de 124 reais.
+A diferença é R$ 40. Comparada com o preço novo, 40 ÷ 200 = 20%.
 
 ## Questão 8 • C
 
-R$ 420,00
+Cerca de 2,86%.
 
-Some 1.460 + 920 + 400 = 2.780. Subtraia do rendimento de 3.200 reais.
+1,08 ÷ 1,05 dá cerca de 1,0286. O dinheiro compra perto de 2,86% a mais do que antes.
 
 ## Questão 9 • B
 
-R$ 70,00
+R$ 124
 
-O parcelamento soma 360 + 350 + 350 = 1.060 reais. A diferença é de 70 reais.
+No primeiro ano, 5% de R$ 800 são R$ 40, e o saldo vai a R$ 840. No segundo, 10% de R$ 840 são R$ 84. O ganho é 40 + 84 = R$ 124.
 
 ## Questão 10 • A
 
-R$ 800,00
+R$ 2.000
 
-Divida R$ 1.000,00 pelo fator correspondente a 100% + 25%.
+2.420 ÷ 1,10 = 2.200, o valor daqui a um ano. 2.200 ÷ 1,10 = R$ 2.000, o valor de hoje.
 
 ## Questão 11 • C
 
-No menor saldo aplicado.
+Passa a render 70% da meta, mais a TR.
 
-Dividir a mesma tarifa por uma base menor resulta em um percentual maior.
+O limite é 8,5% ao ano. Com a meta até esse valor, o depósito novo rende 70% dela, mais a TR, uma taxa do Banco Central.
 
 ## Questão 12 • C
 
-Quando o dinheiro pode cair na conta em relação à data da manutenção.
+Para quem tem R$ 1.000.
 
-O recurso precisa estar disponível quando a despesa vence. A data de resgate é uma condição diferente da taxa.
+R$ 10 são 1% de R$ 1.000 e só 0,1% de R$ 10.000. Quanto menor o saldo, mais a tarifa leva do ganho.
 
 ## Questão 13 • B
 
-Uma crise na empresa que reduza empregos e o valor das ações.
+Previc.
 
-Uma dificuldade no empregador pode atingir renda do trabalho e patrimônio ao mesmo tempo.
+Fundo de pensão é um plano fechado, só para um grupo de trabalhadores. Quem fiscaliza a previdência fechada é a Previc.
 
 ## Questão 14 • A
 
-Os créditos do mesmo emissor continuam somados para esse limite.
+R$ 250 mil
 
-O canal de distribuição não muda o emissor. A apuração leva em conta o conglomerado e as regras vigentes de cobertura.
+O banco que emitiu é o mesmo. A soma é R$ 300 mil, e o limite é R$ 250 mil por pessoa em cada grupo de bancos. R$ 50 mil ficam fora.
 
 ## Questão 15 • A
 
-Cai para oferecer ao novo comprador uma taxa maior.
+Tesouro Reserva, com resgate todos os dias.
 
-Para o mesmo pagamento futuro, descontar por uma taxa maior reduz o valor presente.
+A reserva precisa estar à mão e não perder valor no resgate. O Tesouro Reserva pode ser resgatado todos os dias, com uma pausa só entre 0 h e 1 h.
 
 ## Questão 16 • D
 
-Uma falta de caixa antes da entrada do dia 20.
+A LCI, com R$ 10 a mais.
 
-O total mensal pode ser positivo mesmo com falta de dinheiro na data de um compromisso.
+O CDB rende R$ 1.200 e paga R$ 210 de imposto: ficam R$ 990. A LCI rende R$ 1.000, sem imposto. A diferença é R$ 10.
 
 ## Questão 17 • E
 
-R$ 240,00
+Cair, e ela pode receber menos do que pagou.
 
-Vinte por cento de 300 são 60 reais. Subtraindo os 60 retidos, sobram 240 reais.
+Quem compra hoje pode escolher um título novo, que paga mais. Para o antigo competir, o preço dele precisa cair.
 
 ## Questão 18 • E
 
-Uma perda de R$ 60.
+O RendA+ que começa a pagar em 2045.
 
-O preço de saída foi 60 reais menor que o de entrada. A venda antecipada realizou a perda.
+O RendA+ paga 240 parcelas mensais, que são 20 anos, corrigidas pela inflação. Começando em 2045, ele vai até 2064.
 
 ## Questão 19 • D
 
 5%
 
-A queda atingiu metade da carteira. Dez por cento de metade do patrimônio correspondem a cinco por cento do total.
+A queda pegou metade do dinheiro. Metade de 10% são 5% do total.
 
 ## Questão 20 • B
 
 Ganho de R$ 1.
 
-A venda e os dividendos somam 41 reais. O custo de compra foi de 40 reais.
+Entraram 38 + 3 = R$ 41. A compra custou R$ 40. O ganho é R$ 1.

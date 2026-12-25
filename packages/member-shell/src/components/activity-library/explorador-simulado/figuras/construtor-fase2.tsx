@@ -206,18 +206,24 @@ function CartaoGirado({ v }: Readonly<{ v: Valores }>) {
   )
 }
 
-/** Uma criança diz uma frase que vale "para todo número"; embaixo, os exemplos que ela viu. */
+/** Alguém da família (só o nome, sem boneco) diz uma frase "para todo número"; embaixo, os exemplos. */
 function Afirmacao({ v }: Readonly<{ v: Valores }>) {
   const fala = lista<string>(v, 'fala', ['Todo número de dois algarismos', 'é ímpar!']).slice(0, 3)
   const exemplos = lista<number>(v, 'exemplos', [27, 45, 63]).slice(0, 3)
   return (
     <>
-      <g transform="translate(62 176)">
-        <circle r={30} fill="#f6d8ae" stroke={TINTA} strokeWidth={4} />
-        <path d="M-40 106 q0 -68 40 -68 q40 0 40 68z" fill={AZUL} stroke={TINTA} strokeWidth={4} />
-      </g>
-      <Txt x={62} y={130} size={22} fill={CINZA}>
-        {txt(v, 'nome', 'Leo')}
+      <rect
+        x={10}
+        y={152}
+        width={112}
+        height={46}
+        rx={23}
+        fill={AZUL_CLARO}
+        stroke={TINTA}
+        strokeWidth={3.5}
+      />
+      <Txt x={66} y={183} size={23}>
+        {txt(v, 'nome', 'Dedé')}
       </Txt>
       <path
         d="M146 14 H496 q12 0 12 12 V120 q0 12 -12 12 H170 L112 156 L140 128 q-6 -4 -6 -10 V26 q0 -12 12 -12Z"
@@ -792,7 +798,7 @@ function CaixaBolas({ v }: Readonly<{ v: Valores }>) {
 
 /** A partilha em barras iguais: quantas barras cada um tem, o que vem a mais e o total. */
 function Partilha({ v }: Readonly<{ v: Valores }>) {
-  const nomes = lista<string>(v, 'nomes', ['Ana', 'Bia', 'Caio']).slice(0, 3)
+  const nomes = lista<string>(v, 'nomes', ['Debinha', 'Dedé', 'Helena']).slice(0, 3)
   const barras = lista<number>(v, 'barras', [1, 2, 2])
   const extras = lista<number>(v, 'extras', [0, 0, 20])
   const u = 84
@@ -804,7 +810,7 @@ function Partilha({ v }: Readonly<{ v: Valores }>) {
           mais = extras[k] ?? 0
         return (
           <g key={nome}>
-            <Txt x={16} y={y + 40} size={28} anchor="start">
+            <Txt x={8} y={y + 38} size={21} anchor="start">
               {nome}
             </Txt>
             {contagem(b).map((i) => (

@@ -32,6 +32,11 @@
           "Repetir o cartão mantém a liberação. Empurrar a porta trancada não muda o estado.",
           "Confira a segunda leitura do cartão e o último empurrão. Nenhum deles deve mudar o estado."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: uma catraca está travada. Com a moeda, ela destrava. Alguém empurra, passa e ela trava. Se empurrarem de novo, não há seta: ela continua travada.",
+        "Exemplo: uma lâmpada apagada acende com o botão. Acesa, ela apaga com o botão. A última seta volta ao começo.",
+        "Exemplo: numa catraca já destravada, outra moeda não muda nada. Ela continua destravada até alguém passar."
       ]
     },
     {
@@ -46,7 +51,7 @@
         [
           "Do ingresso à decisão",
           "A recepção só pode registrar uma decisão depois de conferir o prazo. Monte o programa para o ingresso 17.",
-          "O teste depende da leitura. O registro precisa do resultado do teste.",
+          "Qual bloco funciona mesmo sem nenhum outro antes dele?",
           "O ingresso foi lido e o prazo foi conferido antes do registro.",
           "Um bloco usou uma informação que ainda não estava disponível."
         ],
@@ -59,21 +64,26 @@
         ],
         [
           "Exceção no contrato",
-          "Defina o contrato e programe o teste correspondente. Um passe válido que já foi usado não pode entrar de novo.",
+          "Complete a regra de entrada e programe o teste. Um passe válido que já foi usado não pode entrar de novo.",
           "São duas exigências ao mesmo tempo. Teste também um passe vencido que nunca foi usado.",
           "Descrição e programa coincidiram nos três testes. Qual caso mais exigiu atenção?",
           "Compare o contrato e o programa nos casos em que só uma condição é verdadeira."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: para saber se dá para comprar, primeiro leia o preço, depois compare com o dinheiro e só então responda.",
+        "Exemplo: enquanto houver louça, lave a primeira e guarde. A pilha diminui 1 a cada volta. Com a pilha vazia, nada acontece.",
+        "Exemplo: para dirigir é preciso ter carteira E ela estar em dia. Teste também quem tem só uma das duas coisas."
       ]
     },
     {
       "title": "A fila do festival",
-      "area": "Busca e inserção",
+      "area": "Busca e ordenação",
       "bncc": "EF08CO03",
-      "stops": ["Buscar", "Inserir", "Ordenar"],
+      "stops": ["Buscar", "Ordenar", "Pela metade"],
       "icons": ["search", "list-ordered", "arrow-up-down"],
-      "adult": "Retome a lista do Básico. Conte as comparações feitas em cada busca e confira se o conjunto de reservas foi preservado depois da ordenação.",
-      "ask": "Se o código estiver no fim, quantas comparações a busca faz? E se ele não existir?",
+      "adult": "Retome a lista do Básico. Compare quantos cartões cada busca abre. A busca pela metade só funciona com a fila em ordem.",
+      "ask": "A busca abriu poucos cartões porque a fila estava em ordem. O que aconteceria com a fila embaralhada?",
       "rounds": [
         [
           "Busca sequencial",
@@ -83,19 +93,24 @@
           "Conte os códigos até encontrar o 23. Não é preciso percorrer o resto."
         ],
         [
-          "Abra espaço para o 23",
-          "Encaixe o código 23 na parte já ordenada. Escolha o que fazer com os números maiores.",
-          "Desloque os maiores para a direita. Preserve todas as reservas anteriores.",
-          "O 23 entrou entre 17 e 31. Os maiores mudaram de posição sem desaparecer.",
-          "Confira a ordem e a quantidade de reservas depois da inserção."
+          "Ordene a fila",
+          "Complete a ordenação por inserção: cada cartão entra no lugar certo da parte já ordenada. Preveja quantos cartões andam quando o 23 entrar.",
+          "Mova os maiores para abrir espaço. Na vez do 23, a parte ordenada tem 17, 31 e 42.",
+          "O 31 e o 42 andaram uma casa e o 23 entrou depois do 17. A fila ficou em ordem.",
+          "Veja qual trecho já estava em ordem e quem precisou andar."
         ],
         [
-          "Ordene a fila inteira",
-          "Complete a ordenação por inserção. Em seguida, decida o que a busca deve devolver para o código 99.",
-          "Mova os valores maiores que o cartão atual. Uma busca sem correspondência deve terminar sem retirar ninguém.",
-          "A fila ficou em ordem crescente. A busca terminou sem encontrar o 99 e preservou os cartões.",
-          "Veja qual trecho já estava em ordem. Procure o 99 sem inventar uma posição."
+          "Ache em poucas aberturas",
+          "A fila está em ordem crescente. Ache o 57 abrindo o menor número de cartões. Escolha por onde começar e que lado continuar.",
+          "Um cartão aberto no meio elimina metade da fila de uma vez. De que lado ficam os maiores?",
+          "Esta é a busca binária: cada abertura descarta metade. Com 7 cartões, bastam 3. Com 15, bastam 4.",
+          "Veja quantos cartões sobraram depois de cada abertura."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: para buscar o 8 em 5, 12, 8, 3, compare com 5, com 12 e com 8. São 3 comparações, e o último 3 nem é olhado.",
+        "Exemplo: em 4, 9, 6, chega a vez do 6. Só o 9 é maior que ele. O 9 anda uma casa e fica 4, 6, 9. Um cartão andou.",
+        "Exemplo: para achar uma palavra no dicionário, abra no meio. Se ela vem antes, esqueça a segunda metade e abra o meio da primeira."
       ]
     },
     {
@@ -110,8 +125,8 @@
         [
           "Caminho do ingresso",
           "O tablet da escola pede um ingresso ao servidor do estúdio. Monte o caminho a partir do tablet.",
-          "O roteador liga a rede local ao provedor. Depois vem a rede de destino.",
-          "O pedido atravessou a rede da escola, o provedor e a rede do estúdio.",
+          "Quem dessa lista fica dentro da escola? O tablet só fala direto com ele.",
+          "O tablet pede, por isso é o cliente. O servidor responde. No meio, o pedido passou pela escola e pelo provedor.",
           "Confira cada ligação entre vizinhos. O tablet não está na rede do servidor."
         ],
         [
@@ -122,12 +137,17 @@
           "Uma das rotas usa o trecho interrompido ou termina na rede local."
         ],
         [
-          "Sem internet na escola",
-          "O provedor ficou indisponível. A rede local continua ligada. Preveja quais serviços funcionam.",
-          "A impressora e o arquivo da escola estão na mesma rede que o tablet. O servidor do estúdio fica fora dela.",
-          "A impressora e o arquivo local continuam disponíveis. Gerar um novo ingresso remoto depende da internet.",
-          "Compare o destino de cada pedido com o ponto em que a conexão caiu."
+          "O nome sem endereço",
+          "O DNS é o serviço que troca o nome de um site pelo endereço dele. O DNS parou, e a internet continua ligada. O que ainda funciona?",
+          "Veja na tabela quais endereços o navegador já guardou.",
+          "A impressora fica na escola e não usa o DNS. O endereço da agenda já estava guardado. Para o festival falta o endereço, e o pedido nem sai.",
+          "Procure o pedido que ainda depende de uma resposta do DNS."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: uma carta sai da sua casa, vai ao correio do bairro, depois ao da outra cidade e só então chega ao destino.",
+        "Exemplo: a rua A está fechada, então vá pela rua B. Na volta, use também uma rua aberta. A garagem não leva a lugar nenhum.",
+        "Exemplo: a lista de contatos do celular sumiu. Dá para ligar para o número que você sabe de cor. Para os outros, não."
       ]
     },
     {
@@ -149,7 +169,7 @@
         [
           "Um pedaço ficou pelo caminho",
           "Chegaram os pacotes 3 e 1. Escolha qual reenviar e uma rota que evite o equipamento parado.",
-          "Os números indicam a posição. Só o roteador B pode encaminhar o trecho que falta.",
+          "O cartaz tem três posições. Quais já chegaram? E qual roteador está ligado?",
           "O segundo pacote passou pelo roteador B e chegou ao destino.",
           "Compare os números recebidos e verifique o equipamento marcado."
         ],
@@ -160,6 +180,11 @@
           "A imagem foi reconstruída pelas posições originais, apesar dos caminhos diferentes.",
           "A imagem ficou cortada. Veja a numeração das faixas e troque as posições."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: 20 blocos em pacotes de até 5 pedem 20 ÷ 5 = 4 pacotes. Cada um leva a sua posição: 1, 2, 3, 4.",
+        "Exemplo: de 4 pacotes chegaram 1, 2 e 4. Falta o 3. Ele deve ir por um roteador que esteja ligado.",
+        "Exemplo: chegaram os pedaços 4, 2, 1, 3. A montagem fica 1, 2, 3, 4, da esquerda para a direita."
       ]
     },
     {
@@ -192,38 +217,48 @@
           "O conteúdo recuperado confere com o original e mantém a identificação da equipe Luz.",
           "Confira a versão e a operação. Trocar a extensão não recupera o conteúdo."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: “trabalho_v3” diz qual é a versão. “trabalho_final_mesmo” não diz. E quem escreveu continua sendo o autor.",
+        "Exemplo: uma foto de 8 MB precisa passar por um limite de 5 MB. Um pacote compactado leva a foto inteira. Cortar a foto deixaria um pedaço de fora.",
+        "Exemplo: há a v1, a v3 aprovada e a v4 em rascunho. Pediram a aprovada, então abra a v3 e confira quem assina."
       ]
     },
     {
       "title": "Dados protegidos",
       "area": "Criptografia",
       "bncc": "EF09CO05",
-      "stops": ["Guardar", "Enviar", "Restringir"],
-      "icons": ["hard-drive", "shield-check", "lock"],
-      "adult": "Compare as duas camadas no esquema. A proteção de uma conexão não determina quem pode abrir o arquivo depois do envio.",
+      "stops": ["Cifrar", "Testar chaves", "Proteger"],
+      "icons": ["lock", "search", "shield-check"],
+      "adult": "O estudante cifra uma palavra, descobre a chave por tentativa e combina proteções reais. A proteção de uma conexão não determina quem pode abrir o arquivo depois do envio.",
       "ask": "Que risco continua existindo se a transmissão for protegida, mas a pasta estiver aberta a toda a escola?",
       "rounds": [
         [
-          "Uma cópia no disco",
-          "Proteja o conteúdo da cópia salva no computador desligado. Indique onde a proteção deve agir e o que ela cobre.",
-          "Pense no arquivo parado no disco. A conexão pode nem existir nesse momento.",
-          "A criptografia de armazenamento protege os dados gravados quando a chave não está disponível.",
-          "A proteção da conexão não cobre sozinha os dados que permanecem no disco."
+          "Recado cifrado",
+          "Cifrar é embaralhar um texto com uma chave. A chave aqui é 3: cada letra anda 3 casas para a frente no alfabeto. Como fica SALA?",
+          "Ache o S no alfabeto e conte três letras depois dele. Faça o mesmo com cada letra.",
+          "SALA virou VDOD. Quem sabe a chave volta 3 casas e lê o recado.",
+          "Conte as casas a partir da letra seguinte."
         ],
         [
-          "No caminho até o servidor",
-          "O arquivo vai para o servidor. Escolha a proteção da transmissão e indique o trecho que ela cobre.",
-          "Uma conexão protegida atua entre os pontos que se comunicam. A cópia salva precisa de uma decisão própria.",
-          "Uma conexão com TLS protege a transmissão entre o aplicativo e o servidor.",
-          "Separe o caminho percorrido das cópias que ficam nos dispositivos."
+          "Sem a chave",
+          "Alguém interceptou o recado FDVD e não sabe a chave. Teste as chaves até ler uma palavra. Depois diga quantas chaves existem.",
+          "Cada chave volta as letras um número de casas. Pense em quantas letras tem o alfabeto.",
+          "A chave era 3, e o recado, CASA. Com só 25 chaves, dá para testar todas. Uma cifra forte tem chaves demais para isso.",
+          "Leia o recado que aparece com cada chave."
         ],
         [
           "Quem ainda pode ler?",
-          "Apenas a edição precisa abrir o projeto. Proteja a cópia, o caminho e o acesso ao arquivo recebido.",
-          "Criptografia e autorização resolvem problemas diferentes. Quem tem permissão pode ver o conteúdo aberto.",
-          "Disco e conexão protegidos, acesso limitado à edição. Cada medida cobre um risco distinto.",
-          "Revise as três decisões. Um arquivo protegido ainda pode ser aberto por pessoas autorizadas."
+          "Apenas a edição pode abrir o projeto. Proteja a cópia salva, o caminho até o servidor e o acesso ao arquivo.",
+          "Cifrar e dar permissão resolvem problemas diferentes. Quem tem permissão vê o conteúdo aberto.",
+          "Cada medida cobre um risco. No TLS, a chave pública funciona como um cadeado aberto: qualquer pessoa fecha, e só o dono abre.",
+          "Revise as três decisões. Um arquivo cifrado ainda pode ser aberto por quem tem permissão."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: com a chave 1, OI vira PJ. O O anda uma casa e vira P. O I anda uma casa e vira J.",
+        "Exemplo: chegou PJ. Voltando 1 casa, dá OI, que é uma palavra. Voltando 2 casas, dá NH, que não quer dizer nada.",
+        "Exemplo: um cofre guarda, um envelope lacrado protege no caminho e uma lista diz quem pode abrir. São três proteções diferentes."
       ]
     },
     {
@@ -237,10 +272,10 @@
       "rounds": [
         [
           "Leia antes de aceitar",
-          "Compare os termos. A turma quer impedir reúso em anúncios. Escolha a cláusula adequada e explique a consequência.",
-          "Destacar uma autoria não limita onde a imagem poderá ser usada. Confira a finalidade escrita.",
-          "A cláusula B limita o uso à sessão da turma. Uma nova finalidade exige rever o acordo.",
-          "Procure a cláusula que realmente restringe a finalidade, não apenas a que promete crédito."
+          "Este app só serve para editar fotos. Quais três cláusulas pedem mais do que ele precisa? E o que fazer antes de aceitar?",
+          "Leia uma cláusula por vez. Para editar uma foto, o app precisa disso?",
+          "Editar fotos não depende de contatos, anúncios nem localização. O e-mail serve para o login, e apagar a conta é um direito seu.",
+          "Confira se cada cláusula escolhida pede algo que a edição de fotos não usa."
         ],
         [
           "Proponha uma regra",
@@ -252,10 +287,15 @@
         [
           "Uma objeção legítima",
           "A revisão precisa deixar comentários antes da estreia. Responda à objeção e ajuste a regra sem abrir os arquivos brutos.",
-          "Um link de revisão pode limitar o público e permitir comentários sem permitir edição.",
+          "O que a revisão precisa fazer: ver, comentar ou mudar? Procure o acesso que vai só até aí.",
           "O convite restrito permite comentar a prévia. Os arquivos brutos permanecem com a edição.",
           "Confira se a revisão consegue comentar e se a mudança preserva o limite de acesso."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: um app de lanterna usa a luz da câmera. Isso faz sentido. Ler suas mensagens não ajuda a acender a luz.",
+        "Exemplo: quem corrige a prova precisa escrever nela. Quem recebe a nota só precisa ver. Cada um com o acesso que usa.",
+        "Exemplo: num texto impresso, a professora escreve bilhetes ao lado sem mexer nas frases. Comentar é diferente de editar."
       ]
     },
     {
@@ -288,6 +328,11 @@
           "A lista de entrada sustenta um aumento de seis pessoas. O público não dobrou.",
           "A peça de divulgação não mede presença. Confira a diferença entre os dois registros de entrada."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: um cartaz diz “Leve água! Grêmio do 8º ano”. Quem fala é o grêmio. O que ele quer é que você leve água.",
+        "Exemplo: 40 curtidas viraram 80, e 25 pessoas foram ao jogo nos dois dias. As curtidas dobraram. O público, não.",
+        "Exemplo: para saber quantos lancharam, conte os pratos servidos. A lista de convidados diz quem podia ir, e não quem foi."
       ]
     },
     {
@@ -315,11 +360,375 @@
         ],
         [
           "Uma notícia corre",
-          "Confira o horário na fonte autorizada e compare o alcance dos dois canais. Escolha onde compartilhar o cartaz.",
-          "A agenda da coordenação confirma o horário. Um canal aberto permite repasses fora do grupo autorizado.",
-          "Cartaz no mural simulado da turma. Uma publicação real exige autorização e orientação do educador.",
-          "Confira a agenda e o público. Um repasse sem fonte não substitui a confirmação da escola."
+          "Um boato diz que a sessão mudou. Cada pessoa manda o boato a 3 pessoas novas. Qual fonte vale? Quantas pessoas novas recebem no 3º repasse?",
+          "No 1º repasse são 3 pessoas novas. Cada uma delas manda a mais 3.",
+          "A agenda confirma as 15h. No boato, 3 × 3 × 3 = 27 pessoas novas no 3º repasse. Por isso, corrija cedo e avise quem repassou.",
+          "Confira a origem do horário e conte só quem recebe no 3º repasse."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: uma foto diz “não publicar” e um desenho diz “livre para a escola”. No jornal da escola entra o desenho.",
+        "Exemplo: “Arte: Equipe Sol. Uso: só no 9º ano.” O crédito repete o nome da ficha, e o uso não passa do que ela permite.",
+        "Exemplo: cada pessoa conta a 2. São 2 pessoas novas no 1º repasse, 4 no 2º e 8 no 3º. O horário certo vem de quem marca o evento."
+      ]
+    },
+    {
+      "title": "Como o post chega ao feed",
+      "area": "Redes sociais",
+      "bncc": "EF08CO07",
+      "stops": ["Somar", "Ajustar", "Corrigir"],
+      "icons": ["calculator", "sliders-horizontal", "megaphone"],
+      "adult": "O estudante calcula os pontos que uma rede inventada dá a cada post, vê um boato antigo ficar no topo e muda a conta do feed. No fim, compara o alcance de duas formas de corrigir a informação. A rede, os posts e os números são inventados.",
+      "ask": "Pense no feed que você vê. O que faz um post aparecer primeiro? O que faria um boato perder força?",
+      "rounds": [
+        [
+          "Quem aparece primeiro?",
+          "Nesta rede, cada curtida vale 1 ponto e cada comentário vale 2. O feed mostra primeiro o post com mais pontos. Ponha os três posts na ordem do feed.",
+          "Faça a conta de cada post: as curtidas mais o dobro dos comentários.",
+          "Boato 50, foto 32 e aviso 14. O feed mostrou primeiro o que teve mais reações, mesmo não sendo verdade."
+        ],
+        [
+          "Mude a conta do feed",
+          "O boato tem 8 dias e continua no topo. Que ajuste na conta tira o boato do primeiro lugar? E que post fica em primeiro?",
+          "Refaça a conta dos três posts com um ajuste de cada vez.",
+          "A foto fica com 22 pontos, o aviso com 14 e o boato com 10. Mudar a conta muda o que as pessoas veem primeiro."
+        ],
+        [
+          "A correção precisa chegar",
+          "Três pessoas repassaram o boato, cada uma para 8 pessoas diferentes. No perfil de Dedé, só 5 delas veriam a correção. E se as três repassarem a correção? O que ela precisa dizer?",
+          "São três pessoas, e cada uma mandou para 8. Pense também no que faria alguém acreditar na correção.",
+          "Pelas mesmas três pessoas, a correção chega às 24. Com a verdade e a fonte, cada uma pode conferir."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: um post com 6 curtidas e 5 comentários soma 16 pontos. Outro, com 12 curtidas e nenhum comentário, soma 12. O primeiro aparece antes.",
+        "Exemplo: um vídeo de 40 pontos tem 3 dias. Se cada dia tira 10 pontos, ele fica com 10. Um post de hoje com 15 pontos passa na frente.",
+        "Exemplo: duas pessoas mandaram um aviso errado para 6 pessoas cada. Se as duas mandarem a correção, ela chega às mesmas 12."
+      ],
+      "telas": [
+        {
+          "desenho": "feed",
+          "passos": 3,
+          "ordem": {
+            "titulo": "Ordem no feed",
+            "vaga": "Escolha um post",
+            "fichas": ["Aviso do ensaio", "Boato da festa", "Foto do palco"],
+            "certa": [1, 2, 0],
+            "enganos": [],
+            "intrusos": [
+              "O aviso do ensaio soma 14 pontos: 10 curtidas e 2 comentários. Há post com mais pontos.",
+              "",
+              "A foto tem mais curtidas, mas cada comentário vale 2. Ela soma 32 pontos, e há post com mais."
+            ]
+          }
+        },
+        {
+          "desenho": "ajuste",
+          "passos": 1,
+          "grupos": [
+            {
+              "nome": "Que ajuste tira o boato do topo?",
+              "forma": "vertical",
+              "opcoes": [
+                "Comentário passa a valer 4",
+                "Curtida passa a valer 2",
+                "Cada dia de idade tira 5 pontos"
+              ],
+              "certa": 2,
+              "enganos": [
+                "O boato tem 15 comentários. Com esse ajuste, ele sobe para 80 pontos.",
+                "Com esse ajuste, o boato fica com 70 pontos e a foto com 62.",
+                null
+              ]
+            },
+            {
+              "nome": "Quem fica em primeiro?",
+              "opcoes": ["Aviso", "Boato", "Foto"],
+              "certa": 2,
+              "enganos": [
+                "O aviso é de hoje e fica com 14 pontos. Há um post com mais.",
+                "O boato tem 8 dias. Ele perde 40 pontos e fica com 10.",
+                null
+              ]
+            }
+          ]
+        },
+        {
+          "desenho": "correcao",
+          "passos": 1,
+          "grupos": [
+            {
+              "nome": "Quantas recebem pelas três pessoas?",
+              "opcoes": ["11", "24", "27"],
+              "certa": 1,
+              "enganos": [
+                "11 é 3 mais 8. Cada uma das três mandou para 8 pessoas.",
+                null,
+                "27 conta também as três que repassaram. A pergunta é quantas receberam delas."
+              ]
+            },
+            {
+              "nome": "O que a correção precisa dizer?",
+              "forma": "vertical",
+              "opcoes": [
+                "Só a palavra “mentira!”",
+                "O que é verdade e onde conferir",
+                "O nome de quem espalhou"
+              ],
+              "certa": 1,
+              "enganos": [
+                "Só essa palavra não conta o que é verdade nem onde conferir.",
+                null,
+                "Expor uma pessoa não corrige a informação e pode machucar."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Conta tomada",
+      "area": "Segurança da conta",
+      "bncc": "EF08CO10",
+      "stops": ["Barrar", "Calcular", "Limpar"],
+      "icons": ["key-round", "timer", "trash-2"],
+      "adult": "O estudante vê o que a verificação em duas etapas barra, calcula como cada algarismo a mais muda o tempo de descobrir uma senha e apaga os rastros deixados num computador compartilhado. As contas são inventadas. Não use senha de verdade.",
+      "ask": "Em que aparelhos a sua conta está aberta agora? O que cada um deles guarda?",
+      "rounds": [
+        [
+          "Descobriram a senha",
+          "Alguém descobriu a senha de Debinha e tenta entrar por outro celular. A conta dela pede duas coisas: a senha e um código que chega no celular dela. O que ainda barra a entrada?",
+          "A senha essa pessoa já tem. O que mais a conta pede, e com quem isso está?",
+          "Sem o código, a senha certa não bastou. Agora Debinha troca a senha e encerra as entradas que não reconhece."
+        ],
+        [
+          "Quanto a senha aguenta?",
+          "Um programa testa 1.000 senhas por segundo. Teste três tamanhos de senha. O que muda com um algarismo a mais? E que senha aguenta mais?",
+          "Compare o tempo de 4 com o de 5 algarismos. Depois compare o de 5 com o de 6.",
+          "Cada algarismo a mais deixa o tempo 10 vezes maior. Com 8 sorteados, passa de 27 horas."
+        ],
+        [
+          "O que ficou no computador?",
+          "Debinha usou um computador da biblioteca da cidade e já vai embora. Escolha o que fazer com cada rastro antes de sair.",
+          "Imagine a próxima pessoa sentando nesse computador. O que ela conseguiria abrir ou ver?",
+          "Conta encerrada, foto e senha apagadas. Fechar a janela não bastava: o computador continuaria guardando tudo."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: um cofre pede a chave e um número. Quem rouba só a chave ainda não abre o cofre.",
+        "Exemplo: com 2 algarismos há 100 senhas, de 00 a 99. Com 3 algarismos são 1.000, dez vezes mais.",
+        "Exemplo: no tablet emprestado, Júlio saiu do jogo e apagou a gravação que fez. O jogo já era do tablet, e ele deixou lá."
+      ],
+      "telas": [
+        {
+          "desenho": "cofre",
+          "passos": 1,
+          "grupos": [
+            {
+              "nome": "O que ainda barra a entrada?",
+              "forma": "vertical",
+              "opcoes": [
+                "O nome de usuário de Debinha",
+                "O código no celular dela",
+                "A foto do perfil"
+              ],
+              "certa": 1,
+              "enganos": [
+                "O nome de usuário aparece para todo mundo. Ele não é segredo.",
+                null,
+                "A foto não é pedida na entrada, e qualquer pessoa pode copiar."
+              ]
+            },
+            {
+              "nome": "Um “suporte” pede o código. E agora?",
+              "forma": "vertical",
+              "opcoes": [
+                "Mandar, porque é o suporte",
+                "Mandar só a metade",
+                "Não passar a ninguém"
+              ],
+              "certa": 2,
+              "enganos": [
+                "Qualquer pessoa pode escrever que é do suporte. Com a senha e o código, ela entra.",
+                "Com a metade, fica bem mais fácil acertar o resto.",
+                null
+              ]
+            }
+          ]
+        },
+        {
+          "desenho": "tentativas",
+          "testes": {
+            "titulo": "Testar senhas com…",
+            "itens": ["4 algarismos", "5 algarismos", "6 algarismos"],
+            "falta": "Falta testar os três tamanhos de senha."
+          },
+          "grupos": [
+            {
+              "nome": "Com um algarismo a mais, o tempo fica…",
+              "opcoes": ["2 vezes maior", "10 vezes maior", "10 segundos maior"],
+              "certa": 1,
+              "enganos": [
+                "O dobro de 10 segundos é 20. O teste mostrou 100.",
+                null,
+                "De 10 para 100 segundos, são 90 a mais. De 100 para 1.000, são 900."
+              ]
+            },
+            {
+              "nome": "Que senha aguenta mais?",
+              "forma": "vertical",
+              "opcoes": [
+                "A data de nascimento, com 8 algarismos",
+                "7 algarismos sorteados",
+                "8 algarismos sorteados"
+              ],
+              "certa": 2,
+              "enganos": [
+                "Existem bem menos datas do que senhas de 8 algarismos, e elas são testadas primeiro.",
+                "Com 7 algarismos, são 10 milhões de senhas. Há opção com mais.",
+                null
+              ]
+            }
+          ]
+        },
+        {
+          "desenho": "rastros",
+          "titulo": "Rastros no computador",
+          "itens": [
+            "E-mail de Debinha aberto",
+            "Foto do documento dela",
+            "Senha salva no navegador",
+            "Papel de parede da biblioteca"
+          ],
+          "nome": "Antes de ir embora…",
+          "destinos": ["Sair da conta", "Apagar", "Pode ficar"],
+          "certa": [0, 1, 1, 2],
+          "enganos": [
+            "A próxima pessoa que abrir o navegador já entra no e-mail dela.",
+            "Mesmo depois de sair da conta, a foto continua na pasta do computador.",
+            "A senha salva abre a conta de novo, mesmo depois de sair dela.",
+            "O papel de parede é da biblioteca. Ele não mostra nada de Debinha."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "O programa da portaria",
+      "area": "Algoritmos",
+      "bncc": "EF69CO02 · EF69CO03",
+      "stops": ["Montar", "Prever", "Depurar"],
+      "icons": ["blocks", "search", "bug"],
+      "adult": "O estudante monta um programa de cinco blocos com uma decisão dentro de uma repetição, prevê o resultado com outras filas, inclusive a vazia, e acha um bloco que foi parar dentro da repetição.",
+      "ask": "Escolha uma fila do seu dia. Que pergunta o programa faria sobre cada pessoa, e o que ele contaria?",
+      "rounds": [
+        [
+          "Conte quem entrou",
+          "O programa passa pelas fichas 17, 42 e 57 e mostra quantas pessoas entraram. Só entra quem tem ficha no prazo. Ponha os cinco blocos na ordem.",
+          "Uma contagem precisa começar em algum número. A decisão acontece para cada ficha, e o resultado só aparece quando a fila acaba.",
+          "Entraram as fichas 17 e 57, e ENTRARAM terminou em 2. A 42 foi recusada, e a repetição continuou."
+        ],
+        [
+          "Preveja outras filas",
+          "O programa está pronto. Siga os blocos e preveja o que ele mostra com a fila de cinco fichas e com a fila vazia.",
+          "Vá ficha por ficha e só some quando ela estiver no prazo. Com a fila vazia, veja quantas vezes a repetição acontece.",
+          "Com três fichas no prazo, o programa mostra 3. Com a fila vazia, a repetição não acontece nenhuma vez, e ele mostra 0."
+        ],
+        [
+          "Três números no painel",
+          "Alguém mexeu no programa. Com as fichas 17, 42 e 57, o painel mostrou 1, 1 e 2. Devia mostrar só o 2. Que bloco está no lugar errado, e para onde ele vai?",
+          "O painel mostrou um número para cada ficha. Que bloco aconteceu três vezes?",
+          "Depois da repetição, “Mostre” acontece uma vez só. O painel mostra 2."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: para contar os livros azuis, AZUIS começa em 0. Para cada livro, se for azul, some 1. Quando os livros acabarem, mostre AZUIS.",
+        "Exemplo: com as fichas 5 e 9, as duas vencidas, o programa passa pelas duas e não soma nada. Ele mostra 0.",
+        "Exemplo: um programa dizia “Boa noite!” depois de cada pessoa. Fora da repetição, a frase aparece uma vez, no fim."
+      ],
+      "telas": [
+        {
+          "desenho": "portaria",
+          "acao": "Executar",
+          "passos": 5,
+          "ordem": {
+            "titulo": "Programa da portaria",
+            "vaga": "Escolha um bloco",
+            "ladoALado": true,
+            "fichas": [
+              "Senão, recuse a ficha",
+              "Repita para cada ficha:",
+              "Quando a fila acabar, mostre ENTRARAM",
+              "ENTRARAM começa em 0",
+              "Se está no prazo, some 1 em ENTRARAM"
+            ],
+            "certa": [3, 1, 4, 0, 2],
+            "enganos": [],
+            "intrusos": [
+              "“Senão” responde a um “Se”, e o programa ainda não perguntou nada.",
+              "A repetição começou, e ENTRARAM ainda não tem um número.",
+              "O total apareceu antes de o programa terminar as decisões.",
+              "",
+              "O programa decidiu sobre uma ficha só: a repetição ainda não começou."
+            ]
+          }
+        },
+        {
+          "desenho": "filas",
+          "acao": "Executar",
+          "passos": 1,
+          "grupos": [
+            {
+              "nome": "Com a fila de cinco fichas, mostra…",
+              "opcoes": ["2", "3", "5"],
+              "certa": 1,
+              "enganos": [
+                "2 é a quantidade de fichas recusadas.",
+                null,
+                "5 conta também as fichas vencidas."
+              ]
+            },
+            {
+              "nome": "Com a fila vazia…",
+              "forma": "vertical",
+              "opcoes": ["Mostra 0", "Mostra 1", "Não mostra nada"],
+              "certa": 0,
+              "enganos": [
+                null,
+                "Sem ficha, o programa nunca chega ao bloco que soma.",
+                "O bloco “Mostre” fica depois da repetição. Ele acontece mesmo sem ficha nenhuma."
+              ]
+            }
+          ]
+        },
+        {
+          "desenho": "painel",
+          "acao": "Executar",
+          "passos": 3,
+          "grupos": [
+            {
+              "nome": "Que bloco está no lugar errado?",
+              "forma": "vertical",
+              "opcoes": ["ENTRARAM começa em 0", "Senão, recuse a ficha", "Mostre ENTRARAM"],
+              "certa": 2,
+              "enganos": [
+                "A contagem começou em 0 uma vez só. Por isso ela chegou a 2.",
+                "A ficha 42 foi recusada na hora certa: o número não subiu com ela.",
+                null
+              ]
+            },
+            {
+              "nome": "Para onde ele vai?",
+              "forma": "vertical",
+              "opcoes": ["Antes da repetição", "Dentro do “Se”", "Depois da repetição"],
+              "certa": 2,
+              "enganos": [
+                "Antes da repetição, o painel mostraria 0.",
+                "Dentro do “Se”, o painel mostraria 1 e 2.",
+                null
+              ]
+            }
+          ]
+        }
       ]
     }
   ],
@@ -336,13 +745,13 @@
     ],
     [
       "Implementa a busca sequencial com parada na igualdade.",
-      "Escolhe a posição e desloca a parte maior sem perder elementos.",
-      "Executa o algoritmo completo e trata a ausência."
+      "Ordena por inserção e conta os deslocamentos.",
+      "Aplica a busca binária em uma lista ordenada e prevê o pior caso."
     ],
     [
       "Traça um pedido entre redes e identifica a função do provedor.",
       "Seleciona uma rota alternativa de ida e volta.",
-      "Explica quais serviços dependem da internet."
+      "Explica o que o DNS faz e o que continua funcionando sem ele."
     ],
     [
       "Fragmenta a imagem e identifica a posição de cada pacote.",
@@ -355,12 +764,12 @@
       "Restaura e verifica versão, autoria e conteúdo."
     ],
     [
-      "Identifica a proteção de dados armazenados.",
-      "Diferencia proteção em trânsito e em repouso.",
-      "Combina as duas proteções com permissões de leitura."
+      "Cifra uma palavra com uma chave de deslocamento.",
+      "Decifra por tentativa e explica por que poucas chaves tornam a cifra fraca.",
+      "Combina proteção da cópia, do caminho e do acesso."
     ],
     [
-      "Relaciona uma cláusula a uma consequência de uso.",
+      "Encontra nos termos as cláusulas que pedem mais do que o app precisa.",
       "Define permissões mínimas e defende uma regra.",
       "Revê uma permissão diante de uma objeção e explica a mudança."
     ],
@@ -372,13 +781,32 @@
     [
       "Compõe uma peça e substitui uma imagem sem autorização.",
       "Documenta autoria e limites de uso no próprio material.",
-      "Avalia fonte, contexto e alcance antes de compartilhar na rede fechada."
+      "Confere a fonte e calcula como um boato cresce a cada repasse."
+    ],
+    [
+      "Calcula os pontos de três posts e prevê a ordem do feed: boato, foto e aviso.",
+      "Descobre que descontar pontos pela idade tira o boato do topo e prevê a foto em primeiro.",
+      "Calcula que a correção chega às mesmas 24 pessoas e escreve o que é verdade e onde conferir."
+    ],
+    [
+      "Reconhece que o código no celular barra quem só tem a senha e não passa o código a ninguém.",
+      "Testa senhas de 4, 5 e 6 algarismos, percebe que o tempo fica 10 vezes maior e escolhe a senha sorteada.",
+      "Fecha a conta, apaga a foto e a senha salva e deixa o que é do computador."
+    ],
+    [
+      "Ordena cinco blocos com uma decisão dentro da repetição e obtém 2 com as fichas 17, 42 e 57.",
+      "Prevê 3 para a fila com três fichas válidas e 0 para a fila vazia.",
+      "Descobre que o bloco “Mostre” estava dentro da repetição e o leva para depois dela."
     ]
   ],
   "msg": {
-    "intro": "Abra uma das dez atividades. Cada uma tem três rodadas.",
-    "finish": "Você concluiu as trinta rodadas do estúdio.",
+    "intro": "Escolha uma atividade. Cada uma tem três rodadas.",
+    "finish": "Você concluiu todas as atividades do estúdio.",
     "run": "Acompanhe a execução.",
+    "veja": {
+      "9": "Veja por onde o pedido passa.",
+      "13": "Veja o caminho do pacote reenviado."
+    },
     "restart": "Rodada reiniciada. Você pode desfazer agora."
   },
   "voiceCase": {},
@@ -410,12 +838,13 @@
       "Conte cada comparação, inclusive a do próprio código procurado."
     ],
     "7": [
-      "Confira se o número imediatamente anterior ao novo cartão é menor e o seguinte é maior.",
-      "A fila começou com três reservas. A chegada de mais uma deve deixar quatro."
+      "Veja se o trecho destacado está crescendo em ordem crescente.",
+      "Quando o 23 entrou, conte só os cartões maiores que ele."
     ],
     "8": [
-      "Veja se o trecho destacado está crescendo em ordem crescente.",
-      "Uma busca sem resultado não deve alterar as reservas."
+      "Abrindo desde o começo, cada cartão descarta só ele mesmo. O 57 foi o quinto aberto.",
+      "O 42 foi aberto. Os cartões dessa metade são todos menores que ele, e o 57 é maior.",
+      "Sobram 7, depois 3, depois 1. Conte uma abertura para cada vez."
     ],
     "10": [
       "O pedido precisa sair da rede da escola e chegar ao estúdio por uma ligação ativa.",
@@ -443,12 +872,12 @@
     ],
     "20": [
       "Qual medida protege a cópia mesmo com o computador desligado?",
-      "O arquivo está viajando entre sistemas. Qual medida protege a conexão?",
+      "O arquivo está viajando até o servidor. Qual medida protege o caminho?",
       "A proteção do caminho não escolhe quem pode abrir o arquivo depois."
     ],
     "21": [
-      "Procure a palavra anúncios e veja qual termo concede essa permissão.",
-      "Leia o limite de exibição previsto no termo que você escolheu."
+      "Uma das cláusulas que você marcou ajuda no login ou protege você. Leia os números de novo.",
+      "Assim o app ainda recebe contatos, fotos e localização. O que evita isso?"
     ],
     "22": [
       "A equipe consegue alterar o material que precisa editar?",
@@ -476,7 +905,20 @@
     ],
     "29": [
       "Quem pode confirmar o horário da sessão? Confira a origem da informação.",
-      "Compare o alcance do mural com a autorização que acompanha o cartaz."
+      "Conte só quem recebe no 3º repasse. Cada pessoa do 2º manda a 3 pessoas novas."
+    ],
+    "18": [
+      "O S anda três casas. Essa letra está a outra distância dele no alfabeto.",
+      "Nessa palavra, as letras não andaram três casas para a frente. Confira o primeiro A."
+    ],
+    "19": [
+      "Com essa chave, o recado continua sem formar uma palavra. Leia o quadro.",
+      "O alfabeto tem 26 letras. Andar 26 casas devolve o mesmo texto."
+    ],
+    "11": [
+      "A impressora está na rede da escola. O pedido até ela usa o nome de algum site?",
+      "O navegador não tem o endereço do festival. Sem o DNS, quem vai dizer qual é?",
+      "O endereço da agenda está na tabela. O navegador precisa perguntar de novo?"
     ]
   }
 }

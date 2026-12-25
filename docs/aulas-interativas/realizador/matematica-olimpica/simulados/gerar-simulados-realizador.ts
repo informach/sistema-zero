@@ -10,9 +10,10 @@
  *   Realizador, como a versão 2 das cópias adaptadas de antes (a mesma chave: o histórico fica).
  *
  * Família `simulado-realizador:<prova>` (na olímpica, `simulado-realizador:olimpica:<prova>`, para a
- * régua do Canguru e da 2ª fase do core reconhecer a prova), `skillKey = realizador-aula-NN` e o
- * jogo do Básico pela tabela do core. Os números do que a pessoa lê vão no formato brasileiro (ponto
- * de milhar): nas provas próprias, conferido; na olímpica, convertido na saída.
+ * régua do Canguru e da 2ª fase do core reconhecer a prova), seguida do jogo que treina a conta
+ * (`:treino-<nível>-<jogo>`, o botão “Treinar” da correção), e `skillKey = realizador-aula-NN`. Os
+ * números do que a pessoa lê vão no formato brasileiro (ponto de milhar): nas provas próprias,
+ * conferido; na olímpica, convertido na saída.
  *
  * `--check` só confere se tudo está em dia e se cada questão segue o padrão.
  * Rodar da raiz: `bun docs/aulas-interativas/realizador/matematica-olimpica/simulados/gerar-simulados-realizador.ts`.
@@ -23,7 +24,7 @@ import { readFileSync } from 'node:fs'
 import { readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { deriveCompletionPolicy } from '../../../../../packages/core/src/activity-attempts'
-import { JOGO_DA_AULA_DO_REALIZADOR } from '../../../../../packages/core/src/activity-games/realizador-basico'
+import { trechoDoTreino } from '../../../../../packages/core/src/activity-games/jogos-de-matematica'
 import {
   ActivityInteractionFigureSchema,
   ActivityInvestigateSchema,
@@ -115,7 +116,19 @@ export function milhar(texto: string): string {
 function comMilhar(q: QuestaoDaProva): QuestaoDaProva {
   const m = milhar
   const caminho = (o?: OutroCaminho) => o && { ...o, texto: m(o.texto) }
-  const figura = { ...q.figura, descricao: m(q.figura.descricao) }
+  // Nos valores da figura, só os textos ("R$ 1000"): um número sozinho é conta do desenho.
+  const valores = Object.fromEntries(
+    Object.entries(q.figura.valores).map(([k, v]) => [
+      k,
+      typeof v === 'string' && Number.isNaN(Number(v)) ? m(v) : v,
+    ]),
+  )
+  const figura = {
+    ...q.figura,
+    titulo: m(q.figura.titulo),
+    descricao: m(q.figura.descricao),
+    valores,
+  }
   const eSe = { pergunta: m(q.eSe.pergunta), resposta: m(q.eSe.resposta) }
   if (ehItens(q))
     return {
@@ -264,8 +277,8 @@ function conferir({ prova, olimpica }: (typeof PROVAS)[number]): string[] {
   const limite = prova.arquivo === 'intermediaria' ? 35 : 30
   prova.questoes.forEach((q, i) => {
     const onde = `${prova.arquivo} · questão ${i + 1}`
-    if (q.aula < 1 || q.aula > 68 || !JOGO_DA_AULA_DO_REALIZADOR[q.aula])
-      erros.push(`${onde}: aula fora do curso do Realizador (1–68).`)
+    if (q.aula < 1 || q.aula > 68) erros.push(`${onde}: aula fora do curso do Realizador (1–68).`)
+    if (!q.treino) erros.push(`${onde}: falta o jogo que treina a conta (o “Treinar”).`)
     if (!q.onde?.trim() || q.onde.length > 400) erros.push(`${onde}: falta o "Onde isso aparece".`)
     conferirFigura(q.figura, onde, erros)
     if (!olimpica)
@@ -448,7 +461,7 @@ function passos(prova: ProvaDoRealizador): Passo[] {
   prova.questoes.forEach((q, i) => {
     const learning = (sufixo: string, item: string) => ({
       skillKey: `realizador-aula-${nn(q.aula)}`,
-      problemFamilyKey: `${familia(prova.arquivo)}${sufixo}`,
+      problemFamilyKey: `${familia(prova.arquivo)}${trechoDoTreino(q.treino)}${sufixo}`,
       purpose: 'assessment',
       domain: 'common',
       sourceItemId: `exam.mo.realizador.${prova.arquivo}.${i + 1}${item}`,
@@ -672,7 +685,7 @@ function privado(entrada: (typeof PROVAS)[number]) {
       numero: i + 1,
       tema: q.tema,
       aula: q.aula,
-      jogo: JOGO_DA_AULA_DO_REALIZADOR[q.aula],
+      treino: q.treino,
       prompt: q.enunciado,
       onde: q.onde,
       ...(ehItens(q)

@@ -3,9 +3,18 @@ import {
   realizadorGames,
   visionarioGames,
 } from '@sistemazero/core/activity-games/arquiteto-financas'
+import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import IC from '../vila/icons.json'
 import { M, mil, model, num, pct, readData } from './arquiteto-calculos'
 import { usarEscalaDoJogo } from './escala-do-dinheiro'
+import {
+  faltaNaMesa,
+  manterValoresInteiros,
+  montarFala,
+  painelDoAcerto,
+  paraVoz,
+  pistaDaMesa,
+} from './fala-das-maiores'
 import { mountRealizador, realizadorStyles } from './realizador'
 import { mountVisionario, visionStyles } from './visionario'
 
@@ -180,6 +189,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     (vision ? visionStyles : '') +
     (realizador ? realizadorStyles : '') +
     '</style><div id="surface"><main id="trail" hidden></main><main id="play" hidden></main><dialog id="library"></dialog><div id="notice" role="status" hidden></div></div>'
+  manterValoresInteiros(root, life.signal)
   const frame = root.getElementById('surface')
   const field = host.screen === 'field'
   if (field) frame.classList.add('field')
@@ -200,6 +210,8 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   // O valor em reais sem o símbolo, na escala do jogo (as contas que dividem reais por reais).
   const reaisSemSimbolo = (x) => M(x).replace(/^-?R\$ /, (s) => (s.startsWith('-') ? '-' : ''))
   function equation() {
+    // O laboratório com conta própria já traz a conta por extenso.
+    if (m.propria) return [m.explain(S)]
     const [x, y] = m.values(S)
     const gap = (a, b) => M(a) + ' − ' + M(b) + ' = ' + M(a - b)
     switch (n) {
@@ -434,13 +446,20 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     $('library').showModal()
     $('library').scrollTop = 0
   }
+  const [quemEnvia, quemRecebe] = realizador ? ['Júlio', 'Helena'] : ['Dedé', 'Debinha']
   function pixView() {
     const d = $('library')
     d.setAttribute('aria-label', 'Simular Pix')
     d.innerHTML =
       '<div class="wordTitle">' +
       pic('phone') +
-      '<div><small>Contas fictícias · sem tarifa</small><h2 autofocus tabindex="-1">Simular Pix</h2></div></div><p>Acompanhe a mesma transferência nas duas contas. Depois, experimente devolver uma parte.</p><div id="twoway"></div><div class="pixControl"><label for="credit">Pix de Jo para Iara <output id="sent"></output></label><input id="credit" type="range" min="0" max="28" value="0"><label for="backVal">Devolução para Jo <output id="ref"></output></label><input id="backVal" type="range" min="0" value="0" max="28"></div><div class="pixSteps">' +
+      '<div><small>Contas fictícias · sem tarifa</small><h2 autofocus tabindex="-1">Simular Pix</h2></div></div><p>Acompanhe a mesma transferência nas duas contas. Depois, experimente devolver uma parte.</p><div id="twoway"></div><div class="pixControl"><label for="credit">Pix de ' +
+      quemEnvia +
+      ' para ' +
+      quemRecebe +
+      ' <output id="sent"></output></label><input id="credit" type="range" min="0" max="28" value="0"><label for="backVal">Devolução para ' +
+      quemEnvia +
+      ' <output id="ref"></output></label><input id="backVal" type="range" min="0" value="0" max="28"></div><div class="pixSteps">' +
       btn('transfer', 'Enviar R$ 28', 'example') +
       btn('payback', 'Devolver R$ 8', 'example') +
       btn('startPix', 'Zerar', 'example') +
@@ -465,9 +484,13 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     $('backVal').setAttribute('aria-valuetext', M(b))
     $('library').querySelector('[data-do=payback]').disabled = t < 8
     $('twoway').innerHTML =
-      '<div class="amounts"><b>Jo · ' +
+      '<div class="amounts"><b>' +
+      quemEnvia +
+      ' · ' +
       M(j) +
-      '</b><b>Iara · ' +
+      '</b><b>' +
+      quemRecebe +
+      ' · ' +
       M(i) +
       '</b></div><div class="bseg"><i style="width:' +
       j / 1.1 +
@@ -536,11 +559,9 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   const $ = (id) => root.getElementById(id),
     ico = (k) => IC[k].replace('<svg', '<svg aria-hidden="true"'),
     pic = (k, cl = '') => `<img alt="" draggable="false" class="pic ${cl}" src="${ART[k]}">`
-  const band = realizador
-    ? 'Educação Financeira · Realizador · Básico'
-    : vision
-      ? 'Educação Financeira · Visionário · Básico'
-      : 'Educação Financeira · Arquiteto · Básico'
+  const mapa = realizador ? 'realizador-basico' : vision ? 'visionario-basico' : 'arquiteto-basico'
+  /** O nome que a criança lê, com a matéria e a ordem. */
+  const nome = libraryLearnerName('educacao-financeira-' + mapa)
   const groups = [
     [1, 5, realizador ? 'Compras e contas' : vision ? 'Projeto e consumo' : 'Feira e consumo'],
     [6, 5, 'Metas e taxas'],
@@ -551,7 +572,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     [29, 5, 'Regras e prazos'],
     [34, 4, 'Emissão e proteção'],
     [38, 5, 'Carteiras e limites'],
-    [43, 6, 'Laboratórios'],
+    [43, 6, realizador ? 'Contratos e decisões' : 'Laboratórios'],
   ]
   const pages = ['Fundamentos', 'Aplicações'],
     levels = ['Explorar', 'Comparar', 'Argumentar']
@@ -560,29 +581,37 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   const title = (t) => `title="${t}" aria-label="${t}"`,
     range = (k) => Array.from({ length: k }, (_, i) => i),
     range3 = range(3)
+  // O passo que vem antes da segunda pergunta, só na terceira estrela do Realizador.
   function forwardMsg() {
-    if (realizador && r === 2) return tools.proofMessage()
-    return m.turn
-      ? 'Use o resultado do teste para decidir.'
-      : 'Agora, teste sua conclusão com uma mudança.'
+    return realizador && r === 2 ? tools.proofMessage() : ''
   }
-  function casesCard(done) {
-    const img = pic(DATA[n - 1][1])
+  // As duas decisões das fichas, com o que está escrito na ficha escolhida em cada linha.
+  function pairChoices() {
+    return m.visual.rows.map((row, i) => [row, m.visual.cards[S[i]].slice(1).join(' · ')])
+  }
+  // Na segunda pergunta, o caso continua à vista (24/12/2026): o enunciado, o que a pessoa decidiu e o
+  // resultado. Sem isso, a conta pedia números que já tinham saído da tela. A pergunta fica no balão.
+  function casesCard() {
+    const pair = m.kind === 'pair',
+      right = (t) => '<b>' + ico('Check') + t + '</b>',
+      text = (t) => '<p>' + t + '</p>'
     return (
       '<div class="evidenceFile resultFile"><div>' +
-      img +
+      pic(DATA[n - 1][1]) +
       '<strong>' +
-      (done ? 'Sua decisão' : 'Você descobriu') +
-      '</strong></div><p>' +
-      (done ? m.ask : m.evidence) +
-      '</p><b>' +
-      ico('Check') +
-      (done ? m.why : 'Montagem conferida') +
-      '</b></div>'
+      (pair ? 'Suas decisões' : 'O caso que você conferiu') +
+      '</strong></div>' +
+      text(m.q) +
+      (pair
+        ? pairChoices()
+            .map(([row, card]) => text(row) + right(card))
+            .join('') + text(m.evidence)
+        : right(m.evidence)) +
+      '</div>'
     )
   }
   function helpForReason() {
-    return m.turn ? m.cue : vocab[n][3]
+    return m.cue || vocab[n][3]
   }
   function announceRead(t) {
     const live = $('announce')
@@ -614,6 +643,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     timer,
     record = '',
     stage = 0
+  const fala = montarFala(() => ({ m, S, phase, reason, msg, tone, field }))
   const key = () => n + '-' + r,
     won = (j, i) => !!book.done[j + '-' + i],
     count = (j) => range3.filter((i) => won(j, i)).length
@@ -750,7 +780,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
         Math.max(4500, demoText().length * 85),
       )
     audioUI(true)
-    host.speak([texts].flat().filter(Boolean))
+    host.speak([texts].flat().filter(Boolean).map(paraVoz))
   }
   const jump = (j) => groups.findIndex(([a, c]) => j >= a && j < a + c) % 5
   function menu(t = tab) {
@@ -778,7 +808,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       total = Object.keys(book.done).length,
       ix = resume(focus)
     $('trail').innerHTML =
-      `<div class="mapTop">${btn('map', ico('ArrowLeft'), 'exitMap', title('Voltar às bibliotecas'))}<div><strong>${band}</strong><h1>Mapa de atividades</h1></div>
+      `<div class="mapTop">${btn('map', ico('ArrowLeft'), 'exitMap', title(host.exitLabel ?? 'Voltar às bibliotecas'))}<div><strong>${nome.label}</strong><h1>${nome.title}</h1></div>
  ${btn((suggest ? 'pathGo:' + book.route + ':' : 'enter:') + focus, pic('ztalk') + '<span>' + (count(focus) === 3 ? 'Rever' : suggest ? 'Continuar' : book.draft[focus + '-' + ix] || count(focus) ? 'Continuar' : 'Começar') + ' · ' + focus + '<br><b>' + DATA[focus - 1][0] + '</b></span>' + ico('ArrowRight'), '', 'id="goMap"')}
  <div class="score" aria-label="${total} de 144 estrelas"><span>★</span> ${total} / 144</div>
  ${btn('listen', ico('Volume2') + '<span>Ouvir</span>', 'mapAudio', title('Ouvir o mapa'))}</div>
@@ -853,6 +883,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
         phase = 'why'
         msg = forwardMsg()
         tone = 'ok'
+        fala.limpar()
       }
     }
     host.onRound?.(r)
@@ -864,6 +895,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     chosen = reason = -1
     phase = 'work'
     msg = tone = record = ''
+    fala.limpar()
     historyList = []
     S = m.init.slice()
     first = null
@@ -1009,6 +1041,12 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   function labView() {
     const [x, y] = m.values(S)
     let [out, desc, a, b] = m.read(S)
+    // Hoje ou depois?: o valor de cada mês é a resposta. Aparece ao conferir ou em "Ver cálculo" (25/12/2026).
+    const escondido = n === 26 && phase === 'work'
+    if (escondido) {
+      out = 'Valor justo na data futura · ?'
+      a = [a[0], 0, '?']
+    }
     const titleA = m.curve ? 'Mês a mês' : 'Ver cálculo'
     const cards = m.controls
       .map(({ label, values, img, show }, i) => {
@@ -1185,9 +1223,9 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
         '</b>' +
         ico('ArrowRight') +
         '<b>Mês 1<br>' +
-        M(210) +
+        (escondido ? '?' : M(210)) +
         '</b>' +
-        (r ? ico('ArrowRight') + '<b>Mês 2<br>' + M(220.5) + '</b>' : '') +
+        (r ? ico('ArrowRight') + '<b>Mês 2<br>' + (escondido ? '?' : M(220.5)) + '</b>' : '') +
         '</div>' +
         bars
     const body =
@@ -1205,19 +1243,21 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   function extraAdvice() {
     if (realizador && tools.proofDue()) return tools.taskR()
     if (m.kind === 'link') {
-      const index = marks.find((t) => t.startsWith('bilhete-'))
-      const i = index ? Number(index.split('-')[1]) : Math.max(0, S.indexOf(-1))
-      // A descrição da ficha certa entregava o bilhete (revisão de 22/12/2026).
-      return 'Bilhete ' + (i + 1) + ' · De que ele fala? Compare com a descrição de cada ficha.'
+      return fala.novaFrase([pistaDaMesa(m, S, marks), vocab[n][1]])
     }
-    if (phase === 'why') return msg === helpForReason() ? vocab[n][1] : helpForReason()
-    return msg === m.h ? (vocab[n][2] === m.h ? vocab[n][1] : vocab[n][2]) : m.h
+    return fala.novaFrase(
+      phase === 'why'
+        ? [helpForReason(), vocab[n][1]]
+        : [pistaDaMesa(m, S, marks), vocab[n][2], vocab[n][1]],
+    )
   }
   function progressHint() {
     if (phase !== 'work' || demo || tone !== 'warn') return
 
     for (const mark of marks) {
       const [type, index] = mark.split('-')
+      // Apontar a frase no primeiro erro entregava a resposta (25/12/2026).
+      if (type === 'frase' && fala.errosNaMesa() < 2) continue
       const button = {
         frase: '.report button',
         linha: '.pairlist>div',
@@ -1302,7 +1342,12 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
                   t +
                   '</span>',
                 bg(S[i]) +
-                  (vision && tone === 'warn' && marks.includes('frase-' + i) ? ' revisit' : ''),
+                  (vision &&
+                  tone === 'warn' &&
+                  marks.includes('frase-' + i) &&
+                  fala.errosNaMesa() > 1
+                    ? ' revisit'
+                    : ''),
                 pr(S[i]),
               ),
             )
@@ -1374,29 +1419,17 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       '</div>'
     )
   }
+  // Depois do acerto, a mesma tela da pergunta: o caso e, no Realizador, a evidência que ele registrou.
   function summary() {
-    if (realizador && r === 2 && tools.investigation() !== undefined)
-      return (
-        '<div class="recap proofResult"><div>' +
-        pic('paper') +
-        '<b>Evidência</b></div><p>' +
-        escapeText(tools.neededProof()) +
-        '</p><div>' +
-        pic('graph') +
-        '<b>Pergunta final</b></div><p>' +
-        m.ask +
-        '</p></div>'
-      )
     return (
-      '<div class="recap"><div>' +
-      pic(DATA[n - 1][1]) +
-      '<b>Antes</b></div><p>' +
-      m.q +
-      '</p><div>' +
-      pic('graph') +
-      '<b>Pergunta final</b></div><p>' +
-      m.ask +
-      '</p></div>'
+      evidence() +
+      (realizador && r === 2 && tools.investigation() !== undefined
+        ? '<div class="recap proofResult"><div>' +
+          pic('paper') +
+          '<b>Evidência</b></div><p>' +
+          escapeText(tools.neededProof()) +
+          '</p></div>'
+        : '')
     )
   }
   function compareNow() {
@@ -1455,30 +1488,28 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     const [board, extra] = bench(),
       [name] = DATA[n - 1],
       wonNow = phase === 'win',
-      isWhy = phase === 'why',
-      text = demo ? (innerWidth < 741 ? demoText() : m.q) : msg || (isWhy ? forwardMsg() : m.q)
+      isWhy = phase === 'why'
     const active = root.activeElement?.dataset?.do,
       scroll = $('play').scrollTop
     $('play').innerHTML = `<div class="top">
  ${btn('map', ico('ArrowLeft'), '', title('Voltar ao mapa') + ' id="back"')}
- <div class="identity"><span id="no">${n}</span><div class="labels"><span class="libraryName">${band}</span><h1>${name}</h1></div></div>
+ <div class="identity"><span id="no">${n}</span><div class="labels"><span class="libraryName">${nome.title}</span><h1>${name}</h1></div></div>
  <div id="progress"><div class="stars">${range3.map((i) => (i ? '<i></i>' : '') + btn('level:' + i, ico('Star'), (won(n, i) ? 'won ' : '') + (i === r ? 'current' : ''), title('Estrela ' + (i + 1) + ' · ' + levels[i] + (won(n, i) ? ' · conquistada' : '')) + (i === r ? ' aria-current="step"' : ''))).join('')}</div></div>
  ${btn('adult', ico(realizador ? 'CircleHelp' : 'Users'), '', title(realizador ? 'Como praticar' : 'Para a família') + ' id="adultButton"')}${btn('listen', ico('Volume2') + '<span>Ouvir</span>', '', title('Ouvir a atividade') + ' id="audio"')}</div>
- <div class="talk">${btn('prompt', pic(wonNow ? 'zwin' : tone === 'warn' ? 'zlook' : 'ztalk'), '', title('Ouvir a missão'))}<div id="speech" class="${tone}" aria-live="off"><span>${text}</span>${btn('voice', ico('Volume2'), '', title('Ouvir o Zappy') + ' id="readagain"')}</div></div>
- <article><div id="inside"><div id="work" data-phase="${phase}" ${!isWhy && (wonNow || demo) ? 'inert' : ''}>${isWhy ? evidence() : wonNow && m.turn ? casesCard(true) : wonNow && r === 2 ? summary() : board}</div>
- <div class="side"><div class="meta">${demo ? 'Exemplo · ' + (stage + 1) + ' de 4' : wonNow ? '★ Estrela conquistada' : isWhy ? (m.turn ? 'Decisão' : realizador ? (tools.proofDue() ? 'Verificar o caso' : 'Justificar') : 'E se…') : r + 1 + ' de 3 · ' + levels[r]}${!demo && !wonNow && !isWhy ? btn('demo', ico('Play') + ' Ver exemplo', 'example') : ''}</div>
- ${msg && phase === 'work' && m.kind !== 'link' ? '<div class="reminder">' + m.q + '</div>' : ''}
+ <div class="talk">${btn('prompt', pic(wonNow ? 'zwin' : tone === 'warn' ? 'zlook' : 'ztalk'), '', title('Ouvir a missão'))}<div id="speech" class="${tone}" aria-live="off">${demo ? '<span>' + (innerWidth < 741 ? demoText() : m.q) + '</span>' : fala.balao()}${btn('voice', ico('Volume2'), '', title('Ouvir o Zappy') + ' id="readagain"')}</div></div>
+ <article><div id="inside"><div id="work" data-phase="${phase}" ${!isWhy && (wonNow || demo) ? 'inert' : ''}>${isWhy ? evidence() : wonNow && fala.segunda() ? summary() : board}</div>
+ <div class="side"><div class="meta">${demo ? 'Exemplo · ' + (stage + 1) + ' de 4' : wonNow ? '★ Estrela conquistada' : isWhy ? (realizador && tools.proofDue() ? 'Verificar o caso' : 'Segunda pergunta') : r + 1 + ' de 3 · ' + levels[r]}${!demo && !wonNow && !isWhy ? btn('demo', ico('Play') + ' Ver exemplo', 'example') : ''}</div>
  ${
    demo
      ? demoPanel() + '<div class="demoDetail" inert>' + extra + '</div>'
      : isWhy && realizador && tools.proofDue()
        ? tools.proofPanel()
        : isWhy
-         ? `<h2>${m.ask || 'Como você explicaria o resultado?'}</h2><div class="choices">${reasons()
+         ? `<div class="choices" role="group" aria-label="${escapeText(m.ask).replaceAll('"', '&quot;')}">${reasons()
              .map((v, i) => btn('why:' + i, v, bg(reason === i), pr(reason === i)))
              .join('')}</div>`
          : wonNow
-           ? `<h2>${Object.keys(book.done).length === 144 ? 'Mapa completo · 144 estrelas!' : count(n) === 3 ? 'Atividade completa!' : realizador ? 'Etapa concluída' : 'Você conseguiu!'}</h2><div>${m.conclusion === m.success ? vocab[n][1] : m.conclusion || m.why}</div>${prediction(true) || (['link', 'race', 'trade'].includes(m.kind) || m.turn || r === 2 ? '' : extra)}${btn('map', ico('Map') + ' Voltar ao mapa', 'example')}`
+           ? `<h2>${Object.keys(book.done).length === 144 ? 'Mapa completo · 144 estrelas!' : count(n) === 3 ? 'Atividade completa!' : realizador ? 'Etapa concluída' : 'Você conseguiu!'}</h2><div>${painelDoAcerto(m, fala.segunda(), vocab[n][1])}</div>${prediction(true) || (['link', 'race', 'trade'].includes(m.kind) || m.turn || r === 2 ? '' : extra)}${btn('map', ico('Map') + ' Voltar ao mapa', 'example')}`
            : `<h2>${m.goal}</h2>${extra}${r === 1 && !record && !msg ? btn('forecastPage', ico('BookOpen') + (logbook().guess ? ' Rever previsão' : ' Fazer previsão'), 'example predict') : ''}${record && record !== snapshot() && !['review', 'link', 'ledger', 'pair', 'inspect'].includes(m.kind) ? '<small class="previous">Última tentativa · ' + record + '</small>' : ''}`
 }</div></div></article>
  <div class="bottom">${demo ? btn('endDemo', 'Minha vez ' + ico('ArrowRight'), 'primary', 'id="check"') : btn('words', ico('BookOpen') + '<span class="labText">Caderno</span>', '', title('Caderno de investigação') + ' id="notebook"') + btn('hint', ico('Lightbulb'), '', title('Dica') + ' id="bulb"') + btn('restart', ico('RotateCcw'), '', title('Recomeçar') + ' id="retry"') + (!wonNow ? btn('undo', ico('Undo2'), '', title(isWhy ? 'Rever montagem' : 'Desfazer') + (historyList.length || isWhy ? '' : ' disabled')) : '') + btn(wonNow ? 'next' : 'check', wonNow ? nextLabel() + ' ' + ico('ArrowRight') : ico('Check') + ' Conferir', 'primary ' + (wonNow ? 'passed' : ''), 'id="check"')}</div>`
@@ -1487,14 +1518,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       $('play').dataset.state = demo ? 'demo' : phase
       if (r === 2 && !demo && !wonNow)
         tools.investigate(phase === 'why' ? $('work') : $('play').querySelector('.side'))
-      if (
-        !demo &&
-        phase === 'work' &&
-        n === 1 &&
-        (!realizador || r !== 2) &&
-        !msg &&
-        !historyList.length
-      )
+      if (!demo && phase === 'work' && n === 1 && r !== 2 && !msg && !historyList.length)
         $('play')
           .querySelector('.side')
           .insertAdjacentHTML(
@@ -1582,7 +1606,8 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
         ? S.filter((v) => v !== -1).length + ' de 2 decisões registradas'
         : m.calc(S)
     }
-    if (isWhy && m.kind === 'lab' && (m.curve || m.table)) {
+    // Nos jogos 12 e 25 a segunda pergunta pede a própria conta que esse quadro mostra (25/12/2026).
+    if (isWhy && m.kind === 'lab' && (m.curve || m.table) && n !== 12 && n !== 25) {
       $('work').insertAdjacentHTML(
         'beforeend',
         btn('table', ico('BookOpen') + ' Consultar dados', 'example'),
@@ -1667,12 +1692,11 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     if (!demo)
       announceRead(
         realizador && tools.proofDue()
-          ? tools.taskR()
-          : phase === 'why'
-            ? (msg || '') + ' ' + m.ask
-            : phase === 'win'
-              ? msg + ' ' + m.conclusion
-              : msg || $('work').querySelector('.sumline')?.innerText || m.q,
+          ? m.ask + ' ' + tools.taskR()
+          : phase === 'work'
+            ? msg || $('work').querySelector('.sumline')?.innerText || m.q
+            : fala.anuncio() +
+              (phase === 'win' && m.conclusion !== fala.recado() ? ' ' + m.conclusion : ''),
       )
   }
   function nextLabel() {
@@ -1715,18 +1739,20 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   function check() {
     if (exploring) return enter(n, r)
     if (realizador && tools.proofDue()) return tools.openInquiry()
-    if (phase === 'why' && reason < 0) return feedback('Escolha uma explicação antes de conferir.')
-    if (m.kind === 'link' && S.includes(-1))
-      return feedback(
-        'Falta o bilhete ' + (S.indexOf(-1) + 1) + '. Toque na ficha e depois no bilhete.',
-      )
+    if (phase === 'why' && reason < 0) return feedback('Falta escolher uma resposta.')
+    if (phase === 'why' && fala.jaTestada(reason))
+      return feedback('Essa resposta você já testou. Escolha outra.')
+    const falta = phase === 'work' && (!field || m.kind === 'link') && faltaNaMesa(m, S)
+    if (falta) {
+      marks = []
+      return feedback(falta)
+    }
     if (field) {
       phase = 'why'
       save()
       paint()
       return
     }
-    if (same(S, m.init)) return feedback(m.goal)
     return transact(async () => {
       clearTimeout(delay)
       await queue.catch(() => {})
@@ -1743,18 +1769,21 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
         result(reply.feedback)
         return feedback(m.success, 'ok')
       }
-      const message = escapeText(reply.feedback || m.h)
+      const [engano, passo] = escapeText(reply.feedback || m.h).split('\n')
       if (marks.includes('justificar')) {
         phase = 'why'
+        fala.limpar()
         save()
-        return feedback(realizador && r === 2 ? forwardMsg() : message, 'ok')
+        return feedback(forwardMsg(), 'ok')
       }
-      if (!marks.includes('justificativa')) {
-        phase = 'work'
-        reason = -1
-        record = snapshot()
-      }
-      feedback(message)
+      // Marca `parte-certa`: a resposta está guardada e falta um passo. Não é engano.
+      if (marks.includes('parte-certa')) return feedback(engano, 'hinting')
+      if (marks.includes('justificativa'))
+        return feedback(fala.erroNaSegunda(reason, engano, helpForReason()))
+      phase = 'work'
+      reason = -1
+      record = snapshot()
+      feedback(fala.erroNaMesa(engano, passo, [pistaDaMesa(m, S, marks), vocab[n][2]]))
     })
   }
   function change([a, i, j]) {
@@ -2248,7 +2277,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       if (a === 'voice' || a === 'listen' || a === 'prompt') return say(demoText())
     }
     if (realizador && ['listen', 'prompt', 'voice'].includes(a) && tools.proofDue())
-      return say([forwardMsg(), tools.taskR()])
+      return say([...fala.partes(), tools.taskR()])
     if (a === 'listen') {
       if (!$('trail').hidden)
         return say(
@@ -2259,36 +2288,30 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       return say(
         phase === 'why'
           ? [
-              ...(m.turn ? [m.evidence] : [m.q, ...m.visual.items.filter((_, i) => S[i])]),
-              m.ask || 'Como você explicaria o resultado?',
+              m.q,
+              ...(m.turn
+                ? [...(m.kind === 'pair' ? pairChoices().flat() : []), m.evidence]
+                : m.visual.items.filter((_, i) => S[i])),
+              m.ask,
               ...reasons(),
+              msg,
             ]
           : phase === 'win'
             ? [
-                ...(m.turn
-                  ? [m.ask, m.why, m.result]
-                  : r === 2
-                    ? [m.ask, m.why]
-                    : [...new Set([m.success, m.conclusion])]),
+                ...new Set([...fala.partes(), painelDoAcerto(m, fala.segunda(), vocab[n][1])]),
                 ...(r === 1 && logbook().guess ? [m.detail] : []),
               ]
-            : [m.q, m.goal, ...readData(m, S)],
+            : [
+                m.q,
+                m.goal,
+                // Hoje ou depois?: a diferença entregaria o valor que falta descobrir.
+                ...readData(m, S).slice(0, n === 26 ? -2 : undefined),
+                msg,
+              ],
       )
     }
     if (a === 'voice' || a === 'prompt')
-      return say(
-        a === 'prompt'
-          ? phase === 'why'
-            ? m.ask
-            : phase === 'win'
-              ? m.turn
-                ? m.result
-                : r === 2
-                  ? m.why
-                  : m.success
-              : m.q
-          : msg || m.q,
-      )
+      return say(a === 'prompt' ? fala.pergunta() : fala.partes())
     if (a === 'endDemo') return endDemo(true)
     if (a === 'againDemo') {
       const voice = narrated
@@ -2388,8 +2411,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     }
     if (a === 'why') {
       reason = i
-      msg = 'Confira sua escolha com os dados do caso.'
-      tone = ''
+      msg = tone = ''
       save()
       paint()
       return

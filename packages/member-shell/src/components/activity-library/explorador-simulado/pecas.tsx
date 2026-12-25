@@ -110,38 +110,78 @@ export type Ponto = Readonly<{
   inicioDeTrecho: boolean
 }>
 
-function Pontos({ pontos, retrato }: Readonly<{ pontos: readonly Ponto[]; retrato: boolean }>) {
+function Pontos({
+  pontos,
+  retrato,
+  onPonto,
+}: Readonly<{
+  pontos: readonly Ponto[]
+  retrato: boolean
+  /** Voltar a uma questão que já passou. */
+  onPonto?: (i: number) => void
+}>) {
+  const atual = pontos.findIndex((p) => p.atual)
   const muitos = pontos.length > 15
   const tamanho = retrato ? (muitos ? 6 : 8) : muitos ? 12 : 16
+  const vao = retrato ? 3 : 6
+  // A área do toque é maior do que a bolinha: vai até a do lado e sobra em cima e embaixo.
+  const toque = retrato ? 36 : 44
   return (
     <>
-      {pontos.map((p, i) => (
-        <span
-          // A ordem das questões não muda: o índice é a identidade do ponto.
-          // biome-ignore lint/suspicious/noArrayIndexKey: posição fixa
-          key={i}
-          style={{
-            width: tamanho,
-            height: tamanho,
-            flex: 'none',
-            borderRadius: '50%',
-            marginLeft: p.inicioDeTrecho ? (retrato ? 5 : 10) : 0,
-            background:
-              p.estado === 'respondida'
-                ? T.azul
-                : p.estado === 'certa'
-                  ? T.verde
-                  : p.estado === 'errada'
-                    ? T.vermelhoClaro
-                    : '#fff',
-            boxShadow: p.atual
-              ? `0 0 0 3px ${T.tinta}`
-              : p.estado === 'pulada'
-                ? `inset 0 0 0 2px ${T.laranja}`
-                : `inset 0 0 0 2px ${T.linha}`,
-          }}
-        />
-      ))}
+      {pontos.map((p, i) => {
+        const espaco = p.inicioDeTrecho ? (retrato ? 5 : 10) : 0
+        const ponto: CSSProperties = {
+          width: tamanho,
+          height: tamanho,
+          flex: 'none',
+          borderRadius: '50%',
+          background:
+            p.estado === 'respondida'
+              ? T.azul
+              : p.estado === 'certa'
+                ? T.verde
+                : p.estado === 'errada'
+                  ? T.vermelhoClaro
+                  : '#fff',
+          boxShadow: p.atual
+            ? `0 0 0 3px ${T.tinta}`
+            : p.estado === 'pulada'
+              ? `inset 0 0 0 2px ${T.laranja}`
+              : `inset 0 0 0 2px ${T.linha}`,
+        }
+        // Já passou por ela: a bolinha volta para a questão.
+        if (onPonto && i < atual)
+          return (
+            <button
+              // A ordem das questões não muda: o índice é a identidade do ponto.
+              // biome-ignore lint/suspicious/noArrayIndexKey: posição fixa
+              key={i}
+              type="button"
+              aria-label={`Voltar à questão ${i + 1}`}
+              onClick={() => onPonto(i)}
+              className="grid shrink-0 cursor-pointer place-items-center"
+              style={{
+                width: tamanho + vao,
+                height: toque,
+                margin: `${(tamanho - toque) / 2}px ${-vao / 2}px`,
+                marginLeft: espaco - vao / 2,
+                border: 0,
+                padding: 0,
+                background: 'transparent',
+              }}
+            >
+              <span aria-hidden="true" style={ponto} />
+            </button>
+          )
+        return (
+          <span
+            // biome-ignore lint/suspicious/noArrayIndexKey: posição fixa
+            key={i}
+            aria-hidden="true"
+            style={{ ...ponto, marginLeft: espaco }}
+          />
+        )
+      })}
     </>
   )
 }
@@ -182,6 +222,7 @@ export function BarraDoSimulado({
   contador,
   contadorLongo,
   pontos,
+  onPonto,
   ouvir,
   ouvirChave,
   onOuvir,
@@ -195,6 +236,8 @@ export function BarraDoSimulado({
   contador: string | null
   contadorLongo: string
   pontos: readonly Ponto[]
+  /** Tocar na bolinha de uma questão que já passou volta para ela. */
+  onPonto?: (i: number) => void
   ouvir: readonly string[]
   ouvirChave: string
   /** Cada toque que PEDE a leitura (não o que para nem o que chega carregando). */
@@ -259,8 +302,8 @@ export function BarraDoSimulado({
           >
             {titulo}
           </span>
-          <div aria-hidden="true" className="flex flex-1 items-center justify-end gap-[3px]">
-            <Pontos pontos={pontos} retrato />
+          <div className="flex flex-1 items-center justify-end gap-[3px]">
+            <Pontos pontos={pontos} retrato onPonto={onPonto} />
           </div>
         </div>
       </div>
@@ -284,7 +327,7 @@ export function BarraDoSimulado({
       </div>
       <div className="flex-1" />
       <div
-        role="img"
+        role="group"
         aria-label={contadorLongo}
         className="flex flex-wrap items-center gap-[6px]"
         style={{
@@ -294,7 +337,7 @@ export function BarraDoSimulado({
           boxShadow: `0 0 0 2px ${T.linha}`,
         }}
       >
-        <Pontos pontos={pontos} retrato={false} />
+        <Pontos pontos={pontos} retrato={false} onPonto={onPonto} />
       </div>
       {botaoOuvir}
     </div>

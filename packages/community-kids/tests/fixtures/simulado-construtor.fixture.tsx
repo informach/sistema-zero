@@ -85,15 +85,80 @@ const certa = (i: number) => {
 }
 const errada = (i: number) => ['a', 'b', 'c', 'd', 'e'].find((id) => id !== certa(i)) as string
 
-// A biblioteca do Básico do Construtor que a criança alcança (os 120 títulos do mapa).
+// A biblioteca do Básico do Construtor que a criança alcança: as 120 partidas do mapa, pela identidade
+// (o nome da partida é da criança e pode mudar).
 const BASICO = '7d000000-0000-4000-8000-000000000001'
-const titulos = [...new Set(casos.map((c) => c.atividade))]
+const partidas = [...new Map(casos.map((c) => [c.id, c.atividade]))]
 const pagina = <T,>(items: T[]) => ({ items, nextCursor: null, hasMore: false })
-const atividade = (n: number) => `7b000000-0000-4000-8000-${String(n).padStart(12, '0')}`
+
+// A segunda prova: outra forma da mesma atividade.
+const PRIMEIRA = publicacao.variants[0]?.id as string
+const SEGUNDA = '7c000000-0000-4000-8000-000000000002'
+const NOVA = '7c000000-0000-4000-8000-000000000003'
+const umaForma = [{ id: PRIMEIRA, title: 'Simulado' }]
+const duasFormas = [...umaForma, { id: SEGUNDA, title: 'Segunda prova' }]
+type Feita = { attemptId: string; state: string; variantId?: string }
+
+/** A ficha, o histórico e o começo de uma prova com as formas dadas. */
+function bffDaFicha(feitas: Feita[], formas = umaForma) {
+  return ({ url, method }: Call) => {
+    if (url.startsWith('/api/bibliotecas/fichas/'))
+      return Response.json({
+        activityId: PLAYER_IDS.activity,
+        libraryId: PLAYER_IDS.library,
+        libraryAccess: {
+          libraryId: PLAYER_IDS.library,
+          title: 'Avaliação reservada · Mirim 2 · 1ª fase',
+          description: '',
+          libraryLicenseId: PLAYER_IDS.license,
+        },
+        revisionId: PLAYER_IDS.revision,
+        current: true,
+        withdrawn: false,
+        variants: formas,
+        content: tentativaDoSimulado(publicacao).view().content,
+      })
+    if (url.startsWith('/api/bibliotecas/tentativas?'))
+      return Response.json(
+        feitas.map((feita) => ({
+          variantId: PRIMEIRA,
+          ...feita,
+          activityId: PLAYER_IDS.activity,
+          libraryId: PLAYER_IDS.library,
+          activityTitle: publicacao.title,
+          sharedSessionId: null,
+          updatedAt: '2027-02-01T13:00:00.000Z',
+        })),
+      )
+    if (url === '/api/bibliotecas/tentativas' && method === 'POST') {
+      const view = tentativaDoSimulado(publicacao).view()
+      return Response.json({ ...view, attempt: { ...view.attempt, id: NOVA } })
+    }
+    return null
+  }
+}
+const comecou = (calls: Call[]) =>
+  calls.flatMap((c) =>
+    c.method === 'POST' && c.url === '/api/bibliotecas/tentativas'
+      ? [(c.body as { variantId: string }).variantId]
+      : [],
+  )
+async function esperarIda() {
+  for (let i = 0; i < 40 && !pushes.length; i++) await new Promise((ok) => setTimeout(ok, 5))
+  return pushes
+}
 
 /** O BFF de mentira sobre a tentativa em memória (as regras da prova do Members). */
-function bffDa(tentativa: ReturnType<typeof tentativaDoSimulado>) {
-  return network(async ({ url, method, body }) => {
+function bffDa(
+  tentativa: ReturnType<typeof tentativaDoSimulado>,
+  feitas: Feita[] = [],
+  formas = umaForma,
+) {
+  const daFicha = bffDaFicha(feitas, formas)
+  return network(async (call) => {
+    const { url, method, body } = call
+    const ficha = daFicha(call)
+    if (ficha) return ficha
     if (url.startsWith('/api/bibliotecas?'))
       return Response.json({
         libraries: pagina([
@@ -109,11 +174,13 @@ function bffDa(tentativa: ReturnType<typeof tentativaDoSimulado>) {
     if (url.startsWith(`/api/bibliotecas/acervo/${BASICO}`)) {
       // De 20 em 20, como o BFF; o cursor aponta a última atividade da página.
       const depois = new URL(url, 'http://kids').searchParams.get('after')
-      const inicio = depois ? Number((JSON.parse(depois) as { id: string }).id.slice(-12)) : 0
-      const fim = inicio + 20 >= titulos.length
+      const inicio = depois
+        ? partidas.findIndex(([id]) => id === (JSON.parse(depois) as { id: string }).id) + 1
+        : 0
+      const fim = inicio + 20 >= partidas.length
       return Response.json({
-        items: titulos.slice(inicio, inicio + 20).map((title, k) => ({
-          activityId: atividade(inicio + k + 1),
+        items: partidas.slice(inicio, inicio + 20).map(([activityId, title], k) => ({
+          activityId,
           revisionId: '7e000000-0000-4000-8000-000000000001',
           number: inicio + k + 1,
           title,
@@ -127,7 +194,7 @@ function bffDa(tentativa: ReturnType<typeof tentativaDoSimulado>) {
               kind: 'activities',
               libraryId: BASICO,
               createdAt: '2026-12-15T00:00:00.000000Z',
-              id: atividade(inicio + 20),
+              id: partidas[inicio + 19]?.[0],
             },
         hasMore: !fim,
       })
@@ -189,40 +256,9 @@ test('entregue abre no resultado; a correção leva ao mapa do Básico do Constr
   expect(pushes).toEqual([`/bibliotecas/${BASICO}?jogo=18`])
 })
 
-function ficha(attempts: { attemptId: string; state: string }[]) {
-  const variante = publicacao.variants[0]
-  const view = tentativaDoSimulado(publicacao).view()
-  return network(({ url, method }) => {
-    if (url.startsWith('/api/bibliotecas/fichas/'))
-      return Response.json({
-        activityId: PLAYER_IDS.activity,
-        libraryId: PLAYER_IDS.library,
-        libraryAccess: {
-          libraryId: PLAYER_IDS.library,
-          title: 'Avaliação reservada · Mirim 2 · 1ª fase',
-          description: '',
-          libraryLicenseId: PLAYER_IDS.license,
-        },
-        revisionId: PLAYER_IDS.revision,
-        withdrawn: false,
-        variants: [{ id: variante?.id, title: variante?.title }],
-        content: view.content,
-      })
-    if (url.startsWith('/api/bibliotecas/tentativas?'))
-      return Response.json(
-        attempts.map((a) => ({
-          ...a,
-          activityId: PLAYER_IDS.activity,
-          libraryId: PLAYER_IDS.library,
-          activityTitle: publicacao.title,
-          sharedSessionId: null,
-          updatedAt: '2027-02-01T13:00:00.000Z',
-        })),
-      )
-    if (url === '/api/bibliotecas/tentativas' && method === 'POST')
-      return Response.json({ attempt: { id: PLAYER_IDS.attempt } })
-    return Response.json({}, { status: 404 })
-  })
+function ficha(feitas: Feita[], formas = umaForma) {
+  const responder = bffDaFicha(feitas, formas)
+  return network((call) => responder(call) ?? Response.json({}, { status: 404 }))
 }
 const props = {
   subjectKey: 'child',
@@ -237,16 +273,81 @@ test('a ficha é a abertura do Construtor: Começar cria a tentativa e abre já 
   expect(await screen.findByText('Hoje é dia de simulado')).toBeTruthy()
   expect(screen.getByText('Simulado do Construtor')).toBeTruthy()
   fireEvent.click(screen.getByRole('button', { name: 'Começar' }))
-  for (let i = 0; i < 20 && !pushes.length; i++) await new Promise((ok) => setTimeout(ok, 5))
-  expect(calls.some((c) => c.method === 'POST' && c.url === '/api/bibliotecas/tentativas')).toBe(
-    true,
-  )
-  expect(pushes).toEqual([`/bibliotecas/tentativa/${PLAYER_IDS.attempt}?rodada=1`])
+  expect(await esperarIda()).toEqual([`/bibliotecas/tentativa/${NOVA}?rodada=1`])
+  expect(comecou(calls)).toEqual([PRIMEIRA])
 })
 
-test('a ficha da prova entregue leva ao resultado', async () => {
-  ficha([{ attemptId: PLAYER_IDS.attempt, state: 'completed' }])
+test('a ficha da prova entregue leva ao resultado; com uma forma só, o segundo botão é Fazer de novo', async () => {
+  const calls = ficha([{ attemptId: PLAYER_IDS.attempt, state: 'completed' }])
   render(<ActivitySheet {...props} />)
-  fireEvent.click(await screen.findByRole('button', { name: 'Ver o resultado' }))
+  const ver = await screen.findByRole('button', { name: 'Ver o resultado' })
+  expect(calls.some((c) => c.url.endsWith(`?activityId=${PLAYER_IDS.activity}&history=true`))).toBe(
+    true,
+  )
+  expect(screen.queryByRole('button', { name: 'Fazer outra prova' })).toBeNull()
+  expect(screen.getByRole('button', { name: 'Fazer de novo' })).toBeTruthy()
+  fireEvent.click(ver)
   expect(pushes).toEqual([`/bibliotecas/tentativa/${PLAYER_IDS.attempt}`])
+})
+
+test('duas formas: Começar abre a primeira, sem lista para escolher', async () => {
+  const calls = ficha([], duasFormas)
+  render(<ActivitySheet {...props} />)
+  expect(await screen.findByText('Hoje é dia de simulado')).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Fazer outra prova' })).toBeNull()
+  expect(screen.queryByText('Segunda prova')).toBeNull()
+  fireEvent.click(screen.getByRole('button', { name: 'Começar' }))
+  expect(await esperarIda()).toEqual([`/bibliotecas/tentativa/${NOVA}?rodada=1`])
+  expect(comecou(calls)).toEqual([PRIMEIRA])
+})
+
+for (const [nome, feitas, esperada] of [
+  ['a primeira entregue: abre a segunda', [PRIMEIRA], SEGUNDA],
+  ['as duas feitas, a segunda por último: abre a primeira', [SEGUNDA, PRIMEIRA], PRIMEIRA],
+  ['as duas feitas, a primeira por último: abre a segunda', [PRIMEIRA, SEGUNDA], SEGUNDA],
+] as const)
+  test(`Fazer outra prova na ficha · ${nome}`, async () => {
+    const calls = ficha(
+      feitas.map((variantId, i) => ({
+        attemptId: `7a000000-0000-4000-8000-00000000000${i + 1}`,
+        state: 'completed',
+        variantId,
+      })),
+      duasFormas,
+    )
+    render(<ActivitySheet {...props} />)
+    expect(await screen.findByRole('button', { name: 'Ver o resultado' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Fazer outra prova' }))
+    expect(await esperarIda()).toEqual([`/bibliotecas/tentativa/${NOVA}?rodada=1`])
+    expect(comecou(calls)).toEqual([esperada])
+  })
+
+test('com a segunda aberta, a ficha só continua a segunda', async () => {
+  const calls = ficha(
+    [
+      { attemptId: PLAYER_IDS.attempt, state: 'paused', variantId: SEGUNDA },
+      { attemptId: NOVA, state: 'completed' },
+    ],
+    duasFormas,
+  )
+  render(<ActivitySheet {...props} />)
+  const continuar = await screen.findByRole('button', { name: 'Continuar' })
+  for (const name of ['Ver o resultado', 'Fazer outra prova', 'Começar'])
+    expect(screen.queryByRole('button', { name })).toBeNull()
+  fireEvent.click(continuar)
+  expect(await esperarIda()).toEqual([`/bibliotecas/tentativa/${PLAYER_IDS.attempt}?rodada=1`])
+  expect(comecou(calls)).toEqual([])
+})
+
+test('Fazer outra prova no fim do resultado', async () => {
+  const respostas = [certa(0), '89', null, errada(3), null, certa(5)]
+  const feita = [{ attemptId: PLAYER_IDS.attempt, state: 'completed' }]
+  const entregue = () =>
+    tentativaDoSimulado(publicacao, { attemptId: PLAYER_IDS.attempt, respostas })
+  const calls = bffDa(entregue(), feita, duasFormas)
+  render(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
+  expect(await screen.findByText('Você entregou o simulado')).toBeTruthy()
+  fireEvent.click(await screen.findByRole('button', { name: 'Fazer outra prova' }))
+  expect(await esperarIda()).toEqual([`/bibliotecas/tentativa/${NOVA}?rodada=1`])
+  expect(comecou(calls)).toEqual([SEGUNDA])
 })

@@ -1,0 +1,1 @@
+[engaging, conversational voice] Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 15. Na primeira linha já estão 8 e 1. Que número falta?

@@ -36,6 +36,12 @@ import {
 } from '@/lib/activity-library'
 import { ErrorNote } from './activity-fields'
 import { ActivityManifestImport } from './activity-manifest-import'
+import {
+  LearnerNameFields,
+  learnerNameDraft,
+  learnerNameOf,
+  learnerNameProblem,
+} from './learner-name-fields'
 
 const SLUG = /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/
 
@@ -111,6 +117,9 @@ export function LibrariesList({
                   >
                     {library.title}
                   </button>
+                  {library.learner ? (
+                    <span className="block text-sm">{library.learner.title}</span>
+                  ) : null}
                   <span className="block text-xs text-muted-foreground">{library.slug}</span>
                 </TableCell>
                 <TableCell>
@@ -144,6 +153,7 @@ function NewLibraryForm({
   const [trailBadge, setTrailBadge] = useState<string | null>(null)
   const [description, setDescription] = useState('')
   const [curriculumFramework, setFramework] = useState('')
+  const [learner, setLearner] = useState(learnerNameDraft(null))
   const [busy, setBusy] = useState(false)
   const [failure, setFailure] = useState<{
     message: string
@@ -161,7 +171,8 @@ function NewLibraryForm({
     title.trim().length >= 3 &&
     effectiveSlug.length >= 2 &&
     slugProblem === undefined &&
-    frameworkProblem === undefined
+    frameworkProblem === undefined &&
+    learnerNameProblem(learner) === undefined
 
   async function submit(event: React.FormEvent) {
     event.preventDefault()
@@ -171,6 +182,7 @@ function NewLibraryForm({
       trailBadge,
       description: description.trim(),
       curriculumFramework: curriculumFramework.trim() || null,
+      learner: learnerNameOf(learner),
     }
     setBusy(true)
     setFailure(null)
@@ -219,6 +231,7 @@ function NewLibraryForm({
               }}
             />
           </Field>
+          <LearnerNameFields id="library" value={learner} onChange={setLearner} disabled={busy} />
           <Field label="Descrição" htmlFor="library-description" className="sm:col-span-2">
             <Textarea
               id="library-description"

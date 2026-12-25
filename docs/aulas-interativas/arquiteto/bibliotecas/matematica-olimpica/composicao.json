@@ -4,7 +4,7 @@
     "faixa": "arquiteto",
     "dificuldade": "basic",
     "existentes": 17,
-    "novas": 161,
+    "novas": 178,
     "atividades": [
       {
         "namespace": "informach.missao-saber.acervo",
@@ -720,6 +720,74 @@
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.decimal.basic.5"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.igualdade.basic.5"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.multiplicar-decompor.basic.5"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.mdc.basic.5"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.medidas-unidades.basic.5"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.porcentagem.basic.5"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.proporcao.basic.5"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.proporcao.basic.6"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.semelhanca.basic.5"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.sistemas.basic.5"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.funcao.basic.5"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.potencias.basic.5"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.paridade.basic.5"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.gavetas.basic.5"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.combinatoria.basic.5"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.probabilidade.basic.5"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.angulos.basic.5"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
         "key": "mo.arquiteto.oficina-pecas.basic"
       }
     ],
@@ -729,7 +797,8 @@
       "matematica-arquiteto-basico-03.json",
       "matematica-arquiteto-basico-04.json",
       "matematica-arquiteto-basico-05.json",
-      "matematica-arquiteto-basico-06.json"
+      "matematica-arquiteto-basico-06.json",
+      "matematica-arquiteto-basico-07.json"
     ],
     "experienciasNovas": 1
   },
@@ -1721,7 +1790,7 @@
     "faixa": "arquiteto",
     "dificuldade": "advanced",
     "existentes": 48,
-    "novas": 89,
+    "novas": 125,
     "atividades": [
       {
         "namespace": "informach.missao-saber.acervo",
@@ -2273,6 +2342,150 @@
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.polinomio.advanced.5"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.extremos.advanced.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.porcentagem.advanced.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.porcentagem.advanced.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.porcentagem.advanced.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.dados.advanced.5"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.extremos.advanced.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.angulos.advanced.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.angulos.advanced.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.semelhanca.advanced.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.semelhanca.advanced.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.semelhanca.advanced.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.semelhanca.advanced.5"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.circulo.advanced.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.area.advanced.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.area.advanced.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.area.advanced.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.circulo.advanced.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.circulo.advanced.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.circulo.advanced.5"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.espacial.advanced.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.espacial.advanced.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.espacial.advanced.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.espacial.advanced.5"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.espacial.advanced.6"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.espacial.advanced.7"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.espacial.advanced.8"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.cubos.advanced.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.cubos.advanced.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.cubos.advanced.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.cubos.advanced.5"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.cubos.advanced.6"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.cubos.advanced.7"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.cubos.advanced.8"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.cubos.advanced.9"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.pitagoras.advanced.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
         "key": "mo.arquiteto.oficina-pecas.advanced"
       }
     ],
@@ -2280,7 +2493,8 @@
       "matematica-arquiteto-avancado-01.json",
       "matematica-arquiteto-avancado-02.json",
       "matematica-arquiteto-avancado-03.json",
-      "matematica-arquiteto-avancado-04.json"
+      "matematica-arquiteto-avancado-04.json",
+      "matematica-arquiteto-avancado-05.json"
     ],
     "experienciasNovas": 1
   }

@@ -32,6 +32,13 @@ export interface ResolvedRoomOrigin {
    */
   readonly title?: string | null
   /**
+   * As extensões instaladas no projeto conferido (`installedExtensions[].id`), lidas pela fonte na
+   * cópia que o servidor compilou. A regra de abrir as recebe (prova da staging de 25/12/2026: quem
+   * ainda vai ganhar a extensão no editor não abre sala com ela). Ausente: a fonte não tem projeto
+   * (as publicações de teste).
+   */
+  readonly extensions?: readonly string[]
+  /**
    * Multiplayer na escola: a turma de agora do aluno que a fonte do rascunho da aula perguntou
    * antes de ler a cópia. A regra de abrir usa a MESMA resposta (uma consulta só por abertura).
    */

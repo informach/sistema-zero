@@ -14,6 +14,7 @@ import {
   type ActivityVariantStudio,
   activityLevelsLabel,
 } from '@sistemazero/core/activity-library'
+import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import { Button } from '@sistemazero/ui/button'
 import { ArrowRight, Star, Trophy } from 'lucide-react'
 import {
@@ -476,7 +477,7 @@ export function ActivityPlayer({
     return (
       <section className="flex flex-col gap-4" aria-labelledby="atividade-titulo">
         <h1 id="atividade-titulo" className="sr-only">
-          {view.activityTitle}
+          {activityLearnerTitle(view.activityTitle)}
         </h1>
         {faisca.finish(view, {
           busy,
@@ -500,10 +501,10 @@ export function ActivityPlayer({
       {faisca ? (
         <>
           <h1 id="atividade-titulo" className="sr-only">
-            {view.activityTitle}
+            {activityLearnerTitle(view.activityTitle)}
           </h1>
           <FaiscaGameBar
-            title={view.activityTitle}
+            title={activityLearnerTitle(view.activityTitle)}
             stop={faisca.stop}
             exitLabel={faisca.exitLabel}
             onExit={() => setPanel('sair')}
@@ -530,7 +531,7 @@ export function ActivityPlayer({
                   : 'text-2xl font-semibold'
               }
             >
-              {view.activityTitle}
+              {activityLearnerTitle(view.activityTitle)}
             </h1>
             {subtitle ? <p className="text-sm text-muted-foreground">{subtitle}</p> : null}
           </div>
@@ -827,7 +828,7 @@ export function ActivityPlayer({
                 <PlayStage
                   key={`${attempt.id}:${step.id}:${projectStepId}:${latest.revision}`}
                   project={playProject}
-                  title={view.activityTitle}
+                  title={activityLearnerTitle(view.activityTitle)}
                   onRoundPlayed={recordPlayFromGame}
                 />
               ) : (

@@ -2,6 +2,10 @@
 
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
 import type { ActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
+import type {
+  AcaoDaProva,
+  AcharOutraProva,
+} from '@sistemazero/member-shell/components/activity-library/explorador-simulado/outra-prova'
 import {
   AberturaDoSimulado,
   SimuladoDoExplorador,
@@ -9,7 +13,7 @@ import {
 import { useRouter } from 'next/navigation'
 import type { CSSProperties, ReactNode } from 'react'
 import { FaiscaTelaDeJogo } from '@/components/kids/faisca/faisca-jogos'
-import { jogosDoExploradorBasico } from '@/lib/simulado-treino'
+import { jogosDeComputacao, jogosDeMatematica, missoesDeFinancas } from '@/lib/simulado-treino'
 
 /** O azul do Explorador do protótipo do simulado (fundo #dde7fb). */
 const CORES = {
@@ -30,11 +34,14 @@ export function SimuladoNaTentativa({
   api,
   back,
   pularAbertura,
+  outraProva,
 }: {
   initial: ActivityPlayerView
   api: ActivityPlayerApi
   back: string
   pularAbertura: boolean
+  /** O segundo botão do resultado: "Fazer de novo" ou "Fazer outra prova". */
+  outraProva?: AcharOutraProva
 }) {
   const router = useRouter()
   return (
@@ -45,8 +52,15 @@ export function SimuladoNaTentativa({
         api={api}
         pularAbertura={pularAbertura}
         onSair={() => router.push(back)}
-        treinos={jogosDoExploradorBasico}
+        treinos={(prova) =>
+          prova.computacao
+            ? jogosDeComputacao('explorador')
+            : prova.financas
+              ? missoesDeFinancas('explorador')
+              : jogosDeMatematica('explorador', prova.niveis)
+        }
         abrirTreino={(href) => router.push(href)}
+        outraProva={outraProva}
       />
     </TelaDoSimulado>
   )
@@ -56,11 +70,13 @@ export function SimuladoNaTentativa({
 export function SimuladoNaFicha({
   content,
   acao,
+  outraProva,
   mensagem,
   back,
 }: {
   content: ActivityPlayerView['content']
-  acao: { rotulo: string; onClick: () => void; disabled?: boolean } | null
+  acao: AcaoDaProva | null
+  outraProva?: AcaoDaProva | null
   mensagem: string | null
   back: string
 }) {
@@ -70,6 +86,7 @@ export function SimuladoNaFicha({
       <AberturaDoSimulado
         content={content}
         acao={acao}
+        outraProva={outraProva}
         mensagem={mensagem}
         onSair={() => router.push(back)}
       />

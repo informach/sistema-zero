@@ -118,6 +118,22 @@ export const xconcordou = (
   after: Readonly<{ veredito?: 'certo' | 'errado' | null }>,
 ) => after.veredito === 'certo' && before.veredito !== 'certo'
 
+/** O que pedir a quem mexe no material antes de responder à placa, com as palavras dos botões. */
+export const exploradorPrimeiroAPlaca = (placa: Readonly<{ sim?: string }> | undefined) =>
+  placa?.sim ? 'Primeiro diga: vale sempre ou não vale?' : 'Primeiro diga: está certo ou não está?'
+/** A solução da placa com a fala verdadeira: “Está certo” acerta a primeira parte da rodada. */
+export const xfalaCerta = z.literal(true).optional()
+/** Concordou com uma fala verdadeira: é avanço, não engano (falta mostrar no material). */
+export const EXPLORADOR_PLACA_CERTA = 'placa-certa'
+/** O recado de “Está certo”. Com a fala verdadeira, a marca diz à tela que a criança acertou. */
+export const xconcordaCom = (
+  solution: Readonly<{ falaCerta?: true }>,
+  feedback: string,
+  summary: string,
+  marks?: readonly string[],
+): FaiscaGameEvaluation =>
+  xnotYet(feedback, summary, solution.falaCerta ? [EXPLORADOR_PLACA_CERTA] : marks)
+
 /** Achar todos / dois jeitos: a lista guardada na jogada (cada item é a chave do achado). */
 export const xachados = z.array(z.string().trim().min(1).max(60)).max(24).refine(xunique).readonly()
 

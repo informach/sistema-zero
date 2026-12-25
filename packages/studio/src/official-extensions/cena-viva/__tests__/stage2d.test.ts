@@ -204,6 +204,20 @@ describe('palco 2D da Cena Viva: o Estúdio guiando (F6 e A7 do canvas da Faísc
     expect(api.estado().personagens[0]?.coluna).toBeGreaterThanOrEqual(1)
   })
 
+  test('quem anda passa na frente dos outros, e o Começo devolve a ordem da criança', async () => {
+    const sombras: number[] = []
+    ;(context as Record<string, unknown>).ellipse = (_x: number, y: number) => sombras.push(y)
+    /** A linha de cada um no último quadro, de trás para a frente: o gato está na 2, o peixe na 0. */
+    const linhas = () => sombras.slice(-2).map((y) => Math.floor(y / 150))
+    boot()
+    await wait(120)
+    expect(linhas()).toEqual([0, 2])
+    byLabel('Voltar ao começo')?.click()
+    await wait(120)
+    expect(linhas()).toEqual([2, 0])
+    delete (context as Record<string, unknown>).ellipse
+  })
+
   test('A7: soltar sobre outro desenho encaixa e permite separar os dois', async () => {
     win.__szCenaVivaParado = true
     boot()

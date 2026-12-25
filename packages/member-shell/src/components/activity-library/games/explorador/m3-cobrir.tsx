@@ -34,7 +34,7 @@ import type { ExploradorGameProps } from './tipos'
  * E11 · Cobrir sem buraco (protótipo `E11-Cobrir`). Objeto: o retângulo 4 × 2 tracejado na malha
  * e três peças na bandeja; tocar na peça e depois no lugar (ou arrastar), tocar de novo (ou
  * “Girar”) gira; Conferir mostra o buraco piscando, a peça em cima (2) ou para fora (vermelho).
- * Desenho: a alta e fina e a baixa e larga; tocar nos quadradinhos numera; “Esta!” escolhe e já
+ * Desenho: a alta e fina e a baixa e larga; tocar nos quadradinhos numera; “A azul” ou “A laranja” escolhe e já
  * confere. Brinquedo do cartão: o 4 × 3 sem o pedaço de canto; contar os cheios e a carta (apoio).
  */
 
@@ -505,12 +505,13 @@ type GeoComparar = Readonly<{
   fonteBotao: number
 }>
 const COMPARAR_LARGO: GeoComparar = {
-  Q: 64,
-  x0: 80,
-  vao: 176,
+  Q: 74,
+  x0: 72,
+  vao: 150,
   W: (fim) => Math.max(640, fim + 75),
-  base: () => 404,
-  H: () => 510,
+  // A coluna mais alta (6) começa no alto do quadro; os nomes ficam logo embaixo.
+  base: () => 452,
+  H: () => 552,
   botao: [170, 76, 22],
   fonte: 32,
   fonteBotao: 26,
@@ -638,7 +639,7 @@ function CompararQuadro({
               : M3_SOMBRA_BOTAO,
         }}
       >
-        Esta!
+        {`A ${figure.color === 'amarelo' ? 'amarela' : figure.color}`}
       </button>,
     )
   })
@@ -735,22 +736,17 @@ function ContarSobra({
       <div className="flex max-w-full flex-col items-start gap-4">
         <ToqueParaContar />
         {todos && mode !== 'still' ? (
-          <>
-            <span style={{ ...M3_TEXTO, fontSize: 28, color: M3_COR.funda }}>
-              Quantos sobraram?
-            </span>
-            <M3Cartas
-              options={config.options ?? []}
-              value={play.answer}
-              certo={play.answer === total}
-              errado={errou && play.answer !== total}
-              disabled={disabled}
-              label="Quantos sobraram?"
-              onPick={escolher}
-              tamanho={0.85}
-              retrato={0.62}
-            />
-          </>
+          <M3Cartas
+            options={config.options ?? []}
+            value={play.answer}
+            certo={play.answer === total}
+            errado={errou && play.answer !== total}
+            disabled={disabled}
+            label="Quantos sobraram?"
+            onPick={escolher}
+            tamanho={0.85}
+            retrato={0.62}
+          />
         ) : null}
       </div>
     </M3Cena>
@@ -802,7 +798,7 @@ export function figuraCobrir(config: Config): ReactNode {
   return (
     <M3FiguraCartao
       label={`Um retângulo de ${cols} por ${rows} quadradinhos. Um pedaço de ${cut.length} por 1 saiu do canto de cima, à direita.`}
-      pergunta={`Um retângulo de ${cols} por ${rows} perdeu um pedaço de ${cut.length} por 1. Quantos quadradinhos sobraram?`}
+      topo={38}
     >
       <g transform="translate(0 20)">
         {cells}

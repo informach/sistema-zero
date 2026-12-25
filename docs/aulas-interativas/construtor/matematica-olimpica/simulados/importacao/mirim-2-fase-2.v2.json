@@ -8,7 +8,12 @@
     "slug": "avaliacao-mirim-2-fase-2",
     "title": "Avaliação reservada · Mirim 2 · 2ª fase",
     "description": "Simulado autoral no formato da prova Mirim 2 · 2ª fase: 15 questões com figura e resposta em número, em 3 trechos com pausa, plano da prova e leitura pelo Zappy. Não é prova oficial nem tem nota de corte.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Simulado da OBMEP Mirim 2 · 2ª fase",
+      "invitation": "15 questões, com pausa quando você quiser e a correção no final.",
+      "label": "Simulado · 4º e 5º anos"
+    }
   },
   "activities": [
     {
@@ -330,7 +335,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O cartão mostra 1986 com algarismos de relógio digital. A Lia gira o cartão meia volta. O traço do 1 continua valendo 1. Que número ela lê?",
+                    "prompt": "O cartão mostra 1986 com algarismos de relógio digital. Debinha gira o cartão meia volta. O traço do 1 continua valendo 1. Que número ela lê?",
                     "hints": [],
                     "kind": "numeric",
                     "config": {
@@ -355,11 +360,11 @@
                     "figure": {
                       "kind": "explorador",
                       "title": "O cartão e a meia volta",
-                      "description": "Um cartão escuro com o número 1986 em algarismos de relógio digital. Uma seta curva indica meia volta. Ao lado, um cartão tracejado com quatro pontos de interrogação: o que a Lia lê.",
+                      "description": "Um cartão escuro com o número 1986 em algarismos de relógio digital. Uma seta curva indica meia volta. Ao lado, um cartão tracejado com quatro pontos de interrogação: o que Debinha lê.",
                       "desenho": "co2-cartao-girado",
                       "valores": {
                         "numero": "1986",
-                        "legenda": "o que a Lia lê"
+                        "legenda": "o que Debinha lê"
                       }
                     }
                   }
@@ -382,7 +387,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Leo disse: “Todo número de dois algarismos cujos algarismos somam 9 é ímpar.” Qual é o menor número que mostra que ele errou?",
+                    "prompt": "Dedé disse: “Todo número de dois algarismos cujos algarismos somam 9 é ímpar.” Qual é o menor número que mostra que ele errou?",
                     "hints": [],
                     "kind": "numeric",
                     "config": {
@@ -395,22 +400,22 @@
                       "misreads": [
                         {
                           "value": 27,
-                          "feedback": "27 é ímpar: concorda com o Leo, não mostra o erro."
+                          "feedback": "27 é ímpar: concorda com Dedé, não mostra o erro."
                         },
                         {
                           "value": 90,
-                          "feedback": "90 desmente o Leo, mas não é o menor: há números menores que também desmentem."
+                          "feedback": "90 desmente Dedé, mas não é o menor: há números menores que também desmentem."
                         }
                       ],
                       "explanation": "Para desmentir, basta um número par cujos algarismos somam 9. Em ordem: 18, 27, 36… O 18 é par e 1 + 8 = 9. Não há menor: antes dele, só o 9, que tem um algarismo."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A frase do Leo",
-                      "description": "O Leo, com um balão de fala: todo número de dois algarismos cujos algarismos somam 9 é ímpar. Embaixo, os números que ele testou: 27, 45 e 63, todos ímpares. Depois, a pergunta: o menor que desmente.",
+                      "title": "A frase de Dedé",
+                      "description": "O nome Dedé, com um balão de fala: todo número de dois algarismos cujos algarismos somam 9 é ímpar. Embaixo, os números que ele testou: 27, 45 e 63, todos ímpares. Depois, a pergunta: o menor que desmente.",
                       "desenho": "co2-afirmacao",
                       "valores": {
-                        "nome": "Leo",
+                        "nome": "Dedé",
                         "fala": [
                           "Todo número de dois algarismos",
                           "cujos algarismos somam 9",
@@ -493,7 +498,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O álbum tem 240 figurinhas. A Lia já colou 96. Cada pacote traz 6 figurinhas, e nenhuma sai repetida. Quantos pacotes faltam para completar o álbum?",
+                    "prompt": "O álbum tem 240 figurinhas. Debinha já colou 96. Cada pacote traz 6 figurinhas, e nenhuma sai repetida. Quantos pacotes faltam para completar o álbum?",
                     "hints": [],
                     "kind": "numeric",
                     "config": {
@@ -1017,7 +1022,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana, Bia e Caio dividiram 140 figurinhas. A Bia ficou com o dobro da Ana. O Caio ficou com 20 a mais que a Bia. Quantas ficaram com o Caio?",
+                    "prompt": "Debinha, Dedé e Helena dividiram 140 figurinhas. Dedé ficou com o dobro de Debinha. Helena ficou com 20 a mais que Dedé. Quantas ficaram com Helena?",
                     "hints": [],
                     "kind": "numeric",
                     "config": {
@@ -1033,26 +1038,26 @@
                       "misreads": [
                         {
                           "value": 24,
-                          "feedback": "24 é uma barra só: é a parte da Ana."
+                          "feedback": "24 é uma barra só: é a parte de Debinha."
                         },
                         {
                           "value": 76,
-                          "feedback": "Dividiu 140 em 5 barras sem tirar antes os 20 a mais do Caio."
+                          "feedback": "Dividiu 140 em 5 barras sem tirar antes os 20 a mais de Helena."
                         },
                         {
                           "value": 48,
-                          "feedback": "48 é a parte da Bia; o Caio tem 20 a mais que ela."
+                          "feedback": "48 é a parte de Dedé; Helena tem 20 a mais que ele."
                         }
                       ],
-                      "explanation": "Desenhe barras: a Ana tem 1, a Bia tem 2 e o Caio tem 2 e mais 20. Tirando os 20, sobram 120 em 5 barras iguais: cada barra vale 24. O Caio tem 24 + 24 + 20 = 68. Confira: 24 + 48 + 68 = 140."
+                      "explanation": "Desenhe barras: Debinha tem 1, Dedé tem 2 e Helena tem 2 e mais 20. Tirando os 20, sobram 120 em 5 barras iguais: cada barra vale 24. Helena tem 24 + 24 + 20 = 68. Confira: 24 + 48 + 68 = 140."
                     },
                     "figure": {
                       "kind": "explorador",
                       "title": "A partilha em barras",
-                      "description": "Três linhas de barras iguais: a Ana tem 1 barra, a Bia tem 2 barras e o Caio tem 2 barras e mais um pedaço de 20. Uma chave junta tudo: 140 juntos.",
+                      "description": "Três linhas de barras iguais: Debinha tem 1 barra, Dedé tem 2 barras e Helena tem 2 barras e mais um pedaço de 20. Uma chave junta tudo: 140 juntos.",
                       "desenho": "co2-partilha",
                       "valores": {
-                        "nomes": ["Ana", "Bia", "Caio"],
+                        "nomes": ["Debinha", "Dedé", "Helena"],
                         "barras": [1, 2, 2],
                         "extras": [0, 0, 20],
                         "total": 140

@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-realizador-basico",
     "title": "Educação financeira • Realizador • Básico",
     "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Dinheiro em Ordem",
+      "invitation": "Do caixa do mês às parcelas: deixe cada conta no lugar.",
+      "label": "Educação financeira · 1 de 3"
+    }
   },
   "activities": [
     {

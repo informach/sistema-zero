@@ -26,7 +26,7 @@ import { BolaArte, CoracaoArte, Encaixada, EstrelaArte, LuaArte, MeiaArte } from
 import { type FaiscaAvGameProps, useGuardarJeito } from './faisca-av-kit'
 
 /**
- * 11 · As meias no escuro. `build` (criar): montar a caixa em que uma coisa PODE sair e outra
+ * 11 · As meias no escuro. `build` (criar): montar a caixa em que uma coisa TALVEZ saia e outra
  * NUNCA sai, duas caixas diferentes. `worst`: a gaveta (meias) ou a caixa (bolas) no escuro;
  * “Tirar” e “E se der azar?” penduram no varal o que sai, e a criança escolhe a carta.
  */
@@ -173,7 +173,9 @@ function MontarCaixa({
     const ok = guardar(
       play,
       { ...play, box: [] },
-      round.found.length + 1 < ways ? 'Deu certo! Agora monte OUTRA caixa, diferente.' : undefined,
+      round.found.length + 1 < ways
+        ? 'Essa caixa serve! Agora monte outra caixa, diferente dessa.'
+        : undefined,
     )
     if (ok) {
       setProblema(null)
@@ -196,14 +198,14 @@ function MontarCaixa({
     {
       coisa: build.may,
       texto: 'talvez',
-      rotulo: `${capital(nomeDaCoisa(build.may))}: pode sair, mas não é certo`,
+      rotulo: `${capital(nomeDaCoisa(build.may))}: talvez saia`,
       ruim: problema === 'sem-talvez' || problema === 'so-talvez',
       risco: false,
     },
     {
       coisa: build.never,
       texto: 'nunca',
-      rotulo: `${capital(nomeDaCoisa(build.never))}: impossível`,
+      rotulo: `${capital(nomeDaCoisa(build.never))}: nunca sai`,
       ruim: problema === 'nunca',
       risco: true,
     },

@@ -8,7 +8,12 @@
     "slug": "avaliacao-obmep-1-fase-2",
     "title": "Avaliação reservada · OBMEP 1 · 2ª fase",
     "description": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Simulado da OBMEP nível 1 · 2ª fase",
+      "invitation": "6 questões, com pausa quando você quiser e a correção no final.",
+      "label": "Simulado · 6º e 7º anos"
+    }
   },
   "activities": [
     {

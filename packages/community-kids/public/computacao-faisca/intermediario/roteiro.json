@@ -50,7 +50,7 @@
           "Qual pegada vem depois da patinha?",
           "Veja o que veio depois da primeira patinha.",
           "Patinha e sapato. A fila ficou completa!",
-          "Duas patinhas juntas mudam a fila. Tente o outro desenho."
+          "Duas patinhas juntas mudam a fila."
         ],
         [
           "light",
@@ -73,32 +73,32 @@
       "icon": "bell",
       "c": 1,
       "code": "EI03CO08",
-      "home": "Bia está em casa. Como avisar que chegamos?",
+      "home": "Debinha está em casa. Como avisar que chegamos?",
       "steps": ["Toque na porta", "Chame pela tela", "Encontre o botão novo"],
       "goal": "Perceber que o botão na parede e o símbolo na tela podem fazer a mesma campainha tocar.",
       "adult": "Mostre como apertar um botão de brinquedo. Depois, compare com a tela. Pergunte o que aconteceu dentro da casa.",
-      "see": "A criança liga o toque à chegada de Bia, mesmo quando a aparência e o lugar do controle mudam?",
+      "see": "A criança liga o toque à chegada de Debinha, mesmo quando a aparência e o lugar do controle mudam?",
       "rounds": [
         [
           "door",
           "Toque no sino ao lado da porta.",
           "Procure o botão com o desenho de um sino.",
-          "Dlim, dlom! Bia ouviu e abriu a porta.",
+          "Dlim, dlom! Debinha ouviu e abriu a porta.",
           "A luz acendeu. Qual botão faz barulho?"
         ],
         [
           "screen",
-          "Agora chame a Bia pela tela.",
+          "Agora chame a Debinha pela tela.",
           "Procure na tela o mesmo sino da porta.",
-          "O sino da tela também chamou a Bia!",
-          "Você ligou a luz. Que desenho chama a Bia?"
+          "O sino da tela também chamou a Debinha!",
+          "Você ligou a luz. Que desenho chama a Debinha?"
         ],
         [
           "visitor",
           "O sino sumiu! Toque no desenho de quem bate à porta.",
           "Procure uma mão batendo na porta.",
-          "Toc, toc! Um desenho diferente chamou a Bia.",
-          "A luz mudou. Para chamar a Bia, procure a mão."
+          "Toc, toc! Um desenho diferente chamou a Debinha.",
+          "A luz mudou, mas ninguém abriu a porta."
         ]
       ]
     },
@@ -149,24 +149,24 @@
       "rounds": [
         [
           "feet",
-          "Os pés da Bia estão no ar. O que ajuda a apoiar?",
+          "Os pés da Debinha estão no ar. O que ajuda a apoiar?",
           "Escolha uma base firme que fique perto dos pés.",
           "Agora os pés descansam no apoio!",
-          "A bola rola. Procure uma base firme."
+          "A bola rola. Os pés continuam sem apoio."
         ],
         [
           "desk",
-          "A tela está baixa. Como deixar a Bia olhando para a frente?",
-          "Escolha a seta que aponta para cima.",
-          "A tela subiu! Bia pode olhar para a frente.",
-          "Assim a tela fica baixa. Tente a outra seta."
+          "A tela está baixa. Como deixar a Debinha olhando para a frente?",
+          "Para onde a tela precisa ir para a Debinha não abaixar a cabeça?",
+          "A tela subiu! Debinha pode olhar para a frente.",
+          "Assim a tela fica mais baixa ainda."
         ],
         [
           "rest",
           "Chegou a pausa combinada. O que fazemos agora?",
           "Vamos descansar um pouco longe da tela.",
           "Pausa feita! Podemos voltar quando quisermos.",
-          "Outro vídeo pode esperar. Que tal descansar?"
+          "Com outro vídeo, os olhos não descansam."
         ]
       ]
     },
@@ -175,15 +175,15 @@
       "icon": "mail",
       "c": 3,
       "code": "EF01CO04 · EI03CO01 (retomada)",
-      "home": "Vamos mandar um convite para a Bia com sons?",
+      "home": "Vamos mandar um convite para a Debinha com sons?",
       "steps": ["Guarde o desenho", "Ache o recado", "Envie com sons"],
       "goal": "Guardar, recuperar e transmitir o mesmo recado por desenho e por um som combinado.",
       "adult": "Combinem que duas palmas chamam para jogar bola e dois toques de sino chamam para o lanche. O envio é de faz de conta. Depois troquem os sons e brinquem longe da tela.",
-      "see": "A criança recupera o convite e o representa em outra linguagem? Peça que faça o som combinado e mostre como Bia entende.",
+      "see": "A criança recupera o convite e o representa em outra linguagem? Peça que faça o som combinado e mostre como Debinha entende.",
       "rounds": [
         [
           "save",
-          "O que vamos fazer com a Bia? Escolha um convite.",
+          "O que vamos fazer com a Debinha? Escolha um convite.",
           "A bola é para jogar. O bolo é para o lanche.",
           "O convite ficou guardado na caixa!",
           "Escolha um desenho para guardar."
@@ -197,9 +197,9 @@
         ],
         [
           "send",
-          "Monte o som do convite e envie para a Bia.",
+          "Monte o som do convite e envie para a Debinha.",
           "Veja o som que combina com o desenho do seu convite.",
-          "Duas palmas! Bia entendeu e trouxe a bola.",
+          "Duas palmas! Debinha entendeu e trouxe a bola.",
           "Vamos ouvir os dois sons do combinado outra vez."
         ]
       ]
@@ -226,7 +226,8 @@
     "tablet": "Tablet",
     "keys": "Computador",
     "palmas": "Duas palmas",
-    "sinos": "Dois sinos"
+    "sinos": "Dois sinos",
+    "kite": "Pipa"
   },
   "names": ["Ilha do ritmo", "Ilha dos sons", "Ilha do encontro"],
   "profile": "Computação · Faísca · Intermediário",
@@ -276,11 +277,11 @@
     "mark": "Marque o começo de cada volta.",
     "change": "Mudar o som",
     "same": "Veja a outra figura. Você repetiu a primeira.",
-    "lightOff": "A luz apagou. Como chamar a Bia?",
+    "lightOff": "A luz apagou. Como chamar a Debinha?",
     "screen": "Essa tela mostra o som. Toque em uma tecla abaixo dela.",
     "keyboard": "Aperte a tecla com o tambor.",
     "pad": "Agora toque no tambor na tela do tablet.",
-    "newDesk": "A tela está baixa. Como deixar a Bia olhando para a frente?",
+    "newDesk": "A tela está baixa. Como deixar a Debinha olhando para a frente?",
     "breakAsk": "Olhar para longe ou se espreguiçar? Escolha uma pausa.",
     "far": "Olhar longe",
     "stretch": "Espreguiçar",
@@ -296,22 +297,23 @@
     "hintCake": "Na caixa ficou o desenho do bolo.",
     "recoveredBall": "A bola! Você achou o convite para jogar.",
     "recoveredCake": "O bolo! Você achou o convite para o lanche.",
-    "sendBall": "Monte os sons para chamar a Bia para jogar bola.",
-    "sendCake": "Monte os sons para chamar a Bia para o lanche.",
+    "sendBall": "Monte os sons para chamar a Debinha para jogar bola.",
+    "sendCake": "Monte os sons para chamar a Debinha para o lanche.",
     "forBall": "Duas palmas para jogar bola.",
     "forCake": "Dois sinos para o lanche.",
     "readySend": "Toque no envelope para enviar.",
     "send": "Enviar",
     "one": "Falta um som. Toque de novo.",
-    "receivedCake": "Dois sinos! Bia entendeu e trouxe o bolo.",
+    "receivedCake": "Dois sinos! Debinha entendeu e trouxe o bolo.",
     "badBall": "Os sinos chamam para o lanche. E para jogar bola?",
     "badCake": "As palmas chamam para jogar bola. E para o lanche?",
     "mixed": "Os sons ficaram diferentes. Veja como eles se repetem.",
     "chooseAgain": "Toque no som que quer tirar.",
-    "see": "Veja o que a Bia recebeu.",
+    "see": "Veja o que a Debinha recebeu.",
     "keep": "Guarde o convite na caixa.",
     "listenCard": "Toque no desenho para ouvir o combinado.",
     "reopen": "Abrir a caixa",
-    "backMap": "Voltar ao mapa"
+    "backMap": "Voltar ao mapa",
+    "pauseTip": "Toque no jeito de descansar que você prefere."
   }
 }

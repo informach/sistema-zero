@@ -1,5 +1,6 @@
 'use client'
 
+import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import type {
   SchoolMessageView,
   SchoolStudentActivityView,
@@ -33,7 +34,8 @@ import { useSchoolApi } from './school-session'
 /** O rascunho de cada conversa (por atividade) e o recado mandado nela, na lista do "Sair". */
 const draftKey = (activityId: string) => `recado:${activityId}`
 const sentKey = (activityId: string) => `recado-enviado:${activityId}`
-const workLabel = (activity: SchoolStudentActivityView) => `Recado sobre ${activity.content.title}`
+const workLabel = (activity: SchoolStudentActivityView) =>
+  `Recado sobre ${activityLearnerTitle(activity.content.title)}`
 
 /** Quem escreveu (o chamado diz que chamou). */
 function quemEscreveu(message: SchoolMessageView): string {
@@ -160,7 +162,7 @@ export function SchoolMessagesView({
                 emLinha
                 opcoes={list.map((item) => ({
                   id: item.id,
-                  texto: item.content.title,
+                  texto: activityLearnerTitle(item.content.title),
                   frase: `${item.teacherName ? `Professora ${item.teacherName}` : 'Professora'}${item.unreadMessages > 0 ? ' · nova resposta' : ''}`,
                   figura: { icone: item.unreadMessages > 0 ? Mail : MessagesSquare, cor: 'verde' },
                 }))}
@@ -173,7 +175,7 @@ export function SchoolMessagesView({
             {activity ? (
               <Parte
                 id="k4-conversa"
-                titulo={activity.content.title}
+                titulo={activityLearnerTitle(activity.content.title)}
                 lado={
                   <Botao
                     como={Link}

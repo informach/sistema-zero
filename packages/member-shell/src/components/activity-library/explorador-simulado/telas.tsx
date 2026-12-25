@@ -2,8 +2,16 @@
 
 import type { CSSProperties, ReactNode } from 'react'
 import { BALOO, FONTE_BALOO } from '../games/explorador/m1-pecas'
-import { ExploradorFigura } from './figuras'
-import { type Correcao, faltamTexto, type Questao, type Simulado, textoDosPontos } from './modelo'
+import { FiguraDaProva } from './figuras/ilustracao'
+import {
+  type Correcao,
+  chaveDoTreino,
+  type Questao,
+  rotuloDaMissao,
+  type Simulado,
+  textoDosPontos,
+} from './modelo'
+import type { AcaoDaProva } from './outra-prova'
 import {
   alternativasEmFrase,
   Botao3,
@@ -14,6 +22,7 @@ import {
   Rotulo,
   T,
 } from './pecas'
+import { rotuloDoJogo } from './treino-computacao'
 
 /** As seis telas do simulado (abertura, questão, pausa, as questões, resultado e correção). */
 
@@ -57,8 +66,6 @@ export function textoDaSuaResposta(questao: Questao, corr: Correcao) {
   if (!corr.escolha) return 'ficou em branco. Tudo bem!'
   const letra = questao.alternativas.find((a) => a.id === corr.escolha)?.letra ?? corr.escolha
   if (corr.acertou) return `${letra}, a certa!`
-  // Em Computação o porquê é um só, e já aparece em "Como pensar".
-  if (questao.emFrases) return `${letra}. Essa não é a certa.`
   return `${letra}. ${corr.porque || 'Essa não é a certa.'}`
 }
 
@@ -109,6 +116,7 @@ export function TelaAbertura({
   relogio,
   convite,
   acao,
+  outraProva,
   mensagem,
 }: Readonly<{
   retrato: boolean
@@ -116,7 +124,9 @@ export function TelaAbertura({
   relogio: string
   /** A frase embaixo do título (no computador). */
   convite: string
-  acao: Readonly<{ rotulo: string; onClick: () => void; disabled?: boolean }> | null
+  acao: AcaoDaProva | null
+  /** A prova já entregue: refazer, ou a outra forma, ao lado de "Ver o resultado". */
+  outraProva?: AcaoDaProva | null
   mensagem?: string | null
 }>) {
   const lista = (
@@ -166,6 +176,18 @@ export function TelaAbertura({
       {acao.rotulo}
     </Botao3>
   ) : null
+  const segundo =
+    acao && outraProva ? (
+      <Botao3
+        onClick={outraProva.onClick}
+        disabled={outraProva.disabled}
+        altura={retrato ? 64 : 72}
+        fonte={retrato ? 22 : 26}
+        largura={retrato ? '100%' : 300}
+      >
+        {outraProva.rotulo}
+      </Botao3>
+    ) : null
   if (retrato)
     return (
       <div className="flex flex-1 flex-col gap-[10px]">
@@ -175,6 +197,7 @@ export function TelaAbertura({
         <div className="flex-1" />
         {aviso}
         {botao}
+        {segundo}
       </div>
     )
   return (
@@ -189,6 +212,7 @@ export function TelaAbertura({
       <div className="flex w-[300px] shrink-0 flex-col items-center justify-end gap-5">
         <DedeEDebinha altura={250} />
         {botao}
+        {segundo}
       </div>
     </div>
   )
@@ -206,7 +230,7 @@ function Figura({ questao, largura }: Readonly<{ questao: Questao; largura: numb
   if (!questao.figura) return null
   return (
     <div className="mx-auto w-full" style={{ maxWidth: largura, aspectRatio: '520 / 300' }}>
-      <ExploradorFigura figure={questao.figura} />
+      <FiguraDaProva figure={questao.figura} />
     </div>
   )
 }
@@ -427,7 +451,8 @@ export function TelaRevisar({
   total: number
   estados: readonly EstadoNoMapa[]
   confirmar: boolean
-  faltam: number
+  /** "Faltam 3 questões." (em Computação, quais: "Faltam as questões 2 e 7.") */
+  faltam: string
   entrega: Readonly<{ enviando: boolean; erro: string | null }>
   onAbrir: (i: number) => void
   onEntregar: () => void
@@ -491,7 +516,7 @@ export function TelaRevisar({
       ) : confirmar ? (
         <div className="flex flex-col gap-[10px]" style={caixaDeAviso}>
           <b role="status" style={{ fontSize: retrato ? 16 : 19 }}>
-            {`${faltamTexto(faltam)} Quer entregar mesmo assim?`}
+            {`${faltam} Quer entregar mesmo assim?`}
           </b>
           <div className="flex flex-wrap gap-[10px]">
             <Botao3 onClick={onVoltar} altura={60} fonte={18}>
@@ -526,6 +551,7 @@ export function TelaResultado({
   correcao,
   treinar,
   onVer,
+  outraProva,
 }: Readonly<{
   retrato: boolean
   total: number
@@ -533,6 +559,7 @@ export function TelaResultado({
   correcao: readonly Correcao[]
   treinar: string
   onVer: (i?: number) => void
+  outraProva?: AcaoDaProva | null
 }>) {
   const lado = retrato ? 56 : 64
   const pontosDaProva = textoDosPontos(correcao)
@@ -549,10 +576,13 @@ export function TelaResultado({
       <div
         role="group"
         aria-label={`As ${total} questões`}
-        className={retrato ? 'grid justify-center' : 'flex flex-wrap'}
-        style={
-          retrato ? { gridTemplateColumns: 'repeat(5, minmax(0, 56px))', gap: 10 } : { gap: 8 }
+        // Em tela deitada e baixa, dez por linha: com cinco, os botões do fim saíam da tela.
+        className={
+          retrato
+            ? 'grid grid-cols-[repeat(5,minmax(0,56px))] justify-center min-[700px]:grid-cols-[repeat(10,minmax(0,56px))]'
+            : 'flex flex-wrap'
         }
+        style={{ gap: retrato ? 10 : 8 }}
       >
         {correcao.map((c, i) => (
           <button
@@ -592,7 +622,14 @@ export function TelaResultado({
         }}
       >
         <b style={{ ...BALOO, fontSize: retrato ? 19 : 24, color: T.laranja }}>Vale treinar</b>
-        <span style={{ fontSize: retrato ? 14 : 17, fontWeight: 800, lineHeight: 1.35 }}>
+        <span
+          style={{
+            fontSize: retrato ? 14 : 17,
+            fontWeight: 800,
+            lineHeight: 1.35,
+            whiteSpace: 'pre-line',
+          }}
+        >
           {treinar}
         </span>
       </div>
@@ -600,6 +637,16 @@ export function TelaResultado({
       <Botao3 primario onClick={() => onVer()} altura={retrato ? 64 : 80} fonte={retrato ? 22 : 28}>
         Ver a correção
       </Botao3>
+      {outraProva ? (
+        <Botao3
+          onClick={outraProva.onClick}
+          disabled={outraProva.disabled}
+          altura={retrato ? 64 : 72}
+          fonte={retrato ? 22 : 26}
+        >
+          {outraProva.rotulo}
+        </Botao3>
+      ) : null}
     </div>
   )
 }
@@ -684,7 +731,14 @@ function AlternativaCorrigida({
       <li aria-label={nome} className="flex flex-col items-center gap-[3px]" style={{ width: 62 }}>
         <div
           className="relative grid place-items-center"
-          style={{ width: 62, height: 52, borderRadius: 14, ...caixa }}
+          // O valor desce um pouco: "R$ 12" ocupa a largura toda e ficaria embaixo da letra.
+          style={{
+            width: 62,
+            height: 52,
+            borderRadius: 14,
+            paddingTop: alternativa.visual ? 6 : 16,
+            ...caixa,
+          }}
         >
           {letra}
           <ConteudoDaAlternativa alternativa={alternativa} tamanho={30} fonte={22} largura={58} />
@@ -748,17 +802,22 @@ export function TelaCorrecao({
   treino: string | null
   onTreinar: (href: string) => void
 }>) {
-  const emFrase = alternativasEmFrase(questao.alternativas)
+  // "R$ 120,00" não cabe na ficha estreita: vai em linha, com a letra ao lado do valor.
+  const emFrase =
+    alternativasEmFrase(questao.alternativas) ||
+    questao.alternativas.some(({ label }) => label.startsWith('R$'))
   const corDaSua = !correcao.escolha ? T.cinza : correcao.acertou ? T.verdeEscuro : T.vermelhoEscuro
   const alternativas = (
     <ul
       aria-label="Alternativas"
       className={
-        retrato && !emFrase && !questao.emFrases
-          ? 'm-0 flex list-none justify-between p-0'
-          : 'm-0 flex list-none flex-col p-0'
+        !retrato || questao.emFrases
+          ? 'm-0 flex list-none flex-col p-0'
+          : emFrase
+            ? 'm-0 grid list-none grid-cols-[repeat(auto-fit,minmax(230px,1fr))] p-0'
+            : 'm-0 flex list-none justify-between p-0'
       }
-      style={{ gap: retrato && !questao.emFrases ? 4 : 6 }}
+      style={{ gap: retrato && !questao.emFrases ? (emFrase ? 10 : 4) : 6 }}
     >
       {questao.alternativas.map((alternativa) => (
         <AlternativaCorrigida
@@ -794,7 +853,7 @@ export function TelaCorrecao({
           {correcao.comoPensar}
         </span>
       ) : null}
-      {treino && correcao.aula !== null ? (
+      {treino && chaveDoTreino(correcao) ? (
         <button
           type="button"
           onClick={() => onTreinar(treino)}
@@ -812,7 +871,11 @@ export function TelaCorrecao({
             fontSize: retrato ? 16 : 19,
           }}
         >
-          {`Treinar: jogo ${String(correcao.aula).padStart(2, '0')} do Explorador`}
+          {correcao.jogo
+            ? rotuloDoJogo(correcao.jogo)
+            : correcao.missao
+              ? rotuloDaMissao(correcao.missao)
+              : `Treinar: jogo ${String(correcao.aula).padStart(2, '0')} do Explorador`}
         </button>
       ) : null}
     </div>

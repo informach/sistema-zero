@@ -576,16 +576,19 @@ await runKidsComponentBrowser(
     api: (_req, _url, send) => send({ error: { code: 'NOT_USED' } }, 404),
   },
   async (navegador) => {
-    // "Este computador não abre o 3D": o navegador de verdade responde que não tem o contexto.
-    await navegador.page.context().addInitScript(() => {
-      if (location.protocol === 'about:' || sessionStorage.getItem('sem3d') !== '1') return
-      const original = HTMLCanvasElement.prototype.getContext
-      HTMLCanvasElement.prototype.getContext = function (tipo, ...resto) {
-        return tipo === 'webgl2' ? null : original.call(this, tipo, ...resto)
-      }
-    })
     await conferirTelas(navegador, {
       fotos: process.argv.includes('--fotos'),
+      // Quase 400 telas com a ferramenta inteira: uma por vez passava de 15 minutos no CI.
+      aoMesmoTempo: 3,
+      // "Este computador não abre o 3D": o navegador de verdade responde que não tem o contexto.
+      preparar: (contexto) =>
+        contexto.addInitScript(() => {
+          if (location.protocol === 'about:' || sessionStorage.getItem('sem3d') !== '1') return
+          const original = HTMLCanvasElement.prototype.getContext
+          HTMLCanvasElement.prototype.getContext = function (tipo, ...resto) {
+            return tipo === 'webgl2' ? null : original.call(this, tipo, ...resto)
+          }
+        }),
       roteiros: TELAS.filter(
         ({ ferramenta, nome }) =>
           (!so || so.includes(ferramenta)) && (!soNome || soNome.includes(nome)),

@@ -1,0 +1,1 @@
+[engaging, conversational voice] A é (0, 0), B é (4, 0) e C é (4, 3). Qual é o ponto do meio de AC? Mostre que ele está à mesma distância de A, B e C.

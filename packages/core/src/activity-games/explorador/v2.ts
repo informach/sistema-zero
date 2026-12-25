@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { card, cardSolution, EXPLORADOR_BOOT_DIRECTIONS, type FaiscaCardOption } from '../comum'
 import {
   defineExplorador,
+  exploradorPrimeiroAPlaca,
   xachados,
   xconcordou,
   xescolheuPorque,
@@ -156,8 +157,6 @@ const medidas = defineExplorador(
         if (!config.mesa || !config.pecas || !config.placa || !config.porque)
           return [['pecas'], 'O objeto tem a mesa, as duas peças, a placa e o porquê.']
         if (config.options || config.porta) return [['options'], 'O objeto não tem cartas.']
-        if (!placaGeral(config.placa))
-          return [['placa'], 'A placa traz “Vale sempre” e “Não vale”.']
         const mesa = config.mesa
         if (config.pecas.some((peca) => !exploradorMedidasFecha(mesa, peca)))
           return [['pecas'], 'As duas peças medem a mesa certinho.']
@@ -254,7 +253,7 @@ const medidas = defineExplorador(
         return xnotYet('Toque numa carta para medir a mesa com aquela peça.', 'Sem carta.')
       }
       if (play.veredito == null)
-        return xnotYet('Primeiro responda: o que o Dedé diz vale sempre?', 'Sem resposta à placa.')
+        return xnotYet(exploradorPrimeiroAPlaca(config.placa), 'Sem resposta à placa.')
       const pecas = config.pecas ?? []
       const trilhas = play.trilhas ?? [0, 0]
       const resumo = `Trilhas: ${trilhas.join(' e ')}.`
@@ -264,7 +263,7 @@ const medidas = defineExplorador(
       if (trilhas.every((n, i) => n * (pecas[i] ?? 0) === mesa))
         return xporqueAvalia(config, solution, play.porque, xok(solution.explanation, resumo))
       if (play.veredito === 'certo')
-        return xnotYet(solution.agree ?? 'Meça com as duas peças.', 'Disse que vale sempre.', [
+        return xnotYet(solution.agree ?? 'Meça com as duas peças.', 'Concordou com a placa.', [
           'trilhas',
         ])
       return xnotYet('Encha as duas trilhas até o fim da mesa, sem sobrar.', resumo, ['trilhas'])
@@ -434,8 +433,6 @@ const giros = defineExplorador(
         if (!config.bota || !config.caminhos || !config.placa || !config.porque)
           return [['caminhos'], 'O objeto tem a bota, os dois caminhos, a placa e o porquê.']
         if (config.malha || config.sequencia) return [['malha'], 'O objeto não tem malha.']
-        if (!placaGeral(config.placa))
-          return [['placa'], 'A placa traz “Vale sempre” e “Não vale”.']
         const [a, b] = girosFins(config)
         if (!a || !b || mesmaBota(a, b))
           return [['caminhos'], 'Os dois caminhos dão botas diferentes (o caso que derruba).']
@@ -524,10 +521,7 @@ const giros = defineExplorador(
         ])
       }
       if (play.veredito == null)
-        return xnotYet(
-          `Primeiro responda: o que ${config.placa?.quem === 'dede' ? 'o Dedé' : 'a Debinha'} diz vale sempre?`,
-          'Sem resposta à placa.',
-        )
+        return xnotYet(exploradorPrimeiroAPlaca(config.placa), 'Sem resposta à placa.')
       const feitos = play.feitos ?? [0, 0]
       const resumo = `Caminhos: ${feitos.join(' e ')} passos.`
       if (girosCompletos(config, feitos))
@@ -535,7 +529,7 @@ const giros = defineExplorador(
       if (play.veredito === 'certo')
         return xnotYet(
           solution.agree ?? 'Faça os dois caminhos e compare.',
-          'Disse que vale sempre.',
+          'Concordou com a placa.',
           ['caminhos'],
         )
       const [a] = config.caminhos ?? []
@@ -958,7 +952,7 @@ const nivelar = defineExplorador(
         )
       }
       if (play.veredito == null)
-        return xnotYet('Primeiro responda: o que o Dedé diz vale sempre?', 'Sem resposta à placa.')
+        return xnotYet(exploradorPrimeiroAPlaca(config.placa), 'Sem resposta à placa.')
       if (play.nivelou && play.ordem)
         return xporqueAvalia(
           config,
@@ -969,7 +963,7 @@ const nivelar = defineExplorador(
       if (play.veredito === 'certo')
         return xnotYet(
           solution.agree ?? 'Nivele de novo e olhe a do meio.',
-          'Disse que vale sempre.',
+          'Concordou com a placa.',
           ['botoes'],
         )
       return xnotYet('Toque em Nivelar de novo e em Pôr em ordem.', 'Falta um botão.', ['botoes'])

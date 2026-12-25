@@ -16,6 +16,7 @@ export const ABERTA: ProvaDoRealizador = {
       tipo: 'itens',
       tema: 'Comparar dois planos',
       aula: 35,
+      treino: { nivel: 'intermediario', jogo: 16, caso: 'mo.realizador.funcao.intermediate.1' },
       onde: 'Ao escolher um plano de celular, de luz ou de transporte: comparar pelo seu uso, não pelo preço de entrada.',
       enunciado:
         'Dois planos de internet do celular. Plano A: R$ 30 por mês mais R$ 4 por GB usado. Plano B: R$ 54 por mês mais R$ 1 por GB usado.',

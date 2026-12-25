@@ -5,37 +5,37 @@
     "skill": "Explicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.",
     "title": "A feira da vila",
     "icon": "basket",
-    "intro": "Lia trouxe moedas para comprar o lanche.",
+    "intro": "Debinha trouxe moedas para comprar o lanche.",
     "rounds": [
       {
         "mode": "bag",
         "p": [6, 1, 2, 3],
         "ask": "Coloque a maçã na cesta e veja a carteira.",
-        "q": "Quantas moedas sobraram?",
+        "q": "Debinha pagou a maçã. Quantas moedas sobraram na carteira?",
         "opts": ["4", "5", "3"],
-        "hint": "Toque de novo para devolver. Compare a etiqueta com a carteira."
+        "hint": "A maçã custa 2. Na carteira havia 6 moedas. Conte as que ficaram."
       },
       {
         "mode": "change",
-        "p": [5, 2],
-        "ask": "O suco custa 2. Lia pagou com 5. Monte o troco.",
+        "p": [20, 8, 2, 10],
+        "ask": "O lanche custa 8 reais. Debinha pagou com 20. Monte o troco com as notas.",
         "q": "Qual é o valor do troco?",
-        "opts": ["2", "5", "3"],
-        "hint": "Junte o preço e o troco. A soma precisa dar cinco."
+        "opts": ["12", "8", "20"],
+        "hint": "Comece no 8, que é o preço. Conte até chegar a 20."
       },
       {
         "mode": "bag",
         "p": [8, 3, 3, 2, 4],
         "ask": "Leve 2 itens. Guarde pelo menos 2 moedas para voltar.",
-        "q": "Quanto custa a sua dupla?",
+        "q": "Quanto custam os 2 itens da sua cesta?",
         "opts": ["4", "5", "6", "7"],
-        "hint": "Veja o que sobrou para a volta."
+        "hint": "Olhe as duas etiquetas que estão na cesta."
       }
     ],
-    "fact": "O dinheiro ajuda a trocar e a comparar preços. Duas moedas de 50 centavos valem 1 real. Quatro de 25 centavos também.",
+    "fact": "O dinheiro ajuda a trocar e a comparar preços. O real é o dinheiro do Brasil. Duas moedas de 50 centavos valem 1 real. Quatro de 25 centavos também.",
     "story": [
-      "Lia trouxe moedas para comprar o lanche.",
-      "Lia pagou o suco com uma nota de cinco. E o troco?",
+      "Debinha trouxe moedas para comprar o lanche.",
+      "O lanche custa 8 reais. Debinha pagou com uma nota de 20. E o troco?",
       "Escolha um lanche sem gastar o dinheiro da volta."
     ]
   },
@@ -45,36 +45,36 @@
     "skill": "Distinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.",
     "title": "Pix de mentirinha",
     "icon": "phone",
-    "intro": "Lia vai pagar a padaria. Vamos acompanhar as duas contas.",
+    "intro": "Debinha vai pagar a padaria. Vamos acompanhar as duas contas.",
     "rounds": [
       {
         "mode": "pix",
         "p": [6, 0, 2],
-        "ask": "Envie 2 moedas da conta de Lia à padaria.",
-        "q": "Quanto ficou com Lia?",
+        "ask": "Envie 2 moedas da conta de Debinha à padaria.",
+        "q": "Quanto ficou com Debinha?",
         "opts": ["5", "3", "4"],
-        "hint": "Cada moeda que sai de uma conta entra na outra."
+        "hint": "Debinha enviou moedas. Conte só as que continuam na conta dela."
       },
       {
         "mode": "pix",
         "p": [8, 1, 3],
-        "ask": "Envie 3 moedas da conta de Lia à padaria.",
+        "ask": "Envie 3 moedas da conta de Debinha à padaria.",
         "q": "Quanto a padaria tem agora?",
         "opts": ["4", "5", "3"],
-        "hint": "Cada moeda que sai de uma conta entra na outra."
+        "hint": "Conte as moedas que já estavam na padaria e as que chegaram."
       },
       {
         "mode": "pix",
         "p": [7, 2, 4],
-        "ask": "Envie 4 moedas da conta de Lia à padaria.",
+        "ask": "Envie 4 moedas da conta de Debinha à padaria.",
         "q": "Quanto há nas duas contas juntas?",
         "opts": ["10", "11", "7", "8", "9"],
-        "hint": "A soma das duas contas só muda se entrar ou sair dinheiro de fora."
+        "hint": "Nenhuma moeda sumiu. Junte as duas contas."
       }
     ],
     "fact": "O saldo é o que há na conta. O Pix leva dinheiro entre contas de bancos ou de outras instituições. Antes de enviar, confira o nome de quem vai receber.",
     "story": [
-      "Lia vai pagar a padaria. Vamos acompanhar as duas contas.",
+      "Debinha vai pagar a padaria. Vamos acompanhar as duas contas.",
       "A padaria já tinha dinheiro antes do Pix.",
       "Duas contas mudam ao mesmo tempo. Será que o total muda?"
     ]
@@ -83,17 +83,17 @@
     "id": 3,
     "source": "O que importa nesta escolha?",
     "skill": "Comparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.",
-    "title": "A mochila de Lia",
+    "title": "A mochila de Debinha",
     "icon": "coat",
-    "intro": "Lia vai passear. O que levar depende do dia.",
+    "intro": "Debinha vai passear. O que levar depende do dia.",
     "rounds": [
       {
         "mode": "match",
         "p": [],
-        "ask": "Ligue cada placa ao desenho que combina com ela.",
+        "ask": "Leia cada frase. Leve a placa para a frase que combina.",
         "q": "",
         "opts": [],
-        "hint": "Protege da chuva. Serve para brincar."
+        "hint": "Leia de novo: “Protege da chuva”. Qual placa combina?"
       },
       {
         "mode": "stamp",
@@ -101,30 +101,30 @@
         "ask": "Escolha um carimbo para cada recado.",
         "q": "",
         "opts": [],
-        "hint": "Capa. Protege da chuva. Bola. Serve para brincar."
+        "hint": "Leia o recado de novo: “Começou a chover”. Qual carimbo combina?"
       },
       {
         "mode": "file",
         "p": [],
-        "ask": "Confira o tempo e o plano de Lia.",
-        "q": "Lia quer jogar bola. Começou a chover. O que a mantém seca?",
+        "ask": "Confira o tempo e o plano de Debinha.",
+        "q": "Debinha quer jogar bola. Começou a chover. O que a mantém seca?",
         "opts": ["Capa", "Bola", "As duas"],
-        "hint": "Pense no que Lia precisa fazer agora."
+        "hint": "Pense no que Debinha precisa fazer agora."
       }
     ],
     "terms": ["Capa", "Bola"],
     "art": ["coat", "ball"],
     "labels": ["Protege da chuva.", "Serve para brincar."],
     "samples": ["Começou a chover.", "É hora do futebol."],
-    "fact": "O que faz falta muda com a situação. Uma propaganda pode dar vontade de comprar. O que ajuda Lia agora?",
+    "fact": "O que faz falta muda com a situação. Uma propaganda pode dar vontade de comprar. O que ajuda Debinha agora?",
     "story": [
-      "Lia vai passear. O que levar depende do dia.",
-      "Lia recebeu dois recados antes do passeio.",
+      "Debinha vai passear. O que levar depende do dia.",
+      "Debinha recebeu dois recados antes do passeio.",
       "A previsão do tempo mudou. O que vai na mochila?"
     ],
     "cards": [
       ["coat", "Tempo de hoje", "A chuva começou no caminho."],
-      ["ball", "Plano de Lia", "Jogar bola ao chegar ao parque."]
+      ["ball", "Plano de Debinha", "Jogar bola ao chegar ao parque."]
     ]
   },
   {
@@ -213,15 +213,15 @@
     "skill": "Relacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.",
     "title": "Meta da bicicleta",
     "icon": "bike",
-    "intro": "Lia quer uma bicicleta. Parte do valor já está no cofre.",
+    "intro": "Debinha quer uma bicicleta. Parte do valor já está no cofre.",
     "rounds": [
       {
         "mode": "goal",
         "p": [4, 8, 2],
         "ask": "Guarde 2 moedas por semana até completar a meta.",
-        "q": "Quanto faltava no começo?",
+        "q": "Quantas moedas faltavam para a bicicleta antes de você guardar?",
         "opts": ["3", "4", "5"],
-        "hint": "Veja quanto já havia. Cada depósito representa uma semana."
+        "hint": "Veja quanto havia no começo e quanto custa a bicicleta."
       },
       {
         "mode": "goal",
@@ -229,7 +229,7 @@
         "ask": "Guarde 2 moedas por semana até completar a meta.",
         "q": "Quantas semanas foram necessárias?",
         "opts": ["4", "2", "3"],
-        "hint": "Veja quanto já havia. Cada depósito representa uma semana."
+        "hint": "Cada depósito é uma semana. Conte só os depósitos."
       },
       {
         "mode": "goal",
@@ -237,12 +237,12 @@
         "ask": "Guarde 3 moedas por semana até completar a meta.",
         "q": "Quantas semanas foram necessárias?",
         "opts": ["2", "3", "4", "5", "1"],
-        "hint": "Veja quanto já havia. Cada depósito representa uma semana."
+        "hint": "Cada depósito é uma semana. Conte só os depósitos."
       }
     ],
     "fact": "O depósito é o que você coloca. Rendimento é o que uma aplicação pode gerar. Aqui só contamos depósitos.",
     "story": [
-      "Lia quer uma bicicleta. Parte do valor já está no cofre.",
+      "Debinha quer uma bicicleta. Parte do valor já está no cofre.",
       "O cofre começa com menos moedas.",
       "Mudaram a meta e o depósito de cada semana."
     ]
@@ -297,23 +297,25 @@
     "skill": "Distinguir desconto e preço final por duas quantidades visíveis.",
     "title": "Etiquetas da loja",
     "icon": "tag",
-    "intro": "Um preço pode mudar mais de uma vez.",
+    "intro": "O brinquedo custa 8 moedas. A etiqueta diz: 25% de desconto.",
     "rounds": [
       {
         "mode": "discount",
         "p": [8, -2],
-        "ask": "Aplique o desconto de 25% ao preço da vitrine.",
-        "q": "Qual é o preço final?",
-        "opts": ["7", "5", "6"],
-        "hint": "25% é uma de quatro partes iguais. Uma parte de 8 vale 2."
+        "ask": "25% é uma de quatro partes iguais. Reparta 8 em quatro partes. Depois aplique a etiqueta.",
+        "q": "Quantas moedas saíram do preço?",
+        "opts": ["2", "6", "4"],
+        "hint": "Reparta as 8 moedas em quatro grupos iguais. Quantas ficam em um grupo?",
+        "tags": ["−25%"]
       },
       {
         "mode": "discount",
         "p": [10, 1],
-        "ask": "Aplique o aumento de 10% ao preço da vitrine.",
+        "ask": "10% é uma de dez partes iguais. Reparta 10 em dez partes. Depois aplique a etiqueta.",
         "q": "Qual é o preço final?",
         "opts": ["12", "13", "11"],
-        "hint": "10% é uma de dez partes iguais. Uma parte de 10 vale 1."
+        "hint": "Reparta as 10 moedas em dez grupos iguais. Junte mais um grupo ao preço.",
+        "tags": ["+10%"]
       },
       {
         "mode": "discount",
@@ -321,12 +323,13 @@
         "ask": "Aplique cada etiqueta ao preço que está na vitrine.",
         "q": "Qual é o preço final?",
         "opts": ["4", "5", "6", "7", "8"],
-        "hint": "O sinal de menos tira. O de mais junta ao preço atual."
+        "hint": "O sinal de menos tira. O de mais junta ao preço atual.",
+        "tags": ["−50%", "+50%"]
       }
     ],
     "fact": "Um desconto tira parte do preço. O próximo aumento usa o preço que ficou. 10% é uma de dez partes iguais.",
     "story": [
-      "A loja deu 25% de desconto num brinquedo de 8 moedas.",
+      "O brinquedo custa 8 moedas. A etiqueta diz: 25% de desconto.",
       "Agora um brinquedo de 10 moedas vai subir 10%.",
       "Primeiro o preço cai 50%. Depois ele sobe 50%."
     ]
@@ -342,33 +345,33 @@
       {
         "mode": "grow",
         "p": [2, 2],
-        "ask": "Avance uma rodada de cada vez. Observe o grupo usado.",
-        "q": "Quanto há no final?",
+        "ask": "Toque em Avançar rodada 2 vezes. Veja: entram sempre 2 moedas.",
+        "q": "Quantas moedas há depois de 2 rodadas?",
         "opts": ["5", "6", "7"],
-        "hint": "Compare o grupo de referência com o que entrou."
+        "hint": "Entra sempre o mesmo tanto. Conte o começo e o que entrou em cada rodada."
       },
       {
         "mode": "grow",
         "p": [3, 2],
-        "ask": "Avance uma rodada de cada vez. Observe o grupo usado.",
-        "q": "Quanto há no final?",
+        "ask": "Toque em Avançar rodada 2 vezes. Veja: entram sempre 3 moedas.",
+        "q": "Quantas moedas há depois de 2 rodadas?",
         "opts": ["10", "8", "9"],
-        "hint": "Compare o grupo de referência com o que entrou."
+        "hint": "Entra sempre o mesmo tanto. Conte o começo e o que entrou em cada rodada."
       },
       {
         "mode": "grow",
-        "p": [2, 3],
-        "ask": "Avance uma rodada de cada vez. Observe o grupo usado.",
-        "q": "Quanto há no final?",
-        "opts": ["8", "9", "10", "6", "7"],
-        "hint": "Compare o grupo de referência com o que entrou."
+        "p": [10, 2, 1],
+        "ask": "10% de 10 é 1. Avance duas vezes. Cada vez é um mês.",
+        "q": "Quantas moedas Debinha recebe depois de 2 meses?",
+        "opts": ["12", "11", "20", "10", "13"],
+        "hint": "Uma de dez partes iguais de 10 é 1. Some essa parte em cada mês."
       }
     ],
-    "fact": "Nos juros simples, o acréscimo de cada período usa o valor do começo.",
+    "fact": "Juro é o que se paga a mais por usar dinheiro emprestado. No juro simples, a conta usa sempre o valor do começo: entra o mesmo tanto em cada mês.",
     "story": [
       "Vamos brincar de juros simples. A mesma parte do valor inicial se repete.",
       "Agora o primeiro grupo tem três moedas.",
-      "Vamos acompanhar uma rodada a mais de juros simples."
+      "Debinha emprestou 10 moedas. O juro simples é de 10% ao mês."
     ]
   },
   {
@@ -382,26 +385,26 @@
       {
         "mode": "grow",
         "p": [2, 2],
-        "ask": "Avance uma rodada de cada vez. Observe o grupo usado.",
-        "q": "Quanto há no final?",
+        "ask": "Toque em Avançar rodada 2 vezes. Veja: entra o mesmo tanto que já está lá.",
+        "q": "Quantas moedas há depois de 2 rodadas?",
         "opts": ["8", "9", "7"],
-        "hint": "Compare o grupo de referência com o que entrou."
+        "hint": "Em cada rodada entra o mesmo tanto que já está lá."
       },
       {
         "mode": "grow",
         "p": [3, 2],
-        "ask": "Avance uma rodada de cada vez. Observe o grupo usado.",
-        "q": "Quanto há no final?",
+        "ask": "Toque em Avançar rodada 2 vezes. Veja: entra o mesmo tanto que já está lá.",
+        "q": "Quantas moedas há depois de 2 rodadas?",
         "opts": ["11", "12", "13"],
-        "hint": "Compare o grupo de referência com o que entrou."
+        "hint": "Em cada rodada entra o mesmo tanto que já está lá."
       },
       {
         "mode": "grow",
         "p": [2, 3],
-        "ask": "Avance uma rodada de cada vez. Observe o grupo usado.",
-        "q": "Quanto há no final?",
+        "ask": "Toque em Avançar rodada 3 vezes. Veja: entra o mesmo tanto que já está lá.",
+        "q": "Quantas moedas há depois de 3 rodadas?",
         "opts": ["18", "14", "15", "16", "17"],
-        "hint": "Compare o grupo de referência com o que entrou."
+        "hint": "Em cada rodada entra o mesmo tanto que já está lá."
       }
     ],
     "fact": "Nos juros compostos, o novo cálculo usa o saldo que já cresceu.",
@@ -417,12 +420,12 @@
     "skill": "Comparar total, prazo e condições de crédito e distinguir juros de amortização.",
     "title": "A compra em parcelas",
     "icon": "calendar",
-    "intro": "Léo viu uma prestação pequena. Vamos descobrir o custo inteiro.",
+    "intro": "Dedé viu uma prestação pequena. Vamos descobrir o custo inteiro.",
     "rounds": [
       {
         "mode": "parts",
         "p": [5, 2, 3],
-        "ask": "Vire cada mês e junte as parcelas.",
+        "ask": "Toque em Somar parcela até pagar todos os meses.",
         "q": "Quanto custa parcelado?",
         "opts": ["7", "5", "6"],
         "hint": "Conte todas as parcelas, mesmo as que serão pagas depois."
@@ -430,7 +433,7 @@
       {
         "mode": "parts",
         "p": [8, 3, 3],
-        "ask": "Vire cada mês e junte as parcelas.",
+        "ask": "Toque em Somar parcela até pagar todos os meses.",
         "q": "Quanto custa parcelado?",
         "opts": ["9", "10", "8"],
         "hint": "Conte todas as parcelas, mesmo as que serão pagas depois."
@@ -438,15 +441,15 @@
       {
         "mode": "parts",
         "p": [10, 4, 3],
-        "ask": "Vire cada mês e junte as parcelas.",
-        "q": "Quanto a mais que à vista?",
+        "ask": "Toque em Somar parcela até pagar todos os meses.",
+        "q": "Quanto a mais se paga em parcelas do que à vista?",
         "opts": ["1", "2", "3", "4", "0"],
         "hint": "Conte todas as parcelas, mesmo as que serão pagas depois."
       }
     ],
     "fact": "Somar as parcelas ajuda a comparar. Uma parte pode devolver o valor emprestado e outra pode pagar os juros pelo uso do dinheiro.",
     "story": [
-      "Léo viu uma prestação pequena. Vamos descobrir o custo inteiro.",
+      "Dedé viu uma prestação pequena. Vamos descobrir o custo inteiro.",
       "Agora são três meses de pagamentos.",
       "O que custa mais, pagar de uma vez ou aos poucos?"
     ]
@@ -488,7 +491,7 @@
     "story": [
       "Vamos comparar uma cesta igual em dois meses.",
       "O pão e o suco mudaram de preço.",
-      "Lia vai comprar a mesma cesta no mês seguinte."
+      "Debinha vai comprar a mesma cesta no mês seguinte."
     ]
   },
   {
@@ -497,15 +500,15 @@
     "skill": "Reconhecer a Selic como referência de juros e distinguir de preços e produção.",
     "title": "A reunião dos juros",
     "icon": "bank",
-    "intro": "O Banco Central tem um grupo que decide a meta da taxa básica de juros.",
+    "intro": "O Banco Central tem um grupo que decide a meta da Selic, a principal taxa de juros do Brasil.",
     "rounds": [
       {
         "mode": "match",
         "p": [],
-        "ask": "Ligue cada placa ao desenho que combina com ela.",
+        "ask": "Leia cada frase. Leve a placa para a frase que combina.",
         "q": "",
         "opts": [],
-        "hint": "Grupo do Banco Central que decide a meta. Taxa básica de juros do Brasil."
+        "hint": "Leia de novo: “Grupo do Banco Central que decide a meta da Selic”. Qual placa combina?"
       },
       {
         "mode": "stamp",
@@ -513,30 +516,33 @@
         "ask": "Escolha um carimbo para cada recado.",
         "q": "",
         "opts": [],
-        "hint": "Copom. Grupo do Banco Central que decide a meta. Selic. Taxa básica de juros do Brasil."
+        "hint": "Leia o recado de novo: “Quem se reúne para decidir?”. Qual carimbo combina?"
       },
       {
         "mode": "file",
         "p": [],
-        "ask": "Compare os dois cartões para resolver o caso.",
-        "q": "Uma notícia diz que a meta da Selic mudou. Quem decidiu a nova meta?",
-        "opts": ["A loja", "O Copom", "O mercado da vila"],
-        "hint": "Procure o grupo que se reúne no Banco Central."
+        "ask": "Abra os dois cartões. Veja o que mudou no juro do empréstimo.",
+        "q": "A Selic subiu. Pegar dinheiro emprestado ficou como?",
+        "opts": ["Mais barato", "Mais caro", "Igual"],
+        "hint": "O juro é o que se paga a mais. Compare 3 moedas com 4 moedas."
       }
     ],
     "terms": ["Copom", "Selic"],
     "art": ["people", "dial"],
-    "labels": ["Grupo do Banco Central que decide a meta.", "Taxa básica de juros do Brasil."],
+    "labels": [
+      "Grupo do Banco Central que decide a meta da Selic.",
+      "Principal taxa de juros do Brasil."
+    ],
     "samples": ["Quem se reúne para decidir?", "Qual taxa tem a meta decidida?"],
-    "fact": "O Copom faz parte do Banco Central. Ele define a meta da Selic, que serve de referência para os juros.",
+    "fact": "Selic é a principal taxa de juros do Brasil. O Copom é o grupo do Banco Central que decide a meta dela. Quando a Selic sobe, pegar dinheiro emprestado costuma ficar mais caro.",
     "story": [
-      "O Banco Central tem um grupo que decide a meta da taxa básica de juros.",
+      "O Banco Central tem um grupo que decide a meta da Selic, a principal taxa de juros do Brasil.",
       "O jornal da vila misturou o nome do grupo e o da taxa.",
-      "Chegou uma notícia sobre a taxa básica de juros."
+      "O Copom aumentou a meta da Selic. O empréstimo da vila também mudou."
     ],
     "cards": [
-      ["people", "Dentro do Banco Central", "O Copom se reúne para decidir a meta."],
-      ["dial", "Selic", "É a taxa básica de juros."]
+      ["people", "Copom", "Decidiu aumentar a meta da Selic."],
+      ["bank", "Empréstimo", "Antes o juro era de 3 moedas. Agora é de 4."]
     ]
   },
   {
@@ -545,15 +551,15 @@
     "skill": "Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.",
     "title": "O que a vila produziu?",
     "icon": "shop",
-    "intro": "O PIB mede o valor do que foi produzido para uso final em um lugar e período.",
+    "intro": "O PIB é o valor de tudo o que o país produz em um ano. O que foi feito antes não entra de novo.",
     "rounds": [
       {
         "mode": "match",
         "p": [],
-        "ask": "Ligue cada placa ao desenho que combina com ela.",
+        "ask": "Leia cada frase. Leve a placa para a frase que combina.",
         "q": "",
         "opts": [],
-        "hint": "Pão feito hoje na vila. Brinquedo usado que mudou de dono."
+        "hint": "Leia de novo: “Pão feito hoje na vila”. Qual placa combina?"
       },
       {
         "mode": "stamp",
@@ -561,7 +567,7 @@
         "ask": "Escolha um carimbo para cada recado.",
         "q": "",
         "opts": [],
-        "hint": "Produção nova. Pão feito hoje na vila. Revenda. Brinquedo usado que mudou de dono."
+        "hint": "Leia o recado de novo: “Uma pipa nova feita aqui”. Qual carimbo combina?"
       },
       {
         "mode": "file",
@@ -576,9 +582,9 @@
     "art": ["bread", "kite"],
     "labels": ["Pão feito hoje na vila.", "Brinquedo usado que mudou de dono."],
     "samples": ["Uma pipa nova feita aqui.", "Uma bola antiga vendida de novo."],
-    "fact": "O PIB soma o valor de bens e serviços finais produzidos em um lugar e período. Ele não mostra como a renda se divide.",
+    "fact": "PIB é o valor de tudo o que o país produz em um ano. Ele não mostra como esse valor se divide entre as pessoas.",
     "story": [
-      "O PIB mede o valor do que foi produzido para uso final em um lugar e período.",
+      "O PIB é o valor de tudo o que o país produz em um ano. O que foi feito antes não entra de novo.",
       "Uma pipa nova e uma bola usada chegaram à feira.",
       "O jornal quer contar só o que a vila produziu hoje."
     ],
@@ -593,15 +599,15 @@
     "skill": "Distinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.",
     "title": "Hoje e amanhã",
     "icon": "pig",
-    "intro": "Lia quer uma pipa. Ela pode separar parte do que ganhou.",
+    "intro": "Debinha quer uma pipa. Ela pode separar parte do que ganhou.",
     "rounds": [
       {
         "mode": "match",
         "p": [],
-        "ask": "Ligue cada placa ao desenho que combina com ela.",
+        "ask": "Leia cada frase. Leve a placa para a frase que combina.",
         "q": "",
         "opts": [],
-        "hint": "Guardar uma parte para depois. Usar fichas numa compra."
+        "hint": "Leia de novo: “Guardar uma parte para depois”. Qual placa combina?"
       },
       {
         "mode": "stamp",
@@ -609,13 +615,13 @@
         "ask": "Escolha um carimbo para cada recado.",
         "q": "",
         "opts": [],
-        "hint": "Poupar. Guardar uma parte para depois. Gastar. Usar fichas numa compra."
+        "hint": "Leia o recado de novo: “Separar duas fichas para a pipa”. Qual carimbo combina?"
       },
       {
         "mode": "file",
         "p": [],
-        "ask": "Compare os dois cartões para resolver o caso.",
-        "q": "Lia guardou três fichas em casa. O que ela já fez?",
+        "ask": "Abra os dois cartões. Veja o pote de Debinha e o rendimento.",
+        "q": "Debinha guardou três fichas em casa. O que ela já fez?",
         "opts": ["Poupou", "Gastou tudo", "Recebeu juros"],
         "hint": "Observe se ela separou algo para depois."
       }
@@ -624,14 +630,14 @@
     "art": ["pig", "basket"],
     "labels": ["Guardar uma parte para depois.", "Usar fichas numa compra."],
     "samples": ["Separar duas fichas para a pipa.", "Pagar pelo lanche de hoje."],
-    "fact": "Poupar é guardar para depois. Investir é aplicar recursos com um objetivo. O resultado pode variar.",
+    "fact": "Poupar é guardar para depois. Investir é pôr o dinheiro para tentar crescer. Ele pode crescer ou diminuir.",
     "story": [
-      "Lia quer uma pipa. Ela pode separar parte do que ganhou.",
-      "Lia quer um lanche hoje e uma pipa depois.",
-      "Lia separou parte da mesada. O que isso nos conta?"
+      "Debinha quer uma pipa. Ela pode separar parte do que ganhou.",
+      "Debinha quer um lanche hoje e uma pipa depois.",
+      "Debinha separou parte da mesada. O que isso nos conta?"
     ],
     "cards": [
-      ["pig", "Pote de Lia", "Três fichas ficaram para depois."],
+      ["pig", "Pote de Debinha", "Três fichas ficaram para depois."],
       ["wallet", "Rendimento", "Nenhuma ficha nova entrou."]
     ]
   },
@@ -641,13 +647,13 @@
     "skill": "Distinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.",
     "title": "Chega a tempo?",
     "icon": "clock",
-    "intro": "Lia precisa das fichas no dia marcado. Algumas caixas ficam fechadas até depois.",
+    "intro": "Debinha precisa das fichas no dia marcado. Algumas caixas ficam fechadas até depois.",
     "rounds": [
       {
         "mode": "time",
         "p": [3, 2, 5, 4, 6],
         "ask": "Use só as caixas que abrem até o dia 3. Compare os valores.",
-        "q": "Qual dá mais fichas dentro do prazo?",
+        "q": "Qual caixa abre até o dia 3 e dá mais fichas?",
         "opts": ["A", "B", "Empate"],
         "hint": "Deixe de lado o que chegar depois da festa. Compare só o que já pode usar."
       },
@@ -655,7 +661,7 @@
         "mode": "time",
         "p": [2, 4, 1, 7, 4],
         "ask": "Use só as caixas que abrem até o dia 2. Compare os valores.",
-        "q": "Qual dá mais fichas dentro do prazo?",
+        "q": "Qual caixa abre até o dia 2 e dá mais fichas?",
         "opts": ["A", "B", "Empate"],
         "hint": "Deixe de lado o que chegar depois da festa. Compare só o que já pode usar."
       },
@@ -670,7 +676,7 @@
     ],
     "fact": "Se alguém não paga, há risco de crédito. Se o preço cai, há risco de mercado. Se é difícil retirar a tempo, há risco de liquidez.",
     "story": [
-      "Lia precisa das fichas no dia marcado. Algumas caixas ficam fechadas até depois.",
+      "Debinha precisa das fichas no dia marcado. Algumas caixas ficam fechadas até depois.",
       "A festa foi adiantada. Confira os dias de abertura.",
       "Agora queremos o maior valor que chega a tempo."
     ]
@@ -686,10 +692,10 @@
       {
         "mode": "match",
         "p": [],
-        "ask": "Ligue cada placa ao desenho que combina com ela.",
+        "ask": "Leia cada frase. Leve a placa para a frase que combina.",
         "q": "",
         "opts": [],
-        "hint": "A taxa já foi decidida no começo. Segue um número que pode mudar."
+        "hint": "Leia de novo: “A taxa já foi decidida no começo”. Qual placa combina?"
       },
       {
         "mode": "stamp",
@@ -697,12 +703,12 @@
         "ask": "Escolha um carimbo para cada recado.",
         "q": "",
         "opts": [],
-        "hint": "Prefixada. A taxa já foi decidida no começo. Pós-fixada. Segue um número que pode mudar."
+        "hint": "Leia o recado de novo: “A taxa é de 5% ao ano até o fim”. Qual carimbo combina?"
       },
       {
         "mode": "file",
         "p": [],
-        "ask": "Compare os dois cartões para resolver o caso.",
+        "ask": "Abra os dois papéis. Veja o que cada um já deixa combinado.",
         "q": "Em dois papéis de renda fixa, o que dá para conhecer na contratação?",
         "opts": ["Todo preço futuro", "A regra do rendimento", "Um ganho sem risco"],
         "hint": "Procure o que os dois contratos informam desde o começo."
@@ -712,15 +718,15 @@
     "art": ["paper", "dial"],
     "labels": ["A taxa já foi decidida no começo.", "Segue um número que pode mudar."],
     "samples": ["A taxa é de 5% ao ano até o fim.", "A regra acompanha o CDI."],
-    "fact": "Prefixada já está decidida. Pós-fixada segue um número, como o CDI. Híbrida junta as duas. Renda fixa também tem riscos.",
+    "fact": "Na prefixada, a taxa já está decidida. A pós-fixada segue um número, como o CDI, a taxa de juros dos empréstimos entre bancos. A híbrida junta as duas.",
     "story": [
       "Na renda fixa, a regra do rendimento aparece logo no começo.",
-      "Lia recebeu duas regras de rendimento.",
+      "Debinha recebeu duas regras de rendimento.",
       "Antes de assinar, procure o que já está combinado."
     ],
     "cards": [
-      ["paper", "Papel de Lia", "A taxa foi escrita no começo."],
-      ["dial", "Papel de Léo", "A regra segue um índice que pode mudar."]
+      ["paper", "Papel de Debinha", "A taxa foi escrita no começo."],
+      ["dial", "Papel de Dedé", "A regra segue um índice que pode mudar."]
     ]
   },
   {
@@ -734,10 +740,10 @@
       {
         "mode": "match",
         "p": [],
-        "ask": "Ligue cada placa ao desenho que combina com ela.",
+        "ask": "Leia cada frase. Leve a placa para a frase que combina.",
         "q": "",
         "opts": [],
-        "hint": "Acompanha preços do consumo das famílias. Junta preços de fábricas, de lojas e de obras."
+        "hint": "Leia de novo: “Mede os preços do que as famílias compram”. Qual placa combina?"
       },
       {
         "mode": "stamp",
@@ -745,12 +751,12 @@
         "ask": "Escolha um carimbo para cada recado.",
         "q": "",
         "opts": [],
-        "hint": "IPCA. Acompanha preços do consumo das famílias. IGP-M. Junta preços de fábricas, de lojas e de obras."
+        "hint": "Leia o recado de novo: “Pesquisa de preços para famílias”. Qual carimbo combina?"
       },
       {
         "mode": "file",
         "p": [],
-        "ask": "Compare os dois cartões para resolver o caso.",
+        "ask": "Abra os dois cartões. Veja quais preços cada índice pesquisa.",
         "q": "Podem aparecer números diferentes no IPCA e no IGP-M do mesmo mês?",
         "opts": ["Nunca", "Só se houver erro", "Sim"],
         "hint": "Veja quais preços entram em cada pesquisa."
@@ -759,18 +765,18 @@
     "terms": ["IPCA", "IGP-M"],
     "art": ["basket", "shop"],
     "labels": [
-      "Acompanha preços do consumo das famílias.",
+      "Mede os preços do que as famílias compram.",
       "Junta preços de fábricas, de lojas e de obras."
     ],
     "samples": ["Pesquisa de preços para famílias.", "Pesquisa com fábricas e obras."],
-    "fact": "IPCA e IGP-M medem preços de formas diferentes. Selic e CDI são referências de juros.",
+    "fact": "Inflação é quando os preços sobem. O IPCA mede os preços do que as famílias compram. O IGP-M junta também preços de fábricas e de obras.",
     "story": [
       "Os índices ajudam a observar mudanças nos preços.",
       "As pesquisas olham grupos de preços diferentes.",
       "Dois índices do mesmo mês deram resultados diferentes."
     ],
     "cards": [
-      ["basket", "IPCA", "Pesquisa gastos de consumo das famílias."],
+      ["basket", "IPCA", "Mede os preços do que as famílias compram."],
       ["shop", "IGP-M", "Junta também preços das fábricas e das obras."]
     ]
   },
@@ -785,10 +791,10 @@
       {
         "mode": "match",
         "p": [],
-        "ask": "Ligue cada placa ao desenho que combina com ela.",
+        "ask": "Leia cada frase. Leve a placa para a frase que combina.",
         "q": "",
         "opts": [],
-        "hint": "Separar para usar depois. Aplicação com regras de rendimento."
+        "hint": "Leia de novo: “Separar para usar depois”. Qual placa combina?"
       },
       {
         "mode": "stamp",
@@ -796,30 +802,30 @@
         "ask": "Escolha um carimbo para cada recado.",
         "q": "",
         "opts": [],
-        "hint": "Poupar. Separar para usar depois. Poupança. Aplicação com regras de rendimento."
+        "hint": "Leia o recado de novo: “Guardar fichas num pote”. Qual carimbo combina?"
       },
       {
         "mode": "file",
         "p": [],
-        "ask": "Compare os dois cartões para resolver o caso.",
-        "q": "Lia separou parte da mesada num envelope. O que sabemos?",
+        "ask": "Abra os dois cartões. Um fala do envelope. O outro fala da caderneta.",
+        "q": "Debinha separou parte da mesada num envelope. O que sabemos?",
         "opts": ["Ela abriu uma conta", "Ela poupou", "Ela ganhou juros"],
         "hint": "Procure a diferença entre fazer algo e abrir um produto."
       }
     ],
     "terms": ["Poupar", "Poupança"],
     "art": ["jar", "branch"],
-    "labels": ["Separar para usar depois.", "Aplicação com regras de rendimento."],
-    "samples": ["Guardar fichas num pote.", "Caderneta aberta numa instituição."],
-    "fact": "Poupar é uma ação. A poupança é uma aplicação. O rendimento segue regras ligadas à Selic e à Taxa Referencial.",
+    "labels": ["Separar para usar depois.", "Conta do banco em que o dinheiro rende."],
+    "samples": ["Guardar fichas num pote.", "Caderneta aberta no banco."],
+    "fact": "Poupar é guardar uma parte para depois. Poupança é uma conta do banco em que o dinheiro rende todo mês.",
     "story": [
       "Uma atitude e uma conta podem ter nomes parecidos.",
-      "Compare o que Lia fez com o produto oferecido no banco.",
-      "Lia escolheu um envelope para guardar a mesada."
+      "Compare o que Debinha fez com a conta oferecida no banco.",
+      "Debinha escolheu um envelope para guardar a mesada."
     ],
     "cards": [
-      ["jar", "Envelope", "Lia separou parte da mesada."],
-      ["branch", "Caderneta", "É uma aplicação. É preciso abrir uma conta de poupança."]
+      ["jar", "Envelope", "Debinha separou parte da mesada."],
+      ["branch", "Caderneta", "É preciso abrir uma conta de poupança no banco."]
     ]
   },
   {
@@ -828,15 +834,15 @@
     "skill": "Reconhecer o empréstimo ao governo e a existência de objetivos e prazos diferentes.",
     "title": "O papel do Tesouro",
     "icon": "bank",
-    "intro": "Em um título público federal, alguém empresta e o Tesouro recebe.",
+    "intro": "O governo pede dinheiro emprestado. Quem empresta recebe um papel: o título público.",
     "rounds": [
       {
         "mode": "match",
         "p": [],
-        "ask": "Ligue cada placa ao desenho que combina com ela.",
+        "ask": "Leia cada frase. Leve a placa para a frase que combina.",
         "q": "",
         "opts": [],
-        "hint": "Compra o título com seus recursos. Recebe e assume o compromisso."
+        "hint": "Leia de novo: “Compra o título com o seu dinheiro”. Qual placa combina?"
       },
       {
         "mode": "stamp",
@@ -844,30 +850,30 @@
         "ask": "Escolha um carimbo para cada recado.",
         "q": "",
         "opts": [],
-        "hint": "Quem empresta. Compra o título com seus recursos. Tesouro Nacional. Recebe e assume o compromisso."
+        "hint": "Leia o recado de novo: “Debinha comprou um título público”. Qual carimbo combina?"
       },
       {
         "mode": "file",
         "p": [],
-        "ask": "Compare os dois cartões para resolver o caso.",
-        "q": "Lia comprou um título pelo Tesouro Direto. Quem vai devolver o dinheiro?",
-        "opts": ["Tesouro Nacional", "O celular", "Lia"],
+        "ask": "Abra os dois cartões. Veja o que o Tesouro Direto faz e o que o Tesouro Nacional faz.",
+        "q": "Debinha comprou um título pelo Tesouro Direto. Quem vai devolver o dinheiro?",
+        "opts": ["Tesouro Nacional", "O celular", "Debinha"],
         "hint": "Separe o caminho da compra de quem recebeu o empréstimo."
       }
     ],
     "terms": ["Quem empresta", "Tesouro Nacional"],
     "art": ["lia", "bank"],
-    "labels": ["Compra o título com seus recursos.", "Recebe e assume o compromisso."],
-    "samples": ["Lia comprou um título público.", "Representa o governo federal nessa dívida."],
-    "fact": "Quem compra um título público empresta ao Tesouro Nacional. O Tesouro Direto é o programa para comprar esses títulos pela internet.",
+    "labels": ["Compra o título com o seu dinheiro.", "Recebe o dinheiro e promete devolver."],
+    "samples": ["Debinha comprou um título público.", "Cuida do dinheiro do governo."],
+    "fact": "Título público é um empréstimo que você faz ao governo. O Tesouro Nacional recebe o dinheiro e depois devolve. O Tesouro Direto é o programa para comprar esses títulos pela internet.",
     "story": [
-      "Em um título público federal, alguém empresta e o Tesouro recebe.",
+      "O governo pede dinheiro emprestado. Quem empresta recebe um papel: o título público.",
       "Há duas pessoas nessa história. Quem ficou de pagar?",
       "A compra foi pela internet. Vamos seguir o dinheiro."
     ],
     "cards": [
-      ["phone", "Tesouro Direto", "Lia usou esse caminho para comprar o título."],
-      ["treasury", "Tesouro Nacional", "Emitiu o título e vai pagar a dívida."]
+      ["phone", "Tesouro Direto", "É o programa que Debinha usou para comprar o título."],
+      ["treasury", "Tesouro Nacional", "Recebeu o dinheiro e vai devolver."]
     ]
   },
   {
@@ -876,15 +882,15 @@
     "skill": "Relacionar, com consulta, um título à instituição que recebeu o empréstimo.",
     "title": "O caminho do CDB",
     "icon": "branch",
-    "intro": "CDB é um papel que registra um empréstimo ao banco que o emitiu.",
+    "intro": "CDB é um empréstimo que você faz ao banco.",
     "rounds": [
       {
         "mode": "match",
         "p": [],
-        "ask": "Ligue cada placa ao desenho que combina com ela.",
+        "ask": "Leia cada frase. Leve a placa para a frase que combina.",
         "q": "",
         "opts": [],
-        "hint": "Recebe o dinheiro de um CDB. Recebe o dinheiro de um título público federal."
+        "hint": "Leia de novo: “Recebe o dinheiro de um CDB”. Qual placa combina?"
       },
       {
         "mode": "stamp",
@@ -892,30 +898,30 @@
         "ask": "Escolha um carimbo para cada recado.",
         "q": "",
         "opts": [],
-        "hint": "Banco emissor. Recebe o dinheiro de um CDB. Tesouro Nacional. Recebe o dinheiro de um título público federal."
+        "hint": "Leia o recado de novo: “Vai devolver o CDB de Debinha”. Qual carimbo combina?"
       },
       {
         "mode": "file",
         "p": [],
-        "ask": "Compare os dois cartões para resolver o caso.",
-        "q": "O aplicativo mostra um CDB do Banco Sol. A quem Lia empresta ao comprar esse CDB?",
+        "ask": "Abra os dois cartões. Veja o que o aplicativo faz e o que o Banco Sol faz.",
+        "q": "O aplicativo mostra um CDB do Banco Sol. A quem Debinha empresta ao comprar esse CDB?",
         "opts": ["Ao aplicativo", "Ao Tesouro", "Ao Banco Sol"],
-        "hint": "Veja o nome de quem emitiu o papel."
+        "hint": "Veja o nome de quem recebeu o dinheiro."
       }
     ],
-    "terms": ["Banco emissor", "Tesouro Nacional"],
+    "terms": ["Banco", "Tesouro Nacional"],
     "art": ["branch", "bank"],
-    "labels": ["Recebe o dinheiro de um CDB.", "Recebe o dinheiro de um título público federal."],
-    "samples": ["Emitiu o CDB de Lia.", "Emitiu o título público de Léo."],
-    "fact": "No CDB, quem recebe o empréstimo é o banco que emite o papel. Na debênture, quem recebe é uma empresa.",
+    "labels": ["Recebe o dinheiro de um CDB.", "Recebe o dinheiro de um título público."],
+    "samples": ["Vai devolver o CDB de Debinha.", "Vai devolver o título público de Dedé."],
+    "fact": "CDB: empréstimo que você faz ao banco. Debênture: empréstimo que você faz a uma empresa. Quem recebeu o dinheiro é quem devolve.",
     "story": [
-      "CDB é um papel que registra um empréstimo ao banco que o emitiu.",
-      "Chegaram dois recibos. Quem emitiu cada um?",
+      "CDB é um empréstimo que você faz ao banco.",
+      "Chegaram dois recibos. Quem vai devolver o dinheiro de cada um?",
       "O nome do aplicativo é diferente do nome do banco."
     ],
     "cards": [
-      ["phone", "Aplicativo", "Mostra títulos de vários bancos."],
-      ["branch", "Banco Sol", "Emitiu o CDB que Lia comprou."]
+      ["phone", "Aplicativo", "Mostra CDBs de vários bancos."],
+      ["branch", "Banco Sol", "Recebe o dinheiro do CDB que Debinha comprou."]
     ]
   },
   {
@@ -924,15 +930,15 @@
     "skill": "Reconhecer que a proteção depende de produto e condições, sem memorizar limites.",
     "title": "O escudo tem regras",
     "icon": "shield",
-    "intro": "Uma proteção pode ter condições e um limite de valor.",
+    "intro": "O FGC protege o dinheiro de quem guardou no banco. Essa proteção tem regras e limite.",
     "rounds": [
       {
         "mode": "match",
         "p": [],
-        "ask": "Ligue cada placa ao desenho que combina com ela.",
+        "ask": "Leia cada frase. Leve a placa para a frase que combina.",
         "q": "",
         "opts": [],
-        "hint": "O produto e a instituição atendem às regras. O produto não está na lista."
+        "hint": "Leia de novo: “Poupança e CDB: o FGC protege, até um limite”. Qual placa combina?"
       },
       {
         "mode": "stamp",
@@ -940,7 +946,7 @@
         "ask": "Escolha um carimbo para cada recado.",
         "q": "",
         "opts": [],
-        "hint": "Coberto. O produto e a instituição atendem às regras. Fora da cobertura. O produto não está na lista."
+        "hint": "Leia o recado de novo: “O banco quebrou. O dinheiro estava na poupança”. Qual carimbo combina?"
       },
       {
         "mode": "file",
@@ -951,19 +957,25 @@
         "hint": "Cubra cinco das sete fichas. Conte as outras."
       }
     ],
-    "terms": ["Coberto", "Fora da cobertura"],
+    "terms": ["Protegido", "Sem proteção"],
     "art": ["shield", "cross"],
-    "labels": ["O produto e a instituição atendem às regras.", "O produto não está na lista."],
-    "samples": ["Dentro do limite e das regras.", "Produto excluído pelo regulamento."],
-    "fact": "O FGC é uma proteção com regras. Elas dizem quais produtos entram, quais instituições participam e até quanto ele cobre.",
+    "labels": [
+      "Poupança e CDB: o FGC protege, até um limite.",
+      "Ações e fundos: o FGC não protege."
+    ],
+    "samples": [
+      "O banco quebrou. O dinheiro estava na poupança.",
+      "O preço da ação caiu na bolsa."
+    ],
+    "fact": "FGC é o Fundo Garantidor de Créditos. Se o banco quebrar, ele devolve o dinheiro da poupança e do CDB, até um limite.",
     "story": [
-      "Uma proteção pode ter condições e um limite de valor.",
-      "O escudo tem regras para cada produto.",
+      "O FGC protege o dinheiro de quem guardou no banco. Essa proteção tem regras e limite.",
+      "Chegaram dois recados. Em qual deles o escudo do FGC ajuda?",
       "Há mais fichas do que espaços no escudo."
     ],
     "cards": [
-      ["shield", "Produto aceito", "O escudo protege até cinco fichas."],
-      ["wallet", "Depósito", "A família colocou sete fichas."]
+      ["shield", "Limite do escudo", "O escudo protege até cinco fichas."],
+      ["pig", "Poupança", "A família guardou sete fichas."]
     ]
   },
   {
@@ -977,10 +989,10 @@
       {
         "mode": "match",
         "p": [],
-        "ask": "Ligue cada placa ao desenho que combina com ela.",
+        "ask": "Leia cada frase. Leve a placa para a frase que combina.",
         "q": "",
         "opts": [],
-        "hint": "Tem uma promessa de pagamento. É uma pequena parte da empresa."
+        "hint": "Leia de novo: “Tem uma promessa de pagamento”. Qual placa combina?"
       },
       {
         "mode": "stamp",
@@ -988,30 +1000,30 @@
         "ask": "Escolha um carimbo para cada recado.",
         "q": "",
         "opts": [],
-        "hint": "Dívida. Tem uma promessa de pagamento. Ação. É uma pequena parte da empresa."
+        "hint": "Leia o recado de novo: “Vai devolver o valor combinado”. Qual carimbo combina?"
       },
       {
         "mode": "file",
         "p": [],
-        "ask": "Compare os dois cartões para resolver o caso.",
-        "q": "Lia comprou uma ação. O que ela passou a ter?",
-        "opts": ["Uma promessa de lucro", "Um empréstimo", "Uma participação"],
+        "ask": "Abra os dois cartões. Um fala de empréstimo. O outro fala de ação.",
+        "q": "Debinha comprou uma ação. O que ela passou a ter?",
+        "opts": ["Uma promessa de lucro", "Um empréstimo", "Um pedacinho da loja"],
         "hint": "Abra o cartão da ação e leia o que o dono tem."
       }
     ],
     "terms": ["Dívida", "Ação"],
     "art": ["paper", "share"],
-    "labels": ["Tem uma promessa de pagamento.", "É uma pequena parte da empresa."],
-    "samples": ["Vai devolver o valor combinado.", "Lia virou sócia da empresa."],
-    "fact": "Quem compra uma ação vira sócio. O preço sobe e desce: isso é renda variável. A empresa pode repartir lucros como dividendos.",
+    "labels": ["Tem uma promessa de pagamento.", "É um pedacinho da empresa."],
+    "samples": ["Vai devolver o valor combinado.", "Debinha virou sócia da empresa."],
+    "fact": "Ação é um pedacinho de uma empresa. Quem compra vira sócio. O preço sobe e desce: isso é renda variável. A empresa pode repartir o lucro com os sócios. Essa parte do lucro se chama dividendo.",
     "story": [
       "A loja pode pedir emprestado ou receber um novo sócio.",
       "Uma loja pode pedir emprestado ou ter um novo sócio.",
-      "Lia comprou uma pequena parte de uma loja."
+      "Debinha comprou uma pequena parte de uma loja."
     ],
     "cards": [
       ["paper", "Empréstimo", "Há um compromisso de devolver o dinheiro."],
-      ["share", "Ação", "O dono tem uma parte da empresa."]
+      ["share", "Ação", "É um pedacinho da empresa. Pode render dividendo, uma parte do lucro."]
     ]
   },
   {
@@ -1020,15 +1032,15 @@
     "skill": "Distinguir ambiente e indicador e reconhecer os exemplos com apoio de imagens.",
     "title": "O painel da bolsa",
     "icon": "shop",
-    "intro": "Um lugar para negociar e uma medida para acompanhar.",
+    "intro": "A bolsa tem um lugar para comprar e vender ações e um placar para acompanhar.",
     "rounds": [
       {
         "mode": "match",
         "p": [],
-        "ask": "Ligue cada placa ao desenho que combina com ela.",
+        "ask": "Leia cada frase. Leve a placa para a frase que combina.",
         "q": "",
         "opts": [],
-        "hint": "Instituição que organiza mercados. Índice de um conjunto de ações."
+        "hint": "Leia de novo: “A bolsa do Brasil, onde se compram e vendem ações”. Qual placa combina?"
       },
       {
         "mode": "stamp",
@@ -1036,7 +1048,7 @@
         "ask": "Escolha um carimbo para cada recado.",
         "q": "",
         "opts": [],
-        "hint": "B3. Instituição que organiza mercados. Ibovespa. Índice de um conjunto de ações."
+        "hint": "Leia o recado de novo: “Lugar para comprar e vender ações”. Qual carimbo combina?"
       },
       {
         "mode": "file",
@@ -1044,22 +1056,25 @@
         "ask": "Abra as duas lojas e compare as mudanças.",
         "q": "Se o índice subiu, todas as ações subiram?",
         "opts": ["Não", "Sim", "Só as baratas"],
-        "hint": "Um índice acompanha um conjunto. Pense nas partes."
+        "hint": "O placar olha um grupo de ações. Veja cada loja: as duas subiram?"
       }
     ],
     "terms": ["B3", "Ibovespa"],
     "art": ["shop", "graph"],
-    "labels": ["Instituição que organiza mercados.", "Índice de um conjunto de ações."],
-    "samples": ["Lugar para negociar ações.", "Medida do desempenho da carteira."],
-    "fact": "A B3 organiza negociações. O Ibovespa mostra como foi um conjunto de ações. Cada uma pode seguir um caminho.",
+    "labels": [
+      "A bolsa do Brasil, onde se compram e vendem ações.",
+      "O placar de um grupo de ações."
+    ],
+    "samples": ["Lugar para comprar e vender ações.", "Mostra se o grupo subiu ou caiu."],
+    "fact": "A B3 é a bolsa do Brasil. O Ibovespa é um placar: mostra se um grupo de ações subiu ou caiu. Cada ação pode seguir outro caminho.",
     "story": [
-      "Um lugar para negociar e uma medida para acompanhar.",
-      "Uma placa mostra onde negociar. A outra mede o resultado.",
+      "A bolsa tem um lugar para comprar e vender ações e um placar para acompanhar.",
+      "Uma placa mostra onde comprar ações. A outra é o placar.",
       "O placar subiu. O que aconteceu em cada loja?"
     ],
     "cards": [
-      ["shop", "Loja de Lia", "A ação subiu três moedas."],
-      ["market", "Loja de Léo", "A ação caiu uma moeda."]
+      ["shop", "Loja de Debinha", "A ação subiu três moedas."],
+      ["market", "Loja de Dedé", "A ação caiu uma moeda."]
     ]
   },
   {
@@ -1068,15 +1083,15 @@
     "skill": "Reconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.",
     "title": "A oferta no celular",
     "icon": "phone",
-    "intro": "A loja mandou uma mensagem. Lia vai olhar os detalhes com calma.",
+    "intro": "A loja mandou uma mensagem. Debinha vai olhar os detalhes com calma.",
     "rounds": [
       {
         "mode": "offer",
         "p": [5, 2, 0],
         "ask": "Abra os dois detalhes da oferta antes de decidir.",
-        "q": "Quanto custa com a entrega?",
+        "q": "Quanto custa a oferta com a entrega?",
         "opts": ["7", "8", "6"],
-        "hint": "Confira se há frete, repetição ou pedido de informação secreta."
+        "hint": "Junte ao preço as moedas da entrega."
       },
       {
         "mode": "offer",
@@ -1084,7 +1099,7 @@
         "ask": "Abra os dois detalhes da oferta antes de decidir.",
         "q": "Quanto custa por três meses?",
         "opts": ["8", "9", "10"],
-        "hint": "Confira se há frete, repetição ou pedido de informação secreta."
+        "hint": "O preço se repete todo mês. São três meses."
       },
       {
         "mode": "offer",
@@ -1092,12 +1107,12 @@
         "ask": "Abra os dois detalhes da oferta antes de decidir.",
         "q": "A mensagem pede a senha. O que fazer?",
         "opts": ["Enviar a senha", "Clicar logo", "Chamar um adulto"],
-        "hint": "Confira se há frete, repetição ou pedido de informação secreta."
+        "hint": "Leia a mensagem de novo. O que ela pede?"
       }
     ],
     "fact": "Antes de aceitar uma oferta, confira a entrega e se o custo se repete. Pare e chame um adulto se pedirem dados.",
     "story": [
-      "A loja mandou uma mensagem. Lia vai olhar os detalhes com calma.",
+      "A loja mandou uma mensagem. Debinha vai olhar os detalhes com calma.",
       "A oferta pequena se repete por vários meses.",
       "Chegou uma mensagem apressada. Vale parar e conferir."
     ]
@@ -1114,7 +1129,7 @@
         "mode": "read",
         "p": [6, 2],
         "ask": "Descubra a sobra. Abra as pistas.",
-        "q": "Quanto ficou?",
+        "q": "Quantas moedas Debinha ainda tem na carteira?",
         "opts": ["2", "6", "4"],
         "hint": "Procure se a pergunta pede o começo, a saída ou o que ficou."
       },
@@ -1130,7 +1145,7 @@
         "mode": "read",
         "p": [9, 4],
         "ask": "Descubra quanto saiu e quanto sobrou.",
-        "q": "Quanto Lia tinha antes de gastar?",
+        "q": "Quanto Debinha tinha antes de gastar?",
         "opts": ["4", "9", "5"],
         "hint": "Some as moedas que ficaram e as que saíram."
       }
@@ -1138,8 +1153,8 @@
     "fact": "Releia a pergunta. Aponte os dados que importam. No final, volte ao que deixou em dúvida.",
     "story": [
       "Com os mesmos números, podemos descobrir coisas diferentes.",
-      "Lia quer saber só quanto saiu da carteira.",
-      "Lia sabe o gasto e a sobra. Quanto tinha antes?"
+      "Debinha quer saber só quanto saiu da carteira.",
+      "Debinha sabe o gasto e a sobra. Quanto tinha antes?"
     ]
   },
   {
@@ -1153,10 +1168,10 @@
       {
         "mode": "match",
         "p": [],
-        "ask": "Ligue cada placa ao desenho que combina com ela.",
+        "ask": "Leia cada frase. Leve a placa para a frase que combina.",
         "q": "",
         "opts": [],
-        "hint": "Supervisiona bancos. Cuida do mercado de ações e de outros investimentos."
+        "hint": "Leia de novo: “Confere se os bancos seguem as regras”. Qual placa combina?"
       },
       {
         "mode": "stamp",
@@ -1164,12 +1179,12 @@
         "ask": "Escolha um carimbo para cada recado.",
         "q": "",
         "opts": [],
-        "hint": "Banco Central. Supervisiona bancos. CVM. Cuida do mercado de ações e de outros investimentos."
+        "hint": "Leia o recado de novo: “O assunto é um banco”. Qual carimbo combina?"
       },
       {
         "mode": "file",
         "p": [],
-        "ask": "Compare os dois cartões para resolver o caso.",
+        "ask": "Abra os dois cartões. Veja de que assunto cada grupo cuida.",
         "q": "Quem acompanha o mercado de ações?",
         "opts": ["Susep", "CVM", "Previc"],
         "hint": "Volte aos dois cartões. Procure o que mostra uma ação."
@@ -1177,9 +1192,12 @@
     ],
     "terms": ["Banco Central", "CVM"],
     "art": ["branch", "share"],
-    "labels": ["Supervisiona bancos.", "Cuida do mercado de ações e de outros investimentos."],
-    "samples": ["Acompanha instituições bancárias.", "Supervisiona o mercado de ações."],
-    "fact": "O Banco Central supervisiona bancos. A CVM cuida do mercado de ações e de outros investimentos. A Susep cuida dos seguros. A Previc cuida de alguns planos de aposentadoria.",
+    "labels": [
+      "Confere se os bancos seguem as regras.",
+      "Cuida das ações e de outros investimentos."
+    ],
+    "samples": ["O assunto é um banco.", "O assunto é uma ação da bolsa."],
+    "fact": "O Banco Central confere se os bancos seguem as regras. A CVM cuida das ações e de outros investimentos. A Susep cuida dos seguros. A Previc cuida de alguns planos de aposentadoria.",
     "story": [
       "Há equipes diferentes para acompanhar cada área do mercado.",
       "As equipes da vila cuidam de assuntos diferentes.",
@@ -1205,10 +1223,10 @@
       {
         "mode": "match",
         "p": [],
-        "ask": "Ligue cada placa ao desenho que combina com ela.",
+        "ask": "Leia cada frase. Leve a placa para a frase que combina.",
         "q": "",
         "opts": [],
-        "hint": "Referência para juros. Índice de inflação."
+        "hint": "Leia de novo: “Taxa de juros dos empréstimos entre bancos”. Qual placa combina?"
       },
       {
         "mode": "stamp",
@@ -1216,30 +1234,33 @@
         "ask": "Escolha um carimbo para cada recado.",
         "q": "",
         "opts": [],
-        "hint": "CDI. Referência para juros. IPCA. Índice de inflação."
+        "hint": "Leia o recado de novo: “Um banco emprestou a outro banco”. Qual carimbo combina?"
       },
       {
         "mode": "file",
         "p": [],
-        "ask": "Compare os dois cartões para resolver o caso.",
-        "q": "O que significa TR?",
-        "opts": ["Troca rápida", "Total recebido", "Taxa Referencial"],
-        "hint": "Junte a palavra do primeiro cartão com a do segundo."
+        "ask": "Abra os dois cartões. Compare 100% com 50% do CDI.",
+        "q": "Quantas moedas Dedé ganhou com 50% do CDI?",
+        "opts": ["10", "5", "50"],
+        "hint": "50% é a metade. Reparta as 10 moedas de Debinha em dois grupos iguais."
       }
     ],
     "terms": ["CDI", "IPCA"],
     "art": ["dial", "basket"],
-    "labels": ["Referência para juros.", "Índice de inflação."],
-    "samples": ["Regra ligada aos juros entre bancos.", "Mudança de preços para as famílias."],
-    "fact": "Cada sigla aponta uma referência. A TR, a Taxa Referencial, é um número que entra na conta da poupança. Descubra a referência da regra antes de comparar dois rendimentos.",
+    "labels": [
+      "Taxa de juros dos empréstimos entre bancos.",
+      "Mede os preços do que as famílias compram."
+    ],
+    "samples": ["Um banco emprestou a outro banco.", "O preço da cesta de compras mudou."],
+    "fact": "CDI é a taxa de juros dos empréstimos entre bancos. 100% do CDI é ele inteiro. 50% do CDI é a metade. TR é a Taxa Referencial. Ela entra na conta da poupança.",
     "story": [
       "Um nome curto pode apontar uma regra diferente.",
       "Cada sigla é uma pista para entender a regra.",
-      "Um novo recibo traz as letras T e R."
+      "Debinha e Dedé guardaram o mesmo valor. As regras são diferentes."
     ],
     "cards": [
-      ["dial", "Letra T", "A primeira palavra é taxa."],
-      ["paper", "Letra R", "A segunda palavra vem de referência."]
+      ["dial", "100% do CDI", "Debinha ganhou 10 moedas."],
+      ["paper", "50% do CDI", "Dedé guardou o mesmo valor. Ele recebe a metade."]
     ]
   },
   {
@@ -1248,15 +1269,15 @@
     "skill": "Distinguir funções e condições: Acesso e crédito do rendimento",
     "title": "O dia do rendimento",
     "icon": "calendar",
-    "intro": "Na poupança, o dia do saque e o do crédito do rendimento podem ser diferentes.",
+    "intro": "Na poupança, dá para tirar o dinheiro em qualquer dia. O rendimento só entra no dia do aniversário.",
     "rounds": [
       {
         "mode": "match",
         "p": [],
-        "ask": "Ligue cada placa ao desenho que combina com ela.",
+        "ask": "Leia cada frase. Leve a placa para a frase que combina.",
         "q": "",
         "opts": [],
-        "hint": "Tirar dinheiro disponível. Data do crédito do ciclo da poupança."
+        "hint": "Leia de novo: “Tirar o dinheiro da conta”. Qual placa combina?"
       },
       {
         "mode": "stamp",
@@ -1264,29 +1285,29 @@
         "ask": "Escolha um carimbo para cada recado.",
         "q": "",
         "opts": [],
-        "hint": "Saque. Tirar dinheiro disponível. Aniversário. Data do crédito do ciclo da poupança."
+        "hint": "Leia o recado de novo: “Debinha tirou dinheiro hoje”. Qual carimbo combina?"
       },
       {
         "mode": "file",
         "p": [],
-        "ask": "Compare os dois cartões para resolver o caso.",
-        "q": "Lia recebe o rendimento do ciclo que ficou incompleto?",
+        "ask": "Abra os dois cartões. Veja o que Debinha fez hoje e o que seria amanhã.",
+        "q": "Debinha tirou tudo hoje. O rendimento de amanhã vai entrar?",
         "opts": ["Sim", "Não", "Sempre em dobro"],
-        "hint": "Observe se o ciclo já terminou."
+        "hint": "O aniversário é amanhã. Hoje ainda ficou dinheiro na conta?"
       }
     ],
     "terms": ["Saque", "Aniversário"],
     "art": ["wallet", "calendar"],
-    "labels": ["Tirar dinheiro disponível.", "Data do crédito do ciclo da poupança."],
-    "samples": ["Lia tirou dinheiro hoje.", "O ciclo se completa amanhã."],
-    "fact": "Na poupança, o dia em que dá para sacar e a data do crédito de rendimento podem ser diferentes.",
+    "labels": ["Tirar o dinheiro da conta.", "Dia do mês em que o rendimento entra."],
+    "samples": ["Debinha tirou dinheiro hoje.", "O rendimento entra amanhã."],
+    "fact": "Saque é tirar o dinheiro da conta. Aniversário da poupança é o dia do mês em que o rendimento entra. Quem tira tudo antes fica sem o rendimento daquele mês.",
     "story": [
-      "Na poupança, o dia do saque e o do crédito do rendimento podem ser diferentes.",
-      "Lia quer sacar antes do aniversário da poupança.",
-      "O dinheiro está disponível. E o rendimento do ciclo?"
+      "Na poupança, dá para tirar o dinheiro em qualquer dia. O rendimento só entra no dia do aniversário.",
+      "Debinha quer sacar antes do aniversário da poupança.",
+      "Dá para tirar o dinheiro hoje. E o rendimento de amanhã?"
     ],
     "cards": [
-      ["wallet", "Hoje", "Lia retirou todo o dinheiro da poupança."],
+      ["wallet", "Hoje", "Debinha retirou todo o dinheiro da poupança."],
       ["calendar", "Amanhã", "Seria o aniversário do depósito."]
     ]
   },
@@ -1301,10 +1322,10 @@
       {
         "mode": "match",
         "p": [],
-        "ask": "Ligue cada placa ao desenho que combina com ela.",
+        "ask": "Leia cada frase. Leve a placa para a frase que combina.",
         "q": "",
         "opts": [],
-        "hint": "Taxa definida no início. Acompanha a taxa Selic."
+        "hint": "Leia de novo: “A taxa já fica decidida na compra”. Qual placa combina?"
       },
       {
         "mode": "stamp",
@@ -1312,12 +1333,12 @@
         "ask": "Escolha um carimbo para cada recado.",
         "q": "",
         "opts": [],
-        "hint": "Prefixado. Taxa definida no início. Tesouro Selic. Acompanha a taxa Selic."
+        "hint": "Leia o recado de novo: “A taxa é a mesma até o fim”. Qual carimbo combina?"
       },
       {
         "mode": "file",
         "p": [],
-        "ask": "Compare os dois cartões para resolver o caso.",
+        "ask": "Abra os dois cartões. Veja o que é o IPCA e o que quer dizer o sinal de mais.",
         "q": "O Tesouro IPCA+ combina duas partes. Quais são?",
         "opts": ["Inflação e taxa definida", "Duas lojas", "Só a taxa Selic"],
         "hint": "O IPCA acompanha preços. O sinal de mais indica outra parte."
@@ -1325,9 +1346,9 @@
     ],
     "terms": ["Prefixado", "Tesouro Selic"],
     "art": ["paper", "dial"],
-    "labels": ["Taxa definida no início.", "Acompanha a taxa Selic."],
-    "samples": ["Tem taxa combinada até o fim.", "Varia com a referência de juros."],
-    "fact": "O Prefixado tem taxa definida. O Tesouro Selic acompanha a Selic. O IPCA mais junta duas partes. Os cartões mostram quais.",
+    "labels": ["A taxa já fica decidida na compra.", "Acompanha a taxa Selic."],
+    "samples": ["A taxa é a mesma até o fim.", "Se a Selic muda, o ganho muda."],
+    "fact": "No Prefixado, a taxa já fica decidida. O Tesouro Selic acompanha a Selic. O IPCA mais junta duas partes. Os cartões mostram quais.",
     "story": [
       "Cada título tem uma regra. Observe o que pode mudar.",
       "Os títulos têm regras diferentes até o vencimento.",
@@ -1349,10 +1370,10 @@
       {
         "mode": "match",
         "p": [],
-        "ask": "Ligue cada placa ao desenho que combina com ela.",
+        "ask": "Leia cada frase. Leve a placa para a frase que combina.",
         "q": "",
         "opts": [],
-        "hint": "Pagamentos mensais por 5 anos. Pagamentos mensais por 20 anos."
+        "hint": "Leia de novo: “Pagamentos mensais por 5 anos”. Qual placa combina?"
       },
       {
         "mode": "stamp",
@@ -1360,7 +1381,7 @@
         "ask": "Escolha um carimbo para cada recado.",
         "q": "",
         "opts": [],
-        "hint": "Educa+. Pagamentos mensais por 5 anos. RendA+. Pagamentos mensais por 20 anos."
+        "hint": "Leia o recado de novo: “Cinco anos para apoiar os estudos”. Qual carimbo combina?"
       },
       {
         "mode": "file",
@@ -1392,15 +1413,15 @@
     "skill": "Distinguir funções e condições: Tesouro Reserva e condições próprias",
     "title": "A janela de acesso",
     "icon": "clock",
-    "intro": "Tesouro Reserva e Tesouro Selic têm condições próprias. Confira os avisos.",
+    "intro": "Tesouro Reserva e Tesouro Selic têm regras diferentes. Confira os avisos.",
     "rounds": [
       {
         "mode": "match",
         "p": [],
-        "ask": "Ligue cada placa ao desenho que combina com ela.",
+        "ask": "Leia cada frase. Leve a placa para a frase que combina.",
         "q": "",
         "opts": [],
-        "hint": "A janela de acesso está aberta. O serviço tem uma pausa."
+        "hint": "Leia de novo: “O serviço está aberto agora”. Qual placa combina?"
       },
       {
         "mode": "stamp",
@@ -1408,24 +1429,24 @@
         "ask": "Escolha um carimbo para cada recado.",
         "q": "",
         "opts": [],
-        "hint": "Disponível. A janela de acesso está aberta. Manutenção. O serviço tem uma pausa."
+        "hint": "Leia o recado de novo: “O sistema aceita o pedido agora”. Qual carimbo combina?"
       },
       {
         "mode": "file",
         "p": [],
-        "ask": "Compare os dois cartões para resolver o caso.",
-        "q": "O Tesouro Reserva tem acesso amplo. Isso garante que nunca haverá uma pausa?",
+        "ask": "Abra os dois avisos do Tesouro Reserva.",
+        "q": "O Tesouro Reserva abre em muitos horários. Isso garante que nunca haverá uma pausa?",
         "opts": ["Não", "Sim", "Só em feriados"],
         "hint": "Leia os avisos daquele produto."
       }
     ],
     "terms": ["Disponível", "Manutenção"],
     "art": ["open", "clock"],
-    "labels": ["A janela de acesso está aberta.", "O serviço tem uma pausa."],
+    "labels": ["O serviço está aberto agora.", "O serviço está em pausa."],
     "samples": ["O sistema aceita o pedido agora.", "O aviso pede para voltar depois."],
-    "fact": "Tesouro Reserva e Tesouro Selic têm condições próprias. Confira horários e pausas de manutenção antes de contar com o dinheiro.",
+    "fact": "Tesouro Reserva e Tesouro Selic têm regras diferentes. Confira os horários e as pausas antes de contar com o dinheiro.",
     "story": [
-      "Tesouro Reserva e Tesouro Selic têm condições próprias. Confira os avisos.",
+      "Tesouro Reserva e Tesouro Selic têm regras diferentes. Confira os avisos.",
       "Apareceu um aviso de manutenção.",
       "A família precisa saber se pode retirar agora."
     ],
@@ -1440,15 +1461,15 @@
     "skill": "Distinguir funções e condições: LCI e LCA",
     "title": "Casa e campo",
     "icon": "house",
-    "intro": "LCI e LCA são títulos ligados a setores diferentes.",
+    "intro": "LCI e LCA são empréstimos que você faz ao banco. O banco usa o dinheiro de jeitos diferentes.",
     "rounds": [
       {
         "mode": "match",
         "p": [],
-        "ask": "Ligue cada placa ao desenho que combina com ela.",
+        "ask": "Leia cada frase. Leve a placa para a frase que combina.",
         "q": "",
         "opts": [],
-        "hint": "Crédito imobiliário. Crédito do agronegócio."
+        "hint": "Leia de novo: “O banco usa o dinheiro em empréstimos para casas”. Qual placa combina?"
       },
       {
         "mode": "stamp",
@@ -1456,30 +1477,33 @@
         "ask": "Escolha um carimbo para cada recado.",
         "q": "",
         "opts": [],
-        "hint": "LCI. Crédito imobiliário. LCA. Crédito do agronegócio."
+        "hint": "Leia o recado de novo: “Ajudou uma família a comprar a casa”. Qual carimbo combina?"
       },
       {
         "mode": "file",
         "p": [],
-        "ask": "Compare os dois cartões para resolver o caso.",
-        "q": "Ao comprar uma LCI, Lia vira dona de uma casa?",
+        "ask": "Abra os dois cartões. Um fala da LCI. O outro fala da casa.",
+        "q": "Ao comprar uma LCI, Debinha vira dona de uma casa?",
         "opts": ["Sim", "Não", "Só se morar nela"],
-        "hint": "Uma letra de crédito é um título financeiro."
+        "hint": "Na LCI, Debinha empresta dinheiro. Quem empresta recebe uma casa ou o dinheiro de volta?"
       }
     ],
     "terms": ["LCI", "LCA"],
     "art": ["house", "plant"],
-    "labels": ["Crédito imobiliário.", "Crédito do agronegócio."],
-    "samples": ["Financiamento ligado a imóveis.", "Financiamento ligado ao campo."],
-    "fact": "LCI e LCA são títulos de instituições financeiras. Um se liga ao crédito imobiliário e outro ao agronegócio.",
+    "labels": [
+      "O banco usa o dinheiro em empréstimos para casas.",
+      "O banco usa o dinheiro em empréstimos para o campo."
+    ],
+    "samples": ["Ajudou uma família a comprar a casa.", "Ajudou uma fazenda a plantar."],
+    "fact": "LCI: o banco usa o dinheiro em empréstimos para casas. LCA: o banco usa o dinheiro em empréstimos para o campo.",
     "story": [
-      "LCI e LCA são títulos ligados a setores diferentes.",
-      "As letras finais dão pistas sobre o setor.",
-      "Lia comprou um título ligado a imóveis. E a casa?"
+      "LCI e LCA são empréstimos que você faz ao banco. O banco usa o dinheiro de jeitos diferentes.",
+      "A última letra dá uma pista: I de imóvel e A de agro, que é o campo.",
+      "Debinha comprou uma LCI. E a casa?"
     ],
     "cards": [
-      ["paper", "Letra de crédito", "É um título ligado ao crédito para imóveis."],
-      ["house", "Comprar uma casa", "É adquirir o próprio imóvel."]
+      ["paper", "LCI", "Você empresta ao banco. Ele empresta para quem compra casas."],
+      ["house", "Comprar uma casa", "A casa passa a ser de quem comprou."]
     ]
   },
   {
@@ -1488,15 +1512,15 @@
     "skill": "Distinguir funções e condições: RDC, RDB e mecanismos de proteção",
     "title": "Depósitos diferentes",
     "icon": "branch",
-    "intro": "Duas letras trocadas mudam a instituição do nosso exemplo.",
+    "intro": "Uma letra trocada muda quem recebe o dinheiro.",
     "rounds": [
       {
         "mode": "match",
         "p": [],
-        "ask": "Ligue cada placa ao desenho que combina com ela.",
+        "ask": "Leia cada frase. Leve a placa para a frase que combina.",
         "q": "",
         "opts": [],
-        "hint": "Depósito em cooperativa de crédito. Depósito bancário neste exemplo."
+        "hint": "Leia de novo: “Depósito numa cooperativa de crédito”. Qual placa combina?"
       },
       {
         "mode": "stamp",
@@ -1504,12 +1528,12 @@
         "ask": "Escolha um carimbo para cada recado.",
         "q": "",
         "opts": [],
-        "hint": "RDC. Depósito em cooperativa de crédito. RDB. Depósito bancário neste exemplo."
+        "hint": "Leia o recado de novo: “A cooperativa recebeu o dinheiro”. Qual carimbo combina?"
       },
       {
         "mode": "file",
         "p": [],
-        "ask": "O FGCoop protege, até um limite, os depósitos que estão na regra dele. Abra os recibos.",
+        "ask": "O FGCoop protege depósitos das cooperativas, até um limite. Abra os recibos.",
         "q": "Qual recibo veio da cooperativa?",
         "opts": ["RDB", "Ação", "RDC"],
         "hint": "Procure o cartão das pessoas reunidas na cooperativa."
@@ -1517,17 +1541,17 @@
     ],
     "terms": ["RDC", "RDB"],
     "art": ["people", "branch"],
-    "labels": ["Depósito em cooperativa de crédito.", "Depósito bancário neste exemplo."],
-    "samples": ["Recibo de depósito cooperativo.", "Recibo de depósito do banco."],
-    "fact": "O RDC é um depósito cooperativo. No exemplo, o RDB é bancário. O FGCoop protege, até um limite, os depósitos que a regra dele diz, nas cooperativas que fazem parte dele.",
+    "labels": ["Depósito numa cooperativa de crédito.", "Depósito num banco."],
+    "samples": ["A cooperativa recebeu o dinheiro.", "O banco recebeu o dinheiro."],
+    "fact": "RDC: depósito numa cooperativa de crédito, um grupo de pessoas que se juntam para guardar e emprestar dinheiro. RDB: depósito num banco. O FGCoop protege depósitos das cooperativas, até um limite.",
     "story": [
-      "Duas letras trocadas mudam a instituição do nosso exemplo.",
-      "Os recibos vieram de instituições diferentes.",
+      "Uma letra trocada muda quem recebe o dinheiro.",
+      "Dois recibos chegaram. Quem recebeu o dinheiro de cada um?",
       "A cooperativa enviou um aviso de proteção."
     ],
     "cards": [
-      ["people", "RDC", "É um recibo de depósito da cooperativa."],
-      ["branch", "RDB", "Neste exemplo, é um recibo do banco."]
+      ["people", "RDC", "É o recibo de um depósito na cooperativa."],
+      ["branch", "RDB", "É o recibo de um depósito no banco."]
     ]
   },
   {
@@ -1536,15 +1560,15 @@
     "skill": "Distinguir funções e condições: Cobertura por produto e instituição",
     "title": "Na mesma vitrine",
     "icon": "shield",
-    "intro": "No mesmo aplicativo podem aparecer produtos com proteções diferentes.",
+    "intro": "O mesmo aplicativo pode vender um CDB e uma ação. A proteção é igual?",
     "rounds": [
       {
         "mode": "match",
         "p": [],
-        "ask": "Ligue cada placa ao desenho que combina com ela.",
+        "ask": "Leia cada frase. Leve a placa para a frase que combina.",
         "q": "",
         "opts": [],
-        "hint": "Pode ter cobertura do FGC nas condições previstas. Não tem a garantia ordinária do FGC."
+        "hint": "Leia de novo: “O FGC protege, até um limite”. Qual placa combina?"
       },
       {
         "mode": "stamp",
@@ -1552,33 +1576,30 @@
         "ask": "Escolha um carimbo para cada recado.",
         "q": "",
         "opts": [],
-        "hint": "CDB. Pode ter cobertura do FGC nas condições previstas. Ação. Não tem a garantia ordinária do FGC."
+        "hint": "Leia o recado de novo: “Empréstimo que você faz ao banco”. Qual carimbo combina?"
       },
       {
         "mode": "file",
         "p": [],
-        "ask": "Compare os dois cartões para resolver o caso.",
+        "ask": "Abra os dois cartões. Veja o que vale para o CDB e o que vale para a ação.",
         "q": "O aplicativo vende CDB e ação. A venda no mesmo lugar garante a mesma proteção?",
         "opts": ["Sim", "Não", "Depende do aplicativo"],
-        "hint": "Confira o produto e a instituição, além da vitrine."
+        "hint": "Leia os dois cartões. O FGC protege os dois?"
       }
     ],
     "terms": ["CDB", "Ação"],
     "art": ["paper", "share"],
-    "labels": [
-      "Pode ter cobertura do FGC nas condições previstas.",
-      "Não tem a garantia ordinária do FGC."
-    ],
-    "samples": ["Depósito a prazo de banco associado.", "Participação numa empresa."],
-    "fact": "O FGC cobre certos depósitos, dentro das regras. Uma ação continua sem essa garantia mesmo na vitrine de um banco.",
+    "labels": ["O FGC protege, até um limite.", "O FGC não protege."],
+    "samples": ["Empréstimo que você faz ao banco.", "Pedacinho de uma empresa."],
+    "fact": "FGC é o Fundo Garantidor de Créditos. Se o banco quebrar, ele devolve alguns depósitos, até um limite. A ação fica sem essa proteção, mesmo na vitrine de um banco.",
     "story": [
-      "No mesmo aplicativo podem aparecer produtos com proteções diferentes.",
-      "Uma instituição oferece dois produtos diferentes.",
-      "Duas aplicações estão na mesma vitrine."
+      "O mesmo aplicativo pode vender um CDB e uma ação. A proteção é igual?",
+      "Um banco vende dois investimentos diferentes.",
+      "O CDB e a ação estão na mesma vitrine."
     ],
     "cards": [
-      ["paper", "CDB", "Pode entrar na proteção do FGC se cumprir as regras."],
-      ["share", "Ação", "Não tem a garantia do FGC."]
+      ["paper", "CDB", "O FGC protege o CDB que segue as regras, até um limite."],
+      ["share", "Ação", "Não tem a proteção do FGC."]
     ]
   },
   {
@@ -1587,15 +1608,15 @@
     "skill": "Distinguir funções e condições: FII e Fiagro",
     "title": "O que há no fundo?",
     "icon": "jar",
-    "intro": "Um fundo junta recursos. Abra a carteira para ver os investimentos.",
+    "intro": "Um fundo junta o dinheiro de muita gente. Abra a carteira para ver onde ele põe o dinheiro.",
     "rounds": [
       {
         "mode": "match",
         "p": [],
-        "ask": "Ligue cada placa ao desenho que combina com ela.",
+        "ask": "Leia cada frase. Leve a placa para a frase que combina.",
         "q": "",
         "opts": [],
-        "hint": "Ativos ligados a imóveis. Ativos das cadeias do agronegócio."
+        "hint": "Leia de novo: “Fundo ligado a prédios e lojas”. Qual placa combina?"
       },
       {
         "mode": "stamp",
@@ -1603,12 +1624,12 @@
         "ask": "Escolha um carimbo para cada recado.",
         "q": "",
         "opts": [],
-        "hint": "FII. Ativos ligados a imóveis. Fiagro. Ativos das cadeias do agronegócio."
+        "hint": "Leia o recado de novo: “O dinheiro vai para prédios de aluguel”. Qual carimbo combina?"
       },
       {
         "mode": "file",
         "p": [],
-        "ask": "Compare os dois cartões para resolver o caso.",
+        "ask": "Abra os dois cartões. Veja para onde vai o dinheiro de cada fundo.",
         "q": "Dois fundos têm nomes parecidos. O que ajuda a saber em que investem?",
         "opts": ["Carteira e regras", "Prazo de um mês", "Nome do fundo"],
         "hint": "Confira o que há dentro de cada fundo."
@@ -1616,17 +1637,17 @@
     ],
     "terms": ["FII", "Fiagro"],
     "art": ["house", "plant"],
-    "labels": ["Ativos ligados a imóveis.", "Ativos das cadeias do agronegócio."],
-    "samples": ["Carteira com prédios para aluguel.", "Carteira ligada à produção rural."],
-    "fact": "O FII se liga ao setor imobiliário. O Fiagro se liga às cadeias do agronegócio. Cada fundo escolhe onde aplicar o dinheiro.",
+    "labels": ["Fundo ligado a prédios e lojas.", "Fundo ligado ao campo."],
+    "samples": ["O dinheiro vai para prédios de aluguel.", "O dinheiro vai para fazendas."],
+    "fact": "FII: fundo ligado a prédios e lojas. Fiagro: fundo ligado ao campo. Um fundo junta o dinheiro de muita gente.",
     "story": [
-      "Um fundo junta recursos. Abra a carteira para ver os investimentos.",
-      "O que os fundos têm dentro da carteira?",
+      "Um fundo junta o dinheiro de muita gente. Abra a carteira para ver onde ele põe o dinheiro.",
+      "Onde cada fundo põe o dinheiro?",
       "Dois nomes parecidos podem esconder escolhas diferentes."
     ],
     "cards": [
-      ["house", "Fundo A", "O dinheiro vai para imóveis."],
-      ["plant", "Fundo B", "A carteira está ligada ao campo."]
+      ["house", "Fundo A", "O dinheiro vai para prédios e lojas."],
+      ["plant", "Fundo B", "O dinheiro vai para o campo."]
     ]
   },
   {
@@ -1635,15 +1656,15 @@
     "skill": "Distinguir funções e condições: ETF, BDR e ativo representado",
     "title": "Índice ou certificado?",
     "icon": "graph",
-    "intro": "Os papéis podem acompanhar uma medida ou representar outro ativo.",
+    "intro": "Um papel pode seguir um placar ou representar algo de outro país.",
     "rounds": [
       {
         "mode": "match",
         "p": [],
-        "ask": "Ligue cada placa ao desenho que combina com ela.",
+        "ask": "Leia cada frase. Leve a placa para a frase que combina.",
         "q": "",
         "opts": [],
-        "hint": "Fundo que busca seguir um índice. Certificado que representa ativo do exterior."
+        "hint": "Leia de novo: “Fundo que segue um índice, como o Ibovespa”. Qual placa combina?"
       },
       {
         "mode": "stamp",
@@ -1651,33 +1672,36 @@
         "ask": "Escolha um carimbo para cada recado.",
         "q": "",
         "opts": [],
-        "hint": "ETF. Fundo que busca seguir um índice. BDR. Certificado que representa ativo do exterior."
+        "hint": "Leia o recado de novo: “Segue o placar de um grupo de ações”. Qual carimbo combina?"
       },
       {
         "mode": "file",
         "p": [],
-        "ask": "Compare os dois cartões para resolver o caso.",
+        "ask": "Abra os dois cartões. Veja o que cada fundo segue.",
         "q": "Os dois fundos têm a mesma carteira?",
         "opts": ["Sim", "Faltam dados", "Não"],
-        "hint": "Procure qual índice cada fundo tenta acompanhar."
+        "hint": "Leia o que cada fundo segue. É a mesma coisa?"
       }
     ],
     "terms": ["ETF", "BDR"],
     "art": ["graph", "globe"],
     "labels": [
-      "Fundo que busca seguir um índice.",
-      "Certificado que representa ativo do exterior."
+      "Fundo que segue um índice, como o Ibovespa.",
+      "Papel vendido aqui que representa algo de outro país."
     ],
-    "samples": ["Acompanha uma cesta de ativos.", "Negociado no Brasil e ligado ao exterior."],
-    "fact": "O ETF busca seguir um índice. Um BDR é um certificado negociado no Brasil que representa um ativo do exterior.",
+    "samples": [
+      "Segue o placar de um grupo de ações.",
+      "Representa uma empresa de fora do Brasil."
+    ],
+    "fact": "ETF: fundo que segue um índice, como o Ibovespa. BDR: papel vendido aqui que representa algo de outro país.",
     "story": [
-      "Os papéis podem acompanhar uma medida ou representar outro ativo.",
-      "Um fundo e um certificado chegaram à vila.",
-      "Dois fundos acompanham índices diferentes."
+      "Um papel pode seguir um placar ou representar algo de outro país.",
+      "Um fundo e um papel chegaram à vila.",
+      "Dois fundos têm ETF no nome."
     ],
     "cards": [
       ["graph", "ETF de ações", "Segue um grupo de ações."],
-      ["paper", "ETF de renda fixa", "Segue um grupo de títulos de dívida."]
+      ["paper", "ETF de renda fixa", "Segue um grupo de títulos."]
     ]
   },
   {
@@ -1686,13 +1710,13 @@
     "skill": "Distinguir funções e condições: Preço, distribuição e resultado",
     "title": "O resultado da ação",
     "icon": "share",
-    "intro": "Lia vendeu a ação e também recebeu uma parte dos ganhos da empresa.",
+    "intro": "Debinha vendeu a ação e também recebeu uma parte dos ganhos da empresa.",
     "rounds": [
       {
         "mode": "income",
         "p": [5, 4, 2],
         "ask": "Receba a venda e depois a distribuição.",
-        "q": "Sem custos, como terminou em relação ao começo?",
+        "q": "Debinha pagou 5 pela ação. Juntando a venda e a distribuição, ela ganhou, empatou ou perdeu?",
         "opts": ["Ganhou", "Empatou", "Perdeu"],
         "hint": "Some o preço de venda e a distribuição. Compare com o preço pago."
       },
@@ -1700,7 +1724,7 @@
         "mode": "income",
         "p": [6, 4, 2],
         "ask": "Receba a venda e depois a distribuição.",
-        "q": "Sem custos, como terminou em relação ao começo?",
+        "q": "Debinha pagou 6 pela ação. Juntando a venda e a distribuição, ela ganhou, empatou ou perdeu?",
         "opts": ["Ganhou", "Empatou", "Perdeu"],
         "hint": "Some o preço de venda e a distribuição. Compare com o preço pago."
       },
@@ -1708,14 +1732,14 @@
         "mode": "income",
         "p": [7, 4, 1],
         "ask": "Receba a venda e depois a distribuição.",
-        "q": "Sem custos, como terminou em relação ao começo?",
+        "q": "Debinha pagou 7 pela ação. Juntando a venda e a distribuição, ela ganhou, empatou ou perdeu?",
         "opts": ["Ganhou", "Empatou", "Perdeu"],
         "hint": "Some o preço de venda e a distribuição. Compare com o preço pago."
       }
     ],
     "fact": "Para descobrir o resultado, junte a venda e as distribuições. Tire o preço de compra e os custos, se houver.",
     "story": [
-      "Lia vendeu a ação e também recebeu uma parte dos ganhos da empresa.",
+      "Debinha vendeu a ação e também recebeu uma parte dos ganhos da empresa.",
       "O preço caiu, mas também houve uma distribuição.",
       "Agora a distribuição foi menor. Ela compensa a queda?"
     ]
@@ -1750,7 +1774,7 @@
         "ask": "Separe 7 moedas. Deixe pelo menos 3 em cada lugar.",
         "q": "Quantas moedas estão livres?",
         "opts": ["5", "6", "7", "3", "4"],
-        "hint": "Os dois destinos já têm três. Você pode escolher onde pôr a última."
+        "hint": "Conte só o que ficou na carteira."
       }
     ],
     "fact": "Decidir o lugar de cada moeda é fazer um orçamento. A moeda da meta ainda é sua, mas não está livre para o almoço.",
@@ -1771,26 +1795,26 @@
       {
         "mode": "grow",
         "p": [2, 2],
-        "ask": "Avance uma rodada de cada vez. Observe o grupo usado.",
-        "q": "Qual grupo o verde usou na segunda rodada?",
+        "ask": "Toque em Avançar rodada 2 vezes. Compare quantas fichas entram no azul e no verde.",
+        "q": "Quantas fichas entraram no verde na segunda rodada?",
         "opts": ["4", "5", "3"],
-        "hint": "O azul repete o início. O verde usa o saldo atualizado."
+        "hint": "O verde dobra. Entra nele o mesmo tanto que já está lá."
       },
       {
         "mode": "grow",
         "p": [3, 2],
-        "ask": "Avance uma rodada de cada vez. Observe o grupo usado.",
-        "q": "Qual grupo o verde usou na segunda rodada?",
+        "ask": "Toque em Avançar rodada 2 vezes. Compare quantas fichas entram no azul e no verde.",
+        "q": "Quantas fichas entraram no verde na segunda rodada?",
         "opts": ["5", "6", "7"],
-        "hint": "O azul repete o início. O verde usa o saldo atualizado."
+        "hint": "O verde dobra. Entra nele o mesmo tanto que já está lá."
       },
       {
         "mode": "grow",
         "p": [2, 3],
-        "ask": "Avance uma rodada de cada vez. Observe o grupo usado.",
+        "ask": "Toque em Avançar rodada 3 vezes. Compare quantas fichas entram no azul e no verde.",
         "q": "Quantas fichas a mais tem o verde?",
         "opts": ["10", "6", "7", "8", "9"],
-        "hint": "O azul repete o início. O verde usa o saldo atualizado."
+        "hint": "Olhe só o fim das duas trilhas."
       }
     ],
     "fact": "O azul usa sempre o começo, como nos juros simples. O verde usa o saldo de agora, como nos juros compostos. Dobrar é uma regra deste jogo.",
@@ -1814,7 +1838,7 @@
         "ask": "Monte as duas compras com o máximo de pães inteiros.",
         "q": "Como mudou o poder de compra?",
         "opts": ["Aumentou", "Diminuiu", "Igual"],
-        "hint": "Compare os pães inteiros comprados, além das moedas disponíveis."
+        "hint": "Compare os pães, e não as moedas."
       },
       {
         "mode": "power",
@@ -1822,7 +1846,7 @@
         "ask": "Monte as duas compras com o máximo de pães inteiros.",
         "q": "Como mudou o poder de compra?",
         "opts": ["Aumentou", "Diminuiu", "Igual"],
-        "hint": "Compare os pães inteiros comprados, além das moedas disponíveis."
+        "hint": "Compare os pães, e não as moedas."
       },
       {
         "mode": "power",
@@ -1830,7 +1854,7 @@
         "ask": "Monte as duas compras com o máximo de pães inteiros.",
         "q": "Como mudou o poder de compra?",
         "opts": ["Aumentou", "Diminuiu", "Igual"],
-        "hint": "Compare os pães inteiros comprados, além das moedas disponíveis."
+        "hint": "Compare os pães, e não as moedas."
       }
     ],
     "fact": "O saldo pode crescer sem dar para comprar mais. Compare quantos pães inteiros cabem no dinheiro de cada dia.",
@@ -1846,7 +1870,7 @@
     "skill": "Uma taxa maior não resolve uma data de acesso incompatível.",
     "title": "O dia da festa",
     "icon": "clock",
-    "intro": "Lia precisa das fichas no dia marcado. Algumas caixas ficam fechadas até depois.",
+    "intro": "Debinha precisa das fichas no dia marcado. Algumas caixas ficam fechadas até depois.",
     "rounds": [
       {
         "mode": "time",
@@ -1875,7 +1899,7 @@
     ],
     "fact": "Liquidez também depende do prazo. Um valor maior não adianta se a caixa abrir depois da festa.",
     "story": [
-      "Lia precisa das fichas no dia marcado. Algumas caixas ficam fechadas até depois.",
+      "Debinha precisa das fichas no dia marcado. Algumas caixas ficam fechadas até depois.",
       "A data da festa mudou. Confira todas as caixas.",
       "Uma caixa abre no próprio dia da festa."
     ]
@@ -1892,7 +1916,7 @@
         "mode": "pack",
         "p": [1, 0],
         "ask": "Monte um pedido em cada loja para conseguir 1 maçã.",
-        "q": "Qual tem o menor gasto total?",
+        "q": "Em qual loja você gasta menos para levar 1 maçã?",
         "opts": ["A", "B", "Empate"],
         "hint": "Conte pacotes inteiros e some a entrega só uma vez."
       },
@@ -1900,7 +1924,7 @@
         "mode": "pack",
         "p": [3, 0],
         "ask": "Monte um pedido em cada loja para conseguir 3 maçãs.",
-        "q": "Qual tem o menor gasto total?",
+        "q": "Em qual loja você gasta menos para levar 3 maçãs?",
         "opts": ["A", "B", "Empate"],
         "hint": "Conte pacotes inteiros e some a entrega só uma vez."
       },
@@ -1908,7 +1932,7 @@
         "mode": "pack",
         "p": [4, 2],
         "ask": "Monte um pedido em cada loja para conseguir 4 maçãs.",
-        "q": "Qual tem o menor gasto total?",
+        "q": "Em qual loja você gasta menos para levar 4 maçãs?",
         "opts": ["A", "B", "Empate"],
         "hint": "Conte pacotes inteiros e some a entrega só uma vez."
       }

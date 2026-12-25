@@ -31,6 +31,7 @@ import { M5_CONFIGS, M5_LOGICA, M5_MECHANICS, M5_PLAYS, M5_SOLUTIONS } from './m
 import { N1_CONFIGS, N1_LOGICA, N1_MECHANICS, N1_PLAYS, N1_SOLUTIONS } from './n1'
 import { N2_CONFIGS, N2_LOGICA, N2_MECHANICS, N2_PLAYS, N2_SOLUTIONS } from './n2'
 import { N3_CONFIGS, N3_LOGICA, N3_MECHANICS, N3_PLAYS, N3_SOLUTIONS } from './n3'
+import { perguntaConfig, perguntaLogica, perguntaPlay, perguntaSolution } from './pergunta'
 import { Q1_CONFIGS, Q1_LOGICA, Q1_MECHANICS, Q1_PLAYS, Q1_SOLUTIONS } from './q1'
 import { Q2_CONFIGS, Q2_LOGICA, Q2_MECHANICS, Q2_PLAYS, Q2_SOLUTIONS } from './q2'
 import { V1_CONFIGS, V1_LOGICA, V1_MECHANICS, V1_PLAYS, V1_SOLUTIONS } from './v1'
@@ -83,6 +84,7 @@ export const EXPLORADOR_MECHANICS = [
   'aula_financas',
   'aula_exp_financas',
   'aula_exp_ano',
+  'pergunta',
   'aula_ct_financas',
   ...X1_MECHANICS,
   ...X2_MECHANICS,
@@ -137,6 +139,7 @@ export const EXPLORADOR_CONFIGS = [
   finConfig,
   expFinConfig,
   anoConfig,
+  perguntaConfig,
   ctConfig,
   ...X1_CONFIGS,
   ...X2_CONFIGS,
@@ -189,6 +192,7 @@ export const EXPLORADOR_PLAYS = [
   finPlay,
   expFinPlay,
   anoPlay,
+  perguntaPlay,
   ctPlay,
   ...X1_PLAYS,
   ...X2_PLAYS,
@@ -241,6 +245,7 @@ export const EXPLORADOR_SOLUTIONS = [
   finSolution,
   expFinSolution,
   anoSolution,
+  perguntaSolution,
   ctSolution,
   ...X1_SOLUTIONS,
   ...X2_SOLUTIONS,
@@ -297,6 +302,7 @@ export const EXPLORADOR_LOGICA: Readonly<
   aula_financas: finLogica,
   aula_exp_financas: expFinLogica,
   aula_exp_ano: anoLogica,
+  pergunta: perguntaLogica,
   aula_ct_financas: ctLogica,
   ...X1_LOGICA,
   ...X2_LOGICA,

@@ -7,8 +7,13 @@
   "library": {
     "slug": "avaliacao-canguru-c",
     "title": "Avaliação reservada · Canguru C · 9º ano",
-    "description": "Simulado autoral no formato do Canguru C, na linguagem do Arquiteto: 30 questões em 3 blocos, com figura, plano da prova, duas voltas e leitura pelo Zappy. Os pontos e o desconto do Canguru ficam só no relatório do adulto. Não é prova oficial nem tem nota de corte.",
-    "curriculumFramework": null
+    "description": "Simulado autoral no formato do Canguru C, na linguagem do Arquiteto: 30 questões em 3 blocos, com figura, plano da prova, duas voltas e leitura pelo Zappy. A abertura conta quanto vale cada questão e o desconto de quem erra. Não é prova oficial nem tem nota de corte.",
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Simulado do Canguru C",
+      "invitation": "30 questões, com pausa quando você quiser e a correção no final.",
+      "label": "Simulado · 9º ano"
+    }
   },
   "activities": [
     {
@@ -17,7 +22,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Simulado · Canguru C · 9º ano",
-        "description": "Simulado autoral no formato do Canguru C, na linguagem do Arquiteto: 30 questões em 3 blocos, com figura, plano da prova, duas voltas e leitura pelo Zappy. Os pontos e o desconto do Canguru ficam só no relatório do adulto. Não é prova oficial nem tem nota de corte.",
+        "description": "Simulado autoral no formato do Canguru C, na linguagem do Arquiteto: 30 questões em 3 blocos, com figura, plano da prova, duas voltas e leitura pelo Zappy. A abertura conta quanto vale cada questão e o desconto de quem erra. Não é prova oficial nem tem nota de corte.",
         "objectives": [
           {
             "key": "objetivo",
@@ -75,7 +80,7 @@
           },
           {
             "key": "questao-03",
-            "statement": "Questão 3: Porcentagens sucessivas.",
+            "statement": "Questão 3: Aumento e queda seguidos.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -163,7 +168,7 @@
           },
           {
             "key": "questao-14",
-            "statement": "Questão 14: Teorema de Pitágoras.",
+            "statement": "Questão 14: Diagonal da caixa.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -418,7 +423,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-23",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:3pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-basico-01:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.1"
@@ -504,7 +509,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-23",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:3pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-basico-22:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.2"
@@ -520,30 +525,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma loja dá 30% de desconto numa jaqueta. No caixa, ainda tira mais 10% do novo preço. Qual foi o desconto total sobre o preço inicial?",
+                    "prompt": "O preço de um jogo aumentou 50% e, um mês depois, caiu 40%. O preço de agora é quantos por cento do preço do começo?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "40%"
+                          "label": "110%"
                         },
                         {
                           "id": "b",
-                          "label": "63%"
+                          "label": "10%"
                         },
                         {
                           "id": "c",
-                          "label": "3%"
+                          "label": "190%"
                         },
                         {
                           "id": "d",
-                          "label": "33%"
+                          "label": "60%"
                         },
                         {
                           "id": "e",
-                          "label": "37%"
+                          "label": "90%"
                         },
                         {
                           "id": "blank",
@@ -555,43 +560,43 @@
                       "answerId": "e",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Somou os descontos. Os 10% são do preço já baixado, não do inicial.",
-                        "b": "63% é o que se paga, não o desconto.",
-                        "c": "Multiplicou 30% por 10%. Quem se multiplica são os fatores 0,7 e 0,9.",
-                        "d": "Tirou 10% do desconto. Os 10% são do preço novo."
+                        "a": "Juntou os dois: + 50% e − 40%. Os 40% são tirados do preço já aumentado, não do preço do começo.",
+                        "b": "10% é quanto o preço caiu no fim. A pergunta é quanto ele é do preço do começo.",
+                        "c": "Somou os dois ao 100%. O segundo é queda: ele tira.",
+                        "d": "Usou só a queda. Antes dela, o preço subiu para 150% do começo."
                       },
-                      "explanation": "Teste com um preço fácil: R$ 100. Com 30% de desconto, fica R$ 70. Mais 10% de 70 são R$ 7: fica R$ 63. Saíram R$ 37 de R$ 100: 37%.",
+                      "explanation": "Teste com um preço fácil: R$ 100. Com 50% a mais, vai a R$ 150. 40% de 150 são R$ 60: fica R$ 90. De R$ 100 para R$ 90: o preço de agora é 90% do preço do começo.",
                       "errorKindByChoiceId": {
                         "a": "relation",
                         "b": "question",
                         "c": "relation",
-                        "d": "relation"
+                        "d": "question"
                       },
                       "alternatePath": {
                         "label": "em símbolos",
-                        "text": "0,7 × 0,9 = 0,63 → o desconto é 1 − 0,63 = 0,37 = 37%"
+                        "text": "1,5 × 0,6 = 0,90 → 90% do preço do começo"
                       },
                       "variation": {
-                        "prompt": "E se, no caixa, tirasse mais 20% em vez de 10%?",
-                        "answer": "44%: 0,7 × 0,8 = 0,56, e sobram 56% do preço."
+                        "prompt": "E se a queda de 40% viesse antes do aumento de 50%?",
+                        "answer": "Também 90%: 0,6 × 1,5 dá o mesmo que 1,5 × 0,6."
                       }
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "Dois descontos seguidos",
-                      "description": "O preço inicial da jaqueta, depois um desconto de 30% e, no caixa, mais 10% do novo preço. Embaixo, o desconto total com um ponto de interrogação.",
+                      "title": "Um aumento e uma queda",
+                      "description": "O preço do começo, depois um aumento de 50% e uma queda de 40% do novo preço. Embaixo, o preço de agora com um ponto de interrogação.",
                       "desenho": "arc-etapas",
                       "valores": {
-                        "inicio": "preço inicial",
-                        "passos": ["− 30%", "− 10% do novo preço"],
-                        "fim": "desconto total: ?"
+                        "inicio": "preço do começo",
+                        "passos": ["+ 50%", "− 40% do novo preço"],
+                        "fim": "agora: ?% do começo"
                       }
                     }
                   }
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-11",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:3pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-intermediario-12:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.3"
@@ -677,7 +682,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-15",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:3pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-intermediario-14:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.4"
@@ -762,7 +767,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-31",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:3pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-intermediario-24:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.5"
@@ -852,7 +857,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-14",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:3pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-intermediario-18:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.6"
@@ -942,7 +947,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-25",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:3pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-intermediario-03:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.7"
@@ -1029,7 +1034,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-07",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:3pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-avancado-12:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.8"
@@ -1045,7 +1050,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lia gastou 1/3 da mesada num livro e 1/4 do que sobrou num lanche. Ficou com 30 reais. Qual era a mesada?",
+                    "prompt": "Debinha gastou 1/3 da mesada num livro e 1/4 do que sobrou num lanche. Ficou com 30 reais. Qual era a mesada?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1103,8 +1108,8 @@
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A mesada de Lia",
-                      "description": "A mesada de Lia, com um ponto de interrogação. Primeiro, menos 1/3 da mesada no livro; depois, menos 1/4 do que sobrou no lanche. No fim, sobram 30 reais.",
+                      "title": "A mesada de Debinha",
+                      "description": "A mesada de Debinha, com um ponto de interrogação. Primeiro, menos 1/3 da mesada no livro; depois, menos 1/4 do que sobrou no lanche. No fim, sobram 30 reais.",
                       "desenho": "arc-etapas",
                       "valores": {
                         "inicio": "mesada: ?",
@@ -1116,7 +1121,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-09",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:3pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-intermediario-16:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.9"
@@ -1204,7 +1209,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-33",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:3pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-intermediario-14:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.10"
@@ -1290,7 +1295,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-37",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:4pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-intermediario-08:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.11"
@@ -1377,7 +1382,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-09",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:4pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-avancado-16:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.12"
@@ -1464,7 +1469,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-15",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:4pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-avancado-21:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.13"
@@ -1480,30 +1485,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa tem fundo de 3 cm por 4 cm e altura de 12 cm. Qual é o comprimento do maior palito reto que cabe dentro dela, fechada?",
+                    "prompt": "Uma caixa tem fundo de 2 cm por 3 cm e altura de 6 cm. Qual é o comprimento do maior palito reto que cabe dentro dela, fechada?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "5 cm"
+                          "label": "6 cm"
                         },
                         {
                           "id": "b",
-                          "label": "19 cm"
+                          "label": "11 cm"
                         },
                         {
                           "id": "c",
-                          "label": "169 cm"
+                          "label": "49 cm"
                         },
                         {
                           "id": "d",
-                          "label": "cerca de 12,6 cm"
+                          "label": "cerca de 6,7 cm"
                         },
                         {
                           "id": "e",
-                          "label": "13 cm"
+                          "label": "7 cm"
                         },
                         {
                           "id": "blank",
@@ -1515,34 +1520,34 @@
                       "answerId": "e",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "5 cm é a diagonal do fundo. Falta subir os 12 cm.",
+                        "a": "O palito em pé mede 6 cm. Inclinado, de canto a canto, cabe um maior.",
                         "b": "Somou as três medidas. Na diagonal, quem se soma são os quadrados.",
-                        "c": "169 é o quadrado do comprimento. Falta a raiz.",
-                        "d": "Usou só 4 e 12 e esqueceu o 3: essa é a diagonal de uma lateral."
+                        "c": "49 é o quadrado do comprimento. Falta a raiz.",
+                        "d": "Usou só 3 e 6 e esqueceu o 2: essa é a diagonal de uma lateral."
                       },
-                      "explanation": "Faça em duas etapas. No fundo, a diagonal fecha um triângulo retângulo de lados 3 e 4: mede 5 cm. Agora suba: a diagonal do fundo, 5, e a altura, 12, formam outro triângulo retângulo, de hipotenusa 13 (5, 12, 13).",
+                      "explanation": "Faça em duas etapas. No fundo, a diagonal fecha um triângulo retângulo de lados 2 e 3: o quadrado dela é 4 + 9 = 13. Agora suba: essa diagonal e a altura, 6, formam outro triângulo retângulo. O quadrado do palito é 13 + 36 = 49. Como 7 × 7 = 49, o palito mede 7 cm.",
                       "errorKindByChoiceId": {
-                        "a": "question",
+                        "a": "test",
                         "b": "relation",
                         "c": "question",
                         "d": "cases"
                       },
                       "alternatePath": {
                         "label": "em símbolos",
-                        "text": "d² = 3² + 4² + 12² = 9 + 16 + 144 = 169 → d = 13"
+                        "text": "d² = 2² + 3² + 6² = 4 + 9 + 36 = 49 → d = 7"
                       },
                       "variation": {
-                        "prompt": "E se a altura fosse 5 cm?",
-                        "answer": "5√2 cm, cerca de 7,1 cm: d² = 9 + 16 + 25 = 50."
+                        "prompt": "E se a caixa ficasse deitada, com fundo de 2 cm por 6 cm e altura de 3 cm?",
+                        "answer": "7 cm também: as três medidas são as mesmas, só mudaram de lugar."
                       }
                     },
                     "figure": {
                       "kind": "explorador",
                       "title": "O palito na caixa",
-                      "description": "Uma caixa fechada com fundo de 3 cm por 4 cm e altura de 12 cm, fora de escala. Um palito tracejado vai de um canto de baixo ao canto oposto de cima, com um ponto de interrogação.",
+                      "description": "Uma caixa fechada com fundo de 2 cm por 3 cm e altura de 6 cm. Um palito tracejado vai de um canto de baixo ao canto oposto de cima, com um ponto de interrogação.",
                       "desenho": "arc-caixa",
                       "valores": {
-                        "medidas": [4, 3, 12],
+                        "medidas": [3, 2, 6],
                         "unidade": "cm",
                         "diagonal": true,
                         "linhas": ["palito: ?", "fora de escala"]
@@ -1552,7 +1557,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-16",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:4pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-intermediario-22:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.14"
@@ -1638,7 +1643,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-20",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:4pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-avancado-03:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.15"
@@ -1727,7 +1732,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-04",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:4pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-avancado-04:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.16"
@@ -1814,7 +1819,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-13",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:4pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-intermediario-10:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.17"
@@ -1901,7 +1906,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-03",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:4pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-basico-13:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.18"
@@ -1989,7 +1994,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-17",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:4pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-avancado-23:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.19"
@@ -2075,7 +2080,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-28",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:4pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-intermediario-17:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.20"
@@ -2163,7 +2168,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-05",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:5pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-intermediario-05:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.21"
@@ -2179,30 +2184,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cinco amigos correram. Gil chegou logo depois de Eva; Hana, logo antes de Fábio; Davi chegou antes de Hana, em 3º ou 4º. Quem chegou em 2º?",
+                    "prompt": "Cinco amigos correram. Júlio chegou logo depois de Helena; Debinha, logo antes de Dedé; Zappy chegou antes de Debinha, em 3º ou 4º. Quem chegou em 2º?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "Eva"
+                          "label": "Helena"
                         },
                         {
                           "id": "b",
-                          "label": "Davi"
+                          "label": "Zappy"
                         },
                         {
                           "id": "c",
-                          "label": "Gil"
+                          "label": "Júlio"
                         },
                         {
                           "id": "d",
-                          "label": "Hana"
+                          "label": "Debinha"
                         },
                         {
                           "id": "e",
-                          "label": "Fábio"
+                          "label": "Dedé"
                         },
                         {
                           "id": "blank",
@@ -2214,12 +2219,12 @@
                       "answerId": "c",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Eva chegou em 1º, logo antes de Gil.",
-                        "b": "Davi só pode ser o 3º ou o 4º.",
-                        "d": "Com Hana em 2º, Davi teria de ser o 1º. Ele é 3º ou 4º.",
-                        "e": "Fábio vem logo depois de Hana, que vem depois de Davi: não cabe em 2º."
+                        "a": "Helena chegou em 1º, logo antes de Júlio.",
+                        "b": "Zappy só pode ser o 3º ou o 4º.",
+                        "d": "Com Debinha em 2º, Zappy teria de ser o 1º. Ele é 3º ou 4º.",
+                        "e": "Dedé vem logo depois de Debinha, que vem depois de Zappy: não cabe em 2º."
                       },
-                      "explanation": "Comece por Davi: 3º ou 4º. Depois dele vêm Hana e, logo depois dela, Fábio. Se Davi fosse 4º, não caberiam os dois. Então Davi é 3º, Hana é 4ª e Fábio, 5º. Sobram o 1º e o 2º para Eva e Gil, nessa ordem: Gil é o 2º.",
+                      "explanation": "Comece por Zappy: 3º ou 4º. Depois dele vêm Debinha e, logo depois dela, Dedé. Se Zappy fosse 4º, não caberiam os dois. Então Zappy é 3º, Debinha é 4ª e Dedé, 5º. Sobram o 1º e o 2º para Helena e Júlio, nessa ordem: Júlio é o 2º.",
                       "errorKindByChoiceId": {
                         "a": "question",
                         "b": "test",
@@ -2228,24 +2233,24 @@
                       },
                       "alternatePath": {
                         "label": "testando cada um em 2º",
-                        "text": "Davi não pode (é 3º ou 4º). Hana ou Fábio em 2º deixam Davi sem lugar antes de Hana. Eva em 2º põe Gil em 3º, e Davi, Hana e Fábio não cabem depois. Só sobra Gil."
+                        "text": "Zappy não pode (é 3º ou 4º). Debinha ou Dedé em 2º deixam Zappy sem lugar antes de Debinha. Helena em 2º põe Júlio em 3º, e Zappy, Debinha e Dedé não cabem depois. Só sobra Júlio."
                       },
                       "variation": {
-                        "prompt": "E se não se soubesse que Davi foi 3º ou 4º?",
-                        "answer": "Não daria para saber: Eva, Gil ou Hana poderiam ser o 2º. Por exemplo, Davi, Eva, Gil, Hana e Fábio."
+                        "prompt": "E se não se soubesse que Zappy foi 3º ou 4º?",
+                        "answer": "Não daria para saber: Helena, Júlio ou Debinha poderiam ser o 2º. Por exemplo, Zappy, Helena, Júlio, Debinha e Dedé."
                       }
                     },
                     "figure": {
                       "kind": "explorador",
                       "title": "A chegada da corrida",
-                      "description": "Os lugares de 1º a 5º, vazios, com o 2º marcado com um ponto de interrogação. Ao lado, as pistas: Gil logo depois de Eva; Hana logo antes de Fábio; Davi antes de Hana; Davi em 3º ou 4º.",
+                      "description": "Os lugares de 1º a 5º, vazios, com o 2º marcado com um ponto de interrogação. Ao lado, as pistas: Júlio logo depois de Helena; Debinha logo antes de Dedé; Zappy antes de Debinha; Zappy em 3º ou 4º.",
                       "desenho": "arc-corrida",
                       "valores": {
                         "pistas": [
-                          "Gil: logo depois de Eva",
-                          "Hana: logo antes de Fábio",
-                          "Davi: antes de Hana",
-                          "Davi: 3º ou 4º"
+                          "Júlio: logo depois de Helena",
+                          "Debinha: logo antes de Dedé",
+                          "Zappy: antes de Debinha",
+                          "Zappy: 3º ou 4º"
                         ],
                         "lugares": 5,
                         "marcado": 2
@@ -2255,7 +2260,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-21",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:5pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-intermediario-04:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.22"
@@ -2340,7 +2345,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-35",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:5pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-avancado-16:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.23"
@@ -2432,7 +2437,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-18",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:5pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-basico-25:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.24"
@@ -2519,7 +2524,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-26",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:5pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-intermediario-08:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.25"
@@ -2605,7 +2610,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-19",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:5pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-avancado-01:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.26"
@@ -2691,7 +2696,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-30",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:5pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-basico-12:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.27"
@@ -2778,7 +2783,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-08",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:5pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-basico-16:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.28"
@@ -2868,7 +2873,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-25",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:5pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-intermediario-03:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.29"
@@ -2884,7 +2889,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Rui diz: “Se a soma dos algarismos de um número é múltipla de 6, o número é múltiplo de 6.” Qual destes números mostra que Rui está errado?",
+                    "prompt": "Júlio diz: “Se a soma dos algarismos de um número é múltipla de 6, o número é múltiplo de 6.” Qual destes números mostra que Júlio está errado?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -2919,8 +2924,8 @@
                       "answerId": "b",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "24 concorda com Rui: soma 6 e é múltiplo de 6. Um exemplo não derruba a frase.",
-                        "c": "12 é múltiplo de 6 com soma 3: derruba a frase ao contrário, não a de Rui.",
+                        "a": "24 concorda com Júlio: soma 6 e é múltiplo de 6. Um exemplo não derruba a frase.",
+                        "c": "12 é múltiplo de 6 com soma 3: derruba a frase ao contrário, não a de Júlio.",
                         "d": "16 tem soma 7: a frase nem fala dele.",
                         "e": "Testou só números pares. 15 tem soma 6 e é ímpar."
                       },
@@ -2936,17 +2941,17 @@
                         "text": "Soma dos algarismos múltipla de 6 garante que o número é múltiplo de 3, mas não diz se ele é par. Basta um ímpar com soma 6, 12, 18…: 15, 33, 51, 105."
                       },
                       "variation": {
-                        "prompt": "E se Rui dissesse “múltiplo de 9” nas duas partes?",
+                        "prompt": "E se Júlio dissesse “múltiplo de 9” nas duas partes?",
                         "answer": "Aí ele estaria certo: soma dos algarismos múltipla de 9 garante que o número é múltiplo de 9."
                       }
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A frase de Rui",
-                      "description": "Rui e um balão com a frase: se a soma dos algarismos de um número é múltipla de 6, o número é múltiplo de 6. Embaixo: qual número mostra que ele está errado?",
+                      "title": "A frase de Júlio",
+                      "description": "Um balão com a frase de Júlio: se a soma dos algarismos de um número é múltipla de 6, o número é múltiplo de 6. Embaixo: qual número mostra que ele está errado?",
                       "desenho": "arc-frase",
                       "valores": {
-                        "nome": "Rui",
+                        "nome": "Júlio",
                         "linhas": [
                           "Se a soma dos algarismos",
                           "de um número é múltipla de 6,",
@@ -2959,7 +2964,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-21",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-c:5pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:treino-intermediario-06:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-c.v2.30"

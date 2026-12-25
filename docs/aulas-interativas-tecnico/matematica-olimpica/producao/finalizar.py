@@ -3,7 +3,7 @@ import json,hashlib,shutil,re
 from pathlib import Path
 from collections import Counter
 from gerar_conteudo import ROOT,BASE,COMMON,BANDS,NS,folder,bibliotecas,dump,write,speech,bibliotecas_v2
-from ilustracoes import Drawing,question_figure,save_png
+from ilustracoes import Drawing,question_figure
 from didatica import PROFILES,MOVES
 from pecas_faisca import adaptar
 
@@ -26,15 +26,17 @@ def main():
     rows=[];voices=[];figures=0
     for band in BANDS:
         out=folder(band);bank=json.loads((bibliotecas(band)/'banco-autoral.json').read_text(encoding='utf8'));byid={q['id']:q for q in bank}
-        levelnumbers=Counter()
+        levelnumbers=Counter();lista=Path(__file__).parent/'nomes'/f'{band}.json'
+        nomes=json.loads(lista.read_text(encoding='utf8')) if lista.exists() else {}
         for q in bank:
             levelnumbers[q['difficulty']]+=1
             label={'basic':'Básico','intermediate':'Intermediário','advanced':'Avançado'}[q['difficulty']]
-            q['referenceLabel']=f'{label} · Desafio {levelnumbers[q["difficulty"]]:02d}'
+            # O nome do jogo sai de nomes/<faixa>.json; a Faísca e o Explorador guardam o rótulo antigo.
+            q['referenceLabel']=nomes.get(q['id'],f'{label} · Desafio {levelnumbers[q["difficulty"]]:02d}')
             fig=question_figure(q)
             if fig:
                 q['figure']=fig
-                p=out/'materiais/ilustracoes/atividades'/(q['id']+'.png');save_png(fig,p);figures+=1
+                figures+=1
         dump(bibliotecas(band)/'banco-autoral.json',bank)
         bandvoices={}
         def voice(text,role,activity,step):

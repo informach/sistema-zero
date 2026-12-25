@@ -8,7 +8,12 @@
     "slug": "computacao-explorador-basico",
     "title": "Computação • Explorador • Básico",
     "description": "Vila dos Comandos para crianças de 7 e 8 anos. Seis missões para experimentar instruções, criar mapas e desenhos, usar o tablet e interpretar dados.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Vila dos Comandos",
+      "invitation": "Leve as cartas do carteiro, desenhe o mapa e descubra o que dá para tocar.",
+      "label": "Computação · 1 de 3"
+    }
   },
   "activities": [
     {
@@ -798,17 +803,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Toque na peça que serve para escrever. Onde aparece o texto?",
+        "startingInstructions": "Vamos escrever a palavra Oi! Toque na peça que serve para escrever.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Observe se a criança diferencia a peça física do programa ao abrir outro aplicativo e substituir uma peça. Convide-a a apontar exemplos ao redor.",
+          "Observe se a criança diferencia a peça física do programa ao abrir outro aplicativo e substituir uma peça. Pergunte qual parte ela tocaria com a mão e qual só aparece na tela.",
           "Qual peça você trocou? O que continuou igual?"
         ],
         "professionalGuidance": [
           "Distinguir um programa de uma peça ao criar e recuperar um desenho.",
-          "Observe se a criança diferencia a peça física do programa ao abrir outro aplicativo e substituir uma peça. Convide-a a apontar exemplos ao redor.",
+          "Observe se a criança diferencia a peça física do programa ao abrir outro aplicativo e substituir uma peça. Pergunte qual parte ela tocaria com a mão e qual só aparece na tela.",
           "Qual peça você trocou? O que continuou igual?"
         ],
         "variants": [
@@ -839,8 +844,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escreva na tela Toque na peça que serve para escrever. Onde aparece o texto?",
-                    "hints": ["Procure as letras no teclado, embaixo da tela."],
+                    "prompt": "Escreva na tela Vamos escrever a palavra Oi! Toque na peça que serve para escrever.",
+                    "hints": ["Procure a peça cheia de letras."],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -857,9 +862,9 @@
                     "solution": {
                       "answerId": "keyboard",
                       "feedbackByChoiceId": {
-                        "screen": "Procure as letras no teclado, embaixo da tela."
+                        "screen": "Procure a peça cheia de letras."
                       },
-                      "explanation": "Você usou o teclado para escrever. A tela mostrou a palavra."
+                      "explanation": "Você escreveu no teclado e a palavra apareceu na tela."
                     }
                   }
                 },
@@ -900,7 +905,7 @@
                     "solution": {
                       "mode": "precedence",
                       "constraints": [["house", "stamp"], ["bird", "stamp"], ["star", "stamp"]],
-                      "explanation": "Seu desenho ficou salvo! Você mudou de programa e usou as mesmas peças."
+                      "explanation": "O programa mudou e as peças são as mesmas. Programa também se chama software. Peça se chama hardware."
                     }
                   }
                 },
@@ -940,7 +945,7 @@
                         "app": "O programa ainda funciona. As rachaduras estão em qual peça?",
                         "keyboard": "O programa ainda funciona. As rachaduras estão em qual peça?"
                       },
-                      "explanation": "Você trocou a tela. O programa e seu desenho continuam lá!"
+                      "explanation": "Você trocou a tela, que é hardware. O programa, que é software, continua lá com o seu desenho!"
                     }
                   }
                 },
@@ -971,7 +976,7 @@
                 "to": "basic"
               },
               "status": "reviewed",
-              "rationale": "Observe se a criança diferencia a peça física do programa ao abrir outro aplicativo e substituir uma peça. Convide-a a apontar exemplos ao redor.",
+              "rationale": "Observe se a criança diferencia a peça física do programa ao abrir outro aplicativo e substituir uma peça. Pergunte qual parte ela tocaria com a mão e qual só aparece na tela.",
               "objective": "Distinguir um programa de uma peça ao criar e recuperar um desenho.",
               "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
               "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
@@ -1036,12 +1041,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Veja como o mesmo tablet atende a finalidades diferentes. Compare os registros da escola e da praça e escolha como documentar um caso novo. Nenhum sensor real é acessado.",
+          "Veja como o mesmo tablet atende a finalidades diferentes. Na última rodada, a criança escolhe qual aparelho serve para um passeio e quais registros fazer com ele. Nenhum sensor real é acessado.",
           "Como você guardaria o som da chuva?"
         ],
         "professionalGuidance": [
           "Escolher recursos do mesmo tablet para registrar cores e sons em diferentes lugares.",
-          "Veja como o mesmo tablet atende a finalidades diferentes. Compare os registros da escola e da praça e escolha como documentar um caso novo. Nenhum sensor real é acessado.",
+          "Veja como o mesmo tablet atende a finalidades diferentes. Na última rodada, a criança escolhe qual aparelho serve para um passeio e quais registros fazer com ele. Nenhum sensor real é acessado.",
           "Como você guardaria o som da chuva?"
         ],
         "variants": [
@@ -1152,34 +1157,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um recado para a turma Guarde as cores e o canto do pássaro. Escolha dois registros.",
-                    "hints": [
-                      "Pense na foto das flores e no som da praça. De quais registros você precisa agora?"
-                    ],
+                    "prompt": "O passeio na praça A turma vai à praça guardar a cor e o canto do pássaro. Qual aparelho vai junto?",
+                    "hints": ["Qual deles é leve, tira foto e grava som?"],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "camera-pen",
-                          "label": "Foto e anotação"
+                          "id": "desktop-camera-mic",
+                          "label": "Computador de mesa, com foto e gravação"
                         },
                         {
-                          "id": "camera-mic",
-                          "label": "Foto e gravação"
+                          "id": "tablet-camera-pen",
+                          "label": "Tablet, com foto e anotação"
                         },
                         {
-                          "id": "mic-pen",
-                          "label": "Gravação e anotação"
+                          "id": "tablet-camera-mic",
+                          "label": "Tablet, com foto e gravação"
+                        },
+                        {
+                          "id": "tablet-mic-pen",
+                          "label": "Tablet, com gravação e anotação"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "camera-mic",
+                      "answerId": "tablet-camera-mic",
                       "feedbackByChoiceId": {
-                        "camera-pen": "Pense na foto das flores e no som da praça. De quais registros você precisa agora?",
-                        "mic-pen": "Pense na foto das flores e no som da praça. De quais registros você precisa agora?"
+                        "desktop-camera-mic": "Qual deles é leve, tira foto e grava som?",
+                        "tablet-camera-pen": "Qual deles é leve, tira foto e grava som?",
+                        "tablet-mic-pen": "Qual deles é leve, tira foto e grava som?"
                       },
-                      "explanation": "A foto mostra as cores e a gravação traz o canto. Um tablet fez as duas coisas."
+                      "explanation": "A foto mostra a cor e a gravação traz o canto. Um aparelho leve fez as duas coisas."
                     }
                   }
                 },
@@ -1210,7 +1218,7 @@
                 "to": "basic"
               },
               "status": "reviewed",
-              "rationale": "Veja como o mesmo tablet atende a finalidades diferentes. Compare os registros da escola e da praça e escolha como documentar um caso novo. Nenhum sensor real é acessado.",
+              "rationale": "Veja como o mesmo tablet atende a finalidades diferentes. Na última rodada, a criança escolhe qual aparelho serve para um passeio e quais registros fazer com ele. Nenhum sensor real é acessado.",
               "objective": "Escolher recursos do mesmo tablet para registrar cores e sons em diferentes lugares.",
               "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
               "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
@@ -1270,7 +1278,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "A festa é da Lia. O que acompanha o oito para mostrar a idade?",
+        "startingInstructions": "A festa é da Debinha. O que acompanha o oito para mostrar a idade?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1311,7 +1319,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos anos? A festa é da Lia. O que acompanha o oito para mostrar a idade?",
+                    "prompt": "Quantos anos? A festa é da Debinha. O que acompanha o oito para mostrar a idade?",
                     "hints": ["O que a gente conta a cada aniversário?"],
                     "kind": "choice",
                     "config": {

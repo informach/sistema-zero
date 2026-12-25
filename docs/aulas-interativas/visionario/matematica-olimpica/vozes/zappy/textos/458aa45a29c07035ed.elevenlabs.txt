@@ -1,0 +1,1 @@
+[engaging, conversational voice] Uma lista começa 3, 5, 9, 17. Cada número é o dobro do anterior menos 1. Qual é o próximo?

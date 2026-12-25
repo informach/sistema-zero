@@ -12,10 +12,16 @@ import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './s
  */
 const round = (
   prompt: string,
-  hint: string,
+  /** A dica; com mais de uma parte na rodada, uma lista: a da primeira, a da segunda… */
+  hint: string | readonly string[],
   config: FaiscaGameConfig,
   solution: FaiscaGameSolution,
-): FaiscaCatalogRound => ({ prompt, hints: [hint], config, solution })
+): FaiscaCatalogRound => ({
+  prompt,
+  hints: typeof hint === 'string' ? [hint] : hint,
+  config,
+  solution,
+})
 
 const numbers = (...values: number[]): FaiscaCardOption[] =>
   values.map((value) => ({ kind: 'numero', value }))
@@ -268,7 +274,10 @@ export const EXPLORADOR_M2_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     rounds: [
       round(
         'Cada cartão é o voto de uma criança. Leve cada cartão para a coluna da fruta.',
-        'Olhe a fruta de cada cartão e leve para a coluna dela.',
+        [
+          'Olhe a fruta de cada cartão e leve para a coluna dela.',
+          'Ache a coluna mais alta. Depois veja quanto ela passa da banana.',
+        ],
         {
           mechanic: 'grafico',
           stage: 'objeto',

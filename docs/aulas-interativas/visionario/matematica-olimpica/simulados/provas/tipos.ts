@@ -1,4 +1,5 @@
 import type { ActivityInvestigate } from '@sistemazero/core/activity-interactions'
+import type { TreinoDaQuestao } from '../../../../../../packages/core/src/activity-games/jogos-de-matematica'
 
 /**
  * Uma questão das provas do Visionário (15 a 17 anos, Ensino Médio), no padrão do canvas do
@@ -68,6 +69,8 @@ type Base = Readonly<{
   /** A aula do curso do Visionário (1–42). O jogo do Básico que a correção abre sai da tabela
    * `JOGO_DA_AULA_DO_VISIONARIO` (core, `activity-games/visionario-basico.ts`). */
   aula: number
+  /** O jogo que treina a mesma conta: o botão “Treinar” da correção leva a ele. */
+  treino?: TreinoDaQuestao
   enunciado: string
   figura: FiguraDaQuestao
   /** Um caminho: pelo caso. */
@@ -121,7 +124,7 @@ export type ParteDoArgumento = Readonly<{ rotulo: string; dica: string }>
 
 /**
  * O item c da 2ª fase: um argumento ou um limite em três partes, escrito, desenhado ou falado; a
- * pessoa revisa com os critérios e se dá uma nota; o responsável dá a nota que vale. No Visionário
+ * pessoa revisa com os critérios e se dá uma nota. No Visionário
  * cada item c diz os rótulos das partes (no do modelo: "O que o modelo prevê", "Por que deixa de
  * valer", "O que eu mudaria"); a resposta-modelo segue a mesma ordem. Nada de prova formal extensa.
  */
@@ -151,6 +154,8 @@ export type QuestaoEmItens = Readonly<{
   tipo: 'itens'
   tema: string
   aula: number
+  /** O jogo que treina a mesma conta; os itens a, b e c levam o mesmo. */
+  treino?: TreinoDaQuestao
   /** O contexto comum aos três itens. */
   enunciado: string
   figura: FiguraDaQuestao

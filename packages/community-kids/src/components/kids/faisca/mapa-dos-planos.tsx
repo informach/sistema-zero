@@ -9,6 +9,7 @@ import { ArrowLeft, ArrowRight, Star, Users } from 'lucide-react'
 import Link from 'next/link'
 import { type ComponentProps, useId, useRef, useState } from 'react'
 import type { FaiscaMapa } from './faisca-mapa'
+import { nomeParaCrianca } from './faisca-mapa-dados'
 
 const stops = [
   ['Mercadinho', 'cesta', 115, 565],
@@ -80,6 +81,10 @@ export function MapaDosPlanos({ paradas, situacoes, estrelas, href, fala, header
   const advanced = paradas[0]?.level === 'financas-avancado'
   const titleMap = advanced ? 'Moedinhas e planos' : 'Moedinhas e escolhas'
   const short = (title: string) => (advanced ? title.replace(/ · Moedinhas e planos$/, '') : title)
+  const nome = nomeParaCrianca({
+    perfil: 'faisca',
+    level: advanced ? 'financas-avancado' : 'financas-intermediario',
+  })
   const [chosen, choose] = useState<number | null>(null)
   const [adult, showAdult] = useState(false)
   const side = useRef<HTMLElement>(null)
@@ -133,10 +138,8 @@ export function MapaDosPlanos({ paradas, situacoes, estrelas, href, fala, header
               <FiguraPlano icon="moeda" size={44} />
             </span>
             <span>
-              {titleMap}
-              <small>
-                Educação Financeira · Faísca · Nível {advanced ? 'avançado' : 'intermediário'}
-              </small>
+              {nome.title}
+              <small>{nome.label}</small>
             </span>
           </h1>
           <span>

@@ -1,0 +1,1 @@
+[engaging, conversational voice] Somando o que vem da esquerda e de baixo, e pondo 0 acima da diagonal, os tamanhos 1, 2, 3 e 4 dão 1, 2, 5 e 14 caminhos.

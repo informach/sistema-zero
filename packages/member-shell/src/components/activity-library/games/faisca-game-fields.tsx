@@ -45,7 +45,7 @@ export function FaiscaGameFields({
   marks: ReadonlySet<string>
   mode?: FaiscaGameMode
   onChange: (state: ActivityFaiscaGameState) => void
-  /** O botão que decide (Voar!, Pronto!, Medir com dois blocos): guarda e confere já. */
+  /** O botão que decide (Voar!, Conferir, Medir com dois blocos): guarda e confere já. */
   onDecide?: (state: ActivityFaiscaGameState) => void
   onSay: (text: string) => void
 }>) {

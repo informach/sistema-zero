@@ -523,11 +523,7 @@ function Malha({ config, play, disabled, marks, onPlay, onDecide, onSay, retrato
           ))}
         </span>
       </div>
-      {retrato ? null : (
-        <Texto tamanho={28} style={em(576, 260)}>
-          Quantas vezes repetir?
-        </Texto>
-      )}
+
       <Cartas
         options={config.options ?? []}
         value={vezes}
@@ -787,14 +783,10 @@ export function VoltasCartao({ config }: Readonly<{ config: FaiscaGameConfigOf<'
         <svg
           role="img"
           aria-label={q}
-          viewBox="0 0 342 236"
+          viewBox="0 100 342 136"
           className="mx-auto h-auto w-full max-w-[342px]"
         >
-          <rect width={342} height={236} rx={18} fill={COR.fundo} />
-          {t(171, 26, 17, `A seta aponta ${RUMO[seta.from]}. A cada passo,`)}
-          {t(171, 48, 17, 'ela gira um quarto de volta para a')}
-          {t(171, 70, 17, 'direita. Para onde ela aponta')}
-          {t(171, 92, 17, `depois de ${seta.passos} passos?`)}
+          <rect y={100} width={342} height={136} rx={18} fill={COR.fundo} />
           {desenhaSeta(22, 116, 106)}
           {giro(160, 118, 56)}
           {t(190, 196, 14, '1 passo =', COR.cinza)}
@@ -803,20 +795,13 @@ export function VoltasCartao({ config }: Readonly<{ config: FaiscaGameConfigOf<'
           {t(290, 194, 15, 'passos', '#06472f')}
         </svg>
       ) : (
-        <svg role="img" aria-label={q} viewBox="0 0 1104 262" className="h-auto w-full">
-          <rect width={1104} height={262} rx={22} fill={COR.fundo} />
-          {t(
-            552,
-            40,
-            26,
-            `A seta aponta ${RUMO[seta.from]}. A cada passo, ela gira um quarto de volta para a direita.`,
-          )}
-          {t(552, 76, 26, `Para onde ela aponta depois de ${seta.passos} passos?`)}
-          {desenhaSeta(290, 96, 150)}
-          {giro(500, 120, 90)}
-          {t(545, 240, 20, '1 passo = 1/4 de volta', COR.cinza)}
-          {t(760, 190, 72, String(seta.passos), '#06472f', BALOO, 800)}
-          {t(760, 226, 22, 'passos', '#06472f')}
+        <svg role="img" aria-label={q} viewBox="0 74 1104 188" className="h-auto w-full">
+          <rect y={74} width={1104} height={188} rx={22} fill={COR.fundo} />
+          {desenhaSeta(210, 96, 150)}
+          {giro(500, 112, 90)}
+          {t(545, 246, 24, '1 passo = 1/4 de volta', COR.cinza)}
+          {t(820, 190, 72, String(seta.passos), '#06472f', BALOO, 800)}
+          {t(820, 226, 24, 'passos', '#06472f')}
         </svg>
       )}
     </div>

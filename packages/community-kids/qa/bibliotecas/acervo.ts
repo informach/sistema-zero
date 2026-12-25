@@ -10,6 +10,17 @@ import {
   parseActivityManifestJson,
 } from '@sistemazero/core/activity-manifests'
 
+/** O id que a importação dá à atividade ainda não publicada (`stableUuid` do members). */
+function idDaImportacao(biblioteca: string, chave: string) {
+  const espaco = 'sistemazero.matematica.olimpica'
+  const estavel = (valor: string) => {
+    const h = createHash('sha256').update(`activity-manifest-v1:${valor}`).digest('hex')
+    const variante = ((Number.parseInt(h[16]!, 16) & 3) | 8).toString(16)
+    return `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-${variante}${h.slice(17, 20)}-${h.slice(20, 32)}`
+  }
+  return estavel(`activity:${estavel(`library:${espaco}:${biblioteca}`)}:${espaco}:${chave}`)
+}
+
 /** O acervo vigente das bibliotecas e dos desafios, lido dos manifestos de importação do repositório. */
 export const FAIXAS = [
   'faisca',
@@ -149,7 +160,7 @@ export function carregarAcervo() {
               ),
             )
             atividades.push({
-              activityId: id?.activityId ?? uuid(`atividade:${nome}:${atividade.key}`),
+              activityId: id?.activityId ?? idDaImportacao(slug, atividade.key),
               revisionId: id?.revisionId ?? uuid(`revisao:${nome}:${atividade.key}`),
               chave: atividade.key,
               title: publicacao.title,

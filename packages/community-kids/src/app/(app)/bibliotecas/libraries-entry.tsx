@@ -5,6 +5,7 @@ import {
   ActivityAttemptCardSchema,
   isOpenAttemptState,
 } from '@sistemazero/core/activity-attempts'
+import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Library } from 'lucide-react'
 import Link from 'next/link'
@@ -96,7 +97,7 @@ function SubjectContinueActivity() {
       <Library aria-hidden className="size-6" />
       <span className="flex flex-col">
         <span className="font-semibold">Continuar atividade</span>
-        <span className="text-sm">{open.activityTitle}</span>
+        <span className="text-sm">{activityLearnerTitle(open.activityTitle)}</span>
       </span>
     </Link>
   )

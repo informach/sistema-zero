@@ -11,6 +11,7 @@ import { type CSSProperties, useState } from 'react'
 import { cn } from '../../../../lib/cn'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import { useRetratoI2 } from './i2-comum'
+import { usePedidoDaVez } from './pedido-da-vez'
 import type { ExploradorGameProps } from './tipos'
 import {
   AcaoV,
@@ -18,7 +19,6 @@ import {
   CartasV,
   COR_V,
   maiuscula,
-  NUNITO,
   noPalco,
   Palco,
   PorqueNoPalco,
@@ -332,13 +332,7 @@ function Cadeado({ config, play, disabled, marks, onPlay, onDecide, onSay, retra
               <CadeadoDesenho x={90} y={236} w={420} hh={140} alca={46} />
             )}
           </SvgPagina>
-          <Rotulo
-            at={retrato ? P(16, 108) : P(60, 122)}
-            largura={retrato ? 358 : 540}
-            tamanho={retrato ? 16 : 24}
-          >
-            Forme todos os códigos de duas letras diferentes. AB e BA são diferentes.
-          </Rotulo>
+
           {lugares.map(([x, y, w, h], k) => {
             const letra = lug[k] ?? null
             return (
@@ -487,6 +481,11 @@ function Duplas({ config, play, disabled, marks, onPlay, onDecide, onSay, retrat
   const total = exploradorCodigosTotal(n)
   const cheio = pares.length >= total / 2
   const outras = config.outras ?? 5
+  usePedidoDaVez(
+    cheio
+      ? `Com ${outras} letras são ${exploradorCodigosTotal(outras)} códigos. Quantas duplas, se a ordem não importar?`
+      : null,
+  )
   const decide = onDecide ?? onPlay
   const [sel, setSel] = useState<string | null>(null)
   const [flash, setFlash] = useState<string | null>(null)
@@ -526,22 +525,12 @@ function Duplas({ config, play, disabled, marks, onPlay, onDecide, onSay, retrat
     setSel(null)
     setFlash(null)
     onPlay({ ...play, pares: next })
-    if (next.length >= total / 2)
-      onSay(
-        `${total} códigos, ${total / 2} duplas. Com ${outras} letras são ${exploradorCodigosTotal(outras)} códigos. Quantas duplas sem ordem?`,
-      )
+    if (next.length >= total / 2) onSay(`${total} códigos, ${total / 2} duplas.`)
     else onSay(`${sel} e ${codigo}: a mesma dupla.`)
   }
 
   return (
     <Palco retrato={retrato}>
-      <Rotulo
-        at={retrato ? P(16, 108) : P(60, 128)}
-        largura={retrato ? 358 : 540}
-        tamanho={retrato ? 17 : 26}
-      >
-        E se a ordem não importar? AB e BA viram a mesma dupla. Ligue os pares.
-      </Rotulo>
       <Rotulo at={retrato ? P(24, 430) : P(60, 236)} tamanho={retrato ? 20 : 28} vivo>
         {cheio ? `${total} códigos, ${total / 2} duplas` : `Duplas ligadas: ${pares.length}`}
       </Rotulo>
@@ -570,27 +559,17 @@ function Duplas({ config, play, disabled, marks, onPlay, onDecide, onSay, retrat
         )
       })}
       {cheio ? (
-        <>
-          <Rotulo
-            at={retrato ? P(24, 462) : P(60, 300)}
-            largura={retrato ? 342 : 540}
-            tamanho={retrato ? 17 : 26}
-          >
-            Com {outras} letras são {exploradorCodigosTotal(outras)} códigos. Quantas duplas sem
-            ordem?
-          </Rotulo>
-          <CartasV
-            options={config.options ?? []}
-            disabled={disabled}
-            onPick={(answer) => decide({ ...play, answer })}
-            tom={(carta) =>
-              carta !== play.answer ? 'nada' : marks.has(`carta-${carta}`) ? 'ruim' : 'escolhida'
-            }
-            {...(retrato
-              ? { at: P(23, 512), w: 80, h: 70, fs: 36, gap: 8 }
-              : { at: P(60, 390), w: 120, h: 100, fs: 50, gap: 16 })}
-          />
-        </>
+        <CartasV
+          options={config.options ?? []}
+          disabled={disabled}
+          onPick={(answer) => decide({ ...play, answer })}
+          tom={(carta) =>
+            carta !== play.answer ? 'nada' : marks.has(`carta-${carta}`) ? 'ruim' : 'escolhida'
+          }
+          {...(retrato
+            ? { at: P(23, 512), w: 80, h: 70, fs: 36, gap: 8 }
+            : { at: P(60, 390), w: 120, h: 100, fs: 50, gap: 16 })}
+        />
       ) : null}
     </Palco>
   )
@@ -626,36 +605,26 @@ function Linhas({ config, play, disabled, onPlay, onSay, retrato }: Props) {
   return (
     <Palco retrato={retrato}>
       {retrato ? (
-        <>
-          <Rotulo at={P(24, 470)} largura={342} tamanho={18}>
-            Toque na letra da frente de cada linha.
-          </Rotulo>
-          <Rotulo at={P(24, 506)} tamanho={24} vivo>
-            Códigos acesos: <b style={{ fontSize: 34 }}>{conta}</b>
-          </Rotulo>
-        </>
+        <Rotulo at={P(24, 506)} tamanho={24} vivo>
+          Códigos acesos: <b style={{ fontSize: 34 }}>{conta}</b>
+        </Rotulo>
       ) : (
-        <>
-          <Rotulo at={P(60, 140)} largura={220} tamanho={22}>
-            Toque na letra da frente para acender a linha.
-          </Rotulo>
-          <span
-            aria-live="polite"
-            style={{
-              ...P(60, 300, 220),
-              textAlign: 'center',
-              fontFamily: BALOO,
-              fontWeight: 800,
-              fontSize: 26,
-              lineHeight: 1.1,
-              color: VERDE.texto,
-            }}
-          >
-            Códigos acesos
-            <br />
-            <b style={{ fontSize: 80 }}>{conta}</b>
-          </span>
-        </>
+        <span
+          aria-live="polite"
+          style={{
+            ...P(60, 300, 220),
+            textAlign: 'center',
+            fontFamily: BALOO,
+            fontWeight: 800,
+            fontSize: 26,
+            lineHeight: 1.1,
+            color: VERDE.texto,
+          }}
+        >
+          Códigos acesos
+          <br />
+          <b style={{ fontSize: 80 }}>{conta}</b>
+        </span>
       )}
       <Cabecalhos T={T} P={P} fs={retrato ? 20 : 26} linhas={false} />
       {LET.slice(0, n).map((letra, i) => {
@@ -753,46 +722,24 @@ export function CodigosCartao({ config }: Readonly<{ config: FaiscaGameConfigOf<
       strokeDasharray="8 6"
     />
   )
-  const texto = (x: number, y: number, fs: number, txt: string) => (
-    <text
-      key={`${y}-${txt}`}
-      x={x}
-      y={y}
-      textAnchor="middle"
-      fontFamily={NUNITO}
-      fontWeight={900}
-      fontSize={fs}
-      fill={TINTA}
-    >
-      {txt}
-    </text>
-  )
   return (
     <div ref={ref} className="w-full">
       {retrato ? (
         <svg
           role="img"
           aria-label={aria}
-          viewBox="0 0 342 236"
+          viewBox="0 80 342 156"
           className="mx-auto h-auto w-full max-w-[342px]"
         >
-          <rect width={342} height={236} rx={18} fill="#f2f8f4" />
-          {[
-            `Com as letras ${lista},`,
-            'quantos códigos de duas letras',
-            'diferentes dá para formar?',
-            'AB e BA são diferentes.',
-          ].map((l, i) => texto(171, 22 + i * 20, 16, l))}
+          <rect y={80} width={342} height={156} rx={18} fill="#f2f8f4" />
           {letras.map((l, i) => ficha(22 + i * 62, 96, 50, l))}
           <CadeadoDesenho x={106} y={178} w={130} hh={52} alca={24} sw={3} />
           {lugar(120, 186, 46, 36)}
           {lugar(176, 186, 46, 36)}
         </svg>
       ) : (
-        <svg role="img" aria-label={aria} viewBox="0 0 1104 262" className="h-auto w-full">
-          <rect width={1104} height={262} rx={22} fill="#f2f8f4" />
-          {texto(552, 38, 24, `Com as letras ${lista}, quantos códigos de duas letras`)}
-          {texto(552, 70, 24, 'diferentes dá para formar? AB e BA são diferentes.')}
+        <svg role="img" aria-label={aria} viewBox="0 82 1104 180" className="h-auto w-full">
+          <rect y={82} width={1104} height={180} rx={22} fill="#f2f8f4" />
           {letras.map((l, i) => ficha(130 + i * 104, 130, 90, l))}
           <CadeadoDesenho x={720} y={150} w={260} hh={96} alca={44} />
           {lugar(750, 166, 90, 64)}

@@ -8,7 +8,12 @@
     "slug": "matematica-explorador-intermediario",
     "title": "Matemática · Explorador · Intermediário",
     "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "O Rio das Trocas",
+      "invitation": "Troque, meça e combine: tem fábrica de centenas, trem no túnel e um cofre de pistas.",
+      "label": "Matemática · 2 de 3"
+    }
   },
   "activities": [
     {
@@ -17,7 +22,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 04",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -133,7 +138,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -170,7 +175,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 05",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -286,7 +291,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -323,7 +328,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 06",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -439,7 +444,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -476,7 +481,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 07",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -592,7 +597,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -629,7 +634,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 08",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -745,7 +750,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -782,7 +787,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 09",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -900,7 +905,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -937,7 +942,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 10",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1055,7 +1060,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1092,7 +1097,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 11",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1210,7 +1215,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1247,7 +1252,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 12",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1365,7 +1370,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1402,7 +1407,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 13",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "description": "Filas e posições: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1518,7 +1523,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1555,7 +1560,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 14",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "description": "Filas e posições: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1671,7 +1676,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1708,7 +1713,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 15",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "description": "Filas e posições: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1824,7 +1829,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1861,7 +1866,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 16",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "description": "Filas e posições: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1977,7 +1982,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2014,7 +2019,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 17",
-        "description": "Resolver, conferir e explicar uma relação de relogio.",
+        "description": "Relógio e horas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2133,7 +2138,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Relogio",
+              "topic": "Relógio e horas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2170,7 +2175,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 18",
-        "description": "Resolver, conferir e explicar uma relação de relogio.",
+        "description": "Relógio e horas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2289,7 +2294,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Relogio",
+              "topic": "Relógio e horas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2326,7 +2331,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 19",
-        "description": "Resolver, conferir e explicar uma relação de relogio.",
+        "description": "Relógio e horas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2445,7 +2450,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Relogio",
+              "topic": "Relógio e horas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2482,7 +2487,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 20",
-        "description": "Resolver, conferir e explicar uma relação de relogio.",
+        "description": "Relógio e horas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2601,7 +2606,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Relogio",
+              "topic": "Relógio e horas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2638,7 +2643,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 21",
-        "description": "Resolver, conferir e explicar uma relação de regua.",
+        "description": "Medir com a régua: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2757,7 +2762,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Regua",
+              "topic": "Medir com a régua",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2794,7 +2799,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 22",
-        "description": "Resolver, conferir e explicar uma relação de regua.",
+        "description": "Medir com a régua: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2913,7 +2918,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Regua",
+              "topic": "Medir com a régua",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2950,7 +2955,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 23",
-        "description": "Resolver, conferir e explicar uma relação de regua.",
+        "description": "Medir com a régua: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3069,7 +3074,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Regua",
+              "topic": "Medir com a régua",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3106,7 +3111,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 24",
-        "description": "Resolver, conferir e explicar uma relação de regua.",
+        "description": "Medir com a régua: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3225,7 +3230,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Regua",
+              "topic": "Medir com a régua",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3262,7 +3267,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 25",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3551,7 +3556,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 26",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3912,7 +3917,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 27",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4161,7 +4166,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 28",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4474,7 +4479,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 29",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4627,7 +4632,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 30",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4780,7 +4785,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 31",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4933,7 +4938,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 32",
-        "description": "Resolver, conferir e explicar uma relação de transformacoes.",
+        "description": "Transformações de figuras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5049,7 +5054,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Transformacoes",
+              "topic": "Transformações de figuras",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5086,7 +5091,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 33",
-        "description": "Resolver, conferir e explicar uma relação de transformacoes.",
+        "description": "Transformações de figuras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5202,7 +5207,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Transformacoes",
+              "topic": "Transformações de figuras",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5239,7 +5244,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 34",
-        "description": "Resolver, conferir e explicar uma relação de transformacoes.",
+        "description": "Transformações de figuras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5355,7 +5360,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Transformacoes",
+              "topic": "Transformações de figuras",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5392,7 +5397,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 35",
-        "description": "Resolver, conferir e explicar uma relação de transformacoes.",
+        "description": "Transformações de figuras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5508,7 +5513,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Transformacoes",
+              "topic": "Transformações de figuras",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5545,7 +5550,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 36",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5835,7 +5840,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5872,7 +5877,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 37",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6186,7 +6191,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -6223,7 +6228,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 38",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6441,7 +6446,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"

@@ -8,7 +8,12 @@
     "slug": "matematica-arquiteto-basico",
     "title": "Matemática · Arquiteto · Básico",
     "description": "25 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Atalhos e Armadilhas",
+      "invitation": "Contas que encurtam o caminho e porcentagens que enganam. Aprenda a ver a diferença.",
+      "label": "Matemática · 1 de 3"
+    }
   },
   "activities": [
     {
@@ -16,12 +21,12 @@
       "key": "mo.arquiteto.equacao.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 19",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Um quadrado em dobro",
+        "description": "Resolver equações com a letra dos dois lados ou ao quadrado.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Resolver equações com a letra dos dois lados ou ao quadrado.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -36,7 +41,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 11 · Equações em teste. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -85,10 +103,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Resolva 3x+3=21.",
+                    "prompt": "2x² = 72, e x é positivo. Quanto vale x?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Divida os dois lados por 2.",
+                      "x² = 36. Que número vezes ele mesmo dá 36?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,10 +114,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3x=18; x=6. Conferir na equação inicial."
+                      "misreads": [
+                        {
+                          "value": 36,
+                          "feedback": "36 é x². Falta achar o x."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Você dividiu 36 por 2. Procure o número que vezes ele mesmo dá 36."
+                        },
+                        {
+                          "value": -6,
+                          "feedback": "O −6 também serve na conta, mas a pergunta pede o positivo."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Com 12, dá 288."
+                        }
+                      ],
+                      "explanation": "2x² = 72, então x² = 36 e x = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -133,7 +168,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -169,12 +204,12 @@
       "key": "mo.arquiteto.equacao.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 20",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Três pares em fila",
+        "description": "Resolver equações com a letra dos dois lados ou ao quadrado.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Resolver equações com a letra dos dois lados ou ao quadrado.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -189,7 +224,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 11 · Equações em teste. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -238,10 +286,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Resolva 3x+4=13.",
+                    "prompt": "Três números pares seguidos somam 48. Qual é o maior deles?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Chame o menor de x. Os outros são x + 2 e x + 4.",
+                      "3x + 6 = 48. Quanto vale x? Depois ache o maior."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -249,10 +297,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 18,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3x=9; x=3. Conferir na equação inicial."
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "16 é o do meio."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "14 é o menor."
+                        },
+                        {
+                          "value": 17,
+                          "feedback": "17 não é par. Os números andam de 2 em 2."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Com 20, a soma passa de 48."
+                        }
+                      ],
+                      "explanation": "3x + 6 = 48, então 3x = 42 e x = 14. Os números são 14, 16 e 18."
                     },
                     "representationTools": "math-board"
                   }
@@ -286,7 +351,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -322,8 +387,8 @@
       "key": "mo.arquiteto.potencias.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 21",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Seis fatores iguais a dois",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -391,10 +456,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto vale 2 elevado a 6?",
+                    "prompt": "Quanto é 2 elevado a 6? São 6 fatores iguais a 2, multiplicados.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "2 × 2 = 4. Quantos fatores 2 ainda faltam multiplicar?",
+                      "Dobre uma vez para cada fator: 2, 4, 8…"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -404,8 +469,29 @@
                     "solution": {
                       "value": 64.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Multiplique 6 fatores iguais a dois: 64."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Você fez 2 × 6. O 6 diz quantas vezes o 2 aparece na multiplicação."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Você fez 6 × 6. Quem se repete é o 2."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "Você parou um fator antes. São 6 fatores 2."
+                        },
+                        {
+                          "value": 128,
+                          "feedback": "Você multiplicou uma vez a mais. São 6 fatores 2."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você somou 2 + 6. O 6 diz quantos fatores 2 há."
+                        }
+                      ],
+                      "explanation": "2 × 2 × 2 × 2 × 2 × 2 = 64."
                     },
                     "representationTools": "math-board"
                   }
@@ -439,7 +525,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -475,12 +561,12 @@
       "key": "mo.arquiteto.potencias.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 22",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Juntando potências de dois",
+        "description": "Calcular potências, também com número do alto zero, negativo ou fração, e o valor de uma expressão.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Calcular potências, também com número do alto zero, negativo ou fração, e o valor de uma expressão.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -495,7 +581,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 15 · Potências e termos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -544,10 +649,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto vale 2 elevado a 2?",
+                    "prompt": "2⁵ × 2³ = 2 elevado a quanto?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "2⁵ são quantos fatores 2? E 2³?",
+                      "São 5 fatores de um lado e 3 do outro, todos multiplicados."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -555,10 +660,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Multiplique 2 fatores iguais a dois: 4."
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "Você fez 5 × 3. Os fatores se juntam: 5 + 3."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Você fez 5 − 3. Isso é da divisão."
+                        },
+                        {
+                          "value": 256,
+                          "feedback": "256 é o valor. A pergunta pede o número do alto."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Faltam os 3 fatores da segunda potência."
+                        }
+                      ],
+                      "explanation": "5 fatores 2 com mais 3 fatores 2 são 8 fatores 2: 2⁸ = 256."
                     },
                     "representationTools": "math-board"
                   }
@@ -592,7 +714,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -628,12 +750,12 @@
       "key": "mo.arquiteto.potencias.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 23",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "O expoente zero entra na soma",
+        "description": "Calcular potências, também com número do alto zero, negativo ou fração, e o valor de uma expressão.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Calcular potências, também com número do alto zero, negativo ou fração, e o valor de uma expressão.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -648,7 +770,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 15 · Potências e termos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -697,10 +838,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto vale 2 elevado a 3?",
+                    "prompt": "Quanto é 5⁰ + 5¹?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De 5² para 5¹, você divide por 5. E de 5¹ para 5⁰?",
+                      "5¹ = 5. Dividindo por 5 mais uma vez, quanto dá?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -708,10 +849,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Multiplique 3 fatores iguais a dois: 8."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5⁰ não é 0. Siga a divisão por 5: 25, 5, …"
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "5⁰ não é 5. O número do alto é zero."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 é só o 5⁰. Falta somar 5¹."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Você juntou como se fosse uma multiplicação."
+                        }
+                      ],
+                      "explanation": "5¹ = 5 e 5⁰ = 5 ÷ 5 = 1. 5 + 1 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -745,7 +903,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -781,12 +939,12 @@
       "key": "mo.arquiteto.potencias.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 24",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Quando o expoente fica negativo",
+        "description": "Calcular potências, também com número do alto zero, negativo ou fração, e o valor de uma expressão.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Calcular potências, também com número do alto zero, negativo ou fração, e o valor de uma expressão.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -801,7 +959,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 15 · Potências e termos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -850,10 +1027,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto vale 2 elevado a 4?",
+                    "prompt": "Quanto é 2⁻³? Responda com uma fração.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De 2¹ para 2⁰, você divide por 2. Continue dividindo.",
+                      "2⁰ = 1, 2⁻¹ = 1/2 e 2⁻² = 1/4. Falta um passo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -861,10 +1038,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 0.125,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Multiplique 4 fatores iguais a dois: 16."
+                      "misreads": [
+                        {
+                          "value": -8,
+                          "feedback": "O menos do alto não deixa o número negativo. Ele manda dividir."
+                        },
+                        {
+                          "value": -6,
+                          "feedback": "Você fez 2 × (−3). O número do alto conta divisões por 2."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é 2³. Com −3, é 1 dividido por 8."
+                        },
+                        {
+                          "value": 0.16666666666666666,
+                          "feedback": "2³ = 8, e não 6."
+                        }
+                      ],
+                      "explanation": "1, 1/2, 1/4, 1/8. O 2⁻³ é 1 dividido por 2³, que é 1/8."
                     },
                     "representationTools": "math-board"
                   }
@@ -898,7 +1092,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -934,12 +1128,12 @@
       "key": "mo.arquiteto.angulos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 25",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "Faltou medir o terceiro ângulo",
+        "description": "Usar a soma dos ângulos e as retas paralelas para achar um ângulo.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar a soma dos ângulos e as retas paralelas para achar um ângulo.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -954,7 +1148,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 23 · Ângulos e cortes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1003,10 +1210,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem ângulos de 36° e 54°. Quanto mede o terceiro?",
+                    "prompt": "Um triângulo tem ângulos de 40° e 65°. Quantos graus tem o terceiro?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto somam os três ângulos de um triângulo?",
+                      "Somam 180°. 40 + 65 = 105."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1017,48 +1224,29 @@
                       }
                     },
                     "solution": {
-                      "value": 90.0,
+                      "value": 75,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos dois é 90°; 180°−90°=90°."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um triângulo tem ângulos de 36° e 54°. Quanto mede o terceiro?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "polygon",
-                          "points": [[120, 335], [650, 335], [500, 70]],
-                          "color": "teal",
-                          "outline": true
+                          "value": 105,
+                          "feedback": "105 é a soma dos dois. Falta tirar de 180."
                         },
                         {
-                          "shape": "text",
-                          "origin": [165, 310],
-                          "text": "36°",
-                          "size": 30,
-                          "color": "ink"
+                          "value": 255,
+                          "feedback": "Você tirou de 360. No triângulo, a soma é 180."
                         },
                         {
-                          "shape": "text",
-                          "origin": [545, 310],
-                          "text": "54°",
-                          "size": 30,
-                          "color": "ink"
+                          "value": 25,
+                          "feedback": "Você fez 65 − 40. Some os dois e tire de 180."
                         },
                         {
-                          "shape": "text",
-                          "origin": [480, 125],
-                          "text": "?",
-                          "size": 35,
-                          "color": "ink"
+                          "value": 90,
+                          "feedback": "Só seria 90 se os outros dois somassem 90."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "180 − 40 − 65 = 75°."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -1090,7 +1278,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1126,12 +1314,12 @@
       "key": "mo.arquiteto.angulos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 26",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "O agudo que falta",
+        "description": "Usar a soma dos ângulos e as retas paralelas para achar um ângulo.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar a soma dos ângulos e as retas paralelas para achar um ângulo.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -1146,7 +1334,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 23 · Ângulos e cortes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1195,10 +1396,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem ângulos de 32° e 58°. Quanto mede o terceiro?",
+                    "prompt": "Um triângulo retângulo tem um ângulo de 28°. Quantos graus tem o outro ângulo agudo, menor que 90°?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Um dos ângulos é o reto. Quanto ele mede?",
+                      "90 + 28 = 118. Quanto falta para 180?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1209,48 +1410,29 @@
                       }
                     },
                     "solution": {
-                      "value": 90.0,
+                      "value": 62,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos dois é 90°; 180°−90°=90°."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um triângulo tem ângulos de 32° e 58°. Quanto mede o terceiro?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "polygon",
-                          "points": [[120, 335], [650, 335], [500, 70]],
-                          "color": "teal",
-                          "outline": true
+                          "value": 152,
+                          "feedback": "Faltou tirar o ângulo reto, de 90°."
                         },
                         {
-                          "shape": "text",
-                          "origin": [165, 310],
-                          "text": "32°",
-                          "size": 30,
-                          "color": "ink"
+                          "value": 90,
+                          "feedback": "90 é o ângulo reto. A pergunta é o outro."
                         },
                         {
-                          "shape": "text",
-                          "origin": [545, 310],
-                          "text": "58°",
-                          "size": 30,
-                          "color": "ink"
+                          "value": 118,
+                          "feedback": "118 é a soma dos dois. Falta tirar de 180."
                         },
                         {
-                          "shape": "text",
-                          "origin": [480, 125],
-                          "text": "?",
-                          "size": 35,
-                          "color": "ink"
+                          "value": 28,
+                          "feedback": "Só seria 28 se os dois agudos fossem iguais."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "180 − 90 − 28 = 62°. Os dois agudos juntos sempre dão 90°."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -1282,7 +1464,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1318,12 +1500,12 @@
       "key": "mo.arquiteto.angulos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 27",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "Um, o dobro e o triplo",
+        "description": "Usar a soma dos ângulos e as retas paralelas para achar um ângulo.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar a soma dos ângulos e as retas paralelas para achar um ângulo.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -1338,7 +1520,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 23 · Ângulos e cortes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1387,10 +1582,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem ângulos de 33° e 57°. Quanto mede o terceiro?",
+                    "prompt": "Os ângulos de um triângulo medem x, 2x e 3x. Quantos graus tem o maior?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some os três: quantos x são?",
+                      "6x = 180. Quanto vale x? O maior é 3x."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1401,48 +1596,29 @@
                       }
                     },
                     "solution": {
-                      "value": 90.0,
+                      "value": 90,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos dois é 90°; 180°−90°=90°."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um triângulo tem ângulos de 33° e 57°. Quanto mede o terceiro?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "polygon",
-                          "points": [[120, 335], [650, 335], [500, 70]],
-                          "color": "teal",
-                          "outline": true
+                          "value": 30,
+                          "feedback": "30 é o x, o menor ângulo. O maior é 3x."
                         },
                         {
-                          "shape": "text",
-                          "origin": [165, 310],
-                          "text": "33°",
-                          "size": 30,
-                          "color": "ink"
+                          "value": 60,
+                          "feedback": "60 é o 2x, o do meio."
                         },
                         {
-                          "shape": "text",
-                          "origin": [545, 310],
-                          "text": "57°",
-                          "size": 30,
-                          "color": "ink"
+                          "value": 180,
+                          "feedback": "180 é a soma dos três."
                         },
                         {
-                          "shape": "text",
-                          "origin": [480, 125],
-                          "text": "?",
-                          "size": 35,
-                          "color": "ink"
+                          "value": 120,
+                          "feedback": "Se o maior fosse 120, x seria 40 e a soma daria 240."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "x + 2x + 3x = 6x = 180, então x = 30. O maior é 3 × 30 = 90°."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -1474,7 +1650,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1510,12 +1686,12 @@
       "key": "mo.arquiteto.angulos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 28",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "A avenida que corta duas ruas",
+        "description": "Usar a soma dos ângulos e as retas paralelas para achar um ângulo.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar a soma dos ângulos e as retas paralelas para achar um ângulo.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -1530,7 +1706,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 23 · Ângulos e cortes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1579,10 +1768,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem ângulos de 34° e 56°. Quanto mede o terceiro?",
+                    "prompt": "Uma avenida corta duas ruas paralelas. Com a primeira rua ela faz um ângulo de 70°. Quantos graus tem o ângulo na mesma posição da outra rua?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "As duas ruas têm a mesma direção. A avenida é a mesma. O giro muda?",
+                      "Imagine a primeira rua escorregando até cair em cima da outra."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1593,48 +1782,29 @@
                       }
                     },
                     "solution": {
-                      "value": 90.0,
+                      "value": 70,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos dois é 90°; 180°−90°=90°."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um triângulo tem ângulos de 34° e 56°. Quanto mede o terceiro?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "polygon",
-                          "points": [[120, 335], [650, 335], [500, 70]],
-                          "color": "teal",
-                          "outline": true
+                          "value": 110,
+                          "feedback": "110° é o vizinho dele: 180 − 70. A posição aqui é a mesma."
                         },
                         {
-                          "shape": "text",
-                          "origin": [165, 310],
-                          "text": "34°",
-                          "size": 30,
-                          "color": "ink"
+                          "value": 20,
+                          "feedback": "Você fez 90 − 70. As ruas não são retas com a avenida."
                         },
                         {
-                          "shape": "text",
-                          "origin": [545, 310],
-                          "text": "56°",
-                          "size": 30,
-                          "color": "ink"
+                          "value": 140,
+                          "feedback": "O ângulo não dobra: é o mesmo giro."
                         },
                         {
-                          "shape": "text",
-                          "origin": [480, 125],
-                          "text": "?",
-                          "size": 35,
-                          "color": "ink"
+                          "value": 180,
+                          "feedback": "180° é a rua inteira, em linha reta."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "Ruas paralelas cortadas pela mesma avenida fazem ângulos iguais na mesma posição: 70°."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -1666,7 +1836,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1702,8 +1872,8 @@
       "key": "mo.arquiteto.pitagoras.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 29",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "title": "Dois catetos pedem a hipotenusa",
+        "description": "Teorema de Pitágoras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1771,10 +1941,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo retângulo tem catetos 18 e 24 cm. Qual é a hipotenusa?",
+                    "prompt": "Um triângulo retângulo tem catetos de 18 cm e 24 cm. Quantos centímetros mede a hipotenusa?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Multiplique cada lado por ele mesmo: 18 × 18 e 24 × 24. Depois some.",
+                      "A soma dá 900. Que número, vezes ele mesmo, dá 900?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1787,8 +1957,25 @@
                     "solution": {
                       "value": 30.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "(18)²+(24)²=900; raiz=30."
+                      "misreads": [
+                        {
+                          "value": 42,
+                          "feedback": "Você somou 18 + 24. O lado comprido é um atalho: mede menos que isso."
+                        },
+                        {
+                          "value": 900,
+                          "feedback": "900 é a soma dos quadrados. Que número, vezes ele mesmo, dá 900?"
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "A hipotenusa é maior que o lado de 24."
+                        },
+                        {
+                          "value": 450,
+                          "feedback": "Você dividiu 900 por 2. Procure o número que, vezes ele mesmo, dá 900."
+                        }
+                      ],
+                      "explanation": "18² + 24² = 324 + 576 = 900. 30 × 30 = 900, então a hipotenusa mede 30 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -1822,7 +2009,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1858,12 +2045,12 @@
       "key": "mo.arquiteto.pitagoras.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 30",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "title": "Catetos quase iguais",
+        "description": "Usar a relação dos catetos com a hipotenusa para achar qualquer lado.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar a relação dos catetos com a hipotenusa para achar qualquer lado.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -1878,7 +2065,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA13",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 22 · Diagonais e lados. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1927,10 +2127,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo retângulo tem catetos 6 e 8 cm. Qual é a hipotenusa?",
+                    "prompt": "Um triângulo retângulo tem catetos de 20 cm e 21 cm. Quantos centímetros mede a hipotenusa?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto é 20² + 21²?",
+                      "400 + 441 = 841. Que número vezes ele mesmo dá 841? Teste 28, 29…"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1941,10 +2141,27 @@
                       }
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 29,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "(6)²+(8)²=100; raiz=10."
+                      "misreads": [
+                        {
+                          "value": 41,
+                          "feedback": "Você somou os catetos. A conta é com os quadrados."
+                        },
+                        {
+                          "value": 841,
+                          "feedback": "841 é o quadrado da hipotenusa. Falta a raiz."
+                        },
+                        {
+                          "value": 20.5,
+                          "feedback": "Você fez a média. A hipotenusa é maior que os dois catetos."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "30 × 30 = 900. Passou um pouco."
+                        }
+                      ],
+                      "explanation": "20² + 21² = 400 + 441 = 841, e 29 × 29 = 841."
                     },
                     "representationTools": "math-board"
                   }
@@ -1978,7 +2195,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2014,12 +2231,12 @@
       "key": "mo.arquiteto.pitagoras.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 31",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "title": "Até onde a escada alcança?",
+        "description": "Usar a relação dos catetos com a hipotenusa para achar qualquer lado.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar a relação dos catetos com a hipotenusa para achar qualquer lado.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2034,7 +2251,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA13",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 22 · Diagonais e lados. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2083,24 +2313,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo retângulo tem catetos 9 e 12 cm. Qual é a hipotenusa?",
+                    "prompt": "Uma escada de 17 m está apoiada em um muro. O pé dela fica a 8 m do muro. A que altura ela encosta, em metros?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A escada é a hipotenusa. O 8 é um cateto. O que falta?",
+                      "altura² = 17² − 8² = 289 − 64."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "m"
                       }
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 15,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "(9)²+(12)²=225; raiz=15."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Você fez 17 − 8. A conta é com os quadrados."
+                        },
+                        {
+                          "value": 225,
+                          "feedback": "225 é o quadrado da altura. Falta a raiz."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Você somou. A altura é menor que a escada."
+                        },
+                        {
+                          "value": 12.5,
+                          "feedback": "Você fez a média. A conta é com os quadrados."
+                        }
+                      ],
+                      "explanation": "17² − 8² = 289 − 64 = 225, e 15 × 15 = 225."
                     },
                     "representationTools": "math-board"
                   }
@@ -2134,7 +2381,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2170,12 +2417,12 @@
       "key": "mo.arquiteto.pitagoras.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 32",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "title": "O lado por trás da diagonal",
+        "description": "Usar a relação dos catetos com a hipotenusa para achar qualquer lado.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar a relação dos catetos com a hipotenusa para achar qualquer lado.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2190,7 +2437,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA13",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 22 · Diagonais e lados. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2239,10 +2499,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo retângulo tem catetos 12 e 16 cm. Qual é a hipotenusa?",
+                    "prompt": "A diagonal de um quadrado mede √50 cm. Quantos centímetros mede o lado?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "No quadrado, os dois catetos são iguais. Como fica lado² + lado²?",
+                      "2 × lado² = 50. Então lado² = 25."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2253,10 +2513,27 @@
                       }
                     },
                     "solution": {
-                      "value": 20.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "(12)²+(16)²=400; raiz=20."
+                      "misreads": [
+                        {
+                          "value": 25,
+                          "feedback": "25 é o quadrado do lado. Falta a raiz."
+                        },
+                        {
+                          "value": 12.5,
+                          "feedback": "Você dividiu 50 por 4, como num perímetro."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10² + 10² = 200. Passou."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "50 é o quadrado da diagonal."
+                        }
+                      ],
+                      "explanation": "lado² + lado² = 50, então lado² = 25 e o lado mede 5 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -2290,7 +2567,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2326,8 +2603,8 @@
       "key": "mo.arquiteto.circulo.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 33",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Quantos π cabem no círculo?",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2395,10 +2672,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a área dividida por π de um círculo de raio 6?",
+                    "prompt": "Um círculo tem raio 6. A área dele é quantas vezes π?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A área é π × raio × raio. O raio aparece quantas vezes?",
+                      "Faça 6 × 6."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2408,14 +2685,31 @@
                     "solution": {
                       "value": 36.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A=πr²=36π."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Você fez 2 × 6, que é o diâmetro. A área usa 6 × 6."
+                        },
+                        {
+                          "value": 144,
+                          "feedback": "Você usou o diâmetro, 12. A área usa o raio, 6."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o raio. Ele multiplica ele mesmo."
+                        },
+                        {
+                          "value": 216,
+                          "feedback": "Você multiplicou o raio 3 vezes. São só 2: 6 × 6."
+                        }
+                      ],
+                      "explanation": "Área = π × 6 × 6 = 36 × π. São 36 vezes π."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Qual é a área dividida por π de um círculo de raio 6?",
+                      "description": "Um círculo tem raio 6. A área dele é quantas vezes π?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -2472,7 +2766,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2508,12 +2802,12 @@
       "key": "mo.arquiteto.circulo.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 34",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Uma volta pela borda do círculo",
+        "description": "Calcular o contorno e a área do círculo e comparar raios.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Calcular o contorno e a área do círculo e comparar raios.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2528,7 +2822,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 24 · Área em movimento. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2577,10 +2878,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a área dividida por π de um círculo de raio 2?",
+                    "prompt": "Um círculo tem raio de 5 cm. O contorno dele mede quantas vezes π, em cm?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O contorno é o diâmetro vezes π. Quanto mede o diâmetro?",
+                      "O diâmetro são dois raios: 2 × 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2588,41 +2889,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 10,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A=πr²=4π."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Qual é a área dividida por π de um círculo de raio 2?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "circle",
-                          "center": [370, 220],
-                          "radius": 160,
-                          "color": "teal",
-                          "outline": true
+                          "value": 5,
+                          "feedback": "Você usou o raio. O contorno usa o diâmetro, que são dois raios."
                         },
                         {
-                          "shape": "line",
-                          "points": [[370, 220], [530, 220]],
-                          "color": "blue",
-                          "dashed": false
+                          "value": 25,
+                          "feedback": "25π é a área. A pergunta é o contorno."
                         },
                         {
-                          "shape": "text",
-                          "origin": [410, 205],
-                          "text": "r = 2",
-                          "size": 29,
-                          "color": "ink"
+                          "value": 20,
+                          "feedback": "O diâmetro já é 10. Não dobre de novo."
+                        },
+                        {
+                          "value": 31.4,
+                          "feedback": "31,4 já é a conta com π. Escreva só o número que vai antes do π."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "O contorno é 2 × 5 × π = 10π cm."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -2654,7 +2943,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2690,12 +2979,12 @@
       "key": "mo.arquiteto.circulo.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 35",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Um disco furado no meio",
+        "description": "Calcular o contorno e a área do círculo e comparar raios.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Calcular o contorno e a área do círculo e comparar raios.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2710,7 +2999,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 24 · Área em movimento. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2759,10 +3055,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a área dividida por π de um círculo de raio 3?",
+                    "prompt": "Um disco de raio 10 cm tem um furo no meio, de raio 6 cm. A área que sobra é quantas vezes π?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Qual é a área do disco inteiro? E a do furo?",
+                      "São 100π e 36π. Tire uma da outra."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2770,41 +3066,33 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 64,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A=πr²=9π."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Qual é a área dividida por π de um círculo de raio 3?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "circle",
-                          "center": [370, 220],
-                          "radius": 160,
-                          "color": "teal",
-                          "outline": true
+                          "value": 16,
+                          "feedback": "Você fez (10 − 6)². Cada raio vai ao quadrado antes de tirar."
                         },
                         {
-                          "shape": "line",
-                          "points": [[370, 220], [530, 220]],
-                          "color": "blue",
-                          "dashed": false
+                          "value": 136,
+                          "feedback": "Você somou o furo. Ele sai do disco."
                         },
                         {
-                          "shape": "text",
-                          "origin": [410, 205],
-                          "text": "r = 3",
-                          "size": 29,
-                          "color": "ink"
+                          "value": 100,
+                          "feedback": "100π é o disco sem furo."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36π é o furo."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você tirou os contornos. A pergunta é a área."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "10² − 6² = 100 − 36 = 64. A área é 64π cm²."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -2836,7 +3124,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2872,12 +3160,12 @@
       "key": "mo.arquiteto.circulo.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 36",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Raio três vezes maior",
+        "description": "Calcular o contorno e a área do círculo e comparar raios.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Calcular o contorno e a área do círculo e comparar raios.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2892,7 +3180,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 24 · Área em movimento. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2941,10 +3236,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a área dividida por π de um círculo de raio 4?",
+                    "prompt": "O raio de um círculo triplica. A área fica quantas vezes maior?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Teste com raio 1 e com raio 3.",
+                      "Raio 1: 1 × 1 × π. Raio 3: 3 × 3 × π."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2952,41 +3247,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 9,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A=πr²=16π."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Qual é a área dividida por π de um círculo de raio 4?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "circle",
-                          "center": [370, 220],
-                          "radius": 160,
-                          "color": "teal",
-                          "outline": true
+                          "value": 3,
+                          "feedback": "O raio triplica, mas a área cresce nas duas direções."
                         },
                         {
-                          "shape": "line",
-                          "points": [[370, 220], [530, 220]],
-                          "color": "blue",
-                          "dashed": false
+                          "value": 6,
+                          "feedback": "6 é o contorno do raio 3, sem o π. A pergunta é a área."
                         },
                         {
-                          "shape": "text",
-                          "origin": [410, 205],
-                          "text": "r = 4",
-                          "size": 29,
-                          "color": "ink"
+                          "value": 27,
+                          "feedback": "Você multiplicou três vezes. Isso é para volume."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "3 × 3 = 9: o raio cresce 3 vezes nas duas direções, e a área cresce 9 vezes."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -3018,7 +3297,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3054,8 +3333,8 @@
       "key": "mo.arquiteto.coordenadas.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 37",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "title": "Três casas para a direita",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3123,10 +3402,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O ponto (6,4) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
+                    "prompt": "O ponto (6, 4) anda 3 casas para a direita. Qual é o novo x, o primeiro número?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Andar para a direita muda qual número: o primeiro ou o segundo?",
+                      "O x era 6. Some os 3 passos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3136,14 +3415,31 @@
                     "solution": {
                       "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Apenas x aumenta três: x=9."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "Você andou para a esquerda. Para a direita, x aumenta."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você somou 3 ao 4, que é o y. Para a direita muda o x."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é o y. Para a direita, quem muda é o x."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Esse é o x de antes de andar."
+                        }
+                      ],
+                      "explanation": "Para a direita, só o x aumenta: 6 + 3 = 9. O ponto vai para (9, 4)."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "O ponto (6,4) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
+                      "description": "O ponto (6, 4) anda 3 casas para a direita. Qual é o novo x, o primeiro número?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -3255,12 +3551,12 @@
       "key": "mo.arquiteto.coordenadas.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 38",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "title": "De ré no plano",
+        "description": "Mover e refletir pontos no plano, também com números negativos.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Mover e refletir pontos no plano, também com números negativos.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3275,7 +3571,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 21 · Plano cartesiano. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3324,10 +3627,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O ponto (2,5) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
+                    "prompt": "O ponto (2, 5) anda 5 casas para a esquerda. Qual é o novo x, o primeiro número?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Para a esquerda, o x diminui ou aumenta?",
+                      "Saia do 2 e volte 5 casas. Você passa pelo 0."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3335,60 +3638,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": -3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Apenas x aumenta três: x=5."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "O ponto (2,5) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "line",
-                          "points": [[110, 355], [710, 355]],
-                          "color": "ink",
-                          "dashed": false
+                          "value": 7,
+                          "feedback": "Você andou para a direita."
                         },
                         {
-                          "shape": "line",
-                          "points": [[110, 355], [110, 55]],
-                          "color": "ink",
-                          "dashed": false
+                          "value": 3,
+                          "feedback": "O tamanho está certo. Depois do 0, o x fica negativo."
                         },
                         {
-                          "shape": "circle",
-                          "center": [200, 180],
-                          "radius": 10,
-                          "color": "blue",
-                          "outline": false
+                          "value": 0,
+                          "feedback": "Você tirou 5 do y. Para os lados, muda o x."
                         },
                         {
-                          "shape": "text",
-                          "origin": [210, 167],
-                          "text": "(2; 5)",
-                          "size": 24,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[200, 180], [335, 180]],
-                          "color": "amber",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [285, 410],
-                          "text": "Três unidades para a direita",
-                          "size": 28,
-                          "color": "ink"
+                          "value": 5,
+                          "feedback": "5 é o y, que não muda."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "2 − 5 = −3. O y continua 5."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -3456,12 +3728,12 @@
       "key": "mo.arquiteto.coordenadas.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 39",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "title": "Oito casas abaixo",
+        "description": "Mover e refletir pontos no plano, também com números negativos.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Mover e refletir pontos no plano, também com números negativos.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3476,7 +3748,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 21 · Plano cartesiano. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3525,10 +3804,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O ponto (3,6) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
+                    "prompt": "O ponto (3, 6) desce 8 casas. Qual é o novo y, o segundo número?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Para baixo, o y diminui ou aumenta?",
+                      "Saia do 6 e desça 8. Você passa pelo 0."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3536,60 +3815,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": -2,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Apenas x aumenta três: x=6."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "O ponto (3,6) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "line",
-                          "points": [[110, 355], [710, 355]],
-                          "color": "ink",
-                          "dashed": false
+                          "value": 14,
+                          "feedback": "Você subiu. O ponto desce."
                         },
                         {
-                          "shape": "line",
-                          "points": [[110, 355], [110, 55]],
-                          "color": "ink",
-                          "dashed": false
+                          "value": 2,
+                          "feedback": "O tamanho está certo. Abaixo do 0, o y fica negativo."
                         },
                         {
-                          "shape": "circle",
-                          "center": [245, 145],
-                          "radius": 10,
-                          "color": "blue",
-                          "outline": false
+                          "value": -5,
+                          "feedback": "Você tirou 8 do x. Para baixo, muda o y."
                         },
                         {
-                          "shape": "text",
-                          "origin": [255, 132],
-                          "text": "(3; 6)",
-                          "size": 24,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[245, 145], [380, 145]],
-                          "color": "amber",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [285, 410],
-                          "text": "Três unidades para a direita",
-                          "size": 28,
-                          "color": "ink"
+                          "value": 3,
+                          "feedback": "3 é o x, que não muda."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "6 − 8 = −2. O x continua 3."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -3657,12 +3905,12 @@
       "key": "mo.arquiteto.coordenadas.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 40",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "title": "O espelho no eixo y",
+        "description": "Mover e refletir pontos no plano, também com números negativos.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Mover e refletir pontos no plano, também com números negativos.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3677,7 +3925,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 21 · Plano cartesiano. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3726,10 +3981,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O ponto (4,3) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
+                    "prompt": "O ponto (4, 3) é refletido no eixo y, a linha em pé, como num espelho. Qual é o x do reflexo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O reflexo fica à mesma distância do espelho. De que lado?",
+                      "O ponto está 4 casas à direita. O reflexo está 4 casas à esquerda."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3737,60 +3992,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7.0,
+                      "value": -4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Apenas x aumenta três: x=7."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "O ponto (4,3) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "line",
-                          "points": [[110, 355], [710, 355]],
-                          "color": "ink",
-                          "dashed": false
+                          "value": 4,
+                          "feedback": "4 é o x do próprio ponto. O reflexo fica do outro lado."
                         },
                         {
-                          "shape": "line",
-                          "points": [[110, 355], [110, 55]],
-                          "color": "ink",
-                          "dashed": false
+                          "value": -3,
+                          "feedback": "Você usou o y. No espelho em pé, muda o sinal do x."
                         },
                         {
-                          "shape": "circle",
-                          "center": [290, 250],
-                          "radius": 10,
-                          "color": "blue",
-                          "outline": false
+                          "value": 3,
+                          "feedback": "3 é o y, que não muda."
                         },
                         {
-                          "shape": "text",
-                          "origin": [300, 237],
-                          "text": "(4; 3)",
-                          "size": 24,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[290, 250], [425, 250]],
-                          "color": "amber",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [285, 410],
-                          "text": "Três unidades para a direita",
-                          "size": 28,
-                          "color": "ink"
+                          "value": 0,
+                          "feedback": "0 é o lugar do espelho."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "A distância até a linha em pé é 4 dos dois lados. O reflexo é (−4, 3)."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -3858,12 +4082,12 @@
       "key": "mo.arquiteto.semelhanca.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 41",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "title": "Uma parede de seis centímetros",
+        "description": "Usar escala, ampliação e razão para achar medidas de verdade.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar escala, ampliação e razão para achar medidas de verdade.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3878,7 +4102,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA13",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 10 · Escalas de projeto. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3927,24 +4164,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma figura tem um lado de 6 cm e é ampliada por fator 3. Quanto mede o lado correspondente?",
+                    "prompt": "Numa planta, 1 cm vale 50 cm de verdade. Uma parede tem 6 cm na planta. Quantos metros ela tem de verdade?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos centímetros de verdade são 6 × 50?",
+                      "São 300 cm. Cada metro tem 100 cm."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "m"
                       }
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Medidas correspondentes são multiplicadas pelo fator três."
+                      "misreads": [
+                        {
+                          "value": 300,
+                          "feedback": "300 são os centímetros. A pergunta é em metros."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "100 cm fazem 1 metro. Refaça a passagem."
+                        },
+                        {
+                          "value": 56,
+                          "feedback": "Você somou 6 e 50. Cada centímetro da planta vale 50."
+                        }
+                      ],
+                      "explanation": "6 × 50 = 300 cm, que são 3 metros."
                     },
                     "representationTools": "math-board"
                   }
@@ -3978,7 +4228,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4014,12 +4264,12 @@
       "key": "mo.arquiteto.semelhanca.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 42",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "title": "Um prédio dentro da maquete",
+        "description": "Usar escala, ampliação e razão para achar medidas de verdade.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar escala, ampliação e razão para achar medidas de verdade.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4034,7 +4284,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA13",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 10 · Escalas de projeto. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4083,10 +4346,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma figura tem um lado de 2 cm e é ampliada por fator 3. Quanto mede o lado correspondente?",
+                    "prompt": "Numa maquete, cada 1 cm vale 250 cm de verdade (escala 1:250). Um prédio tem 10 m. Quantos centímetros ele tem na maquete?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Passe 10 m para centímetros.",
+                      "São 1.000 cm. Quantas vezes o 250 cabe em 1.000?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4097,10 +4360,27 @@
                       }
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Medidas correspondentes são multiplicadas pelo fator três."
+                      "misreads": [
+                        {
+                          "value": 25,
+                          "feedback": "Você fez 250 ÷ 10. Primeiro passe os metros para centímetros."
+                        },
+                        {
+                          "value": 2500,
+                          "feedback": "Você multiplicou. A maquete é menor que o prédio."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "1 metro tem 100 cm. Refaça a passagem."
+                        },
+                        {
+                          "value": 0.04,
+                          "feedback": "0,04 é a medida em metros. A pergunta é em centímetros."
+                        }
+                      ],
+                      "explanation": "10 m = 1.000 cm. 1.000 ÷ 250 = 4 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -4134,7 +4414,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4170,12 +4450,12 @@
       "key": "mo.arquiteto.semelhanca.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 43",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "title": "Foto ampliada sem deformar",
+        "description": "Usar escala, ampliação e razão para achar medidas de verdade.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar escala, ampliação e razão para achar medidas de verdade.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4190,7 +4470,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA13",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 10 · Escalas de projeto. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4239,10 +4532,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma figura tem um lado de 3 cm e é ampliada por fator 3. Quanto mede o lado correspondente?",
+                    "prompt": "Uma foto de 4 cm por 6 cm é ampliada. O lado de 4 cm vira 10 cm. Quanto mede agora o lado de 6 cm?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantas vezes o 4 cresceu para virar 10?",
+                      "Cresceu 2,5 vezes. Faça o mesmo com o 6."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4253,10 +4546,23 @@
                       }
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 15,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Medidas correspondentes são multiplicadas pelo fator três."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "De 4 para 10 você somou 6 e fez o mesmo no outro lado. Na ampliação, os lados são multiplicados."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Você usou 4 vezes. O 4 virou 10, então é 2,5 vezes."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "Você fez 6 × 10. Falta dividir por 4."
+                        }
+                      ],
+                      "explanation": "10 ÷ 4 = 2,5. 6 × 2,5 = 15 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -4290,7 +4596,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4326,12 +4632,12 @@
       "key": "mo.arquiteto.semelhanca.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 44",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "title": "Um quadrado de lado dobrado",
+        "description": "Usar escala, ampliação e razão para achar medidas de verdade.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar escala, ampliação e razão para achar medidas de verdade.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4346,7 +4652,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA13",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 10 · Escalas de projeto. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4395,24 +4714,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma figura tem um lado de 4 cm e é ampliada por fator 3. Quanto mede o lado correspondente?",
+                    "prompt": "O lado de um quadrado mede 3 cm e dobra. A área fica quantas vezes maior?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Qual é a área antes? E depois?",
+                      "Antes: 3 × 3 = 9. Depois: 6 × 6 = 36."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Medidas correspondentes são multiplicadas pelo fator três."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "O lado dobra, mas a área cresce nas duas direções."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36 é a nova área. A pergunta é quantas vezes ela cresceu."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "Você fez 36 − 9. A pergunta é quantas vezes."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o novo lado."
+                        }
+                      ],
+                      "explanation": "9 cm² viram 36 cm². 36 ÷ 9 = 4 vezes."
                     },
                     "representationTools": "math-board"
                   }
@@ -4446,7 +4779,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4482,12 +4815,12 @@
       "key": "mo.arquiteto.funcao.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 45",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "Que entrada faz sair dez?",
+        "description": "Usar uma função: achar a saída, voltar para a entrada e ler a regra na tabela e na reta.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar uma função: achar a saída, voltar para a entrada e ler a regra na tabela e na reta.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4502,7 +4835,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 14 · Máquina de funções. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4551,10 +4891,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se f(x)=2x+6, quanto vale f(4)?",
+                    "prompt": "f(x) = 3x − 5. Para qual x a função dá 10?",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escreva 3x − 5 = 10. O que você desfaz primeiro?",
+                      "3x = 15. Agora divida por 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4562,10 +4902,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 14.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Substituindo x=4: 2×4+6=14."
+                      "misreads": [
+                        {
+                          "value": 25,
+                          "feedback": "Você calculou f(10). Aqui o 10 é o resultado."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 é 3x. Falta dividir por 3."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Com x = 3, dá 4."
+                        }
+                      ],
+                      "explanation": "3x − 5 = 10, então 3x = 15 e x = 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -4599,7 +4952,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4635,12 +4988,12 @@
       "key": "mo.arquiteto.funcao.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 46",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "Corrida com taxa fixa",
+        "description": "Usar uma função: achar a saída, voltar para a entrada e ler a regra na tabela e na reta.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar uma função: achar a saída, voltar para a entrada e ler a regra na tabela e na reta.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4655,7 +5008,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 14 · Máquina de funções. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4704,10 +5064,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se f(x)=2x+2, quanto vale f(5)?",
+                    "prompt": "Um aplicativo de transporte cobra R$ 6 fixos e mais R$ 2,50 por quilômetro. Quantos reais custa uma viagem de 8 km?",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto custam só os 8 quilômetros?",
+                      "8 × 2,50 = 20. Some a parte fixa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4715,10 +5075,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 26,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Substituindo x=5: 2×5+2=12."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "Faltou a parte fixa de R$ 6."
+                        },
+                        {
+                          "value": 68,
+                          "feedback": "Você multiplicou o 6 também. Ele é cobrado uma vez só."
+                        },
+                        {
+                          "value": 16.5,
+                          "feedback": "Você somou 6 + 2,50 + 8. O preço é por quilômetro."
+                        },
+                        {
+                          "value": 8.5,
+                          "feedback": "Esse é o preço de 1 km."
+                        }
+                      ],
+                      "explanation": "8 × 2,50 = 20 e 20 + 6 = 26 reais."
                     },
                     "representationTools": "math-board"
                   }
@@ -4752,7 +5129,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4788,12 +5165,12 @@
       "key": "mo.arquiteto.funcao.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 47",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "A regra escondida na tabela",
+        "description": "Usar uma função: achar a saída, voltar para a entrada e ler a regra na tabela e na reta.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar uma função: achar a saída, voltar para a entrada e ler a regra na tabela e na reta.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4808,7 +5185,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 14 · Máquina de funções. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4857,21 +5241,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se f(x)=2x+3, quanto vale f(6)?",
+                    "prompt": "Uma tabela mostra: x = 0 dá 3, x = 1 dá 5 e x = 2 dá 7. Qual regra faz isso?",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quando o x aumenta 1, quanto o y aumenta?",
+                      "Aumenta 2: a regra tem 2x. E quando x é 0, quanto dá?"
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-31d830d6edbead6580cbe5b9",
+                          "label": "y = 3x + 2"
+                        },
+                        {
+                          "id": "opcao-035f9caa3f5bd3a56f5b5d7d",
+                          "label": "y = x + 3"
+                        },
+                        {
+                          "id": "opcao-633838a836296d4c123a146c",
+                          "label": "y = 2x + 3"
+                        },
+                        {
+                          "id": "opcao-7c0ed65aec0d7ec9dee3a6a2",
+                          "label": "y = 5x"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 15.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Substituindo x=6: 2×6+3=15."
+                      "answerId": "opcao-633838a836296d4c123a146c",
+                      "feedbackByChoiceId": {
+                        "opcao-31d830d6edbead6580cbe5b9": "Com x = 0, daria 2. A tabela mostra 3.",
+                        "opcao-035f9caa3f5bd3a56f5b5d7d": "Com x = 1, daria 4. A tabela mostra 5.",
+                        "opcao-7c0ed65aec0d7ec9dee3a6a2": "Com x = 0, daria 0. A tabela mostra 3."
+                      },
+                      "explanation": "O y sobe de 2 em 2 e começa em 3: y = 2x + 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -4905,7 +5308,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4941,12 +5344,12 @@
       "key": "mo.arquiteto.funcao.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 48",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "Um passo no x, quanto sobe?",
+        "description": "Usar uma função: achar a saída, voltar para a entrada e ler a regra na tabela e na reta.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar uma função: achar a saída, voltar para a entrada e ler a regra na tabela e na reta.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4961,7 +5364,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 14 · Máquina de funções. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5010,10 +5420,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se f(x)=2x+4, quanto vale f(3)?",
+                    "prompt": "Uma reta passa por (0, 1) e por (2, 7). Quando o x aumenta 1, quanto o y aumenta?",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De um ponto ao outro, quanto o y subiu? E quanto o x andou?",
+                      "O y subiu 6 enquanto o x andou 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5021,10 +5431,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Substituindo x=3: 2×3+4=10."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é a subida em 2 passos. A pergunta é em 1."
+                        },
+                        {
+                          "value": 3.5,
+                          "feedback": "Você fez 7 ÷ 2. A reta começa em 1, e não em 0."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é o y do segundo ponto."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 é quanto o x andou."
+                        }
+                      ],
+                      "explanation": "7 − 1 = 6 para 2 passos do x. 6 ÷ 2 = 3 em cada passo: y = 3x + 1."
                     },
                     "representationTools": "math-board"
                   }
@@ -5058,7 +5485,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5094,12 +5521,12 @@
       "key": "mo.arquiteto.polinomio.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 49",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "Elevar a um meio",
+        "description": "Calcular potências, também com número do alto zero, negativo ou fração, e o valor de uma expressão.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Calcular potências, também com número do alto zero, negativo ou fração, e o valor de uma expressão.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -5114,7 +5541,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 15 · Potências e termos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5163,10 +5609,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P(x)=x²−6x+4. Calcule P(1).",
+                    "prompt": "Elevar um número a 1/2 é o mesmo que achar a raiz quadrada dele. Quanto é 25 elevado a 1/2?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Que número vezes ele mesmo dá 25?",
+                      "4 × 4 = 16 e 6 × 6 = 36. Qual fica no meio?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5174,10 +5620,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": -1.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "P(1)=1−6+4=-1."
+                      "misreads": [
+                        {
+                          "value": 12.5,
+                          "feedback": "Você dividiu por 2. Procure o número que vezes ele mesmo dá 25."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "Você multiplicou por 2."
+                        },
+                        {
+                          "value": 625,
+                          "feedback": "Você fez 25 × 25. É o caminho contrário."
+                        }
+                      ],
+                      "explanation": "5 × 5 = 25. Então 25 elevado a 1/2 é a raiz quadrada de 25, que é 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -5211,7 +5670,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5247,12 +5706,12 @@
       "key": "mo.arquiteto.polinomio.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 50",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "Um x negativo entra na conta",
+        "description": "Calcular potências, também com número do alto zero, negativo ou fração, e o valor de uma expressão.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Calcular potências, também com número do alto zero, negativo ou fração, e o valor de uma expressão.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -5267,7 +5726,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 15 · Potências e termos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5316,10 +5794,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P(x)=x²−2x+5. Calcule P(1).",
+                    "prompt": "Quanto vale x² − 5x quando x = −3?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Troque o x por −3. Quanto é (−3) × (−3)?",
+                      "(−3)² = 9 e 5 × (−3) = −15. Agora tire −15 de 9."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5327,10 +5805,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 24,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "P(1)=1−2+5=4."
+                      "misreads": [
+                        {
+                          "value": -6,
+                          "feedback": "Tirar −15 é somar 15."
+                        },
+                        {
+                          "value": -24,
+                          "feedback": "(−3)² é (−3) × (−3) = 9, positivo."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "(−3)² = 9 e o final é 9 + 15."
+                        },
+                        {
+                          "value": -9,
+                          "feedback": "Só o quadrado muda de sinal? Refaça: 9 + 15."
+                        }
+                      ],
+                      "explanation": "(−3)² = 9. 5 × (−3) = −15. 9 − (−15) = 9 + 15 = 24."
                     },
                     "representationTools": "math-board"
                   }
@@ -5364,7 +5859,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5400,12 +5895,12 @@
       "key": "mo.arquiteto.polinomio.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 51",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "Quadrado menos quadrado",
+        "description": "Calcular potências, também com número do alto zero, negativo ou fração, e o valor de uma expressão.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Calcular potências, também com número do alto zero, negativo ou fração, e o valor de uma expressão.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -5420,7 +5915,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 15 · Potências e termos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5469,21 +5983,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P(x)=x²−3x+6. Calcule P(1).",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Quanto vale a² − b² quando a = 3 e b = −2?",
+                    "hints": ["Quanto é (−2) × (−2)?", "3² = 9 e (−2)² = 4. Agora faça 9 − 4."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "P(1)=1−3+6=4."
+                      "misreads": [
+                        {
+                          "value": 13,
+                          "feedback": "(−2)² = 4, positivo. A conta tira esse 4."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Você fez (a − b)². Os quadrados são separados."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Você fez (a + b)². Os quadrados são separados."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "O quadrado é vezes ele mesmo, e não vezes 2."
+                        }
+                      ],
+                      "explanation": "3² = 9 e (−2)² = 4. 9 − 4 = 5. É o mesmo que (a + b) × (a − b) = 1 × 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -5517,7 +6045,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5553,12 +6081,12 @@
       "key": "mo.arquiteto.polinomio.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 52",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "A bola aos três segundos",
+        "description": "Calcular potências, também com número do alto zero, negativo ou fração, e o valor de uma expressão.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Calcular potências, também com número do alto zero, negativo ou fração, e o valor de uma expressão.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -5573,7 +6101,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 15 · Potências e termos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5622,10 +6169,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P(x)=x²−4x+3. Calcule P(1).",
+                    "prompt": "Uma bola é jogada para cima. Depois de t segundos, a altura é 20t − 5t², em metros. Qual é a altura aos 3 segundos?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Troque o t por 3. Quanto é 3²?",
+                      "20 × 3 = 60 e 5 × 9 = 45. Agora tire."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5633,10 +6180,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.0,
+                      "value": 15,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "P(1)=1−4+3=0."
+                      "misreads": [
+                        {
+                          "value": 45,
+                          "feedback": "45 é a parte que sai. Falta fazer 60 − 45."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "Faltou tirar 5 × 9."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Você fez 5 × 3 × 2. O t² é 3 × 3."
+                        },
+                        {
+                          "value": -165,
+                          "feedback": "Você elevou 15 ao quadrado. Só o t vai ao quadrado."
+                        }
+                      ],
+                      "explanation": "20 × 3 − 5 × 9 = 60 − 45 = 15 metros."
                     },
                     "representationTools": "math-board"
                   }
@@ -5670,7 +6234,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5706,8 +6270,8 @@
       "key": "mo.arquiteto.combinatoria.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 53",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Todas as duplas de oito",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5775,10 +6339,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Entre 8 pessoas, quantos pares diferentes podem ser escolhidos, sem cargos?",
+                    "prompt": "Quantas duplas diferentes dá para formar com 8 pessoas?",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada pessoa pode formar dupla com quantas outras?",
+                      "8 × 7 = 56 conta cada dupla duas vezes. O que falta fazer?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5788,8 +6352,29 @@
                     "solution": {
                       "value": 28.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "C(8,2)=8×7/2=28."
+                      "misreads": [
+                        {
+                          "value": 56,
+                          "feedback": "Você contou cada dupla duas vezes. Dedé com Debinha é a mesma dupla que Debinha com Dedé."
+                        },
+                        {
+                          "value": 64,
+                          "feedback": "Você contou cada pessoa com ela mesma, e cada dupla duas vezes."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 são as duplas de uma pessoa só. Faltam as outras."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 duplas usam cada pessoa uma vez. A mesma pessoa pode estar em várias."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Você fez 2 × 8. Cada pessoa forma dupla com 7 outras."
+                        }
+                      ],
+                      "explanation": "Cada uma das 8 pessoas forma dupla com 7. Cada dupla foi contada duas vezes: 8 × 7 ÷ 2 = 28."
                     },
                     "representationTools": "math-board"
                   }
@@ -5823,7 +6408,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
