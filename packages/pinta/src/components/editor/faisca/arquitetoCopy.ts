@@ -13,7 +13,6 @@ import type {
 } from '@sistemazero/core/creations/arquiteto-work'
 
 export const ARQUITETO_COPY = {
-  voltar: 'Voltar para Minhas criações',
   dicaInicial: 'Toque numa parte para escolher. Camadas e grupos ficam na coluna.',
   tarefa: 'Tarefa',
   tarefas: {
@@ -403,7 +402,6 @@ export const ARQUITETO_COPY = {
     `Não passou: ${nomes}. Mude o desenho e confira de novo antes de usar no jogo.`,
   usarNota: 'Vai para o jogo quando todos os seus critérios estiverem conferidos.',
   // Rodapé.
-  todosAtalhos: 'todos os atalhos',
   zappy: 'Zappy',
   enviado: 'Desenho enviado.',
 } as const

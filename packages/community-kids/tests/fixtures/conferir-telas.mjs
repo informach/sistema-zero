@@ -20,7 +20,7 @@ export async function conferirTelas(
       try {
         await page.setViewportSize({ width: largura, height: largura < 500 ? 844 : 900 })
         await page.goto(`${origin}/?${endereco}`)
-        await page.locator('[data-tela] :is(h1, h2)').first().waitFor()
+        await page.locator('[data-tela] :is(h1, h2, .kz-editor)').first().waitFor()
         if (toques) await toques(page)
         await page.waitForTimeout(pausa)
         const medida = await page.evaluate(medir)

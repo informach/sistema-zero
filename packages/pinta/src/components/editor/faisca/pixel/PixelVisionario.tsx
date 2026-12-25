@@ -189,7 +189,7 @@ export function PainelTestarDoPixel({
 }): JSX.Element {
   const visivel: SubDoTestar = subs.includes(sub) ? sub : 'contextos'
   return (
-    <Painel rotulo={P.testar} titulo={P.testar} lado="direita" onFechar={onFechar}>
+    <Painel titulo={P.testar} onFechar={onFechar}>
       <SubabasDoTestar sub={visivel} subs={subs} onSub={onSub} />
       {visivel === 'contextos' ? (
         <>

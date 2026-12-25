@@ -116,7 +116,7 @@ export function PainelComparar({
   const podeA = vencedora !== 'A' || versaoA !== null
 
   return (
-    <Painel rotulo={P.comparar} titulo={P.comparar} lado="direita" onFechar={onFechar}>
+    <Painel titulo={P.comparar} onFechar={onFechar}>
       {!comparacao ? (
         <p className="pin-construtor-dica">{C.semAlternativa}</p>
       ) : (
@@ -226,7 +226,7 @@ export function PainelArquivoDoPixel({
 }): JSX.Element {
   const I = COPY.inventor
   return (
-    <Painel rotulo={P.arquivo} titulo={P.arquivo} lado="direita" onFechar={onFechar}>
+    <Painel titulo={P.arquivo} onFechar={onFechar}>
       <p className="pin-construtor-dica">{P.arquivoIntro}</p>
       <button
         type="button"

@@ -121,10 +121,12 @@ export function ExploradorQuadros({
 
   return (
     <section className="pin-faisca-quadros" aria-label={titulo}>
-      <span className="pin-faisca-quadros__titulo" aria-hidden="true">
-        <IconeQuadros />
-        {titulo}
-      </span>
+      {poses ? (
+        <span className="pin-faisca-quadros__titulo" aria-hidden="true">
+          <IconeQuadros />
+          {titulo}
+        </span>
+      ) : null}
       {frames.map((frame, index) => (
         <button
           // Os quadros não têm id; a posição é a identidade na faixa.
@@ -153,11 +155,10 @@ export function ExploradorQuadros({
           type="button"
           className="pin-faisca-quadro pin-faisca-quadro--novo"
           aria-label={novo}
-          data-poses={poses || undefined}
           onClick={novoQuadro}
         >
           <IconeMais size={24} />
-          {poses ? novo : null}
+          {novo}
         </button>
       ) : null}
       {poses ? null : (

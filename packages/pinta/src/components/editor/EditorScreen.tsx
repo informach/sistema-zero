@@ -66,6 +66,7 @@ import {
   markPintaAssetOpen,
   PintaLocalConflictError,
 } from '../../state/persistence'
+import { renomearDesenho } from '../../state/renomearDesenho'
 import {
   createSessionStore,
   type PintaSessionState,
@@ -508,29 +509,12 @@ function EditorTopbar({
     }
   }
 
-  // O lápis do título (só na moldura do Família): o MESMO caminho do "Renomear" da galeria
-  // (`gallery.rename`: o nome normalizado, o recado de nome repetido e a gravação), depois de
-  // guardar o que está pendente. O editor recebe o nome por um commit, então a autogravação não
-  // volta o nome antigo e o Ctrl+Z desfaz a troca como qualquer outra edição. Cenário regional e
-  // mapa projetado gravam pela autoridade de revisões: lá o lápis não aparece.
+  // O lápis do título, só na moldura do Família. Cenário regional e mapa projetado gravam pela
+  // autoridade de revisões: lá ele não aparece.
   const canRename = !isWorkshopProjectedMap(asset) && !isLocalRegionAsset(asset)
   async function renameDrawing(name: string): Promise<void> {
-    const id = asset.id
-    const flushed = await editor.getState().flush()
-    if (!flushed.ok) {
-      showToast(flushed.error)
-      return
-    }
-    const ok = await gallery.getState().rename(id, name)
-    if (!ok) {
-      const error = gallery.getState().mutateError
-      if (error) showToast(error)
-      return
-    }
-    const renamed = gallery.getState().assets.find((item) => item.id === id)?.name
-    const current = editor.getState()
-    if (renamed && current.asset.id === id && current.asset.name !== renamed)
-      current.commit({ ...current.asset, name: renamed })
+    const erro = await renomearDesenho(editor, gallery, name)
+    if (erro) showToast(erro)
   }
 
   const undoRedo = (
@@ -671,9 +655,7 @@ function EditorTopbar({
           prefs={<CreatorPresentationControls />}
         />
         <EditorFrameBar label={FRAME_COPY.bar} end={undoRedo}>
-          {(asset.kind === 'pixel-sprite' || asset.kind === 'vector-sprite') && (
-            <CarinhasButton standalone />
-          )}
+          {(asset.kind === 'pixel-sprite' || asset.kind === 'vector-sprite') && <CarinhasButton />}
           {resizeButton}
           {resyncedNote}
           {commands}
@@ -710,9 +692,7 @@ function EditorTopbar({
           {asset.name}
         </span>
       </span>
-      {(asset.kind === 'pixel-sprite' || asset.kind === 'vector-sprite') && (
-        <CarinhasButton standalone />
-      )}
+      {(asset.kind === 'pixel-sprite' || asset.kind === 'vector-sprite') && <CarinhasButton />}
       {resizeButton}
       {undoRedo}
       <SaveBadge saveState={editorState.saveState} saveError={editorState.saveError} />

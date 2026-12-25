@@ -18,6 +18,7 @@ import {
 import { type JSX, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import type { PintaHostAdapter } from '../../../core/types'
+import { ApoiosDoPinta } from '../ApoiosDoPinta'
 import {
   type ArquitetoToolInfo,
   comArquiteto,
@@ -163,7 +164,7 @@ export function PainelDecisoes({
   }
 
   return (
-    <Painel rotulo={C.decisoesTitulo} titulo={C.decisoesTitulo} lado="direita" onFechar={onFechar}>
+    <Painel titulo={C.decisoesTitulo} onFechar={onFechar}>
       <div className="pin-construtor-linha">
         <p className="pin-faisca-rotulo">{C.diario}</p>
         <span className="pin-faisca-espaco" />
@@ -376,7 +377,7 @@ export function PainelArquivoDoArquiteto({
   }
 
   return (
-    <Painel rotulo={C.arquivoTitulo} titulo={C.arquivoTitulo} lado="direita" onFechar={onFechar}>
+    <Painel titulo={C.arquivoTitulo} onFechar={onFechar}>
       <p className="pin-faisca-rotulo">{C.referencias}</p>
       {referencias.length === 0 ? (
         <p className="pin-construtor-dica">{C.semReferencias}</p>
@@ -506,23 +507,16 @@ export function PainelApoiosDoArquiteto({
     { id: 'tritanopia', ...C.apoioTritanopia },
   ]
   return (
-    <Painel rotulo={C.paineis.apoios} titulo={C.paineis.apoios} lado="direita" onFechar={onFechar}>
-      {lista.map(({ id, nome, nota }) => (
-        <button
-          key={id}
-          type="button"
-          role="switch"
-          aria-checked={apoios[id]}
-          className="pin-construtor-apoio"
-          onClick={() => onTrocar(id)}
-        >
-          <span className="pin-construtor-apoio__texto">
-            <b>{nome}</b>
-            <span>{nota}</span>
-          </span>
-          <span className="pin-construtor-chave" aria-hidden="true" />
-        </button>
-      ))}
+    <Painel titulo={C.paineis.apoios} onFechar={onFechar}>
+      <ApoiosDoPinta
+        apoios={lista.map(({ id, nome, nota }) => ({
+          id,
+          nome,
+          frase: nota,
+          ligado: apoios[id],
+          trocar: () => onTrocar(id),
+        }))}
+      />
     </Painel>
   )
 }
@@ -541,7 +535,7 @@ export function PainelAtalhosDoArquiteto({
     ...I.atalhosExtras,
   ]
   return (
-    <Painel rotulo={I.atalhosTitulo} titulo={I.atalhosTitulo} lado="direita" onFechar={onFechar}>
+    <Painel titulo={I.atalhosTitulo} onFechar={onFechar}>
       <dl className="pin-inventor-ficha">
         {linhas.map((item) => (
           <div key={`${item.tecla}-${item.nome}`} className="pin-inventor-ficha__linha">

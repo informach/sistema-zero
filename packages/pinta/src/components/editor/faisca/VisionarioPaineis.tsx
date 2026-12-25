@@ -22,10 +22,11 @@ import {
   VISIONARIO_WORK_LIMITS,
 } from '@sistemazero/core/creations/visionario-work'
 import type { LessonBriefView } from '@sistemazero/core/learning/lesson-brief'
-import { type JSX, type ReactNode, useState } from 'react'
+import { type JSX, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import type { PintaHostChromeAskHelp } from '../../../core/types'
 import { isPlainClick } from '../../hostChrome'
+import { type ApoioDoPinta, ApoiosDoPinta } from '../ApoiosDoPinta'
 import type { ApoiosDoArquiteto } from './ArquitetoPaineis'
 import { comArquiteto, limpar, novaReferencia, trabalhoDe } from './arquiteto'
 import { ARQUITETO_COPY as A } from './arquitetoCopy'
@@ -187,7 +188,7 @@ export function PainelProposta<A extends DocumentoDaFaixa>({
   }
 
   return (
-    <Painel rotulo={V.propostaTitulo} titulo={V.propostaTitulo} lado="direita" onFechar={onFechar}>
+    <Painel titulo={V.propostaTitulo} onFechar={onFechar}>
       {daAula ? (
         <div className="pin-visionario-da-aula">
           <p className="pin-faisca-rotulo">{V.daParte}</p>
@@ -565,7 +566,7 @@ export function PainelEntrega<A extends DocumentoDaFaixa>({
   }
 
   return (
-    <Painel rotulo={V.entregaTitulo} titulo={V.entregaTitulo} lado="direita" onFechar={onFechar}>
+    <Painel titulo={V.entregaTitulo} onFechar={onFechar}>
       <p className="pin-construtor-dica">{V.fichaNota}</p>
       <dl className="pin-inventor-ficha">
         <div className="pin-inventor-ficha__linha">
@@ -802,7 +803,7 @@ export function PainelApoiosDoVisionario<A extends DocumentoDaFaixa>({
   onFala,
   onFechar,
   chaves: soEstas,
-  children,
+  maisUm,
 }: {
   /** O documento (vetor ou pixel): só os campos `arquiteto` e `visionario`. */
   asset: A
@@ -822,7 +823,7 @@ export function PainelApoiosDoVisionario<A extends DocumentoDaFaixa>({
   /** Só estas chaves (o pixel não tem números, graus nem original). Ausente = todas. */
   chaves?: readonly (keyof ApoiosDoVisionario)[]
   /** Chaves a mais da tela, depois das de sempre (o papel de seda do pixel). */
-  children?: ReactNode
+  maisUm?: ApoioDoPinta
 }): JSX.Element {
   const I = COPY.inventor
   const aprender = trabalhoDoVisionario(asset).aprender ?? []
@@ -852,7 +853,7 @@ export function PainelApoiosDoVisionario<A extends DocumentoDaFaixa>({
   }
 
   return (
-    <Painel rotulo={V.apoiosTitulo} titulo={V.apoiosTitulo} lado="direita" onFechar={onFechar}>
+    <Painel titulo={V.apoiosTitulo} onFechar={onFechar}>
       {onEstudo ? (
         <>
           <p className="pin-faisca-rotulo">{V.comecar}</p>
@@ -929,23 +930,18 @@ export function PainelApoiosDoVisionario<A extends DocumentoDaFaixa>({
         </div>
       ) : null}
       <p className="pin-faisca-rotulo">{V.comoATelaTrabalha}</p>
-      {chaves.map(({ id, nome, nota }) => (
-        <button
-          key={id}
-          type="button"
-          role="switch"
-          aria-checked={apoios[id]}
-          className="pin-construtor-apoio"
-          onClick={() => onTrocar(id)}
-        >
-          <span className="pin-construtor-apoio__texto">
-            <b>{nome}</b>
-            <span>{nota}</span>
-          </span>
-          <span className="pin-construtor-chave" aria-hidden="true" />
-        </button>
-      ))}
-      {children}
+      <ApoiosDoPinta
+        apoios={[
+          ...chaves.map(({ id, nome, nota }) => ({
+            id,
+            nome,
+            frase: nota,
+            ligado: apoios[id],
+            trocar: () => onTrocar(id),
+          })),
+          ...(maisUm ? [maisUm] : []),
+        ]}
+      />
     </Painel>
   )
 }

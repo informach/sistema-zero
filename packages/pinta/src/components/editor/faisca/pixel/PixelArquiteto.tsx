@@ -18,12 +18,12 @@ import {
 import { type JSX, useEffect, useMemo, useState } from 'react'
 import { colorNameFor } from '../../../../core/colorName'
 import type { PintaBitmap, PixelLayeredAsset } from '../../../../core/project'
+import { type ApoioDoPinta, ApoiosDoPinta } from '../../ApoiosDoPinta'
 import { useEditorStores } from '../../editorContext'
 import { estadoDoCriterio, marcarCriterio, novoCriterio, trabalhoDe } from '../arquiteto'
 import { CONTEXTO_CENARIO, corNoContexto } from '../arquitetoContextos'
 import { ARQUITETO_COPY as C } from '../arquitetoCopy'
 import { Painel } from '../ConstrutorPaineis'
-import { FaiscaApoios } from '../FaiscaZappy'
 import { novoCriterioNaProposta } from '../visionario'
 import { VISIONARIO_COPY as V } from '../visionarioCopy'
 import {
@@ -77,7 +77,7 @@ export function PainelContextos({
   ...corpo
 }: CorpoDosContextosProps & { onFechar: () => void }): JSX.Element {
   return (
-    <Painel rotulo={P.contextos} titulo={P.contextos} lado="direita" onFechar={onFechar}>
+    <Painel titulo={P.contextos} onFechar={onFechar}>
       <CorpoDosContextos {...corpo} />
     </Painel>
   )
@@ -423,7 +423,7 @@ export function PainelDecisoes({
   )
 
   return (
-    <Painel rotulo={P.decisoes} titulo={P.decisoes} lado="direita" onFechar={onFechar}>
+    <Painel titulo={P.decisoes} onFechar={onFechar}>
       <p className="pin-construtor-dica">{P.decisoesIntro}</p>
       {decisoes.length === 0 ? <p className="pin-construtor-dica">{P.decisoesVazio}</p> : null}
       <ul className="pin-pixel-lista">
@@ -520,39 +520,28 @@ export function PainelApoiosDoArquiteto({
   tritanopia,
   seda,
   onTritanopia,
-  onSeda,
   onFechar,
 }: {
   tritanopia: boolean
-  /** O papel de seda (só no personagem); `null` sem quadros. */
-  seda: boolean | null
+  /** O papel de seda (só no personagem). */
+  seda: ApoioDoPinta | null
   onTritanopia: () => void
-  onSeda: () => void
   onFechar: () => void
 }): JSX.Element {
-  const chaves = [
-    { id: 'tritanopia', ligado: tritanopia, texto: P.apoioTritanopia, trocar: onTritanopia },
-    ...(seda === null ? [] : [{ id: 'seda', ligado: seda, texto: P.apoioSeda, trocar: onSeda }]),
-  ]
   return (
-    <Painel rotulo={P.apoios} titulo={P.apoios} lado="direita" onFechar={onFechar}>
-      <FaiscaApoios />
-      {chaves.map((chave) => (
-        <button
-          key={chave.id}
-          type="button"
-          role="switch"
-          aria-checked={chave.ligado}
-          className="pin-construtor-apoio"
-          onClick={chave.trocar}
-        >
-          <span className="pin-construtor-apoio__texto">
-            <b>{chave.texto.nome}</b>
-            <span>{chave.texto.texto}</span>
-          </span>
-          <span className="pin-construtor-chave" aria-hidden="true" />
-        </button>
-      ))}
+    <Painel titulo={P.apoios} onFechar={onFechar}>
+      <ApoiosDoPinta
+        apoios={[
+          {
+            id: 'tritanopia',
+            nome: P.apoioTritanopia.nome,
+            frase: P.apoioTritanopia.texto,
+            ligado: tritanopia,
+            trocar: onTritanopia,
+          },
+          ...(seda ? [seda] : []),
+        ]}
+      />
     </Painel>
   )
 }

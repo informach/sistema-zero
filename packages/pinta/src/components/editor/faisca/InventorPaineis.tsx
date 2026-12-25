@@ -29,6 +29,7 @@ import {
 import type { PintaHostAdapter } from '../../../core/types'
 import { VectorFrameSvg } from '../../../vector/VectorFrameSvg'
 import { AssetThumb } from '../../gallery/miniatura'
+import { ApoiosDoPinta } from '../ApoiosDoPinta'
 import { Painel, quadroDoRetrato } from './ConstrutorPaineis'
 import type { DesenhoComCamadas } from './camadas'
 import { quando } from './construtor'
@@ -116,9 +117,7 @@ export function PainelPlano({
 
   return (
     <Painel
-      rotulo={C.plano}
       titulo={C.plano}
-      lado="direita"
       onFechar={onFechar}
       selo={<span className="pin-construtor-selo">{C.planoResumo(feitas, plano.length)}</span>}
     >
@@ -316,9 +315,7 @@ export function PainelVersoes({
 
   return (
     <Painel
-      rotulo={C.versoes}
       titulo={C.versoes}
-      lado="direita"
       onFechar={onFechar}
       selo={
         <span className="pin-construtor-selo">
@@ -482,7 +479,7 @@ export function PainelRegistro({
   }
 
   return (
-    <Painel rotulo={C.registroTitulo} titulo={C.registroTitulo} lado="direita" onFechar={onFechar}>
+    <Painel titulo={C.registroTitulo} onFechar={onFechar}>
       <p className="pin-construtor-dica">{C.registroIntro}</p>
       <ul className="pin-inventor-lista">
         {registro.map((teste) => (
@@ -646,7 +643,7 @@ export function PainelArquivo({
   }
 
   return (
-    <Painel rotulo={C.arquivoTitulo} titulo={C.arquivoTitulo} lado="direita" onFechar={onFechar}>
+    <Painel titulo={C.arquivoTitulo} onFechar={onFechar}>
       <dl className="pin-inventor-ficha">
         {ficha.map(([chave, valor]) => (
           <div key={chave} className="pin-inventor-ficha__linha">
@@ -770,23 +767,16 @@ export function PainelApoios({
 }): JSX.Element {
   const C = COPY.inventor
   return (
-    <Painel rotulo={C.apoios} titulo={C.apoios} lado="direita" onFechar={onFechar}>
-      {APOIOS.map(({ id, texto }) => (
-        <button
-          key={id}
-          type="button"
-          role="switch"
-          aria-checked={apoios[id]}
-          className="pin-construtor-apoio"
-          onClick={() => onTrocar(id)}
-        >
-          <span className="pin-construtor-apoio__texto">
-            <b>{C.apoio[texto].nome}</b>
-            <span>{C.apoio[texto].nota}</span>
-          </span>
-          <span className="pin-construtor-chave" aria-hidden="true" />
-        </button>
-      ))}
+    <Painel titulo={C.apoios} onFechar={onFechar}>
+      <ApoiosDoPinta
+        apoios={APOIOS.map(({ id, texto }) => ({
+          id,
+          nome: C.apoio[texto].nome,
+          frase: C.apoio[texto].nota,
+          ligado: apoios[id],
+          trocar: () => onTrocar(id),
+        }))}
+      />
     </Painel>
   )
 }
@@ -801,7 +791,7 @@ export function PainelAtalhos({
 }): JSX.Element {
   const C = COPY.inventor
   return (
-    <Painel rotulo={C.atalhosTitulo} titulo={C.atalhosTitulo} lado="direita" onFechar={onFechar}>
+    <Painel titulo={C.atalhosTitulo} onFechar={onFechar}>
       <dl className="pin-inventor-ficha">
         {[
           ...ferramentas.map((tool) => ({ tecla: tool.tecla, nome: tool.label })),
@@ -830,12 +820,7 @@ export function EscolherReferencia({
 }): JSX.Element {
   const C = COPY.inventor
   return (
-    <Painel
-      rotulo={C.escolherReferencia}
-      titulo={C.escolherReferencia}
-      lado="direita"
-      onFechar={onFechar}
-    >
+    <Painel titulo={C.escolherReferencia} onFechar={onFechar}>
       {opcoes.length === 0 ? (
         <p className="pin-construtor-dica">{C.semReferencia}</p>
       ) : (

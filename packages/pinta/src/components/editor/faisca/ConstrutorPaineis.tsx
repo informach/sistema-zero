@@ -3,47 +3,36 @@
  * Versões e Conferir, e a escolha do "Ver no cenário". São cartões por cima da tela (um de cada
  * vez), com "Fechar"; quem guarda o estado é o `FaiscaVectorEditor`.
  */
+import { PainelDaPlataforma, PainelDoEditor } from '@sistemazero/ui/kids'
 import { type JSX, type ReactNode, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import type { PintaVectorVersion, VectorFrame } from '../../../core/project'
 import { VectorFrameSvg } from '../../../vector/VectorFrameSvg'
+import { ApoiosDoPinta } from '../ApoiosDoPinta'
 import type { ItemDoPlano } from './construtor'
 import { quando } from './construtor'
 
-/** O cartão por cima da tela (um de cada vez), com Fechar e Esc. O Inventor também usa. */
+/** O painel aberto por um botão da barra, no lugar da coluna da direita. Um de cada vez. */
 export function Painel({
-  rotulo,
   titulo,
-  lado,
+  largo,
   onFechar,
   selo,
   children,
 }: {
-  rotulo: string
   titulo: string
-  lado: 'plano' | 'direita' | 'conferir'
+  largo?: boolean
   onFechar: () => void
   selo?: ReactNode
   children: ReactNode
 }): JSX.Element {
   return (
-    <section
-      role="dialog"
-      aria-label={rotulo}
-      className={`pin-construtor-painel pin-construtor-painel--${lado}`}
-      onKeyDown={(event) => {
-        if (event.key === 'Escape') onFechar()
-      }}
-    >
-      <div className="pin-construtor-painel__cabeca">
-        <b className="pin-construtor-painel__titulo">{titulo}</b>
+    <PainelDaPlataforma aoCeder={onFechar}>
+      <PainelDoEditor titulo={titulo} largo={largo} onFechar={onFechar} className="pin-painel">
         {selo}
-        <button type="button" className="pin-construtor-mini" onClick={onFechar}>
-          {COPY.construtor.fechar}
-        </button>
-      </div>
-      {children}
-    </section>
+        {children}
+      </PainelDoEditor>
+    </PainelDaPlataforma>
   )
 }
 
@@ -62,31 +51,16 @@ export function PainelApoios({
   onFechar: () => void
 }): JSX.Element {
   return (
-    <Painel
-      rotulo={COPY.construtor.apoios}
-      titulo={COPY.construtor.apoios}
-      lado="direita"
-      onFechar={onFechar}
-    >
-      {apoios.map((apoio) => {
-        const texto = COPY.construtor.apoio[apoio.id]
-        return (
-          <button
-            key={apoio.id}
-            type="button"
-            role="switch"
-            aria-checked={apoio.ligado}
-            className="pin-construtor-apoio"
-            onClick={() => onTrocar(apoio.id)}
-          >
-            <span className="pin-construtor-apoio__texto">
-              <b>{texto.nome}</b>
-              <span>{texto.texto}</span>
-            </span>
-            <span className="pin-construtor-chave" aria-hidden="true" />
-          </button>
-        )
-      })}
+    <Painel titulo={COPY.construtor.apoios} onFechar={onFechar}>
+      <ApoiosDoPinta
+        apoios={apoios.map(({ id, ligado }) => ({
+          id,
+          nome: COPY.construtor.apoio[id].nome,
+          frase: COPY.construtor.apoio[id].texto,
+          ligado,
+          trocar: () => onTrocar(id),
+        }))}
+      />
     </Painel>
   )
 }
@@ -120,9 +94,8 @@ export function PainelPlano({
   }
   return (
     <Painel
-      rotulo={COPY.construtor.planoTitulo}
       titulo={COPY.construtor.planoTitulo}
-      lado="plano"
+      largo
       onFechar={onFechar}
       selo={
         doPensa ? <span className="pin-construtor-selo">{COPY.construtor.planoDoPensa}</span> : null
@@ -226,9 +199,7 @@ export function PainelVersoes({
   }
   return (
     <Painel
-      rotulo={COPY.construtor.versoes}
       titulo={COPY.construtor.versoes}
-      lado="direita"
       onFechar={onFechar}
       selo={
         <span className="pin-construtor-dica">
@@ -377,12 +348,7 @@ export function PainelConferir({
   const feitos = itens.filter((item) => item.feito).length
   const pronto = feitos === itens.length
   return (
-    <Painel
-      rotulo={COPY.construtor.conferir}
-      titulo={COPY.construtor.conferirTitulo}
-      lado="conferir"
-      onFechar={onFechar}
-    >
+    <Painel titulo={COPY.construtor.conferirTitulo} onFechar={onFechar}>
       {itens.map((item) => (
         // biome-ignore lint/a11y/useSemanticElements: o item inteiro (caixa, frase e nota) é o alvo de 52 px do canvas
         <button
@@ -460,7 +426,7 @@ export function EscolherVista({
   onFechar: () => void
 }): JSX.Element {
   return (
-    <Painel rotulo={titulo} titulo={titulo} lado="direita" onFechar={onFechar}>
+    <Painel titulo={titulo} onFechar={onFechar}>
       {opcoes.length === 0 ? (
         <span className="pin-construtor-dica">{vazio}</span>
       ) : (

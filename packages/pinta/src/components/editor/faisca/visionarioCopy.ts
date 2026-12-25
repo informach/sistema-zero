@@ -405,8 +405,6 @@ export const VISIONARIO_COPY = {
     ouvir: { nome: 'Ouvir as frases da tela', nota: 'O botão Ouvir no rodapé.' },
   },
   // Rodapé.
-  pedirDica: 'Pedir uma dica',
-  fecharDica: 'Fechar a dica',
   dicas: {
     desenhar: 'Teste o protótipo antes de pintar: se a forma não se lê em cinza, a cor não salva.',
     comparar: 'Um critério pode valer mais que os outros. Diga qual na decisão.',

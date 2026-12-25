@@ -159,7 +159,7 @@ async function abrir(asset: PintaAsset, adapter: Partial<PintaHostAdapter> = {})
 const trilho = () => within(screen.getByRole('navigation', { name: COPY.faisca.tools }))
 const tarefas = () => within(screen.getByRole('group', { name: A.tarefa }))
 const botao = (nome: string) => screen.getByRole('button', { name: nome }) as HTMLButtonElement
-const dica = () => document.querySelector('.pin-inventor-dica')?.textContent
+const dica = () => document.querySelector('.kz-rodape-da-ferramenta > p')?.textContent
 const esperar = (fn: () => void) => waitFor(fn, { timeout: 4000 })
 
 test('o mesmo desenho reabre nas sete faixas e chega intacto ao editor comum', async () => {
@@ -228,8 +228,7 @@ describe('o portão do Arquiteto', () => {
       'Misturar',
     ])
     expect(botoes[0]?.getAttribute('aria-pressed')).toBe('true')
-    // Fora da aula não há "Pronto!".
-    expect(screen.queryByRole('button', { name: COPY.faisca.done }) === null).toBe(true)
+    expect(screen.queryByRole('button', { name: COPY.faisca.done }) !== null).toBe(true)
   })
 
   test('com o formato desligado (passo A) o Arquiteto segue no editor comum; o pixel também', async () => {
@@ -684,7 +683,7 @@ describe('os painéis', () => {
       }),
     )
     fireEvent.click(botao(A.paineis.decisoes))
-    const painel = within(screen.getByRole('dialog', { name: A.decisoesTitulo }))
+    const painel = within(screen.getByRole('complementary', { name: A.decisoesTitulo }))
     fireEvent.click(painel.getByRole('button', { name: A.novaDecisao }))
     // Sem o Falar do host, o botão não aparece.
     expect(painel.queryByRole('button', { name: A.falarDecisao }) === null).toBe(true)
@@ -720,7 +719,7 @@ describe('os painéis', () => {
       },
     })
     fireEvent.click(botao(A.paineis.decisoes))
-    const painel = within(screen.getByRole('dialog', { name: A.decisoesTitulo }))
+    const painel = within(screen.getByRole('complementary', { name: A.decisoesTitulo }))
     fireEvent.click(painel.getByRole('button', { name: A.novaDecisao }))
     expect(painel.queryByRole('button', { name: A.falarDecisao }) !== null).toBe(true)
     const ouvir = (texto: string) => act(() => (falar as unknown as (texto: string) => void)(texto))
@@ -744,7 +743,7 @@ describe('os painéis', () => {
   test('Arquivo: a referência com "sugestão do Zappy"; Versões com "Fazer uma alternativa"', async () => {
     await abrir(cenario([retangulo('a', AMARELO)]))
     fireEvent.click(botao(A.paineis.arquivo))
-    const arquivo = within(screen.getByRole('dialog', { name: A.arquivoTitulo }))
+    const arquivo = within(screen.getByRole('complementary', { name: A.arquivoTitulo }))
     fireEvent.click(arquivo.getByRole('button', { name: A.tipos.zappy }))
     fireEvent.change(arquivo.getByRole('textbox', { name: A.nomeDaReferencia }), {
       target: { value: 'Contorno claro' },
@@ -756,7 +755,7 @@ describe('os painéis', () => {
     await esperar(() => expect(trabalho()?.referencias?.[0]?.tipo).toBe('zappy'))
     expect(arquivo.queryByText(COPY.inventor.trazerDeVolta) !== null).toBe(true)
     fireEvent.click(botao(A.paineis.versoes))
-    expect(screen.queryByRole('dialog', { name: A.arquivoTitulo }) === null).toBe(true)
+    expect(screen.queryByRole('complementary', { name: A.arquivoTitulo }) === null).toBe(true)
     fireEvent.click(botao(A.fazerAlternativa))
     await esperar(() => expect(trabalho()?.comparacao?.a).toBeTruthy())
   })
@@ -810,9 +809,10 @@ describe('o modo aula', () => {
     expect(screen.queryByText(COPY.inventor.trazerDeVolta) === null).toBe(true)
     fireEvent.click(botao(A.paineis.arquivo))
     // Sem Voltar; o "Pronto!" é o último da barra.
-    expect(screen.queryByRole('button', { name: A.voltar }) === null).toBe(true)
-    const barra = document.querySelector('.pin-faisca-barra')
-    expect(barra?.lastElementChild?.textContent).toBe(COPY.faisca.done)
+    expect(screen.queryByRole('button', { name: COPY.faisca.back }) === null).toBe(true)
+    expect(document.querySelector('.kz-editor__fim')?.lastElementChild?.textContent).toBe(
+      COPY.faisca.done,
+    )
     fireEvent.click(botao(COPY.faisca.done))
     await waitFor(() => expect(onFinish.mock.calls.length).toBe(1))
     const festa = () =>

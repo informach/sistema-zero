@@ -55,9 +55,7 @@ export function PainelVersoesDoPixel({
 
   return (
     <Painel
-      rotulo={I.versoes}
       titulo={I.versoes}
-      lado="direita"
       onFechar={onFechar}
       selo={
         <span className="pin-construtor-selo">

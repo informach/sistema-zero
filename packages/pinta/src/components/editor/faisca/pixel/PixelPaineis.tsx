@@ -97,7 +97,7 @@ export function PainelPlanoDoPixel({
   }
 
   return (
-    <Painel rotulo={P.plano} titulo={P.plano} lado="direita" onFechar={onFechar}>
+    <Painel titulo={P.plano} onFechar={onFechar}>
       <p className="pin-construtor-dica">{P.planoIntro}</p>
       {plano.length === 0 ? <p className="pin-construtor-dica">{P.planoVazio}</p> : null}
       <ul className="pin-pixel-lista">
@@ -219,7 +219,7 @@ export function PainelConferirDoPixel({
   }
 
   return (
-    <Painel rotulo={P.conferir} titulo={P.conferir} lado="direita" onFechar={onFechar}>
+    <Painel titulo={P.conferir} onFechar={onFechar}>
       <p className="pin-construtor-dica">{C.conferirIntro}</p>
       <fieldset className="pin-pixel-segmentos" aria-label={P.fundoDaFase}>
         {(['dia', 'noite'] as const).map((item) => (

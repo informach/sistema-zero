@@ -63,7 +63,7 @@ async function abrir(asset: PintaAsset = desenho(), adapter: Partial<PintaHostAd
 const trilho = () => within(screen.getByRole('navigation', { name: COPY.faisca.tools }))
 const instrumento = (nome: string) => trilho().getByRole('button', { name: nome })
 const palco = () => screen.getByRole('img', { name: COPY.a11y.drawArea })
-const fala = () => document.querySelector('.pin-faisca-lado .pin-faisca-balao p')?.textContent
+const fala = () => document.querySelector('.pin-faisca-lado .kz-zappy-da-ferramenta p')?.textContent
 const botao = (nome: string) => screen.getByRole('button', { name: nome }) as HTMLButtonElement
 
 /** happy-dom não faz layout: o palco ganha a medida do desenho (480 x 360, zoom 1). */
@@ -183,7 +183,7 @@ describe('a tela do Explorador', () => {
       expect(fala()).toBe(frase)
     }
     // A coluna tem o Zappy compacto: o Ouvir redondo, só com o ícone.
-    expect(document.querySelector('.pin-faisca-zappy--compacto') !== null).toBe(true)
+    expect(document.querySelector('.kz-zappy-da-ferramenta') !== null).toBe(true)
   })
 })
 
@@ -567,7 +567,7 @@ describe('o que fica como estava', () => {
     await waitFor(() => expect(onFinish.mock.calls.length).toBe(1))
     await waitFor(() => expect(screen.queryByRole('dialog') !== null).toBe(true))
     const festa = within(screen.getByRole('dialog'))
-    expect(festa.queryByText(COPY.faisca.festaFala) !== null).toBe(true)
+    expect(festa.queryByText(COPY.faisca.festaEnviado) !== null).toBe(true)
     expect(festa.queryByRole('button', { name: COPY.faisca.meusDesenhos }) === null).toBe(true)
   })
 

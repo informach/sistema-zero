@@ -80,6 +80,9 @@ function desenhos(): PintaAsset[] {
   return [...saida, ...fase]
 }
 
+/** As cenas com um desenho já aberto. */
+const ABERTOS: Record<string, string> = { vetor: 'dragao-verde', pixel: 'heroi-corajoso' }
+
 function pinta(cena: string, faixa: AgeBand): ReactNode {
   const todos = cena === 'vazia' ? [] : desenhos()
   const base = createMemoryPersistence(
@@ -95,6 +98,7 @@ function pinta(cena: string, faixa: AgeBand): ReactNode {
       : todos,
   )
   const tirado = todos.find((a) => a.name === 'peixe-torto')?.id
+  const aberto = todos.find((a) => a.name === ABERTOS[cena])?.id
   const persistence =
     cena === 'falha'
       ? {
@@ -140,6 +144,7 @@ function pinta(cena: string, faixa: AgeBand): ReactNode {
           sendToStudio: async () => ({ ok: true }),
           drawingMarks: marcasDeMentira(tirado ? [tirado] : []),
           ...(cena === 'sumiu' ? { initialAssetId: 'nao-existe' } : {}),
+          ...(aberto ? { initialAssetId: aberto } : {}),
           ...(cena === 'missao'
             ? {
                 initialIntent: {
