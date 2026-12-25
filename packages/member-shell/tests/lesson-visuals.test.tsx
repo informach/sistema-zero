@@ -1,7 +1,8 @@
 import { expect, test } from 'bun:test'
+import { CENA_DRAWER_COLOURS as CORES } from '@sistemazero/core/cena-art/drawers'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { CENA_DRAWERS } from '../../studio/src/official-extensions/cena-viva/catalog'
-import { CORES, figurasDaCenaViva } from '../src/lib/figuras-cena-viva'
+import { figurasDaCenaViva } from '../src/lib/figuras-cena-viva'
 import { renderMarkdown, renderUgcMarkdown, stripImageMarkdown } from '../src/lib/markdown'
 import { GET } from '../src/server/lesson-visuals'
 

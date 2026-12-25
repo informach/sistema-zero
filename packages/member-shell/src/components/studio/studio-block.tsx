@@ -1816,7 +1816,9 @@ function LessonStudioBlockView({
               : player?.submissionAllowedBlockIds &&
                   !player.submissionAllowedBlockIds.includes(blockId)
                 ? estudio.continueConstruindo
-                : estudio.paraConcluir
+                : kids
+                  ? null
+                  : estudio.paraConcluir
           }
           mudou={mudouDepoisDoEnvio ? rascunho.mudouProjeto : null}
           conta={contaNote}

@@ -3,9 +3,9 @@
 import type {
   LearningBlockProgress,
   LessonLearningProgress,
+  LessonObjectiveView,
   PlatformActionResult,
   ProjectObjectiveResult,
-  ProjectObjectiveView,
   SectionProgressView,
   VideoWatchCoverage,
 } from '@sistemazero/core/learning'
@@ -134,7 +134,7 @@ export interface LessonPlayerContextValue {
     sectionId: string
     revision: string
     blockId: string
-    objectives?: ProjectObjectiveView[]
+    objectives?: LessonObjectiveView[]
     savedResults?: ProjectObjectiveResult[]
   }
   submissionAllowedBlockIds?: string[]

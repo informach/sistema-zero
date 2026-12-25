@@ -269,6 +269,7 @@ export function quandoFoiEnviado(quando: string | null | undefined, kids: boolea
 export function EstadoDoEnvio({
   enviado,
   frase,
+  semEnvio,
   mudou,
   conta,
   visto,
@@ -277,8 +278,13 @@ export function EstadoDoEnvio({
   cheia = false,
 }: {
   enviado: boolean
-  /** "Projeto enviado! Foi em 24/12/2026." ou o que falta para concluir. */
-  frase: string
+  /**
+   * "Projeto enviado! Foi em 24/12/2026." Antes do envio, "Continue construindo", que a Faísca e o
+   * Explorador não recebem. No Kids, o que falta para seguir mora só no caminho do pé (`OQueFalta`).
+   */
+  frase: string | null
+  /** Por que aqui não dá para enviar. */
+  semEnvio?: string | null
   /** Mexeu depois de enviar. */
   mudou?: string | null
   /** A versão que veio da conta. */
@@ -316,7 +322,7 @@ export function EstadoDoEnvio({
             ) : null}
           </div>
         ) : (
-          <p className="text-xs text-muted-foreground">{frase}</p>
+          <p className="text-xs text-muted-foreground">{semEnvio ?? frase}</p>
         )}
         {conta ? <p className="text-sm text-muted-foreground">{conta}</p> : null}
       </>
@@ -353,7 +359,9 @@ export function EstadoDoEnvio({
         <Lembrete icone={mudou ? Send : Check} tom={mudou ? 'mudou' : 'feito'}>
           <b>{frase}</b> {mudou ?? visto}
         </Lembrete>
-      ) : falha || cheia ? null : (
+      ) : semEnvio ? (
+        <Lembrete icone={Send}>{semEnvio}</Lembrete>
+      ) : falha || cheia || primeiras || !frase ? null : (
         <p className="kz-apoio">{frase}</p>
       )}
       {conta ? <p className="kz-apoio">{conta}</p> : null}

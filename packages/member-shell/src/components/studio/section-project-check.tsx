@@ -2,8 +2,8 @@
 
 import { awaitWithSignal } from '@sistemazero/core/http'
 import type {
+  LessonObjectiveView,
   ProjectObjectiveResult,
-  ProjectObjectiveView,
   SectionProgressView,
   SectionProjectLiveContext,
 } from '@sistemazero/core/learning'
@@ -30,6 +30,7 @@ import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import { useLessonCopy } from '../lesson-copy-context'
 import { useLessonPlayer } from '../lesson-player-context'
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
+import { FigurasDoObjetivo } from './figuras-do-objetivo'
 
 /** O que o bloco avisa quando o projeto muda (o `onChange` do Estúdio, que traz o `updatedAt`). */
 export type ProjectChangeSubscriber = (
@@ -361,7 +362,7 @@ function ObjectivesCard({
   ) : null
 
   if (kids) {
-    const naLista = (itens: ProjectObjectiveView[]): ObjetivoDoProjeto[] =>
+    const naLista = (itens: LessonObjectiveView[]): ObjetivoDoProjeto[] =>
       itens.map((objetivo) => {
         const { estado, lido } = NO_KIDS[estadoDe(objetivo.id)]
         return {
@@ -370,6 +371,23 @@ function ObjectivesCard({
           estado,
           lido: verificacao[lido],
           antigo: stale && estado !== 'falta',
+          ...(ouvir
+            ? {
+                figuras: <FigurasDoObjetivo simbolos={objetivo.symbols} jeito={objetivo.kind} />,
+                ouvir: (
+                  <ZappyOuvirButton
+                    compacto
+                    rotulo={`Ouvir: ${objetivo.label}`}
+                    textos={[
+                      objetivo.label,
+                      ...(estado === 'quase' && objetivo.hint
+                        ? [`${verificacao.dica}: ${objetivo.hint}`]
+                        : []),
+                    ]}
+                  />
+                ),
+              }
+            : {}),
           // A dica só aparece quando ajuda: depois de verificar, no que ainda não passou.
           ...(estado === 'quase' && objetivo.hint
             ? {
@@ -390,6 +408,7 @@ function ObjectivesCard({
         onAbrir={() => setDetailsOpen((open) => !open)}
         cheia={cheia}
         comSelo={!ouvir}
+        comFiguras={ouvir}
         objetivos={naLista(required)}
         extras={naLista(extras)}
         extraFrase={verificacao.extrasNota}
@@ -517,7 +536,7 @@ function ObjectiveList({
   stale,
   extra = false,
 }: {
-  items: ProjectObjectiveView[]
+  items: LessonObjectiveView[]
   estadoDe: (id: string) => Estado
   stale: boolean
   extra?: boolean

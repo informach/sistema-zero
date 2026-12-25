@@ -8,6 +8,7 @@ import {
 } from '@sistemazero/member-shell/components/voz-zappy-plataforma'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { KIDS_LESSON_COPY } from '@sistemazero/member-shell/lib/lesson-copy-kids'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 
 /**
@@ -252,9 +253,11 @@ test('o pé da aula fala também quando a parte está pronta', async () => {
   try {
     render(
       <VozDoZappyNaPlataforma ativa>
-        <LessonCopyProvider value={KIDS_LESSON_COPY}>
-          <LessonSectionStatus items={[]} completed ouvir />
-        </LessonCopyProvider>
+        <PecasDoKids>
+          <LessonCopyProvider value={KIDS_LESSON_COPY}>
+            <LessonSectionStatus items={[]} completed ouvir />
+          </LessonCopyProvider>
+        </PecasDoKids>
       </VozDoZappyNaPlataforma>,
     )
     fireEvent.click(await screen.findByRole('button', { name: 'Ouvir o recado' }))
