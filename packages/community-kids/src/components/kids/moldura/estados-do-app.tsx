@@ -1,11 +1,12 @@
 'use client'
 
+import { BUILTIN_ART } from '@sistemazero/edisvg/builtins'
 import { Botao, Janela, Ladrilho, Recado } from '@sistemazero/member-shell/components/kids'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { House, Layers, RefreshCw, WifiOff } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { type ReactNode, useSyncExternalStore } from 'react'
+import { type ReactNode, useEffect, useRef, useSyncExternalStore } from 'react'
 import { isFocusRoutePath } from '@/lib/focus-route'
 import { KidsBand } from '../kids-band'
 import { ChamarAdulto } from './chamar-adulto'
@@ -154,6 +155,13 @@ export function SemInternet({ children }: { children: ReactNode }) {
     () => false,
   )
   const inteira = semInternet && faixa === 'faisca' && !fazendo
+  // Sem internet o Zappy do recado já não teria de onde vir: a imagem dele fica guardada antes.
+  const zappyGuardado = useRef<HTMLImageElement>(null)
+  useEffect(() => {
+    if (faixa !== 'faisca' || zappyGuardado.current) return
+    zappyGuardado.current = new Image()
+    zappyGuardado.current.src = BUILTIN_ART.thinking.poster.url
+  }, [faixa])
   const titulo = inteira ? 'A internet sumiu' : 'Sem internet agora'
   const frase = inteira
     ? 'O que você fez está guardado aqui.'
