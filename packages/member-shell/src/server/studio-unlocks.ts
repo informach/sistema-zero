@@ -1,5 +1,6 @@
 import type { LearnerToolsView } from '@sistemazero/core/creator-tools'
 import { hasStudioLanguageAchievement } from '@sistemazero/studio/course-language-access'
+import { allCatalogExtensions, extensionsForBlocks } from '@sistemazero/studio/earned-extensions'
 import { isPythonCourseBlock } from '@sistemazero/studio/python-course-unlocks'
 import { SERVER_BLOCK_CATALOG } from '@sistemazero/studio/server-catalog'
 import { CENA_VIVA_EXTENSION_ID, cenaVivaModeForBand } from '../lib/cena-viva-band'
@@ -11,29 +12,16 @@ import type { StudioTier } from '../lib/studio-tier'
  *
  * Regra da usuária: "se tiver blocos daquela extensão que eu tô liberando, automaticamente
  * vai estar liberando aquela extensão" — ou seja, ninguém declara extensão à mão; a lista
- * de blocos decide. O vínculo bloco→extensão vem do catálogo do próprio Studio
- * (`SERVER_BLOCK_CATALOG.extension`), então não há mapa duplicado para drifar aqui.
+ * de blocos decide. A regra mora no Estúdio (`@sistemazero/studio/earned-extensions`), a MESMA
+ * que o Members usa para recusar a sala do Multiplayer de quem ainda vai ganhar a extensão
+ * (prova da staging de 25/12/2026): não há mapa duplicado aqui.
  *
  * ⚠️ Este módulo vive em `server/` de propósito: ele importa o catálogo INTEIRO de blocos,
  * que é grande. O `lib/studio-tier.ts` é importado por componentes de CLIENTE (a checagem
  * de remix no Mural) e não pode arrastar isso para o bundle do navegador — por isso quem
  * resolve as extensões é a página (Server Component), que passa o resultado pronto.
  */
-const EXTENSION_BY_BLOCK = new Map(
-  SERVER_BLOCK_CATALOG.filter((entry) => entry.extension).map((entry) => [
-    entry.type,
-    entry.extension as string,
-  ]),
-)
-
-export function extensionsForBlocks(blocks: readonly string[]): string[] {
-  const extensions = new Set<string>()
-  for (const type of blocks) {
-    const extension = EXTENSION_BY_BLOCK.get(type)
-    if (extension) extensions.add(extension)
-  }
-  return [...extensions]
-}
+export { extensionsForBlocks }
 
 /** Os tipos que o catálogo do Studio conhece hoje. */
 const KNOWN_BLOCKS = new Set(SERVER_BLOCK_CATALOG.map((entry) => entry.type))
@@ -74,9 +62,7 @@ export function studioTierFromTools(
   const studio = hasTool(tools, 'studio')
   const bridge = studio && hasTool(tools, 'bridge')
   const pro = studio && hasTool(tools, 'pro')
-  const allowedExtensions = privileged
-    ? [...new Set(EXTENSION_BY_BLOCK.values())]
-    : extensionsForBlocks(palette)
+  const allowedExtensions = privileged ? allCatalogExtensions() : extensionsForBlocks(palette)
   const cenaViva = allowedExtensions.includes(CENA_VIVA_EXTENSION_ID)
     ? cenaVivaModeForBand(tools.band)
     : null
@@ -86,7 +72,7 @@ export function studioTierFromTools(
   const otherGames =
     privileged ||
     python ||
-    palette.some((type) => EXTENSION_BY_BLOCK.get(type) !== CENA_VIVA_EXTENSION_ID)
+    palette.some((type) => extensionsForBlocks([type])[0] !== CENA_VIVA_EXTENSION_ID)
   return {
     freeStudio: studio,
     level: 'avancado-3d',

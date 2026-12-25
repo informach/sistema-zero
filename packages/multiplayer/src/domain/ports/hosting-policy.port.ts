@@ -49,6 +49,11 @@ export interface HostingPolicy {
     readonly origin: RoomOrigin
     /** A linguagem do jogo, do manifesto que o servidor compilou (nunca do pedido). */
     readonly language: 'javascript' | 'python'
+    /**
+     * As extensões instaladas no projeto, da cópia que o servidor compilou (nunca do pedido). A
+     * regra do editor decide se o autor já as ganhou. Ausente: a fonte não tem projeto.
+     */
+    readonly extensions?: readonly string[]
     readonly now: Date
     /**
      * Multiplayer na escola: a resposta do serviço das escolas que a fonte da cópia já obteve no

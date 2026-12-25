@@ -423,6 +423,10 @@ export class RoomJournalWriter implements RoomDurability {
     return this.#periodic
   }
 
+  async settle(): Promise<void> {
+    await this.#periodic?.catch(() => undefined)
+  }
+
   async #upload(key: (hash: string) => string, plain: Uint8Array) {
     const hash = createHash('sha256').update(plain).digest('hex')
     const blobRef = key(hash)
@@ -516,6 +520,7 @@ export class VolatileDurability implements RoomDurability {
     this.#seq = frame.seq
   }
   async commit(): Promise<void> {}
+  async settle(): Promise<void> {}
   async checkpoint(capture: CheckpointCapture): Promise<void> {
     const captured = await capture()
     this.#seq = Math.max(this.#seq, captured.snapshot.seq)

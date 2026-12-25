@@ -209,7 +209,11 @@ export async function startPlayMembers(
       freeStudio: {
         async executeWithWindow(actor) {
           if (!actor.privileged) throw new AccessDeniedError('Sem o Estúdio Completo no ensaio.')
-          return { coverageEnd: null } as never
+          // A prévia da equipe tem o catálogo inteiro (`blocks: null`), como no editor.
+          return {
+            access: { pro: true, modes: ['blocks'], blocks: null },
+            coverageEnd: null,
+          } as never
         },
       },
       // As chaves dos pais: participar ligado, hospedar desligado (a criança só entra).

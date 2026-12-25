@@ -22,6 +22,7 @@ import {
   roomAuthorScope,
   withRoomTransaction,
 } from '../../infrastructure/persistence/drizzle/transaction'
+import { CLOCK_SKEW_LIMIT_MS } from '../operations/clock-skew'
 import type {
   JournalBlobRow,
   JournalCommandRow,
@@ -38,6 +39,16 @@ import { FRAMED_OPERATIONS_KEPT } from './room-authority'
  * fecha com `recovery-expired`; recuperação não fabrica tempo.
  */
 export const RECOVERY_WINDOW_MS = 60_000
+
+/**
+ * Quanto antes de "agora" a drenagem marca o fim da posse solta (6.6, MP-24). Cada nó decide a
+ * posse no próprio relógio e só fica pronto com ele a até `CLOCK_SKEW_LIMIT_MS` do banco: dois nós
+ * prontos discordam em até o dobro disso. Soltar com `lease_until = agora` deixava a posse ainda
+ * "viva" para o par atrasado, que recusava o repasse (staging, 25/12: `node.drain_handoff_failed`
+ * duas vezes, e a sala só voltou pela varredura). Com a margem, a posse solta já venceu no relógio
+ * de qualquer nó pronto.
+ */
+export const RELEASED_LEASE_MARGIN_MS = 2 * CLOCK_SKEW_LIMIT_MS
 
 /** O prazo da retomada: o da primeira eleição da queda, ou 60 s desde a última posse. */
 function recoveryDeadlineOf(room: { recoveryDeadline: Date | null; leaseUntil: Date }): Date {
@@ -715,7 +726,8 @@ export class RoomRuntimeStore implements JournalStore {
   /**
    * A drenagem (6.6) solta a posse deste processo na hora, depois do diário e do checkpoint: a
    * sala continua aberta (nada é fechado nem devolvido) e outro processo compatível a elege com
-   * geração nova, como numa queda, só que sem esperar a posse vencer.
+   * geração nova, como numa queda, só que sem esperar a posse vencer. A posse sai vencida desde
+   * `RELEASED_LEASE_MARGIN_MS` atrás: vencida para qualquer nó pronto, qualquer que seja o relógio.
    */
   release(roomId: string, generation: number): Promise<boolean> {
     return this.inRoom(roomId, async (context, room) => {
@@ -731,7 +743,7 @@ export class RoomRuntimeStore implements JournalStore {
         generation,
         processId: this.deps.processId,
         now,
-        leaseUntil: now,
+        leaseUntil: new Date(now.getTime() - RELEASED_LEASE_MARGIN_MS),
       })
       return released !== null
     })
