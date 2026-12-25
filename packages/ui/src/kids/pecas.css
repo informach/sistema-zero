@@ -3141,6 +3141,9 @@
     .kz-cabecalho:has(.kz-cabecalho__lado) .kz-cabecalho__numeros {
       display: none;
     }
+  }
+  /* No tablet, em pé ou deitado, mais de uma ação, o nome comprido e as abas descem. */
+  @media (width < 80rem) {
     .kz-cabecalho:is([data-desce], :has(.kz-cabecalho__lado > :is(:nth-child(2), .kz-abas))) {
       & > .kz-linha {
         flex-wrap: wrap;
@@ -3149,9 +3152,6 @@
         flex-basis: 0;
       }
       & .kz-cabecalho__lado {
-  }
-  /* No tablet, em pé ou deitado, mais de uma ação, o nome comprido e as abas descem. */
-  @media (width < 80rem) {
         order: 1;
         flex-basis: 100%;
         justify-content: flex-start;
