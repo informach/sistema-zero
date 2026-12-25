@@ -366,6 +366,91 @@
     }
   }
 
+  /* ── Um problema, na gaveta de baixo ── */
+  .sz-problema {
+    display: flex;
+    gap: 0.9em;
+    align-items: flex-start;
+    padding: 0.9em 1em;
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+    color: var(--sz-ink);
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+  .sz-problema__sinal {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.75rem;
+    background: var(--sz-card);
+    color: var(--sz-ink-muted);
+  }
+  .sz-problema[data-tom="falha"] .sz-problema__sinal {
+    background: color-mix(in oklab, var(--kz-vermelho) 15%, #fff);
+    color: var(--kz-vermelho-degrau);
+  }
+  .sz-problema[data-tom="aviso"] .sz-problema__sinal {
+    background: var(--kz-quase-suave);
+    color: var(--kz-quase-texto);
+  }
+  .sz-problema__texto {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.15em;
+    min-width: 0;
+  }
+  .sz-problema__texto > b {
+    font-weight: 900;
+  }
+  .sz-problema__texto > p {
+    margin: 0;
+    font-weight: 800;
+  }
+  .sz-problema__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6em 0.5em;
+    margin-top: 0.6em;
+  }
+  .sz-problema__disse {
+    min-width: 0;
+    font-weight: 800;
+    font-size: 0.875rem;
+  }
+  .sz-problema__disse[open] {
+    flex-basis: 100%;
+  }
+  .sz-problema__disse > summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.75em;
+    border-radius: 0.75rem;
+    color: var(--sz-ink-muted);
+    cursor: pointer;
+  }
+  .sz-problema__disse > summary::before {
+    width: 0.45em;
+    height: 0.45em;
+    margin-inline-end: 0.75em;
+    border: solid currentColor;
+    border-width: 2.5px 2.5px 0 0;
+    transform: rotate(45deg);
+    content: "";
+  }
+  .sz-problema__disse[open] > summary::before {
+    transform: rotate(135deg);
+  }
+  .sz-problema__disse > summary:focus-visible {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: 2px;
+  }
+
   /* ── Materiais do jogo ── */
   [data-sz-kids] .sz-materiais__conta.sz-materiais__conta {
     color: var(--sz-ink-muted);

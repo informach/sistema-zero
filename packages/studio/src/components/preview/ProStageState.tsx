@@ -1,5 +1,5 @@
-import { AvisoNoPalco, Botao, BotaoDeDesenho, usePecasDoKids } from '@sistemazero/ui/kids'
-import { Flag, LocateFixed, Play, RefreshCw } from 'lucide-react'
+import { AvisoNoPalco, Botao, BotaoDeDesenho, Desenho, usePecasDoKids } from '@sistemazero/ui/kids'
+import { Eye, Flag, Play, RotateCw, X } from 'lucide-react'
 import type { JSX, ReactNode } from 'react'
 import { IconPlay, IconRefresh } from '#ui'
 import type { ProRunState } from '../../state/proRun'
@@ -152,7 +152,10 @@ export function ProStageState({
     // diz o que fazer.
     const tecnico =
       state.error || children ? (
-        <details className="sz-pro-stage-state__details" open={!runtime}>
+        <details
+          className={kids ? 'sz-problema__disse' : 'sz-pro-stage-state__details'}
+          open={!runtime}
+        >
           <summary>{t(runtime ? 'stage.error.technical' : 'pro.stage.details')}</summary>
           {state.error ? <pre className="sz-pro-stage-state__tech">{state.error}</pre> : null}
           {children}
@@ -163,6 +166,13 @@ export function ProStageState({
         <AvisoNoPalco
           urgente
           titulo={titulo}
+          figura={
+            primeiras ? null : (
+              <span className="kz-no-palco__sinal">
+                <Desenho icone={X} />
+              </span>
+            )
+          }
           // A dica do erro pode citar um nome que a criança escreveu: a voz lê só a frase fixa.
           ouvir={
             primeiras ? (
@@ -172,12 +182,12 @@ export function ProStageState({
           acoes={
             <>
               {onRun ? (
-                <Botao papel="denovo" icone={RefreshCw} disabled={!state.canRun} onClick={onRun}>
+                <Botao papel="denovo" icone={RotateCw} disabled={!state.canRun} onClick={onRun}>
                   {t(runtime ? 'run.runAgain' : 'pro.stage.retry')}
                 </Botao>
               ) : null}
               {onSeeProblem ? (
-                <Botao papel="outro" icone={LocateFixed} onClick={onSeeProblem}>
+                <Botao papel="outro" icone={Eye} onClick={onSeeProblem}>
                   {t(seeProblemKey)}
                 </Botao>
               ) : null}
