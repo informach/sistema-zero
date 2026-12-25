@@ -1,9 +1,8 @@
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
-import { BotaoDePainel } from '@sistemazero/ui/kids'
-import { ChevronDown, ChevronUp, Eye, RotateCw, Sparkles } from 'lucide-react'
+import { Eye, RotateCw, Sparkles } from 'lucide-react'
 import { type JSX, lazy, Suspense, useEffect, useId, useRef, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
-import { ErrorBoundary, IconChevronDown, IconChevronUp, IconRefresh } from '#ui'
+import { ErrorBoundary, IconRefresh } from '#ui'
 import { isPythonProject } from '../../core/editableProject'
 import { useDiagnosticsStore } from '../../state/diagnosticsStore'
 import { useHighlightStoreApi } from '../../state/highlightStore'
@@ -19,8 +18,8 @@ import {
   useStudioMultiplayerSchool,
 } from '../../studio/multiplayer-lab'
 import { useStudioTutor } from '../../studio/tutor'
-import { useTelaDoKids } from '../../studio/useTelaDoKids'
 import { ConsolePanel } from '../console/ConsolePanel'
+import { AbasDaGaveta } from './AbasDaGaveta'
 import { CartaoDeProblema } from './CartaoDeProblema'
 import { type ClassicDockOpenTab as OpenTab, useClassicDockTabs } from './classicDockTabs'
 import { SectionErrorFallback } from './ErrorViews'
@@ -61,7 +60,6 @@ export function ClassicDock({
 }): JSX.Element | null {
   const t = useT()
   const config = useStudioConfig()
-  const kids = useTelaDoKids()
   const tutor = useStudioTutor()
   const highlight = useHighlightStoreApi()
   const proRun = useProRunApi()
@@ -173,58 +171,23 @@ export function ClassicDock({
       data-variant={variant}
       aria-label={t('pro.dock.label')}
     >
-      <div className={kids ? 'sz-gaveta__alto' : 'flex items-center gap-1 px-2 py-1.5'}>
-        <div
-          role="tablist"
-          aria-label={t('pro.dock.tabs')}
-          className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto"
-        >
-          {tabs.map((tab) => (
-            <button
-              key={tab}
-              type="button"
-              role="tab"
-              id={`${id}-tab-${tab}`}
-              aria-selected={active === tab}
-              aria-controls={active === tab ? `${id}-${tab}` : undefined}
-              className={kids ? 'sz-gaveta__aba' : 'sz-pro-dock-tab'}
-              onClick={() => choose(tab)}
-            >
-              <span>{label(tab)}</span>
-              {tab === 'problems' && problemCount ? (
-                <span className="sz-pro-badge">{problemCount}</span>
-              ) : null}
-              {tab === 'console' && messageCount ? (
-                <span className="sz-pro-badge sz-pro-badge--quiet">{messageCount}</span>
-              ) : null}
-            </button>
-          ))}
-        </div>
-        {!tabMode && kids ? (
-          <BotaoDePainel
-            icone={open ? ChevronDown : ChevronUp}
-            aberto={open}
-            className="sz-gaveta__abrir"
-            onClick={() => (open ? setSelected('closed') : choose(tabs[0] ?? 'problems'))}
-          >
-            {open ? t('pro.dock.close') : t('pro.dock.open')}
-          </BotaoDePainel>
-        ) : null}
-        {!tabMode && !kids ? (
-          <button
-            type="button"
-            className="sz-pro-btn sz-pro-btn--sm"
-            aria-expanded={open}
-            aria-label={open ? t('pro.dock.close') : t('pro.dock.open')}
-            onClick={() => (open ? setSelected('closed') : choose(tabs[0] ?? 'problems'))}
-          >
-            {open ? <IconChevronDown /> : <IconChevronUp />}
-            <span className="sz-pro-dock__toggle-label">
-              {open ? t('pro.dock.close') : t('pro.dock.open')}
-            </span>
-          </button>
-        ) : null}
-      </div>
+      <AbasDaGaveta
+        id={id}
+        abas={tabs}
+        aberta={active}
+        nome={label}
+        marca={(tab) =>
+          tab === 'problems' && problemCount ? (
+            <span className="sz-pro-badge">{problemCount}</span>
+          ) : tab === 'console' && messageCount ? (
+            <span className="sz-pro-badge sz-pro-badge--quiet">{messageCount}</span>
+          ) : null
+        }
+        onEscolher={choose}
+        onAbrir={
+          tabMode ? undefined : () => (open ? setSelected('closed') : choose(tabs[0] ?? 'problems'))
+        }
+      />
       <div hidden={!open} className="sz-pro-dock__body">
         <div
           id={`${id}-problems`}

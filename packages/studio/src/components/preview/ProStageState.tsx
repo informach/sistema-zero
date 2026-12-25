@@ -1,4 +1,12 @@
-import { AvisoNoPalco, Botao, BotaoDeDesenho, Desenho, usePecasDoKids } from '@sistemazero/ui/kids'
+import {
+  AvisoNoPalco,
+  Botao,
+  BotaoDeDesenho,
+  Desenho,
+  Passos,
+  usePecasDoKids,
+  ZappyDaCasa,
+} from '@sistemazero/ui/kids'
 import { Eye, Flag, Play, RotateCw, X } from 'lucide-react'
 import type { JSX, ReactNode } from 'react'
 import { IconPlay, IconRefresh } from '#ui'
@@ -101,6 +109,31 @@ export function ProStageState({
   if (state.phase === 'preparing') {
     const steps = STEP_KEYS[flavor]
     const current = state.step?.index ?? 1
+    if (kids)
+      return (
+        <AvisoNoPalco
+          titulo={t('pro.stage.preparing')}
+          figura={
+            <span className="sz-jogo__zappy" aria-hidden>
+              <ZappyDaCasa jeito="thinking" />
+            </span>
+          }
+          depois={
+            <>
+              <Passos nomes={steps.map((key) => t(key))} atual={current - 1} emPe />
+              {state.detail || children ? (
+                <details className="sz-problema__disse">
+                  <summary>{t('pro.stage.details')}</summary>
+                  {state.detail ? <p className="sz-pro-stage-state__tech">{state.detail}</p> : null}
+                  {children}
+                </details>
+              ) : null}
+            </>
+          }
+        >
+          {t('pro.stage.preparingHint')}
+        </AvisoNoPalco>
+      )
     return (
       <div role="status" className="sz-pro-stage-state">
         <p className="sz-pro-stage-state__title">{t('pro.stage.preparing')}</p>

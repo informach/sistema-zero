@@ -12,17 +12,20 @@ import type { Icone } from './tipos'
 export function Passos({
   nomes,
   atual,
+  emPe = false,
   className,
 }: {
   nomes: readonly string[]
   /** A posição do passo de agora, a partir do zero. */
   atual: number
+  /** Um embaixo do outro, em lugar estreito: o jogo abrindo ao lado do código. */
+  emPe?: boolean
   className?: string
 }) {
   return (
     <ol
       aria-label={`Passo ${atual + 1} de ${nomes.length}`}
-      className={clsx('kz-passos', className)}
+      className={clsx('kz-passos', emPe && 'kz-passos--em-pe', className)}
     >
       {nomes.map((nome, i) => (
         <li

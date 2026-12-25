@@ -48,6 +48,9 @@
   .sz-jogo > .sz-jogo__linha {
     margin-top: 10px;
   }
+  .sz-jogo__linha .kz-selo {
+    white-space: nowrap;
+  }
   .sz-jogo__acoes {
     display: flex;
     align-items: center;
@@ -93,6 +96,18 @@
     width: 2.5rem;
     height: 2.5rem;
   }
+  /* O Zappy da espera sai quando falta altura: os passos ficam. */
+  .sz-jogo__zappy {
+    display: block;
+    width: 6rem;
+    height: 6rem;
+    margin-inline: auto;
+  }
+  @container kz-no-palco (height < 24rem) {
+    .sz-jogo__zappy {
+      display: none;
+    }
+  }
   /* No celular, Rodar e Parar embaixo do jogo, de fora a fora. */
   .sz-jogo > .sz-jogo__pe {
     flex: none;
@@ -136,6 +151,35 @@
   }
   [data-sz-kids] .sz-modos.kz-abas > button > svg {
     display: block;
+  }
+  /* No Realizador, com lugar na barra, o Zappy e os Apoios levam a palavra ao lado do desenho. */
+  @container kz-editor (width >= 84rem) {
+    [data-band="realizador"] .kz-editor .kz-painel-botao.kz-painel-botao--em-pe,
+    [data-band="realizador"] .kz-editor .kz-ouvir.kz-ouvir--apoios {
+      flex-direction: row;
+      gap: 0.45em;
+      width: auto;
+      padding: 0 0.8em;
+      font-size: calc(var(--fx-letra) * 0.92);
+    }
+    [data-band="realizador"]
+      .kz-editor
+      :is(.kz-painel-botao--em-pe, .kz-ouvir--apoios).kz-ouvir--apoios
+      > svg,
+    [data-band="realizador"] .kz-editor .kz-painel-botao--em-pe.kz-painel-botao--em-pe > svg {
+      width: var(--fx-icone);
+      height: var(--fx-icone);
+    }
+  }
+  /* A arrumação da tela no Estúdio de código: três desenhos, sem palavra. */
+  .sz-arrumar.kz-abas > button {
+    width: 2.5rem;
+    min-height: 2.25rem;
+    padding: 0;
+  }
+  .sz-arrumar.kz-abas > button > svg {
+    width: 1.25rem;
+    height: 1.25rem;
   }
 
   /* ── A lista de conferência (Construtor e Inventor) e as partes do projeto (Inventor) ── */
@@ -248,11 +292,6 @@
   }
 
   /* ── A gaveta de baixo ── */
-  [data-sz-kids] .sz-classic-dock {
-    border-top: 2px solid var(--sz-line);
-    background: var(--sz-card);
-    color: var(--sz-ink);
-  }
   .sz-gaveta__alto {
     display: flex;
     align-items: center;
@@ -611,84 +650,6 @@
   .sz-vocabulario > p {
     margin: 0 0 6px;
     color: var(--sz-ink-muted);
-  }
-
-  /* ── O que a gaveta de baixo e o Pro ainda montam com as receitas antigas (`sz-pro-*`) ── */
-  [data-sz-kids][data-sz-kids] .sz-pro-btn.sz-pro-btn {
-    min-height: 2.75rem;
-    padding-inline: 0.8em;
-    border: 0;
-    border-radius: var(--fx-raio);
-    background: var(--sz-card);
-    box-shadow:
-      0 0 0 var(--fx-contorno) var(--sz-line),
-      0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
-    color: var(--sz-ink);
-    font-weight: 900;
-    font-size: calc(var(--fx-letra) * 0.92);
-  }
-  [data-sz-kids][data-sz-kids] .sz-pro-btn.sz-pro-btn--icon {
-    width: 2.75rem;
-    padding-inline: 0;
-  }
-  [data-sz-kids][data-sz-kids] .sz-pro-btn.sz-pro-btn--primary {
-    background: var(--sz-action);
-    box-shadow: 0 var(--fx-relevo) 0 var(--sz-action-step);
-    color: #fff;
-  }
-  [data-sz-kids][data-sz-kids]
-    .sz-pro-btn.sz-pro-btn:is([aria-pressed="true"], [aria-checked="true"]) {
-    background: var(--kz-acao-suave);
-    box-shadow: inset 0 0 0 3px var(--sz-action);
-    color: var(--sz-action);
-  }
-  [data-sz-kids][data-sz-kids] .sz-pro-btn.sz-pro-btn:disabled {
-    background: var(--sz-ground-alt);
-    box-shadow: none;
-    color: var(--sz-ink-muted);
-    opacity: 1;
-  }
-  [data-sz-kids][data-sz-kids] .sz-pro-btn.sz-pro-btn:focus-visible {
-    outline: 3px solid var(--sz-ink);
-    outline-offset: 3px;
-  }
-  [data-sz-kids][data-sz-kids] .sz-pro-seg.sz-pro-seg {
-    gap: 4px;
-    padding: 4px;
-    border: 0;
-    border-radius: calc(var(--fx-raio) + 4px);
-    background: var(--sz-ground-alt);
-  }
-  [data-sz-kids][data-sz-kids] .sz-pro-seg-btn.sz-pro-seg-btn {
-    min-height: 2.5rem;
-    padding-inline: 0.8em;
-    border-radius: var(--fx-raio);
-    color: var(--sz-ink);
-    font-weight: 900;
-    font-size: calc(var(--fx-letra) * 0.88);
-  }
-  [data-sz-kids][data-sz-kids]
-    .sz-pro-seg-btn.sz-pro-seg-btn:is(
-      [aria-pressed="true"],
-      [aria-checked="true"],
-      [aria-selected="true"]
-    ) {
-    background: var(--sz-action);
-    box-shadow: none;
-    color: #fff;
-  }
-  [data-sz-kids][data-sz-kids] .sz-pro-seg-btn.sz-pro-seg-btn:focus-visible {
-    outline: 3px solid var(--sz-ink);
-    outline-offset: 2px;
-  }
-  [data-sz-kids] .sz-pro-card.sz-pro-card {
-    border: 0;
-    border-radius: var(--fx-raio);
-    background: var(--sz-ground);
-    color: var(--sz-ink);
-  }
-  [data-sz-kids] .sz-pro-hard.sz-pro-hard {
-    box-shadow: none;
   }
 
   /* ── O painel do Zappy ── */

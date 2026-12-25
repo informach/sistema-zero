@@ -1,6 +1,7 @@
 import { type JSX, useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { ProjectTree } from '#core'
-import { cn, IconFile, IconFolder, Modal } from '#ui'
+import { IconFolder, Modal } from '#ui'
+import { LadrilhoDoArquivo } from '../../../components/code/LadrilhoDoArquivo'
 import { useT } from '../../../studio/i18n'
 
 type NewKind = 'js' | 'ts' | 'py' | 'css' | 'html' | 'text' | 'dir'
@@ -147,12 +148,10 @@ export function ProNewFileDialog({
                   className="sz-pro-row sz-pro-row--card min-h-14"
                   onClick={() => setKind(option)}
                 >
-                  <span
-                    aria-hidden="true"
-                    className={cn('sz-pro-tile', `sz-pro-tile--${tile.tone}`)}
-                  >
-                    {tile.short || (option === 'dir' ? <IconFolder /> : <IconFile />)}
-                  </span>
+                  <LadrilhoDoArquivo
+                    kind={tile}
+                    icone={option === 'dir' ? <IconFolder /> : undefined}
+                  />
                   <span className="sz-pro-row__name">{t(`pro.newFile.kind.${option}`)}</span>
                 </button>
               )

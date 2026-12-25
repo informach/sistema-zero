@@ -8,6 +8,8 @@ type TomDoProblema = 'falha' | 'aviso' | 'neutro'
 
 export interface AcaoDoProblema {
   nome: string
+  /** O nome para o leitor de tela, quando o visível é curto demais. */
+  rotulo?: string
   /** O desenho do botão no Kids. */
   icone: Icone
   /** O desenho do botão nos outros apps, quando ele tem um. */
@@ -35,6 +37,7 @@ export function CartaoDeProblema({
   leve = false,
   acoes = [],
   tecnico,
+  alto,
 }: {
   tom: TomDoProblema
   titulo: string
@@ -43,6 +46,8 @@ export function CartaoDeProblema({
   leve?: boolean
   acoes?: AcaoDoProblema[]
   tecnico?: string | null
+  /** Nos outros apps, no lugar do título: o arquivo, a linha e a gravidade. */
+  alto?: ReactNode
 }): JSX.Element {
   const t = useT()
   const kids = usePecasDoKids()
@@ -66,8 +71,14 @@ export function CartaoDeProblema({
           <p>{children}</p>
           {acoes.length || disse ? (
             <div className="sz-problema__acoes">
-              {acoes.map(({ nome, icone, desligada, onClick }) => (
-                <BotaoDePainel key={nome} icone={icone} disabled={desligada} onClick={onClick}>
+              {acoes.map(({ nome, rotulo, icone, desligada, onClick }) => (
+                <BotaoDePainel
+                  key={nome}
+                  icone={icone}
+                  aria-label={rotulo}
+                  disabled={desligada}
+                  onClick={onClick}
+                >
                   {nome}
                 </BotaoDePainel>
               ))}
@@ -80,14 +91,15 @@ export function CartaoDeProblema({
 
   return (
     <article className="sz-pro-card flex flex-col gap-2 p-3 text-sm">
-      <p className={cn('m-0 text-xs font-bold', COR_ANTIGA[tom])}>{titulo}</p>
+      {alto ?? <p className={cn('m-0 text-xs font-bold', COR_ANTIGA[tom])}>{titulo}</p>}
       <p className={cn('m-0 leading-snug', !leve && 'font-bold')}>{children}</p>
       {acoes.length ? (
         <div className="flex flex-wrap gap-2">
-          {acoes.map(({ nome, antigo, principal, desligada, onClick }) => (
+          {acoes.map(({ nome, rotulo, antigo, principal, desligada, onClick }) => (
             <button
               key={nome}
               type="button"
+              aria-label={rotulo}
               className={cn('sz-pro-btn sz-pro-btn--sm', principal && 'sz-pro-btn--primary')}
               disabled={desligada}
               onClick={onClick}

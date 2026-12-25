@@ -1,0 +1,259 @@
+/*
+ * O Estúdio de código (Pro) no Kids, com a cara das peças do design system (prancha
+ * `EdEstudioCodigo`): o trilho, os arquivos, os materiais e o que a gaveta de baixo ainda monta com
+ * as receitas antigas (`sz-pro-*`). As abas dos arquivos ficam em `codigo.css` e o lado do jogo, em
+ * `kids.css`.
+ *
+ * Fora de `@layer`: a tela é a mesma dos outros apps e lá usa as utilitárias, que venceriam.
+ */
+
+/* ── Botões ── */
+[data-sz-kids] .sz-pro-btn {
+  min-height: 2.75rem;
+  padding-inline: 0.8em;
+  border: 0;
+  border-radius: var(--fx-raio);
+  background: var(--sz-card);
+  box-shadow:
+    0 0 0 var(--fx-contorno) var(--sz-line),
+    0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+  color: var(--sz-ink);
+  font-weight: 900;
+  font-size: calc(var(--fx-letra) * 0.92);
+}
+[data-sz-kids] .sz-pro-btn--icon {
+  width: 2.75rem;
+  padding-inline: 0;
+}
+[data-sz-kids] .sz-pro-btn--primary {
+  background: var(--sz-action);
+  box-shadow: 0 var(--fx-relevo) 0 var(--sz-action-step);
+  color: #fff;
+}
+[data-sz-kids] .sz-pro-btn:is([aria-pressed="true"], [aria-checked="true"]) {
+  background: var(--kz-acao-suave);
+  box-shadow: inset 0 0 0 3px var(--sz-action);
+  color: var(--sz-action);
+}
+[data-sz-kids] .sz-pro-btn:disabled {
+  background: var(--sz-ground-alt);
+  box-shadow: none;
+  color: var(--sz-ink-muted);
+  opacity: 1;
+}
+[data-sz-kids] .sz-pro-seg {
+  gap: 4px;
+  padding: 4px;
+  border: 0;
+  border-radius: calc(var(--fx-raio) + 4px);
+  background: var(--sz-ground-alt);
+}
+[data-sz-kids] .sz-pro-seg-btn {
+  min-height: 2.5rem;
+  padding-inline: 0.8em;
+  border-radius: var(--fx-raio);
+  color: var(--sz-ink);
+  font-weight: 900;
+  font-size: calc(var(--fx-letra) * 0.88);
+}
+[data-sz-kids]
+  .sz-pro-seg-btn:is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]) {
+  background: var(--sz-action);
+  box-shadow: none;
+  color: #fff;
+}
+[data-sz-kids] .sz-pro-card {
+  border: 0;
+  border-radius: var(--fx-raio);
+  background: var(--sz-ground);
+  color: var(--sz-ink);
+}
+[data-sz-kids] .sz-pro-hard {
+  box-shadow: none;
+}
+
+/* ── O trilho: Arquivos, Procurar, Materiais e Guias ── */
+[data-sz-kids] .sz-pro-rail {
+  align-items: stretch;
+  width: 5.75rem;
+  border-right: 2px solid var(--sz-line);
+  background: var(--sz-card);
+}
+[data-sz-kids] .sz-pro-rail-btn {
+  width: auto;
+  min-height: 4rem;
+  gap: 4px;
+  border: 0;
+  border-radius: var(--fx-raio);
+  background: transparent;
+  color: var(--sz-ink);
+  font-weight: 900;
+  font-size: calc(var(--fx-letra) * 0.88);
+}
+[data-sz-kids] .sz-pro-rail-btn > svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+[data-sz-kids] .sz-pro-rail-btn[aria-pressed="true"] {
+  background: var(--kz-acao-suave);
+  color: var(--sz-action);
+}
+
+/* ── O painel ao lado do trilho ── */
+[data-sz-kids] .sz-pro-side {
+  background: var(--sz-card);
+  color: var(--sz-ink);
+}
+[data-sz-kids] :is(.sz-pro-side--column, .sz-pro-side--drawer) {
+  border-right: 2px solid var(--sz-line);
+}
+[data-sz-kids] .sz-pro-side--drawer {
+  left: 5.75rem;
+  width: min(20rem, calc(100% - 5.75rem));
+}
+[data-sz-kids] .sz-pro-side h2 {
+  font-family: var(--font-display);
+  font-size: var(--fx-cartao);
+}
+[data-sz-kids] .sz-lado__novo.kz-painel-botao {
+  height: 2.75rem;
+  min-width: 0;
+}
+[data-sz-kids] .sz-pro-section-label {
+  color: var(--sz-ink-muted);
+  font-size: calc(var(--fx-letra) * 0.88);
+  letter-spacing: 0;
+  text-transform: none;
+}
+/* Um botão comprido quebra a linha em vez de sair do painel. */
+[data-sz-kids] .sz-pro-side .sz-pro-btn {
+  height: auto;
+  max-width: 100%;
+  white-space: normal;
+}
+[data-sz-kids] .sz-pro-side .sz-pro-seg-btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-inline: 0.6em;
+  line-height: 1.1;
+  white-space: normal;
+}
+/* Procurar nos arquivos, nos guias e nos materiais. */
+[data-sz-kids] .sz-pro-side input {
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: var(--fx-raio);
+  background: var(--sz-card);
+  box-shadow: inset 0 0 0 1.5px var(--sz-field);
+  color: var(--sz-ink);
+  font-weight: 700;
+  font-size: calc(var(--fx-letra) * 0.94);
+}
+[data-sz-kids] .sz-pro-side input:focus-visible {
+  outline: 3px solid var(--sz-ink);
+  outline-offset: 2px;
+}
+
+/* ── Um arquivo da lista ── */
+[data-sz-kids] .sz-pro-row {
+  border: 0;
+  border-radius: var(--fx-raio);
+  color: var(--sz-ink);
+}
+[data-sz-kids] :is(.sz-pro-row-wrap.is-active > .sz-pro-row, .sz-pro-row[aria-selected="true"]),
+[data-sz-kids] .sz-pro-row:is([aria-current="true"], [aria-pressed="true"]) {
+  background: var(--kz-acao-suave);
+}
+[data-sz-kids] .sz-pro-row--card {
+  background: var(--sz-card);
+  box-shadow: 0 0 0 max(var(--fx-contorno), 2px) var(--sz-line);
+}
+[data-sz-kids] .sz-pro-row--card[aria-pressed="true"] {
+  box-shadow: 0 0 0 3px var(--sz-action);
+}
+[data-sz-kids] .sz-pro-row__name {
+  font-weight: 900;
+  font-size: calc(var(--fx-letra) * 0.94);
+}
+[data-sz-kids] .sz-pro-row__hint {
+  overflow: visible;
+  color: var(--sz-ink-muted);
+  font-size: calc(var(--fx-letra) * 0.88);
+  line-height: 1.2;
+  white-space: normal;
+}
+/* O ladrilho do tipo do arquivo: cor cheia e a sigla em branco. */
+[data-sz-kids] .sz-pro-tile {
+  --sz-ladrilho: #475569;
+  width: 2.5rem;
+  height: 2.125rem;
+  border-radius: 0.5625rem;
+  background: var(--sz-ladrilho);
+  color: #fff;
+  font-weight: 900;
+  font-size: 0.875rem;
+}
+[data-sz-kids] .sz-pro-tile--sm {
+  width: 2rem;
+  height: 1.625rem;
+  border-radius: 0.4375rem;
+  font-size: 0.6875rem;
+}
+[data-sz-kids] .sz-pro-tile[data-sigla="HTML"] {
+  font-size: 0.75rem;
+}
+[data-sz-kids] .sz-pro-tile--sm[data-sigla="HTML"] {
+  font-size: 0.625rem;
+}
+[data-sz-kids] :is(.sz-pro-tile--py, .sz-pro-tile[data-sigla="TS"]) {
+  --sz-ladrilho: var(--sz-action);
+}
+[data-sz-kids] .sz-pro-tile[data-sigla="JS"] {
+  --sz-ladrilho: var(--kz-amarelo);
+  color: var(--sz-ink);
+}
+[data-sz-kids] .sz-pro-tile--css {
+  --sz-ladrilho: var(--kz-roxo, #7b4fd6);
+}
+[data-sz-kids] .sz-pro-tile--html {
+  --sz-ladrilho: var(--kz-laranja);
+}
+[data-sz-kids] .sz-pro-tile--dir {
+  background: var(--sz-ground-alt);
+  color: var(--sz-ink);
+}
+[data-sz-kids] .sz-pro-tile--image {
+  --sz-ladrilho: var(--kz-verde);
+}
+[data-sz-kids] .sz-pro-asset {
+  border: 0;
+  border-radius: var(--fx-raio);
+  background: var(--sz-card);
+  box-shadow: 0 0 0 max(var(--fx-contorno), 2px) var(--sz-line);
+  color: var(--sz-ink);
+  font-size: calc(var(--fx-letra) * 0.88);
+}
+[data-sz-kids] .sz-pro-asset[aria-pressed="true"] {
+  background: var(--kz-acao-suave);
+  box-shadow: 0 0 0 3px var(--sz-action);
+}
+
+/* ── A gaveta de baixo ── */
+[data-sz-kids] .sz-pro-dock {
+  border-top: 2px solid var(--sz-line);
+  background: var(--sz-card);
+  color: var(--sz-ink);
+}
+[data-sz-kids] .sz-pro-tag {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--sz-ink-muted);
+  font-size: calc(var(--fx-letra) * 0.88);
+}
+
+[data-sz-kids]
+  :is(.sz-pro-btn, .sz-pro-seg-btn, .sz-pro-rail-btn, .sz-pro-row, .sz-pro-asset):focus-visible {
+  outline: 3px solid var(--sz-ink);
+  outline-offset: 2px;
+}

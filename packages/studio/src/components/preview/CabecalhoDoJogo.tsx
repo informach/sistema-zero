@@ -1,6 +1,16 @@
 import { BotaoDeDesenho, BotaoDePainel, Selo, type TipoDoSelo } from '@sistemazero/ui/kids'
-import { Check, Columns2, Maximize2, Minimize2, Play, RefreshCw, Square, X } from 'lucide-react'
-import type { JSX } from 'react'
+import {
+  Check,
+  Columns2,
+  Maximize2,
+  Minimize2,
+  Pencil,
+  Play,
+  RefreshCw,
+  Square,
+  X,
+} from 'lucide-react'
+import type { JSX, ReactNode } from 'react'
 import { type ProRunState, useProRun } from '../../state/proRun'
 import { useUIStore } from '../../state/uiStore'
 import { useT } from '../../studio/i18n'
@@ -25,20 +35,26 @@ function comoEsta({ phase, held }: Pick<ProRunState, 'phase' | 'held'>): keyof t
 }
 
 /**
- * O alto do lado do jogo no design system, do Explorador ao Realizador: "Jogo", o selo que conta
- * como ele está, "Jogo maior" e tela cheia. As mesmas funções do cabeçalho do `ClassicStage`.
+ * O alto do lado do jogo no design system, do Explorador ao Realizador, no Estúdio de blocos e no de
+ * código: "Jogo", o selo que conta como ele está, a arrumação da tela e a tela cheia.
  */
 export function CabecalhoDoJogo({
   subject,
   onToggleLarge,
   cheia,
   onCheia,
+  mudou = false,
+  children,
 }: {
   subject: ProStageSubject
   onToggleLarge?: () => void
   /** O jogo está em tela cheia. */
   cheia: boolean
   onCheia: () => void
+  /** O código mudou depois que o jogo começou a rodar. */
+  mudou?: boolean
+  /** Os botões que só o Estúdio de código tem, antes da tela cheia. */
+  children?: ReactNode
 }): JSX.Element {
   const t = useT()
   const state = useProRun((s) => s.state)
@@ -51,9 +67,15 @@ export function CabecalhoDoJogo({
       {palavra ? (
         <span role="status" data-sz-selo-do-jogo="">
           <Selo tipo={tipo} icone={icone}>
-            {t(palavra.key)}
+            {/* A espera inteira está no meio do jogo; aqui, só a palavra. */}
+            {t(palavra.key === 'run.status.preparing' ? 'run.status.loading' : palavra.key)}
           </Selo>
         </span>
+      ) : null}
+      {mudou ? (
+        <Selo tipo="lembrete" icone={Pencil}>
+          {t('pro.stage.stale')}
+        </Selo>
       ) : null}
       <div className="sz-jogo__acoes">
         {onToggleLarge ? (
@@ -66,6 +88,7 @@ export function CabecalhoDoJogo({
             {t(maior ? 'stage.smaller' : 'stage.bigger')}
           </BotaoDePainel>
         ) : null}
+        {children}
         <BotaoDeDesenho
           menor
           rotulo={t(cheia ? 'run.exitFullscreen' : 'run.fullscreen')}

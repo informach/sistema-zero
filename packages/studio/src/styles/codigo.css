@@ -45,6 +45,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.4em;
+  width: auto;
   min-width: 2.75rem;
   min-height: 2.75rem;
   margin: 0;
@@ -58,6 +60,16 @@
   font-weight: 900;
   font-size: calc(var(--fx-letra) * 0.88);
   text-decoration: none;
+}
+[data-sz-kids] .sz-code-btn > svg {
+  flex: none;
+  width: 1.35em;
+  height: 1.35em;
+}
+[data-sz-kids] .sz-code-tab__close > svg {
+  width: 1rem;
+  height: 1rem;
+  margin: auto;
 }
 [data-sz-kids] .sz-code-btn[aria-pressed="true"] {
   background: var(--kz-acao-suave);

@@ -1,4 +1,4 @@
-import { Botao, usePainelAberto } from '@sistemazero/ui/kids'
+import { Botao } from '@sistemazero/ui/kids'
 import { Flag } from 'lucide-react'
 import { type JSX, lazy, type ReactNode, Suspense, useEffect, useRef, useState } from 'react'
 import type { ImperativePanelGroupHandle } from 'react-resizable-panels'
@@ -23,6 +23,7 @@ import { InventorPartes } from './InventorPartes'
 import { ProStageState, type ProStageSubject } from './ProStageState'
 import { stagePillFor } from './stagePill'
 import { UmaMudancaUmTeste } from './UmaMudancaUmTeste'
+import { useLadoDoJogo } from './useLadoDoJogo'
 
 /**
  * O painel de arrumar a Cena Viva (L2 da proposta do canvas da Faísca), sob demanda: fora do
@@ -118,17 +119,7 @@ export function ClassicStage({
   const phase = state?.phase ?? null
   const held = state?.held === true
   const pill = stagePillFor(state)
-  const opcoes = useUIStore((s) => s.maisOpcoes)
-  const daPlataforma = usePainelAberto()
-  const coberto = daPlataforma || opcoes
-  // Os painéis abrem no lugar do jogo, com a largura dele (`.sz-lugar-do-painel`).
-  useEffect(() => {
-    const trabalho = claro && width > 0 ? card.current?.closest('main') : null
-    trabalho?.style.setProperty('--sz-lado-do-jogo', `${width}px`)
-    return () => {
-      trabalho?.style.removeProperty('--sz-lado-do-jogo')
-    }
-  }, [claro, width])
+  const { coberto } = useLadoDoJogo(card, width, claro)
   const run = () => {
     const { actions, revealStage } = api.getState()
     actions?.run()
