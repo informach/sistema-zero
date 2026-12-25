@@ -707,6 +707,21 @@
   }
 
   /* ── A conversa: o texto de uma mensagem do Mural, do Clube e dos Recados ── */
+  /* O bico da mensagem de outra pessoa, na altura do rosto dela. */
+  .kz-mensagem {
+    position: relative;
+  }
+  .kz-mensagem::before {
+    position: absolute;
+    top: 1.125rem;
+    left: -8px;
+    width: 16px;
+    height: 16px;
+    background: inherit;
+    box-shadow: calc(var(--fx-contorno) * -1) var(--fx-contorno) 0 0 var(--sz-line);
+    transform: rotate(45deg);
+    content: "";
+  }
   .kz-fala {
     font-weight: 700;
     overflow-wrap: anywhere;
@@ -727,6 +742,12 @@
 .kz-fala.lesson-prose {
   font-size: var(--fx-texto);
   line-height: 1.5;
+}
+/* Na Faísca a conversa vem uma mensagem por vez, em letra grande. */
+[data-band="faisca"] .kz-fala {
+  font-weight: 900;
+  font-size: var(--fx-cartao);
+  line-height: 1.3;
 }
 
 @keyframes kz-bau-treme {
