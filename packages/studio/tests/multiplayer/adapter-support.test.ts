@@ -65,15 +65,17 @@ describe('harness comum nos dez motores e o adapter-support.json', () => {
         expect(Object.keys(evidence.stateHashes)).toContain('hibrido')
         expect(Object.keys(evidence.stateHashes)).toContain('valores')
         if (isPythonFamilyEngine(engine))
-          expect(Object.keys(evidence.artifactHashes).sort()).toEqual([
-            `${engine}-adapter`,
-            `${engine}-runtime`,
-            'kernel',
-            'rules:competitive-action',
-            'rules:cooperative',
-            'rules:hybrid',
-            'rules:turn-based',
-          ])
+          expect(Object.keys(evidence.artifactHashes).sort()).toEqual(
+            [
+              `${engine}-adapter`,
+              `${engine}-runtime`,
+              'kernel',
+              'rules:competitive-action',
+              'rules:cooperative',
+              'rules:hybrid',
+              'rules:turn-based',
+            ].sort(),
+          )
         const entry = adapterSupportEntry(evidence)
         const recorded = support.engines[engine]?.browser[mode]
         expect(
