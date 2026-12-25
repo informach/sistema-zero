@@ -65,7 +65,7 @@ export function AvisoDaArea({
       </p>
       {tentarDeNovo ? (
         <Button size="sm" variant="ghost" onClick={tentarDeNovo}>
-          Tentar novamente
+          Tentar de novo
         </Button>
       ) : null}
       {acoes.map(({ nome, onClick }) => (

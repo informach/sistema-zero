@@ -22,7 +22,7 @@ export const ptBR: Record<string, string> = {
   'extensions.docsHide': 'Esconder detalhes',
   'extensions.docsLoading': 'Carregando o manual completo…',
   'extensions.docsError': 'Não foi possível carregar o manual completo.',
-  'extensions.docsRetry': 'Tentar novamente',
+  'extensions.docsRetry': 'Tentar de novo',
   'extensions.removeWarning':
     'Existem {count} blocos desta extensão em uso. Removê-la apagará esses blocos.',
   'extensions.confirmRemove': 'Tirar do jogo',

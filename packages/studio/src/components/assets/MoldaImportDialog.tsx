@@ -1,5 +1,5 @@
 import { type JSX, useEffect, useState } from 'react'
-import { Button, Modal, NotaDaJanela } from '#ui'
+import { AvisoDaArea, Button, Modal, NotaDaJanela } from '#ui'
 import { normalizeSearchText } from '../../core/searchText'
 import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
@@ -115,12 +115,9 @@ export function MoldaImportDialog({ onClose, onImported }: MoldaImportDialogProp
     >
       <div className="flex flex-col gap-3">
         {erroDeAcesso && (
-          <div role="alert" className="text-sm text-sz-fg-soft">
-            <p>{erroDeAcesso}</p>
-            <Button size="sm" variant="ghost" onClick={() => setTentativaDeAcesso((v) => v + 1)}>
-              {t('moldaImport.retry')}
-            </Button>
-          </div>
+          <AvisoDaArea urgente tentarDeNovo={() => setTentativaDeAcesso((v) => v + 1)}>
+            {erroDeAcesso}
+          </AvisoDaArea>
         )}
         {cenariosDisponiveis && adapter?.cenarios && (
           <fieldset

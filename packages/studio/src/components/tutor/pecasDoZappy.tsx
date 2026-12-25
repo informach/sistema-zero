@@ -41,7 +41,6 @@ const CARAS = {
   confiraLista: ['', 'm-0 mt-1 list-decimal pl-4'],
   confiraNota: ['', 'm-0 mt-1 text-sz-fg-soft'],
   ajudou: ['sz-zappy__botoes', 'mt-2 flex gap-1 text-sz-fg-mute text-xs'],
-  espera: ['sz-zappy__espera', 'text-sz-fg-mute text-sm'],
   erro: ['sz-zappy__erro', 'rounded-xl bg-sz-error/10 p-3 text-sz-error text-sm'],
   ideias: [
     'sz-zappy__ideias',

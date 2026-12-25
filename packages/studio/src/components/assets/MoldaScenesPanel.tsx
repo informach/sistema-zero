@@ -1,7 +1,7 @@
 import type { OrcamentoDaCena } from '@sistemazero/molda-cenarios-core/compilar'
 import type { CenaDisponivelParaStudio } from '@sistemazero/molda-cenarios-core/studio'
 import { useEffect, useMemo, useState } from 'react'
-import { Button } from '#ui'
+import { Abrindo, AvisoDaArea, Button } from '#ui'
 import { isPythonProject } from '../../core/editableProject'
 import { lerAssetDeCena3D } from '../../core/scene3d/referencias'
 import { normalizeSearchText } from '../../core/searchText'
@@ -15,12 +15,16 @@ import { useProjectStore, useProjectStoreApi } from '../../state/projectStore'
 import { useT } from '../../studio/i18n'
 import type { StudioMoldaLibraryAdapter } from '../../studio/molda-library'
 import { useStudioRuntimeEnvironment } from '../../studio/runtime-environment'
+import { CartaoDaGaleria, EstadoDaGaleria, ProcurarNaGaleria } from './pecasDaGaleria'
+import { GradeDosMateriais } from './tabs/common'
 
 type Fonte = NonNullable<StudioMoldaLibraryAdapter['cenarios']>
 type Lista =
   | { estado: 'carregando' }
   | { estado: 'erro'; mensagem: string }
   | { estado: 'pronta'; cenas: CenaDisponivelParaStudio[] }
+
+const FASE = { carregando: 'loading', erro: 'error', pronta: 'ready' } as const
 
 export function MoldaScenesPanel({
   fonte,
@@ -222,37 +226,35 @@ export function MoldaScenesPanel({
           {t('moldaScenes.needs3d')}
         </p>
       )}
-      <input
-        type="search"
-        value={busca}
-        onChange={(e) => setBusca(e.currentTarget.value)}
-        aria-label={t('moldaScenes.search')}
-        placeholder={t('moldaScenes.search')}
-        className="h-11 rounded-md border border-sz-border bg-sz-bg px-3 text-sm text-sz-fg"
+      <ProcurarNaGaleria
+        nome="molda-scene-search"
+        rotulo={t('moldaScenes.search')}
+        dica={t('moldaScenes.search')}
+        busca={busca}
+        onBusca={setBusca}
       />
-      {ocupado && (
-        <p role="status" className="break-all text-sm text-sz-fg-soft">
-          {progresso}
-        </p>
-      )}
-      {erro && (
-        <div role="alert" className="rounded-md border border-red-500/40 bg-red-500/10 p-3 text-sm">
-          <p>{erro}</p>
-          <Button
-            className="mt-2"
-            variant="ghost"
-            size="sm"
-            disabled={ocupado !== null}
-            onClick={() => {
-              setErro(null)
-              setExcesso(null)
-              setRecarga((v) => v + 1)
-            }}
-          >
-            {t('moldaScenes.refresh')}
-          </Button>
-        </div>
-      )}
+      {ocupado && progresso ? <Abrindo>{progresso}</Abrindo> : null}
+      {erro ? (
+        <AvisoDaArea
+          urgente
+          acoes={
+            ocupado === null
+              ? [
+                  {
+                    nome: t('moldaScenes.refresh'),
+                    onClick: () => {
+                      setErro(null)
+                      setExcesso(null)
+                      setRecarga((v) => v + 1)
+                    },
+                  },
+                ]
+              : []
+          }
+        >
+          {erro}
+        </AvisoDaArea>
+      ) : null}
       {excesso?.orcamento.sugerirJuncao && (
         <section className="rounded-md border border-sz-border p-3">
           <p className="mb-2 text-sm text-sz-fg-soft">{t('moldaScenes.groupHint')}</p>
@@ -293,75 +295,50 @@ export function MoldaScenesPanel({
           )}
         </div>
       )}
-      {lista.estado === 'carregando' && (
-        <p role="status" className="text-sm text-sz-fg-soft">
-          {t('moldaScenes.loading')}
-        </p>
-      )}
-      {lista.estado === 'erro' && (
-        <div role="alert">
-          <p className="mb-2 text-sm">{lista.mensagem}</p>
-          <Button onClick={() => setRecarga((v) => v + 1)}>{t('moldaImport.retry')}</Button>
-        </div>
-      )}
-      {lista.estado === 'pronta' && cenas.length === 0 && (
-        <p className="text-sm text-sz-fg-soft">
-          {t(lista.cenas.length ? 'moldaImport.noResults' : 'moldaScenes.empty')}
-        </p>
-      )}
-      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {cenas.map((cena) => {
-          const adicionado = instalados.has(`${cena.id}:${cena.revisao}`)
-          return (
-            <li
-              key={cena.id}
-              className="flex flex-col gap-2 rounded-md border border-sz-border bg-sz-panel-soft p-3"
-            >
-              <div className="flex items-center gap-3">
-                <span
-                  aria-hidden
-                  className="relative flex h-12 w-16 shrink-0 items-center justify-center overflow-hidden rounded bg-sz-bg text-3xl"
-                >
-                  🏝️
-                  {cena.miniatura && (
-                    <img
-                      src={cena.miniatura}
-                      alt=""
-                      width={64}
-                      height={48}
-                      loading="lazy"
-                      className="absolute inset-0 h-full w-full object-cover"
-                      onError={(e) => {
-                        e.currentTarget.hidden = true
-                      }}
-                    />
-                  )}
-                </span>
-                <div className="min-w-0">
-                  <p className="truncate font-semibold" title={cena.nome}>
-                    {cena.nome}
-                  </p>
-                  <p className="text-xs text-sz-fg-soft">
-                    {cena.jogo.nome} · {t('moldaScenes.revision', { n: cena.revisao })}
-                  </p>
-                  <p className="text-xs text-sz-fg-soft">{cena.espaco.nome}</p>
-                </div>
-              </div>
-              <Button
-                size="sm"
-                disabled={adicionado || ocupado !== null || !author || !has3D || !compativel}
-                onClick={() => void trazer(cena)}
+      <EstadoDaGaleria
+        fase={FASE[lista.estado]}
+        quantos={lista.estado === 'pronta' ? lista.cenas.length : 0}
+        visiveis={cenas.length}
+        textos={{
+          loading: t('moldaScenes.loading'),
+          loadError: lista.estado === 'erro' ? lista.mensagem : '',
+          empty: t('moldaScenes.empty'),
+          noResults: t('moldaImport.noResults'),
+          retry: t('moldaImport.retry'),
+        }}
+        onRetry={() => setRecarga((v) => v + 1)}
+      />
+      {cenas.length > 0 ? (
+        <GradeDosMateriais>
+          {cenas.map((cena) => {
+            const adicionado = instalados.has(`${cena.id}:${cena.revisao}`)
+            return (
+              <CartaoDaGaleria
+                key={cena.id}
+                nome={cena.nome}
+                miniatura={cena.miniatura}
+                tipo="cenario"
+                detalhes={[
+                  `${cena.jogo.nome} · ${t('moldaScenes.revision', { n: cena.revisao })}`,
+                  cena.espaco.nome,
+                ]}
+                noProjeto={adicionado && t('moldaImport.inProject')}
               >
-                {adicionado
-                  ? t('moldaImport.inProject')
-                  : ocupado === cena.id
-                    ? t('moldaImport.adding')
-                    : t('moldaImport.add')}
-              </Button>
-            </li>
-          )
-        })}
-      </ul>
+                {adicionado ? null : (
+                  <Button
+                    size="sm"
+                    variant="primary"
+                    disabled={ocupado !== null || !author || !has3D || !compativel}
+                    onClick={() => void trazer(cena)}
+                  >
+                    {ocupado === cena.id ? t('moldaImport.adding') : t('moldaImport.add')}
+                  </Button>
+                )}
+              </CartaoDaGaleria>
+            )
+          })}
+        </GradeDosMateriais>
+      ) : null}
     </section>
   )
 }

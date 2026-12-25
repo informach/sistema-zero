@@ -825,10 +825,6 @@
     padding-inline-start: 20px;
     list-style: decimal;
   }
-  .sz-zappy__espera {
-    color: var(--sz-ink-muted);
-    text-align: center;
-  }
   .sz-zappy__erro {
     padding: 12px 14px;
     border-radius: 14px;

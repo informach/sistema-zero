@@ -1112,10 +1112,10 @@ export function ZappyPanel({
               </article>
             )
           })}
-        {busy ? <p className={cara('espera')}>Zappy está pensando…</p> : null}
+        {busy ? <Abrindo>Zappy está pensando…</Abrindo> : null}
         {error ? <p className={cara('erro')}>{error}</p> : null}
         {project.kind === 'pro' && builderOpened && config.adapter.builder && (
-          <Suspense fallback={<p role="status">Preparando o construtor…</p>}>
+          <Suspense fallback={<Abrindo>Preparando o construtor…</Abrindo>}>
             <ProBuilderPanel
               key={project.id}
               adapter={config.adapter.builder}

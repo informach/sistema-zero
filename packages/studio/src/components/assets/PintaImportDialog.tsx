@@ -1,7 +1,7 @@
 import type { PintaImageRecipe } from '@sistemazero/core/studio/pinta-image'
 import { type JSX, lazy, Suspense, useState } from 'react'
 import type { ProjectAsset } from '#core'
-import { Button, Modal, NotaDaJanela } from '#ui'
+import { Abrindo, AvisoDaArea, Button, Modal, NotaDaJanela } from '#ui'
 import { personalIdOf } from '../../asset-library/personalSync'
 import { normalizeSearchText } from '../../core/searchText'
 import { useStudioConfig } from '../../studio/config'
@@ -172,7 +172,7 @@ export function PintaImportDialog({
           </p>
         ) : null}
         {python && selectedDrawing && adapter ? (
-          <Suspense fallback={<p role="status">{t('pintaImport.image.preparing')}</p>}>
+          <Suspense fallback={<Abrindo>{t('pintaImport.image.preparing')}</Abrindo>}>
             <PintaImageSelection
               key={`${selectedDrawing.id}:${initialTarget?.id ?? ''}`}
               drawing={selectedDrawing}
@@ -186,12 +186,12 @@ export function PintaImportDialog({
           </Suspense>
         ) : null}
         {python && selectedDrawingId && !selectedDrawing && load.phase === 'ready' ? (
-          <div role="alert">
-            <p>{t('pintaImport.image.selectionMissing')}</p>
-            <Button variant="ghost" size="sm" onClick={backToGallery}>
-              {t('pintaImport.image.back')}
-            </Button>
-          </div>
+          <AvisoDaArea
+            urgente
+            acoes={[{ nome: t('pintaImport.image.back'), onClick: backToGallery }]}
+          >
+            {t('pintaImport.image.selectionMissing')}
+          </AvisoDaArea>
         ) : null}
 
         {load.phase === 'error' && faisca ? (

@@ -308,7 +308,7 @@ export function ImagesTab({
                       nome={`Tirar ${drawing.name}`}
                       soDesenho
                       papel="tirar"
-                      className="text-xs text-red-400 hover:underline"
+                      className="text-xs text-sz-error hover:underline"
                       onClick={() => onDeletePersonal(drawing)}
                     >
                       Excluir

@@ -12,7 +12,7 @@ import {
 } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { PROJECT_ASSET_LIMITS, type ProjectAsset } from '#core'
-import { Button, ConfirmDialog, Modal } from '#ui'
+import { Button, ConfirmDialog, Modal, NotaDaJanela } from '#ui'
 import type { LibraryAsset } from '../../asset-library/catalog'
 import { exampleDrawingDocumentId, exampleDrawingRefOf } from '../../asset-library/exampleDrawings'
 import {
@@ -1147,14 +1147,7 @@ export function AssetsPanel({
                   ? `Copiando o desenho "${preparingExample}" para a sua galeria do Pinta…`
                   : ''}
               </p>
-              {error && (
-                <p
-                  role="alert"
-                  className="rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-400"
-                >
-                  {error}
-                </p>
-              )}
+              {error && <NotaDaJanela tom="falha">{error}</NotaDaJanela>}
 
               <div
                 role="tabpanel"
