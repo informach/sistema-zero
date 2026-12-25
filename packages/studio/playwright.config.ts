@@ -46,6 +46,9 @@ export default defineConfig({
         /multiplayer-editor-online(?:-kids|-school)?\.spec\.ts/,
         // A ponte da sala online (MP-21), na mesma pilha do ensaio online.
         /multiplayer-online-bridge\.spec\.ts/,
+        // MP-57: os aparelhos com toque e as redes emuladas, na mesma pilha das telas da criança
+        // (`playwright.multiplayer-online-dispositivos.config.ts`).
+        /multiplayer-online-dispositivos\.spec\.ts/,
       ],
       use: {
         ...devices['Desktop Chrome'],

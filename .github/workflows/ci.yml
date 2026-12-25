@@ -2250,6 +2250,109 @@ jobs:
             output/cenarios-reforma
           retention-days: 7
 
+  # MP-57 por emulação (decisão de 24/12/2026, sem aparelhos reais): a criança num tablet e o
+  # convidado num celular, com toque, cada um numa rede emulada (Wi-Fi boa e móvel fraca), a queda e a
+  # volta da rede da criança, os tempos e o Axe, com a sala online de verdade e o build de produção do
+  # app Kids. WebKit com iPad e iPhone, Chromium com tablet e celular Android e Firefox com a tela e o
+  # toque (docs/qa/multiplayer/MP-57-EMULACAO-20261225.md). Fica à parte do
+  # `multiplayer-online-browser`, que já usa os 75 minutos dele.
+  multiplayer-dispositivos:
+    name: multiplayer-dispositivos
+    needs: [multiplayer-kernel]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+
+      - name: Preparar fontes Ubuntu assinadas antes das instalações
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+
+      - name: Instalar dependências (lockfile congelado)
+        run: bun install --frozen-lockfile
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Instalar Chromium, Firefox e WebKit do Playwright
+        working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium firefox webkit
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiplayer-kernel-${{ github.sha }}
+          path: .cache/multiplayer-sim
+      - name: Conferir o kernel recebido para a sala
+        run: bun --no-env-file scripts/multiplayer/qualified-kernel.ts
+
+      - name: Compilar o playground de produção antes da prontidão do servidor
+        working-directory: packages/studio
+        timeout-minutes: 5
+        env:
+          E2E_PORT: '5196'
+        run: node scripts/serve-e2e.ts --build-only
+
+      # O mesmo build do app Kids do ensaio das telas da criança (`multiplayer-online-browser`).
+      - name: Compilar o app Kids para o ensaio dos aparelhos
+        working-directory: packages/community-kids
+        timeout-minutes: 15
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+          APP_PUBLIC_URL: https://127.0.0.1:5420
+          GATEWAY_URL: http://127.0.0.1:3000
+          JWT_ISSUER: sz-ensaio-auth
+          JWT_AUDIENCE: sz-ensaio
+          JWT_JWKS_URL: http://127.0.0.1:3000/auth/.well-known/jwks.json
+          MEMBER_SHELL_HMAC_SECRET: segredo-hmac-do-member-shell-de-teste-0001
+          CREATION_CLEANUP_CRON_SECRET: segredo-da-limpeza-do-ensaio-das-salas
+          PARENT_GATE_HMAC_SECRET: segredo-do-portao-dos-pais-do-ensaio-das-salas
+          COMMUNITY_URL: http://127.0.0.1:3999
+          STUDIO_PYTHON_FRAME_ORIGINS: '["https://127.0.0.1:5299"]'
+        run: bun run build
+
+      # As contas do ensaio são fixas: cada navegador com o seu ensaio, que nasce de novo. Cada
+      # navegador é um passo, com a sua pasta de resultados (as medidas ficam em
+      # `medidas-mp57.json`): a falha de um não esconde o resultado dos outros.
+      - name: Aparelhos com toque e duas redes no WebKit (iPad e iPhone)
+        working-directory: packages/studio
+        env:
+          E2E_PREBUILT: '1'
+          E2E_PORT: '5196'
+          PLAYWRIGHT_OUTPUT_DIR: .cache/multiplayer-online-dispositivos-results/ios-webkit
+        run: bunx playwright test --config playwright.multiplayer-online-dispositivos.config.ts --project=ios-webkit
+
+      - name: Aparelhos com toque e duas redes no Chromium (tablet e celular Android)
+        if: ${{ !cancelled() }}
+        working-directory: packages/studio
+        env:
+          E2E_PREBUILT: '1'
+          E2E_PORT: '5196'
+          PLAYWRIGHT_OUTPUT_DIR: .cache/multiplayer-online-dispositivos-results/android-chromium
+        run: bunx playwright test --config playwright.multiplayer-online-dispositivos.config.ts --project=android-chromium
+
+      - name: Aparelhos com toque e duas redes no Firefox (tela e toque)
+        if: ${{ !cancelled() }}
+        working-directory: packages/studio
+        env:
+          E2E_PREBUILT: '1'
+          E2E_PORT: '5196'
+          PLAYWRIGHT_OUTPUT_DIR: .cache/multiplayer-online-dispositivos-results/toque-firefox
+        run: bunx playwright test --config playwright.multiplayer-online-dispositivos.config.ts --project=toque-firefox
+
+      - name: Publicar diagnóstico e medidas Playwright
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: multiplayer-dispositivos
+          path: packages/studio/.cache/multiplayer-online-dispositivos-results
+          retention-days: 7
+          include-hidden-files: true
+
   members-image:
     name: members-image
     runs-on: ubuntu-24.04
