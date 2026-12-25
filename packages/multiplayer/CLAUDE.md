@@ -5,8 +5,10 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
 
 ## Armadilhas
 
-- **Os limites moram no banco, não no código.** Três salas por autor (`author_room_slots`, slots 1
-  a 3), uma sala por anfitrião (`host_room_leases`, chave primária do anfitrião) e quatro lugares
+- **Os limites moram no banco, não no código.** Três salas por autor TIPADO (`author_room_slots`,
+  chave `(author_audience, profile_id, slot)`, slots 1 a 3; MP-09 do Passo 2, migration 0030: o
+  adulto `adult` e o perfil infantil `kids` com o mesmo UUID são dois autores; o escopo da
+  transação leva `authorAudience`, use `roomAuthorScope(sala, anfitriões)`), uma sala por anfitrião (`host_room_leases`, chave primária do anfitrião) e quatro lugares
   por sala (índice único dos participantes ativos). Nunca contar e depois inserir.
 - **Ordem dos locks.** `withRoomTransaction` toma o lock consultivo do AUTOR e depois o de cada
   anfitrião do escopo, em ordem de id, e trava as linhas de sala em ordem de id (`lockRoom`). Nunca

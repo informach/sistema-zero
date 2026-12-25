@@ -58,7 +58,9 @@ Os mesmos arquivos rodaram verdes no CI (`ci-pacotes`, `ci-estudio` e typecheck 
 ## Decisões tomadas pela recomendação (aprovação prévia da dona)
 
 1. Contrato novo no Core `multiplayer/hosted-play` (commits próprios).
-2. As fontes do autor são a UNIÃO de todas as fontes dele (matrículas da conta e licenças do perfil),
+2. **Superada no Passo 2 (24/12/2026, [PASSO2-RESTO](PASSO2-RESTO-20261224.md)):** vale o T por
+   escopo do 11 §4, que a dona confirmou. O texto original segue abaixo, como histórico.
+   As fontes do autor são a UNIÃO de todas as fontes dele (matrículas da conta e licenças do perfil),
    não só a do escopo da publicação: nunca adormece um jogo mais cedo do que uma regra por escopo
    faria. Revogada vale até a revogação.
 3. Sem fonte nenhuma ou sem dono comprovado: ambíguo, sem prazo, continua no ar (a prévia lista).
