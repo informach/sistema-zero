@@ -1,3 +1,4 @@
+import type { LibraryLearnerPresentation } from '@sistemazero/core/activity-library'
 import type { PedagogicalVerifiedContent } from '@sistemazero/core/pedagogical-events'
 import { activityAttemptObjects } from './activity-attempt-objects.schema'
 import {
@@ -7054,6 +7055,8 @@ export const activityLibraries = members.table(
     slug: varchar('slug', { length: 60 }).notNull().unique(),
     title: varchar('title', { length: 120 }).notNull(),
     description: varchar('description', { length: 2000 }).notNull(),
+    /** O que a criança lê no lugar do nome interno (`LibraryLearnerPresentation`). */
+    learner: jsonb('learner').$type<LibraryLearnerPresentation>(),
     curriculumFramework: varchar('curriculum_framework', { length: 200 }),
     trailBadge: text('trail_badge'),
     state: text('state').notNull(),

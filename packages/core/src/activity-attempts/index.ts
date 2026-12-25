@@ -753,8 +753,10 @@ export type ActivityAttemptCard = z.infer<typeof ActivityAttemptCardSchema>
 export const LearnerLibraryCardSchema = z
   .strictObject({
     libraryId: IdentityUuidSchema,
+    slug: z.string().optional(),
     title: z.string(),
     description: z.string(),
+    label: z.string().optional(),
     /** Concessão que cobre a biblioteca, para o pedido de início (o servidor confere de novo). */
     libraryLicenseId: IdentityUuidSchema,
   })

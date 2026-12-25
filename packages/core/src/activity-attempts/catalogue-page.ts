@@ -42,8 +42,13 @@ export function activityCataloguePageSchema<T extends z.ZodType>(item: T) {
 
 export const ActivityCatalogueLibrarySchema = z.strictObject({
   libraryId: IdentityUuidSchema,
+  /** O endereço fixo da biblioteca. É por ele, e nunca pelo nome, que o código a reconhece. */
+  slug: z.string().min(2).max(60).optional(),
+  /** O nome e o convite da criança; sem eles, o nome e a descrição internos. */
   title: z.string().min(1).max(120),
   description: z.string().max(2000),
+  /** A matéria e a ordem ("Matemática · 1 de 3"). Ausente quando a biblioteca não tem. */
+  label: z.string().min(1).max(60).optional(),
 })
 export const ActivityCatalogueLibraryPageSchema = activityCataloguePageSchema(
   ActivityCatalogueLibrarySchema,

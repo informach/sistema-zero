@@ -246,6 +246,7 @@ export const ActivityManifestMetadataSchema = z
     slug: libraryFields.slug,
     title: libraryFields.title,
     description: libraryFields.description,
+    learner: libraryFields.learner,
     curriculumFramework: libraryFields.curriculumFramework,
   })
   .readonly()

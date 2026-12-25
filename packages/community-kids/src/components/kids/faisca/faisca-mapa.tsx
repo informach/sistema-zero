@@ -580,7 +580,8 @@ export type FaiscaNivel = Readonly<{
 
 /**
  * Os níveis da Matemática de um perfil (Faísca ou Explorador) pela lista de bibliotecas da criança
- * (só os que ela tem), reconhecidos pelo título publicado (“Matemática · Explorador · Básico”).
+ * (só os que ela tem), reconhecidos pelo endereço fixo (`matematica-explorador-basico`): o nome que
+ * a criança lê é outro ("A Floresta dos Números"). O nome interno só vale sem o endereço.
  */
 const NIVEIS = [
   { level: 'basico', pontos: 1 },
@@ -588,19 +589,21 @@ const NIVEIS = [
   { level: 'avancado', pontos: 3 },
 ] as const
 export function faiscaNiveis(
-  bibliotecas: readonly { libraryId: string; title: string }[],
+  bibliotecas: DadosDoMapa['bibliotecas'],
   atual: string,
   perfil: QualMapa['perfil'] = 'faisca',
 ): FaiscaNivel[] {
-  const titulos = NIVEIS.map(({ level }) => tituloDaBiblioteca({ perfil, level }))
+  const ehDoNivel = (b: DadosDoMapa['bibliotecas'][number], level: QualMapa['level']) =>
+    b.slug
+      ? b.slug === `matematica-${perfil}-${level}`
+      : b.title.trim() === tituloDaBiblioteca({ perfil, level })
   // Fora de uma biblioteca da Matemática (a Educação financeira), não há troca de nível.
   const daMatematica = bibliotecas.some(
-    (each) => each.libraryId === atual && titulos.includes(each.title.trim()),
+    (each) => each.libraryId === atual && NIVEIS.some(({ level }) => ehDoNivel(each, level)),
   )
   if (!daMatematica) return []
   return NIVEIS.flatMap(({ level, pontos }) => {
-    const titulo = tituloDaBiblioteca({ perfil, level })
-    const biblioteca = bibliotecas.find((each) => each.title.trim() === titulo)
+    const biblioteca = bibliotecas.find((each) => ehDoNivel(each, level))
     return biblioteca
       ? [
           {
@@ -747,7 +750,7 @@ const CasaSchema = z.object({
  * Sem eles, o mapa abre igual (nenhuma estrela, a primeira parada como a de agora).
  */
 export type DadosDoMapa = Readonly<{
-  bibliotecas: readonly { libraryId: string; title: string }[]
+  bibliotecas: readonly { libraryId: string; slug?: string; title: string }[]
   attempts: readonly ActivityAttemptCard[]
   rodadas: ReadonlyMap<string, number>
 }>

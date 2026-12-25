@@ -41,8 +41,9 @@ async function jogosDoExplorador(
   const bibliotecas = await bibliotecasDaCrianca(buscar)
   const achados = await Promise.all(
     [...new Set(niveis)].map(async (nivel) => {
-      const pontos = ({ title }: { title: string }) =>
-        Number(/explorador/i.test(title)) * 2 + Number(NOME_DO_NIVEL[nivel].test(title))
+      const pontos = (b: BibliotecaDaCrianca) =>
+        Number(/explorador/i.test(identidade(b))) * 2 +
+        Number(NOME_DO_NIVEL[nivel].test(identidade(b)))
       const jogos = await jogosDaTrilha(
         nivel,
         [...bibliotecas].sort((a, b) => pontos(b) - pontos(a)),
@@ -98,8 +99,15 @@ async function jogosDaTrilha(
   return {}
 }
 
+type BibliotecaDaCrianca = Readonly<{ libraryId: string; slug?: string; title: string }>
+/**
+ * O que identifica a biblioteca para o código: o endereço fixo (`matematica-construtor-basico`). O
+ * nome é da criança ("Oficina dos Quebra-Cabeças") e pode mudar no Admin.
+ */
+const identidade = ({ slug, title }: BibliotecaDaCrianca) => `${slug ?? ''} ${title}`
+
 async function bibliotecasDaCrianca(buscar: Buscar) {
-  const bibliotecas: { libraryId: string; title: string }[] = []
+  const bibliotecas: BibliotecaDaCrianca[] = []
   let cursor: ActivityCatalogueCursor | null = null
   for (let n = 0; n < PAGINAS_DE_BIBLIOTECAS; n++) {
     const body: LearnerLibraryPage = await pagina(
@@ -258,8 +266,9 @@ export async function jogosDeMatematica(
     [...new Set(niveis)].map(async (nivel) => {
       const acervo = await CATALOGOS[faixa][nivel]()
       // As que dizem o nome da faixa e o do nível primeiro: costuma bastar uma biblioteca.
-      const pontos = ({ title }: { title: string }) =>
-        Number(NOME_DA_FAIXA[faixa].test(title)) * 2 + Number(NOME_DO_NIVEL[nivel].test(title))
+      const pontos = (b: BibliotecaDaCrianca) =>
+        Number(NOME_DA_FAIXA[faixa].test(identidade(b))) * 2 +
+        Number(NOME_DO_NIVEL[nivel].test(identidade(b)))
       const biblioteca = await bibliotecaDoMapa(
         buscar,
         [...bibliotecas].sort((a, b) => pontos(b) - pontos(a)),
@@ -336,10 +345,10 @@ export async function jogosDeComputacao(
 ): Promise<Readonly<Record<number, string>>> {
   const { mapaDeComputacao } = await import('@/components/kids/computacao/catalogo')
   const bibliotecas = (await bibliotecasDaCrianca(buscar)).filter((b) =>
-    /computa[cç][aã]o/i.test(b.title),
+    /computa[cç][aã]o/i.test(identidade(b)),
   )
   const nome = faixa === 'visionario' ? /vision[aá]rio/i : new RegExp(faixa, 'i')
-  bibliotecas.sort((a, b) => Number(nome.test(b.title)) - Number(nome.test(a.title)))
+  bibliotecas.sort((a, b) => Number(nome.test(identidade(b))) - Number(nome.test(identidade(a))))
   const jogos: Record<number, string> = {}
   const faltam = new Set<string>(NIVEIS_DE_COMPUTACAO.map((nivel) => `${faixa}-${nivel}`))
   for (const biblioteca of bibliotecas) {
@@ -369,9 +378,9 @@ export async function fichaDaProvaDoRealizador(
   prova: ProvaDoRealizador,
   buscar: Buscar = sessionFetch,
 ): Promise<string | null> {
-  const { titulo } = PROVAS_DO_REALIZADOR[prova]
+  const { slug, titulo } = PROVAS_DO_REALIZADOR[prova]
   const bibliotecas = await bibliotecasDaCrianca(buscar).catch(() => [])
-  const biblioteca = bibliotecas.find((b) => b.title === titulo)
+  const biblioteca = bibliotecas.find((b) => (b.slug ? b.slug === slug : b.title === titulo))
   if (!biblioteca) return null
   const body = await pagina(
     buscar,
@@ -394,7 +403,9 @@ async function jogosDoBasicoPorJogo(
 ): Promise<Readonly<Record<number, string>>> {
   const bibliotecas = await bibliotecasDaCrianca(buscar)
   // As que dizem o nome da faixa primeiro: costuma bastar uma biblioteca.
-  bibliotecas.sort((a, b) => Number(faixa.nome.test(b.title)) - Number(faixa.nome.test(a.title)))
+  bibliotecas.sort(
+    (a, b) => Number(faixa.nome.test(identidade(b))) - Number(faixa.nome.test(identidade(a))),
+  )
   const biblioteca = await bibliotecaDoMapa(buscar, bibliotecas, faixa)
   if (!biblioteca) return {}
   return Object.fromEntries(
