@@ -164,7 +164,9 @@ export class AccessResolutionService {
     if (identity.kind === 'adult_account') return space.audience === 'adult'
     if (space.audience !== 'kids' || space.institution) return false
     const band = await this.personalBand(actor)
-    return band !== null && (mode === 'read' || band !== 'faisca')
+    if (band === null) return false
+    // A Faísca convive só no Mural: põe o jogo com um adulto e responde com figura. No Clube ela lê.
+    return mode === 'read' || band !== 'faisca' || space.slug === MURAL_SLUG
   }
   async actorBand(actor: Actor): Promise<AgeBand | null> {
     const identity = actor.currentIdentity

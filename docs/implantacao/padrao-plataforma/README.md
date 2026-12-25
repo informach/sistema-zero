@@ -21,7 +21,7 @@ Aprovado pela Helena em 24/12/2026: visual das sete faixas, lista do que muda de
 |---|---|---|
 | 1 | Régua das sete faixas, peças de base, Ouvir único, página de amostra e trava | pronto na branch `qa/padrao-plataforma-20261224` |
 | 2 | Moldura: menu, barra do celular, cabeçalho, janelas, Apoios, avisos, esperas, festas | pronto na branch `qa/padrao-plataforma-20261224`: menu, conta, Apoios, janelas, avisos, festas, baú, ajuda da aula, esperas, falhas e o alto das páginas |
-| 3 | Mural da Faísca e baú fora do limite | a fazer |
+| 3 | Mural da Faísca e baú fora do limite | em andamento: o servidor já deixa a Faísca reagir, usar as frases prontas e pôr o jogo no Mural; faltam o menu, as telas e o baú |
 | 4 | Início, Aprender, trilha, curso e aula | a fazer |
 | 5 | Bibliotecas: mapas, jogos, simulados | espera o aviso da sessão dos conteúdos |
 | 6 | Criar, galerias e dentro das ferramentas | a fazer |
