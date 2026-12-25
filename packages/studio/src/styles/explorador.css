@@ -19,6 +19,11 @@
     color: var(--sz-ink);
     font-family: var(--font-family-sans);
   }
+  /* O aviso por cima do jogo ocupa o quadro da cena, sem a folga do documento. */
+  .sz-jogo__aviso {
+    margin-inline: var(--sz-jogo-folga);
+    background: var(--sz-card);
+  }
   .sz-jogo > * {
     margin-inline: var(--sz-jogo-margem);
   }

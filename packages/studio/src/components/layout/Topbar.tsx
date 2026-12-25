@@ -275,7 +275,9 @@ export function Topbar({
       sourceDownload.current = null
     }
   }, [projectId, stores])
-  const [showShare, setShowShare] = useState(false)
+  const showShare = useUIStore((s) => s.compartilhando)
+  const estadoDaTela = useUIStoreApi()
+  const setShowShare = (compartilhando: boolean) => estadoDaTela.setState({ compartilhando })
   // O projeto já tem post no Mural? O botão diz "Atualizar no Mural". Consulta leve
   // (sem comparar o jogo), refeita ao trocar de projeto e ao fechar o diálogo.
   const [sharePublished, setSharePublished] = useState(false)

@@ -24,7 +24,7 @@ import {
 } from '../../../studio/host-chrome'
 import { useStudioLayout } from '../../../studio/layoutContext'
 import { OuvirFrase } from '../../OuvirFrase'
-import { STUDIO_PHONE_BAR_MAX_PX } from '../layoutBreakpoints'
+import { STUDIO_PHONE_BAR_MAX_PX, STUDIO_TABLET_BAR_MAX_PX } from '../layoutBreakpoints'
 import { BotaoDasVersoes, useTemVersoes } from '../VersoesDoProjeto'
 import { MaisOpcoes } from './MaisOpcoes'
 import type { UndoRedoState } from './UndoRedo'
@@ -108,8 +108,8 @@ function MeAjuda({ ajuda, onAbrir }: { ajuda: StudioHostChromeHelp; onAbrir: () 
 /**
  * A barra do alto do Estúdio numa faixa que segue o design system (hoje, o Explorador; canvas dele,
  * página 7c). A `Topbar` guarda o que cada botão faz; aqui só está a ordem, que é a das quatro
- * ferramentas. No celular ficam Voltar, o nome, "Mais opções" e Compartilhar, e o resto entra no
- * painel.
+ * ferramentas. Sem espaço, os botões entram no painel "Mais opções": primeiro Versões, Apoios e a
+ * ajuda (tablet em pé), depois Desfazer e Refazer (celular).
  */
 export function BarraDaFaixa({
   nome,
@@ -129,7 +129,10 @@ export function BarraDaFaixa({
   const [recusou, setRecusou] = useState(false)
   const host = useStudioHostChrome()
   const temVersoes = useTemVersoes()
-  const celular = useStudioLayout().width < STUDIO_PHONE_BAR_MAX_PX
+  const { width } = useStudioLayout()
+  const celular = width < STUDIO_PHONE_BAR_MAX_PX
+  // Na aula não há Voltar nem nome comprido: o lugar só aperta no celular.
+  const estreita = celular || (onSair !== undefined && width < STUDIO_TABLET_BAR_MAX_PX)
   const id = useId()
   const ajuda = host?.askHelp ?? null
   const conta = host?.status ?? null
@@ -215,7 +218,7 @@ export function BarraDaFaixa({
           ) : null
         }
       >
-        {celular ? null : (
+        {estreita ? null : (
           <>
             <BotaoDasVersoes />
             {onSair ? <CreatorPresentationControls so="apoios" /> : null}
@@ -253,7 +256,7 @@ export function BarraDaFaixa({
               secoes={secoes}
               onFechar={fechar}
               antes={
-                celular && onSair ? (
+                estreita && onSair ? (
                   <Opcoes nome="Ajuda e versões">
                     {ajuda ? (
                       <Opcao icone={CircleHelp} nome={ajuda.label} onClick={abrirAjuda} />

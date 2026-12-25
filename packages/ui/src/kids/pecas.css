@@ -3052,7 +3052,7 @@
     flex: none;
   }
   .kz-aviso > button {
-    min-height: max(2.5rem, calc(var(--fx-toque) - 14px));
+    min-height: 2.75rem;
     margin-inline-end: -0.6em;
     padding: 0 0.9em;
     border: 0;
@@ -3184,11 +3184,11 @@
   [data-band="faisca"] .kz-placa__lugar {
     display: none;
   }
-  /* O desenho da placa só existe na Faísca e no Explorador. */
+  /* Na biblioteca, o desenho da placa só existe na Faísca e no Explorador. */
   .kz-placa .kz-ladrilho {
     display: none;
   }
-  :is([data-band="faisca"], [data-band="explorador"]) .kz-placa .kz-ladrilho {
+  :is([data-band="faisca"], [data-band="explorador"], .kz-galeria) .kz-placa .kz-ladrilho {
     display: grid;
   }
 
@@ -3856,6 +3856,12 @@
       justify-content: flex-end;
     }
   }
+  /* Tablet em pé: a miniatura dá o lugar ao nome. */
+  @container kz-editor (width < 56rem) {
+    .kz-editor__miniatura {
+      display: none;
+    }
+  }
   /* Celular: Voltar, o nome, Mais opções e o último botão. */
   @container kz-editor (width < 40rem) {
     .kz-editor .kz-barra,
@@ -3865,7 +3871,7 @@
     .kz-editor .kz-barra {
       padding-inline: calc(var(--fx-vao) * 0.45);
     }
-    :is(.kz-editor__miniatura, .kz-editor__guardado) {
+    .kz-editor__guardado {
       display: none;
     }
     .kz-editor__nome {
@@ -3894,7 +3900,7 @@
     overflow: auto;
     padding: calc(var(--fx-vao) * 0.6);
     border-radius: var(--fx-raio);
-    background: var(--sz-ground);
+    background: color-mix(in oklab, var(--sz-ground) 70%, var(--sz-card));
     color: var(--sz-ink);
     font-weight: 700;
     font-size: var(--fx-texto);
@@ -4341,6 +4347,54 @@
   }
   .kz-resumo-do-painel__texto > :not(.kz-nome) {
     flex: none;
+  }
+
+  /* A missão do plano. */
+  .kz-missao .kz-item {
+    background: var(--sz-ground);
+    box-shadow: none;
+  }
+  .kz-missao .kz-item > .kz-passos__bola,
+  .kz-missao .kz-item > .kz-ladrilho {
+    --kz-lado: 2rem;
+    width: 2rem;
+    height: 2rem;
+  }
+  .kz-missao .kz-item .kz-nome {
+    font-size: var(--fx-texto);
+  }
+  .kz-missao .kz-acoes {
+    justify-content: flex-start;
+  }
+  .kz-missao__nota,
+  .kz-missao__pe {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(var(--fx-vao) * 0.5);
+  }
+  .kz-missao__nota > .kz-campo {
+    width: 100%;
+  }
+  .kz-missao__recado:empty {
+    display: none;
+  }
+  .kz-missao__pronta {
+    margin: 0;
+    outline: none;
+    font-weight: 800;
+  }
+  .kz-missao__arte {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(var(--fx-vao) * 0.4);
+    padding: calc(var(--fx-vao) * 0.6);
+    border-radius: var(--fx-raio-carta);
+    background: var(--sz-ground);
+  }
+  .kz-missao__arte > .kz-campo {
+    width: 100%;
   }
 
   /* Os três passos da ajuda da Faísca, lado a lado na janela. */

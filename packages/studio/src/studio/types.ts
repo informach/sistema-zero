@@ -63,6 +63,8 @@ export interface StudioHandle {
   resumeAuthorship(revision: number): void
   setMode(mode: IDEMode): void
   isDirty(): boolean
+  /** Abre a janela de Compartilhar (a aula a oferece depois de enviar o projeto). */
+  openShare(): void
 }
 
 /**

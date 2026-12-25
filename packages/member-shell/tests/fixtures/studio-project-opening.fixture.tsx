@@ -102,6 +102,7 @@ mock.module('@sistemazero/studio', () => ({
             completionSaves++
           },
           isDirty: () => completionDirty,
+          openShare: () => {},
           getProject: () => props.initialProject ?? null,
         }) as never,
       [props.initialProject],

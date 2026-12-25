@@ -1875,7 +1875,13 @@ function LessonStudioBlockView({
         />
       ) : null}
 
-      {enviou ? <JanelaDeEnviado titulo="Seu jogo foi!" onFechar={() => setEnviou(false)} /> : null}
+      {enviou ? (
+        <JanelaDeEnviado
+          titulo="Seu jogo foi!"
+          onCompartilhar={share ? () => handleRef.current?.openShare() : undefined}
+          onFechar={() => setEnviou(false)}
+        />
+      ) : null}
 
       {syncOpen ? (
         <Pergunta

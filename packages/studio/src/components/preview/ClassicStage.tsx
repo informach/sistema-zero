@@ -203,7 +203,12 @@ export function ClassicStage({
         {state &&
         ((cards === 'all' && state.phase === 'idle') ||
           (state.phase === 'error' && state.errorKind === 'runtime')) ? (
-          <div className="absolute inset-0 flex items-center justify-center overflow-auto bg-sz-bg p-4">
+          <div
+            className={cn(
+              'absolute inset-0 flex items-center justify-center overflow-auto',
+              claro ? 'sz-jogo__aviso' : 'bg-sz-bg p-4',
+            )}
+          >
             <ProStageState
               state={state}
               subject={subject}

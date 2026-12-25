@@ -20,6 +20,7 @@ const FakeStudio = forwardRef((props: any, ref: any) => {
     resumeAuthorship: () => {},
     getProject: () => localProject,
     isDirty: () => JSON.stringify(localProject) !== JSON.stringify(clean.current),
+    openShare: () => {},
     save: async () => {
       const saved = structuredClone(localProject)
       await props.persistence.save(saved)

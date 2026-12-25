@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test'
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { AcoesDaAtividade } from '@sistemazero/member-shell/components/atividade/acoes'
-import { EstadoDoEnvio, JanelaDeEnvio } from '@sistemazero/member-shell/components/atividade/enviar'
+import { EstadoDoEnvio, JanelaDeEnviado, JanelaDeEnvio } from '@sistemazero/member-shell/components/atividade/enviar'
 import { OutraVersao } from '@sistemazero/member-shell/components/atividade/outra-versao'
 import {
   type LessonPlayerContextValue,
@@ -221,4 +221,18 @@ test('os botões: Reduzir na tela toda, e enviar some na parte que não se envia
     'Expandir',
     'Enviar meu projeto',
   ])
+})
+
+test('"Seu jogo foi!" só oferece Compartilhar onde a aula deixa', () => {
+  const onCompartilhar = mock(nada)
+  const view = naAula(
+    'explorador',
+    <JanelaDeEnviado titulo="Seu jogo foi!" onCompartilhar={onCompartilhar} onFechar={nada} />,
+  )
+  fireEvent.click(view.getByRole('button', { name: 'Compartilhar' }))
+  expect(onCompartilhar).toHaveBeenCalledTimes(1)
+  cleanup()
+  const outra = naAula('explorador', <JanelaDeEnviado titulo="Seu jogo foi!" onFechar={nada} />)
+  expect(outra.queryByRole('button', { name: 'Compartilhar' }) === null).toBe(true)
+  expect(outra.getByRole('button', { name: 'Continuar a aula' }) !== null).toBe(true)
 })

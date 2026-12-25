@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'bun:test'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import type { ReactElement } from 'react'
 import { createEmptyProject } from '#core'
@@ -11,7 +12,7 @@ import { FirstStepsTour } from './FirstStepsTour'
  * O passeio de primeiros passos (D6, 11/2026): só com `firstStepsTour` (o Estúdio livre; a aula
  * nunca), no jogo de blocos, e uma vez por perfil — "Pular" lembra.
  */
-function mount(tour: boolean, explorador = false) {
+function mount(tour: boolean, explorador = false, kids = false) {
   const stores = createStudioStores({ persistence: 'none' })
   stores.project.setState({
     project: {
@@ -29,7 +30,8 @@ function mount(tour: boolean, explorador = false) {
       </StudioConfigProvider>
     </StudioStoresContext.Provider>
   )
-  return render(wrap(<FirstStepsTour />))
+  const passeio = <FirstStepsTour />
+  return render(wrap(kids ? <PecasDoKids>{passeio}</PecasDoKids> : passeio))
 }
 
 const wait = (ms: number) => act(() => new Promise((resolve) => setTimeout(resolve, ms)))
@@ -52,6 +54,17 @@ describe('FirstStepsTour', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Próximo' }))
     expect(screen.getByRole('dialog').textContent).toContain('Rodar')
     expect(screen.queryByRole('button', { name: 'Próximo' })).toBeNull()
+  })
+
+  it('no Kids, o mesmo passeio com os botões do design system', async () => {
+    mount(true, true, true)
+    await wait(1400)
+    const botoes = () => screen.getAllByRole('button').map((botao) => botao.textContent)
+    expect(botoes()).toEqual(['Próximo', 'Pular'])
+    fireEvent.click(screen.getByRole('button', { name: 'Próximo' }))
+    expect(botoes()).toEqual(['Começar!'])
+    fireEvent.click(screen.getByRole('button', { name: 'Começar!' }))
+    expect(screen.queryByRole('dialog') === null).toBe(true)
   })
 
   it('na mesa vazia do Explorador, o balão fica embaixo do "Começar" tracejado', async () => {

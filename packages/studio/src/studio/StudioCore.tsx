@@ -2,7 +2,6 @@ import {
   CreatorPresentationActionsProvider,
   CreatorPresentationProvider,
 } from '@sistemazero/ui/creator-presentation'
-import { PensaMissionLayout } from '@sistemazero/ui/pensa-mission-panel'
 import type { JSX } from 'react'
 import {
   lazy,
@@ -41,7 +40,7 @@ import {
   useStudioPersistence,
   useStudioRuntimeCapture,
 } from '../state/studioStores'
-import { useUIStore } from '../state/uiStore'
+import { useUIStore, useUIStoreApi } from '../state/uiStore'
 import { resolveAuthoring, type StudioGuidedActivity, StudioGuidedProvider } from './authoring'
 import { StudioCloudSyncProvider } from './cloud-sync'
 import { StudioCodeObservationProvider, useStudioCodeObservation } from './code-observation'
@@ -473,6 +472,7 @@ function StudioCoreBody({
     Boolean(pensaIdea && s.project?.id === pensaIdea.projectId),
   )
   const hasProject = useProjectStore((s) => Boolean(s.project))
+  const uiStoreApi = useUIStoreApi()
   const setPreviewRunning = useUIStore((s) => s.setPreviewRunning)
   // O som do jogo: o host que passa `projectMuted` manda (a sala ao vivo, a aula); sem ele, vale o
   // botão de som da barra (F10 da proposta do canvas da Faísca, `uiStore.soundOff`).
@@ -570,10 +570,12 @@ function StudioCoreBody({
       },
       setMode: (mode) => projectStoreApi.getState().setMode(mode),
       isDirty: () => projectStoreApi.getState().isDirty,
+      openShare: () => uiStoreApi.setState({ compartilhando: true }),
     }),
     [
       codeObservation,
       projectStoreApi,
+      uiStoreApi,
       persistence,
       pendingEditorEdits,
       setPreviewRunning,
@@ -871,67 +873,62 @@ function StudioCoreBody({
                                                         inert={isObserver}
                                                         className="flex h-full min-h-0 flex-col"
                                                       >
-                                                        {/* A missão do Pensa é uma coluna PRÓPRIA à direita (ou
-                                              uma faixa embaixo, na tela estreita): nunca cobre o
-                                              editor, e o editor se mede no espaço que sobra. */}
-                                                        <PensaMissionLayout
-                                                          panel={
-                                                            sessaoDoGuia ? (
-                                                              <TaskGuidePanel
-                                                                session={sessaoDoGuia}
-                                                              />
-                                                            ) : pensaIdea && ideaOpen ? (
-                                                              <Suspense fallback={null}>
-                                                                <IdeaStrip
-                                                                  idea={pensaIdea}
-                                                                  save={async () => {
-                                                                    const project =
-                                                                      projectStoreApi.getState()
-                                                                        .project
-                                                                    if (
-                                                                      project?.id !==
-                                                                      pensaIdea.projectId
-                                                                    )
-                                                                      throw new Error(
-                                                                        'O jogo mudou',
-                                                                      )
-                                                                    await persistence.save()
-                                                                    await pensaIdea.sync?.()
-                                                                    const latest =
-                                                                      projectStoreApi.getState()
-                                                                    if (
-                                                                      latest.project?.id !==
-                                                                        pensaIdea.projectId ||
-                                                                      latest.isDirty
-                                                                    )
-                                                                      throw new Error(
-                                                                        'O jogo mudou',
-                                                                      )
-                                                                  }}
-                                                                />
-                                                              </Suspense>
-                                                            ) : null
-                                                          }
-                                                        >
-                                                          <div className="min-h-0 min-w-0 flex-1">
-                                                            <Shell
-                                                              key={observationViewVersion}
-                                                              onExit={onExit}
-                                                              onPromoteToPro={onPromoteToPro}
-                                                              canToggleTheme={theme === undefined}
-                                                              onRenderError={(area, error) =>
-                                                                onError?.({
-                                                                  kind: 'render',
-                                                                  area,
-                                                                  message: error.message,
-                                                                  ...(error.stack
-                                                                    ? { stack: error.stack }
-                                                                    : {}),
-                                                                })
-                                                              }
+                                                        <div className="min-h-0 min-w-0 flex-1">
+                                                          <Shell
+                                                            key={observationViewVersion}
+                                                            onExit={onExit}
+                                                            onPromoteToPro={onPromoteToPro}
+                                                            canToggleTheme={theme === undefined}
+                                                            onRenderError={(area, error) =>
+                                                              onError?.({
+                                                                kind: 'render',
+                                                                area,
+                                                                message: error.message,
+                                                                ...(error.stack
+                                                                  ? { stack: error.stack }
+                                                                  : {}),
+                                                              })
+                                                            }
+                                                          />
+                                                        </div>
+                                                        {/* Aberta, a missão vai para o lugar da ajuda; fechada, fica aqui embaixo. */}
+                                                        {sessaoDoGuia ? (
+                                                          <TaskGuidePanel
+                                                            session={
+                                                              isObserver
+                                                                ? {
+                                                                    ...sessaoDoGuia,
+                                                                    collapsed: true,
+                                                                  }
+                                                                : sessaoDoGuia
+                                                            }
+                                                          />
+                                                        ) : pensaIdea && ideaOpen ? (
+                                                          <Suspense fallback={null}>
+                                                            <IdeaStrip
+                                                              idea={pensaIdea}
+                                                              save={async () => {
+                                                                const project =
+                                                                  projectStoreApi.getState().project
+                                                                if (
+                                                                  project?.id !==
+                                                                  pensaIdea.projectId
+                                                                )
+                                                                  throw new Error('O jogo mudou')
+                                                                await persistence.save()
+                                                                await pensaIdea.sync?.()
+                                                                const latest =
+                                                                  projectStoreApi.getState()
+                                                                if (
+                                                                  latest.project?.id !==
+                                                                    pensaIdea.projectId ||
+                                                                  latest.isDirty
+                                                                )
+                                                                  throw new Error('O jogo mudou')
+                                                              }}
                                                             />
-                                                          </div>
-                                                        </PensaMissionLayout>
+                                                          </Suspense>
+                                                        ) : null}
                                                       </div>
                                                     </ErrorBoundary>
                                                   ) : null}

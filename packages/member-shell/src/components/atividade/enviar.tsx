@@ -12,7 +12,7 @@ import {
   usePecasDoKids,
 } from '@sistemazero/ui/kids'
 import { Textarea } from '@sistemazero/ui/textarea'
-import { Check, CheckCheck, CheckCircle2, Lightbulb, Send, Undo2 } from 'lucide-react'
+import { Check, CheckCheck, CheckCircle2, Lightbulb, Send, Share2, Undo2 } from 'lucide-react'
 import { type ReactNode, useEffect, useState } from 'react'
 import { VoiceInputButton } from '../voice-input/voice-input-button'
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
@@ -210,12 +210,12 @@ const FOI = 'A equipe vai ver o que você fez. A resposta chega nos Recados.'
 /** Depois de enviar, no Explorador: o jogo foi, e a resposta chega nos Recados. */
 export function JanelaDeEnviado({
   titulo,
-  outra,
+  onCompartilhar,
   onFechar,
 }: {
   titulo: string
-  /** "Compartilhar", na última aula do curso. */
-  outra?: ReactNode
+  /** Só onde a aula deixa compartilhar o projeto (a última do curso). */
+  onCompartilhar?: () => void
   onFechar: () => void
 }) {
   return (
@@ -228,10 +228,22 @@ export function JanelaDeEnviado({
       onFechar={onFechar}
       acoes={(fechar) => (
         <>
-          {outra}
           <Botao papel="seguir" grande onClick={fechar}>
             Continuar a aula
           </Botao>
+          {onCompartilhar ? (
+            <Botao
+              papel="outro"
+              icone={Share2}
+              grande
+              onClick={() => {
+                fechar()
+                onCompartilhar()
+              }}
+            >
+              Compartilhar
+            </Botao>
+          ) : null}
         </>
       )}
     />

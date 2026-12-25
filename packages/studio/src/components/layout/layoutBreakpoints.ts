@@ -53,6 +53,12 @@ export const STUDIO_BAR_UNDO_MIN_PX = 720
 export const STUDIO_PHONE_BAR_MAX_PX = 640
 
 /**
+ * A mesma barra no tablet em pé: Versões, Apoios e a ajuda entram em "Mais opções", para o nome do
+ * jogo e o "Guardado" caberem inteiros ao lado de Desfazer e Refazer.
+ */
+export const STUDIO_TABLET_BAR_MAX_PX = 896
+
+/**
  * Abaixo disto a BARRA ganha o jeito compacto (o "Salvo" vira a bolinha, o nome perde o lápis e
  * os respiros encolhem) mesmo antes do `STUDIO_COMPACT_MAX_PX`, que também decide a paleta do
  * Blockly e por isso fica onde está. Entre 440 e 520px, com o menu do host, a barra estreita
