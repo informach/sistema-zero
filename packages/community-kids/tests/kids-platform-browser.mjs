@@ -62,8 +62,10 @@ await runKidsComponentBrowser(
         return send({ count: 0 })
       }
       if (url.pathname === '/api/members/preferences') {
-        assert.equal(req.method, 'PUT')
         assert.equal(req.headers['x-sz-viewer'], '11111111-1111-4111-8111-111111111111')
+        // "Do meu jeito" confere a cor guardada ao abrir.
+        if (req.method === 'GET') return send({ palette: null })
+        assert.equal(req.method, 'PUT')
         const chunks = []
         for await (const chunk of req) chunks.push(chunk)
         const command = JSON.parse(Buffer.concat(chunks).toString())
