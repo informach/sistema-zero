@@ -5,7 +5,7 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import { hydrateRoot, type Root } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import { useFocusMode } from '@/components/kids/focus-mode'
-import { BarraDoCelular, TopoDoCelular } from '@/components/kids/moldura/menu-do-celular'
+import { BarraDoCelular, TopoChegando, TopoDoCelular } from '@/components/kids/moldura/menu-do-celular'
 import { GrupoDoMenu, MenuLateral } from '@/components/kids/moldura/menu-lateral'
 import { menuDoLadoDesde } from '@/components/kids/moldura/use-menu-da-pagina'
 import { NAV_ITEMS, type NavItem, visibleChildren } from '@/components/kids/nav'
@@ -235,6 +235,30 @@ describe('onde o menu fica do lado', () => {
     expect(menuDoLadoDesde('/estudio', false)).toBe('md')
     expect(menuDoLadoDesde('/cursos/oi-gato/aulas/a1', false)).toBe('md')
     expect(menuDoLadoDesde('/quarto', false)).toBe('md')
+  })
+
+  test('com a aula ou uma criação aberta, o celular fica sem o alto e sem a barra', () => {
+    for (const [rota, some] of [
+      ['/trilhas', false],
+      ['/estudio', false],
+      ['/cursos/oi-gato/aulas/a1', true],
+      ['/quarto', true],
+      ['/meu-avatar', true],
+    ] as const) {
+      const { container } = render(
+        <Moldura rota={rota}>
+          <TopoChegando />
+          <BarraDoCelular faixa="inventor" />
+        </Moldura>,
+      )
+      const alto = container.querySelector('div.sticky')
+      const barra = container.querySelector('nav')
+      for (const peca of [alto, barra]) {
+        expect([rota, peca?.classList.contains('hidden')]).toEqual([rota, some])
+        expect([rota, peca?.classList.contains('lg:hidden')]).toEqual([rota, !some])
+      }
+      cleanup()
+    }
   })
 
   test('o menu que chega depois da página hidrata igual ao HTML e só então acompanha a criação', async () => {

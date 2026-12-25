@@ -2,9 +2,14 @@
 
 import { usePathname } from 'next/navigation'
 import type { ReactNode } from 'react'
+import { cn } from '@/lib/cn'
 import { isEmbeddedAppPath } from '@/lib/embedded-app-path'
 import { isLessonPath, isLiveRoomPath } from '@/lib/lesson-path'
 import { useFocusMode } from './focus-mode'
+import { menuDoLadoDesde } from './moldura/use-menu-da-pagina'
+
+/** Com a aula ou uma criação aberta, a barra do celular sai: nada aqui dentro reserva o lugar dela. */
+const SEM_BARRA = '[--kids-barra:0px] [--sz-lesson-tabs-height:0px]'
 
 /**
  * Container do conteúdo da área do aluno. TRÊS regimes:
@@ -32,8 +37,9 @@ export function MainContainer({ children }: { children: ReactNode }) {
     // App embarcado = altura TRAVADA na viewport (rolagem só nas áreas internas
     // do app, nunca na janela). No mobile NÃO há sidebar para "fixar" a altura e a
     // raiz do `(app)` é `min-h-screen` (cresce) → sem uma altura explícita o app
-    // empurraria a página inteira. `--kids-topo` desconta o alto do celular;
-    // o `--kids-barra` já reserva a barra de baixo (fixed).
+    // empurraria a página inteira. Na galeria, `--kids-topo` desconta o alto do celular
+    // e o `--kids-barra` já reserva a barra de baixo (fixed). Com a criação aberta os dois
+    // saem no celular, e a altura é a da tela inteira.
     //
     // ⚠️ No DESKTOP a altura também é EXPLÍCITA (`md:h-dvh md:flex-none`, 26/08).
     // O `md:h-auto md:flex-1` antigo apostava que "a sidebar h-screen já trava a
@@ -71,13 +77,15 @@ export function MainContainer({ children }: { children: ReactNode }) {
         className={
           galleryNav
             ? 'flex h-[calc(100dvh-var(--kids-topo))] min-h-0 w-full flex-col overflow-hidden pb-(--kids-barra) md:min-h-[34rem] lg:h-dvh lg:flex-none'
-            : 'flex h-[calc(100dvh-var(--kids-topo))] min-h-0 w-full flex-col overflow-hidden pb-(--kids-barra) md:h-dvh md:min-h-[34rem] md:flex-none md:pb-0'
+            : `flex h-dvh min-h-0 w-full flex-none flex-col overflow-hidden md:min-h-[34rem] ${SEM_BARRA}`
         }
       >
         {children}
       </main>
     )
   }
+  // O Quarto rola a página, mas também fica sem a barra do celular.
+  const fazendo = menuDoLadoDesde(pathname, galleryNav) === 'md'
   // A aula guarda o padding (não virou faixas) e o fundo azul-claro liso das
   // telas-modelo de 11/09/2026: a textura de pontinhos (`kids-field`) saiu com o resto
   // da decoração de fundo.
@@ -92,7 +100,7 @@ export function MainContainer({ children }: { children: ReactNode }) {
         // por cima). A aula é do member-shell, compartilhada com a comunidade
         // adulta, então tudo o que é kids ali entra por CSS a partir daqui.
         // A sala põe a margem da faixa por dentro (`LiveRoomClient`), onde a faixa já é conhecida.
-        className={`kids-aula w-full flex-1 pt-6 pb-40 md:pt-8 md:pb-32 ${
+        className={`kids-aula w-full flex-1 pt-6 pb-40 md:pt-8 md:pb-32 ${SEM_BARRA} ${
           onLesson
             ? 'px-4 md:px-(--kids-lesson-gutter) md:[--kids-lesson-gutter:2.5rem] lg:[--kids-lesson-gutter:2.75rem]'
             : ''
@@ -112,7 +120,7 @@ export function MainContainer({ children }: { children: ReactNode }) {
       // `--kids-barra`: a barra do celular é `fixed` por cima do conteúdo (0 no computador).
       // `flex-col`: a última `KidsBand` cresce (`last:grow`) até o pé da janela, então
       // página curta termina na cor da última faixa, e não numa tira do fundo.
-      className="flex w-full flex-1 flex-col pb-(--kids-barra)"
+      className={cn('flex w-full flex-1 flex-col pb-(--kids-barra)', fazendo && SEM_BARRA)}
     >
       {children}
     </main>

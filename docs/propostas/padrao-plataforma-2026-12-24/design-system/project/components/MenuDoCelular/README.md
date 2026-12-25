@@ -5,7 +5,7 @@
 ## Quando usar
 
 - **Usar:** No celular e no tablet em pé, nas sete faixas. No tablet deitado vale o menu lateral.
-- **Não usar:** Dentro da aula e com uma criação aberta.
+- **Não usar:** Dentro da aula, com uma criação aberta, no personagem, no quarto e na sala ao vivo. Ali o alto e a barra saem, e a tela fica para a atividade: a saída é o Voltar ou o Sair.
 
 ## Como é
 

@@ -37,7 +37,8 @@ computador grande.
 
 | Peça | Estreita | Celular |
 | --- | --- | --- |
-| Menu | Vai para baixo, com desenho e nome | Igual |
+| Menu | Vai para baixo, com desenho e nome | Igual. Com a aula, uma criação, o personagem ou o quarto aberto, o alto e a barra saem: a tela fica para a atividade |
+| Balão do Zappy | Igual ao computador | O Zappy fica pequeno, ainda ao lado da fala |
 | Cabeçalho da página | A ação fica no lugar dos números. O Ouvir fica só com o desenho abaixo de 800 | Voltar, título e Ouvir numa linha; frase e ação embaixo; os números vão para a barra de cima; Apoios só com o desenho |
 | Janela | Igual | Ocupa a largura; os botões também, um embaixo do outro, com o principal primeiro |
 | Balão do Zappy | Igual | O Zappy sobe e o balão ocupa a largura |

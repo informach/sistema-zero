@@ -3003,8 +3003,22 @@
   .kz-balao--largo .kz-balao__caixa {
     flex: 1;
   }
-  /* No celular o Zappy sobe e o balão fica com a largura toda. */
+  /* No celular quem fala fica pequeno ao lado, e a caixa pega o resto da linha. Só no celular muito
+     estreito a figura sobe. */
   @media (width < 40rem) {
+    .kz-balao:not(.kz-balao--cima) {
+      gap: 0.875rem;
+      width: 100%;
+    }
+    .kz-balao:not(.kz-balao--cima) > .kz-figura {
+      width: min(var(--fx-zappy), 3.75rem);
+      height: min(var(--fx-zappy), 3.75rem);
+    }
+    .kz-balao:not(.kz-balao--cima) > .kz-balao__caixa {
+      flex: 1;
+    }
+  }
+  @media (width < 22rem) {
     .kz-balao {
       flex-direction: column;
       align-items: stretch;

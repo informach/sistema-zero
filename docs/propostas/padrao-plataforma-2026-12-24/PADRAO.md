@@ -349,7 +349,8 @@ computador grande.
 
 | Peça | Estreita | Celular |
 | --- | --- | --- |
-| Menu | Vai para baixo, com desenho e nome | Igual |
+| Menu | Vai para baixo, com desenho e nome | Igual. Com a aula, uma criação, o personagem ou o quarto aberto, o alto e a barra saem: a tela fica para a atividade |
+| Balão do Zappy | Igual ao computador | O Zappy fica pequeno, ainda ao lado da fala |
 | Cabeçalho da página | A ação fica no lugar dos números. O Ouvir fica só com o desenho abaixo de 800 | Voltar, título e Ouvir numa linha; frase e ação embaixo; os números vão para a barra de cima; Apoios só com o desenho |
 | Janela | Igual | Ocupa a largura; os botões também, um embaixo do outro, com o principal primeiro |
 | Balão do Zappy | Igual | O Zappy sobe e o balão ocupa a largura |
@@ -2317,7 +2318,7 @@ Leva a qualquer parte da plataforma e fica sempre à esquerda.
 ##### Quando usar
 
 - **Usar:** No celular e no tablet em pé, nas sete faixas. No tablet deitado vale o menu lateral.
-- **Não usar:** Dentro da aula e com uma criação aberta.
+- **Não usar:** Dentro da aula, com uma criação aberta, no personagem, no quarto e na sala ao vivo. Ali o alto e a barra saem, e a tela fica para a atividade: a saída é o Voltar ou o Sair.
 
 ##### Como é
 
@@ -3111,7 +3112,7 @@ Mostra uma fala curta do Zappy ou de alguém da família.
 
 ##### Como é
 
-- **Partes:** Personagem, caixa e bico. O bico continua a caixa: mesma cor, mesma linha. Nos jogos, a pergunta fica na primeira linha e a dica ou o retorno entra embaixo dela.
+- **Partes:** Personagem, caixa e bico. O bico continua a caixa: mesma cor, mesma linha. Nos jogos, a pergunta fica na primeira linha e a dica ou o retorno entra embaixo dela. No celular o Zappy fica pequeno (até 60), ainda ao lado, e a caixa pega o resto da linha.
 - **Texto:** Uma frase. Na Faísca, uma instrução por vez.
 - **Para todos usarem:** O bico é enfeite; o texto segue a ordem normal da tela.
 

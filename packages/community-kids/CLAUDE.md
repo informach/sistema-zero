@@ -19,7 +19,8 @@ Um menu só nas sete faixas: mudam os lugares (`platformNavItems` do `nav.ts`) e
   desenho das linhas é das peças (`ItemDoMenu`, `QuadradoDoMenu`, `MenuAberto`, `Contagem`); `app/moldura.css` só diz
   onde elas ficam. Seção nova no menu = item no `NAV_ITEMS` com `cor`, nunca marcação à parte.
 - **Largura:** nas páginas e nas galerias das ferramentas o menu do lado começa em 1024px (no tablet em pé valem o
-  alto e a barra); na aula, na criação aberta, no personagem e no quarto, em 768px, recolhido. Quem decide é
+  alto e a barra); na aula, na criação aberta, no personagem, no quarto e na sala ao vivo, em 768px, recolhido, e
+  abaixo disso o alto e a barra saem: a tela é da atividade, e a saída é o Voltar ou o Sair dela. Quem decide é
   `menuDoLadoDesde`. `--kids-topo` e `--kids-barra` (medida pela própria barra, 0 sem ela) são as únicas alturas que o
   resto do app lê: nunca `3.5rem` nem `pb-24` à mão.
 - **Hidratação:** o menu chega por `<Suspense>` depois da página, e uma criação pode já ter aberto. `useMenuDaPagina`
