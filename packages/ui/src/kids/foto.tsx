@@ -1,5 +1,6 @@
 import { clsx } from 'clsx'
 import { Image } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { Desenho } from './icone'
 import type { Icone } from './tipos'
 
@@ -10,16 +11,19 @@ import type { Icone } from './tipos'
 export function Foto({
   src,
   icone = Image,
+  figura,
   className,
 }: {
   src: string | null | undefined
   /** O desenho de quando ainda não há arte. */
   icone?: Icone
+  /** No lugar do desenho: a imagem da ferramenta onde a criação foi feita. */
+  figura?: ReactNode
   className?: string
 }) {
   return (
     <span className={clsx('kz-foto', className)}>
-      {src ? <img src={src} alt="" loading="lazy" /> : <Desenho icone={icone} />}
+      {src ? <img src={src} alt="" loading="lazy" /> : (figura ?? <Desenho icone={icone} />)}
     </span>
   )
 }

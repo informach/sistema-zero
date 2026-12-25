@@ -5,8 +5,11 @@ import { Botao } from './botao'
 import { Desenho } from './icone'
 import type { Icone } from './tipos'
 
-/** `feito` verde, `agora` azul, `novo` amarelo, `premio` moedas e dias, `lembrete` azul claro. */
-export type TipoDoSelo = 'feito' | 'agora' | 'novo' | 'premio' | 'lembrete' | 'neutro'
+/**
+ * `feito` verde, `agora` azul, `novo` amarelo, `premio` moedas e dias, `lembrete` azul claro, e
+ * `parou` vermelho claro, só para o jogo que parou com um problema.
+ */
+export type TipoDoSelo = 'feito' | 'agora' | 'novo' | 'premio' | 'lembrete' | 'parou' | 'neutro'
 
 /** Conta um estado em uma ou duas palavras: Feita, Agora, Trancada, Novo. Nunca é botão. */
 export function Selo({

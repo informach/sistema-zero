@@ -4,6 +4,7 @@ import {
   Apoios as ApoiosBase,
   Balao as BalaoBase,
   Cabecalho as CabecalhoBase,
+  Destaque as DestaqueBase,
   Espera as EsperaBase,
   EsperaCurta as EsperaCurtaBase,
   Festa as FestaBase,
@@ -119,6 +120,24 @@ export function Cabecalho({
     <CabecalhoBase
       {...resto}
       ouvir={ouvir?.length ? <ZappyOuvirButton textos={ouvir} saudacao={saudacao} /> : null}
+    />
+  )
+}
+
+/**
+ * O bloco do alto da página. Com `pose`, o Zappy aparece no círculo até o Inventor. O nome de uma
+ * criação não vai em `ouvir`: use uma frase fixa ("Sua criação está esperando você.").
+ */
+export function Destaque({
+  pose,
+  ouvir,
+  ...resto
+}: SemVoz<ComponentProps<typeof DestaqueBase>, 'figura'> & { pose?: ZappyExpression }) {
+  return (
+    <DestaqueBase
+      {...resto}
+      figura={pose ? <Zappy pose={pose} /> : undefined}
+      ouvir={ouvir?.length ? <Voz frases={ouvir} /> : undefined}
     />
   )
 }

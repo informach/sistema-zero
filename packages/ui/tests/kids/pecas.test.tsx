@@ -1,15 +1,22 @@
 import { describe, expect, test } from 'bun:test'
 import { join } from 'node:path'
 import { Lightbulb } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { renderToStaticMarkup as html } from 'react-dom/server'
 import {
   Abas,
+  Anel,
   AvisoCurto,
   AvisoDeFalha,
+  BarraDoEditor,
+  Bolinhas,
   Botao,
   BotaoComFigura,
+  BotaoDePainel,
   Campo,
   Cartao,
+  Cartaz,
+  Destaque,
   Escolhas,
   Estrelas,
   FaixaDeResposta,
@@ -20,10 +27,19 @@ import {
   ItemDoMenu,
   Janela,
   Linha,
+  Nota,
+  Numero,
   Ouvir,
   Parada,
+  Partes,
   Passos,
+  Porta,
+  Progresso,
+  Recolhivel,
   Selo,
+  Semana,
+  Tabela,
+  VerMais,
   Voltar,
 } from '../../src/kids'
 
@@ -33,6 +49,50 @@ const css = async () =>
     '\r\n',
     '\n',
   )
+
+describe('Tabela', () => {
+  const linhas = [
+    {
+      id: 'a',
+      nome: 'Dragão',
+      resumo: 'Pinta, hoje',
+      celulas: ['Pinta', <Selo key="s">Editável</Selo>],
+      abrir: (classe: string, dentro: ReactNode) => (
+        <a href="/pinta" className={classe}>
+          {dentro}
+        </a>
+      ),
+    },
+  ]
+
+  test('uma linha por criação, com o nome no começo e uma célula por coluna', () => {
+    const tabela = html(
+      <Tabela
+        rotulo="Minhas criações"
+        colunas={['Ferramenta', { nome: 'Situação', fica: true }]}
+        linhas={linhas}
+      />,
+    )
+    expect(tabela.match(/<th scope="col"/g)).toHaveLength(4)
+    expect(tabela.match(/<td/g)).toHaveLength(3)
+    // Na tela estreita só os selos continuam; o resto vira o resumo.
+    expect(tabela.match(/data-fica="true"/g)).toHaveLength(1)
+    expect(tabela).toContain('Pinta, hoje')
+    expect(tabela).toContain('Abrir')
+  })
+
+  test('sem botão nenhum, não sobra coluna vazia', () => {
+    const tabela = html(
+      <Tabela
+        rotulo="Selos"
+        colunas={['Mudou']}
+        grupos={[{ id: 'g', nome: 'Do jogo', linhas: [{ id: 'a', nome: 'A', celulas: ['hoje'] }] }]}
+      />,
+    )
+    expect(tabela.match(/<th scope="col"/g)).toHaveLength(2)
+    expect(tabela).toContain('colSpan="2"')
+  })
+})
 
 describe('Botão', () => {
   test('o papel decide a cor e o desenho', () => {
@@ -71,6 +131,39 @@ describe('Botão', () => {
     expect(dica).toContain('kz-ladrilho')
     expect(dica).toContain('--kz-cor:var(--kz-amarelo)')
     expect(dica).toContain('Dica')
+  })
+})
+
+describe('Barra das ferramentas', () => {
+  test('a ordem é a mesma nas quatro: começo, meio, botões e o último', () => {
+    const barra = html(
+      <BarraDoEditor
+        voltar={<Voltar href="/estudio" para="Meus jogos" />}
+        nome="Zappy na praia"
+        onMudarNome={() => {}}
+        guardado={<Guardado estado="guardado" />}
+        meio={<i>meio</i>}
+        fim={<Botao papel="terminar">Pronto!</Botao>}
+        curto
+      >
+        <BotaoDePainel icone={Lightbulb} aberto>
+          Versões
+        </BotaoDePainel>
+      </BarraDoEditor>,
+    )
+    const ordem = ['Meus jogos', 'Zappy na praia', 'Guardado', 'meio', 'Versões', 'Pronto!']
+    const lugares = ordem.map((texto) => barra.indexOf(texto))
+    expect(lugares).toEqual([...lugares].sort((a, b) => a - b))
+    expect(lugares[0]).toBeGreaterThan(0)
+    expect(barra).toContain('title="Mudar o nome"')
+    expect(barra).toContain('aria-expanded="true"')
+    expect(barra).toContain('data-curto="true"')
+  })
+
+  test('sem quem guarde o nome, ele é só texto', () => {
+    const barra = html(<BarraDoEditor nome="Guarda-estrelas" />)
+    expect(barra).not.toContain('<button')
+    expect(barra).toContain('Guarda-estrelas')
   })
 })
 
@@ -139,6 +232,10 @@ describe('Escolhas e abas', () => {
     expect(passos).toContain('aria-label="Passo 2 de 3"')
     expect(passos.match(/aria-current="step"/g)).toHaveLength(1)
     expect(passos).toContain('Escolher<span class="kz-so-leitor">, feito</span>')
+  })
+
+  test('o número de um passo é só desenho: quem conta é a lista', () => {
+    expect(html(<Numero numero={2} />)).toContain('aria-hidden="true">2<')
   })
 
   test('só a aba aberta entra no Tab', () => {
@@ -233,6 +330,110 @@ describe('Lista e liga e desliga', () => {
   })
 })
 
+describe('O destaque da página', () => {
+  test('o título dá nome ao bloco e o texto vem antes da arte', () => {
+    const bloco = html(
+      <Destaque
+        id="retomar"
+        cor="azul"
+        sobre="Você parou bem aqui!"
+        titulo="Guarda-estrelas"
+        arte="/a.webp"
+      />,
+    )
+    expect(bloco).toContain('<section aria-labelledby="retomar"')
+    expect(bloco).toContain('<h2 id="retomar"')
+    expect(bloco.indexOf('Guarda-estrelas')).toBeLessThan(bloco.indexOf('<img'))
+    expect(html(<Destaque id="x" titulo="Sem capa" />)).not.toContain('data-com-arte')
+  })
+
+  test('as partes dizem o estado de cada uma, e não só a cor', () => {
+    const partes = html(
+      <Partes
+        partes={[
+          { titulo: 'Conheça', estado: 'feito' },
+          { titulo: 'Monte', estado: 'agora' },
+          { titulo: 'Teste', estado: 'depois' },
+        ]}
+      />,
+    )
+    expect(partes.match(/aria-current="step"/g)).toHaveLength(1)
+    expect(partes).toContain('Agora: Monte')
+    expect(partes).toContain('>, feita<')
+    expect(html(<Partes partes={[]} />)).toBe('')
+  })
+
+  test('a nota com nome é uma região; sem nome, é só texto', () => {
+    expect(
+      html(
+        <Nota icone={Lightbulb} cor="roxo" aria-label="Sua hipótese">
+          A
+        </Nota>,
+      ),
+    ).toStartWith('<section aria-label="Sua hipótese"')
+    expect(
+      html(
+        <Nota icone={Lightbulb} cor="roxo">
+          A
+        </Nota>,
+      ),
+    ).toStartWith('<div')
+  })
+})
+
+describe('Quanto já foi feito', () => {
+  test('a barra diz o que mede e não passa do fim', () => {
+    const barra = html(<Progresso feito={9} total={4} rotulo="Partes da aula" conta="4 de 4" />)
+    expect(barra).toContain('aria-label="Partes da aula"')
+    expect(barra).toContain('aria-valuenow="4"')
+    expect(barra).toContain('width:100%')
+    expect(html(<Progresso feito={0} total={0} rotulo="Nada" />)).toContain('width:0%')
+  })
+
+  test('as bolinhas, o anel e a semana têm o texto do que mostram', () => {
+    const bolinhas = html(<Bolinhas feitas={1} total={3} rotulo="1 de 3 etapas" />)
+    expect(bolinhas).toContain('aria-label="1 de 3 etapas"')
+    expect([...bolinhas.matchAll(/data-estado="(\w+)"/g)].map((m) => m[1])).toEqual([
+      'feito',
+      'agora',
+      'depois',
+    ])
+    expect(html(<Anel feito={30} total={50} rotulo="30 de 50 XP" />)).toContain('role="img"')
+    const semana = html(<Semana feitos={[true, false]} hoje={1} />)
+    expect(semana).toContain('aria-label="segunda: feito"')
+    expect(semana).toContain('aria-label="domingo: ainda não"')
+  })
+})
+
+describe('Cartaz e o que abre no lugar', () => {
+  test('o cartão que abre inteiro tem um link só, e o Ouvir fica fora dele', () => {
+    const cartaz = html(
+      <Cartaz
+        como="a"
+        href="/cursos/x"
+        foto={null}
+        nome="Patrulha"
+        lado={<Ouvir onClick={nada} />}
+      />,
+    )
+    expect(cartaz.match(/<a /g)).toHaveLength(1)
+    expect(cartaz.indexOf('</a>')).toBeLessThan(cartaz.indexOf('<button'))
+    expect(html(<Cartaz foto={null} nome="Patrulha" acao="Continuar" />)).not.toContain('</a>')
+  })
+
+  test('abre e fecha sem script', () => {
+    const fechado = html(<Recolhivel titulo="Como aprender">Passos</Recolhivel>)
+    expect(fechado).toStartWith('<details class="kz-recolhivel"><summary>')
+    expect(
+      html(
+        <Recolhivel aberto titulo="A" icone={Lightbulb}>
+          B
+        </Recolhivel>,
+      ),
+    ).toContain('<details open=""')
+  })
+})
+
 describe('Menu', () => {
   test('a página de agora é dita, e não só pintada', () => {
     const item = html(
@@ -292,5 +493,29 @@ describe('pecas.css', () => {
       (nome) => nome && !daPeca.includes(nome) && !regua.includes(`${nome}:`),
     )
     expect(faltam).toEqual([])
+  })
+})
+
+describe('as variações do Início', () => {
+  test('Ver mais ao lado do título é botão; no cartão é link com a seta no fim', () => {
+    const solto = html(<VerMais href="/criar">Ver todas</VerMais>)
+    expect(solto).toContain('kz-botao')
+    expect(solto.indexOf('<svg')).toBeLessThan(solto.indexOf('Ver todas'))
+    const noCartao = html(
+      <VerMais href="/ranking" noCartao>
+        Ver a liga
+      </VerMais>,
+    )
+    expect(noCartao).not.toContain('kz-botao')
+    expect(noCartao.indexOf('<svg')).toBeGreaterThan(noCartao.indexOf('Ver a liga'))
+  })
+
+  test('a porta com a mão continua sendo um link só, com o nome do lugar', () => {
+    const porta = html(
+      <Porta href="/trilhas" nome="Aprender" icone={Lightbulb} cor="verde" arte={<i />} comMao />,
+    )
+    expect(porta).toContain('kz-porta--mao')
+    expect(porta.match(/<a /g)).toHaveLength(1)
+    expect(porta).toContain('Aprender')
   })
 })

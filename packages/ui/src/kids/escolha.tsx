@@ -36,6 +36,7 @@ export function Escolhas<T extends string>({
   onEscolher,
   desligada = false,
   emLinha = false,
+  ladoALado = false,
   className,
 }: {
   rotulo: string
@@ -45,6 +46,8 @@ export function Escolhas<T extends string>({
   desligada?: boolean
   /** A figura ao lado da frase também na Faísca e no Explorador, onde ela costuma ir em cima. */
   emLinha?: boolean
+  /** Perguntas de preferência: as opções na mesma linha, com a marca do escolhido. */
+  ladoALado?: boolean
   className?: string
 }) {
   const comFigura = opcoes.some((o) => o.figura)
@@ -57,6 +60,7 @@ export function Escolhas<T extends string>({
         comFigura && 'kz-escolhas--figura',
         comFigura && emLinha && 'kz-escolhas--linha',
         comFoto && 'kz-escolhas--foto',
+        ladoALado && 'kz-escolhas--lado',
         className,
       )}
     >
@@ -70,6 +74,11 @@ export function Escolhas<T extends string>({
           onClick={() => onEscolher(opcao.id)}
           className="kz-carta kz-escolha"
         >
+          {ladoALado ? (
+            <span className="kz-escolha__marca" aria-hidden>
+              {escolhidas.includes(opcao.id) ? <Desenho icone={Check} traco={3.6} /> : null}
+            </span>
+          ) : null}
           {ehFigura(opcao.figura) ? (
             <Ladrilho icone={opcao.figura.icone} cor={opcao.figura.cor} />
           ) : (

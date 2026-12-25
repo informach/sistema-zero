@@ -37,3 +37,12 @@ export function Passos({
     </ol>
   )
 }
+
+/** A bola azul com o número, ao lado de cada passo de uma explicação que está toda à vista. */
+export function Numero({ numero }: { numero: number }) {
+  return (
+    <span className="kz-nome kz-passos__bola kz-passos__bola--cheia" aria-hidden>
+      {numero}
+    </span>
+  )
+}

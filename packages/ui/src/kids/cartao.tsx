@@ -1,5 +1,5 @@
 import { clsx } from 'clsx'
-import { ChevronRight, Ellipsis } from 'lucide-react'
+import { ChevronRight, Ellipsis, Pointer } from 'lucide-react'
 import type { ComponentPropsWithoutRef, CSSProperties, ElementType, ReactNode } from 'react'
 import { Desenho } from './icone'
 import { Ladrilho } from './ladrilho'
@@ -73,6 +73,7 @@ export function Porta<C extends ElementType = 'a'>({
   icone,
   cor,
   arte,
+  comMao = false,
   className,
   ...resto
 }: {
@@ -84,20 +85,26 @@ export function Porta<C extends ElementType = 'a'>({
   cor: CorDeFuncao
   /** A arte da Faísca, no lugar do quadrado. */
   arte?: ReactNode
+  /** No Início da Faísca: o nome embaixo da arte, com a mão. No celular, uma faixa por porta. */
+  comMao?: boolean
   className?: string
 } & Omit<
   ComponentPropsWithoutRef<C>,
-  'como' | 'nome' | 'frase' | 'icone' | 'cor' | 'arte' | 'className' | 'children'
+  'como' | 'nome' | 'frase' | 'icone' | 'cor' | 'arte' | 'comMao' | 'className' | 'children'
 >) {
   const Etiqueta = etiqueta(como, 'a')
   return (
-    <Etiqueta {...resto} className={clsx('kz-carta kz-porta', className)} style={tinta(cor)}>
+    <Etiqueta
+      {...resto}
+      className={clsx('kz-carta kz-porta', comMao && 'kz-porta--mao', className)}
+      style={tinta(cor)}
+    >
       {arte ? (
         <span className="kz-porta__arte" aria-hidden>
           {arte}
         </span>
       ) : null}
-      <Ladrilho icone={icone} cor={cor} />
+      <Ladrilho icone={comMao ? Pointer : icone} cor={cor} />
       <span className="kz-porta__texto">
         <span className="kz-nome">{nome}</span>
         {frase ? <span className="kz-apoio">{frase}</span> : null}

@@ -16,14 +16,18 @@ import {
   Heart,
   House,
   Lightbulb,
+  List,
   Lock,
   Map as Mapa,
   Play,
   Plus,
+  Redo2,
   Route,
   Smartphone,
+  Smile,
   Sparkles,
   Trash2,
+  Undo2,
   Users,
 } from 'lucide-react'
 import { Fragment, type ReactNode } from 'react'
@@ -33,8 +37,11 @@ import {
   AvisoDeFalha,
   Balao,
   Barra,
+  BarraDoEditor,
   Botao,
   BotaoComFigura,
+  BotaoDeDesenho,
+  BotaoDePainel,
   Cabecalho,
   Campo,
   Cartao,
@@ -64,6 +71,7 @@ import {
   Porta,
   Recado,
   Selo,
+  Tabela,
   Voltar,
 } from '../src/kids'
 
@@ -269,6 +277,54 @@ export const FICHAS: Record<string, (faixa: Faixa) => ReactNode> = {
       )}
     />
   ),
+  Tabela: () => (
+    <Tabela
+      rotulo="Minhas criações"
+      colunas={['Ferramenta', 'Mudou', { nome: 'Situação', fica: true }]}
+      grupos={[
+        {
+          id: 'jogo',
+          nome: 'Do jogo “O gato na praia”',
+          icone: Gamepad2,
+          cor: 'azul',
+          linhas: [
+            {
+              id: 'dragao',
+              figura: <Foto src={null} />,
+              nome: 'Dragão verde',
+              resumo: 'Pinta, hoje',
+              celulas: ['Pinta', 'hoje', <Selo key="s">Editável</Selo>],
+              abrir: (classe, dentro) => (
+                <a href="#dragao" className={classe} aria-label="Abrir Dragão verde">
+                  {dentro}
+                </a>
+              ),
+            },
+          ],
+        },
+      ]}
+    />
+  ),
+  TabelaComBotoes: () => (
+    <Tabela
+      rotulo="Meus desenhos"
+      estreita="cartao"
+      colunas={['Tipo', 'Mudou']}
+      linhas={['Gato laranja', 'O castelo'].map((nome) => ({
+        id: nome,
+        figura: <Foto src={null} />,
+        nome,
+        resumo: 'Personagem, ontem',
+        celulas: ['Personagem', 'ontem'],
+        acoes: (
+          <>
+            <Botao papel="outro">Nome</Botao>
+            <Botao papel="outro">Tirar</Botao>
+          </>
+        ),
+      }))}
+    />
+  ),
   /* O mesmo cartão no Mural: quem fez, Jogar e o "Gostei". */
   CartaoDoMural: (faixa) => (
     <CartaoDeCriacao
@@ -381,6 +437,33 @@ export const FICHAS: Record<string, (faixa: Faixa) => ReactNode> = {
         <Ouvir redondo />
       </span>
     </Barra>
+  ),
+  BarraDoEditor: (faixa) => (
+    <BarraDoEditor
+      voltar={<Voltar href="#" para="Aprender" />}
+      nome="Meu sapinho"
+      onMudarNome={nada}
+      guardado={<Guardado estado="guardado" />}
+      meio={
+        <BotaoComFigura icone={Smile} cor="amarelo">
+          Carinhas
+        </BotaoComFigura>
+      }
+      fim={
+        <Botao papel="terminar" type="button">
+          Pronto!
+        </Botao>
+      }
+    >
+      {desde(faixa, 'construtor') && faixa !== 'realizador' ? (
+        <BotaoDePainel icone={List}>Plano</BotaoDePainel>
+      ) : null}
+      {desde(faixa, 'arquiteto') ? null : (
+        <BotaoComFigura acao="ajuda">{faixa === 'faisca' ? 'Me ajuda' : 'Ajuda'}</BotaoComFigura>
+      )}
+      <BotaoDeDesenho rotulo="Desfazer" icone={Undo2} />
+      {faixa === 'faisca' ? null : <BotaoDeDesenho rotulo="Refazer" icone={Redo2} />}
+    </BarraDoEditor>
   ),
   Festa: () => (
     <Festa

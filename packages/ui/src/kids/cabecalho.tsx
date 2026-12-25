@@ -46,8 +46,8 @@ export function Cabecalho({
           ) : null}
           {frase ? <p className="kz-apoio kz-cabecalho__frase">{frase}</p> : null}
         </div>
-        {numeros ? <div className="kz-cabecalho__numeros">{numeros}</div> : null}
         {children ? <div className="kz-cabecalho__lado">{children}</div> : null}
+        {numeros ? <div className="kz-cabecalho__numeros">{numeros}</div> : null}
         {apoios ? <span className="kz-cabecalho__apoios">{apoios}</span> : null}
       </div>
     </header>
