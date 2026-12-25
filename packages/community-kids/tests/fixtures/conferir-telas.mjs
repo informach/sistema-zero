@@ -65,8 +65,11 @@ function medir() {
   const guardado = (el) => {
     for (let pai = el.parentElement; pai && pai !== caixa; pai = pai.parentElement) {
       const rola = getComputedStyle(pai).overflowX
-      if (/auto|scroll/.test(rola) || (rola !== 'visible' && pai.closest('.kz-ferramenta__mesa')))
-        return pai.getBoundingClientRect().right <= innerWidth + 1
+      if (
+        (/auto|scroll/.test(rola) || (rola !== 'visible' && pai.closest('.kz-ferramenta__mesa'))) &&
+        pai.getBoundingClientRect().right <= innerWidth + 1
+      )
+        return true
     }
     return false
   }

@@ -4908,7 +4908,7 @@
   gap: 0.75rem;
 }
 /* O último menu do pé (os ajustes do palco) abre para a esquerda e cabe na janela estreita. */
-[data-molda-theme] .mld-original__pe details:not(:has(~ details)):not(:only-of-type) > .mld-drop {
+[data-molda-theme] .mld-original__pe .mld-frame-view > :last-child .mld-drop {
   right: 0;
   left: auto;
 }

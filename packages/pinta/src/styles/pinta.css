@@ -3807,9 +3807,23 @@
     width: var(--kz-coluna);
   }
 }
+[data-pinta-theme] .pin-original .pin-col--end .w-68 {
+  width: 100%;
+}
+[data-pinta-theme] .pin-original li[data-layer] {
+  gap: 0;
+}
 [data-pinta-theme] .pin-original li[data-layer] :is(.min-w-11, .size-11) {
   width: 2.125rem;
   min-width: 2.125rem;
+}
+[data-pinta-theme] .pin-original li[data-layer] > .flex-1 {
+  gap: 0.25rem;
+  padding-inline: 2px;
+}
+[data-pinta-theme] .pin-original li[data-layer] .size-7 {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 /* As três grossuras e as duas cores numa linha só: a altura fica para os instrumentos. */
 [data-pinta-theme] .pin-original .pin-col--start .grid:not(:has(> .kz-instrumento)) {

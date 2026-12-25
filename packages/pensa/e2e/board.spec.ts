@@ -63,8 +63,8 @@ for (const band of AGE_BANDS.filter((band) => band !== 'faisca'))
       .first()
       .click()
     await expect(page.locator('[data-node-id]')).toHaveCount(inicio + 2)
-    if (band === 'explorador')
-      await page.getByRole('button', { name: 'Mais opções', exact: true }).click()
+    // Em 768 os painéis da barra moram em "Mais opções".
+    await page.getByRole('button', { name: 'Mais opções', exact: true }).click()
     await page.getByRole('button', { name: /^Versões/ }).click()
     await expect(page.getByRole('heading', { name: 'Versões guardadas' })).toBeVisible()
   })
@@ -179,9 +179,12 @@ test('quadro da Faísca: figura, ação, balão, apagar e desfazer, história e 
   // Começar de uma história: a janela com as quatro, também na tela pequena.
   await page.setViewportSize({ width: 320, height: 568 })
   await page.getByRole('button', { name: /^Começar de uma história/ }).click()
-  await expect(page.getByRole('dialog').getByRole('button', { name: /^O .+ n[ao] / })).toHaveCount(
-    4,
-  )
+  await expect(
+    page
+      .getByRole('dialog')
+      .getByRole('group', { name: 'Escolha uma história' })
+      .getByRole('button'),
+  ).toHaveCount(4)
   expect(await page.locator('body').evaluate((el) => el.scrollWidth <= innerWidth)).toBe(true)
   await page.screenshot({ path: info.outputPath('faisca-historias-320.png'), fullPage: true })
   await page.keyboard.press('Escape')
@@ -260,6 +263,8 @@ test('quadro completo: grupos, referências, imagem privada, versões e cópia r
   await page.getByLabel('Referência (link)').fill('https://example.org/referencia')
   await page.getByRole('button', { name: 'Guardar a ideia', exact: true }).click()
   await expect(saved).toBeVisible()
+  // Guardar fecha o painel: tocar no cartão abre de novo.
+  await page.getByRole('button', { name: /Minha floresta/ }).click()
   await painel.getByRole('button', { name: 'Ligar', exact: true }).click()
   await painel.getByRole('button', { name: 'Seres vivos', exact: true }).click()
   await page.getByLabel('O que liga as duas?').fill('Faz parte de')
@@ -319,7 +324,10 @@ test('o limite de registros cabe no quadro e retoma sem perder ideias', async ({
   await page.getByRole('button', { name: /^Nova ideia/ }).click()
   await expect(page.getByRole('status').filter({ hasText: /^Guardado$/ })).toBeVisible()
   for (let i = 0; i < 100; i++)
-    await page.getByRole('button', { name: 'Ideia', exact: true }).click()
+    await page
+      .getByRole('navigation', { name: 'Ferramentas do quadro' })
+      .getByRole('button', { name: 'Ideia', exact: true })
+      .click()
   await expect(page.locator('[data-node-id]')).toHaveCount(100)
   await expect(page.getByRole('status').filter({ hasText: /^Guardado$/ })).toBeVisible()
   await page.reload()
