@@ -23,9 +23,12 @@ function admin(publicado: Record<string, string | null>, conteudo: Record<string
       return {
         fingerprint: 'f',
         library: {
-          status: corpo.manifest.conflito ? 'conflict' : 'update',
+          status: corpo.manifest.conflito || corpo.manifest.la ? 'conflict' : 'update',
           key: 'b',
+          sourceNamespace: 'ns',
           reason: 'editada',
+          current: corpo.manifest.la ?? { title: 'Editada lá', description: 'd' },
+          incoming: { title: 'A', description: 'd', learner: { title: 'O Rio' } },
         },
         items: corpo.manifest.activities.map((key: string) => ({ key, status: 'update' })),
       }
@@ -175,4 +178,30 @@ test('publica uma biblioteca enquanto importa a próxima, e só depois de todas 
     faisca: { itens: 2, publicada: 2, igual: 0, falhas: 0 },
     rio: { itens: 1, publicada: 1, igual: 0, falhas: 0 },
   })
+})
+
+test('troca sozinho só quando falta o nome da criança; outra diferença trava só aquela biblioteca', async () => {
+  const a = admin({}, { um: '1', dois: '2', tres: '3' })
+  const parte = (slug: string, key: string, la?: object) => ({
+    library: { slug },
+    activities: [key],
+    la,
+  })
+  const fim = await publicarTudo({
+    manifestos: [
+      parte('sem-nome', 'um', { title: 'A', description: 'd', learner: null }),
+      parte('editada', 'dois', { title: 'Mudei aqui', description: 'd' }),
+      parte('comum', 'tres'),
+    ],
+    resumo: RESUMO,
+    chamar: a.chamar,
+    conta: undefined,
+  })
+  expect(fim).toMatchObject({ fase: 'fim', partes: 2, publicada: 2 })
+  expect(fim.falhas.map((f: any) => [f.biblioteca, f.key])).toEqual([['editada', 'importação']])
+  const aplicados = a.pedidos.filter((p) => p.caminho === '/manifests/apply')
+  expect(aplicados.map((p) => p.corpo.resolutions)).toEqual([
+    [{ kind: 'library', sourceNamespace: 'ns', key: 'b', action: 'replace' }],
+    [],
+  ])
 })

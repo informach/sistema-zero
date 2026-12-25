@@ -65,12 +65,27 @@ export async function chamarAdmin(caminho, metodo = 'GET', corpo) {
   }
 }
 
-/** Fase 1: aplica um manifesto. Conflito para tudo: ninguém decide sozinho o que substituir. */
+/**
+ * Os dados que estão lá são iguais aos do arquivo, e só falta o nome da criança (`learner`)? Então
+ * substituir não apaga nada de ninguém. Qualquer outra diferença é decisão de uma pessoa.
+ */
+function soFaltaONomeDaCrianca({ current, incoming }) {
+  if (!current || !incoming || current.learner) return false
+  const campos = new Set([...Object.keys(current), ...Object.keys(incoming)])
+  campos.delete('learner')
+  return [...campos].every(
+    (c) => JSON.stringify(current[c] ?? null) === JSON.stringify(incoming[c] ?? null),
+  )
+}
+
+/** Fase 1: aplica um manifesto. Conflito para a biblioteca: o roteiro não decide o que substituir. */
 export async function importar(manifesto, chamar, novoId = () => crypto.randomUUID()) {
   const alvo = { manifest: manifesto, targetLibraryId: null }
   const previa = await chamar('/manifests/preview', 'POST', alvo)
+  const b = previa.library
+  const seguro = b.status === 'conflict' && soFaltaONomeDaCrianca(b)
   const conflitos = [
-    ...(previa.library.status === 'conflict' ? [previa.library] : []),
+    ...(b.status === 'conflict' && !seguro ? [b] : []),
     ...previa.items.filter((i) => i.status === 'conflict'),
   ]
   if (conflitos.length)
@@ -82,7 +97,9 @@ export async function importar(manifesto, chamar, novoId = () => crypto.randomUU
     ...alvo,
     operationId: novoId(),
     expectedFingerprint: previa.fingerprint,
-    resolutions: [],
+    resolutions: seguro
+      ? [{ kind: 'library', sourceNamespace: b.sourceNamespace, key: b.key, action: 'replace' }]
+      : [],
   })
   return { biblioteca: feito.libraryId, itens: feito.items }
 }
@@ -144,8 +161,8 @@ function porBiblioteca(manifestos) {
 /**
  * As duas fases, uma biblioteca atrás da outra: enquanto uma é publicada, as próximas já são
  * importadas (as rotas têm limites separados). Uma biblioteca só entra na fila de publicação depois
- * de TODAS as partes dela, senão a prévia vence. Até `juntas` atividades ao mesmo tempo. Uma falha de
- * publicação não esconde as outras; um conflito na importação para as bibliotecas seguintes.
+ * de TODAS as partes dela, senão a prévia vence. Até `juntas` atividades ao mesmo tempo. Uma falha, de
+ * importação ou de publicação, fica em `falhas` na hora e não segura as outras bibliotecas.
  */
 export async function publicarTudo({
   manifestos,
@@ -166,15 +183,14 @@ export async function publicarTudo({
   })
   const fila = []
   let importando = true
-  let parou = null
   let acordar = []
   const avisar = () => {
     for (const ok of acordar) ok()
     acordar = []
   }
   const importador = async () => {
-    try {
-      for (const [nome, partes] of porBiblioteca(manifestos)) {
+    for (const [nome, partes] of porBiblioteca(manifestos)) {
+      try {
         const itens = new Map()
         for (const m of partes) {
           for (const i of (await importar(m, chamar)).itens) itens.set(i.draftId, i)
@@ -184,13 +200,12 @@ export async function publicarTudo({
         estado.bibliotecas[nome] = { itens: itens.size, publicada: 0, igual: 0, falhas: 0 }
         fila.push(...[...itens.values()].map((item) => ({ nome, item })))
         avisar()
+      } catch (e) {
+        estado.falhas.push({ biblioteca: nome, key: 'importação', erro: String(e.message ?? e) })
       }
-    } catch (e) {
-      parou = e
-    } finally {
-      importando = false
-      avisar()
     }
+    importando = false
+    avisar()
   }
   const publicador = async () => {
     for (;;) {
@@ -216,7 +231,6 @@ export async function publicarTudo({
     }
   }
   await Promise.all([importador(), ...Array.from({ length: juntas }, publicador)])
-  if (parou) throw parou
   estado.fase = 'fim'
   return estado
 }
