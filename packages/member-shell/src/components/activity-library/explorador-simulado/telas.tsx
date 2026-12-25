@@ -3,7 +3,14 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { BALOO, FONTE_BALOO } from '../games/explorador/m1-pecas'
 import { ExploradorFigura } from './figuras'
-import { type Correcao, faltamTexto, type Questao, type Simulado, textoDosPontos } from './modelo'
+import {
+  type Correcao,
+  faltamTexto,
+  type Questao,
+  rotuloDaMissao,
+  type Simulado,
+  textoDosPontos,
+} from './modelo'
 import {
   alternativasEmFrase,
   Botao3,
@@ -794,7 +801,7 @@ export function TelaCorrecao({
           {correcao.comoPensar}
         </span>
       ) : null}
-      {treino && correcao.aula !== null ? (
+      {treino && (correcao.missao || correcao.aula !== null) ? (
         <button
           type="button"
           onClick={() => onTreinar(treino)}
@@ -812,7 +819,9 @@ export function TelaCorrecao({
             fontSize: retrato ? 16 : 19,
           }}
         >
-          {`Treinar: jogo ${String(correcao.aula).padStart(2, '0')} do Explorador`}
+          {correcao.missao
+            ? rotuloDaMissao(correcao.missao)
+            : `Treinar: jogo ${String(correcao.aula).padStart(2, '0')} do Explorador`}
         </button>
       ) : null}
     </div>

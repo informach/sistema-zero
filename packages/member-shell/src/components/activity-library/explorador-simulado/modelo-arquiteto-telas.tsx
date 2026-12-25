@@ -8,6 +8,7 @@ import {
 import {
   type Correcao,
   EM_BRANCO,
+  missaoNoResumo,
   type Questao,
   quantasAlternativas,
   type Simulado,
@@ -453,7 +454,7 @@ export function valeTreinarNoArquiteto(
     const questao = simulado.questoes[i] as Questao
     const tema = temaSemItem(questao.tema) ?? `Questão ${rotulos[i]}`
     const jogo = jogoDaAula(c?.aula ?? null)
-    return [`${rotulos[i]}. ${tema}${jogo ? ` · jogo ${nn(jogo)}` : ''}`]
+    return [`${rotulos[i]}. ${tema}${jogo ? ` · jogo ${nn(jogo)}` : missaoNoResumo(c)}`]
   })
   if (!erradas.length) return ['Nada. Você acertou todas!']
   const mais = erradas.length - limite

@@ -36,6 +36,7 @@ import {
   type NotaDoItem,
   PARTES_VAZIAS,
   type Questao,
+  rotuloDaMissao,
   type Simulado,
   textoDaExplicacao,
   textoDosPontos,
@@ -1095,7 +1096,11 @@ export function PlayerDoArquiteto({
 
   // ── A correção ──
   const corr = correcao?.[q]
-  const treinoDa = (aula: number | null): TreinoDaCorrecao | null => {
+  const treinoDa = ({ aula, missao }: Correcao): TreinoDaCorrecao | null => {
+    if (missao) {
+      const href = treino?.[missao]
+      return href ? { rotulo: rotuloDaMissao(missao), href } : null
+    }
     const jogo = jogoDaAula(aula)
     const href = jogo ? treino?.[jogo] : null
     const rotulo = realizador
@@ -1603,7 +1608,7 @@ export function PlayerDoArquiteto({
         }
         eSe={itemC ? eSeDe(itemC.questao.stepId, itemC.correcao) : null}
         nota={indiceDoC >= 0 ? (explicacoes[indiceDoC]?.nota ?? null) : null}
-        treino={treinoDa(corr.aula)}
+        treino={treinoDa(corr)}
         midia={midia}
         onTreinar={onTreinar}
         investigue={(() => {
@@ -1634,7 +1639,7 @@ export function PlayerDoArquiteto({
             outro={outro}
             outras={porQueAsOutras(questao, corr)}
             eSe={eSeDe(questao.stepId, corr)}
-            treino={treinoDa(corr.aula)}
+            treino={treinoDa(corr)}
             onTreinar={onTreinar}
             depoisDoESe={ondeDe(corr.ondeAparece)}
             extra={

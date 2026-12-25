@@ -386,6 +386,46 @@ test('ao reabrir, o número e a bandeirinha voltam do servidor; a numérica cert
   expect(entregue.chamadas.filter((c) => c.metodo !== 'get')).toHaveLength(0)
 })
 
+test('Educação financeira: a errada leva à missão que treina o assunto', async () => {
+  const variante = publicacao.variants[0]
+  if (!variante) throw new Error('sem variante')
+  const financas = {
+    ...publicacao,
+    variants: [
+      {
+        ...variante,
+        steps: variante.steps.map((step, i) =>
+          i === 3 && step.learning
+            ? {
+                ...step,
+                learning: {
+                  ...step.learning,
+                  skillKey: 'educacao-financeira-ma01',
+                  problemFamilyKey: 'simulado-construtor:educacao-financeira:v3-1:peso-4:missao-07',
+                },
+              }
+            : step,
+        ),
+      },
+    ],
+  }
+  const entregue = tentativaDoSimulado(financas, {
+    respostas: [certa(0), '55', certa(2), errada(3), null, certa(5)],
+  })
+  const pedidos: unknown[] = []
+  const p = await montar(entregue.view(), entregue.api, {
+    treinos: async (prova) => {
+      pedidos.push(prova)
+      return { 7: '/bibliotecas/financas?jogo=7' }
+    },
+  })
+  expect(pedidos).toEqual([{ financas: true }])
+  expect(p.tem('· missão 07')).toBe(true)
+  await p.tocar('Questão 4, vale treinar')
+  expect(p.botoes().some((b) => p.nome(b) === 'Treinar: missão 07')).toBe(true)
+  await p.desmontar()
+})
+
 test('no celular: o contador abre o plano; Revisar, Pular e Próxima embaixo', async () => {
   const largura = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'clientWidth')
   Object.defineProperty(HTMLElement.prototype, 'clientWidth', {

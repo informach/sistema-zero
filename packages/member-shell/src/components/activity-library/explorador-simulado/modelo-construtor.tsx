@@ -3,6 +3,7 @@ import {
   ALGARISMOS_MAXIMOS,
   type Correcao,
   EM_BRANCO,
+  missaoNoResumo,
   type Questao,
   quantasAlternativas,
   type Simulado,
@@ -142,7 +143,7 @@ export function valeTreinarNoConstrutor(
     const c = correcao[i]
     if (c?.acertou) return []
     const tema = questao.tema ?? `Questão ${questao.numero}`
-    return [`${questao.numero}. ${tema}${c?.aula ? ` · jogo ${nn(c.aula)}` : ''}`]
+    return [`${questao.numero}. ${tema}${c?.aula ? ` · jogo ${nn(c.aula)}` : missaoNoResumo(c)}`]
   })
   if (!erradas.length) return ['Nada. Você acertou todas!']
   const mais = erradas.length - limite

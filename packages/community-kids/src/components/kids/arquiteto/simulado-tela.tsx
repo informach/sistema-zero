@@ -11,7 +11,7 @@ import {
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useMemo } from 'react'
 import { useTelaCheia } from '@/components/kids/faisca/faisca-jogos'
-import { jogosDoArquitetoBasico } from '@/lib/simulado-treino'
+import { jogosDoArquitetoBasico, missoesDeFinancas } from '@/lib/simulado-treino'
 
 /**
  * A tela cheia do simulado do Arquiteto, sem o menu do Kids: a casca do player já desenha o chão
@@ -67,7 +67,9 @@ export function SimuladoDoArquitetoNaTentativa({
         api={api}
         pularAbertura={pularAbertura}
         onSair={() => router.push(back)}
-        treinos={jogosDoArquitetoBasico}
+        treinos={(prova) =>
+          prova.financas ? missoesDeFinancas('arquiteto') : jogosDoArquitetoBasico()
+        }
         abrirTreino={(href) => router.push(href)}
         midia={midia}
         gravarFala={gravarFala}

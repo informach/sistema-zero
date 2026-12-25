@@ -18,10 +18,12 @@ import {
 } from './explicacao-inventor'
 import { type MidiaDaExplicacao, pngDoQuadro, type TracoDoQuadro } from './midia-da-explicacao'
 import {
+  type Correcao,
   EXPLICACAO_VAZIA,
   type Explicacao,
   lerSimulado,
   type Questao,
+  rotuloDaMissao,
   type Simulado,
   textoDosPontos,
 } from './modelo'
@@ -532,7 +534,11 @@ export function PlayerDoInventor({
 
   // ── A correção ──
   const corr = correcao?.[q]
-  const treinoDa = (aula: number | null): TreinoDaCorrecao | null => {
+  const treinoDa = ({ aula, missao }: Correcao): TreinoDaCorrecao | null => {
+    if (missao) {
+      const href = treino?.[missao]
+      return href ? { rotulo: rotuloDaMissao(missao), href } : null
+    }
     const jogo = jogoDaAulaDoInventor(aula)
     const href = jogo ? treino?.[jogo] : null
     return jogo && href ? { rotulo: rotuloDoTreinoDoInventor(jogo), href } : null
@@ -769,7 +775,7 @@ export function PlayerDoInventor({
         retrato={retrato}
         rotulo={`Correção · Questão ${unidade.numero} de ${M}`}
         itens={itensCorrigidos}
-        treino={treinoDa(corr.aula)}
+        treino={treinoDa(corr)}
         midia={midia}
         onTreinar={onTreinar}
       />
@@ -785,7 +791,7 @@ export function PlayerDoInventor({
             suaResposta={suaRespostaNoConstrutor(questao, corr)}
             comoPensar={comoPensar}
             simbolos={simbolos}
-            treino={treinoDa(corr.aula)}
+            treino={treinoDa(corr)}
             onTreinar={onTreinar}
           />
         )

@@ -137,7 +137,8 @@ export type PropsDoSimulado = Readonly<{
   /** Abrir já na questão (a ficha mostrou a abertura e a criança tocou Começar ou Continuar). */
   pularAbertura?: boolean
   /** Os jogos para treinar, lidos uma vez quando o resultado aparece; sem eles, o botão some. */
-  treinos?: () => Promise<TreinosDoSimulado>
+  /** A prova de Educação financeira treina nas missões dela (`financas`), não no jogo da aula. */
+  treinos?: (prova: Readonly<{ financas: boolean }>) => Promise<TreinosDoSimulado>
   abrirTreino?: (href: string) => void
   /** O relógio da medição, em milissegundos (`performance.now`); os testes passam um falso. */
   relogio?: () => number
@@ -452,23 +453,23 @@ export function useSimulado({
     }
   }, [naQuestao, medidor, chave])
 
+  const correcao = useMemo(
+    () => (encerrada ? corrigir(simulado, encerrada) : null),
+    [simulado, encerrada],
+  )
+
   // Os jogos para treinar: uma leitura só, quando o resultado aparece.
   useEffect(() => {
-    if (!encerrada || !treinos || pediuTreinos.current) return
+    if (!correcao || !treinos || pediuTreinos.current) return
     pediuTreinos.current = true
-    treinos()
+    treinos({ financas: correcao.some((c) => c.missao !== undefined) })
       .then((achados) => {
         if (montado.current) setTreino(achados)
       })
       .catch(() => {
         if (montado.current) setTreino({})
       })
-  }, [encerrada, treinos])
-
-  const correcao = useMemo(
-    () => (encerrada ? corrigir(simulado, encerrada) : null),
-    [simulado, encerrada],
-  )
+  }, [correcao, treinos])
 
   // ── Servidor ──
   const riscaEm = (index: number) => comRiscar && simulado.questoes[index]?.tipo === 'escolha'

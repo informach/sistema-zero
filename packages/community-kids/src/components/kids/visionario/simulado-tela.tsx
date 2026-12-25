@@ -11,7 +11,7 @@ import {
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useMemo } from 'react'
 import { useTelaCheia } from '@/components/kids/faisca/faisca-jogos'
-import { jogosDoVisionarioBasico } from '@/lib/simulado-treino'
+import { jogosDoVisionarioBasico, missoesDeFinancas } from '@/lib/simulado-treino'
 
 /**
  * A tela cheia do simulado do Visionário, sem o menu do Kids: a casca do player já desenha o chão
@@ -68,7 +68,9 @@ export function SimuladoDoVisionarioNaTentativa({
         api={api}
         pularAbertura={pularAbertura}
         onSair={() => router.push(back)}
-        treinos={jogosDoVisionarioBasico}
+        treinos={(prova) =>
+          prova.financas ? missoesDeFinancas('visionario') : jogosDoVisionarioBasico()
+        }
         abrirTreino={(href) => router.push(href)}
         midia={midia}
         gravarFala={gravarFala}

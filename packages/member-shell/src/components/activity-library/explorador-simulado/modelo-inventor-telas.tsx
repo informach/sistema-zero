@@ -2,6 +2,7 @@
 import {
   type Correcao,
   EM_BRANCO,
+  missaoNoResumo,
   type Questao,
   quantasAlternativas,
   type Simulado,
@@ -301,7 +302,7 @@ export function valeTreinarNoInventor(
     const rotulo = questao.item ? `${numero}${questao.item.letra}` : `${numero}`
     const tema = temaSemItem(questao.tema) ?? `Questão ${numero}`
     const jogo = jogoDaAulaDoInventor(c?.aula)
-    return [`${rotulo}. ${tema}${jogo ? ` · jogo ${nn(jogo)}` : ''}`]
+    return [`${rotulo}. ${tema}${jogo ? ` · jogo ${nn(jogo)}` : missaoNoResumo(c)}`]
   })
   if (!erradas.length)
     return simulado.questoes.some((questao) => questao.tipo === 'explicacao')

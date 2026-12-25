@@ -309,7 +309,7 @@ export function PlayerDoConstrutor({
         total={total}
         correcao={corr}
         suaResposta={suaResposta}
-        treino={corr.aula !== null ? (treino?.[corr.aula] ?? null) : null}
+        treino={treino?.[corr.missao ?? corr.aula ?? 0] ?? null}
         onTreinar={(href) => (abrirTreino ? abrirTreino(href) : globalThis.location?.assign(href))}
       />
     ) : null

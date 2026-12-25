@@ -596,6 +596,8 @@ export type Correcao = Readonly<{
   comoPensar: string
   /** A aula do curso (o jogo da mesma parada no Básico da faixa). */
   aula: number | null
+  /** Educação financeira: a missão do Básico da faixa que treina a questão. */
+  missao?: number
   /** Só na explicada (Inventor e Arquiteto): um jeito de resolver e a rubrica do adulto (10, 6, 2 e 0). */
   respostaModelo?: string
   rubrica?: readonly string[]
@@ -669,6 +671,7 @@ export function corrigir(simulado: Simulado, view: ActivityPlayerView): Correcao
       porque,
       comoPensar: review?.explanation ?? '',
       aula: aulaDaHabilidade(review?.skillKey),
+      ...(review?.trainingMission ? { missao: review.trainingMission } : {}),
       ...(review?.sampleResponse ? { respostaModelo: review.sampleResponse } : {}),
       ...(review?.rubric ? { rubrica: review.rubric } : {}),
       ...(review?.feedbackByChoiceId ? { porqueDe: review.feedbackByChoiceId } : {}),
@@ -683,6 +686,14 @@ export function corrigir(simulado: Simulado, view: ActivityPlayerView): Correcao
     }
   })
 }
+
+/** "Treinar: missão 07" (Educação financeira, em todas as faixas). */
+export const rotuloDaMissao = (missao: number) =>
+  `Treinar: missão ${String(missao).padStart(2, '0')}`
+
+/** O final da linha do "Vale treinar" na prova de Educação financeira (" · missão 07"). */
+export const missaoNoResumo = (c: Correcao | undefined) =>
+  c?.missao ? ` · missão ${String(c.missao).padStart(2, '0')}` : ''
 
 /** A pontuação aparece quando todo o gabarito da tentativa informa os pesos. */
 export function textoDosPontos(correcao: readonly Correcao[] | null): string | null {
@@ -724,7 +735,9 @@ export function valeTreinar(
   const erradas = simulado.questoes.flatMap((questao, i) =>
     correcao[i]?.acertou
       ? []
-      : [`${questao.numero}. ${questao.tema ?? `Questão ${questao.numero}`}`],
+      : [
+          `${questao.numero}. ${questao.tema ?? `Questão ${questao.numero}`}${missaoNoResumo(correcao[i])}`,
+        ],
   )
   if (!erradas.length) return 'Nada! Você acertou todas.'
   const mais = erradas.length - limite

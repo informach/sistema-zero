@@ -3,7 +3,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { FONTE_BALOO } from '../games/explorador/m1-pecas'
 import type { Correcao, Questao } from './modelo'
-import { textoDosPontos } from './modelo'
+import { rotuloDaMissao, textoDosPontos } from './modelo'
 import { rotuloDoTreino } from './modelo-construtor'
 import { DedeEDebinha } from './pecas'
 import {
@@ -728,7 +728,7 @@ export function TelaCorrecaoDoConstrutor({
           {correcao.comoPensar}
         </span>
       ) : null}
-      {treino && correcao.aula !== null ? (
+      {treino && (correcao.missao || correcao.aula !== null) ? (
         <button
           type="button"
           onClick={() => onTreinar(treino)}
@@ -745,7 +745,9 @@ export function TelaCorrecaoDoConstrutor({
             color: C.acaoEscura,
           }}
         >
-          {rotuloDoTreino(correcao.aula)}
+          {correcao.missao
+            ? rotuloDaMissao(correcao.missao)
+            : rotuloDoTreino(correcao.aula as number)}
         </button>
       ) : null}
     </div>

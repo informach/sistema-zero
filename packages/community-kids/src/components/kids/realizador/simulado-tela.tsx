@@ -14,7 +14,11 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useCallback, useMemo } from 'react'
 import { useTelaCheia } from '@/components/kids/faisca/faisca-jogos'
-import { fichaDaProvaDoRealizador, jogosDoRealizadorBasico } from '@/lib/simulado-treino'
+import {
+  fichaDaProvaDoRealizador,
+  jogosDoRealizadorBasico,
+  missoesDeFinancas,
+} from '@/lib/simulado-treino'
 import { ehProvaIntermediaria, SONDAGEM_DO_REALIZADOR } from './provas'
 
 /**
@@ -82,7 +86,9 @@ export function SimuladoDoRealizadorNaTentativa({
         api={api}
         pularAbertura={pularAbertura}
         onSair={() => router.push(back)}
-        treinos={jogosDoRealizadorBasico}
+        treinos={(prova) =>
+          prova.financas ? missoesDeFinancas('realizador') : jogosDoRealizadorBasico()
+        }
         abrirTreino={(href) => router.push(href)}
         midia={midia}
         gravarFala={gravarFala}
