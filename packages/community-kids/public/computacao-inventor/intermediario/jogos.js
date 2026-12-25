@@ -181,6 +181,17 @@ const emblems = [
     ),
   g(15, 13, 0.95, talk(line('M15 21H74M15 34H46', white, 6), '#4299fc')) +
     g(79, 32, 0.94, talk(path('M48 47C8 26 39 4 48 23C58 4 89 26 48 47Z', white), '#fc477b', true)),
+  g(
+    92,
+    56,
+    1,
+    dot(0, 0, 47, dark) +
+      dot(0, 0, 43, '#4299fc') +
+      line('M-43 0H43M0 -43V43M0 -43Q-34 0 0 43M0 -43Q34 0 0 43', icy, 5) +
+      dot(-24, -22, 9, gold) +
+      dot(27, 21, 9, gold),
+  ),
+  g(18, 20, 0.86, photo, -7) + g(92, 33, 0.86, photo, 7) + g(92, 88, 0.8, coin),
 ]
 const badge = (i) =>
   svg(
@@ -310,7 +321,7 @@ const data = {
   log: Array.isArray(notebook.log)
     ? notebook.log
         .slice(-90)
-        .filter((x) => integer(x?.id, 0, 5) && integer(x.r, 0, 2))
+        .filter((x) => integer(x?.id, 0, games.length - 1) && integer(x.r, 0, 2))
         .map((x) => ({
           id: x.id,
           r: x.r,
@@ -326,6 +337,11 @@ function restore() {
   for (const i of games.keys()) {
     const draft = initial.drafts[i]
     if (!integer(draft?.r, 0, 2) || (data.stars[i] !== 3 && data.stars[i] !== draft.r)) continue
+    if (novas.tem(i)) {
+      const guardado = novas.retomar(i, draft)
+      if (guardado) data.drafts[i] = guardado
+      continue
+    }
     const v = draft.s
     if (v === null) {
       data.drafts[i] = { r: draft.r, s: null }
@@ -401,7 +417,9 @@ let id = -1,
   voice = 0
 const total = () => data.stars.reduce((a, b) => a + b, 0),
   row = () => games[id].rounds[r]
-const after = (i) => [1, 2, 3, 4, 5, 6].map((j) => (i + j) % 6).find((n) => data.stars[n] < 3) ?? -1
+const teto = games.length * 3
+const after = (i) =>
+  games.map((_, j) => (i + 1 + j) % games.length).find((n) => data.stars[n] < 3) ?? -1
 const esc = (t) =>
   String(t)
     .replaceAll('&', '&amp;')
@@ -464,7 +482,8 @@ function speak(...texts) {
 // Ao abrir a rodada, a fala é curta. O botão Ouvir lê também as alternativas.
 function narration(completa = true) {
   if (modal.open) return [games[id].ask]
-  if (id < 0) return [title, total() === 18 ? msg.finish : msg.intro, ...games.map((g) => g.title)]
+  if (id < 0)
+    return [title, total() === teto ? msg.finish : msg.intro, ...games.map((g) => g.title)]
   if (s.won) return fala.ler(row()[1], say)
   return fala.ler(
     row()[0],
@@ -486,7 +505,7 @@ function map() {
   s = {}
   hush()
   const n = data.last,
-    all = total() === 18 && !data.drafts[n],
+    all = total() === teto && !data.drafts[n],
     a = all ? 0 : data.stars[n] < 3 || data.drafts[n] ? n : after(n),
     nextRound = data.drafts[a]?.r ?? data.stars[a] % 3,
     v = all ? 'Jogar de novo' : total() || data.drafts[n] ? 'Continuar' : 'Começar'
@@ -514,7 +533,9 @@ function map() {
     '<div class="tools"><b class="total">' +
     star(true) +
     total() +
-    ' / 18</b>' +
+    ' / ' +
+    teto +
+    '</b>' +
     diaryBtn() +
     tool('adult', 'Para o adulto', 'users', 'adult') +
     listen() +
@@ -576,7 +597,7 @@ function start(state, silent = false) {
   resetUndo = null
   bad = tone = ''
   say = row()[1]
-  s = { ...fresh(), ...state }
+  s = { ...(novas.tem(id) ? novas.estado() : fresh()), ...state }
   if (id === 1 && r === 2 && s.loads[1] !== 0) {
     s.loads[1] = 0
     s.step = 0
@@ -700,6 +721,7 @@ function fail(t, k = '') {
 // Converte as ações em respostas do manifesto sem transmitir os textos do aluno.
 const passwords = ['rex2015', 'nave-tambor-verde-82', 'A mesma do outro jogo']
 function answer(i, j, state) {
+  if (novas.tem(i)) return novas.responder(i, j, state)
   const {
     list,
     picks: [a, b, c],
@@ -963,7 +985,7 @@ function show(mode) {
   }
   if (mode === 'prize') {
     const n = after(id)
-    name = total() === 18 ? 'Missão completa!' : 'Atividade concluída!'
+    name = total() === teto ? 'Missão completa!' : 'Atividade concluída!'
     html =
       zap('celebrating') +
       '<h2>' +
@@ -974,7 +996,9 @@ function show(mode) {
       games[id].title +
       ' · ' +
       total() +
-      ' de 18 estrelas</p><div class="ask"><b>Desafio para explicar</b><p>' +
+      ' de ' +
+      teto +
+      ' estrelas</p><div class="ask"><b>Desafio para explicar</b><p>' +
       games[id].ask +
       '</p>' +
       listen() +
@@ -1007,7 +1031,11 @@ function show(mode) {
       label +
       '</small><h2>' +
       name +
-      '</h2><p>11 e 12 anos · 6 atividades · 18 rodadas</p>' +
+      '</h2><p>11 e 12 anos · ' +
+      games.length +
+      ' atividades · ' +
+      teto +
+      ' rodadas</p>' +
       (initial.narracao
         ? '<label><input type="checkbox" ' +
           (data.auto ? 'checked' : '') +
@@ -1052,7 +1080,9 @@ function show(mode) {
     html =
       '<small>Missão Órbita · ' +
       total() +
-      ' de 18 estrelas</small><h2>' +
+      ' de ' +
+      teto +
+      ' estrelas</small><h2>' +
       name +
       '</h2><p>Anote sua hipótese e compare com o resultado. Evite dados pessoais. ' +
       (persistent
@@ -1181,7 +1211,7 @@ function pageOf(i) {
 }
 
 function saveJournal() {
-  const lines = [label, title, total() + ' de 18 estrelas']
+  const lines = [label, title, total() + ' de ' + teto + ' estrelas']
   games.forEach((v, i) => {
     lines.push('', v.title, data.notes[i] || '')
     if (data.answers[i]) lines.push(v.ask, data.answers[i])
@@ -2266,8 +2296,232 @@ function labMove(k, a) {
     ).focus()
 }
 
-const scene = () => [coins, records, graph, directory, safety, social][id]()
+// Os desenhos das rodadas descritas no roteiro (`telas`, em `computacao-comum/rodadas.js`).
+const listas = ['phrases', 'library']
+const { meio, seta, cartao, simbolo } = traco
+const quadro = (alt, corpo, altura = 240) =>
+  '<div class="orbit">' + traco.imagem(alt, corpo, altura, '#29225f', 'race') + '</div>'
+const lilas = '#51409e',
+  verde = '#15795e',
+  tijolo = '#a03a2a'
+const partesDoCaminho = [
+  ['Provedor', 'network'],
+  ['Impressora', 'printer'],
+  ['Tablet', 'tablet'],
+  ['Servidor', 'server'],
+  ['Roteador', 'router'],
+]
+const sites = [
+  ['jogos.exemplo', 'Servidor A'],
+  ['filmes.exemplo', 'Servidor B'],
+  ['jogo.exemplo', 'Servidor C'],
+]
+const testesDaFalha = [
+  ['Outro site', 'no tablet', true],
+  ['Site de jogos', 'no celular', false],
+  ['Outro site', 'no celular', true],
+]
+// Quem fez cada parte do vídeo: [parte, com filtro].
+const partesDoVideo = [
+  [3, true],
+  [1, true],
+  [2, false],
+  [4, true],
+  [2, true],
+]
+/** Um pedaço do vídeo do foguete. Sem o filtro, as cores ficam apagadas. */
+const pedaco = (x, y, [parte, filtro]) =>
+  rect(x, y, 104, 96, 8, filtro ? '#13477c' : '#8a8a99') +
+  (parte > 2 ? spark(x + 22, y + 24, 0.8, white) + spark(x + 82, y + 40, 0.6, white) : '') +
+  (parte < 3 ? rect(x, y + 78, 104, 18, 4, filtro ? '#17b890' : '#6d6d7a') : '') +
+  g(
+    x + 52,
+    y + [0, 56, 42, 46, 32][parte],
+    1,
+    (parte > 1 ? path('M-8 20L0 40L8 20Z', filtro ? orange : '#b9b9c4') : '') +
+      path('M-13 20V-6Q0 -36 13 -6V20Z', filtro ? white : '#d5d5dc', dark, 3) +
+      dot(0, -4, 5, filtro ? '#4299fc' : '#8a8a99') +
+      path('M-13 8L-22 22H-13ZM13 8L22 22H13Z', filtro ? purple : '#a5a5b2', dark, 2),
+  )
+const desenhos = {
+  caminho(s) {
+    const feitas = s.won ? 4 : s.step,
+      certa = [2, 4, 0, 3]
+    const nomes = s.list.slice(0, feitas).map((n) => partesDoCaminho[n][0])
+    return quadro(
+      feitas ? 'O pedido passou por: ' + nomes.join(', ') : 'Quatro paradas ainda sem nome.',
+      line('M66 104H414', '#8874d9', 7) +
+        rep(4, (i) => {
+          const [nome, k] = partesDoCaminho[s.list[i]] ?? [],
+            visto = i < feitas
+          return (
+            cartao(
+              14 + i * 116,
+              60,
+              104,
+              88,
+              !visto ? lilas : s.list[i] === certa[i] ? verde : tijolo,
+            ) +
+            (visto ? simbolo(66 + i * 116, 104, k, white, 2.3) : meio(66 + i * 116, 118, '?', 40)) +
+            meio(66 + i * 116, 178, visto ? nome : 'Parada ' + (i + 1), 18, icy)
+          )
+        }) +
+        meio(240, 38, 'Pedido: abrir o site de jogos', 21) +
+        meio(240, 220, s.won ? 'O site abriu' : '', 22, gold),
+    )
+  },
+  enderecos(s) {
+    const corrigiu = s.won || (s.step > 1 && s.picks[1] === 1),
+      foi = s.won || s.step ? (corrigiu ? 0 : 2) : -1
+    return quadro(
+      'Lista: jogos.exemplo, servidor A. filmes.exemplo, servidor B. jogo.exemplo, servidor C. ' +
+        (foi < 0 ? 'Endereço digitado: jogo.exemplo.' : 'O pedido foi para o ' + sites[foi][1]),
+      cartao(16, 14, 448, 54, white) +
+        simbolo(44, 41, 'globe', dark, 1.35) +
+        text(74, 50, corrigiu ? 'jogos.exemplo' : 'jogo.exemplo', 26, dark) +
+        text(20, 94, 'Endereço', 18, icy) +
+        text(284, 94, 'Quem responde', 18, icy) +
+        sites
+          .map(
+            ([nome, quem], i) =>
+              cartao(16, 104 + i * 44, 448, 40, i === foi ? (foi ? tijolo : verde) : lilas) +
+              text(32, 131 + i * 44, nome, 21) +
+              text(284, 131 + i * 44, quem, 21),
+          )
+          .join(''),
+    )
+  },
+  falha(s) {
+    const aberto = s.won ? null : testesDaFalha[s.sel]
+    const cor = !aberto ? '#8874d9' : aberto[2] ? '#17b890' : orange
+    const tablet = !aberto || aberto[1] === 'no tablet',
+      outro = !aberto || aberto[0] === 'Outro site'
+    const no = (x, y, nome, k, c = lilas) =>
+      cartao(x - 56, y - 32, 112, 64, c) +
+      simbolo(x, y - 10, k, white, 1.5) +
+      meio(x, y + 23, nome, 16)
+    return quadro(
+      'Tablet e celular, roteador, provedor e dois servidores. ' +
+        testesDaFalha
+          .filter((_, i) => s.seen.includes(i))
+          .map(([a, b, ok]) => a + ' ' + b + ': ' + (ok ? 'abriu' : 'não abriu'))
+          .join('. '),
+      line(
+        (tablet ? 'M70 42L182 90' : '') +
+          (tablet && aberto ? '' : 'M70 138L182 90') +
+          'M182 90H300' +
+          (outro ? 'M300 90L416 138' : '') +
+          (outro && aberto ? '' : 'M300 90L416 42'),
+        cor,
+        7,
+      ) +
+        no(64, 40, 'Tablet', 'tablet') +
+        no(64, 140, 'Celular', 'smartphone') +
+        no(182, 90, 'Roteador', 'router') +
+        no(300, 90, 'Provedor', 'network') +
+        no(416, 40, 'Site de jogos', 'server', s.won ? tijolo : lilas) +
+        no(416, 140, 'Outro site', 'server') +
+        testesDaFalha
+          .map(([a, b, ok], i) => {
+            const visto = s.seen.includes(i)
+            return (
+              cartao(12 + i * 154, 184, 148, 76, !visto ? '#3b2f86' : ok ? verde : tijolo) +
+              meio(86 + i * 154, 206, a, 16, icy) +
+              meio(86 + i * 154, 225, b, 16, icy) +
+              meio(86 + i * 154, 249, !visto ? '?' : ok ? 'Abriu' : 'Não abriu', 19)
+            )
+          })
+          .join(''),
+      272,
+    )
+  },
+  fotos(s) {
+    const t = s.won ? 6 : s.step
+    const fila = (y, quantas, nome) =>
+      text(14, y + 25, nome, 17, icy) +
+      rep(quantas, (i) => cartao(70 + i * 64, y, 62, 38, i < t ? verde : '#3b2f86')) +
+      rep(Math.min(t, quantas), (i) => meio(101 + i * 64, y + 26, 'foto', 16))
+    return quadro(
+      'Uma máquina: ' +
+        t * 2 +
+        ' segundos, ' +
+        t +
+        ' fotos prontas. Duas máquinas: ' +
+        Math.min(t, 3) * 2 +
+        ' segundos, ' +
+        Math.min(t, 3) * 2 +
+        ' fotos prontas.',
+      text(14, 32, 'Uma máquina', 20) +
+        text(296, 32, t === 6 ? 'acabou: 12 s' : t ? t * 2 + ' s' : '6 fotos', 20, gold) +
+        fila(42, 6, 'A') +
+        text(14, 122, 'Duas máquinas juntas', 20) +
+        text(296, 122, t > 2 ? 'acabaram: 6 s' : t ? t * 2 + ' s' : '3 fotos cada', 20, gold) +
+        fila(132, 3, 'A') +
+        fila(176, 3, 'B') +
+        text(274, 185, 'Cada foto: 2 s', 19, icy),
+      226,
+    )
+  },
+  impressora(s) {
+    const t = s.won ? 2 : s.step
+    const maquina = (y, nome, pronta) =>
+      cartao(16, y, 118, 76, pronta ? verde : lilas) +
+      simbolo(48, y + 38, 'tablet', white, 1.7) +
+      meio(100, y + 48, nome, 28)
+    return quadro(
+      'O pedido de B chegou primeiro à impressora. ' +
+        (t ? 'De 0 a 4 segundos, imprime B. ' : '') +
+        (t > 1 ? 'De 4 a 8 segundos, imprime A.' : ''),
+      maquina(18, 'A', t > 1) +
+        maquina(108, 'B', t > 0) +
+        seta(146, 56) +
+        seta(146, 146) +
+        text(180, 62, '2º pedido', 18, icy) +
+        text(180, 152, '1º pedido', 18, icy) +
+        cartao(284, 46, 180, 110, '#3b2f86') +
+        simbolo(374, 90, 'printer', white, 2.7) +
+        meio(374, 146, t === 0 ? 'Uma por vez' : t === 1 ? 'Imprime B' : 'Imprime A', 19, gold) +
+        cartao(16, 194, 220, 36, t > 0 ? verde : '#3b2f86') +
+        cartao(244, 194, 220, 36, t > 1 ? verde : '#3b2f86') +
+        meio(126, 219, t > 0 ? 'B · de 0 a 4 s' : '4 segundos', 18) +
+        meio(354, 219, t > 1 ? 'A · de 4 a 8 s' : 'mais 4 segundos', 18),
+    )
+  },
+  video(s) {
+    const feitas = s.won ? 4 : s.step
+    return quadro(
+      'As partes ficaram prontas na ordem 3, 1, 4, 2. ' +
+        (feitas
+          ? 'O vídeo mostrou: ' +
+            s.list
+              .slice(0, feitas)
+              .map(
+                (n) => 'parte ' + partesDoVideo[n][0] + (partesDoVideo[n][1] ? '' : ' sem filtro'),
+              )
+              .join(', ')
+          : 'O vídeo ainda está vazio.'),
+      rect(0, 34, 480, 150, 0, '#161746') +
+        rep(
+          16,
+          (i) =>
+            rect(8 + i * 30, 40, 16, 9, 2, '#8874d9') + rect(8 + i * 30, 169, 16, 9, 2, '#8874d9'),
+        ) +
+        rep(4, (i) => {
+          const x = 10 + i * 119
+          return i < feitas && s.list[i] != null
+            ? pedaco(x, 60, partesDoVideo[s.list[i]])
+            : rect(x, 60, 104, 96, 8, lilas) + meio(x + 52, 122, i + 1, 40, '#c4b6ff')
+        }) +
+        text(14, 24, 'Vídeo do foguete', 19) +
+        meio(240, 212, 'Prontas nesta ordem: 3, 1, 4, 2', 20, icy),
+      228,
+    )
+  },
+}
+const scene = () =>
+  novas.tem(id) ? novas.cena() : [coins, records, graph, directory, safety, social][id]()
 function ready() {
+  if (novas.tem(id)) return novas.pronta()
   const [a, b, c] = s.picks,
     both = a >= 0 && b >= 0
   return [
@@ -2281,6 +2535,7 @@ function ready() {
 }
 // O que falta para o botão da ação, com o nome que está na tela.
 function falta() {
+  if (novas.tem(id)) return novas.falta()
   const [a, b] = s.picks,
     vaga = s.list.indexOf(null)
   if (!id) {
@@ -2322,18 +2577,27 @@ function falta() {
   return fala.grupo(root.querySelector('.arena'), (n) => s.picks[n] >= 0)
 }
 const action = () =>
-  id < 2 && r
-    ? 'Executar'
-    : id === 2 && r === 2
-      ? 'Retirar e conferir'
-      : id === 3 && r === 1
-        ? 'Guardar'
-        : id === 5 && r === 2
-          ? 'Combinar'
-          : 'Conferir'
+  novas.tem(id)
+    ? novas.acao()
+    : id < 2 && r
+      ? 'Executar'
+      : id === 2 && r === 2
+        ? 'Retirar e conferir'
+        : id === 3 && r === 1
+          ? 'Guardar'
+          : id === 5 && r === 2
+            ? 'Combinar'
+            : 'Conferir'
 const actionIcon = () =>
-  action() === 'Executar' ? 'play' : id === 3 && r === 1 ? 'cloud-upload' : 'check'
+  novas.tem(id)
+    ? novas.icone()
+    : action() === 'Executar'
+      ? 'play'
+      : id === 3 && r === 1
+        ? 'cloud-upload'
+        : 'check'
 function move(k, a, b) {
+  if (novas.tem(id)) return novas.mover(k, a, b)
   if (k === 'pick') {
     if (id === 5 && r === 2 && !a && s.picks[0] !== b) s.picks = [-1, -1, -1]
     s.picks[a] = b
@@ -2451,6 +2715,7 @@ function move(k, a, b) {
   if (k === 'login' || k === 'preview') s.tested = true
 }
 function check() {
+  if (novas.tem(id)) return novas.conferir()
   const [a, b, c] = s.picks
   const wrong = (n, x) => fail(x, 'pick:' + n + ':' + s.picks[n])
   if (id === 0) {
@@ -2570,6 +2835,7 @@ function check() {
   return c !== 0 ? wrong(2, msg.safe) : b === a ? win() : wrong(1, msg.debate)
 }
 function describe() {
+  if (novas.tem(id)) return novas.descrever()
   const selected = Array.from(root.querySelectorAll('.group button.on'))
     .map((b) => b.textContent)
     .join(' · ')

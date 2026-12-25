@@ -258,8 +258,11 @@ test.each([
   expect(enganosDoResultado(simulado, correcao)[0]).toBe('Para rever: questão 2')
 })
 
-test('a segunda prova é outra forma da mesma atividade e abre na mesma casca, em quatro trechos de cinco, com o jogo de cada questão', () => {
-  const publicacao = publicacaoDaFaixa('construtor')
+test.each([
+  'construtor',
+  'inventor',
+] as const)('a segunda prova do %s é outra forma da mesma atividade e abre na mesma casca, em quatro trechos de cinco, com o jogo de cada questão', (faixa) => {
+  const publicacao = publicacaoDaFaixa(faixa)
   expect(publicacao.variants.map(({ audience }) => audience)).toEqual([
     'home',
     'home',
@@ -267,7 +270,7 @@ test('a segunda prova é outra forma da mesma atividade e abre na mesma casca, e
   ])
   const aberta = tentativaDoSimulado(publicacao, { variante: 1 }).view()
   // O EF05CO011 tem três dígitos na BNCC: ele também diz a faixa e também some do tema.
-  expect(faixaDoSimulado(aberta.content)).toBe('construtor')
+  expect(faixaDoSimulado(aberta.content)).toBe(faixa)
   const simulado = lerSimulado(aberta.content)
   if (!simulado) throw Error('A segunda prova não abriu')
   // O nome da forma diz qual prova é.

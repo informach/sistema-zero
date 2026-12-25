@@ -93,6 +93,8 @@ export const rali = [
   'A foto em pacotes',
   'Revisão entre colegas',
   'Duas opiniões',
+  'Da entrada à saída',
+  'Conte a solução',
 ] as const
 export const orbita = [
   'Uma moeda só',
@@ -101,6 +103,8 @@ export const orbita = [
   'Pasta de produção',
   'Conta protegida',
   'A conversa saiu do rumo',
+  'Por dentro da internet',
+  'Duas tarefas ao mesmo tempo',
 ] as const
 export const horta = [
   'A chuva muda de fase',
@@ -109,6 +113,9 @@ export const horta = [
   'O caminho do aparelho',
   'Destino das peças',
   'Boletim da horta',
+  'Peças que se repetem',
+  'Termômetro da cidade',
+  'Senha forte, programa suspeito',
 ] as const
 export const festival = [
   'A fila do festival',

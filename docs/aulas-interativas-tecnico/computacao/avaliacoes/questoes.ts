@@ -1,12 +1,18 @@
 import {
   caixasDoRobo,
   chegadasNoEvento,
+  chuvaDeQuatroSemanas,
   contaPontos,
   type Desenho,
   desenhoComEndereco,
   doisCombinados,
+  doisPisos,
+  duasCopias,
+  duasMaquinas,
   duasRotinas,
   escadaDeSomas,
+  fichaDoJogador,
+  fichasDeLivros,
   filaPorTurno,
   graficoCortado,
   jeitosDeGuardar,
@@ -20,6 +26,7 @@ import {
   portaoComTempo,
   quinzeCodigos,
   redeComTempos,
+  redeDaCasa,
   roboEPorta,
   roboRepete,
   semSistema,
@@ -821,7 +828,6 @@ export const questoes = {
   inventor: [
     {
       codigo: 'EF06CO02',
-      outras: ['EF06CO05'],
       tema: 'Contar com uma condição',
       enunciado:
         'Um programa recebe os pontos 2, 7, 4 e 9. A conta começa em 0 e aumenta 1 cada vez que o ponto é maior que 5. O que ele mostra no fim?',
@@ -843,7 +849,6 @@ export const questoes = {
     },
     {
       codigo: 'EF07CO02',
-      outras: ['EF06CO03'],
       tema: 'Achar o erro do limite',
       enunciado:
         'Um programa deve mostrar os números de 1 a 5. Ele começa em 1, mostra o número e soma 1. Repete enquanto o número for menor que 5. O 5 não apareceu. O que mudar?',
@@ -901,27 +906,27 @@ export const questoes = {
     },
     {
       codigo: 'EF06CO06',
-      outras: ['EF07CO05', 'EF06CO04'],
       tema: 'Uma rotina para vários casos',
       enunciado:
-        'Um jogo usa a rotina “desenhar janela” em 6 casas. A rotina sempre desenha 2 por 3. Agora cada casa precisa de uma janela de tamanho diferente. O que mudar?',
-      certa: 'Fazer a rotina receber a largura e a altura',
+        'Um programa pinta um piso com 3 fileiras de 4 peças. Outro pinta um piso com 5 fileiras de 6 peças. O resto dos dois é igual. Como fazer um programa só, que sirva para qualquer piso?',
+      certa: 'Pedir quantas fileiras e quantas peças em cada uma',
       erradas: [
         [
-          'Fazer 6 cópias da rotina, uma por tamanho',
-          'Funciona hoje. Mas cada conserto teria de ser feito 6 vezes.',
+          'Guardar um programa para cada tamanho de piso',
+          'Sempre pode aparecer um tamanho novo, e faltaria mais um programa.',
         ],
         [
-          'Trocar o 2 e o 3 por números maiores',
-          'Todas as janelas mudam juntas e continuam iguais entre si.',
+          'Pintar sempre 5 fileiras com 6 peças em cada uma',
+          'No piso menor, sobrariam fileiras e peças.',
         ],
         [
-          'Desenhar cada janela sem usar a rotina',
-          'O mesmo desenho seria refeito em cada casa, e a rotina ficaria sem uso.',
+          'Pedir só o total de peças do piso',
+          'Com 12 peças, o piso pode ter 3 fileiras de 4 ou 2 fileiras de 6. Falta saber a forma.',
         ],
       ],
       comoPensar:
-        'O que muda de uma casa para outra vira um valor que a rotina recebe. O jeito de desenhar fica num lugar só.',
+        'O que muda de um piso para outro vira um valor que o programa recebe. O jeito de pintar fica num lugar só.',
+      desenho: doisPisos,
     },
     {
       codigo: 'EF07CO07',
@@ -1009,6 +1014,252 @@ export const questoes = {
       ],
       comoPensar:
         'Consertar aproveita quase tudo o que já foi fabricado. A bateria velha vai para a coleta de eletrônicos.',
+    },
+    {
+      codigo: 'EF06CO01',
+      tema: 'O tipo de cada dado',
+      enunciado:
+        'O jogo guarda quatro dados de cada jogador: código 0042, pontos 120, vidas 3 e “passou de fase”: sim. Qual deles parece número, mas deve ser guardado como texto?',
+      certa: 'O código, que só identifica o jogador',
+      erradas: [
+        [
+          'Os pontos, porque mudam durante a partida',
+          'Os pontos mudam com contas de somar. Por isso eles são guardados como número.',
+        ],
+        [
+          'As vidas, porque são sempre um número pequeno',
+          'Ser pequeno não muda o tipo. Perder uma vida é uma conta: 3 menos 1.',
+        ],
+        [
+          '“Passou de fase”, porque só pode ser sim ou não',
+          'Esse dado nem parece número. Ele tem um tipo próprio: sim ou não.',
+        ],
+      ],
+      comoPensar:
+        'Número serve para fazer conta. Ninguém soma códigos, e o 0042 guardado como número viraria 42.',
+      desenho: fichaDoJogador,
+    },
+    {
+      codigo: 'EF06CO05',
+      tema: 'O que entra e o que sai',
+      enunciado:
+        'Um programa responde se a turma cabe no ônibus. Quem usa digita quantos alunos vão e quantos lugares o ônibus tem. O que entra e o que sai?',
+      certa: 'Entram dois números e sai “sim” ou “não”',
+      erradas: [
+        [
+          'Entra “sim” ou “não” e saem dois números',
+          'Está trocado. Os números chegam antes, e a resposta aparece depois da comparação.',
+        ],
+        [
+          'Entram dois números e sai quantos ônibus faltam',
+          'O programa só compara alunos e lugares. Ele não conta ônibus.',
+        ],
+        [
+          'Entra só o número de alunos e sai “sim” ou “não”',
+          'Sem o número de lugares, não há com o que comparar.',
+        ],
+      ],
+      comoPensar:
+        'Entrada é o que o programa recebe: dois números. Saída é o que ele responde: se cabe, sim ou não.',
+    },
+    {
+      codigo: 'EF06CO03',
+      tema: 'Explicar a solução',
+      enunciado:
+        'Debinha quer somar só os pontos das rodadas 1, 3 e 5. Qual explicação um colega consegue seguir sem perguntar nada?',
+      certa: 'Comece em 0, some os pontos das rodadas 1, 3 e 5 e mostre o total',
+      erradas: [
+        [
+          'Olhe todas as rodadas com calma, some os pontos certos e mostre o total',
+          'Quem lê não sabe quais são os pontos certos. Faltou dizer as rodadas.',
+        ],
+        [
+          'Comece em 0, some 1, 3 e 5 e mostre o total no fim',
+          'Assim a conta soma o número das rodadas, e não os pontos. Daria sempre 9.',
+        ],
+        [
+          'Comece em 0 e some os pontos das rodadas 1, 3 e 5, uma de cada vez',
+          'A conta é feita, mas ninguém vê o resultado. Faltou mostrar o total.',
+        ],
+      ],
+      comoPensar:
+        'Uma explicação completa diz de onde começar, o que somar e o que mostrar no fim.',
+    },
+    {
+      codigo: 'EF06CO08',
+      tema: 'A versão mais nova',
+      enunciado:
+        'Dedé tem duas cópias do arquivo mapa.txt. A tabela mostra os dados de cada uma. Ele quer continuar da versão mais nova. Qual deve abrir?',
+      certa: 'A do tablet, que foi alterada por último',
+      erradas: [
+        [
+          'A da nuvem, que tem o tamanho maior',
+          'Maior não quer dizer mais nova. A cópia da nuvem é de 3 de maio.',
+        ],
+        [
+          'A da nuvem, porque lá fica sempre a mais nova',
+          'A cópia da nuvem só muda quando alguém envia de novo. Essa parou em 3 de maio.',
+        ],
+        [
+          'Qualquer uma, porque o nome é igual',
+          'O nome é igual, mas a data e o tamanho mostram que as duas são diferentes.',
+        ],
+      ],
+      comoPensar: 'A data diz quando cada cópia mudou. O dia 8 de maio vem depois do dia 3.',
+      desenho: duasCopias,
+    },
+    {
+      codigo: 'EF07CO01',
+      tema: 'A ficha certa na lista',
+      enunciado:
+        'A biblioteca guarda os livros nesta lista de fichas. Dedé quer mudar o lugar do livro “O Mapa” que está na estante 5. Como o programa acha a ficha certa?',
+      certa: 'Procurando o código L19',
+      erradas: [
+        [
+          'Procurando o título “O Mapa”',
+          'Duas fichas têm esse título. O programa pararia na primeira, a da estante 2.',
+        ],
+        [
+          'Indo sempre para a posição 2',
+          'Hoje ela está ali. Se entrar um livro novo antes, a posição muda.',
+        ],
+        [
+          'Mudando a estante em todas as fichas',
+          'O livro “Marés” e o outro “O Mapa” também sairiam do lugar.',
+        ],
+      ],
+      comoPensar:
+        'O código é diferente em cada ficha. Com ele, o programa acha uma só, mesmo com títulos iguais.',
+      desenho: fichasDeLivros,
+    },
+    {
+      codigo: 'EF69CO10',
+      tema: 'O caminho na internet',
+      enunciado:
+        'Em casa, nenhum site abre: nem no tablet, nem no computador. Mas os dois ainda trocam arquivos entre si, passando pelo roteador. Onde procurar a falha?',
+      certa: 'Na ligação da casa com o provedor',
+      erradas: [
+        ['No tablet', 'O computador tem o mesmo problema. A falha não é de um aparelho só.'],
+        [
+          'No servidor de um dos sites',
+          'Um servidor parado derruba o site dele. Aqui nenhum site abre.',
+        ],
+        [
+          'Na ligação dos aparelhos com o roteador',
+          'Os arquivos ainda passam por ele. Essa parte está funcionando.',
+        ],
+      ],
+      comoPensar:
+        'O que ainda funciona ajuda a achar a falha: dentro de casa a rede funciona. O problema está na saída para a internet.',
+      desenho: redeDaCasa,
+    },
+    {
+      codigo: 'EF06CO04',
+      tema: 'Dividir em partes',
+      enunciado:
+        'Um jogo tem três partes separadas: mover o carrinho, contar os pontos e tocar os sons. O carrinho anda, os sons tocam, mas o placar soma errado. O que fazer?',
+      certa: 'Consertar e testar só a parte que conta os pontos',
+      erradas: [
+        [
+          'Refazer as três partes desde o começo',
+          'Duas partes já funcionam. Refazer tudo dá trabalho e pode criar erros novos.',
+        ],
+        [
+          'Juntar as três partes em uma só e testar de novo',
+          'Tudo junto, fica mais difícil saber onde está o erro do placar.',
+        ],
+        [
+          'Desligar a parte dos sons e testar de novo',
+          'O som não mexe no placar. A soma continuaria errada.',
+        ],
+      ],
+      comoPensar:
+        'Com o problema dividido em partes, dá para testar uma de cada vez. O erro está só na parte dos pontos.',
+    },
+    {
+      codigo: 'EF07CO05',
+      tema: 'Reaproveitar uma parte pronta',
+      enunciado:
+        'Dedé fez a parte “contar pontos” e já testou. Ela recebe o valor em que a conta começa. No jogo de Debinha, a conta começa em 10. O que ela faz?',
+      certa: 'Usa a parte de Dedé e informa o valor 10',
+      erradas: [
+        [
+          'Copia os passos e escreve o 10 na cópia',
+          'Funciona hoje. Mas, se acharem um erro, terão de consertar nas duas cópias.',
+        ],
+        [
+          'Escreve outra parte para contar, desde o começo',
+          'Ela teria de fazer e testar de novo o que já está pronto.',
+        ],
+        [
+          'Pede para Dedé trocar o começo da parte dele por 10',
+          'O jogo de Dedé também usa essa parte e passaria a contar errado.',
+        ],
+      ],
+      comoPensar:
+        'A parte pronta recebe o valor do começo. Cada jogo informa o seu, e os passos ficam num lugar só.',
+    },
+    {
+      codigo: 'EF69CO09',
+      tema: 'Trabalhar ao mesmo tempo',
+      enunciado:
+        'Duas máquinas preparam 8 fotos, 4 em cada uma. Cada foto leva 3 segundos, e as duas começam juntas. No fim, uma só máquina junta tudo em 2 segundos. Em quanto tempo o álbum fica pronto?',
+      certa: '14 segundos',
+      erradas: [
+        ['26 segundos', 'Essa é a conta de uma máquina sozinha: 8 vezes 3, mais 2.'],
+        ['12 segundos', 'Faltou juntar as fotos. Essa parte só começa quando as duas terminam.'],
+        ['13 segundos', 'Metade de 26 não serve. Juntar as fotos é trabalho de uma máquina só.'],
+      ],
+      comoPensar:
+        'As duas trabalham ao mesmo tempo: 4 vezes 3 são 12 segundos. Depois, mais 2 para juntar. São 14.',
+      desenho: duasMaquinas,
+    },
+    {
+      codigo: 'EF07CO03',
+      tema: 'Escolher o que guardar',
+      enunciado:
+        'O gráfico mostra a chuva de quatro semanas. O programa deve avisar quando a média for menor que 20 e dizer em que semana choveu mais. O que ele precisa guardar?',
+      certa: 'Uma lista com as quatro medidas',
+      erradas: [
+        [
+          'Só a soma das quatro medidas',
+          'Com a soma, 72, dá para achar a média. Mas não dá para dizer em que semana choveu mais.',
+        ],
+        [
+          'Só a maior das quatro medidas',
+          'Ela diz quanto choveu na semana mais chuvosa. Falta o resto para calcular a média.',
+        ],
+        [
+          'Só a medida da última semana',
+          'Com uma medida, não há média nem comparação entre as semanas.',
+        ],
+      ],
+      comoPensar:
+        'Com a lista, o programa soma 72, divide por 4 e acha 18: o aviso liga. Ele também acha o 30 na semana 2.',
+      desenho: chuvaDeQuatroSemanas,
+    },
+    {
+      codigo: 'EF07CO11',
+      tema: 'Publicar para todos',
+      enunciado:
+        'Dedé fez um vídeo sobre a horta com números que pegou de um site. Uma colega surda vai assistir. O que falta antes de publicar?',
+      certa: 'Legenda nas falas e o nome do site dos números',
+      erradas: [
+        [
+          'Música de fundo e o nome do site dos números',
+          'O nome do site está certo. Mas a música não ajuda quem não ouve.',
+        ],
+        [
+          'Legenda nas falas e mais efeitos nas imagens',
+          'A legenda ajuda. Mas ninguém fica sabendo de onde vieram os números.',
+        ],
+        [
+          'Letras maiores no título e uma cor mais forte',
+          'Muda a aparência. As falas e a origem dos números continuam faltando.',
+        ],
+      ],
+      comoPensar:
+        'Com a legenda, quem não ouve acompanha as falas. Com o nome do site, quem assiste pode conferir os números.',
     },
   ],
   arquiteto: [

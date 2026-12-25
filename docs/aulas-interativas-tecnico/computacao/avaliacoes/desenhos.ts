@@ -661,6 +661,230 @@ export const pacotesDaFoto = desenho(
   texto(395, 266, 'último', 20, 'teal'),
 )
 
+export const doisPisos = desenho(
+  'Os dois pisos',
+  'À esquerda, um piso com 3 fileiras de 4 peças. À direita, um piso com 5 fileiras de 6 peças.',
+  [0, 1, 2].flatMap((l) => [0, 1, 2, 3].map((c) => caixa(40 + c * 34, 90 + l * 34, 34, 34))),
+  [0, 1, 2, 3, 4].flatMap((l) =>
+    [0, 1, 2, 3, 4, 5].map((c) => caixa(280 + c * 34, 56 + l * 34, 34, 34, 'blue')),
+  ),
+  noMeio(108, 260, '3 fileiras de 4', 22, 'teal'),
+  noMeio(382, 260, '5 fileiras de 6', 22, 'blue'),
+)
+export const fichaDoJogador = desenho(
+  'A ficha do jogador',
+  'Código, 0042. Pontos, 120. Vidas, 3. Passou de fase, sim.',
+  tabela(60, 30, [230, 170], 48, [
+    ['dado', 'valor'],
+    ['código', '0042'],
+    ['pontos', '120'],
+    ['vidas', '3'],
+    ['passou de fase', 'sim'],
+  ]),
+)
+export const duasCopias = desenho(
+  'As duas cópias de mapa.txt',
+  'Cópia do tablet: alterada em 8 de maio, com 2 KB. Cópia da nuvem: alterada em 3 de maio, com 5 KB.',
+  noMeio(260, 50, 'mapa.txt', 28, 'violet'),
+  tabela(30, 90, [150, 170, 140], 54, [
+    ['onde está', 'alterado em', 'tamanho'],
+    ['tablet', '8 de maio', '2 KB'],
+    ['nuvem', '3 de maio', '5 KB'],
+  ]),
+)
+export const fichasDeLivros = desenho(
+  'A lista de fichas',
+  'Posição 1: código L07, O Mapa, estante 2. Posição 2: código L19, O Mapa, estante 5. Posição 3: código L12, Marés, estante 4.',
+  tabela(20, 50, [110, 110, 140, 120], 50, [
+    ['posição', 'código', 'título', 'estante'],
+    ['1', 'L07', 'O Mapa', '2'],
+    ['2', 'L19', 'O Mapa', '5'],
+    ['3', 'L12', 'Marés', '4'],
+  ]),
+)
+export const redeDaCasa = desenho(
+  'A rede da casa',
+  'Dentro da casa, o tablet e o computador se ligam ao roteador. O roteador se liga ao provedor, e o provedor se liga aos sites.',
+  caixa(4, 30, 300, 232, 'violet'),
+  texto(16, 60, 'Casa', 22, 'violet'),
+  linha([
+    [150, 110],
+    [180, 150],
+  ]),
+  linha([
+    [150, 210],
+    [180, 170],
+  ]),
+  linha([
+    [296, 160],
+    [318, 160],
+  ]),
+  linha([
+    [434, 160],
+    [452, 160],
+  ]),
+  caixa(12, 82, 138, 56, 'blue', false),
+  noMeio(81, 110, 'Tablet', 20, 'paper'),
+  caixa(12, 182, 138, 56, 'blue', false),
+  noMeio(76, 210, 'Computador', 20, 'paper'),
+  caixa(180, 132, 116, 56, 'teal', false),
+  noMeio(238, 160, 'Roteador', 20, 'paper'),
+  caixa(318, 132, 116, 56, 'amber', false),
+  noMeio(376, 160, 'Provedor', 20, 'paper'),
+  caixa(452, 132, 66, 56, 'ink', false),
+  noMeio(485, 160, 'Sites', 20, 'paper'),
+)
+/** Várias máquinas com trabalhos iguais e, no fim, um trabalho de uma máquina só. */
+const maquinasJuntas = (
+  title: string,
+  description: string,
+  nomes: readonly string[],
+  cada: readonly [quantos: number, tempo: string],
+  fim: readonly [nome: string, tempo: string],
+) => {
+  const alto = 200 / nomes.length
+  const largura = 210 / cada[0]
+  return desenho(
+    title,
+    description,
+    nomes.flatMap((nome, m) => [
+      noMeio(66, 50 + (m + 0.5) * alto, nome, 20, 'blue'),
+      ...Array.from({ length: cada[0] }, (_, i) => [
+        caixa(136 + i * largura, 54 + m * alto, largura - 4, alto - 8, 'blue'),
+        noMeio(134 + (i + 0.5) * largura, 50 + (m + 0.5) * alto, cada[1], 20),
+      ]).flat(),
+    ]),
+    seta([352, 150], [378, 150]),
+    caixa(384, 100, 124, 100, 'violet'),
+    noMeio(446, 132, fim[0], 20, 'violet'),
+    noMeio(446, 168, fim[1], 20),
+  )
+}
+export const duasMaquinas = maquinasJuntas(
+  'As duas máquinas',
+  'A máquina A faz 4 fotos e a máquina B faz 4 fotos, ao mesmo tempo. Cada foto leva 3 segundos. Depois, uma máquina junta as fotos em 2 segundos.',
+  ['Máquina A', 'Máquina B'],
+  [4, '3 s'],
+  ['juntar', '2 s'],
+)
+/** Uma coluna por semana, com o valor em cima. */
+const semanas = (
+  title: string,
+  description: string,
+  valores: readonly number[],
+  porUnidade: number,
+  color: Cor,
+) =>
+  desenho(
+    title,
+    description,
+    noMeio(260, 24, title, 22, color),
+    valores.flatMap((valor, i) => [
+      caixa(45 + i * 118, 250 - valor * porUnidade, 76, valor * porUnidade, color, false),
+      noMeio(83 + i * 118, 232 - valor * porUnidade, String(valor), 24),
+      noMeio(83 + i * 118, 270, 'semana ' + (i + 1), 20),
+    ]),
+    linha([
+      [20, 250],
+      [500, 250],
+    ]),
+  )
+export const chuvaDeQuatroSemanas = semanas(
+  'Chuva, em milímetros',
+  'Semana 1, 10 milímetros. Semana 2, 30 milímetros. Semana 3, 12 milímetros. Semana 4, 20 milímetros.',
+  [10, 30, 12, 20],
+  5.5,
+  'blue',
+)
+
+// A segunda prova do Inventor.
+export const contaTemperaturas = desenho(
+  'O programa',
+  'Conta começa em 0. Para cada temperatura da lista 18, 25, 21, 31, 22: se a temperatura for menor que 24, soma 1 na conta. No fim, mostra a conta.',
+  programa(28, [
+    [0, 'conta começa em 0', 'violet'],
+    [0, 'para cada uma de 18, 25, 21, 31, 22', 'blue'],
+    [1, 'se for menor que 24', 'amber'],
+    [2, 'conta aumenta 1', 'teal'],
+    [0, 'mostrar conta', 'violet'],
+  ]),
+)
+export const contagemDoFoguete = desenho(
+  'O programa',
+  'Número começa em 10. Repetir enquanto o número for maior que 1. Dentro da repetição: mostrar o número e tirar 1 do número.',
+  programa(50, [
+    [0, 'número começa em 10', 'violet'],
+    [0, 'repetir enquanto número maior que 1', 'blue'],
+    [1, 'mostrar número', 'teal'],
+    [1, 'número diminui 1', 'teal'],
+  ]),
+)
+export const mapaDeCinco = desenho(
+  'O mapa de ligações',
+  'Os pontos são A, B, C, D e E. Há ligações entre A e B, B e C, C e D, D e E, E e A, B e E.',
+  ligacoes({ A: [70, 150], B: [220, 60], C: [440, 70], D: [440, 235], E: [220, 240] }, [
+    ['A', 'B'],
+    ['B', 'C'],
+    ['C', 'D'],
+    ['D', 'E'],
+    ['E', 'A'],
+    ['B', 'E'],
+  ]),
+)
+export const pacotesDoAudio = desenho(
+  'Os pacotes que chegaram',
+  'O áudio foi dividido em 6 pacotes. Chegaram, nesta ordem, os pacotes 2, 6, 1, 3, 3 e 5.',
+  texto(24, 60, 'Áudio em 6 pacotes. Chegaram:', 24),
+  ['2', '6', '1', '3', '3', '5'].flatMap((n, i) => [
+    caixa(24 + i * 80, 104, 70, 76, 'blue', false),
+    noMeio(59 + i * 80, 142, n, 38, 'paper'),
+  ]),
+  seta([30, 230], [480, 230], 'teal'),
+  texto(30, 266, 'primeiro', 20, 'teal'),
+  texto(415, 266, 'último', 20, 'teal'),
+)
+export const duasEscadas = desenho(
+  'As duas escadas',
+  'À esquerda, uma escada de 5 degraus. À direita, uma escada de 8 degraus.',
+  [0, 1, 2, 3, 4].map((i) => caixa(40 + i * 32, 206 - i * 22, 32, 22 + i * 22, 'teal')),
+  [0, 1, 2, 3, 4, 5, 6, 7].map((i) => caixa(260 + i * 28, 206 - i * 22, 28, 22 + i * 22, 'blue')),
+  noMeio(120, 260, '5 degraus', 22, 'teal'),
+  noMeio(372, 260, '8 degraus', 22, 'blue'),
+)
+export const versoesDaMusica = desenho(
+  'As versões da música',
+  'Versão 1: alterada em 10 de junho, com 40 MB. Versão 2: alterada em 14 de junho, com 42 MB.',
+  tabela(30, 70, [140, 180, 140], 54, [
+    ['versão', 'alterada em', 'tamanho'],
+    ['1', '10 de junho', '40 MB'],
+    ['2', '14 de junho', '42 MB'],
+  ]),
+)
+export const fichasDoCampeonato = desenho(
+  'As fichas do campeonato',
+  'Código C2, Debinha, 14 pontos. Código C5, Dedé, 0 pontos. Código C7, Zappy, 9 pontos.',
+  tabela(40, 50, [130, 180, 130], 50, [
+    ['código', 'nome', 'pontos'],
+    ['C2', 'Debinha', '14'],
+    ['C5', 'Dedé', '0'],
+    ['C7', 'Zappy', '9'],
+  ]),
+)
+export const tresMaquinas = maquinasJuntas(
+  'As três máquinas',
+  'As máquinas A, B e C corrigem 3 provas cada uma, ao mesmo tempo. Cada prova leva 2 minutos. Depois, uma máquina soma as notas em 1 minuto.',
+  ['Máquina A', 'Máquina B', 'Máquina C'],
+  [3, '2 min'],
+  ['somar', '1 min'],
+)
+export const alturasDaPlanta = semanas(
+  'Altura da planta, em centímetros',
+  'Semana 1, 4 centímetros. Semana 2, 7 centímetros. Semana 3, 9 centímetros. Semana 4, 15 centímetros.',
+  [4, 7, 9, 15],
+  12,
+  'green',
+)
+
 // ── Arquiteto ──
 export const escadaDeSomas = desenho(
   'A função soma',

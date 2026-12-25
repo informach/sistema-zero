@@ -11,6 +11,7 @@ import {
   ActivityManifestSchema,
   materializeActivityManifestContent,
 } from '../../../../../packages/core/src/activity-manifests'
+import { respostasDaRodada } from './rodadas'
 
 const key = 'computacao-inventor-intermediario'
 const sourceNamespace = 'informach.computacao'
@@ -46,6 +47,16 @@ const temas = [
     'pc-logica-decisoes',
     'Reconhecer o cyberbullying, apoiar a pessoa em particular e justificar no caso simulado como buscar ajuda sem ampliar a exposição.',
   ],
+  [
+    'internet',
+    'pc-codigos-maquinas',
+    'Seguir um pedido do aparelho ao servidor, corrigir um endereço errado e usar testes para achar a parte da internet que falhou.',
+  ],
+  [
+    'paralelo',
+    'pc-logica-decisoes',
+    'Comparar o tempo de uma e de duas máquinas, prever a espera por uma impressora dividida e juntar as partes de um vídeo.',
+  ],
 ] as const
 function interaction(i: number, j: number, row: string[]) {
   const [title, prompt, hint, explanation] = row
@@ -66,6 +77,8 @@ function interaction(i: number, j: number, row: string[]) {
       },
     }
   }
+  const nova = respostasDaRodada(games[i]!, j)
+  if (nova) return choice(nova.certa, nova.opcoes)
   switch (i) {
     case 0:
       if (!j)

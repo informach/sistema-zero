@@ -40,7 +40,7 @@ const items = games.map((g) => ({
   learningArea: 'computacao',
   publishedAt: new Date().toISOString(),
 }))
-test('a Missão Órbita exige as seis atividades, a área, a faixa e as variantes do intermediário', () => {
+test('a Missão Órbita exige as oito atividades, a área, a faixa e as variantes do intermediário', () => {
   expect(mapaDeComputacao(items)).toBe('inventor-intermediario')
   expect(ordemDosJogos([...items].reverse())).toEqual(items)
   expect(ordemDosJogos(items.slice(1))).toBeNull()
@@ -48,10 +48,10 @@ test('a Missão Órbita exige as seis atividades, a área, a faixa e as variante
   expect(ordemDosJogos(items.map((a) => ({ ...a, variants: [] })))).toBeNull()
   expect(ordemDosJogos(items.map((a) => ({ ...a, learningArea: 'matematica' })))).toBeNull()
 })
-test('as 18 rodadas e suas evidências correspondem ao roteiro e às sete habilidades do nível', () => {
+test('as 24 rodadas e suas evidências correspondem ao roteiro e às nove habilidades do nível', () => {
   const map = JSON.parse(readFileSync(resolve(dir, 'mapa-intermediario.json'), 'utf8'))
   expect(map.biblioteca).toBe('computacao-inventor-intermediario')
-  expect(map.paradas).toHaveLength(6)
+  expect(map.paradas).toHaveLength(8)
   expect(games.map((g) => g.title)).toEqual([...orbita])
   for (const [i, g] of games.entries()) {
     const game = roteiro.games[i]!
@@ -77,14 +77,21 @@ test('as 18 rodadas e suas evidências correspondem ao roteiro e às sete habili
     'EF07CO04',
     'EF07CO07',
     'EF07CO09',
+    'EF69CO09',
+    'EF69CO10',
   ])
 })
 const js = readFileSync(
   resolve(import.meta.dirname, '../public/computacao-inventor/intermediario/jogos.js'),
   'utf8',
 )
+const rodadas = readFileSync(
+  resolve(import.meta.dirname, '../public/computacao-comum/rodadas.js'),
+  'utf8',
+)
 const encode = runInNewContext(
-  js.slice(js.indexOf('function answer('), js.indexOf('let pending')) + ';answer',
+  rodadas + js.slice(js.indexOf('function answer('), js.indexOf('let pending')) + ';answer',
+  { games: roteiro.games },
 ) as (i: number, j: number, state: object) => string | string[]
 function verify(i: number, j: number, state: object, variant = 0) {
   const g = games[i]!,
@@ -113,6 +120,8 @@ const plays = [
     { tested: true, picks: [1, 1] },
   ],
   [{ list: [2, 1] }, { tested: true, picks: [0, 0] }, { picks: [1, 1, 0] }],
+  [{ list: [2, 4, 0, 3] }, { picks: [1, 1] }, { picks: [3] }],
+  [{ picks: [1, 0] }, { picks: [0, 2] }, { list: [1, 4, 0, 3] }],
 ]
 const mistakes = [
   [{ sel: 1, picks: [0] }, { list: [2, 0, 4], picks: [2] }, { picks: [2] }],
@@ -129,6 +138,8 @@ const mistakes = [
     { tested: true, picks: [0, 1] },
   ],
   [{ list: [1, 3] }, { tested: true, picks: [1, 0] }, { picks: [0, 0, 1] }],
+  [{ list: [2, 4, 1, 3] }, { picks: [0, 1] }, { picks: [2] }],
+  [{ picks: [1, 1] }, { picks: [1, 2] }, { list: [1, 2, 0, 3] }],
 ]
 test('o Core distingue as respostas e as alternativas válidas, sem enviar notas pessoais', () => {
   for (const [i, rounds] of plays.entries()) {
@@ -148,7 +159,7 @@ test('o Core distingue as respostas e as alternativas válidas, sem enviar notas
   for (const senha of [0, 2])
     expect(verify(4, 1, { sessions: [true, false], factor: true, picks: [senha] })).toBe('not_yet')
 })
-test('as estrelas das seis atividades voltam pela tentativa mesmo sem rascunho local', async () => {
+test('as estrelas das oito atividades voltam pela tentativa mesmo sem rascunho local', async () => {
   for (const game of plays.keys())
     for (const count of [1, 2, 3]) {
       const item = items[game]!,
@@ -209,7 +220,7 @@ test('as estrelas das seis atividades voltam pela tentativa mesmo sem rascunho l
     }
 })
 
-test('o painel associa as evidências das sete habilidades ao intermediário', () => {
+test('o painel associa as evidências das nove habilidades ao intermediário', () => {
   const panel = readFileSync(
     resolve(import.meta.dirname, '../public/computacao-explorador/bncc.html'),
     'utf8',

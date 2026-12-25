@@ -38,12 +38,13 @@ export function abrirTela(faixa: Faixa, nivel: Nivel, inicio: { stars?: number; 
   const icons =
     faixa === 'realizador' ? {} : JSON.parse(ler(local + 'icons.json').replace(/^\uFEFF/, ''))
   const fala = ler('computacao-comum/fala.js')
+  const rodadas = faixa === 'inventor' ? ler('computacao-comum/rodadas.js') : ''
   const ilhas = faixa === 'faisca' ? ler(base + 'ilhas.js') : ''
   const jogos = ler((faixa === 'realizador' ? base : local) + 'jogos.js')
   const page = document.implementation.createHTMLDocument()
   page.body.innerHTML = '<main></main><dialog></dialog>'
   Object.assign(page, { fonts: { ready: Promise.resolve() } })
-  const falas = new Set<string>(textosDoJogo(fala, ilhas, jogos))
+  const falas = new Set<string>(textosDoJogo(fala, rodadas, ilhas, jogos))
   JSON.stringify(roteiro, (_, v) => {
     if (typeof v === 'string') falas.add(v)
     return v
@@ -63,7 +64,7 @@ export function abrirTela(faixa: Faixa, nivel: Nivel, inicio: { stars?: number; 
     innerWidth: 1280,
     innerHeight: 800,
   }
-  runInNewContext(`(()=>{${fala}\n${ilhas}\n${jogos}\n})()`, {
+  runInNewContext(`(()=>{${fala}\n${rodadas}\n${ilhas}\n${jogos}\n})()`, {
     ...janela,
     window: janela,
     document: page,

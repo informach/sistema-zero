@@ -11,6 +11,7 @@ import {
   ActivityManifestSchema,
   materializeActivityManifestContent,
 } from '../../../../../packages/core/src/activity-manifests'
+import { respostasDaRodada } from './rodadas'
 
 const key = 'computacao-inventor-basico'
 const sourceNamespace = 'informach.computacao'
@@ -35,6 +36,16 @@ const temas = [
     'opinioes',
     'pc-logica-decisoes',
     'Reconhecer razões diferentes, defender uma posição sem ataque e testar se a chegada preserva a leitura do placar.',
+  ],
+  [
+    'entrada-saida',
+    'pc-dados-organizados',
+    'Separar entradas e saídas de um problema, descobrir por testes a regra de uma máquina e corrigir o tipo de um dado.',
+  ],
+  [
+    'solucao',
+    'pc-algoritmos-sequencia',
+    'Descrever uma solução com precisão: ordenar os passos, completar o que falta e escolher a explicação que serve para qualquer quantidade.',
   ],
 ] as const
 function interaction(i: number, j: number, row: string[]) {
@@ -66,6 +77,8 @@ function interaction(i: number, j: number, row: string[]) {
   const exact = (labels: Record<string, string>, sequence: string[]) =>
     order(labels, { mode: 'exact', order: sequence })
 
+  const nova = respostasDaRodada(games[i]!, j)
+  if (nova) return choice(nova.certa, nova.opcoes)
   switch (i) {
     case 0:
       if (!j)

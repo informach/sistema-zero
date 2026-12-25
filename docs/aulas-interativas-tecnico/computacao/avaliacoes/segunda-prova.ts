@@ -1,12 +1,21 @@
 import {
+  alturasDaPlanta,
+  contagemDoFoguete,
+  contaTemperaturas,
+  duasEscadas,
   duasTabelas,
+  fichasDoCampeonato,
   fichasDoRobo,
   fotoNoComputador,
   jeitosDeGuardar,
+  mapaDeCinco,
   mapaDoZoologico,
+  pacotesDoAudio,
   tarefasDoJornal,
   telaDoX,
+  tresMaquinas,
   trilhasDoParque,
+  versoesDaMusica,
   voltasComPalmas,
 } from './desenhos'
 import type { Questao } from './questoes'
@@ -443,6 +452,457 @@ export const segundaProva = {
       ],
       comoPensar:
         'Uma boa busca junta o que você quer (receita), de quê (suco de manga) e o detalhe importante (sem açúcar).',
+    },
+  ],
+  inventor: [
+    {
+      codigo: 'EF06CO02',
+      tema: 'Contar com uma condição',
+      enunciado:
+        'Um programa recebe as temperaturas 18, 25, 21, 31 e 22. A conta começa em 0 e aumenta 1 cada vez que a temperatura é menor que 24. O que ele mostra no fim?',
+      certa: '3, a quantidade de temperaturas menores que 24',
+      erradas: [
+        [
+          '61, a soma de 18, 21 e 22',
+          'A conta aumenta 1 por vez. Ela não soma o valor das temperaturas.',
+        ],
+        [
+          '5, a quantidade de temperaturas da lista',
+          'O 25 e o 31 não passam na condição. Eles ficam de fora.',
+        ],
+        [
+          '18, a menor temperatura da lista',
+          'O programa não guarda as temperaturas. Ele conta quantas vezes a condição valeu.',
+        ],
+      ],
+      comoPensar: 'São menores que 24: 18, 21 e 22. A conta aumenta três vezes e sai o número 3.',
+      desenho: contaTemperaturas,
+    },
+    {
+      codigo: 'EF07CO02',
+      tema: 'Achar o erro do limite',
+      enunciado:
+        'Um programa deve mostrar os números de 10 até 1, como na largada de um foguete. Ele começa em 10, mostra o número e tira 1. Repete enquanto o número for maior que 1. O 1 não apareceu. O que mudar?',
+      certa: 'Repetir enquanto o número for maior que 0',
+      erradas: [
+        [
+          'Começar em 11, com a mesma repetição',
+          'Aparece o 11, mas a repetição ainda para antes do 1.',
+        ],
+        [
+          'Repetir enquanto o número for maior que 2',
+          'A repetição para ainda mais cedo: o 2 também some.',
+        ],
+        ['Tirar 2 em cada volta', 'Assim aparecem 10, 8, 6, 4 e 2. O 1 continua de fora.'],
+      ],
+      comoPensar:
+        'O erro está na hora de parar: com “maior que 1”, o 1 fica de fora. Com “maior que 0”, ele entra e o 0 não.',
+      desenho: contagemDoFoguete,
+    },
+    {
+      codigo: 'EF07CO04',
+      tema: 'Caminho com menos paradas',
+      enunciado:
+        'No mapa, há ligações entre A e B, B e C, C e D, D e E, E e A, B e E. Todas servem nos dois sentidos. Qual caminho vai de C até A com menos paradas no meio?',
+      certa: 'C, B, A',
+      erradas: [
+        [
+          'C, D, E, A',
+          'Esse caminho existe, mas tem duas paradas no meio: D e E. Por B, há só uma.',
+        ],
+        ['C, A', 'Não há ligação direta entre C e A.'],
+        ['C, E, A', 'Não há ligação entre C e E.'],
+      ],
+      comoPensar: 'Saindo de C, dá para ir a B ou a D. Por B, a próxima ligação já chega a A.',
+      desenho: mapaDeCinco,
+    },
+    {
+      codigo: 'EF06CO07',
+      outras: ['EF07CO06'],
+      tema: 'Pacotes e o combinado do OK',
+      enunciado:
+        'Um áudio foi enviado em 6 pacotes numerados. O combinado é responder OK só quando o áudio estiver completo. Chegaram os pacotes 2, 6, 1, 3, 3 e 5. O que o destino faz?',
+      certa: 'Fica com um 3, pede o pacote 4 e só depois responde OK',
+      erradas: [
+        [
+          'Responde OK, porque já chegaram seis pacotes',
+          'Foram seis entregas, mas o 3 veio repetido. Falta o 4.',
+        ],
+        [
+          'Põe o 3 repetido no lugar do 4 e responde OK',
+          'O trecho 3 tocaria duas vezes, e o trecho 4 se perderia.',
+        ],
+        [
+          'Pede os seis pacotes de novo, para não errar',
+          'Cinco já estão certos. Repetir todos gasta rede à toa.',
+        ],
+      ],
+      comoPensar:
+        'Os números mostram o que veio repetido e o que falta. O OK só vale com os seis pacotes diferentes.',
+      desenho: pacotesDoAudio,
+    },
+    {
+      codigo: 'EF06CO06',
+      tema: 'Uma rotina para vários casos',
+      enunciado:
+        'Um programa desenha uma escada de 5 degraus. Outro desenha uma escada de 8 degraus. O resto dos dois é igual. Como fazer um programa só, que sirva para qualquer escada?',
+      certa: 'Pedir quantos degraus a escada tem',
+      erradas: [
+        [
+          'Desenhar sempre 13 degraus, a soma das duas',
+          'Sairia uma escada só, sempre com 13. Ela não serve para quem quer 5 nem para quem quer 8.',
+        ],
+        [
+          'Guardar um programa para cada escada',
+          'Uma escada de 10 degraus precisaria de mais um programa.',
+        ],
+        ['Pedir a cor de cada degrau', 'A cor não diz quantos degraus desenhar.'],
+      ],
+      comoPensar:
+        'Entre um caso e outro, só muda a quantidade de degraus. É ela que o programa precisa receber.',
+      desenho: duasEscadas,
+    },
+    {
+      codigo: 'EF07CO07',
+      tema: 'Proteger a conta',
+      enunciado:
+        'Debinha recebeu esta mensagem: “Sua conta será apagada hoje. Digite a senha aqui para salvar.” O endereço não é o do jogo. O que fazer?',
+      certa: 'Não digitar nada e abrir o site do jogo por conta própria',
+      erradas: [
+        [
+          'Digitar a senha e trocar logo depois',
+          'Quem fez a página já recebeu a senha e pode entrar antes da troca.',
+        ],
+        [
+          'Digitar uma senha errada, só para testar a página',
+          'A página continua falsa, e quem a fez descobre que alguém respondeu.',
+        ],
+        [
+          'Mandar a mensagem aos amigos para eles conferirem',
+          'O golpe chega a mais gente, e alguém pode digitar a senha.',
+        ],
+      ],
+      comoPensar:
+        'A pressa e o endereço trocado são sinais de golpe. Pelo site verdadeiro, ela vê se a conta tem mesmo algum problema.',
+    },
+    {
+      codigo: 'EF07CO08',
+      outras: ['EF06CO09'],
+      tema: 'Conversar com quem discorda',
+      enunciado:
+        'Debinha quer deixar o mapa do jogo bem escuro. Dedé escreveu: “Assim não dá para jogar!”. Qual resposta de Debinha ajuda a conversa?',
+      certa: '“Onde fica difícil ver? E se houver uma lanterna?”',
+      erradas: [
+        [
+          '“Compre uma tela melhor e pare de reclamar.”',
+          'A frase culpa Dedé e não olha para o problema que ele contou.',
+        ],
+        [
+          '“O jogo é escuro porque eu fiz, e vai ficar assim.”',
+          'Ela diz o que decidiu, mas não quer saber o que atrapalha Dedé.',
+        ],
+        [
+          '“Está bem, então eu desisto do jogo.”',
+          'Ninguém pediu isso. A conversa acaba sem uma solução para os dois.',
+        ],
+      ],
+      comoPensar:
+        'Ela pergunta o que atrapalha e já traz uma ideia. Assim o mapa pode continuar escuro, e Dedé consegue jogar.',
+    },
+    {
+      codigo: 'EF07CO09',
+      tema: 'Humilhação no grupo',
+      enunciado:
+        'Criaram uma página para zombar de um colega. Toda semana aparece uma publicação nova no grupo. O que fazer?',
+      certa: 'Denunciar a página, apoiar o colega e avisar um adulto',
+      erradas: [
+        [
+          'Seguir a página para descobrir quem comenta',
+          'A página ganha mais público, e o colega continua exposto.',
+        ],
+        [
+          'Comentar na página que o colega não merece isso',
+          'A intenção é boa. Mas cada comentário faz a página aparecer para mais gente.',
+        ],
+        [
+          'Esperar o colega pedir ajuda, para não se meter',
+          'Quem sofre nem sempre consegue pedir. Enquanto isso, a humilhação continua.',
+        ],
+      ],
+      comoPensar:
+        'A denúncia ajuda a tirar a página do ar. O apoio mostra ao colega que ele não está sozinho, e o adulto cuida do resto.',
+    },
+    {
+      codigo: 'EF07CO10',
+      outras: ['EF06CO10'],
+      tema: 'Consertar e descartar',
+      enunciado:
+        'A turma tem uma lanterna com a pilha vazando e um tablet lento, com a memória cheia. O que gasta menos material e não deixa lixo perigoso?',
+      certa: 'Levar a pilha à coleta e liberar espaço no tablet',
+      erradas: [
+        [
+          'Levar a pilha à coleta e comprar outro tablet',
+          'A pilha foi ao lugar certo. Mas o tablet ainda serve, e fazer um novo gasta muito material.',
+        ],
+        [
+          'Pôr a pilha no lixo comum e liberar espaço no tablet',
+          'O tablet dura mais. Mas o líquido da pilha pode sujar o solo e a água.',
+        ],
+        [
+          'Guardar a pilha na gaveta e comprar outro tablet',
+          'A pilha continua vazando, e um tablet que serve fica parado.',
+        ],
+      ],
+      comoPensar:
+        'O tablet só precisa de espaço para continuar em uso. A pilha tem material perigoso e vai para a coleta própria.',
+    },
+    {
+      codigo: 'EF06CO01',
+      tema: 'O tipo de cada dado',
+      enunciado:
+        'Um aplicativo de corrida guarda três dados: a camisa 08, o tempo de 32 minutos e se a pessoa chegou ao fim. Qual é o tipo de cada um?',
+      certa: 'Camisa: texto. Tempo: número. Chegou: sim ou não',
+      erradas: [
+        [
+          'Camisa: número. Tempo: número. Chegou: texto',
+          'A camisa 08 viraria 8. E “chegou” só tem dois valores: sim ou não.',
+        ],
+        [
+          'Camisa: texto. Tempo: texto. Chegou: sim ou não',
+          'O tempo entra em contas, como a média das corridas. Ele precisa ser número.',
+        ],
+        [
+          'Camisa: número. Tempo: texto. Chegou: número',
+          'Nenhum dos três está no tipo certo. Pense em qual deles entra em contas.',
+        ],
+      ],
+      comoPensar:
+        'Só o tempo entra em contas. A camisa serve para saber quem é, e “chegou” tem dois valores: sim ou não.',
+    },
+    {
+      codigo: 'EF06CO05',
+      tema: 'O que entra e o que sai',
+      enunciado:
+        'Um programa calcula quanto a turma vai pagar pelos lanches. Quem usa digita quantos lanches são e o preço de um. O que entra e o que sai?',
+      certa: 'Entram dois números e sai um valor em reais',
+      erradas: [
+        [
+          'Entra o valor total e sai o preço de um lanche',
+          'Está trocado. O total é o que o programa calcula no fim.',
+        ],
+        [
+          'Entra só o preço de um lanche e sai o total',
+          'Só com o preço, o programa não sabe quantos lanches são.',
+        ],
+        [
+          'Entram dois números e sai “sim” ou “não”',
+          'A pergunta é quanto a turma vai pagar. A resposta precisa ser um valor.',
+        ],
+      ],
+      comoPensar:
+        'O programa recebe a quantidade e o preço. Ele multiplica os dois e responde com o total em reais.',
+    },
+    {
+      codigo: 'EF06CO03',
+      tema: 'Explicar a solução',
+      enunciado:
+        'Dedé quer saber quantas rodadas tiveram mais de 5 pontos. Qual explicação um colega consegue seguir sem perguntar nada?',
+      certa: 'Comece em 0. Em cada rodada com mais de 5 pontos, some 1. Mostre a conta',
+      erradas: [
+        [
+          'Comece em 0. Veja quais foram as rodadas boas, some 1 em cada uma. Mostre a conta',
+          'Quem lê não sabe o que é uma rodada boa. Faltou dizer: mais de 5 pontos.',
+        ],
+        [
+          'Comece em 0. Em cada rodada com mais de 5 pontos, some os pontos. Mostre a conta',
+          'Assim aparece a soma dos pontos, e não a quantidade de rodadas.',
+        ],
+        [
+          'Em cada rodada com mais de 5 pontos, some 1. Volte para 0 e mostre a conta',
+          'Voltar para 0 antes de mostrar apaga a conta. Apareceria sempre 0.',
+        ],
+      ],
+      comoPensar:
+        'A explicação completa diz de onde a conta parte, quando ela aumenta e o que mostrar no fim.',
+    },
+    {
+      codigo: 'EF06CO08',
+      tema: 'A versão mais nova',
+      enunciado:
+        'Debinha quer mandar a versão mais nova da música em um arquivo menor, sem perder nada. A tabela mostra as versões. O que fazer?',
+      certa: 'Compactar a versão 2 e enviar o pacote',
+      erradas: [
+        [
+          'Compactar a versão 1 e enviar o pacote',
+          'O pacote fica menor, mas a versão 1 é a antiga: parou em 10 de junho.',
+        ],
+        [
+          'Cortar a versão 2 pela metade e enviar',
+          'O arquivo fica menor, mas metade da música se perde.',
+        ],
+        [
+          'Dar um nome mais curto à versão 2 e enviar',
+          'O nome não muda o tamanho. Ela continua com 42 MB.',
+        ],
+      ],
+      comoPensar:
+        'A data mostra que a versão 2 é a mais nova. Compactar diminui o arquivo, e quem recebe consegue abrir a música inteira.',
+      desenho: versoesDaMusica,
+    },
+    {
+      codigo: 'EF07CO01',
+      tema: 'A ficha certa na lista',
+      enunciado:
+        'O programa procura o código C9 nesta lista de fichas do campeonato. O que ele deve responder?',
+      certa: '“Não há ficha com esse código”',
+      erradas: [
+        [
+          '“0 pontos”',
+          'Zero é a pontuação do Dedé, que está na lista. O código C9 nem aparece nela.',
+        ],
+        ['“9 pontos”', 'Esses pontos são da ficha C7. O 9 de C9 faz parte do código.'],
+        [
+          'Nada, e procurar de novo na mesma lista',
+          'A lista acabou. Procurar outra vez nas mesmas fichas dá o mesmo resultado.',
+        ],
+      ],
+      comoPensar:
+        'O programa compara C9 com cada código: C2, C5 e C7. Nenhum é igual, e ele avisa que não achou.',
+      desenho: fichasDoCampeonato,
+    },
+    {
+      codigo: 'EF69CO10',
+      tema: 'O caminho na internet',
+      enunciado:
+        'Debinha está em casa e pede uma página no tablet. Por onde o pedido passa, nesta ordem, até a página ser encontrada?',
+      certa: 'Roteador da casa, provedor e servidor do site',
+      erradas: [
+        [
+          'Provedor, roteador da casa e servidor do site',
+          'O pedido sai da casa pelo roteador. Só depois chega ao provedor.',
+        ],
+        [
+          'Servidor do site, provedor e roteador da casa',
+          'Essa é a volta: a página sai do servidor e vem até a casa.',
+        ],
+        [
+          'Roteador da casa e servidor do site, sem provedor',
+          'O roteador é da casa. Quem liga a casa ao resto da internet é o provedor.',
+        ],
+      ],
+      comoPensar:
+        'O pedido vai de perto para longe: primeiro o roteador, depois o provedor e, no fim, o servidor que guarda a página.',
+    },
+    {
+      codigo: 'EF06CO04',
+      tema: 'Dividir em partes',
+      enunciado:
+        'Debinha vai fazer um programa de perguntas. Ele mostra a pergunta, confere a resposta e calcula a nota. Qual é o melhor jeito de trabalhar?',
+      certa: 'Fazer e testar uma parte de cada vez e depois juntar',
+      erradas: [
+        [
+          'Escrever tudo de uma vez e testar só no fim',
+          'Se algo der errado, o erro pode estar em qualquer lugar do programa.',
+        ],
+        [
+          'Dividir em partes e juntar sem testar nenhuma',
+          'Uma parte com erro atrapalha as outras, e não dá para saber qual é.',
+        ],
+        [
+          'Fazer só a parte da nota e deixar as outras de lado',
+          'Sem pergunta e sem resposta conferida, não há nota para calcular.',
+        ],
+      ],
+      comoPensar:
+        'São três partes: perguntar, conferir e dar a nota. Testando cada uma, o erro aparece cedo e num lugar pequeno.',
+    },
+    {
+      codigo: 'EF07CO05',
+      tema: 'Reaproveitar uma parte pronta',
+      enunciado:
+        'Um jogo tem a parte “tocar som”, que recebe o nome do som. A largada usa essa parte com “apito”. Dedé quer um sino na chegada. O que fazer?',
+      certa: 'Usar “tocar som” na chegada, com “sino”',
+      erradas: [
+        [
+          'Trocar “apito” por “sino” na largada',
+          'O sino tocaria na largada, e a chegada continuaria sem som.',
+        ],
+        [
+          'Fazer uma parte nova só para o sino',
+          'A parte pronta já toca qualquer som. A nova repetiria os mesmos passos.',
+        ],
+        [
+          'Copiar a largada inteira para a chegada',
+          'Viria junto o que só serve na largada, como o apito.',
+        ],
+      ],
+      comoPensar:
+        'A parte “tocar som” serve para os dois momentos. Só muda o nome do som que cada um informa.',
+    },
+    {
+      codigo: 'EF69CO09',
+      tema: 'Trabalhar ao mesmo tempo',
+      enunciado:
+        'Três máquinas corrigem 9 provas, 3 em cada uma. Cada prova leva 2 minutos, e as três começam juntas. No fim, uma só máquina soma as notas em 1 minuto. Em quanto tempo tudo termina?',
+      certa: '7 minutos',
+      erradas: [
+        ['19 minutos', 'Essa é a conta de uma máquina sozinha: 9 vezes 2, mais 1.'],
+        ['6 minutos', 'Faltou somar as notas. Isso só começa quando as três terminam.'],
+        [
+          '21 minutos',
+          'As três trabalham ao mesmo tempo. O tempo de uma não se soma ao das outras.',
+        ],
+      ],
+      comoPensar:
+        'Cada máquina leva 3 vezes 2, que são 6 minutos, e as três acabam juntas. Depois, mais 1 para somar as notas. São 7.',
+      desenho: tresMaquinas,
+    },
+    {
+      codigo: 'EF07CO03',
+      tema: 'Escolher o que guardar',
+      enunciado:
+        'O gráfico mostra a altura de uma planta em quatro semanas. O programa deve dizer entre quais semanas ela cresceu mais. O que ele precisa guardar?',
+      certa: 'As quatro alturas, na ordem das semanas',
+      erradas: [
+        [
+          'As quatro alturas, em qualquer ordem',
+          'Fora de ordem, não dá para saber quanto ela cresceu de uma semana para a outra.',
+        ],
+        [
+          'Só a altura da última semana',
+          'Ela diz até onde a planta chegou, e não quando cresceu mais.',
+        ],
+        [
+          'Só a diferença entre a última e a primeira',
+          'De 4 a 15 são 11 centímetros ao todo. Falta saber quanto foi em cada semana.',
+        ],
+      ],
+      comoPensar:
+        'Com a lista em ordem, o programa compara as vizinhas: cresceu 3, depois 2 e depois 6. O maior salto foi da semana 3 para a 4.',
+      desenho: alturasDaPlanta,
+    },
+    {
+      codigo: 'EF07CO11',
+      tema: 'Publicar para todos',
+      enunciado:
+        'Debinha fez uma página com um gráfico e uma foto tirada por outra pessoa. Um colega cego usa um programa que lê a tela em voz alta. O que falta?',
+      certa: 'Um texto que explica o gráfico e o nome de quem tirou a foto',
+      erradas: [
+        [
+          'Um gráfico bem maior e o nome de quem tirou a foto',
+          'O nome está certo. Mas aumentar o gráfico não ajuda quem não enxerga.',
+        ],
+        [
+          'Um texto que explica o gráfico e mais uma foto da horta',
+          'O colega entende o gráfico. Mas a foto continua sem o nome de quem tirou.',
+        ],
+        [
+          'Uma cor mais forte no gráfico e outra letra no título',
+          'As duas mudanças são só para quem enxerga, e a foto continua sem o nome.',
+        ],
+      ],
+      comoPensar:
+        'O programa de leitura lê o texto que explica o gráfico. E o nome mostra de quem é a foto.',
     },
   ],
 } as const satisfies Readonly<Record<string, readonly Questao[]>>

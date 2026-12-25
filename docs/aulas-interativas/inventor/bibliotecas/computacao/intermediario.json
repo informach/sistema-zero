@@ -1466,6 +1466,476 @@
           "learningArea": "computacao"
         }
       }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-inventor-intermediario-internet",
+      "contentVersion": 1,
+      "content": {
+        "title": "Por dentro da internet",
+        "description": "Seguir um pedido do aparelho ao servidor, corrigir um endereço errado e usar testes para achar a parte da internet que falhou.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Seguir um pedido do aparelho ao servidor, corrigir um endereço errado e usar testes para achar a parte da internet que falhou.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Ordena aparelho, roteador, provedor e servidor no caminho de um pedido.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Descobre que um endereço errado leva a outro servidor e corrige antes de digitar qualquer dado.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Compara três testes e localiza a falha no servidor do site.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF69CO10",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Dedé abriu um site de jogos no tablet. Ponha as partes na ordem em que o pedido passa, do tablet até o site.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Uma primeira ideia de como a internet é montada: aparelho, roteador de casa, provedor e servidor. O estudante segue um pedido, vê o que acontece com um endereço errado e usa testes para achar a parte que falhou. Os sites são inventados.",
+          "Quando um site não abre, que testes ajudam a descobrir onde está o problema?"
+        ],
+        "professionalGuidance": [
+          "Seguir um pedido do aparelho ao servidor, corrigir um endereço errado e usar testes para achar a parte da internet que falhou.",
+          "Uma primeira ideia de como a internet é montada: aparelho, roteador de casa, provedor e servidor. O estudante segue um pedido, vê o que acontece com um endereço errado e usa testes para achar a parte que falhou. Os sites são inventados.",
+          "Quando um site não abre, que testes ajudam a descobrir onde está o problema?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Missão Órbita",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O caminho do pedido",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O caminho do pedido Dedé abriu um site de jogos no tablet. Ponha as partes na ordem em que o pedido passa, do tablet até o site.",
+                    "hints": [
+                      "O pedido sai do aparelho e passa primeiro pelo que fica dentro de casa."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Deixar um passo fora do lugar"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Pôr os passos na ordem que funciona no teste"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "O pedido sai do aparelho e passa primeiro pelo que fica dentro de casa."
+                      },
+                      "explanation": "O pedido saiu do tablet, passou pelo roteador e pelo provedor e chegou ao servidor, o computador onde o site fica guardado."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Uma letra a menos",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma letra a menos Debinha queria abrir jogos.exemplo e digitou jogo.exemplo. Para onde vai o pedido, e o que ela faz agora?",
+                    "hints": [
+                      "Procure na lista o endereço igual ao que foi digitado, letra por letra."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Servidor C · Corrige o endereço e abre de novo"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Procure na lista o endereço igual ao que foi digitado, letra por letra."
+                      },
+                      "explanation": "O pedido foi para o servidor C, de outro dono. A internet segue o endereço que foi digitado. Debinha corrigiu a letra e chegou ao site certo."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Só um site não abre",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Só um site não abre O site de jogos não abre no tablet. Faça os três testes. Em que parte está a falha?",
+                    "hints": [
+                      "Risque da lista as partes por onde um pedido passou e funcionou. O que sobrou?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "No tablet"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "No roteador de casa"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "No provedor"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "No servidor do site de jogos"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Risque da lista as partes por onde um pedido passou e funcionou. O que sobrou?",
+                        "opcao-2": "Risque da lista as partes por onde um pedido passou e funcionou. O que sobrou?",
+                        "opcao-3": "Risque da lista as partes por onde um pedido passou e funcionou. O que sobrou?"
+                      },
+                      "explanation": "Os outros sites passam pelo mesmo roteador e pelo mesmo provedor, e abrem. A falha está no servidor do site de jogos."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Uma primeira ideia de como a internet é montada: aparelho, roteador de casa, provedor e servidor. O estudante segue um pedido, vê o que acontece com um endereço errado e usa testes para achar a parte que falhou. Os sites são inventados.",
+              "objective": "Seguir um pedido do aparelho ao servidor, corrigir um endereço errado e usar testes para achar a parte da internet que falhou.",
+              "prerequisites": [
+                "Ler instruções curtas, comparar informações e somar números naturais pequenos."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-inventor-intermediario-paralelo",
+      "contentVersion": 1,
+      "content": {
+        "title": "Duas tarefas ao mesmo tempo",
+        "description": "Comparar o tempo de uma e de duas máquinas, prever a espera por uma impressora dividida e juntar as partes de um vídeo.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Comparar o tempo de uma e de duas máquinas, prever a espera por uma impressora dividida e juntar as partes de um vídeo.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Calcula 12 segundos para uma máquina e 6 segundos para duas que trabalham ao mesmo tempo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Reconhece que duas tarefas disputam a mesma impressora e calcula a espera: a última acaba aos 8 segundos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Junta as quatro partes do vídeo pela numeração, mesmo que tenham ficado prontas fora de ordem.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF69CO09",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "O clube vai aplicar um filtro em 6 fotos. Cada foto leva 2 segundos. Quanto tempo leva com uma máquina? E com duas trabalhando ao mesmo tempo?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Uma primeira ideia de trabalho em paralelo: dividir as fotos entre duas máquinas, esperar quando só há uma impressora e juntar as partes prontas na ordem certa. Os tempos são inventados e valem só para este caso.",
+          "Que tarefa do seu dia dá para dividir entre duas pessoas? E qual precisa esperar a outra acabar?"
+        ],
+        "professionalGuidance": [
+          "Comparar o tempo de uma e de duas máquinas, prever a espera por uma impressora dividida e juntar as partes de um vídeo.",
+          "Uma primeira ideia de trabalho em paralelo: dividir as fotos entre duas máquinas, esperar quando só há uma impressora e juntar as partes prontas na ordem certa. Os tempos são inventados e valem só para este caso.",
+          "Que tarefa do seu dia dá para dividir entre duas pessoas? E qual precisa esperar a outra acabar?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Missão Órbita",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Seis fotos, duas máquinas",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Seis fotos, duas máquinas O clube vai aplicar um filtro em 6 fotos. Cada foto leva 2 segundos. Quanto tempo leva com uma máquina? E com duas trabalhando ao mesmo tempo?",
+                    "hints": [
+                      "Com uma máquina, as fotos ficam em fila. Com duas, cada máquina cuida de metade das fotos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "12 segundos · 6 segundos"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Com uma máquina, as fotos ficam em fila. Com duas, cada máquina cuida de metade das fotos."
+                      },
+                      "explanation": "Uma máquina levou 12 segundos. Duas máquinas fizeram 3 fotos cada uma e acabaram em 6 segundos."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Uma impressora só",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma impressora só As máquinas A e B mandaram uma foto para a mesma impressora. O pedido de B chegou primeiro. Cada impressão leva 4 segundos. Quem espera, e quando a última foto fica pronta?",
+                    "hints": [
+                      "A impressora faz uma foto por vez. A segunda só começa quando a primeira acaba."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "A máquina A · 8 segundos"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "A impressora faz uma foto por vez. A segunda só começa quando a primeira acaba."
+                      },
+                      "explanation": "B imprimiu de 0 a 4 segundos. A esperou e imprimiu de 4 a 8. Duas máquinas ajudam pouco quando dividem uma impressora só."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Juntar as partes",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Juntar as partes Duas máquinas aplicaram o filtro no vídeo do foguete. As partes ficaram prontas fora de ordem. Monte o vídeo com o filtro, da parte 1 à parte 4.",
+                    "hints": [
+                      "O número diz o lugar de cada parte no vídeo. Veja também se a parte já tem o filtro."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Deixar um passo fora do lugar"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Pôr os passos na ordem que funciona no teste"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "O número diz o lugar de cada parte no vídeo. Veja também se a parte já tem o filtro."
+                      },
+                      "explanation": "O número recompôs o vídeo. Não importa qual máquina acabou primeiro."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Uma primeira ideia de trabalho em paralelo: dividir as fotos entre duas máquinas, esperar quando só há uma impressora e juntar as partes prontas na ordem certa. Os tempos são inventados e valem só para este caso.",
+              "objective": "Comparar o tempo de uma e de duas máquinas, prever a espera por uma impressora dividida e juntar as partes de um vídeo.",
+              "prerequisites": [
+                "Ler instruções curtas, comparar informações e somar números naturais pequenos."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
     }
   ]
 }

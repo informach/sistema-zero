@@ -50,36 +50,52 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
       reader.readAsDataURL(blob)
     })
   }
-  const [style, oficina, extra, baloo, nunito, images, roteiro, icons, fala, ilhas, jogos, estudo] =
-    await Promise.all([
-      nivel === 'construtor-intermediario' || nivel === 'construtor-avancado'
-        ? resource(pastas['construtor-basico'] + 'style.css').then((r) => r.text())
-        : !ilhasDoFaisca
-          ? ''
-          : resource(path + 'style.css').then((r) => r.text()),
-      nivel === 'construtor-avancado'
-        ? resource(pastas['construtor-intermediario'] + 'style.css').then((r) => r.text())
-        : '',
-      nivel !== 'basico' ? text('style.css') : '',
-      url(path + 'Baloo2.woff2'),
-      url(path + 'Nunito.woff2'),
-      Promise.all(
-        ['happy', 'speaking', 'thinking', 'celebrating'].map(async (name) => [
-          name,
-          await url('/zappy/' + name + '.webp'),
-        ]),
-      ),
-      text('roteiro.json'),
-      text('icons.json'),
-      resource('/computacao-comum/fala.js').then((r) => r.text()),
-      !ilhasDoFaisca ? '' : resource(path + 'ilhas.js').then((r) => r.text()),
-      text(!ilhasDoFaisca ? 'jogos.js?v=fala' : 'jogos.js?v=ilhas-fala'),
-      nivel === 'arquiteto-intermediario'
-        ? Promise.all([import('./estudio'), url(pasta + 'chamada.mp4')]).then(([m, video]) =>
-            m.prepararEstudio(video),
-          )
-        : undefined,
-    ])
+  const [
+    style,
+    oficina,
+    extra,
+    baloo,
+    nunito,
+    images,
+    roteiro,
+    icons,
+    fala,
+    rodadas,
+    ilhas,
+    jogos,
+    estudo,
+  ] = await Promise.all([
+    nivel === 'construtor-intermediario' || nivel === 'construtor-avancado'
+      ? resource(pastas['construtor-basico'] + 'style.css').then((r) => r.text())
+      : !ilhasDoFaisca
+        ? ''
+        : resource(path + 'style.css').then((r) => r.text()),
+    nivel === 'construtor-avancado'
+      ? resource(pastas['construtor-intermediario'] + 'style.css').then((r) => r.text())
+      : '',
+    nivel !== 'basico' ? text('style.css') : '',
+    url(path + 'Baloo2.woff2'),
+    url(path + 'Nunito.woff2'),
+    Promise.all(
+      ['happy', 'speaking', 'thinking', 'celebrating'].map(async (name) => [
+        name,
+        await url('/zappy/' + name + '.webp'),
+      ]),
+    ),
+    text('roteiro.json'),
+    text('icons.json'),
+    resource('/computacao-comum/fala.js').then((r) => r.text()),
+    !nivel.startsWith('inventor-')
+      ? ''
+      : resource('/computacao-comum/rodadas.js').then((r) => r.text()),
+    !ilhasDoFaisca ? '' : resource(path + 'ilhas.js').then((r) => r.text()),
+    text(!ilhasDoFaisca ? 'jogos.js?v=fala' : 'jogos.js?v=ilhas-fala'),
+    nivel === 'arquiteto-intermediario'
+      ? Promise.all([import('./estudio'), url(pasta + 'chamada.mp4')]).then(([m, video]) =>
+          m.prepararEstudio(video),
+        )
+      : undefined,
+  ])
   // Somente textos do roteiro editorial e do próprio jogo podem ir à rota de voz.
   const falas = new Set([
     'Vamos!',
@@ -88,7 +104,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     'Próxima parada',
     'O jogo mudou. Vamos refazer esta rodada?',
     'Não consegui guardar a estrela. Vamos tentar de novo?',
-    ...textosDoJogo(fala, ilhas, jogos),
+    ...textosDoJogo(fala, rodadas, ilhas, jogos),
   ])
   const missao =
     nivel === 'inventor-intermediario'
@@ -115,6 +131,7 @@ ${extra}</style></head><body><main></main><dialog></dialog><script>
  const port=event.ports[0],initial=event.data
  const {images,roteiro,icons,arquivo,estudo}=${config}
  ${fala}
+ ${rodadas}
  ${ilhas}
  ${jogos}
  // O "Treinar" do simulado: com o mapa pronto, abre o jogo pedido.

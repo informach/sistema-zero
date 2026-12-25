@@ -42,7 +42,7 @@ const items = games.map((g) => ({
   learningArea: 'computacao',
   publishedAt: new Date().toISOString(),
 }))
-test('a Horta em Rede exige as seis atividades, a área, a faixa e as variantes do avançado', () => {
+test('a Horta em Rede exige as nove atividades, a área, a faixa e as variantes do avançado', () => {
   expect(mapaDeComputacao(items)).toBe('inventor-avancado')
   expect(ordemDosJogos([...items].reverse())).toEqual(items)
   expect(ordemDosJogos(items.slice(1))).toBeNull()
@@ -50,10 +50,10 @@ test('a Horta em Rede exige as seis atividades, a área, a faixa e as variantes 
   expect(ordemDosJogos(items.map((a) => ({ ...a, variants: [] })))).toBeNull()
   expect(ordemDosJogos(items.map((a) => ({ ...a, learningArea: 'matematica' })))).toBeNull()
 })
-test('as 18 rodadas e suas evidências correspondem ao roteiro e às oito habilidades do nível', () => {
+test('as 27 rodadas e suas evidências correspondem ao roteiro e às dez habilidades do nível', () => {
   const map = JSON.parse(readFileSync(resolve(dir, 'mapa-avancado.json'), 'utf8'))
   expect(map.biblioteca).toBe('computacao-inventor-avancado')
-  expect(map.paradas).toHaveLength(6)
+  expect(map.paradas).toHaveLength(9)
   expect(games.map((g) => g.title)).toEqual([...horta])
   for (const [i, g] of games.entries()) {
     const game = roteiro.games[i]!
@@ -75,9 +75,11 @@ test('as 18 rodadas e suas evidências correspondem ao roteiro e às oito habili
     'EF06CO04',
     'EF06CO06',
     'EF06CO10',
+    'EF07CO01',
     'EF07CO03',
     'EF07CO05',
     'EF07CO06',
+    'EF07CO07',
     'EF07CO10',
     'EF07CO11',
   ])
@@ -86,8 +88,13 @@ const js = readFileSync(
   resolve(import.meta.dirname, '../public/computacao-inventor/avancado/jogos.js'),
   'utf8',
 )
+const rodadas = readFileSync(
+  resolve(import.meta.dirname, '../public/computacao-comum/rodadas.js'),
+  'utf8',
+)
 const encode = runInNewContext(
-  js.slice(js.indexOf('function answer('), js.indexOf('let pending')) + ';answer',
+  rodadas + js.slice(js.indexOf('function answer('), js.indexOf('let pending')) + ';answer',
+  { games: roteiro.games },
 ) as (i: number, j: number, state: object) => string | string[]
 function verify(i: number, j: number, state: object, variant = 0) {
   const g = games[i]!,
@@ -112,6 +119,9 @@ const plays = [
     { picks: [0, 1], image: 1 },
     { picks: [0], tested: true },
   ],
+  [{ list: [2, 3, 0] }, { picks: [0, 2] }, { picks: [1, 2] }],
+  [{ picks: [1, 1] }, { list: [4, 1, 0, 2] }, { picks: [2, 1] }],
+  [{ itens: [0, 0, 1, 0] }, { picks: [1, 2] }, { picks: [1, 0] }],
 ]
 const mistakes = [
   [{ list: [2, 0, 3] }, { intervals: [3, 3] }, { intervals: [2, 4, 3], picks: [0] }],
@@ -120,6 +130,9 @@ const mistakes = [
   [{ list: [3, 1, 0, 2] }, { seen: [1, 0], picks: [0, 2] }, { picks: [0, 0] }],
   [{ targets: [0, 2, 1] }, { picks: [1], seen: [1] }, { picks: [0, 0] }],
   [{ picks: [0, 1, 0] }, { picks: [0, 0], image: 1 }, { picks: [1], tested: true }],
+  [{ list: [2, 0, 3] }, { picks: [1, 2] }, { picks: [1, 1] }],
+  [{ picks: [0, 1] }, { list: [4, 1, 2, 0] }, { picks: [0, 1] }],
+  [{ itens: [0, 1, 1, 0] }, { picks: [0, 2] }, { picks: [0, 0] }],
 ]
 test('o Core distingue as respostas e as alternativas válidas, sem enviar notas pessoais', () => {
   for (const [i, rounds] of plays.entries()) {
@@ -136,7 +149,7 @@ test('o Core distingue as respostas e as alternativas válidas, sem enviar notas
   expect(verify(5, 2, { picks: [0], tested: false })).toBe('not_yet')
   expect(encode(5, 0, { picks: [0, 0, -1], custom: 'Texto pessoal' })).toBe('cover')
 })
-test('as estrelas das seis atividades voltam pela tentativa mesmo sem rascunho local', async () => {
+test('as estrelas das nove atividades voltam pela tentativa mesmo sem rascunho local', async () => {
   for (const game of plays.keys())
     for (const count of [1, 2, 3]) {
       const item = items[game]!,
@@ -197,7 +210,7 @@ test('as estrelas das seis atividades voltam pela tentativa mesmo sem rascunho l
     }
 })
 
-test('o painel associa as evidências das oito habilidades ao avançado', () => {
+test('o painel associa as evidências das dez habilidades ao avançado', () => {
   const panel = readFileSync(
     resolve(import.meta.dirname, '../public/computacao-explorador/bncc.html'),
     'utf8',
@@ -226,20 +239,23 @@ test('o boletim recusa temas externos e textos acima dos limites antes de buscar
     expect(await prepararBoletim({ ...edition, ...changes }, signal)).toBeUndefined()
   }
 })
-test('os três níveis da faixa mapeiam as 21 habilidades previstas para o 6º e o 7º ano', () => {
+// As outras EF69CO repetem, palavra por palavra, uma habilidade do 6º ano.
+test('os três níveis da faixa mapeiam as habilidades do 6º e do 7º ano e as duas só do 6º ao 9º', () => {
   const codes = ['basico', 'intermediario', 'avancado'].flatMap((level) => {
     const lib = parseActivityManifestJson(readFileSync(resolve(dir, level + '.json'), 'utf8'))
     if (lib.kind !== 'library') throw Error()
     return lib.activities.flatMap((a) => a.content.curricularReferences.map((ref) => ref.code))
   })
-  expect(codes.sort()).toEqual(
-    [6, 7].flatMap((ano) =>
+  expect([...new Set(codes)].sort()).toEqual([
+    ...[6, 7].flatMap((ano) =>
       Array.from(
         { length: ano === 6 ? 10 : 11 },
         (_, i) => 'EF0' + ano + 'CO' + String(i + 1).padStart(2, '0'),
       ),
     ),
-  )
+    'EF69CO09',
+    'EF69CO10',
+  ])
 })
 
 test('o boletim só sintetiza o artigo fixo e respeita a política de voz do Kids', async () => {

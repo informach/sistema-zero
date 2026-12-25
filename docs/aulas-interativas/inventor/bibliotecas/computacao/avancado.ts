@@ -11,6 +11,7 @@ import {
   ActivityManifestSchema,
   materializeActivityManifestContent,
 } from '../../../../../packages/core/src/activity-manifests'
+import { respostasDaRodada } from './rodadas'
 
 const key = 'computacao-inventor-avancado'
 const sourceNamespace = 'informach.computacao'
@@ -46,6 +47,21 @@ const temas = [
     'pc-dados-organizados',
     'Criar e documentar um boletim multimídia com fonte e descrição, publicar no mural local e preparar a circulação autorizada.',
   ],
+  [
+    'rotina',
+    'pc-decomposicao-reuso',
+    'Criar uma rotina, usar a mesma rotina em várias casas e mudar todas as janelas num lugar só, com o tamanho como valor recebido.',
+  ],
+  [
+    'termometro',
+    'pc-dados-organizados',
+    'Guardar as temperaturas da semana numa lista, programar a média e escolher a regra que liga o aviso de calor.',
+  ],
+  [
+    'senha',
+    'pc-logica-decisoes',
+    'Reconhecer senhas fáceis de adivinhar, trocar as senhas iguais depois de um vazamento e verificar um programa recebido antes de abrir.',
+  ],
 ] as const
 function interaction(i: number, j: number, row: string[]) {
   const [title, prompt, hint, explanation] = row
@@ -66,6 +82,8 @@ function interaction(i: number, j: number, row: string[]) {
       },
     }
   }
+  const nova = respostasDaRodada(games[i]!, j)
+  if (nova) return choice(nova.certa, nova.opcoes)
   switch (i) {
     case 0:
       if (!j)

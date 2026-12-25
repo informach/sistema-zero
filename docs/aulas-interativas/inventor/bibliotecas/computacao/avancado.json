@@ -1455,6 +1455,712 @@
           "learningArea": "computacao"
         }
       }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-inventor-avancado-rotina",
+      "contentVersion": 1,
+      "content": {
+        "title": "Peças que se repetem",
+        "description": "Criar uma rotina, usar a mesma rotina em várias casas e mudar todas as janelas num lugar só, com o tamanho como valor recebido.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Criar uma rotina, usar a mesma rotina em várias casas e mudar todas as janelas num lugar só, com o tamanho como valor recebido.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Monta a rotina “janela” com três passos na ordem e deixa de fora o passo que não é da janela.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Conta que a rotina é escrita 1 vez e usada 6 vezes na rua.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Muda a rotina num lugar só e informa o tamanho para ela servir a janelas diferentes.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06CO04",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06CO06",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07CO05",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Monte a rotina que desenha uma janela de quatro vidros coloridos. Um dos passos não faz parte dela.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O estudante cria a rotina “janela”, usa a mesma rotina nas três casas e muda todas as janelas mexendo num lugar só. No fim, decide que valor a rotina precisa receber para servir também à janela grande.",
+          "Que parte de um jogo que você conhece poderia ser uma rotina usada várias vezes?"
+        ],
+        "professionalGuidance": [
+          "Criar uma rotina, usar a mesma rotina em várias casas e mudar todas as janelas num lugar só, com o tamanho como valor recebido.",
+          "O estudante cria a rotina “janela”, usa a mesma rotina nas três casas e muda todas as janelas mexendo num lugar só. No fim, decide que valor a rotina precisa receber para servir também à janela grande.",
+          "Que parte de um jogo que você conhece poderia ser uma rotina usada várias vezes?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Horta em Rede",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "A rotina janela",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A rotina janela Monte a rotina que desenha uma janela de quatro vidros coloridos. Um dos passos não faz parte dela.",
+                    "hints": [
+                      "Pinte só depois que os quatro vidros existirem. E procure o passo que desenha outra parte da casa."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Deixar um passo fora do lugar"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Pôr os passos na ordem que funciona no teste"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Pinte só depois que os quatro vidros existirem. E procure o passo que desenha outra parte da casa."
+                      },
+                      "explanation": "A rotina “janela” ficou pronta: desenha o quadrado, divide e pinta. Agora ela pode ser chamada pelo nome."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Três casas na rua",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Três casas na rua As casas têm 2, 3 e 1 janelas. O programa chama a rotina “janela” para cada uma. Quantas vezes ela é escrita, e quantas vezes é usada?",
+                    "hints": [
+                      "Escrever a rotina é ensinar o desenho. Usar é chamar pelo nome, uma vez para cada janela."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "1 vez · 6 vezes"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Escrever a rotina é ensinar o desenho. Usar é chamar pelo nome, uma vez para cada janela."
+                      },
+                      "explanation": "A rotina foi escrita 1 vez e usada 6 vezes: 2 mais 3 mais 1. Sem ela, seriam 6 cópias dos mesmos passos."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Mude todas de uma vez",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Mude todas de uma vez A rua inteira vai ter janelas redondas, e a da casa 3 vai ser maior. Onde mexer, e o que a rotina precisa receber?",
+                    "hints": [
+                      "Procure o lugar que vale para as 6 janelas. Depois pense no que muda de uma janela para outra."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Dentro da rotina “janela” · O tamanho da janela"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Procure o lugar que vale para as 6 janelas. Depois pense no que muda de uma janela para outra."
+                      },
+                      "explanation": "Uma mudança na rotina valeu para as 6 janelas. Recebendo o tamanho, a mesma rotina faz a pequena e a grande."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-decomposicao-reuso",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "O estudante cria a rotina “janela”, usa a mesma rotina nas três casas e muda todas as janelas mexendo num lugar só. No fim, decide que valor a rotina precisa receber para servir também à janela grande.",
+              "objective": "Criar uma rotina, usar a mesma rotina em várias casas e mudar todas as janelas num lugar só, com o tamanho como valor recebido.",
+              "prerequisites": [
+                "Ler instruções curtas, comparar informações e somar números naturais pequenos."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-inventor-avancado-termometro",
+      "contentVersion": 1,
+      "content": {
+        "title": "Termômetro da cidade",
+        "description": "Guardar as temperaturas da semana numa lista, programar a média e escolher a regra que liga o aviso de calor.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Guardar as temperaturas da semana numa lista, programar a média e escolher a regra que liga o aviso de calor.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Guarda as cinco temperaturas numa lista, na ordem dos dias, e lê a posição 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Monta o programa que soma as cinco medidas e divide por 5: média de 31 graus.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Escolhe a regra “maior que 30” e prevê que a média 30 não liga o aviso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "O termômetro da praça mediu 28, 31, 33, 29 e 34 graus, de segunda a sexta. Como guardar para calcular a média depois? E o que fica na posição 3?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Um problema de Geografia e Ciências: guardar as temperaturas da semana numa lista, calcular a média e avisar quando ela passar de 30 graus. Os dados são inventados. A média usa soma e divisão, que o jogo mostra na tela.",
+          "Que outra medida da sua cidade caberia numa lista? O que o programa calcularia com ela?"
+        ],
+        "professionalGuidance": [
+          "Guardar as temperaturas da semana numa lista, programar a média e escolher a regra que liga o aviso de calor.",
+          "Um problema de Geografia e Ciências: guardar as temperaturas da semana numa lista, calcular a média e avisar quando ela passar de 30 graus. Os dados são inventados. A média usa soma e divisão, que o jogo mostra na tela.",
+          "Que outra medida da sua cidade caberia numa lista? O que o programa calcularia com ela?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Horta em Rede",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Cinco dias, uma lista",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Cinco dias, uma lista O termômetro da praça mediu 28, 31, 33, 29 e 34 graus, de segunda a sexta. Como guardar para calcular a média depois? E o que fica na posição 3?",
+                    "hints": [
+                      "Para calcular a média, o programa precisa das cinco medidas. A posição 1 é a de segunda."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Uma lista com as cinco medidas · 33"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Para calcular a média, o programa precisa das cinco medidas. A posição 1 é a de segunda."
+                      },
+                      "explanation": "A lista guarda as cinco medidas na ordem dos dias. A posição 3 é quarta, com 33 graus."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "A média da semana",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A média da semana Monte o programa que calcula a média das cinco temperaturas. Um dos passos não serve.",
+                    "hints": [
+                      "A média é a soma de todas as medidas dividida por quantas elas são."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Deixar um passo fora do lugar"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Pôr os passos na ordem que funciona no teste"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "A média é a soma de todas as medidas dividida por quantas elas são."
+                      },
+                      "explanation": "A soma deu 155. Dividida por 5 medidas, a média da semana é 31 graus."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "O aviso de calor",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O aviso de calor O aviso liga quando a média passa de 30 graus. Escolha a regra. Depois, preveja: noutra semana a média foi de 30 graus. O aviso liga?",
+                    "hints": ["Passar de 30 é ser mais do que 30. Teste a regra com 31 e com 30."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "A média for maior que 30 · Fica desligado"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Passar de 30 é ser mais do que 30. Teste a regra com 31 e com 30."
+                      },
+                      "explanation": "Com média 31 o aviso ligou. Com média 30 ele ficou desligado, porque 30 não passa de 30."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Um problema de Geografia e Ciências: guardar as temperaturas da semana numa lista, calcular a média e avisar quando ela passar de 30 graus. Os dados são inventados. A média usa soma e divisão, que o jogo mostra na tela.",
+              "objective": "Guardar as temperaturas da semana numa lista, programar a média e escolher a regra que liga o aviso de calor.",
+              "prerequisites": [
+                "Ler instruções curtas, comparar informações e somar números naturais pequenos."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-inventor-avancado-senha",
+      "contentVersion": 1,
+      "content": {
+        "title": "Senha forte, programa suspeito",
+        "description": "Reconhecer senhas fáceis de adivinhar, trocar as senhas iguais depois de um vazamento e verificar um programa recebido antes de abrir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Reconhecer senhas fáceis de adivinhar, trocar as senhas iguais depois de um vazamento e verificar um programa recebido antes de abrir.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Usa a ficha pública para separar três senhas fáceis de adivinhar de uma difícil.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Troca as três senhas iguais depois de um vazamento e cria uma diferente para cada conta.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Antes de abrir um programa recebido, confirma por outro caminho com quem parece ter enviado.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Esta é a ficha pública do Dedé no jogo. Separe as quatro senhas inventadas: quais dá para adivinhar e qual é difícil?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Três cuidados que o estudante já pode ter sozinho: senha que não sai do perfil público, uma senha para cada conta e verificação antes de abrir um programa recebido. As senhas e a conversa são inventadas. O jogo nunca pede uma senha de verdade.",
+          "Por que uma senha com palavras sem ligação entre si é mais difícil de adivinhar do que o nome do cachorro?"
+        ],
+        "professionalGuidance": [
+          "Reconhecer senhas fáceis de adivinhar, trocar as senhas iguais depois de um vazamento e verificar um programa recebido antes de abrir.",
+          "Três cuidados que o estudante já pode ter sozinho: senha que não sai do perfil público, uma senha para cada conta e verificação antes de abrir um programa recebido. As senhas e a conversa são inventadas. O jogo nunca pede uma senha de verdade.",
+          "Por que uma senha com palavras sem ligação entre si é mais difícil de adivinhar do que o nome do cachorro?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Horta em Rede",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Dá para adivinhar?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dá para adivinhar? Esta é a ficha pública do Dedé no jogo. Separe as quatro senhas inventadas: quais dá para adivinhar e qual é difícil?",
+                    "hints": [
+                      "Procure cada pedaço da senha na ficha. Pense também nas senhas que muita gente usa."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Trocar o lugar de uma ficha"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "pipoca2014: Fácil de adivinhar. falcoes123: Fácil de adivinhar. ponte-limao-vento-73: Difícil de adivinhar. 123456: Fácil de adivinhar"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Procure cada pedaço da senha na ficha. Pense também nas senhas que muita gente usa."
+                      },
+                      "explanation": "Nome do cachorro, ano e time estão na ficha, e 123456 é das primeiras que se tenta. Palavras sem ligação entre si formam uma senha difícil. Invente a sua e não conte a ninguém."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Uma senha, três contas",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma senha, três contas Dedé usa a mesma senha no jogo, no e-mail e na escola. A lista de senhas do jogo vazou. Quais ele troca, e como escolhe as novas?",
+                    "hints": [
+                      "Quem tem a senha do jogo pode testar a mesma senha em outros lugares. Onde ela abriria?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "As três · Uma diferente para cada conta"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Quem tem a senha do jogo pode testar a mesma senha em outros lugares. Onde ela abriria?"
+                      },
+                      "explanation": "Cada conta ganhou a sua senha. Se uma vazar, as outras continuam protegidas."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Um jogo grátis na conversa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um jogo grátis na conversa Da conta da Debinha chegou para o Dedé: “Kkk abre logo, é só hoje!”, com o arquivo jogo_gratis.exe. O que fazer antes de abrir, e por que esse arquivo pede mais cuidado?",
+                    "hints": [
+                      "A mensagem veio da conta da Debinha. Isso prova que foi ela quem escreveu?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Falar com a Debinha por outro caminho · É um programa e pode mexer no computador"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "A mensagem veio da conta da Debinha. Isso prova que foi ela quem escreveu?"
+                      },
+                      "explanation": "Debinha contou que não mandou nada: entraram na conta dela. O arquivo não foi aberto. Agora é apagar a mensagem e avisar que a conta dela precisa de uma senha nova."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Três cuidados que o estudante já pode ter sozinho: senha que não sai do perfil público, uma senha para cada conta e verificação antes de abrir um programa recebido. As senhas e a conversa são inventadas. O jogo nunca pede uma senha de verdade.",
+              "objective": "Reconhecer senhas fáceis de adivinhar, trocar as senhas iguais depois de um vazamento e verificar um programa recebido antes de abrir.",
+              "prerequisites": [
+                "Ler instruções curtas, comparar informações e somar números naturais pequenos."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
     }
   ]
 }

@@ -73,6 +73,42 @@
         "Documenta a origem dos dados e adiciona alternativas acessíveis ao produto.",
         "Publica uma versão no mural local e prepara a circulação em ambiente autorizado."
       ]
+    },
+    {
+      "numero": 7,
+      "atividade": "computacao-inventor-avancado-rotina",
+      "titulo": "Peças que se repetem",
+      "bncc": ["EF06CO04", "EF06CO06", "EF07CO05"],
+      "rodadas": ["A rotina janela", "Três casas na rua", "Mude todas de uma vez"],
+      "evidencias": [
+        "Monta a rotina “janela” com três passos na ordem e deixa de fora o passo que não é da janela.",
+        "Conta que a rotina é escrita 1 vez e usada 6 vezes na rua.",
+        "Muda a rotina num lugar só e informa o tamanho para ela servir a janelas diferentes."
+      ]
+    },
+    {
+      "numero": 8,
+      "atividade": "computacao-inventor-avancado-termometro",
+      "titulo": "Termômetro da cidade",
+      "bncc": ["EF07CO03", "EF07CO01"],
+      "rodadas": ["Cinco dias, uma lista", "A média da semana", "O aviso de calor"],
+      "evidencias": [
+        "Guarda as cinco temperaturas numa lista, na ordem dos dias, e lê a posição 3.",
+        "Monta o programa que soma as cinco medidas e divide por 5: média de 31 graus.",
+        "Escolhe a regra “maior que 30” e prevê que a média 30 não liga o aviso."
+      ]
+    },
+    {
+      "numero": 9,
+      "atividade": "computacao-inventor-avancado-senha",
+      "titulo": "Senha forte, programa suspeito",
+      "bncc": ["EF07CO07"],
+      "rodadas": ["Dá para adivinhar?", "Uma senha, três contas", "Um jogo grátis na conversa"],
+      "evidencias": [
+        "Usa a ficha pública para separar três senhas fáceis de adivinhar de uma difícil.",
+        "Troca as três senhas iguais depois de um vazamento e cria uma diferente para cada conta.",
+        "Antes de abrir um programa recebido, confirma por outro caminho com quem parece ter enviado."
+      ]
     }
   ]
 }
