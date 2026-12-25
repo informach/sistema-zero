@@ -1422,7 +1422,7 @@ function sources() {
       .map((t, i) =>
         choice(
           'which:' + i,
-          t + '. ' + readings[3 - i],
+          readings[2 + i],
           '<div>' +
             icon(i ? 'book-open' : 'newspaper') +
             '<strong>' +

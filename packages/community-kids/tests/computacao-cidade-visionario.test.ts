@@ -184,3 +184,13 @@ test('o painel associa as evidências das onze habilidades ao intermediário', (
       expect(lesson?.[5]).toEqual(roteiro.evidence[i]!)
     }
 })
+
+test('em "Estudo com teclado", o botão diz o que falta: voltar a Ajuda ou ativar', () => {
+  const trecho = js.slice(js.indexOf('function clue()'), js.indexOf('function ready()'))
+  const falta = (cycled: boolean, tried: number) =>
+    runInNewContext(trecho + ';clue()', { mode: () => 15, marks: {}, s: { cycled, tried } })
+  expect(falta(false, 0)).toBe('Avance o foco até voltar a Ajuda')
+  expect(falta(false, 3)).toBe('Avance o foco até voltar a Ajuda')
+  expect(falta(true, 1)).toBe('Agora toque em Ativar')
+  expect(falta(true, 3)).toBe('')
+})

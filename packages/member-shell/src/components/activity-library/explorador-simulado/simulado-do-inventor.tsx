@@ -227,7 +227,9 @@ function falasDoInventor(
     bandeira: (ligada) => (ligada ? 'Anotado como hipótese.' : 'Tirei a marca.'),
     confianca: (marca) =>
       marca === 'conferi'
-        ? 'Anotado: você conferiu. Como conferiu? Testando um caso, refazendo a conta ou pelo desenho.'
+        ? simulado.materia === 'computacao'
+          ? 'Anotado: você conferiu. Como conferiu? Lendo de novo, testando um caso ou por outro caminho.'
+          : 'Anotado: você conferiu. Como conferiu? Testando um caso, refazendo a conta ou pelo desenho.'
         : marca === 'verificar'
           ? 'Anotado como hipótese. Ela aparece amarela no plano para você voltar.'
           : 'Tirei a marca.',

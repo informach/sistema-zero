@@ -1,5 +1,13 @@
 // `.tsx` por causa do export `./components/*` do pacote (como o `modelo.tsx`).
-import { ALGARISMOS_MAXIMOS, type Correcao, EM_BRANCO, type Questao, type Simulado } from './modelo'
+import {
+  ALGARISMOS_MAXIMOS,
+  type Correcao,
+  EM_BRANCO,
+  type Questao,
+  quantasAlternativas,
+  type Simulado,
+} from './modelo'
+import { valeTreinarEmComputacao } from './modelo-computacao'
 
 /**
  * Os textos e as contas da casca do Construtor (canvas do simulado do Construtor, 17/12/2026).
@@ -56,11 +64,15 @@ export function textosDaAberturaDoConstrutor(simulado: Simulado) {
   const numeros = simulado.questoes.filter((q) => q.tipo === 'numero').length
   const formato =
     numeros === 0
-      ? 'com cinco alternativas'
+      ? `com ${quantasAlternativas(simulado)} alternativas`
       : numeros === total
         ? 'e a resposta é um número que você escreve no teclado da tela'
         : 'com alternativas ou com um número para escrever no teclado da tela'
-  const subtitulo = `É no formato da prova da olimpíada: uma questão de cada vez, ${formato}. Ninguém diz se acertou até você entregar.`
+  const prova =
+    simulado.materia === 'computacao'
+      ? 'São perguntas de Computação'
+      : 'É no formato da prova da olimpíada'
+  const subtitulo = `${prova}: uma questão de cada vez, ${formato}. Ninguém diz se acertou até você entregar.`
   const cartoes: [string, string][] = [
     [
       trechos > 1
@@ -125,6 +137,7 @@ export function valeTreinarNoConstrutor(
   correcao: readonly Correcao[],
   limite: number,
 ): string[] {
+  if (simulado.materia === 'computacao') return valeTreinarEmComputacao(simulado, correcao)
   const erradas = simulado.questoes.flatMap((questao, i) => {
     const c = correcao[i]
     if (c?.acertou) return []

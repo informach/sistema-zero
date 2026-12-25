@@ -784,6 +784,8 @@ modal.addEventListener('change', (e) => {
 function prize() {
   return [mailbox, paperMap, printer(2), stampArt(data.stamp ?? 0), bird, temp][id]
 }
+// "Escreva na tela" pergunta uma coisa por vez: onde se escreve e, depois, onde aparece.
+const ask = () => (state.wrote ? msg.where : row()[1])
 function draft() {
   if (!state.won && data.stars[id] < 3) {
     data.drafts[id] = {
@@ -793,6 +795,7 @@ function draft() {
       selected: state.selected,
       target: state.target,
       stamp: state.stamp,
+      wrote: !!state.wrote,
       history: state.history.slice(),
     }
     data.last = id
@@ -835,6 +838,8 @@ function start(d) {
     err: -1,
     ...(d ? structuredClone(d) : {}),
   }
+  // A segunda pergunta de "Escreva na tela" só existe depois do teclado.
+  if (id !== 3 || r || state.arr[0] !== 'keyboard') state.wrote = false
   say =
     d && state.selected >= 0 && (id === 0 || id === 2)
       ? msg.swap
@@ -842,7 +847,7 @@ function start(d) {
         ? state.stamp < 0
           ? msg.stamp
           : msg.stampOk
-        : row()[1]
+        : ask()
   tone = ''
   render()
   if (auto) speak(row()[0], say)
@@ -1056,7 +1061,9 @@ function handle(command) {
         ? msg.stampHint
         : state.selected >= 0 && (id === 0 || id === 2)
           ? msg.same
-          : row()[2],
+          : state.wrote
+            ? msg.whereHint
+            : row()[2],
     )
   }
   if (cmd === 'check') {
@@ -1136,7 +1143,7 @@ function ready() {
       ? s.arr[0] != null && s.arr[1] != null
       : !(s.arr[0] && s.arr[1] && s.arr[2] === (r === 0))
   if (id === 5 && r === 2) return s.arr.every(Boolean)
-  return s.arr.length === (id === 4 && r === 2 ? 2 : 1)
+  return s.arr.length === ((id === 4 && r === 2) || s.wrote ? 2 : 1)
 }
 function queue() {
   const s = state,
@@ -1304,6 +1311,7 @@ function stampArt(n) {
 function desk() {
   const s = state,
     k = s.arr[0],
+    chosen = s.wrote ? s.arr[1] : k,
     fixed = r !== 2 || k === 'screen',
     painting = r === 1 && k === 'app',
     seal = r === 2 ? (data.stamp ?? 0) : s.stamp
@@ -1350,8 +1358,8 @@ function desk() {
           'pick:' + part,
           words[part],
           inside,
-          part + ' ' + (k === part ? 'chosen' : ''),
-          'aria-pressed="' + (k === part) + '"',
+          part + ' ' + (chosen === part ? 'chosen' : ''),
+          'aria-pressed="' + (chosen === part) + '"',
         )
   const keys = [
     'Q',
@@ -1603,7 +1611,7 @@ function move(cmd, a, b) {
         t = msg.otherTag
       } else t = msg.readyTwo
     } else {
-      s.arr = [a]
+      s.arr = s.wrote ? [A[0], a] : [a]
       if (id === 3 && r === 1 && a === 'app') {
         t = msg.stamp
       }
@@ -1611,7 +1619,7 @@ function move(cmd, a, b) {
   }
   Object.assign(s, { step: -1, err: -1, trail: [], loc: null, distance: 0, sheet: 0 })
   draft()
-  say = t || row()[1]
+  say = t || ask()
   tone = ''
   render()
   if (id === 4 && cmd === 'pick' && a === 'mic' && A.includes('mic')) {
@@ -1640,6 +1648,12 @@ async function check() {
               ? msg.extra
               : '',
     )
+  if (id === 3 && !r && k === 'keyboard') {
+    if (s.wrote) return result(A[1] === 'screen' ? '' : msg.whereWrong)
+    s.wrote = true
+    draft()
+    return feedback(msg.where, 'yes')
+  }
   if (id === 3)
     return result(
       k === ['keyboard', 'app', 'screen'][r]

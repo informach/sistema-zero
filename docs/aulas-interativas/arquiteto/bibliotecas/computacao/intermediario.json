@@ -1769,7 +1769,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Compare os termos. A turma quer impedir reúso em anúncios. Escolha a cláusula adequada e explique a consequência.",
+        "startingInstructions": "A turma não quer ver a peça em anúncios. Qual termo aceitar? E o que ele permite?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1810,7 +1810,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Leia antes de aceitar Compare os termos. A turma quer impedir reúso em anúncios. Escolha a cláusula adequada e explique a consequência.",
+                    "prompt": "Leia antes de aceitar A turma não quer ver a peça em anúncios. Qual termo aceitar? E o que ele permite?",
                     "hints": [
                       "Destacar uma autoria não limita onde a imagem poderá ser usada. Confira a finalidade escrita."
                     ],
@@ -1837,7 +1837,7 @@
                         "anuncio": "Destacar uma autoria não limita onde a imagem poderá ser usada. Confira a finalidade escrita.",
                         "outra": "Destacar uma autoria não limita onde a imagem poderá ser usada. Confira a finalidade escrita."
                       },
-                      "explanation": "A cláusula B limita o uso à sessão da turma. Uma nova finalidade exige rever o acordo."
+                      "explanation": "O termo B só deixa usar a peça na sessão da turma. Para outro uso, é preciso pedir autorização."
                     }
                   }
                 },

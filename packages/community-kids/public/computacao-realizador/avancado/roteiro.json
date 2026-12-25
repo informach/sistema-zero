@@ -30,7 +30,13 @@
         "Uma função reutilizável com a taxa escolhida"
       ],
       "correct": 2,
-      "why": "A função gerada aceita novas entradas. É possível testá-la em outras vendas sem executar de novo o gerador."
+      "why": "A função gerada aceita novas entradas. É possível testá-la em outras vendas sem executar de novo o gerador.",
+      "replies": [
+        "A média é um número pronto. Ela não calcula a próxima venda.",
+        "Esse total vale só para uma venda. Uma calculadora de preços também chega a ele.",
+        ""
+      ],
+      "clue": "O que você recebe no fim: um número pronto ou algo que ainda calcula outras vendas?"
     },
     {
       "slug": "limites",
@@ -59,7 +65,13 @@
         "O documento certamente não existe"
       ],
       "correct": 0,
-      "why": "Um teste finito pode ser inconclusivo. Nenhum algoritmo geral decide a parada de todos os programas para todas as entradas."
+      "why": "Um teste finito pode ser inconclusivo. Nenhum algoritmo geral decide a parada de todos os programas para todas as entradas.",
+      "replies": [
+        "",
+        "O teste acompanhou uma busca só. Ele não mostra o que acontece com todos os programas.",
+        "A busca parou por causa do limite. O documento pode estar na parte que ela não olhou."
+      ],
+      "clue": "Separe o que o teste viu do que ele não chegou a ver."
     },
     {
       "slug": "robo",
@@ -88,7 +100,13 @@
         "Acionar a partir de 5 m como antes"
       ],
       "correct": 1,
-      "why": "O limiar precisa acompanhar a carga. Teste uma leitura abaixo e outra acima da nova margem."
+      "why": "O limiar precisa acompanhar a carga. Teste uma leitura abaixo e outra acima da nova margem.",
+      "replies": [
+        "Com carga, o carrinho ainda anda 5 m depois de frear. Acionando a 3 m, ele bate.",
+        "",
+        "A frenagem gasta os 5 m inteiros. Quanto sobra até a parede?"
+      ],
+      "clue": "Junte a distância que o carrinho anda freando com a que precisa sobrar."
     },
     {
       "slug": "replica",
@@ -113,7 +131,13 @@
       "transfer": "Se a taxa dobrar, qual intervalo inteiro máximo mantém o limite de 22?",
       "choices": ["Três minutos", "Dois minutos", "Cinco minutos"],
       "correct": 1,
-      "why": "Oito por minuto em três minutos são 24 registros. Dois minutos limitam a exposição a 16."
+      "why": "Oito por minuto em três minutos são 24 registros. Dois minutos limitam a exposição a 16.",
+      "replies": [
+        "Com a taxa dobrada, três minutos passam do limite de 22 registros.",
+        "",
+        "Cinco minutos serviam para 4 registros por minuto. Agora entra o dobro."
+      ],
+      "clue": "Dobre os 4 registros por minuto. Depois veja quantos minutos inteiros cabem em 22 registros."
     },
     {
       "slug": "triagem",
@@ -142,7 +166,13 @@
         "Tipos de erro, tamanho da amostra e impacto nas pessoas"
       ],
       "correct": 2,
-      "why": "Taxas iguais em uma amostra não garantem justiça. Verifique casos concretos e disponibilize revisão humana."
+      "why": "Taxas iguais em uma amostra não garantem justiça. Verifique casos concretos e disponibilize revisão humana.",
+      "replies": [
+        "A cor do gráfico não mostra quem foi prejudicado pelos erros.",
+        "O grupo B tem só 20 casos. Um erro a mais já levaria a taxa dele de 10% para 15%.",
+        ""
+      ],
+      "clue": "Duas taxas iguais podem esconder erros diferentes. O que você olharia nos casos de cada grupo?"
     },
     {
       "slug": "projeto",
@@ -150,12 +180,12 @@
       "bncc": ["EM13CO17", "EM13CO18", "EM13CO19", "EM13CO22"],
       "context": "Organize uma mostra digital entre duas equipes. Negocie o cronograma preservando a revisão acessível.",
       "order": [
-        "Revisar a peça com a equipe antes da publicação",
-        "Definir entregas e responsáveis no quadro comum",
-        "Combinar dependências entre roteiro e gravação"
+        "Revisar a peça pronta com a equipe",
+        "Listar as entregas (roteiro, áudio, ilustração)",
+        "Marcar qual entrega espera por outra"
       ],
       "sequence": [1, 2, 0],
-      "hint": "Uma etapa só pode começar quando recebe o material de que depende.",
+      "hint": "O que você precisa ter em mãos para marcar quem espera por quem? E para fazer a revisão?",
       "prompt": "O roteiro leva 3 dias. Áudio e ilustração começam juntos depois dele. A ilustração leva 4 dias. A revisão final leva 2 dias. Quantos dias pode durar o áudio, no máximo, para concluir em 11 dias?",
       "param": "Duração do áudio em dias",
       "min": 1,
@@ -171,7 +201,13 @@
         "Apagar a revisão sem avisar a equipe"
       ],
       "correct": 0,
-      "why": "Em paralelo, a etapa mais longa governa a entrega. Preserve a revisão de créditos, legendas e transcrição."
+      "why": "Em paralelo, a etapa mais longa governa a entrega. Preserve a revisão de créditos, legendas e transcrição.",
+      "replies": [
+        "",
+        "O áudio e a ilustração acontecem ao mesmo tempo. Somar os dois aumenta o prazo sem motivo.",
+        "Sem a revisão, erros de crédito e de legenda chegam ao público. E a equipe precisa saber da mudança."
+      ],
+      "clue": "Qual parte demora mais depois do roteiro? Veja quanto o prazo total muda quando o áudio cresce dois dias."
     }
   ]
 }

@@ -1125,10 +1125,14 @@ function gates() {
   const cards = join(
     entry.map(([a, b], i) => {
       const expired = r === 2 && i === 0
-      const t = [a ? 'Ingresso' : '', b ? 'Pulseira' : ''].filter(Boolean).join(' e ') || 'Nenhum'
+      const t =
+        [a ? 'Ingresso' : '', b ? 'Pulseira' : ''].filter(Boolean).join(' e ') || msg.noTicket
       return choice(
         'ticket:' + i,
-        labels[i] + ', ' + t + (r === 2 ? (expired ? ', vencida' : ', válida') : ''),
+        labels[i] +
+          ', ' +
+          t +
+          (r === 2 ? ', ' + (expired ? msg.cardLate : msg.cardOk).toLowerCase() : ''),
         '<i>' +
           labels[i] +
           '</i><div>' +
@@ -1142,7 +1146,7 @@ function gates() {
             ? '<small class="' +
               (expired ? 'red' : '') +
               '">' +
-              (expired ? 'Vencida' : 'Válida') +
+              (expired ? msg.cardLate : msg.cardOk) +
               '</small>'
             : ''),
         lit(s.sel, i),
@@ -1156,7 +1160,7 @@ function gates() {
     pair(0, 'Ingresso … pulseira', ['E', 'OU']) +
       (r === 2
         ? pair(1, 'E também', ['Vencida', 'NÃO vencida'])
-        : note(r ? 'OU · Pelo menos um.' : 'E · Os dois juntos.', 'ticket')) +
+        : note([msg.gateAnd, msg.gateOr][s.picks[0]] || msg.gateAsk, 'ticket')) +
       '<div class="stampLine">Entrada · ' +
       (s.sel.map((i) => labels[i]).join(' + ') || 'Ninguém') +
       '</div>',
@@ -1941,7 +1945,9 @@ async function simulate(replay = false) {
               ? msg.not
               : r === 1
                 ? msg.or
-                : msg.rule,
+                : r === 2
+                  ? (s.guess === 0 ? msg.orOnly : msg.orToo).replace('{caixa}', labels[v])
+                  : msg.rule,
           v,
         ]
     } else if (v !== i) {

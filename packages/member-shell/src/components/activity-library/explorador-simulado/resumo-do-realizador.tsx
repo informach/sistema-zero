@@ -13,7 +13,13 @@ import type {
 import { type CSSProperties, type ReactNode, useState } from 'react'
 import { FONTE_BALOO, FONTE_NUNITO, useRetrato } from '../games/explorador/m1-pecas'
 import type { ResumoDoSimulado } from './api-do-realizador'
-import { NOME_DO_ENGANO, nomeDoMetodo } from './modelo-arquiteto-telas'
+import { METODOS_DE_CONFERIR, NOME_DO_ENGANO, nomeDoMetodo } from './modelo-arquiteto-telas'
+import {
+  emLista,
+  METODOS_DE_COMPUTACAO,
+  MOTIVOS_DE_COMPUTACAO,
+  semEstimativaNemCalculadora,
+} from './modelo-computacao'
 import { nn } from './modelo-inventor-telas'
 import {
   dataCurta,
@@ -21,7 +27,7 @@ import {
   VISTAS_DO_RESUMO,
   type VistaDoResumo,
 } from './modelo-realizador'
-import { nomeDoMotivo } from './modelo-visionario'
+import { MOTIVOS_DE_PULAR, nomeDoMotivo } from './modelo-visionario'
 import { C } from './pecas-construtor'
 import { QuemVeOSeuResumo } from './pecas-realizador'
 import { Escolha } from './telas-arquiteto'
@@ -37,6 +43,19 @@ import { Escolha } from './telas-arquiteto'
 // ── As contas do resumo (puras) ───────────────────────────────────────────────────────────
 
 const LETRA_DO_PROCESSO: CSSProperties = { color: C.verdeEscuro, fontWeight: 900 }
+
+/** A matéria da prova, pelo título (o relatório não a traz). */
+export function materiaDoResumo(titulo: string): string {
+  if (/computação/i.test(titulo)) return 'Computação'
+  if (/educação financeira/i.test(titulo)) return 'Educação financeira'
+  return 'Matemática'
+}
+
+/** As questões erradas e em branco, para rever na correção (a prova sem jogo para treinar). */
+export const questoesParaRever = (report: ActivityAssessmentReport): number[] =>
+  report.questions
+    .filter((q) => q.outcome === 'wrong' || q.outcome === 'blank')
+    .map((q) => q.number)
 
 /** Os jogos do Básico das questões que valem treinar (as erradas e as em branco), em ordem. */
 export function jogosParaTreinar(report: ActivityAssessmentReport): number[] {
@@ -66,13 +85,19 @@ export function minutosDosTrechos(report: ActivityAssessmentReport): number[] | 
 }
 
 /** "Para ler o resultado": os trechos, os enganos e, com o processo, como fez. */
-export function leituraDoResultado(report: ActivityAssessmentReport, comProcesso: boolean): string {
+export function leituraDoResultado(
+  report: ActivityAssessmentReport,
+  comProcesso: boolean,
+  computacao = false,
+): string {
   const partes: string[] = []
   const trechos = minutosDosTrechos(report)
   const meta = report.plan?.goalMinutes ?? 0
   if (trechos)
     partes.push(
-      `Os trechos levaram ${trechos.join(', ')} min, ${meta ? `com a meta de ${meta} min` : 'sem meta de tempo'}.`,
+      `Os trechos levaram ${trechos.join(', ')} min${
+        computacao ? '' : meta ? `, com a meta de ${meta} min` : ', sem meta de tempo'
+      }.`,
     )
   const enganos = (report.errorKinds ?? []).filter((e) => e.questions > 0)
   if (enganos.length)
@@ -97,13 +122,16 @@ export function leituraDoResultado(report: ActivityAssessmentReport, comProcesso
       )
     const calc = report.calculatorQuestions
     const cons = report.consultedQuestions
-    if (calc !== null && calc !== undefined && cons !== null && cons !== undefined)
+    if (!computacao && calc !== null && calc !== undefined && cons !== null && cons !== undefined)
       partes.push(`Usou a calculadora em ${calc} e a consulta em ${cons}.`)
     else if (cons !== null && cons !== undefined) partes.push(`Abriu a consulta em ${cons}.`)
     for (const s of report.skipReasons ?? []) {
       if (s.reason === 'none' || !s.questions) continue
       partes.push(
-        `Pulou ${s.questions} porque “${nomeDoMotivo(s.reason).toLowerCase()}” e acertou ${s.correct} na segunda volta.`,
+        `Pulou ${s.questions} porque “${nomeDoMotivo(
+          s.reason,
+          computacao ? MOTIVOS_DE_COMPUTACAO : MOTIVOS_DE_PULAR,
+        ).toLowerCase()}” e acertou ${s.correct} na segunda volta.`,
       )
     }
   }
@@ -112,10 +140,13 @@ export function leituraDoResultado(report: ActivityAssessmentReport, comProcesso
 }
 
 /** "Como fez" de uma questão: o método, a estimativa, a consulta, a calculadora e o pulo. */
-export function comoFez(q: ActivityAssessmentQuestion): string[] {
+export function comoFez(q: ActivityAssessmentQuestion, computacao = false): string[] {
   if (q.outcome === 'blank') return []
   const partes: string[] = []
-  const metodo = nomeDoMetodo(q.checkMethod ?? null)
+  const metodo = nomeDoMetodo(
+    q.checkMethod ?? null,
+    computacao ? METODOS_DE_COMPUTACAO : METODOS_DE_CONFERIR,
+  )
   if (metodo) partes.push(metodo.toLowerCase())
   else if (q.flagged) partes.push('vou verificar')
   if (q.estimateInBand === true) partes.push('estimou na faixa')
@@ -123,7 +154,12 @@ export function comoFez(q: ActivityAssessmentQuestion): string[] {
   if (q.consulted) partes.push('abriu a consulta')
   if (q.calculator) partes.push('usou a calculadora')
   if (q.skipReason && q.skipReason !== 'none')
-    partes.push(`pulou (${nomeDoMotivo(q.skipReason).toLowerCase()}), voltou`)
+    partes.push(
+      `pulou (${nomeDoMotivo(
+        q.skipReason,
+        computacao ? MOTIVOS_DE_COMPUTACAO : MOTIVOS_DE_PULAR,
+      ).toLowerCase()}), voltou`,
+    )
   return partes
 }
 
@@ -158,7 +194,8 @@ function Numeros({ lista }: Readonly<{ lista: readonly (readonly [string, string
 function Tabela({
   report,
   comProcesso,
-}: Readonly<{ report: ActivityAssessmentReport; comProcesso: boolean }>) {
+  computacao,
+}: Readonly<{ report: ActivityAssessmentReport; comProcesso: boolean; computacao: boolean }>) {
   const td: CSSProperties = {
     padding: '5px 8px',
     borderTop: '1px solid #eef2f7',
@@ -216,7 +253,7 @@ function Tabela({
                 : q.answer
                   ? `${q.answer.letter ? `${q.answer.letter} · ` : ''}${q.answer.text}`
                   : ''
-            const processo = comoFez(q)
+            const processo = comoFez(q, computacao)
             return (
               <tr key={q.number}>
                 <td style={td}>
@@ -302,6 +339,8 @@ export function ResumoDoRealizador({
 }>) {
   const [ref, retrato] = useRetrato(900)
   const dono = modo === 'dono'
+  const materia = materiaDoResumo(titulo)
+  const computacao = materia === 'Computação'
   const [vista, setVista] = useState<VistaDoResumo>('tudo')
   const comProcesso = dono ? vista === 'tudo' : nivelDoLink === 'process'
   const corrigiveis = report.total - report.recorded
@@ -326,7 +365,13 @@ export function ResumoDoRealizador({
       ? ([
           [
             plano.strategy === 'two_passes' ? 'duas voltas' : 'na ordem',
-            `o plano escolhido, ${plano.goalMinutes ? `meta de ${plano.goalMinutes} min` : 'sem meta de tempo'}${
+            `o plano escolhido${
+              computacao
+                ? ''
+                : plano.goalMinutes
+                  ? `, meta de ${plano.goalMinutes} min`
+                  : ', sem meta de tempo'
+            }${
               plano.todaySections
                 ? `, ${plano.todaySections === 1 ? '1 trecho' : `${plano.todaySections} trechos`} por dia`
                 : ''
@@ -370,12 +415,19 @@ export function ResumoDoRealizador({
       : []),
   ]
   const jogos = jogosParaTreinar(report)
+  const rever = questoesParaRever(report)
+  const semCalculadora = (texto: string) =>
+    computacao ? semEstimativaNemCalculadora(texto) : texto
   // As ideias do dia a dia ficam só com a pessoa: o link leva o que treinar.
   const comIdeias = dono && vista === 'tudo'
   const treinar = (
     <div style={{ ...cartao, gap: 8 }} data-treinar="">
       <h2 style={tituloDoCartao}>
-        {comIdeias ? 'Para treinar e usar no dia a dia' : 'Para treinar'}
+        {rever.length && !jogos.length
+          ? 'Para rever'
+          : comIdeias
+            ? 'Para treinar e usar no dia a dia'
+            : 'Para treinar'}
       </h2>
       {jogos.length ? (
         jogos.slice(0, 3).map((j) => (
@@ -391,7 +443,11 @@ export function ResumoDoRealizador({
           </span>
         ))
       ) : (
-        <span style={{ fontSize: 13.5 }}>Nada. Acertou todas!</span>
+        <span style={{ fontSize: 13.5, lineHeight: 1.4 }}>
+          {rever.length
+            ? `${rever.length === 1 ? 'A questão' : 'As questões'} ${emLista(rever)}. A correção mostra a resposta certa e como pensar.`
+            : 'Nada. Acertou todas!'}
+        </span>
       )}
       {jogos.length > 3 ? (
         <span style={{ fontSize: 13.5, color: C.cinza }}>
@@ -413,8 +469,10 @@ export function ResumoDoRealizador({
       <span style={{ fontSize: 13, lineHeight: 1.4 }}>
         {`Só você, até decidir compartilhar; dá para desfazer o link. ${
           vista === 'tudo'
-            ? 'Esta é a sua visão, completa. O link “com o processo” leva o mesmo, menos as ideias do dia a dia.'
-            : 'O link leva os acertos, os trechos, o que os enganos indicam e o que treinar. Como você fez, a calculadora e a consulta ficam com você.'
+            ? `Esta é a sua visão, completa. O link “com o processo” leva o mesmo${jogos.length ? ', menos as ideias do dia a dia' : ''}.`
+            : semCalculadora(
+                'O link leva os acertos, os trechos, o que os enganos indicam e o que treinar. Como você fez, a calculadora e a consulta ficam com você.',
+              )
         }`}
       </span>
     </div>
@@ -428,7 +486,7 @@ export function ResumoDoRealizador({
       <div style={{ ...cartao, gap: 6 }}>
         <h2 style={tituloDoCartao}>Para ler o resultado</h2>
         <span data-ler-o-resultado="" style={{ fontSize: 13, lineHeight: 1.45, color: C.cinza }}>
-          {leituraDoResultado(report, comProcesso)}
+          {leituraDoResultado(report, comProcesso, computacao)}
         </span>
       </div>
       {quemVe}
@@ -445,8 +503,7 @@ export function ResumoDoRealizador({
             {`${titulo}, entregue em ${dataCurta(completedAt)}. Os acertos, os trechos, o que os enganos indicam e o que treinar.`}
           </span>
           <span style={{ fontSize: 16, lineHeight: 1.5, color: C.cinza }}>
-            Sem como você fez, sem a calculadora e a consulta, sem as respostas escritas. O link
-            expira em 30 dias, e você pode desfazer antes.
+            {`Sem como você fez, sem ${computacao ? 'a consulta' : 'a calculadora e a consulta'}, sem as respostas escritas. O link expira em 30 dias, e você pode desfazer antes.`}
           </span>
         </div>
       </div>
@@ -454,7 +511,7 @@ export function ResumoDoRealizador({
       <div className="flex flex-col" style={{ gap: 14 }}>
         <Numeros lista={comProcesso ? [...base, ...processo] : base} />
         <div className={retrato ? 'flex flex-col' : 'flex'} style={{ gap: 16 }}>
-          <Tabela report={report} comProcesso={comProcesso} />
+          <Tabela report={report} comProcesso={comProcesso} computacao={computacao} />
           {lado}
         </div>
       </div>
@@ -515,7 +572,7 @@ export function ResumoDoRealizador({
             }}
           >
             {dono
-              ? 'Sua área · Matemática · Realizador'
+              ? `Sua área · ${materia} · Realizador`
               : `Resumo compartilhado${primeiroNome ? ` por ${primeiroNome}` : ''}`}
           </span>
           <h1
@@ -570,7 +627,12 @@ export function ResumoDoRealizador({
         </div>
       ) : null}
       {dono && api !== undefined ? (
-        <QuemVeOSeuResumo retrato={retrato} api={api} origem={origemDoLink} />
+        <QuemVeOSeuResumo
+          retrato={retrato}
+          api={api}
+          origem={origemDoLink}
+          computacao={computacao}
+        />
       ) : null}
       {corpo}
       {rodape}

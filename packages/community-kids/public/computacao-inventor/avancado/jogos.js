@@ -564,7 +564,7 @@ function render() {
           instructions,
           win ? 'arrow-right' : actionIcon(),
           'main',
-          busy || (!win && !ready()),
+          busy || (!win && !ready() && !missing()),
         )) +
     '</footer>'
   if (pending)
@@ -827,7 +827,7 @@ function act(cmd) {
     if (ready()) {
       resetUndo = null
       check()
-    }
+    } else if (missing()) tell(missing(), 'info')
     return
   }
   if (k === 'hear' || k === 'headline' || k === 'review') return move(k, +a, +b)
@@ -2244,6 +2244,8 @@ function ready() {
     [both && (c >= 0 || !!s.custom?.trim()), both, a >= 0 && s.tested],
   ][id][r]
 }
+// O que falta para o botão da ação: com esta frase ele fica ligado e responde ao toque.
+const missing = () => (id === 0 && r === 2 && !ready() ? msg.clearPick : '')
 function move(k, a, b) {
   if (k === 'hear') {
     speak(articles[draft().topic])

@@ -84,9 +84,9 @@
       "rounds": [
         [
           "Escreva na tela",
-          "Toque na peça que serve para escrever. Onde aparece o texto?",
-          "Procure as letras no teclado, embaixo da tela.",
-          "Você usou o teclado para escrever. A tela mostrou a palavra."
+          "Vamos escrever a palavra Oi! Toque na peça que serve para escrever.",
+          "Procure a peça cheia de letras.",
+          "Você escreveu no teclado e a palavra apareceu na tela."
         ],
         [
           "Agora vamos desenhar",
@@ -242,6 +242,9 @@
     "early": "Você freou antes da bandeira. Conte quantos espaços ainda faltam.",
     "late": "O carrinho passou da bandeira. Onde ele precisava frear?",
     "type": "Essa peça mostra imagens. Para digitar, procure as teclas com letras.",
+    "where": "A palavra apareceu! Agora toque na peça onde dá para ler Oi!",
+    "whereHint": "Procure a palavra Oi! Ela está escrita em uma das duas peças.",
+    "whereWrong": "Nessa peça você apertou as letras. Agora procure onde a palavra apareceu.",
     "soft": "Esse programa escreve. Toque no pincel para desenhar.",
     "part": "O desenho ainda está salvo. Para vê-lo, troque a peça com rachaduras.",
     "pic": "Esse registro não guarda as cores das flores. Tente fazer uma imagem.",

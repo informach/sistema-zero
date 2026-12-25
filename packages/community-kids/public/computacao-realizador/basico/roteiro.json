@@ -30,7 +30,13 @@
         "Trocar os dois dados e manter a regra"
       ],
       "correct": 2,
-      "why": "Uma função de saldo recebe capacidade e inscrições. O novo resultado é quatro."
+      "why": "Uma função de saldo recebe capacidade e inscrições. O novo resultado é quatro.",
+      "replies": [
+        "Sete era o resultado de 12 lugares e 5 inscritos. Nesta sala os números são outros.",
+        "14 menos 18 dá um número negativo. Vaga livre é o que sobra dos lugares.",
+        ""
+      ],
+      "clue": "O que muda de uma sala para a outra: os números ou o jeito de calcular?"
     },
     {
       "slug": "cadastro",
@@ -59,7 +65,13 @@
         "Cinco pessoas diferentes"
       ],
       "correct": 0,
-      "why": "Um conjunto mantém A, B e C. O número de passagens responde a outra pergunta."
+      "why": "Um conjunto mantém A, B e C. O número de passagens responde a outra pergunta.",
+      "replies": [
+        "",
+        "A e B se repetem, mas o cartão C também passou. Ele ficou fora da sua conta.",
+        "Cinco é o número de leituras. Os cartões A e B foram lidos duas vezes cada um."
+      ],
+      "clue": "Faça a lista dos cartões sem repetir nenhum código. Depois conte as leituras."
     },
     {
       "slug": "contato",
@@ -88,7 +100,13 @@
         "Recusar, avisar e conferir pelo canal oficial"
       ],
       "correct": 2,
-      "why": "O código é pessoal. Relate o incidente sem expor a turma e consulte a equipe por um canal conhecido."
+      "why": "O código é pessoal. Relate o incidente sem expor a turma e consulte a equipe por um canal conhecido.",
+      "replies": [
+        "Isso leva os dados da turma a mais gente. E ninguém conferiu se o pedido é verdadeiro.",
+        "Metade do código já é uma parte do segredo. Você ainda não sabe quem está do outro lado.",
+        ""
+      ],
+      "clue": "Quem pediu é mesmo da coordenação? Pense em como descobrir isso sem responder ao contato que chegou."
     },
     {
       "slug": "comunicado",
@@ -117,7 +135,13 @@
         "Repassar a captura mais compartilhada"
       ],
       "correct": 0,
-      "why": "A errata permite reconhecer a informação anterior e verificar o novo horário."
+      "why": "A errata permite reconhecer a informação anterior e verificar o novo horário.",
+      "replies": [
+        "",
+        "Os grupos que receberam o aviso antigo continuam com o horário errado.",
+        "Ser muito compartilhada não deixa a captura certa. Ela mostra o horário antigo."
+      ],
+      "clue": "Pense em quem recebeu o aviso antigo. O que essa pessoa precisa ler para confiar no horário novo?"
     },
     {
       "slug": "acesso",
@@ -146,7 +170,13 @@
         "O verde supera o azul"
       ],
       "correct": 1,
-      "why": "Nomear os dias e quantificar a mudança dá acesso à comparação e evita generalizar dois dias."
+      "why": "Nomear os dias e quantificar a mudança dá acesso à comparação e evita generalizar dois dias.",
+      "replies": [
+        "O gráfico mostra uma terça e uma quarta. Dois dias não provam o que acontece sempre.",
+        "",
+        "Quem não vê as cores não sabe qual dia é o verde e qual é o azul. Os números também ficaram de fora."
+      ],
+      "clue": "Leia a descrição sem olhar para o gráfico. Dá para saber os dias e os números?"
     },
     {
       "slug": "pausa",
@@ -175,7 +205,13 @@
         "Exigir que todos mantenham alertas ligados"
       ],
       "correct": 1,
-      "why": "Uma rede acolhedora combina limites de disponibilidade, apoio e proteção contra abuso."
+      "why": "Uma rede acolhedora combina limites de disponibilidade, apoio e proteção contra abuso.",
+      "replies": [
+        "Repostar leva a ofensa a mais gente. Quem você quer proteger?",
+        "",
+        "Isso muda a regra do grupo, mas a ofensa continua lá."
+      ],
+      "clue": "Pense primeiro na pessoa e depois em quem pode agir sobre a mensagem."
     }
   ]
 }

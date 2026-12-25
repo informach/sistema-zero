@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "sistemazero.computacao.avaliacoes",
   "key": "computacao-construtor-simulado-final",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "computacao-construtor-simulado-final",
     "title": "Computação · Construtor · Simulado final",
@@ -14,7 +14,7 @@
     {
       "sourceNamespace": "sistemazero.computacao.avaliacoes",
       "key": "computacao-construtor-simulado-final",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Simulado final de Computação",
         "description": "Aplicar conceitos de Computação a situações dos três eixos da BNCC.",
@@ -183,26 +183,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em uma grade, B indica a segunda linha e 3 indica a terceira coluna. Onde fica B3?",
+                    "prompt": "O mapa da feira é uma grade. As colunas vão de A a D. As linhas vão de 1 a 4, e a linha 1 fica no alto. A banca de frutas está em B3. Ela vai andar uma casa para a direita e uma para baixo. Onde ela fica?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Na segunda linha e na terceira coluna"
+                          "label": "C4"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Na terceira linha e na segunda coluna"
+                          "label": "C2"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Na primeira linha e na terceira coluna"
+                          "label": "A4"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Em qualquer coluna da segunda linha"
+                          "label": "B4"
                         },
                         {
                           "id": "blank",
@@ -213,12 +213,12 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "A letra informa a linha e o número informa a coluna.",
-                        "opcao-3": "A letra informa a linha e o número informa a coluna.",
-                        "opcao-4": "A letra informa a linha e o número informa a coluna.",
+                        "opcao-2": "Para a direita, a letra muda de B para C. Para baixo, o número muda de 3 para 4.",
+                        "opcao-3": "Para a direita, a letra muda de B para C. Para baixo, o número muda de 3 para 4.",
+                        "opcao-4": "Para a direita, a letra muda de B para C. Para baixo, o número muda de 3 para 4.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "A letra informa a linha e o número informa a coluna."
+                      "explanation": "Para a direita, a letra muda de B para C. Para baixo, o número muda de 3 para 4."
                     }
                   }
                 },
@@ -717,26 +717,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em uma grade, B indica a segunda linha e 3 indica a terceira coluna. Onde fica B3?",
+                    "prompt": "O mapa da feira é uma grade. As colunas vão de A a D. As linhas vão de 1 a 4, e a linha 1 fica no alto. A banca de frutas está em B3. Ela vai andar uma casa para a direita e uma para baixo. Onde ela fica?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Na segunda linha e na terceira coluna"
+                          "label": "C4"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Na terceira linha e na segunda coluna"
+                          "label": "C2"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Na primeira linha e na terceira coluna"
+                          "label": "A4"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Em qualquer coluna da segunda linha"
+                          "label": "B4"
                         },
                         {
                           "id": "blank",
@@ -747,12 +747,12 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "A letra informa a linha e o número informa a coluna.",
-                        "opcao-3": "A letra informa a linha e o número informa a coluna.",
-                        "opcao-4": "A letra informa a linha e o número informa a coluna.",
+                        "opcao-2": "Para a direita, a letra muda de B para C. Para baixo, o número muda de 3 para 4.",
+                        "opcao-3": "Para a direita, a letra muda de B para C. Para baixo, o número muda de 3 para 4.",
+                        "opcao-4": "Para a direita, a letra muda de B para C. Para baixo, o número muda de 3 para 4.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "A letra informa a linha e o número informa a coluna."
+                      "explanation": "Para a direita, a letra muda de B para C. Para baixo, o número muda de 3 para 4."
                     }
                   }
                 },

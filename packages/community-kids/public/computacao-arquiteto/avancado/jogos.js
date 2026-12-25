@@ -136,10 +136,26 @@ const arts = [
   g(19, 9, 1, talk(gold), -5) + g(77, 32, 1, talk('#ff729e'), 5),
   g(28, 15, 1, laptop, 4) + g(113, 48, 0.55, pack),
 ]
-const badge = (i) =>
+// O tablet e o que entra nele: a peça, a caixa e o minério, sem ordem (a ordem é a pergunta).
+const ore =
+  path('M0 30L9 8L28 0L48 11L55 30L42 44H12Z', '#a9b4d6', dark, 5) +
+  path('M9 8L28 0L48 11L30 21Z', '#d5dcf0', dark, 4) +
+  dot(20, 33, 4.5, gold) +
+  dot(38, 31, 4.5, orange)
+const chip =
+  line('M13 -7V51M31 -7V51M-7 13H51M-7 31H51', dark, 5) +
+  tile(0, 0, 44, 44, teal) +
+  rect(14, 14, 16, 16, 3, white)
+const tabletArt =
+  rect(24, 2, 136, 110, 14, dark) +
+  rect(33, 11, 118, 92, 7, '#8adeff') +
+  g(76, 19, 0.72, chip) +
+  g(42, 52, 0.42, pack) +
+  g(99, 58, 0.78, ore)
+const badge = (i, art = arts[i]) =>
   svg(
     '-4 -3 190 120',
-    arts[i] + spark(12, 30, 0.86) + spark(168, 88, 0.72) + spark(162, 9, 0.62, purple),
+    art + spark(12, 30, 0.86) + spark(168, 88, 0.72) + spark(162, 9, 0.62, purple),
   )
 
 const root = document.querySelector('main'),
@@ -1513,8 +1529,14 @@ const ibge = () =>
     'Entorno de domicílios particulares permanentes ocupados nos setores pesquisados. Percentuais de moradores, não de ruas.',
   )
 const hallTable = (d = halls, hi = -1) => table(['Sala', 'Limite', 'Ocupadas', 'Pedidos'], d, hi)
-const showCard = (i, k, h, t) =>
-  '<div class="casefile">' + badge(i) + '<div><b>' + h + '</b><span>' + t + '</span></div></div>'
+const showCard = (art, h, t) =>
+  '<div class="casefile">' +
+  badge(0, art) +
+  '<div><b>' +
+  h +
+  '</b><span>' +
+  t +
+  '</span></div></div>'
 function context() {
   const [a, b] = s.picks,
     m = mode()
@@ -1637,8 +1659,7 @@ function context() {
         ? s.list.length
           ? blocks(27)
           : showCard(
-              9,
-              '',
+              tabletArt,
               'Um tablet, muitas etapas',
               'Minérios, energia e transporte entram na conta antes de o tablet chegar à escola.',
             )

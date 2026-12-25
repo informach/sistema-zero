@@ -798,7 +798,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Toque na peça que serve para escrever. Onde aparece o texto?",
+        "startingInstructions": "Vamos escrever a palavra Oi! Toque na peça que serve para escrever.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -839,8 +839,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escreva na tela Toque na peça que serve para escrever. Onde aparece o texto?",
-                    "hints": ["Procure as letras no teclado, embaixo da tela."],
+                    "prompt": "Escreva na tela Vamos escrever a palavra Oi! Toque na peça que serve para escrever.",
+                    "hints": ["Procure a peça cheia de letras."],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -857,9 +857,9 @@
                     "solution": {
                       "answerId": "keyboard",
                       "feedbackByChoiceId": {
-                        "screen": "Procure as letras no teclado, embaixo da tela."
+                        "screen": "Procure a peça cheia de letras."
                       },
-                      "explanation": "Você usou o teclado para escrever. A tela mostrou a palavra."
+                      "explanation": "Você escreveu no teclado e a palavra apareceu na tela."
                     }
                   }
                 },

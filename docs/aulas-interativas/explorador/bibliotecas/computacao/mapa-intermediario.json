@@ -45,9 +45,9 @@
       "bncc": ["EF03CO06"],
       "rodadas": ["Uma tecla, uma nota", "O assobio da estação", "Cadê o som?"],
       "evidencias": [
-        "Escolhe o teclado para produzir uma nota.",
+        "Escolhe o teclado musical para produzir uma nota.",
         "Liga o microfone e o alto-falante para ouvir o assobio.",
-        "Restabelece o som mantendo a entrada do teclado."
+        "Restabelece o som mantendo a entrada do teclado musical."
       ]
     },
     {

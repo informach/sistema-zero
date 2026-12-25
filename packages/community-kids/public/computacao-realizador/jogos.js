@@ -31,6 +31,7 @@ let game = -1,
   choice = -1,
   num = 0,
   helped = false,
+  misses = 0,
   done = false,
   voiceId = 0
 const logs = []
@@ -59,7 +60,7 @@ function header() {
 function map() {
   game = -1
   send({ type: 'stopNarration' })
-  let total = stars.reduce((s, n) => s + n, 0)
+  const total = stars.reduce((s, n) => s + n, 0)
   main.innerHTML =
     header() +
     '<section class="banner"><div><small>REALIZADOR &nbsp; / &nbsp; ' +
@@ -108,6 +109,7 @@ function begin(n, r) {
   num = games[n].min
   choice = -1
   helped = false
+  misses = 0
   logs.length = 0
   render()
 }
@@ -199,6 +201,39 @@ function board() {
     (round === 0 && seq.length !== 3) || (round === 2 && choice === -1) || busy ? 'disabled' : '',
   )
 }
+// A oficina de lado: 40 unidades por metro, a parede em 440 e a frente do carrinho a y metros dela.
+// Se faltou freio (y negativo), o carrinho fica em cima da parede, com a marca da batida.
+function track(y) {
+  const wall = 440,
+    front = y < 0 ? wall + 16 : wall - 40 * y
+  return (
+    '<svg viewBox="0 0 480 96" aria-hidden="true" style="display:block;width:100%;max-width:560px">' +
+    '<rect x="' +
+    (wall - 80) +
+    '" y="66" width="80" height="8" fill="#7fd1c4"/>' +
+    '<text x="' +
+    (wall - 40) +
+    '" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="#14586b">2 m livres</text>' +
+    '<path d="M0 66H480" stroke="#14586b" stroke-width="4"/>' +
+    '<rect x="' +
+    wall +
+    '" y="4" width="14" height="62" fill="#b45024"/>' +
+    '<g transform="translate(' +
+    (front - 58) +
+    ' 26)"><path d="M10 0H44V14H58V30H0V14H10Z" fill="#14586b"/><path d="M16 5H38V14H16Z" fill="#d9e6ee"/>' +
+    '<circle cx="14" cy="31" r="8" fill="#102d48"/><circle cx="44" cy="31" r="8" fill="#102d48"/></g>' +
+    (y < 0
+      ? '<path d="M447 18L453 32L468 28L459 41L470 53L454 52L448 65L441 52L425 54L435 41L426 28L440 32Z" fill="#ffc537" stroke="#b45024" stroke-width="3" stroke-linejoin="round"/>'
+      : '') +
+    '</svg>'
+  )
+}
+function trackText(y) {
+  if (y < 0) return 'Bateu: ' + (y === -1 ? 'faltou 1 m' : 'faltaram ' + -y + ' m') + ' para parar.'
+  if (y === 0) return 'Parou encostado. O combinado é deixar 2 m.'
+  if (y < 2) return 'Parou a ' + y + ' m da parede. O combinado é deixar 2 m.'
+  return 'Parou a ' + y + ' m da parede. Os 2 m livres ficaram guardados.'
+}
 function simulate() {
   const g = games[game],
     f = readings[g.model],
@@ -209,11 +244,7 @@ function simulate() {
   const max = Math.max(1, Math.abs(f(g.max)), Math.abs(f(g.min)))
   $('.plot').innerHTML =
     g.model === 'robo'
-      ? '<div class="rail"><span style="left:' +
-        Math.max(0, Math.min(90, 90 - 10 * y)) +
-        '%">▣</span></div><p>' +
-        (y < 0 ? 'Haveria colisão.' : y < 2 ? 'Margem insuficiente.' : 'Margem preservada.') +
-        '</p>'
+      ? track(y) + '<p>' + trackText(y) + '</p>'
       : '<div class="bar"><i style="width:' +
         (Math.abs(y) / max) * 100 +
         '%;background:' +
@@ -225,6 +256,11 @@ function message(msg, ok = false) {
   const feedback = $('#feedback')
   feedback.className = ok ? 'yes' : 'info'
   feedback.textContent = msg
+}
+// O recado fala da escolha conferida: mexeu nela, ele sai.
+function clearMessage() {
+  const feedback = $('#feedback')
+  feedback.className = feedback.textContent = ''
 }
 function advance() {
   const g = games[game]
@@ -257,11 +293,12 @@ function check() {
   ][round]
   if (!pass) {
     helped = true
+    misses++
     message(
       [
         g.hint + ' Reveja o primeiro passo fora de ordem.',
         g.formula + ' Experimente um valor ' + (num > g.target ? 'menor.' : 'maior.'),
-        'Releia a condição que mudou. ' + g.hint,
+        g.replies[choice] + (misses > 1 ? ' ' + g.clue : ''),
       ][round],
     )
     $('#feedback').focus()
@@ -278,6 +315,7 @@ function check() {
 main.oninput = (e) => {
   if (e.target.id === 'n' && !done && !busy) {
     num = Number(e.target.value)
+    clearMessage()
     simulate()
   }
 }
@@ -338,10 +376,11 @@ main.onclick = (e) => {
     }
   } else if (a === 'hint') {
     helped = true
-    message([g.hint, g.formula, g.hint][round])
+    message([g.hint, g.formula, g.clue][round])
   } else if (a === 'check') check()
   else if (a === 'less' || a === 'more') {
     num = Math.min(g.max, Math.max(g.min, num + (a === 'less' ? -1 : 1)))
+    clearMessage()
     simulate()
   } else if (a === 'pin') {
     logs.push([num, readings[g.model](num)])
@@ -353,6 +392,7 @@ main.onclick = (e) => {
       if (seq.includes(i)) seq.splice(seq.indexOf(i), 1)
       else seq.push(i)
     } else choice = i
+    clearMessage()
     board()
     $('[data-action="' + a + '"]').focus()
   }

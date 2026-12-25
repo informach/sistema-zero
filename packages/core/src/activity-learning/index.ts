@@ -287,6 +287,10 @@ export const ACTIVITY_CHECK_METHOD_LABELS: Readonly<Record<ActivityCheckMethod, 
   'other-way': 'Fez por outro caminho',
   case: 'Testou um caso',
 }
+/** A prova de Computação não tem conta: conferir é refazer o raciocínio (o que a tela oferece). */
+export const ACTIVITY_CHECK_METHOD_LABELS_COMPUTACAO: Readonly<
+  Record<ActivityCheckMethod, string>
+> = { ...ACTIVITY_CHECK_METHOD_LABELS, back: 'Refez o raciocínio' }
 
 /** O prefixo das famílias das provas do Arquiteto, cujo processo é privado por padrão. */
 export const ARQUITETO_SIMULADO_FAMILY_PREFIX = 'simulado-arquiteto:'
@@ -653,6 +657,8 @@ function assessmentReportSchemas<Explained extends z.ZodType>(explained: Explain
         })
         .nullable()
         .optional(),
+      /** Só na prova de Computação: ela não oferece a meta de tempo nem a conta de volta. */
+      subject: z.literal('computacao').optional(),
       /** Arquiteto: a criança escolheu mostrar o processo; null nas provas sem processo privado. */
       processShared: z.boolean().nullable().optional(),
       /** Visionário: o nível que a pessoa escolheu. Com `done`, o relatório é só a entrega. */
@@ -1271,6 +1277,11 @@ export function activityAssessmentReport(input: {
             })
           : null,
         plan,
+        subject:
+          input.steps.length > 0 &&
+          input.steps.every((fact) => fact.problemFamilyKey?.includes(':computacao:'))
+            ? ('computacao' as const)
+            : null,
         processShared,
         shareLevel,
         estimates: comCampo('estimateInBand')
@@ -1314,6 +1325,7 @@ export function activityAssessmentReport(input: {
         'struckCorrectQuestions',
         'errorKinds',
         'plan',
+        'subject',
         'processShared',
         'shareLevel',
         'estimates',

@@ -1281,7 +1281,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Use Avançar foco até voltar a Ajuda. Tente ativar um controle no caminho. O que impediu o envio?",
+        "startingInstructions": "Avance o foco até voltar a Ajuda. No caminho, toque em Ativar uma vez. Por que não dá para enviar?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1322,7 +1322,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Estudo com teclado Use Avançar foco até voltar a Ajuda. Tente ativar um controle no caminho. O que impediu o envio?",
+                    "prompt": "Estudo com teclado Avance o foco até voltar a Ajuda. No caminho, toque em Ativar uma vez. Por que não dá para enviar?",
                     "hints": [
                       "O contorno roxo indica onde a ação Ativar será executada. Veja o percurso inteiro."
                     ],

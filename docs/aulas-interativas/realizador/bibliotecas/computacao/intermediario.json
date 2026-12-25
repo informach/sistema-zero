@@ -174,7 +174,7 @@
                     "version": 1,
                     "prompt": "Se os dados mudarem a cada consulta e exigirem reconstruir o índice, qual custo unitário é menor?",
                     "hints": [
-                      "Compare a nova condição com o teste anterior. Economia = 6 × consultas − (20 + 2 × consultas). Empate ainda não é economia."
+                      "Some tudo o que o índice gasta em uma consulta: montar e buscar. Depois compare com a busca direta."
                     ],
                     "kind": "choice",
                     "config": {
@@ -196,8 +196,8 @@
                     "solution": {
                       "answerId": "c0",
                       "feedbackByChoiceId": {
-                        "c1": "Confira as consequências dessa escolha. Economia = 6 × consultas − (20 + 2 × consultas). Empate ainda não é economia.",
-                        "c2": "Confira as consequências dessa escolha. Economia = 6 × consultas − (20 + 2 × consultas). Empate ainda não é economia."
+                        "c1": "20 é só a montagem do índice. Depois dela ainda vem a busca.",
+                        "c2": "2 é só a busca. Aqui o índice precisa ser montado de novo a cada consulta."
                       },
                       "explanation": "Reconstruir e consultar custa 22 operações. A vantagem dependia de reutilizar a estrutura."
                     }
@@ -395,7 +395,7 @@
                     "version": 1,
                     "prompt": "O servidor gravou o pedido, mas a confirmação se perdeu. Como tentar outra vez?",
                     "hints": [
-                      "Compare a nova condição com o teste anterior. A etapa mais lenta limita o fluxo. Não há novas entradas."
+                      "O pedido já está gravado. Como o servidor pode perceber que a nova tentativa é do mesmo pedido?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -417,8 +417,8 @@
                     "solution": {
                       "answerId": "c2",
                       "feedbackByChoiceId": {
-                        "c0": "Confira as consequências dessa escolha. A etapa mais lenta limita o fluxo. Não há novas entradas.",
-                        "c1": "Confira as consequências dessa escolha. A etapa mais lenta limita o fluxo. Não há novas entradas."
+                        "c0": "Sem a fila, você perde o pedido antes de saber se ele chegou.",
+                        "c1": "Com outro número, o servidor acha que é outro pedido e grava os dois."
                       },
                       "explanation": "O serviço precisa reconhecer o identificador repetido para devolver o recibo sem duplicar a reserva."
                     }
@@ -626,7 +626,7 @@
                     "version": 1,
                     "prompt": "A semana do feriado duplicou a procura. O sistema recomenda dobrar a equipe para sempre. O que fazer?",
                     "hints": [
-                      "Compare a nova condição com o teste anterior. Some os três valores antes de dividir por três. Uma semana especial altera toda a média."
+                      "Quais semanas do registro são parecidas com as próximas? O feriado é uma delas?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -648,8 +648,8 @@
                     "solution": {
                       "answerId": "c0",
                       "feedbackByChoiceId": {
-                        "c1": "Confira as consequências dessa escolha. Some os três valores antes de dividir por três. Uma semana especial altera toda a média.",
-                        "c2": "Confira as consequências dessa escolha. Some os três valores antes de dividir por três. Uma semana especial altera toda a média."
+                        "c1": "Uma semana de feriado dobrou a procura. As próximas são iguais a ela?",
+                        "c2": "O feriado aconteceu. Sem esse registro, como a equipe se prepara para o próximo?"
                       },
                       "explanation": "Um modelo depende da qualidade e da representatividade das entradas. A equipe decide como tratar a exceção."
                     }
@@ -854,9 +854,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Duas pessoas editaram a mesma ficha. Como decidir qual dado manter?",
-                    "hints": [
-                      "Compare a nova condição com o teste anterior. Some a capacidade dos dois revisores antes de multiplicar pelos turnos."
-                    ],
+                    "hints": ["De onde veio o dado da ficha? Pense em como conferir cada versão."],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -877,8 +875,8 @@
                     "solution": {
                       "answerId": "c1",
                       "feedbackByChoiceId": {
-                        "c0": "Confira as consequências dessa escolha. Some a capacidade dos dois revisores antes de multiplicar pelos turnos.",
-                        "c2": "Confira as consequências dessa escolha. Some a capacidade dos dois revisores antes de multiplicar pelos turnos."
+                        "c0": "A votação mostra a preferência das pessoas, não o dado certo. E o acesso público expõe as fichas.",
+                        "c2": "Quem editou por último também pode ter errado. A hora da mudança não prova o dado."
                       },
                       "explanation": "O histórico mostra quem alterou cada valor. A validade depende de conferir a fonte."
                     }
@@ -1086,7 +1084,7 @@
                     "version": 1,
                     "prompt": "A equipe solicita sete visitas. Qual argumento é verificável?",
                     "hints": [
-                      "Compare a nova condição com o teste anterior. Desconte a parte fixa uma vez. Um saldo negativo indica que a proposta ultrapassou o limite."
+                      "Some o custo fixo e as sete visitas. Depois compare com o limite de R$ 640."
                     ],
                     "kind": "choice",
                     "config": {
@@ -1108,8 +1106,8 @@
                     "solution": {
                       "answerId": "c1",
                       "feedbackByChoiceId": {
-                        "c0": "Confira as consequências dessa escolha. Desconte a parte fixa uma vez. Um saldo negativo indica que a proposta ultrapassou o limite.",
-                        "c2": "Confira as consequências dessa escolha. Desconte a parte fixa uma vez. Um saldo negativo indica que a proposta ultrapassou o limite."
+                        "c0": "A diferença é mesmo de R$ 55. Mas, com sete visitas, o gasto fica abaixo ou acima do limite de R$ 640?",
+                        "c2": "Os R$ 240 fixos são pagos em qualquer plano. Sem eles, a conta não mostra o gasto inteiro."
                       },
                       "explanation": "Sete visitas custam R$ 455. Com os R$ 240 fixos, o total de R$ 695 exige um novo acordo."
                     }
@@ -1315,7 +1313,7 @@
                     "version": 1,
                     "prompt": "A licença da trilha proíbe adaptação e a montagem exige remix. Que caminho permite publicar?",
                     "hints": [
-                      "Compare a nova condição com o teste anterior. Cada troca resolve uma pendência diferente até acabar o material sem autorização."
+                      "A montagem precisa mudar a música. Qual caminho tem permissão para isso?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -1337,8 +1335,8 @@
                     "solution": {
                       "answerId": "c2",
                       "feedbackByChoiceId": {
-                        "c0": "Confira as consequências dessa escolha. Cada troca resolve uma pendência diferente até acabar o material sem autorização.",
-                        "c1": "Confira as consequências dessa escolha. Cada troca resolve uma pendência diferente até acabar o material sem autorização."
+                        "c0": "Um trecho curto continua sendo a mesma música. A licença vale para ele também.",
+                        "c1": "Mudar a velocidade é adaptar, e a licença proíbe isso. Tirar o nome ainda apaga o crédito."
                       },
                       "explanation": "O trecho curto não garante permissão. Consulte os termos e use uma obra compatível."
                     }

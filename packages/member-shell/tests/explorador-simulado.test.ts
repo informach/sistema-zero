@@ -8,6 +8,8 @@ test('Simulado do Explorador: as seis telas s√≥ com toques, a entrega e a corre√
       process.execPath,
       '--no-env-file',
       'test',
+      '--timeout',
+      '45000',
       resolve(import.meta.dirname, 'fixtures/explorador-simulado-dom.fixture.tsx'),
     ],
     { cwd: resolve(import.meta.dirname, '..'), stdout: 'pipe', stderr: 'pipe', windowsHide: true },

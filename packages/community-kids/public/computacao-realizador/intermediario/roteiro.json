@@ -26,7 +26,13 @@
       "transfer": "Se os dados mudarem a cada consulta e exigirem reconstruir o índice, qual custo unitário é menor?",
       "choices": ["Direta com 6 operações", "Índice com 20 operações", "Índice com 2 operações"],
       "correct": 0,
-      "why": "Reconstruir e consultar custa 22 operações. A vantagem dependia de reutilizar a estrutura."
+      "why": "Reconstruir e consultar custa 22 operações. A vantagem dependia de reutilizar a estrutura.",
+      "replies": [
+        "",
+        "20 é só a montagem do índice. Depois dela ainda vem a busca.",
+        "2 é só a busca. Aqui o índice precisa ser montado de novo a cada consulta."
+      ],
+      "clue": "Some tudo o que o índice gasta em uma consulta: montar e buscar. Depois compare com a busca direta."
     },
     {
       "slug": "rede",
@@ -55,7 +61,13 @@
         "Reenviar o mesmo pedido com o mesmo identificador"
       ],
       "correct": 2,
-      "why": "O serviço precisa reconhecer o identificador repetido para devolver o recibo sem duplicar a reserva."
+      "why": "O serviço precisa reconhecer o identificador repetido para devolver o recibo sem duplicar a reserva.",
+      "replies": [
+        "Sem a fila, você perde o pedido antes de saber se ele chegou.",
+        "Com outro número, o servidor acha que é outro pedido e grava os dois.",
+        ""
+      ],
+      "clue": "O pedido já está gravado. Como o servidor pode perceber que a nova tentativa é do mesmo pedido?"
     },
     {
       "slug": "previsao",
@@ -84,7 +96,13 @@
         "Trocar os números do feriado por zero"
       ],
       "correct": 0,
-      "why": "Um modelo depende da qualidade e da representatividade das entradas. A equipe decide como tratar a exceção."
+      "why": "Um modelo depende da qualidade e da representatividade das entradas. A equipe decide como tratar a exceção.",
+      "replies": [
+        "",
+        "Uma semana de feriado dobrou a procura. As próximas são iguais a ela?",
+        "O feriado aconteceu. Sem esse registro, como a equipe se prepara para o próximo?"
+      ],
+      "clue": "Quais semanas do registro são parecidas com as próximas? O feriado é uma delas?"
     },
     {
       "slug": "automatizar",
@@ -113,7 +131,13 @@
         "Aceitar sempre a versão mais recente"
       ],
       "correct": 1,
-      "why": "O histórico mostra quem alterou cada valor. A validade depende de conferir a fonte."
+      "why": "O histórico mostra quem alterou cada valor. A validade depende de conferir a fonte.",
+      "replies": [
+        "A votação mostra a preferência das pessoas, não o dado certo. E o acesso público expõe as fichas.",
+        "",
+        "Quem editou por último também pode ter errado. A hora da mudança não prova o dado."
+      ],
+      "clue": "De onde veio o dado da ficha? Pense em como conferir cada versão."
     },
     {
       "slug": "planejar",
@@ -142,7 +166,13 @@
         "Aceitar a proposta ignorando o custo fixo"
       ],
       "correct": 1,
-      "why": "Sete visitas custam R$ 455. Com os R$ 240 fixos, o total de R$ 695 exige um novo acordo."
+      "why": "Sete visitas custam R$ 455. Com os R$ 240 fixos, o total de R$ 695 exige um novo acordo.",
+      "replies": [
+        "A diferença é mesmo de R$ 55. Mas, com sete visitas, o gasto fica abaixo ou acima do limite de R$ 640?",
+        "",
+        "Os R$ 240 fixos são pagos em qualquer plano. Sem eles, a conta não mostra o gasto inteiro."
+      ],
+      "clue": "Some o custo fixo e as sete visitas. Depois compare com o limite de R$ 640."
     },
     {
       "slug": "publicar",
@@ -171,7 +201,13 @@
         "Escolher faixa que permita remix e cumprir os créditos"
       ],
       "correct": 2,
-      "why": "O trecho curto não garante permissão. Consulte os termos e use uma obra compatível."
+      "why": "O trecho curto não garante permissão. Consulte os termos e use uma obra compatível.",
+      "replies": [
+        "Um trecho curto continua sendo a mesma música. A licença vale para ele também.",
+        "Mudar a velocidade é adaptar, e a licença proíbe isso. Tirar o nome ainda apaga o crédito.",
+        ""
+      ],
+      "clue": "A montagem precisa mudar a música. Qual caminho tem permissão para isso?"
     }
   ]
 }

@@ -5,8 +5,21 @@ import {
   type ActivityErrorKind,
   JUSTIFICATION_PART_LABELS,
 } from '@sistemazero/core/activity-interactions'
-import { type Correcao, EM_BRANCO, type Questao, type Simulado } from './modelo'
+import {
+  type Correcao,
+  EM_BRANCO,
+  type Questao,
+  quantasAlternativas,
+  type Simulado,
+} from './modelo'
 import { JOGOS_DO_ARQUITETO, jogoDaAulaDoArquiteto } from './modelo-arquiteto'
+import {
+  CARTOES_DE_COMPUTACAO,
+  ehDeComputacao,
+  emLista,
+  METODOS_DE_COMPUTACAO,
+  valeTreinarEmComputacao,
+} from './modelo-computacao'
 import { comUnidade } from './modelo-construtor'
 import {
   avisoDeEntregaDoInventor,
@@ -53,8 +66,13 @@ export const METODOS_DE_CONFERIR: readonly (readonly [ActivityCheckMethod, strin
   ['other-way', 'Outro caminho'],
   ['case', 'Testei um caso'],
 ]
-export const nomeDoMetodo = (metodo: ActivityCheckMethod | null | undefined) =>
-  METODOS_DE_CONFERIR.find(([id]) => id === metodo)?.[1] ?? null
+/** Os jeitos de conferir da prova: em Computação, os que servem a uma pergunta sem conta. */
+export const metodosDaProva = (simulado: Simulado) =>
+  ehDeComputacao(simulado) ? METODOS_DE_COMPUTACAO : METODOS_DE_CONFERIR
+export const nomeDoMetodo = (
+  metodo: ActivityCheckMethod | null | undefined,
+  metodos = METODOS_DE_CONFERIR,
+) => metodos.find(([id]) => id === metodo)?.[1] ?? null
 
 /** O que o engano indica, nas palavras da criança. */
 export const NOME_DO_ENGANO: Readonly<Record<ActivityErrorKind, string>> = {
@@ -97,22 +115,33 @@ export function textosDaAberturaDoArquiteto(simulado: Simulado) {
   const formato = comItens
     ? `${total} questões com os itens a, b e c`
     : escolhas === simulado.questoes.length
-      ? `${total} questões com cinco alternativas`
+      ? `${total} questões com ${quantasAlternativas(simulado)} alternativas`
       : `${total} questões`
   const emTrechos =
     trechos > 1 ? `em ${trechos} trechos${iguais ? ` de ${porTrecho[0]}` : ''}` : 'num trecho só'
-  const duracao = `A prova de verdade tem ${duracaoDaProva(simulado.minutos)}.`
-  const subtitulo = `${formato}, ${emTrechos}. ${duracao} Escolha como vai fazer; dá para mudar nas pausas.`
+  const computacao = ehDeComputacao(simulado)
+  const duracao = computacao
+    ? `Leva uns ${duracaoDaProva(simulado.minutos)}.`
+    : `A prova de verdade tem ${duracaoDaProva(simulado.minutos)}.`
+  // Em Computação não há meta para mudar na pausa: só o jeito de fazer, escolhido aqui.
+  const subtitulo = `${formato}, ${emTrechos}. ${duracao} ${
+    computacao ? 'Escolha como vai fazer.' : 'Escolha como vai fazer; dá para mudar nas pausas.'
+  }`
   const subtituloCurto = `${total} questões ${emTrechos}. ${duracao}`
-  const cartoes: [string, string][] = [
-    ['Riscar alternativas', 'Risque as que você já descartou, como no papel.'],
-    ['Como conferi', 'Diga como conferiu: conta de volta, estimativa, outro caminho ou um caso.'],
-    ['Vou verificar', 'Hipótese guardada no plano, para a segunda volta.'],
-    [
-      'Correção com dois caminhos',
-      'Um pelo caso e outro diferente, e um “E se…?” para testar a ideia.',
-    ],
-  ]
+  const cartoes: readonly (readonly [string, string])[] = computacao
+    ? CARTOES_DE_COMPUTACAO
+    : [
+        ['Riscar alternativas', 'Risque as que você já descartou, como no papel.'],
+        [
+          'Como conferi',
+          'Diga como conferiu: conta de volta, estimativa, outro caminho ou um caso.',
+        ],
+        ['Vou verificar', 'Hipótese guardada no plano, para a segunda volta.'],
+        [
+          'Correção com dois caminhos',
+          'Um pelo caso e outro diferente, e um “E se…?” para testar a ideia.',
+        ],
+      ]
   const guardado = 'Dá para sair e continuar outro dia.'
   const ouvir = [
     tituloDaAberturaDoArquiteto(simulado, false),
@@ -147,7 +176,7 @@ export function leituraDaCorrecaoDoArquiteto(questao: Questao, corr: Correcao): 
     : [questao.enunciado]
   const { um, outro } = caminhosDaCorrecao(corr)
   const caminhos = [
-    ...(um ? [`Um caminho: ${um}`] : []),
+    ...(um ? [`${questao.emFrases ? 'Como pensar' : 'Um caminho'}: ${um}`] : []),
     ...(outro ? [`Outro caminho, ${outro.label}: ${outro.text}`] : []),
   ]
   if (questao.tipo === 'explicacao')
@@ -217,8 +246,9 @@ export function porQueAsOutras(questao: Questao, corr: Correcao) {
 export function comoConferiuNaCorrecao(
   metodo: ActivityCheckMethod | null,
   verificar: boolean,
+  metodos = METODOS_DE_CONFERIR,
 ): string {
-  const nome = nomeDoMetodo(metodo)
+  const nome = nomeDoMetodo(metodo, metodos)
   if (nome) return `Você disse que conferiu assim: ${nome.toLowerCase()}.`
   return verificar ? 'Você deixou esta para verificar.' : 'Você não marcou como conferiu.'
 }
@@ -235,12 +265,22 @@ export function textosDaPausaDoArquiteto(input: {
   tempoDoTrecho: number | null
   semResposta: number
   verificar: number
+  /** A prova de Computação não oferece meta de tempo: a pausa não fala dela. */
+  comMeta?: boolean
 }) {
   const levou = input.tempoDoTrecho === null ? null : minutos(input.tempoDoTrecho)
   const duas = input.estrategia === 'two_passes'
-  const plano = `${input.meta ? `Meta deste trecho: ${input.meta} min.` : 'Sem meta de tempo.'}${levou === null ? '' : ` Você levou ${levou} min.`} ${
-    duas ? 'Estratégia: duas voltas.' : 'Estratégia: na ordem.'
-  }`
+  const plano = [
+    input.meta
+      ? `Meta deste trecho: ${input.meta} min.`
+      : input.comMeta === false
+        ? ''
+        : 'Sem meta de tempo.',
+    levou === null ? '' : `Você levou ${levou} min.`,
+    duas ? 'Estratégia: duas voltas.' : 'Estratégia: na ordem.',
+  ]
+    .filter(Boolean)
+    .join(' ')
   const partes = [
     input.semResposta ? `${input.semResposta} sem resposta` : '',
     input.verificar ? `${input.verificar} para verificar` : '',
@@ -257,9 +297,13 @@ export function textosDaPausaDoArquiteto(input: {
   return { plano, ficaram, dica }
 }
 
+/** A prova segue a OBMEP (pelo título)? Nas outras, "aqui, errar não desconta". */
+export const naOBMEP = (simulado: Simulado) => /obmep|ol[ií]mpica/i.test(simulado.titulo)
+
 /**
  * O aviso de entrega: o que falta e o que ficou para verificar, e o lembrete da regra da prova
- * quando falta questão de escolha (na OBMEP, errar não desconta; no Canguru, a errada desconta).
+ * quando falta questão de escolha (na OBMEP e nas provas da plataforma, errar não desconta; no
+ * Canguru, a errada desconta).
  */
 export function avisoDeEntregaDoArquiteto(
   simulado: Simulado,
@@ -271,7 +315,7 @@ export function avisoDeEntregaDoArquiteto(
   if (!faltaEscolha) return base
   return ehCanguru(simulado)
     ? `${base} No Canguru, a errada tira um quarto dos pontos da questão: só arrisque se tiver descartado alternativas.`
-    : `${base} Na OBMEP, errar não desconta: nas que faltam, risque o que não faz sentido e escolha entre as que sobram.`
+    : `${base} ${naOBMEP(simulado) ? 'Na OBMEP' : 'Aqui'}, errar não desconta: nas que faltam, risque o que não faz sentido e escolha entre as que sobram.`
 }
 
 /** "3 questões ficaram para a segunda volta: 2, 5, 9." (a questão em itens com a letra: "4c"). */
@@ -308,7 +352,7 @@ export function comoConferiuNoResultado(
 ): { linhas: string[]; riscou: string } {
   const lista = corrigiveis(simulado).filter((i) => respondida(correcao[i]))
   const acertos = (is: number[]) => is.filter((i) => correcao[i]?.acertou).length
-  const linhas = METODOS_DE_CONFERIR.flatMap(([id, nome]) => {
+  const linhas = metodosDaProva(simulado).flatMap(([id, nome]) => {
     const daqui = lista.filter((i) => metodos[i] === id)
     return daqui.length ? [`${nome}: acertou ${acertos(daqui)} de ${daqui.length}`] : []
   })
@@ -340,10 +384,18 @@ export function planoEOQueAconteceu(input: {
   trechos: readonly (number | null)[]
   /** O tempo depois da primeira volta (segunda volta e revisão), em ms; null sem a medida. */
   depois: number | null
+  /** A prova de Computação não oferece meta de tempo: o resultado não fala dela. */
+  comMeta?: boolean
 }): string[] {
   const duas = input.estrategia === 'two_passes'
   const linhas = [
-    `${duas ? 'Duas voltas' : 'Na ordem'}${input.meta ? `, meta de ${input.meta} min por trecho.` : ', sem meta de tempo.'}`,
+    `${duas ? 'Duas voltas' : 'Na ordem'}${
+      input.meta
+        ? `, meta de ${input.meta} min por trecho.`
+        : input.comMeta === false
+          ? '.'
+          : ', sem meta de tempo.'
+    }`,
   ]
   input.trechos.forEach((ms, t) => {
     linhas.push(
@@ -369,7 +421,13 @@ export function enganosDoResultado(simulado: Simulado, correcao: readonly Correc
     return daqui.length ? [`${NOME_DO_ENGANO[tipo]}: ${nomes(daqui)}`] : []
   })
   const semTipo = erradas.filter((i) => !correcao[i]?.tipoDaSua)
-  if (semTipo.length) linhas.push(`Outro engano: ${nomes(semTipo)}`)
+  // Em Computação o engano não tem tipo: a linha só diz o que rever.
+  if (semTipo.length)
+    linhas.push(
+      ehDeComputacao(simulado)
+        ? `Para rever: ${semTipo.length === 1 ? 'questão' : 'questões'} ${emLista(semTipo.map((i) => i + 1))}`
+        : `Outro engano: ${nomes(semTipo)}`,
+    )
   if (!erradas.length) linhas.push('Nenhum engano nas que você respondeu.')
   const brancos = lista.filter((i) => !respondida(correcao[i])).length
   if (brancos) linhas.push(`Em branco: ${brancos}. Na correção, cada uma tem o seu caminho.`)
@@ -387,6 +445,7 @@ export function valeTreinarNoArquiteto(
   /** O jogo do Básico da faixa para a aula (Visionário: `jogoDaAulaDoVisionario`). */
   jogoDaAula: (aula: number | null) => number | null = jogoDaAulaDoArquiteto,
 ): string[] {
+  if (ehDeComputacao(simulado)) return valeTreinarEmComputacao(simulado, correcao)
   const rotulos = rotulosDosPassos(simulado)
   const erradas = corrigiveis(simulado).flatMap((i) => {
     const c = correcao[i]

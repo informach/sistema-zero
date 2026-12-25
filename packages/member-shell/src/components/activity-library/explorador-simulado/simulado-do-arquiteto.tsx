@@ -53,6 +53,8 @@ import {
   leituraDaCorrecaoDoArquiteto,
   limiteDaParte,
   type Meta,
+  metodosDaProva,
+  naOBMEP,
   nomeDoMetodo,
   planoEOQueAconteceu,
   porQueAsOutras,
@@ -64,6 +66,13 @@ import {
   tituloDaAberturaDoArquiteto,
   valeTreinarNoArquiteto,
 } from './modelo-arquiteto-telas'
+import {
+  AVISO_DA_CONSULTA_DE_COMPUTACAO,
+  CONSULTA_DE_COMPUTACAO,
+  ehDeComputacao,
+  FALA_DA_CONSULTA_DE_COMPUTACAO,
+  lembreteDeComputacao,
+} from './modelo-computacao'
 import {
   leituraDaQuestaoDoInventor,
   separarSimbolos,
@@ -94,7 +103,6 @@ import {
   metaDoRealizador,
   nomeDaConsulta,
   PLANO_NA_FICHA_DO_REALIZADOR,
-  regraDaEntregaDoRealizador,
   rotuloDoTreinoDoRealizador,
   simuladoSemQuebra,
   tempoFinalDoRealizador,
@@ -109,6 +117,7 @@ import {
   estimativasEConsulta,
   jogoDaAulaDoVisionario,
   lembreteDaSegundaVolta,
+  motivosDaProva,
   partesEmBranco,
   planoDeHojeCumprido,
   puladasPorMotivo,
@@ -229,6 +238,13 @@ type PlanoNaTela = Readonly<{
   /** Realizador, prova olímpica: a calculadora (null = ligada). */
   calculator: EscolhaDaCalculadora | null
 }>
+
+/** "questões 4 a 6": o lado do trecho no plano, quando a prova não tem meta de tempo. */
+function questoesDoTrecho(unidades: readonly Unidade[], trecho: number): string {
+  const numeros = unidades.filter((u) => u.trecho === trecho).map((u) => u.numero)
+  const [a, b] = [numeros[0] ?? 1, numeros[numeros.length - 1] ?? 1]
+  return a === b ? `questão ${a}` : `questões ${a} a ${b}`
+}
 
 /** O invólucro (computador e celular em pé) com a barra, o plano e os botões. */
 function Casca({
@@ -384,10 +400,12 @@ function falasDoArquiteto(
     tirouConferi: 'Você mudou a resposta, então tirei o “como conferi”. Confira a nova.',
     tempo: (ligado) =>
       ligado
-        ? 'Mostrando o tempo. A sua meta de cada trecho aparece no plano.'
+        ? ehDeComputacao(simulado)
+          ? 'Mostrando o tempo. Ele não muda o seu resultado.'
+          : 'Mostrando o tempo. A sua meta de cada trecho aparece no plano.'
         : 'Escondi o tempo. Ele continua indo para o relatório.',
     metodo: (metodo) => {
-      const nome = nomeDoMetodo(metodo)
+      const nome = nomeDoMetodo(metodo, metodosDaProva(simulado))
       return nome ? `Anotado: ${nome.toLowerCase()}.` : 'Tirei a marca.'
     },
     riscou: (letra, riscada) =>
@@ -526,6 +544,8 @@ export function PlayerDoArquiteto({
     [realizador, simuladoDoConteudo],
   )
   const educacaoFinanceira = simulado.titulo === 'Simulado de educação financeira'
+  /** A prova de Computação: sem conta, sem calculadora, sem meta de tempo e com a consulta dela. */
+  const computacao = ehDeComputacao(simulado)
   const olimpica = realizador && ehProvaOlimpica(simulado)
   const [ref, retrato] = useRetrato(LARGURA_ARQUITETO)
   const unidades = useMemo(() => unidadesDaProva(simulado), [simulado])
@@ -593,17 +613,19 @@ export function PlayerDoArquiteto({
   const trechos = simulado.trechos.length
   const comQuestao = tela === 'questao' || tela === 'correcao'
   const comFala = gravarFala && !!midia
-  const meta = plano.goalMinutes
+  // As metas (30 min ou mais por trecho) são das provas longas: a de Computação inteira leva 35.
+  const meta = computacao ? 0 : plano.goalMinutes
   const duas = plano.strategy === 'two_passes'
   const canguru = ehCanguru(simulado)
   // Realizador: a calculadora (desligada só na olímpica "como na OBMEP"), "Ler em partes" e o visor.
-  const calculadoraLigada = realizador && !(olimpica && plano.calculator === 'off')
+  const calculadoraLigada = realizador && !computacao && !(olimpica && plano.calculator === 'off')
   const [partesAbertas, setPartesAbertas] = useState(false)
   const [visor, setVisor] = useState('')
   /** Realizador: onde abre a questão aberta (lido uma vez, no resultado). */
   const [questaoAberta, setQuestaoAberta] = useState<string | null>(null)
   const questaoAbertaRef = useRef(questaoAbertaDe)
-  questaoAbertaRef.current = educacaoFinanceira ? undefined : questaoAbertaDe
+  // A questão aberta é da prova intermediária de Matemática.
+  questaoAbertaRef.current = educacaoFinanceira || computacao ? undefined : questaoAbertaDe
   const pediuQuestaoAberta = useRef(false)
   useEffect(() => {
     const ler = questaoAbertaRef.current
@@ -646,7 +668,9 @@ export function PlayerDoArquiteto({
       realizador
         ? falaDaConsulta(abrir, calculadoraLigada)
         : abrir
-          ? 'A folha de consulta: fórmulas e convenções. Consultar não tira ponto.'
+          ? computacao
+            ? FALA_DA_CONSULTA_DE_COMPUTACAO
+            : 'A folha de consulta: fórmulas e convenções. Consultar não tira ponto.'
           : 'Fechei a folha. Ela continua aqui em cima.',
     )
   }
@@ -872,7 +896,9 @@ export function PlayerDoArquiteto({
             : `${Math.floor(msDoTrecho(t) / 60_000)} min`
           : meta
             ? `meta ${meta} min`
-            : 'sem meta',
+            : computacao
+              ? questoesDoTrecho(unidades, t)
+              : 'sem meta',
       atual,
       unidades: daqui,
     }
@@ -915,9 +941,11 @@ export function PlayerDoArquiteto({
     estrategias,
     estrategia: plano.strategy,
     meta,
-    ...(realizador
-      ? { metas: METAS_DO_REALIZADOR, tituloDaMeta: 'Meta de tempo por trecho (opcional)' }
-      : {}),
+    ...(computacao
+      ? { metas: [] }
+      : realizador
+        ? { metas: METAS_DO_REALIZADOR, tituloDaMeta: 'Meta de tempo por trecho (opcional)' }
+        : {}),
     extra:
       hojeEuFaco || escolhaDaCalculadora ? (
         <>
@@ -953,6 +981,7 @@ export function PlayerDoArquiteto({
     tempoDoTrecho: tempoDosTrechos[pausaDoTrecho] ?? msDoTrecho(pausaDoTrecho),
     semResposta: simulado.questoes.filter((_, i) => i <= fimDaPausa && !resp[i]).length,
     verificar: quantasMarcadas,
+    comMeta: !computacao,
   })
   const pendentes = estado.pendentes()
   const textoDaVolta = visionario
@@ -961,15 +990,7 @@ export function PlayerDoArquiteto({
   const explicacaoDoPlano = quantasMarcadas
     ? 'As amarelas são hipóteses que você quis verificar. Toque numa questão para ver ou mudar.'
     : 'Toque numa questão para ver ou mudar. Quando quiser, entregue.'
-  const avisoDoArquiteto = avisoDeEntregaDoArquiteto(simulado, resp, quantasMarcadas)
-  // O Realizador (fora da olímpica): "Aqui, errar não desconta…".
-  const aviso =
-    realizador && !olimpica
-      ? avisoDoArquiteto.replace(
-          'Na OBMEP, errar não desconta: nas que faltam, risque o que não faz sentido e escolha entre as que sobram.',
-          regraDaEntregaDoRealizador(simulado),
-        )
-      : avisoDoArquiteto
+  const aviso = avisoDeEntregaDoArquiteto(simulado, resp, quantasMarcadas)
   const podeSegundaVolta = !encerrada && duas && volta === 1 && pendentes.length > 0
 
   // ── O resultado ──
@@ -1020,6 +1041,7 @@ export function PlayerDoArquiteto({
     meta,
     trechos: trechosMedidos,
     depois: doAparelho ? estado.tempoDeProvaMs() - trechosMedidos.reduce((s, n) => s + n, 0) : null,
+    comMeta: !computacao,
   })
   // Visionário: as puladas por motivo e quantas acertou depois, antes da segunda volta.
   const motivosDoResultado =
@@ -1153,7 +1175,7 @@ export function PlayerDoArquiteto({
                     ...(realizador
                       ? ['Quem vê o seu resumo: você escolhe aqui, e dá para mudar depois.']
                       : visionario
-                        ? ['O que o adulto vê.', textoDoNivel(plano.shareLevel)]
+                        ? ['O que o adulto vê.', textoDoNivel(plano.shareLevel, computacao)]
                         : []),
                   ]
                 : corr && unidade.itens
@@ -1341,9 +1363,11 @@ export function PlayerDoArquiteto({
   const lembreteDaVolta =
     visionario && tela === 'questao' && volta === 2 && !encerrada && motivoAqui ? (
       <LembreteDaVolta
-        {...(realizador
-          ? lembreteDaSegundaVoltaDoRealizador(motivoAqui, canguru)
-          : lembreteDaSegundaVolta(motivoAqui, canguru))}
+        {...(computacao
+          ? lembreteDeComputacao(motivoAqui)
+          : realizador
+            ? lembreteDaSegundaVoltaDoRealizador(motivoAqui, canguru)
+            : lembreteDaSegundaVolta(motivoAqui, canguru, naOBMEP(simulado)))}
       />
     ) : null
 
@@ -1353,6 +1377,7 @@ export function PlayerDoArquiteto({
       <ChipsDeMetodo
         retrato={retrato}
         metodo={metodoAqui}
+        metodos={metodosDaProva(simulado)}
         disabled={entrega.enviando}
         onMetodo={estado.marcarMetodo}
       />
@@ -1474,7 +1499,7 @@ export function PlayerDoArquiteto({
         respire={respire}
         meta={meta}
         onMeta={escolhasDoPlano.onMeta}
-        metas={realizador ? METAS_DO_REALIZADOR : undefined}
+        metas={computacao ? [] : realizador ? METAS_DO_REALIZADOR : undefined}
         tempo={tempo}
         onContinuar={() => estado.irQuestao(q + 1)}
         onPlano={estado.irRevisar}
@@ -1538,12 +1563,14 @@ export function PlayerDoArquiteto({
               api={resumoApi ?? null}
               origem={origemDoLink}
               onFala={estado.setFala}
+              computacao={computacao}
             />
           ) : visionario ? (
             <SeletorDeNivel
               retrato={retrato}
               nivel={plano.shareLevel}
               aviso={doPlano.aviso}
+              computacao={computacao}
               onNivel={
                 planoApi
                   ? (shareLevel) => {
@@ -1598,7 +1625,11 @@ export function PlayerDoArquiteto({
             rotulo={`Correção · Questão ${unidade.numero} de ${M}`}
             correcao={corr}
             suaResposta={suaRespostaNoArquiteto(questao, corr)}
-            conferiu={comoConferiuNaCorrecao(metodos[q] ?? null, marcadas[q] === true)}
+            conferiu={comoConferiuNaCorrecao(
+              metodos[q] ?? null,
+              marcadas[q] === true,
+              metodosDaProva(simulado),
+            )}
             um={um}
             outro={outro}
             outras={porQueAsOutras(questao, corr)}
@@ -1668,6 +1699,7 @@ export function PlayerDoArquiteto({
       <BarraDeMotivo
         retrato={retrato}
         disabled={entrega.enviando}
+        motivos={motivosDaProva(simulado)}
         onMotivo={pularPor}
         onVoltar={() => {
           setMotivoDe(null)
@@ -1765,6 +1797,9 @@ export function PlayerDoArquiteto({
       onFechar={alternarConsulta}
       {...doRealizador}
       {...(educacaoFinanceira ? { cartoes: CONSULTA_DE_EDUCACAO_FINANCEIRA } : {})}
+      {...(computacao
+        ? { cartoes: CONSULTA_DE_COMPUTACAO, aviso: AVISO_DA_CONSULTA_DE_COMPUTACAO }
+        : {})}
     />
   ) : null
   return (
@@ -1861,6 +1896,7 @@ export function AberturaDoArquiteto({
   if (!simulado) return <p role="alert">Este simulado não abriu. Tente de novo mais tarde.</p>
   const realizador = faixa === 'realizador'
   const visionario = faixa === 'visionario' || realizador
+  const computacao = ehDeComputacao(simulado)
   const unidades = unidadesDaProva(simulado)
   const M = unidades.length
   const abertura = realizador
@@ -1916,7 +1952,11 @@ export function AberturaDoArquiteto({
         <PlanoDoInventor
           trechos={simulado.trechos.map((_, t) => ({
             nome: simulado.trechos.length > 1 ? `Trecho ${t + 1}` : 'Questões',
-            lado: realizador ? 'sem meta' : `meta ${ASSESSMENT_PLAN_DEFAULT.goalMinutes} min`,
+            lado: computacao
+              ? questoesDoTrecho(unidades, t)
+              : realizador
+                ? 'sem meta'
+                : `meta ${ASSESSMENT_PLAN_DEFAULT.goalMinutes} min`,
             atual: false,
             unidades: unidades.flatMap((u, k) => (u.trecho === t ? [k] : [])),
           }))}
@@ -1938,13 +1978,18 @@ export function AberturaDoArquiteto({
         cartoes={abertura.cartoes}
         guardado={abertura.guardado}
         adulto={abertura.adulto}
-        rodape={rodape}
+        // A sondagem do rodapé é de Matemática.
+        rodape={computacao ? undefined : rodape}
         semPlano={
-          realizador
-            ? PLANO_NA_FICHA_DO_REALIZADOR
-            : visionario && temPlanoDoDia(simulado)
-              ? 'Ao começar, você escolhe o seu plano: na ordem ou em duas voltas, a meta de cada trecho e quanto faz hoje.'
-              : undefined
+          computacao
+            ? `Ao começar, você escolhe o seu plano: na ordem ou em duas voltas${
+                visionario && temPlanoDoDia(simulado) ? ', e quanto faz hoje' : ''
+              }.`
+            : realizador
+              ? PLANO_NA_FICHA_DO_REALIZADOR
+              : visionario && temPlanoDoDia(simulado)
+                ? 'Ao começar, você escolhe o seu plano: na ordem ou em duas voltas, a meta de cada trecho e quanto faz hoje.'
+                : undefined
         }
         plano={null}
         tempo={null}

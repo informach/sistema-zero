@@ -23,6 +23,7 @@ import {
 } from '@sistemazero/core/activity-interactions'
 import { assessmentSections } from '@sistemazero/core/activity-learning'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
+import type { AgeBand } from '@sistemazero/core/age-bands'
 
 /**
  * O simulado (Explorador, Construtor, Inventor, Arquiteto, Visionário e Realizador) lido do conteúdo publicado (sem nada da correção): as
@@ -98,7 +99,7 @@ export type Simulado = Readonly<{
   minutos: number
   questoes: readonly Questao[]
   trechos: readonly Trecho[]
-  /** O simulado final de Computação do Explorador; sem ela, o de Matemática. */
+  /** O simulado final de Computação; sem ela, o de Matemática (ou o de Educação financeira). */
   materia?: 'computacao'
 }>
 
@@ -115,8 +116,8 @@ export function trechosDaProva(total: number): readonly Trecho[] {
 }
 
 const TEMA = /^Questão\s+\d+\s*:\s*/i
-/** O código da BNCC no fim do critério ("Mundo Digital · EF02CO04") é do adulto, não da criança. */
-const CODIGO_DA_BNCC = /\s*·\s*EF\d{2}[A-Z]{2}\d{2}\s*$/
+/** O código da BNCC no fim do critério ("Mundo Digital · EF02CO04", "… · EM13CO14") é do adulto. */
+const CODIGO_DA_BNCC = /\s*·\s*(?:EF|EM)\d{2}[A-Z]{2}\d{2}\s*$/
 function temaDo(statement: string | undefined): string | null {
   if (!statement) return null
   const tema = statement
@@ -128,30 +129,53 @@ function temaDo(statement: string | undefined): string | null {
 }
 
 /**
- * O simulado final de Computação do Explorador. A faixa só vem no conteúdo da criança quando a
- * publicação tem classificação pedagógica; sem ela, vale a BNCC dos critérios: a prova inteira é do
- * 2º e do 3º ano (7 e 8 anos).
+ * Os anos da BNCC Computação de cada faixa do Ensino Fundamental, no código do critério. O EF15 (do
+ * 1º ao 5º ano) e o EF69 (do 6º ao 9º) acompanham, mas sozinhos não dizem a faixa.
  */
-const COMPUTACAO_DO_2_E_3_ANO = /·\s*EF0[23]CO\d{2}\s*$/
-export function computacaoDoExplorador(content: LearnerActivityContent): boolean {
-  if (content.assessmentSubject !== 'computacao') return false
-  if (content.ageBand) return content.ageBand === 'explorador'
-  return (
-    content.criteria.length > 0 &&
-    content.criteria.every(({ statement }) => COMPUTACAO_DO_2_E_3_ANO.test(statement))
+const ANOS_DA_FAIXA: readonly (readonly [faixa: AgeBand, anos: RegExp, junto: RegExp])[] = [
+  ['explorador', /·\s*EF0[23]CO\d{2}\s*$/, /·\s*EF15CO\d{2}\s*$/],
+  ['construtor', /·\s*EF0[45]CO\d{2}\s*$/, /·\s*EF15CO\d{2}\s*$/],
+  ['inventor', /·\s*EF0[67]CO\d{2}\s*$/, /·\s*EF69CO\d{2}\s*$/],
+  ['arquiteto', /·\s*EF0[89]CO\d{2}\s*$/, /·\s*EF69CO\d{2}\s*$/],
+]
+const DO_ENSINO_MEDIO = /·\s*EM13CO\d{2}\s*$/
+
+/**
+ * A faixa do simulado. Ela só vem no conteúdo da pessoa quando a publicação tem classificação
+ * pedagógica; sem ela, na prova de Computação vale a BNCC dos critérios: a prova inteira é dos anos
+ * da faixa. O Ensino Médio é do Visionário, a não ser que a prova seja para todos os níveis (a
+ * partir do 0): essa é a do Realizador.
+ */
+export function faixaDoSimulado(content: LearnerActivityContent): AgeBand | null {
+  if (content.ageBand) return content.ageBand
+  if (content.assessmentSubject !== 'computacao') return null
+  const codigos = content.criteria.map(({ statement }) => statement)
+  if (!codigos.length) return null
+  if (codigos.every((codigo) => DO_ENSINO_MEDIO.test(codigo)))
+    return content.levels ? (content.levels.from === 0 ? 'realizador' : 'visionario') : null
+  const achada = ANOS_DA_FAIXA.find(
+    ([, anos, junto]) =>
+      codigos.some((codigo) => anos.test(codigo)) &&
+      codigos.every((codigo) => anos.test(codigo) || junto.test(codigo)),
   )
+  return achada?.[0] ?? null
+}
+
+/** O simulado final de Computação do Explorador (a casca dele, num trecho só). */
+export function computacaoDoExplorador(content: LearnerActivityContent): boolean {
+  return content.assessmentSubject === 'computacao' && faixaDoSimulado(content) === 'explorador'
 }
 
 /** As faixas com a 2ª fase em itens (a questão explicada é o item c). */
 const COM_ITENS = new Set(['inventor', 'arquiteto', 'visionario', 'realizador'])
-/** As faixas cuja questão de escolha tem sempre cinco alternativas e a sexta, em branco. */
-const CINCO_ALTERNATIVAS = new Set([
-  'construtor',
-  'inventor',
-  'arquiteto',
-  'visionario',
-  'realizador',
-])
+/**
+ * As faixas cuja questão de escolha tem sempre a alternativa reservada (`blank`, entregar em
+ * branco): cinco alternativas nas provas de Matemática e de Educação financeira, de quatro a cinco
+ * na de Computação.
+ */
+const COM_BRANCO = new Set(['construtor', 'inventor', 'arquiteto', 'visionario', 'realizador'])
+/** As faixas com a casca do simulado de Computação. */
+const FAIXAS_DE_COMPUTACAO = new Set(['explorador', ...COM_BRANCO])
 
 /**
  * As questões, quando TODOS os passos são de escolha ou de número (a prova inteira numa atividade
@@ -161,13 +185,15 @@ const CINCO_ALTERNATIVAS = new Set([
  */
 export function lerSimulado(content: LearnerActivityContent): Simulado | null {
   const computacao = content.assessmentSubject === 'computacao'
-  // Só o Explorador faz o simulado de Computação nesta tela; as outras faixas, no player geral.
-  if (computacao && !computacaoDoExplorador(content)) return null
+  const faixa = faixaDoSimulado(content) ?? ''
+  // Sem saber a faixa (ou na Faísca), a prova de Computação fica no player geral.
+  if (computacao && !FAIXAS_DE_COMPUTACAO.has(faixa)) return null
   if (!content.steps.length) return null
-  // São 9 questões curtas: uma prova só, sem pausa no meio.
-  const trechos = computacao
-    ? [{ inicio: 0, fim: content.steps.length - 1 }]
-    : trechosDaProva(content.steps.length)
+  // No Explorador, as questões curtas de Computação são uma prova só, sem pausa no meio.
+  const trechos =
+    computacao && faixa === 'explorador'
+      ? [{ inicio: 0, fim: content.steps.length - 1 }]
+      : trechosDaProva(content.steps.length)
   const criterios = new Map(content.criteria.map((item) => [item.id, item.statement]))
   const questoes: Questao[] = []
   for (const [index, step] of content.steps.entries()) {
@@ -200,7 +226,7 @@ export function lerSimulado(content: LearnerActivityContent): Simulado | null {
     }
     if (interaction.kind === 'justification') {
       // Só do Inventor em diante há a questão explicada (o item c da 2ª fase ou da questão aberta).
-      if (!COM_ITENS.has(content.ageBand ?? '')) return null
+      if (!COM_ITENS.has(faixa)) return null
       const partes = interaction.config.partPrompts
       questoes.push({
         ...base,
@@ -225,10 +251,12 @@ export function lerSimulado(content: LearnerActivityContent): Simulado | null {
       }))
     if (alternativas.length < 2) return null
     // A entrega de uma questão pulada usa a alternativa reservada. Outras avaliações
-    // continuam no player geral, sem prometer cinco opções nem enviar um ID inválido.
+    // continuam no player geral, sem prometer opções que não existem nem enviar um ID inválido.
     if (
-      CINCO_ALTERNATIVAS.has(content.ageBand ?? '') &&
-      (alternativas.length !== 5 || interaction.config.choices.length !== 6)
+      COM_BRANCO.has(faixa) &&
+      (alternativas.length > 5 ||
+        alternativas.length < (computacao ? 4 : 5) ||
+        interaction.config.choices.length !== alternativas.length + 1)
     )
       return null
     const faixas = interaction.config.estimate?.bands
@@ -243,7 +271,7 @@ export function lerSimulado(content: LearnerActivityContent): Simulado | null {
       ...(leitura ? { leitura: { sei: [...leitura.know], pede: leitura.asks } } : {}),
     })
   }
-  const lidas = COM_ITENS.has(content.ageBand ?? '') ? agruparItens(questoes) : questoes
+  const lidas = COM_ITENS.has(faixa) ? agruparItens(questoes) : questoes
   if (!lidas) return null
   return {
     titulo: content.variantTitle || content.title,
@@ -290,6 +318,12 @@ function agruparItens(questoes: readonly Questao[]): Questao[] | null {
     }
   }
   return saida
+}
+
+/** "quatro" ou "cinco": quantas alternativas tem cada questão (sem a de deixar em branco). */
+export function quantasAlternativas(simulado: Simulado): string {
+  const maior = Math.max(...simulado.questoes.map((q) => q.alternativas.length))
+  return maior === 4 ? 'quatro' : 'cinco'
 }
 
 /** O trecho que termina nesta questão (e que tem pausa depois); `null` no meio ou no fim. */
@@ -611,7 +645,9 @@ export function corrigir(simulado: Simulado, view: ActivityPlayerView): Correcao
         : certa
           ? escolha === certa
           : resposta?.result === 'passed'
-    const porque = resposta?.feedback ?? ''
+    // Na prova de Computação o porquê da errada é o próprio "como pensar": uma vez só na tela.
+    const retorno = resposta?.feedback ?? ''
+    const porque = retorno.trim() === (review?.explanation ?? '').trim() ? '' : retorno
     // O tipo do engano: o da alternativa escolhida; no número, o do erro típico que ela escreveu
     // (pelo valor ou pelo porquê que o avaliador devolveu).
     const tipoDaSua =

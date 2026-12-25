@@ -140,7 +140,7 @@ export type EscolhasDoPlano = Readonly<{
   onMeta: (m: Meta) => void
   /** Visionário: "Hoje eu faço" (o plano do dia), embaixo da meta. */
   extra?: ReactNode
-  /** Realizador: as metas (com "Sem meta", o 0) e o título "(opcional)". */
+  /** Realizador: as metas (com "Sem meta", o 0) e o título "(opcional)"; vazio, sem meta. */
   metas?: readonly Meta[]
   tituloDaMeta?: string
 }>
@@ -154,6 +154,7 @@ function EscolhasDoPlanoDaProva({
   tempo,
 }: Readonly<{ retrato: boolean; plano: EscolhasDoPlano; tempo: TempoDaTela | null }>) {
   const fonte = retrato ? 14 : 15
+  const metas = plano.metas ?? METAS
   const explicacao = plano.estrategias.find(([id]) => id === plano.estrategia)?.[2] ?? ''
   return (
     <div className="flex flex-col" style={{ gap: 8 }}>
@@ -174,34 +175,40 @@ function EscolhasDoPlanoDaProva({
           <span style={cinza(retrato, 14, 13)}>{explicacao}</span>
         </>
       ) : null}
-      <b style={{ fontSize: retrato ? 15 : 17, marginTop: plano.estrategias.length > 0 ? 4 : 0 }}>
-        {plano.tituloDaMeta ?? 'Meta de tempo por trecho'}
-      </b>
-      <div
-        role="group"
-        aria-label="Meta por trecho"
-        className="flex flex-wrap items-center"
-        style={{ gap: 8 }}
-      >
-        {(plano.metas ?? METAS).map((m) => (
-          <Escolha
-            key={m}
-            rotulo={rotuloDaMeta(m)}
-            ligado={plano.meta === m}
-            onClick={() => plano.onMeta(m)}
-            fonte={fonte}
-          />
-        ))}
-        {tempo ? (
-          <BotaoDoTempo
-            aVista={tempo.aVista}
-            texto={tempo.texto}
-            onAlternar={tempo.onAlternar}
-            altura={44}
-            fonte={fonte}
-          />
-        ) : null}
-      </div>
+      {metas.length ? (
+        <>
+          <b
+            style={{ fontSize: retrato ? 15 : 17, marginTop: plano.estrategias.length > 0 ? 4 : 0 }}
+          >
+            {plano.tituloDaMeta ?? 'Meta de tempo por trecho'}
+          </b>
+          <div
+            role="group"
+            aria-label="Meta por trecho"
+            className="flex flex-wrap items-center"
+            style={{ gap: 8 }}
+          >
+            {metas.map((m) => (
+              <Escolha
+                key={m}
+                rotulo={rotuloDaMeta(m)}
+                ligado={plano.meta === m}
+                onClick={() => plano.onMeta(m)}
+                fonte={fonte}
+              />
+            ))}
+            {tempo ? (
+              <BotaoDoTempo
+                aVista={tempo.aVista}
+                texto={tempo.texto}
+                onAlternar={tempo.onAlternar}
+                altura={44}
+                fonte={fonte}
+              />
+            ) : null}
+          </div>
+        </>
+      ) : null}
       {plano.extra}
     </div>
   )
@@ -340,11 +347,14 @@ export function ChipsDeMetodo({
   metodo,
   disabled,
   onMetodo,
+  metodos = METODOS_DE_CONFERIR,
 }: Readonly<{
   retrato: boolean
   metodo: ActivityCheckMethod | null
   disabled?: boolean
   onMetodo: (m: ActivityCheckMethod) => void
+  /** Os jeitos da prova (`metodosDaProva`). */
+  metodos?: typeof METODOS_DE_CONFERIR
 }>) {
   return (
     <div className="flex flex-col" style={{ gap: 6 }}>
@@ -360,7 +370,7 @@ export function ChipsDeMetodo({
         Conferi por
       </span>
       <div role="group" aria-label="Conferi por" className="flex flex-wrap" style={{ gap: 6 }}>
-        {METODOS_DE_CONFERIR.map(([id, nome]) => (
+        {metodos.map(([id, nome]) => (
           <Escolha
             key={id}
             rotulo={nome}
@@ -638,7 +648,7 @@ export function TelaPausaDoArquiteto({
   onPlano: () => void
   /** Visionário, com o plano do dia cumprido: "Parar por hoje" (sai; tudo guardado). */
   onPararPorHoje?: () => void
-  /** Realizador: as metas com "Sem meta". */
+  /** Realizador: as metas com "Sem meta"; vazio, a prova sem meta (Computação). */
   metas?: readonly Meta[]
 }>) {
   const fonte = retrato ? 14 : 15
@@ -671,23 +681,25 @@ export function TelaPausaDoArquiteto({
         </span>
       </div>
       <span style={{ fontSize: fonte, fontWeight: 700, color: C.cinza }}>{respire}</span>
-      <div
-        role="group"
-        aria-label="Ajustar a meta"
-        className="flex flex-wrap items-center"
-        style={{ gap: 6 }}
-      >
-        <span style={{ fontSize: 13, fontWeight: 900, color: C.cinza }}>Meta por trecho:</span>
-        {metas.map((m) => (
-          <Escolha
-            key={m}
-            rotulo={rotuloDaMeta(m)}
-            ligado={meta === m}
-            onClick={() => onMeta(m)}
-            fonte={13}
-          />
-        ))}
-      </div>
+      {metas.length ? (
+        <div
+          role="group"
+          aria-label="Ajustar a meta"
+          className="flex flex-wrap items-center"
+          style={{ gap: 6 }}
+        >
+          <span style={{ fontSize: 13, fontWeight: 900, color: C.cinza }}>Meta por trecho:</span>
+          {metas.map((m) => (
+            <Escolha
+              key={m}
+              rotulo={rotuloDaMeta(m)}
+              ligado={meta === m}
+              onClick={() => onMeta(m)}
+              fonte={13}
+            />
+          ))}
+        </div>
+      ) : null}
     </>
   )
   const botaoDoTempo = (
@@ -1195,7 +1207,13 @@ export function TelaCorrecaoDoArquiteto({
       <span style={{ fontSize: fonte, fontWeight: 700, lineHeight: 1.3, color: C.cinza }}>
         {conferiu}
       </span>
-      <DoisCaminhos retrato={retrato} um={um} outro={outro} fonte={fonte} />
+      <DoisCaminhos
+        retrato={retrato}
+        um={um}
+        outro={outro}
+        fonte={fonte}
+        rotuloDoUm={questao.emFrases ? 'Como pensar' : undefined}
+      />
       {outras.outras.length ? (
         <section aria-label={outras.titulo} className="flex flex-col" style={{ gap: 4 }}>
           <b style={{ fontSize: fonte, color: C.tinta }}>{outras.titulo}</b>

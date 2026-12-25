@@ -46,15 +46,13 @@ function interactions(g: (typeof basico.games)[number]) {
       version: 1,
       kind: 'choice',
       prompt: g.transfer,
-      hints: ['Compare a nova condição com o teste anterior. ' + g.formula],
+      hints: [g.clue],
       config: { choices },
       solution: {
         answerId: 'c' + g.correct,
         explanation: g.why,
         feedbackByChoiceId: Object.fromEntries(
-          choices
-            .filter((_, i) => i !== g.correct)
-            .map((c) => [c.id, 'Confira as consequências dessa escolha. ' + g.formula]),
+          choices.map((c, i) => [c.id, g.replies[i]!]).filter(([, reply]) => reply),
         ),
       },
     },

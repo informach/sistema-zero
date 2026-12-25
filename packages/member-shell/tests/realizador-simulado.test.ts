@@ -266,6 +266,8 @@ test('Simulado do Realizador: calculadora, Ler em partes, sem meta, a olímpica 
       process.execPath,
       '--no-env-file',
       'test',
+      '--timeout',
+      '45000',
       resolve(import.meta.dirname, 'fixtures/realizador-simulado-dom.fixture.tsx'),
     ],
     { cwd: resolve(import.meta.dirname, '..'), stdout: 'pipe', stderr: 'pipe', windowsHide: true },

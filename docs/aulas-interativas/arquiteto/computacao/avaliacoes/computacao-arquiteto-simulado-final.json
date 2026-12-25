@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "sistemazero.computacao.avaliacoes",
   "key": "computacao-arquiteto-simulado-final",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "computacao-arquiteto-simulado-final",
     "title": "Computação · Arquiteto · Simulado final",
@@ -14,7 +14,7 @@
     {
       "sourceNamespace": "sistemazero.computacao.avaliacoes",
       "key": "computacao-arquiteto-simulado-final",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Simulado final de Computação",
         "description": "Aplicar conceitos de Computação a situações dos três eixos da BNCC.",
@@ -582,26 +582,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um vídeo público da escola, aparece uma pessoa identificável que autorizou apenas a versão interna. O que fazer antes de publicar?",
+                    "prompt": "A escola quer publicar um vídeo na internet. Nele aparece Debinha. A autorização dela vale só para mostrar o vídeo dentro da escola. O que fazer antes de publicar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Publicar porque o som foi gravado na escola"
+                          "label": "Publicar, porque o vídeo foi gravado na escola"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Colocar só o primeiro nome e manter o rosto"
+                          "label": "Escrever só o primeiro nome dela e manter o rosto"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Remover a identificação ou pedir autorização para a versão pública"
+                          "label": "Cortar a parte em que Debinha aparece ou pedir uma autorização para a internet"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Publicar e decidir sobre a autorização depois"
+                          "label": "Publicar agora e pedir a autorização depois"
                         },
                         {
                           "id": "blank",
@@ -612,12 +612,12 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Divulgação pública exige respeitar o alcance da autorização de imagem.",
-                        "opcao-2": "Divulgação pública exige respeitar o alcance da autorização de imagem.",
-                        "opcao-4": "Divulgação pública exige respeitar o alcance da autorização de imagem.",
+                        "opcao-1": "A autorização dada vale só para dentro da escola. Na internet, muito mais gente vê o vídeo, e isso pede outra autorização.",
+                        "opcao-2": "A autorização dada vale só para dentro da escola. Na internet, muito mais gente vê o vídeo, e isso pede outra autorização.",
+                        "opcao-4": "A autorização dada vale só para dentro da escola. Na internet, muito mais gente vê o vídeo, e isso pede outra autorização.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Divulgação pública exige respeitar o alcance da autorização de imagem."
+                      "explanation": "A autorização dada vale só para dentro da escola. Na internet, muito mais gente vê o vídeo, e isso pede outra autorização."
                     }
                   }
                 },
@@ -1116,26 +1116,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um vídeo público da escola, aparece uma pessoa identificável que autorizou apenas a versão interna. O que fazer antes de publicar?",
+                    "prompt": "A escola quer publicar um vídeo na internet. Nele aparece Debinha. A autorização dela vale só para mostrar o vídeo dentro da escola. O que fazer antes de publicar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Publicar porque o som foi gravado na escola"
+                          "label": "Publicar, porque o vídeo foi gravado na escola"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Colocar só o primeiro nome e manter o rosto"
+                          "label": "Escrever só o primeiro nome dela e manter o rosto"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Remover a identificação ou pedir autorização para a versão pública"
+                          "label": "Cortar a parte em que Debinha aparece ou pedir uma autorização para a internet"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Publicar e decidir sobre a autorização depois"
+                          "label": "Publicar agora e pedir a autorização depois"
                         },
                         {
                           "id": "blank",
@@ -1146,12 +1146,12 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Divulgação pública exige respeitar o alcance da autorização de imagem.",
-                        "opcao-2": "Divulgação pública exige respeitar o alcance da autorização de imagem.",
-                        "opcao-4": "Divulgação pública exige respeitar o alcance da autorização de imagem.",
+                        "opcao-1": "A autorização dada vale só para dentro da escola. Na internet, muito mais gente vê o vídeo, e isso pede outra autorização.",
+                        "opcao-2": "A autorização dada vale só para dentro da escola. Na internet, muito mais gente vê o vídeo, e isso pede outra autorização.",
+                        "opcao-4": "A autorização dada vale só para dentro da escola. Na internet, muito mais gente vê o vídeo, e isso pede outra autorização.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Divulgação pública exige respeitar o alcance da autorização de imagem."
+                      "explanation": "A autorização dada vale só para dentro da escola. Na internet, muito mais gente vê o vídeo, e isso pede outra autorização."
                     }
                   }
                 },

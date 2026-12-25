@@ -586,7 +586,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A bola está fora e não há mais nada na caixa. A frase “A caixa está vazia” é verdadeira ou falsa?",
-                    "hints": ["A caixa está sem brinquedos? Veja o fundo dela."],
+                    "hints": ["Olhe a abertura da caixa, em cima. Tem algum brinquedo aparecendo?"],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -603,7 +603,7 @@
                     "solution": {
                       "answerId": "yes",
                       "feedbackByChoiceId": {
-                        "no": "A caixa está sem brinquedos? Veja o fundo dela."
+                        "no": "Olhe a abertura da caixa, em cima. Tem algum brinquedo aparecendo?"
                       },
                       "explanation": "Sem a bola, a frase “A caixa está vazia” é verdadeira."
                     }
@@ -756,7 +756,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Escolhe o teclado para produzir uma nota.",
+            "statement": "Escolhe o teclado musical para produzir uma nota.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -772,7 +772,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Restabelece o som mantendo a entrada do teclado.",
+            "statement": "Restabelece o som mantendo a entrada do teclado musical.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -788,7 +788,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Toque na peça que envia uma tecla para o computador. Depois teste o som.",
+        "startingInstructions": "Qual peça manda uma nota quando você aperta uma tecla? Toque nela e depois em Testar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -829,7 +829,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tecla, uma nota Toque na peça que envia uma tecla para o computador. Depois teste o som.",
+                    "prompt": "Uma tecla, uma nota Qual peça manda uma nota quando você aperta uma tecla? Toque nela e depois em Testar.",
                     "hints": ["Qual peça tem teclas? O alto-falante já está ligado na saída."],
                     "kind": "choice",
                     "config": {
@@ -840,7 +840,7 @@
                         },
                         {
                           "id": "key",
-                          "label": "Teclado"
+                          "label": "Teclado musical"
                         }
                       ]
                     },
@@ -849,7 +849,7 @@
                       "feedbackByChoiceId": {
                         "mic": "Qual peça tem teclas? O alto-falante já está ligado na saída."
                       },
-                      "explanation": "A tecla enviou o comando e o alto-falante tocou a nota."
+                      "explanation": "A nota entrou pelo teclado musical e saiu pelo alto-falante."
                     }
                   }
                 },
@@ -873,7 +873,7 @@
                       "choices": [
                         {
                           "id": "key-out",
-                          "label": "Teclado e alto-falante"
+                          "label": "Teclado musical e alto-falante"
                         },
                         {
                           "id": "mic-off",
@@ -885,7 +885,7 @@
                         },
                         {
                           "id": "key-off",
-                          "label": "Teclado sem saída"
+                          "label": "Teclado musical sem saída"
                         }
                       ]
                     },

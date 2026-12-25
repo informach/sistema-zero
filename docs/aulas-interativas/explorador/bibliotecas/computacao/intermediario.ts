@@ -152,10 +152,10 @@ function interaction(i: number, j: number, row: string[], event: Festa) {
       if (!j) return choice('key', { mic: words.mic, key: words.key })
       if (j === 1)
         return choice('mic-out', {
-          'key-out': 'Teclado e alto-falante',
+          'key-out': 'Teclado musical e alto-falante',
           'mic-off': 'Microfone sem saída',
           'mic-out': 'Microfone e alto-falante',
-          'key-off': 'Teclado sem saída',
+          'key-off': 'Teclado musical sem saída',
         })
       return choice(
         'power',

@@ -1,5 +1,12 @@
 // `.tsx` por causa do export `./components/*` do pacote (como o `modelo.tsx`).
-import { type Correcao, EM_BRANCO, type Questao, type Simulado } from './modelo'
+import {
+  type Correcao,
+  EM_BRANCO,
+  type Questao,
+  quantasAlternativas,
+  type Simulado,
+} from './modelo'
+import { valeTreinarEmComputacao } from './modelo-computacao'
 import { JOGOS_DO_INVENTOR, jogoDaAulaDoInventor } from './modelo-inventor'
 
 /**
@@ -113,11 +120,13 @@ export function textosDaAberturaDoInventor(simulado: Simulado) {
       ? `${total} questões, cada uma com os itens a, b e c`
       : `${total} questões, algumas com os itens a, b e c`
     : numeros && escolhas
-      ? `${total} questões, com cinco alternativas ou com um número para escrever`
+      ? `${total} questões, com ${quantasAlternativas(simulado)} alternativas ou com um número para escrever`
       : numeros
         ? `${total} questões com a resposta em número`
-        : `${total} questões com cinco alternativas`
-  const subtitulo = `É no formato da ${fase ?? 'prova'}: ${formato}, uma de cada vez. Ninguém diz se acertou até você entregar.`
+        : `${total} questões com ${quantasAlternativas(simulado)} alternativas`
+  const computacao = simulado.materia === 'computacao'
+  const abertura = computacao ? 'É a prova de Computação' : `É no formato da ${fase ?? 'prova'}`
+  const subtitulo = `${abertura}: ${formato}, uma de cada vez. Ninguém diz se acertou até você entregar.`
   const cartoes: [string, string][] = [
     [
       trechos > 1
@@ -128,7 +137,9 @@ export function textosDaAberturaDoInventor(simulado: Simulado) {
     ['Conferi ou vou verificar?', 'Depois de responder, diga se já conferiu ou se é uma hipótese.'],
     [
       'O relógio é escolha sua',
-      `A prova de verdade tem ${duracaoDaProva(simulado.minutos)}. Aqui o tempo só aparece se você pedir.`,
+      computacao
+        ? `Leva uns ${duracaoDaProva(simulado.minutos)}. O tempo só aparece se você pedir.`
+        : `A prova de verdade tem ${duracaoDaProva(simulado.minutos)}. Aqui o tempo só aparece se você pedir.`,
     ],
     [
       'A correção vem depois de entregar',
@@ -279,6 +290,7 @@ export function valeTreinarNoInventor(
   correcao: readonly Correcao[],
   limite: number,
 ): string[] {
+  if (simulado.materia === 'computacao') return valeTreinarEmComputacao(simulado, correcao)
   const unidades = unidadesDaProva(simulado)
   const daUnidade = unidadeDoPasso(unidades)
   const erradas = simulado.questoes.flatMap((questao, i) => {

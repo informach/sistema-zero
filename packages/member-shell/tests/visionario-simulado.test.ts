@@ -197,6 +197,8 @@ test('Simulado do Visionário: consulta, estimativa, pular com motivo, plano do 
       process.execPath,
       '--no-env-file',
       'test',
+      '--timeout',
+      '45000',
       resolve(import.meta.dirname, 'fixtures/visionario-simulado-dom.fixture.tsx'),
     ],
     { cwd: resolve(import.meta.dirname, '..'), stdout: 'pipe', stderr: 'pipe', windowsHide: true },

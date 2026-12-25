@@ -176,7 +176,7 @@
                     "version": 1,
                     "prompt": "Qual saída distingue um gerador de programas de uma calculadora de preços?",
                     "hints": [
-                      "Compare a nova condição com o teste anterior. Cada ponto percentual desconta dois reais. Gere uma nova função antes de aplicar o desconto."
+                      "O que você recebe no fim: um número pronto ou algo que ainda calcula outras vendas?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -198,8 +198,8 @@
                     "solution": {
                       "answerId": "c2",
                       "feedbackByChoiceId": {
-                        "c0": "Confira as consequências dessa escolha. Cada ponto percentual desconta dois reais. Gere uma nova função antes de aplicar o desconto.",
-                        "c1": "Confira as consequências dessa escolha. Cada ponto percentual desconta dois reais. Gere uma nova função antes de aplicar o desconto."
+                        "c0": "A média é um número pronto. Ela não calcula a próxima venda.",
+                        "c1": "Esse total vale só para uma venda. Uma calculadora de preços também chega a ele."
                       },
                       "explanation": "A função gerada aceita novas entradas. É possível testá-la em outras vendas sem executar de novo o gerador."
                     }
@@ -404,9 +404,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A busca não terminou no limite. O que é possível concluir?",
-                    "hints": [
-                      "Compare a nova condição com o teste anterior. Inclua a preparação. Aumentar o limite pode mudar o resultado de um caso."
-                    ],
+                    "hints": ["Separe o que o teste viu do que ele não chegou a ver."],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -427,8 +425,8 @@
                     "solution": {
                       "answerId": "c0",
                       "feedbackByChoiceId": {
-                        "c1": "Confira as consequências dessa escolha. Inclua a preparação. Aumentar o limite pode mudar o resultado de um caso.",
-                        "c2": "Confira as consequências dessa escolha. Inclua a preparação. Aumentar o limite pode mudar o resultado de um caso."
+                        "c1": "O teste acompanhou uma busca só. Ele não mostra o que acontece com todos os programas.",
+                        "c2": "A busca parou por causa do limite. O documento pode estar na parte que ela não olhou."
                       },
                       "explanation": "Um teste finito pode ser inconclusivo. Nenhum algoritmo geral decide a parada de todos os programas para todas as entradas."
                     }
@@ -636,7 +634,7 @@
                     "version": 1,
                     "prompt": "Com carga, a frenagem passa a 5 m. Como manter os mesmos 2 m livres?",
                     "hints": [
-                      "Compare a nova condição com o teste anterior. Subtraia o percurso de frenagem da distância de acionamento. A carga pode mudar essa medida."
+                      "Junte a distância que o carrinho anda freando com a que precisa sobrar."
                     ],
                     "kind": "choice",
                     "config": {
@@ -658,8 +656,8 @@
                     "solution": {
                       "answerId": "c1",
                       "feedbackByChoiceId": {
-                        "c0": "Confira as consequências dessa escolha. Subtraia o percurso de frenagem da distância de acionamento. A carga pode mudar essa medida.",
-                        "c2": "Confira as consequências dessa escolha. Subtraia o percurso de frenagem da distância de acionamento. A carga pode mudar essa medida."
+                        "c0": "Com carga, o carrinho ainda anda 5 m depois de frear. Acionando a 3 m, ele bate.",
+                        "c2": "A frenagem gasta os 5 m inteiros. Quanto sobra até a parede?"
                       },
                       "explanation": "O limiar precisa acompanhar a carga. Teste uma leitura abaixo e outra acima da nova margem."
                     }
@@ -871,7 +869,7 @@
                     "version": 1,
                     "prompt": "Se a taxa dobrar, qual intervalo inteiro máximo mantém o limite de 22?",
                     "hints": [
-                      "Compare a nova condição com o teste anterior. Modele o pior instante imediatamente antes da próxima cópia, com taxa constante."
+                      "Dobre os 4 registros por minuto. Depois veja quantos minutos inteiros cabem em 22 registros."
                     ],
                     "kind": "choice",
                     "config": {
@@ -893,8 +891,8 @@
                     "solution": {
                       "answerId": "c1",
                       "feedbackByChoiceId": {
-                        "c0": "Confira as consequências dessa escolha. Modele o pior instante imediatamente antes da próxima cópia, com taxa constante.",
-                        "c2": "Confira as consequências dessa escolha. Modele o pior instante imediatamente antes da próxima cópia, com taxa constante."
+                        "c0": "Com a taxa dobrada, três minutos passam do limite de 22 registros.",
+                        "c2": "Cinco minutos serviam para 4 registros por minuto. Agora entra o dobro."
                       },
                       "explanation": "Oito por minuto em três minutos são 24 registros. Dois minutos limitam a exposição a 16."
                     }
@@ -1108,7 +1106,7 @@
                     "version": 1,
                     "prompt": "As taxas ficaram iguais em uma amostra pequena. O que ainda precisa ser investigado?",
                     "hints": [
-                      "Compare a nova condição com o teste anterior. Divida os erros de B por 20 e multiplique por 100. Compare com 6 em 60."
+                      "Duas taxas iguais podem esconder erros diferentes. O que você olharia nos casos de cada grupo?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -1130,8 +1128,8 @@
                     "solution": {
                       "answerId": "c2",
                       "feedbackByChoiceId": {
-                        "c0": "Confira as consequências dessa escolha. Divida os erros de B por 20 e multiplique por 100. Compare com 6 em 60.",
-                        "c1": "Confira as consequências dessa escolha. Divida os erros de B por 20 e multiplique por 100. Compare com 6 em 60."
+                        "c0": "A cor do gráfico não mostra quem foi prejudicado pelos erros.",
+                        "c1": "O grupo B tem só 20 casos. Um erro a mais já levaria a taxa dele de 10% para 15%."
                       },
                       "explanation": "Taxas iguais em uma amostra não garantem justiça. Verifique casos concretos e disponibilize revisão humana."
                     }
@@ -1283,28 +1281,30 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Organize uma mostra digital entre duas equipes. Negocie o cronograma preservando a revisão acessível. Organize as ações em ordem de execução.",
-                    "hints": ["Uma etapa só pode começar quando recebe o material de que depende."],
+                    "hints": [
+                      "O que você precisa ter em mãos para marcar quem espera por quem? E para fazer a revisão?"
+                    ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "s0",
-                          "label": "Revisar a peça com a equipe antes da publicação"
+                          "label": "Revisar a peça pronta com a equipe"
                         },
                         {
                           "id": "s1",
-                          "label": "Definir entregas e responsáveis no quadro comum"
+                          "label": "Listar as entregas (roteiro, áudio, ilustração)"
                         },
                         {
                           "id": "s2",
-                          "label": "Combinar dependências entre roteiro e gravação"
+                          "label": "Marcar qual entrega espera por outra"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["s1", "s2", "s0"],
-                      "explanation": "Definir entregas e responsáveis no quadro comum → Combinar dependências entre roteiro e gravação → Revisar a peça com a equipe antes da publicação"
+                      "explanation": "Listar as entregas (roteiro, áudio, ilustração) → Marcar qual entrega espera por outra → Revisar a peça pronta com a equipe"
                     }
                   }
                 },
@@ -1349,7 +1349,7 @@
                     "version": 1,
                     "prompt": "A equipe pede mais dois dias de áudio no plano de 11 dias. Qual proposta mantém a revisão?",
                     "hints": [
-                      "Compare a nova condição com o teste anterior. Some o roteiro, a maior duração entre as etapas paralelas e a revisão."
+                      "Qual parte demora mais depois do roteiro? Veja quanto o prazo total muda quando o áudio cresce dois dias."
                     ],
                     "kind": "choice",
                     "config": {
@@ -1371,8 +1371,8 @@
                     "solution": {
                       "answerId": "c0",
                       "feedbackByChoiceId": {
-                        "c1": "Confira as consequências dessa escolha. Some o roteiro, a maior duração entre as etapas paralelas e a revisão.",
-                        "c2": "Confira as consequências dessa escolha. Some o roteiro, a maior duração entre as etapas paralelas e a revisão."
+                        "c1": "O áudio e a ilustração acontecem ao mesmo tempo. Somar os dois aumenta o prazo sem motivo.",
+                        "c2": "Sem a revisão, erros de crédito e de legenda chegam ao público. E a equipe precisa saber da mudança."
                       },
                       "explanation": "Em paralelo, a etapa mais longa governa a entrega. Preserve a revisão de créditos, legendas e transcrição."
                     }

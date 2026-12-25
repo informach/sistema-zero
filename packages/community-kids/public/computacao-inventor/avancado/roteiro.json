@@ -216,6 +216,7 @@
     "restart": "Rodada reiniciada. Se foi por engano, toque em Desfazer.",
     "order": "Observe o primeiro bloco marcado. Qual ação precisa vir antes dele? Toque nele para retirar e experimente outra ordem.",
     "rain": "Compare as gotas criadas com a meta. Para ter mais gotas, diminua o intervalo entre elas.",
+    "clearPick": "Falta escolher o que limpar no fim.",
     "clear": "Compare o total antes de limpar e o que sobrou em cada cena. A deve ficar como estava e C deve ficar vazio.",
     "field": "Falta relacionar uma medida com o lugar de onde ela veio. Troque um dos campos da ficha.",
     "limit": "Atenção à igualdade. Se a regra incluir quarenta, o canteiro B também vai receber água.",

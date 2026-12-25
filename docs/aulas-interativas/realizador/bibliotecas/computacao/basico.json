@@ -172,7 +172,7 @@
                     "version": 1,
                     "prompt": "Outra sala tem 18 lugares e 14 inscrições. O que muda no programa?",
                     "hints": [
-                      "Compare a nova condição com o teste anterior. 12 − 5 − pedidos. Um saldo negativo indica excesso."
+                      "O que muda de uma sala para a outra: os números ou o jeito de calcular?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -194,8 +194,8 @@
                     "solution": {
                       "answerId": "c2",
                       "feedbackByChoiceId": {
-                        "c0": "Confira as consequências dessa escolha. 12 − 5 − pedidos. Um saldo negativo indica excesso.",
-                        "c1": "Confira as consequências dessa escolha. 12 − 5 − pedidos. Um saldo negativo indica excesso."
+                        "c0": "Sete era o resultado de 12 lugares e 5 inscritos. Nesta sala os números são outros.",
+                        "c1": "14 menos 18 dá um número negativo. Vaga livre é o que sobra dos lugares."
                       },
                       "explanation": "Uma função de saldo recebe capacidade e inscrições. O novo resultado é quatro."
                     }
@@ -399,7 +399,7 @@
                     "version": 1,
                     "prompt": "Os códigos são A, B, A, C e B. Que resumo publicar?",
                     "hints": [
-                      "Compare a nova condição com o teste anterior. Cada leitura extra descartada reduz o total em um."
+                      "Faça a lista dos cartões sem repetir nenhum código. Depois conte as leituras."
                     ],
                     "kind": "choice",
                     "config": {
@@ -421,8 +421,8 @@
                     "solution": {
                       "answerId": "c0",
                       "feedbackByChoiceId": {
-                        "c1": "Confira as consequências dessa escolha. Cada leitura extra descartada reduz o total em um.",
-                        "c2": "Confira as consequências dessa escolha. Cada leitura extra descartada reduz o total em um."
+                        "c1": "A e B se repetem, mas o cartão C também passou. Ele ficou fora da sua conta.",
+                        "c2": "Cinco é o número de leituras. Os cartões A e B foram lidos duas vezes cada um."
                       },
                       "explanation": "Um conjunto mantém A, B e C. O número de passagens responde a outra pergunta."
                     }
@@ -630,7 +630,7 @@
                     "version": 1,
                     "prompt": "Um contato pede o código de acesso em nome da coordenação. Como proceder?",
                     "hints": [
-                      "Compare a nova condição com o teste anterior. Mais campos ampliam a exposição. Remover campos essenciais impede a chamada."
+                      "Quem pediu é mesmo da coordenação? Pense em como descobrir isso sem responder ao contato que chegou."
                     ],
                     "kind": "choice",
                     "config": {
@@ -652,8 +652,8 @@
                     "solution": {
                       "answerId": "c2",
                       "feedbackByChoiceId": {
-                        "c0": "Confira as consequências dessa escolha. Mais campos ampliam a exposição. Remover campos essenciais impede a chamada.",
-                        "c1": "Confira as consequências dessa escolha. Mais campos ampliam a exposição. Remover campos essenciais impede a chamada."
+                        "c0": "Isso leva os dados da turma a mais gente. E ninguém conferiu se o pedido é verdadeiro.",
+                        "c1": "Metade do código já é uma parte do segredo. Você ainda não sabe quem está do outro lado."
                       },
                       "explanation": "O código é pessoal. Relate o incidente sem expor a turma e consulte a equipe por um canal conhecido."
                     }
@@ -857,7 +857,7 @@
                     "version": 1,
                     "prompt": "Qual é a melhor atualização no mural simulado?",
                     "hints": [
-                      "Compare a nova condição com o teste anterior. Conte destinatários distintos. Ir além dos seis repete grupos."
+                      "Pense em quem recebeu o aviso antigo. O que essa pessoa precisa ler para confiar no horário novo?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -879,8 +879,8 @@
                     "solution": {
                       "answerId": "c0",
                       "feedbackByChoiceId": {
-                        "c1": "Confira as consequências dessa escolha. Conte destinatários distintos. Ir além dos seis repete grupos.",
-                        "c2": "Confira as consequências dessa escolha. Conte destinatários distintos. Ir além dos seis repete grupos."
+                        "c1": "Os grupos que receberam o aviso antigo continuam com o horário errado.",
+                        "c2": "Ser muito compartilhada não deixa a captura certa. Ela mostra o horário antigo."
                       },
                       "explanation": "A errata permite reconhecer a informação anterior e verificar o novo horário."
                     }
@@ -1084,7 +1084,7 @@
                     "version": 1,
                     "prompt": "A barra de terça registra 12 e a de quarta 8 atendimentos. Qual descrição ajuda?",
                     "hints": [
-                      "Compare a nova condição com o teste anterior. Compare as sete categorias com as que já têm alternativa em texto."
+                      "Leia a descrição sem olhar para o gráfico. Dá para saber os dias e os números?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -1106,8 +1106,8 @@
                     "solution": {
                       "answerId": "c1",
                       "feedbackByChoiceId": {
-                        "c0": "Confira as consequências dessa escolha. Compare as sete categorias com as que já têm alternativa em texto.",
-                        "c2": "Confira as consequências dessa escolha. Compare as sete categorias com as que já têm alternativa em texto."
+                        "c0": "O gráfico mostra uma terça e uma quarta. Dois dias não provam o que acontece sempre.",
+                        "c2": "Quem não vê as cores não sabe qual dia é o verde e qual é o azul. Os números também ficaram de fora."
                       },
                       "explanation": "Nomear os dias e quantificar a mudança dá acesso à comparação e evita generalizar dois dias."
                     }
@@ -1319,7 +1319,7 @@
                     "version": 1,
                     "prompt": "Uma colega é ridicularizada por não responder à noite. Qual intervenção protege a pessoa?",
                     "hints": [
-                      "Compare a nova condição com o teste anterior. Os dois alertas essenciais precisam continuar chegando à pessoa de plantão."
+                      "Pense primeiro na pessoa e depois em quem pode agir sobre a mensagem."
                     ],
                     "kind": "choice",
                     "config": {
@@ -1341,8 +1341,8 @@
                     "solution": {
                       "answerId": "c1",
                       "feedbackByChoiceId": {
-                        "c0": "Confira as consequências dessa escolha. Os dois alertas essenciais precisam continuar chegando à pessoa de plantão.",
-                        "c2": "Confira as consequências dessa escolha. Os dois alertas essenciais precisam continuar chegando à pessoa de plantão."
+                        "c0": "Repostar leva a ofensa a mais gente. Quem você quer proteger?",
+                        "c2": "Isso muda a regra do grupo, mas a ofensa continua lá."
                       },
                       "explanation": "Uma rede acolhedora combina limites de disponibilidade, apoio e proteção contra abuso."
                     }

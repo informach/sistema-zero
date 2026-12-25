@@ -285,3 +285,20 @@ test('o boletim só sintetiza o artigo fixo e respeita a política de voz do Kid
     resetVozDoZappyNaPlataformaForTests()
   }
 })
+
+test('em "Um novo canteiro", Executar responde o que falta escolher, em vez de ficar apagado', () => {
+  const trecho = js.slice(js.indexOf('function ready()'), js.indexOf('function move('))
+  const falta = (escolha: number, id = 0, r = 2) =>
+    runInNewContext(trecho + ';missing()', {
+      id,
+      r,
+      msg: roteiro.msg,
+      s: { picks: [escolha, -1, -1], list: [], seen: [], targets: [] },
+      fullProgram: () => false,
+    })
+  expect(falta(-1)).toBe('Falta escolher o que limpar no fim.')
+  for (const escolha of [0, 1, 2]) expect(falta(escolha)).toBe('')
+  // As outras rodadas seguem como estavam.
+  expect(falta(-1, 0, 0)).toBe('')
+  expect(falta(-1, 1, 2)).toBe('')
+})

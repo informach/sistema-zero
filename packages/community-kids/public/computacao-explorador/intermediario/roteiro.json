@@ -60,7 +60,7 @@
         [
           "Olhe dentro da caixa",
           "A frase combina com o que você vê? Marque verdadeiro ou falso.",
-          "A caixa está sem brinquedos? Veja o fundo dela.",
+          "Olhe a abertura da caixa, em cima. Tem algum brinquedo aparecendo?",
           "Sem a bola, a frase “A caixa está vazia” é verdadeira."
         ],
         [
@@ -84,9 +84,9 @@
       "rounds": [
         [
           "Uma tecla, uma nota",
-          "Toque na peça que envia uma tecla para o computador. Depois teste o som.",
+          "Qual peça manda uma nota quando você aperta uma tecla? Toque nela e depois em Testar.",
           "Qual peça tem teclas? O alto-falante já está ligado na saída.",
-          "A tecla enviou o comando e o alto-falante tocou a nota."
+          "A nota entrou pelo teclado musical e saiu pelo alto-falante."
         ],
         [
           "O assobio da estação",
@@ -96,7 +96,7 @@
         ],
         [
           "Cadê o som?",
-          "A tecla funciona. Teste o som e descubra onde o sinal parou.",
+          "O teclado musical funciona. Teste o som e descubra onde o sinal parou.",
           "A luz do computador acende quando a tecla funciona. Ligue a peça por onde o som sai.",
           "Você manteve a entrada e religou a saída. A nota voltou!"
         ]
@@ -180,7 +180,7 @@
     "neg": "Não",
     "put": "Guardar a bola",
     "mic": "Microfone",
-    "key": "Teclado",
+    "key": "Teclado musical",
     "out": "Alto-falante",
     "power": "Ligar som",
     "off": "Desligar som",
@@ -261,11 +261,11 @@
     "after": "A bola entrou. Qual frase combina com a caixa agora?",
     "put": "Você marcou uma frase verdadeira e uma falsa. Toque em Guardar a bola.",
     "changed": "A bola entrou. O que mudou? Marque as duas frases de novo.",
-    "source": "O microfone capta um som. Para tocar uma tecla, escolha o teclado.",
+    "source": "O microfone capta sons. Ele não tem teclas para apertar.",
     "mic": "Uma tecla não capta o assobio. Qual entrada recebe um som?",
     "out": "O som chegou ao computador. Falta uma saída para ouvir.",
     "power": "O sinal entrou, mas o alto-falante está desligado. Ligue o som.",
-    "key": "Toque no teclado para conectar a tecla.",
+    "key": "Toque no teclado musical para conectar a tecla.",
     "hear": "Sinal recebido!",
     "listen": "Som na saída!",
     "pick": "Agora escolha o carimbo que mostra a sua festa.",
@@ -308,9 +308,9 @@
       "Compara as duas frases antes e depois de guardar a bola."
     ],
     [
-      "Escolhe o teclado para produzir uma nota.",
+      "Escolhe o teclado musical para produzir uma nota.",
       "Liga o microfone e o alto-falante para ouvir o assobio.",
-      "Restabelece o som mantendo a entrada do teclado."
+      "Restabelece o som mantendo a entrada do teclado musical."
     ],
     [
       "Escolhe o evento e o representa com um carimbo.",

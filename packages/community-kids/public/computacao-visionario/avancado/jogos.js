@@ -1874,7 +1874,11 @@ function project(m, a, b, v) {
         o(0, 'Transcrição', [
           'Na semana do teste, o robô usou trinta litros no canteiro.',
           transcript,
-        ]) + o(1, 'Descrição do gráfico', ['Manual 120 L, robô 90 L', 'A barra azul é menor']),
+        ]) +
+          o(1, 'Descrição do gráfico', [
+            'Manual 120 L, robô 90 L',
+            'A barra verde é menor que a roxa',
+          ]),
       )
     case 20:
       return block(

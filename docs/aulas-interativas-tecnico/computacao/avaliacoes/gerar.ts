@@ -44,14 +44,15 @@ const cenas = [
   ['Foto em grupo', 'Pedido: guardar a foto'],
   ['Olhos cansados', 'Hora de escolher'],
 ]
+/** As faixas com conteúdo revisto depois da primeira importação, que sobem de versão. */
+const revistas = new Set<string>(['explorador', 'construtor', 'arquiteto', 'visionario'])
 const check = process.argv.includes('--check')
 
 for (const band of Object.keys(niveis) as (keyof typeof niveis)[]) {
   const faisca = band === 'faisca'
   const partes = band === 'faisca' || band === 'explorador' ? porEixo[band] : [3, 3, 3]
   const eixoDa = eixos.flatMap((eixo, i) => Array<string>(partes[i]!).fill(eixo))
-  // Conteúdo revisto depois da primeira importação sobe de versão.
-  const contentVersion = band === 'explorador' ? 2 : 1
+  const contentVersion = revistas.has(band) ? 2 : 1
   const nome = AGE_BAND_DEFINITIONS[band].defaultName
   const slug = 'computacao-' + band + (faisca ? '-desafio-final' : '-simulado-final')
   const title = faisca ? 'Desafio final de Computação' : 'Simulado final de Computação'

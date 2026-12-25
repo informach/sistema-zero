@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "sistemazero.computacao.avaliacoes",
   "key": "computacao-visionario-simulado-final",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "computacao-visionario-simulado-final",
     "title": "Computação · Visionário · Simulado final",
@@ -14,7 +14,7 @@
     {
       "sourceNamespace": "sistemazero.computacao.avaliacoes",
       "key": "computacao-visionario-simulado-final",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Simulado final de Computação",
         "description": "Aplicar conceitos de Computação a situações dos três eixos da BNCC.",
@@ -240,26 +240,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para buscar um item, A examina até n elementos. B, numa lista já ordenada, reduz a metade do intervalo por rodada. Se o volume dobra, o que muda no pior caso de B?",
+                    "prompt": "A busca A lê a lista item por item. A busca B usa uma lista em ordem e, a cada rodada, descarta metade dos itens que restam. Se a lista passar de 1.000 para 2.000 itens, quantas rodadas a mais B pode precisar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "As rodadas dobram sempre"
+                          "label": "O dobro de rodadas"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "As rodadas aumentam em n"
+                          "label": "1.000 rodadas a mais"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A busca fica mais lenta que ler a lista toda em qualquer caso"
+                          "label": "Nenhuma, em caso nenhum"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A busca precisa de no máximo uma rodada a mais"
+                          "label": "No máximo uma"
                         },
                         {
                           "id": "blank",
@@ -270,12 +270,12 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Uma redução pela metade elimina o efeito de dobrar a quantidade inicial.",
-                        "opcao-2": "Uma redução pela metade elimina o efeito de dobrar a quantidade inicial.",
-                        "opcao-3": "Uma redução pela metade elimina o efeito de dobrar a quantidade inicial.",
+                        "opcao-1": "A primeira rodada já descarta metade dos 2.000 itens. Sobram 1.000, como antes.",
+                        "opcao-2": "A primeira rodada já descarta metade dos 2.000 itens. Sobram 1.000, como antes.",
+                        "opcao-3": "A primeira rodada já descarta metade dos 2.000 itens. Sobram 1.000, como antes.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Uma redução pela metade elimina o efeito de dobrar a quantidade inicial."
+                      "explanation": "A primeira rodada já descarta metade dos 2.000 itens. Sobram 1.000, como antes."
                     }
                   }
                 },
@@ -774,26 +774,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para buscar um item, A examina até n elementos. B, numa lista já ordenada, reduz a metade do intervalo por rodada. Se o volume dobra, o que muda no pior caso de B?",
+                    "prompt": "A busca A lê a lista item por item. A busca B usa uma lista em ordem e, a cada rodada, descarta metade dos itens que restam. Se a lista passar de 1.000 para 2.000 itens, quantas rodadas a mais B pode precisar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "As rodadas dobram sempre"
+                          "label": "O dobro de rodadas"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "As rodadas aumentam em n"
+                          "label": "1.000 rodadas a mais"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A busca fica mais lenta que ler a lista toda em qualquer caso"
+                          "label": "Nenhuma, em caso nenhum"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A busca precisa de no máximo uma rodada a mais"
+                          "label": "No máximo uma"
                         },
                         {
                           "id": "blank",
@@ -804,12 +804,12 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Uma redução pela metade elimina o efeito de dobrar a quantidade inicial.",
-                        "opcao-2": "Uma redução pela metade elimina o efeito de dobrar a quantidade inicial.",
-                        "opcao-3": "Uma redução pela metade elimina o efeito de dobrar a quantidade inicial.",
+                        "opcao-1": "A primeira rodada já descarta metade dos 2.000 itens. Sobram 1.000, como antes.",
+                        "opcao-2": "A primeira rodada já descarta metade dos 2.000 itens. Sobram 1.000, como antes.",
+                        "opcao-3": "A primeira rodada já descarta metade dos 2.000 itens. Sobram 1.000, como antes.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Uma redução pela metade elimina o efeito de dobrar a quantidade inicial."
+                      "explanation": "A primeira rodada já descarta metade dos 2.000 itens. Sobram 1.000, como antes."
                     }
                   }
                 },

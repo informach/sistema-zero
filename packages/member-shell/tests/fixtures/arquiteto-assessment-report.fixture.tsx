@@ -111,3 +111,24 @@ test('com a escolha da criança, aparecem como conferiu e o que riscou', async (
     await view.done()
   }
 })
+
+test('a prova de Computação não fala em meta de tempo nem em conta de volta', async () => {
+  const view = await render(
+    activityAssessmentReport({
+      ...datas,
+      steps: steps.map((fact, index) => ({
+        ...fact,
+        problemFamilyKey: `simulado-arquiteto:computacao:q-${index + 1}`,
+      })),
+      plan: { strategy: 'order', goalMinutes: 38, shareProcess: true },
+    }),
+  )
+  try {
+    expect(view.text().includes('Fez na ordem, uma de cada vez.')).toBe(true)
+    expect(view.text().includes('Refez o raciocínio em 1: acertou 1.')).toBe(true)
+    expect(view.text().includes('meta')).toBe(false)
+    expect(view.text().includes('conta de volta')).toBe(false)
+  } finally {
+    await view.done()
+  }
+})

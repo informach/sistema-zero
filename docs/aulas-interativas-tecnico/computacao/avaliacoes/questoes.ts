@@ -174,14 +174,10 @@ export const questoes = {
   construtor: [
     [
       'EF04CO01',
-      'Em uma grade, B indica a segunda linha e 3 indica a terceira coluna. Onde fica B3?',
-      'Na segunda linha e na terceira coluna',
-      [
-        'Na terceira linha e na segunda coluna',
-        'Na primeira linha e na terceira coluna',
-        'Em qualquer coluna da segunda linha',
-      ],
-      'A letra informa a linha e o número informa a coluna.',
+      'O mapa da feira é uma grade. As colunas vão de A a D. As linhas vão de 1 a 4, e a linha 1 fica no alto. A banca de frutas está em B3. Ela vai andar uma casa para a direita e uma para baixo. Onde ela fica?',
+      'C4',
+      ['C2', 'A4', 'B4'],
+      'Para a direita, a letra muda de B para C. Para baixo, o número muda de 3 para 4.',
     ],
     [
       'EF04CO03',
@@ -409,14 +405,14 @@ export const questoes = {
     ],
     [
       'EF09CO09',
-      'Em um vídeo público da escola, aparece uma pessoa identificável que autorizou apenas a versão interna. O que fazer antes de publicar?',
-      'Remover a identificação ou pedir autorização para a versão pública',
+      'A escola quer publicar um vídeo na internet. Nele aparece Debinha. A autorização dela vale só para mostrar o vídeo dentro da escola. O que fazer antes de publicar?',
+      'Cortar a parte em que Debinha aparece ou pedir uma autorização para a internet',
       [
-        'Publicar porque o som foi gravado na escola',
-        'Colocar só o primeiro nome e manter o rosto',
-        'Publicar e decidir sobre a autorização depois',
+        'Publicar, porque o vídeo foi gravado na escola',
+        'Escrever só o primeiro nome dela e manter o rosto',
+        'Publicar agora e pedir a autorização depois',
       ],
-      'Divulgação pública exige respeitar o alcance da autorização de imagem.',
+      'A autorização dada vale só para dentro da escola. Na internet, muito mais gente vê o vídeo, e isso pede outra autorização.',
     ],
     [
       'EF09CO10',
@@ -444,14 +440,10 @@ export const questoes = {
     ],
     [
       'EM13CO03',
-      'Para buscar um item, A examina até n elementos. B, numa lista já ordenada, reduz a metade do intervalo por rodada. Se o volume dobra, o que muda no pior caso de B?',
-      'A busca precisa de no máximo uma rodada a mais',
-      [
-        'As rodadas dobram sempre',
-        'As rodadas aumentam em n',
-        'A busca fica mais lenta que ler a lista toda em qualquer caso',
-      ],
-      'Uma redução pela metade elimina o efeito de dobrar a quantidade inicial.',
+      'A busca A lê a lista item por item. A busca B usa uma lista em ordem e, a cada rodada, descarta metade dos itens que restam. Se a lista passar de 1.000 para 2.000 itens, quantas rodadas a mais B pode precisar?',
+      'No máximo uma',
+      ['O dobro de rodadas', '1.000 rodadas a mais', 'Nenhuma, em caso nenhum'],
+      'A primeira rodada já descarta metade dos 2.000 itens. Sobram 1.000, como antes.',
     ],
     [
       'EM13CO06',
