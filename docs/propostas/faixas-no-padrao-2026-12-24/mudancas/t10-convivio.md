@@ -53,4 +53,4 @@ Uma coisa só: três botões saem do cartão do Mural e ficam dentro do projeto 
   - O recadinho da Faísca precisa da mesma trava de frase pronta que o Explorador já tem (`packages/hub/src/application/threads/thread.service.ts:183-187`), no servidor e não só na tela.
   - Dois testes guardam a regra de hoje e mudam junto: `packages/hub/tests/integration/kids-cohorts.test.ts` e `packages/hub/tests/unit/hub-access-http.gateway.test.ts`.
   - O item Mural entra no menu da Faísca (`packages/community-kids/src/components/kids/nav.ts`, `platformNavItems`).
-- **Falta decidir: a Faísca pode pôr o próprio jogo no Mural?** Cada criança só vê os jogos da própria faixa (`threadInAudience`, na mesma classe). Se a Faísca não puder publicar, o Mural dela só mostra o que a equipe puser. O desenho já traz "Mostrar o meu", com um adulto ajudando a colocar.
+- **A Faísca põe o próprio jogo no Mural, com um adulto ajudando (decisão da Helena, 24/12/2026).** Cada criança só vê os jogos da própria faixa (`threadInAudience`, na mesma classe), então o Mural da Faísca se enche com os jogos da Faísca. O pedido ao adulto é o mesmo que o Explorador já tem.

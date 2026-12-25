@@ -7,11 +7,13 @@ export const MUDANCAS_MD = `# O que muda de função em cada faixa
 
 O visual muda em todas as telas. Esta página lista só as mudanças de função: um botão que entra, que sai ou que passa a fazer outra coisa. Na maioria delas, uma faixa ganha o que outra já tem hoje.
 
-Nada disto está no app. Entra depois que a Helena aprovar. Cada linha tem o trecho do Guia de Perfis Pedagógicos e a razão de design guardados no projeto, em \`docs/propostas/faixas-no-padrao-2026-12-24/mudancas\`.
+A Helena aprovou o visual e esta lista em 24/12/2026. A entrada no app segue o plano de `docs/implantacao/padrao-plataforma`. Cada linha tem o trecho do Guia de Perfis Pedagógicos e a razão de design guardados no projeto, em \`docs/propostas/faixas-no-padrao-2026-12-24/mudancas\`.
 
 ## Decisões da Helena
 
 - A Faísca ganha o Mural e pode reagir, com "Gostei!" e recadinhos prontos com figura.
+- A Faísca pode pôr o próprio jogo no Mural, com um adulto ajudando.
+- As moedas do baú ficam fora do limite de 100 moedas por dia: a criança recebe o que a tela promete.
 - "Abrir o jogo" aparece na conversa com a equipe nas sete faixas.
 - O menu é o mesmo nas sete faixas. O Zappy também acompanha o Realizador.
 - "Como prefiro receber ajuda" continua no Arquiteto. "Meu diário" continua no Arquiteto e no Visionário.
@@ -107,7 +109,8 @@ ${T(
 
 ## O que pede trabalho além da tela
 
-- Mural da Faísca: liberar ver, reagir e mandar recadinho pronto.
+- Mural da Faísca: liberar ver, reagir, mandar recadinho pronto e pôr o próprio jogo com um adulto.
+- Baú: as moedas dele deixam de contar no limite do dia.
 - Quanto falta em cada conquista: o servidor hoje só sabe o que já foi ganho.
 - Diário do Arquiteto em diante: a aula precisa guardar o teste, como faz no Inventor.
 - "Como prefiro receber ajuda": o app guarda a escolha, mas o Zappy e a equipe ainda não a leem.
