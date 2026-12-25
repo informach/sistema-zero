@@ -2986,6 +2986,7 @@
 @layer components {
   .sz-cena-palco {
     flex: 0 1 auto;
+    height: var(--sz-cena-altura);
   }
   /* Base zero: o que o painel tem dentro (a bandeja aberta) rola nele e não aperta o palco; o
      palco só encolhe quando o painel não teria nem o mínimo (o `min-height` do componente). */

@@ -50,7 +50,7 @@
   }
   /* Na Faísca o palco é escuro e vai até as bordas; o alto dele é o mesmo das outras faixas. */
   .sz-jogo-escuro {
-    container: sz-jogo / inline-size;
+    container: sz-jogo / size;
     background: #1b2547;
     font-family: var(--font-family-sans);
   }
@@ -919,6 +919,41 @@
      sem rolar: 426px é o que há em cima e embaixo dela. Em "Jogo maior" quem manda é a cena. */
   .sz-jogo:not([data-maior]) > .sz-cena-palco {
     height: clamp(min(var(--sz-jogo-inteiro), 280px), 100cqh - 426px, var(--sz-jogo-inteiro));
+  }
+
+  /* Tela deitada e baixa, com o jogo numa parte só dele: quem entra e os cenários vão para o lado, e
+     o palco fica com a altura toda. */
+  @container sz-jogo (width >= 43rem) and (height < 35rem) {
+    :is(.sz-jogo:not([data-maior]), .sz-jogo-escuro) {
+      & > :not(.sz-cena-arrumacao-slot):has(~ .sz-cena-arrumacao-slot) {
+        margin-inline-end: 42cqw;
+      }
+      & > .sz-cena-palco {
+        flex: 1 1 0;
+        height: auto;
+      }
+      & > .sz-cena-arrumacao-slot {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-end: 0;
+        width: 42cqw;
+        margin: 0;
+        padding: 10px var(--sz-jogo-margem, 0) 12px;
+      }
+    }
+    /* Quatro por linha: o nome cabe inteiro. */
+    .sz-jogo__parte > .sz-jogo__grade {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .sz-jogo__cartao {
+      font-size: 0.9375rem;
+    }
+    .sz-jogo__nome {
+      margin-inline: -5px;
+    }
+    .sz-jogo__quem {
+      display: none;
+    }
   }
 
   /* ── Personagens e Cenários ── */
