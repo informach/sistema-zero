@@ -5218,23 +5218,6 @@
     color: var(--sz-ink);
   }
 
-  /* ── Objetivos do projeto, embaixo da ferramenta dentro da aula ── */
-  .kz-objetivos {
-    display: flex;
-    flex: none;
-    flex-direction: column;
-    gap: calc(var(--fx-vao) * 0.35);
-    padding: calc(var(--fx-vao) * 0.5);
-    border-radius: var(--fx-raio);
-    background: var(--sz-ground);
-    color: var(--sz-ink);
-    font-weight: 800;
-    font-size: var(--fx-texto);
-    line-height: 1.3;
-  }
-  .kz-objetivos__alto,
-  .kz-objetivos__fim {
-    display: flex;
   /* ── O que falta para seguir, no pé da aula ── */
   .kz-falta {
     display: flex;
@@ -5400,9 +5383,26 @@
     }
   }
 
+  /* ── Objetivos do projeto, embaixo da ferramenta dentro da aula ── */
+  .kz-objetivos {
+    container: kz-objetivos / inline-size;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.35);
+    padding: calc(var(--fx-vao) * 0.5);
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+    color: var(--sz-ink);
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    line-height: 1.3;
+  }
+  .kz-objetivos__alto,
+  .kz-objetivos__fim {
+    display: flex;
     flex-wrap: wrap;
     align-items: center;
-    container: kz-objetivos / inline-size;
     gap: calc(var(--fx-vao) * 0.4);
   }
   .kz-objetivos__fim {
@@ -5508,6 +5508,11 @@
     overflow-y: auto;
     overscroll-behavior: contain;
   }
+  :is([data-band="faisca"], [data-band="explorador"])
+    .kz-objetivos:not(.kz-objetivos--cheia)
+    .kz-objetivos__miolo {
+    max-height: 21rem;
+  }
   .kz-objetivos__miolo[hidden] {
     display: none;
   }
@@ -5525,11 +5530,6 @@
   }
   .kz-objetivos__lista {
     display: grid;
-  :is([data-band="faisca"], [data-band="explorador"])
-    .kz-objetivos:not(.kz-objetivos--cheia)
-    .kz-objetivos__miolo {
-    max-height: 21rem;
-  }
     gap: 0.4em;
     margin: 0;
     padding: 0;
@@ -5559,6 +5559,9 @@
     border-radius: 999px;
     box-shadow: inset 0 0 0 3px var(--sz-card-step);
   }
+  .kz-objetivo__marca.kz-ladrilho {
+    box-shadow: none;
+  }
   .kz-objetivo__texto {
     flex: 1;
     min-width: 0;
@@ -5576,31 +5579,11 @@
     background: var(--kz-quase-suave);
     box-shadow: inset 0 0 0 3px var(--kz-amarelo);
   }
-  .kz-objetivo__marca.kz-ladrilho {
-    box-shadow: none;
-  }
   .kz-objetivo[data-antigo] {
     background: none;
     box-shadow: inset 0 0 0 2px var(--sz-line);
     color: var(--sz-ink-muted);
   }
-  /* A ferramenta na tela toda: a barra do pé, e a lista por cima do trabalho. */
-  .kz-objetivos-lugar {
-    position: relative;
-    z-index: 60;
-    flex: none;
-    order: 1;
-  }
-  .kz-objetivos--cheia {
-    padding: calc(var(--fx-vao) * 0.42) calc(var(--fx-vao) * 1.1);
-    border-radius: 0;
-    background: var(--sz-card);
-    box-shadow: 0 -2px 0 var(--sz-line);
-  }
-  @media (width >= 48rem) {
-    .kz-objetivos-lugar {
-      min-height: calc(var(--fx-toque) + var(--fx-vao) * 0.84);
-    }
   /* No espaço da aula: o título e o botão na mesma linha; a barra embaixo, inteira. */
   @container kz-objetivos (34rem <= width < 58rem) {
     .kz-objetivos__alto > .kz-objetivos__barra {
@@ -5635,6 +5618,23 @@
       display: none;
     }
   }
+  /* A ferramenta na tela toda: a barra do pé, e a lista por cima do trabalho. */
+  .kz-objetivos-lugar {
+    position: relative;
+    z-index: 60;
+    flex: none;
+    order: 1;
+  }
+  .kz-objetivos--cheia {
+    padding: calc(var(--fx-vao) * 0.42) calc(var(--fx-vao) * 1.1);
+    border-radius: 0;
+    background: var(--sz-card);
+    box-shadow: 0 -2px 0 var(--sz-line);
+  }
+  @media (width >= 48rem) {
+    .kz-objetivos-lugar {
+      min-height: calc(var(--fx-toque) + var(--fx-vao) * 0.84);
+    }
     .kz-objetivos--cheia {
       position: absolute;
       right: 0;
@@ -5666,6 +5666,14 @@
     .kz-objetivos--cheia > .kz-objetivos__alto > .kz-objetivos__barra {
       grid-column: 2;
       grid-row: 2;
+      margin-top: 0.35rem;
+    }
+    .kz-objetivos--cheia > .kz-objetivos__alto > .kz-apoio {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
     }
     .kz-objetivos--cheia > .kz-objetivos__alto > button {
       grid-column: 3;
@@ -5683,15 +5691,17 @@
     border-radius: var(--fx-raio-janela) var(--fx-raio-janela) 0 0;
     box-shadow:
       0 -2px 0 var(--sz-line),
-      margin-top: 0.35rem;
-    }
-    .kz-objetivos--cheia > .kz-objetivos__alto > .kz-apoio {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
       0 -14px 30px rgb(15 26 51 / 0.16);
+  }
+  .kz-objetivos--cheia .kz-objetivos__barra {
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+  /* Sem largura para as figuras, a barra fica só com o estado de cada objetivo. */
+  @container kz-objetivos (width < 74rem) {
+    .kz-objetivos--cheia .kz-objetivos__barra[data-figuras] > li > :not(.kz-objetivo__marca) {
+      display: none;
+    }
   }
   .kz-objetivos--cheia .kz-objetivos__alto > .kz-ladrilho {
     --kz-lado: 2.75rem;
@@ -5710,16 +5720,6 @@
   }
 
   /* ── Painel ao lado do trabalho, e as opções dele ── */
-  .kz-objetivos--cheia .kz-objetivos__barra {
-    flex-wrap: nowrap;
-    overflow: hidden;
-  }
-  /* Sem largura para as figuras, a barra fica só com o estado de cada objetivo. */
-  @container kz-objetivos (width < 74rem) {
-    .kz-objetivos--cheia .kz-objetivos__barra[data-figuras] > li > :not(.kz-objetivo__marca) {
-      display: none;
-    }
-  }
   .kz-painel {
     container: kz-painel / inline-size;
     display: flex;
