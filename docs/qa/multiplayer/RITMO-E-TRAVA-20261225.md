@@ -28,17 +28,16 @@ Eram duas causas em sequência.
 **(a) Até a MP-58 (o deploy da prova, `f1c4a78c8d`): o tick esperava a gravação durável do diário.**
 No código de antes, o tick que precisava do diário fazia `await this.#confirm()` dentro do `#tick`
 (o lote ia ao armazenamento, o R2 na staging, era lido de volta e registrado no banco) e nenhum tick
-novo começava antes. Medido no CI com a prova abaixo rodando sobre o código de `f1c4a78c8d`
-(ref `qa/multiplayer-ritmo-20261225-antes`, run [51800540578](https://github.com/informach/sistema-zero/actions/runs/51800540578),
-job `ci-multiplayer`): com o armazenamento e o diário a 100 ms por gravação, a sala andou a
-**2,79 Hz** e o controle voltou em p50 545 ms / p95 791 ms; com o armazenamento local, 26,7 Hz e
-37 ms. A staging, com o R2 de verdade (~130 ms por volta), mediu 7,5 Hz e 1,3 s. A MP-58
-(`3b6c63595c`, gravação em grupo com a cauda no Postgres) tirou essa espera do tick e **não foi
-reescrita aqui**: na staging com a MP-58 a mesma prova da coordenação mediu 26,7 ticks/s (28,8 depois
-do restart) e controle → estado p50 0,30 a 0,34 s (evidência `2-sessao-30min-redeploy-restart-3b6c63595c.jsonl`
-da branch `feat/multiplayer-prova-staging-20261225`); no CI, com o diário de 100 ms, 30,01 Hz e 39 ms
-depois da correção (b). Fica a prova de regressão (o segundo caso abaixo), que reprova se o tick
-voltar a esperar a gravação durável.
+novo começava antes. Medido no CI com a prova rodando sobre o código de `f1c4a78c8d` (refs
+`qa/multiplayer-ritmo-20261225-antes` e `-antes2`, job `ci-multiplayer`, tabela abaixo): com a sala
+durável, **1,8 a 2,8 Hz** e o controle em p50 0,55 a 0,84 s; na mesma prova e na mesma carga, o
+código de agora anda a 29,4 a 30 Hz. Com a sala volátil (sem diário no caminho do tick), o código
+antigo andava a 26,7 Hz: a espera era o diário. A staging, com o R2 de verdade, mediu 7,5 Hz e 1,3 s.
+A MP-58 (`3b6c63595c`, gravação em grupo com a cauda no Postgres e o R2 só nos checkpoints) tirou
+essa espera do tick e **não foi reescrita aqui**: na staging com a MP-58 a prova da coordenação
+mediu 26,7 ticks/s (28,8 depois do restart) e controle → estado p50 0,30 a 0,34 s (evidência
+`docs/qa/multiplayer/evidence/mp20-24-staging-20261225/2-sessao-30min-redeploy-restart-3b6c63595c.jsonl`).
+Fica a prova de regressão (o segundo caso abaixo): sala durável com o R2 a 100 ms por gravação.
 
 **(b) Depois da MP-58 (a staging de agora): o `setInterval` do tick acumula o atraso.** Medido na
 staging às 13:28 UTC, com a MP-58 no ar, uma sala com duas pessoas aberta num nó
@@ -77,13 +76,15 @@ processo parou), a grade pula para o próximo ponto futuro: os ticks perdidos n�
 - `packages/multiplayer/tests/integration/room-tick-rate.test.ts` (banco real, roda no CI em
   `ci-multiplayer` pelo `test-foundation.ts`): o servidor de salas, o kernel certificado nos
   processos do pool e o Postgres de verdade, relógio real, duas pessoas mexendo (um controle a cada
-  200 ms cada uma) por 8 s, as regras da corrida 2D. O laço de eventos do processo do serviço fica
-  ocupado (8 ms síncronos a cada 8 ms do relógio), como o da staging. Exige: ritmo entre 29,4 e
-  30,6 Hz para cada jogadora, todo controle de volta, controle → estado confirmado p50 ≤ 3 ticks e
-  p95 ≤ 5 ticks (sem rede no meio: o tick seguinte, a gravação no banco local e a próxima entrega).
-  O segundo caso põe 100 ms em cada gravação do diário (a cauda no banco) e do armazenamento
-  privado (o R2): o ritmo continua 30 Hz e o controle volta em até duas gravações mais poucos ticks.
-  É a regressão do caminho de antes da MP-58 (no código de `f1c4a78c8d`, 2,79 Hz).
+  200 ms cada uma) por 8 s, as regras da corrida 2D.
+  1. **O relógio:** sala volátil (nada além do kernel no caminho do tick) com o laço de eventos do
+     processo do serviço ocupado (8 ms síncronos a cada 8 ms do relógio). Exige ritmo entre 29,4 e
+     30,6 Hz para cada jogadora, todo controle de volta, controle → estado confirmado p50 ≤ 3 ticks e
+     p95 ≤ 5 ticks (sem rede no meio: o tick seguinte e a próxima entrega a 15 Hz).
+  2. **A regressão da MP-58:** sala durável (cauda do diário no banco, checkpoints no armazenamento,
+     como na staging) com o armazenamento (o R2) a 100 ms por gravação, sem carga. Exige o mesmo
+     ritmo, todo controle de volta e p95 abaixo de 1 s (o teto de 1 s à frente do diário); se o tick
+     voltar a esperar a gravação durável, o ritmo desaba.
 - `packages/multiplayer/tests/unit/fixed-rate-ticker.test.ts` (relógio de mentira, sem banco):
   4 ms de atraso em cada disparo dão 1.800 ticks em 60 s (o `setInterval` daria ~1.665); atraso
   variável abaixo de um período não ganha nem perde tick; parada de 1 s pula os ticks perdidos sem
@@ -91,15 +92,32 @@ processo parou), a grade pula para o próximo ponto futuro: os ticks perdidos n�
 
 ### O que o CI mediu (job `ci-multiplayer`, `room-tick-rate.test.ts`)
 
-| Código | Laço ocupado: ritmo / controle → estado p50, p95 | Diário e armazenamento de 100 ms: ritmo / p50, p95 | Run |
+Ritmo de cada jogadora / controle → estado p50, p95. "Carga" = o laço ocupado 8/8 ms.
+
+| Código (SHA da run) | Sala e condição | Ritmo / p50, p95 | Run |
 | --- | --- | --- | --- |
-| `f1c4a78c8d` (o deploy da prova), só a prova | 26,67 Hz / 37 ms, 59 ms | **2,79 Hz** / 545 ms, 791 ms | [51800540578](https://github.com/informach/sistema-zero/actions/runs/51800540578) |
-| `3b6c63595c` (MP-58), só a prova | **27,04 Hz** / 40 ms, 57 ms | 26,95 Hz / 45 ms, 57 ms (só o diário lento) | [51795480127](https://github.com/informach/sistema-zero/actions/runs/51795480127) (`cb91a2593e`) |
-| com a grade fixa | **30,01 Hz** / 38 ms, 57 ms | **30,01 Hz** / 39 ms, 58 ms (só o diário lento) | [51798276103](https://github.com/informach/sistema-zero/actions/runs/51798276103) (`d719681d5f`) |
+| `f1c4a78c8d` + a prova (`585f72c972`) | volátil, carga | 26,67 Hz / 37, 59 ms | [51800540578](https://github.com/informach/sistema-zero/actions/runs/51800540578) |
+| `f1c4a78c8d` + a prova (`585f72c972`) | durável, diário e R2 a 100 ms, carga | **2,79 Hz** / 545, 791 ms | idem |
+| `f1c4a78c8d` + a prova (`cc46d8ac57`) | durável, carga | **2,18 Hz** / 656, 1.106 ms | [51811949617](https://github.com/informach/sistema-zero/actions/runs/51811949617) |
+| `f1c4a78c8d` + a prova (`cc46d8ac57`) | durável, R2 a 100 ms, carga | **1,76 Hz** / 839, 1.390 ms | idem |
+| `3b6c63595c` (MP-58) + a prova (`cb91a2593e`) | volátil, carga | **27,04 Hz** / 40, 57 ms (reprova) | [51795480127](https://github.com/informach/sistema-zero/actions/runs/51795480127) |
+| grade fixa (`2823a43289`) | durável, carga | 29,46 Hz / 649, 1.097 ms | [51811937817](https://github.com/informach/sistema-zero/actions/runs/51811937817) |
+| grade fixa (`2823a43289`) | durável, R2 a 100 ms, carga | 29,41 Hz / 662, 1.069 ms | idem |
+| **grade fixa (`37b0afdc33`, a prova final)** | volátil, carga | **30,04 Hz** / 37,5, 59,5 ms | [51817540575](https://github.com/informach/sistema-zero/actions/runs/51817540575) |
+| **grade fixa (`37b0afdc33`, a prova final)** | durável, R2 a 100 ms, sem carga | **29,98 Hz** / 37,4, 44,6 ms | idem |
 
-As duas primeiras linhas reprovam (ritmo abaixo de 29,4 Hz); a terceira passa. O controle volta em
-~1 a 2 ticks mais a entrega a 15 Hz (sem rede no teste): "rede + 1 a 2 ticks", como pedido.
-
+- O relógio: com a mesma carga, 27,0 Hz no código da MP-58 e 30,0 com a grade fixa. O controle volta
+  em ~1 a 2 ticks mais a entrega a 15 Hz (sem rede no teste): "rede + 1 a 2 ticks", como pedido.
+- A espera do diário: com a sala durável, o código antigo fica em 1,8 a 2,8 Hz; o de agora, a 29,4 a
+  30 Hz. A prova final da regressão (sala durável, R2 lento, sem carga) não rodou sobre o código
+  antigo (a run `qa/multiplayer-ritmo-20261225-antes3` foi cancelada para liberar os runners, que
+  estavam todos ocupados); as linhas de `f1c4a78c8d` com sala durável são a medida de antes.
+- **Nota de medição:** com a sala durável E a carga 8/8 ms, o controle → estado ficou em ~650 ms nos
+  dois códigos, mesmo com o armazenamento rápido. A carga deixa o laço quase todo ocupado e cada ida
+  ao banco (a transação do diário tem várias) espera o laço: é a medida da carga, não do tick. Por isso
+  a prova final separa o relógio (sala volátil com carga) da durabilidade (sala durável sem carga).
+- Primeiras versões da prova: a sala sem armazenamento é volátil (o caso "diário de 100 ms" de
+  `cb91a2593e` e `d719681d5f` não exercitava o diário); corrigido em `2823a43289`.
 
 ## Defeito 2: a sala com extensão que a criança ainda vai ganhar
 
@@ -162,6 +180,20 @@ as extensões vêm dos cursos Python (`freePythonCurriculum` do Members, `python
   funciona: Members novo sem a lista não trava (como antes); Multiplayer novo com Members antigo
   manda um campo que o esquema estrito antigo recusa (400 → `SERVICE_UNAVAILABLE` na abertura) até o
   Members novo subir. Na onda da staging os dois sobem juntos; na produção, **Members primeiro**.
+
+## CI
+
+- Código final (`37b0afdc33`, ref `qa/multiplayer-ritmo-20261225-e`): CI completo
+  [51817540575](https://github.com/informach/sistema-zero/actions/runs/51817540575) **verde** em
+  todos os jobs (só `deploy-staging` pulado, como em toda ref fora da staging), inclusive
+  `ci-multiplayer` (as duas provas do ritmo), `ci-demais` (os gerados), os quatro `typecheck`, os
+  três `multiplayer-pacote-local-*` (o SDK do navegador do 1.0.0 conferido) e os e2e do Estúdio.
+- Numa versão intermediária (`d719681d5f`, run 51798276103) o `ci-multiplayer` reprovou também em
+  "MP-56: interleavings das salas contra o banco" com `canceling statement due to lock timeout`
+  (Postgres). Não se repetiu nas runs seguintes do mesmo job (`d0e124e74a`, `2823a43289`,
+  `37b0afdc33`) nem toca o que mudou aqui; fica registrado como instável.
+- O recibo entrou depois, num commit só de documento, juntado à origin/staging; o CI desse SHA está
+  no relatório da entrega.
 
 ## Decisões tomadas pela recomendação
 
