@@ -1,10 +1,10 @@
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 import { pecas3dDeMentira } from './fixtures/pecas-3d.mjs'
-import { depois, esperar, percorrerTelas, tocar } from './fixtures/percorrer-telas.mjs'
+import { botao, depois, esperar, percorrerTelas, tocar } from './fixtures/percorrer-telas.mjs'
 
 /**
  * O Meu espaço nas sete faixas no Chromium: a página, conquistas, dias seguidos, do meu jeito, o
- * diário, os certificados, o ranking e o personagem. Confere o de sempre (`fixtures/percorrer-telas.mjs`) e, com
+ * diário, os certificados, o ranking, o personagem e o quarto. Confere o de sempre (`fixtures/percorrer-telas.mjs`) e, com
  * `--fotos`, guarda tudo em `.cache/fase1-familias/espaco/`.
  */
 const mudarNome = depois(tocar(/mudar .*nome/i), (p) => p.getByRole('dialog').waitFor())
@@ -74,6 +74,54 @@ const PERSONAGEM = [
   ],
   ['personagem', 'falha', 'PersonagemNaoAbriu', esperar('O personagem não abriu')],
 ]
+// O quarto: a cena 3D chega um pouco depois do painel.
+const noQuarto = depois(esperar('O que vai entrar?'), (p) => p.waitForTimeout(1200))
+const janela = (p) => p.getByRole('dialog').waitFor()
+/** Abre a parte do quarto: na Faísca ela mora em "Ver mais". */
+const parte = (nome) => async (p) => {
+  if (!(await botao(p, nome).count())) await botao(p, 'Ver mais').click()
+  await botao(p, nome).first().click()
+}
+const mexer = depois(noQuarto, parte('No quarto'), async (p) => {
+  const achar = p.getByRole('button', { name: /^Achar: / }).first()
+  if (await achar.count()) await achar.click()
+  await p
+    .getByRole('button', { name: /^Mexer: / })
+    .first()
+    .click()
+  await botao(p, 'Tirar do quarto').waitFor()
+})
+const comprar = depois(
+  noQuarto,
+  parte('Móveis'),
+  (p) =>
+    p
+      .getByRole('button', { name: /moedas/ })
+      .first()
+      .click(),
+  janela,
+)
+const mudar = depois(mexer, tocar('Girar'))
+const QUARTO = [
+  ['quarto', 'cheia', 'Quarto', noQuarto],
+  ['quarto', 'primeira', 'QuartoPrimeiraVez', (p) => p.waitForTimeout(1500)],
+  ['quarto', 'cheia', 'QuartoLoja', depois(noQuarto, parte('Móveis'))],
+  ['quarto', 'cheia', 'QuartoTema', depois(noQuarto, parte('Tema'))],
+  ['quarto', 'cheia', 'QuartoConstruir', depois(noQuarto, parte('Construir'))],
+  ['quarto', 'cheia', 'QuartoLista', depois(noQuarto, parte('No quarto'))],
+  ['quarto', 'cheia', 'QuartoPeca', depois(mexer, (p) => p.waitForTimeout(600))],
+  ['quarto', 'cheia', 'QuartoQuer', comprar],
+  [
+    'quarto',
+    'cheia',
+    'QuartoNaMao',
+    depois(comprar, tocar('Quero!'), (p) => botao(p, 'Parar').waitFor()),
+  ],
+  ['quarto', 'sem-moedas', 'QuartoMoedas', comprar],
+  ['quarto', 'duas-versoes', 'QuartoMudou', depois(mudar, janela)],
+  ['quarto', 'nao-guardou', 'QuartoNaoGuardou', depois(mudar, janela)],
+  ['quarto', 'falha', 'QuartoNaoAbriu', esperar('O quarto não abriu')],
+]
 const DO_EXPLORADOR = [
   ['espaco', 'cheia', 'Espaco'],
   ['espaco', 'vazia', 'EspacoNovo'],
@@ -86,6 +134,7 @@ const DO_EXPLORADOR = [
   ...CERTIFICADOS,
   ...RANKING,
   ...PERSONAGEM,
+  ...QUARTO,
 ]
 const COM_DIARIO = [
   ...DO_EXPLORADOR,
@@ -101,6 +150,7 @@ const ROTEIROS = {
     ...CERTIFICADOS,
     ...RANKING,
     ...PERSONAGEM,
+    ...QUARTO,
     [
       'personagem',
       'cheia',
@@ -108,7 +158,16 @@ const ROTEIROS = {
       depois(montado, tocar('Mais partes'), esperar('Menos partes')),
     ],
   ],
-  explorador: DO_EXPLORADOR,
+  explorador: [
+    ...DO_EXPLORADOR,
+    [
+      'quarto',
+      'cheia',
+      'QuartoGuardarTudo',
+      depois(noQuarto, parte('No quarto'), tocar('Guardar tudo na caixa'), janela),
+    ],
+    ['quarto', 'cheia', 'QuartoFoto', depois(noQuarto, tocar('Tirar foto'), janela)],
+  ],
   construtor: DO_EXPLORADOR,
   inventor: COM_DIARIO,
   arquiteto: COM_DIARIO,

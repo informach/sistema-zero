@@ -1,5 +1,6 @@
 import { isAgeBand } from '@sistemazero/core/age-bands'
 import { AVATAR_CATALOG, drawAvatar } from '@sistemazero/core/avatar'
+import { createMoradaHouse, MORADA_CATALOG, moradaPrice } from '@sistemazero/core/morada'
 import { desde, Porta, Selo } from '@sistemazero/member-shell/components/kids'
 import type { StudioDrawer } from '@sistemazero/member-shell/server/studio-unlocks'
 import { PecasDoKids } from '@sistemazero/ui/kids'
@@ -30,6 +31,7 @@ import { AltoDaPagina } from '../../src/components/kids/moldura/alto-da-pagina'
 import { EstadosDaFaixaKids } from '../../src/components/kids/moldura/estados-da-faixa-kids'
 import { voltarPara } from '../../src/components/kids/nav'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
+import { RoomBuilder } from '../../src/components/kids/room/room-builder'
 import { CONQUISTAS } from '../../src/lib/conquistas'
 import { chaveDoDiario, type EntradaDoDiario } from '../../src/lib/diario-de-testes'
 import type { FaixaDoCaminho } from '../../src/lib/minhas-faixas'
@@ -65,6 +67,38 @@ const DOIS = [
   certificado(2, 'O sapo na lagoa', cena === 'conferindo' ? '2026-12-20T12:00:00.000Z' : null),
   certificado(3, 'Construindo soluções matemáticas'),
 ]
+
+/** O quarto do BFF de mentira, só na memória. */
+const casa = {
+  house: createMoradaHouse(),
+  revision: 0,
+  owned: Object.keys(MORADA_CATALOG.pieces).filter((id) => id.startsWith('trophy/')),
+}
+let moedas = cena === 'sem-moedas' ? 5 : 250
+if (cena === 'primeira') localStorage.removeItem('sz:quarto:guia')
+else localStorage.setItem('sz:quarto:guia', '[1,2,3]')
+function doQuarto(caminho: string, init?: RequestInit): Response | null {
+  const corpo = typeof init?.body === 'string' ? JSON.parse(init.body) : null
+  if (caminho === '/api/members/room')
+    return Response.json({ balance: moedas, balanceUnlimited: false })
+  if (caminho === '/api/members/house/buy') {
+    moedas -= moradaPrice(corpo.pieceId).price
+    casa.owned.push(corpo.pieceId)
+    return Response.json({ alreadyOwned: false, balance: moedas })
+  }
+  if (caminho !== '/api/members/house') return null
+  if (cena === 'falha') return Response.json({}, { status: 503 })
+  if (!corpo) return Response.json(casa)
+  if (cena === 'nao-guardou') return Response.json({}, { status: 503 })
+  if (cena === 'duas-versoes' && casa.revision === 0) {
+    casa.revision = 7
+    return Response.json({ current: casa }, { status: 409 })
+  }
+  casa.house = corpo.house
+  casa.revision += 1
+  return Response.json(casa)
+}
+
 const fetchDaPagina = window.fetch.bind(window)
 window.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   const url = new URL(input instanceof Request ? input.url : String(input), location.href)
@@ -100,6 +134,8 @@ window.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
       balance: cena === 'sem-moedas' ? 5 : 120,
     })
   }
+  const quarto = tela === 'quarto' ? doQuarto(url.pathname, init) : null
+  if (quarto) return quarto
   if (url.pathname === '/api/members/avatar' && cena === 'nao-guardou')
     return Response.json({}, { status: 503 })
   // Os modelos 3D quem responde é a prova (`pecas-3d.mjs`). O que a pessoa muda não vai a lugar nenhum.
@@ -346,6 +382,7 @@ const TELAS: Record<string, () => ReactNode> = {
       <AvatarConfiguratorClient returnTo="/perfil" />
     </div>
   ),
+  quarto: () => <RoomBuilder />,
   ranking: () => (
     <RankingELiga
       liga={placar(vazia ? { ...LIGA, entries: [], myPosition: 0 } : LIGA)}
