@@ -18,7 +18,8 @@ export function prazoDeAcesso(
   if (!fim || !Number.isFinite(fim.getTime())) return null
   const dias = Math.ceil(Math.max(0, fim.getTime() - agora.getTime()) / UM_DIA)
   return {
-    data: `Este curso fica aberto até ${DATA.format(fim)}.`,
+    // O prazo que vence à meia-noite tem a véspera como último dia.
+    data: `Este curso fica aberto até ${DATA.format(fim.getTime() - 1)}.`,
     falta: dias === 1 ? 'Falta 1 dia.' : dias >= 2 && dias <= 7 ? `Faltam ${dias} dias.` : null,
   }
 }

@@ -199,6 +199,20 @@ describe('a tela', () => {
     expect(artes[0]?.className.includes('kids-trail-art--left')).toBe(true)
   })
 
+  test('Visionário e Realizador: o objetivo e a conta no alto, e o "Como aprender" fica no Aprender', () => {
+    for (const faixa of ['visionario', 'realizador'] as const) {
+      const view = na(faixa, tela(faixa))
+      expect(view.getByText('Entender e praticar.')).toBeTruthy()
+      const conta = view.getByRole('progressbar', { name: '1 de 3 feitos' })
+      expect(conta.getAttribute('aria-valuenow')).toBe('1')
+      expect(view.queryByText('Como aprender nesta trilha') === null).toBe(true)
+      view.unmount()
+      const pronta = na(faixa, tela(faixa, trilha({ done: 3 })))
+      expect(pronta.getByText('Percurso concluído.')).toBeTruthy()
+      pronta.unmount()
+    }
+  })
+
   test('na lista, com um baú esperando, o amarelo é o de abrir', () => {
     const [primeira, segunda] = trilha().units ?? []
     if (!primeira || !segunda) throw new Error('sem unidades')

@@ -138,6 +138,9 @@ describe('a leitura do curso', () => {
     })
     expect(prazoDeAcesso(fim, new Date('2027-06-27T12:00:00Z'))?.falta).toBe('Faltam 4 dias.')
     expect(prazoDeAcesso(fim, new Date('2027-06-30T12:00:00Z'))?.falta).toBe('Falta 1 dia.')
+    expect(prazoDeAcesso('2027-07-01T03:00:00Z', new Date('2026-12-25T12:00:00Z'))?.data).toBe(
+      'Este curso fica aberto até 30 de junho de 2027.',
+    )
     expect(prazoDeAcesso(null)).toBeNull()
     expect(prazoDeAcesso('ontem')).toBeNull()
   })

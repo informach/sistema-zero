@@ -14,6 +14,9 @@ export interface DepoisDaAula {
 /**
  * Entre o "Continuar" do fim da aula e o próximo lugar: uma conquista de cada vez e, na última aula,
  * a festa do curso. Ligue `seguir` ao link e mostre `festas` junto da tela.
+ *
+ * Quem sai por um link deixa o fim na tela até a página trocar: fechar no clique mostraria a aula de
+ * novo por um instante, e quem atualiza o layout é a troca de página (`lesson-completion-refresh`).
  */
 export function useFestasDepoisDaAula(
   depois: DepoisDaAula | null,
@@ -26,7 +29,7 @@ export function useFestasDepoisDaAula(
   const curso = depois?.curso ?? null
 
   const seguir = (evento: MouseEvent<HTMLAnchorElement>) => {
-    if (!conquistas.length && !curso) return onFechar()
+    if (vez >= conquistas.length && !curso) return
     evento.preventDefault()
     setDestino(evento.currentTarget.getAttribute('href'))
   }
@@ -41,9 +44,8 @@ export function useFestasDepoisDaAula(
           key={conquista}
           slug={conquista}
           onFechar={() => {
-            if (vez + 1 < conquistas.length || curso) return setVez(vez + 1)
-            router.push(destino)
-            onFechar()
+            setVez(vez + 1)
+            if (vez + 1 >= conquistas.length && !curso) router.push(destino)
           }}
         />
       ),

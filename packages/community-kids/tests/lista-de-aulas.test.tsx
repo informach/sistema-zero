@@ -114,6 +114,12 @@ describe.each([...AGE_BANDS])('a lista de aulas: %s', (faixa) => {
 })
 
 describe('avaliar o curso', () => {
+  test('com as avaliações antigas em conferência, a lista explica em vez de convidar', () => {
+    abrir('construtor', { curso: { ratingState: 'classification_pending' } })
+    expect(screen.getByRole('status').textContent).toContain('avaliações está em conferência')
+    expect(screen.queryByRole('button', { name: 'Avalie este curso' }) === null).toBe(true)
+  })
+
   test('na Faísca é uma pergunta só, com três rostos', async () => {
     const corpos = servidor()
     abrir('faisca')

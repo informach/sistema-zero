@@ -320,7 +320,9 @@ test('depois da aula: a conquista nova aparece e só então a próxima aula abre
   expect(screen.getByText('Conquista nova')).toBeTruthy()
   fireEvent.click(screen.getByRole('button', { name: 'Legal!' }))
   await waitFor(() => expect(push).toHaveBeenCalledWith('/cursos/c/aulas/2'))
-  expect(fechar).toHaveBeenCalledTimes(1)
+  // O fim fica na tela até a próxima aula chegar.
+  expect(fechar).not.toHaveBeenCalled()
+  expect(screen.getByRole('dialog', { name: 'Aula concluída!' })).toBeTruthy()
 })
 
 test('na última aula, a festa do curso vem depois da conquista', async () => {

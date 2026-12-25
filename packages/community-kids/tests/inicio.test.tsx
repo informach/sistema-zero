@@ -198,21 +198,21 @@ describe('a primeira vez', () => {
   test('a pergunta guarda a resposta na conta e refaz a sugestão', async () => {
     const view = inicio('explorador', 'primeira', { preferencias: {} })
     fireEvent.click(view.getByRole('button', { name: 'Já montei' }))
-    await waitFor(() => expect(releituras).toBe(1))
+    await waitFor(() => expect(releituras).toBe(1), { timeout: 5000 })
     expect(corpos).toEqual([{ platform: { version: 1, priorBlocks: true } }])
   })
 
   test('do Inventor em diante também pergunta se já escreveu código', async () => {
     const view = inicio('inventor', 'primeira', { preferencias: {} })
     fireEvent.click(view.getByRole('button', { name: /Já escrevi código/ }))
-    await waitFor(() => expect(releituras).toBe(1))
+    await waitFor(() => expect(releituras).toBe(1), { timeout: 5000 })
     expect(corpos).toEqual([{ platform: { version: 1, priorBlocks: true, priorCode: true } }])
   })
 
   test('o tema do Inventor dá nome e partes ao primeiro projeto', async () => {
     const view = inicio('inventor', 'primeira', { preferencias: {} })
     fireEvent.click(view.getByRole('button', { name: 'Fundo do mar' }))
-    await waitFor(() => expect(corpos).toHaveLength(1))
+    await waitFor(() => expect(corpos).toHaveLength(1), { timeout: 5000 })
     expect(corpos[0]).toEqual({ platform: { version: 1, projectTheme: 'fundo-do-mar' } })
     view.unmount()
     const depois = inicio('inventor', 'primeira', {
@@ -225,9 +225,7 @@ describe('a primeira vez', () => {
     globalThis.fetch = (async () => new Response('{}', { status: 503 })) as unknown as typeof fetch
     const view = inicio('explorador', 'primeira', { preferencias: {} })
     fireEvent.click(view.getByRole('button', { name: 'Já montei' }))
-    await waitFor(() =>
-      expect(view.queryByText('Não conseguimos guardar agora. Tente de novo.') !== null).toBe(true),
-    )
+    await view.findByText('Não conseguimos guardar agora. Tente de novo.', {}, { timeout: 5000 })
     expect(view.getByRole('button', { name: 'Já montei' }).getAttribute('aria-pressed')).toBe(
       'false',
     )

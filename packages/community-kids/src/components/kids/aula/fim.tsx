@@ -186,7 +186,7 @@ export function FimDaAula({
       </div>
       {faisca ? <Estrelas acesas={3} lado="var(--fx-toque-g)" /> : null}
       <Ganhos emFichas itens={placar} />
-      {faltaPublicar ? <FaltaPublicar href={`${curso.href}#publicar`} onSeguir={onFechar} /> : null}
+      {faltaPublicar ? <FaltaPublicar href={`${curso.href}#publicar`} /> : null}
       {faisca || jovem ? <Feitos itens={feitos} /> : conte}
       {adulta ? (
         <>
@@ -261,7 +261,7 @@ export function FimDaAula({
 }
 
 /** As aulas acabaram, e o projeto ainda não está no Mural. A publicação mora na página do curso. */
-function FaltaPublicar({ href, onSeguir }: { href: string; onSeguir: () => void }) {
+function FaltaPublicar({ href }: { href: string }) {
   const faixa = useFaixa() ?? 'construtor'
   const [frase, acao] = desde(faixa, 'visionario')
     ? [
@@ -274,15 +274,7 @@ function FaltaPublicar({ href, onSeguir }: { href: string; onSeguir: () => void 
   return (
     <Nota icone={ImageIcon} cor="rosa" className="kz-fim__mural">
       <b className="kz-nome">{frase}</b>
-      <Botao
-        papel="seguir"
-        grande
-        icone={ImageIcon}
-        como={Link}
-        href={href}
-        prefetch={false}
-        onClick={onSeguir}
-      >
+      <Botao papel="seguir" grande icone={ImageIcon} como={Link} href={href} prefetch={false}>
         {acao}
       </Botao>
     </Nota>
