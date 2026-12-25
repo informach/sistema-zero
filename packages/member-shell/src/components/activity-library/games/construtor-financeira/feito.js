@@ -25,10 +25,18 @@ export function feito({ m, n, S, first }) {
   switch (m.kind) {
     case 'pay':
       return first
-        ? 'Você pagou ' + M(v.p) + ' de dois jeitos: com ' + pecas(first) + ', e com ' + pecas(S) + '.'
+        ? 'Você pagou ' +
+            M(v.p) +
+            ' de dois jeitos: com ' +
+            pecas(first) +
+            ', e com ' +
+            pecas(S) +
+            '.'
         : 'Você pagou ' + M(v.p) + ' com ' + pecas(S) + '.'
     case 'pix':
-      return 'Lia enviou ' + M(x) + '. Agora ela tem ' + M(v.a - x) + ' e Leo tem ' + M(v.b + x) + '.'
+      return (
+        'Lia enviou ' + M(x) + '. Agora ela tem ' + M(v.a - x) + ' e Leo tem ' + M(v.b + x) + '.'
+      )
     case 'pack': {
       const itens = v.items.filter((_, i) => S[i]),
         total = M(itens.reduce((soma, item) => soma + item[2], 0)),
@@ -79,17 +87,45 @@ export function feito({ m, n, S, first }) {
       const partes = S.filter(Boolean).length,
         valor = partes * v.t
       return n === 8 && v.up
-        ? 'Você marcou ' + M(valor) + ' de aumento. O preço foi de ' + M(v.a) + ' para ' + M(v.a + valor) + '.'
-        : 'Você marcou ' + partes + ' de ' + v.d + ' partes iguais: ' + M(valor) + ' de ' + M(v.a) + '.'
+        ? 'Você marcou ' +
+            M(valor) +
+            ' de aumento. O preço foi de ' +
+            M(v.a) +
+            ' para ' +
+            M(v.a + valor) +
+            '.'
+        : 'Você marcou ' +
+            partes +
+            ' de ' +
+            v.d +
+            ' partes iguais: ' +
+            M(valor) +
+            ' de ' +
+            M(v.a) +
+            '.'
     }
     case 'growth': {
       const base = (v.opts || m.opts)[x]
       return (
-        'Você usou a base de ' + M(base) + '. ' + v.tax + '% dela são ' + M((base * v.tax) / 100) + '.'
+        'Você usou a base de ' +
+        M(base) +
+        '. ' +
+        v.tax +
+        '% dela são ' +
+        M((base * v.tax) / 100) +
+        '.'
       )
     }
     case 'discount':
-      return 'O preço subiu de ' + M(v.a) + ' para ' + M(v.b) + '. O desconto tirou ' + M(y ? v.discount : v.inc) + '.'
+      return (
+        'O preço subiu de ' +
+        M(v.a) +
+        ' para ' +
+        M(v.b) +
+        '. O desconto tirou ' +
+        M(y ? v.discount : v.inc) +
+        '.'
+      )
     case 'bill':
       return (
         (v.c ? M(v.c) + ' de entrada mais ' : '') +
@@ -135,9 +171,7 @@ export function feito({ m, n, S, first }) {
         '.'
       )
     case 'power':
-      return (
-        'Cabem ' + conta(x, 'livro', 'livros') + ' de ' + M(v.b) + ' em ' + M(v.a) + '.'
-      )
+      return 'Cabem ' + conta(x, 'livro', 'livros') + ' de ' + M(v.b) + ' em ' + M(v.a) + '.'
     case 'time': {
       const marcados = S.length > 1 ? [0, 1].filter((i) => S[i]) : [x]
       return marcados

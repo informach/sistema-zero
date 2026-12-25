@@ -876,8 +876,7 @@ export function mountFinance(element, host) {
           .join('')}<small>Verde · disponível &nbsp; 🟡 · prazo</small></div>`
         break
     }
-    if (m.kind === 'link' && phase !== 'work')
-      sub = pares()
+    if (m.kind === 'link' && phase !== 'work') sub = pares()
     return [h + '<div class="sumline">' + sub + '</div>', c]
   }
   function reasons() {
@@ -967,7 +966,9 @@ export function mountFinance(element, host) {
     const aviso = recado()
     return (
       '<div>' +
-      (segunda() ? '<small>' + (field ? '' : '✓ ') + reais(feito({ m, n, S, first })) + '</small>' : '') +
+      (segunda()
+        ? '<small>' + (field ? '' : '✓ ') + reais(feito({ m, n, S, first })) + '</small>'
+        : '') +
       '<div>' +
       reais(pergunta()) +
       '</div>' +
@@ -1173,7 +1174,10 @@ export function mountFinance(element, host) {
     const words = games[n - 1].words || []
     return (
       phase === 'why'
-        ? [m.cue || words[3] || m.h, inventor ? words[1] : intermediate && !advanced ? words[2] : '']
+        ? [
+            m.cue || words[3] || m.h,
+            inventor ? words[1] : intermediate && !advanced ? words[2] : '',
+          ]
         : [m.h, advanced ? (advancedInventor && words[2] === m.h ? words[1] : words[2]) : '']
     ).filter(Boolean)
   }
@@ -1958,11 +1962,7 @@ export function mountFinance(element, host) {
         )
       return say(
         phase === 'why'
-          ? [
-              ...doBalao().slice(0, 2),
-              ...reasons(),
-              msg,
-            ]
+          ? [...doBalao().slice(0, 2), ...reasons(), msg]
           : phase === 'win'
             ? [...doBalao(), m.why]
             : [
@@ -1983,8 +1983,7 @@ export function mountFinance(element, host) {
               ],
       )
     }
-    if (a === 'voice' || a === 'prompt')
-      return say(a === 'prompt' ? pergunta() : doBalao())
+    if (a === 'voice' || a === 'prompt') return say(a === 'prompt' ? pergunta() : doBalao())
     if (a === 'endDemo') return endDemo(true)
     if (a === 'againDemo') {
       const voice = narrated
