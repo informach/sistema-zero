@@ -142,6 +142,7 @@ describe('a aventura no compilador do Multiplayer', () => {
     if (result.ok) return
     const diagnostic = result.diagnostics[0]!
     expect(diagnostic.message).toContain('saída da aventura')
+    expect(isCampaignRefusal(result.diagnostics)).toBe(true)
     expect(diagnostic.location?.start).toBe(text.indexOf('SZGameKit.goToStage'))
   })
 

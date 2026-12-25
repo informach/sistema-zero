@@ -127,6 +127,9 @@ export function isCampaignRefusal(
   )
 }
 
+/** Uma recusa dos blocos de aventura: vai no caminho `$.campaign`, com o lugar no código. */
+class CampaignProblem extends CompilerProblem {}
+
 /**
  * As chamadas da aventura do projeto viram a declaração que o compilador junta às regras. Só valem
  * literais no nível principal; uma troca de fase local recusa, porque na partida quem troca a fase
@@ -136,24 +139,24 @@ function campaignDeclaration(calls: readonly EngineCall[]): CampaignDeclaration 
   if (!calls.length) return null
   for (const call of calls) {
     if (!CAMPAIGN_DECLARATION_METHODS.has(call.method))
-      throw new CompilerProblem(
+      throw new CampaignProblem(
         'Na partida, a fase muda quando um herói chega à saída da aventura, igual em todas as telas. Tire este bloco de trocar de fase para jogar junto. Seu projeto foi preservado.',
         call.location,
       )
     if (!call.topLevel)
-      throw new CompilerProblem(
+      throw new CampaignProblem(
         'Para jogar junto, prepare a aventura e as fases no começo do projeto, fora de outros blocos. Seu projeto foi preservado.',
         call.location,
       )
     if (call.value === undefined)
-      throw new CompilerProblem(
+      throw new CampaignProblem(
         'Para jogar junto, a aventura e as fases precisam ter valores fixos, como os blocos de aventura escrevem. Seu projeto foi preservado.',
         call.location,
       )
   }
   const prepared = calls.filter((call) => call.method === 'defineCampaign')
   if (prepared.length > 1)
-    throw new CompilerProblem(
+    throw new CampaignProblem(
       'Para jogar junto, prepare uma aventura só. Seu projeto foi preservado.',
       prepared[1]!.location,
     )
@@ -163,7 +166,7 @@ function campaignDeclaration(calls: readonly EngineCall[]): CampaignDeclaration 
       ? { id: options.id, firstStage: options.firstStage }
       : null
   if (prepared.length && !campaign)
-    throw new CompilerProblem(
+    throw new CampaignProblem(
       'A aventura precisa de nome e primeira fase. Seu projeto foi preservado.',
       prepared[0]!.location,
     )
@@ -489,7 +492,7 @@ export async function compileMultiplayerProject(
       diagnostics: [
         {
           code: 'RULES_INVALID',
-          path: '$',
+          path: error instanceof CampaignProblem ? '$.campaign' : '$',
           message:
             error instanceof CompilerProblem || error instanceof ServerPythonSyntaxError
               ? error.message

@@ -42,6 +42,7 @@ export type LabProblemCode =
   | 'world'
   | 'world-pending'
   | 'world-budget'
+  | 'campaign'
   | 'page'
   | 'python-screen'
   | 'python-runtime'

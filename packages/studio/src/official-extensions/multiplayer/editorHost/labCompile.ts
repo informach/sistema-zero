@@ -14,6 +14,7 @@ import {
 import type { World3dCollisionMapExport } from '../../world-3d/runtimeContract'
 import {
   compileMultiplayerProject,
+  isCampaignRefusal,
   isWorldBudgetRefusal,
   MultiplayerPythonParserFailure,
 } from '../compiler'
@@ -99,6 +100,9 @@ export async function compileForLab(
     // MP-38: o mundo grande demais tem a própria frase, com o lugar e a sugestão do diagnóstico.
     if (isWorldBudgetRefusal(result.diagnostics))
       throw new LabProblem('world-budget', detail, { sugestao: detail })
+    // MP-35: a aventura que não cabe na partida diz a fase, o lugar e o que trocar.
+    if (isCampaignRefusal(result.diagnostics))
+      throw new LabProblem('campaign', detail, { sugestao: detail })
     throw new LabProblem('rules', detail)
   }
   return {
