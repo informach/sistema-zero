@@ -1450,35 +1450,6 @@ catálogo está no CLAUDE.md do member-shell e a lista em `docs/gamificacao.md` 
 - **`gen:avatar-thumbs` usa o three.js da própria instalação** (servido em `/vendor/three/`,
   com import map), não mais o esm.sh: funciona sem internet e desenha com a versão do app.
 
-## Meu avatar e Meu quarto com o painel ao lado (26/10/2026)
-
-As duas telas trocaram o painel de baixo pelo painel ao lado do 3D quando a área do editor tem
-45rem ou mais (proposta do Canvas "Kids · avatar e quarto com painel ao lado"). O desenho e as
-regras moram no member-shell (seção de mesmo nome lá). O avatar segue app embarcado (menu
-recolhido, `MainContainer` com a altura da janela). No celular o quarto gruda abaixo da barra do
-topo (h-14).
-
-⭐ **O quarto ocupa a tela como o avatar (27/10/2026, pedido dela).** O cabeçalho grande (faixa
-própria com seta, selo, título e subtítulo: 291px, e a página rolava) virou UMA linha no alto do
-editor: o `QuartoHeader` (a seta `overlay`, o mesmo botão do avatar, e o título) entra pela prop
-`header` do `RoomBuilder`, ao lado das moedas e do "Salvar quarto". A página tem UMA `KidsBand`
-com a `QUARTO_FAIXA` (`max-w-none`, 16px de respiro), a mesma do esqueleto. A partir do `md`, com o
-editor em 45rem ou mais, ele tem a altura da janela e o quarto enche o espaço à esquerda do painel
-(a moldura troca o 3:2 pela altura; a câmera encaixa em qualquer formato), encolhendo só quando o
-menu abre. A classe `kids-band-foco` e a regra dela no `globals.css` saíram (só o quarto usava). O
-quarto continua no regime de faixas, não no dos apps embarcados: no celular a página rola até os
-itens. Medido no staging: 726×484 → 972×808 em 1440×900, sem rolagem. Testes:
-`tests/quarto-foco.test.tsx`, `tests/room-builder-view.test.tsx` e, no member-shell,
-`tests/kids-cosmetics-layout.test.tsx`.
-
-⚠️ **A página voltou a rolar e foi consertada em 24/11/2026 (relato dela).** A bandeja de itens
-e a fileira das peças colocadas (`room-builder-view.tsx` do member-shell) rolam por dentro e
-precisam de `relative`: os `sr-only` dos cartões (" moedas" de cada peça paga, a legenda do
-fieldset) são `absolute` e, sem bloco de contenção no rolável, se posicionavam pela seção de fora,
-escapavam do recorte e esticavam a página (no Chromium, uma janela de 900px virava 4817px de
-rolagem). É o mesmo achado do quarto adulto (`.sz-cos-room-tray { position: relative }`). Regra:
-todo rolável interno desta tela leva `relative`. Guarda em `tests/room-builder-view.test.tsx`.
-
 ## As telas da Jornada do Criador no visual Kids (26/10/2026)
 
 Pedido dela: o currículo novo tinha trocado as telas aprovadas por componentes genéricos. Elas
@@ -3510,7 +3481,7 @@ o `kids-space-content.tsx` só compõe e o `kids-space-view-client.tsx` (teto de
   em título e frase. A pílula creme "Escreva uma mensagem para a turma…" abre o mesmo formulário do
   "Começar conversa" e leva o FOCO ao título dele: ela fica no pé da lista e o formulário abre no
   topo do cartão, então sem isso a criança clicava e, na vista dela, nada acontecia. Os combinados (`COMBINADOS`, exportado) aparecem também no fechamento.
-- **Autor sem foto** mostra a INICIAL na bolinha (`AuthorBadge` passa `name`), e não o boneco
+- **Autor sem foto** mostra a INICIAL na bolinha (`Rosto`, em `convivio/quem-fez.tsx`), e não o boneco
   genérico igual para todo mundo.
 - ⚠️ **O sino mora no herói, e o herói não pode cortar** (full review de 11/09/2026): só a forma
   `alto` do `KidsHero` tem `overflow-hidden` (a ilustração); na `faixa` a lista do sino sumia no
@@ -3551,7 +3522,7 @@ anexo (o servidor recusaria).
 
 O Clube virou fórum kids de 1ª classe — aconchegante, com ROSTO, recompensa, professores e
 notificações. **Rosto + áurea do nível + 1º NOME de TODO autor:** o `kids-space-view-client.tsx`
-renderiza um `AuthorBadge` = `AvatarWithAura` (foto do boneco 3D + aura do nível, igual ao resto do
+mostra um rosto (hoje o `Rosto` de `convivio/quem-fez.tsx`) = `AvatarWithAura` (foto do boneco 3D + aura do nível, igual ao resto do
 app) + nome nas linhas de tópico, comentários e cards do Mural; `displayAuthor`/`authorText`
 mostram o 1º nome p/ TODOS ("Colega" só como fallback SEM nome), e o link `/crianca/[id]` segue SÓ
 p/ autor público (opt-in dos pais). Os dados (`authorAvatarUrl`/`authorLevel`) vêm do BFF em LOTE
@@ -5042,22 +5013,23 @@ removem exports e propriedades de outros testes. Os casos/asserções das fixtur
 obrigatórios; o wrapper confere execução efetiva, saída zero e prazo, drenando logs limitados.
 Os wrappers HTTP/SSR que já instalam seu próprio DOM mantêm seu protocolo específico.
 
-## Meu espaço do Explorador (24/12/2026)
+## Meu espaço, personagem, quarto e oficinas (25/12/2026)
 
-Telas em `components/kids/explorador/espaco/`; as páginas escolhem pela faixa, e as outras faixas não
-mudam. `perfil/{conquistas,dias,do-meu-jeito}` e `criar/acervo` só existem no Explorador
-(`exigirExplorador`).
+Uma tela só para as sete faixas, nas peças do design system. A faixa vem de `useFaixa()`.
 
-- Acervo (`lib/acervo-explorador.ts`): junta os índices de Estúdio, Pinta e Molda (um cursor cada) e
-  as ideias do Pensa. Ferramenta sem resposta não esconde as outras, e a frase deixa de dar número.
-- Conquistas (`lib/conquistas-explorador.ts`): conquista nova precisa de `ganhou` e `como`. Com a
-  sequência escondida pela família, as `streak-*` somem.
-- O certificado acha a capa pelo título do curso.
+- `components/kids/espaco/`: a página, conquistas, certificados, dias seguidos, ranking e liga, diário,
+  do meu jeito e o nome. As contas moram em `lib/conquistas.ts` (conquista nova precisa de `ganhou` e
+  `como`); a cor é do assunto dela (`badgeColor`). Com a sequência escondida pela família, as
+  `streak-*` somem.
+- O ranking abre na liga; o mês fica no endereço `#mes`.
+- Personagem e quarto são do member-shell (`cosmetics/`); `room/` e `avatar3d/` daqui só entregam as
+  regras do app e a foto. Guardar tudo, foto do quarto e fundo da foto só existem no Explorador.
+- `components/kids/oficinas/` é a agenda. "Como você quer participar" só no Inventor. A sala é do
+  member-shell: a página passa `TELAS_DO_KIDS`, a faixa, o alto e o rosto de quem conduz
+  (`oficinas/aulas/[id]/live-room-client.tsx`). ⚠️ Entrar e sair da sala é navegação completa.
 - O Ouvir só lê frase da plataforma, nunca nome de criança ou de criação.
-- Quarto e personagem: os wrappers de `room/` e `avatar3d/` trocam a tela quando `bandVisual` é
-  `explorador`.
-- Prova: `node tests/explorador-espaco-browser.mjs [--fotos] [--so=quarto,liga]`. As peças 3D viram
-  cubos ali; o desenho real se confere na staging.
+- Provas: `node tests/espaco-browser.mjs` e `node tests/oficinas-browser.mjs`, com `--fotos`, `--faixa=`,
+  `--so=` e `--nome=`. As peças 3D viram cubos ali; o desenho real se confere na staging.
 
 ## Entrada, festas, avisos, baú e ajuda (25/12/2026)
 
@@ -5095,37 +5067,25 @@ diante. Texto que muda de faixa fica dentro da peça, nunca numa cópia dela.
 - Prova: `node tests/avisos-browser.mjs` (sete faixas, três larguras, fotos em
   `.cache/fase1-familias/avisos`). Só algumas: `FAIXA=faisca TELA=curso,bau-aberto`.
 
-## Mural da Faísca e do Explorador (25/12/2026)
+## Mural, Clube, Comunidade, Recados e Como fazer (25/12/2026)
 
-Uma implementação só, em `components/kids/mural/`. A faixa vem de `useFaixa()` dentro da tela.
+Uma tela só para as sete faixas, em `components/kids/{mural,clube,comunidade,recados,ajuda}/`, com o que
+elas dividem em `convivio/`. A faixa vem de `useFaixa()` dentro da tela.
 
-- `mural.tsx` (a lista, os pedidos e as janelas), `jogo.tsx` (um jogo aberto), `mostrar.tsx` (escolher,
-  combinar e pedir), `pedidos.tsx`, `avisos.tsx`, `perfil-publico.tsx` (o espaço de outra criança),
-  `janelas.tsx`, `cartao.tsx`, `linha.tsx` e `enderecos.ts` (endereços e o nome do convite).
-- **O que muda entre as duas:** a Faísca não vê ordem, tema do mês, Clube, número de "Gostei" nem
-  mensagens; o recadinho e o "Algo me incomodou" são figuras, sem caixa de texto nem microfone. Quem
-  pede para mostrar é a criança; quem decide é um adulto da família, nas duas.
-- `components/kids/convivio/` tem o que o Mural e o Clube dividem: `EspacoDaCrianca` (escolhe a tela),
-  `JanelaIncomodou`, `CampoComFala`, `OuvirTexto`, `Rosto`, `MensagemDaConversa`, `MuralFechado`,
-  `ClubeFechado` e `ClubeDesligado`.
-- `KidsSpaceViewClient` recebe `convivio` do servidor (`server/convivio.ts`): só com ele, e sem ser a
-  equipe, desenha estas telas. O estado (lista, reação, conversa, aviso) é o mesmo das outras faixas. O
-  orquestrador tem teto de 625 linhas (`component-boundaries`).
+- **O que muda por faixa no Mural:** a Faísca não vê ordem, tema do mês, Clube, número de "Gostei" nem
+  mensagens, e o recadinho e o "Algo me incomodou" são figuras. O Explorador só manda frase pronta. Do
+  Construtor em diante, o cartão tem só o Jogar; copiar o link, o cartão e a própria versão ficam no
+  jogo aberto.
+- Até o Explorador (e quem tem menos de 13) a criança pede e um adulto da família decide.
+- `KidsSpaceViewClient` recebe `convivio` do servidor (`server/convivio.ts`) e escolhe a tela; ele tem
+  teto de 625 linhas (`component-boundaries`).
 - Texto escrito por pessoa (nome do jogo, recado) usa `OuvirTexto`, a voz do aparelho; nunca o `ouvir`.
-- Espaço de outra criança fechado, apagado ou com endereço errado mostra a mesma tela em todas as
-  faixas, sem dizer de quem é.
+- As oito reações são desenhos na tela; o hub continua recebendo o emoji (`convivio/reacoes.tsx`).
+- Espaço de outra criança fechado, apagado ou com endereço errado mostra a mesma tela, sem dizer de
+  quem é. Até o Explorador ele não tem posição nem conquistas.
 - `?jogo=<playId>` e `?thread=<id>` abrem a publicação depois da primeira lista, uma vez por visita.
 - "Pôr no Mural" sai do navegador (`lib/publicar-pedido.ts`); quem autoriza é o servidor.
-- Nas outras faixas, `/mural-dos-criadores/pedidos` e `/avisos` ainda redirecionam (lote 7).
 - Prova: `node tests/convivio-browser.mjs --fotos [--faixa=faisca] [--so=mural]`.
-
-## Clube e Recados do Explorador (24/12/2026)
-
-- `explorador/convivio-clube.tsx` e `convivio-recados.tsx` ainda usam as peças antigas
-  (`convivio-pecas.tsx` e `explorador-convivio.css`); passam para o design system no lote 7.
-- Páginas só do Explorador (as outras faixas são redirecionadas): `/recados/pedir-ajuda` e
-  `/recados/me-incomodou`.
-- Prova: a mesma do Mural, com `--so=clube` ou `--so=recados`.
 
 ## As galerias do Explorador (24/12/2026)
 

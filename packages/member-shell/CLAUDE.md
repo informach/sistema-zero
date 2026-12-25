@@ -2474,7 +2474,7 @@ CLAUDE.md de lá); aqui fica a tela, só na pele Kids (a adulta segue o editor d
   de mentira: espera de 1 s, gestos seguidos, aba escondida, desmontar, conflito, falha e nova
   tentativa, gesto durante a gravação, corpo grande sem `keepalive`, motivo do servidor, conflito
   com gesto pendente, `generation`), `tests/cosmetics-skin.test.tsx` e, no Kids,
-  `tests/room-builder-view.test.tsx`. No Chromium, com a prévia local
+  `tests/quarto.test.tsx`. No Chromium, com a prévia local
   (`bun packages/member-shell/qa/room-serve.ts`): `community-kids/scripts/room-build-smoke.ts`
   (compilar para Node no Windows: `bun build --target=node --external @playwright/test
   --external playwright-core`); põe a janela na parede, confere o vão, uma janela só, MOVE a mesma
@@ -3363,35 +3363,6 @@ adulto (lista e ids em `docs/gamificacao.md` §6; os scripts que as geram moram 
   a cor não mudaria nada. O configurador usa `paletteForPart` na tela e no "Surpreenda-me".
   ⚠️ O teste do Kids lê os materiais de cada GLB: peça sem `Color_` fora da lista reprova.
 - Peças novas têm nome que diz o que são ("Rabo de cavalo alto"); as antigas seguem numeradas.
-
-## Avatar e quarto do Kids com o painel ao lado (26/10/2026)
-
-Pedido dela, a partir do Canvas "Kids · avatar e quarto com painel ao lado": as telas do Kids
-seguem o princípio da comunidade adulta, com os controles à direita do 3D e sem rolar a página.
-Só as telas do Kids mudaram (`configurator.tsx` no ramo Kids e `room-builder-view.tsx`); a lógica,
-as mensagens e a pele adulta ficaram como estavam.
-
-- **A régua é uma container query** (`@container/avatar`, `@container/quarto`, lado a lado a partir
-  de 45rem, painel de 21,25rem e de 25rem/26,25rem a partir de 62,5rem): o menu do Kids aparece a
-  partir do `md` e pode ser recolhido, então a largura da janela não diz quanto espaço o editor tem.
-- **Avatar:** o 3D à esquerda com a altura toda e o painel à direita (modo no alto, as 14 categorias
-  em três grupos, cores, peças e a compra pendente colada nelas). Só a grade de peças rola. No
-  celular segue tela cheia com o painel embaixo; os grupos viram três botões e só as categorias do
-  grupo aparecem. "Surpreenda-me" ganha o nome escrito a partir do `md`. Os grupos moram em `KIDS_AVATAR_CATEGORY_GROUPS` (`configurator-shared.ts`) e
-  toda categoria entra em um só (teste). ⚠️ A raiz `fixed inset-0 … md:static …` continua nos dois
-  ramos: o `community-kids/tests/quarto-foco.test.tsx` conta as duas ocorrências.
-- **Quarto:** moedas e "Salvar quarto" acima de tudo; o quarto e as peças à esquerda e o painel
-  "Itens do quarto" (as 10 abas em grade de 5 e a bandeja) à direita, com a altura da coluna do
-  quarto e piso de 24rem; só a bandeja rola. A coluna do quarto vai até
-  `max(24rem, (100dvh - 26rem) × 1,5)`: os 26rem são o cabeçalho da página (as duas `KidsBand`,
-  a seta, o título e o subtítulo, medidos) mais a barra das moedas, então o quarto inteiro cabe na
-  tela em 1440×900, 1366×768 e 1024×768; o piso de 24rem segura o celular deitado. O bloco tem a
-  largura do que está dentro (`w-fit`), e por isso o Salvar acompanha a borda do painel e as peças
-  alinham com o quarto. No celular a coluna vira `contents` e o quarto gruda abaixo da barra do
-  topo (`top-16`, `md:top-3`) enquanto a criança desce até os itens.
-- ⚠️ As bandejas (`room-builder-trays.tsx`) medem o contêiner `@container/bandeja`, nunca `sm:`:
-  num painel de 420px ao lado do quarto, `sm:grid-cols-6` daria seis colunas espremidas.
-- Testes: `tests/kids-cosmetics-layout.test.tsx` e, no Kids, `tests/room-builder-view.test.tsx`.
 
 ## As telas da Jornada do Criador voltam ao visual de cada app (26/10/2026)
 
@@ -7120,20 +7091,25 @@ ampliada (`hospedeDoTour`), sem `aria-modal` (o vídeo flutuante se esconderia).
 `styles/conheca.css`, importado pelo Kids, Família, Escola e Admin (regere o `globals.generated.css`
 da Família e da Escola).
 
-## Quarto e personagem do Explorador (24/12/2026)
+## Personagem, quarto e sala das oficinas no Kids (25/12/2026)
 
-`MoradaRoomBuilder` continua dono das regras e entrega `controls` (`MoradaRoomControls`) à View. As
-telas antigas ignoram esse campo; `RoomBuilderViewExplorador` desenha tudo por ele.
+Uma regra só e dois desenhos: o do Kids, nas peças do design system (as sete faixas), e o da comunidade
+adulta. Tela nova do Kids nunca leva `adult ?`; ela entra pelo desenho dela.
 
-- Motivo novo de recusa no core pede uma linha em `fraseDoQuarto`; sem ela, aparece a frase do editor.
-- `nomeDaPeca` tira as marcas do catálogo, e `coresQueMudam` nunca pinta madeira nem metal.
-- `gridOnlyWhenPlacing` mostra a grade só com peça na mão. A foto do quarto é baixada no aparelho e
-  não vai ao servidor.
-- `AvatarConfiguratorClient visual="explorador"` usa o mesmo `useAvatarEditor`. Parte nova da loja
-  precisa entrar em um grupo de `lib/personagem-explorador.ts` (o teste cobra).
-- `live/live-explorador.tsx` tem `PrepararOficina` e `FimDaOficina`. Entrar não depende do teste de
-  microfone, câmera e som.
-- `OwnCertificates` aceita `render` para a tela da faixa.
+- **Personagem:** `useAvatarEditor` manda; `configurator.tsx` desenha o Kids e `configurator-adult.tsx`, o
+  adulto. Parte nova da loja precisa entrar em um grupo de `lib/personagem.ts` (o teste cobra).
+- **Quarto:** `useMoradaRoom` manda e entrega `MoradaRoomControls`; `quarto-kids*.tsx` desenham o Kids e
+  `room-builder-view-adult.tsx`, o adulto. Motivo novo de recusa no core pede uma linha em
+  `quarto-textos.ts`. `coresQueMudam` nunca pinta madeira nem metal. A foto do quarto é baixada no
+  aparelho e não vai ao servidor. O nome da compra é o da peça.
+- **Sala das oficinas:** `LiveLearnerRoom` decide o que aparece, e o desenho vem de um jogo de telas
+  (`telas-da-sala.ts`): `live/kids/` ou `live/adulto/`. O app do Kids passa `TELAS_DO_KIDS` pelo
+  `LiveRoomOptionsProvider`; sem ele valem as telas do adulto. Estado compartilhado em `use-sala.ts`,
+  frases em `sala.ts`, transmissão em `live-stage.tsx`.
+  - Tela nova da sala entra na interface `TelasDaSala`: as duas comunidades são obrigadas a respondê-la.
+  - No Kids, antes de entrar há a tela de preparar; entrar não depende do teste do computador.
+  - A aula guarda a chave dela quando a gravação passa para cima: não remonte o player.
+- `useOwnCertificates` entrega os certificados; cada app desenha os seus.
 
 ## Convivência e sessão no Explorador (24/12/2026)
 
