@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule a raiz quadrada principal de 144.",
+                    "prompt": "Qual número positivo, vezes ele mesmo, dá 144?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Teste 10 × 10 e suba.",
+                      "10 × 10 = 100. É pouco ou é muito? Teste 11 e 12."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -98,8 +98,33 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "12²=144; a raiz principal é não negativa."
+                      "misreads": [
+                        {
+                          "value": 72,
+                          "feedback": "Você dividiu 144 por 2. Procure um número que, vezes ele mesmo, dá 144."
+                        },
+                        {
+                          "value": -12,
+                          "feedback": "−12 vezes −12 também dá 144, mas a pergunta pede o número positivo."
+                        },
+                        {
+                          "value": 144,
+                          "feedback": "144 × 144 passa muito de 144. Procure um número menor."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 × 11 = 121. É pouco: suba um."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 × 13 = 169. É muito: desça um."
+                        },
+                        {
+                          "value": 20736,
+                          "feedback": "Você fez 144 × 144. Aqui o 144 já é o resultado."
+                        }
+                      ],
+                      "explanation": "12 × 12 = 144. Dizemos que 12 é a raiz quadrada de 144."
                     },
                     "representationTools": "math-board"
                   }
@@ -238,10 +263,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule a raiz quadrada principal de 16.",
+                    "prompt": "Qual número positivo, vezes ele mesmo, dá 16?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Teste 3 × 3 e suba.",
+                      "3 × 3 = 9. É pouco ou é muito? Teste o próximo número."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -251,8 +276,33 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4²=16; a raiz principal é não negativa."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Você dividiu 16 por 2. Procure um número que, vezes ele mesmo, dá 16."
+                        },
+                        {
+                          "value": -4,
+                          "feedback": "−4 vezes −4 também dá 16, mas a pergunta pede o número positivo."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 × 16 passa muito de 16. Procure um número menor."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 × 3 = 9. É pouco: suba um."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 × 5 = 25. É muito: desça um."
+                        },
+                        {
+                          "value": 256,
+                          "feedback": "Você fez 16 × 16. Aqui o 16 já é o resultado."
+                        }
+                      ],
+                      "explanation": "4 × 4 = 16. Dizemos que 4 é a raiz quadrada de 16."
                     },
                     "representationTools": "math-board"
                   }
@@ -391,10 +441,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule a raiz quadrada principal de 36.",
+                    "prompt": "Qual número positivo, vezes ele mesmo, dá 36?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Teste 5 × 5 e suba.",
+                      "5 × 5 = 25. É pouco ou é muito? Teste o próximo número."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -404,8 +454,33 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6²=36; a raiz principal é não negativa."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "Você dividiu 36 por 2. Procure um número que, vezes ele mesmo, dá 36."
+                        },
+                        {
+                          "value": -6,
+                          "feedback": "−6 vezes −6 também dá 36, mas a pergunta pede o número positivo."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36 × 36 passa muito de 36. Procure um número menor."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 × 5 = 25. É pouco: suba um."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 × 7 = 49. É muito: desça um."
+                        },
+                        {
+                          "value": 1296,
+                          "feedback": "Você fez 36 × 36. Aqui o 36 já é o resultado."
+                        }
+                      ],
+                      "explanation": "6 × 6 = 36. Dizemos que 6 é a raiz quadrada de 36."
                     },
                     "representationTools": "math-board"
                   }
@@ -544,10 +619,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule a raiz quadrada principal de 64.",
+                    "prompt": "Qual número positivo, vezes ele mesmo, dá 64?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Teste 7 × 7 e suba.",
+                      "7 × 7 = 49. É pouco ou é muito? Teste o próximo número."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -557,8 +632,33 @@
                     "solution": {
                       "value": 8.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "8²=64; a raiz principal é não negativa."
+                      "misreads": [
+                        {
+                          "value": 32,
+                          "feedback": "Você dividiu 64 por 2. Procure um número que, vezes ele mesmo, dá 64."
+                        },
+                        {
+                          "value": -8,
+                          "feedback": "−8 vezes −8 também dá 64, mas a pergunta pede o número positivo."
+                        },
+                        {
+                          "value": 64,
+                          "feedback": "64 × 64 passa muito de 64. Procure um número menor."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 × 7 = 49. É pouco: suba um."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 × 9 = 81. É muito: desça um."
+                        },
+                        {
+                          "value": 4096,
+                          "feedback": "Você fez 64 × 64. Aqui o 64 já é o resultado."
+                        }
+                      ],
+                      "explanation": "8 × 8 = 64. Dizemos que 8 é a raiz quadrada de 64."
                     },
                     "representationTools": "math-board"
                   }
@@ -697,10 +797,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono regular tem 8 lados. Quanto mede a soma dos ângulos internos?",
+                    "prompt": "Um polígono regular, com lados e ângulos iguais, tem 8 lados. Quanto somam os ângulos de dentro dele?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha um canto e ligue ele aos outros. Quantos triângulos aparecem?",
+                      "Aparecem 6 triângulos. Os ângulos de cada um somam 180°."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -713,8 +813,33 @@
                     "solution": {
                       "value": 1080.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, dividimos em 6 triângulos: 1080°."
+                      "misreads": [
+                        {
+                          "value": 1440,
+                          "feedback": "Você usou 8 triângulos. De um canto saem só 6."
+                        },
+                        {
+                          "value": 1260,
+                          "feedback": "Você usou 7 triângulos. De um canto saem só 6."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o número de triângulos. Cada um soma 180°."
+                        },
+                        {
+                          "value": 360,
+                          "feedback": "360° é a soma dos ângulos de fora, ou de 4 lados. Conte os triângulos."
+                        },
+                        {
+                          "value": 180,
+                          "feedback": "180° é um triângulo só. Quantos há no desenho?"
+                        },
+                        {
+                          "value": 2160,
+                          "feedback": "Cada triângulo soma 180°, e não 360°."
+                        }
+                      ],
+                      "explanation": "De um canto saem linhas que formam 6 triângulos. Cada um soma 180°: 6 × 180° = 1.080°."
                     },
                     "representationTools": "math-board"
                   }
@@ -853,10 +978,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono regular tem 4 lados. Quanto mede a soma dos ângulos internos?",
+                    "prompt": "Um polígono regular, com lados e ângulos iguais, tem 4 lados. Quanto somam os ângulos de dentro dele?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha um canto e ligue ele aos outros. Quantos triângulos aparecem?",
+                      "Aparecem 2 triângulos. Os ângulos de cada um somam 180°."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -869,8 +994,25 @@
                     "solution": {
                       "value": 360.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, dividimos em 2 triângulos: 360°."
+                      "misreads": [
+                        {
+                          "value": 720,
+                          "feedback": "Você usou 4 triângulos. De um canto saem só 2."
+                        },
+                        {
+                          "value": 540,
+                          "feedback": "Você usou 3 triângulos. De um canto saem só 2."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 é o número de triângulos. Cada um soma 180°."
+                        },
+                        {
+                          "value": 180,
+                          "feedback": "180° é um triângulo só. Quantos há no desenho?"
+                        }
+                      ],
+                      "explanation": "De um canto saem linhas que formam 2 triângulos. Cada um soma 180°: 2 × 180° = 360°."
                     },
                     "representationTools": "math-board"
                   }
@@ -1009,10 +1151,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono regular tem 5 lados. Quanto mede a soma dos ângulos internos?",
+                    "prompt": "Um polígono regular, com lados e ângulos iguais, tem 5 lados. Quanto somam os ângulos de dentro dele?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha um canto e ligue ele aos outros. Quantos triângulos aparecem?",
+                      "Aparecem 3 triângulos. Os ângulos de cada um somam 180°."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1025,8 +1167,33 @@
                     "solution": {
                       "value": 540.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, dividimos em 3 triângulos: 540°."
+                      "misreads": [
+                        {
+                          "value": 900,
+                          "feedback": "Você usou 5 triângulos. De um canto saem só 3."
+                        },
+                        {
+                          "value": 720,
+                          "feedback": "Você usou 4 triângulos. De um canto saem só 3."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é o número de triângulos. Cada um soma 180°."
+                        },
+                        {
+                          "value": 360,
+                          "feedback": "360° é a soma dos ângulos de fora, ou de 4 lados. Conte os triângulos."
+                        },
+                        {
+                          "value": 180,
+                          "feedback": "180° é um triângulo só. Quantos há no desenho?"
+                        },
+                        {
+                          "value": 1080,
+                          "feedback": "Cada triângulo soma 180°, e não 360°."
+                        }
+                      ],
+                      "explanation": "De um canto saem linhas que formam 3 triângulos. Cada um soma 180°: 3 × 180° = 540°."
                     },
                     "representationTools": "math-board"
                   }
@@ -1165,10 +1332,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono regular tem 6 lados. Quanto mede a soma dos ângulos internos?",
+                    "prompt": "Um polígono regular, com lados e ângulos iguais, tem 6 lados. Quanto somam os ângulos de dentro dele?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha um canto e ligue ele aos outros. Quantos triângulos aparecem?",
+                      "Aparecem 4 triângulos. Os ângulos de cada um somam 180°."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1181,8 +1348,33 @@
                     "solution": {
                       "value": 720.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, dividimos em 4 triângulos: 720°."
+                      "misreads": [
+                        {
+                          "value": 1080,
+                          "feedback": "Você usou 6 triângulos. De um canto saem só 4."
+                        },
+                        {
+                          "value": 900,
+                          "feedback": "Você usou 5 triângulos. De um canto saem só 4."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é o número de triângulos. Cada um soma 180°."
+                        },
+                        {
+                          "value": 360,
+                          "feedback": "360° é a soma dos ângulos de fora, ou de 4 lados. Conte os triângulos."
+                        },
+                        {
+                          "value": 180,
+                          "feedback": "180° é um triângulo só. Quantos há no desenho?"
+                        },
+                        {
+                          "value": 1440,
+                          "feedback": "Cada triângulo soma 180°, e não 360°."
+                        }
+                      ],
+                      "explanation": "De um canto saem linhas que formam 4 triângulos. Cada um soma 180°: 4 × 180° = 720°."
                     },
                     "representationTools": "math-board"
                   }
@@ -1321,10 +1513,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem um lado 30 e diagonal 78. Qual é o outro lado?",
+                    "prompt": "Um retângulo tem um lado de 30 e a diagonal de 78. Quanto mede o outro lado?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A diagonal corta o retângulo em dois triângulos retângulos. Qual é a hipotenusa deles?",
+                      "A hipotenusa mede 78. Faça 78² − 30² = 6.084 − 900. Que número vezes ele mesmo dá isso?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1334,8 +1526,29 @@
                     "solution": {
                       "value": 72.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Outro lado²=(78)²−(30)²=5184; lado=72."
+                      "misreads": [
+                        {
+                          "value": 48,
+                          "feedback": "Você tirou 30 de 78. Tire os quadrados: 78² − 30²."
+                        },
+                        {
+                          "value": 5184,
+                          "feedback": "5.184 é o quadrado do lado. Que número vezes ele mesmo dá 5.184?"
+                        },
+                        {
+                          "value": 2592,
+                          "feedback": "Você dividiu 5.184 por 2. Procure o número que, vezes ele mesmo, dá 5.184."
+                        },
+                        {
+                          "value": 108,
+                          "feedback": "Você somou os lados. A conta é 78² − 30²."
+                        },
+                        {
+                          "value": 83.5703,
+                          "feedback": "Você somou os quadrados. O 78 já é a hipotenusa: tire."
+                        }
+                      ],
+                      "explanation": "A hipotenusa mede 78. 78² − 30² = 6.084 − 900 = 5.184. 72 × 72 = 5.184. O outro lado mede 72."
                     },
                     "representationTools": "math-board"
                   }
@@ -1474,10 +1687,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem um lado 10 e diagonal 26. Qual é o outro lado?",
+                    "prompt": "Um retângulo tem um lado de 10 e a diagonal de 26. Quanto mede o outro lado?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A diagonal corta o retângulo em dois triângulos retângulos. Qual é a hipotenusa deles?",
+                      "A hipotenusa mede 26. Faça 26² − 10² = 676 − 100. Que número vezes ele mesmo dá isso?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1487,8 +1700,29 @@
                     "solution": {
                       "value": 24.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Outro lado²=(26)²−(10)²=576; lado=24."
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "Você tirou 10 de 26. Tire os quadrados: 26² − 10²."
+                        },
+                        {
+                          "value": 576,
+                          "feedback": "576 é o quadrado do lado. Que número vezes ele mesmo dá 576?"
+                        },
+                        {
+                          "value": 288,
+                          "feedback": "Você dividiu 576 por 2. Procure o número que, vezes ele mesmo, dá 576."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Você somou os lados. A conta é 26² − 10²."
+                        },
+                        {
+                          "value": 27.8568,
+                          "feedback": "Você somou os quadrados. O 26 já é a hipotenusa: tire."
+                        }
+                      ],
+                      "explanation": "A hipotenusa mede 26. 26² − 10² = 676 − 100 = 576. 24 × 24 = 576. O outro lado mede 24."
                     },
                     "representationTools": "math-board"
                   }
@@ -1627,10 +1861,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem um lado 15 e diagonal 39. Qual é o outro lado?",
+                    "prompt": "Um retângulo tem um lado de 15 e a diagonal de 39. Quanto mede o outro lado?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A diagonal corta o retângulo em dois triângulos retângulos. Qual é a hipotenusa deles?",
+                      "A hipotenusa mede 39. Faça 39² − 15² = 1.521 − 225. Que número vezes ele mesmo dá isso?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1640,8 +1874,29 @@
                     "solution": {
                       "value": 36.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Outro lado²=(39)²−(15)²=1296; lado=36."
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "Você tirou 15 de 39. Tire os quadrados: 39² − 15²."
+                        },
+                        {
+                          "value": 1296,
+                          "feedback": "1.296 é o quadrado do lado. Que número vezes ele mesmo dá 1.296?"
+                        },
+                        {
+                          "value": 648,
+                          "feedback": "Você dividiu 1.296 por 2. Procure o número que, vezes ele mesmo, dá 1.296."
+                        },
+                        {
+                          "value": 54,
+                          "feedback": "Você somou os lados. A conta é 39² − 15²."
+                        },
+                        {
+                          "value": 41.7852,
+                          "feedback": "Você somou os quadrados. O 39 já é a hipotenusa: tire."
+                        }
+                      ],
+                      "explanation": "A hipotenusa mede 39. 39² − 15² = 1.521 − 225 = 1.296. 36 × 36 = 1.296. O outro lado mede 36."
                     },
                     "representationTools": "math-board"
                   }
@@ -1780,10 +2035,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem um lado 20 e diagonal 52. Qual é o outro lado?",
+                    "prompt": "Um retângulo tem um lado de 20 e a diagonal de 52. Quanto mede o outro lado?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A diagonal corta o retângulo em dois triângulos retângulos. Qual é a hipotenusa deles?",
+                      "A hipotenusa mede 52. Faça 52² − 20² = 2.704 − 400. Que número vezes ele mesmo dá isso?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1793,8 +2048,29 @@
                     "solution": {
                       "value": 48.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Outro lado²=(52)²−(20)²=2304; lado=48."
+                      "misreads": [
+                        {
+                          "value": 32,
+                          "feedback": "Você tirou 20 de 52. Tire os quadrados: 52² − 20²."
+                        },
+                        {
+                          "value": 2304,
+                          "feedback": "2.304 é o quadrado do lado. Que número vezes ele mesmo dá 2.304?"
+                        },
+                        {
+                          "value": 1152,
+                          "feedback": "Você dividiu 2.304 por 2. Procure o número que, vezes ele mesmo, dá 2.304."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "Você somou os lados. A conta é 52² − 20²."
+                        },
+                        {
+                          "value": 55.7136,
+                          "feedback": "Você somou os quadrados. O 52 já é a hipotenusa: tire."
+                        }
+                      ],
+                      "explanation": "A hipotenusa mede 52. 52² − 20² = 2.704 − 400 = 2.304. 48 × 48 = 2.304. O outro lado mede 48."
                     },
                     "representationTools": "math-board"
                   }
@@ -1933,10 +2209,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um setor circular tem raio 12 e ângulo de 90°. Qual é sua área dividida por π?",
+                    "prompt": "Um setor é uma fatia do círculo. Este tem raio 12 e ângulo de 90°. A área dele é quantas vezes π?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "90° é que parte da volta inteira, de 360°?",
+                      "É um quarto. O círculo inteiro tem π × 12 × 12. Divida por 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1946,8 +2222,33 @@
                     "solution": {
                       "value": 36.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "É um quarto do círculo: π×144/4=36π."
+                      "misreads": [
+                        {
+                          "value": 144,
+                          "feedback": "144 é o círculo inteiro. A fatia é um quarto."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "Você achou a metade. 90° é um quarto de 360°."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Você fez 2 × 12, da volta do círculo. A área usa 12 × 12."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 vem da volta do círculo. A área usa 12 × 12."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Você dividiu só o raio por 4. Faça antes 12 × 12."
+                        },
+                        {
+                          "value": 113.0973,
+                          "feedback": "Você já multiplicou por π. Escreva só quantas vezes π."
+                        }
+                      ],
+                      "explanation": "O círculo inteiro tem π × 12 × 12 = 144π. 90° é um quarto da volta: 144 ÷ 4 = 36. A área é 36π."
                     },
                     "representationTools": "math-board"
                   }
@@ -2086,10 +2387,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um setor circular tem raio 4 e ângulo de 90°. Qual é sua área dividida por π?",
+                    "prompt": "Um setor é uma fatia do círculo. Este tem raio 4 e ângulo de 90°. A área dele é quantas vezes π?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "90° é que parte da volta inteira, de 360°?",
+                      "É um quarto. O círculo inteiro tem π × 4 × 4. Divida por 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2099,8 +2400,29 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "É um quarto do círculo: π×16/4=4π."
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "16 é o círculo inteiro. A fatia é um quarto."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você achou a metade. 90° é um quarto de 360°."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 vem da volta do círculo. A área usa 4 × 4."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Você dividiu só o raio por 4. Faça antes 4 × 4."
+                        },
+                        {
+                          "value": 12.5664,
+                          "feedback": "Você já multiplicou por π. Escreva só quantas vezes π."
+                        }
+                      ],
+                      "explanation": "O círculo inteiro tem π × 4 × 4 = 16π. 90° é um quarto da volta: 16 ÷ 4 = 4. A área é 4π."
                     },
                     "representationTools": "math-board"
                   }
@@ -2239,10 +2561,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um setor circular tem raio 6 e ângulo de 90°. Qual é sua área dividida por π?",
+                    "prompt": "Um setor é uma fatia do círculo. Este tem raio 6 e ângulo de 90°. A área dele é quantas vezes π?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "90° é que parte da volta inteira, de 360°?",
+                      "É um quarto. O círculo inteiro tem π × 6 × 6. Divida por 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2252,8 +2574,33 @@
                     "solution": {
                       "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "É um quarto do círculo: π×36/4=9π."
+                      "misreads": [
+                        {
+                          "value": 36,
+                          "feedback": "36 é o círculo inteiro. A fatia é um quarto."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Você achou a metade. 90° é um quarto de 360°."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você fez 2 × 6, da volta do círculo. A área usa 6 × 6."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 vem da volta do círculo. A área usa 6 × 6."
+                        },
+                        {
+                          "value": 1.5,
+                          "feedback": "Você dividiu só o raio por 4. Faça antes 6 × 6."
+                        },
+                        {
+                          "value": 28.2743,
+                          "feedback": "Você já multiplicou por π. Escreva só quantas vezes π."
+                        }
+                      ],
+                      "explanation": "O círculo inteiro tem π × 6 × 6 = 36π. 90° é um quarto da volta: 36 ÷ 4 = 9. A área é 9π."
                     },
                     "representationTools": "math-board"
                   }
@@ -2392,10 +2739,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um setor circular tem raio 8 e ângulo de 90°. Qual é sua área dividida por π?",
+                    "prompt": "Um setor é uma fatia do círculo. Este tem raio 8 e ângulo de 90°. A área dele é quantas vezes π?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "90° é que parte da volta inteira, de 360°?",
+                      "É um quarto. O círculo inteiro tem π × 8 × 8. Divida por 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2405,8 +2752,29 @@
                     "solution": {
                       "value": 16.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "É um quarto do círculo: π×64/4=16π."
+                      "misreads": [
+                        {
+                          "value": 64,
+                          "feedback": "64 é o círculo inteiro. A fatia é um quarto."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "Você achou a metade. 90° é um quarto de 360°."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 vem da volta do círculo. A área usa 8 × 8."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Você dividiu só o raio por 4. Faça antes 8 × 8."
+                        },
+                        {
+                          "value": 50.2655,
+                          "feedback": "Você já multiplicou por π. Escreva só quantas vezes π."
+                        }
+                      ],
+                      "explanation": "O círculo inteiro tem π × 8 × 8 = 64π. 90° é um quarto da volta: 64 ÷ 4 = 16. A área é 16π."
                     },
                     "representationTools": "math-board"
                   }
@@ -2545,10 +2913,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A=(0,0) e B=(36,48). Qual é a distância AB?",
+                    "prompt": "Qual é a distância em linha reta de A (0, 0) até B (36, 48)?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto o x muda de um ponto para o outro? E o y?",
+                      "O x muda 36 e o y muda 48. A linha reta é o lado maior de um triângulo retângulo: 36² + 48²."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2558,8 +2926,29 @@
                     "solution": {
                       "value": 60.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Pitágoras: raiz de 1296+2304=60."
+                      "misreads": [
+                        {
+                          "value": 84,
+                          "feedback": "Você somou 36 + 48. Em linha reta o caminho é mais curto."
+                        },
+                        {
+                          "value": 3600,
+                          "feedback": "3.600 é a soma dos quadrados. Que número vezes ele mesmo dá 3.600?"
+                        },
+                        {
+                          "value": 1728,
+                          "feedback": "Você multiplicou 36 × 48. Some os quadrados."
+                        },
+                        {
+                          "value": 48,
+                          "feedback": "48 é só uma das mudanças. Falta juntar a outra."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você tirou 36 de 48. Some os quadrados."
+                        }
+                      ],
+                      "explanation": "O x muda 36 e o y muda 48. 36² + 48² = 1.296 + 2.304 = 3.600. 60 × 60 = 3.600. A distância é 60."
                     },
                     "representationTools": "math-board"
                   }
@@ -2698,10 +3087,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A=(0,0) e B=(12,16). Qual é a distância AB?",
+                    "prompt": "Qual é a distância em linha reta de A (0, 0) até B (12, 16)?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto o x muda de um ponto para o outro? E o y?",
+                      "O x muda 12 e o y muda 16. A linha reta é o lado maior de um triângulo retângulo: 12² + 16²."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2711,8 +3100,29 @@
                     "solution": {
                       "value": 20.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Pitágoras: raiz de 144+256=20."
+                      "misreads": [
+                        {
+                          "value": 28,
+                          "feedback": "Você somou 12 + 16. Em linha reta o caminho é mais curto."
+                        },
+                        {
+                          "value": 400,
+                          "feedback": "400 é a soma dos quadrados. Que número vezes ele mesmo dá 400?"
+                        },
+                        {
+                          "value": 192,
+                          "feedback": "Você multiplicou 12 × 16. Some os quadrados."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é só uma das mudanças. Falta juntar a outra."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Você tirou 12 de 16. Some os quadrados."
+                        }
+                      ],
+                      "explanation": "O x muda 12 e o y muda 16. 12² + 16² = 144 + 256 = 400. 20 × 20 = 400. A distância é 20."
                     },
                     "representationTools": "math-board"
                   }
@@ -2851,10 +3261,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A=(0,0) e B=(18,24). Qual é a distância AB?",
+                    "prompt": "Qual é a distância em linha reta de A (0, 0) até B (18, 24)?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto o x muda de um ponto para o outro? E o y?",
+                      "O x muda 18 e o y muda 24. A linha reta é o lado maior de um triângulo retângulo: 18² + 24²."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2864,8 +3274,29 @@
                     "solution": {
                       "value": 30.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Pitágoras: raiz de 324+576=30."
+                      "misreads": [
+                        {
+                          "value": 42,
+                          "feedback": "Você somou 18 + 24. Em linha reta o caminho é mais curto."
+                        },
+                        {
+                          "value": 900,
+                          "feedback": "900 é a soma dos quadrados. Que número vezes ele mesmo dá 900?"
+                        },
+                        {
+                          "value": 432,
+                          "feedback": "Você multiplicou 18 × 24. Some os quadrados."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 é só uma das mudanças. Falta juntar a outra."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você tirou 18 de 24. Some os quadrados."
+                        }
+                      ],
+                      "explanation": "O x muda 18 e o y muda 24. 18² + 24² = 324 + 576 = 900. 30 × 30 = 900. A distância é 30."
                     },
                     "representationTools": "math-board"
                   }
@@ -3004,10 +3435,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A=(0,0) e B=(24,32). Qual é a distância AB?",
+                    "prompt": "Qual é a distância em linha reta de A (0, 0) até B (24, 32)?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto o x muda de um ponto para o outro? E o y?",
+                      "O x muda 24 e o y muda 32. A linha reta é o lado maior de um triângulo retângulo: 24² + 32²."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3017,8 +3448,29 @@
                     "solution": {
                       "value": 40.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Pitágoras: raiz de 576+1024=40."
+                      "misreads": [
+                        {
+                          "value": 56,
+                          "feedback": "Você somou 24 + 32. Em linha reta o caminho é mais curto."
+                        },
+                        {
+                          "value": 1600,
+                          "feedback": "1.600 é a soma dos quadrados. Que número vezes ele mesmo dá 1.600?"
+                        },
+                        {
+                          "value": 768,
+                          "feedback": "Você multiplicou 24 × 32. Some os quadrados."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "32 é só uma das mudanças. Falta juntar a outra."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você tirou 24 de 32. Some os quadrados."
+                        }
+                      ],
+                      "explanation": "O x muda 24 e o y muda 32. 24² + 32² = 576 + 1.024 = 1.600. 40 × 40 = 1.600. A distância é 40."
                     },
                     "representationTools": "math-board"
                   }
@@ -3157,10 +3609,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois triângulos semelhantes têm razão linear 2. O menor tem área 18. Qual é a área do maior?",
+                    "prompt": "Dois triângulos são semelhantes: têm a mesma forma. Os lados do maior são o dobro dos lados do menor. O menor tem área 18. Qual é a área do maior?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Dobre a base e dobre a altura. Quantas vezes a área cresceu?",
+                      "A área cresce 2 × 2 = 4 vezes. Faça 4 × 18."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3170,8 +3622,33 @@
                     "solution": {
                       "value": 72.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A razão das áreas é 2²=4; área=72."
+                      "misreads": [
+                        {
+                          "value": 36,
+                          "feedback": "Você dobrou a área. Dobrando os lados, quantos triângulos iguais cabem no maior?"
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Você somou 2. Os lados crescem multiplicando."
+                        },
+                        {
+                          "value": 144,
+                          "feedback": "Você multiplicou por 8. A base e a altura dobram: 2 × 2."
+                        },
+                        {
+                          "value": 324,
+                          "feedback": "Você fez 18 × 18. São 4 triângulos de área 18."
+                        },
+                        {
+                          "value": 54,
+                          "feedback": "Cabem 4 triângulos pequenos no grande, e não 3."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "18 é a área do menor."
+                        }
+                      ],
+                      "explanation": "A base e a altura dobram. A área cresce 2 × 2 = 4 vezes: 4 × 18 = 72."
                     },
                     "representationTools": "math-board"
                   }
@@ -3310,10 +3787,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois triângulos semelhantes têm razão linear 2. O menor tem área 6. Qual é a área do maior?",
+                    "prompt": "Dois triângulos são semelhantes: têm a mesma forma. Os lados do maior são o dobro dos lados do menor. O menor tem área 6. Qual é a área do maior?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Dobre a base e dobre a altura. Quantas vezes a área cresceu?",
+                      "A área cresce 2 × 2 = 4 vezes. Faça 4 × 6."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3323,8 +3800,33 @@
                     "solution": {
                       "value": 24.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A razão das áreas é 2²=4; área=24."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Você dobrou a área. Dobrando os lados, quantos triângulos iguais cabem no maior?"
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você somou 2. Os lados crescem multiplicando."
+                        },
+                        {
+                          "value": 48,
+                          "feedback": "Você multiplicou por 8. A base e a altura dobram: 2 × 2."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Você fez 6 × 6. São 4 triângulos de área 6."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Cabem 4 triângulos pequenos no grande, e não 3."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é a área do menor."
+                        }
+                      ],
+                      "explanation": "A base e a altura dobram. A área cresce 2 × 2 = 4 vezes: 4 × 6 = 24."
                     },
                     "representationTools": "math-board"
                   }
@@ -3463,10 +3965,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois triângulos semelhantes têm razão linear 2. O menor tem área 9. Qual é a área do maior?",
+                    "prompt": "Dois triângulos são semelhantes: têm a mesma forma. Os lados do maior são o dobro dos lados do menor. O menor tem área 9. Qual é a área do maior?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Dobre a base e dobre a altura. Quantas vezes a área cresceu?",
+                      "A área cresce 2 × 2 = 4 vezes. Faça 4 × 9."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3476,8 +3978,33 @@
                     "solution": {
                       "value": 36.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A razão das áreas é 2²=4; área=36."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "Você dobrou a área. Dobrando os lados, quantos triângulos iguais cabem no maior?"
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Você somou 2. Os lados crescem multiplicando."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "Você multiplicou por 8. A base e a altura dobram: 2 × 2."
+                        },
+                        {
+                          "value": 81,
+                          "feedback": "Você fez 9 × 9. São 4 triângulos de área 9."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "Cabem 4 triângulos pequenos no grande, e não 3."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é a área do menor."
+                        }
+                      ],
+                      "explanation": "A base e a altura dobram. A área cresce 2 × 2 = 4 vezes: 4 × 9 = 36."
                     },
                     "representationTools": "math-board"
                   }
@@ -3616,10 +4143,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois triângulos semelhantes têm razão linear 2. O menor tem área 12. Qual é a área do maior?",
+                    "prompt": "Dois triângulos são semelhantes: têm a mesma forma. Os lados do maior são o dobro dos lados do menor. O menor tem área 12. Qual é a área do maior?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Dobre a base e dobre a altura. Quantas vezes a área cresceu?",
+                      "A área cresce 2 × 2 = 4 vezes. Faça 4 × 12."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3629,8 +4156,33 @@
                     "solution": {
                       "value": 48.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A razão das áreas é 2²=4; área=48."
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "Você dobrou a área. Dobrando os lados, quantos triângulos iguais cabem no maior?"
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "Você somou 2. Os lados crescem multiplicando."
+                        },
+                        {
+                          "value": 96,
+                          "feedback": "Você multiplicou por 8. A base e a altura dobram: 2 × 2."
+                        },
+                        {
+                          "value": 144,
+                          "feedback": "Você fez 12 × 12. São 4 triângulos de área 12."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Cabem 4 triângulos pequenos no grande, e não 3."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é a área do menor."
+                        }
+                      ],
+                      "explanation": "A base e a altura dobram. A área cresce 2 × 2 = 4 vezes: 4 × 12 = 48."
                     },
                     "representationTools": "math-board"
                   }
@@ -3769,10 +4321,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As regras f(x)=2x+6 e g(x)=x+10 têm a mesma saída para qual x?",
+                    "prompt": "Duas máquinas recebem o mesmo número x. A f faz 2x + 6. A g faz x + 10. Para qual x as duas dão o mesmo resultado?",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Teste x = 1: a f dá 8 e a g dá 11. Quem precisa crescer?",
+                      "Escreva 2x + 6 = x + 10. Tire x dos dois lados."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3782,8 +4334,29 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2x+6=x+10; x=4."
+                      "misreads": [
+                        {
+                          "value": 14,
+                          "feedback": "14 é o resultado das máquinas. A pergunta pede o x."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Você somou 6 e 10. Para tirar o 6 de um lado, tire também do outro."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Falta tirar o 6 dos dois lados."
+                        },
+                        {
+                          "value": 1.3333333333333333,
+                          "feedback": "Você juntou 2x e x. Eles estão em lados diferentes: tire x dos dois."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Depois de tirar x dos dois lados, sobra um x só. Não divida por 2."
+                        }
+                      ],
+                      "explanation": "2x + 6 = x + 10. Tirando x dos dois lados: x + 6 = 10. Tirando 6: x = 4. As duas dão 14."
                     },
                     "representationTools": "math-board"
                   }
@@ -3922,10 +4495,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As regras f(x)=2x+2 e g(x)=x+7 têm a mesma saída para qual x?",
+                    "prompt": "Duas máquinas recebem o mesmo número x. A f faz 2x + 2. A g faz x + 7. Para qual x as duas dão o mesmo resultado?",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Teste x = 1: a f dá 4 e a g dá 8. Quem precisa crescer?",
+                      "Escreva 2x + 2 = x + 7. Tire x dos dois lados."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3935,8 +4508,29 @@
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2x+2=x+7; x=5."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 é o resultado das máquinas. A pergunta pede o x."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você somou 2 e 7. Para tirar o 2 de um lado, tire também do outro."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Falta tirar o 2 dos dois lados."
+                        },
+                        {
+                          "value": 1.6666666666666667,
+                          "feedback": "Você juntou 2x e x. Eles estão em lados diferentes: tire x dos dois."
+                        },
+                        {
+                          "value": 2.5,
+                          "feedback": "Depois de tirar x dos dois lados, sobra um x só. Não divida por 2."
+                        }
+                      ],
+                      "explanation": "2x + 2 = x + 7. Tirando x dos dois lados: x + 2 = 7. Tirando 2: x = 5. As duas dão 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -4075,10 +4669,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As regras f(x)=2x+3 e g(x)=x+9 têm a mesma saída para qual x?",
+                    "prompt": "Duas máquinas recebem o mesmo número x. A f faz 2x + 3. A g faz x + 9. Para qual x as duas dão o mesmo resultado?",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Teste x = 1: a f dá 5 e a g dá 10. Quem precisa crescer?",
+                      "Escreva 2x + 3 = x + 9. Tire x dos dois lados."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4088,8 +4682,29 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2x+3=x+9; x=6."
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "15 é o resultado das máquinas. A pergunta pede o x."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você somou 3 e 9. Para tirar o 3 de um lado, tire também do outro."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Falta tirar o 3 dos dois lados."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Você juntou 2x e x. Eles estão em lados diferentes: tire x dos dois."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Depois de tirar x dos dois lados, sobra um x só. Não divida por 2."
+                        }
+                      ],
+                      "explanation": "2x + 3 = x + 9. Tirando x dos dois lados: x + 3 = 9. Tirando 3: x = 6. As duas dão 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -4228,10 +4843,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As regras f(x)=2x+4 e g(x)=x+7 têm a mesma saída para qual x?",
+                    "prompt": "Duas máquinas recebem o mesmo número x. A f faz 2x + 4. A g faz x + 7. Para qual x as duas dão o mesmo resultado?",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Teste x = 1: a f dá 6 e a g dá 8. Quem precisa crescer?",
+                      "Escreva 2x + 4 = x + 7. Tire x dos dois lados."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4241,8 +4856,29 @@
                     "solution": {
                       "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2x+4=x+7; x=3."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "10 é o resultado das máquinas. A pergunta pede o x."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Você somou 4 e 7. Para tirar o 4 de um lado, tire também do outro."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Falta tirar o 4 dos dois lados."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Você juntou 2x e x. Eles estão em lados diferentes: tire x dos dois."
+                        },
+                        {
+                          "value": 1.5,
+                          "feedback": "Depois de tirar x dos dois lados, sobra um x só. Não divida por 2."
+                        }
+                      ],
+                      "explanation": "2x + 4 = x + 7. Tirando x dos dois lados: x + 4 = 7. Tirando 4: x = 3. As duas dão 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -4381,10 +5017,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de x³+6x+4 na divisão por x−2?",
+                    "prompt": "Qual é o resto de x³ + 6x + 4 na divisão por x − 2?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Dividindo por x − 2, o resto é o valor da expressão com x = 2.",
+                      "Com x = 2: x³ = 8 e 6x = 12. Some com o 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4394,8 +5030,33 @@
                     "solution": {
                       "value": 24.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Pelo teorema do resto, P(2)=8+12+4=24."
+                      "misreads": [
+                        {
+                          "value": 22,
+                          "feedback": "2³ é 2 × 2 × 2 = 8. Você fez 2 × 3."
+                        },
+                        {
+                          "value": -16,
+                          "feedback": "Você usou x = −2. Em x − 2, o valor que zera é x = 2."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é o valor com x = 0. Use x = 2."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Falta somar o 4."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "6x é 6 vezes 2. Você somou só o 6."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Esse é o valor com x = 1. Use x = 2."
+                        }
+                      ],
+                      "explanation": "O resto é o valor da expressão com x = 2: 2³ + 6 × 2 + 4 = 8 + 12 + 4 = 24."
                     },
                     "representationTools": "math-board"
                   }
@@ -4534,10 +5195,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de x³+2x+5 na divisão por x−2?",
+                    "prompt": "Qual é o resto de x³ + 2x + 5 na divisão por x − 2?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Dividindo por x − 2, o resto é o valor da expressão com x = 2.",
+                      "Com x = 2: x³ = 8 e 2x = 4. Some com o 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4547,8 +5208,29 @@
                     "solution": {
                       "value": 17.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Pelo teorema do resto, P(2)=8+4+5=17."
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "2³ é 2 × 2 × 2 = 8. Você fez 2 × 3."
+                        },
+                        {
+                          "value": -7,
+                          "feedback": "Você usou x = −2. Em x − 2, o valor que zera é x = 2."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é o valor com x = 0. Use x = 2."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Falta somar o 5."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Esse é o valor com x = 1. Use x = 2."
+                        }
+                      ],
+                      "explanation": "O resto é o valor da expressão com x = 2: 2³ + 2 × 2 + 5 = 8 + 4 + 5 = 17."
                     },
                     "representationTools": "math-board"
                   }
@@ -4687,10 +5369,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de x³+3x+6 na divisão por x−2?",
+                    "prompt": "Qual é o resto de x³ + 3x + 6 na divisão por x − 2?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Dividindo por x − 2, o resto é o valor da expressão com x = 2.",
+                      "Com x = 2: x³ = 8 e 3x = 6. Some com o 6."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4700,8 +5382,33 @@
                     "solution": {
                       "value": 20.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Pelo teorema do resto, P(2)=8+6+6=20."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "2³ é 2 × 2 × 2 = 8. Você fez 2 × 3."
+                        },
+                        {
+                          "value": -8,
+                          "feedback": "Você usou x = −2. Em x − 2, o valor que zera é x = 2."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o valor com x = 0. Use x = 2."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "Falta somar o 6."
+                        },
+                        {
+                          "value": 17,
+                          "feedback": "3x é 3 vezes 2. Você somou só o 3."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Esse é o valor com x = 1. Use x = 2."
+                        }
+                      ],
+                      "explanation": "O resto é o valor da expressão com x = 2: 2³ + 3 × 2 + 6 = 8 + 6 + 6 = 20."
                     },
                     "representationTools": "math-board"
                   }
@@ -4840,10 +5547,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de x³+4x+3 na divisão por x−2?",
+                    "prompt": "Qual é o resto de x³ + 4x + 3 na divisão por x − 2?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Dividindo por x − 2, o resto é o valor da expressão com x = 2.",
+                      "Com x = 2: x³ = 8 e 4x = 8. Some com o 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4853,8 +5560,33 @@
                     "solution": {
                       "value": 19.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Pelo teorema do resto, P(2)=8+8+3=19."
+                      "misreads": [
+                        {
+                          "value": 17,
+                          "feedback": "2³ é 2 × 2 × 2 = 8. Você fez 2 × 3."
+                        },
+                        {
+                          "value": -13,
+                          "feedback": "Você usou x = −2. Em x − 2, o valor que zera é x = 2."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é o valor com x = 0. Use x = 2."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Falta somar o 3."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "4x é 4 vezes 2. Você somou só o 4."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Esse é o valor com x = 1. Use x = 2."
+                        }
+                      ],
+                      "explanation": "O resto é o valor da expressão com x = 2: 2³ + 4 × 2 + 3 = 8 + 8 + 3 = 19."
                     },
                     "representationTools": "math-board"
                   }
@@ -4993,10 +5725,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Distribua 6 objetos idênticos entre três caixas identificadas, permitindo caixas vazias. Quantas distribuições existem?",
+                    "prompt": "Você vai guardar 6 bolas iguais em três caixas: A, B e C. Uma caixa pode ficar vazia. De quantas maneiras dá para guardar?",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Deixe a caixa A vazia. De quantos jeitos as 6 bolas ficam em B e C?",
+                      "Com A = 0 são 7 jeitos. Com A = 1 são 6. Continue até A = 6 e some."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5006,8 +5738,29 @@
                     "solution": {
                       "value": 28.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Objetos e dois separadores: escolher duas posições em 8, total 28."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "Você não contou as caixas vazias. Comece com A = 0 e conte de novo."
+                        },
+                        {
+                          "value": 729,
+                          "feedback": "Você tratou as bolas como diferentes. Elas são iguais: só importa quantas ficam em cada caixa."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Você fez 3 × 6. Conte os jeitos com A = 0, depois A = 1, e some."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 são os jeitos com a caixa A vazia. Ela também pode ter bolas."
+                        },
+                        {
+                          "value": 21,
+                          "feedback": "Comece com A = 0: B pode ter de 0 a 6 bolas. São 7 jeitos, e não 6."
+                        }
+                      ],
+                      "explanation": "Com A vazia são 7 jeitos, com 1 bola em A são 6, e assim até 1 jeito. 7 + 6 + 5 + 4 + 3 + 2 + 1 = 28."
                     },
                     "representationTools": "math-board"
                   }
@@ -5146,10 +5899,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Distribua 2 objetos idênticos entre três caixas identificadas, permitindo caixas vazias. Quantas distribuições existem?",
+                    "prompt": "Você vai guardar 2 bolas iguais em três caixas: A, B e C. Uma caixa pode ficar vazia. De quantas maneiras dá para guardar?",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Deixe a caixa A vazia. De quantos jeitos as 2 bolas ficam em B e C?",
+                      "Com A = 0 são 3 jeitos. Com A = 1 são 2. Continue até A = 2 e some."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5159,8 +5912,17 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Objetos e dois separadores: escolher duas posições em 4, total 6."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Você tratou as bolas como diferentes. Elas são iguais: só importa quantas ficam em cada caixa."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 são os jeitos com a caixa A vazia. Ela também pode ter bolas."
+                        }
+                      ],
+                      "explanation": "Com A vazia são 3 jeitos, com 1 bola em A são 2, e assim até 1 jeito. 3 + 2 + 1 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -5299,10 +6061,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Distribua 3 objetos idênticos entre três caixas identificadas, permitindo caixas vazias. Quantas distribuições existem?",
+                    "prompt": "Você vai guardar 3 bolas iguais em três caixas: A, B e C. Uma caixa pode ficar vazia. De quantas maneiras dá para guardar?",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Deixe a caixa A vazia. De quantos jeitos as 3 bolas ficam em B e C?",
+                      "Com A = 0 são 4 jeitos. Com A = 1 são 3. Continue até A = 3 e some."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5312,8 +6074,29 @@
                     "solution": {
                       "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Objetos e dois separadores: escolher duas posições em 5, total 10."
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "Você não contou as caixas vazias. Comece com A = 0 e conte de novo."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "Você tratou as bolas como diferentes. Elas são iguais: só importa quantas ficam em cada caixa."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você fez 3 × 3. Conte os jeitos com A = 0, depois A = 1, e some."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 são os jeitos com a caixa A vazia. Ela também pode ter bolas."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Comece com A = 0: B pode ter de 0 a 3 bolas. São 4 jeitos, e não 3."
+                        }
+                      ],
+                      "explanation": "Com A vazia são 4 jeitos, com 1 bola em A são 3, e assim até 1 jeito. 4 + 3 + 2 + 1 = 10."
                     },
                     "representationTools": "math-board"
                   }

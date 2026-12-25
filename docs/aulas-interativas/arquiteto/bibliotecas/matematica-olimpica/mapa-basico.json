@@ -61,7 +61,7 @@
           }
         ]
       ],
-      "ponte": "Ao trocar 2 e 7 em 274, por que o número aumenta?"
+      "ponte": "No número 274, o 2 e o 7 trocam de lugar e formam 724. Por que o número aumenta?"
     },
     {
       "numero": 2,
@@ -122,7 +122,7 @@
           }
         ]
       ],
-      "ponte": "Ao juntar 16 unidades, o que passa para a casa seguinte?"
+      "ponte": "Você somou as unidades e deu 16. Quanto vai para a casa das dezenas?"
     },
     {
       "numero": 3,
@@ -183,7 +183,7 @@
           }
         ]
       ],
-      "ponte": "Qual decomposição mantém o valor de 32 × 17?"
+      "ponte": "Qual conta dá o mesmo que 32 × 17?"
     },
     {
       "numero": 4,
@@ -268,7 +268,7 @@
           }
         ]
       ],
-      "ponte": "Com 73 pessoas e 12 assentos por van, qual plano funciona?"
+      "ponte": "São 73 pessoas, e cada van leva 12. Quantas vans são precisas?"
     },
     {
       "numero": 5,
@@ -329,7 +329,7 @@
           }
         ]
       ],
-      "ponte": "Qual é o maior tamanho de grupo que divide tanto 18 quanto 24?"
+      "ponte": "Você vai dividir 18 e 24 em grupos do mesmo tamanho, sem sobrar nada. Qual é o maior tamanho possível?"
     },
     {
       "numero": 6,
@@ -390,7 +390,7 @@
           }
         ]
       ],
-      "ponte": "Uma fita de 2 m rende cinco partes iguais. Cada parte mede quanto?"
+      "ponte": "Uma fita de 2 m é cortada em 5 partes iguais. Quanto mede cada parte?"
     },
     {
       "numero": 7,
@@ -451,7 +451,7 @@
           }
         ]
       ],
-      "ponte": "Qual comparação vale para 150% de 80?"
+      "ponte": "Quanto é 150% de 80?"
     },
     {
       "numero": 8,
@@ -512,7 +512,7 @@
           }
         ]
       ],
-      "ponte": "Se uma gráfica cobra uma taxa fixa mais um valor por folha, dobrar as folhas dobra o preço total?"
+      "ponte": "Uma gráfica cobra uma taxa fixa e mais um valor por folha. Se as folhas dobram, o preço total dobra?"
     },
     {
       "numero": 9,
@@ -573,7 +573,7 @@
           }
         ]
       ],
-      "ponte": "Qual veículo vai mais longe com o mesmo combustível?"
+      "ponte": "Qual carro vai mais longe com 1 litro de combustível?"
     },
     {
       "numero": 10,
@@ -634,7 +634,7 @@
           }
         ]
       ],
-      "ponte": "Ao triplicar ambos os lados de uma planta, o que ocorre com a área?"
+      "ponte": "A planta de uma casa tem os dois lados multiplicados por 3. O que acontece com a área?"
     },
     {
       "numero": 11,
@@ -719,7 +719,7 @@
           }
         ]
       ],
-      "ponte": "Uma pessoa afirma que 5 resolve 3x + 1 = 15. Que teste decide?"
+      "ponte": "Dedé diz: “x = 5 resolve 3x + 1 = 15.” Que teste mostra se ele está certo?"
     },
     {
       "numero": 12,
@@ -780,7 +780,7 @@
           }
         ]
       ],
-      "ponte": "Quais valores satisfazem soma 14 e diferença 2?"
+      "ponte": "Quais dois números somam 14 e têm diferença 2?"
     },
     {
       "numero": 13,
@@ -853,7 +853,7 @@
           }
         ]
       ],
-      "ponte": "Uma sequência parte de 7 e cresce de 2 em 2. Quantos saltos levam ao sexto termo?"
+      "ponte": "Uma sequência começa em 7 e sobe de 2 em 2. Quantos passos levam até o 6º número?"
     },
     {
       "numero": 14,
@@ -914,7 +914,7 @@
           }
         ]
       ],
-      "ponte": "Para entrada 3, dobrar e somar 4 dá o mesmo que somar 4 e dobrar?"
+      "ponte": "Comece no 3. Dobrar e depois somar 4 dá o mesmo que somar 4 e depois dobrar?"
     },
     {
       "numero": 15,
@@ -975,7 +975,7 @@
           }
         ]
       ],
-      "ponte": "Em x² − 3x, o que acontece ao trocar 2 por −2?"
+      "ponte": "Em x² − 3x, você troca x = 2 por x = −2. O que acontece com cada parte?"
     },
     {
       "numero": 16,
@@ -1036,7 +1036,7 @@
           }
         ]
       ],
-      "ponte": "Todo múltiplo de 4 é par. Ser par garante ser múltiplo de 4?"
+      "ponte": "Todo múltiplo de 4 é par. Então todo número par é múltiplo de 4?"
     },
     {
       "numero": 17,
@@ -1097,7 +1097,7 @@
           }
         ]
       ],
-      "ponte": "Com 9 peças e 4 caixas, qual é o mínimo garantido na caixa mais cheia?"
+      "ponte": "Você guarda 9 peças em 4 caixas. De qualquer jeito, a caixa mais cheia tem pelo menos quantas?"
     },
     {
       "numero": 18,
@@ -1164,7 +1164,7 @@
           }
         ]
       ],
-      "ponte": "Ao acrescentar uma moldura para 5 símbolos, quantos pares novos surgem?"
+      "ponte": "Cada crachá tem um símbolo e uma moldura. São 5 símbolos. Chega 1 moldura nova. Quantos crachás novos dá para montar?"
     },
     {
       "numero": 19,
@@ -1225,7 +1225,7 @@
           }
         ]
       ],
-      "ponte": "Se as duplas passam a ter líder e vice, o que muda?"
+      "ponte": "Você contou as duplas de uma turma. Agora cada dupla tem líder e vice. O que acontece com a contagem?"
     },
     {
       "numero": 20,
@@ -1286,7 +1286,7 @@
           }
         ]
       ],
-      "ponte": "Uma urna tem 3 peças A e 2 B. Duplicar todas as quantidades muda a chance de A?"
+      "ponte": "Um saco tem 3 fichas A e 2 fichas B. Você dobra as duas quantidades. A chance de tirar A muda?"
     },
     {
       "numero": 21,
@@ -1383,7 +1383,7 @@
           }
         ]
       ],
-      "ponte": "Qual movimento preserva a distância do ponto (3, 2) ao eixo y?"
+      "ponte": "O eixo y é a linha em pé. O ponto (3, 2) anda e continua à mesma distância dela. Para onde ele andou?"
     },
     {
       "numero": 22,
@@ -1480,7 +1480,7 @@
           }
         ]
       ],
-      "ponte": "Uma escada de 5 m alcança uma janela a 4 m de altura. A que distância da parede está o pé?"
+      "ponte": "Uma escada de 5 m encosta na parede a 4 m de altura. A que distância da parede está o pé da escada?"
     },
     {
       "numero": 23,
@@ -1541,7 +1541,7 @@
           }
         ]
       ],
-      "ponte": "Quanto somam os ângulos internos de um pentágono convexo?"
+      "ponte": "Quanto somam os ângulos de dentro de um pentágono, a figura de 5 lados?"
     },
     {
       "numero": 24,
@@ -1614,7 +1614,7 @@
           }
         ]
       ],
-      "ponte": "Qual transformação mantém a área?"
+      "ponte": "Qual mudança deixa a área igual?"
     },
     {
       "numero": 25,
@@ -1693,7 +1693,7 @@
           }
         ]
       ],
-      "ponte": "Dois blocos têm a mesma frente de 3 × 2. Que medida falta para comparar os volumes?"
+      "ponte": "Dois blocos têm a mesma frente: 3 de largura e 2 de altura. Que medida falta para comparar os volumes?"
     }
   ]
 }

@@ -794,7 +794,7 @@
     "id": "91f087a9-449a-55b4-a34d-a6545b2ec460",
     "atividade": "Colorir para provar",
     "etapa": 3,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -808,7 +808,7 @@
     "id": "91f087a9-449a-55b4-a34d-a6545b2ec460",
     "atividade": "Colorir para provar",
     "etapa": 5,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -1158,21 +1158,21 @@
     "id": "f4423b04-f368-54a5-a473-6334adc60fba",
     "atividade": "Intermediário · Desafio 94",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "c4b277f0-7f1b-53a3-87c4-5f9d7a730b9c",
     "atividade": "Intermediário · Desafio 95",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "455b0547-33f5-5864-9f8f-21ef90baf572",
     "atividade": "Intermediário · Desafio 96",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -2110,7 +2110,7 @@
     "id": "0cb011e5-0f89-5d8a-bdf2-eb5ca93b07ed",
     "atividade": "Porcentagem para decidir",
     "etapa": 5,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {

@@ -101,7 +101,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Use um elemento de valor mínimo para construir um argumento que não dependa de testar todos os exemplos. Em qualquer conjunto finito não vazio de inteiros positivos, um dos números não pode ser a soma de dois números do próprio conjunto.",
+                    "prompt": "Um conjunto tem só números inteiros maiores que 0. O menor deles pode ser a soma de dois números do conjunto?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -113,11 +113,11 @@
                       },
                       "activity": {
                         "title": "Escolha um caso extremo",
-                        "prompt": "Use um elemento de valor mínimo para construir um argumento que não dependa de testar todos os exemplos. Em qualquer conjunto finito não vazio de inteiros positivos, um dos números não pode ser a soma de dois números do próprio conjunto.",
+                        "prompt": "Um conjunto tem só números inteiros maiores que 0. O menor deles pode ser a soma de dois números do conjunto?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Seu argumento (revise com a rubrica)"
+                        "answerLabel": "Qual é a sua resposta?"
                       },
                       "initialState": {
                         "kind": "proof",
@@ -133,11 +133,11 @@
                         },
                         "activity": {
                           "title": "Escolha um caso extremo",
-                          "prompt": "Use um elemento de valor mínimo para construir um argumento que não dependa de testar todos os exemplos. Em qualquer conjunto finito não vazio de inteiros positivos, um dos números não pode ser a soma de dois números do próprio conjunto.",
+                          "prompt": "Um conjunto tem só números inteiros, e o menor deles é 3. Você soma dois números do conjunto. Pode usar o mesmo duas vezes. Qual é o menor total possível?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Seu argumento (revise com a rubrica)"
+                          "answerLabel": "Qual é a sua resposta?"
                         },
                         "initialState": {
                           "kind": "proof",
@@ -150,14 +150,12 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Usar que o conjunto é finito e não vazio",
-                        "Usar a positividade",
-                        "Escolher um extremo e justificar a desigualdade"
+                        "Disse que nenhum número do conjunto é menor que o menor.",
+                        "Disse que somar um número maior que 0 aumenta o total."
                       ],
                       "transferRubric": [
-                        "Usar que o conjunto é finito e não vazio",
-                        "Usar a positividade",
-                        "Escolher um extremo e justificar a desigualdade"
+                        "Usei o menor número duas vezes.",
+                        "Comparei o total com o menor número."
                       ]
                     },
                     "provenance": {
@@ -216,7 +214,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Use um elemento de valor mínimo para construir um argumento que não dependa de testar todos os exemplos. Em qualquer conjunto finito não vazio de inteiros positivos, um dos números não pode ser a soma de dois números do próprio conjunto.",
+                    "prompt": "Um conjunto tem só números inteiros maiores que 0. O menor deles pode ser a soma de dois números do conjunto?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -228,11 +226,11 @@
                       },
                       "activity": {
                         "title": "Escolha um caso extremo",
-                        "prompt": "Use um elemento de valor mínimo para construir um argumento que não dependa de testar todos os exemplos. Em qualquer conjunto finito não vazio de inteiros positivos, um dos números não pode ser a soma de dois números do próprio conjunto.",
+                        "prompt": "Um conjunto tem só números inteiros maiores que 0. O menor deles pode ser a soma de dois números do conjunto?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Seu argumento (revise com a rubrica)"
+                        "answerLabel": "Qual é a sua resposta?"
                       },
                       "initialState": {
                         "kind": "proof",
@@ -248,11 +246,11 @@
                         },
                         "activity": {
                           "title": "Escolha um caso extremo",
-                          "prompt": "Use um elemento de valor mínimo para construir um argumento que não dependa de testar todos os exemplos. Em qualquer conjunto finito não vazio de inteiros positivos, um dos números não pode ser a soma de dois números do próprio conjunto.",
+                          "prompt": "Um conjunto tem só números inteiros, e o menor deles é 3. Você soma dois números do conjunto. Pode usar o mesmo duas vezes. Qual é o menor total possível?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Seu argumento (revise com a rubrica)"
+                          "answerLabel": "Qual é a sua resposta?"
                         },
                         "initialState": {
                           "kind": "proof",
@@ -265,14 +263,12 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Usar que o conjunto é finito e não vazio",
-                        "Usar a positividade",
-                        "Escolher um extremo e justificar a desigualdade"
+                        "Disse que nenhum número do conjunto é menor que o menor.",
+                        "Disse que somar um número maior que 0 aumenta o total."
                       ],
                       "transferRubric": [
-                        "Usar que o conjunto é finito e não vazio",
-                        "Usar a positividade",
-                        "Escolher um extremo e justificar a desigualdade"
+                        "Usei o menor número duas vezes.",
+                        "Comparei o total com o menor número."
                       ]
                     },
                     "provenance": {
@@ -433,7 +429,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A implicação P → Q tem sempre o mesmo valor que não Q → não P? Na linha selecionada, responda se essas duas expressões têm o mesmo valor. Compare também com Q → P.",
+                    "prompt": "P é V e Q é F. A frase “P → Q tem o mesmo valor que não Q → não P” é verdadeira ou falsa nessa linha?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -445,11 +441,11 @@
                       },
                       "activity": {
                         "title": "Recíproca e contrapositiva",
-                        "prompt": "A implicação P → Q tem sempre o mesmo valor que não Q → não P? Na linha selecionada, responda se essas duas expressões têm o mesmo valor. Compare também com Q → P.",
+                        "prompt": "P é V e Q é F. A frase “P → Q tem o mesmo valor que não Q → não P” é verdadeira ou falsa nessa linha?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Sua conclusão",
+                        "answerLabel": "Verdadeira ou falsa?",
                         "choices": ["Verdadeiro", "Falso"]
                       },
                       "initialState": {
@@ -467,11 +463,11 @@
                         },
                         "activity": {
                           "title": "Recíproca e contrapositiva",
-                          "prompt": "A implicação P → Q tem sempre o mesmo valor que não Q → não P? Na linha selecionada, responda se essas duas expressões têm o mesmo valor. Compare também com Q → P.",
+                          "prompt": "P é F e Q é V. A frase “P → Q tem o mesmo valor que não Q → não P” é verdadeira ou falsa nessa linha?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Sua conclusão",
+                          "answerLabel": "Verdadeira ou falsa?",
                           "choices": ["Verdadeiro", "Falso"]
                         },
                         "initialState": {
@@ -552,7 +548,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A implicação P → Q tem sempre o mesmo valor que não Q → não P? Na linha selecionada, responda se essas duas expressões têm o mesmo valor. Compare também com Q → P.",
+                    "prompt": "P é V e Q é F. A frase “P → Q tem o mesmo valor que não Q → não P” é verdadeira ou falsa nessa linha?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -564,11 +560,11 @@
                       },
                       "activity": {
                         "title": "Recíproca e contrapositiva",
-                        "prompt": "A implicação P → Q tem sempre o mesmo valor que não Q → não P? Na linha selecionada, responda se essas duas expressões têm o mesmo valor. Compare também com Q → P.",
+                        "prompt": "P é V e Q é F. A frase “P → Q tem o mesmo valor que não Q → não P” é verdadeira ou falsa nessa linha?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Sua conclusão",
+                        "answerLabel": "Verdadeira ou falsa?",
                         "choices": ["Verdadeiro", "Falso"]
                       },
                       "initialState": {
@@ -586,11 +582,11 @@
                         },
                         "activity": {
                           "title": "Recíproca e contrapositiva",
-                          "prompt": "A implicação P → Q tem sempre o mesmo valor que não Q → não P? Na linha selecionada, responda se essas duas expressões têm o mesmo valor. Compare também com Q → P.",
+                          "prompt": "P é F e Q é V. A frase “P → Q tem o mesmo valor que não Q → não P” é verdadeira ou falsa nessa linha?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Sua conclusão",
+                          "answerLabel": "Verdadeira ou falsa?",
                           "choices": ["Verdadeiro", "Falso"]
                         },
                         "initialState": {
@@ -779,7 +775,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize um argumento de impossibilidade. Diferencie uma propriedade preservada de uma lista de tentativas que falharam. Partindo de 2 e somando ou subtraindo 2 a cada passo, é impossível chegar a 7.",
+                    "prompt": "Você está no 2 e só pode somar ou tirar 2. Dá para chegar ao 7?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -791,11 +787,11 @@
                       },
                       "activity": {
                         "title": "Uma propriedade que não muda",
-                        "prompt": "Organize um argumento de impossibilidade. Diferencie uma propriedade preservada de uma lista de tentativas que falharam. Partindo de 2 e somando ou subtraindo 2 a cada passo, é impossível chegar a 7.",
+                        "prompt": "Você está no 2 e só pode somar ou tirar 2. Dá para chegar ao 7?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Seu argumento (revise com a rubrica)"
+                        "answerLabel": "Qual é a sua resposta?"
                       },
                       "initialState": {
                         "kind": "proof",
@@ -811,11 +807,11 @@
                         },
                         "activity": {
                           "title": "Uma propriedade que não muda",
-                          "prompt": "Organize um argumento de impossibilidade. Diferencie uma propriedade preservada de uma lista de tentativas que falharam. Partindo de 4 e somando ou subtraindo 2 a cada passo, é impossível chegar a 9.",
+                          "prompt": "Agora você está no 4 e só pode somar ou tirar 2. Dá para chegar ao 9? Como você sabe, sem testar todos os números?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Seu argumento (revise com a rubrica)"
+                          "answerLabel": "Qual é a sua resposta?"
                         },
                         "initialState": {
                           "kind": "proof",
@@ -828,14 +824,12 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Nomear a propriedade preservada",
-                        "Conferir cada operação permitida",
-                        "Comparar a propriedade do alvo"
+                        "Disse que os números alcançados são sempre pares.",
+                        "Disse que o 7 é ímpar."
                       ],
                       "transferRubric": [
-                        "Nomear a propriedade preservada",
-                        "Conferir cada operação permitida",
-                        "Comparar a propriedade do alvo"
+                        "Disse que somar ou tirar 2 deixa o número par.",
+                        "Disse por que o 9 nunca aparece."
                       ]
                     },
                     "provenance": {
@@ -894,7 +888,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize um argumento de impossibilidade. Diferencie uma propriedade preservada de uma lista de tentativas que falharam. Partindo de 2 e somando ou subtraindo 2 a cada passo, é impossível chegar a 7.",
+                    "prompt": "Você está no 2 e só pode somar ou tirar 2. Dá para chegar ao 7?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -906,11 +900,11 @@
                       },
                       "activity": {
                         "title": "Uma propriedade que não muda",
-                        "prompt": "Organize um argumento de impossibilidade. Diferencie uma propriedade preservada de uma lista de tentativas que falharam. Partindo de 2 e somando ou subtraindo 2 a cada passo, é impossível chegar a 7.",
+                        "prompt": "Você está no 2 e só pode somar ou tirar 2. Dá para chegar ao 7?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Seu argumento (revise com a rubrica)"
+                        "answerLabel": "Qual é a sua resposta?"
                       },
                       "initialState": {
                         "kind": "proof",
@@ -926,11 +920,11 @@
                         },
                         "activity": {
                           "title": "Uma propriedade que não muda",
-                          "prompt": "Organize um argumento de impossibilidade. Diferencie uma propriedade preservada de uma lista de tentativas que falharam. Partindo de 4 e somando ou subtraindo 2 a cada passo, é impossível chegar a 9.",
+                          "prompt": "Agora você está no 4 e só pode somar ou tirar 2. Dá para chegar ao 9? Como você sabe, sem testar todos os números?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Seu argumento (revise com a rubrica)"
+                          "answerLabel": "Qual é a sua resposta?"
                         },
                         "initialState": {
                           "kind": "proof",
@@ -943,14 +937,12 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Nomear a propriedade preservada",
-                        "Conferir cada operação permitida",
-                        "Comparar a propriedade do alvo"
+                        "Disse que os números alcançados são sempre pares.",
+                        "Disse que o 7 é ímpar."
                       ],
                       "transferRubric": [
-                        "Nomear a propriedade preservada",
-                        "Conferir cada operação permitida",
-                        "Comparar a propriedade do alvo"
+                        "Disse que somar ou tirar 2 deixa o número par.",
+                        "Disse por que o 9 nunca aparece."
                       ]
                     },
                     "provenance": {
@@ -1111,7 +1103,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha duas bolas: cores iguais voltam como uma branca; cores diferentes voltam como uma preta. Preveja a cor da última bola. Comece com 2 bolas pretas e 3 brancas.",
+                    "prompt": "Junte duas bolas por vez. Cores iguais viram uma branca. Cores diferentes viram uma preta. Comece com 2 pretas e 3 brancas. Que cor sobra no fim?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -1123,11 +1115,11 @@
                       },
                       "activity": {
                         "title": "Duas bolas entram, uma volta",
-                        "prompt": "Escolha duas bolas: cores iguais voltam como uma branca; cores diferentes voltam como uma preta. Preveja a cor da última bola. Comece com 2 bolas pretas e 3 brancas.",
+                        "prompt": "Junte duas bolas por vez. Cores iguais viram uma branca. Cores diferentes viram uma preta. Comece com 2 pretas e 3 brancas. Que cor sobra no fim?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Seu argumento sobre o processo"
+                        "answerLabel": "Qual é a sua resposta?"
                       },
                       "initialState": {
                         "actions": [],
@@ -1142,11 +1134,11 @@
                         },
                         "activity": {
                           "title": "Duas bolas entram, uma volta",
-                          "prompt": "Escolha duas bolas: cores iguais voltam como uma branca; cores diferentes voltam como uma preta. Preveja a cor da última bola. Comece com 3 bolas pretas e 2 brancas.",
+                          "prompt": "Agora comece com 3 bolas pretas e 2 brancas. Iguais viram branca e diferentes viram preta. Que cor sobra no fim? Por que a ordem das jogadas não muda isso?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Seu argumento sobre o processo"
+                          "answerLabel": "Qual é a sua resposta?"
                         },
                         "initialState": {
                           "actions": [],
@@ -1158,16 +1150,12 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Descrever a operação permitida",
-                        "Provar que cada tipo de operação preserva a propriedade",
-                        "Relacionar o estado inicial ao alvo",
-                        "Distinguir condição necessária de condição suficiente"
+                        "Contei as bolas pretas no começo.",
+                        "Disse como essa quantidade muda em cada jogada."
                       ],
                       "transferRubric": [
-                        "Descrever a operação permitida",
-                        "Provar que cada tipo de operação preserva a propriedade",
-                        "Relacionar o estado inicial ao alvo",
-                        "Distinguir condição necessária de condição suficiente"
+                        "Contei as pretas depois de cada jogada.",
+                        "Disse que elas ficam iguais ou diminuem 2."
                       ]
                     },
                     "provenance": {
@@ -1226,7 +1214,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha duas bolas: cores iguais voltam como uma branca; cores diferentes voltam como uma preta. Preveja a cor da última bola. Estado inicial: -1, -1, 1, 1, 1.",
+                    "prompt": "Junte duas bolas por vez. Cores iguais viram uma branca. Cores diferentes viram uma preta. Comece com 2 pretas e 3 brancas. Que cor sobra no fim?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -1238,11 +1226,11 @@
                       },
                       "activity": {
                         "title": "Duas bolas entram, uma volta",
-                        "prompt": "Escolha duas bolas: cores iguais voltam como uma branca; cores diferentes voltam como uma preta. Preveja a cor da última bola. Estado inicial: -1, -1, 1, 1, 1.",
+                        "prompt": "Junte duas bolas por vez. Cores iguais viram uma branca. Cores diferentes viram uma preta. Comece com 2 pretas e 3 brancas. Que cor sobra no fim?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Seu argumento sobre o processo"
+                        "answerLabel": "Qual é a sua resposta?"
                       },
                       "initialState": {
                         "actions": [],
@@ -1257,11 +1245,11 @@
                         },
                         "activity": {
                           "title": "Duas bolas entram, uma volta",
-                          "prompt": "Escolha duas bolas: cores iguais voltam como uma branca; cores diferentes voltam como uma preta. Preveja a cor da última bola. Estado inicial: -1, -1, -1, 1, 1.",
+                          "prompt": "Agora comece com 3 bolas pretas e 2 brancas. Iguais viram branca e diferentes viram preta. Que cor sobra no fim? Por que a ordem das jogadas não muda isso?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Seu argumento sobre o processo"
+                          "answerLabel": "Qual é a sua resposta?"
                         },
                         "initialState": {
                           "actions": [],
@@ -1273,16 +1261,12 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Descrever a operação permitida",
-                        "Provar que cada tipo de operação preserva a propriedade",
-                        "Relacionar o estado inicial ao alvo",
-                        "Distinguir condição necessária de condição suficiente"
+                        "Contei as bolas pretas no começo.",
+                        "Disse como essa quantidade muda em cada jogada."
                       ],
                       "transferRubric": [
-                        "Descrever a operação permitida",
-                        "Provar que cada tipo de operação preserva a propriedade",
-                        "Relacionar o estado inicial ao alvo",
-                        "Distinguir condição necessária de condição suficiente"
+                        "Contei as pretas depois de cada jogada.",
+                        "Disse que elas ficam iguais ou diminuem 2."
                       ]
                     },
                     "provenance": {
@@ -1449,7 +1433,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha duas cores diferentes que ainda tenham camaleões. Um de cada cor passa para a terceira cor. Investigue a possibilidade de terminar com uma só cor. Há 2 camaleões vermelhos, 3 verdes e 4 azuis.",
+                    "prompt": "Há 2 camaleões vermelhos, 3 verdes e 4 azuis. Quando dois de cores diferentes se encontram, os dois viram da terceira cor. Dá para todos ficarem da mesma cor?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -1461,11 +1445,11 @@
                       },
                       "activity": {
                         "title": "Encontros que trocam as duas cores",
-                        "prompt": "Escolha duas cores diferentes que ainda tenham camaleões. Um de cada cor passa para a terceira cor. Investigue a possibilidade de terminar com uma só cor. Há 2 camaleões vermelhos, 3 verdes e 4 azuis.",
+                        "prompt": "Há 2 camaleões vermelhos, 3 verdes e 4 azuis. Quando dois de cores diferentes se encontram, os dois viram da terceira cor. Dá para todos ficarem da mesma cor?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Seu argumento sobre o processo"
+                        "answerLabel": "Qual é a sua resposta?"
                       },
                       "initialState": {
                         "actions": [],
@@ -1480,11 +1464,11 @@
                         },
                         "activity": {
                           "title": "Encontros que trocam as duas cores",
-                          "prompt": "Escolha duas cores diferentes que ainda tenham camaleões. Um de cada cor passa para a terceira cor. Investigue a possibilidade de terminar com uma só cor. Há 2 camaleões vermelhos, 2 verdes e 5 azuis.",
+                          "prompt": "Agora são 2 camaleões vermelhos, 2 verdes e 5 azuis. Dois de cores diferentes viram da terceira cor. Dá para todos ficarem da mesma cor?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Seu argumento sobre o processo"
+                          "answerLabel": "Qual é a sua resposta?"
                         },
                         "initialState": {
                           "actions": [],
@@ -1496,16 +1480,12 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Descrever a operação permitida",
-                        "Provar que cada tipo de operação preserva a propriedade",
-                        "Relacionar o estado inicial ao alvo",
-                        "Distinguir condição necessária de condição suficiente"
+                        "Disse como muda a diferença entre duas cores.",
+                        "Disse por que nenhuma diferença chega a 0."
                       ],
                       "transferRubric": [
-                        "Descrever a operação permitida",
-                        "Provar que cada tipo de operação preserva a propriedade",
-                        "Relacionar o estado inicial ao alvo",
-                        "Distinguir condição necessária de condição suficiente"
+                        "Achei duas cores com a mesma quantidade.",
+                        "Contei os encontros."
                       ]
                     },
                     "provenance": {
@@ -1564,7 +1544,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha duas cores diferentes que ainda tenham camaleões. Um de cada cor passa para a terceira cor. Investigue a possibilidade de terminar com uma só cor. Estado inicial: 2, 3, 4.",
+                    "prompt": "Há 2 camaleões vermelhos, 3 verdes e 4 azuis. Quando dois de cores diferentes se encontram, os dois viram da terceira cor. Dá para todos ficarem da mesma cor?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -1576,11 +1556,11 @@
                       },
                       "activity": {
                         "title": "Encontros que trocam as duas cores",
-                        "prompt": "Escolha duas cores diferentes que ainda tenham camaleões. Um de cada cor passa para a terceira cor. Investigue a possibilidade de terminar com uma só cor. Estado inicial: 2, 3, 4.",
+                        "prompt": "Há 2 camaleões vermelhos, 3 verdes e 4 azuis. Quando dois de cores diferentes se encontram, os dois viram da terceira cor. Dá para todos ficarem da mesma cor?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Seu argumento sobre o processo"
+                        "answerLabel": "Qual é a sua resposta?"
                       },
                       "initialState": {
                         "actions": [],
@@ -1595,11 +1575,11 @@
                         },
                         "activity": {
                           "title": "Encontros que trocam as duas cores",
-                          "prompt": "Escolha duas cores diferentes que ainda tenham camaleões. Um de cada cor passa para a terceira cor. Investigue a possibilidade de terminar com uma só cor. Estado inicial: 2, 2, 5.",
+                          "prompt": "Agora são 2 camaleões vermelhos, 2 verdes e 5 azuis. Dois de cores diferentes viram da terceira cor. Dá para todos ficarem da mesma cor?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Seu argumento sobre o processo"
+                          "answerLabel": "Qual é a sua resposta?"
                         },
                         "initialState": {
                           "actions": [],
@@ -1611,16 +1591,12 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Descrever a operação permitida",
-                        "Provar que cada tipo de operação preserva a propriedade",
-                        "Relacionar o estado inicial ao alvo",
-                        "Distinguir condição necessária de condição suficiente"
+                        "Disse como muda a diferença entre duas cores.",
+                        "Disse por que nenhuma diferença chega a 0."
                       ],
                       "transferRubric": [
-                        "Descrever a operação permitida",
-                        "Provar que cada tipo de operação preserva a propriedade",
-                        "Relacionar o estado inicial ao alvo",
-                        "Distinguir condição necessária de condição suficiente"
+                        "Achei duas cores com a mesma quantidade.",
+                        "Contei os encontros."
                       ]
                     },
                     "provenance": {
@@ -1787,7 +1763,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha dois copos distintos e vire ambos. Investigue se é possível deixar todos para baixo. Compare a quantidade para cima e sua paridade. São 6 copos: 2 para cima e 4 para baixo.",
+                    "prompt": "Há 6 copos: 2 para cima e 4 para baixo. Em cada jogada, você vira dois copos. Dá para deixar todos para baixo?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -1799,11 +1775,11 @@
                       },
                       "activity": {
                         "title": "Virar exatamente dois copos",
-                        "prompt": "Escolha dois copos distintos e vire ambos. Investigue se é possível deixar todos para baixo. Compare a quantidade para cima e sua paridade. São 6 copos: 2 para cima e 4 para baixo.",
+                        "prompt": "Há 6 copos: 2 para cima e 4 para baixo. Em cada jogada, você vira dois copos. Dá para deixar todos para baixo?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Seu argumento sobre o processo"
+                        "answerLabel": "Qual é a sua resposta?"
                       },
                       "initialState": {
                         "actions": [],
@@ -1818,11 +1794,11 @@
                         },
                         "activity": {
                           "title": "Virar exatamente dois copos",
-                          "prompt": "Escolha dois copos distintos e vire ambos. Investigue se é possível deixar todos para baixo. Compare a quantidade para cima e sua paridade. São 6 copos: 3 para cima e 3 para baixo.",
+                          "prompt": "Agora são 3 copos para cima e 3 para baixo. Em cada jogada, você vira dois. Dá para deixar todos para baixo? Por quê?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Seu argumento sobre o processo"
+                          "answerLabel": "Qual é a sua resposta?"
                         },
                         "initialState": {
                           "actions": [],
@@ -1833,17 +1809,10 @@
                     "solution": {
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
-                      "rubric": [
-                        "Descrever a operação permitida",
-                        "Provar que cada tipo de operação preserva a propriedade",
-                        "Relacionar o estado inicial ao alvo",
-                        "Distinguir condição necessária de condição suficiente"
-                      ],
+                      "rubric": ["Mostrei quais copos virar.", "Contei as jogadas."],
                       "transferRubric": [
-                        "Descrever a operação permitida",
-                        "Provar que cada tipo de operação preserva a propriedade",
-                        "Relacionar o estado inicial ao alvo",
-                        "Distinguir condição necessária de condição suficiente"
+                        "Disse como muda a quantidade de copos para cima.",
+                        "Comparei o 3 do começo com o 0 do fim."
                       ]
                     },
                     "provenance": {
@@ -1902,7 +1871,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha dois copos distintos e vire ambos. Investigue se é possível deixar todos para baixo. Compare a quantidade para cima e sua paridade. Estado inicial: 1, 1, 0, 0, 0, 0.",
+                    "prompt": "Há 6 copos: 2 para cima e 4 para baixo. Em cada jogada, você vira dois copos. Dá para deixar todos para baixo?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -1914,11 +1883,11 @@
                       },
                       "activity": {
                         "title": "Virar exatamente dois copos",
-                        "prompt": "Escolha dois copos distintos e vire ambos. Investigue se é possível deixar todos para baixo. Compare a quantidade para cima e sua paridade. Estado inicial: 1, 1, 0, 0, 0, 0.",
+                        "prompt": "Há 6 copos: 2 para cima e 4 para baixo. Em cada jogada, você vira dois copos. Dá para deixar todos para baixo?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Seu argumento sobre o processo"
+                        "answerLabel": "Qual é a sua resposta?"
                       },
                       "initialState": {
                         "actions": [],
@@ -1933,11 +1902,11 @@
                         },
                         "activity": {
                           "title": "Virar exatamente dois copos",
-                          "prompt": "Escolha dois copos distintos e vire ambos. Investigue se é possível deixar todos para baixo. Compare a quantidade para cima e sua paridade. Estado inicial: 1, 1, 1, 0, 0, 0.",
+                          "prompt": "Agora são 3 copos para cima e 3 para baixo. Em cada jogada, você vira dois. Dá para deixar todos para baixo? Por quê?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Seu argumento sobre o processo"
+                          "answerLabel": "Qual é a sua resposta?"
                         },
                         "initialState": {
                           "actions": [],
@@ -1948,17 +1917,10 @@
                     "solution": {
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
-                      "rubric": [
-                        "Descrever a operação permitida",
-                        "Provar que cada tipo de operação preserva a propriedade",
-                        "Relacionar o estado inicial ao alvo",
-                        "Distinguir condição necessária de condição suficiente"
-                      ],
+                      "rubric": ["Mostrei quais copos virar.", "Contei as jogadas."],
                       "transferRubric": [
-                        "Descrever a operação permitida",
-                        "Provar que cada tipo de operação preserva a propriedade",
-                        "Relacionar o estado inicial ao alvo",
-                        "Distinguir condição necessária de condição suficiente"
+                        "Disse como muda a quantidade de copos para cima.",
+                        "Comparei o 3 do começo com o 0 do fim."
                       ]
                     },
                     "provenance": {
@@ -2125,7 +2087,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Substitua dois números pelo valor absoluto de sua diferença. Investigue a paridade do número final, sem confundir isso com preservar a soma exata. Comece com 1, 2, 3 e 4.",
+                    "prompt": "Escolha dois números e troque os dois pela diferença entre eles. Comece com 1, 2, 3 e 4. O último número é par ou ímpar?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -2137,11 +2099,11 @@
                       },
                       "activity": {
                         "title": "Dois números viram sua diferença",
-                        "prompt": "Substitua dois números pelo valor absoluto de sua diferença. Investigue a paridade do número final, sem confundir isso com preservar a soma exata. Comece com 1, 2, 3 e 4.",
+                        "prompt": "Escolha dois números e troque os dois pela diferença entre eles. Comece com 1, 2, 3 e 4. O último número é par ou ímpar?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Seu argumento sobre o processo"
+                        "answerLabel": "Qual é a sua resposta?"
                       },
                       "initialState": {
                         "actions": [],
@@ -2156,11 +2118,11 @@
                         },
                         "activity": {
                           "title": "Dois números viram sua diferença",
-                          "prompt": "Substitua dois números pelo valor absoluto de sua diferença. Investigue a paridade do número final, sem confundir isso com preservar a soma exata. Comece com 2, 3, 4 e 5.",
+                          "prompt": "Agora comece com 2, 3, 4 e 5. Cada par escolhido vira a diferença dos dois. O último número pode ser 1?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Seu argumento sobre o processo"
+                          "answerLabel": "Qual é a sua resposta?"
                         },
                         "initialState": {
                           "actions": [],
@@ -2172,16 +2134,12 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Descrever a operação permitida",
-                        "Provar que cada tipo de operação preserva a propriedade",
-                        "Relacionar o estado inicial ao alvo",
-                        "Distinguir condição necessária de condição suficiente"
+                        "Disse quanto cada jogada tira da soma.",
+                        "Comparei com a soma do começo."
                       ],
                       "transferRubric": [
-                        "Descrever a operação permitida",
-                        "Provar que cada tipo de operação preserva a propriedade",
-                        "Relacionar o estado inicial ao alvo",
-                        "Distinguir condição necessária de condição suficiente"
+                        "Calculei a soma do começo: 14.",
+                        "Disse que ela continua par."
                       ]
                     },
                     "provenance": {
@@ -2240,7 +2198,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Substitua dois números pelo valor absoluto de sua diferença. Investigue a paridade do número final, sem confundir isso com preservar a soma exata. Estado inicial: 1, 2, 3, 4.",
+                    "prompt": "Escolha dois números e troque os dois pela diferença entre eles. Comece com 1, 2, 3 e 4. O último número é par ou ímpar?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -2252,11 +2210,11 @@
                       },
                       "activity": {
                         "title": "Dois números viram sua diferença",
-                        "prompt": "Substitua dois números pelo valor absoluto de sua diferença. Investigue a paridade do número final, sem confundir isso com preservar a soma exata. Estado inicial: 1, 2, 3, 4.",
+                        "prompt": "Escolha dois números e troque os dois pela diferença entre eles. Comece com 1, 2, 3 e 4. O último número é par ou ímpar?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Seu argumento sobre o processo"
+                        "answerLabel": "Qual é a sua resposta?"
                       },
                       "initialState": {
                         "actions": [],
@@ -2271,11 +2229,11 @@
                         },
                         "activity": {
                           "title": "Dois números viram sua diferença",
-                          "prompt": "Substitua dois números pelo valor absoluto de sua diferença. Investigue a paridade do número final, sem confundir isso com preservar a soma exata. Estado inicial: 2, 3, 4, 5.",
+                          "prompt": "Agora comece com 2, 3, 4 e 5. Cada par escolhido vira a diferença dos dois. O último número pode ser 1?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Seu argumento sobre o processo"
+                          "answerLabel": "Qual é a sua resposta?"
                         },
                         "initialState": {
                           "actions": [],
@@ -2287,16 +2245,12 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Descrever a operação permitida",
-                        "Provar que cada tipo de operação preserva a propriedade",
-                        "Relacionar o estado inicial ao alvo",
-                        "Distinguir condição necessária de condição suficiente"
+                        "Disse quanto cada jogada tira da soma.",
+                        "Comparei com a soma do começo."
                       ],
                       "transferRubric": [
-                        "Descrever a operação permitida",
-                        "Provar que cada tipo de operação preserva a propriedade",
-                        "Relacionar o estado inicial ao alvo",
-                        "Distinguir condição necessária de condição suficiente"
+                        "Calculei a soma do começo: 14.",
+                        "Disse que ela continua par."
                       ]
                     },
                     "provenance": {
@@ -2457,7 +2411,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha dois sinais. Iguais viram + e diferentes viram −. Preveja o último sinal e explique por que a ordem das escolhas não o altera. Comece com − − + + +.",
+                    "prompt": "Junte dois sinais por vez. Iguais viram + e diferentes viram −. Comece com − − + + +. Que sinal sobra no fim?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -2469,11 +2423,11 @@
                       },
                       "activity": {
                         "title": "Trocar dois sinais pelo seu produto",
-                        "prompt": "Escolha dois sinais. Iguais viram + e diferentes viram −. Preveja o último sinal e explique por que a ordem das escolhas não o altera. Comece com − − + + +.",
+                        "prompt": "Junte dois sinais por vez. Iguais viram + e diferentes viram −. Comece com − − + + +. Que sinal sobra no fim?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Seu argumento sobre o processo"
+                        "answerLabel": "Qual é a sua resposta?"
                       },
                       "initialState": {
                         "actions": [],
@@ -2488,11 +2442,11 @@
                         },
                         "activity": {
                           "title": "Trocar dois sinais pelo seu produto",
-                          "prompt": "Escolha dois sinais. Iguais viram + e diferentes viram −. Preveja o último sinal e explique por que a ordem das escolhas não o altera. Comece com − − − + +.",
+                          "prompt": "Agora comece com − − − + +. Iguais viram + e diferentes viram −. Que sinal sobra no fim?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Seu argumento sobre o processo"
+                          "answerLabel": "Qual é a sua resposta?"
                         },
                         "initialState": {
                           "actions": [],
@@ -2504,16 +2458,12 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Descrever a operação permitida",
-                        "Provar que cada tipo de operação preserva a propriedade",
-                        "Relacionar o estado inicial ao alvo",
-                        "Distinguir condição necessária de condição suficiente"
+                        "Contei os sinais de menos no começo.",
+                        "Disse como essa quantidade muda em cada jogada."
                       ],
                       "transferRubric": [
-                        "Descrever a operação permitida",
-                        "Provar que cada tipo de operação preserva a propriedade",
-                        "Relacionar o estado inicial ao alvo",
-                        "Distinguir condição necessária de condição suficiente"
+                        "Contei os sinais de menos no começo.",
+                        "Disse como essa quantidade muda em cada jogada."
                       ]
                     },
                     "provenance": {
@@ -2572,7 +2522,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha dois sinais. Iguais viram + e diferentes viram −. Preveja o último sinal e explique por que a ordem das escolhas não o altera. Estado inicial: -1, -1, 1, 1, 1.",
+                    "prompt": "Junte dois sinais por vez. Iguais viram + e diferentes viram −. Comece com − − + + +. Que sinal sobra no fim?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -2584,11 +2534,11 @@
                       },
                       "activity": {
                         "title": "Trocar dois sinais pelo seu produto",
-                        "prompt": "Escolha dois sinais. Iguais viram + e diferentes viram −. Preveja o último sinal e explique por que a ordem das escolhas não o altera. Estado inicial: -1, -1, 1, 1, 1.",
+                        "prompt": "Junte dois sinais por vez. Iguais viram + e diferentes viram −. Comece com − − + + +. Que sinal sobra no fim?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Seu argumento sobre o processo"
+                        "answerLabel": "Qual é a sua resposta?"
                       },
                       "initialState": {
                         "actions": [],
@@ -2603,11 +2553,11 @@
                         },
                         "activity": {
                           "title": "Trocar dois sinais pelo seu produto",
-                          "prompt": "Escolha dois sinais. Iguais viram + e diferentes viram −. Preveja o último sinal e explique por que a ordem das escolhas não o altera. Estado inicial: -1, -1, -1, 1, 1.",
+                          "prompt": "Agora comece com − − − + +. Iguais viram + e diferentes viram −. Que sinal sobra no fim?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Seu argumento sobre o processo"
+                          "answerLabel": "Qual é a sua resposta?"
                         },
                         "initialState": {
                           "actions": [],
@@ -2619,16 +2569,12 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Descrever a operação permitida",
-                        "Provar que cada tipo de operação preserva a propriedade",
-                        "Relacionar o estado inicial ao alvo",
-                        "Distinguir condição necessária de condição suficiente"
+                        "Contei os sinais de menos no começo.",
+                        "Disse como essa quantidade muda em cada jogada."
                       ],
                       "transferRubric": [
-                        "Descrever a operação permitida",
-                        "Provar que cada tipo de operação preserva a propriedade",
-                        "Relacionar o estado inicial ao alvo",
-                        "Distinguir condição necessária de condição suficiente"
+                        "Contei os sinais de menos no começo.",
+                        "Disse como essa quantidade muda em cada jogada."
                       ]
                     },
                     "provenance": {
@@ -2789,7 +2735,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha dois números e substitua-os pela soma. Investigue o que não muda e preveja o último número. Comece com 1, 2, 3 e 4.",
+                    "prompt": "Escolha dois números e troque os dois pela soma deles. Comece com 1, 2, 3 e 4. Que número sobra no fim?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -2801,11 +2747,11 @@
                       },
                       "activity": {
                         "title": "Apagar dois e escrever a soma",
-                        "prompt": "Escolha dois números e substitua-os pela soma. Investigue o que não muda e preveja o último número. Comece com 1, 2, 3 e 4.",
+                        "prompt": "Escolha dois números e troque os dois pela soma deles. Comece com 1, 2, 3 e 4. Que número sobra no fim?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Seu argumento sobre o processo"
+                        "answerLabel": "Qual é a sua resposta?"
                       },
                       "initialState": {
                         "actions": [],
@@ -2820,11 +2766,11 @@
                         },
                         "activity": {
                           "title": "Apagar dois e escrever a soma",
-                          "prompt": "Escolha dois números e substitua-os pela soma. Investigue o que não muda e preveja o último número. Comece com 2, 3, 4 e 5.",
+                          "prompt": "Agora comece com 2, 3, 4 e 5. Cada par escolhido vira a soma dos dois. Sem jogar, que número sobra no fim?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Seu argumento sobre o processo"
+                          "answerLabel": "Qual é a sua resposta?"
                         },
                         "initialState": {
                           "actions": [],
@@ -2835,17 +2781,10 @@
                     "solution": {
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
-                      "rubric": [
-                        "Descrever a operação permitida",
-                        "Provar que cada tipo de operação preserva a propriedade",
-                        "Relacionar o estado inicial ao alvo",
-                        "Distinguir condição necessária de condição suficiente"
-                      ],
+                      "rubric": ["Disse que o total não muda.", "Calculei o total do começo."],
                       "transferRubric": [
-                        "Descrever a operação permitida",
-                        "Provar que cada tipo de operação preserva a propriedade",
-                        "Relacionar o estado inicial ao alvo",
-                        "Distinguir condição necessária de condição suficiente"
+                        "Disse que o total não muda.",
+                        "Calculei o total do começo."
                       ]
                     },
                     "provenance": {
@@ -2904,7 +2843,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha dois números e substitua-os pela soma. Investigue o que não muda e preveja o último número. Estado inicial: 1, 2, 3, 4.",
+                    "prompt": "Escolha dois números e troque os dois pela soma deles. Comece com 1, 2, 3 e 4. Que número sobra no fim?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -2916,11 +2855,11 @@
                       },
                       "activity": {
                         "title": "Apagar dois e escrever a soma",
-                        "prompt": "Escolha dois números e substitua-os pela soma. Investigue o que não muda e preveja o último número. Estado inicial: 1, 2, 3, 4.",
+                        "prompt": "Escolha dois números e troque os dois pela soma deles. Comece com 1, 2, 3 e 4. Que número sobra no fim?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Seu argumento sobre o processo"
+                        "answerLabel": "Qual é a sua resposta?"
                       },
                       "initialState": {
                         "actions": [],
@@ -2935,11 +2874,11 @@
                         },
                         "activity": {
                           "title": "Apagar dois e escrever a soma",
-                          "prompt": "Escolha dois números e substitua-os pela soma. Investigue o que não muda e preveja o último número. Estado inicial: 2, 3, 4, 5.",
+                          "prompt": "Agora comece com 2, 3, 4 e 5. Cada par escolhido vira a soma dos dois. Sem jogar, que número sobra no fim?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Seu argumento sobre o processo"
+                          "answerLabel": "Qual é a sua resposta?"
                         },
                         "initialState": {
                           "actions": [],
@@ -2950,17 +2889,10 @@
                     "solution": {
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
-                      "rubric": [
-                        "Descrever a operação permitida",
-                        "Provar que cada tipo de operação preserva a propriedade",
-                        "Relacionar o estado inicial ao alvo",
-                        "Distinguir condição necessária de condição suficiente"
-                      ],
+                      "rubric": ["Disse que o total não muda.", "Calculei o total do começo."],
                       "transferRubric": [
-                        "Descrever a operação permitida",
-                        "Provar que cada tipo de operação preserva a propriedade",
-                        "Relacionar o estado inicial ao alvo",
-                        "Distinguir condição necessária de condição suficiente"
+                        "Disse que o total não muda.",
+                        "Calculei o total do começo."
                       ]
                     },
                     "provenance": {
@@ -3127,7 +3059,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Passe de exemplos a uma razão que vale para qualquer inteiro. Organize as etapas e escreva a prova. O produto de dois inteiros consecutivos é sempre par.",
+                    "prompt": "O resultado de um número inteiro vezes o próximo, como 6 × 7, é sempre par?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -3139,11 +3071,11 @@
                       },
                       "activity": {
                         "title": "Uma prova sobre inteiros",
-                        "prompt": "Passe de exemplos a uma razão que vale para qualquer inteiro. Organize as etapas e escreva a prova. O produto de dois inteiros consecutivos é sempre par.",
+                        "prompt": "O resultado de um número inteiro vezes o próximo, como 6 × 7, é sempre par?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Seu argumento (revise com a rubrica)"
+                        "answerLabel": "Qual é a sua resposta?"
                       },
                       "initialState": {
                         "kind": "proof",
@@ -3159,11 +3091,11 @@
                         },
                         "activity": {
                           "title": "Uma prova sobre inteiros",
-                          "prompt": "Passe de exemplos a uma razão que vale para qualquer inteiro. Organize as etapas e escreva a prova. O quadrado de qualquer inteiro ímpar é ímpar.",
+                          "prompt": "Um número ímpar vezes ele mesmo, como 7 × 7, é sempre ímpar?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Seu argumento (revise com a rubrica)"
+                          "answerLabel": "Qual é a sua resposta?"
                         },
                         "initialState": {
                           "kind": "proof",
@@ -3176,14 +3108,12 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Declarar um inteiro arbitrário",
-                        "Cobrir todos os casos do domínio",
-                        "Conectar cada etapa à conclusão"
+                        "Disse que um dos dois números é par.",
+                        "Disse por que isso deixa o resultado par."
                       ],
                       "transferRubric": [
-                        "Declarar um inteiro arbitrário",
-                        "Cobrir todos os casos do domínio",
-                        "Conectar cada etapa à conclusão"
+                        "Escrevi o ímpar como um par mais 1.",
+                        "Disse o que sobra na multiplicação."
                       ]
                     },
                     "provenance": {
@@ -3242,7 +3172,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Passe de exemplos a uma razão que vale para qualquer inteiro. Organize as etapas e escreva a prova. O produto de dois inteiros consecutivos é sempre par.",
+                    "prompt": "O resultado de um número inteiro vezes o próximo, como 6 × 7, é sempre par?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -3254,11 +3184,11 @@
                       },
                       "activity": {
                         "title": "Uma prova sobre inteiros",
-                        "prompt": "Passe de exemplos a uma razão que vale para qualquer inteiro. Organize as etapas e escreva a prova. O produto de dois inteiros consecutivos é sempre par.",
+                        "prompt": "O resultado de um número inteiro vezes o próximo, como 6 × 7, é sempre par?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Seu argumento (revise com a rubrica)"
+                        "answerLabel": "Qual é a sua resposta?"
                       },
                       "initialState": {
                         "kind": "proof",
@@ -3274,11 +3204,11 @@
                         },
                         "activity": {
                           "title": "Uma prova sobre inteiros",
-                          "prompt": "Passe de exemplos a uma razão que vale para qualquer inteiro. Organize as etapas e escreva a prova. O quadrado de qualquer inteiro ímpar é ímpar.",
+                          "prompt": "Um número ímpar vezes ele mesmo, como 7 × 7, é sempre ímpar?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Seu argumento (revise com a rubrica)"
+                          "answerLabel": "Qual é a sua resposta?"
                         },
                         "initialState": {
                           "kind": "proof",
@@ -3291,14 +3221,12 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Declarar um inteiro arbitrário",
-                        "Cobrir todos os casos do domínio",
-                        "Conectar cada etapa à conclusão"
+                        "Disse que um dos dois números é par.",
+                        "Disse por que isso deixa o resultado par."
                       ],
                       "transferRubric": [
-                        "Declarar um inteiro arbitrário",
-                        "Cobrir todos os casos do domínio",
-                        "Conectar cada etapa à conclusão"
+                        "Escrevi o ímpar como um par mais 1.",
+                        "Disse o que sobra na multiplicação."
                       ]
                     },
                     "provenance": {
@@ -3459,7 +3387,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual frase nega “Existe um aluno que resolveu todos os problemas”? O universo de alunos e de problemas não é vazio.",
+                    "prompt": "Dizem: “Existe um aluno que resolveu todos os problemas.” Que frase diz exatamente o contrário?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -3471,11 +3399,11 @@
                       },
                       "activity": {
                         "title": "Negar dois quantificadores",
-                        "prompt": "Qual frase nega “Existe um aluno que resolveu todos os problemas”? O universo de alunos e de problemas não é vazio.",
+                        "prompt": "Dizem: “Existe um aluno que resolveu todos os problemas.” Que frase diz exatamente o contrário?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Sua conclusão",
+                        "answerLabel": "Qual é a certa?",
                         "choices": [
                           "Nenhum aluno resolveu nenhum problema",
                           "Todos resolveram pelo menos um problema",
@@ -3496,11 +3424,11 @@
                         },
                         "activity": {
                           "title": "Negar dois quantificadores",
-                          "prompt": "Qual frase nega “Existe um aluno que resolveu todos os problemas”? O universo de alunos e de problemas não é vazio.",
+                          "prompt": "A frase “Existe um aluno que resolveu todos os problemas” é falsa. O que aconteceu, com certeza?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Sua conclusão",
+                          "answerLabel": "Qual é a certa?",
                           "choices": [
                             "Nenhum aluno resolveu nenhum problema",
                             "Todos resolveram pelo menos um problema",
@@ -3584,7 +3512,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual frase nega “Existe um aluno que resolveu todos os problemas”? O universo de alunos e de problemas não é vazio.",
+                    "prompt": "Dizem: “Existe um aluno que resolveu todos os problemas.” Que frase diz exatamente o contrário?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -3596,11 +3524,11 @@
                       },
                       "activity": {
                         "title": "Negar dois quantificadores",
-                        "prompt": "Qual frase nega “Existe um aluno que resolveu todos os problemas”? O universo de alunos e de problemas não é vazio.",
+                        "prompt": "Dizem: “Existe um aluno que resolveu todos os problemas.” Que frase diz exatamente o contrário?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Sua conclusão",
+                        "answerLabel": "Qual é a certa?",
                         "choices": [
                           "Nenhum aluno resolveu nenhum problema",
                           "Todos resolveram pelo menos um problema",
@@ -3621,11 +3549,11 @@
                         },
                         "activity": {
                           "title": "Negar dois quantificadores",
-                          "prompt": "Qual frase nega “Existe um aluno que resolveu todos os problemas”? O universo de alunos e de problemas não é vazio.",
+                          "prompt": "A frase “Existe um aluno que resolveu todos os problemas” é falsa. O que aconteceu, com certeza?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Sua conclusão",
+                          "answerLabel": "Qual é a certa?",
                           "choices": [
                             "Nenhum aluno resolveu nenhum problema",
                             "Todos resolveram pelo menos um problema",
@@ -3817,7 +3745,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Compare os preços finais informados nas duas ofertas e as quantidades que realmente serão usadas. Qual compra atende à necessidade pelo menor total com frete e perdas?",
+                    "prompt": "Você precisa de 1.600 g de fruta limpa. Uma parte de cada pacote se perde na limpeza, e o frete é pago uma vez só. Que oferta sai mais barata?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -3829,11 +3757,11 @@
                       },
                       "activity": {
                         "title": "O menor percentual pode não ganhar",
-                        "prompt": "Compare os preços finais informados nas duas ofertas e as quantidades que realmente serão usadas. Qual compra atende à necessidade pelo menor total com frete e perdas?",
+                        "prompt": "Você precisa de 1.600 g de fruta limpa. Uma parte de cada pacote se perde na limpeza, e o frete é pago uma vez só. Que oferta sai mais barata?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Oferta mais econômica",
+                        "answerLabel": "Qual sai mais barata?",
                         "choices": ["Oferta A", "Oferta B", "Mesmo custo"],
                         "inputSymbols": []
                       },
@@ -3865,11 +3793,11 @@
                         },
                         "activity": {
                           "title": "O menor percentual pode não ganhar",
-                          "prompt": "Compare os preços finais informados nas duas ofertas e as quantidades que realmente serão usadas. Qual compra atende à necessidade pelo menor total com frete e perdas?",
+                          "prompt": "Você precisa de 2.200 g de fruta limpa. Uma parte de cada pacote se perde na limpeza, e o frete é pago uma vez só. Que oferta sai mais barata?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Oferta mais econômica",
+                          "answerLabel": "Qual sai mais barata?",
                           "choices": ["Oferta A", "Oferta B", "Mesmo custo"],
                           "inputSymbols": []
                         },
@@ -3964,7 +3892,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Compare os preços finais informados nas duas ofertas e as quantidades que realmente serão usadas. Qual compra atende à necessidade pelo menor total com frete e perdas?",
+                    "prompt": "Você precisa de 1.600 g de fruta limpa. Uma parte de cada pacote se perde na limpeza, e o frete é pago uma vez só. Que oferta sai mais barata?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -3976,11 +3904,11 @@
                       },
                       "activity": {
                         "title": "O menor percentual pode não ganhar",
-                        "prompt": "Compare os preços finais informados nas duas ofertas e as quantidades que realmente serão usadas. Qual compra atende à necessidade pelo menor total com frete e perdas?",
+                        "prompt": "Você precisa de 1.600 g de fruta limpa. Uma parte de cada pacote se perde na limpeza, e o frete é pago uma vez só. Que oferta sai mais barata?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Oferta mais econômica",
+                        "answerLabel": "Qual sai mais barata?",
                         "choices": ["Oferta A", "Oferta B", "Mesmo custo"],
                         "inputSymbols": []
                       },
@@ -4012,11 +3940,11 @@
                         },
                         "activity": {
                           "title": "O menor percentual pode não ganhar",
-                          "prompt": "Compare os preços finais informados nas duas ofertas e as quantidades que realmente serão usadas. Qual compra atende à necessidade pelo menor total com frete e perdas?",
+                          "prompt": "Você precisa de 2.200 g de fruta limpa. Uma parte de cada pacote se perde na limpeza, e o frete é pago uma vez só. Que oferta sai mais barata?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Oferta mais econômica",
+                          "answerLabel": "Qual sai mais barata?",
                           "choices": ["Oferta A", "Oferta B", "Mesmo custo"],
                           "inputSymbols": []
                         },
@@ -4219,7 +4147,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Mova o plano de corte paralelo à base. No cone, na pirâmide e no tetraedro, a porcentagem mede a distância do vértice até o plano, como parte da altura. Na esfera, mede a distância do centro ao plano, como parte do raio. Qual é a área da seção?",
+                    "prompt": "Um cilindro tem raio de 3 cm. Um corte paralelo à base forma um círculo. A área dele é __ π cm². Que número vai no espaço?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -4231,11 +4159,11 @@
                       },
                       "activity": {
                         "title": "Cortar paralelamente à base",
-                        "prompt": "Mova o plano de corte paralelo à base. No cone, na pirâmide e no tetraedro, a porcentagem mede a distância do vértice até o plano, como parte da altura. Na esfera, mede a distância do centro ao plano, como parte do raio. Qual é a área da seção?",
+                        "prompt": "Um cilindro tem raio de 3 cm. Um corte paralelo à base forma um círculo. A área dele é __ π cm². Que número vai no espaço?",
                         "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                         "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                         "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
-                        "answerLabel": "Área da seção em cm²",
+                        "answerLabel": "Número antes do π",
                         "answerHint": "Use decimal ou fração. Quando necessário, arredonde para 4 casas decimais.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -4267,11 +4195,11 @@
                         },
                         "activity": {
                           "title": "Cortar paralelamente à base",
-                          "prompt": "Mova o plano de corte paralelo à base. No cone, na pirâmide e no tetraedro, a porcentagem mede a distância do vértice até o plano, como parte da altura. Na esfera, mede a distância do centro ao plano, como parte do raio. Qual é a área da seção?",
+                          "prompt": "Um cone tem raio de 3 cm na base. O corte é paralelo à base e fica na metade da altura. A área do corte é __ π cm². Que número vai no espaço?",
                           "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                           "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                           "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
-                          "answerLabel": "Área da seção em cm²",
+                          "answerLabel": "Número antes do π",
                           "answerHint": "Use decimal ou fração. Quando necessário, arredonde para 4 casas decimais.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -4366,7 +4294,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Mova o plano de corte paralelo à base. No cone, na pirâmide e no tetraedro, a porcentagem mede a distância do vértice até o plano, como parte da altura. Na esfera, mede a distância do centro ao plano, como parte do raio. Qual é a área da seção?",
+                    "prompt": "Um cilindro tem raio de 3 cm. Um corte paralelo à base forma um círculo. A área dele é __ π cm². Que número vai no espaço?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -4378,11 +4306,11 @@
                       },
                       "activity": {
                         "title": "Cortar paralelamente à base",
-                        "prompt": "Mova o plano de corte paralelo à base. No cone, na pirâmide e no tetraedro, a porcentagem mede a distância do vértice até o plano, como parte da altura. Na esfera, mede a distância do centro ao plano, como parte do raio. Qual é a área da seção?",
+                        "prompt": "Um cilindro tem raio de 3 cm. Um corte paralelo à base forma um círculo. A área dele é __ π cm². Que número vai no espaço?",
                         "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                         "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                         "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
-                        "answerLabel": "Área da seção em cm²",
+                        "answerLabel": "Número antes do π",
                         "answerHint": "Use decimal ou fração. Quando necessário, arredonde para 4 casas decimais.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -4414,11 +4342,11 @@
                         },
                         "activity": {
                           "title": "Cortar paralelamente à base",
-                          "prompt": "Mova o plano de corte paralelo à base. No cone, na pirâmide e no tetraedro, a porcentagem mede a distância do vértice até o plano, como parte da altura. Na esfera, mede a distância do centro ao plano, como parte do raio. Qual é a área da seção?",
+                          "prompt": "Um cone tem raio de 3 cm na base. O corte é paralelo à base e fica na metade da altura. A área do corte é __ π cm². Que número vai no espaço?",
                           "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                           "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                           "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
-                          "answerLabel": "Área da seção em cm²",
+                          "answerLabel": "Número antes do π",
                           "answerHint": "Use decimal ou fração. Quando necessário, arredonde para 4 casas decimais.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -4605,10 +4533,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Prove que a soma de três inteiros consecutivos é divisível por três. Depois diga se o produto deles também é divisível por três e por quê.",
+                    "prompt": "Some três números seguidos, como 4 + 5 + 6. O total é sempre múltiplo de 3? E o resultado de 4 × 5 × 6, também?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Compare o total com o número do meio.",
+                      "O primeiro é 1 a menos que o do meio e o último é 1 a mais. Juntos, quanto dá?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -4616,13 +4544,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "A soma é n+(n+1)+(n+2)=3(n+1). Entre três consecutivos há um múltiplo de três, então o produto também é divisível por três.",
+                      "sampleResponse": "Sim, os dois. Na soma, o primeiro tem 1 a menos que o do meio e o último tem 1 a mais: o total é 3 vezes o do meio. Na multiplicação, um dos três é sempre múltiplo de 3.",
                       "rubric": [
-                        "Representa os três consecutivos.",
-                        "Demonstra a soma.",
-                        "Justifica a existência de um fator múltiplo de três."
+                        "Mostrei que a soma é 3 vezes o número do meio.",
+                        "Disse que, em três números seguidos, um é múltiplo de 3."
                       ],
-                      "explanation": "A soma é n+(n+1)+(n+2)=3(n+1). Entre três consecutivos há um múltiplo de três, então o produto também é divisível por três."
+                      "explanation": "Sim, os dois. Na soma, o primeiro tem 1 a menos que o do meio e o último tem 1 a mais: o total é 3 vezes o do meio. Na multiplicação, um dos três é sempre múltiplo de 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -4761,10 +4688,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você tem tiras de 36 e 54 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
+                    "prompt": "Agora as tiras têm 36 cm e 54 cm. Qual é o maior pedaço que corta as duas em partes iguais, sem sobra? Por que um pedaço maior não serve?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quais números dividem 36 sem sobra?",
+                      "São 1, 2, 3, 4, 6, 9, 12, 18 e 36. Qual é o maior que também divide 54?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -4772,13 +4699,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "18 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
+                      "sampleResponse": "É o de 18 cm: 36 ÷ 18 = 2 e 54 ÷ 18 = 3. Maior que 18, só o 36 divide 36. Mas 36 deixa sobra de 18 cm na tira de 54.",
                       "rubric": [
-                        "Traduz ausência de sobra em divisibilidade.",
-                        "Calcula o MDC.",
-                        "Justifica maximalidade."
+                        "Mostrei que 18 divide 36 e 54.",
+                        "Testei o próximo tamanho, 36, e vi a sobra."
                       ],
-                      "explanation": "18 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC."
+                      "explanation": "É o de 18 cm: 36 ÷ 18 = 2 e 54 ÷ 18 = 3. Maior que 18, só o 36 divide 36. Mas 36 deixa sobra de 18 cm na tira de 54."
                     },
                     "representationTools": "math-board"
                   }
@@ -4917,24 +4843,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você tem tiras de 12 e 18 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
+                    "prompt": "Você tem uma tira de 12 cm e outra de 18 cm. Quer cortar as duas em pedaços iguais, sem sobra. Qual é o maior pedaço possível, em cm?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O pedaço precisa dividir o 12 sem sobra. Quais tamanhos servem?",
+                      "Servem 1, 2, 3, 4, 6 e 12. Qual é o maior que também divide 18?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "6 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-                      "rubric": [
-                        "Traduz ausência de sobra em divisibilidade.",
-                        "Calcula o MDC.",
-                        "Justifica maximalidade."
+                      "value": 6,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 corta a primeira tira, mas na de 18 sobram 6 cm."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 serve nas duas tiras. Mas há um pedaço maior."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 serve nas duas tiras. Mas há um pedaço maior."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36 é maior que as tiras. O pedaço precisa caber nelas."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 corta a tira de 18, mas na de 12 sobram 3 cm."
+                        }
                       ],
-                      "explanation": "6 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC."
+                      "explanation": "O 6 divide 12 e 18 sem sobra: 2 pedaços e 3 pedaços. O próximo, 12, deixa sobra no 18."
                     },
                     "representationTools": "math-board"
                   }
@@ -5073,24 +5017,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você tem tiras de 18 e 27 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
+                    "prompt": "Agora as tiras têm 18 cm e 27 cm. Qual é o maior pedaço que corta as duas em partes iguais, sem sobra, em cm?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quais números dividem 18 sem sobra?",
+                      "São 1, 2, 3, 6, 9 e 18. Qual é o maior que também divide 27?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "9 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-                      "rubric": [
-                        "Traduz ausência de sobra em divisibilidade.",
-                        "Calcula o MDC.",
-                        "Justifica maximalidade."
+                      "value": 9,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 serve nas duas tiras. Mas há um pedaço maior."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "18 corta a primeira tira, mas na de 27 sobram 9 cm."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 corta a tira de 18, mas na de 27 sobram 3 cm."
+                        },
+                        {
+                          "value": 54,
+                          "feedback": "54 é maior que as tiras. O pedaço precisa caber nelas."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "27 é maior que a tira de 18."
+                        }
                       ],
-                      "explanation": "9 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC."
+                      "explanation": "O 9 divide 18 e 27 sem sobra: 2 pedaços e 3 pedaços. O 18 deixa sobra no 27."
                     },
                     "representationTools": "math-board"
                   }
@@ -5229,24 +5191,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você tem tiras de 24 e 36 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
+                    "prompt": "Você corta uma tira de 24 cm e outra de 36 cm no maior pedaço que serve nas duas, sem sobra. Quantos pedaços ficam ao todo?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Primeiro ache o maior número que divide 24 e 36.",
+                      "É o 12. Quantos pedaços de 12 cm saem de cada tira?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "12 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-                      "rubric": [
-                        "Traduz ausência de sobra em divisibilidade.",
-                        "Calcula o MDC.",
-                        "Justifica maximalidade."
+                      "value": 5,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 é o tamanho do pedaço, em cm. Quantos pedaços saem das duas tiras?"
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Com 10, os pedaços têm 6 cm. Há um tamanho maior que também serve."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 são os pedaços da tira de 24. Falta a de 36."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 são os pedaços da tira de 36. Falta a de 24."
+                        }
                       ],
-                      "explanation": "12 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC."
+                      "explanation": "O maior pedaço tem 12 cm. 24 ÷ 12 = 2 e 36 ÷ 12 = 3. São 5 pedaços."
                     },
                     "representationTools": "math-board"
                   }
@@ -5385,24 +5361,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um tabuleiro 5×5 alterna duas cores e tem os quatro cantos da mesma cor. Pode ser coberto por dominós 1×2 sem cortar nem sobrepor? Apresente uma razão geral.",
+                    "prompt": "Um tabuleiro 5 × 5 tem 25 casas. Cada dominó cobre 2 casas vizinhas. Dá para cobrir o tabuleiro todo, sem cortar dominós?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Cada dominó cobre 2 casas. Quantas casas 12 dominós cobrem?",
+                      "12 dominós cobrem 24 casas, e 13 cobrem 26. O tabuleiro tem 25."
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-3e139133900eb79f78c47f47",
+                          "label": "Sim, com 12 dominós"
+                        },
+                        {
+                          "id": "opcao-04de33b3382eedee394f378f",
+                          "label": "Sim, com 13 dominós"
+                        },
+                        {
+                          "id": "opcao-17025fe06e0a5b24214407be",
+                          "label": "Não: os dominós não cabem na borda"
+                        },
+                        {
+                          "id": "opcao-d6d86c3e75dad7b641b36451",
+                          "label": "Não: 25 é ímpar, e sobra uma casa"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Não. Há 25 casas, número ímpar, e cada dominó cobre duas. Também há 13 casas de uma cor e 12 da outra, enquanto cada dominó cobre uma de cada.",
-                      "rubric": [
-                        "Apresenta uma obstrução geral.",
-                        "Relaciona cada dominó a duas casas ou às cores.",
-                        "Conclui impossibilidade sem depender de tentativas."
-                      ],
-                      "explanation": "Não. Há 25 casas, número ímpar, e cada dominó cobre duas. Também há 13 casas de uma cor e 12 da outra, enquanto cada dominó cobre uma de cada."
+                      "answerId": "opcao-d6d86c3e75dad7b641b36451",
+                      "feedbackByChoiceId": {
+                        "opcao-3e139133900eb79f78c47f47": "12 dominós cobrem 24 casas. Falta uma.",
+                        "opcao-04de33b3382eedee394f378f": "13 dominós cobrem 26 casas. O tabuleiro só tem 25.",
+                        "opcao-17025fe06e0a5b24214407be": "Eles cabem na borda, deitados ou em pé. Conte as casas cobertas."
+                      },
+                      "explanation": "Cada dominó cobre 2 casas, então o total coberto é sempre par. 25 é ímpar: sempre sobra uma casa."
                     },
                     "representationTools": "math-board"
                   }
@@ -5541,10 +5533,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 4 numa das 6 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+                    "prompt": "Você põe peças em 6 caixas, sem escolher a caixa. Quantas peças garantem que alguma caixa fica com pelo menos 4? Por que uma a menos não garante?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Tente encher as 6 caixas sem nenhuma chegar a 4. Quantas peças cabem?",
+                      "Cabem 3 em cada caixa: 18 peças. E a próxima?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -5552,13 +5544,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "19. Sem 4, cada caixa comporta no máximo 3, total 18. Essa distribuição é possível; acrescentar uma força o objetivo.",
+                      "sampleResponse": "Com 3 peças em cada caixa, cabem 6 × 3 = 18, e nenhuma chega a 4. Por isso 18 não garantem. A 19ª peça faz alguma caixa chegar a 4.",
                       "rubric": [
-                        "Calcula o limite do pior caso.",
-                        "Prova a garantia.",
-                        "Constrói distribuição que falha com uma peça a menos."
+                        "Mostrei como 18 peças ficam sem 4 em nenhuma caixa.",
+                        "Disse o que acontece com a 19ª peça."
                       ],
-                      "explanation": "19. Sem 4, cada caixa comporta no máximo 3, total 18. Essa distribuição é possível; acrescentar uma força o objetivo."
+                      "explanation": "Com 3 peças em cada caixa, cabem 6 × 3 = 18, e nenhuma chega a 4. Por isso 18 não garantem. A 19ª peça faz alguma caixa chegar a 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -5697,24 +5688,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 5 numa das 2 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+                    "prompt": "Agora são só 2 caixas. Quantas peças garantem que alguma caixa fica com pelo menos 5?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Tente encher as 2 caixas sem nenhuma chegar a 5. Quantas peças cabem?",
+                      "Cabem 4 em cada caixa: 8 peças. E a próxima?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "9. Sem 5, cada caixa comporta no máximo 4, total 8. Essa distribuição é possível; acrescentar uma força o objetivo.",
-                      "rubric": [
-                        "Calcula o limite do pior caso.",
-                        "Prova a garantia.",
-                        "Constrói distribuição que falha com uma peça a menos."
+                      "value": 9,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Com 8 peças ainda dá para escapar: 4 em cada caixa."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é 2 × 5, com 5 nas duas caixas. Basta uma caixa com 5."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Com 5 peças, podem cair 3 em uma caixa e 2 na outra."
+                        }
                       ],
-                      "explanation": "9. Sem 5, cada caixa comporta no máximo 4, total 8. Essa distribuição é possível; acrescentar uma força o objetivo."
+                      "explanation": "Com 4 peças em cada caixa, cabem 2 × 4 = 8 sem chegar a 5. A 9ª peça faz alguma caixa chegar a 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -5853,24 +5854,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 6 numa das 3 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+                    "prompt": "Há 15 peças em 3 caixas. Dá para garantir que alguma caixa tem 6 peças ou mais?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Tente espalhar as 15 peças sem nenhuma caixa chegar a 6.",
+                      "Quantas peças cabem em 3 caixas com 5 em cada uma?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-02a83882198dacb024585400",
+                          "label": "Sim: a conta 15 ÷ 3 garante"
+                        },
+                        {
+                          "id": "opcao-9e9edaba0d5f069992ce5a12",
+                          "label": "Sim: uma caixa pode ficar com 15"
+                        },
+                        {
+                          "id": "opcao-f81ab89cdfe21ba5aab038ec",
+                          "label": "Não: podem ficar 5, 5 e 5"
+                        },
+                        {
+                          "id": "opcao-3a118c1e4bbfa972c9b9275d",
+                          "label": "Não: podem ficar 4, 4 e 4"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "16. Sem 6, cada caixa comporta no máximo 5, total 15. Essa distribuição é possível; acrescentar uma força o objetivo.",
-                      "rubric": [
-                        "Calcula o limite do pior caso.",
-                        "Prova a garantia.",
-                        "Constrói distribuição que falha com uma peça a menos."
-                      ],
-                      "explanation": "16. Sem 6, cada caixa comporta no máximo 5, total 15. Essa distribuição é possível; acrescentar uma força o objetivo."
+                      "answerId": "opcao-f81ab89cdfe21ba5aab038ec",
+                      "feedbackByChoiceId": {
+                        "opcao-02a83882198dacb024585400": "15 ÷ 3 = 5. Isso garante alguma caixa com 5 ou mais, e não com 6.",
+                        "opcao-9e9edaba0d5f069992ce5a12": "Pode acontecer, mas não é garantido. Elas também podem se espalhar.",
+                        "opcao-3a118c1e4bbfa972c9b9275d": "4 + 4 + 4 = 12. Assim faltam 3 peças para guardar."
+                      },
+                      "explanation": "Com 5 peças em cada caixa, as 15 cabem e nenhuma chega a 6. Só a 16ª peça daria a garantia."
                     },
                     "representationTools": "math-board"
                   }
@@ -6009,24 +6026,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 3 numa das 4 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+                    "prompt": "Você põe peças em 4 caixas, sem escolher a caixa. Quantas peças garantem que alguma caixa fica com pelo menos 3?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Tente encher as caixas sem nenhuma chegar a 3. Quantas peças cabem?",
+                      "Cabem 2 em cada caixa: 8 peças. E a próxima?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "9. Sem 3, cada caixa comporta no máximo 2, total 8. Essa distribuição é possível; acrescentar uma força o objetivo.",
-                      "rubric": [
-                        "Calcula o limite do pior caso.",
-                        "Prova a garantia.",
-                        "Constrói distribuição que falha com uma peça a menos."
+                      "value": 9,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Com 8 peças ainda dá para escapar: 2 em cada caixa."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é 4 × 3, com 3 em todas as caixas. Basta uma caixa com 3."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Com 3 peças, cada uma pode cair em uma caixa diferente."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 peças garantem só uma caixa com 2."
+                        }
                       ],
-                      "explanation": "9. Sem 3, cada caixa comporta no máximo 2, total 8. Essa distribuição é possível; acrescentar uma força o objetivo."
+                      "explanation": "Com 2 peças em cada caixa, cabem 4 × 2 = 8 sem chegar a 3. A 9ª peça faz alguma caixa chegar a 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -6165,24 +6196,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa escreve x²=36 e conclui que x=6. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.",
+                    "prompt": "Um quadrado tem área de 36 cm². Quanto mede o lado, em cm?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Que número, vezes ele mesmo, dá 36?",
+                      "6 e −6 dão 36. Qual deles pode ser uma medida?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "As soluções reais são 6 e −6. Se x representa comprimento positivo, só 6 é admissível.",
-                      "rubric": [
-                        "Encontra as duas raízes.",
-                        "Confere ambas na equação.",
-                        "Distingue solução algébrica e restrição contextual."
+                      "value": 6,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": -6,
+                          "feedback": "(−6) × (−6) dá 36, mas um lado não pode ter medida negativa."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você dividiu 36 por 4. Isso seria com o contorno. A área é lado vezes lado."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Você dividiu 36 por 2. A área é lado vezes lado."
+                        },
+                        {
+                          "value": 1296,
+                          "feedback": "1.296 é 36². Aqui o quadrado já é 36."
+                        }
                       ],
-                      "explanation": "As soluções reais são 6 e −6. Se x representa comprimento positivo, só 6 é admissível."
+                      "explanation": "6 × 6 = 36. O −6 também resolve x² = 36, mas um lado não pode medir −6 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -6321,24 +6366,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa escreve x²=4 e conclui que x=2. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.",
+                    "prompt": "Que números, multiplicados por eles mesmos, dão 4? Escreva x² = 4 e ache todos os valores de x.",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O 2 serve: 2 × 2 = 4. Mude o sinal no quadro e olhe o resultado.",
+                      "(−2) × (−2) também dá um número positivo. Qual?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-6cf00ffb1603bef29f54a740",
+                          "label": "Só o 2"
+                        },
+                        {
+                          "id": "opcao-b1f4713187c93032c2d36933",
+                          "label": "2 e −2"
+                        },
+                        {
+                          "id": "opcao-8c8c4650bfbe46bfad2a9a3b",
+                          "label": "2 e 4"
+                        },
+                        {
+                          "id": "opcao-d91ccb6a4868df34ec250e89",
+                          "label": "Só o 16"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "As soluções reais são 2 e −2. Se x representa comprimento positivo, só 2 é admissível.",
-                      "rubric": [
-                        "Encontra as duas raízes.",
-                        "Confere ambas na equação.",
-                        "Distingue solução algébrica e restrição contextual."
-                      ],
-                      "explanation": "As soluções reais são 2 e −2. Se x representa comprimento positivo, só 2 é admissível."
+                      "answerId": "opcao-b1f4713187c93032c2d36933",
+                      "feedbackByChoiceId": {
+                        "opcao-6cf00ffb1603bef29f54a740": "Teste −2 no quadro: (−2) × (−2). O resultado é positivo?",
+                        "opcao-d91ccb6a4868df34ec250e89": "16 é 4². Aqui o quadrado já é 4.",
+                        "opcao-8c8c4650bfbe46bfad2a9a3b": "4 × 4 = 16. Procure números que, vezes eles mesmos, dão 4."
+                      },
+                      "explanation": "2 × 2 = 4 e (−2) × (−2) = 4. São dois valores: 2 e −2."
                     },
                     "representationTools": "math-board"
                   }
@@ -6477,24 +6538,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa escreve x²=9 e conclui que x=3. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.",
+                    "prompt": "Um valor que resolve x² = 9 é o 3. Qual é o outro?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O outro número também dá 9 quando multiplicado por ele mesmo.",
+                      "Mude o sinal do 3 no quadro. Quanto dá (−3) × (−3)?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "As soluções reais são 3 e −3. Se x representa comprimento positivo, só 3 é admissível.",
-                      "rubric": [
-                        "Encontra as duas raízes.",
-                        "Confere ambas na equação.",
-                        "Distingue solução algébrica e restrição contextual."
+                      "value": -3,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "O 3 já foi achado. O outro fica do outro lado do zero."
+                        },
+                        {
+                          "value": 81,
+                          "feedback": "81 é 9². Procure um número que, vezes ele mesmo, dá 9."
+                        },
+                        {
+                          "value": -9,
+                          "feedback": "(−9) × (−9) = 81. Procure um número mais perto do zero."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "0 × 0 = 0."
+                        }
                       ],
-                      "explanation": "As soluções reais são 3 e −3. Se x representa comprimento positivo, só 3 é admissível."
+                      "explanation": "3 × 3 = 9 e (−3) × (−3) = 9. O outro valor é −3."
                     },
                     "representationTools": "math-board"
                   }
@@ -6633,10 +6708,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa escreve x²=16 e conclui que x=4. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.",
+                    "prompt": "Que valores de x resolvem x² = 16? Se x for a medida do lado de um quadrado, quais deles servem?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "4 × 4 = 16. E do outro lado do zero, há mais um?",
+                      "O lado de um quadrado pode medir −4?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -6644,13 +6719,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "As soluções reais são 4 e −4. Se x representa comprimento positivo, só 4 é admissível.",
+                      "sampleResponse": "x pode ser 4 ou −4, porque os dois ao quadrado dão 16. Se x é a medida de um lado, só o 4 serve: medida não é negativa.",
                       "rubric": [
-                        "Encontra as duas raízes.",
-                        "Confere ambas na equação.",
-                        "Distingue solução algébrica e restrição contextual."
+                        "Achei os dois valores e conferi os dois.",
+                        "Disse por que só um serve como medida."
                       ],
-                      "explanation": "As soluções reais são 4 e −4. Se x representa comprimento positivo, só 4 é admissível."
+                      "explanation": "x pode ser 4 ou −4, porque os dois ao quadrado dão 16. Se x é a medida de um lado, só o 4 serve: medida não é negativa."
                     },
                     "representationTools": "math-board"
                   }
@@ -6789,24 +6863,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa calculou √(36 + 16) = 6 + 4 = 10. Mostre com uma conta que está errado e, no desenho, o que ela esqueceu.",
-                    "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
-                    ],
-                    "kind": "justification",
+                    "prompt": "Sem calculadora: √(36 + 16) fica entre quais números?",
+                    "hints": ["Quanto é 36 + 16?", "É 52. Entre 7 × 7 = 49 e 8 × 8 = 64."],
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-a7d3138070133277d24f2e81",
+                          "label": "Entre 5 e 6"
+                        },
+                        {
+                          "id": "opcao-aba134e280045a4ccf9a37c1",
+                          "label": "Entre 7 e 8"
+                        },
+                        {
+                          "id": "opcao-307e1b60da0cd27cae82f2e9",
+                          "label": "Entre 8 e 9"
+                        },
+                        {
+                          "id": "opcao-e73eff6343842f19e3ab70e2",
+                          "label": "É 10, porque 6 + 4 = 10"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "36 + 16 = 52, e 10 × 10 = 100. A raiz de 52 é perto de 7,2. No quadrado de lado 10 ainda há dois retângulos de 6 × 4, que ela esqueceu.",
-                      "rubric": [
-                        "Mostrei com uma conta que o resultado está errado.",
-                        "Achei no desenho os dois retângulos que faltavam.",
-                        "Disse que a raiz da soma não é a soma das raízes."
-                      ],
-                      "explanation": "36 + 16 = 52, e 10 × 10 = 100. A raiz de 52 é perto de 7,2. No quadrado de lado 10 ainda há dois retângulos de 6 × 4, que ela esqueceu."
+                      "answerId": "opcao-aba134e280045a4ccf9a37c1",
+                      "feedbackByChoiceId": {
+                        "opcao-e73eff6343842f19e3ab70e2": "10 × 10 = 100, e 36 + 16 = 52. Some primeiro o que está dentro.",
+                        "opcao-a7d3138070133277d24f2e81": "6 × 6 = 36, e 52 é maior que isso.",
+                        "opcao-307e1b60da0cd27cae82f2e9": "8 × 8 = 64, e 52 é menor que isso."
+                      },
+                      "explanation": "36 + 16 = 52. 7 × 7 = 49 é menor e 8 × 8 = 64 é maior. A raiz fica entre 7 e 8, perto de 7,2."
                     },
                     "representationTools": "math-board"
                   }
@@ -6945,24 +7032,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa calculou √(4 + 25) = 2 + 5 = 7. Mostre com uma conta que está errado e, no desenho, o que ela esqueceu.",
+                    "prompt": "Dedé escreveu √(4 + 25) = 2 + 5 = 7. Que conta mostra que ele se enganou?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Se a raiz fosse 7, então 7 × 7 daria 4 + 25. Dá?",
+                      "7 × 7 = 49. E quanto é 4 + 25?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-0cb3630dd2be128474137786",
+                          "label": "2 × 5 = 10, e não 7"
+                        },
+                        {
+                          "id": "opcao-a32bdeabd6c2800394f16a11",
+                          "label": "√4 não é 2"
+                        },
+                        {
+                          "id": "opcao-9c354a27a31f1c169c26a1e4",
+                          "label": "4 + 25 = 29, que é ímpar"
+                        },
+                        {
+                          "id": "opcao-f6327716586b8fc46b062acb",
+                          "label": "7 × 7 = 49, e 4 + 25 = 29"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "4 + 25 = 29, e 7 × 7 = 49. A raiz de 29 é perto de 5,4. No quadrado de lado 7 ainda há dois retângulos de 2 × 5, que ela esqueceu.",
-                      "rubric": [
-                        "Mostrei com uma conta que o resultado está errado.",
-                        "Achei no desenho os dois retângulos que faltavam.",
-                        "Disse que a raiz da soma não é a soma das raízes."
-                      ],
-                      "explanation": "4 + 25 = 29, e 7 × 7 = 49. A raiz de 29 é perto de 5,4. No quadrado de lado 7 ainda há dois retângulos de 2 × 5, que ela esqueceu."
+                      "answerId": "opcao-f6327716586b8fc46b062acb",
+                      "feedbackByChoiceId": {
+                        "opcao-0cb3630dd2be128474137786": "Dedé somou 2 + 5. Essa conta está certa: o engano é outro.",
+                        "opcao-9c354a27a31f1c169c26a1e4": "Ser ímpar não ajuda: a raiz de 25 é 5. Compare 29 com 7 × 7.",
+                        "opcao-a32bdeabd6c2800394f16a11": "√4 é 2, porque 2 × 2 = 4. O engano é outro."
+                      },
+                      "explanation": "Se a raiz fosse 7, o número dentro dela seria 7 × 7 = 49. Mas 4 + 25 = 29. A raiz de 29 é perto de 5,4."
                     },
                     "representationTools": "math-board"
                   }
@@ -7101,10 +7204,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa calculou √(9 + 36) = 3 + 6 = 9. Mostre com uma conta que está errado e, no desenho, o que ela esqueceu.",
+                    "prompt": "Debinha escreveu √(9 + 36) = 3 + 6 = 9. Calcule 9 + 36 e 9 × 9. O que ela esqueceu no desenho?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quanto dá 9 + 36? E 9 × 9?",
+                      "O quadrado de lado 9 é maior que os dois quadrados juntos. Que partes faltam?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -7112,13 +7215,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "9 + 36 = 45, e 9 × 9 = 81. A raiz de 45 é perto de 6,7. No quadrado de lado 9 ainda há dois retângulos de 3 × 6, que ela esqueceu.",
+                      "sampleResponse": "9 + 36 = 45, mas 9 × 9 = 81. No quadrado de lado 9, além dos quadrados de lado 3 e 6, há dois retângulos de 3 × 6. Eles valem 18 + 18 = 36, que é o que falta de 45 até 81.",
                       "rubric": [
-                        "Mostrei com uma conta que o resultado está errado.",
-                        "Achei no desenho os dois retângulos que faltavam.",
-                        "Disse que a raiz da soma não é a soma das raízes."
+                        "Comparei 45 com 81.",
+                        "Achei no desenho os dois retângulos que faltavam."
                       ],
-                      "explanation": "9 + 36 = 45, e 9 × 9 = 81. A raiz de 45 é perto de 6,7. No quadrado de lado 9 ainda há dois retângulos de 3 × 6, que ela esqueceu."
+                      "explanation": "9 + 36 = 45, mas 9 × 9 = 81. No quadrado de lado 9, além dos quadrados de lado 3 e 6, há dois retângulos de 3 × 6. Eles valem 18 + 18 = 36, que é o que falta de 45 até 81."
                     },
                     "representationTools": "math-board"
                   }
@@ -7257,24 +7359,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa calculou √(16 + 9) = 4 + 3 = 7. Mostre com uma conta que está errado e, no desenho, o que ela esqueceu.",
+                    "prompt": "Quanto é √(16 + 9)?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Primeiro faça a conta de dentro da raiz.",
+                      "16 + 9 = 25. Que número, vezes ele mesmo, dá 25?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "16 + 9 = 25, e 7 × 7 = 49. A raiz de 25 é 5. No quadrado de lado 7 ainda há dois retângulos de 4 × 3, que ela esqueceu.",
-                      "rubric": [
-                        "Mostrei com uma conta que o resultado está errado.",
-                        "Achei no desenho os dois retângulos que faltavam.",
-                        "Disse que a raiz da soma não é a soma das raízes."
+                      "value": 5,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "Você somou 4 + 3. Some primeiro os números de dentro: 16 + 9."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 é a conta de dentro. Falta tirar a raiz."
+                        },
+                        {
+                          "value": 12.5,
+                          "feedback": "Você dividiu 25 por 2. A raiz pede um número que, vezes ele mesmo, dá 25."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você fez 4 × 3. Dentro da raiz é 16 + 9."
+                        }
                       ],
-                      "explanation": "16 + 9 = 25, e 7 × 7 = 49. A raiz de 25 é 5. No quadrado de lado 7 ainda há dois retângulos de 4 × 3, que ela esqueceu."
+                      "explanation": "16 + 9 = 25, e 5 × 5 = 25. A raiz é 5. Repare: 4 + 3 = 7 não serve, porque 7 × 7 = 49."
                     },
                     "representationTools": "math-board"
                   }
@@ -7413,10 +7529,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um triângulo, o ângulo externo num vértice é igual à soma dos dois internos não adjacentes. Prove essa relação.",
+                    "prompt": "Em um triângulo, os ângulos em A e B medem 50° e 60°. O lado BC continua para fora depois de C. Quanto mede o ângulo externo, o de fora? Por que ele é sempre A + B?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Os três ângulos de dentro somam 180°. Quanto mede o de dentro em C?",
+                      "O de dentro mede 70°. Com o de fora, ele forma meia-volta: 180°."
                     ],
                     "kind": "justification",
                     "config": {
@@ -7424,13 +7540,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "O externo e o interno adjacente somam 180°. Os três internos também somam 180°. Subtrair o adjacente nas duas expressões deixa a soma dos outros dois.",
+                      "sampleResponse": "O ângulo de dentro em C mede 180 − 50 − 60 = 70°. O de fora completa 180°: 180 − 70 = 110°, que é 50 + 60. Isso vale sempre: os dois casos completam o mesmo ângulo C até 180°.",
                       "rubric": [
-                        "Usa suplementares.",
-                        "Usa a soma interna do triângulo.",
-                        "Relaciona as duas igualdades."
+                        "Usei a soma dos três ângulos de dentro.",
+                        "Disse que o ângulo de dentro e o de fora em C somam 180°."
                       ],
-                      "explanation": "O externo e o interno adjacente somam 180°. Os três internos também somam 180°. Subtrair o adjacente nas duas expressões deixa a soma dos outros dois."
+                      "explanation": "O ângulo de dentro em C mede 180 − 50 − 60 = 70°. O de fora completa 180°: 180 − 70 = 110°, que é 50 + 60. Isso vale sempre: os dois casos completam o mesmo ângulo C até 180°."
                     },
                     "representationTools": "math-board"
                   }
@@ -7569,10 +7684,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quais destes trios de lados formam um triângulo retângulo: 5, 7 e 9; 6, 8 e 10; 9, 12 e 15? Como a conta mostra?",
+                    "prompt": "Três trios de medidas: 5, 7 e 9; 6, 8 e 10; 9, 12 e 15. Em quais deles o triângulo tem um ângulo reto? Mostre com contas.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Em cada trio, some os quadrados dos dois menores. Compare com o quadrado do maior.",
+                      "No primeiro: 5² + 7² = 74 e 9² = 81. Não são iguais. Faça os outros dois."
                     ],
                     "kind": "justification",
                     "config": {
@@ -7580,13 +7695,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "5² + 7² = 74 e 9² = 81: não forma. 6² + 8² = 100 e 10² = 100: forma. 9² + 12² = 225 e 15² = 225: forma. Se as duas contas são iguais, o maior lado fica em frente a um ângulo reto.",
+                      "sampleResponse": "5² + 7² = 74 e 9² = 81: não tem. 6² + 8² = 100 e 10² = 100: tem. 9² + 12² = 225 e 15² = 225: tem. São 2 trios.",
                       "rubric": [
-                        "Achei o maior lado de cada trio.",
-                        "Comparei a soma dos dois quadrados menores com o quadrado maior.",
-                        "Usei a conta, e não a aparência do desenho."
+                        "Fiz a conta dos quadrados nos três trios.",
+                        "Disse quais trios têm as duas contas iguais."
                       ],
-                      "explanation": "5² + 7² = 74 e 9² = 81: não forma. 6² + 8² = 100 e 10² = 100: forma. 9² + 12² = 225 e 15² = 225: forma. Se as duas contas são iguais, o maior lado fica em frente a um ângulo reto."
+                      "explanation": "5² + 7² = 74 e 9² = 81: não tem. 6² + 8² = 100 e 10² = 100: tem. 9² + 12² = 225 e 15² = 225: tem. São 2 trios."
                     },
                     "representationTools": "math-board"
                   }
@@ -7725,10 +7839,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O raio de um círculo dobra. Compare o comprimento da circunferência e a área e explique por que os fatores são diferentes.",
+                    "prompt": "O raio de um círculo passa de 3 cm para 6 cm. A circunferência (o contorno) fica quantas vezes maior? E a área? Por que os dois números são diferentes?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O contorno é 2 × π × raio. Com raio 3, ele é 6π. E com raio 6?",
+                      "O contorno usa o raio uma vez. A área usa o raio vezes o raio."
                     ],
                     "kind": "justification",
                     "config": {
@@ -7736,13 +7850,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Comprimento dobra: 2π·2r=2(2πr). Área quadruplica: π(2r)²=4πr².",
+                      "sampleResponse": "O contorno é 2 × π × raio: ele dobra. A área é π × raio × raio: 2 × 2 = 4 vezes maior. O contorno mede uma linha, e a área mede uma superfície.",
                       "rubric": [
-                        "Usa as duas relações corretas.",
-                        "Identifica fator linear e quadrático.",
-                        "Distingue as grandezas e unidades."
+                        "Mostrei que o contorno usa o raio uma vez.",
+                        "Mostrei que a área usa o raio duas vezes."
                       ],
-                      "explanation": "Comprimento dobra: 2π·2r=2(2πr). Área quadruplica: π(2r)²=4πr²."
+                      "explanation": "O contorno é 2 × π × raio: ele dobra. A área é π × raio × raio: 2 × 2 = 4 vezes maior. O contorno mede uma linha, e a área mede uma superfície."
                     },
                     "representationTools": "math-board"
                   }
@@ -7881,24 +7994,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Os pontos A=(0,0), B=(4,0), C=(4,3) formam um triângulo. Encontre o ponto médio de AC e explique por que ele equidista dos três vértices.",
+                    "prompt": "Os pontos A (0, 0), B (4, 0) e C (4, 3) formam um triângulo. O ponto médio M fica bem no meio de AC. Qual é a distância de M até B?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O meio de AC é (2; 1,5). Leve o marcador até lá.",
+                      "De M até B, anda 2 para a direita e 1,5 para baixo. Faça 2 × 2 + 1,5 × 1,5."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "M=(2; 1,5), onde 1,5 é a coordenada vertical. MA=MC=2,5; MB também é raiz de 2²+1,5²=2,5. É o ponto médio da hipotenusa de um triângulo retângulo.",
-                      "rubric": [
-                        "Calcula o ponto médio.",
-                        "Compara as três distâncias.",
-                        "Explica a relação geométrica ou algébrica."
+                      "value": 2.5,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 é o lado AC inteiro. M fica no meio dele."
+                        },
+                        {
+                          "value": 3.5,
+                          "feedback": "Você somou 2 + 1,5. Esse é o caminho pela malha, e a distância é em linha reta."
+                        },
+                        {
+                          "value": 6.25,
+                          "feedback": "6,25 é o quadrado da distância. Falta tirar a raiz."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 é só quanto anda para a direita. Também anda 1,5 para baixo."
+                        }
                       ],
-                      "explanation": "M=(2; 1,5), onde 1,5 é a coordenada vertical. MA=MC=2,5; MB também é raiz de 2²+1,5²=2,5. É o ponto médio da hipotenusa de um triângulo retângulo."
+                      "explanation": "M é (2; 1,5). Até B são 2 para a direita e 1,5 para baixo: 4 + 2,25 = 6,25, e 2,5 × 2,5 = 6,25. M fica a 2,5 dos três vértices."
                     },
                     "representationTools": "math-board"
                   }

@@ -284,7 +284,7 @@
           }
         ]
       ],
-      "ponte": "Três passos para a direita e um para cima formam quantos caminhos mínimos?"
+      "ponte": "Um caminho tem 3 passos para a direita e 1 para cima. Quantos caminhos diferentes há?"
     },
     {
       "numero": 3,
@@ -453,7 +453,7 @@
           }
         ]
       ],
-      "ponte": "Numa urna com duas A e duas B, tirar uma A e deixá-la fora muda a chance de outra A?"
+      "ponte": "Um saco tem duas fichas A e duas B. Você tira uma A e deixa fora. A chance de sair outra A muda?"
     },
     {
       "numero": 4,
@@ -640,7 +640,7 @@
           }
         ]
       ],
-      "ponte": "Se todo A é B, um objeto B é necessariamente A?"
+      "ponte": "Todo quadrado é um retângulo. Todo retângulo é um quadrado?"
     },
     {
       "numero": 5,
@@ -821,7 +821,7 @@
           }
         ]
       ],
-      "ponte": "Retirar ou adicionar 4 a um número ímpar pode torná-lo par?"
+      "ponte": "Você tem um número ímpar e soma ou tira 4. Ele pode virar par?"
     },
     {
       "numero": 6,
@@ -972,7 +972,7 @@
           }
         ]
       ],
-      "ponte": "Se n deixa resto 3 por 5, qual é o resto de 2n?"
+      "ponte": "Um número deixa resto 3 na divisão por 5. O dobro dele deixa que resto?"
     },
     {
       "numero": 7,
@@ -1129,7 +1129,7 @@
           }
         ]
       ],
-      "ponte": "Dois sinais tocam juntos agora e se repetem a cada 6 e 10 segundos. Quando se reencontram?"
+      "ponte": "Dois sinais tocam juntos agora. Um toca a cada 6 segundos e o outro, a cada 10. Quando tocam juntos de novo?"
     },
     {
       "numero": 8,
@@ -1262,7 +1262,7 @@
           }
         ]
       ],
-      "ponte": "Qual conta confere a diferença entre 700 e 386?"
+      "ponte": "700 − 386 deu 314. Que conta mostra se está certo?"
     },
     {
       "numero": 9,
@@ -1401,7 +1401,7 @@
           }
         ]
       ],
-      "ponte": "A máquina dobra e soma 3. Qual entrada gera 17?"
+      "ponte": "Uma máquina dobra o número e soma 3. Saiu 17. Que número entrou?"
     },
     {
       "numero": 10,
@@ -1703,7 +1703,7 @@
           }
         ]
       ],
-      "ponte": "Uma taxa subiu de 20% para 30%. Qual foi a variação relativa?"
+      "ponte": "Uma taxa foi de 20% para 30%. De quantos por cento foi o aumento?"
     },
     {
       "numero": 12,
@@ -1860,7 +1860,7 @@
           }
         ]
       ],
-      "ponte": "Após subir 25% e cair 20%, o preço fica como?"
+      "ponte": "Um preço sobe 25% e depois cai 20%. Como ele fica?"
     },
     {
       "numero": 13,
@@ -2017,7 +2017,7 @@
           }
         ]
       ],
-      "ponte": "Com 20% de desconto, uma peça custa R$ 64. Qual era o preço?"
+      "ponte": "Com 20% de desconto, uma peça custa R$ 64. Quanto custava antes?"
     },
     {
       "numero": 14,
@@ -2174,7 +2174,7 @@
           }
         ]
       ],
-      "ponte": "Na escala 1 para 500, quantos metros representam 4 cm?"
+      "ponte": "Um mapa tem escala 1 : 500. Cada 1 cm vale 500 cm. Quantos metros são 4 cm do mapa?"
     },
     {
       "numero": 15,
@@ -2295,7 +2295,7 @@
           }
         ]
       ],
-      "ponte": "Três bombas iguais esvaziam um tanque em 8 horas. Sem entrada de água, quanto tempo levariam 6 bombas iguais?"
+      "ponte": "3 bombas iguais esvaziam um tanque em 8 horas. Quanto tempo levam 6 bombas iguais?"
     },
     {
       "numero": 16,
@@ -2416,7 +2416,7 @@
           }
         ]
       ],
-      "ponte": "Como retirar o 4 em 3x + 4 = 16 sem alterar a igualdade?"
+      "ponte": "Como tirar o 4 de 3x + 4 = 16 sem estragar a igualdade?"
     },
     {
       "numero": 17,
@@ -2609,7 +2609,7 @@
           }
         ]
       ],
-      "ponte": "Qual par tem soma 17 e diferença 5?"
+      "ponte": "Quais números somam 17 e têm diferença 5?"
     },
     {
       "numero": 18,
@@ -2730,7 +2730,7 @@
           }
         ]
       ],
-      "ponte": "De (1, 1) até (4, 5), andando só pela malha, quantos passos mínimos?"
+      "ponte": "Você anda pela malha de (1, 1) até (4, 5). Quantas casas tem o caminho mais curto?"
     },
     {
       "numero": 19,
@@ -2875,7 +2875,7 @@
           }
         ]
       ],
-      "ponte": "Qual é a distância em linha reta de (0, 0) a (6, 8)?"
+      "ponte": "Qual é a distância em linha reta de (0, 0) até (6, 8)?"
     },
     {
       "numero": 20,
@@ -3032,7 +3032,7 @@
           }
         ]
       ],
-      "ponte": "Uma figura é refletida e depois ampliada, dobrando todas as medidas lineares. Por quanto sua área foi multiplicada?"
+      "ponte": "Uma figura olha para um espelho. Depois, todos os lados dela dobram. A área final é quantas vezes a do começo?"
     },
     {
       "numero": 21,
@@ -3165,7 +3165,7 @@
           }
         ]
       ],
-      "ponte": "Um poste de 4 m projeta 3 m de sombra. Na mesma hora e no mesmo terreno plano, uma árvore vertical projeta uma sombra de 9 m. Qual é a altura dela?"
+      "ponte": "Um poste de 4 m faz uma sombra de 3 m. Na mesma hora, uma árvore faz sombra de 9 m. Que altura ela tem?"
     },
     {
       "numero": 22,
@@ -3358,7 +3358,7 @@
           }
         ]
       ],
-      "ponte": "Um triângulo de lados 6, 8 e 11 é retângulo?"
+      "ponte": "Um triângulo tem lados 6, 8 e 11. Ele é retângulo?"
     },
     {
       "numero": 23,
@@ -3521,7 +3521,7 @@
           }
         ]
       ],
-      "ponte": "Qual é a área de um triângulo com base 12 e altura 7?"
+      "ponte": "Qual é a área de um triângulo de base 12 e altura 7?"
     },
     {
       "numero": 24,
@@ -3606,7 +3606,7 @@
           }
         ]
       ],
-      "ponte": "Qual fração do círculo ocupa um setor de 120°?"
+      "ponte": "Um setor é uma fatia do círculo. Que parte do círculo é um setor de 120°?"
     },
     {
       "numero": 25,
@@ -3709,7 +3709,7 @@
           }
         ]
       ],
-      "ponte": "Blocos com a mesma vista frontal têm sempre o mesmo volume?"
+      "ponte": "Duas construções são iguais de frente. Elas têm sempre a mesma quantidade de cubos?"
     }
   ]
 }

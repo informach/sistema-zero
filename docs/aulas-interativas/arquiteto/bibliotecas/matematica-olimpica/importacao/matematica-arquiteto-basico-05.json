@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 3 linhas e 6 colunas de quadradinhos unitários. Qual é a área?",
+                    "prompt": "Um retângulo tem 3 fileiras com 6 quadradinhos em cada uma. Quantos quadradinhos cobrem ele todo?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Uma fileira tem 6 quadradinhos. E 2 fileiras?",
+                      "Conte 6 uma vez para cada uma das 3 fileiras."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -98,14 +98,27 @@
                     "solution": {
                       "value": 18.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×6=18 unidades quadradas."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Você somou 3 + 6. Cada uma das 3 fileiras tem 6."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Faltou uma fileira."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Você contou uma fileira a mais."
+                        }
+                      ],
+                      "explanation": "3 fileiras de 6: 3 × 6 = 18 quadradinhos. Essa é a área."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem 3 linhas e 6 colunas de quadradinhos unitários. Qual é a área?",
+                      "description": "Um retângulo tem 3 fileiras com 6 quadradinhos em cada uma. Quantos quadradinhos cobrem ele todo?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -391,10 +404,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 4 linhas e 3 colunas de quadradinhos unitários. Qual é a área?",
+                    "prompt": "Um retângulo tem 4 fileiras com 3 quadradinhos em cada uma. Quantos quadradinhos cobrem ele todo?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Uma fileira tem 3 quadradinhos. E 2 fileiras?",
+                      "Conte 3 uma vez para cada uma das 4 fileiras."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -404,14 +417,31 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4×3=12 unidades quadradas."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "Você somou 4 + 3. Cada uma das 4 fileiras tem 3."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "Esse é o tamanho do contorno. A pergunta é quantos quadradinhos há dentro."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Faltou uma fileira."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Você contou uma fileira a mais."
+                        }
+                      ],
+                      "explanation": "4 fileiras de 3: 4 × 3 = 12 quadradinhos. Essa é a área."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem 4 linhas e 3 colunas de quadradinhos unitários. Qual é a área?",
+                      "description": "Um retângulo tem 4 fileiras com 3 quadradinhos em cada uma. Quantos quadradinhos cobrem ele todo?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -649,10 +679,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco tem 6 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+                    "prompt": "Um bloco cheio tem 6 cubinhos de comprimento, 2 de largura e 2 de altura. Quantos cubinhos são?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos cubinhos há na camada de baixo? Faça 6 × 2.",
+                      "A camada de baixo tem 12. Há outra igual em cima."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -662,14 +692,31 @@
                     "solution": {
                       "value": 24.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São duas camadas com 12 cubos: 24."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 são de uma camada só. Há outra em cima."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você somou 6 + 2 + 2. Conte uma camada e depois a outra."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Alguns cubinhos ficam escondidos atrás. Conte por camadas."
+                        },
+                        {
+                          "value": 56,
+                          "feedback": "Você contou os quadradinhos de fora. Conte os cubinhos."
+                        }
+                      ],
+                      "explanation": "Cada camada tem 6 × 2 = 12 cubinhos. São 2 camadas: 24."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Um bloco tem 6 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+                      "description": "Um bloco cheio tem 6 cubinhos de comprimento, 2 de largura e 2 de altura. Quantos cubinhos são?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -850,10 +897,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco tem 2 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+                    "prompt": "Um bloco cheio tem 2 cubinhos de comprimento, 2 de largura e 2 de altura. Quantos cubinhos são?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos cubinhos há na camada de baixo? Faça 2 × 2.",
+                      "A camada de baixo tem 4. Há outra igual em cima."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -863,14 +910,27 @@
                     "solution": {
                       "value": 8.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São duas camadas com 4 cubos: 8."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 são de uma camada só. Há outra em cima."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você somou 2 + 2 + 2. Conte uma camada e depois a outra."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Você contou os quadradinhos de fora. Conte os cubinhos."
+                        }
+                      ],
+                      "explanation": "Cada camada tem 2 × 2 = 4 cubinhos. São 2 camadas: 8."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Um bloco tem 2 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+                      "description": "Um bloco cheio tem 2 cubinhos de comprimento, 2 de largura e 2 de altura. Quantos cubinhos são?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -1051,10 +1111,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco tem 3 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+                    "prompt": "Um bloco cheio tem 3 cubinhos de comprimento, 2 de largura e 2 de altura. Quantos cubinhos são?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos cubinhos há na camada de baixo? Faça 3 × 2.",
+                      "A camada de baixo tem 6. Há outra igual em cima."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1064,14 +1124,31 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São duas camadas com 6 cubos: 12."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 são de uma camada só. Há outra em cima."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você somou 3 + 2 + 2. Conte uma camada e depois a outra."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Alguns cubinhos ficam escondidos atrás. Conte por camadas."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "Você contou os quadradinhos de fora. Conte os cubinhos."
+                        }
+                      ],
+                      "explanation": "Cada camada tem 3 × 2 = 6 cubinhos. São 2 camadas: 12."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Um bloco tem 3 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+                      "description": "Um bloco cheio tem 3 cubinhos de comprimento, 2 de largura e 2 de altura. Quantos cubinhos são?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -1252,10 +1329,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco tem 4 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+                    "prompt": "Um bloco cheio tem 4 cubinhos de comprimento, 2 de largura e 2 de altura. Quantos cubinhos são?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos cubinhos há na camada de baixo? Faça 4 × 2.",
+                      "A camada de baixo tem 8. Há outra igual em cima."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1265,14 +1342,27 @@
                     "solution": {
                       "value": 16.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São duas camadas com 8 cubos: 16."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 são de uma camada só. Há outra em cima."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Alguns cubinhos ficam escondidos atrás. Conte por camadas."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "Você contou os quadradinhos de fora. Conte os cubinhos."
+                        }
+                      ],
+                      "explanation": "Cada camada tem 4 × 2 = 8 cubinhos. São 2 camadas: 16."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Um bloco tem 4 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+                      "description": "Um bloco cheio tem 4 cubinhos de comprimento, 2 de largura e 2 de altura. Quantos cubinhos são?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -1453,10 +1543,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo tem 10 participantes; 6 usam somente A e os demais somente B. Quantos usam B?",
+                    "prompt": "Um grupo tem 10 pessoas. 6 só usam A, e as outras só usam B. Quantas usam B?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ninguém usa os dois. Quem não usa A usa o quê?",
+                      "Tire as 6 que usam A das 10 pessoas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1466,8 +1556,21 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "10−6=4."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é quem usa A. A pergunta é sobre B."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Você somou. As 6 que usam A já estão dentro das 10."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é o grupo todo. Uma parte usa A."
+                        }
+                      ],
+                      "explanation": "Quem não usa A usa B: 10 − 6 = 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -1606,10 +1709,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo tem 7 participantes; 2 usam somente A e os demais somente B. Quantos usam B?",
+                    "prompt": "Um grupo tem 7 pessoas. 2 só usam A, e as outras só usam B. Quantas usam B?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ninguém usa os dois. Quem não usa A usa o quê?",
+                      "Tire as 2 que usam A das 7 pessoas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1619,8 +1722,21 @@
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "7−2=5."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "2 é quem usa A. A pergunta é sobre B."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você somou. As 2 que usam A já estão dentro das 7."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é o grupo todo. Uma parte usa A."
+                        }
+                      ],
+                      "explanation": "Quem não usa A usa B: 7 − 2 = 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -1759,10 +1875,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo tem 9 participantes; 3 usam somente A e os demais somente B. Quantos usam B?",
+                    "prompt": "Um grupo tem 9 pessoas. 3 só usam A, e as outras só usam B. Quantas usam B?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ninguém usa os dois. Quem não usa A usa o quê?",
+                      "Tire as 3 que usam A das 9 pessoas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1772,8 +1888,21 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "9−3=6."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 é quem usa A. A pergunta é sobre B."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você somou. As 3 que usam A já estão dentro das 9."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é o grupo todo. Uma parte usa A."
+                        }
+                      ],
+                      "explanation": "Quem não usa A usa B: 9 − 3 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -1912,10 +2041,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo tem 7 participantes; 4 usam somente A e os demais somente B. Quantos usam B?",
+                    "prompt": "Um grupo tem 7 pessoas. 4 só usam A, e as outras só usam B. Quantas usam B?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ninguém usa os dois. Quem não usa A usa o quê?",
+                      "Tire as 4 que usam A das 7 pessoas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1925,8 +2054,21 @@
                     "solution": {
                       "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "7−4=3."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é quem usa A. A pergunta é sobre B."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Você somou. As 4 que usam A já estão dentro das 7."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é o grupo todo. Uma parte usa A."
+                        }
+                      ],
+                      "explanation": "Quem não usa A usa B: 7 − 4 = 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -2065,10 +2207,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 6 caixas com 4 peças em cada. Quantas peças há ao todo?",
+                    "prompt": "Há 6 caixas com 4 peças em cada uma. Quantas peças há ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Uma caixa tem 4 peças. Quantas peças há em 2 caixas?",
+                      "Some 4 uma vez para cada uma das 6 caixas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2078,8 +2220,21 @@
                     "solution": {
                       "value": 24.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6 grupos de 4: 6×4=24."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "Você somou 6 + 4. São 6 caixas, e cada uma tem 4 peças."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 são as peças de 5 caixas. São 6 caixas."
+                        },
+                        {
+                          "value": 28,
+                          "feedback": "28 são as peças de 7 caixas. São 6."
+                        }
+                      ],
+                      "explanation": "São 6 caixas com 4 peças: 6 × 4 = 24."
                     },
                     "representationTools": "math-board"
                   }
@@ -2218,10 +2373,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 2 caixas com 5 peças em cada. Quantas peças há ao todo?",
+                    "prompt": "Há 2 caixas com 5 peças em cada uma. Quantas peças há ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Uma caixa tem 5 peças. A outra tem quantas?",
+                      "Some 5 uma vez para cada uma das 2 caixas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2231,8 +2386,21 @@
                     "solution": {
                       "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2 grupos de 5: 2×5=10."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "Você somou 2 + 5. São 2 caixas, e cada uma tem 5 peças."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 são as peças de 1 caixa. São 2 caixas."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 são as peças de 3 caixas. São 2."
+                        }
+                      ],
+                      "explanation": "São 2 caixas com 5 peças: 2 × 5 = 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -2371,10 +2539,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 3 caixas com 6 peças em cada. Quantas peças há ao todo?",
+                    "prompt": "Há 3 caixas com 6 peças em cada uma. Quantas peças há ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Uma caixa tem 6 peças. Quantas peças há em 2 caixas?",
+                      "Some 6 uma vez para cada uma das 3 caixas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2384,8 +2552,21 @@
                     "solution": {
                       "value": 18.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3 grupos de 6: 3×6=18."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Você somou 3 + 6. São 3 caixas, e cada uma tem 6 peças."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 são as peças de 2 caixas. São 3 caixas."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 são as peças de 4 caixas. São 3."
+                        }
+                      ],
+                      "explanation": "São 3 caixas com 6 peças: 3 × 6 = 18."
                     },
                     "representationTools": "math-board"
                   }
@@ -2524,10 +2705,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 4 caixas com 3 peças em cada. Quantas peças há ao todo?",
+                    "prompt": "Há 4 caixas com 3 peças em cada uma. Quantas peças há ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Uma caixa tem 3 peças. Quantas peças há em 2 caixas?",
+                      "Some 3 uma vez para cada uma das 4 caixas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2537,8 +2718,21 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4 grupos de 3: 4×3=12."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "Você somou 4 + 3. São 4 caixas, e cada uma tem 3 peças."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 são as peças de 3 caixas. São 4 caixas."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 são as peças de 5 caixas. São 4."
+                        }
+                      ],
+                      "explanation": "São 4 caixas com 3 peças: 4 × 3 = 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -2677,10 +2871,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "6 metros correspondem a quantos centímetros?",
+                    "prompt": "6 metros são quantos centímetros?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos centímetros cabem em 1 metro?",
+                      "1 metro tem 100 cm. Some 100 uma vez para cada um dos 6 metros."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2693,8 +2887,25 @@
                     "solution": {
                       "value": 600.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Cada metro tem 100 cm: 6×100=600."
+                      "misreads": [
+                        {
+                          "value": 60,
+                          "feedback": "Você contou 10 cm em cada metro. Quantos são?"
+                        },
+                        {
+                          "value": 6000,
+                          "feedback": "Você contou 1.000 cm em cada metro. Quantos são?"
+                        },
+                        {
+                          "value": 106,
+                          "feedback": "Você somou 100 + 6. Cada metro tem 100 cm."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "100 cm é 1 metro só. São 6."
+                        }
+                      ],
+                      "explanation": "1 metro tem 100 cm: 6 × 100 = 600 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -2833,10 +3044,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "2 metros correspondem a quantos centímetros?",
+                    "prompt": "2 metros são quantos centímetros?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos centímetros cabem em 1 metro?",
+                      "1 metro tem 100 cm. Some 100 uma vez para cada um dos 2 metros."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2849,8 +3060,25 @@
                     "solution": {
                       "value": 200.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Cada metro tem 100 cm: 2×100=200."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "Você contou 10 cm em cada metro. Quantos são?"
+                        },
+                        {
+                          "value": 2000,
+                          "feedback": "Você contou 1.000 cm em cada metro. Quantos são?"
+                        },
+                        {
+                          "value": 102,
+                          "feedback": "Você somou 100 + 2. Cada metro tem 100 cm."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "100 cm é 1 metro só. São 2."
+                        }
+                      ],
+                      "explanation": "1 metro tem 100 cm: 2 × 100 = 200 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -2989,10 +3217,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "3 metros correspondem a quantos centímetros?",
+                    "prompt": "3 metros são quantos centímetros?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos centímetros cabem em 1 metro?",
+                      "1 metro tem 100 cm. Some 100 uma vez para cada um dos 3 metros."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3005,8 +3233,25 @@
                     "solution": {
                       "value": 300.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Cada metro tem 100 cm: 3×100=300."
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "Você contou 10 cm em cada metro. Quantos são?"
+                        },
+                        {
+                          "value": 3000,
+                          "feedback": "Você contou 1.000 cm em cada metro. Quantos são?"
+                        },
+                        {
+                          "value": 103,
+                          "feedback": "Você somou 100 + 3. Cada metro tem 100 cm."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "100 cm é 1 metro só. São 3."
+                        }
+                      ],
+                      "explanation": "1 metro tem 100 cm: 3 × 100 = 300 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -3145,10 +3390,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "4 metros correspondem a quantos centímetros?",
+                    "prompt": "4 metros são quantos centímetros?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos centímetros cabem em 1 metro?",
+                      "1 metro tem 100 cm. Some 100 uma vez para cada um dos 4 metros."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3161,8 +3406,25 @@
                     "solution": {
                       "value": 400.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Cada metro tem 100 cm: 4×100=400."
+                      "misreads": [
+                        {
+                          "value": 40,
+                          "feedback": "Você contou 10 cm em cada metro. Quantos são?"
+                        },
+                        {
+                          "value": 4000,
+                          "feedback": "Você contou 1.000 cm em cada metro. Quantos são?"
+                        },
+                        {
+                          "value": 104,
+                          "feedback": "Você somou 100 + 4. Cada metro tem 100 cm."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "100 cm é 1 metro só. São 4."
+                        }
+                      ],
+                      "explanation": "1 metro tem 100 cm: 4 × 100 = 400 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -3303,43 +3565,38 @@
                     "version": 1,
                     "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 45 dias?",
                     "hints": [
-                      "A cada 7 dias volta a ser segunda-feira. Tire todas as semanas inteiras.",
-                      "Veja quantos dias sobram. Ande só esses dias a partir da segunda-feira."
+                      "A cada 7 dias volta a ser segunda-feira. Tire de 45 todas as semanas inteiras.",
+                      "6 semanas são 42 dias. Ande só os dias que faltam a partir da segunda-feira."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-fb6ebcc1811fcd6c16c4dc58",
+                          "id": "opcao-af150a490a13895e2c38fa3b",
                           "label": "segunda-feira"
                         },
                         {
-                          "id": "opcao-f54a1c9525ede45a7872aad2",
+                          "id": "opcao-d0c06f4b6c1e4de95a0c9f64",
                           "label": "quarta-feira"
                         },
                         {
-                          "id": "opcao-afb11230ab2f7eebda6bcda7",
+                          "id": "opcao-343dfed0798def89ccf02e18",
                           "label": "quinta-feira"
                         },
                         {
-                          "id": "opcao-2ef3ffe9ad4fefd4fca7bcad",
+                          "id": "opcao-d83dbde0e740ab3fdaaa510b",
                           "label": "sexta-feira"
-                        },
-                        {
-                          "id": "opcao-e748ca6be8bcec227bd476b3",
-                          "label": "domingo"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-afb11230ab2f7eebda6bcda7",
+                      "answerId": "opcao-343dfed0798def89ccf02e18",
                       "feedbackByChoiceId": {
-                        "opcao-fb6ebcc1811fcd6c16c4dc58": "45 dias são 6 semanas inteiras e mais alguns dias. Você contou só as semanas. Faltam os dias que sobram.",
-                        "opcao-f54a1c9525ede45a7872aad2": "Você contou a segunda-feira como dia 1. Hoje é o dia 0, e terça-feira é o dia 1.",
-                        "opcao-2ef3ffe9ad4fefd4fca7bcad": "Você andou um dia a mais. Tire as semanas inteiras e confira quantos dias sobram.",
-                        "opcao-e748ca6be8bcec227bd476b3": "6 é o número de semanas inteiras. Você andou 6 dias. Quantos dias sobram depois dessas semanas?"
+                        "opcao-af150a490a13895e2c38fa3b": "Depois de 6 semanas inteiras, é segunda-feira. Mas 6 semanas são 42 dias, e não 45.",
+                        "opcao-d0c06f4b6c1e4de95a0c9f64": "Você contou a segunda-feira como dia 1. Hoje é o dia 0, e terça-feira é o dia 1.",
+                        "opcao-d83dbde0e740ab3fdaaa510b": "Você andou um dia a mais. Quantos dias sobram depois das semanas inteiras?"
                       },
-                      "explanation": "45 = 6 × 7 + 3. Depois de 6 semanas inteiras, é segunda-feira de novo. Mais 3 dias: quinta-feira."
+                      "explanation": "6 semanas são 42 dias, e é segunda-feira de novo. Faltam 3 dias: quinta-feira."
                     },
                     "representationTools": "math-board"
                   }
@@ -3480,43 +3737,38 @@
                     "version": 1,
                     "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 40 dias?",
                     "hints": [
-                      "A cada 7 dias volta a ser segunda-feira. Tire todas as semanas inteiras.",
-                      "Veja quantos dias sobram. Ande só esses dias a partir da segunda-feira."
+                      "A cada 7 dias volta a ser segunda-feira. Tire de 40 todas as semanas inteiras.",
+                      "5 semanas são 35 dias. Ande só os dias que faltam a partir da segunda-feira."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-e0a26c8e08ab0537b54e078b",
+                          "id": "opcao-69efb9fdf0c1965383a15878",
                           "label": "segunda-feira"
                         },
                         {
-                          "id": "opcao-f97e129e8c2805f40741d946",
-                          "label": "quinta-feira"
-                        },
-                        {
-                          "id": "opcao-6f73e4f82977fd28b3fb3415",
+                          "id": "opcao-bf2cdbdac00d3e93d0e352f0",
                           "label": "sexta-feira"
                         },
                         {
-                          "id": "opcao-dd31883f1c304e891006d277",
+                          "id": "opcao-30601c72fb4f6791f0120fd2",
                           "label": "sábado"
                         },
                         {
-                          "id": "opcao-2a1dbe1ccff5b1e634b92cd6",
+                          "id": "opcao-8e821fb1381baaa0b666841f",
                           "label": "domingo"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-dd31883f1c304e891006d277",
+                      "answerId": "opcao-30601c72fb4f6791f0120fd2",
                       "feedbackByChoiceId": {
-                        "opcao-e0a26c8e08ab0537b54e078b": "40 dias são 5 semanas inteiras e mais alguns dias. Você contou só as semanas. Faltam os dias que sobram.",
-                        "opcao-f97e129e8c2805f40741d946": "Quinta-feira vem 3 dias depois da segunda. Tire 5 semanas de 40 dias e veja quantos dias sobram.",
-                        "opcao-6f73e4f82977fd28b3fb3415": "Você contou a segunda-feira como dia 1. Hoje é o dia 0, e terça-feira é o dia 1.",
-                        "opcao-2a1dbe1ccff5b1e634b92cd6": "Você andou um dia a mais. Tire as semanas inteiras e confira quantos dias sobram."
+                        "opcao-69efb9fdf0c1965383a15878": "Depois de 5 semanas inteiras, é segunda-feira. Mas 5 semanas são 35 dias, e não 40.",
+                        "opcao-bf2cdbdac00d3e93d0e352f0": "Você contou a segunda-feira como dia 1. Hoje é o dia 0, e terça-feira é o dia 1.",
+                        "opcao-8e821fb1381baaa0b666841f": "Você andou um dia a mais. Quantos dias sobram depois das semanas inteiras?"
                       },
-                      "explanation": "40 = 5 × 7 + 5. Depois de 5 semanas inteiras, é segunda-feira de novo. Mais 5 dias: sábado."
+                      "explanation": "5 semanas são 35 dias, e é segunda-feira de novo. Faltam 5 dias: sábado."
                     },
                     "representationTools": "math-board"
                   }
@@ -3657,43 +3909,38 @@
                     "version": 1,
                     "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 60 dias?",
                     "hints": [
-                      "A cada 7 dias volta a ser segunda-feira. Tire todas as semanas inteiras.",
-                      "Veja quantos dias sobram. Ande só esses dias a partir da segunda-feira."
+                      "A cada 7 dias volta a ser segunda-feira. Tire de 60 todas as semanas inteiras.",
+                      "8 semanas são 56 dias. Ande só os dias que faltam a partir da segunda-feira."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-f8c6b2bff989340c083c1c8f",
+                          "id": "opcao-0d7dcc5200d636391adde0a3",
                           "label": "segunda-feira"
                         },
                         {
-                          "id": "opcao-99053686a021ffd907c40035",
-                          "label": "terça-feira"
-                        },
-                        {
-                          "id": "opcao-b974f21e86cc6069932fec0e",
+                          "id": "opcao-7d940bdeb2d1a75b4999d8c1",
                           "label": "quinta-feira"
                         },
                         {
-                          "id": "opcao-e37265705c5836ef3844794f",
+                          "id": "opcao-1ed14c4480c7998f941e2406",
                           "label": "sexta-feira"
                         },
                         {
-                          "id": "opcao-d33df9dfefb2e8fe329755f5",
+                          "id": "opcao-925336d344eee96f5c791c26",
                           "label": "sábado"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-e37265705c5836ef3844794f",
+                      "answerId": "opcao-1ed14c4480c7998f941e2406",
                       "feedbackByChoiceId": {
-                        "opcao-f8c6b2bff989340c083c1c8f": "60 dias são 8 semanas inteiras e mais alguns dias. Você contou só as semanas. Faltam os dias que sobram.",
-                        "opcao-99053686a021ffd907c40035": "8 é o número de semanas inteiras. Você andou 8 dias. Quantos dias sobram depois dessas semanas?",
-                        "opcao-b974f21e86cc6069932fec0e": "Você contou a segunda-feira como dia 1. Hoje é o dia 0, e terça-feira é o dia 1.",
-                        "opcao-d33df9dfefb2e8fe329755f5": "Você andou um dia a mais. Tire as semanas inteiras e confira quantos dias sobram."
+                        "opcao-0d7dcc5200d636391adde0a3": "Depois de 8 semanas inteiras, é segunda-feira. Mas 8 semanas são 56 dias, e não 60.",
+                        "opcao-7d940bdeb2d1a75b4999d8c1": "Você contou a segunda-feira como dia 1. Hoje é o dia 0, e terça-feira é o dia 1.",
+                        "opcao-925336d344eee96f5c791c26": "Você andou um dia a mais. Quantos dias sobram depois das semanas inteiras?"
                       },
-                      "explanation": "60 = 8 × 7 + 4. Depois de 8 semanas inteiras, é segunda-feira de novo. Mais 4 dias: sexta-feira."
+                      "explanation": "8 semanas são 56 dias, e é segunda-feira de novo. Faltam 4 dias: sexta-feira."
                     },
                     "representationTools": "math-board"
                   }
@@ -3834,43 +4081,38 @@
                     "version": 1,
                     "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 100 dias?",
                     "hints": [
-                      "A cada 7 dias volta a ser segunda-feira. Tire todas as semanas inteiras.",
-                      "Veja quantos dias sobram. Ande só esses dias a partir da segunda-feira."
+                      "A cada 7 dias volta a ser segunda-feira. Tire de 100 todas as semanas inteiras.",
+                      "14 semanas são 98 dias. Ande só os dias que faltam a partir da segunda-feira."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-1b9fac256d028d3b18b07458",
+                          "id": "opcao-3f37f6867777b395a1c0e62f",
                           "label": "segunda-feira"
                         },
                         {
-                          "id": "opcao-a7d8e42153a050aaea0b3994",
+                          "id": "opcao-f9d2dfad5a942628ba1c3188",
                           "label": "terça-feira"
                         },
                         {
-                          "id": "opcao-1b8077b712e057d1717697bf",
+                          "id": "opcao-d861f67d0ca202a7d1c53826",
                           "label": "quarta-feira"
                         },
                         {
-                          "id": "opcao-a588e4ac8075f90d8c80633a",
+                          "id": "opcao-c7d0fc9dc5a807d01788f01d",
                           "label": "quinta-feira"
-                        },
-                        {
-                          "id": "opcao-ea61f3e0787fb8fb41d4e3a2",
-                          "label": "sexta-feira"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-1b8077b712e057d1717697bf",
+                      "answerId": "opcao-d861f67d0ca202a7d1c53826",
                       "feedbackByChoiceId": {
-                        "opcao-1b9fac256d028d3b18b07458": "100 dias são 14 semanas inteiras e mais alguns dias. Você contou só as semanas. Faltam os dias que sobram.",
-                        "opcao-a7d8e42153a050aaea0b3994": "Você contou a segunda-feira como dia 1. Hoje é o dia 0, e terça-feira é o dia 1.",
-                        "opcao-a588e4ac8075f90d8c80633a": "Você andou um dia a mais. Tire as semanas inteiras e confira quantos dias sobram.",
-                        "opcao-ea61f3e0787fb8fb41d4e3a2": "Sexta-feira vem 4 dias depois da segunda. Tire 14 semanas de 100 dias e veja quantos dias sobram."
+                        "opcao-3f37f6867777b395a1c0e62f": "Depois de 14 semanas inteiras, é segunda-feira. Mas 14 semanas são 98 dias, e não 100.",
+                        "opcao-f9d2dfad5a942628ba1c3188": "Você contou a segunda-feira como dia 1. Hoje é o dia 0, e terça-feira é o dia 1.",
+                        "opcao-c7d0fc9dc5a807d01788f01d": "Você andou um dia a mais. Quantos dias sobram depois das semanas inteiras?"
                       },
-                      "explanation": "100 = 14 × 7 + 2. Depois de 14 semanas inteiras, é segunda-feira de novo. Mais 2 dias: quarta-feira."
+                      "explanation": "14 semanas são 98 dias, e é segunda-feira de novo. Faltam 2 dias: quarta-feira."
                     },
                     "representationTools": "math-board"
                   }
@@ -4009,10 +4251,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 6 e 7 uma única vez?",
+                    "prompt": "Use os algarismos 0, 6 e 7, uma vez cada. Qual é o maior número que você consegue formar?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Qual dos três algarismos vale mais no lugar das centenas?",
+                      "Com o 7 na frente, sobram 0 e 6. Qual deles vai nas dezenas?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4022,8 +4264,29 @@
                     "solution": {
                       "value": 760.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A centena recebe 7, a dezena 6 e a unidade zero."
+                      "misreads": [
+                        {
+                          "value": 706,
+                          "feedback": "O 7 está no lugar certo. Entre 0 e 6, qual vale mais nas dezenas?"
+                        },
+                        {
+                          "value": 670,
+                          "feedback": "As centenas são o lugar que vale mais. Você pôs o 6 ali. Existe um maior?"
+                        },
+                        {
+                          "value": 607,
+                          "feedback": "As centenas são o lugar que vale mais. Você pôs o 6 ali. Existe um maior?"
+                        },
+                        {
+                          "value": 76,
+                          "feedback": "Faltou usar o 0. O número tem três algarismos."
+                        },
+                        {
+                          "value": 67,
+                          "feedback": "O 0 na frente não conta. Assim o número fica com só dois algarismos."
+                        }
+                      ],
+                      "explanation": "O maior algarismo vai na frente: 7. Depois vem o 6, e o 0 fica no fim: 760."
                     },
                     "representationTools": "math-board"
                   }
@@ -4162,10 +4425,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 2 e 3 uma única vez?",
+                    "prompt": "Use os algarismos 0, 2 e 3, uma vez cada. Qual é o maior número que você consegue formar?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Qual dos três algarismos vale mais no lugar das centenas?",
+                      "Com o 3 na frente, sobram 0 e 2. Qual deles vai nas dezenas?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4175,8 +4438,29 @@
                     "solution": {
                       "value": 320.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A centena recebe 3, a dezena 2 e a unidade zero."
+                      "misreads": [
+                        {
+                          "value": 302,
+                          "feedback": "O 3 está no lugar certo. Entre 0 e 2, qual vale mais nas dezenas?"
+                        },
+                        {
+                          "value": 230,
+                          "feedback": "As centenas são o lugar que vale mais. Você pôs o 2 ali. Existe um maior?"
+                        },
+                        {
+                          "value": 203,
+                          "feedback": "As centenas são o lugar que vale mais. Você pôs o 2 ali. Existe um maior?"
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "Faltou usar o 0. O número tem três algarismos."
+                        },
+                        {
+                          "value": 23,
+                          "feedback": "O 0 na frente não conta. Assim o número fica com só dois algarismos."
+                        }
+                      ],
+                      "explanation": "O maior algarismo vai na frente: 3. Depois vem o 2, e o 0 fica no fim: 320."
                     },
                     "representationTools": "math-board"
                   }
@@ -4315,10 +4599,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 3 e 4 uma única vez?",
+                    "prompt": "Use os algarismos 0, 3 e 4, uma vez cada. Qual é o maior número que você consegue formar?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Qual dos três algarismos vale mais no lugar das centenas?",
+                      "Com o 4 na frente, sobram 0 e 3. Qual deles vai nas dezenas?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4328,8 +4612,29 @@
                     "solution": {
                       "value": 430.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A centena recebe 4, a dezena 3 e a unidade zero."
+                      "misreads": [
+                        {
+                          "value": 403,
+                          "feedback": "O 4 está no lugar certo. Entre 0 e 3, qual vale mais nas dezenas?"
+                        },
+                        {
+                          "value": 340,
+                          "feedback": "As centenas são o lugar que vale mais. Você pôs o 3 ali. Existe um maior?"
+                        },
+                        {
+                          "value": 304,
+                          "feedback": "As centenas são o lugar que vale mais. Você pôs o 3 ali. Existe um maior?"
+                        },
+                        {
+                          "value": 43,
+                          "feedback": "Faltou usar o 0. O número tem três algarismos."
+                        },
+                        {
+                          "value": 34,
+                          "feedback": "O 0 na frente não conta. Assim o número fica com só dois algarismos."
+                        }
+                      ],
+                      "explanation": "O maior algarismo vai na frente: 4. Depois vem o 3, e o 0 fica no fim: 430."
                     },
                     "representationTools": "math-board"
                   }
@@ -4468,10 +4773,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 4 e 5 uma única vez?",
+                    "prompt": "Use os algarismos 0, 4 e 5, uma vez cada. Qual é o maior número que você consegue formar?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Qual dos três algarismos vale mais no lugar das centenas?",
+                      "Com o 5 na frente, sobram 0 e 4. Qual deles vai nas dezenas?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4481,8 +4786,29 @@
                     "solution": {
                       "value": 540.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A centena recebe 5, a dezena 4 e a unidade zero."
+                      "misreads": [
+                        {
+                          "value": 504,
+                          "feedback": "O 5 está no lugar certo. Entre 0 e 4, qual vale mais nas dezenas?"
+                        },
+                        {
+                          "value": 450,
+                          "feedback": "As centenas são o lugar que vale mais. Você pôs o 4 ali. Existe um maior?"
+                        },
+                        {
+                          "value": 405,
+                          "feedback": "As centenas são o lugar que vale mais. Você pôs o 4 ali. Existe um maior?"
+                        },
+                        {
+                          "value": 54,
+                          "feedback": "Faltou usar o 0. O número tem três algarismos."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "O 0 na frente não conta. Assim o número fica com só dois algarismos."
+                        }
+                      ],
+                      "explanation": "O maior algarismo vai na frente: 5. Depois vem o 4, e o 0 fica no fim: 540."
                     },
                     "representationTools": "math-board"
                   }
@@ -4621,10 +4947,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 1267+2348, mostrando as trocas entre ordens.",
+                    "prompt": "Quanto é 1.267 + 2.348?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some as unidades: 7 + 8. O total passou de 10?",
+                      "Deixe 5 nas unidades e leve 1 para as dezenas: 6 + 4 + 1."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4634,8 +4960,25 @@
                     "solution": {
                       "value": 3615.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Unidades: 7+8=15, que se trocam por uma dezena e cinco unidades. Somando as ordens, o total é 3615."
+                      "misreads": [
+                        {
+                          "value": 3605,
+                          "feedback": "Faltou a dezena que se formou nas unidades: 7 + 8 = 15."
+                        },
+                        {
+                          "value": 3515,
+                          "feedback": "Faltou a centena que se formou nas dezenas: 6 + 4 + 1 = 11."
+                        },
+                        {
+                          "value": 3505,
+                          "feedback": "Uma coluna passou de 9 e o que sobrou ficou de fora. Comece por 7 + 8 = 15."
+                        },
+                        {
+                          "value": 1081,
+                          "feedback": "Você fez uma conta de menos. Aqui é para juntar os dois números."
+                        }
+                      ],
+                      "explanation": "7 + 8 = 15: fica 5 e vai 1 dezena. 6 + 4 + 1 = 11: fica 1 e vai 1 centena. 2 + 3 + 1 = 6 e 1 + 2 = 3. Total: 3.615."
                     },
                     "representationTools": "math-board"
                   }
@@ -4774,10 +5117,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 1227+2358, mostrando as trocas entre ordens.",
+                    "prompt": "Quanto é 1.227 + 2.358?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some as unidades: 7 + 8. O total passou de 10?",
+                      "Deixe 5 nas unidades e leve 1 para as dezenas: 2 + 5 + 1."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4787,8 +5130,17 @@
                     "solution": {
                       "value": 3585.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Unidades: 7+8=15, que se trocam por uma dezena e cinco unidades. Somando as ordens, o total é 3585."
+                      "misreads": [
+                        {
+                          "value": 3575,
+                          "feedback": "Faltou a dezena que se formou nas unidades: 7 + 8 = 15."
+                        },
+                        {
+                          "value": 1131,
+                          "feedback": "Você fez uma conta de menos. Aqui é para juntar os dois números."
+                        }
+                      ],
+                      "explanation": "7 + 8 = 15: fica 5 e vai 1 dezena. 2 + 5 + 1 = 8: não passou de 9. 2 + 3 = 5 e 1 + 2 = 3. Total: 3.585."
                     },
                     "representationTools": "math-board"
                   }
@@ -4927,10 +5279,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 1237+2368, mostrando as trocas entre ordens.",
+                    "prompt": "Quanto é 1.237 + 2.368?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some as unidades: 7 + 8. O total passou de 10?",
+                      "Deixe 5 nas unidades e leve 1 para as dezenas: 3 + 6 + 1."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4940,8 +5292,21 @@
                     "solution": {
                       "value": 3605.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Unidades: 7+8=15, que se trocam por uma dezena e cinco unidades. Somando as ordens, o total é 3605."
+                      "misreads": [
+                        {
+                          "value": 3595,
+                          "feedback": "Faltou a dezena que se formou nas unidades: 7 + 8 = 15."
+                        },
+                        {
+                          "value": 3505,
+                          "feedback": "Faltou a centena que se formou nas dezenas: 3 + 6 + 1 = 10."
+                        },
+                        {
+                          "value": 1131,
+                          "feedback": "Você fez uma conta de menos. Aqui é para juntar os dois números."
+                        }
+                      ],
+                      "explanation": "7 + 8 = 15: fica 5 e vai 1 dezena. 3 + 6 + 1 = 10: fica 0 e vai 1 centena. 2 + 3 + 1 = 6 e 1 + 2 = 3. Total: 3.605."
                     },
                     "representationTools": "math-board"
                   }
@@ -5080,10 +5445,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 1247+2338, mostrando as trocas entre ordens.",
+                    "prompt": "Quanto é 1.247 + 2.338?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some as unidades: 7 + 8. O total passou de 10?",
+                      "Deixe 5 nas unidades e leve 1 para as dezenas: 4 + 3 + 1."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5093,8 +5458,17 @@
                     "solution": {
                       "value": 3585.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Unidades: 7+8=15, que se trocam por uma dezena e cinco unidades. Somando as ordens, o total é 3585."
+                      "misreads": [
+                        {
+                          "value": 3575,
+                          "feedback": "Faltou a dezena que se formou nas unidades: 7 + 8 = 15."
+                        },
+                        {
+                          "value": 1091,
+                          "feedback": "Você fez uma conta de menos. Aqui é para juntar os dois números."
+                        }
+                      ],
+                      "explanation": "7 + 8 = 15: fica 5 e vai 1 dezena. 4 + 3 + 1 = 8: não passou de 9. 2 + 3 = 5 e 1 + 2 = 3. Total: 3.585."
                     },
                     "representationTools": "math-board"
                   }
@@ -5233,11 +5607,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 26×14 decompondo o segundo fator em 10+4.",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Quanto é 26 × 14? Separe o 14 em 10 + 4.",
+                    "hints": ["26 × 10 = 260. Quanto é 26 × 4?", "Some as duas partes: 260 + 104."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -5246,8 +5617,29 @@
                     "solution": {
                       "value": 364.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "26×10=260 e 26×4=104; total 364."
+                      "misreads": [
+                        {
+                          "value": 264,
+                          "feedback": "Você somou só 4 no fim. O 4 também multiplica o 26."
+                        },
+                        {
+                          "value": 260,
+                          "feedback": "Você fez 26 × 10. Falta a parte do 4."
+                        },
+                        {
+                          "value": 104,
+                          "feedback": "Você fez 26 × 4. Falta a parte do 10."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "Você somou 26 + 14. O sinal é de vezes."
+                        },
+                        {
+                          "value": 130,
+                          "feedback": "O 1 do 14 vale 10. A primeira parte é 26 × 10."
+                        }
+                      ],
+                      "explanation": "26 × 10 = 260 e 26 × 4 = 104. Juntas, as partes dão 260 + 104 = 364."
                     },
                     "representationTools": "math-board"
                   }
@@ -5386,11 +5778,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 22×15 decompondo o segundo fator em 10+5.",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Quanto é 22 × 15? Separe o 15 em 10 + 5.",
+                    "hints": ["22 × 10 = 220. Quanto é 22 × 5?", "Some as duas partes: 220 + 110."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -5399,8 +5788,29 @@
                     "solution": {
                       "value": 330.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "22×10=220 e 22×5=110; total 330."
+                      "misreads": [
+                        {
+                          "value": 225,
+                          "feedback": "Você somou só 5 no fim. O 5 também multiplica o 22."
+                        },
+                        {
+                          "value": 220,
+                          "feedback": "Você fez 22 × 10. Falta a parte do 5."
+                        },
+                        {
+                          "value": 110,
+                          "feedback": "Você fez 22 × 5. Falta a parte do 10."
+                        },
+                        {
+                          "value": 37,
+                          "feedback": "Você somou 22 + 15. O sinal é de vezes."
+                        },
+                        {
+                          "value": 132,
+                          "feedback": "O 1 do 15 vale 10. A primeira parte é 22 × 10."
+                        }
+                      ],
+                      "explanation": "22 × 10 = 220 e 22 × 5 = 110. Juntas, as partes dão 220 + 110 = 330."
                     },
                     "representationTools": "math-board"
                   }
@@ -5539,11 +5949,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 23×16 decompondo o segundo fator em 10+6.",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Quanto é 23 × 16? Separe o 16 em 10 + 6.",
+                    "hints": ["23 × 10 = 230. Quanto é 23 × 6?", "Some as duas partes: 230 + 138."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -5552,8 +5959,29 @@
                     "solution": {
                       "value": 368.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "23×10=230 e 23×6=138; total 368."
+                      "misreads": [
+                        {
+                          "value": 236,
+                          "feedback": "Você somou só 6 no fim. O 6 também multiplica o 23."
+                        },
+                        {
+                          "value": 230,
+                          "feedback": "Você fez 23 × 10. Falta a parte do 6."
+                        },
+                        {
+                          "value": 138,
+                          "feedback": "Você fez 23 × 6. Falta a parte do 10."
+                        },
+                        {
+                          "value": 39,
+                          "feedback": "Você somou 23 + 16. O sinal é de vezes."
+                        },
+                        {
+                          "value": 161,
+                          "feedback": "O 1 do 16 vale 10. A primeira parte é 23 × 10."
+                        }
+                      ],
+                      "explanation": "23 × 10 = 230 e 23 × 6 = 138. Juntas, as partes dão 230 + 138 = 368."
                     },
                     "representationTools": "math-board"
                   }
@@ -5692,11 +6120,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 24×13 decompondo o segundo fator em 10+3.",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Quanto é 24 × 13? Separe o 13 em 10 + 3.",
+                    "hints": ["24 × 10 = 240. Quanto é 24 × 3?", "Some as duas partes: 240 + 72."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -5705,8 +6130,29 @@
                     "solution": {
                       "value": 312.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "24×10=240 e 24×3=72; total 312."
+                      "misreads": [
+                        {
+                          "value": 243,
+                          "feedback": "Você somou só 3 no fim. O 3 também multiplica o 24."
+                        },
+                        {
+                          "value": 240,
+                          "feedback": "Você fez 24 × 10. Falta a parte do 3."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "Você fez 24 × 3. Falta a parte do 10."
+                        },
+                        {
+                          "value": 37,
+                          "feedback": "Você somou 24 + 13. O sinal é de vezes."
+                        },
+                        {
+                          "value": 96,
+                          "feedback": "O 1 do 13 vale 10. A primeira parte é 24 × 10."
+                        }
+                      ],
+                      "explanation": "24 × 10 = 240 e 24 × 3 = 72. Juntas, as partes dão 240 + 72 = 312."
                     },
                     "representationTools": "math-board"
                   }
@@ -5845,10 +6291,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o quociente inteiro de 1124 dividido por 7?",
+                    "prompt": "Quantos grupos inteiros de 7 cabem em 1.124? Esse número é o quociente de 1.124 ÷ 7.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "150 grupos de 7 são 1.050. Quanto falta para 1.124?",
+                      "Faltam 74. Quantos grupos de 7 cabem em 74?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5858,8 +6304,21 @@
                     "solution": {
                       "value": 160.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1124=7×160+4; o resto é menor que sete."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é o que sobra. A pergunta é quantos grupos de 7 cabem."
+                        },
+                        {
+                          "value": 161,
+                          "feedback": "7 × 161 = 1.127, que passa de 1.124."
+                        },
+                        {
+                          "value": 159,
+                          "feedback": "7 × 159 = 1.113. Ainda sobram 11: cabe mais um grupo."
+                        }
+                      ],
+                      "explanation": "160 grupos de 7 são 1.120, e sobram 4. Com 4, não dá outro grupo de 7."
                     },
                     "representationTools": "math-board"
                   }

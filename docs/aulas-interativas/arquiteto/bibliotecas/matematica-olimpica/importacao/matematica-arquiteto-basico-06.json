@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o quociente inteiro de 1045 dividido por 7?",
+                    "prompt": "Quantos grupos inteiros de 7 cabem em 1.045? Esse número é o quociente de 1.045 ÷ 7.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "140 grupos de 7 são 980. Quanto falta para 1.045?",
+                      "Faltam 65. Quantos grupos de 7 cabem em 65?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -98,8 +98,21 @@
                     "solution": {
                       "value": 149.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1045=7×149+2; o resto é menor que sete."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "2 é o que sobra. A pergunta é quantos grupos de 7 cabem."
+                        },
+                        {
+                          "value": 150,
+                          "feedback": "7 × 150 = 1.050, que passa de 1.045."
+                        },
+                        {
+                          "value": 148,
+                          "feedback": "7 × 148 = 1.036. Ainda sobram 9: cabe mais um grupo."
+                        }
+                      ],
+                      "explanation": "149 grupos de 7 são 1.043, e sobram 2. Com 2, não dá outro grupo de 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -238,10 +251,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o quociente inteiro de 1066 dividido por 7?",
+                    "prompt": "Quantos grupos inteiros de 7 cabem em 1.066? Esse número é o quociente de 1.066 ÷ 7.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "150 grupos de 7 são 1.050. Quanto falta para 1.066?",
+                      "Faltam 16. Quantos grupos de 7 cabem em 16?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -251,8 +264,21 @@
                     "solution": {
                       "value": 152.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1066=7×152+2; o resto é menor que sete."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "2 é o que sobra. A pergunta é quantos grupos de 7 cabem."
+                        },
+                        {
+                          "value": 153,
+                          "feedback": "7 × 153 = 1.071, que passa de 1.066."
+                        },
+                        {
+                          "value": 151,
+                          "feedback": "7 × 151 = 1.057. Ainda sobram 9: cabe mais um grupo."
+                        }
+                      ],
+                      "explanation": "152 grupos de 7 são 1.064, e sobram 2. Com 2, não dá outro grupo de 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -391,10 +417,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o quociente inteiro de 1083 dividido por 7?",
+                    "prompt": "Quantos grupos inteiros de 7 cabem em 1.083? Esse número é o quociente de 1.083 ÷ 7.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "150 grupos de 7 são 1.050. Quanto falta para 1.083?",
+                      "Faltam 33. Quantos grupos de 7 cabem em 33?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -404,8 +430,21 @@
                     "solution": {
                       "value": 154.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1083=7×154+5; o resto é menor que sete."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 é o que sobra. A pergunta é quantos grupos de 7 cabem."
+                        },
+                        {
+                          "value": 155,
+                          "feedback": "7 × 155 = 1.085, que passa de 1.083."
+                        },
+                        {
+                          "value": 153,
+                          "feedback": "7 × 153 = 1.071. Ainda sobram 12: cabe mais um grupo."
+                        }
+                      ],
+                      "explanation": "154 grupos de 7 são 1.078, e sobram 5. Com 5, não dá outro grupo de 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -560,10 +599,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes de montar, as peças têm, respectivamente, 4, 2, 7, 5 unidades. Quantas unidades há ao todo? Conte todas as camadas.",
+                    "prompt": "As peças têm 4, 2, 7 e 5 cubinhos. Quantos cubinhos há ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some duas de cada vez: 4 + 2 e 7 + 5.",
+                      "6 de um lado e 12 do outro. Junte."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -573,8 +612,29 @@
                     "solution": {
                       "value": 18.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some as células de cada peça. O alvo completo tem 3×3×2=18 unidades."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é o número de peças. Conte os cubinhos delas."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 cabem em uma camada do bloco. São 2 camadas."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Faltou uma peça. Some as quatro."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Faltou uma peça. Some as quatro."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Faltou a peça de 2 cubinhos."
+                        }
+                      ],
+                      "explanation": "4 + 2 + 7 + 5 = 18. É o mesmo que o bloco de 3 × 3 × 2."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -779,11 +839,10 @@
                   "interaction": {
                     "version": 1,
                     "kind": "pieces",
-                    "prompt": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+                    "prompt": "Encha o bloco com todas as peças, sem deixar buraco e sem uma entrar na outra.",
                     "hints": [
-                      "Procure os cantos e as bordas do alvo.",
-                      "Compare a peça escolhida em outra orientação.",
-                      "Nos sólidos, confira também uma vista diferente antes de concluir."
+                      "Comece pela peça de 7 cubinhos. Ela é a mais difícil de encaixar.",
+                      "Se uma peça não couber, gire ou tombe. Confira as duas camadas."
                     ],
                     "config": {
                       "challenge": {
@@ -791,7 +850,7 @@
                         "nome": "Montagem 3×3×2",
                         "conhecidoComo": "Oficina de peças do Sistema Zero",
                         "faixa": "c",
-                        "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+                        "objetivo": "Encha o bloco com todas as peças, sem deixar buraco e sem uma entrar na outra.",
                         "tipo": "malha-espaco",
                         "pecas": [
                           {
@@ -880,7 +939,7 @@
                     },
                     "solution": {
                       "engineVersion": "pieces-v1",
-                      "explanation": "A referência é uma solução possível. Qualquer montagem que preencha o alvo, com todas as peças dentro e sem sobreposição, é geometricamente válida.",
+                      "explanation": "Há mais de um jeito de encher o bloco. O seu encheu tudo, sem buraco e sem peça por cima da outra.",
                       "referenceArrangement": {
                         "tipo": "malha",
                         "poses": {
@@ -931,10 +990,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+                    "prompt": "Dois blocos diferentes podem ser iguais vistos de frente? Conte um exemplo.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Monte uma fileira de cubos. Ponha outra igual atrás e olhe de frente.",
+                      "De frente não mudou nada. De que lado dá para ver a diferença?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -942,13 +1001,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+                      "sampleResponse": "Sim. Uma fileira de 2 cubos e duas fileiras iguais, uma atrás da outra, têm a mesma vista de frente. De cima ou de lado, dá para ver a diferença.",
                       "rubric": [
-                        "Constrói ou descreve dois exemplos válidos.",
-                        "Confere a mesma projeção frontal.",
-                        "Aponta uma informação que distingue os exemplos."
+                        "Falei de dois blocos diferentes.",
+                        "Disse que eles são iguais de frente.",
+                        "Disse de que lado dá para ver a diferença."
                       ],
-                      "explanation": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade."
+                      "explanation": "Sim. Uma fileira de 2 cubos e duas fileiras iguais, uma atrás da outra, têm a mesma vista de frente. De cima ou de lado, dá para ver a diferença."
                     },
                     "representationTools": "math-board"
                   }

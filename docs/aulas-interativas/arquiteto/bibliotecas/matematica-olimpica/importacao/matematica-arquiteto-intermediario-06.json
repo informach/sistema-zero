@@ -87,8 +87,8 @@
                     "version": 1,
                     "prompt": "Duas peças iguais e mais 4 unidades somam 10. Quanto vale cada peça?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire as 4 unidades. Quanto sobra para as duas peças?",
+                      "10 − 4 = 6. São duas peças iguais: divida por 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -98,8 +98,29 @@
                     "solution": {
                       "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Retire 4: sobram 6; divida por duas peças: 3."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 são as duas peças juntas. Quanto vale uma?"
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Você dividiu antes de tirar as 4 unidades."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Tire as 4 unidades primeiro. Só depois divida por 2."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você somou as 4 unidades. Elas já estão nos 10: tire."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "As 4 unidades aparecem uma vez só. Tire 4 e divida por 2."
+                        }
+                      ],
+                      "explanation": "10 − 4 = 6 para as duas peças. 6 ÷ 2 = 3. Confere: 3 + 3 + 4 = 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -238,10 +259,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa fila de 16 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+                    "prompt": "Numa fila de 16 pessoas, Debinha está no lugar 3 contando da esquerda. Dedé está no lugar 4 contando da direita. Quantas pessoas há entre os dois?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A quarta pessoa da direita está em que lugar contando da esquerda?",
+                      "Há 3 pessoas depois de Dedé: ele está no lugar 16 − 3 = 13. Quantas ficam entre 3 e 13?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -251,8 +272,29 @@
                     "solution": {
                       "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "B está na posição 13 da esquerda. Entre eles: 13−3−1=9."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "Você fez 13 − 3, mas aí Dedé entrou na conta. Conte só quem está entre os dois."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Aí entraram Debinha e Dedé. Conte só quem está entre os dois."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Confira o lugar de Dedé. A primeira pessoa da direita está no lugar 16."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 é o lugar de Dedé contando da esquerda. Quantas pessoas há entre 3 e 13?"
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Você tirou 3 de 4. Um lugar conta da esquerda, e o outro, da direita."
+                        }
+                      ],
+                      "explanation": "Depois de Dedé há 3 pessoas, então ele está no lugar 13 da esquerda. Entre 3 e 13 há 13 − 3 − 1 = 9 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -391,10 +433,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa fila de 12 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+                    "prompt": "Numa fila de 12 pessoas, Debinha está no lugar 3 contando da esquerda. Dedé está no lugar 4 contando da direita. Quantas pessoas há entre os dois?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A quarta pessoa da direita está em que lugar contando da esquerda?",
+                      "Há 3 pessoas depois de Dedé: ele está no lugar 12 − 3 = 9. Quantas ficam entre 3 e 9?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -404,8 +446,29 @@
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "B está na posição 9 da esquerda. Entre eles: 9−3−1=5."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Você fez 9 − 3, mas aí Dedé entrou na conta. Conte só quem está entre os dois."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Aí entraram Debinha e Dedé. Conte só quem está entre os dois."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Confira o lugar de Dedé. A primeira pessoa da direita está no lugar 12."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é o lugar de Dedé contando da esquerda. Quantas pessoas há entre 3 e 9?"
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Você tirou 3 de 4. Um lugar conta da esquerda, e o outro, da direita."
+                        }
+                      ],
+                      "explanation": "Depois de Dedé há 3 pessoas, então ele está no lugar 9 da esquerda. Entre 3 e 9 há 9 − 3 − 1 = 5 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -544,10 +607,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa fila de 13 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+                    "prompt": "Numa fila de 13 pessoas, Debinha está no lugar 3 contando da esquerda. Dedé está no lugar 4 contando da direita. Quantas pessoas há entre os dois?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A quarta pessoa da direita está em que lugar contando da esquerda?",
+                      "Há 3 pessoas depois de Dedé: ele está no lugar 13 − 3 = 10. Quantas ficam entre 3 e 10?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -557,8 +620,29 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "B está na posição 10 da esquerda. Entre eles: 10−3−1=6."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "Você fez 10 − 3, mas aí Dedé entrou na conta. Conte só quem está entre os dois."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Aí entraram Debinha e Dedé. Conte só quem está entre os dois."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Confira o lugar de Dedé. A primeira pessoa da direita está no lugar 13."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é o lugar de Dedé contando da esquerda. Quantas pessoas há entre 3 e 10?"
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Você tirou 3 de 4. Um lugar conta da esquerda, e o outro, da direita."
+                        }
+                      ],
+                      "explanation": "Depois de Dedé há 3 pessoas, então ele está no lugar 10 da esquerda. Entre 3 e 10 há 10 − 3 − 1 = 6 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -697,10 +781,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa fila de 14 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+                    "prompt": "Numa fila de 14 pessoas, Debinha está no lugar 3 contando da esquerda. Dedé está no lugar 4 contando da direita. Quantas pessoas há entre os dois?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A quarta pessoa da direita está em que lugar contando da esquerda?",
+                      "Há 3 pessoas depois de Dedé: ele está no lugar 14 − 3 = 11. Quantas ficam entre 3 e 11?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -710,8 +794,29 @@
                     "solution": {
                       "value": 7.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "B está na posição 11 da esquerda. Entre eles: 11−3−1=7."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Você fez 11 − 3, mas aí Dedé entrou na conta. Conte só quem está entre os dois."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Aí entraram Debinha e Dedé. Conte só quem está entre os dois."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Confira o lugar de Dedé. A primeira pessoa da direita está no lugar 14."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 é o lugar de Dedé contando da esquerda. Quantas pessoas há entre 3 e 11?"
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Você tirou 3 de 4. Um lugar conta da esquerda, e o outro, da direita."
+                        }
+                      ],
+                      "explanation": "Depois de Dedé há 3 pessoas, então ele está no lugar 11 da esquerda. Entre 3 e 11 há 11 − 3 − 1 = 7 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -850,10 +955,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem 36 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+                    "prompt": "Uma coleção tem 36 peças. Você usa metade. Depois, usa um terço do que restou. Quantas peças sobram?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantas peças restam depois de usar metade de 36?",
+                      "Restam 18. Quanto é um terço de 18? Tire das 18."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -863,8 +968,21 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Após usar metade, restam 18. Um terço dessas é 6; sobram 12."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 são as peças usadas na segunda vez. Quantas sobram?"
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "18 é o que resta depois da metade. Ainda falta usar um terço."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 são as peças usadas. Quantas sobram?"
+                        }
+                      ],
+                      "explanation": "Metade de 36 é 18: restam 18. Um terço de 18 é 6. Sobram 18 − 6 = 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -1003,10 +1121,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem 12 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+                    "prompt": "Uma coleção tem 12 peças. Você usa metade. Depois, usa um terço do que restou. Quantas peças sobram?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantas peças restam depois de usar metade de 12?",
+                      "Restam 6. Quanto é um terço de 6? Tire das 6."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1016,8 +1134,21 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Após usar metade, restam 6. Um terço dessas é 2; sobram 4."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "2 são as peças usadas na segunda vez. Quantas sobram?"
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o que resta depois da metade. Ainda falta usar um terço."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 são as peças usadas. Quantas sobram?"
+                        }
+                      ],
+                      "explanation": "Metade de 12 é 6: restam 6. Um terço de 6 é 2. Sobram 6 − 2 = 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -1156,10 +1287,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem 18 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+                    "prompt": "Uma coleção tem 18 peças. Você usa metade. Depois, usa um terço do que restou. Quantas peças sobram?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantas peças restam depois de usar metade de 18?",
+                      "Restam 9. Quanto é um terço de 9? Tire das 9."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1169,8 +1300,21 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Após usar metade, restam 9. Um terço dessas é 3; sobram 6."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 são as peças usadas na segunda vez. Quantas sobram?"
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é o que resta depois da metade. Ainda falta usar um terço."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 são as peças usadas. Quantas sobram?"
+                        }
+                      ],
+                      "explanation": "Metade de 18 é 9: restam 9. Um terço de 9 é 3. Sobram 9 − 3 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -1309,10 +1453,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem 24 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+                    "prompt": "Uma coleção tem 24 peças. Você usa metade. Depois, usa um terço do que restou. Quantas peças sobram?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantas peças restam depois de usar metade de 24?",
+                      "Restam 12. Quanto é um terço de 12? Tire das 12."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1322,8 +1466,21 @@
                     "solution": {
                       "value": 8.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Após usar metade, restam 12. Um terço dessas é 4; sobram 8."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 são as peças usadas na segunda vez. Quantas sobram?"
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é o que resta depois da metade. Ainda falta usar um terço."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 são as peças usadas. Quantas sobram?"
+                        }
+                      ],
+                      "explanation": "Metade de 24 é 12: restam 12. Um terço de 12 é 4. Sobram 12 − 4 = 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -1462,23 +1619,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 42? Explique.",
+                    "prompt": "A fila repete estrela, círculo, quadrado. Que figura fica no lugar 42?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O grupo tem 3 figuras. Que figura fica nos lugares 3, 6 e 9?",
+                      "42 = 3 × 14. O 42 está na conta de 3 em 3, como o 3, o 6 e o 9."
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-5ba289d5ad920f333afc64f5",
+                          "label": "Estrela"
+                        },
+                        {
+                          "id": "opcao-d556e0f5e8c1da6de0fa60a5",
+                          "label": "Círculo"
+                        },
+                        {
+                          "id": "opcao-8c5d67335f186f1812949e46",
+                          "label": "Quadrado"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
-                      "rubric": [
-                        "Identifica o bloco de três.",
-                        "Relaciona resto e posição corretamente."
-                      ],
-                      "explanation": "quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo."
+                      "answerId": "opcao-8c5d67335f186f1812949e46",
+                      "feedbackByChoiceId": {
+                        "opcao-5ba289d5ad920f333afc64f5": "A estrela começa o grupo: lugares 1, 4 e 7. Divida 42 por 3. Sobra 1?",
+                        "opcao-d556e0f5e8c1da6de0fa60a5": "O círculo é o segundo do grupo: lugares 2, 5 e 8. Divida 42 por 3. Sobram 2?"
+                      },
+                      "explanation": "42 = 3 × 14. São 14 grupos completos, e o grupo termina no quadrado."
                     },
                     "representationTools": "math-board"
                   }
@@ -1617,23 +1786,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 43? Explique.",
+                    "prompt": "A fila repete estrela, círculo, quadrado. Que figura fica no lugar 43?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O grupo tem 3 figuras. Quantos grupos completos cabem em 43?",
+                      "14 grupos de 3 chegam ao lugar 42. Ande mais 1."
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-3d47df2b5a1f14e38f6c1cd2",
+                          "label": "Estrela"
+                        },
+                        {
+                          "id": "opcao-8189c77a217cc3aa9c47fa80",
+                          "label": "Círculo"
+                        },
+                        {
+                          "id": "opcao-6534ccdd53a5c0ef0f866ba5",
+                          "label": "Quadrado"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "estrela; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
-                      "rubric": [
-                        "Identifica o bloco de três.",
-                        "Relaciona resto e posição corretamente."
-                      ],
-                      "explanation": "estrela; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo."
+                      "answerId": "opcao-3d47df2b5a1f14e38f6c1cd2",
+                      "feedbackByChoiceId": {
+                        "opcao-8189c77a217cc3aa9c47fa80": "O círculo é o segundo do grupo. Depois do lugar 42, você anda 1 ou 2?",
+                        "opcao-6534ccdd53a5c0ef0f866ba5": "O quadrado fecha o grupo no lugar 42. O 43 já é do grupo seguinte."
+                      },
+                      "explanation": "43 = 3 × 14 + 1. Depois de 14 grupos, ande mais 1: estrela."
                     },
                     "representationTools": "math-board"
                   }
@@ -1772,23 +1953,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 44? Explique.",
+                    "prompt": "A fila repete estrela, círculo, quadrado. Nas 44 primeiras figuras, quantos círculos há?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Cada grupo de 3 tem 1 círculo. Quantos grupos completos cabem em 44?",
+                      "Cabem 14 grupos e sobram 2 figuras. Quais são as duas primeiras do grupo?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "círculo; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
-                      "rubric": [
-                        "Identifica o bloco de três.",
-                        "Relaciona resto e posição corretamente."
+                      "value": 15,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 14,
+                          "feedback": "14 são os círculos dos grupos completos. Olhe também as 2 figuras que sobram."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "As 2 figuras que sobram são estrela e círculo. Só uma delas é círculo."
+                        },
+                        {
+                          "value": 22,
+                          "feedback": "Você dividiu 44 por 2. O grupo tem 3 figuras."
+                        },
+                        {
+                          "value": 44,
+                          "feedback": "44 são todas as figuras. A pergunta é só dos círculos."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 são as figuras que sobram depois dos grupos completos. Conte os círculos."
+                        }
                       ],
-                      "explanation": "círculo; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo."
+                      "explanation": "44 = 3 × 14 + 2. São 14 grupos, com 1 círculo em cada. As 2 que sobram são estrela e círculo: 14 + 1 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -1927,10 +2127,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 45? Explique.",
+                    "prompt": "A fila repete estrela, círculo, quadrado. Que figura fica no lugar 45? Como você descobriu?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O grupo tem 3 figuras. Que figura fica nos lugares 3, 6 e 9?",
+                      "45 = 3 × 15. O 45 está na conta de 3 em 3, como o 3, o 6 e o 9."
                     ],
                     "kind": "justification",
                     "config": {
@@ -1938,12 +2138,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
+                      "sampleResponse": "45 = 3 × 15. São 15 grupos completos, e o grupo termina no quadrado.",
                       "rubric": [
-                        "Identifica o bloco de três.",
-                        "Relaciona resto e posição corretamente."
+                        "Disse que o grupo tem 3 figuras.",
+                        "Usei a divisão por 3 e o que sobrou."
                       ],
-                      "explanation": "quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo."
+                      "explanation": "45 = 3 × 15. São 15 grupos completos, e o grupo termina no quadrado."
                     },
                     "representationTools": "math-board"
                   }
@@ -2082,10 +2282,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 6 símbolos e 4 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+                    "prompt": "Há 6 símbolos e 4 molduras. Um símbolo não combina com uma das molduras. Todos os outros pares valem. Quantos pares dá para fazer?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte primeiro todos os pares: cada símbolo com 4 molduras.",
+                      "São 24 pares ao todo. Um deles não vale."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2095,14 +2295,35 @@
                     "solution": {
                       "value": 23.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "24 pares totais menos um proibido: 23."
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "24 são todos os pares. Um deles não vale."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você somou 6 + 4 e tirou 1. Cada símbolo combina com todas as molduras: a conta é de vezes."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Você tirou um símbolo inteiro. Ele ainda combina com as outras molduras."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Você tirou uma moldura inteira. Ela ainda combina com os outros símbolos."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você somou 6 + 4. Cada símbolo combina com todas as molduras: a conta é de vezes."
+                        }
+                      ],
+                      "explanation": "São 6 × 4 = 24 pares. Um não vale: 24 − 1 = 23."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Há 6 símbolos e 4 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+                      "description": "Há 6 símbolos e 4 molduras. Um símbolo não combina com uma das molduras. Todos os outros pares valem. Quantos pares dá para fazer?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -2443,10 +2664,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 2 símbolos e 5 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+                    "prompt": "Há 2 símbolos e 5 molduras. Um símbolo não combina com uma das molduras. Todos os outros pares valem. Quantos pares dá para fazer?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte primeiro todos os pares: cada símbolo com 5 molduras.",
+                      "São 10 pares ao todo. Um deles não vale."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2456,14 +2677,35 @@
                     "solution": {
                       "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "10 pares totais menos um proibido: 9."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "10 são todos os pares. Um deles não vale."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você somou 2 + 5 e tirou 1. Cada símbolo combina com todas as molduras: a conta é de vezes."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Você tirou um símbolo inteiro. Ele ainda combina com as outras molduras."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você tirou uma moldura inteira. Ela ainda combina com os outros símbolos."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você somou 2 + 5. Cada símbolo combina com todas as molduras: a conta é de vezes."
+                        }
+                      ],
+                      "explanation": "São 2 × 5 = 10 pares. Um não vale: 10 − 1 = 9."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Há 2 símbolos e 5 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+                      "description": "Há 2 símbolos e 5 molduras. Um símbolo não combina com uma das molduras. Todos os outros pares valem. Quantos pares dá para fazer?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -2692,10 +2934,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 3 símbolos e 6 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+                    "prompt": "Há 3 símbolos e 6 molduras. Um símbolo não combina com uma das molduras. Todos os outros pares valem. Quantos pares dá para fazer?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte primeiro todos os pares: cada símbolo com 6 molduras.",
+                      "São 18 pares ao todo. Um deles não vale."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2705,14 +2947,35 @@
                     "solution": {
                       "value": 17.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "18 pares totais menos um proibido: 17."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "18 são todos os pares. Um deles não vale."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você somou 3 + 6 e tirou 1. Cada símbolo combina com todas as molduras: a conta é de vezes."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você tirou um símbolo inteiro. Ele ainda combina com as outras molduras."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Você tirou uma moldura inteira. Ela ainda combina com os outros símbolos."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você somou 3 + 6. Cada símbolo combina com todas as molduras: a conta é de vezes."
+                        }
+                      ],
+                      "explanation": "São 3 × 6 = 18 pares. Um não vale: 18 − 1 = 17."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Há 3 símbolos e 6 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+                      "description": "Há 3 símbolos e 6 molduras. Um símbolo não combina com uma das molduras. Todos os outros pares valem. Quantos pares dá para fazer?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -3005,10 +3268,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 4 símbolos e 3 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+                    "prompt": "Há 4 símbolos e 3 molduras. Um símbolo não combina com uma das molduras. Todos os outros pares valem. Quantos pares dá para fazer?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte primeiro todos os pares: cada símbolo com 3 molduras.",
+                      "São 12 pares ao todo. Um deles não vale."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3018,14 +3281,35 @@
                     "solution": {
                       "value": 11.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "12 pares totais menos um proibido: 11."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 são todos os pares. Um deles não vale."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você somou 4 + 3 e tirou 1. Cada símbolo combina com todas as molduras: a conta é de vezes."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você tirou um símbolo inteiro. Ele ainda combina com as outras molduras."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você tirou uma moldura inteira. Ela ainda combina com os outros símbolos."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você somou 4 + 3. Cada símbolo combina com todas as molduras: a conta é de vezes."
+                        }
+                      ],
+                      "explanation": "São 4 × 3 = 12 pares. Um não vale: 12 − 1 = 11."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Há 4 símbolos e 3 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+                      "description": "Há 4 símbolos e 3 molduras. Um símbolo não combina com uma das molduras. Todos os outros pares valem. Quantos pares dá para fazer?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -3270,10 +3554,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa malha sem obstáculos, quantos caminhos usam exatamente 4 passos para a direita e 2 para cima, em qualquer ordem?",
+                    "prompt": "Um caminho tem 4 passos para a direita e 2 para cima, em qualquer ordem. Quantos caminhos diferentes há?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "São 6 passos ao todo. Só falta escolher quais 2 são para cima.",
+                      "O primeiro passo para cima tem 6 lugares e o outro tem 5. A ordem entre os dois não importa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3283,8 +3567,21 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Escolha as 2 posições dos passos para cima entre 6: C(6,2)=15."
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "30 conta cada par de lugares duas vezes. Os dois passos para cima são iguais."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você fez 4 × 2. Procure os lugares dos passos para cima entre os 6."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o número de passos de um caminho. Conte quantos caminhos há."
+                        }
+                      ],
+                      "explanation": "São 6 passos. Escolher quais 2 são para cima dá 6 × 5 ÷ 2 = 15 caminhos."
                     },
                     "representationTools": "math-board"
                   }
@@ -3423,10 +3720,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa malha sem obstáculos, quantos caminhos usam exatamente 2 passos para a direita e 2 para cima, em qualquer ordem?",
+                    "prompt": "Um caminho tem 2 passos para a direita e 2 para cima, em qualquer ordem. Quantos caminhos diferentes há?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "São 4 passos ao todo. Só falta escolher quais 2 são para cima.",
+                      "O primeiro passo para cima tem 4 lugares e o outro tem 3. A ordem entre os dois não importa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3436,8 +3733,21 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Escolha as 2 posições dos passos para cima entre 4: C(4,2)=6."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 conta cada par de lugares duas vezes. Os dois passos para cima são iguais."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Você fez 2 × 2. Procure os lugares dos passos para cima entre os 4."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 são os pontos da malha, e não os caminhos."
+                        }
+                      ],
+                      "explanation": "São 4 passos. Escolher quais 2 são para cima dá 4 × 3 ÷ 2 = 6 caminhos."
                     },
                     "representationTools": "math-board"
                   }
@@ -3576,10 +3886,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa malha sem obstáculos, quantos caminhos usam exatamente 3 passos para a direita e 2 para cima, em qualquer ordem?",
+                    "prompt": "Um caminho tem 3 passos para a direita e 2 para cima, em qualquer ordem. Quantos caminhos diferentes há?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "São 5 passos ao todo. Só falta escolher quais 2 são para cima.",
+                      "O primeiro passo para cima tem 5 lugares e o outro tem 4. A ordem entre os dois não importa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3589,8 +3899,25 @@
                     "solution": {
                       "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Escolha as 2 posições dos passos para cima entre 5: C(5,2)=10."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "20 conta cada par de lugares duas vezes. Os dois passos para cima são iguais."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você fez 3 × 2. Procure os lugares dos passos para cima entre os 5."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é o número de passos de um caminho. Conte quantos caminhos há."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 são os pontos da malha, e não os caminhos."
+                        }
+                      ],
+                      "explanation": "São 5 passos. Escolher quais 2 são para cima dá 5 × 4 ÷ 2 = 10 caminhos."
                     },
                     "representationTools": "math-board"
                   }
@@ -3729,10 +4056,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma quantidade de 600 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+                    "prompt": "Uma quantidade de 600 aumenta 20% e depois cai 25% do novo valor. Quanto fica?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto é 20% de 600? Junte com 600.",
+                      "Fica 720. 25% é um quarto. Tire um quarto de 720."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3742,8 +4069,29 @@
                     "solution": {
                       "value": 540.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "600×1,2×0,75=540."
+                      "misreads": [
+                        {
+                          "value": 570,
+                          "feedback": "Você juntou +20% e −25%. A queda é sobre 720, e não sobre 600."
+                        },
+                        {
+                          "value": 720,
+                          "feedback": "720 é depois do aumento. Falta a queda."
+                        },
+                        {
+                          "value": 450,
+                          "feedback": "Você fez só a queda. Falta o aumento."
+                        },
+                        {
+                          "value": 180,
+                          "feedback": "180 é o que sai na queda. Quanto fica?"
+                        },
+                        {
+                          "value": 595,
+                          "feedback": "Você somou 20 e tirou 25. São porcentagens."
+                        }
+                      ],
+                      "explanation": "20% de 600 são 120: vai a 720. Um quarto de 720 são 180: 720 − 180 = 540."
                     },
                     "representationTools": "math-board"
                   }
@@ -3882,10 +4230,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma quantidade de 200 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+                    "prompt": "Uma quantidade de 200 aumenta 20% e depois cai 25% do novo valor. Quanto fica?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto é 20% de 200? Junte com 200.",
+                      "Fica 240. 25% é um quarto. Tire um quarto de 240."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3895,8 +4243,29 @@
                     "solution": {
                       "value": 180.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "200×1,2×0,75=180."
+                      "misreads": [
+                        {
+                          "value": 190,
+                          "feedback": "Você juntou +20% e −25%. A queda é sobre 240, e não sobre 200."
+                        },
+                        {
+                          "value": 240,
+                          "feedback": "240 é depois do aumento. Falta a queda."
+                        },
+                        {
+                          "value": 150,
+                          "feedback": "Você fez só a queda. Falta o aumento."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "60 é o que sai na queda. Quanto fica?"
+                        },
+                        {
+                          "value": 195,
+                          "feedback": "Você somou 20 e tirou 25. São porcentagens."
+                        }
+                      ],
+                      "explanation": "20% de 200 são 40: vai a 240. Um quarto de 240 são 60: 240 − 60 = 180."
                     },
                     "representationTools": "math-board"
                   }
@@ -4035,10 +4404,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma quantidade de 300 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+                    "prompt": "Uma quantidade de 300 aumenta 20% e depois cai 25% do novo valor. Quanto fica?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto é 20% de 300? Junte com 300.",
+                      "Fica 360. 25% é um quarto. Tire um quarto de 360."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4048,8 +4417,29 @@
                     "solution": {
                       "value": 270.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "300×1,2×0,75=270."
+                      "misreads": [
+                        {
+                          "value": 285,
+                          "feedback": "Você juntou +20% e −25%. A queda é sobre 360, e não sobre 300."
+                        },
+                        {
+                          "value": 360,
+                          "feedback": "360 é depois do aumento. Falta a queda."
+                        },
+                        {
+                          "value": 225,
+                          "feedback": "Você fez só a queda. Falta o aumento."
+                        },
+                        {
+                          "value": 90,
+                          "feedback": "90 é o que sai na queda. Quanto fica?"
+                        },
+                        {
+                          "value": 295,
+                          "feedback": "Você somou 20 e tirou 25. São porcentagens."
+                        }
+                      ],
+                      "explanation": "20% de 300 são 60: vai a 360. Um quarto de 360 são 90: 360 − 90 = 270."
                     },
                     "representationTools": "math-board"
                   }
@@ -4188,10 +4578,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma quantidade de 400 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+                    "prompt": "Uma quantidade de 400 aumenta 20% e depois cai 25% do novo valor. Quanto fica?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto é 20% de 400? Junte com 400.",
+                      "Fica 480. 25% é um quarto. Tire um quarto de 480."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4201,8 +4591,29 @@
                     "solution": {
                       "value": 360.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "400×1,2×0,75=360."
+                      "misreads": [
+                        {
+                          "value": 380,
+                          "feedback": "Você juntou +20% e −25%. A queda é sobre 480, e não sobre 400."
+                        },
+                        {
+                          "value": 480,
+                          "feedback": "480 é depois do aumento. Falta a queda."
+                        },
+                        {
+                          "value": 300,
+                          "feedback": "Você fez só a queda. Falta o aumento."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "120 é o que sai na queda. Quanto fica?"
+                        },
+                        {
+                          "value": 395,
+                          "feedback": "Você somou 20 e tirou 25. São porcentagens."
+                        }
+                      ],
+                      "explanation": "20% de 400 são 80: vai a 480. Um quarto de 480 são 120: 480 − 120 = 360."
                     },
                     "representationTools": "math-board"
                   }
@@ -4341,10 +4752,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um mapa tem escala 1:6000. Um segmento de 3 cm representa quantos metros?",
+                    "prompt": "Um mapa tem escala 1 : 6.000. Cada 1 cm do mapa vale 6.000 cm de verdade. Quantos metros são 3 cm do mapa?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos centímetros de verdade são 3 cm do mapa?",
+                      "3 × 6.000 = 18.000 cm. Cada metro tem 100 cm."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4357,8 +4768,29 @@
                     "solution": {
                       "value": 180.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×6000 cm=18000 cm=180 m."
+                      "misreads": [
+                        {
+                          "value": 18000,
+                          "feedback": "18.000 está em centímetros. Quantos metros são?"
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "60 m é o que vale 1 cm do mapa. São 3."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Confira a troca: 1 m são 100 cm, e não 1.000."
+                        },
+                        {
+                          "value": 1800,
+                          "feedback": "Confira a troca: 1 m são 100 cm, e não 10."
+                        },
+                        {
+                          "value": 2000,
+                          "feedback": "Você dividiu por 3. São 3 pedaços de 6.000 cm."
+                        }
+                      ],
+                      "explanation": "3 × 6.000 = 18.000 cm. Dividindo por 100: 180 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -4497,10 +4929,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um mapa tem escala 1:2000. Um segmento de 3 cm representa quantos metros?",
+                    "prompt": "Um mapa tem escala 1 : 2.000. Cada 1 cm do mapa vale 2.000 cm de verdade. Quantos metros são 3 cm do mapa?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos centímetros de verdade são 3 cm do mapa?",
+                      "3 × 2.000 = 6.000 cm. Cada metro tem 100 cm."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4513,8 +4945,29 @@
                     "solution": {
                       "value": 60.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×2000 cm=6000 cm=60 m."
+                      "misreads": [
+                        {
+                          "value": 6000,
+                          "feedback": "6.000 está em centímetros. Quantos metros são?"
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 m é o que vale 1 cm do mapa. São 3."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Confira a troca: 1 m são 100 cm, e não 1.000."
+                        },
+                        {
+                          "value": 600,
+                          "feedback": "Confira a troca: 1 m são 100 cm, e não 10."
+                        },
+                        {
+                          "value": 666,
+                          "feedback": "Você dividiu por 3. São 3 pedaços de 2.000 cm."
+                        }
+                      ],
+                      "explanation": "3 × 2.000 = 6.000 cm. Dividindo por 100: 60 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -4653,10 +5106,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um mapa tem escala 1:3000. Um segmento de 3 cm representa quantos metros?",
+                    "prompt": "Um mapa tem escala 1 : 3.000. Cada 1 cm do mapa vale 3.000 cm de verdade. Quantos metros são 3 cm do mapa?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos centímetros de verdade são 3 cm do mapa?",
+                      "3 × 3.000 = 9.000 cm. Cada metro tem 100 cm."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4669,8 +5122,29 @@
                     "solution": {
                       "value": 90.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×3000 cm=9000 cm=90 m."
+                      "misreads": [
+                        {
+                          "value": 9000,
+                          "feedback": "9.000 está em centímetros. Quantos metros são?"
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "30 m é o que vale 1 cm do mapa. São 3."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Confira a troca: 1 m são 100 cm, e não 1.000."
+                        },
+                        {
+                          "value": 900,
+                          "feedback": "Confira a troca: 1 m são 100 cm, e não 10."
+                        },
+                        {
+                          "value": 1000,
+                          "feedback": "Você dividiu por 3. São 3 pedaços de 3.000 cm."
+                        }
+                      ],
+                      "explanation": "3 × 3.000 = 9.000 cm. Dividindo por 100: 90 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -4809,10 +5283,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um mapa tem escala 1:4000. Um segmento de 3 cm representa quantos metros?",
+                    "prompt": "Um mapa tem escala 1 : 4.000. Cada 1 cm do mapa vale 4.000 cm de verdade. Quantos metros são 3 cm do mapa?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos centímetros de verdade são 3 cm do mapa?",
+                      "3 × 4.000 = 12.000 cm. Cada metro tem 100 cm."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4825,8 +5299,29 @@
                     "solution": {
                       "value": 120.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×4000 cm=12000 cm=120 m."
+                      "misreads": [
+                        {
+                          "value": 12000,
+                          "feedback": "12.000 está em centímetros. Quantos metros são?"
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "40 m é o que vale 1 cm do mapa. São 3."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Confira a troca: 1 m são 100 cm, e não 1.000."
+                        },
+                        {
+                          "value": 1200,
+                          "feedback": "Confira a troca: 1 m são 100 cm, e não 10."
+                        },
+                        {
+                          "value": 1333,
+                          "feedback": "Você dividiu por 3. São 3 pedaços de 4.000 cm."
+                        }
+                      ],
+                      "explanation": "3 × 4.000 = 12.000 cm. Dividindo por 100: 120 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -4965,10 +5460,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De um retângulo 9 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+                    "prompt": "De um retângulo de 9 por 6 foi recortado um de 3 por 2. Que área sobrou?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Qual é a área do retângulo inteiro, 9 por 6?",
+                      "O inteiro tem 54. O recorte tem 3 × 2 = 6. Tire."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4978,8 +5473,33 @@
                     "solution": {
                       "value": 48.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Área total 54, menos 6: 48."
+                      "misreads": [
+                        {
+                          "value": 54,
+                          "feedback": "54 é o retângulo inteiro. Tire o recorte."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é a área do recorte. Quanto sobrou?"
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Você diminuiu os dois lados. O recorte tira só um pedaço de 3 por 2."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "Você somou o recorte. Ele foi tirado."
+                        },
+                        {
+                          "value": 49,
+                          "feedback": "Você tirou 3 + 2. A área do recorte é 3 × 2."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Você usou a volta. A área é um lado vezes o outro."
+                        }
+                      ],
+                      "explanation": "O retângulo tem 9 × 6 = 54. O recorte tem 3 × 2 = 6. Sobraram 54 − 6 = 48."
                     },
                     "representationTools": "math-board"
                   }
@@ -5118,10 +5638,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De um retângulo 5 por 7, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+                    "prompt": "De um retângulo de 5 por 7 foi recortado um de 3 por 2. Que área sobrou?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Qual é a área do retângulo inteiro, 5 por 7?",
+                      "O inteiro tem 35. O recorte tem 3 × 2 = 6. Tire."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5131,8 +5651,33 @@
                     "solution": {
                       "value": 29.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Área total 35, menos 6: 29."
+                      "misreads": [
+                        {
+                          "value": 35,
+                          "feedback": "35 é o retângulo inteiro. Tire o recorte."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é a área do recorte. Quanto sobrou?"
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você diminuiu os dois lados. O recorte tira só um pedaço de 3 por 2."
+                        },
+                        {
+                          "value": 41,
+                          "feedback": "Você somou o recorte. Ele foi tirado."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Você tirou 3 + 2. A área do recorte é 3 × 2."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "Você usou a volta. A área é um lado vezes o outro."
+                        }
+                      ],
+                      "explanation": "O retângulo tem 5 × 7 = 35. O recorte tem 3 × 2 = 6. Sobraram 35 − 6 = 29."
                     },
                     "representationTools": "math-board"
                   }
@@ -5271,10 +5816,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De um retângulo 6 por 8, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+                    "prompt": "De um retângulo de 6 por 8 foi recortado um de 3 por 2. Que área sobrou?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Qual é a área do retângulo inteiro, 6 por 8?",
+                      "O inteiro tem 48. O recorte tem 3 × 2 = 6. Tire."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5284,8 +5829,29 @@
                     "solution": {
                       "value": 42.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Área total 48, menos 6: 42."
+                      "misreads": [
+                        {
+                          "value": 48,
+                          "feedback": "48 é o retângulo inteiro. Tire o recorte."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é a área do recorte. Quanto sobrou?"
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Você diminuiu os dois lados. O recorte tira só um pedaço de 3 por 2."
+                        },
+                        {
+                          "value": 54,
+                          "feedback": "Você somou o recorte. Ele foi tirado."
+                        },
+                        {
+                          "value": 43,
+                          "feedback": "Você tirou 3 + 2. A área do recorte é 3 × 2."
+                        }
+                      ],
+                      "explanation": "O retângulo tem 6 × 8 = 48. O recorte tem 3 × 2 = 6. Sobraram 48 − 6 = 42."
                     },
                     "representationTools": "math-board"
                   }
@@ -5424,10 +5990,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De um retângulo 7 por 5, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+                    "prompt": "De um retângulo de 7 por 5 foi recortado um de 3 por 2. Que área sobrou?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Qual é a área do retângulo inteiro, 7 por 5?",
+                      "O inteiro tem 35. O recorte tem 3 × 2 = 6. Tire."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5437,8 +6003,33 @@
                     "solution": {
                       "value": 29.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Área total 35, menos 6: 29."
+                      "misreads": [
+                        {
+                          "value": 35,
+                          "feedback": "35 é o retângulo inteiro. Tire o recorte."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é a área do recorte. Quanto sobrou?"
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você diminuiu os dois lados. O recorte tira só um pedaço de 3 por 2."
+                        },
+                        {
+                          "value": 41,
+                          "feedback": "Você somou o recorte. Ele foi tirado."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Você tirou 3 + 2. A área do recorte é 3 × 2."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "Você usou a volta. A área é um lado vezes o outro."
+                        }
+                      ],
+                      "explanation": "O retângulo tem 7 × 5 = 35. O recorte tem 3 × 2 = 6. Sobraram 35 − 6 = 29."
                     },
                     "representationTools": "math-board"
                   }
@@ -5577,10 +6168,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma construção tem três colunas de alturas 6, 7 e 8, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+                    "prompt": "Uma construção tem três colunas de cubinhos, com alturas 6, 7 e 8. Quantos cubinhos há ao todo?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada coluna tem quantos cubinhos?",
+                      "As colunas têm 6, 7 e 8. Some as três."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5590,14 +6181,39 @@
                     "solution": {
                       "value": 21.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as alturas: 6+7+8=21."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 é o número de colunas. Conte os cubinhos."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é só a coluna mais alta."
+                        },
+                        {
+                          "value": 336,
+                          "feedback": "Você multiplicou as alturas. As colunas ficam lado a lado: some."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Falta um cubinho. Conte de novo cada coluna."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Você fez 3 × 8. As colunas têm alturas diferentes."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Falta a terceira coluna."
+                        }
+                      ],
+                      "explanation": "Cada coluna tem tantos cubinhos quanto a altura: 6 + 7 + 8 = 21."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Uma construção tem três colunas de alturas 6, 7 e 8, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+                      "description": "Uma construção tem três colunas de cubinhos, com alturas 6, 7 e 8. Quantos cubinhos há ao todo?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -5928,10 +6544,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma construção tem três colunas de alturas 2, 3 e 4, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+                    "prompt": "Uma construção tem três colunas de cubinhos, com alturas 2, 3 e 4. Quantos cubinhos há ao todo?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada coluna tem quantos cubinhos?",
+                      "As colunas têm 2, 3 e 4. Some as três."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5941,14 +6557,39 @@
                     "solution": {
                       "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as alturas: 2+3+4=9."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 é o número de colunas. Conte os cubinhos."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é só a coluna mais alta."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Você multiplicou as alturas. As colunas ficam lado a lado: some."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Falta um cubinho. Conte de novo cada coluna."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você fez 3 × 4. As colunas têm alturas diferentes."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Falta a terceira coluna."
+                        }
+                      ],
+                      "explanation": "Cada coluna tem tantos cubinhos quanto a altura: 2 + 3 + 4 = 9."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Uma construção tem três colunas de alturas 2, 3 e 4, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+                      "description": "Uma construção tem três colunas de cubinhos, com alturas 2, 3 e 4. Quantos cubinhos há ao todo?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -6183,10 +6824,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma construção tem três colunas de alturas 3, 4 e 5, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+                    "prompt": "Uma construção tem três colunas de cubinhos, com alturas 3, 4 e 5. Quantos cubinhos há ao todo?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada coluna tem quantos cubinhos?",
+                      "As colunas têm 3, 4 e 5. Some as três."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6196,14 +6837,39 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as alturas: 3+4+5=12."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 é o número de colunas. Conte os cubinhos."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é só a coluna mais alta."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "Você multiplicou as alturas. As colunas ficam lado a lado: some."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Falta um cubinho. Conte de novo cada coluna."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Você fez 3 × 5. As colunas têm alturas diferentes."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Falta a terceira coluna."
+                        }
+                      ],
+                      "explanation": "Cada coluna tem tantos cubinhos quanto a altura: 3 + 4 + 5 = 12."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Uma construção tem três colunas de alturas 3, 4 e 5, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+                      "description": "Uma construção tem três colunas de cubinhos, com alturas 3, 4 e 5. Quantos cubinhos há ao todo?",
                       "width": 800,
                       "height": 440,
                       "elements": [

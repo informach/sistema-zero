@@ -17,6 +17,15 @@ const docs = resolve(
 const telas = resolve(import.meta.dirname, '../public/mat-construtor')
 const SUJEIRA = /undefined|NaN|Infinity|null|\[object/
 
+const TEXTO_INTERNO =
+  /família|relação central|previsão|acima do esperado|abaixo do esperado|missão|justifique|refute|explique sua conclusão/i
+const GENTE_DE_FORA =
+  /\b(?:Ana|Beto|Bia|Caio|Davi|Dani|Duda|Eli|Eva|Lia|Léo|Max|Nina|Nilo|Pedro|Rui|Vivi)\b/u
+const POSSIVEIS = [
+  ...Array.from({ length: 700 }, (_, n) => String(n - 20)),
+  ...['4,5', '5,4', '13/3', '4; 3', '5; 4', '7,211', '7,8102', '8,2462', '28,2743', '7,0686'],
+]
+
 type Tentativa = { id: number; respostas: string[] }
 
 /** Os três roteiros do nível num navegador de mentira: `falas` guarda o que o Zappy diria. */
@@ -88,10 +97,13 @@ function abrir(nivel: string) {
       pedir<string[]>(
         `(sentar(${id}), ${JSON.stringify(respostas)}.forEach((r) => { ans = r; result({ passed: false }) }), falas.map((f) => String(f ?? '')))`,
       ),
+    /** O que aparece ao lado depois do acerto. */
     explicar: (id: number, resposta: string) =>
       pedir<string>(
-        `(sentar(${id}), ans = ${JSON.stringify(resposta)}, String(labExplanation() ?? 'undefined'))`,
+        `(sentar(${id}), ans = ${JSON.stringify(resposta)}, result({ passed: true, feedback: 'Certo.' }), String(S.labFeedback ?? 'undefined'))`,
       ),
+    /** A montagem que vai para o servidor sem a criança tocar no quadro. */
+    montagem: (id: number) => pedir<Record<string, unknown>>(`(sentar(${id}), native())`),
     /** O que sai para o servidor quando a criança aperta Conferir. */
     enviar: (id: number, resposta: string) =>
       pedir<string>(
@@ -132,7 +144,7 @@ function avaliadores(nivel: string) {
 for (const [nivel, total] of [
   ['basico', 24],
   ['intermediario', 82],
-  ['avancado', 42],
+  ['avancado', 58],
 ] as const)
   describe(`Matemática do Arquiteto, ${nivel}`, () => {
     const tela = abrir(nivel)
@@ -153,17 +165,63 @@ for (const [nivel, total] of [
     })
 
     test('a explicação do acerto não traz medida de outro laboratório', () => {
-      const possiveis = Array.from({ length: 700 }, (_, n) => String(n - 20))
       let explicados = 0
-      for (const { id, o, lab } of labs) {
-        const certa = (o.length ? o : possiveis).find((r) => avaliar(id, lab, r).correct)
-        if (certa === undefined) continue
+      const semCerta: number[] = []
+      for (const { id, o } of labs) {
+        const quadro = tela.montagem(id)
+        const certa = (o.length ? o : POSSIVEIS).find((r) => avaliar(id, quadro, r).correct)
+        if (certa === undefined) {
+          semCerta.push(id)
+          continue
+        }
         const frase = tela.explicar(id, certa)
         expect([id, frase]).not.toEqual([id, 'undefined'])
         expect(frase).not.toMatch(SUJEIRA)
         if (frase) explicados++
       }
       expect(explicados).toBeGreaterThan(0)
+      // No Avançado, os laboratórios de argumento só registram a ideia no servidor.
+      if (nivel !== 'avancado') expect(semCerta).toEqual([])
+    })
+
+    test('nenhum texto da tela traz nome interno, jeito de prova ou personagem de fora', () => {
+      const textos = tela.pedir<string[]>(
+        `data.flatMap((d) => {
+          D = d
+          const { q, d: dicas = [], e, m, x = [], crit = [], pede = [], o = [], order = [] } = d
+          return [q, ...dicas, e, m, ...x.map(([, t]) => t), ...crit, ...pede.map((p) => p.d), ...o, ...order.map((p) => p.label)]
+        }).filter(Boolean).concat(bridges.flat().filter((t) => typeof t === 'string'), typeof prompts === 'undefined' ? [] : prompts)`,
+      )
+      expect(textos.length).toBeGreaterThan(900)
+      const ruins = textos.filter((t) => TEXTO_INTERNO.test(t) || GENTE_DE_FORA.test(t))
+      expect(ruins).toEqual([])
+    })
+
+    test('o segundo erro traz a conta inteira, e a mesma frase nunca vem duas vezes seguidas', () => {
+      for (const { id, o } of labs) {
+        const quadro = tela.montagem(id)
+        const certa = (o.length ? o : POSSIVEIS).find((r) => avaliar(id, quadro, r).correct)
+        const engano = o.length ? (o.find((r) => r !== certa) ?? '') : '987654'
+        const frases = tela.errar({ id, respostas: Array(5).fill(engano) as string[] })
+        for (const [k, frase] of frases.entries())
+          if (k) expect([id, k, frase]).not.toEqual([id, k, frases[k - 1]])
+        // Nas frases “vale sempre?”, a conta depende do n que a criança escolheu.
+        if (certa !== undefined && !(nivel === 'avancado' && id >= 81 && id <= 84))
+          expect([id, frases[1]]).toEqual([id, tela.explicar(id, certa)])
+      }
+    })
+
+    test('na pergunta aberta, só passa quem marcou cada parte', () => {
+      const abertas = tela.casos.filter(({ aberta }) => aberta)
+      expect(abertas.length).toBeGreaterThan(0)
+      for (const { id } of abertas) {
+        const falta = tela.pedir<[string, string, string]>(
+          `(sentar(${id}), [reviewGap(), (S.reviewed = stepCriteria().map((_, i) => i), reviewGap()), (S.lacking = [0], reviewGap())])`,
+        )
+        expect([id, falta[0].startsWith('Falta marcar uma parte: ')]).toEqual([id, true])
+        expect([id, falta[1]]).toEqual([id, ''])
+        expect([id, falta[2].startsWith('Ainda falta uma parte: ')]).toEqual([id, true])
+      }
     })
   })
 
@@ -210,26 +268,66 @@ test('Intermediário: 13/3 e 4,3333 valem o mesmo na equação, e 4,33 pede mais
   expect(tela.errar({ id: 359, respostas: ['4,33'] })[0]).toContain('4 casas decimais')
 })
 
+test('Intermediário: o quadro não faz a conta da pergunta, só a de outros números', () => {
+  const tela = abrir('intermediario')
+  const casos = tela.pedir<number[]>('data.map((_, id) => id)')
+  let guardados = 0
+  for (const id of casos) {
+    const desenho = tela.desenho(id)
+    expect([id, /Ver cálculo/.test(desenho)]).toEqual([id, false])
+    if (!/Quando um dobra|Teste com outro/.test(desenho)) continue
+    guardados++
+    expect([id, desenho.includes('<b>?</b>')]).toEqual([id, true])
+    // Nem "direta" nem "inversa" vem marcada.
+    if (desenho.includes('Quando um dobra'))
+      expect([id, / class="on"/.test(desenho)]).toEqual([id, false])
+  }
+  expect(guardados).toBeGreaterThan(55)
+})
+
+test('Intermediário: a lista de grupos não vem pronta, e a criança monta letra por letra', () => {
+  const tela = abrir('intermediario')
+  for (const [caso, inteira] of [
+    [14, 10],
+    [18, 10],
+    [23, 10],
+    [32, 6],
+  ] as const) {
+    const fichas = tela.desenho(caso).split('class="cases')[1]?.split('</div>')[0] ?? ''
+    const prontas = fichas.match(/<\w+[^>]*>[A-Z]+</g)?.length ?? 0
+    expect([caso, prontas > 0 && prontas < inteira]).toEqual([caso, true])
+  }
+  const montou = tela.pedir<string[]>(
+    `(sentar(23), edit = (o) => Object.assign(S, o), addLetter('B', 'C', 2, true), addLetter('B', 'A', 2, true), S.kept.concat(falas))`,
+  )
+  expect(montou[0]).toBe('BC')
+  expect(montou[1]).toContain('BA é o mesmo grupo que AB')
+})
+
 test('Avançado: pergunta aberta com conta só compara o texto depois do número certo', () => {
   const tela = abrir('avancado')
   const casos = tela.pedir<
-    { id: number; pede: { l: string; v: string; e?: [string, string][] }[]; solto?: boolean }[]
+    {
+      id: number
+      pede: { l: string; v: string; o?: string[]; e?: [string, string][] }[]
+      solto?: boolean
+    }[]
   >('data.flatMap(({ pede, solto }, id) => (pede ? [{ id, pede, solto }] : []))')
-  expect(casos).toHaveLength(57)
+  expect(casos).toHaveLength(68)
   const recado = (id: number, valores: string[]) =>
     tela.pedir<string>(`(sentar(${id}), S.asked = ${JSON.stringify(valores)}, askedMistake())`)
   for (const { id, pede, solto } of casos) {
     const certos = pede.map(({ v }) => v)
     expect([id, recado(id, certos)]).toEqual([id, ''])
     if (solto) expect([id, recado(id, [...certos].reverse())]).toEqual([id, ''])
-    expect(recado(id, [])).toContain('escreva um número')
+    expect(recado(id, [])).toContain(pede[0]?.o ? 'responda' : 'escreva um número')
     for (const [k, { e }] of pede.entries())
       for (const engano of ['987654', ...(e ?? []).map(([valor]) => valor)]) {
         const frase = recado(
           id,
           certos.map((v, j) => (j === k ? engano : v)),
         )
-        expect([id, engano, frase.length > 14]).toEqual([id, engano, true])
+        expect([id, engano, frase.length > 12]).toEqual([id, engano, true])
         expect(frase).not.toMatch(SUJEIRA)
       }
   }

@@ -85,24 +85,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas pessoas usam uma coleção de 24 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
+                    "prompt": "De 24 peças, Dedé usa a metade. Depois usa um terço do que sobrou. Quantas peças sobram?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quanto sobra depois de usar a metade de 24?",
+                      "Sobraram 12. O um terço é dessas 12, e não das 24."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Ambas deixam 8. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-                      "rubric": [
-                        "Atualiza a base em cada etapa.",
-                        "Calcula ou representa as duas sobras.",
-                        "Explica por que os fatores produzem a mesma proporção."
+                      "value": 8,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "Você tirou um terço de 24, que é 8. O um terço é só do que sobrou: 12."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é o que sobra depois da primeira parte. Falta tirar um terço dessas 12."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Você tirou só 4. Antes disso, ele já usou a metade."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é o que ele usou. Quantas sobram?"
+                        }
                       ],
-                      "explanation": "Ambas deixam 8. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total."
+                      "explanation": "Metade de 24 é 12: sobram 12. Um terço de 12 é 4: 12 − 4 = 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -241,24 +255,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas pessoas usam uma coleção de 36 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
+                    "prompt": "De 36 peças, Debinha usa um terço. Depois usa a metade do que sobrou. Quantas peças sobram?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quanto é um terço de 36? Quanto sobra?",
+                      "Sobraram 24. A metade é dessas 24."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Ambas deixam 12. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-                      "rubric": [
-                        "Atualiza a base em cada etapa.",
-                        "Calcula ou representa as duas sobras.",
-                        "Explica por que os fatores produzem a mesma proporção."
+                      "value": 12,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Você tirou a metade de 36, que é 18. A metade é só do que sobrou: 24."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 é o que sobra depois da primeira parte. Falta usar a metade."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "18 é a metade de 36. Primeiro ela usou um terço."
+                        }
                       ],
-                      "explanation": "Ambas deixam 12. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total."
+                      "explanation": "Um terço de 36 é 12: sobram 24. Metade de 24 é 12: sobram 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -397,24 +421,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas pessoas usam uma coleção de 48 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
+                    "prompt": "Dedé e Debinha têm 48 peças cada um. Ele usa a metade e depois um terço do que sobrou. Ela usa um terço e depois a metade do que sobrou. Com quem sobra mais?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Faça a conta de Dedé: metade de 48 e, depois, um terço do que sobrou.",
+                      "Dedé fica com 16. Agora faça a de Debinha: um terço de 48 e, depois, a metade do que sobrou."
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-94406ab74d7e46882ead1c46",
+                          "label": "Com Dedé"
+                        },
+                        {
+                          "id": "opcao-14abc73baa20e00153274fc0",
+                          "label": "Com Debinha"
+                        },
+                        {
+                          "id": "opcao-1c9f9d6a11bdbddffd09f9b7",
+                          "label": "Sobra igual"
+                        },
+                        {
+                          "id": "opcao-78c6ad8ed8c8440b0895f7f7",
+                          "label": "Não dá para saber"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Ambas deixam 16. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-                      "rubric": [
-                        "Atualiza a base em cada etapa.",
-                        "Calcula ou representa as duas sobras.",
-                        "Explica por que os fatores produzem a mesma proporção."
-                      ],
-                      "explanation": "Ambas deixam 16. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total."
+                      "answerId": "opcao-1c9f9d6a11bdbddffd09f9b7",
+                      "feedbackByChoiceId": {
+                        "opcao-94406ab74d7e46882ead1c46": "Dedé fica com 16. Refaça a conta de Debinha: um terço de 48 é 16.",
+                        "opcao-14abc73baa20e00153274fc0": "Debinha fica com 16. Refaça a conta de Dedé: depois da metade, sobram 24.",
+                        "opcao-78c6ad8ed8c8440b0895f7f7": "Dá, sim: siga as duas contas, uma etapa por vez."
+                      },
+                      "explanation": "Dedé: 48 − 24 = 24, e 24 − 8 = 16. Debinha: 48 − 16 = 32, e 32 − 16 = 16. Os dois ficam com 16."
                     },
                     "representationTools": "math-board"
                   }
@@ -553,24 +593,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A posição 42 de um padrão está no símbolo quadrado. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 42, 43, 44, 45, 46, 47 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
+                    "prompt": "O padrão ★ ● ■ se repete sem parar. Que símbolo fica na posição 42?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O ■ fica nas posições 3, 6, 9… Que números são esses?",
+                      "Divida 42 por 3. Sobra alguma coisa?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-d80fc3000d10c3e3885e2f41",
+                          "label": "★"
+                        },
+                        {
+                          "id": "opcao-bd4a51a116e462871e9142d8",
+                          "label": "●"
+                        },
+                        {
+                          "id": "opcao-f175acbf901c380bdc0b9d42",
+                          "label": "■"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Nas posições 42 e 45. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
-                      "rubric": [
-                        "Usa o período declarado.",
-                        "Identifica as duas posições.",
-                        "Justifica pela diferença ou pelos restos."
-                      ],
-                      "explanation": "Nas posições 42 e 45. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo."
+                      "answerId": "opcao-f175acbf901c380bdc0b9d42",
+                      "feedbackByChoiceId": {
+                        "opcao-d80fc3000d10c3e3885e2f41": "A ★ fica nas posições 1, 4, 7…, com resto 1 na divisão por 3. O 42 deixa que resto?",
+                        "opcao-bd4a51a116e462871e9142d8": "O ● fica nas posições 2, 5, 8…, com resto 2 na divisão por 3. O 42 deixa que resto?"
+                      },
+                      "explanation": "O padrão tem 3 símbolos. O ■ fica nos múltiplos de 3. 42 ÷ 3 = 14, sem sobra: é o ■."
                     },
                     "representationTools": "math-board"
                   }
@@ -709,24 +760,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A posição 43 de um padrão está no símbolo estrela. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 43, 44, 45, 46, 47, 48 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
+                    "prompt": "O padrão ★ ● ■ se repete sem parar. Na posição 43 há uma ★. Em que posição aparece a próxima ★?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quantos símbolos tem o padrão antes de repetir?",
+                      "De uma ★ até a próxima são 3 posições."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Nas posições 43 e 46. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
-                      "rubric": [
-                        "Usa o período declarado.",
-                        "Identifica as duas posições.",
-                        "Justifica pela diferença ou pelos restos."
+                      "value": 46,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 44,
+                          "feedback": "Na 44 vem o ●, logo depois da ★."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "Na 45 vem o ■. A ★ é a próxima."
+                        },
+                        {
+                          "value": 47,
+                          "feedback": "Na 47 vem o ●. A ★ apareceu uma posição antes."
+                        }
                       ],
-                      "explanation": "Nas posições 43 e 46. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo."
+                      "explanation": "O padrão repete a cada 3 posições: 43 + 3 = 46."
                     },
                     "representationTools": "math-board"
                   }
@@ -865,24 +926,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A posição 44 de um padrão está no símbolo círculo. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 44, 45, 46, 47, 48, 49 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
+                    "prompt": "O padrão ★ ● ■ se repete sem parar. Na posição 44 há um ●. Quantos ● há da posição 44 até a 60, contando com ele?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O ● volta a cada 3 posições. Escreva: 44, 47, 50…",
+                      "Continue de 3 em 3 sem passar de 60."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Nas posições 44 e 47. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
-                      "rubric": [
-                        "Usa o período declarado.",
-                        "Identifica as duas posições.",
-                        "Justifica pela diferença ou pelos restos."
+                      "value": 6,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "Você esqueceu o primeiro, na posição 44, ou o último, na 59."
+                        },
+                        {
+                          "value": 17,
+                          "feedback": "17 são todas as posições de 44 a 60. Só uma em cada 3 tem ●."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "O próximo depois do 59 fica no 62, que já passou de 60."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "60 − 44 = 16 é a distância. Conte de 3 em 3."
+                        }
                       ],
-                      "explanation": "Nas posições 44 e 47. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo."
+                      "explanation": "Os ● ficam em 44, 47, 50, 53, 56 e 59. São 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -1021,10 +1096,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A posição 45 de um padrão está no símbolo quadrado. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 45, 46, 47, 48, 49, 50 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
+                    "prompt": "O padrão ★ ● ■ se repete sem parar. Na posição 45 há um ■. Que outra posição, de 46 a 50, também tem ■? Como saber sem desenhar tudo?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quantos símbolos tem o padrão antes de repetir?",
+                      "De um ■ até o próximo são 3 posições."
                     ],
                     "kind": "justification",
                     "config": {
@@ -1032,13 +1107,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Nas posições 45 e 48. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
+                      "sampleResponse": "É a posição 48. O padrão tem 3 símbolos, então cada um volta a cada 3 posições: 45 + 3 = 48.",
                       "rubric": [
-                        "Usa o período declarado.",
-                        "Identifica as duas posições.",
-                        "Justifica pela diferença ou pelos restos."
+                        "Disse de quantas em quantas posições o símbolo volta.",
+                        "Usei essa conta para achar a posição."
                       ],
-                      "explanation": "Nas posições 45 e 48. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo."
+                      "explanation": "É a posição 48. O padrão tem 3 símbolos, então cada um volta a cada 3 posições: 45 + 3 = 48."
                     },
                     "representationTools": "math-board"
                   }
@@ -1177,10 +1251,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme códigos de duas letras distintas usando 8 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+                    "prompt": "Um grupo tem 8 pessoas. De quantas maneiras dá para escolher capitão e vice? E uma dupla sem cargos?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Para capitão e vice, a ordem importa: 8 opções e depois 7.",
+                      "Na dupla sem cargos, trocar as duas pessoas não muda nada. Divida por 2."
                     ],
                     "kind": "justification",
                     "config": {
@@ -1188,13 +1262,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Com ordem: 56. Sem ordem: 28. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
+                      "sampleResponse": "Capitão e vice: 8 × 7 = 56. Na dupla sem cargos, A e B é a mesma que B e A. Cada dupla entrou duas vezes: 56 ÷ 2 = 28.",
                       "rubric": [
-                        "Distingue com e sem ordem.",
-                        "Conta sem repetição.",
-                        "Justifica a divisão por dois."
+                        "Disse em qual escolha a ordem importa.",
+                        "Expliquei por que a outra conta é dividida por 2."
                       ],
-                      "explanation": "Com ordem: 56. Sem ordem: 28. Cada par não ordenado aparece em duas ordens, e as letras são distintas."
+                      "explanation": "Capitão e vice: 8 × 7 = 56. Na dupla sem cargos, A e B é a mesma que B e A. Cada dupla entrou duas vezes: 56 ÷ 2 = 28."
                     },
                     "representationTools": "math-board"
                   }
@@ -1333,24 +1406,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme códigos de duas letras distintas usando 4 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+                    "prompt": "Monte códigos de 2 letras diferentes com A, B, C e D. AB e BA são códigos diferentes. Quantos códigos dá para montar?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quantos códigos começam com A?",
+                      "Cada uma das 4 letras pode vir na frente, e sobram 3 para o segundo lugar."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Com ordem: 12. Sem ordem: 6. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
-                      "rubric": [
-                        "Distingue com e sem ordem.",
-                        "Conta sem repetição.",
-                        "Justifica a divisão por dois."
+                      "value": 12,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "16 conta também AA, BB, CC e DD. As letras precisam ser diferentes."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 junta AB com BA. Aqui eles são códigos diferentes."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você fez 4 × 2. Depois da primeira letra, ainda sobram 3."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você somou 4 + 3. Cada letra da frente combina com 3: a conta é de vezes."
+                        }
                       ],
-                      "explanation": "Com ordem: 12. Sem ordem: 6. Cada par não ordenado aparece em duas ordens, e as letras são distintas."
+                      "explanation": "São 4 letras para o primeiro lugar e 3 para o segundo: 4 × 3 = 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -1489,24 +1576,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme códigos de duas letras distintas usando 5 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+                    "prompt": "Entre 5 pessoas, quantas duplas diferentes dá para formar? A dupla A e B é a mesma que B e A.",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Se a ordem contasse, seriam 5 × 4 escolhas.",
+                      "Cada dupla aparece duas vezes nessas 20 escolhas."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Com ordem: 20. Sem ordem: 10. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
-                      "rubric": [
-                        "Distingue com e sem ordem.",
-                        "Conta sem repetição.",
-                        "Justifica a divisão por dois."
+                      "value": 10,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "20 conta a dupla A e B e também a dupla B e A. São a mesma."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 deixa a pessoa fazer dupla com ela mesma."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 são as pessoas. Cada uma pode fazer dupla com outras 4."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você somou 5 + 4. As duplas de A são 4, as novas de B são 3, depois 2 e 1."
+                        }
                       ],
-                      "explanation": "Com ordem: 20. Sem ordem: 10. Cada par não ordenado aparece em duas ordens, e as letras são distintas."
+                      "explanation": "Em ordem, são 5 × 4 = 20 escolhas. Cada dupla aparece duas vezes: 20 ÷ 2 = 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -1645,24 +1746,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme códigos de duas letras distintas usando 6 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+                    "prompt": "Seis colegas jogam damas. Cada um joga uma vez com cada um dos outros. Quantas partidas acontecem?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Cada colega joga com 5. Quem mais está em cada partida?",
+                      "6 × 5 conta cada partida duas vezes. Divida por 2."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Com ordem: 30. Sem ordem: 15. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
-                      "rubric": [
-                        "Distingue com e sem ordem.",
-                        "Conta sem repetição.",
-                        "Justifica a divisão por dois."
+                      "value": 15,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "30 conta cada partida duas vezes: uma para cada jogador."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36 deixa a pessoa jogar com ela mesma."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 são as partidas de uma pessoa só."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Você somou 6 + 5. Cada um dos 6 joga com 5 colegas."
+                        }
                       ],
-                      "explanation": "Com ordem: 30. Sem ordem: 15. Cada par não ordenado aparece em duas ordens, e as letras são distintas."
+                      "explanation": "Cada um joga 5 partidas: 6 × 5 = 30. Cada partida entrou duas vezes na conta: 30 ÷ 2 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -1801,10 +1916,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na malha sem obstáculos, parta de (0,0) e chegue a (4,2), só para a direita ou para cima. Quantos caminhos passam por (3,1)? Quantos evitam esse ponto? Justifique.",
+                    "prompt": "Em uma malha, saia de (0, 0) e chegue a (4, 2), só para a direita ou para cima. Quantos caminhos passam por (3, 1)? E quantos não passam?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Até (3, 1) são 4 passos, e 1 deles é para cima. De quantos jeitos dá para chegar lá?",
+                      "De (3, 1) até o fim há 2 jeitos. No total são 6 × 5 ÷ 2 caminhos."
                     ],
                     "kind": "justification",
                     "config": {
@@ -1812,13 +1927,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Passam 8: C(4,1) até o ponto e duas ordens depois. Totais C(6,2)=15. Evitam 7.",
+                      "sampleResponse": "Até (3, 1) há 4 passos, e 1 deles é para cima: 4 jeitos. De lá até o fim, 2 jeitos. 4 × 2 = 8 passam. No total são 6 × 5 ÷ 2 = 15 caminhos: 15 − 8 = 7 não passam.",
                       "rubric": [
-                        "Divide o caminho no ponto obrigatório.",
-                        "Combina as duas partes sem repetição.",
-                        "Usa o complementar para evitar o ponto."
+                        "Dividi o caminho em duas partes: até (3, 1) e dali até o fim.",
+                        "Usei o total para achar os que não passam."
                       ],
-                      "explanation": "Passam 8: C(4,1) até o ponto e duas ordens depois. Totais C(6,2)=15. Evitam 7."
+                      "explanation": "Até (3, 1) há 4 passos, e 1 deles é para cima: 4 jeitos. De lá até o fim, 2 jeitos. 4 × 2 = 8 passam. No total são 6 × 5 ÷ 2 = 15 caminhos: 15 − 8 = 7 não passam."
                     },
                     "representationTools": "math-board"
                   }
@@ -1957,24 +2071,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na malha sem obstáculos, parta de (0,0) e chegue a (2,2), só para a direita ou para cima. Quantos caminhos passam por (1,1)? Quantos evitam esse ponto? Justifique.",
+                    "prompt": "Em uma malha, saia de (0, 0) e chegue a (2, 2), só para a direita ou para cima. Quantos caminhos passam por (1, 1)?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "De quantos jeitos você vai de (0, 0) até (1, 1)?",
+                      "São 2 jeitos até (1, 1) e 2 jeitos dali até (2, 2). Cada começo combina com cada fim."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Passam 4: C(2,1) até o ponto e duas ordens depois. Totais C(4,2)=6. Evitam 2.",
-                      "rubric": [
-                        "Divide o caminho no ponto obrigatório.",
-                        "Combina as duas partes sem repetição.",
-                        "Usa o complementar para evitar o ponto."
+                      "value": 4,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 são todos os caminhos. Dois deles não passam por (1, 1)."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 são os jeitos de chegar a (1, 1). Dali até o fim há mais escolhas."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Faltou um. Os dois começos combinam com os dois finais."
+                        }
                       ],
-                      "explanation": "Passam 4: C(2,1) até o ponto e duas ordens depois. Totais C(4,2)=6. Evitam 2."
+                      "explanation": "Até (1, 1) há 2 jeitos. De lá até (2, 2), mais 2. 2 × 2 = 4 caminhos."
                     },
                     "representationTools": "math-board"
                   }
@@ -2113,24 +2237,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na malha sem obstáculos, parta de (0,0) e chegue a (3,2), só para a direita ou para cima. Quantos caminhos passam por (2,1)? Quantos evitam esse ponto? Justifique.",
+                    "prompt": "Em uma malha, saia de (0, 0) e chegue a (3, 2), só para a direita ou para cima. Quantos caminhos não passam por (2, 1)?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Primeiro conte os que passam. Até (2, 1) são 3 passos, e 1 deles é para cima.",
+                      "Passam 3 × 2 = 6 caminhos. No total há 10."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Passam 6: C(3,1) até o ponto e duas ordens depois. Totais C(5,2)=10. Evitam 4.",
-                      "rubric": [
-                        "Divide o caminho no ponto obrigatório.",
-                        "Combina as duas partes sem repetição.",
-                        "Usa o complementar para evitar o ponto."
+                      "value": 4,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 são os que passam por (2, 1). A pergunta é quantos não passam."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 são todos os caminhos. Alguns passam por (2, 1)."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você tirou só 3, os jeitos de chegar a (2, 1). Cada um continua de 2 jeitos até o fim."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você tirou só 2, os jeitos de sair de (2, 1). Há 3 jeitos de chegar lá."
+                        }
                       ],
-                      "explanation": "Passam 6: C(3,1) até o ponto e duas ordens depois. Totais C(5,2)=10. Evitam 4."
+                      "explanation": "Até (2, 1) há 3 passos, e 1 deles é para cima: 3 jeitos. De lá até o fim, 2 jeitos. 3 × 2 = 6 passam. No total são 10 caminhos: 10 − 6 = 4 não passam."
                     },
                     "representationTools": "math-board"
                   }
@@ -2269,10 +2407,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma quantidade aumenta 20% e depois diminui 20%. Ela volta ao início? Prove com fatores e explique a diferença entre as bases.",
+                    "prompt": "Um tênis custa R$ 100. O preço sobe 20% e, depois, tem 20% de desconto. Quanto ele custa no fim? Por que não volta a R$ 100?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Depois do aumento, o tênis custa R$ 120. O desconto é sobre qual preço?",
+                      "20% de 120 são 24. Tire 24 de 120."
                     ],
                     "kind": "justification",
                     "config": {
@@ -2280,13 +2418,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não. O fator é 1,2×0,8=0,96: fica 4% abaixo do início. O desconto usa a base já aumentada.",
+                      "sampleResponse": "Com o aumento, o preço vai a R$ 120. O desconto é 20% de 120, que são R$ 24: 120 − 24 = R$ 96. O aumento foi de R$ 20 e o desconto foi de R$ 24.",
                       "rubric": [
-                        "Usa bases sucessivas.",
-                        "Calcula o fator 0,96.",
-                        "Interpreta a redução de 4% sobre a base inicial."
+                        "Calculei o desconto sobre R$ 120.",
+                        "Disse por que o desconto foi maior que o aumento."
                       ],
-                      "explanation": "Não. O fator é 1,2×0,8=0,96: fica 4% abaixo do início. O desconto usa a base já aumentada."
+                      "explanation": "Com o aumento, o preço vai a R$ 120. O desconto é 20% de 120, que são R$ 24: 120 − 24 = R$ 96. O aumento foi de R$ 20 e o desconto foi de R$ 24."
                     },
                     "representationTools": "math-board"
                   }
@@ -2425,10 +2562,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma figura é ampliada com todos os comprimentos dobrados. Um colega diz que a área também dobra. Mostre se isso é correto e explique.",
+                    "prompt": "Um retângulo de 4 por 3 foi ampliado, e todos os lados dobraram. Dedé diz que a área também dobrou. Calcule a área nova. Dedé está certo?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quanto medem os lados do retângulo novo?",
+                      "O novo tem 8 por 6. Quantos retângulos de 4 por 3 cabem nele?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -2436,13 +2573,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não: a área quadruplica. Um retângulo de lados x,y passa a 2x,2y e sua área vira 4xy; a decomposição em unidades quadradas mostra o mesmo fator.",
+                      "sampleResponse": "A área era 4 × 3 = 12 e passou a 8 × 6 = 48. Ela ficou 4 vezes maior, e não 2. A largura dobra e a altura também: 2 × 2 = 4.",
                       "rubric": [
-                        "Distingue comprimento e área.",
-                        "Apresenta uma demonstração ou decomposição.",
-                        "Explica o fator quadrático."
+                        "Calculei a área antes e depois.",
+                        "Disse por que a área cresce 4 vezes."
                       ],
-                      "explanation": "Não: a área quadruplica. Um retângulo de lados x,y passa a 2x,2y e sua área vira 4xy; a decomposição em unidades quadradas mostra o mesmo fator."
+                      "explanation": "A área era 4 × 3 = 12 e passou a 8 × 6 = 48. Ela ficou 4 vezes maior, e não 2. A largura dobra e a altura também: 2 × 2 = 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -2581,24 +2717,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo e um retângulo têm a mesma base e a mesma altura perpendicular. Compare suas áreas e explique usando uma composição.",
+                    "prompt": "Um retângulo tem base 8 e altura 6. Um triângulo tem a mesma base e a mesma altura. Qual é a área do triângulo?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Toque em “Juntar cópia” no quadro. Dois triângulos iguais formam que figura?",
+                      "Os dois juntos cobrem 8 × 6 = 48. E um só?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "O triângulo tem metade da área do retângulo. Duas cópias congruentes do triângulo formam um paralelogramo com essa base e altura; a área total é base×altura.",
-                      "rubric": [
-                        "Usa altura perpendicular.",
-                        "Apresenta composição ou decomposição válida.",
-                        "Conclui a razão de metade."
+                      "value": 24,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 48,
+                          "feedback": "48 é a área do retângulo. O triângulo ocupa a metade."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "Você somou 8 + 6. A área usa a conta de vezes."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "Você usou o lado inclinado, de 10. A altura é 6."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Você usou o lado inclinado, de 10. A base é 8."
+                        }
                       ],
-                      "explanation": "O triângulo tem metade da área do retângulo. Duas cópias congruentes do triângulo formam um paralelogramo com essa base e altura; a área total é base×altura."
+                      "explanation": "Dois triângulos iguais formam o retângulo de 8 por 6: 48. Um triângulo é a metade: 24."
                     },
                     "representationTools": "math-board"
                   }
@@ -2737,10 +2887,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma vista de frente mostra alturas 2 e 2; uma vista de lado também mostra 2 e 2. O alvo é uma base 2×2, sem cubos suspensos. As vistas obrigam a existência de oito cubos? Dê duas montagens e justifique.",
+                    "prompt": "Há 4 pilhas de 2 cubos. Vista de frente e vista de lado, aparecem alturas 2 e 2. Tire cubos sem mudar as vistas. Qual é o menor número de cubos? Como você sabe?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Toque em uma pilha para mudar a altura. As duas vistas ainda mostram 2 e 2?",
+                      "Cada coluna da frente precisa de uma pilha de altura 2. Quantas pilhas bastam para a frente e para o lado?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -2748,13 +2898,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não. Quatro colunas de altura 2 usam oito cubos. Duas colunas de altura 2 em cantos diagonais e as outras vazias usam quatro e produzem as mesmas alturas máximas em cada vista.",
+                      "sampleResponse": "Bastam 4 cubos: duas pilhas de 2 em cantos opostos. Cada uma aparece em uma coluna da frente e em uma do lado. Com menos de duas pilhas de 2, alguma coluna mudaria.",
                       "rubric": [
-                        "Constrói duas montagens sem cubos suspensos.",
-                        "Confere as duas projeções.",
-                        "Distingue informação de vista e contagem total."
+                        "Mostrei quais pilhas ficam.",
+                        "Disse por que não dá para usar menos cubos."
                       ],
-                      "explanation": "Não. Quatro colunas de altura 2 usam oito cubos. Duas colunas de altura 2 em cantos diagonais e as outras vazias usam quatro e produzem as mesmas alturas máximas em cada vista."
+                      "explanation": "Bastam 4 cubos: duas pilhas de 2 em cantos opostos. Cada uma aparece em uma coluna da frente e em uma do lado. Com menos de duas pilhas de 2, alguma coluna mudaria."
                     },
                     "representationTools": "math-board"
                   }
@@ -2893,10 +3042,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um grupo de 22, 13 usam A, 10 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
+                    "prompt": "Em uma turma de 22 alunos, 13 jogam xadrez, 10 jogam damas e 3 jogam os dois. Quantos jogam só xadrez? E quantos não jogam nenhum?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Dos 13 que jogam xadrez, 3 jogam também damas.",
+                      "Só xadrez são 10 e só damas são 7. Com os 3, quantos faltam para 22?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -2904,13 +3053,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "União: 20. Nenhum: 2. Só A=10; só B=7; ambos=3; nenhum=2.",
+                      "sampleResponse": "Só xadrez: 13 − 3 = 10. Só damas: 10 − 3 = 7. Com os 3 dos dois: 10 + 7 + 3 = 20. Faltam 2 para 22, que não jogam nenhum.",
                       "rubric": [
-                        "Conta a interseção uma vez.",
-                        "Determina o complemento.",
-                        "Confere regiões disjuntas e total."
+                        "Tirei os 3 que jogam os dois de cada grupo.",
+                        "Conferi que as quatro partes somam 22."
                       ],
-                      "explanation": "União: 20. Nenhum: 2. Só A=10; só B=7; ambos=3; nenhum=2."
+                      "explanation": "Só xadrez: 13 − 3 = 10. Só damas: 10 − 3 = 7. Com os 3 dos dois: 10 + 7 + 3 = 20. Faltam 2 para 22, que não jogam nenhum."
                     },
                     "representationTools": "math-board"
                   }
@@ -3049,24 +3197,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um grupo de 19, 9 usam A, 11 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
+                    "prompt": "Em uma turma de 19 alunos, 9 jogam xadrez, 11 jogam damas e 3 jogam os dois. Quantos não jogam nenhum?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Os 3 que jogam os dois já estão nos 9 e nos 11. Quantos alunos jogam algum jogo?",
+                      "9 + 11 − 3 = 17 jogam algum. Quantos faltam para 19?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "União: 17. Nenhum: 2. Só A=6; só B=8; ambos=3; nenhum=2.",
-                      "rubric": [
-                        "Conta a interseção uma vez.",
-                        "Determina o complemento.",
-                        "Confere regiões disjuntas e total."
+                      "value": 2,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "Você fez 9 + 11 = 20 e comparou com 19. Os 3 que jogam os dois foram contados duas vezes."
+                        },
+                        {
+                          "value": 17,
+                          "feedback": "17 são os que jogam algum jogo. Quantos sobram dos 19?"
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Você tirou os 3 duas vezes. Eles ainda contam uma vez."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "14 são os que jogam um jogo só. Falta olhar os 3 que jogam os dois."
+                        }
                       ],
-                      "explanation": "União: 17. Nenhum: 2. Só A=6; só B=8; ambos=3; nenhum=2."
+                      "explanation": "Jogam algum: 9 + 11 − 3 = 17. Os 3 estavam nas duas contas. 19 − 17 = 2 não jogam nenhum."
                     },
                     "representationTools": "math-board"
                   }
@@ -3205,24 +3367,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um grupo de 21, 10 usam A, 12 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
+                    "prompt": "Em uma turma de 21 alunos, 10 jogam xadrez, 12 jogam damas e 3 jogam os dois. Quantos jogam um jogo só?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Dos 10 que jogam xadrez, 3 jogam também damas. Quantos jogam só xadrez?",
+                      "Só xadrez são 7. Faça o mesmo com damas e some."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "União: 19. Nenhum: 2. Só A=7; só B=9; ambos=3; nenhum=2.",
-                      "rubric": [
-                        "Conta a interseção uma vez.",
-                        "Determina o complemento.",
-                        "Confere regiões disjuntas e total."
+                      "value": 16,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 19,
+                          "feedback": "19 são os que jogam algum jogo. Os 3 que jogam os dois ainda estão aí."
+                        },
+                        {
+                          "value": 22,
+                          "feedback": "Você somou 10 + 12. Os 3 que jogam os dois entraram duas vezes."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 jogam só xadrez. Faltam os que jogam só damas."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 jogam só damas. Faltam os que jogam só xadrez."
+                        }
                       ],
-                      "explanation": "União: 19. Nenhum: 2. Só A=7; só B=9; ambos=3; nenhum=2."
+                      "explanation": "Só xadrez: 10 − 3 = 7. Só damas: 12 − 3 = 9. 7 + 9 = 16 jogam um jogo só."
                     },
                     "representationTools": "math-board"
                   }
@@ -3361,24 +3537,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um grupo de 19, 11 usam A, 9 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
+                    "prompt": "Em uma turma de 19 alunos, 11 jogam xadrez, 9 jogam damas e 2 não jogam nenhum. Quantos jogam os dois?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Tire os 2 que não jogam. Quantos alunos jogam algum jogo?",
+                      "São 17 alunos, mas 11 + 9 = 20. Quem entrou duas vezes?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "União: 17. Nenhum: 2. Só A=8; só B=6; ambos=3; nenhum=2.",
-                      "rubric": [
-                        "Conta a interseção uma vez.",
-                        "Determina o complemento.",
-                        "Confere regiões disjuntas e total."
+                      "value": 3,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "Você comparou 20 com 19. Dos 19, 2 não jogam nada: só 17 jogam algum jogo."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 é 11 + 9. A turma nem tem tantos alunos: alguém foi contado duas vezes."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 é a diferença entre 11 e 9. Compare a soma dos dois com quantos jogam algum jogo."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Você somou os 2 em vez de tirar. Quem não joga nenhum fica fora dos 17."
+                        }
                       ],
-                      "explanation": "União: 17. Nenhum: 2. Só A=8; só B=6; ambos=3; nenhum=2."
+                      "explanation": "Jogam algum: 19 − 2 = 17. Mas 11 + 9 = 20. Os 3 a mais foram contados duas vezes: são os que jogam os dois."
                     },
                     "representationTools": "math-board"
                   }
@@ -3517,24 +3707,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma divisão de um número natural por 4 deixou resto 4. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "prompt": "Dedé dividiu balas em grupos de 4. No fim, sobraram 4. A divisão acabou?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Se sobraram 4 e o grupo é de 4, cabe mais um grupo?",
+                      "Faça mais um grupo com as 4 balas que sobraram. O resto fica quanto?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-e41dedaec7a1b065bcee32cd",
+                          "label": "Sim: 4 é um resto possível"
+                        },
+                        {
+                          "id": "opcao-8186f9515b15d4435e3044e8",
+                          "label": "Sim: sobrou o mesmo que o grupo"
+                        },
+                        {
+                          "id": "opcao-e3f190a93a43700bebdb1b93",
+                          "label": "Não: cabe mais um grupo"
+                        },
+                        {
+                          "id": "opcao-4da80c1f747a5003b5ccaeaa",
+                          "label": "Não: falta repartir uma bala por vez"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-                      "rubric": [
-                        "Relaciona resto e divisor.",
-                        "Corrige o quociente.",
-                        "Confere a identidade da divisão."
-                      ],
-                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                      "answerId": "opcao-e3f190a93a43700bebdb1b93",
+                      "feedbackByChoiceId": {
+                        "opcao-e41dedaec7a1b065bcee32cd": "O resto é o que não dá para formar grupo. Com 4 balas dá.",
+                        "opcao-8186f9515b15d4435e3044e8": "Se sobrou um grupo inteiro, ainda dá para dividir.",
+                        "opcao-4da80c1f747a5003b5ccaeaa": "Os grupos são de 4 balas. Com as 4 que sobraram dá para fazer um grupo."
+                      },
+                      "explanation": "As 4 que sobraram formam mais um grupo. O resto passa a ser 0. O resto precisa ser menor que 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -3673,24 +3879,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma divisão de um número natural por 5 deixou resto 5. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "prompt": "Debinha dividiu 20 por 5 e achou 3, com resto 5. Qual é o resultado certo da divisão?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O resto é 5 e o grupo é de 5. Cabe mais um grupo?",
+                      "Junte um grupo aos 3 que ela já tem."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-                      "rubric": [
-                        "Relaciona resto e divisor.",
-                        "Corrige o quociente.",
-                        "Confere a identidade da divisão."
+                      "value": 4,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "Com 3 grupos de 5 são só 15. Os outros 5 formam mais um grupo."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você somou 3 + 5. O 5 que sobrou vale um grupo, e não cinco."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é o tamanho do grupo. Quantos grupos há?"
+                        }
                       ],
-                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                      "explanation": "O resto 5 forma mais um grupo: 3 + 1 = 4, com resto 0. Confira: 5 × 4 = 20."
                     },
                     "representationTools": "math-board"
                   }
@@ -3829,24 +4045,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma divisão de um número natural por 6 deixou resto 6. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "prompt": "Qual é o maior resto possível em uma divisão por 6?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Se sobrarem 6, dá para formar mais um grupo?",
+                      "O resto precisa ser menor que 6. Qual é o maior número antes do 6?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-                      "rubric": [
-                        "Relaciona resto e divisor.",
-                        "Corrige o quociente.",
-                        "Confere a identidade da divisão."
+                      "value": 5,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Com 6 dá para formar mais um grupo. Aí o resto vira 0."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "0 é o menor resto. A pergunta é pelo maior."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Com 7 dá para formar um grupo e sobra 1."
+                        }
                       ],
-                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                      "explanation": "Se sobrassem 6, daria para formar mais um grupo. O maior resto é 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -3985,10 +4211,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma divisão de um número natural por 3 deixou resto 3. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "prompt": "Júlio dividiu um número por 3 e achou 14, com resto 3. Que número ele dividiu? Qual é o resultado certo? Por que o resto não pode ser 3?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Monte de volta: 14 grupos de 3 e mais 3.",
+                      "O resto 3 forma mais um grupo de 3. Quantos grupos ficam?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -3996,13 +4222,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
+                      "sampleResponse": "O número é 14 × 3 + 3 = 45. O resto 3 forma mais um grupo: 15 grupos, com resto 0. Por isso o resto é sempre menor que o número que divide.",
                       "rubric": [
-                        "Relaciona resto e divisor.",
-                        "Corrige o quociente.",
-                        "Confere a identidade da divisão."
+                        "Disse que o resto 3 forma mais um grupo.",
+                        "Conferi que 15 × 3 = 45."
                       ],
-                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                      "explanation": "O número é 14 × 3 + 3 = 45. O resto 3 forma mais um grupo: 15 grupos, com resto 0. Por isso o resto é sempre menor que o número que divide."
                     },
                     "representationTools": "math-board"
                   }
@@ -4141,24 +4366,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita medida em blocos pequenos tem medida 12. A mesma fita mede 6 blocos grandes. O que se pode concluir sobre as unidades, se não há espaços nem sobreposição?",
+                    "prompt": "Uma fita mede 12 blocos pequenos. A mesma fita mede 6 blocos grandes. Um bloco grande vale quantos pequenos?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "A fita é a mesma. 12 pequenos ocupam o mesmo lugar que quantos grandes?",
+                      "Reparta os 12 pequenos entre os 6 grandes."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Um bloco grande equivale a dois pequenos. O comprimento é o mesmo; a quantidade de unidades varia inversamente com o tamanho de cada unidade.",
-                      "rubric": [
-                        "Mantém a mesma fita.",
-                        "Relaciona as duas contagens.",
-                        "Distingue grandeza e unidade."
+                      "value": 2,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Você fez 12 − 6. A pergunta é quantos pequenos cabem em cada grande."
+                        },
+                        {
+                          "value": 0.5,
+                          "feedback": "Você fez a conta ao contrário. O bloco grande é maior que o pequeno."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "Você fez 12 × 6. Reparta os 12 pequenos entre os 6 grandes."
+                        }
                       ],
-                      "explanation": "Um bloco grande equivale a dois pequenos. O comprimento é o mesmo; a quantidade de unidades varia inversamente com o tamanho de cada unidade."
+                      "explanation": "12 pequenos ocupam o mesmo que 6 grandes: 12 ÷ 6 = 2. Com um bloco maior, a mesma fita precisa de menos blocos."
                     },
                     "representationTools": "math-board"
                   }
@@ -4297,10 +4532,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De 28 de abril a 3 de maio passaram cinco dias, mas alguém contou seis datas. Como as duas contagens podem ser explicadas?",
+                    "prompt": "De 28 de abril a 3 de maio, quantos dias se passaram? E quantas datas aparecem no calendário, contando a primeira e a última?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Abril tem 30 dias. Conte os avanços: de 28 para 29 já passou 1 dia.",
+                      "Escreva as datas: 28, 29 e 30 de abril, 1, 2 e 3 de maio."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4308,13 +4543,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Há cinco intervalos de um dia. Contando ambas as datas extremas, aparecem seis datas. A duração não conta a partida como um dia já transcorrido.",
+                      "sampleResponse": "Passaram 5 dias: 28 para 29, 29 para 30, 30 para 1, 1 para 2 e 2 para 3. As datas são 6, porque a primeira também aparece. São sempre uma a mais que os avanços.",
                       "rubric": [
-                        "Lista ou representa as datas.",
-                        "Distingue intervalos de pontos.",
-                        "Responde à duração solicitada."
+                        "Contei os avanços de um dia para o outro.",
+                        "Disse por que há uma data a mais."
                       ],
-                      "explanation": "Há cinco intervalos de um dia. Contando ambas as datas extremas, aparecem seis datas. A duração não conta a partida como um dia já transcorrido."
+                      "explanation": "Passaram 5 dias: 28 para 29, 29 para 30, 30 para 1, 1 para 2 e 2 para 3. As datas são 6, porque a primeira também aparece. São sempre uma a mais que os avanços."
                     },
                     "representationTools": "math-board"
                   }
@@ -4453,10 +4687,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Encontrar uma montagem de perímetro 14 com doze quadradinhos prova que 14 é o menor perímetro de um retângulo de lados inteiros? O que falta conferir?",
+                    "prompt": "Com 12 quadradinhos, Dedé montou um retângulo de perímetro (contorno) 14. Existe um com perímetro menor? Quantos retângulos diferentes dá para montar com os 12?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Os lados, multiplicados, dão 12. Um deles é 1 por 12. Quais são os outros?",
+                      "São 1 × 12, 2 × 6 e 3 × 4. Calcule o contorno de cada um."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4464,13 +4698,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "É preciso examinar todos os pares de fatores de doze ou provar um limite. Os pares 1×12, 2×6, 3×4 esgotam os retângulos, com perímetros 26,16,14.",
+                      "sampleResponse": "Só há 3 retângulos: 1 × 12, com perímetro 26; 2 × 6, com 16; e 3 × 4, com 14. Como foram testados todos, 14 é mesmo o menor.",
                       "rubric": [
-                        "Distingue exemplo de prova do mínimo.",
-                        "Esgota os pares ou prova limite.",
-                        "Mantém o domínio de lados inteiros."
+                        "Listei todos os retângulos com 12 quadradinhos.",
+                        "Comparei o contorno de todos."
                       ],
-                      "explanation": "É preciso examinar todos os pares de fatores de doze ou provar um limite. Os pares 1×12, 2×6, 3×4 esgotam os retângulos, com perímetros 26,16,14."
+                      "explanation": "Só há 3 retângulos: 1 × 12, com perímetro 26; 2 × 6, com 16; e 3 × 4, com 14. Como foram testados todos, 14 é mesmo o menor."
                     },
                     "representationTools": "math-board"
                   }
@@ -4609,24 +4842,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ao trocar uma centena por dez dezenas durante uma subtração, o número muda de valor? Justifique.",
+                    "prompt": "Em uma conta de menos, você troca 1 centena por 10 dezenas. O número muda de valor?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quanto vale 1 centena? E 10 dezenas?",
+                      "1 centena vale 100. Faça 10 × 10."
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-5938df86632cee1a8bbdbd40",
+                          "label": "Sim: 10 é maior que 1"
+                        },
+                        {
+                          "id": "opcao-69af51c23ad7a2c755cb59e6",
+                          "label": "Sim: a casa das centenas diminui"
+                        },
+                        {
+                          "id": "opcao-40dba5f1260e01352b441870",
+                          "label": "Não: a conta é de menos"
+                        },
+                        {
+                          "id": "opcao-6e1829fdc9db804ba9305e70",
+                          "label": "Não: as duas partes valem 100"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Não. Uma centena e dez dezenas representam cem unidades; a decomposição muda, mas o total é conservado.",
-                      "rubric": [
-                        "Relaciona as unidades das duas ordens.",
-                        "Mostra equivalência de cem unidades.",
-                        "Distingue valor e forma de registrar."
-                      ],
-                      "explanation": "Não. Uma centena e dez dezenas representam cem unidades; a decomposição muda, mas o total é conservado."
+                      "answerId": "opcao-6e1829fdc9db804ba9305e70",
+                      "feedbackByChoiceId": {
+                        "opcao-5938df86632cee1a8bbdbd40": "São 10 dezenas e 1 centena. Cada dezena vale 10, e a centena vale 100.",
+                        "opcao-69af51c23ad7a2c755cb59e6": "Ela diminui 1, mas as dezenas aumentam 10. Junte os dois.",
+                        "opcao-40dba5f1260e01352b441870": "Não depende da conta. Compare 1 × 100 com 10 × 10."
+                      },
+                      "explanation": "1 centena vale 100, e 10 dezenas também: 10 × 10 = 100. Muda o jeito de escrever, e não o valor."
                     },
                     "representationTools": "math-board"
                   }
@@ -4765,24 +5014,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Explique por que 26×14 pode ser calculado como 26×10+26×4. Use grupos ou um desenho.",
+                    "prompt": "Que conta dá o mesmo resultado que 26 × 14?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O 14 é 10 + 4. O que acontece com os 26 em cada parte?",
+                      "São 14 grupos de 26. Separe em 10 grupos e mais 4 grupos."
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-2151f96af779fd708e9bcc00",
+                          "label": "20 × 10 + 6 × 4"
+                        },
+                        {
+                          "id": "opcao-244a3ecf8dd82193178f6615",
+                          "label": "26 × 10 + 26 × 4"
+                        },
+                        {
+                          "id": "opcao-1ba68168f70c0cf30ae684b2",
+                          "label": "26 × 10 + 4"
+                        },
+                        {
+                          "id": "opcao-4a6f1406bbfb3c048a9c2bb1",
+                          "label": "26 × 1 + 26 × 4"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Os catorze grupos se separam em dez e quatro, sem faltar nem repetir grupo. A distributividade conserva o total: 260+104=364.",
-                      "rubric": [
-                        "Decompõe catorze em dez e quatro.",
-                        "Evita repetição ou omissão.",
-                        "Relaciona a representação à conta."
-                      ],
-                      "explanation": "Os catorze grupos se separam em dez e quatro, sem faltar nem repetir grupo. A distributividade conserva o total: 260+104=364."
+                      "answerId": "opcao-244a3ecf8dd82193178f6615",
+                      "feedbackByChoiceId": {
+                        "opcao-2151f96af779fd708e9bcc00": "Faltam 20 × 4 e 6 × 10. Cada parte do 26 multiplica cada parte do 14.",
+                        "opcao-1ba68168f70c0cf30ae684b2": "O 4 também multiplica o 26. São 4 grupos de 26.",
+                        "opcao-4a6f1406bbfb3c048a9c2bb1": "O 1 do 14 vale 10."
+                      },
+                      "explanation": "14 grupos de 26 são 10 grupos mais 4 grupos: 26 × 10 + 26 × 4 = 260 + 104 = 364."
                     },
                     "representationTools": "math-board"
                   }
@@ -4921,24 +5186,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 1234 passageiros e cada veículo tem sete lugares. Por que usar o quociente inteiro da divisão não basta para decidir a quantidade de veículos?",
+                    "prompt": "Há 1.234 passageiros, e cada van leva 7. Quantas vans são precisas para ninguém ficar de fora?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "1.234 ÷ 7 dá 176 e sobra resto. Quantos passageiros ficam de fora?",
+                      "Com 176 vans, 1.232 passageiros viajam. Os 2 que sobram precisam de quê?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "1234=7×176+2. Cento e setenta e seis veículos deixam duas pessoas sem lugar; são necessários 177 para transportar todos.",
-                      "rubric": [
-                        "Obtém quociente e resto.",
-                        "Interpreta o resto.",
-                        "Justifica o veículo adicional."
+                      "value": 177,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 176,
+                          "feedback": "Com 176 vans há 1.232 lugares. Ficam 2 passageiros de fora."
+                        },
+                        {
+                          "value": 178,
+                          "feedback": "Você pôs uma van para cada passageiro que sobrou. Os 2 cabem na mesma van."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 são os passageiros que sobram. A pergunta é quantas vans."
+                        }
                       ],
-                      "explanation": "1234=7×176+2. Cento e setenta e seis veículos deixam duas pessoas sem lugar; são necessários 177 para transportar todos."
+                      "explanation": "7 × 176 = 1.232. Sobram 2 passageiros, que precisam de mais uma van: 177."
                     },
                     "representationTools": "math-board"
                   }
@@ -5093,10 +5368,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes de montar, as peças têm, respectivamente, 2, 3, 4, 3, 4, 2 unidades. Quantas unidades há ao todo? Conte todas as camadas.",
+                    "prompt": "As seis peças têm 2, 3, 4, 3, 4 e 2 cubos. Quantos cubos há ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Junte as peças iguais: 2 + 2, 3 + 3 e 4 + 4.",
+                      "São 4, 6 e 8. Some os três."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5106,8 +5381,29 @@
                     "solution": {
                       "value": 18.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some as células de cada peça. O alvo completo tem 3×3×2=18 unidades."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é o número de peças. Cada peça tem mais de um cubo."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 são os cubos de uma camada só, ou de três peças. São seis peças."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Faltou uma peça de 2."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Faltou uma peça de 3."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "Faltou uma peça de 4."
+                        }
+                      ],
+                      "explanation": "2 + 2 = 4, 3 + 3 = 6 e 4 + 4 = 8. Ao todo: 4 + 6 + 8 = 18 cubos."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -5326,11 +5622,10 @@
                   "interaction": {
                     "version": 1,
                     "kind": "pieces",
-                    "prompt": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+                    "prompt": "Encaixe as seis peças no espaço marcado. Use todas, sem deixar buraco e sem pôr uma em cima da outra.",
                     "hints": [
-                      "Procure os cantos e as bordas do alvo.",
-                      "Compare a peça escolhida em outra orientação.",
-                      "Nos sólidos, confira também uma vista diferente antes de concluir."
+                      "Comece pelos cantos. Que peça de 4 cubos cabe em um deles?",
+                      "Não coube? Gire ou tombe a peça antes de trocar."
                     ],
                     "config": {
                       "challenge": {
@@ -5338,7 +5633,7 @@
                         "nome": "Montagem 3×3×2",
                         "conhecidoComo": "Oficina de peças do Sistema Zero",
                         "faixa": "c",
-                        "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+                        "objetivo": "Encaixe as seis peças no espaço marcado. Use todas, sem deixar buraco e sem pôr uma em cima da outra.",
                         "tipo": "malha-espaco",
                         "pecas": [
                           {
@@ -5443,7 +5738,7 @@
                     },
                     "solution": {
                       "engineVersion": "pieces-v1",
-                      "explanation": "A referência é uma solução possível. Qualquer montagem que preencha o alvo, com todas as peças dentro e sem sobreposição, é geometricamente válida.",
+                      "explanation": "Há mais de um jeito de encaixar. Vale qualquer um que use as seis peças e encha o espaço todo.",
                       "referenceArrangement": {
                         "tipo": "malha",
                         "poses": {
@@ -5506,10 +5801,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+                    "prompt": "Uma construção tem 2 cubos lado a lado. Outra tem mais uma fila igual atrás. De frente, parecem iguais? Que vista mostra a diferença? Dê outro exemplo.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "De frente, dá para ver a fila de trás?",
+                      "Olhe as duas de cima. Quantos cubos aparecem em cada uma?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -5517,13 +5812,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+                      "sampleResponse": "De frente, as duas mostram 2 cubos lado a lado: a fila de trás fica escondida. De cima, uma mostra 2 cubos e a outra mostra 4.",
                       "rubric": [
-                        "Constrói ou descreve dois exemplos válidos.",
-                        "Confere a mesma projeção frontal.",
-                        "Aponta uma informação que distingue os exemplos."
+                        "Disse o que fica escondido na vista de frente.",
+                        "Dei outro par de construções com a mesma vista de frente."
                       ],
-                      "explanation": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade."
+                      "explanation": "De frente, as duas mostram 2 cubos lado a lado: a fila de trás fica escondida. De cima, uma mostra 2 cubos e a outra mostra 4."
                     },
                     "representationTools": "math-board"
                   }

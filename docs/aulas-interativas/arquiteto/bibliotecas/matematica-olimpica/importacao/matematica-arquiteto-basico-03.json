@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Entre 4 pessoas, quantos pares diferentes podem ser escolhidos, sem cargos?",
+                    "prompt": "Quantas duplas diferentes dá para formar com 4 pessoas?",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada pessoa pode formar dupla com quantas outras?",
+                      "4 × 3 = 12 conta cada dupla duas vezes. O que falta fazer?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -98,8 +98,29 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "C(4,2)=4×3/2=6."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Você contou cada dupla duas vezes. Dedé com Debinha é a mesma dupla que Debinha com Dedé."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Você contou cada pessoa com ela mesma, e cada dupla duas vezes."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 são as duplas de uma pessoa só. Faltam as outras."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 duplas usam cada pessoa uma vez. A mesma pessoa pode estar em várias."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você fez 2 × 4. Cada pessoa forma dupla com 3 outras."
+                        }
+                      ],
+                      "explanation": "Cada uma das 4 pessoas forma dupla com 3. Cada dupla foi contada duas vezes: 4 × 3 ÷ 2 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -238,10 +259,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Entre 5 pessoas, quantos pares diferentes podem ser escolhidos, sem cargos?",
+                    "prompt": "Quantas duplas diferentes dá para formar com 5 pessoas?",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada pessoa pode formar dupla com quantas outras?",
+                      "5 × 4 = 20 conta cada dupla duas vezes. O que falta fazer?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -251,8 +272,25 @@
                     "solution": {
                       "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "C(5,2)=5×4/2=10."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "Você contou cada dupla duas vezes. Dedé com Debinha é a mesma dupla que Debinha com Dedé."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Você contou cada pessoa com ela mesma, e cada dupla duas vezes."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 são as duplas de uma pessoa só. Faltam as outras."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 duplas usam cada pessoa uma vez. A mesma pessoa pode estar em várias."
+                        }
+                      ],
+                      "explanation": "Cada uma das 5 pessoas forma dupla com 4. Cada dupla foi contada duas vezes: 5 × 4 ÷ 2 = 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -391,10 +429,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Entre 6 pessoas, quantos pares diferentes podem ser escolhidos, sem cargos?",
+                    "prompt": "Quantas duplas diferentes dá para formar com 6 pessoas?",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada pessoa pode formar dupla com quantas outras?",
+                      "6 × 5 = 30 conta cada dupla duas vezes. O que falta fazer?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -404,8 +442,29 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "C(6,2)=6×5/2=15."
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "Você contou cada dupla duas vezes. Dedé com Debinha é a mesma dupla que Debinha com Dedé."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Você contou cada pessoa com ela mesma, e cada dupla duas vezes."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 são as duplas de uma pessoa só. Faltam as outras."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 duplas usam cada pessoa uma vez. A mesma pessoa pode estar em várias."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você fez 2 × 6. Cada pessoa forma dupla com 5 outras."
+                        }
+                      ],
+                      "explanation": "Cada uma das 6 pessoas forma dupla com 5. Cada dupla foi contada duas vezes: 6 × 5 ÷ 2 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -544,10 +603,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 6 peças A e 4 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?",
+                    "prompt": "Numa caixa há 6 peças A e 4 peças B, todas iguais no toque. Você tira uma sem olhar. Qual é a chance de ser A? Responda com uma fração.",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantas peças há na caixa, contando as duas?",
+                      "São 10 peças, e 6 são A. Ponha as A em cima e o total embaixo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -557,8 +616,29 @@
                     "solution": {
                       "value": 0.6,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Casos favoráveis=6; possíveis=10; chance=6/10."
+                      "misreads": [
+                        {
+                          "value": 1.5,
+                          "feedback": "Você comparou A com B. Embaixo vai o total de peças: 6 + 4."
+                        },
+                        {
+                          "value": 0.4,
+                          "feedback": "Essa é a chance de sair B. A pergunta é sobre A."
+                        },
+                        {
+                          "value": 0.1,
+                          "feedback": "Essa é a chance de uma peça só. Há 6 peças A."
+                        },
+                        {
+                          "value": 0.5,
+                          "feedback": "Seria metade se houvesse o mesmo tanto de A e de B."
+                        },
+                        {
+                          "value": 0.6666666666666666,
+                          "feedback": "Você trocou os lugares. Em cima vão as peças A, e embaixo, todas."
+                        }
+                      ],
+                      "explanation": "São 6 peças A em 10 peças: a chance é 6/10, que é o mesmo que 3/5."
                     },
                     "representationTools": "math-board"
                   }
@@ -697,10 +777,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 2 peças A e 5 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?",
+                    "prompt": "Numa caixa há 2 peças A e 5 peças B, todas iguais no toque. Você tira uma sem olhar. Qual é a chance de ser A? Responda com uma fração.",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantas peças há na caixa, contando as duas?",
+                      "São 7 peças, e 2 são A. Ponha as A em cima e o total embaixo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -710,8 +790,29 @@
                     "solution": {
                       "value": 0.2857142857142857,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Casos favoráveis=2; possíveis=7; chance=2/7."
+                      "misreads": [
+                        {
+                          "value": 0.4,
+                          "feedback": "Você comparou A com B. Embaixo vai o total de peças: 2 + 5."
+                        },
+                        {
+                          "value": 0.7142857142857143,
+                          "feedback": "Essa é a chance de sair B. A pergunta é sobre A."
+                        },
+                        {
+                          "value": 0.14285714285714285,
+                          "feedback": "Essa é a chance de uma peça só. Há 2 peças A."
+                        },
+                        {
+                          "value": 0.5,
+                          "feedback": "Seria metade se houvesse o mesmo tanto de A e de B."
+                        },
+                        {
+                          "value": 2.5,
+                          "feedback": "Você trocou os lugares. Em cima vão as peças A, e embaixo, todas."
+                        }
+                      ],
+                      "explanation": "São 2 peças A em 7 peças: a chance é 2/7."
                     },
                     "representationTools": "math-board"
                   }
@@ -850,10 +951,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 3 peças A e 6 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?",
+                    "prompt": "Numa caixa há 3 peças A e 6 peças B, todas iguais no toque. Você tira uma sem olhar. Qual é a chance de ser A? Responda com uma fração.",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantas peças há na caixa, contando as duas?",
+                      "São 9 peças, e 3 são A. Ponha as A em cima e o total embaixo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -863,8 +964,25 @@
                     "solution": {
                       "value": 0.3333333333333333,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Casos favoráveis=3; possíveis=9; chance=3/9."
+                      "misreads": [
+                        {
+                          "value": 0.5,
+                          "feedback": "Você comparou A com B. Embaixo vai o total de peças: 3 + 6."
+                        },
+                        {
+                          "value": 0.6666666666666666,
+                          "feedback": "Essa é a chance de sair B. A pergunta é sobre A."
+                        },
+                        {
+                          "value": 0.1111111111111111,
+                          "feedback": "Essa é a chance de uma peça só. Há 3 peças A."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Você trocou os lugares. Em cima vão as peças A, e embaixo, todas."
+                        }
+                      ],
+                      "explanation": "São 3 peças A em 9 peças: a chance é 3/9, que é o mesmo que 1/3."
                     },
                     "representationTools": "math-board"
                   }
@@ -1003,10 +1121,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 4 peças A e 3 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?",
+                    "prompt": "Numa caixa há 4 peças A e 3 peças B, todas iguais no toque. Você tira uma sem olhar. Qual é a chance de ser A? Responda com uma fração.",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantas peças há na caixa, contando as duas?",
+                      "São 7 peças, e 4 são A. Ponha as A em cima e o total embaixo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1016,8 +1134,29 @@
                     "solution": {
                       "value": 0.5714285714285714,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Casos favoráveis=4; possíveis=7; chance=4/7."
+                      "misreads": [
+                        {
+                          "value": 1.3333333333333333,
+                          "feedback": "Você comparou A com B. Embaixo vai o total de peças: 4 + 3."
+                        },
+                        {
+                          "value": 0.42857142857142855,
+                          "feedback": "Essa é a chance de sair B. A pergunta é sobre A."
+                        },
+                        {
+                          "value": 0.14285714285714285,
+                          "feedback": "Essa é a chance de uma peça só. Há 4 peças A."
+                        },
+                        {
+                          "value": 0.5,
+                          "feedback": "Seria metade se houvesse o mesmo tanto de A e de B."
+                        },
+                        {
+                          "value": 0.75,
+                          "feedback": "Você trocou os lugares. Em cima vão as peças A, e embaixo, todas."
+                        }
+                      ],
+                      "explanation": "São 4 peças A em 7 peças: a chance é 4/7."
                     },
                     "representationTools": "math-board"
                   }
@@ -1156,10 +1295,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma operação retira duas peças de uma coleção. A paridade da quantidade muda?",
+                    "prompt": "De uma coleção, saem 2 peças. Se o total era par, ele continua par? E se era ímpar, continua ímpar?",
                     "hints": [
-                      "Compare uma operação com a propriedade que ela pode preservar.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Teste com 6 peças. Tire 2. O que era par continua par?",
+                      "Agora teste com 7 peças. Tire 2 e veja se ainda sobra uma sozinha."
                     ],
                     "kind": "justification",
                     "config": {
@@ -1167,9 +1306,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não. Subtrair dois conserva o resto na divisão por dois.",
-                      "rubric": ["Relaciona a operação à paridade."],
-                      "explanation": "Não. Subtrair dois conserva o resto na divisão por dois."
+                      "sampleResponse": "Continua do mesmo jeito. As 2 peças que saem formam um par. Com 6, ficam 4: ainda é par. Com 7, ficam 5: ainda é ímpar.",
+                      "rubric": [
+                        "Testei um total par.",
+                        "Testei um total ímpar.",
+                        "Disse que as 2 peças que saem formam um par."
+                      ],
+                      "explanation": "Continua do mesmo jeito. As 2 peças que saem formam um par. Com 6, ficam 4: ainda é par. Com 7, ficam 5: ainda é ímpar."
                     },
                     "representationTools": "math-board"
                   }
@@ -1308,20 +1451,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir?",
+                    "prompt": "Todos os cartões de triângulo são listrados. Júlio tirou um cartão de triângulo. O que dá para dizer dele?",
                     "hints": [
-                      "Confira cada pista sem trocar possível por necessário.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "A regra fala de quais cartões?",
+                      "A regra fala de todos os cartões de triângulo, e este é um deles."
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-b8bdbd47c95c2438d5da38bc",
+                          "label": "Pode não ter listras"
+                        },
+                        {
+                          "id": "opcao-f0813228a39a518cbe2c7f65",
+                          "label": "É listrado"
+                        },
+                        {
+                          "id": "opcao-ba77afbbbb27ee2e4f604d45",
+                          "label": "Não dá para saber"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Ele é listrado.",
-                      "rubric": ["Aplica a implicação na direção dada."],
-                      "explanation": "Ele é listrado."
+                      "answerId": "opcao-f0813228a39a518cbe2c7f65",
+                      "feedbackByChoiceId": {
+                        "opcao-b8bdbd47c95c2438d5da38bc": "A regra diz “todos”. Algum cartão de triângulo fica fora dela?",
+                        "opcao-ba77afbbbb27ee2e4f604d45": "Você sabe que o cartão é de triângulo. O que a regra diz dos triângulos?"
+                      },
+                      "explanation": "Ele é listrado. A regra vale para todos os cartões de triângulo, e este é um deles."
                     },
                     "representationTools": "math-board"
                   }
@@ -1460,10 +1618,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tabela tem frequências 6, 4 e 3 em categorias exclusivas. Qual é o total?",
+                    "prompt": "6 pessoas escolheram azul, 4 escolheram verde e 3 escolheram rosa. Quantas responderam?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Junte quem escolheu azul e verde: 6 + 4.",
+                      "6 + 4 = 10. Falta juntar quem escolheu rosa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1473,8 +1631,33 @@
                     "solution": {
                       "value": 13.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as três frequências: 13."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "Faltou juntar as 3 que escolheram rosa."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Faltou juntar as 6 que escolheram azul."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Faltou juntar as 4 que escolheram verde."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é o número de cores. A pergunta é quantas pessoas."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "Você multiplicou. Aqui é só juntar as pessoas."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Essa é só a cor mais escolhida. Junte as três."
+                        }
+                      ],
+                      "explanation": "6 + 4 + 3 = 13 pessoas. Cada uma dessas quantidades se chama frequência."
                     },
                     "representationTools": "math-board"
                   }
@@ -1613,10 +1796,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tabela tem frequências 2, 5 e 3 em categorias exclusivas. Qual é o total?",
+                    "prompt": "2 pessoas escolheram azul, 5 escolheram verde e 3 escolheram rosa. Quantas responderam?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Junte quem escolheu azul e verde: 2 + 5.",
+                      "2 + 5 = 7. Falta juntar quem escolheu rosa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1626,8 +1809,29 @@
                     "solution": {
                       "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as três frequências: 10."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "Faltou juntar as 3 que escolheram rosa."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Faltou juntar as 2 que escolheram azul."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Faltou juntar as 5 que escolheram verde."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é o número de cores. A pergunta é quantas pessoas."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Você multiplicou. Aqui é só juntar as pessoas."
+                        }
+                      ],
+                      "explanation": "2 + 5 + 3 = 10 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -1766,10 +1970,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tabela tem frequências 3, 6 e 3 em categorias exclusivas. Qual é o total?",
+                    "prompt": "3 pessoas escolheram azul, 6 escolheram verde e 3 escolheram rosa. Quantas responderam?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Junte quem escolheu azul e verde: 3 + 6.",
+                      "3 + 6 = 9. Falta juntar quem escolheu rosa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1779,8 +1983,25 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as três frequências: 12."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Faltou juntar as 3 que escolheram rosa."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Faltou juntar as 6 que escolheram verde."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é o número de cores. A pergunta é quantas pessoas."
+                        },
+                        {
+                          "value": 54,
+                          "feedback": "Você multiplicou. Aqui é só juntar as pessoas."
+                        }
+                      ],
+                      "explanation": "3 + 6 + 3 = 12 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -1919,10 +2140,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tabela tem frequências 4, 3 e 3 em categorias exclusivas. Qual é o total?",
+                    "prompt": "4 pessoas escolheram azul, 3 escolheram verde e 3 escolheram rosa. Quantas responderam?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Junte quem escolheu azul e verde: 4 + 3.",
+                      "4 + 3 = 7. Falta juntar quem escolheu rosa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1932,8 +2153,29 @@
                     "solution": {
                       "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as três frequências: 10."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "Faltou juntar as 3 que escolheram rosa."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Faltou juntar as 4 que escolheram azul."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é o número de cores. A pergunta é quantas pessoas."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Você multiplicou. Aqui é só juntar as pessoas."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Essa é só a cor mais escolhida. Junte as três."
+                        }
+                      ],
+                      "explanation": "4 + 3 + 3 = 10 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -2072,10 +2314,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco retangular tem dimensões 6, 4 e 2. Qual é seu volume?",
+                    "prompt": "Um bloco mede 6 de comprimento, 4 de largura e 2 de altura. Quantos cubinhos de lado 1 cabem nele?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte a camada de baixo: 6 × 4.",
+                      "A camada de baixo tem 24. São 2 camadas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2085,8 +2327,25 @@
                     "solution": {
                       "value": 48.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=6×4×2=48."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Você somou 6 + 4 + 2. Conte os cubinhos de cada camada."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 são os cubinhos de uma camada. São 2 camadas."
+                        },
+                        {
+                          "value": 88,
+                          "feedback": "Você contou os quadradinhos de fora. A pergunta é quantos cubinhos cabem dentro."
+                        },
+                        {
+                          "value": 26,
+                          "feedback": "A altura 2 multiplica: são 2 camadas de 24."
+                        }
+                      ],
+                      "explanation": "Cada camada tem 6 × 4 = 24 cubinhos. Com 2 camadas: 48. Esse é o volume."
                     },
                     "representationTools": "math-board"
                   }
@@ -2225,10 +2484,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco retangular tem dimensões 2, 5 e 2. Qual é seu volume?",
+                    "prompt": "Um bloco mede 2 de comprimento, 5 de largura e 2 de altura. Quantos cubinhos de lado 1 cabem nele?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte a camada de baixo: 2 × 5.",
+                      "A camada de baixo tem 10. São 2 camadas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2238,8 +2497,25 @@
                     "solution": {
                       "value": 20.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=2×5×2=20."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Você somou 2 + 5 + 2. Conte os cubinhos de cada camada."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 são os cubinhos de uma camada. São 2 camadas."
+                        },
+                        {
+                          "value": 48,
+                          "feedback": "Você contou os quadradinhos de fora. A pergunta é quantos cubinhos cabem dentro."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "A altura 2 multiplica: são 2 camadas de 10."
+                        }
+                      ],
+                      "explanation": "Cada camada tem 2 × 5 = 10 cubinhos. Com 2 camadas: 20. Esse é o volume."
                     },
                     "representationTools": "math-board"
                   }
@@ -2378,10 +2654,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco retangular tem dimensões 3, 6 e 2. Qual é seu volume?",
+                    "prompt": "Um bloco mede 3 de comprimento, 6 de largura e 2 de altura. Quantos cubinhos de lado 1 cabem nele?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte a camada de baixo: 3 × 6.",
+                      "A camada de baixo tem 18. São 2 camadas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2391,8 +2667,25 @@
                     "solution": {
                       "value": 36.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=3×6×2=36."
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "Você somou 3 + 6 + 2. Conte os cubinhos de cada camada."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "18 são os cubinhos de uma camada. São 2 camadas."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "Você contou os quadradinhos de fora. A pergunta é quantos cubinhos cabem dentro."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "A altura 2 multiplica: são 2 camadas de 18."
+                        }
+                      ],
+                      "explanation": "Cada camada tem 3 × 6 = 18 cubinhos. Com 2 camadas: 36. Esse é o volume."
                     },
                     "representationTools": "math-board"
                   }
@@ -2531,10 +2824,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco retangular tem dimensões 4, 3 e 2. Qual é seu volume?",
+                    "prompt": "Um bloco mede 4 de comprimento, 3 de largura e 2 de altura. Quantos cubinhos de lado 1 cabem nele?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte a camada de baixo: 4 × 3.",
+                      "A camada de baixo tem 12. São 2 camadas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2544,8 +2837,25 @@
                     "solution": {
                       "value": 24.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=4×3×2=24."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Você somou 4 + 3 + 2. Conte os cubinhos de cada camada."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 são os cubinhos de uma camada. São 2 camadas."
+                        },
+                        {
+                          "value": 52,
+                          "feedback": "Você contou os quadradinhos de fora. A pergunta é quantos cubinhos cabem dentro."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "A altura 2 multiplica: são 2 camadas de 12."
+                        }
+                      ],
+                      "explanation": "Cada camada tem 4 × 3 = 12 cubinhos. Com 2 camadas: 24. Esse é o volume."
                     },
                     "representationTools": "math-board"
                   }
@@ -2684,10 +2994,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "x+y=16 e x−y=4. Quanto vale x?",
+                    "prompt": "x + y = 16 e x − y = 4. Quanto vale x?",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some as duas contas: o y some, e sobra 2x = 16 + 4.",
+                      "2x = 20. Quanto é x?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2697,8 +3007,21 @@
                     "solution": {
                       "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando, 2x=20, então x=10."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é o valor de y. A pergunta é sobre x, o maior dos dois."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 é o valor de 2x. Falta dividir por 2."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você fez 16 − 4. Isso dá 2 vezes y."
+                        }
+                      ],
+                      "explanation": "Somando as duas contas: 2x = 20, então x = 10. E y = 6. Confira: 10 − 6 = 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -2837,10 +3160,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "x+y=9 e x−y=5. Quanto vale x?",
+                    "prompt": "x + y = 9 e x − y = 5. Quanto vale x?",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some as duas contas: o y some, e sobra 2x = 9 + 5.",
+                      "2x = 14. Quanto é x?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2850,8 +3173,21 @@
                     "solution": {
                       "value": 7.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando, 2x=14, então x=7."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "2 é o valor de y. A pergunta é sobre x, o maior dos dois."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "14 é o valor de 2x. Falta dividir por 2."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Você fez 9 − 5. Isso dá 2 vezes y."
+                        }
+                      ],
+                      "explanation": "Somando as duas contas: 2x = 14, então x = 7. E y = 2. Confira: 7 − 2 = 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -2990,10 +3326,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "x+y=12 e x−y=6. Quanto vale x?",
+                    "prompt": "x + y = 12 e x − y = 6. Quanto vale x?",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some as duas contas: o y some, e sobra 2x = 12 + 6.",
+                      "2x = 18. Quanto é x?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3003,8 +3339,21 @@
                     "solution": {
                       "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando, 2x=18, então x=9."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 é o valor de y. A pergunta é sobre x, o maior dos dois."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "18 é o valor de 2x. Falta dividir por 2."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você fez 12 − 6. Isso dá 2 vezes y."
+                        }
+                      ],
+                      "explanation": "Somando as duas contas: 2x = 18, então x = 9. E y = 3. Confira: 9 − 3 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -3143,10 +3492,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "x+y=11 e x−y=3. Quanto vale x?",
+                    "prompt": "x + y = 11 e x − y = 3. Quanto vale x?",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some as duas contas: o y some, e sobra 2x = 11 + 3.",
+                      "2x = 14. Quanto é x?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3156,8 +3505,21 @@
                     "solution": {
                       "value": 7.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando, 2x=14, então x=7."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é o valor de y. A pergunta é sobre x, o maior dos dois."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "14 é o valor de 2x. Falta dividir por 2."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você fez 11 − 3. Isso dá 2 vezes y."
+                        }
+                      ],
+                      "explanation": "Somando as duas contas: 2x = 14, então x = 7. E y = 4. Confira: 7 − 4 = 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -3296,10 +3658,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra a entrada e soma 4. Qual saída produz a entrada 6?",
+                    "prompt": "Uma máquina dobra o número e depois soma 4. Entrou o 6. Que número sai?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Primeiro a máquina dobra. Quanto é o dobro de 6?",
+                      "O dobro é 12. Agora some 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3309,8 +3671,21 @@
                     "solution": {
                       "value": 16.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Primeiro 2×6, depois +4: 16."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "Você somou 4 antes de dobrar. Primeiro dobre o 6, depois some."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você só somou 4. Faltou dobrar o 6."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é o dobro de 6. Falta somar 4."
+                        }
+                      ],
+                      "explanation": "O dobro de 6 é 12. 12 + 4 = 16."
                     },
                     "representationTools": "math-board"
                   }
@@ -3449,10 +3824,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra a entrada e soma 5. Qual saída produz a entrada 2?",
+                    "prompt": "Uma máquina dobra o número e depois soma 5. Entrou o 2. Que número sai?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Primeiro a máquina dobra. Quanto é o dobro de 2?",
+                      "O dobro é 4. Agora some 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3462,8 +3837,21 @@
                     "solution": {
                       "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Primeiro 2×2, depois +5: 9."
+                      "misreads": [
+                        {
+                          "value": 14,
+                          "feedback": "Você somou 5 antes de dobrar. Primeiro dobre o 2, depois some."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você só somou 5. Faltou dobrar o 2."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é o dobro de 2. Falta somar 5."
+                        }
+                      ],
+                      "explanation": "O dobro de 2 é 4. 4 + 5 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -3602,10 +3990,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra a entrada e soma 6. Qual saída produz a entrada 3?",
+                    "prompt": "Uma máquina dobra o número e depois soma 6. Entrou o 3. Que número sai?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Primeiro a máquina dobra. Quanto é o dobro de 3?",
+                      "O dobro é 6. Agora some 6."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3615,8 +4003,25 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Primeiro 2×3, depois +6: 12."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "Você somou 6 antes de dobrar. Primeiro dobre o 3, depois some."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você só somou 6. Faltou dobrar o 3."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o dobro de 3. Falta somar 6."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Dobrar é fazer 2 vezes 3, e não 3 + 2."
+                        }
+                      ],
+                      "explanation": "O dobro de 3 é 6. 6 + 6 = 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -3755,10 +4160,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra a entrada e soma 3. Qual saída produz a entrada 4?",
+                    "prompt": "Uma máquina dobra o número e depois soma 3. Entrou o 4. Que número sai?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Primeiro a máquina dobra. Quanto é o dobro de 4?",
+                      "O dobro é 8. Agora some 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3768,8 +4173,25 @@
                     "solution": {
                       "value": 11.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Primeiro 2×4, depois +3: 11."
+                      "misreads": [
+                        {
+                          "value": 14,
+                          "feedback": "Você somou 3 antes de dobrar. Primeiro dobre o 4, depois some."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você só somou 3. Faltou dobrar o 4."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é o dobro de 4. Falta somar 3."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Dobrar é fazer 2 vezes 4, e não 4 + 2."
+                        }
+                      ],
+                      "explanation": "O dobro de 4 é 8. 8 + 3 = 11."
                     },
                     "representationTools": "math-board"
                   }
@@ -3908,10 +4330,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Neste quadrado mágico, cada linha, coluna e diagonal soma 15. A primeira linha tem 8 e 1. Qual número falta nela?",
+                    "prompt": "Neste quadrado mágico, cada linha, coluna e diagonal soma 15. A primeira linha tem 8 e 1. Que número falta nela?",
                     "hints": [
-                      "Some os dois números que já estão na primeira linha.",
-                      "Veja quanto falta para chegar à soma do quadrado."
+                      "Some os dois números que já estão na linha: 8 + 1.",
+                      "8 + 1 = 9. Quanto falta para 15?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4078,10 +4500,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Neste quadrado mágico, cada linha, coluna e diagonal soma 18. A primeira linha tem 8 e 1. Qual número falta nela?",
+                    "prompt": "Neste quadrado mágico, cada linha, coluna e diagonal soma 18. A primeira linha tem 8 e 1. Que número falta nela?",
                     "hints": [
-                      "Some os dois números que já estão na primeira linha.",
-                      "Veja quanto falta para chegar à soma do quadrado."
+                      "Some os dois números que já estão na linha: 8 + 1.",
+                      "8 + 1 = 9. Quanto falta para 18?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4244,10 +4666,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Neste quadrado mágico, cada linha, coluna e diagonal soma 21. A primeira linha tem 8 e 3. Qual número falta nela?",
+                    "prompt": "Neste quadrado mágico, cada linha, coluna e diagonal soma 21. A primeira linha tem 8 e 3. Que número falta nela?",
                     "hints": [
-                      "Some os dois números que já estão na primeira linha.",
-                      "Veja quanto falta para chegar à soma do quadrado."
+                      "Some os dois números que já estão na linha: 8 + 3.",
+                      "8 + 3 = 11. Quanto falta para 21?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4414,10 +4836,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Neste quadrado mágico, cada linha, coluna e diagonal soma 24. A primeira linha tem 9 e 4. Qual número falta nela?",
+                    "prompt": "Neste quadrado mágico, cada linha, coluna e diagonal soma 24. A primeira linha tem 9 e 4. Que número falta nela?",
                     "hints": [
-                      "Some os dois números que já estão na primeira linha.",
-                      "Veja quanto falta para chegar à soma do quadrado."
+                      "Some os dois números que já estão na linha: 9 + 4.",
+                      "9 + 4 = 13. Quanto falta para 24?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4584,10 +5006,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono convexo tem 9 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+                    "prompt": "Um polígono tem 9 lados. De um vértice (uma ponta) só, você traça todas as diagonais. Em quantos triângulos ele fica dividido?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Teste com 4 lados: uma diagonal faz 2 triângulos. E com 5 lados?",
+                      "4 lados: 2 triângulos. 5 lados: 3. Cada lado a mais faz mais um."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4597,8 +5019,25 @@
                     "solution": {
                       "value": 7.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, a divisão produz n−2: 9−2=7."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é o número de diagonais. Conte os triângulos que elas formam."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é o número de lados. Conte os triângulos."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "É um a menos. As duas pontas vizinhas não ganham diagonal."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "Você contou todas as diagonais da figura. Use só as que saem de uma ponta."
+                        }
+                      ],
+                      "explanation": "A quantidade de triângulos é sempre 2 a menos que a de lados: 9 − 2 = 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -4737,10 +5176,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono convexo tem 5 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+                    "prompt": "Um polígono tem 5 lados. De um vértice (uma ponta) só, você traça todas as diagonais. Em quantos triângulos ele fica dividido?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Teste com 4 lados: uma diagonal faz 2 triângulos. E com 5 lados?",
+                      "4 lados fazem 2 triângulos. Um lado a mais faz mais um."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4750,8 +5189,21 @@
                     "solution": {
                       "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, a divisão produz n−2: 5−2=3."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "2 é o número de diagonais. Conte os triângulos que elas formam."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é o número de lados. Conte os triângulos."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "É um a menos. As duas pontas vizinhas não ganham diagonal."
+                        }
+                      ],
+                      "explanation": "A quantidade de triângulos é sempre 2 a menos que a de lados: 5 − 2 = 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -4890,10 +5342,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono convexo tem 6 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+                    "prompt": "Um polígono tem 6 lados. De um vértice (uma ponta) só, você traça todas as diagonais. Em quantos triângulos ele fica dividido?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Teste com 4 lados: uma diagonal faz 2 triângulos. E com 5 lados?",
+                      "4 lados: 2 triângulos. 5 lados: 3. Cada lado a mais faz mais um."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4903,8 +5355,25 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, a divisão produz n−2: 6−2=4."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 é o número de diagonais. Conte os triângulos que elas formam."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o número de lados. Conte os triângulos."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "É um a menos. As duas pontas vizinhas não ganham diagonal."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você contou todas as diagonais da figura. Use só as que saem de uma ponta."
+                        }
+                      ],
+                      "explanation": "A quantidade de triângulos é sempre 2 a menos que a de lados: 6 − 2 = 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -5043,10 +5512,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono convexo tem 7 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+                    "prompt": "Um polígono tem 7 lados. De um vértice (uma ponta) só, você traça todas as diagonais. Em quantos triângulos ele fica dividido?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Teste com 4 lados: uma diagonal faz 2 triângulos. E com 5 lados?",
+                      "4 lados: 2 triângulos. 5 lados: 3. Cada lado a mais faz mais um."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5056,8 +5525,25 @@
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, a divisão produz n−2: 7−2=5."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é o número de diagonais. Conte os triângulos que elas formam."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é o número de lados. Conte os triângulos."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "É um a menos. As duas pontas vizinhas não ganham diagonal."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "Você contou todas as diagonais da figura. Use só as que saem de uma ponta."
+                        }
+                      ],
+                      "explanation": "A quantidade de triângulos é sempre 2 a menos que a de lados: 7 − 2 = 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -5198,8 +5684,8 @@
                     "version": 1,
                     "prompt": "Um número tem 6 centenas, 4 dezenas e 2 unidades. Qual é ele?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "6 centenas são 6 × 100. Quanto valem as 4 dezenas?",
+                      "Junte tudo: 600 + 40 + 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5209,8 +5695,25 @@
                     "solution": {
                       "value": 642.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6×100+4×10+2=642."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Você somou 6 + 4 + 2. Cada centena vale 100 e cada dezena vale 10."
+                        },
+                        {
+                          "value": 246,
+                          "feedback": "Você trocou as pontas. As centenas vêm primeiro e as unidades ficam no fim."
+                        },
+                        {
+                          "value": 600402,
+                          "feedback": "Você escreveu 600, 40 e 2 um do lado do outro. É para somar os três."
+                        },
+                        {
+                          "value": 462,
+                          "feedback": "Você trocou as centenas com as dezenas. São 6 centenas."
+                        }
+                      ],
+                      "explanation": "6 × 100 + 4 × 10 + 2 = 642."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -5524,8 +6027,8 @@
                     "version": 1,
                     "prompt": "Um número tem 2 centenas, 5 dezenas e 2 unidades. Qual é ele?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "2 centenas são 2 × 100. Quanto valem as 5 dezenas?",
+                      "Junte tudo: 200 + 50 + 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5535,8 +6038,21 @@
                     "solution": {
                       "value": 252.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2×100+5×10+2=252."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Você somou 2 + 5 + 2. Cada centena vale 100 e cada dezena vale 10."
+                        },
+                        {
+                          "value": 200502,
+                          "feedback": "Você escreveu 200, 50 e 2 um do lado do outro. É para somar os três."
+                        },
+                        {
+                          "value": 522,
+                          "feedback": "Você trocou as centenas com as dezenas. São 2 centenas."
+                        }
+                      ],
+                      "explanation": "2 × 100 + 5 × 10 + 2 = 252."
                     },
                     "representationTools": "math-board",
                     "figure": {

@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Distribua 4 objetos idênticos entre três caixas identificadas, permitindo caixas vazias. Quantas distribuições existem?",
+                    "prompt": "Você vai guardar 4 bolas iguais em três caixas: A, B e C. Uma caixa pode ficar vazia. De quantas maneiras dá para guardar?",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Deixe a caixa A vazia. De quantos jeitos as 4 bolas ficam em B e C?",
+                      "Com A = 0 são 5 jeitos. Com A = 1 são 4. Continue até A = 4 e some."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -98,8 +98,29 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Objetos e dois separadores: escolher duas posições em 6, total 15."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "Você não contou as caixas vazias. Comece com A = 0 e conte de novo."
+                        },
+                        {
+                          "value": 81,
+                          "feedback": "Você tratou as bolas como diferentes. Elas são iguais: só importa quantas ficam em cada caixa."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você fez 3 × 4. Conte os jeitos com A = 0, depois A = 1, e some."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 são os jeitos com a caixa A vazia. Ela também pode ter bolas."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Comece com A = 0: B pode ter de 0 a 4 bolas. São 5 jeitos, e não 4."
+                        }
+                      ],
+                      "explanation": "Com A vazia são 5 jeitos, com 1 bola em A são 4, e assim até 1 jeito. 5 + 4 + 3 + 2 + 1 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -238,10 +259,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 6 peças A e 4 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+                    "prompt": "Uma urna tem 6 peças A e 4 peças B. Você tira duas, sem devolver a primeira. Qual é a chance de as duas serem A?",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Na primeira retirada, são 6 chances em 10. Como fica a urna depois?",
+                      "Sobram 5 A em 9 peças. Multiplique 6/10 por 5/9."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -251,8 +272,29 @@
                     "solution": {
                       "value": 0.3333333333333333,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Primeira A: 6/10. Segunda A, após A: 5/9. Multiplique."
+                      "misreads": [
+                        {
+                          "value": 0.6,
+                          "feedback": "6/10 é a chance da primeira peça. Falta a segunda."
+                        },
+                        {
+                          "value": 0.36,
+                          "feedback": "Você usou 6/10 duas vezes. A primeira peça não volta, então a urna muda."
+                        },
+                        {
+                          "value": 0.5555555555555556,
+                          "feedback": "5/9 é a chance da segunda. Falta juntar com a primeira."
+                        },
+                        {
+                          "value": 0.3,
+                          "feedback": "Você tirou uma A, mas manteve 10 peças. Agora são 9."
+                        },
+                        {
+                          "value": 0.13333333333333333,
+                          "feedback": "Essa é a chance de as duas serem B."
+                        }
+                      ],
+                      "explanation": "Primeira A: 6/10. Depois sobram 5 A em 9 peças: 5/9. 6/10 × 5/9 = 30/90 = 1/3."
                     },
                     "representationTools": "math-board"
                   }
@@ -391,10 +433,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 2 peças A e 5 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+                    "prompt": "Uma urna tem 2 peças A e 5 peças B. Você tira duas, sem devolver a primeira. Qual é a chance de as duas serem A?",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Na primeira retirada, são 2 chances em 7. Como fica a urna depois?",
+                      "Sobram 1 A em 6 peças. Multiplique 2/7 por 1/6."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -404,8 +446,29 @@
                     "solution": {
                       "value": 0.047619047619047616,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Primeira A: 2/7. Segunda A, após A: 1/6. Multiplique."
+                      "misreads": [
+                        {
+                          "value": 0.2857142857142857,
+                          "feedback": "2/7 é a chance da primeira peça. Falta a segunda."
+                        },
+                        {
+                          "value": 0.08163265306122448,
+                          "feedback": "Você usou 2/7 duas vezes. A primeira peça não volta, então a urna muda."
+                        },
+                        {
+                          "value": 0.16666666666666666,
+                          "feedback": "1/6 é a chance da segunda. Falta juntar com a primeira."
+                        },
+                        {
+                          "value": 0.04081632653061224,
+                          "feedback": "Você tirou uma A, mas manteve 7 peças. Agora são 6."
+                        },
+                        {
+                          "value": 0.47619047619047616,
+                          "feedback": "Essa é a chance de as duas serem B."
+                        }
+                      ],
+                      "explanation": "Primeira A: 2/7. Depois sobram 1 A em 6 peças: 1/6. 2/7 × 1/6 = 2/42 = 1/21."
                     },
                     "representationTools": "math-board"
                   }
@@ -544,10 +607,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 3 peças A e 6 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+                    "prompt": "Uma urna tem 3 peças A e 6 peças B. Você tira duas, sem devolver a primeira. Qual é a chance de as duas serem A?",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Na primeira retirada, são 3 chances em 9. Como fica a urna depois?",
+                      "Sobram 2 A em 8 peças. Multiplique 3/9 por 2/8."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -557,8 +620,29 @@
                     "solution": {
                       "value": 0.08333333333333333,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Primeira A: 3/9. Segunda A, após A: 2/8. Multiplique."
+                      "misreads": [
+                        {
+                          "value": 0.3333333333333333,
+                          "feedback": "3/9 é a chance da primeira peça. Falta a segunda."
+                        },
+                        {
+                          "value": 0.1111111111111111,
+                          "feedback": "Você usou 3/9 duas vezes. A primeira peça não volta, então a urna muda."
+                        },
+                        {
+                          "value": 0.25,
+                          "feedback": "2/8 é a chance da segunda. Falta juntar com a primeira."
+                        },
+                        {
+                          "value": 0.07407407407407407,
+                          "feedback": "Você tirou uma A, mas manteve 9 peças. Agora são 8."
+                        },
+                        {
+                          "value": 0.4166666666666667,
+                          "feedback": "Essa é a chance de as duas serem B."
+                        }
+                      ],
+                      "explanation": "Primeira A: 3/9. Depois sobram 2 A em 8 peças: 2/8. 3/9 × 2/8 = 6/72 = 1/12."
                     },
                     "representationTools": "math-board"
                   }
@@ -697,10 +781,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 4 peças A e 3 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+                    "prompt": "Uma urna tem 4 peças A e 3 peças B. Você tira duas, sem devolver a primeira. Qual é a chance de as duas serem A?",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Na primeira retirada, são 4 chances em 7. Como fica a urna depois?",
+                      "Sobram 3 A em 6 peças. Multiplique 4/7 por 3/6."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -710,8 +794,29 @@
                     "solution": {
                       "value": 0.2857142857142857,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Primeira A: 4/7. Segunda A, após A: 3/6. Multiplique."
+                      "misreads": [
+                        {
+                          "value": 0.5714285714285714,
+                          "feedback": "4/7 é a chance da primeira peça. Falta a segunda."
+                        },
+                        {
+                          "value": 0.32653061224489793,
+                          "feedback": "Você usou 4/7 duas vezes. A primeira peça não volta, então a urna muda."
+                        },
+                        {
+                          "value": 0.5,
+                          "feedback": "3/6 é a chance da segunda. Falta juntar com a primeira."
+                        },
+                        {
+                          "value": 0.24489795918367346,
+                          "feedback": "Você tirou uma A, mas manteve 7 peças. Agora são 6."
+                        },
+                        {
+                          "value": 0.14285714285714285,
+                          "feedback": "Essa é a chance de as duas serem B."
+                        }
+                      ],
+                      "explanation": "Primeira A: 4/7. Depois sobram 3 A em 6 peças: 3/6. 4/7 × 3/6 = 12/42 = 2/7."
                     },
                     "representationTools": "math-board"
                   }
@@ -850,10 +955,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você começa com 5 peças e cada jogada acrescenta ou retira duas. Pode chegar a 12? Justifique.",
+                    "prompt": "Você começa com 5 peças. A cada jogada, ganha 2 ou perde 2. Pode chegar a 12? Como você sabe?",
                     "hints": [
-                      "Compare uma operação com a propriedade que ela pode preservar.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Faça algumas jogadas: 5, 7, 9… O que esses números têm em comum?",
+                      "Somar ou tirar 2 de um ímpar dá sempre ímpar. E o 12?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -861,13 +966,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não. Todas as quantidades alcançadas são ímpares; 12 é par.",
+                      "sampleResponse": "Não. O 5 é ímpar, e ganhar ou perder 2 deixa sempre um número ímpar. O 12 é par.",
                       "rubric": [
-                        "Identifica a propriedade inicial.",
-                        "Mostra conservação em ambas as jogadas.",
-                        "Compara com o objetivo."
+                        "Disse que 5 é ímpar.",
+                        "Disse que ganhar ou perder 2 mantém ímpar.",
+                        "Disse que 12 é par."
                       ],
-                      "explanation": "Não. Todas as quantidades alcançadas são ímpares; 12 é par."
+                      "explanation": "Não. O 5 é ímpar, e ganhar ou perder 2 deixa sempre um número ímpar. O 12 é par."
                     },
                     "representationTools": "math-board"
                   }
@@ -1006,10 +1111,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Dê uma justificativa.",
+                    "prompt": "Todos os cartões de triângulo são listrados. Júlio tirou um cartão listrado. Ele é de triângulo com certeza? Como você sabe?",
                     "hints": [
-                      "Confira cada pista sem trocar possível por necessário.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "A frase fala dos triângulos. Ela diz algo sobre os quadrados?",
+                      "Imagine um cartão de quadrado listrado. Ele quebra a regra?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1017,12 +1122,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não. Pode existir cartão quadrado listrado; isso respeita a regra sobre os triângulos.",
+                      "sampleResponse": "Não. Um cartão de quadrado também pode ser listrado, e a regra continua valendo. Ela só diz como são os triângulos.",
                       "rubric": [
-                        "Não inverte a implicação.",
-                        "Constrói um contraexemplo permitido."
+                        "Disse que a regra fala só dos triângulos.",
+                        "Dei um exemplo de cartão listrado que não é triângulo."
                       ],
-                      "explanation": "Não. Pode existir cartão quadrado listrado; isso respeita a regra sobre os triângulos."
+                      "explanation": "Não. Um cartão de quadrado também pode ser listrado, e a regra continua valendo. Ela só diz como são os triângulos."
                     },
                     "representationTools": "math-board"
                   }
@@ -1163,8 +1268,8 @@
                     "version": 1,
                     "prompt": "As medidas são 6, 8 e 13. Qual é a mediana?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Mediana é o valor do meio, com as medidas em ordem.",
+                      "As medidas já estão em ordem. Qual fica com uma antes e uma depois?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1174,8 +1279,33 @@
                     "solution": {
                       "value": 8.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Os valores estão em ordem; a mediana é o central."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 é a média: a soma dividida por 3. A mediana é a medida do meio."
+                        },
+                        {
+                          "value": 9.5,
+                          "feedback": "Você achou o meio entre 6 e 13. A mediana é a medida que fica no meio da lista."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 é a maior medida."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é a menor medida."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é a distância entre a menor e a maior."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "27 é a soma das três."
+                        }
+                      ],
+                      "explanation": "Em ordem, 8 fica no meio: tem uma medida antes e uma depois. A mediana é 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -1316,8 +1446,8 @@
                     "version": 1,
                     "prompt": "As medidas são 2, 4 e 9. Qual é a mediana?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Mediana é o valor do meio, com as medidas em ordem.",
+                      "As medidas já estão em ordem. Qual fica com uma antes e uma depois?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1327,8 +1457,33 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Os valores estão em ordem; a mediana é o central."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 é a média: a soma dividida por 3. A mediana é a medida do meio."
+                        },
+                        {
+                          "value": 5.5,
+                          "feedback": "Você achou o meio entre 2 e 9. A mediana é a medida que fica no meio da lista."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é a maior medida."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 é a menor medida."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é a distância entre a menor e a maior."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 é a soma das três."
+                        }
+                      ],
+                      "explanation": "Em ordem, 4 fica no meio: tem uma medida antes e uma depois. A mediana é 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -1469,8 +1624,8 @@
                     "version": 1,
                     "prompt": "As medidas são 3, 5 e 10. Qual é a mediana?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Mediana é o valor do meio, com as medidas em ordem.",
+                      "As medidas já estão em ordem. Qual fica com uma antes e uma depois?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1480,8 +1635,33 @@
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Os valores estão em ordem; a mediana é o central."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é a média: a soma dividida por 3. A mediana é a medida do meio."
+                        },
+                        {
+                          "value": 6.5,
+                          "feedback": "Você achou o meio entre 3 e 10. A mediana é a medida que fica no meio da lista."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é a maior medida."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é a menor medida."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é a distância entre a menor e a maior."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "18 é a soma das três."
+                        }
+                      ],
+                      "explanation": "Em ordem, 5 fica no meio: tem uma medida antes e uma depois. A mediana é 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -1622,8 +1802,8 @@
                     "version": 1,
                     "prompt": "As medidas são 4, 6 e 11. Qual é a mediana?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Mediana é o valor do meio, com as medidas em ordem.",
+                      "As medidas já estão em ordem. Qual fica com uma antes e uma depois?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1633,8 +1813,29 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Os valores estão em ordem; a mediana é o central."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 é a média: a soma dividida por 3. A mediana é a medida do meio."
+                        },
+                        {
+                          "value": 7.5,
+                          "feedback": "Você achou o meio entre 4 e 11. A mediana é a medida que fica no meio da lista."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 é a maior medida."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é a menor medida."
+                        },
+                        {
+                          "value": 21,
+                          "feedback": "21 é a soma das três."
+                        }
+                      ],
+                      "explanation": "Em ordem, 6 fica no meio: tem uma medida antes e uma depois. A mediana é 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -1773,10 +1974,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pirâmide tem área da base 72 e altura 2. Qual é seu volume?",
+                    "prompt": "Uma pirâmide tem base de área 72 e altura 2. Qual é o volume dela?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Pense numa caixa com a mesma base e a mesma altura. Quanto ela ocupa?",
+                      "A caixa ocupa 72 × 2 = 144. A pirâmide ocupa um terço disso."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1786,8 +1987,33 @@
                     "solution": {
                       "value": 48.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=Ab×h/3=72×2/3=48."
+                      "misreads": [
+                        {
+                          "value": 144,
+                          "feedback": "144 é a caixa inteira. A pirâmide é um terço."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "Você achou a metade da caixa. A pirâmide é um terço."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Você esqueceu a altura. A caixa ocupa base × altura."
+                        },
+                        {
+                          "value": 74,
+                          "feedback": "Você somou. O volume é base × altura, dividido por 3."
+                        },
+                        {
+                          "value": 432,
+                          "feedback": "Você multiplicou por 3. A pirâmide é um terço da caixa: divida."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Você dividiu a base por 2. A caixa ocupa 72 × 2."
+                        }
+                      ],
+                      "explanation": "Uma caixa com a mesma base e altura ocupa 72 × 2 = 144. A pirâmide é um terço: 144 ÷ 3 = 48."
                     },
                     "representationTools": "math-board"
                   }
@@ -1926,10 +2152,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pirâmide tem área da base 30 e altura 2. Qual é seu volume?",
+                    "prompt": "Uma pirâmide tem base de área 30 e altura 2. Qual é o volume dela?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Pense numa caixa com a mesma base e a mesma altura. Quanto ela ocupa?",
+                      "A caixa ocupa 30 × 2 = 60. A pirâmide ocupa um terço disso."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1939,8 +2165,33 @@
                     "solution": {
                       "value": 20.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=Ab×h/3=30×2/3=20."
+                      "misreads": [
+                        {
+                          "value": 60,
+                          "feedback": "60 é a caixa inteira. A pirâmide é um terço."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Você achou a metade da caixa. A pirâmide é um terço."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você esqueceu a altura. A caixa ocupa base × altura."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "Você somou. O volume é base × altura, dividido por 3."
+                        },
+                        {
+                          "value": 180,
+                          "feedback": "Você multiplicou por 3. A pirâmide é um terço da caixa: divida."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Você dividiu a base por 2. A caixa ocupa 30 × 2."
+                        }
+                      ],
+                      "explanation": "Uma caixa com a mesma base e altura ocupa 30 × 2 = 60. A pirâmide é um terço: 60 ÷ 3 = 20."
                     },
                     "representationTools": "math-board"
                   }
@@ -2079,10 +2330,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pirâmide tem área da base 54 e altura 2. Qual é seu volume?",
+                    "prompt": "Uma pirâmide tem base de área 54 e altura 2. Qual é o volume dela?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Pense numa caixa com a mesma base e a mesma altura. Quanto ela ocupa?",
+                      "A caixa ocupa 54 × 2 = 108. A pirâmide ocupa um terço disso."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2092,8 +2343,33 @@
                     "solution": {
                       "value": 36.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=Ab×h/3=54×2/3=36."
+                      "misreads": [
+                        {
+                          "value": 108,
+                          "feedback": "108 é a caixa inteira. A pirâmide é um terço."
+                        },
+                        {
+                          "value": 54,
+                          "feedback": "Você achou a metade da caixa. A pirâmide é um terço."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Você esqueceu a altura. A caixa ocupa base × altura."
+                        },
+                        {
+                          "value": 56,
+                          "feedback": "Você somou. O volume é base × altura, dividido por 3."
+                        },
+                        {
+                          "value": 324,
+                          "feedback": "Você multiplicou por 3. A pirâmide é um terço da caixa: divida."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "Você dividiu a base por 2. A caixa ocupa 54 × 2."
+                        }
+                      ],
+                      "explanation": "Uma caixa com a mesma base e altura ocupa 54 × 2 = 108. A pirâmide é um terço: 108 ÷ 3 = 36."
                     },
                     "representationTools": "math-board"
                   }
@@ -2232,10 +2508,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pirâmide tem área da base 36 e altura 2. Qual é seu volume?",
+                    "prompt": "Uma pirâmide tem base de área 36 e altura 2. Qual é o volume dela?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Pense numa caixa com a mesma base e a mesma altura. Quanto ela ocupa?",
+                      "A caixa ocupa 36 × 2 = 72. A pirâmide ocupa um terço disso."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2245,8 +2521,33 @@
                     "solution": {
                       "value": 24.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=Ab×h/3=36×2/3=24."
+                      "misreads": [
+                        {
+                          "value": 72,
+                          "feedback": "72 é a caixa inteira. A pirâmide é um terço."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Você achou a metade da caixa. A pirâmide é um terço."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você esqueceu a altura. A caixa ocupa base × altura."
+                        },
+                        {
+                          "value": 38,
+                          "feedback": "Você somou. O volume é base × altura, dividido por 3."
+                        },
+                        {
+                          "value": 216,
+                          "feedback": "Você multiplicou por 3. A pirâmide é um terço da caixa: divida."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Você dividiu a base por 2. A caixa ocupa 36 × 2."
+                        }
+                      ],
+                      "explanation": "Uma caixa com a mesma base e altura ocupa 36 × 2 = 72. A pirâmide é um terço: 72 ÷ 3 = 24."
                     },
                     "representationTools": "math-board"
                   }
@@ -2385,10 +2686,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois ingressos inteiros e um reduzido custam 26. Um inteiro e um reduzido custam 16. Quanto custa o inteiro?",
+                    "prompt": "Dois ingressos inteiros e uma meia-entrada custam R$ 26. Um inteiro e uma meia-entrada custam R$ 16. Quanto custa o inteiro?",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O que mudou de uma compra para a outra?",
+                      "A primeira compra tem um inteiro a mais. Quanto ela custa a mais: 26 − 16?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2398,8 +2699,29 @@
                     "solution": {
                       "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Subtraia as duas relações: resta um ingresso inteiro, de valor 10."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "R$ 6 é a meia-entrada. A pergunta pede o inteiro."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você dividiu 16 ao meio. Os dois ingressos têm preços diferentes."
+                        },
+                        {
+                          "value": 42,
+                          "feedback": "Você somou as compras. Tire uma da outra."
+                        },
+                        {
+                          "value": 8.6667,
+                          "feedback": "Você dividiu 26 por 3. Os ingressos têm preços diferentes."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "R$ 16 é um inteiro e uma meia juntos."
+                        }
+                      ],
+                      "explanation": "A primeira compra tem um inteiro a mais: 26 − 16 = R$ 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -2538,10 +2860,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois ingressos inteiros e um reduzido custam 16. Um inteiro e um reduzido custam 9. Quanto custa o inteiro?",
+                    "prompt": "Dois ingressos inteiros e uma meia-entrada custam R$ 16. Um inteiro e uma meia-entrada custam R$ 9. Quanto custa o inteiro?",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O que mudou de uma compra para a outra?",
+                      "A primeira compra tem um inteiro a mais. Quanto ela custa a mais: 16 − 9?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2551,8 +2873,29 @@
                     "solution": {
                       "value": 7.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Subtraia as duas relações: resta um ingresso inteiro, de valor 7."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "R$ 2 é a meia-entrada. A pergunta pede o inteiro."
+                        },
+                        {
+                          "value": 4.5,
+                          "feedback": "Você dividiu 9 ao meio. Os dois ingressos têm preços diferentes."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Você somou as compras. Tire uma da outra."
+                        },
+                        {
+                          "value": 5.3333,
+                          "feedback": "Você dividiu 16 por 3. Os ingressos têm preços diferentes."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "R$ 9 é um inteiro e uma meia juntos."
+                        }
+                      ],
+                      "explanation": "A primeira compra tem um inteiro a mais: 16 − 9 = R$ 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -2691,10 +3034,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois ingressos inteiros e um reduzido custam 21. Um inteiro e um reduzido custam 12. Quanto custa o inteiro?",
+                    "prompt": "Dois ingressos inteiros e uma meia-entrada custam R$ 21. Um inteiro e uma meia-entrada custam R$ 12. Quanto custa o inteiro?",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O que mudou de uma compra para a outra?",
+                      "A primeira compra tem um inteiro a mais. Quanto ela custa a mais: 21 − 12?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2704,8 +3047,29 @@
                     "solution": {
                       "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Subtraia as duas relações: resta um ingresso inteiro, de valor 9."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "R$ 3 é a meia-entrada. A pergunta pede o inteiro."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você dividiu 12 ao meio. Os dois ingressos têm preços diferentes."
+                        },
+                        {
+                          "value": 33,
+                          "feedback": "Você somou as compras. Tire uma da outra."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você dividiu 21 por 3. Os ingressos têm preços diferentes."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "R$ 12 é um inteiro e uma meia juntos."
+                        }
+                      ],
+                      "explanation": "A primeira compra tem um inteiro a mais: 21 − 12 = R$ 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -2844,10 +3208,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois ingressos inteiros e um reduzido custam 18. Um inteiro e um reduzido custam 11. Quanto custa o inteiro?",
+                    "prompt": "Dois ingressos inteiros e uma meia-entrada custam R$ 18. Um inteiro e uma meia-entrada custam R$ 11. Quanto custa o inteiro?",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O que mudou de uma compra para a outra?",
+                      "A primeira compra tem um inteiro a mais. Quanto ela custa a mais: 18 − 11?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2857,8 +3221,29 @@
                     "solution": {
                       "value": 7.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Subtraia as duas relações: resta um ingresso inteiro, de valor 7."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "R$ 4 é a meia-entrada. A pergunta pede o inteiro."
+                        },
+                        {
+                          "value": 5.5,
+                          "feedback": "Você dividiu 11 ao meio. Os dois ingressos têm preços diferentes."
+                        },
+                        {
+                          "value": 29,
+                          "feedback": "Você somou as compras. Tire uma da outra."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você dividiu 18 por 3. Os ingressos têm preços diferentes."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "R$ 11 é um inteiro e uma meia juntos."
+                        }
+                      ],
+                      "explanation": "A primeira compra tem um inteiro a mais: 18 − 11 = R$ 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -2997,10 +3382,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra e depois soma 4. Sua saída foi 16. Qual era a entrada?",
+                    "prompt": "Uma máquina dobra o número e depois soma 4. Saiu 16. Que número entrou?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Volte do fim para o começo. O que desfaz “somar 4”?",
+                      "16 − 4 = 12. Agora desfaça o dobro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3010,8 +3395,33 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Desfaça na ordem inversa: (16−4)/2=6."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 é depois de tirar 4. Falta desfazer o dobro."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Você fez o caminho da ida. Aqui é preciso voltar."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Você dividiu antes de tirar. O último passo da máquina é o primeiro a desfazer."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você somou 4. Para desfazer “somar 4”, tire 4."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Você dobrou. Para desfazer o dobro, divida por 2."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você só desfez o dobro. Falta desfazer o “somar 4”."
+                        }
+                      ],
+                      "explanation": "De trás para a frente: 16 − 4 = 12 e 12 ÷ 2 = 6. Confere: 6 × 2 + 4 = 16."
                     },
                     "representationTools": "math-board"
                   }
@@ -3150,10 +3560,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra e depois soma 5. Sua saída foi 9. Qual era a entrada?",
+                    "prompt": "Uma máquina dobra o número e depois soma 5. Saiu 9. Que número entrou?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Volte do fim para o começo. O que desfaz “somar 5”?",
+                      "9 − 5 = 4. Agora desfaça o dobro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3163,8 +3573,33 @@
                     "solution": {
                       "value": 2.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Desfaça na ordem inversa: (9−5)/2=2."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é depois de tirar 5. Falta desfazer o dobro."
+                        },
+                        {
+                          "value": 23,
+                          "feedback": "Você fez o caminho da ida. Aqui é preciso voltar."
+                        },
+                        {
+                          "value": -0.5,
+                          "feedback": "Você dividiu antes de tirar. O último passo da máquina é o primeiro a desfazer."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você somou 5. Para desfazer “somar 5”, tire 5."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você dobrou. Para desfazer o dobro, divida por 2."
+                        },
+                        {
+                          "value": 4.5,
+                          "feedback": "Você só desfez o dobro. Falta desfazer o “somar 5”."
+                        }
+                      ],
+                      "explanation": "De trás para a frente: 9 − 5 = 4 e 4 ÷ 2 = 2. Confere: 2 × 2 + 5 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -3303,10 +3738,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra e depois soma 6. Sua saída foi 12. Qual era a entrada?",
+                    "prompt": "Uma máquina dobra o número e depois soma 6. Saiu 12. Que número entrou?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Volte do fim para o começo. O que desfaz “somar 6”?",
+                      "12 − 6 = 6. Agora desfaça o dobro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3316,8 +3751,29 @@
                     "solution": {
                       "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Desfaça na ordem inversa: (12−6)/2=3."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é depois de tirar 6. Falta desfazer o dobro."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Você fez o caminho da ida. Aqui é preciso voltar."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "Você dividiu antes de tirar. O último passo da máquina é o primeiro a desfazer."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você somou 6. Para desfazer “somar 6”, tire 6."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você dobrou. Para desfazer o dobro, divida por 2."
+                        }
+                      ],
+                      "explanation": "De trás para a frente: 12 − 6 = 6 e 6 ÷ 2 = 3. Confere: 3 × 2 + 6 = 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -3456,10 +3912,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra e depois soma 3. Sua saída foi 11. Qual era a entrada?",
+                    "prompt": "Uma máquina dobra o número e depois soma 3. Saiu 11. Que número entrou?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Volte do fim para o começo. O que desfaz “somar 3”?",
+                      "11 − 3 = 8. Agora desfaça o dobro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3469,8 +3925,33 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Desfaça na ordem inversa: (11−3)/2=4."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é depois de tirar 3. Falta desfazer o dobro."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Você fez o caminho da ida. Aqui é preciso voltar."
+                        },
+                        {
+                          "value": 2.5,
+                          "feedback": "Você dividiu antes de tirar. O último passo da máquina é o primeiro a desfazer."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você somou 3. Para desfazer “somar 3”, tire 3."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Você dobrou. Para desfazer o dobro, divida por 2."
+                        },
+                        {
+                          "value": 5.5,
+                          "feedback": "Você só desfez o dobro. Falta desfazer o “somar 3”."
+                        }
+                      ],
+                      "explanation": "De trás para a frente: 11 − 3 = 8 e 8 ÷ 2 = 4. Confere: 4 × 2 + 3 = 11."
                     },
                     "representationTools": "math-board"
                   }
@@ -3609,10 +4090,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Usando os números de 1 a 9 uma vez em um quadrado mágico 3×3, qual é a soma de cada linha?",
+                    "prompt": "Num quadrado mágico 3 × 3, você usa os números de 1 a 9, um em cada casa. As linhas têm todas a mesma soma. Qual é a soma de cada linha?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto dá a soma de 1 até 9?",
+                      "A soma de todos é 45. Ela se divide em 3 linhas iguais."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3622,8 +4103,29 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma de todos é 45; as três linhas têm a mesma soma: 45/3=15."
+                      "misreads": [
+                        {
+                          "value": 45,
+                          "feedback": "45 é a soma dos nove números. Divida pelas 3 linhas."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Você dividiu 45 por 9. São 3 linhas, e não 9."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Confira a soma de 1 a 9. Ela dá 45."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Confira a soma de 1 a 9. Ela dá 45."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Cada linha tem 3 números, e não 2."
+                        }
+                      ],
+                      "explanation": "1 + 2 + … + 9 = 45. São 3 linhas com a mesma soma: 45 ÷ 3 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -3762,10 +4264,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a soma dos ângulos internos de um polígono convexo com 9 lados?",
+                    "prompt": "Um polígono convexo, sem cantos para dentro, tem 9 lados. Quanto somam os ângulos de dentro dele?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha um canto e ligue ele aos outros. Quantos triângulos aparecem?",
+                      "Aparecem 7 triângulos. Os ângulos de cada um somam 180°."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3775,8 +4277,33 @@
                     "solution": {
                       "value": 1260.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São 7 triângulos de 180°: 1260°."
+                      "misreads": [
+                        {
+                          "value": 1620,
+                          "feedback": "Você usou 9 triângulos. De um canto saem só 7."
+                        },
+                        {
+                          "value": 1440,
+                          "feedback": "Você usou 8 triângulos. De um canto saem só 7."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é o número de triângulos. Cada um soma 180°."
+                        },
+                        {
+                          "value": 360,
+                          "feedback": "360° é a soma dos ângulos de fora, ou de 4 lados. Conte os triângulos."
+                        },
+                        {
+                          "value": 180,
+                          "feedback": "180° é um triângulo só. Quantos há no desenho?"
+                        },
+                        {
+                          "value": 2520,
+                          "feedback": "Cada triângulo soma 180°, e não 360°."
+                        }
+                      ],
+                      "explanation": "De um canto saem linhas que formam 7 triângulos. Cada um soma 180°: 7 × 180° = 1.260°."
                     },
                     "representationTools": "math-board"
                   }
@@ -3915,10 +4442,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a soma dos ângulos internos de um polígono convexo com 5 lados?",
+                    "prompt": "Um polígono convexo, sem cantos para dentro, tem 5 lados. Quanto somam os ângulos de dentro dele?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha um canto e ligue ele aos outros. Quantos triângulos aparecem?",
+                      "Aparecem 3 triângulos. Os ângulos de cada um somam 180°."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3928,8 +4455,33 @@
                     "solution": {
                       "value": 540.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São 3 triângulos de 180°: 540°."
+                      "misreads": [
+                        {
+                          "value": 900,
+                          "feedback": "Você usou 5 triângulos. De um canto saem só 3."
+                        },
+                        {
+                          "value": 720,
+                          "feedback": "Você usou 4 triângulos. De um canto saem só 3."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é o número de triângulos. Cada um soma 180°."
+                        },
+                        {
+                          "value": 360,
+                          "feedback": "360° é a soma dos ângulos de fora, ou de 4 lados. Conte os triângulos."
+                        },
+                        {
+                          "value": 180,
+                          "feedback": "180° é um triângulo só. Quantos há no desenho?"
+                        },
+                        {
+                          "value": 1080,
+                          "feedback": "Cada triângulo soma 180°, e não 360°."
+                        }
+                      ],
+                      "explanation": "De um canto saem linhas que formam 3 triângulos. Cada um soma 180°: 3 × 180° = 540°."
                     },
                     "representationTools": "math-board"
                   }
@@ -4068,10 +4620,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a soma dos ângulos internos de um polígono convexo com 6 lados?",
+                    "prompt": "Um polígono convexo, sem cantos para dentro, tem 6 lados. Quanto somam os ângulos de dentro dele?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha um canto e ligue ele aos outros. Quantos triângulos aparecem?",
+                      "Aparecem 4 triângulos. Os ângulos de cada um somam 180°."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4081,8 +4633,33 @@
                     "solution": {
                       "value": 720.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São 4 triângulos de 180°: 720°."
+                      "misreads": [
+                        {
+                          "value": 1080,
+                          "feedback": "Você usou 6 triângulos. De um canto saem só 4."
+                        },
+                        {
+                          "value": 900,
+                          "feedback": "Você usou 5 triângulos. De um canto saem só 4."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é o número de triângulos. Cada um soma 180°."
+                        },
+                        {
+                          "value": 360,
+                          "feedback": "360° é a soma dos ângulos de fora, ou de 4 lados. Conte os triângulos."
+                        },
+                        {
+                          "value": 180,
+                          "feedback": "180° é um triângulo só. Quantos há no desenho?"
+                        },
+                        {
+                          "value": 1440,
+                          "feedback": "Cada triângulo soma 180°, e não 360°."
+                        }
+                      ],
+                      "explanation": "De um canto saem linhas que formam 4 triângulos. Cada um soma 180°: 4 × 180° = 720°."
                     },
                     "representationTools": "math-board"
                   }
@@ -4221,10 +4798,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a soma dos ângulos internos de um polígono convexo com 7 lados?",
+                    "prompt": "Um polígono convexo, sem cantos para dentro, tem 7 lados. Quanto somam os ângulos de dentro dele?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha um canto e ligue ele aos outros. Quantos triângulos aparecem?",
+                      "Aparecem 5 triângulos. Os ângulos de cada um somam 180°."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4234,8 +4811,33 @@
                     "solution": {
                       "value": 900.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São 5 triângulos de 180°: 900°."
+                      "misreads": [
+                        {
+                          "value": 1260,
+                          "feedback": "Você usou 7 triângulos. De um canto saem só 5."
+                        },
+                        {
+                          "value": 1080,
+                          "feedback": "Você usou 6 triângulos. De um canto saem só 5."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é o número de triângulos. Cada um soma 180°."
+                        },
+                        {
+                          "value": 360,
+                          "feedback": "360° é a soma dos ângulos de fora, ou de 4 lados. Conte os triângulos."
+                        },
+                        {
+                          "value": 180,
+                          "feedback": "180° é um triângulo só. Quantos há no desenho?"
+                        },
+                        {
+                          "value": 1800,
+                          "feedback": "Cada triângulo soma 180°, e não 360°."
+                        }
+                      ],
+                      "explanation": "De um canto saem linhas que formam 5 triângulos. Cada um soma 180°: 5 × 180° = 900°."
                     },
                     "representationTools": "math-board"
                   }
@@ -4374,10 +4976,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 6, 7.",
+                    "prompt": "Forme o maior número de três algarismos com 0, 6 e 7. Use cada um uma vez.",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Que lugar vale mais: centena, dezena ou unidade?",
+                      "O maior algarismo vai na centena. Dos que sobram, 0 e 6, qual vai na dezena?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4387,8 +4989,33 @@
                     "solution": {
                       "value": 760.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A maior ordem recebe 7, depois 6; zero fica na unidade."
+                      "misreads": [
+                        {
+                          "value": 706,
+                          "feedback": "O 7 está certo na centena. Na dezena, o 6 vale mais que o 0."
+                        },
+                        {
+                          "value": 670,
+                          "feedback": "O maior algarismo, 7, vai na centena."
+                        },
+                        {
+                          "value": 607,
+                          "feedback": "O maior algarismo, 7, vai na centena."
+                        },
+                        {
+                          "value": 67,
+                          "feedback": "O 0 na frente não conta: esse número tem dois algarismos."
+                        },
+                        {
+                          "value": 76,
+                          "feedback": "Falta usar o 0. O número tem três algarismos."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Você somou os algarismos. Escreva os três juntos, como um número."
+                        }
+                      ],
+                      "explanation": "O 7 vai na centena, o 6 na dezena e o 0 na unidade: 760."
                     },
                     "representationTools": "math-board"
                   }
@@ -4527,10 +5154,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 2, 3.",
+                    "prompt": "Forme o maior número de três algarismos com 0, 2 e 3. Use cada um uma vez.",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Que lugar vale mais: centena, dezena ou unidade?",
+                      "O maior algarismo vai na centena. Dos que sobram, 0 e 2, qual vai na dezena?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4540,8 +5167,33 @@
                     "solution": {
                       "value": 320.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A maior ordem recebe 3, depois 2; zero fica na unidade."
+                      "misreads": [
+                        {
+                          "value": 302,
+                          "feedback": "O 3 está certo na centena. Na dezena, o 2 vale mais que o 0."
+                        },
+                        {
+                          "value": 230,
+                          "feedback": "O maior algarismo, 3, vai na centena."
+                        },
+                        {
+                          "value": 203,
+                          "feedback": "O maior algarismo, 3, vai na centena."
+                        },
+                        {
+                          "value": 23,
+                          "feedback": "O 0 na frente não conta: esse número tem dois algarismos."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "Falta usar o 0. O número tem três algarismos."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Você somou os algarismos. Escreva os três juntos, como um número."
+                        }
+                      ],
+                      "explanation": "O 3 vai na centena, o 2 na dezena e o 0 na unidade: 320."
                     },
                     "representationTools": "math-board"
                   }
@@ -4680,10 +5332,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 3, 4.",
+                    "prompt": "Forme o maior número de três algarismos com 0, 3 e 4. Use cada um uma vez.",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Que lugar vale mais: centena, dezena ou unidade?",
+                      "O maior algarismo vai na centena. Dos que sobram, 0 e 3, qual vai na dezena?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4693,8 +5345,33 @@
                     "solution": {
                       "value": 430.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A maior ordem recebe 4, depois 3; zero fica na unidade."
+                      "misreads": [
+                        {
+                          "value": 403,
+                          "feedback": "O 4 está certo na centena. Na dezena, o 3 vale mais que o 0."
+                        },
+                        {
+                          "value": 340,
+                          "feedback": "O maior algarismo, 4, vai na centena."
+                        },
+                        {
+                          "value": 304,
+                          "feedback": "O maior algarismo, 4, vai na centena."
+                        },
+                        {
+                          "value": 34,
+                          "feedback": "O 0 na frente não conta: esse número tem dois algarismos."
+                        },
+                        {
+                          "value": 43,
+                          "feedback": "Falta usar o 0. O número tem três algarismos."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você somou os algarismos. Escreva os três juntos, como um número."
+                        }
+                      ],
+                      "explanation": "O 4 vai na centena, o 3 na dezena e o 0 na unidade: 430."
                     },
                     "representationTools": "math-board"
                   }
@@ -4833,10 +5510,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 4, 5.",
+                    "prompt": "Forme o maior número de três algarismos com 0, 4 e 5. Use cada um uma vez.",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Que lugar vale mais: centena, dezena ou unidade?",
+                      "O maior algarismo vai na centena. Dos que sobram, 0 e 4, qual vai na dezena?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4846,8 +5523,33 @@
                     "solution": {
                       "value": 540.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A maior ordem recebe 5, depois 4; zero fica na unidade."
+                      "misreads": [
+                        {
+                          "value": 504,
+                          "feedback": "O 5 está certo na centena. Na dezena, o 4 vale mais que o 0."
+                        },
+                        {
+                          "value": 450,
+                          "feedback": "O maior algarismo, 5, vai na centena."
+                        },
+                        {
+                          "value": 405,
+                          "feedback": "O maior algarismo, 5, vai na centena."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "O 0 na frente não conta: esse número tem dois algarismos."
+                        },
+                        {
+                          "value": 54,
+                          "feedback": "Falta usar o 0. O número tem três algarismos."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você somou os algarismos. Escreva os três juntos, como um número."
+                        }
+                      ],
+                      "explanation": "O 5 vai na centena, o 4 na dezena e o 0 na unidade: 540."
                     },
                     "representationTools": "math-board"
                   }
@@ -4988,8 +5690,8 @@
                     "version": 1,
                     "prompt": "Duas peças iguais e mais 6 unidades somam 14. Quanto vale cada peça?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire as 6 unidades. Quanto sobra para as duas peças?",
+                      "14 − 6 = 8. São duas peças iguais: divida por 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4999,8 +5701,29 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Retire 6: sobram 8; divida por duas peças: 4."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 são as duas peças juntas. Quanto vale uma?"
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você dividiu antes de tirar as 6 unidades."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Tire as 6 unidades primeiro. Só depois divida por 2."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você somou as 6 unidades. Elas já estão nos 14: tire."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "As 6 unidades aparecem uma vez só. Tire 6 e divida por 2."
+                        }
+                      ],
+                      "explanation": "14 − 6 = 8 para as duas peças. 8 ÷ 2 = 4. Confere: 4 + 4 + 6 = 14."
                     },
                     "representationTools": "math-board"
                   }
@@ -5141,8 +5864,8 @@
                     "version": 1,
                     "prompt": "Duas peças iguais e mais 2 unidades somam 12. Quanto vale cada peça?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire as 2 unidades. Quanto sobra para as duas peças?",
+                      "12 − 2 = 10. São duas peças iguais: divida por 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5152,8 +5875,29 @@
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Retire 2: sobram 10; divida por duas peças: 5."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "10 são as duas peças juntas. Quanto vale uma?"
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você dividiu antes de tirar as 2 unidades."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Tire as 2 unidades primeiro. Só depois divida por 2."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você somou as 2 unidades. Elas já estão nos 12: tire."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "As 2 unidades aparecem uma vez só. Tire 2 e divida por 2."
+                        }
+                      ],
+                      "explanation": "12 − 2 = 10 para as duas peças. 10 ÷ 2 = 5. Confere: 5 + 5 + 2 = 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -5294,8 +6038,8 @@
                     "version": 1,
                     "prompt": "Duas peças iguais e mais 3 unidades somam 15. Quanto vale cada peça?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire as 3 unidades. Quanto sobra para as duas peças?",
+                      "15 − 3 = 12. São duas peças iguais: divida por 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5305,8 +6049,25 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Retire 3: sobram 12; divida por duas peças: 6."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 são as duas peças juntas. Quanto vale uma?"
+                        },
+                        {
+                          "value": 7.5,
+                          "feedback": "Você dividiu antes de tirar as 3 unidades."
+                        },
+                        {
+                          "value": 4.5,
+                          "feedback": "Tire as 3 unidades primeiro. Só depois divida por 2."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você somou as 3 unidades. Elas já estão nos 15: tire."
+                        }
+                      ],
+                      "explanation": "15 − 3 = 12 para as duas peças. 12 ÷ 2 = 6. Confere: 6 + 6 + 3 = 15."
                     },
                     "representationTools": "math-board"
                   }

@@ -101,21 +101,21 @@
     "id": "173e3eff-58fa-5017-8538-b8b6ed8eb249",
     "atividade": "Avançado · Desafio 49",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "da99f51e-bcba-57f9-9527-eb1caa86c0e4",
     "atividade": "Avançado · Desafio 50",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "f1df629e-d3f0-509f-9988-c99ca91cced7",
     "atividade": "Avançado · Desafio 51",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -178,14 +178,14 @@
     "id": "e0f4a8de-e73b-5c52-accc-09cfb975f7a6",
     "atividade": "Quantas roupas diferentes eu tenho?",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "e0f4a8de-e73b-5c52-accc-09cfb975f7a6",
     "atividade": "Quantas roupas diferentes eu tenho?",
     "etapa": 1,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -199,21 +199,21 @@
     "id": "0d56aaa0-7da7-506f-b09c-af72f7a10ed6",
     "atividade": "Avançado · Desafio 66",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "48d83bb6-1fe2-544e-8f69-f186c1b93683",
     "atividade": "Avançado · Desafio 67",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "b9a2a67e-3d0d-5345-9be1-ae29c4b19405",
     "atividade": "Avançado · Desafio 68",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -227,14 +227,14 @@
     "id": "d07541f2-347b-50f3-88e9-6c6c76b67be0",
     "atividade": "Arranjos e ordem",
     "etapa": 9,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "8a1b241c-8045-52c5-9e36-eccecff5942d",
     "atividade": "Avançado · Desafio 33",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -248,7 +248,7 @@
     "id": "bef5c572-c3a1-54ff-bca3-0601b2bb94c0",
     "atividade": "Avançado · Desafio 35",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -276,14 +276,14 @@
     "id": "bafdf60c-404f-5f71-bece-f412cf1809a8",
     "atividade": "Avançado · Desafio 70",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "97a91925-6937-5c90-a746-f1b347533565",
     "atividade": "Avançado · Desafio 71",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -346,21 +346,21 @@
     "id": "5aa9a893-1e1c-54b9-a4fc-28af6b191b14",
     "atividade": "Avançado · Desafio 77",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "4fcc8bf6-dc58-5c14-8d94-b62718436894",
     "atividade": "Avançado · Desafio 78",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "bb01cfcd-27ed-581d-82e7-5841f9878524",
     "atividade": "Avançado · Desafio 79",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -402,21 +402,21 @@
     "id": "f25ec148-9a6d-5feb-b9ba-d9c589080169",
     "atividade": "Avançado · Desafio 10",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "f408bd5f-da0c-59fd-b992-9fa5b5401562",
     "atividade": "Avançado · Desafio 08",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "87910614-3798-5b66-8223-3b2524660244",
     "atividade": "Avançado · Desafio 09",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -437,28 +437,28 @@
     "id": "9e5a63f7-6051-5a8a-bff2-c4a06022aeab",
     "atividade": "Avançado · Desafio 40",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "a347997c-a4ae-5209-91a6-d61097df5e09",
     "atividade": "Avançado · Desafio 41",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "83790992-d31f-5b42-aeae-31f533866afe",
     "atividade": "Avançado · Desafio 42",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "05d6a30b-18aa-5294-863b-92a27b81a78f",
     "atividade": "Avançado · Desafio 39",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -528,7 +528,7 @@
     "id": "26d7f04c-d4ef-52f1-9035-cf1dc905d582",
     "atividade": "Contar de dois jeitos",
     "etapa": 9,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -717,21 +717,21 @@
     "id": "f54ef41e-3779-56c6-a4bb-58d8c9454f7c",
     "atividade": "Lógica para argumentar",
     "etapa": 9,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "3e73e2ac-aa05-5388-8d57-26797fb984bc",
     "atividade": "O enigma que só tem uma saída",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "3e73e2ac-aa05-5388-8d57-26797fb984bc",
     "atividade": "O enigma que só tem uma saída",
     "etapa": 1,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -808,7 +808,7 @@
     "id": "16c443b2-4415-50f3-9f6f-74dfc83c5bf6",
     "atividade": "Avançado · Desafio 06",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -892,7 +892,7 @@
     "id": "cbea2cf8-b664-52ce-8576-82d3829d07fb",
     "atividade": "Invariantes para provar",
     "etapa": 5,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -920,7 +920,7 @@
     "id": "cbea2cf8-b664-52ce-8576-82d3829d07fb",
     "atividade": "Invariantes para provar",
     "etapa": 1,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -934,21 +934,21 @@
     "id": "dac7c47d-9513-59f9-ad0e-4e1255e4a66c",
     "atividade": "Avançado · Desafio 61",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "e8ecd0b3-7c5f-59f0-b231-d2b1c927208d",
     "atividade": "Avançado · Desafio 62",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "f784a185-bf9b-583d-8e6c-879871277bca",
     "atividade": "Avançado · Desafio 63",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -1018,21 +1018,21 @@
     "id": "b9d25410-2421-5d9e-b6ff-3d4ce56fec81",
     "atividade": "Avançado · Desafio 80",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "a16607ab-78b2-5876-ae09-f67505e476ec",
     "atividade": "Avançado · Desafio 81",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "0aedf830-d5e3-5494-970d-2bcb1bc4302c",
     "atividade": "Avançado · Desafio 82",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -1046,7 +1046,7 @@
     "id": "c4b80cc4-0230-5925-ae8e-0c44b0e40ed8",
     "atividade": "Avançado · Desafio 89",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -1060,21 +1060,21 @@
     "id": "13f5616a-ab71-5a8a-8b3b-620ed1939839",
     "atividade": "Avançado · Desafio 03",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "03672aee-1c06-553a-bb85-ad7c006652ef",
     "atividade": "Avançado · Desafio 04",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "7d8e3c2b-1d48-508a-8f1e-bf31827b966f",
     "atividade": "Avançado · Desafio 05",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -1088,14 +1088,14 @@
     "id": "1dc4a4cb-abf4-559c-ad07-88d737dc1ed6",
     "atividade": "Avançado · Desafio 45",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "d4f68eda-aaa7-5da2-b472-536a9b6ff578",
     "atividade": "Avançado · Desafio 84",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -1109,21 +1109,21 @@
     "id": "b6737393-f0f0-5e79-8c74-fe134e5ec031",
     "atividade": "Avançado · Desafio 87",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "10122d82-f14e-531c-9256-d515ddb483a5",
     "atividade": "Avançado · Desafio 88",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "ed85215d-e860-53d3-a1f0-7367f8573ae8",
     "atividade": "Avançado · Desafio 53",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -1137,7 +1137,7 @@
     "id": "ce4a175d-1f69-57f9-8f3f-140a50740a35",
     "atividade": "Avançado · Desafio 55",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -1165,21 +1165,21 @@
     "id": "31f2b4f4-356f-51c2-aff6-c8681de5fb8a",
     "atividade": "Avançado · Desafio 58",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "a9052dba-78ca-5422-bd8b-4081197d92c8",
     "atividade": "Avançado · Desafio 59",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "f08104e4-7459-53e9-88ae-9bff720779df",
     "atividade": "Avançado · Desafio 60",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -1270,28 +1270,28 @@
     "id": "81df7d0d-89e9-5885-a381-2a0c38461551",
     "atividade": "Equações que argumentam",
     "etapa": 9,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "48fc43b5-b183-56f4-a0fc-cbe2e82fc6a2",
     "atividade": "Avançado · Desafio 44",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "59477551-6653-5ae5-905d-65253b72780e",
     "atividade": "O truque do número pensado",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "59477551-6653-5ae5-905d-65253b72780e",
     "atividade": "O truque do número pensado",
     "etapa": 1,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -1305,14 +1305,14 @@
     "id": "7e95b57d-6f9d-5937-9733-d0414863c4cd",
     "atividade": "Avançado · Desafio 12",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "4afeac18-9c43-5eda-9fb5-28fa9b76de22",
     "atividade": "Avançado · Desafio 13",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -1326,14 +1326,14 @@
     "id": "16a82660-e5c3-5a83-95c5-09b6c3b001cd",
     "atividade": "Avançado · Desafio 11",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "4da0435e-124e-5d42-ac58-d7d75d5878b4",
     "atividade": "Avançado · Desafio 16",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -1347,14 +1347,14 @@
     "id": "77b0846c-d341-58dd-be3c-17198a16eedd",
     "atividade": "Avançado · Desafio 18",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "a0f635ad-a6bf-510b-bee9-a74ace827d16",
     "atividade": "Avançado · Desafio 15",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -1368,21 +1368,21 @@
     "id": "fc64cec4-0742-5c54-8b77-1b79ea012c2d",
     "atividade": "Avançado · Desafio 25",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "2a1fe6bf-5dfd-5f9d-b0ed-e0c5e235aa00",
     "atividade": "Avançado · Desafio 26",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "5fa4e9d8-000d-5eec-811a-7b6129594101",
     "atividade": "Avançado · Desafio 27",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -1396,14 +1396,14 @@
     "id": "24cbe9db-7260-5e05-b79a-62e0ae21eae9",
     "atividade": "Avançado · Desafio 29",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "6f4c1414-6e4c-5caa-aa2d-2dd3544a1e1c",
     "atividade": "Avançado · Desafio 30",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -1417,7 +1417,7 @@
     "id": "909bc67d-dad6-51ef-9e6f-821cc905960d",
     "atividade": "Avançado · Desafio 28",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -1494,14 +1494,14 @@
     "id": "795d824c-b77e-5751-a80b-87a9e8343199",
     "atividade": "A receita que não cabe na panela",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "795d824c-b77e-5751-a80b-87a9e8343199",
     "atividade": "A receita que não cabe na panela",
     "etapa": 1,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -1536,7 +1536,7 @@
     "id": "a77ad9a4-c6c1-552e-ba99-7fbaf6b2faf5",
     "atividade": "A promoção que promete demais",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -1620,28 +1620,28 @@
     "id": "fb5bee7f-6a58-57f8-837a-006bdf676b95",
     "atividade": "Coordenadas para argumentar",
     "etapa": 9,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "9f511bc1-097c-5f3f-b27c-ec36e2c2aca6",
     "atividade": "Avançado · Desafio 22",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "2e2d2958-7239-54e4-9ba4-9e5359757ece",
     "atividade": "O mapa do tesouro em coordenadas",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "2e2d2958-7239-54e4-9ba4-9e5359757ece",
     "atividade": "O mapa do tesouro em coordenadas",
     "etapa": 1,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -1711,14 +1711,14 @@
     "id": "b9df8905-ac6d-5b1d-a1fd-df1d6e6102de",
     "atividade": "Medir o que não dá para alcançar",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "b9df8905-ac6d-5b1d-a1fd-df1d6e6102de",
     "atividade": "Medir o que não dá para alcançar",
     "etapa": 1,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -1837,7 +1837,7 @@
     "id": "1152653b-212d-583d-a54e-9e3afb2d7444",
     "atividade": "Avançado · Desafio 74",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {

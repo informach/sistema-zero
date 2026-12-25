@@ -48,11 +48,9 @@ function matches(cells, target) {
   return false
 }
 function workshop(j) {
-  tip =
-    'Observe as duas camadas. Comece pela peça de sete cubos. Gire a base e compare as duas vistas antes de encaixar as demais.'
   if (!j)
     return panel(
-      'Previsão · cinco peças',
+      'As cinco peças',
       flex(
         pieces
           .map((p, k) =>
@@ -126,17 +124,16 @@ function workshop(j) {
   )
 }
 function compareBlocks() {
-  tip = 'Mude a profundidade e observe de frente. Depois, confira de cima.'
   const v = S.face || 0,
     u = S.u || 1
   return panel(
-    'Mesmo perfil, volumes diferentes?',
-    v === 0 ? blocks(3, u, 2) : grid(3, v === 1 ? 2 : u, () => '<span class="sq fill"></span>'),
+    'Olhe de frente e de cima',
+    v === 0 ? blocks(1, u, 2) : grid(1, v === 1 ? 2 : u, () => '<span class="sq fill"></span>'),
     flex(
-      ['Perspectiva', 'Frente', 'Topo']
+      ['Inteira', 'De frente', 'De cima']
         .map((x, k) => btn(x, 'edit({face:' + k + '})', v === k))
         .join(''),
-    ) + step('u', 'Fileiras', u, 1, 3),
+    ) + step('u', 'Torres', u, 1, 3),
   )
 }
 function bridge() {
@@ -145,7 +142,7 @@ function bridge() {
     n = book.notes[game],
     ok = !!n.solved
   return (
-    '<section class="bridge"><h3>Aplique sua estratégia</h3><p>' +
+    '<section class="bridge"><h3>Agora é com você</h3><p>' +
     q +
     '</p><div class="flex">' +
     (k ? [b, a] : [a, b])
@@ -172,7 +169,7 @@ function judge(j) {
   book.notes[game] ??= {}
   book.notes[game].tried = j
   save()
-  t.textContent = ok ? 'Isso! ' + bridges[game][3] : 'Reveja sua hipótese. ' + explainFinal[game]
+  t.textContent = ok ? 'Isso! ' + bridges[game][3] : 'Ainda não. ' + bridges[game][4]
   t.className = ok ? 'yes' : 'revise'
   document.querySelectorAll('.bridge .flex button').forEach((el, k) => {
     el.classList.toggle('on', j === k)
@@ -275,7 +272,7 @@ function bar(value, max = 100, label = '', shade = 'var(--berry)') {
   )
 }
 const readout = (label, value) => '<div class="readout">' + label + ' <b>' + value + '</b></div>'
-const fmt = (x) => Number(x.toFixed(3)).toLocaleString('pt-BR'),
+const fmt = (x) => Number(x.toFixed(3)).toLocaleString('pt-BR').replace('-', '−'),
   letters = 'ABCDEFGHIJKLMNO',
   choice = (k, a, b) =>
     btn(a, 'edit({' + k + ':' + JSON.stringify(b).replaceAll('"', "'") + '})', S[k] === b),
@@ -294,38 +291,156 @@ const fmt = (x) => Number(x.toFixed(3)).toLocaleString('pt-BR'),
   pink = '#c3376d',
   gold = '#ffbc28',
   teal = '#138875'
+// Perguntas abertas têm uma parte que a tela confere (`pede`) antes de comparar o texto.
+function askedFields() {
+  if (!D.pede) return ''
+  if (review) return flex(D.pede.map(({ l }, k) => readout(l, esc(S.asked[k]))).join(''))
+  return D.pede
+    .map(({ l, o }, k) =>
+      o
+        ? '<label>' +
+          l +
+          '</label>' +
+          flex(
+            o
+              .map((x, n) =>
+                btn(
+                  x,
+                  'pickAsked(this,' + k + ',' + n + ')',
+                  S.asked?.[k] === x,
+                  'aria-pressed="' + (S.asked?.[k] === x) + '"',
+                ),
+              )
+              .join(''),
+          )
+        : (l.length > 26 ? '<label>' + l + '</label>' : '') +
+          flex(
+            '<label class="field">' +
+              (l.length > 26 ? 'Resposta' : l) +
+              '<input inputmode="text" autocomplete="off" aria-label="' +
+              esc(l) +
+              '" value="' +
+              esc(S.asked?.[k] ?? '') +
+              '" oninput="keepAsked(' +
+              k +
+              ',this.value)"></label>',
+          ),
+    )
+    .join('')
+}
+function keepAsked(k, v) {
+  S.asked = D.pede.map((_, j) => (j === k ? v : (S.asked?.[j] ?? '')))
+  save()
+}
+function pickAsked(el, k, n) {
+  keepAsked(k, D.pede[k].o[n])
+  for (const b of el.parentElement.children) {
+    b.classList.toggle('on', b === el)
+    b.setAttribute('aria-pressed', String(b === el))
+  }
+}
+function sameValue(text, target) {
+  const x = number(text),
+    v = number(target),
+    size = (/[.,](\d+)$/.exec(String(text).trim())?.[1] ?? '').length
+  if (Math.abs(x - v) < 1e-9) return true
+  const k = 10 ** size
+  return size >= 3 && Math.round(x * k) === Math.round(v * k)
+}
+function askedMistake() {
+  if (!D.pede || review) return ''
+  const typed = D.pede.map((_, k) => String(S.asked?.[k] ?? '').trim()),
+    same = (k, x, v) => (D.pede[k].o ? x === v : sameValue(x, v)),
+    empty = typed.findIndex((x, k) => (D.pede[k].o ? !x : !Number.isFinite(number(x))))
+  if (empty >= 0)
+    return (
+      (D.pede[empty].o
+        ? 'Antes de comparar, responda: “'
+        : 'Antes de comparar, escreva um número em “') +
+      D.pede[empty].l +
+      '”.'
+    )
+  let wrong = D.pede.findIndex(({ v }, k) => !same(k, typed[k], v))
+  if (wrong < 0) return ''
+  if (D.solto) {
+    const left = D.pede.map(({ v }) => v)
+    wrong = typed.findIndex((x) => {
+      const hit = left.findIndex((v) => sameValue(x, v))
+      if (hit >= 0) left.splice(hit, 1)
+      return hit < 0
+    })
+    if (wrong < 0) return ''
+  }
+  const field = D.pede[wrong],
+    known = field.e?.find(([v]) => same(wrong, typed[wrong], v)),
+    slip = known ? known[1] : field.o ? field.d : typed[wrong] + ' ainda não serve. ' + field.d
+  S.told = slip === S.told ? hintPair()[1] || slip : slip
+  save()
+  return S.told
+}
 function sample() {
   const oral = ans === 'Expliquei em voz alta'
   return (
-    '<div class="self"><b>O que já expliquei?</b>' +
-    stepCriteria()
-      .map(
-        (t, i) =>
-          '<label><input type="checkbox" ' +
-          (S.reviewed?.includes(i) ? 'checked' : '') +
-          ' onchange="S.reviewed=this.checked?[...(S.reviewed||[]),' +
-          i +
-          ']:(S.reviewed||[]).filter(n=>n!==' +
-          i +
-          ');save()"><span>' +
-          esc(t) +
-          '</span></label>',
-      )
-      .join('') +
-    '<div class="example"><b>Uma resposta possível</b><p>' +
+    '<div class="self"><div class="example"><b>Uma resposta possível</b><p>' +
     esc(D.e) +
-    '</p></div>' +
+    '</p></div><b>A sua resposta tem isto?</b>' +
+    stepCriteria()
+      .map((t, i) => '<p>' + esc(t) + '</p>' + flex(criterion(i, t, true) + criterion(i, t, false)))
+      .join('') +
+    (S.firstTry && S.firstTry !== String(ans) && S.firstTry !== 'Expliquei em voz alta'
+      ? '<details class="example"><summary>Comparar com minha primeira ideia</summary><p>' +
+        esc(S.firstTry) +
+        '</p></details>'
+      : '') +
     flex(btn(oral ? 'Explicar de novo' : 'Editar minha ideia', 'backToIdea()')) +
     '</div>'
   )
 }
+function criterion(i, t, ok) {
+  const on = !!S[ok ? 'reviewed' : 'lacking']?.includes(i),
+    label = ok ? 'Tem isto' : 'Falta isto'
+  return btn(
+    label,
+    'markCriterion(this,' + i + ',' + ok + ')',
+    on,
+    'aria-pressed="' + on + '" aria-label="' + label + ' · ' + esc(t) + '"',
+  )
+}
+function markCriterion(el, i, ok) {
+  for (const key of ['reviewed', 'lacking']) S[key] = (S[key] || []).filter((n) => n !== i)
+  S[ok ? 'reviewed' : 'lacking'].push(i)
+  for (const b of el.parentElement.children) {
+    b.classList.toggle('on', b === el)
+    b.setAttribute('aria-pressed', String(b === el))
+  }
+  save()
+}
+// Cada parte pede uma marca, e o que falta leva de volta à ideia: sem isso, “não sei” valia estrela.
+const criterionName = (i) => '“' + stepCriteria()[i].replace(/[.;]$/, '') + '”.'
+function reviewGap() {
+  const marked = [...(S.reviewed || []), ...(S.lacking || [])],
+    open = stepCriteria().findIndex((_, i) => !marked.includes(i))
+  if (open >= 0)
+    return 'Falta marcar uma parte: ' + criterionName(open) + ' A sua resposta tem isto?'
+  if (!S.lacking?.length) return ''
+  return (
+    'Ainda falta uma parte: ' +
+    criterionName(Math.min(...S.lacking)) +
+    ' Toque em “' +
+    (ans === 'Expliquei em voz alta' ? 'Explicar de novo' : 'Editar minha ideia') +
+    '” e complete.'
+  )
+}
 function backToIdea() {
+  const gap = S.lacking?.length ? criterionName(Math.min(...S.lacking)) : ''
   review = false
   S.reviewed = []
+  S.lacking = []
   if (ans === 'Expliquei em voz alta') ans = ''
   draw()
   save()
-  repeatQ()
+  if (gap) msg('Complete a sua ideia: ' + gap)
+  else repeatQ()
   get('written')?.focus()
 }
 function snapshots() {
@@ -344,8 +459,8 @@ function snapshots() {
               '<section><b>Teste ' +
               letters[j] +
               '</b><small>' +
-              esc(data[r.id].q.split('\n')[0].slice(0, 68)) +
-              (data[r.id].q.length > 68 ? '…' : '') +
+              esc(fill(data[r.id].q, r.S).slice(0, 68)) +
+              (fill(data[r.id].q, r.S).length > 68 ? '…' : '') +
               '</small><div class="trace">' +
               traceDisplay(r) +
               '</div>' +
@@ -357,7 +472,7 @@ function snapshots() {
         '</div>'
       : '') +
     (!win ? '<button onclick="recordTest()">+ Guardar montagem atual</button>' : '') +
-    '<small>Compare os dois últimos testes deste jogo. É possível reabrir os da etapa atual.</small></div>'
+    '<small>Aqui ficam os dois últimos testes deste jogo. Dá para reabrir os da pergunta de agora.</small></div>'
   )
 }
 function recordTest() {
@@ -478,11 +593,11 @@ function codes(w, h, mode = '', symbols = letters, cols = null) {
   const hd = '<b>×</b>' + top.map((x) => '<b>' + x + '</b>').join('')
   return panel(
     pair
-      ? 'Marque as duplas · AB e BA contam juntas'
+      ? 'Marque cada partida · AB e BA é a mesma'
       : forbid
-        ? 'Símbolos × molduras · A1 bloqueado'
+        ? 'Símbolos A, B… · molduras 1, 2… · A1 não vale'
         : distinct
-          ? 'Primeira posição × segunda posição'
+          ? 'Primeiro lugar × segundo lugar'
           : 'Lista A × lista B',
     '<div class="matrix" style="--cols:' +
       w +
@@ -507,7 +622,7 @@ function codes(w, h, mode = '', symbols = letters, cols = null) {
         )
         .join('') +
       '</div>',
-    big(pa.length + ' ' + (pair ? 'duplas' : distinct || forbid ? 'códigos' : 'combinações')) +
+    big(pa.length + ' ' + (pair ? 'partidas' : distinct || forbid ? 'códigos' : 'combinações')) +
       'Toque em uma casa ou no início da linha inteira.',
   )
 }
@@ -625,17 +740,16 @@ function polygon(n) {
       200 + 84 * Math.sin((2 * Math.PI * i) / n),
       95 - 84 * Math.cos((2 * Math.PI * i) / n),
     ])
-  tip =
-    'O vértice de partida já se liga a seus dois vizinhos. Trace uma diagonal para cada um dos demais.'
+
   return panel(
-    'De um mesmo vértice',
+    'Trace as diagonais de um canto só',
     svg(
       pts.map((p, i) => line(...p, ...pts[(i + 1) % n])).join('') +
         group(r, (k) => line(...pts[0], ...pts[k + 2], pink)) +
         point(...pts[0], 6, gold),
     ),
     step('v', 'Diagonais', r, 0, n - 3) +
-      readout('Triângulos formados', r === n - 3 ? r + 1 : 'Complete a divisão'),
+      readout('Triângulos', r === n - 3 ? r + 1 : 'trace todas'),
   )
 }
 function resetTest() {
@@ -646,30 +760,38 @@ function resetTest() {
     msg('Etapa reiniciada. Abra o diário para recuperar a tentativa anterior.')
   } else enter(id, true)
 }
+// “Ouvir” lê a pergunta, o que está no quadro, as respostas para escolher e o recado.
 function readQuestion(one) {
-  const board = get('board')
-  const labs = D.lab
-    ? [...board.querySelectorAll('.cap,.field,.flex b,.readout,.formula')]
-        .map((t) => t.innerText + ' ' + (t.querySelector('input')?.value || ''))
-        .join('. ')
-    : ''
-  const spoken = [
-    D.q,
-    labs,
-    get('feedback').textContent,
-    one ? '' : get('instruction').innerText,
-    one ? '' : options.join('. '),
-  ]
-    .filter(Boolean)
-    .join('. ')
+  const board = get('board'),
+    labs = D.lab
+      ? [...board.querySelectorAll('.cap,.field,.flex b,.readout,.formula')].map(
+          (t) => t.innerText + ' ' + (t.querySelector('input')?.value || ''),
+        )
+      : [],
+    choices = win ? [] : D.kind === 'ordering' ? D.order.map(({ label }) => label) : options,
+    asked = win || review ? [] : (D.pede || []).flatMap(({ l, o }) => [l, ...(o || [])])
   say(
-    spoken
+    [
+      ask(),
+      ...labs,
+      ...asked,
+      choices.length ? 'As respostas são: ' + choices.join('; ') : '',
+      one && !win ? '' : get('instruction').innerText,
+      review && !win ? 'Uma resposta possível: ' + D.e : '',
+      ...(review && !win ? stepCriteria() : []),
+      get('feedback').hidden ? '' : get('feedback').textContent,
+    ]
+      .filter(Boolean)
+      .join('. ')
       .replaceAll('×', ' vezes ')
       .replaceAll('÷', ' dividido por ')
       .replaceAll('−', ' menos ')
       .replaceAll('²', ' ao quadrado ')
+      .replaceAll('³', ' ao cubo ')
+      .replaceAll('√', ' raiz de ')
       .replaceAll('π', ' pi ')
-      .replaceAll('=', ' igual a '),
+      .replaceAll('=', ' igual a ')
+      .replaceAll('□', ' quadradinho '),
   )
 }
 function nativeInput(o) {
@@ -679,70 +801,15 @@ function nativeInput(o) {
   edit(o)
   if (idx >= 0) board.querySelectorAll('input')[idx]?.focus({ preventScroll: true })
 }
-const prompts = [
-    'Compare listar por primeira escolha e multiplicar opções. Onde entra a restrição?',
-    'Compare a lista com um diagrama. Como assegurar que não há repetições?',
-    'Compare dois sorteios com e sem reposição. Indique o total usado em cada fração.',
-    'Crie um exemplo e tente construir um contraexemplo. Qual deles decide a questão?',
-    'Compare o estado antes e depois de duas jogadas. Que propriedade impede ou garante o resultado?',
-    'Repita o teste com dois dividendos de mesmo resto. Por que os resultados coincidem?',
-    'Compare saltos no relógio e listas de múltiplos. Como saber que é o primeiro encontro?',
-    'Mostre duas decomposições e explique qual reduz as trocas entre ordens.',
-    'Teste a ida e a volta da máquina. Qual operação precisa ser desfeita primeiro?',
-    'Compare tabela e substituição direta. Qual é mais útil para uma única entrada?',
-    'Use o mesmo exemplo para comparar pontos percentuais e variação relativa.',
-    'Compare o cálculo em duas etapas com o produto de fatores. O que ocorreu com a base?',
-    'Recupere o valor original e depois reaplique a taxa para conferir.',
-    'Compare converter antes ou depois da multiplicação. Qual caminho mantém as unidades claras?',
-    'Compare dobrar a equipe e dobrar o trabalho. Qual grandeza fica constante?',
-    'Compare testar valores e isolar a incógnita. Qual exige menos tentativas?',
-    'Compare substituição e eliminação. Confira se o par serve nas duas equações.',
-    'Compare dois caminhos com os mesmos extremos. O deslocamento muda com a rota?',
-    'Compare calcular com coordenadas e decompor o desenho em figuras menores.',
-    'Compare uma reflexão e uma ampliação. O que cada transformação preserva?',
-    'Compare a razão entre alturas e a razão entre sombras. Quais condições tornam a comparação válida?',
-    'Teste dois trios com os mesmos lados menores e compare o ângulo oposto ao maior lado.',
-    'Compare usar a altura e decompor em triângulos retângulos. Como conferir a área?',
-    'Compare contar partes iguais e dividir o ângulo pela volta completa.',
-    'Compare duas construções pela frente e pelo topo. Qual vista permite distingui-las?',
-  ],
-  compareIdeas = prompts,
-  explainFinal = [
-    'Como a cor da primeira faixa limita a escolha da segunda? E se fosse permitido repetir?',
-    'Liste as posições possíveis do passo para cima. Como sabe que não repetiu caminhos?',
-    'Compare a chance da segunda retirada com a chance que teria se devolvesse a primeira peça.',
-    'Dê outro exemplo em que a afirmação é verdadeira, mas a inversa é falsa.',
-    'O que importa para a paridade, o tamanho da mudança ou a quantidade de pares que ela forma?',
-    'Teste dois números com resto 3. Explique por que dobrar cada um produz o mesmo resto.',
-    'Mostre por que nenhum encontro acontece antes do instante que você escolheu.',
-    'Como a adição permite descobrir um erro na subtração?',
-    'Descreva a ordem das operações inversas. Confira sua entrada na máquina.',
-    'Qual valor anula o divisor? Explique por que esse valor é útil para achar o resto.',
-    'Descreva a mesma mudança em pontos percentuais e em porcentagem relativa.',
-    'Teste com dois preços iniciais diferentes. O que o produto dos fatores explica?',
-    'Aplique o desconto ao preço que você encontrou. Qual valor recuperou?',
-    'Em qual etapa você mudou de centímetros para metros? Mostre as unidades.',
-    'Qual produto fica constante? Em que situação esse modelo deixaria de funcionar?',
-    'Teste a solução antes e depois da transformação. O que acontece se mudar só um lado?',
-    'Por que conferir apenas a soma não basta? Compare as diferenças dos dois pares.',
-    'Mostre dois caminhos mínimos. O que muda na ordem e o que permanece igual?',
-    'Compare a distância em linha reta com o percurso pelas linhas da malha.',
-    'Explique separadamente o efeito da reflexão e o da ampliação sobre a área.',
-    'Que condição permite comparar a altura e a sombra dos dois objetos?',
-    'Mostre como decidir se o triângulo existe e como verificar se tem um ângulo reto.',
-    'Como usar uma cópia do triângulo para conferir a área sem decorar uma fórmula?',
-    'Como conferir sua fração preenchendo uma volta inteira com setores iguais?',
-    'Descreva duas construções com a mesma frente e volumes diferentes. De onde você olharia para distingui-las?',
-  ]
 function comparison() {
   const n = book.notes[game],
     tests = n.tests || []
   return (
-    '<aside class="compareNote"><strong>Compare estratégias</strong><p>' +
-    compareIdeas[game] +
+    '<aside class="compareNote"><strong>Compare os testes</strong><p>' +
+    'Mude uma coisa por vez e veja o que acontece.' +
     '</p>' +
     (tests.length === 2
-      ? '<label>Qual teste sustenta melhor sua conclusão?</label>' +
+      ? '<label>Qual teste mostra melhor a sua ideia?</label>' +
         flex(
           ['Teste A', 'Teste B', 'Os dois']
             .map((s, j) =>
@@ -769,7 +836,7 @@ function finalPrompt() {
   const rows = book.notes[game]?.tests || []
   return (
     '<div id="transferNote" hidden><label>Como você verificou?</label><p>' +
-    explainFinal[game] +
+    'Conte o que você testou antes de escolher.' +
     '</p>' +
     (rows.length ? '<small>Você pode consultar seus testes abaixo.</small>' : '') +
     '<textarea aria-label="Como você verificou?" maxlength="750" placeholder="Explique por escrito ou em voz alta." oninput="book.notes[game].final=this.value;save()">' +
@@ -814,10 +881,7 @@ function addLiveTools() {
       input.insertAdjacentHTML(
         'beforebegin',
         flex(
-          btn(
-            'Reusar previsão · ' + esc(String(S.previous).slice(0, 16)),
-            'fillAnswer(S.previous)',
-          ),
+          btn('Usar de novo · ' + esc(String(S.previous).slice(0, 16)), 'fillAnswer(S.previous)'),
         ),
       )
     input.maxLength = 40
@@ -827,7 +891,7 @@ function addLiveTools() {
         : D.t === 'probabilidade'
           ? 'Ex. 2/5'
           : D.lab
-            ? 'Sua previsão'
+            ? 'Sua resposta'
             : 'Sua resposta'
   }
   if (D.kind === 'pieces' && win) {
@@ -849,16 +913,11 @@ function addLiveTools() {
   get('answer')
     .querySelectorAll('button')
     .forEach((b) => {
-      if (options.includes(b.textContent))
-        b.setAttribute('aria-pressed', String(ans === b.textContent))
+      if (b.classList.contains('on') || options.length)
+        b.setAttribute('aria-pressed', String(b.classList.contains('on')))
     })
 }
 
-function stepCriteria() {
-  return D.rubric?.length
-    ? D.rubric
-    : ['Expliquei a regra.', 'Mostrei um caso que comprova minha conclusão.']
-}
 function summaryEvidence() {
   const b = get('board'),
     values = (sel) =>
@@ -869,7 +928,7 @@ function summaryEvidence() {
     b.querySelectorAll('input'),
     (x) => x.parentElement.innerText.trim() + ' ' + x.value,
   )
-  let marked = S.selected?.length ? S.selected : values('.on')
+  let marked = S.kept?.length ? S.kept : values('.on')
   if (D.kind === 'ordering') return (S.seq || []).map((k) => D.order[k].label).join(' → ')
   if (S.graph) return '(' + (S.u ?? 1) + ', ' + (S.v ?? 1) + ') · ' + values('.eqrow').join(' / ')
   if (D.kind === 'pieces')
@@ -891,7 +950,8 @@ function summaryEvidence() {
   if (D.i === 81 && !D.transfer)
     marked = range(3).map(
       (k) =>
-        ['Ana', 'Bia', 'Caio'][k] +
+        'Aluno ' +
+        (k + 1) +
         ' ' +
         range(3)
           .map((t) => ['?', 'sim', 'não'][S['t' + (k * 3 + t)] || 0])
@@ -939,76 +999,14 @@ function roundedFrom(v) {
   if (k < 100 || Math.abs(t - v) < 1e-9) return false
   return [Math.round(v * k), Math.trunc(v * k)].includes(Math.round(t * k))
 }
-function clue() {
-  if (tip) return tip
-  if (D.kind === 'ordering') return D.hint
-  if (D.i === 84)
-    return S.target === 'left'
-      ? 'O triângulo da esquerda tem a mesma forma do grande. Por isso ' +
-          S.p +
-          ' está para o lado assim como o lado está para a base inteira, ' +
-          (S.p + S.q) +
-          '.'
-      : 'Os dois triângulos pequenos têm a mesma forma. Por isso ' +
-          S.p +
-          ' está para h assim como h está para ' +
-          S.q +
-          '.'
-  if (D.lab) return labTips[D.i - 50] || prompts[game]
-  return D.hint?.startsWith('Represente as quantidades') ? prompts[game] : D.hint || prompts[game]
-}
-const labTips = [
-  'Compare as duas bases antes de decidir se as taxas se anulam.',
-  'Transforme cada mudança em um fator. Aplique o segundo sobre o resultado do primeiro.',
-  'Se a equipe dobrar, o que deve acontecer com as horas para o produto se manter?',
-  'Divida o valor pelo total de fichas. Depois, conte só as fichas de A.',
-  'Subtraia as duas taxas diretamente. A unidade aqui é ponto percentual.',
-  'Imagine que havia cem pessoas. Quantas ficam no primeiro grupo? E na segunda seleção?',
-  'O imposto incide sobre o preço já com o desconto.',
-  'Use todas as fichas como denominador e as fichas A como numerador.',
-  'Qual fator, multiplicado pelo início, produz o valor final? Desfaça essa multiplicação.',
-  'Divida a diferença pelo valor inicial e multiplique por cem.',
-  'Se dois vértices tiverem a mesma altura, a base é horizontal. Procure a altura perpendicular.',
-  'Amplie a largura e a altura antes de calcular o produto.',
-  'Conte um a mais para a direita e um a menos para a esquerda.',
-  'Use as diferenças entre as coordenadas para medir largura e altura.',
-  'Teste inverter dois passos. A chegada mudou?',
-  'Leve os termos em x para um lado e os números para o outro.',
-  'Some as equações. O que aconteceu com os termos em y?',
-  'Desfaça a adição antes de desfazer a multiplicação.',
-  'Registre o resultado de um passo antes de escolher a regra seguinte.',
-  'Compare a soma das duas pontas com a dos vizinhos das pontas.',
-  'A saída de cada etapa é a entrada da próxima.',
-  'Uma volta completa não muda a posição. Conte os passos que sobram.',
-  'O resto precisa ser menor que o tamanho do grupo.',
-  'Verifique se grupos × divisor + resto recompõe o início.',
-  'Fixe uma letra no começo e organize as restantes. Depois, troque a inicial.',
-  'Organize as duplas pela primeira letra. BA repete AB.',
-  'Depois de escolher dois nomes, trocar a ordem forma outra equipe?',
-  'Em quantas posições diferentes a única ficha B pode aparecer?',
-  'Some por linha e depois por coluna. Os resultados precisam coincidir.',
-  'Na linha marcada, divida a primeira quantidade pela soma das duas.',
-  'Subtraia o total da primeira coluna do total da segunda. Preserve o sinal.',
-  'Imagine que só um estudante ficou sem acertos. A afirmação ainda vale?',
-  'Distribua o custo dos itens pagos por todos os itens levados.',
-  'A altura divide a base em partes iguais. Use só uma metade para encontrar a altura.',
-  'Compare os triângulos de mesma forma.',
-  'Subtraia o quadrado do cateto conhecido do quadrado da hipotenusa.',
-  'Some as áreas dos quadrados e encontre a raiz da soma.',
-  'Compare o quadrado do maior lado com a soma dos outros dois quadrados.',
-  'Trace a perpendicular e identifique o triângulo retângulo. Descubra a medida que falta.',
-  'Some os quadrados das três dimensões antes de extrair a raiz. Use quatro casas decimais.',
-  'Conte também as arestas escondidas atrás da figura.',
-]
+// A segunda dica continua a primeira. Depois dela, volta ao começo.
 function learnHint() {
-  const a = clue(),
-    b = D.hint && D.hint !== a && !D.lab ? D.hint : prompts[game]
-  msg(get('feedback').textContent === a ? b : a)
+  const [first, second] = hintPair()
+  S.tipped = S.tipped === 1 ? 2 : 1
+  save()
+  msg(S.tipped === 2 ? second : first)
 }
 
-function labMistake() {
-  return 'Revise sua previsão. ' + clue()
-}
 function needsSignedInput() {
   return (
     (D.i === 7 && (D.j === 3 || D.j === 5)) ||
@@ -1021,14 +1019,10 @@ function fractionInput() {
   return (D.i === 40 && D.j === 1) || (D.i === 49 && D.j > 0) || (D.i >= 141 && D.i <= 144)
 }
 function addReadouts() {
-  if (!win && D.lab && [52, 53, 57, 58, 59, 61, 79, 84, 89].includes(D.i))
-    get('instruction').textContent +=
-      ' · ' + (D.i === 84 ? '3 casas se preciso' : '4 casas se preciso')
-  if (!win && (D.i === 65 || D.i === 67))
-    get('instruction').textContent = 'Sua resposta: fração (como 7/2) ou número com 4 casas.'
+  if (!win && D.i === 65 && D.transfer)
+    get('instruction').textContent = 'Escreva a fração, como 7/2, ou o número com 4 casas.'
   if (!win && !review && fractionInput() && !D.o.length)
-    get('instruction').textContent = 'Use uma fração para valores não exatos.'
-
+    get('instruction').textContent = 'Se não der um número inteiro, escreva a fração.'
   if (review && get('written')) get('written').readOnly = true
   const n = get('num')
   if (n && D.i === 66) {
@@ -1056,3 +1050,4 @@ function addReadouts() {
     n.nextElementSibling.classList.add('symbols')
   }
 }
+const stepCriteria = () => D.rubric

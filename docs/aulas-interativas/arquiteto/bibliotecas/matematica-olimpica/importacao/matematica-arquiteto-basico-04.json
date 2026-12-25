@@ -87,8 +87,8 @@
                     "version": 1,
                     "prompt": "Um número tem 3 centenas, 6 dezenas e 2 unidades. Qual é ele?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "3 centenas são 3 × 100. Quanto valem as 6 dezenas?",
+                      "Junte tudo: 300 + 60 + 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -98,8 +98,25 @@
                     "solution": {
                       "value": 362.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×100+6×10+2=362."
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "Você somou 3 + 6 + 2. Cada centena vale 100 e cada dezena vale 10."
+                        },
+                        {
+                          "value": 263,
+                          "feedback": "Você trocou as pontas. As centenas vêm primeiro e as unidades ficam no fim."
+                        },
+                        {
+                          "value": 300602,
+                          "feedback": "Você escreveu 300, 60 e 2 um do lado do outro. É para somar os três."
+                        },
+                        {
+                          "value": 632,
+                          "feedback": "Você trocou as centenas com as dezenas. São 3 centenas."
+                        }
+                      ],
+                      "explanation": "3 × 100 + 6 × 10 + 2 = 362."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -398,8 +415,8 @@
                     "version": 1,
                     "prompt": "Um número tem 4 centenas, 3 dezenas e 2 unidades. Qual é ele?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "4 centenas são 4 × 100. Quanto valem as 3 dezenas?",
+                      "Junte tudo: 400 + 30 + 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -409,8 +426,25 @@
                     "solution": {
                       "value": 432.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4×100+3×10+2=432."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Você somou 4 + 3 + 2. Cada centena vale 100 e cada dezena vale 10."
+                        },
+                        {
+                          "value": 234,
+                          "feedback": "Você trocou as pontas. As centenas vêm primeiro e as unidades ficam no fim."
+                        },
+                        {
+                          "value": 400302,
+                          "feedback": "Você escreveu 400, 30 e 2 um do lado do outro. É para somar os três."
+                        },
+                        {
+                          "value": 342,
+                          "feedback": "Você trocou as centenas com as dezenas. São 4 centenas."
+                        }
+                      ],
+                      "explanation": "4 × 100 + 3 × 10 + 2 = 432."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -677,11 +711,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "6+□=10. Qual é o número escondido?",
-                    "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "6 + □ = 10. Que número vai no □?",
+                    "hints": ["Você já tem 6. Quanto falta para 10?", "Tire 6 de 10."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -690,8 +721,21 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "10−6=4."
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "Você somou 6 + 10. O 10 já é o total."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é o total. O □ é só a parte que falta."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é a parte que você já tem. Quanto falta?"
+                        }
+                      ],
+                      "explanation": "10 − 6 = 4. Confira: 6 + 4 = 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -830,11 +874,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "2+□=7. Qual é o número escondido?",
-                    "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "2 + □ = 7. Que número vai no □?",
+                    "hints": ["Você já tem 2. Quanto falta para 7?", "Tire 2 de 7."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -843,8 +884,21 @@
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "7−2=5."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Você somou 2 + 7. O 7 já é o total."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é o total. O □ é só a parte que falta."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 é a parte que você já tem. Quanto falta?"
+                        }
+                      ],
+                      "explanation": "7 − 2 = 5. Confira: 2 + 5 = 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -983,11 +1037,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "3+□=9. Qual é o número escondido?",
-                    "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "3 + □ = 9. Que número vai no □?",
+                    "hints": ["Você já tem 3. Quanto falta para 9?", "Tire 3 de 9."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -996,8 +1047,21 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "9−3=6."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Você somou 3 + 9. O 9 já é o total."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é o total. O □ é só a parte que falta."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é a parte que você já tem. Quanto falta?"
+                        }
+                      ],
+                      "explanation": "9 − 3 = 6. Confira: 3 + 6 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -1136,11 +1200,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "4+□=7. Qual é o número escondido?",
-                    "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "4 + □ = 7. Que número vai no □?",
+                    "hints": ["Você já tem 4. Quanto falta para 7?", "Tire 4 de 7."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -1149,8 +1210,21 @@
                     "solution": {
                       "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "7−4=3."
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "Você somou 4 + 7. O 7 já é o total."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é o total. O □ é só a parte que falta."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é a parte que você já tem. Quanto falta?"
+                        }
+                      ],
+                      "explanation": "7 − 4 = 3. Confira: 4 + 3 = 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -1289,10 +1363,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 16 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+                    "prompt": "Numa fila de 16 pessoas, Dedé está no terceiro lugar a partir da esquerda. Quantas pessoas estão à esquerda dele?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quem está no primeiro e no segundo lugar?",
+                      "Conte só quem está à esquerda. Dedé não entra na conta."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1302,8 +1376,25 @@
                     "solution": {
                       "value": 2.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Antes da terceira posição existem duas posições."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 é o lugar de Dedé. Ele não está à esquerda dele mesmo."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 pessoas estão à direita dele. A pergunta é sobre a esquerda."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 são todas as outras pessoas da fila. Conte só as da esquerda."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "Você tirou 2 de 16. Conte só quem está à esquerda."
+                        }
+                      ],
+                      "explanation": "À esquerda do terceiro lugar estão o primeiro e o segundo: 2 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -1442,10 +1533,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 12 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+                    "prompt": "Numa fila de 12 pessoas, Dedé está no terceiro lugar a partir da esquerda. Quantas pessoas estão à esquerda dele?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quem está no primeiro e no segundo lugar?",
+                      "Conte só quem está à esquerda. Dedé não entra na conta."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1455,8 +1546,25 @@
                     "solution": {
                       "value": 2.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Antes da terceira posição existem duas posições."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 é o lugar de Dedé. Ele não está à esquerda dele mesmo."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 pessoas estão à direita dele. A pergunta é sobre a esquerda."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 são todas as outras pessoas da fila. Conte só as da esquerda."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você tirou 2 de 12. Conte só quem está à esquerda."
+                        }
+                      ],
+                      "explanation": "À esquerda do terceiro lugar estão o primeiro e o segundo: 2 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -1595,10 +1703,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 13 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+                    "prompt": "Numa fila de 13 pessoas, Dedé está no terceiro lugar a partir da esquerda. Quantas pessoas estão à esquerda dele?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quem está no primeiro e no segundo lugar?",
+                      "Conte só quem está à esquerda. Dedé não entra na conta."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1608,8 +1716,25 @@
                     "solution": {
                       "value": 2.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Antes da terceira posição existem duas posições."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 é o lugar de Dedé. Ele não está à esquerda dele mesmo."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 pessoas estão à direita dele. A pergunta é sobre a esquerda."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 são todas as outras pessoas da fila. Conte só as da esquerda."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Você tirou 2 de 13. Conte só quem está à esquerda."
+                        }
+                      ],
+                      "explanation": "À esquerda do terceiro lugar estão o primeiro e o segundo: 2 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -1748,10 +1873,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 14 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+                    "prompt": "Numa fila de 14 pessoas, Dedé está no terceiro lugar a partir da esquerda. Quantas pessoas estão à esquerda dele?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quem está no primeiro e no segundo lugar?",
+                      "Conte só quem está à esquerda. Dedé não entra na conta."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1761,8 +1886,25 @@
                     "solution": {
                       "value": 2.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Antes da terceira posição existem duas posições."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 é o lugar de Dedé. Ele não está à esquerda dele mesmo."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 pessoas estão à direita dele. A pergunta é sobre a esquerda."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 são todas as outras pessoas da fila. Conte só as da esquerda."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você tirou 2 de 14. Conte só quem está à esquerda."
+                        }
+                      ],
+                      "explanation": "À esquerda do terceiro lugar estão o primeiro e o segundo: 2 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -1901,10 +2043,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 36 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+                    "prompt": "Uma fita de 36 cm é cortada em 6 partes iguais. Quantos centímetros tem cada parte?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cortar em partes iguais é dividir. Por quanto?",
+                      "Que número, somado 6 vezes, dá 36?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1917,8 +2059,25 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "36÷6=6 cm."
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "Você tirou 6 de 36. A fita vira 6 partes iguais: é uma divisão."
+                        },
+                        {
+                          "value": 216,
+                          "feedback": "Uma parte não pode ser maior que a fita de 36 cm."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Com 12 cm, só cabem 3 partes. São 6."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Com 18 cm, só cabem 2 partes. São 6."
+                        }
+                      ],
+                      "explanation": "36 ÷ 6 = 6. Cada parte tem 6 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -2057,10 +2216,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 12 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+                    "prompt": "Uma fita de 12 cm é cortada em 6 partes iguais. Quantos centímetros tem cada parte?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cortar em partes iguais é dividir. Por quanto?",
+                      "Que número, somado 6 vezes, dá 12?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2073,8 +2232,21 @@
                     "solution": {
                       "value": 2.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "12÷6=2 cm."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Você tirou 6 de 12. A fita vira 6 partes iguais: é uma divisão."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "Uma parte não pode ser maior que a fita de 12 cm."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Com 4 cm, só cabem 3 partes. São 6."
+                        }
+                      ],
+                      "explanation": "12 ÷ 6 = 2. Cada parte tem 2 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -2213,10 +2385,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 18 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+                    "prompt": "Uma fita de 18 cm é cortada em 6 partes iguais. Quantos centímetros tem cada parte?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cortar em partes iguais é dividir. Por quanto?",
+                      "Que número, somado 6 vezes, dá 18?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2229,8 +2401,25 @@
                     "solution": {
                       "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "18÷6=3 cm."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Você tirou 6 de 18. A fita vira 6 partes iguais: é uma divisão."
+                        },
+                        {
+                          "value": 108,
+                          "feedback": "Uma parte não pode ser maior que a fita de 18 cm."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Com 6 cm, só cabem 3 partes. São 6."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Com 9 cm, só cabem 2 partes. São 6."
+                        }
+                      ],
+                      "explanation": "18 ÷ 6 = 3. Cada parte tem 3 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -2369,10 +2558,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 24 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+                    "prompt": "Uma fita de 24 cm é cortada em 6 partes iguais. Quantos centímetros tem cada parte?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cortar em partes iguais é dividir. Por quanto?",
+                      "Que número, somado 6 vezes, dá 24?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2385,8 +2574,25 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "24÷6=4 cm."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "Você tirou 6 de 24. A fita vira 6 partes iguais: é uma divisão."
+                        },
+                        {
+                          "value": 144,
+                          "feedback": "Uma parte não pode ser maior que a fita de 24 cm."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Com 8 cm, só cabem 3 partes. São 6."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Com 12 cm, só cabem 2 partes. São 6."
+                        }
+                      ],
+                      "explanation": "24 ÷ 6 = 4. Cada parte tem 4 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -2525,10 +2731,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A sequência começa em 6 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+                    "prompt": "Uma sequência começa em 6 e aumenta de 3 em 3. Qual é o quarto termo, ou seja, o quarto número?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O primeiro é 6 e o segundo é 9. Qual é o terceiro?",
+                      "O terceiro é 12. Dê mais um passo de 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2538,8 +2744,25 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Existem três saltos: 6+3×3=15."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "Você deu 4 passos. O primeiro número já é o 6, sem passo nenhum."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é o terceiro número. Falta um passo."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você somou 4. Cada passo soma 3."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Você fez 4 × 6. A sequência soma 3 de cada vez."
+                        }
+                      ],
+                      "explanation": "6, 9, 12, 15. Do primeiro ao quarto são 3 passos."
                     },
                     "representationTools": "math-board"
                   }
@@ -2678,10 +2901,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A sequência começa em 2 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+                    "prompt": "Uma sequência começa em 2 e aumenta de 3 em 3. Qual é o quarto termo, ou seja, o quarto número?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O primeiro é 2 e o segundo é 5. Qual é o terceiro?",
+                      "O terceiro é 8. Dê mais um passo de 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2691,8 +2914,25 @@
                     "solution": {
                       "value": 11.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Existem três saltos: 2+3×3=11."
+                      "misreads": [
+                        {
+                          "value": 14,
+                          "feedback": "Você deu 4 passos. O primeiro número já é o 2, sem passo nenhum."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é o terceiro número. Falta um passo."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você somou 4. Cada passo soma 3."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você fez 4 × 3. Faltou começar no primeiro número."
+                        }
+                      ],
+                      "explanation": "2, 5, 8, 11. Do primeiro ao quarto são 3 passos."
                     },
                     "representationTools": "math-board"
                   }
@@ -2831,10 +3071,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A sequência começa em 3 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+                    "prompt": "Uma sequência começa em 3 e aumenta de 3 em 3. Qual é o quarto termo, ou seja, o quarto número?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O primeiro é 3 e o segundo é 6. Qual é o terceiro?",
+                      "O terceiro é 9. Dê mais um passo de 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2844,8 +3084,21 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Existem três saltos: 3+3×3=12."
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "Você deu 4 passos. O primeiro número já é o 3, sem passo nenhum."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é o terceiro número. Falta um passo."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você somou 4. Cada passo soma 3."
+                        }
+                      ],
+                      "explanation": "3, 6, 9, 12. Do primeiro ao quarto são 3 passos."
                     },
                     "representationTools": "math-board"
                   }
@@ -2984,10 +3237,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A sequência começa em 4 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+                    "prompt": "Uma sequência começa em 4 e aumenta de 3 em 3. Qual é o quarto termo, ou seja, o quarto número?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O primeiro é 4 e o segundo é 7. Qual é o terceiro?",
+                      "O terceiro é 10. Dê mais um passo de 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2997,8 +3250,25 @@
                     "solution": {
                       "value": 13.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Existem três saltos: 4+3×3=13."
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "Você deu 4 passos. O primeiro número já é o 4, sem passo nenhum."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é o terceiro número. Falta um passo."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você somou 4. Cada passo soma 3."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você fez 4 × 3. Faltou começar no primeiro número."
+                        }
+                      ],
+                      "explanation": "4, 7, 10, 13. Do primeiro ao quarto são 3 passos."
                     },
                     "representationTools": "math-board"
                   }
@@ -3137,10 +3407,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 6 símbolos e 4 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                    "prompt": "Um cartão tem 1 símbolo e 1 moldura. Há 6 símbolos e 4 molduras. Quantos cartões diferentes dá para fazer?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha um símbolo. Com quantas molduras ele combina?",
+                      "Cada símbolo faz 4 cartões. São 6 símbolos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3150,14 +3420,27 @@
                     "solution": {
                       "value": 24.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Para cada símbolo há 4 molduras; 6×4=24."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "Você somou 6 + 4. Cada símbolo combina com todas as 4 molduras."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 cartões são de um símbolo só. São 6 símbolos."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 cartões usam uma moldura só. São 4 molduras."
+                        }
+                      ],
+                      "explanation": "Cada símbolo combina com 4 molduras: 6 × 4 = 24 cartões."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Há 6 símbolos e 4 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                      "description": "Um cartão tem 1 símbolo e 1 moldura. Há 6 símbolos e 4 molduras. Quantos cartões diferentes dá para fazer?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -3498,10 +3781,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 2 símbolos e 5 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                    "prompt": "Um cartão tem 1 símbolo e 1 moldura. Há 2 símbolos e 5 molduras. Quantos cartões diferentes dá para fazer?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha um símbolo. Com quantas molduras ele combina?",
+                      "Cada símbolo faz 5 cartões. São 2 símbolos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3511,14 +3794,27 @@
                     "solution": {
                       "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Para cada símbolo há 5 molduras; 2×5=10."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "Você somou 2 + 5. Cada símbolo combina com todas as 5 molduras."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 cartões são de um símbolo só. São 2 símbolos."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 cartões usam uma moldura só. São 5 molduras."
+                        }
+                      ],
+                      "explanation": "Cada símbolo combina com 5 molduras: 2 × 5 = 10 cartões."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Há 2 símbolos e 5 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                      "description": "Um cartão tem 1 símbolo e 1 moldura. Há 2 símbolos e 5 molduras. Quantos cartões diferentes dá para fazer?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -3747,10 +4043,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 3 símbolos e 6 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                    "prompt": "Um cartão tem 1 símbolo e 1 moldura. Há 3 símbolos e 6 molduras. Quantos cartões diferentes dá para fazer?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha um símbolo. Com quantas molduras ele combina?",
+                      "Cada símbolo faz 6 cartões. São 3 símbolos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3760,14 +4056,27 @@
                     "solution": {
                       "value": 18.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Para cada símbolo há 6 molduras; 3×6=18."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Você somou 3 + 6. Cada símbolo combina com todas as 6 molduras."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 cartões são de um símbolo só. São 3 símbolos."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 cartões usam uma moldura só. São 6 molduras."
+                        }
+                      ],
+                      "explanation": "Cada símbolo combina com 6 molduras: 3 × 6 = 18 cartões."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Há 3 símbolos e 6 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                      "description": "Um cartão tem 1 símbolo e 1 moldura. Há 3 símbolos e 6 molduras. Quantos cartões diferentes dá para fazer?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -4060,10 +4369,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 4 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                    "prompt": "Um cartão tem 1 símbolo e 1 moldura. Há 4 símbolos e 3 molduras. Quantos cartões diferentes dá para fazer?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha um símbolo. Com quantas molduras ele combina?",
+                      "Cada símbolo faz 3 cartões. São 4 símbolos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4073,14 +4382,27 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Para cada símbolo há 3 molduras; 4×3=12."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "Você somou 4 + 3. Cada símbolo combina com todas as 3 molduras."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 cartões são de um símbolo só. São 4 símbolos."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 cartões usam uma moldura só. São 3 molduras."
+                        }
+                      ],
+                      "explanation": "Cada símbolo combina com 3 molduras: 4 × 3 = 12 cartões."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Há 4 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                      "description": "Um cartão tem 1 símbolo e 1 moldura. Há 4 símbolos e 3 molduras. Quantos cartões diferentes dá para fazer?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -4325,10 +4647,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+                    "prompt": "Um caminho tem 4 passos para a direita e 2 para cima. Quantos passos são ao todo?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte os 4 passos para a direita. Depois continue subindo.",
+                      "Some os passos para a direita com os passos para cima."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4338,8 +4660,25 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4+2=6."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Você multiplicou 4 × 2. Aqui é só juntar os passos."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Faltaram os passos para cima."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Você tirou 2. Subir também é andar: soma."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você contou o ponto de partida. Conte só os passos."
+                        }
+                      ],
+                      "explanation": "4 + 2 = 6 passos."
                     },
                     "representationTools": "math-board"
                   }
@@ -4478,10 +4817,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+                    "prompt": "Um caminho tem 2 passos para a direita e 2 para cima. Quantos passos são ao todo?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte os 2 passos para a direita. Depois continue subindo.",
+                      "Some os passos para a direita com os passos para cima."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4491,8 +4830,21 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2+2=4."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "Faltaram os passos para cima."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "Você tirou 2. Subir também é andar: soma."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Você contou o ponto de partida. Conte só os passos."
+                        }
+                      ],
+                      "explanation": "2 + 2 = 4 passos."
                     },
                     "representationTools": "math-board"
                   }
@@ -4631,10 +4983,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um trajeto tem 3 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+                    "prompt": "Um caminho tem 3 passos para a direita e 2 para cima. Quantos passos são ao todo?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte os 3 passos para a direita. Depois continue subindo.",
+                      "Some os passos para a direita com os passos para cima."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4644,8 +4996,21 @@
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3+2=5."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Você multiplicou 3 × 2. Aqui é só juntar os passos."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Faltaram os passos para cima."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Você tirou 2. Subir também é andar: soma."
+                        }
+                      ],
+                      "explanation": "3 + 2 = 5 passos."
                     },
                     "representationTools": "math-board"
                   }
@@ -4786,8 +5151,8 @@
                     "version": 1,
                     "prompt": "Quanto é 25% de 120?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "50% de 120 é a metade: 60. E 25%?",
+                      "25% é a metade de 50%. Divida 60 por 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4797,8 +5162,29 @@
                     "solution": {
                       "value": 30.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "25% é um quarto: 120÷4=30."
+                      "misreads": [
+                        {
+                          "value": 25,
+                          "feedback": "25 é a porcentagem. A pergunta é quanto são 25% de 120."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "60 é a metade, ou 50%. 25% é menos que isso."
+                        },
+                        {
+                          "value": 90,
+                          "feedback": "90 é o que sobra quando se tiram os 25%."
+                        },
+                        {
+                          "value": 95,
+                          "feedback": "Você tirou 25 de 120. 25% é uma parte de 120: um quarto."
+                        },
+                        {
+                          "value": 4.8,
+                          "feedback": "Você dividiu por 25. 25% é 25 em cada 100, ou um quarto."
+                        }
+                      ],
+                      "explanation": "25% é um quarto: 120 ÷ 4 = 30."
                     },
                     "representationTools": "math-board"
                   }
@@ -4939,8 +5325,8 @@
                     "version": 1,
                     "prompt": "Quanto é 25% de 40?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "50% de 40 é a metade: 20. E 25%?",
+                      "25% é a metade de 50%. Divida 20 por 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4950,8 +5336,29 @@
                     "solution": {
                       "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "25% é um quarto: 40÷4=10."
+                      "misreads": [
+                        {
+                          "value": 25,
+                          "feedback": "25 é a porcentagem. A pergunta é quanto são 25% de 40."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 é a metade, ou 50%. 25% é menos que isso."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "30 é o que sobra quando se tiram os 25%."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Você tirou 25 de 40. 25% é uma parte de 40: um quarto."
+                        },
+                        {
+                          "value": 1.6,
+                          "feedback": "Você dividiu por 25. 25% é 25 em cada 100, ou um quarto."
+                        }
+                      ],
+                      "explanation": "25% é um quarto: 40 ÷ 4 = 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -5092,8 +5499,8 @@
                     "version": 1,
                     "prompt": "Quanto é 25% de 60?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "50% de 60 é a metade: 30. E 25%?",
+                      "25% é a metade de 50%. Divida 30 por 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5103,8 +5510,29 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "25% é um quarto: 60÷4=15."
+                      "misreads": [
+                        {
+                          "value": 25,
+                          "feedback": "25 é a porcentagem. A pergunta é quanto são 25% de 60."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "30 é a metade, ou 50%. 25% é menos que isso."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "45 é o que sobra quando se tiram os 25%."
+                        },
+                        {
+                          "value": 35,
+                          "feedback": "Você tirou 25 de 60. 25% é uma parte de 60: um quarto."
+                        },
+                        {
+                          "value": 2.4,
+                          "feedback": "Você dividiu por 25. 25% é 25 em cada 100, ou um quarto."
+                        }
+                      ],
+                      "explanation": "25% é um quarto: 60 ÷ 4 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -5245,8 +5673,8 @@
                     "version": 1,
                     "prompt": "Quanto é 25% de 80?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "50% de 80 é a metade: 40. E 25%?",
+                      "25% é a metade de 50%. Divida 40 por 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5256,8 +5684,29 @@
                     "solution": {
                       "value": 20.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "25% é um quarto: 80÷4=20."
+                      "misreads": [
+                        {
+                          "value": 25,
+                          "feedback": "25 é a porcentagem. A pergunta é quanto são 25% de 80."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "40 é a metade, ou 50%. 25% é menos que isso."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "60 é o que sobra quando se tiram os 25%."
+                        },
+                        {
+                          "value": 55,
+                          "feedback": "Você tirou 25 de 80. 25% é uma parte de 80: um quarto."
+                        },
+                        {
+                          "value": 3.2,
+                          "feedback": "Você dividiu por 25. 25% é 25 em cada 100, ou um quarto."
+                        }
+                      ],
+                      "explanation": "25% é um quarto: 80 ÷ 4 = 20."
                     },
                     "representationTools": "math-board"
                   }
@@ -5396,10 +5845,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para cada 6 peças claras há 4 escuras. Se há 12 claras, quantas escuras mantêm a razão?",
+                    "prompt": "Cada pacote tem 6 peças claras e 4 escuras. Se há 12 claras, quantas escuras há?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Em quantos pacotes cabem 12 peças claras?",
+                      "São 2 pacotes. Cada um tem 4 escuras."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5409,8 +5858,21 @@
                     "solution": {
                       "value": 8.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Dobrar uma quantidade exige dobrar a outra para conservar a razão."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "Você somou 6 às escuras porque há 6 claras a mais. Conte por pacotes."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 são as escuras de 1 pacote só. Quantos pacotes têm 12 claras?"
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é o número de claras. A pergunta é sobre as escuras."
+                        }
+                      ],
+                      "explanation": "12 claras são 2 pacotes. 2 pacotes têm 2 × 4 = 8 escuras. A razão continua 6 para 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -5549,10 +6011,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para cada 2 peças claras há 5 escuras. Se há 4 claras, quantas escuras mantêm a razão?",
+                    "prompt": "Cada pacote tem 2 peças claras e 5 escuras. Se há 4 claras, quantas escuras há?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Em quantos pacotes cabem 4 peças claras?",
+                      "São 2 pacotes. Cada um tem 5 escuras."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5562,8 +6024,21 @@
                     "solution": {
                       "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Dobrar uma quantidade exige dobrar a outra para conservar a razão."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "Você somou 2 às escuras porque há 2 claras a mais. Conte por pacotes."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 são as escuras de 1 pacote só. Quantos pacotes têm 4 claras?"
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é o número de claras. A pergunta é sobre as escuras."
+                        }
+                      ],
+                      "explanation": "4 claras são 2 pacotes. 2 pacotes têm 2 × 5 = 10 escuras."
                     },
                     "representationTools": "math-board"
                   }
@@ -5702,10 +6177,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para cada 3 peças claras há 6 escuras. Se há 6 claras, quantas escuras mantêm a razão?",
+                    "prompt": "Cada pacote tem 3 peças claras e 6 escuras. Se há 6 claras, quantas escuras há?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Em quantos pacotes cabem 6 peças claras?",
+                      "São 2 pacotes. Cada um tem 6 escuras."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5715,8 +6190,17 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Dobrar uma quantidade exige dobrar a outra para conservar a razão."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Você somou 3 às escuras porque há 3 claras a mais. Conte por pacotes."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 são as escuras de 1 pacote só. Quantos pacotes têm 6 claras?"
+                        }
+                      ],
+                      "explanation": "6 claras são 2 pacotes. 2 pacotes têm 2 × 6 = 12 escuras."
                     },
                     "representationTools": "math-board"
                   }
@@ -5855,10 +6339,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para cada 4 peças claras há 3 escuras. Se há 8 claras, quantas escuras mantêm a razão?",
+                    "prompt": "Cada pacote tem 4 peças claras e 3 escuras. Se há 8 claras, quantas escuras há?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Em quantos pacotes cabem 8 peças claras?",
+                      "São 2 pacotes. Cada um tem 3 escuras."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5868,8 +6352,21 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Dobrar uma quantidade exige dobrar a outra para conservar a razão."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "Você somou 4 às escuras porque há 4 claras a mais. Conte por pacotes."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 são as escuras de 1 pacote só. Quantos pacotes têm 8 claras?"
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é o número de claras. A pergunta é sobre as escuras."
+                        }
+                      ],
+                      "explanation": "8 claras são 2 pacotes. 2 pacotes têm 2 × 3 = 6 escuras."
                     },
                     "representationTools": "math-board"
                   }
@@ -6008,10 +6505,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 6 linhas e 4 colunas de quadradinhos unitários. Qual é a área?",
+                    "prompt": "Um retângulo tem 6 fileiras com 4 quadradinhos em cada uma. Quantos quadradinhos cobrem ele todo?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Uma fileira tem 4 quadradinhos. E 2 fileiras?",
+                      "Conte 4 uma vez para cada uma das 6 fileiras."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6021,14 +6518,27 @@
                     "solution": {
                       "value": 24.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6×4=24 unidades quadradas."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "Você somou 6 + 4. Cada uma das 6 fileiras tem 4."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Esse é o tamanho do contorno. A pergunta é quantos quadradinhos há dentro."
+                        },
+                        {
+                          "value": 28,
+                          "feedback": "Você contou uma fileira a mais."
+                        }
+                      ],
+                      "explanation": "6 fileiras de 4: 6 × 4 = 24 quadradinhos. Essa é a área."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem 6 linhas e 4 colunas de quadradinhos unitários. Qual é a área?",
+                      "description": "Um retângulo tem 6 fileiras com 4 quadradinhos em cada uma. Quantos quadradinhos cobrem ele todo?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -6362,10 +6872,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 2 linhas e 5 colunas de quadradinhos unitários. Qual é a área?",
+                    "prompt": "Um retângulo tem 2 fileiras com 5 quadradinhos em cada uma. Quantos quadradinhos cobrem ele todo?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Uma fileira tem 5 quadradinhos. E 2 fileiras?",
+                      "Conte 5 uma vez para cada uma das 2 fileiras."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6375,14 +6885,31 @@
                     "solution": {
                       "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2×5=10 unidades quadradas."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "Você somou 2 + 5. Cada uma das 2 fileiras tem 5."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "Esse é o tamanho do contorno. A pergunta é quantos quadradinhos há dentro."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Faltou uma fileira."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Você contou uma fileira a mais."
+                        }
+                      ],
+                      "explanation": "2 fileiras de 5: 2 × 5 = 10 quadradinhos. Essa é a área."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem 2 linhas e 5 colunas de quadradinhos unitários. Qual é a área?",
+                      "description": "Um retângulo tem 2 fileiras com 5 quadradinhos em cada uma. Quantos quadradinhos cobrem ele todo?",
                       "width": 800,
                       "height": 440,
                       "elements": [

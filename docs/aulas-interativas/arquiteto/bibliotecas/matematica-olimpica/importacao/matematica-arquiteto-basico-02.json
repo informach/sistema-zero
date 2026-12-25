@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Resolva 3x+3=21.",
+                    "prompt": "3x + 3 = 21. Quanto vale x?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire 3 dos dois lados. Quanto vale 3x?",
+                      "3x vale 18. Divida por 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -98,8 +98,25 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3x=18; x=6. Conferir na equação inicial."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "18 é o valor de 3x. Falta dividir por 3."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você somou 3 a 21. Ele já está somado do lado esquerdo: é para tirar."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Você somou 3 a 21. Ele já está somado do lado esquerdo: é para tirar."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "3x quer dizer 3 vezes x. No fim, divida por 3, em vez de tirar 3."
+                        }
+                      ],
+                      "explanation": "Tirando 3: 3x = 18. Dividindo por 3: x = 6. Confira: 3 × 6 + 3 = 21."
                     },
                     "representationTools": "math-board"
                   }
@@ -238,11 +255,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Resolva 3x+4=13.",
-                    "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "3x + 4 = 13. Quanto vale x?",
+                    "hints": ["Tire 4 dos dois lados. Quanto vale 3x?", "3x vale 9. Divida por 3."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -251,8 +265,25 @@
                     "solution": {
                       "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3x=9; x=3. Conferir na equação inicial."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 é o valor de 3x. Falta dividir por 3."
+                        },
+                        {
+                          "value": 5.666666666666667,
+                          "feedback": "Você somou 4 a 13. Ele já está somado do lado esquerdo: é para tirar."
+                        },
+                        {
+                          "value": 17,
+                          "feedback": "Você somou 4 a 13. Ele já está somado do lado esquerdo: é para tirar."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "3x quer dizer 3 vezes x. No fim, divida por 3, em vez de tirar 3."
+                        }
+                      ],
+                      "explanation": "Tirando 4: 3x = 9. Dividindo por 3: x = 3. Confira: 3 × 3 + 4 = 13."
                     },
                     "representationTools": "math-board"
                   }
@@ -391,10 +422,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto vale 2 elevado a 6?",
+                    "prompt": "Quanto é 2 elevado a 6? São 6 fatores iguais a 2, multiplicados.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "2 × 2 = 4. Quantos fatores 2 ainda faltam multiplicar?",
+                      "Dobre uma vez para cada fator: 2, 4, 8…"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -404,8 +435,29 @@
                     "solution": {
                       "value": 64.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Multiplique 6 fatores iguais a dois: 64."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Você fez 2 × 6. O 6 diz quantas vezes o 2 aparece na multiplicação."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Você fez 6 × 6. Quem se repete é o 2."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "Você parou um fator antes. São 6 fatores 2."
+                        },
+                        {
+                          "value": 128,
+                          "feedback": "Você multiplicou uma vez a mais. São 6 fatores 2."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você somou 2 + 6. O 6 diz quantos fatores 2 há."
+                        }
+                      ],
+                      "explanation": "2 × 2 × 2 × 2 × 2 × 2 = 64."
                     },
                     "representationTools": "math-board"
                   }
@@ -544,11 +596,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto vale 2 elevado a 2?",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Quanto é 2 elevado a 2? São 2 fatores iguais a 2, multiplicados.",
+                    "hints": ["São 2 fatores: 2 e 2. É para multiplicar.", "Faça 2 × 2."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -557,8 +606,17 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Multiplique 2 fatores iguais a dois: 4."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "Você parou um fator antes. São 2 fatores 2."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você multiplicou uma vez a mais. São 2 fatores 2."
+                        }
+                      ],
+                      "explanation": "2 × 2 = 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -697,10 +755,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto vale 2 elevado a 3?",
+                    "prompt": "Quanto é 2 elevado a 3? São 3 fatores iguais a 2, multiplicados.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "2 × 2 = 4. Quantos fatores 2 ainda faltam multiplicar?",
+                      "Dobre uma vez para cada fator: 2, 4, 8…"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -710,8 +768,29 @@
                     "solution": {
                       "value": 8.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Multiplique 3 fatores iguais a dois: 8."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Você fez 2 × 3. O 3 diz quantas vezes o 2 aparece na multiplicação."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você fez 3 × 3. Quem se repete é o 2."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Você parou um fator antes. São 3 fatores 2."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Você multiplicou uma vez a mais. São 3 fatores 2."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Você somou 2 + 3. O 3 diz quantos fatores 2 há."
+                        }
+                      ],
+                      "explanation": "2 × 2 × 2 = 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -850,10 +929,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto vale 2 elevado a 4?",
+                    "prompt": "Quanto é 2 elevado a 4? São 4 fatores iguais a 2, multiplicados.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "2 × 2 = 4. Quantos fatores 2 ainda faltam multiplicar?",
+                      "Dobre uma vez para cada fator: 2, 4, 8…"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -863,8 +942,21 @@
                     "solution": {
                       "value": 16.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Multiplique 4 fatores iguais a dois: 16."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Você fez 2 × 4. O 4 diz quantas vezes o 2 aparece na multiplicação."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "Você multiplicou uma vez a mais. São 4 fatores 2."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você somou 2 + 4. O 4 diz quantos fatores 2 há."
+                        }
+                      ],
+                      "explanation": "2 × 2 × 2 × 2 = 16."
                     },
                     "representationTools": "math-board"
                   }
@@ -1003,10 +1095,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem ângulos de 36° e 54°. Quanto mede o terceiro?",
+                    "prompt": "Um triângulo tem ângulos de 36° e 54°. Quantos graus tem o terceiro?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some os dois ângulos: 36 + 54.",
+                      "Os três ângulos juntos dão 180°. Quanto falta?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1019,14 +1111,35 @@
                     "solution": {
                       "value": 90.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos dois é 90°; 180°−90°=90°."
+                      "misreads": [
+                        {
+                          "value": 144,
+                          "feedback": "Você tirou só o 36°. Falta tirar o 54°."
+                        },
+                        {
+                          "value": 126,
+                          "feedback": "Você tirou só o 54°. Falta tirar o 36°."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Você fez 54 − 36. Primeiro junte os dois ângulos."
+                        },
+                        {
+                          "value": 270,
+                          "feedback": "Você usou 360°. Os ângulos de um triângulo somam 180°."
+                        },
+                        {
+                          "value": 180,
+                          "feedback": "180° é a soma dos três. Falta tirar os dois que você conhece."
+                        }
+                      ],
+                      "explanation": "36° + 54° = 90°. Os três somam 180°: 180° − 90° = 90°."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Um triângulo tem ângulos de 36° e 54°. Quanto mede o terceiro?",
+                      "description": "Um triângulo tem ângulos de 36° e 54°. Quantos graus tem o terceiro?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -1195,10 +1308,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem ângulos de 32° e 58°. Quanto mede o terceiro?",
+                    "prompt": "Um triângulo tem ângulos de 32° e 58°. Quantos graus tem o terceiro?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some os dois ângulos: 32 + 58.",
+                      "Os três ângulos juntos dão 180°. Quanto falta?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1211,14 +1324,35 @@
                     "solution": {
                       "value": 90.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos dois é 90°; 180°−90°=90°."
+                      "misreads": [
+                        {
+                          "value": 148,
+                          "feedback": "Você tirou só o 32°. Falta tirar o 58°."
+                        },
+                        {
+                          "value": 122,
+                          "feedback": "Você tirou só o 58°. Falta tirar o 32°."
+                        },
+                        {
+                          "value": 26,
+                          "feedback": "Você fez 58 − 32. Primeiro junte os dois ângulos."
+                        },
+                        {
+                          "value": 270,
+                          "feedback": "Você usou 360°. Os ângulos de um triângulo somam 180°."
+                        },
+                        {
+                          "value": 180,
+                          "feedback": "180° é a soma dos três. Falta tirar os dois que você conhece."
+                        }
+                      ],
+                      "explanation": "32° + 58° = 90°. Os três somam 180°: 180° − 90° = 90°."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Um triângulo tem ângulos de 32° e 58°. Quanto mede o terceiro?",
+                      "description": "Um triângulo tem ângulos de 32° e 58°. Quantos graus tem o terceiro?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -1387,10 +1521,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem ângulos de 33° e 57°. Quanto mede o terceiro?",
+                    "prompt": "Um triângulo tem ângulos de 33° e 57°. Quantos graus tem o terceiro?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some os dois ângulos: 33 + 57.",
+                      "Os três ângulos juntos dão 180°. Quanto falta?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1403,14 +1537,35 @@
                     "solution": {
                       "value": 90.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos dois é 90°; 180°−90°=90°."
+                      "misreads": [
+                        {
+                          "value": 147,
+                          "feedback": "Você tirou só o 33°. Falta tirar o 57°."
+                        },
+                        {
+                          "value": 123,
+                          "feedback": "Você tirou só o 57°. Falta tirar o 33°."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Você fez 57 − 33. Primeiro junte os dois ângulos."
+                        },
+                        {
+                          "value": 270,
+                          "feedback": "Você usou 360°. Os ângulos de um triângulo somam 180°."
+                        },
+                        {
+                          "value": 180,
+                          "feedback": "180° é a soma dos três. Falta tirar os dois que você conhece."
+                        }
+                      ],
+                      "explanation": "33° + 57° = 90°. Os três somam 180°: 180° − 90° = 90°."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Um triângulo tem ângulos de 33° e 57°. Quanto mede o terceiro?",
+                      "description": "Um triângulo tem ângulos de 33° e 57°. Quantos graus tem o terceiro?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -1579,10 +1734,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem ângulos de 34° e 56°. Quanto mede o terceiro?",
+                    "prompt": "Um triângulo tem ângulos de 34° e 56°. Quantos graus tem o terceiro?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some os dois ângulos: 34 + 56.",
+                      "Os três ângulos juntos dão 180°. Quanto falta?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1595,14 +1750,35 @@
                     "solution": {
                       "value": 90.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos dois é 90°; 180°−90°=90°."
+                      "misreads": [
+                        {
+                          "value": 146,
+                          "feedback": "Você tirou só o 34°. Falta tirar o 56°."
+                        },
+                        {
+                          "value": 124,
+                          "feedback": "Você tirou só o 56°. Falta tirar o 34°."
+                        },
+                        {
+                          "value": 22,
+                          "feedback": "Você fez 56 − 34. Primeiro junte os dois ângulos."
+                        },
+                        {
+                          "value": 270,
+                          "feedback": "Você usou 360°. Os ângulos de um triângulo somam 180°."
+                        },
+                        {
+                          "value": 180,
+                          "feedback": "180° é a soma dos três. Falta tirar os dois que você conhece."
+                        }
+                      ],
+                      "explanation": "34° + 56° = 90°. Os três somam 180°: 180° − 90° = 90°."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Um triângulo tem ângulos de 34° e 56°. Quanto mede o terceiro?",
+                      "description": "Um triângulo tem ângulos de 34° e 56°. Quantos graus tem o terceiro?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -1771,10 +1947,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo retângulo tem catetos 18 e 24 cm. Qual é a hipotenusa?",
+                    "prompt": "Um triângulo retângulo tem catetos de 18 cm e 24 cm. Quantos centímetros mede a hipotenusa?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Multiplique cada lado por ele mesmo: 18 × 18 e 24 × 24. Depois some.",
+                      "A soma dá 900. Que número, vezes ele mesmo, dá 900?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1787,8 +1963,25 @@
                     "solution": {
                       "value": 30.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "(18)²+(24)²=900; raiz=30."
+                      "misreads": [
+                        {
+                          "value": 42,
+                          "feedback": "Você somou 18 + 24. O lado comprido é um atalho: mede menos que isso."
+                        },
+                        {
+                          "value": 900,
+                          "feedback": "900 é a soma dos quadrados. Que número, vezes ele mesmo, dá 900?"
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "A hipotenusa é maior que o lado de 24."
+                        },
+                        {
+                          "value": 450,
+                          "feedback": "Você dividiu 900 por 2. Procure o número que, vezes ele mesmo, dá 900."
+                        }
+                      ],
+                      "explanation": "18² + 24² = 324 + 576 = 900. 30 × 30 = 900, então a hipotenusa mede 30 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -1927,10 +2120,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo retângulo tem catetos 6 e 8 cm. Qual é a hipotenusa?",
+                    "prompt": "Um triângulo retângulo tem catetos de 6 cm e 8 cm. Quantos centímetros mede a hipotenusa?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Multiplique cada lado por ele mesmo: 6 × 6 e 8 × 8. Depois some.",
+                      "A soma dá 100. Que número, vezes ele mesmo, dá 100?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1943,8 +2136,25 @@
                     "solution": {
                       "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "(6)²+(8)²=100; raiz=10."
+                      "misreads": [
+                        {
+                          "value": 14,
+                          "feedback": "Você somou 6 + 8. O lado comprido é um atalho: mede menos que isso."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "100 é a soma dos quadrados. Que número, vezes ele mesmo, dá 100?"
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "A hipotenusa é maior que o lado de 8."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "Você dividiu 100 por 2. Procure o número que, vezes ele mesmo, dá 100."
+                        }
+                      ],
+                      "explanation": "6² + 8² = 36 + 64 = 100. 10 × 10 = 100, então a hipotenusa mede 10 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -2083,10 +2293,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo retângulo tem catetos 9 e 12 cm. Qual é a hipotenusa?",
+                    "prompt": "Um triângulo retângulo tem catetos de 9 cm e 12 cm. Quantos centímetros mede a hipotenusa?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Multiplique cada lado por ele mesmo: 9 × 9 e 12 × 12. Depois some.",
+                      "A soma dá 225. Que número, vezes ele mesmo, dá 225?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2099,8 +2309,25 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "(9)²+(12)²=225; raiz=15."
+                      "misreads": [
+                        {
+                          "value": 21,
+                          "feedback": "Você somou 9 + 12. O lado comprido é um atalho: mede menos que isso."
+                        },
+                        {
+                          "value": 225,
+                          "feedback": "225 é a soma dos quadrados. Que número, vezes ele mesmo, dá 225?"
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "A hipotenusa é maior que o lado de 12."
+                        },
+                        {
+                          "value": 112.5,
+                          "feedback": "Você dividiu 225 por 2. Procure o número que, vezes ele mesmo, dá 225."
+                        }
+                      ],
+                      "explanation": "9² + 12² = 81 + 144 = 225. 15 × 15 = 225, então a hipotenusa mede 15 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -2239,10 +2466,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo retângulo tem catetos 12 e 16 cm. Qual é a hipotenusa?",
+                    "prompt": "Um triângulo retângulo tem catetos de 12 cm e 16 cm. Quantos centímetros mede a hipotenusa?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Multiplique cada lado por ele mesmo: 12 × 12 e 16 × 16. Depois some.",
+                      "A soma dá 400. Que número, vezes ele mesmo, dá 400?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2255,8 +2482,25 @@
                     "solution": {
                       "value": 20.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "(12)²+(16)²=400; raiz=20."
+                      "misreads": [
+                        {
+                          "value": 28,
+                          "feedback": "Você somou 12 + 16. O lado comprido é um atalho: mede menos que isso."
+                        },
+                        {
+                          "value": 400,
+                          "feedback": "400 é a soma dos quadrados. Que número, vezes ele mesmo, dá 400?"
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "A hipotenusa é maior que o lado de 16."
+                        },
+                        {
+                          "value": 200,
+                          "feedback": "Você dividiu 400 por 2. Procure o número que, vezes ele mesmo, dá 400."
+                        }
+                      ],
+                      "explanation": "12² + 16² = 144 + 256 = 400. 20 × 20 = 400, então a hipotenusa mede 20 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -2395,10 +2639,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a área dividida por π de um círculo de raio 6?",
+                    "prompt": "Um círculo tem raio 6. A área dele é quantas vezes π?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A área é π × raio × raio. O raio aparece quantas vezes?",
+                      "Faça 6 × 6."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2408,14 +2652,31 @@
                     "solution": {
                       "value": 36.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A=πr²=36π."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Você fez 2 × 6, que é o diâmetro. A área usa 6 × 6."
+                        },
+                        {
+                          "value": 144,
+                          "feedback": "Você usou o diâmetro, 12. A área usa o raio, 6."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o raio. Ele multiplica ele mesmo."
+                        },
+                        {
+                          "value": 216,
+                          "feedback": "Você multiplicou o raio 3 vezes. São só 2: 6 × 6."
+                        }
+                      ],
+                      "explanation": "Área = π × 6 × 6 = 36 × π. São 36 vezes π."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Qual é a área dividida por π de um círculo de raio 6?",
+                      "description": "Um círculo tem raio 6. A área dele é quantas vezes π?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -2577,10 +2838,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a área dividida por π de um círculo de raio 2?",
+                    "prompt": "Um círculo tem raio 2. A área dele é quantas vezes π?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A área é π × raio × raio. O raio aparece quantas vezes?",
+                      "Faça 2 × 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2590,14 +2851,27 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A=πr²=4π."
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "Você usou o diâmetro, 4. A área usa o raio, 2."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 é o raio. Ele multiplica ele mesmo."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você multiplicou o raio 3 vezes. São só 2: 2 × 2."
+                        }
+                      ],
+                      "explanation": "Área = π × 2 × 2 = 4 × π. São 4 vezes π."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Qual é a área dividida por π de um círculo de raio 2?",
+                      "description": "Um círculo tem raio 2. A área dele é quantas vezes π?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -2759,10 +3033,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a área dividida por π de um círculo de raio 3?",
+                    "prompt": "Um círculo tem raio 3. A área dele é quantas vezes π?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A área é π × raio × raio. O raio aparece quantas vezes?",
+                      "Faça 3 × 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2772,14 +3046,31 @@
                     "solution": {
                       "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A=πr²=9π."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Você fez 2 × 3, que é o diâmetro. A área usa 3 × 3."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Você usou o diâmetro, 6. A área usa o raio, 3."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é o raio. Ele multiplica ele mesmo."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "Você multiplicou o raio 3 vezes. São só 2: 3 × 3."
+                        }
+                      ],
+                      "explanation": "Área = π × 3 × 3 = 9 × π. São 9 vezes π."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Qual é a área dividida por π de um círculo de raio 3?",
+                      "description": "Um círculo tem raio 3. A área dele é quantas vezes π?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -2941,10 +3232,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a área dividida por π de um círculo de raio 4?",
+                    "prompt": "Um círculo tem raio 4. A área dele é quantas vezes π?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A área é π × raio × raio. O raio aparece quantas vezes?",
+                      "Faça 4 × 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2954,14 +3245,27 @@
                     "solution": {
                       "value": 16.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A=πr²=16π."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Você fez 2 × 4, que é o diâmetro. A área usa 4 × 4."
+                        },
+                        {
+                          "value": 64,
+                          "feedback": "Você usou o diâmetro, 8. A área usa o raio, 4."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é o raio. Ele multiplica ele mesmo."
+                        }
+                      ],
+                      "explanation": "Área = π × 4 × 4 = 16 × π. São 16 vezes π."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Qual é a área dividida por π de um círculo de raio 4?",
+                      "description": "Um círculo tem raio 4. A área dele é quantas vezes π?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -3123,10 +3427,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O ponto (6,4) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
+                    "prompt": "O ponto (6, 4) anda 3 casas para a direita. Qual é o novo x, o primeiro número?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Andar para a direita muda qual número: o primeiro ou o segundo?",
+                      "O x era 6. Some os 3 passos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3136,14 +3440,31 @@
                     "solution": {
                       "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Apenas x aumenta três: x=9."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "Você andou para a esquerda. Para a direita, x aumenta."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você somou 3 ao 4, que é o y. Para a direita muda o x."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é o y. Para a direita, quem muda é o x."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Esse é o x de antes de andar."
+                        }
+                      ],
+                      "explanation": "Para a direita, só o x aumenta: 6 + 3 = 9. O ponto vai para (9, 4)."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "O ponto (6,4) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
+                      "description": "O ponto (6, 4) anda 3 casas para a direita. Qual é o novo x, o primeiro número?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -3324,10 +3645,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O ponto (2,5) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
+                    "prompt": "O ponto (2, 5) anda 3 casas para a direita. Qual é o novo x, o primeiro número?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Andar para a direita muda qual número: o primeiro ou o segundo?",
+                      "O x era 2. Some os 3 passos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3337,14 +3658,27 @@
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Apenas x aumenta três: x=5."
+                      "misreads": [
+                        {
+                          "value": -1,
+                          "feedback": "Você andou para a esquerda. Para a direita, x aumenta."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você somou 3 ao 5, que é o y. Para a direita muda o x."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Esse é o x de antes de andar."
+                        }
+                      ],
+                      "explanation": "Para a direita, só o x aumenta: 2 + 3 = 5. O ponto vai para (5, 5)."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "O ponto (2,5) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
+                      "description": "O ponto (2, 5) anda 3 casas para a direita. Qual é o novo x, o primeiro número?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -3525,10 +3859,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O ponto (3,6) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
+                    "prompt": "O ponto (3, 6) anda 3 casas para a direita. Qual é o novo x, o primeiro número?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Andar para a direita muda qual número: o primeiro ou o segundo?",
+                      "O x era 3. Some os 3 passos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3538,14 +3872,27 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Apenas x aumenta três: x=6."
+                      "misreads": [
+                        {
+                          "value": 0,
+                          "feedback": "Você andou para a esquerda. Para a direita, x aumenta."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você somou 3 ao 6, que é o y. Para a direita muda o x."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Esse é o x de antes de andar."
+                        }
+                      ],
+                      "explanation": "Para a direita, só o x aumenta: 3 + 3 = 6. O ponto vai para (6, 6)."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "O ponto (3,6) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
+                      "description": "O ponto (3, 6) anda 3 casas para a direita. Qual é o novo x, o primeiro número?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -3726,10 +4073,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O ponto (4,3) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
+                    "prompt": "O ponto (4, 3) anda 3 casas para a direita. Qual é o novo x, o primeiro número?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Andar para a direita muda qual número: o primeiro ou o segundo?",
+                      "O x era 4. Some os 3 passos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3739,14 +4086,31 @@
                     "solution": {
                       "value": 7.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Apenas x aumenta três: x=7."
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "Você andou para a esquerda. Para a direita, x aumenta."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você somou 3 ao 3, que é o y. Para a direita muda o x."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é o y. Para a direita, quem muda é o x."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Esse é o x de antes de andar."
+                        }
+                      ],
+                      "explanation": "Para a direita, só o x aumenta: 4 + 3 = 7. O ponto vai para (7, 3)."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "O ponto (4,3) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
+                      "description": "O ponto (4, 3) anda 3 casas para a direita. Qual é o novo x, o primeiro número?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -3927,10 +4291,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma figura tem um lado de 6 cm e é ampliada por fator 3. Quanto mede o lado correspondente?",
+                    "prompt": "Uma figura tem um lado de 6 cm. Na ampliação, tudo fica 3 vezes maior. Quanto mede esse lado agora?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "3 vezes maior: é somar 3 ou multiplicar por 3?",
+                      "Junte 3 pedaços de 6 cm."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3943,8 +4307,29 @@
                     "solution": {
                       "value": 18.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Medidas correspondentes são multiplicadas pelo fator três."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Você somou 3 a 6. 3 vezes maior é multiplicar."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é 2 vezes 6. São 3 vezes."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 é 4 vezes 6. São 3 vezes."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Esse é o lado antes de ampliar."
+                        },
+                        {
+                          "value": 54,
+                          "feedback": "Você multiplicou por 3 duas vezes. Uma medida de lado multiplica uma vez só."
+                        }
+                      ],
+                      "explanation": "Tudo é multiplicado por 3: 6 × 3 = 18 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -4083,10 +4468,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma figura tem um lado de 2 cm e é ampliada por fator 3. Quanto mede o lado correspondente?",
+                    "prompt": "Uma figura tem um lado de 2 cm. Na ampliação, tudo fica 3 vezes maior. Quanto mede esse lado agora?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "3 vezes maior: é somar 3 ou multiplicar por 3?",
+                      "Junte 3 pedaços de 2 cm."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4099,8 +4484,29 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Medidas correspondentes são multiplicadas pelo fator três."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "Você somou 3 a 2. 3 vezes maior é multiplicar."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é 2 vezes 2. São 3 vezes."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é 4 vezes 2. São 3 vezes."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Esse é o lado antes de ampliar."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Você multiplicou por 3 duas vezes. Uma medida de lado multiplica uma vez só."
+                        }
+                      ],
+                      "explanation": "Tudo é multiplicado por 3: 2 × 3 = 6 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -4239,10 +4645,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma figura tem um lado de 3 cm e é ampliada por fator 3. Quanto mede o lado correspondente?",
+                    "prompt": "Uma figura tem um lado de 3 cm. Na ampliação, tudo fica 3 vezes maior. Quanto mede esse lado agora?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "3 vezes maior: é somar 3 ou multiplicar por 3?",
+                      "Junte 3 pedaços de 3 cm."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4255,8 +4661,25 @@
                     "solution": {
                       "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Medidas correspondentes são multiplicadas pelo fator três."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Você somou 3 a 3. 3 vezes maior é multiplicar."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é 4 vezes 3. São 3 vezes."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Esse é o lado antes de ampliar."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "Você multiplicou por 3 duas vezes. Uma medida de lado multiplica uma vez só."
+                        }
+                      ],
+                      "explanation": "Tudo é multiplicado por 3: 3 × 3 = 9 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -4395,10 +4818,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma figura tem um lado de 4 cm e é ampliada por fator 3. Quanto mede o lado correspondente?",
+                    "prompt": "Uma figura tem um lado de 4 cm. Na ampliação, tudo fica 3 vezes maior. Quanto mede esse lado agora?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "3 vezes maior: é somar 3 ou multiplicar por 3?",
+                      "Junte 3 pedaços de 4 cm."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4411,8 +4834,29 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Medidas correspondentes são multiplicadas pelo fator três."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "Você somou 3 a 4. 3 vezes maior é multiplicar."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é 2 vezes 4. São 3 vezes."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é 4 vezes 4. São 3 vezes."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Esse é o lado antes de ampliar."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Você multiplicou por 3 duas vezes. Uma medida de lado multiplica uma vez só."
+                        }
+                      ],
+                      "explanation": "Tudo é multiplicado por 3: 4 × 3 = 12 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -4551,10 +4995,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se f(x)=2x+6, quanto vale f(4)?",
+                    "prompt": "f(x) = 2x + 6. Quanto vale f(4)?",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "f(4) quer dizer: troque o x por 4. Quanto é 2 × 4?",
+                      "2 × 4 = 8. Agora some 6."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4564,8 +5008,25 @@
                     "solution": {
                       "value": 14.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Substituindo x=4: 2×4+6=14."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "Você somou antes de multiplicar. Primeiro 2 × 4, depois + 6."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "2x quer dizer 2 vezes x. Com x = 4, não vira 24."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é só o 2x. Falta somar 6."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Faltou multiplicar o 4 por 2."
+                        }
+                      ],
+                      "explanation": "Trocando x por 4: 2 × 4 + 6 = 14."
                     },
                     "representationTools": "math-board"
                   }
@@ -4704,10 +5165,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se f(x)=2x+2, quanto vale f(5)?",
+                    "prompt": "f(x) = 2x + 2. Quanto vale f(5)?",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "f(5) quer dizer: troque o x por 5. Quanto é 2 × 5?",
+                      "2 × 5 = 10. Agora some 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4717,8 +5178,25 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Substituindo x=5: 2×5+2=12."
+                      "misreads": [
+                        {
+                          "value": 14,
+                          "feedback": "Você somou antes de multiplicar. Primeiro 2 × 5, depois + 2."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "2x quer dizer 2 vezes x. Com x = 5, não vira 25."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é só o 2x. Falta somar 2."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Faltou multiplicar o 5 por 2."
+                        }
+                      ],
+                      "explanation": "Trocando x por 5: 2 × 5 + 2 = 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -4857,10 +5335,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se f(x)=2x+3, quanto vale f(6)?",
+                    "prompt": "f(x) = 2x + 3. Quanto vale f(6)?",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "f(6) quer dizer: troque o x por 6. Quanto é 2 × 6?",
+                      "2 × 6 = 12. Agora some 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4870,8 +5348,25 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Substituindo x=6: 2×6+3=15."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "Você somou antes de multiplicar. Primeiro 2 × 6, depois + 3."
+                        },
+                        {
+                          "value": 29,
+                          "feedback": "2x quer dizer 2 vezes x. Com x = 6, não vira 26."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é só o 2x. Falta somar 3."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Faltou multiplicar o 6 por 2."
+                        }
+                      ],
+                      "explanation": "Trocando x por 6: 2 × 6 + 3 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -5010,10 +5505,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se f(x)=2x+4, quanto vale f(3)?",
+                    "prompt": "f(x) = 2x + 4. Quanto vale f(3)?",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "f(3) quer dizer: troque o x por 3. Quanto é 2 × 3?",
+                      "2 × 3 = 6. Agora some 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5023,8 +5518,25 @@
                     "solution": {
                       "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Substituindo x=3: 2×3+4=10."
+                      "misreads": [
+                        {
+                          "value": 14,
+                          "feedback": "Você somou antes de multiplicar. Primeiro 2 × 3, depois + 4."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "2x quer dizer 2 vezes x. Com x = 3, não vira 23."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é só o 2x. Falta somar 4."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Faltou multiplicar o 3 por 2."
+                        }
+                      ],
+                      "explanation": "Trocando x por 3: 2 × 3 + 4 = 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -5163,10 +5675,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P(x)=x²−6x+4. Calcule P(1).",
+                    "prompt": "P(x) = x² − 6x + 4. Quanto vale P(1)?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Troque x por 1. Quanto valem 1² e 6 × 1?",
+                      "Agora faça 1 − 6 + 4, da esquerda para a direita."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5176,8 +5688,29 @@
                     "solution": {
                       "value": -1.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "P(1)=1−6+4=-1."
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "Você somou o 6. O sinal antes do 6x é de menos."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "1² é 1 × 1, e não 1 × 2."
+                        },
+                        {
+                          "value": -9,
+                          "feedback": "O 4 é somado no fim, e não tirado."
+                        },
+                        {
+                          "value": -2,
+                          "feedback": "Faltou o x², que vale 1² = 1."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "A conta está quase: confira o sinal do resultado."
+                        }
+                      ],
+                      "explanation": "P(1) = 1² − 6 × 1 + 4 = 1 − 6 + 4 = −1."
                     },
                     "representationTools": "math-board"
                   }
@@ -5316,10 +5849,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P(x)=x²−2x+5. Calcule P(1).",
+                    "prompt": "P(x) = x² − 2x + 5. Quanto vale P(1)?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Troque x por 1. Quanto valem 1² e 2 × 1?",
+                      "Agora faça 1 − 2 + 5, da esquerda para a direita."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5329,8 +5862,29 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "P(1)=1−2+5=4."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Você somou o 2. O sinal antes do 2x é de menos."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "1² é 1 × 1, e não 1 × 2."
+                        },
+                        {
+                          "value": -6,
+                          "feedback": "O 5 é somado no fim, e não tirado."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Faltou o x², que vale 1² = 1."
+                        },
+                        {
+                          "value": -4,
+                          "feedback": "A conta está quase: confira o sinal do resultado."
+                        }
+                      ],
+                      "explanation": "P(1) = 1² − 2 × 1 + 5 = 1 − 2 + 5 = 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -5469,10 +6023,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P(x)=x²−3x+6. Calcule P(1).",
+                    "prompt": "P(x) = x² − 3x + 6. Quanto vale P(1)?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Troque x por 1. Quanto valem 1² e 3 × 1?",
+                      "Agora faça 1 − 3 + 6, da esquerda para a direita."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5482,8 +6036,29 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "P(1)=1−3+6=4."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "Você somou o 3. O sinal antes do 3x é de menos."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "1² é 1 × 1, e não 1 × 2."
+                        },
+                        {
+                          "value": -8,
+                          "feedback": "O 6 é somado no fim, e não tirado."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Faltou o x², que vale 1² = 1."
+                        },
+                        {
+                          "value": -4,
+                          "feedback": "A conta está quase: confira o sinal do resultado."
+                        }
+                      ],
+                      "explanation": "P(1) = 1² − 3 × 1 + 6 = 1 − 3 + 6 = 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -5622,10 +6197,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P(x)=x²−4x+3. Calcule P(1).",
+                    "prompt": "P(x) = x² − 4x + 3. Quanto vale P(1)?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Troque x por 1. Quanto valem 1² e 4 × 1?",
+                      "Agora faça 1 − 4 + 3, da esquerda para a direita."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5635,8 +6210,25 @@
                     "solution": {
                       "value": 0.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "P(1)=1−4+3=0."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Você somou o 4. O sinal antes do 4x é de menos."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1² é 1 × 1, e não 1 × 2."
+                        },
+                        {
+                          "value": -6,
+                          "feedback": "O 3 é somado no fim, e não tirado."
+                        },
+                        {
+                          "value": -1,
+                          "feedback": "Faltou o x², que vale 1² = 1."
+                        }
+                      ],
+                      "explanation": "P(1) = 1² − 4 × 1 + 3 = 1 − 4 + 3 = 0."
                     },
                     "representationTools": "math-board"
                   }
@@ -5775,10 +6367,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Entre 8 pessoas, quantos pares diferentes podem ser escolhidos, sem cargos?",
+                    "prompt": "Quantas duplas diferentes dá para formar com 8 pessoas?",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada pessoa pode formar dupla com quantas outras?",
+                      "8 × 7 = 56 conta cada dupla duas vezes. O que falta fazer?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5788,8 +6380,29 @@
                     "solution": {
                       "value": 28.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "C(8,2)=8×7/2=28."
+                      "misreads": [
+                        {
+                          "value": 56,
+                          "feedback": "Você contou cada dupla duas vezes. Dedé com Debinha é a mesma dupla que Debinha com Dedé."
+                        },
+                        {
+                          "value": 64,
+                          "feedback": "Você contou cada pessoa com ela mesma, e cada dupla duas vezes."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 são as duplas de uma pessoa só. Faltam as outras."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 duplas usam cada pessoa uma vez. A mesma pessoa pode estar em várias."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Você fez 2 × 8. Cada pessoa forma dupla com 7 outras."
+                        }
+                      ],
+                      "explanation": "Cada uma das 8 pessoas forma dupla com 7. Cada dupla foi contada duas vezes: 8 × 7 ÷ 2 = 28."
                     },
                     "representationTools": "math-board"
                   }
