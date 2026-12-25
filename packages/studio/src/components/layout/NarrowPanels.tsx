@@ -1,10 +1,11 @@
-import { Gamepad2, Puzzle } from 'lucide-react'
+import { Desenho } from '@sistemazero/ui/kids'
+import { Code, Gamepad2, MessageCircle, Puzzle } from 'lucide-react'
 import type { JSX, ReactNode } from 'react'
 import { useEffect, useState } from 'react'
 import { cn, IconFolder } from '#ui'
 import { type BottomTab, useUIStore } from '../../state/uiStore'
-import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
+import { useTelaDoKids } from '../../studio/useTelaDoKids'
 import { renderBottomPanel, useVisibleBottomTabs } from './bottomTabs'
 import { type TabItem, Tabs } from './TabStrip'
 
@@ -77,7 +78,7 @@ export function NarrowPanels({
   filesDrawer,
 }: NarrowPanelsProps): JSX.Element {
   const t = useT()
-  const { explorador } = useStudioConfig()
+  const telaDoKids = useTelaDoKids()
   const setBottomTab = useUIStore((s) => s.setBottomTab)
   const visibleBottomTabs = useVisibleBottomTabs()
   const [drawerOpen, setDrawerOpen] = useState(false)
@@ -87,21 +88,27 @@ export function NarrowPanels({
   // A gaveta do clássico vira UMA aba "Mensagens" (com Mensagens do jogo e Problemas dentro),
   // no lugar das abas soltas do console.
   const bottomTabs: TabItem[] = dock
-    ? [{ id: 'messages', label: t('tab.messages') }]
+    ? [
+        {
+          id: 'messages',
+          label: t('tab.messages'),
+          icon: telaDoKids ? <Desenho icone={MessageCircle} /> : undefined,
+        },
+      ]
     : visibleBottomTabs
 
   const items: TabItem[] = [
     ...editorPanes.map((p) => ({
       id: p.id,
       label: p.label,
-      icon: explorador ? <Puzzle aria-hidden strokeWidth={2.6} /> : undefined,
+      icon: telaDoKids ? <Desenho icone={p.id === 'blocks' ? Puzzle : Code} /> : undefined,
     })),
     ...(preview
       ? [
           {
             id: 'preview',
             label: t('tab.preview'),
-            icon: explorador ? <Gamepad2 aria-hidden strokeWidth={2.6} /> : undefined,
+            icon: telaDoKids ? <Desenho icone={Gamepad2} /> : undefined,
           },
         ]
       : []),
@@ -179,7 +186,7 @@ export function NarrowPanels({
         renderPanel={renderPanel}
         keepLiveIds={preview ? KEEP_LIVE_PANEL_IDS : undefined}
         ariaLabel="Painéis do editor"
-        grandes={explorador}
+        grandes={telaDoKids}
         size="md"
         className="bg-sz-bg"
         rightSlot={

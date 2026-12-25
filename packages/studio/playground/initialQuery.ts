@@ -6,6 +6,8 @@ import { setOnDemandMountingForTests } from '../src/blockly/offscreenThreshold'
 const initialQuery = new URLSearchParams(window.location.search)
 const band = initialQuery.get('faixa')
 export const PLAYGROUND_PEDAGOGICAL_BAND = isAgeBand(band) ? band : null
+// A régua do design system vem da faixa da página, como no community-kids (`PlatformSupports`).
+if (PLAYGROUND_PEDAGOGICAL_BAND) document.documentElement.dataset.band = PLAYGROUND_PEDAGOGICAL_BAND
 
 // `&montagem=inteira` (lote 3, comparação de dois braços do `scripts/measure-classic-opening.mjs`):
 // o projeto grande abre pelo caminho dos pequenos, sem a abertura adiada nem a montagem sob

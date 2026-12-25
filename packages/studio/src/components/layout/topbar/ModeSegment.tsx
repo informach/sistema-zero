@@ -1,3 +1,5 @@
+import { Desenho, type Icone } from '@sistemazero/ui/kids'
+import { ArrowLeftRight, Code, Puzzle } from 'lucide-react'
 import type { JSX } from 'react'
 import type { IDEMode } from '#core'
 import { IconArrowLeftRight, IconBlocks, IconCode, type IconProps } from '#ui'
@@ -7,6 +9,13 @@ const MODE_ICON: Record<IDEMode, (props: IconProps) => JSX.Element> = {
   blocks: IconBlocks,
   bridge: IconArrowLeftRight,
   code: IconCode,
+}
+
+/** Os mesmos modos no desenho do design system. */
+export const DESENHO_DO_MODO: Record<IDEMode, Icone> = {
+  blocks: Puzzle,
+  bridge: ArrowLeftRight,
+  code: Code,
 }
 
 /**
@@ -20,15 +29,18 @@ export function ModeSegment({
   active,
   onSelect,
   iconOnly,
+  doKids = false,
 }: {
   modes: readonly IDEMode[]
   active: IDEMode
   onSelect: (mode: IDEMode) => void
   iconOnly: boolean
+  /** As abas do design system, na barra dele. */
+  doKids?: boolean
 }): JSX.Element {
   const t = useT()
   return (
-    <fieldset className="sz-bar-modes">
+    <fieldset className={doKids ? 'kz-abas sz-modos' : 'sz-bar-modes'}>
       <legend className="sr-only">{t('topbar.modes')}</legend>
       {modes.map((mode) => {
         const Icon = MODE_ICON[mode]
@@ -41,9 +53,9 @@ export function ModeSegment({
             aria-pressed={active === mode}
             title={iconOnly ? label : undefined}
             onClick={() => onSelect(mode)}
-            className="sz-bar-mode"
+            className={doKids ? undefined : 'sz-bar-mode'}
           >
-            <Icon />
+            {doKids ? <Desenho icone={DESENHO_DO_MODO[mode]} /> : <Icon />}
             <span className={iconOnly ? 'sr-only' : undefined}>{label}</span>
           </button>
         )

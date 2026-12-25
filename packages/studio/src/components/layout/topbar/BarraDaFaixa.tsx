@@ -12,9 +12,19 @@ import {
   Selo,
   Voltar,
 } from '@sistemazero/ui/kids'
-import { CircleHelp, Ellipsis, History, Redo2, Share2, TriangleAlert, Undo2 } from 'lucide-react'
+import {
+  CircleHelp,
+  Ellipsis,
+  History,
+  Redo2,
+  Share2,
+  Sparkles,
+  TriangleAlert,
+  Undo2,
+} from 'lucide-react'
 import { type JSX, lazy, type MouseEvent, type ReactNode, Suspense, useId, useState } from 'react'
 import { createPortal } from 'react-dom'
+import type { IDEMode } from '#core'
 import type { MenuSection } from '#ui'
 import { useUIStore, useUIStoreApi } from '../../../state/uiStore'
 import {
@@ -22,11 +32,17 @@ import {
   type StudioHostChromeStatus,
   useStudioHostChrome,
 } from '../../../studio/host-chrome'
+import { useT } from '../../../studio/i18n'
 import { useStudioLayout } from '../../../studio/layoutContext'
 import { OuvirFrase } from '../../OuvirFrase'
-import { STUDIO_PHONE_BAR_MAX_PX, STUDIO_TABLET_BAR_MAX_PX } from '../layoutBreakpoints'
+import {
+  STUDIO_BAR_LABELS_MIN_PX,
+  STUDIO_PHONE_BAR_MAX_PX,
+  STUDIO_TABLET_BAR_MAX_PX,
+} from '../layoutBreakpoints'
 import { BotaoDasVersoes, useTemVersoes } from '../VersoesDoProjeto'
 import { MaisOpcoes } from './MaisOpcoes'
+import { DESENHO_DO_MODO, ModeSegment } from './ModeSegment'
 import type { UndoRedoState } from './UndoRedo'
 
 const MiniaturaDaCena = lazy(() =>
@@ -49,8 +65,16 @@ export interface BarraDaFaixaProps {
   /** As seções do menu "⋯" (`menuLayout.ts`). */
   secoes: readonly MenuSection[]
   compartilhar: { rotulo: string; porQueNao: string | null; abrir: () => void } | null
-  /** Rodar e Parar, quando o palco não os tem, e os modos. */
-  meio?: ReactNode
+  /** Rodar e Parar, quando o palco não os tem. */
+  rodar?: ReactNode
+  /** Blocos e Ponte. */
+  modos?: {
+    todos: readonly IDEMode[]
+    atual: IDEMode
+    trocar: (modo: IDEMode) => void
+  } | null
+  /** O Zappy, do Construtor em diante. */
+  zappy?: { aberto: boolean; abrir: (aberto: boolean) => void } | null
   /** Onde "Mais opções" abre: ao lado dos blocos, embaixo da barra. */
   lugarDoPainel: HTMLElement | null
 }
@@ -106,10 +130,10 @@ function MeAjuda({ ajuda, onAbrir }: { ajuda: StudioHostChromeHelp; onAbrir: () 
 }
 
 /**
- * A barra do alto do Estúdio numa faixa que segue o design system (hoje, o Explorador; canvas dele,
- * página 7c). A `Topbar` guarda o que cada botão faz; aqui só está a ordem, que é a das quatro
- * ferramentas. Sem espaço, os botões entram no painel "Mais opções": primeiro Versões, Apoios e a
- * ajuda (tablet em pé), depois Desfazer e Refazer (celular).
+ * A barra do alto do Estúdio no design system, do Explorador ao Realizador. A `Topbar` guarda o que
+ * cada botão faz; aqui só está a ordem, que é a das quatro ferramentas. A ajuda é o "Me ajuda" até o
+ * Explorador e o Zappy do Construtor em diante. Sem espaço, os botões entram no painel "Mais
+ * opções": primeiro Versões, Apoios e a ajuda (tablet em pé), depois Desfazer e Refazer (celular).
  */
 export function BarraDaFaixa({
   nome,
@@ -120,7 +144,9 @@ export function BarraDaFaixa({
   desfazer,
   secoes,
   compartilhar,
-  meio,
+  rodar,
+  modos = null,
+  zappy = null,
   lugarDoPainel,
 }: BarraDaFaixaProps): JSX.Element {
   const ui = useUIStoreApi()
@@ -134,9 +160,16 @@ export function BarraDaFaixa({
   // Na aula não há Voltar nem nome comprido: o lugar só aperta no celular.
   const estreita = celular || (onSair !== undefined && width < STUDIO_TABLET_BAR_MAX_PX)
   const id = useId()
-  const ajuda = host?.askHelp ?? null
+  // Onde há Zappy, a ajuda da barra é ele.
+  const ajuda = zappy ? null : (host?.askHelp ?? null)
   const conta = host?.status ?? null
+  const t = useT()
   const fechar = () => ui.setState({ maisOpcoes: false })
+  // O Zappy e "Mais opções" abrem no mesmo lugar: um fecha o outro.
+  const alternarZappy = () => {
+    fechar()
+    zappy?.abrir(!zappy.aberto)
+  }
   // A ajuda e "Mais opções" abrem no mesmo lugar: uma fecha a outra.
   const abrirAjuda = () => {
     fechar()
@@ -145,6 +178,7 @@ export function BarraDaFaixa({
   }
   const abrirOpcoes = () => {
     if (!opcoes && ajuda?.open) ajuda.onNavigate?.()
+    if (!opcoes && zappy?.aberto) zappy.abrir(false)
     ui.setState({ maisOpcoes: !opcoes })
   }
   const porQueNao = compartilhar?.porQueNao ?? null
@@ -184,7 +218,7 @@ export function BarraDaFaixa({
             <EstadoDoJogo erro={guardar.erro} pendente={guardar.pendente} conta={conta} />
           ) : undefined
         }
-        meio={meio}
+        meio={rodar}
         daAula={host?.actions}
         fim={
           compartilhar ? (
@@ -218,9 +252,30 @@ export function BarraDaFaixa({
           ) : null
         }
       >
+        {modos && !celular ? (
+          <ModeSegment
+            modes={modos.todos}
+            active={modos.atual}
+            onSelect={modos.trocar}
+            iconOnly={width < STUDIO_BAR_LABELS_MIN_PX}
+            doKids
+          />
+        ) : null}
         {estreita ? null : (
           <>
             <BotaoDasVersoes />
+            {zappy ? (
+              <BotaoDePainel
+                emPe
+                icone={Sparkles}
+                aberto={zappy.aberto}
+                aria-controls="sz-zappy-panel"
+                aria-label={zappy.aberto ? 'Fechar Zappy' : 'Abrir Zappy'}
+                onClick={alternarZappy}
+              >
+                Zappy
+              </BotaoDePainel>
+            ) : null}
             {onSair ? <CreatorPresentationControls so="apoios" /> : null}
             {ajuda ? <MeAjuda ajuda={ajuda} onAbrir={abrirAjuda} /> : null}
           </>
@@ -256,21 +311,42 @@ export function BarraDaFaixa({
               secoes={secoes}
               onFechar={fechar}
               antes={
-                estreita && onSair ? (
-                  <Opcoes nome="Ajuda e versões">
-                    {ajuda ? (
-                      <Opcao icone={CircleHelp} nome={ajuda.label} onClick={abrirAjuda} />
-                    ) : null}
-                    {temVersoes ? (
-                      <Opcao
-                        icone={History}
-                        nome="Versões"
-                        onClick={() => ui.setState({ maisOpcoes: false, versoesAbertas: true })}
-                      />
-                    ) : null}
-                    <CreatorPresentationControls so="apoios" />
-                  </Opcoes>
-                ) : null
+                <>
+                  {celular && modos ? (
+                    <Opcoes nome={t('topbar.modes')}>
+                      {modos.todos.map((modo) => (
+                        <Opcao
+                          key={modo}
+                          icone={DESENHO_DO_MODO[modo]}
+                          nome={t(`mode.${modo}`)}
+                          ligada={modos.atual === modo}
+                          onClick={() => {
+                            fechar()
+                            modos.trocar(modo)
+                          }}
+                        />
+                      ))}
+                    </Opcoes>
+                  ) : null}
+                  {estreita && (onSair || zappy) ? (
+                    <Opcoes nome="Ajuda e versões">
+                      {zappy ? (
+                        <Opcao icone={Sparkles} nome="Zappy" onClick={alternarZappy} />
+                      ) : null}
+                      {ajuda ? (
+                        <Opcao icone={CircleHelp} nome={ajuda.label} onClick={abrirAjuda} />
+                      ) : null}
+                      {temVersoes ? (
+                        <Opcao
+                          icone={History}
+                          nome="Versões"
+                          onClick={() => ui.setState({ maisOpcoes: false, versoesAbertas: true })}
+                        />
+                      ) : null}
+                      {onSair ? <CreatorPresentationControls so="apoios" /> : null}
+                    </Opcoes>
+                  ) : null}
+                </>
               }
             />,
             lugarDoPainel,

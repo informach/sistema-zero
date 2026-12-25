@@ -3985,6 +3985,20 @@
   .kz-editor__comeco {
     flex: 1 1 0;
   }
+  /* O que põe o jogo para rodar fica junto do nome; o espaço que sobra vem depois dele. */
+  .kz-editor__comeco:has(+ .kz-editor__meio) {
+    flex: 0 1 auto;
+  }
+  .kz-editor__meio {
+    margin-inline-end: auto;
+  }
+  /* Com Rodar e Parar na barra, tudo fica um pouco mais junto para caber em uma linha. */
+  .kz-barra:has(> .kz-editor__meio) > .kz-editor__fim {
+    gap: calc(var(--fx-vao) * 0.25);
+  }
+  .kz-barra:has(> .kz-editor__meio) .kz-botao {
+    padding-inline: 0.8em;
+  }
   .kz-editor__comeco > *,
   .kz-editor__meio > *,
   .kz-editor__fim > *,
@@ -4063,6 +4077,9 @@
     font-size: calc(var(--fx-secao) * 0.9);
     line-height: 1.15;
     text-align: start;
+  }
+  .kz-barra:has(> .kz-editor__meio) .kz-editor__nome {
+    font-size: calc(var(--fx-letra) * 1.18);
   }
   button.kz-editor__nome {
     cursor: pointer;

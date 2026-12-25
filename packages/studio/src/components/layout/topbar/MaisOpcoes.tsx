@@ -8,12 +8,16 @@ import {
   Eye,
   Folder,
   Globe,
+  GraduationCap,
   Image,
+  Keyboard,
   type LucideIcon,
   MessageSquare,
   Music,
   Plus,
+  Puzzle,
   Redo2,
+  SquareTerminal,
   SunMoon,
   Undo2,
 } from 'lucide-react'
@@ -21,22 +25,26 @@ import type { JSX, ReactNode } from 'react'
 import type { MenuSection } from '#ui'
 import type { StudioMenuItemId } from './menuLayout'
 
-/** O desenho de cada opção no design system. O que não está aqui a faixa não tem. */
-const DESENHO: Partial<Record<StudioMenuItemId, LucideIcon>> = {
+/** O desenho de cada opção no design system. */
+const DESENHO: Record<StudioMenuItemId, LucideIcon> = {
   undo: Undo2,
   redo: Redo2,
   save: Check,
   sync: Cloud,
   extensions: Plus,
+  blocksVersion: Puzzle,
+  convert: GraduationCap,
   assetsImages: Image,
   assetsSounds: Music,
   assetsModels: Box,
   stage: Eye,
   console: MessageSquare,
+  terminal: SquareTerminal,
   exportStudio: Download,
   download: Code,
   export: Globe,
   theme: SunMoon,
+  shortcuts: Keyboard,
   projects: Folder,
 }
 
@@ -52,7 +60,7 @@ export function MaisOpcoes({
 }: {
   id: string
   secoes: readonly MenuSection[]
-  /** No celular, o que não coube na barra. */
+  /** O que não coube na barra. */
   antes?: ReactNode
   onFechar: () => void
 }): JSX.Element {
@@ -64,7 +72,7 @@ export function MaisOpcoes({
           {secao.items.map((item) => (
             <Opcao
               key={item.id}
-              icone={DESENHO[item.id as StudioMenuItemId] ?? Folder}
+              icone={DESENHO[item.id as StudioMenuItemId]}
               nome={item.label}
               frase={item.hint}
               ligada={item.active}

@@ -19,6 +19,7 @@ import { useProjectStore, useProjectStoreApi } from '../../state/projectStore'
 import { useUIStore, useUIStoreApi } from '../../state/uiStore'
 import { useStudioConfig } from '../../studio/config'
 import { useStudioOpenProject } from '../../studio/open-project'
+import { useTelaDoKids } from '../../studio/useTelaDoKids'
 import { OuvirFrase } from '../OuvirFrase'
 
 /**
@@ -48,14 +49,14 @@ export function useTemVersoes(): boolean {
   return (config.explorador || config.construtor) && config.extensions && blocosEmJavaScript
 }
 
-/** O botão "Versões" da barra. No Explorador ele é da barra do design system. */
+/** O botão "Versões" da barra. No Kids ele é da barra do design system. */
 export function BotaoDasVersoes({ iconOnly = false }: { iconOnly?: boolean }): JSX.Element | null {
-  const { explorador } = useStudioConfig()
+  const telaDoKids = useTelaDoKids()
   const ui = useUIStoreApi()
   const aberta = useUIStore((s) => s.versoesAbertas)
   if (!useTemVersoes()) return null
   const abrir = () => ui.setState({ versoesAbertas: true })
-  if (explorador)
+  if (telaDoKids)
     return (
       <BotaoDePainel emPe icone={History} aberto={aberta} onClick={abrir} data-sz-versoes="">
         Versões

@@ -1,4 +1,6 @@
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { BotaoDePainel } from '@sistemazero/ui/kids'
+import { ChevronDown, ChevronUp } from 'lucide-react'
 import { type JSX, lazy, Suspense, useEffect, useId, useRef, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { ErrorBoundary, IconChevronDown, IconChevronUp, IconRefresh } from '#ui'
@@ -17,6 +19,7 @@ import {
   useStudioMultiplayerSchool,
 } from '../../studio/multiplayer-lab'
 import { useStudioTutor } from '../../studio/tutor'
+import { useTelaDoKids } from '../../studio/useTelaDoKids'
 import { ConsolePanel } from '../console/ConsolePanel'
 import { type ClassicDockOpenTab as OpenTab, useClassicDockTabs } from './classicDockTabs'
 import { SectionErrorFallback } from './ErrorViews'
@@ -57,6 +60,7 @@ export function ClassicDock({
 }): JSX.Element | null {
   const t = useT()
   const config = useStudioConfig()
+  const kids = useTelaDoKids()
   const tutor = useStudioTutor()
   const highlight = useHighlightStoreApi()
   const proRun = useProRunApi()
@@ -168,7 +172,7 @@ export function ClassicDock({
       data-variant={variant}
       aria-label={t('pro.dock.label')}
     >
-      <div className="flex items-center gap-1 px-2 py-1.5">
+      <div className={kids ? 'sz-gaveta__alto' : 'flex items-center gap-1 px-2 py-1.5'}>
         <div
           role="tablist"
           aria-label={t('pro.dock.tabs')}
@@ -182,7 +186,7 @@ export function ClassicDock({
               id={`${id}-tab-${tab}`}
               aria-selected={active === tab}
               aria-controls={active === tab ? `${id}-${tab}` : undefined}
-              className="sz-pro-dock-tab"
+              className={kids ? 'sz-gaveta__aba' : 'sz-pro-dock-tab'}
               onClick={() => choose(tab)}
             >
               <span>{label(tab)}</span>
@@ -195,7 +199,17 @@ export function ClassicDock({
             </button>
           ))}
         </div>
-        {!tabMode ? (
+        {!tabMode && kids ? (
+          <BotaoDePainel
+            icone={open ? ChevronDown : ChevronUp}
+            aberto={open}
+            className="sz-gaveta__abrir"
+            onClick={() => (open ? setSelected('closed') : choose(tabs[0] ?? 'problems'))}
+          >
+            {open ? t('pro.dock.close') : t('pro.dock.open')}
+          </BotaoDePainel>
+        ) : null}
+        {!tabMode && !kids ? (
           <button
             type="button"
             className="sz-pro-btn sz-pro-btn--sm"

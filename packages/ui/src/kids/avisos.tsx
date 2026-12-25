@@ -250,12 +250,15 @@ export function AvisoDeFalha({
 export function AvisoNoPalco({
   titulo,
   urgente = false,
+  figura,
   ouvir,
   acoes,
   children,
   depois,
 }: {
   titulo: ReactNode
+  /** Em cima do título: o play grande do jogo parado. */
+  figura?: ReactNode
   /** O leitor de tela conta na hora. */
   urgente?: boolean
   ouvir?: ReactNode
@@ -268,6 +271,7 @@ export function AvisoNoPalco({
   return (
     <div role={urgente ? 'alert' : 'status'} className="kz-no-palco">
       <div>
+        {figura}
         <p className="kz-nome">{titulo}</p>
         {children ? <p>{children}</p> : null}
         {acoes || ouvir ? (

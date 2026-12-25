@@ -2,6 +2,7 @@ import {
   CreatorPresentationActionsProvider,
   CreatorPresentationProvider,
 } from '@sistemazero/ui/creator-presentation'
+import { usePecasDoKids } from '@sistemazero/ui/kids'
 import type { JSX } from 'react'
 import {
   lazy,
@@ -86,6 +87,7 @@ import { StudioTeamLibraryProvider } from './team-library'
 import { StudioThemeProvider } from './theme'
 import { StudioTutorProvider } from './tutor'
 import type { StudioCoreProps, StudioHandle } from './types'
+import { telaDoKids } from './useTelaDoKids'
 
 /** Host curation applies both on opening and on every observed document. */
 function projectInAllowedMode(
@@ -348,6 +350,7 @@ function StudioCoreBody({
   // `previewSecurity`/`learning` saem de fora do BaseStudioConfig de propósito
   // (ver config.ts) e são anexados SÓ aqui — a anotação ResolvedStudioConfig
   // torna os dois obrigatórios neste call site.
+  const kids = usePecasDoKids()
   const config = useMemo(
     (): ResolvedStudioConfig => ({ ...baseConfig, previewSecurity, learning }),
     [baseConfig, previewSecurity, learning],
@@ -805,6 +808,10 @@ function StudioCoreBody({
                                                   // E no jeito da faixa Explorador (gavetas com ícone e nome).
                                                   data-sz-explorador={
                                                     config.explorador ? '' : undefined
+                                                  }
+                                                  // E com as peças do design system do Kids.
+                                                  data-sz-kids={
+                                                    telaDoKids(config, kids) ? '' : undefined
                                                   }
                                                   // A régua do design system também onde a página não a põe (o admin).
                                                   data-band={

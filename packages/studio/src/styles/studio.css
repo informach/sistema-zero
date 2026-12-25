@@ -13,8 +13,9 @@
  * do host, para não colidir com `.dark`/tokens próprios dos apps.
  */
 
-/* O lado do jogo do Explorador, claro. */
+/* A tela do Estúdio e as gavetas dos blocos, com as peças do design system do Kids. */
 @import "./kids.css";
+@import "./gavetas.css";
 
 /*
  * Paleta SISTEMA ZERO (alinhada ao tema kids novo, o mesmo do Funil Kids).

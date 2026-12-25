@@ -198,7 +198,7 @@ export function BotaoDePainel({
   children,
   ...resto
 }: {
-  icone: Icone
+  icone?: Icone
   aberto?: boolean
   emPe?: boolean
 } & ComponentPropsWithoutRef<'button'>) {
@@ -209,8 +209,8 @@ export function BotaoDePainel({
       {...resto}
       className={clsx('kz-quadrado kz-painel-botao', emPe && 'kz-painel-botao--em-pe', className)}
     >
-      <Desenho icone={icone} />
-      <span>{children}</span>
+      {icone ? <Desenho icone={icone} /> : null}
+      {children ? <span>{children}</span> : null}
     </button>
   )
 }

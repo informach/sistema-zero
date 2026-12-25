@@ -14,7 +14,9 @@ import { useUIStore } from '../../state/uiStore'
 import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
 import { useStudioLayout } from '../../studio/layoutContext'
+import { useTelaDoKids } from '../../studio/useTelaDoKids'
 import { proLayoutTier } from '../layout/layoutBreakpoints'
+import { BotaoDeRodar, RodarEParar } from '../layout/topbar/RodarEParar'
 import { CabecalhoDoJogo } from './CabecalhoDoJogo'
 import { ConstrutorConferencia } from './ConstrutorConferencia'
 import { InventorPartes } from './InventorPartes'
@@ -94,9 +96,10 @@ export function ClassicStage({
   const fullscreen = useFullscreen(card)
   const compact = phone || (width > 0 && width < STAGE_HEAD_COMPACT_MAX_PX)
   const stageLarge = useUIStore((s) => s.stageLarge)
-  // O Explorador tem o lado do jogo claro, nas peças do design system (`CabecalhoDoJogo`,
-  // `UmaMudancaUmTeste`, `ArrumacaoExplorador` e o palco de `palcoExplorador.ts`).
-  const claro = useStudioConfig().explorador && subject === 'game'
+  // No Kids, o lado do jogo usa as peças do design system (`CabecalhoDoJogo`). O Explorador ainda
+  // tem o palco dele (`palcoExplorador.ts`), com o Rodar e o Parar dentro.
+  const claro = useTelaDoKids()
+  const doExplorador = useStudioConfig().explorador
   // A Cena Viva: o palco ocupa a largura toda na proporção dele (sem faixas) e a arrumação mora
   // embaixo, no Estúdio. Só no jogo em JavaScript (a extensão não existe no Python).
   const cena = useProjectStore(
@@ -137,6 +140,7 @@ export function ClassicStage({
       // O painel aberto cobre o lado do jogo: ele continua rodando, sem receber toque nem foco.
       inert={coberto || undefined}
       data-maior={(claro && stageLarge) || undefined}
+      data-palco={claro && doExplorador ? 'explorador' : undefined}
       // A gaveta da Cena Viva (Trazer do Pinta e do Molda) sobe por cima do palco inteiro.
       className={cn(
         'sz-pro-stage flex h-full min-h-0 flex-col',
@@ -146,6 +150,7 @@ export function ClassicStage({
     >
       {claro ? (
         <CabecalhoDoJogo
+          subject={subject}
           onToggleLarge={phone ? undefined : onToggleLarge}
           cheia={fullscreen.active}
           onCheia={() => void fullscreen.toggle().catch(() => undefined)}
@@ -194,7 +199,11 @@ export function ClassicStage({
         </>
       ) : null}
       <div
-        className={cn('relative min-h-0', cena ? 'sz-cena-palco' : 'flex-1')}
+        className={cn(
+          'relative min-h-0',
+          cena ? 'sz-cena-palco' : 'flex-1',
+          claro && !cena && 'sz-jogo__quadro',
+        )}
         style={
           cena && !claro && width > 0
             ? { height: Math.round(width * CENA_STAGE_RATIO) + CENA_STAGE_BAR_PX }
@@ -231,7 +240,12 @@ export function ClassicStage({
         </div>
       ) : null}
       {/* No Explorador, o Rodar e o Parar são os do palco, em qualquer tamanho. */}
-      {phone && !(claro && cena) ? (
+      {phone && claro && !doExplorador ? (
+        <div className="sz-jogo__pe">
+          <RodarEParar alvo={liveTargets} />
+        </div>
+      ) : null}
+      {phone && !claro ? (
         <div className="flex shrink-0 items-center justify-center gap-2 border-t border-sz-border bg-sz-panel p-2">
           <button
             type="button"
@@ -363,6 +377,7 @@ export function ClassicRunFab(): JSX.Element {
     })),
   )
   const { explorador } = useStudioConfig()
+  const kids = useTelaDoKids()
   const key = proRunLabelKey(phase ? { phase, held } : null)
   const run = () => {
     const { actions, revealStage } = api.getState()
@@ -383,6 +398,7 @@ export function ClassicRunFab(): JSX.Element {
         {t('run.run')}
       </Botao>
     )
+  if (kids) return <BotaoDeRodar className="sz-jogo__rodar" />
   return (
     <button
       type="button"

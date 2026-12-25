@@ -1,4 +1,6 @@
-import { type JSX, useEffect, useId, useRef, useState } from 'react'
+import { AvisoCurto, BotaoDeDesenho, BotaoDePainel } from '@sistemazero/ui/kids'
+import { CircleAlert, Plus, X } from 'lucide-react'
+import { type JSX, useEffect, useRef, useState } from 'react'
 import { javaScriptProject } from '../../core/editableProject'
 import { useProjectStore, useProjectStoreApi } from '../../state/projectStore'
 import { useUIStore, useUIStoreApi } from '../../state/uiStore'
@@ -81,7 +83,6 @@ export function InventorPartes(): JSX.Element | null {
 }
 
 function PartesDoInventor(): JSX.Element | null {
-  const campo = useId()
   const projectId = useProjectStore((s) => s.project?.id ?? null)
   const projetos = useProjectStoreApi()
   const ui = useUIStoreApi()
@@ -155,107 +156,85 @@ function PartesDoInventor(): JSX.Element | null {
   }
 
   return (
-    <div
-      className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-sz-border bg-sz-panel px-3 py-2"
-      data-sz-inventor-partes=""
-    >
-      <span className="text-xs font-bold text-sz-fg-soft">{C.titulo}</span>
-      <ul className="m-0 flex list-none flex-wrap items-center gap-1.5 p-0">
-        {partes.map((parte, index) => (
-          <li key={parte.nome} className="flex items-center gap-0.5">
-            <button
-              type="button"
-              className="sz-pro-btn sz-pro-btn--sm"
-              data-estado={parte.estado}
-              aria-label={C.avancar(parte.nome, C.estado[parte.estado])}
-              onClick={() =>
-                guardar(
-                  partes.map((item, i) =>
-                    i === index ? { ...item, estado: proximoEstado(item.estado) } : item,
-                  ),
-                )
-              }
-            >
-              <span>{parte.nome}</span>
-              <span className="text-xs text-sz-fg-soft">· {C.estado[parte.estado]}</span>
-            </button>
-            <button
-              type="button"
-              className="sz-pro-btn sz-pro-btn--sm"
-              aria-label={C.porPilha(parte.nome)}
-              title={C.porPilha(parte.nome)}
-              onClick={() => porPilha(index)}
-            >
-              +{parte.pilhas.length ? ` ${parte.pilhas.length}` : ''}
-            </button>
-            {parte.pilhas.length ? (
+    <section className="sz-conferir" data-sz-inventor-partes="" aria-label={C.titulo}>
+      <p className="sz-conferir__alto">
+        <b>{C.titulo}</b>
+        {partes.length ? <span>{C.conta(feitas, partes.length)}</span> : null}
+      </p>
+      {partes.length ? (
+        <ul className="sz-conferir__partes">
+          {partes.map((parte, index) => (
+            <li key={parte.nome}>
               <button
                 type="button"
-                className="sz-pro-btn sz-pro-btn--sm"
-                aria-pressed={emTeste?.parte === parte.nome}
-                onClick={() => testar(parte)}
+                className="sz-conferir__caso"
+                data-estado={parte.estado}
+                aria-label={C.avancar(parte.nome, C.estado[parte.estado])}
+                onClick={() =>
+                  guardar(
+                    partes.map((item, i) =>
+                      i === index ? { ...item, estado: proximoEstado(item.estado) } : item,
+                    ),
+                  )
+                }
               >
-                {C.testar(parte.nome)}
+                {parte.nome} <span>· {C.estado[parte.estado]}</span>
               </button>
-            ) : null}
-            <button
-              type="button"
-              className="sz-pro-btn sz-pro-btn--sm"
-              aria-label={C.tirar(parte.nome)}
-              onClick={() => guardar(partes.filter((_, i) => i !== index))}
-            >
-              ×
-            </button>
-          </li>
-        ))}
-      </ul>
+              <BotaoDePainel
+                icone={Plus}
+                aria-label={C.porPilha(parte.nome)}
+                title={C.porPilha(parte.nome)}
+                onClick={() => porPilha(index)}
+              >
+                {parte.pilhas.length || null}
+              </BotaoDePainel>
+              {parte.pilhas.length ? (
+                <BotaoDePainel
+                  aria-pressed={emTeste?.parte === parte.nome}
+                  onClick={() => testar(parte)}
+                >
+                  {C.testar(parte.nome)}
+                </BotaoDePainel>
+              ) : null}
+              <BotaoDeDesenho
+                menor
+                rotulo={C.tirar(parte.nome)}
+                icone={X}
+                onClick={() => guardar(partes.filter((_, i) => i !== index))}
+              />
+            </li>
+          ))}
+        </ul>
+      ) : null}
       {partes.length < PARTES_MAX ? (
         <form
-          className="flex items-center gap-1.5"
+          className="sz-conferir__nova"
           onSubmit={(event) => {
             event.preventDefault()
             acrescentar()
           }}
         >
-          <label htmlFor={campo} className="sr-only">
-            {C.nova}
-          </label>
           <input
-            id={campo}
+            aria-label={C.nova}
             value={nova}
             maxLength={NOME_DA_PARTE_MAX}
             placeholder={C.exemplo}
             onChange={(event) => setNova(event.target.value)}
-            className="h-8 w-40 rounded-md border border-sz-border bg-sz-bg px-2 text-sm text-sz-fg"
+            className="kz-campo__caixa"
           />
-          <button type="submit" className="sz-pro-btn sz-pro-btn--sm" disabled={!nova.trim()}>
+          <BotaoDePainel type="submit" disabled={!nova.trim()}>
             {C.por}
-          </button>
+          </BotaoDePainel>
         </form>
       ) : null}
-      {partes.length ? (
-        <span className="ml-auto text-xs text-sz-fg-soft">{C.conta(feitas, partes.length)}</span>
-      ) : null}
       {emTeste ? (
-        <p
-          role="status"
-          data-sz-inventor-teste-da-parte=""
-          className="m-0 flex w-full flex-wrap items-center gap-2 rounded-md bg-[#eee8fd] px-2 py-1 text-sm font-bold text-[#4b2a9a]"
-        >
-          {C.testando(emTeste.parte)}
-          <button
-            type="button"
-            className="sz-pro-btn sz-pro-btn--sm"
-            onClick={() => ui.setState({ trialRun: null })}
-          >
-            {C.voltar}
-          </button>
+        <p role="status" data-sz-inventor-teste-da-parte="" className="sz-conferir__teste">
+          <span>{C.testando(emTeste.parte)}</span>
+          <BotaoDePainel onClick={() => ui.setState({ trialRun: null })}>{C.voltar}</BotaoDePainel>
         </p>
       ) : aviso ? (
-        <p role="status" className="m-0 w-full text-xs text-sz-fg-soft">
-          {aviso}
-        </p>
+        <AvisoCurto icone={CircleAlert}>{aviso}</AvisoCurto>
       ) : null}
-    </div>
+    </section>
   )
 }

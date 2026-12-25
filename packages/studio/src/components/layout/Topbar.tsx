@@ -64,6 +64,7 @@ import { useStudioRuntimeEnvironment } from '../../studio/runtime-environment'
 import { useStudioShare, useStudioShareDisabledReason } from '../../studio/share'
 import { useStudioTheme } from '../../studio/theme'
 import { useStudioTutor } from '../../studio/tutor'
+import { useTelaDoKids } from '../../studio/useTelaDoKids'
 import { projectHas3DMaterials } from '../assets/has3DConsumer'
 import { useClassicDockTabs } from './classicDockTabs'
 import { frameSaveState, useStudioFrame } from './frame/useStudioFrame'
@@ -87,6 +88,7 @@ import { ModeSegment } from './topbar/ModeSegment'
 import { STUDIO_MENU_LAYOUT, type StudioMenuItemId } from './topbar/menuLayout'
 import { ProjectNameField } from './topbar/ProjectNameField'
 import { ProRunControls } from './topbar/ProRunControls'
+import { RodarEParar } from './topbar/RodarEParar'
 import { SavePill, type SaveTone } from './topbar/SavePill'
 import { UndoRedo, undoRedoMenuItems, useUndoRedo } from './topbar/UndoRedo'
 import { BotaoDasVersoes, JanelaDasVersoes } from './VersoesDoProjeto'
@@ -192,6 +194,7 @@ export function Topbar({
   const showTerminal = useUIStore((s) => s.showTerminal)
   const setShowTerminal = useUIStore((s) => s.setShowTerminal)
   const config = useStudioConfig()
+  const telaDoKids = useTelaDoKids()
   const execution = useStudioExecution()
   const runtimeEnvironment = useStudioRuntimeEnvironment()
   const showConsole = resolveConsoleVisibility(projectMode, consoleVisibilityOverride)
@@ -450,7 +453,7 @@ export function Topbar({
   // Abaixo de `STUDIO_BAR_UNDO_MIN_PX` desfazer e refazer não cabem na barra: moram no "⋯".
   // Faísca: o Desfazer fica sempre à vista (a faixa não tem o menu ⋯).
   // Na moldura do Família a barra branca quebra linha: desfazer e refazer ficam sempre no fim dela.
-  const daFaixa = config.explorador && projectKind !== 'pro'
+  const daFaixa = telaDoKids && !frame
   const undoInMenu =
     width < (daFaixa ? STUDIO_PHONE_BAR_MAX_PX : STUDIO_BAR_UNDO_MIN_PX) && !config.faisca && !frame
   if (undoRedo && undoInMenu) {
@@ -764,20 +767,14 @@ export function Topbar({
                 }
               : null
           }
-          meio={
-            showRunControls || availableModes.length > 1 ? (
-              <>
-                {showRunControls ? <ProRunControls iconOnly={iconOnly} /> : null}
-                {availableModes.length > 1 ? (
-                  <ModeSegment
-                    modes={availableModes}
-                    active={projectMode}
-                    onSelect={setMode}
-                    iconOnly={iconOnly}
-                  />
-                ) : null}
-              </>
-            ) : null
+          rodar={showRunControls ? <RodarEParar /> : null}
+          modos={
+            projectKind !== 'pro' && availableModes.length > 1
+              ? { todos: availableModes, atual: projectMode, trocar: setMode }
+              : null
+          }
+          zappy={
+            tutor.config && !config.explorador ? { aberto: tutor.open, abrir: tutor.setOpen } : null
           }
           lugarDoPainel={lugarDoPainel}
         />

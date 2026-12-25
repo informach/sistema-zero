@@ -1,4 +1,4 @@
-import { AvisoNoPalco, Botao, usePecasDoKids } from '@sistemazero/ui/kids'
+import { AvisoNoPalco, Botao, BotaoDeDesenho, usePecasDoKids } from '@sistemazero/ui/kids'
 import { Flag, LocateFixed, Play, RefreshCw } from 'lucide-react'
 import type { JSX, ReactNode } from 'react'
 import { IconPlay, IconRefresh } from '#ui'
@@ -58,16 +58,24 @@ export function ProStageState({
       <AvisoNoPalco
         titulo={t(`pro.stage.idle.${subject}`)}
         ouvir={primeiras ? <OuvirFrase texto={t(`pro.stage.idle.${subject}`)} /> : null}
+        // Do Construtor em diante, o play grande. Nas duas primeiras faixas, o Rodar delas.
+        figura={
+          primeiras ? undefined : (
+            <BotaoDeDesenho
+              rotulo={t(`pro.stage.idle.action.${subject}`)}
+              icone={Play}
+              className="sz-jogo__play"
+              disabled={!state.canRun || !onRun}
+              onClick={onRun}
+            />
+          )
+        }
         acoes={
-          // Verde com a bandeira nas duas primeiras faixas e azul com o play depois, como o Rodar.
-          <Botao
-            papel={primeiras ? 'terminar' : 'projeto'}
-            icone={primeiras ? Flag : Play}
-            disabled={!state.canRun || !onRun}
-            onClick={onRun}
-          >
-            {t(`pro.stage.idle.action.${subject}`)}
-          </Botao>
+          primeiras ? (
+            <Botao papel="terminar" icone={Flag} disabled={!state.canRun || !onRun} onClick={onRun}>
+              {t(`pro.stage.idle.action.${subject}`)}
+            </Botao>
+          ) : null
         }
       >
         {t(idleHintKey)}

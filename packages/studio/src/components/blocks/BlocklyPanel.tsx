@@ -117,6 +117,7 @@ import { useStudioPortalContainer } from '../../studio/portal-container'
 import { useStudioRecordedSpeech } from '../../studio/recorded-speech'
 import { useStudioTheme } from '../../studio/theme'
 import { useStudioTutor } from '../../studio/tutor'
+import { useTelaDoKids } from '../../studio/useTelaDoKids'
 import { INVENTOR_COPY } from '../inventor/inventorCopy'
 import { Spinner } from '../layout/LoadingViews'
 import { STUDIO_COMPACT_MAX_PX } from '../layout/layoutBreakpoints'
@@ -143,7 +144,7 @@ function blocklyWorkspaceConfiguration(
   /** Container do canvas: de onde as cores do tema vigente são LIDAS. */
   root: Element | null,
   largeControls = false,
-  /** Os controles do canto são os do Blockly; no Explorador são os `BotoesDaMesa`. */
+  /** Os controles do canto são os do Blockly; no Kids são os `BotoesDaMesa`. */
   nativeControls = true,
 ): Blockly.BlocklyOptions {
   return {
@@ -575,6 +576,8 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   const faiscaRef = useRef(studioConfig.faisca)
   const blockWordsRef = useRef(studioConfig.blockWords)
   const exploradorRef = useRef(studioConfig.explorador)
+  const telaDoKids = useTelaDoKids()
+  const telaDoKidsRef = useRef(telaDoKids)
   // O "toc" do encaixe da Faísca obedece ao som do Estúdio (lido na hora: o botão muda em uso).
   const execution = useStudioExecution()
   const mutedRef = useRef(execution.muted)
@@ -1719,7 +1722,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
         horizontalToolbox,
         container,
         largeControlsRef.current,
-        !exploradorRef.current,
+        !telaDoKidsRef.current,
       ),
       toolbox: initialToolbox,
     })
@@ -1825,8 +1828,8 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
     // Sons de encaixar/desconectar/descartar bloco, servidos pelo host (mesma origem).
     preloadBlockSounds(injected)
     // Lixeira e zoom mais para cima (ver `cornerSpacer.ts`). Faísca: os dois num cartão só (A6 da
-    // proposta do canvas dela), sem o "centralizar". O Explorador tem os botões dele.
-    if (!exploradorRef.current) installCornerSpacer(injected, { dock: faiscaRef.current })
+    // proposta do canvas dela), sem o "centralizar". No Kids são os `BotoesDaMesa`.
+    if (!telaDoKidsRef.current) installCornerSpacer(injected, { dock: faiscaRef.current })
     // Corrida de fonte web: o Blockly mede a geometria dos blocos com a fonte
     // vigente NO RENDER; se Baloo 2/Nunito ainda não aplicaram, o texto mede
     // errado e os blocos saem tortos/colapsados — e o load da fonte NÃO muda o
@@ -1959,10 +1962,10 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       ) : (
         <div ref={blocklyRef} className="h-full w-full" />
       )}
-      {studioConfig.explorador && workspace && !restoreFailed ? (
+      {telaDoKids && workspace && !restoreFailed ? (
         <Suspense fallback={null}>
           <BotoesDaMesa workspace={workspace} />
-          <ZappyDicaDaFaixa workspace={workspace} />
+          {studioConfig.explorador ? <ZappyDicaDaFaixa workspace={workspace} /> : null}
         </Suspense>
       ) : null}
       {/* O Inventor vê as outras pilhas que usam o nome do bloco escolhido (prancha P5). */}
