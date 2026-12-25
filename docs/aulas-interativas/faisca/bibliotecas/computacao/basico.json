@@ -8,7 +8,12 @@
     "slug": "computacao-faisca-basico",
     "title": "Computação • Faísca • Básico",
     "description": "Seis jogos em três ilhas para crianças de 5 e 6 anos. Montar e testar planos, classificar objetos, explorar aparelhos e cuidar das fotos da turma.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "O Farol do Zappy",
+      "invitation": "O farol apagou! Monte os passos e prepare a festa.",
+      "label": "Computação · 1 de 3"
+    }
   },
   "activities": [
     {

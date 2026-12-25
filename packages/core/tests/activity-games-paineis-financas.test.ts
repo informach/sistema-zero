@@ -83,12 +83,12 @@ const CONTAS: Record<string, Record<number, string[]>> = {
     16: ['1', '121'],
     // 100% do CDI, no contrato de partida
     30: ['100%'],
-    // um dia depois do aniversário
-    31: ['16'],
     // o fator de uma das inflações possíveis
     32: ['1,05'],
     // 20 parcelas de R$ 300
     37: ['6.000'],
+    // de 10 de outubro a 10 de janeiro
+    45: ['92'],
   },
   'realizador avancado': {
     // a 4ª rodada, antes da 5ª que a pergunta pede

@@ -8,7 +8,12 @@
     "slug": "matematica-faisca-basico",
     "title": "Matemática · Faísca · Básico",
     "description": "13 jogos para 5 e 6 anos, com três rodadas cada: contar, padrões, formas, caminhos, medidas, tempo, pistas e chance. Lógica, raciocínio e resolver problemas, com a voz do Zappy e sem precisar ler.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "A Ilha dos Bichinhos",
+      "invitation": "Passarinhos, sapos e cobrinhas esperam por você. Vamos brincar?",
+      "label": "Matemática · 1 de 3"
+    }
   },
   "activities": [
     {

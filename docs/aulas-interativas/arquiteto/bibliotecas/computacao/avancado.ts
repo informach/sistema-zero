@@ -7,6 +7,7 @@ import {
   games,
   tasks,
 } from '../../../../../packages/community-kids/public/computacao-arquiteto/avancado/roteiro.json'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { diagnoseActivityDraft } from '../../../../../packages/core/src/activity-library/publication-readiness'
 import {
   ActivityManifestSchema,
@@ -157,6 +158,7 @@ const manifest = ActivityManifestSchema.parse({
     description:
       'Mostra em Movimento para 13 e 14 anos. Coordene rotas e bilheterias, programe funções, analise dados públicos e proponha melhorias de acesso.',
     curriculumFramework: 'BNCC',
+    learner: libraryLearnerName(key),
   },
   activities: games.map((game, i) => {
     const [slug, primaryArea, goal] = temas[i]!

@@ -8,7 +8,12 @@
     "slug": "computacao-explorador-basico",
     "title": "Computação • Explorador • Básico",
     "description": "Vila dos Comandos para crianças de 7 e 8 anos. Seis missões para experimentar instruções, criar mapas e desenhos, usar o tablet e interpretar dados.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Vila dos Comandos",
+      "invitation": "Leve as cartas do carteiro, desenhe o mapa e descubra o que dá para tocar.",
+      "label": "Computação · 1 de 3"
+    }
   },
   "activities": [
     {

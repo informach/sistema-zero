@@ -24,6 +24,7 @@ import {
   levelNames,
   mathBand,
   mathDrawingLevel,
+  mathLibraryName,
 } from '../src/components/kids/construtor/matematica/tela'
 import {
   answerState,
@@ -325,7 +326,7 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
               transferencia: link.transferencia,
             })
             const view = {
-              activityTitle: item.content.title,
+              attempt: { activityId: ids.get(item.key) },
               content: { steps: variant.steps.map((s) => ({ ...s, id: s.key })) },
             } as unknown as ActivityPlayerView
             if (interaction.kind === 'pieces') {
@@ -465,7 +466,9 @@ async function withLab(
     levels: null,
     publishedAt: new Date().toISOString(),
   }))
-  const view = playerView({ content: home, activityTitle: home.title })
+  const { activityId } = (await catalogItems(band, slug, Number(part))).find((x) => x.key === key)!
+  const base = playerView({ content: home, activityTitle: home.title })
+  const view = { ...base, attempt: { ...base.attempt, activityId } }
   const before = globalThis.fetch
   const saved: unknown[] = []
   const calls = async (url: RequestInfo | URL, init?: RequestInit) => {
@@ -791,7 +794,10 @@ for (const [level, name, cases] of [
     expect(levelNames[level]).toBe(name)
     const path = resolve(import.meta.dirname, '../public/mat-construtor', level)
     const source = await readFile(resolve(path, 'mapa.js'), 'utf8')
-    expect(source).toContain('Matemática · ' + band + ' · ' + name)
+    // O alto do mapa mostra o nome que a criança lê, que a página envia.
+    const title = folder === 'realizador' ? 'jogos.js' : 'mapa.js'
+    expect(await readFile(resolve(path, title), 'utf8')).toContain('<h1>${biblioteca.title}</h1>')
+    expect(mathLibraryName(level).label).toMatch(/^Matemática · [123] de 3$/)
     expect(source).not.toContain('localStorage')
     const map = JSON.parse(await read(folder!, `mapa-${slug}.json`))
     const snapshot = runInNewContext(

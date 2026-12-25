@@ -15,6 +15,7 @@ import {
   inventorTitle,
 } from '../../../../../packages/core/src/activity-games/inventor-financas'
 import { INTERACTIVE_CRITERION_RULE_REF } from '../../../../../packages/core/src/activity-library/criteria'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { ActivityManifestSchema } from '../../../../../packages/core/src/activity-manifests'
 
 for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
@@ -164,6 +165,7 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
       description:
         '46 atividades para investigar escolhas financeiras. Três estrelas por atividade, com demonstrações, caderno e comparação de resultados.',
       curriculumFramework: null,
+      learner: libraryLearnerName(slug),
     },
     activities,
   })

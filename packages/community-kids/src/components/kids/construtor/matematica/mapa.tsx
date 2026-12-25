@@ -7,7 +7,7 @@ import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { KidsBackButton } from '@/components/kids/back-button'
 import { enderecoDaTentativa } from '@/components/kids/explorador/volta-ao-mapa'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
-import { gameDocument, levelNames, mathBand } from './tela'
+import { gameDocument, mathBand, mathLibraryName } from './tela'
 import { connect, constructorLevel } from './tentativas'
 
 export function ConstructorMap({
@@ -200,7 +200,7 @@ export function ConstructorMap({
         <iframe
           ref={frame}
           sandbox="allow-scripts"
-          title={`Matemática · ${band} · ${levelNames[level]}`}
+          title={mathLibraryName(level).title}
           className={`w-full border-0 ${pronto ? 'block min-h-0 flex-1' : 'invisible absolute inset-0 h-full'}`}
         />
       </div>

@@ -79,7 +79,7 @@ test('25 jogos do Intermediário cobrem as 397 etapas publicadas e preservam o c
           id: ids.get(item.key)!,
         })
         const view = {
-          activityTitle: item.content.title,
+          attempt: { activityId: cases[n]!.id },
           content: variant,
         } as unknown as ActivityPlayerView
         if (n === 58 || n === 102 || n === 395 || n === 293 || n === 294) {

@@ -7,6 +7,7 @@ import {
   evidence,
   games,
 } from '../../../../../packages/community-kids/public/computacao-construtor/intermediario/roteiro.json'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { diagnoseActivityDraft } from '../../../../../packages/core/src/activity-library/publication-readiness'
 import {
   ActivityManifestSchema,
@@ -290,6 +291,7 @@ const manifest = ActivityManifestSchema.parse({
     description:
       'Oficina da Feira para 9 e 10 anos. Programe uma esteira, trace caminhos, transmita desenhos e organize o uso dos equipamentos.',
     curriculumFramework: 'BNCC',
+    learner: libraryLearnerName(key),
   },
   activities: games.map((game, i) => {
     const [slug, primaryArea, goal] = temas[i]!

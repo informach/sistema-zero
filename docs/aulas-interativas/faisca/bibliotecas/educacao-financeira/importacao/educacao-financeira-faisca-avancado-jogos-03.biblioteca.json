@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-faisca-avancado",
     "title": "Educação financeira • Faísca • Avançado",
     "description": "Moedinhas e planos. Compare compras, prazos e combinados em oito paradas e um baú, com três rodadas por jogo.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "O Cofrinho dos Planos",
+      "invitation": "Compare, espere e combine: seu cofrinho tem um plano para cumprir.",
+      "label": "Educação financeira · 3 de 3"
+    }
   },
   "activities": [
     {

@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-inventor-intermediario",
     "title": "Educação financeira • Inventor • Intermediário",
     "description": "46 atividades para investigar escolhas financeiras. Três estrelas por atividade, com demonstrações, caderno e comparação de resultados.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Caçadores de Pegadinhas",
+      "invitation": "Assinatura escondida, brinde caro e notícia sobre juros. Ache o detalhe que muda a conta.",
+      "label": "Educação financeira · 2 de 3"
+    }
   },
   "activities": [
     {

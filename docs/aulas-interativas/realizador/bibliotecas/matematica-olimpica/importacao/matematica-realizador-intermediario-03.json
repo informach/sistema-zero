@@ -8,7 +8,12 @@
     "slug": "matematica-realizador-intermediario",
     "title": "Matemática · Realizador · Intermediário",
     "description": "25 jogos em cinco áreas. Resolva situações práticas em três rodadas por jogo, consulte exemplos e registre suas estratégias antes do desafio final.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Pensar Diferente",
+      "invitation": "Tarifas, embalagens, mapas e chances: compare caminhos e escolha com critério.",
+      "label": "Matemática · 2 de 3"
+    }
   },
   "activities": [
     {

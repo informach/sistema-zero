@@ -2340,23 +2340,23 @@
         {
           "key": "ideia",
           "titulo": "Girar a peça para caber",
-          "fala": "[upbeat, welcoming voice] A Debinha está pondo piso no quarto da casa de bonecas: um chão de duas linhas de quatro quadradinhos. [engaging, energetic, conversational voice] Ela já pôs uma peça quadrada de quatro. Falta encaixar uma peça comprida, de dois quadradinhos, e outra igual. [curious] Deitada, a peça comprida cabe no espaço que sobrou? [short pause] [engaging, energetic, conversational voice] Deitada não cabe: ela passa da borda. [curious] E se a gente cortar o pedaço que sobra? [engaging, energetic, conversational voice] Nada de cortar, Zappy! Se eu giro a peça, ela entra certinha. Para conferir, olhe três coisas: não ficou buraco, nada passou da borda e nenhuma peça ficou em cima da outra. [confident, clear, unhurried voice] E o chão tem quantos quadradinhos? Duas linhas de quatro: quatro, oito. Esse tanto é a área do chão. [upbeat, encouraging voice] Mostre com as mãos como a Debinha girou a peça. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] A Debinha está pondo piso no quarto da casa de bonecas: um chão de duas linhas de quatro quadradinhos. [engaging, energetic, conversational voice] Ela já pôs uma peça quadrada de quatro, bem no meio. Falta encaixar uma peça comprida, de dois quadradinhos, de cada lado. [curious] Deitada, a peça comprida cabe no espaço que sobrou de um lado? [short pause] [engaging, energetic, conversational voice] Deitada não cabe: ela passa da borda. [curious] E se a gente cortar o pedaço que sobra? [engaging, energetic, conversational voice] Nada de cortar, Zappy! Se eu giro a peça, ela entra certinha. Para conferir, olhe três coisas: não ficou buraco, nada passou da borda e nenhuma peça ficou em cima da outra. [confident, clear, unhurried voice] E o chão tem quantos quadradinhos? Duas linhas de quatro: quatro, oito. Esse tanto é a área do chão. [upbeat, encouraging voice] Mostre com as mãos como a Debinha girou a peça. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
               "A Debinha está pondo piso no quarto da casa de bonecas: um chão de duas linhas de quatro quadradinhos.",
               "Debinha ajoelhada diante da casa de bonecas; ao lado, peças de piso. Helena à esquerda"
             ],
             [
-              "Ela já pôs uma peça quadrada de quatro.",
-              "vista de cima do chão: a peça quadrada à esquerda e o espaço vazio à direita; as duas peças compridas fora, deitadas"
+              "Ela já pôs uma peça quadrada de quatro, bem no meio.",
+              "vista de cima do chão: a peça quadrada no meio, cobrindo as duas linhas, e uma coluna vazia de dois quadradinhos de cada lado; as duas peças compridas fora, deitadas"
             ],
             [
-              "Deitada, a peça comprida cabe no espaço que sobrou?",
-              "pausa de 3 s: uma peça comprida, deitada, para sobre o espaço e passa da borda"
+              "Deitada, a peça comprida cabe no espaço que sobrou de um lado?",
+              "pausa de 3 s: uma peça comprida, deitada, para sobre a coluna vazia da esquerda: metade cobre o quadradinho vazio e metade passa da borda do chão"
             ],
             [
               "Deitada não cabe: ela passa da borda.",
-              "a peça comprida, deitada, continua passando da borda"
+              "a peça comprida, deitada, continua na coluna da esquerda, passando da borda"
             ],
             [
               "E se a gente cortar o pedaço que sobra?",
@@ -2364,7 +2364,7 @@
             ],
             [
               "Nada de cortar, Zappy!",
-              "a peça gira e encaixa em pé; a segunda peça entra do mesmo jeito"
+              "a peça gira, fica em pé e encaixa na coluna da esquerda; a segunda peça gira e encaixa em pé na coluna da direita"
             ],
             [
               "Para conferir, olhe três coisas: não ficou buraco, nada passou da borda e nenhuma peça ficou em cima da outra.",

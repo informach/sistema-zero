@@ -8,7 +8,12 @@
     "slug": "matematica-realizador-basico",
     "title": "Matemática · Realizador · Básico",
     "description": "25 jogos em cinco áreas. Resolva situações práticas em três rodadas por jogo, consulte exemplos e registre suas estratégias antes do desafio final.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "De Volta aos Números",
+      "invitation": "Troco, desconto, medida e horário: a matemática que você já usa, agora com segurança.",
+      "label": "Matemática · 1 de 3"
+    }
   },
   "activities": [
     {

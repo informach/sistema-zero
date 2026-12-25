@@ -288,25 +288,25 @@
 
 [warm, curious voice] A CVM supervisiona esse mercado. Isso não garante o lucro anunciado.
 
-[warm, curious voice] Um contrato usa a TR. É o mesmo indicador que o IPCA?
+[warm, curious voice] Júlio foi contratado em 1º de junho, com salário de R$ 1.800. Quanto ele recebe de décimo terceiro no ano, antes dos descontos?
 
-[warm, curious voice] Não, TR é a Taxa Referencial.
+[warm, curious voice] R$ 1.050.
 
-[warm, curious voice] Sim, ambos medem a mesma cesta.
+[warm, curious voice] R$ 900.
 
-[warm, curious voice] Sim, ambos são a meta Selic.
+[warm, curious voice] R$ 1.800.
 
-[warm, curious voice] O IPCA mede a variação de preços ao consumidor. Confira o índice no contrato.
+[warm, curious voice] De junho a dezembro são 7 meses. Cada mês vale R$ 150, e 7 vezes R$ 150 dá R$ 1.050.
 
-[warm, curious voice] Um depósito único na poupança foi retirado integralmente antes do primeiro aniversário mensal. O que ocorre com o rendimento desse período?
+[warm, curious voice] Num mês, Júlio não atendeu nenhum cliente. O que ele faz com o boleto do MEI?
 
-[warm, curious voice] Não há crédito de rendimento desse ciclo.
+[warm, curious voice] Paga até o dia 20, como nos outros meses.
 
-[warm, curious voice] Recebe o mês cheio.
+[warm, curious voice] Não paga, porque não vendeu nada.
 
-[warm, curious voice] Recebe sempre pelos dias corridos.
+[warm, curious voice] Espera o próximo cliente para pagar.
 
-[warm, curious voice] Poder retirar o saldo e completar o período de remuneração são condições diferentes.
+[warm, curious voice] O valor é fixo. Pagar em dia mantém a proteção do INSS.
 
 [warm, curious voice] Uma pessoa quer entender o Tesouro Prefixado que paga tudo no fim. Quando vale a taxa bruta contratada na compra?
 
@@ -408,15 +408,15 @@
 
 [warm, curious voice] O adicional fixo de 0,5% ao mês vale quando a meta supera 8,5% ao ano.
 
-[warm, curious voice] Uma pessoa tem R$ 180 mil e R$ 100 mil em créditos elegíveis no mesmo grupo de bancos. Com a margem global intacta, quanto cabe no teto ordinário do FGC?
+[warm, curious voice] Helena recebe R$ 4.000 depois dos descontos e já paga R$ 900 de consignado. A margem é de 35%. Que parcela nova ainda cabe?
 
-[warm, curious voice] R$ 250 mil.
+[warm, curious voice] R$ 500.
 
-[warm, curious voice] R$ 280 mil.
+[warm, curious voice] R$ 1.400.
 
-[warm, curious voice] R$ 180 mil.
+[warm, curious voice] R$ 3.100.
 
-[warm, curious voice] Some os créditos do mesmo grupo antes de aplicar o teto de R$ 250 mil por titular.
+[warm, curious voice] 35% de R$ 4.000 são R$ 1.400. Tirando os R$ 900, ficam R$ 500.
 
 [warm, curious voice] Depois das despesas, sobram R$ 210. Você separa R$ 150 para uma meta. Quanto fica livre para outra compra?
 
@@ -426,43 +426,43 @@
 
 [warm, curious voice] O saldo reservado tem destino. Subtraia R$ 150 de R$ 210.
 
-[warm, curious voice] Em R$ 1.000 a 1% ao mês, qual é a diferença entre juros compostos e simples ao fim do segundo mês?
+[warm, curious voice] Uma dívida de R$ 3.000 pode ser paga em 10 parcelas de R$ 180. Qual é o desconto do acordo?
 
-[warm, curious voice] R$ 0,10.
+[warm, curious voice] R$ 1.200.
 
-[warm, curious voice] R$ 1.
+[warm, curious voice] R$ 2.820.
 
-[warm, curious voice] Só os compostos rendem 1% sobre os R$ 10 de juros do primeiro mês.
+[warm, curious voice] 10 vezes R$ 180 dá R$ 1.800. R$ 3.000 menos R$ 1.800 dá R$ 1.200.
 
-[warm, curious voice] Na sua cesta, metade do custo é alimentação e metade é transporte. Só a alimentação subiu 10%. Quanto subiu a mesma cesta?
+[warm, curious voice] Um aluguel de R$ 1.000 tem reajuste pelo IPCA, que subiu 6%. Quanto passa a ser?
 
-[warm, curious voice] 5%.
+[warm, curious voice] R$ 1.060.
 
-[warm, curious voice] 10%.
+[warm, curious voice] R$ 1.006.
 
-[warm, curious voice] 20%.
+[warm, curious voice] R$ 1.600.
 
-[warm, curious voice] O aumento incide em metade do custo inicial.
+[warm, curious voice] 6% de R$ 1.000 são R$ 60. O novo aluguel é de R$ 1.060.
 
-[warm, curious voice] A conta vence no dia 12. A carência termina no dia 11 e o crédito só ocorre no dia 13. O dinheiro chega a tempo?
+[warm, curious voice] Uma pessoa foi demitida sem justa causa e tem R$ 8.000 de depósitos no FGTS. De quanto é a multa de 40%?
 
-[warm, curious voice] Não, chega um dia depois.
+[warm, curious voice] R$ 3.200.
 
-[warm, curious voice] Sim, porque a carência terminou.
+[warm, curious voice] R$ 4.800.
 
-[warm, curious voice] Sim, se a taxa for alta.
+[warm, curious voice] R$ 320.
 
-[warm, curious voice] O dia do crédito define quando o recurso pode ser usado.
+[warm, curious voice] 40% de R$ 8.000 são R$ 3.200. Quem paga é a empresa.
 
-[warm, curious voice] Uma receita exige 600 g. A oferece 500 g por R$ 6 e B oferece 1 kg por R$ 11. Sem misturar marcas, qual atende pelo menor gasto?
+[warm, curious voice] O banco mostra quem recebe o boleto antes de você confirmar. O que comparar com o contrato?
 
-[warm, curious voice] Um pacote B.
+[warm, curious voice] O nome e o CNPJ de quem recebe.
 
-[warm, curious voice] Um pacote A.
+[warm, curious voice] As cores e o logotipo do boleto.
 
-[warm, curious voice] Dois pacotes A.
+[warm, curious voice] O dia em que a mensagem chegou.
 
-[warm, curious voice] Um A é insuficiente. Dois custam R$ 12, um real a mais que B.
+[warm, curious voice] Cores e logotipo são fáceis de copiar. O nome e o CNPJ mostram para onde vai o dinheiro.
 
 [warm, curious voice] Uma empresa oferece uma ação e uma debênture comum. Em qual posição você passa a ser credor?
 
@@ -532,9 +532,9 @@
 
 [warm, curious voice] Procure a instituição que fiscaliza ofertas de valores mobiliários.
 
-[warm, curious voice] Identifique o nome de cada sigla e confira a finalidade do índice.
+[warm, curious voice] Conte os meses até dezembro, com junho na conta.
 
-[warm, curious voice] Verifique se o depósito completou um ciclo mensal.
+[warm, curious voice] O valor do boleto muda com as vendas do mês?
 
 [warm, curious voice] Na venda antes do prazo, a cotação pode mudar.
 
@@ -556,17 +556,17 @@
 
 [warm, curious voice] A regra de taxa fixa exige superar o limite. O valor é maior ou igual a ele?
 
-[warm, curious voice] Verifique se as duas quantias pertencem ao mesmo grupo.
+[warm, curious voice] Ache a margem inteira e tire a parcela que já existe.
 
 [warm, curious voice] Subtraia o valor com destino definido antes de planejar outra compra.
 
-[warm, curious voice] Calcule quanto rende 1% sobre os juros do primeiro mês.
+[warm, curious voice] Some todas as parcelas e compare com a dívida.
 
-[warm, curious voice] Apenas uma das duas metades mudou de preço.
+[warm, curious voice] Ache 1% de R$ 1.000 e multiplique por 6.
 
-[warm, curious voice] Compare o dia do crédito, não apenas o fim da carência, com o vencimento.
+[warm, curious voice] Ache 10% de R$ 8.000 e multiplique por 4.
 
-[warm, curious voice] Quantos pacotes inteiros são necessários para alcançar 600 g?
+[warm, curious voice] Procure o dado que o golpista não consegue disfarçar na tela do banco.
 
 [warm, curious voice] Procure o contrato de dívida. Quem compra uma ação se torna sócio.
 
@@ -618,23 +618,21 @@
 
 [warm, curious voice] Aplique 25% de desconto e separe a economia do valor a pagar.
 
-[warm, curious voice] Teste um saque em 12 de outubro e veja quantos ciclos se completam.
+[warm, curious voice] Teste R$ 6.500 por mês e veja se o ano cabe no limite.
 
 [warm, curious voice] Conte as parcelas dos 20 anos de renda do RendA+.
 
 [warm, curious voice] Teste o resultado com R$ 27 de custos totais.
 
-[warm, curious voice] Reduza o limite global livre para R$ 220 mil e confira a cobertura.
+[warm, curious voice] Procure a parcela que usa a margem inteira.
 
 [warm, curious voice] Confira o saldo livre com um conserto de R$ 340.
 
-[warm, curious voice] Compare os dois regimes no fim do mês 2.
+[warm, curious voice] Teste uma parcela de R$ 200 e veja o desconto sobre a dívida.
 
-[warm, curious voice] Simule um reajuste de 3% na verba de Júlio.
+[warm, curious voice] Aplique um reajuste de 4% e veja quanto o aluguel sobe no ano.
 
-[warm, curious voice] Procure o maior tempo de liberação que ainda cabe antes do mês 6.
-
-[warm, curious voice] Simule uma perda de 40% na limpeza.
+[warm, curious voice] Calcule a multa de quem tem R$ 7.000 de depósitos no FGTS.
 
 [warm, curious voice] A meta Selic mudou nesta reunião do Copom?
 
@@ -732,17 +730,17 @@
 
 [warm, curious voice] Procure a atividade fiscalizada. A palavra banco não decide uma questão sobre ações.
 
-[warm, curious voice] Qual índice corrige o financiamento de Helena?
+[warm, curious voice] O que foi descontado da segunda parcela de Helena?
 
-[warm, curious voice] Cláusula de correção
+[warm, curious voice] Contracheque de dezembro
 
-[warm, curious voice] O saldo devedor é corrigido pela Taxa Referencial, mais juros de 8% ao ano.
+[warm, curious voice] Décimo terceiro de R$ 3.000. Adiantado em novembro, R$ 1.500. INSS, R$ 248,60.
 
-[warm, curious voice] Notícia de inflação
+[warm, curious voice] Aviso da empresa
 
-[warm, curious voice] O IPCA do mês foi divulgado hoje pelo IBGE.
+[warm, curious voice] A segunda parcela cai na conta até o dia 20 de dezembro.
 
-[warm, curious voice] O nome do índice está escrito no contrato.
+[warm, curious voice] O contracheque mostra cada desconto. O aviso só diz a data do pagamento.
 
 [warm, curious voice] Por quanto o Prefixado de Helena pode ser vendido hoje?
 
@@ -838,6 +836,18 @@
 
 [warm, curious voice] O saldo serve para calcular reais. A faixa depende da meta anual.
 
+[warm, curious voice] Para quem vai o dinheiro do boleto da mensagem?
+
+[warm, curious voice] Tela de confirmação do banco
+
+[warm, curious voice] Quem recebe · RF Cobranças, com um CNPJ que não está no contrato de Júlio.
+
+[warm, curious voice] Mensagem recebida
+
+[warm, curious voice] Sua internet vence no dia 5. Pague hoje para não ficar sem sinal.
+
+[warm, curious voice] A tela do banco mostra quem recebe. A mensagem só tenta apressar.
+
 [warm, curious voice] Se o banco quebrar, Helena recebe o dinheiro no dia seguinte?
 
 [warm, curious voice] Regras da garantia
@@ -892,23 +902,21 @@
 
 [warm, curious voice] Passagem de R$ 480. Compare a economia com o valor a pagar.
 
-[warm, curious voice] Depósito em 12 de setembro. O rendimento é creditado em 12 de outubro.
+[warm, curious voice] Em 2026, o MEI pode faturar até R$ 81 mil no ano. A loja abre os 12 meses.
 
 [warm, curious voice] Depois da conversão, o título de Júlio paga 12 parcelas por ano.
 
 [warm, curious voice] Helena comprou 10 cotas por R$ 850, vendeu por R$ 810 e recebeu R$ 72 de rendimentos.
 
-[warm, curious voice] Helena tem R$ 300 mil elegíveis no mesmo grupo de bancos. Teto ordinário de R$ 250 mil.
+[warm, curious voice] Renda de R$ 2.400 depois dos descontos. Margem de 35%, sem outra parcela.
 
 [warm, curious voice] Júlio tem R$ 3.100, com R$ 2.200 de fixos, R$ 400 da reserva e R$ 300 do curso já separados.
 
-[warm, curious voice] Dívida de R$ 2.500 a 2% ao mês, sem pagamentos.
+[warm, curious voice] Dívida de R$ 4.000. O acordo tem 12 parcelas iguais.
 
-[warm, curious voice] Verba de R$ 2.000. Moradia de R$ 1.500 sobe 6%. Transporte de R$ 500 cai 4%.
+[warm, curious voice] Aluguel de R$ 1.500. O novo valor vale por 12 meses.
 
-[warm, curious voice] Carência até o fim do mês 5. Entrada do apartamento no fim do mês 6.
-
-[warm, curious voice] Júlio precisa de 2,4 kg limpos. A peça de 1,5 kg custa R$ 75. Entrega de R$ 10 por pedido.
+[warm, curious voice] Demissão sem justa causa. A multa é de 40% dos depósitos, e quem paga é a empresa.
 
 [warm, curious voice] Escolha uma situação do seu dia a dia. Cada percurso sugere quatro atividades. Você pode começar por qualquer uma.
 
@@ -2620,137 +2628,131 @@
 
 [warm, curious voice] A supervisão do banco digital é do Banco Central.
 
-[warm, curious voice] A referência de uma regra
+[warm, curious voice] Décimo terceiro de quem não trabalhou o ano inteiro
 
-[warm, curious voice] CDI é a taxa dos empréstimos de um dia entre bancos. IPCA mede a alta dos preços. TR é uma taxa do Banco Central, usada na poupança.
+[warm, curious voice] O décimo terceiro é um salário a mais por ano. Quem não trabalhou o ano inteiro recebe um doze avos por mês. O mês conta quando tem 15 dias ou mais de trabalho.
 
-[warm, curious voice] TR · Taxa Referencial. CDI · Referência de juros. IPCA · Índice de preços
+[warm, curious voice] Um doze avos · O salário dividido por 12. Mês que conta · 15 dias ou mais de trabalho. Descontos · Saem só na segunda parcela
 
-[warm, curious voice] Leia no contrato qual índice foi combinado antes de procurar o número.
+[warm, curious voice] Some as duas parcelas e compare com o salário.
 
-[warm, curious voice] Leia o primeiro bilhete. Corrige o saldo devedor do financiamento da casa.
+[warm, curious voice] Veja os valores deste teste. Décimo terceiro · R$ 150.
 
-[warm, curious voice] Para mostrar o gesto, escolhi a ficha CDI. Ainda não é uma resposta.
+[warm, curious voice] Meses que contam · 2. Décimo terceiro · R$ 300.
 
-[warm, curious voice] Corrige o saldo devedor do financiamento da casa.
+[warm, curious voice] Salário · R$ 2.400. Décimo terceiro · R$ 400.
 
-[warm, curious voice] Base do CDB que paga 102% desse indicador.
+[warm, curious voice] Voltei um passo. Salário · R$ 1.800. Décimo terceiro · R$ 300. Agora é a sua vez.
 
-[warm, curious voice] Mede a inflação ao consumidor e é divulgado pelo IBGE.
+[warm, curious voice] Salário. R$ 1.800.
 
-[warm, curious voice] IPCA. Índice de preços
+[warm, curious voice] Meses que contam. 1.
 
-[warm, curious voice] TR. Taxa Referencial
+[warm, curious voice] Décimo terceiro · R$ 150
 
-[warm, curious voice] CDI. Referência de juros
+[warm, curious voice] R$ 1.800 ÷ 12 × 1 = R$ 150
 
-[warm, curious voice] Observe a primeira situação. Qual traz um índice de inflação na regra?
+[warm, curious voice] Veja os valores deste teste. Décimo terceiro · R$ 200.
 
-[warm, curious voice] Coloquei a ficha Cláusula A na primeira linha. Agora vou trocar pela outra.
+[warm, curious voice] Meses que contam · 2. Décimo terceiro · R$ 400.
 
-[warm, curious voice] Agora está a ficha Cláusula B. Para trocar, toque na outra ficha.
+[warm, curious voice] Salário · R$ 3.000. Décimo terceiro · R$ 500.
 
-[warm, curious voice] Voltei à ficha Cláusula A só para mostrar o gesto. Agora decida você as duas linhas.
+[warm, curious voice] Voltei um passo. Salário · R$ 2.400. Décimo terceiro · R$ 400. Agora é a sua vez.
 
-[warm, curious voice] Cláusula A. 90% do CDI
+[warm, curious voice] Salário. R$ 2.400.
 
-[warm, curious voice] Cláusula B. IPCA mais 5% ao ano
+[warm, curious voice] Décimo terceiro · R$ 200
 
-[warm, curious voice] Qual traz um índice de inflação na regra?
+[warm, curious voice] R$ 2.400 ÷ 12 × 1 = R$ 200
 
-[warm, curious voice] Qual segue a taxa dos empréstimos entre bancos?
+[warm, curious voice] Março entra na conta de Helena?
 
-[warm, curious voice] No modelo, 90% de um CDI positivo dão uma taxa…
+[warm, curious voice] De abril a dezembro são 9 meses. R$ 3.000 dividido por 12 dá R$ 250, e 9 vezes R$ 250 dá R$ 2.250.
 
-[warm, curious voice] Maior que o CDI
+[warm, curious voice] Conte os dias de 10 a 31 de março.
 
-[warm, curious voice] Menor que o CDI
+[warm, curious voice] Exemplo de treino · Uma pessoa trabalhou 6 meses no ano, com salário de R$ 1.800.
 
-[warm, curious voice] Dado novo: no período do modelo, o CDI vale 12%.
+[warm, curious voice] Um exemplo separado, que não é o seu caso. Uma pessoa trabalhou 6 meses no ano, com salário de R$ 1.800.
 
-[warm, curious voice] 90% é 0,9 em número decimal. Multiplique pelos 12% do CDI.
+[warm, curious voice] A frase A tem apoio nos dados do exemplo. 6 meses são metade de 12.
 
-[warm, curious voice] Exemplo de treino · O contrato de Júlio paga IPCA mais 5% ao ano. O IPCA foi de 4%.
+[warm, curious voice] Marquei a B para conferir. Esse é o valor de quem trabalhou os 12 meses.
 
-[warm, curious voice] Um exemplo separado, que não é o seu caso. O contrato de Júlio paga IPCA mais 5% ao ano. O IPCA foi de 4%.
+[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. R$ 1.800 dividido por 2 dá R$ 900. Agora é a sua vez, com o seu caso.
 
-[warm, curious voice] A frase A tem apoio nos dados do exemplo. O IPCA mede a alta deles.
+[warm, curious voice] As duas parcelas somam R$ 2.751,40.
 
-[warm, curious voice] Marquei a B para conferir. Falta juntar a parte do IPCA.
+[warm, curious voice] A segunda parcela veio menor por causa dos descontos.
 
-[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. Os 5% vêm além da alta dos preços. Agora é a sua vez, com o seu caso.
+[warm, curious voice] A empresa pagou R$ 248,60 a menos por engano.
 
-[warm, curious voice] A TR do contrato é a Taxa Referencial.
+[warm, curious voice] Contribuição mensal do MEI
 
-[warm, curious voice] TR e IPCA são dois nomes do mesmo indicador.
+[warm, curious voice] MEI é o microempreendedor individual, quem tem um negócio pequeno e trabalha por conta própria. Todo mês ele paga um boleto chamado DAS, com o INSS e um imposto pequeno.
 
-[warm, curious voice] Trocar o índice muda a conta da parcela.
+[warm, curious voice] INSS · Dá direito à aposentadoria. ISS · Imposto de quem presta serviço. ICMS · Imposto de quem vende produto
 
-[warm, curious voice] Acesso e crédito do rendimento
+[warm, curious voice] Faturar é tudo o que entra das vendas, antes de tirar os custos.
 
-[warm, curious voice] Poder retirar não significa receber integralmente um ciclo ainda não encerrado.
+[warm, curious voice] Leia o primeiro bilhete. São R$ 5 por mês, porque ele conserta computadores.
 
-[warm, curious voice] Depósito · Entrada inicial. Aniversário · Crédito mensal. Acesso · Possibilidade de saque
+[warm, curious voice] Para mostrar o gesto, escolhi a ficha ICMS. Ainda não é uma resposta.
 
-[warm, curious voice] Em que dia o depósito completa o primeiro mês? Compare com o dia do saque.
+[warm, curious voice] São R$ 5 por mês, porque ele conserta computadores.
 
-[warm, curious voice] Leia o primeiro bilhete. O dinheiro entrou na caderneta em 15 de julho.
+[warm, curious voice] São R$ 81,05 em 2026, ou 5% do salário mínimo.
 
-[warm, curious voice] Para mostrar o gesto, escolhi a ficha Aniversário. Ainda não é uma resposta.
+[warm, curious voice] Seria R$ 1 a mais se ele também vendesse peças.
 
-[warm, curious voice] O dinheiro entrou na caderneta em 15 de julho.
+[warm, curious voice] ISS. Imposto de quem presta serviço
 
-[warm, curious voice] O primeiro rendimento é creditado em 15 de agosto.
+[warm, curious voice] INSS. Dá direito à aposentadoria
 
-[warm, curious voice] Helena pode sacar antes de agosto, se precisar.
+[warm, curious voice] ICMS. Imposto de quem vende produto
 
-[warm, curious voice] Aniversário. Crédito mensal
+[warm, curious voice] Observe a primeira situação. O boleto é de R$ 82,05.
 
-[warm, curious voice] Depósito. Entrada inicial
+[warm, curious voice] Coloquei a ficha Conserto na primeira linha. Agora vou trocar pela outra.
 
-[warm, curious voice] Acesso. Possibilidade de saque
+[warm, curious voice] Agora está a ficha Loja de roupas. Para trocar, toque na outra ficha.
 
-[warm, curious voice] Observe a primeira situação. Qual perde o rendimento do ciclo de julho a agosto?
+[warm, curious voice] Voltei à ficha Conserto só para mostrar o gesto. Agora decida você as duas linhas.
 
-[warm, curious voice] Coloquei a ficha Dia 16 na primeira linha. Agora vou trocar pela outra.
+[warm, curious voice] Conserto. Júlio só presta serviço
 
-[warm, curious voice] Agora está a ficha Dia 12. Para trocar, toque na outra ficha.
+[warm, curious voice] Loja de roupas. Helena só vende
 
-[warm, curious voice] Voltei à ficha Dia 16 só para mostrar o gesto. Agora decida você as duas linhas.
+[warm, curious voice] O boleto é de R$ 82,05.
 
-[warm, curious voice] Dia 16. Depois do crédito de 15 de agosto
+[warm, curious voice] O boleto é de R$ 86,05.
 
-[warm, curious voice] Dia 12. Antes do aniversário
+[warm, curious voice] Num mês sem nenhuma venda, o MEI paga o boleto?
 
-[warm, curious voice] Qual perde o rendimento do ciclo de julho a agosto?
+[warm, curious voice] Paga
 
-[warm, curious voice] Qual mantém o rendimento já creditado em agosto?
+[warm, curious voice] Não paga
 
-[warm, curious voice] O depósito de 15 de julho sai inteiro em 12 de agosto. O primeiro ciclo terminou?
+[warm, curious voice] R$ 81,05 mais R$ 1 dá R$ 82,05. R$ 81,05 mais R$ 5 dá R$ 86,05.
 
-[warm, curious voice] Ainda não
+[warm, curious voice] O INSS entra uma vez só. Some os dois impostos.
 
-[warm, curious voice] Já terminou
+[warm, curious voice] Exemplo de treino · Uma confeiteira MEI vendeu R$ 5 mil em janeiro e gastou R$ 2 mil com ingredientes.
 
-[warm, curious voice] Nos dois dias, o saldo podia ser sacado.
+[warm, curious voice] Um exemplo separado, que não é o seu caso. Uma confeiteira MEI vendeu R$ 5 mil em janeiro e gastou R$ 2 mil com ingredientes.
 
-[warm, curious voice] Veja em que dia o rendimento deste depósito entra.
+[warm, curious voice] A frase A tem apoio nos dados do exemplo. É tudo o que entrou das vendas.
 
-[warm, curious voice] Exemplo de treino · Helena fez um depósito na poupança no dia 5 de março.
+[warm, curious voice] Marquei a B para conferir. O limite olha o que entrou, antes dos gastos.
 
-[warm, curious voice] Um exemplo separado, que não é o seu caso. Helena fez um depósito na poupança no dia 5 de março.
+[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. R$ 5 mil menos R$ 2 mil dá R$ 3 mil. Agora é a sua vez, com o seu caso.
 
-[warm, curious voice] A frase A tem apoio nos dados do exemplo. É quando o ciclo completa um mês.
+[warm, curious voice] A loja faturou R$ 7 mil por mês, em média.
 
-[warm, curious voice] Marquei a B para conferir. Falta um dia para completar o ciclo.
+[warm, curious voice] Os R$ 63 mil são o lucro de Helena.
 
-[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. O ciclo já terminou no dia 5. Agora é a sua vez, com o seu caso.
-
-[warm, curious voice] O saque garante o rendimento do mês inteiro.
-
-[warm, curious voice] Júlio pôde sacar o dinheiro.
-
-[warm, curious voice] O primeiro aniversário do depósito ainda não tinha chegado.
+[warm, curious voice] Nesse ritmo, o ano fecha em R$ 84 mil.
 
 [warm, curious voice] Selic, Prefixado e IPCA+
 
@@ -3340,6 +3342,8 @@
 
 [warm, curious voice] Até 8,5%. Inclui o limite
 
+[warm, curious voice] TR. Taxa Referencial
+
 [warm, curious voice] Observe a primeira situação. Qual vale num ano com meta de 7,5% ao ano?
 
 [warm, curious voice] Coloquei a ficha Regra A na primeira linha. Agora vou trocar pela outra.
@@ -3382,57 +3386,67 @@
 
 [warm, curious voice] Nesse limite, o adicional já é de 0,5% ao mês.
 
-[warm, curious voice] FGC · somar créditos e considerar os limites
+[warm, curious voice] Margem do empréstimo consignado
 
-[warm, curious voice] O FGC garante até R$ 250 mil por pessoa em cada grupo de bancos, o conglomerado. Em quatro anos, ele paga no máximo R$ 1 milhão à mesma pessoa: é o limite global.
+[warm, curious voice] No consignado, a parcela sai do salário antes de o dinheiro chegar a você. A lei põe um limite, chamado margem. Para quem tem carteira assinada, todas as parcelas juntas podem usar até 35% da renda.
 
-[warm, curious voice] Compare o total do mesmo titular com o menor dos limites ainda disponíveis.
+[warm, curious voice] Calcule 35% da renda. Depois tire a parcela que já existe.
 
-[warm, curious voice] Some os créditos do grupo. Depois veja qual limite aperta primeiro.
+[warm, curious voice] Multiplique a parcela pelo número de meses e compare com o dinheiro recebido.
 
-[warm, curious voice] Os dois depósitos pertencem à mesma pessoa e ao mesmo grupo.
+[warm, curious voice] Veja os valores deste teste. Sobram R$ 60.
 
-[warm, curious voice] Um segundo CDB de R$ 10 mil eleva a soma para R$ 170 mil.
+[warm, curious voice] Nova parcela · R$ 600. Faltam R$ 40.
 
-[warm, curious voice] Com R$ 20 mil no segundo CDB, a soma passa a R$ 180 mil.
+[warm, curious voice] Renda por mês · R$ 2.000. Sobram R$ 100.
 
-[warm, curious voice] Reduzi o segundo valor. Compare a soma com o menor limite aplicável. Agora é a sua vez.
+[warm, curious voice] Voltei um passo. Renda por mês · R$ 1.600. Faltam R$ 40. Agora é a sua vez.
 
-[warm, curious voice] Segundo CDB. R$ 0.
+[warm, curious voice] Renda por mês. R$ 1.600.
 
-[warm, curious voice] Fora da cobertura · R$ 0
+[warm, curious voice] Nova parcela. R$ 500.
 
-[warm, curious voice] Pagável no cenário · R$ 160 mil
+[warm, curious voice] Sobram R$ 60
 
-[warm, curious voice] Voltei o segundo CDB a zero. A soma volta a R$ 160 mil.
+[warm, curious voice] 35% de R$ 1.600 = R$ 560
 
-[warm, curious voice] Pus de novo R$ 10 mil. Compare a soma com o menor limite aplicável. Agora é a sua vez.
+[warm, curious voice] Veja os valores deste teste. Faltam R$ 80.
 
-[warm, curious voice] O teto do grupo é R$ 250 mil e restam R$ 180 mil do limite global. Qual é o máximo aplicável agora?
+[warm, curious voice] Nova parcela · R$ 500. Faltam R$ 180.
 
-[warm, curious voice] R$ 180 mil
+[warm, curious voice] Renda por mês · R$ 2.400. Faltam R$ 40.
 
-[warm, curious voice] R$ 250 mil
+[warm, curious voice] Voltei um passo. Renda por mês · R$ 2.000. Faltam R$ 180. Agora é a sua vez.
 
-[warm, curious voice] Neste cenário, o teto global de R$ 1 milhão conta o que foi pago em quatro anos.
+[warm, curious voice] Renda por mês. R$ 2.000.
 
-[warm, curious voice] R$ 1 milhão é o mesmo que R$ 1.000 mil. Tire os R$ 180 mil que restam.
+[warm, curious voice] Nova parcela. R$ 400.
 
-[warm, curious voice] Exemplo de treino · A tia de Helena tem R$ 200 mil em um banco e quer aplicar mais R$ 80 mil no mesmo grupo. O teto é de R$ 250 mil.
+[warm, curious voice] Faltam R$ 80
 
-[warm, curious voice] Um exemplo separado, que não é o seu caso. A tia de Helena tem R$ 200 mil em um banco e quer aplicar mais R$ 80 mil no mesmo grupo. O teto é de R$ 250 mil.
+[warm, curious voice] 35% de R$ 2.000 = R$ 700. Menos R$ 380 = R$ 320
 
-[warm, curious voice] A frase A tem apoio nos dados do exemplo. R$ 250 mil menos R$ 200 mil dá R$ 50 mil.
+[warm, curious voice] Cada empréstimo consignado tem uma margem só para ele?
 
-[warm, curious voice] Marquei a B para conferir. Só R$ 50 mil deles cabem.
+[warm, curious voice] 35% de R$ 2.800 são R$ 980. Tirando os R$ 380 da parcela antiga, ficam R$ 600.
 
-[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. R$ 80 mil menos R$ 50 mil dá R$ 30 mil. Agora é a sua vez, com o seu caso.
+[warm, curious voice] As duas parcelas saem antes de o salário chegar.
 
-[warm, curious voice] O total elegível no grupo é R$ 300 mil.
+[warm, curious voice] Exemplo de treino · Uma pessoa pegou R$ 1.000 e vai pagar 10 parcelas de R$ 120.
 
-[warm, curious voice] O excesso sobre o teto ordinário é de R$ 50 mil.
+[warm, curious voice] Um exemplo separado, que não é o seu caso. Uma pessoa pegou R$ 1.000 e vai pagar 10 parcelas de R$ 120.
 
-[warm, curious voice] Cada produto abre um novo teto no mesmo grupo.
+[warm, curious voice] A frase A tem apoio nos dados do exemplo. 10 vezes R$ 120 dá R$ 1.200.
+
+[warm, curious voice] Marquei a B para conferir. Ela paga mais do que recebeu.
+
+[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. R$ 1.200 menos R$ 1.000 dá R$ 200. Agora é a sua vez, com o seu caso.
+
+[warm, curious voice] Helena paga R$ 10.800 ao todo.
+
+[warm, curious voice] Se ela sair do emprego, a dívida acaba.
+
+[warm, curious voice] O empréstimo custa R$ 3.600 a mais do que ela recebe.
 
 [warm, curious voice] O dinheiro tem um lugar
 
@@ -3480,201 +3494,261 @@
 
 [warm, curious voice] Ficam R$ 200 livres.
 
-[warm, curious voice] Dois caminhos para o saldo
+[warm, curious voice] Renegociar uma dívida atrasada
 
-[warm, curious voice] Nos juros simples, só o capital inicial gera juros. Nos compostos, cada novo saldo é a base do próximo mês.
+[warm, curious voice] Num acordo, você e o credor combinam um novo jeito de pagar a dívida. Credor é quem tem o dinheiro a receber. O acordo só ajuda quando a parcela cabe no mês.
 
-[warm, curious voice] Arraste o controle de meses e consulte os saldos na tabela.
+[warm, curious voice] Proposta · Diz quanto e como pagar. Contrato do acordo · Troca a dívida antiga pela nova. Recibo de quitação · Prova que a dívida acabou
 
-[warm, curious voice] Qual é a base de cálculo do segundo mês em cada regime?
+[warm, curious voice] Conte só os dias úteis, de segunda a sexta. Comece no dia depois do pagamento.
 
-[warm, curious voice] Os dois saldos começam em R$ 5.000. Vou avançar um mês.
+[warm, curious voice] Leia o primeiro bilhete. O banco aceita R$ 2.400 à vista ou 12 parcelas de R$ 250.
 
-[warm, curious voice] Os juros foram iguais no primeiro mês. Vou avançar mais um.
+[warm, curious voice] Para mostrar o gesto, escolhi a ficha Contrato do acordo. Ainda não é uma resposta.
 
-[warm, curious voice] A diferença chegou a R$ 0,50. Observe a barra do segundo mês.
+[warm, curious voice] O banco aceita R$ 2.400 à vista ou 12 parcelas de R$ 250.
 
-[warm, curious voice] Voltei ao primeiro mês. Compare os dois regimes ao longo do tempo. Agora é a sua vez.
+[warm, curious voice] Traz a data do último pagamento e diz que não falta nada.
 
-[warm, curious voice] Diferença · R$ 0
+[warm, curious voice] Depois da assinatura, valem estas parcelas, e não mais os R$ 4.000.
 
-[warm, curious voice] Os dois regimes partem do mesmo capital.
+[warm, curious voice] Contrato do acordo. Troca a dívida antiga pela nova
 
-[warm, curious voice] Em R$ 5.000 a 1% ao mês, quando os saldos simples e compostos começam a se separar?
+[warm, curious voice] Recibo de quitação. Prova que a dívida acabou
 
-[warm, curious voice] No primeiro mês
+[warm, curious voice] Proposta. Diz quanto e como pagar
 
-[warm, curious voice] No segundo mês
+[warm, curious voice] Observe a primeira situação. Cabe no que sobra por mês.
 
-[warm, curious voice] R$ 5.000 por 6 meses a 1% ao mês. Saldos de R$ 5.300 e R$ 5.307,60.
+[warm, curious voice] Coloquei a ficha À vista na primeira linha. Agora vou trocar pela outra.
 
-[warm, curious voice] A taxa e o valor inicial são iguais. Veja sobre o que cada regra calcula o segundo mês.
+[warm, curious voice] Agora está a ficha Parcelado. Para trocar, toque na outra ficha.
 
-[warm, curious voice] Exemplo de treino · Helena compara R$ 1.000 a 2% ao mês, em juros simples e em compostos.
+[warm, curious voice] Voltei à ficha À vista só para mostrar o gesto. Agora decida você as duas linhas.
 
-[warm, curious voice] Um exemplo separado, que não é o seu caso. Helena compara R$ 1.000 a 2% ao mês, em juros simples e em compostos.
+[warm, curious voice] À vista. R$ 2.400 de uma vez
 
-[warm, curious voice] A frase A tem apoio nos dados do exemplo. 2% de R$ 1.000 são R$ 20.
+[warm, curious voice] Parcelado. 12 parcelas de R$ 250
 
-[warm, curious voice] Marquei a B para conferir. Os compostos dão R$ 1.040,40. Os simples, R$ 1.040.
+[warm, curious voice] Cabe no que sobra por mês.
 
-[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. Neles, o juro também rende. Agora é a sua vez, com o seu caso.
+[warm, curious voice] Faltam R$ 1.400 para pagar.
 
-[warm, curious voice] Os dois regimes terminam o mês 2 com o mesmo valor.
+[warm, curious voice] No acordo parcelado, Helena paga menos que os R$ 4.000 da dívida?
 
-[warm, curious voice] Os juros simples somam R$ 100.
+[warm, curious voice] R$ 250 cabem nos R$ 300 que sobram por mês. À vista, R$ 2.400 menos R$ 1.000 deixa R$ 1.400 para pagar.
 
-[warm, curious voice] O montante composto é R$ 2.601.
+[warm, curious voice] Compare cada parcela com os R$ 300 que sobram.
 
-[warm, curious voice] Dinheiro e preços em movimento
+[warm, curious voice] Exemplo de treino · Júlio pagou a última parcela de um acordo na segunda, dia 1º. O prazo do credor é de três dias úteis.
 
-[warm, curious voice] Crescimento nominal precisa ser comparado à mudança de preços.
+[warm, curious voice] Um exemplo separado, que não é o seu caso. Júlio pagou a última parcela de um acordo na segunda, dia 1º. O prazo do credor é de três dias úteis.
 
-[warm, curious voice] Multiplique cada mudança pelo peso inicial daquele grupo. Depois some os dois efeitos.
+[warm, curious voice] A frase A tem apoio nos dados do exemplo. Conte a terça, a quarta e a quinta.
 
-[warm, curious voice] Calcule a mudança de cada grupo em reais, sobre o valor de antes.
+[warm, curious voice] Marquei a B para conferir. O recibo é a prova. Ele precisa guardar.
 
-[warm, curious voice] Vou mudar a composição da cesta sem alterar os reajustes.
+[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. Essa obrigação é de quem recebeu o dinheiro. Agora é a sua vez, com o seu caso.
 
-[warm, curious voice] Alimentos agora representam 10%. O restante é transporte.
+[warm, curious voice] O prazo termina na segunda-feira, dia 10.
 
-[warm, curious voice] Aumentei o peso dos alimentos para 20%. O reajuste da comida influencia mais o resultado.
+[warm, curious voice] O recibo de quitação prova que ela pagou.
 
-[warm, curious voice] Voltei a 10%. Os dois pesos precisam somar 100%. Agora é a sua vez.
+[warm, curious voice] Helena precisa pagar uma taxa para tirar o nome.
 
-[warm, curious voice] Peso dos alimentos. 0%.
+[warm, curious voice] Reajuste, vistoria e multa do aluguel
 
-[warm, curious voice] Variação da cesta · 0%
+[warm, curious voice] O contrato diz o valor, o prazo e o índice do reajuste. Reajuste é a mudança do valor, uma vez por ano. A vistoria registra como o imóvel estava na entrada e na saída.
 
-[warm, curious voice] Novo custo · R$ 2.500
+[warm, curious voice] Vistoria · Registra como o imóvel estava. Reajuste · Muda o valor uma vez por ano. Multa · Preço de sair antes do prazo
 
-[warm, curious voice] Variação da cesta · -10%
+[warm, curious voice] Compare o que a vistoria de entrada mostra com o que o dono cobra.
 
-[warm, curious voice] Novo custo · R$ 2.250
+[warm, curious voice] Leia o primeiro bilhete. Helena quer devolver a chave no mês 20 de um contrato de 30.
 
-[warm, curious voice] Com comida subindo 20% e transporte caindo 10%, qual a variação da cesta se os pesos forem iguais?
+[warm, curious voice] Para mostrar o gesto, escolhi a ficha Vistoria. Ainda não é uma resposta.
 
-[warm, curious voice] Alta de 5%
+[warm, curious voice] Helena quer devolver a chave no mês 20 de um contrato de 30.
 
-[warm, curious voice] Alta de 10%
+[warm, curious voice] As fotos mostram um risco na parede antes da mudança.
 
-[warm, curious voice] O gasto com alimentos subiu R$ 300 e o transporte caiu R$ 100. A cesta foi de R$ 2.500 para R$ 2.700.
+[warm, curious voice] O aluguel sobe em agosto, pelo índice escrito no contrato.
 
-[warm, curious voice] A cesta subiu R$ 200. Divida isso pelos R$ 2.500 de antes.
+[warm, curious voice] Reajuste. Muda o valor uma vez por ano
 
-[warm, curious voice] Exemplo de treino · Júlio gasta R$ 60 com transporte e R$ 40 com lazer. Só o lazer subiu 10%.
+[warm, curious voice] Multa. Preço de sair antes do prazo
 
-[warm, curious voice] Um exemplo separado, que não é o seu caso. Júlio gasta R$ 60 com transporte e R$ 40 com lazer. Só o lazer subiu 10%.
+[warm, curious voice] Vistoria. Registra como o imóvel estava
 
-[warm, curious voice] A frase A tem apoio nos dados do exemplo. 10% de R$ 40 são R$ 4.
+[warm, curious voice] Observe a primeira situação. O aluguel iria para R$ 1.296.
 
-[warm, curious voice] Marquei a B para conferir. Subiu R$ 4 em R$ 100.
+[warm, curious voice] Coloquei a ficha IPCA na primeira linha. Agora vou trocar pela outra.
 
-[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. R$ 104 são 4% a mais que R$ 100. Agora é a sua vez, com o seu caso.
+[warm, curious voice] Agora está a ficha IGP-M. Para trocar, toque na outra ficha.
 
-[warm, curious voice] A média simples dos percentuais dá a variação do total.
+[warm, curious voice] Voltei à ficha IPCA só para mostrar o gesto. Agora decida você as duas linhas.
 
-[warm, curious voice] A moradia passa a custar R$ 90 a mais.
+[warm, curious voice] IPCA. Alta de 5%
 
-[warm, curious voice] O total vai para R$ 2.070.
+[warm, curious voice] IGP-M. Alta de 8%
 
-[warm, curious voice] O recurso chega a tempo?
+[warm, curious voice] O aluguel iria para R$ 1.296.
 
-[warm, curious voice] Carência é o período de espera antes de poder retirar o dinheiro.
+[warm, curious voice] O aluguel vai para R$ 1.260.
 
-[warm, curious voice] Some o tempo de crédito à carência. Compare o resultado com a data do uso.
+[warm, curious voice] O dono pode escolher o índice na hora do reajuste?
 
-[warm, curious voice] Junte a carência ao tempo de liberação e compare com a data do pagamento.
+[warm, curious voice] 8% de R$ 1.200 são R$ 96, e 5% são R$ 60. O contrato escolheu o IPCA.
 
-[warm, curious voice] Vou conferir a data do crédito e o prazo de uso.
+[warm, curious voice] Compare com os R$ 1.260 certos. Depois conte os 12 meses.
 
-[warm, curious voice] Defini um mês de carência. Veja quando o valor entra na conta.
+[warm, curious voice] Exemplo de treino · A vistoria de entrada mostra uma torneira nova. Na saída, a torneira está quebrada.
 
-[warm, curious voice] Com dois meses de carência, o crédito também chega um mês mais tarde.
+[warm, curious voice] Um exemplo separado, que não é o seu caso. A vistoria de entrada mostra uma torneira nova. Na saída, a torneira está quebrada.
 
-[warm, curious voice] Voltei a um mês. Confira o tempo adicional até o dinheiro ficar disponível. Agora é a sua vez.
+[warm, curious voice] A frase A tem apoio nos dados do exemplo. As duas vistorias mostram coisas diferentes.
 
-[warm, curious voice] Carência em meses. 0.
+[warm, curious voice] Marquei a B para conferir. A vistoria de entrada mostra uma torneira nova.
 
-[warm, curious voice] Crédito · hoje
+[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. É assim que se vê o que mudou. Agora é a sua vez, com o seu caso.
 
-[warm, curious voice] Antes da data
+[warm, curious voice] O risco já existia quando Helena chegou.
 
-[warm, curious voice] Crédito · fim do mês 1
+[warm, curious voice] A vistoria serve de prova para os dois lados.
 
-[warm, curious voice] O uso é no fim do mês 5 e o crédito leva mais um mês depois da carência. Uma carência de 5 meses atende?
+[warm, curious voice] Quem aluga paga qualquer conserto na saída.
 
-[warm, curious voice] Atende
+[warm, curious voice] O que se recebe ao sair do emprego
 
-[warm, curious voice] Não atende
+[warm, curious voice] Rescisão é o fim do contrato de trabalho. O que a pessoa recebe muda com o motivo. Sem justa causa quer dizer que a empresa demitiu sem uma falta grave da pessoa.
 
-[warm, curious voice] O crédito ocorre no fim do mês 5.
+[warm, curious voice] Saldo de salário · Dias já trabalhados. Aviso prévio · Avisar antes de sair. Multa do FGTS · 40% sobre os depósitos
 
-[warm, curious voice] Ponha em ordem: o começo e o fim do mês 5.
+[warm, curious voice] Conte 10 dias corridos depois do fim do contrato. Sábado e domingo entram.
 
-[warm, curious voice] Exemplo de treino · Helena tem uma conta no dia 10. Um pagamento chega no dia 8 e outro, maior, no dia 12.
+[warm, curious voice] Leia o primeiro bilhete. São os 12 dias de maio que ele trabalhou.
 
-[warm, curious voice] Um exemplo separado, que não é o seu caso. Helena tem uma conta no dia 10. Um pagamento chega no dia 8 e outro, maior, no dia 12.
+[warm, curious voice] Para mostrar o gesto, escolhi a ficha Aviso prévio. Ainda não é uma resposta.
 
-[warm, curious voice] A frase A tem apoio nos dados do exemplo. Vem dois dias antes da conta.
+[warm, curious voice] São os 12 dias de maio que ele trabalhou.
 
-[warm, curious voice] Marquei a B para conferir. Ele chega dois dias depois.
+[warm, curious voice] A empresa paga este valor quando demite sem justa causa.
 
-[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. Ele não paga a conta do dia 10. Agora é a sua vez, com o seu caso.
+[warm, curious voice] Quem decide sair conta à empresa 30 dias antes.
 
-[warm, curious voice] A carência acaba antes do pagamento.
+[warm, curious voice] Aviso prévio. Avisar antes de sair
 
-[warm, curious voice] O dinheiro só chega no mês 7.
+[warm, curious voice] Multa do FGTS. 40% sobre os depósitos
 
-[warm, curious voice] Acabar a carência já garante o pagamento no prazo.
+[warm, curious voice] Saldo de salário. Dias já trabalhados
 
-[warm, curious voice] O preço que aparece e o total
+[warm, curious voice] Observe a primeira situação. O FGTS fica guardado, e não há multa.
 
-[warm, curious voice] Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.
+[warm, curious voice] Coloquei a ficha Foi demitida na primeira linha. Agora vou trocar pela outra.
 
-[warm, curious voice] Quanto sobra de cada peça depois da limpeza? Só depois conte as peças.
+[warm, curious voice] Agora está a ficha Pediu para sair. Para trocar, toque na outra ficha.
 
-[warm, curious voice] Vou montar dois pedidos separados. Observe o peso útil de cada um.
+[warm, curious voice] Voltei à ficha Foi demitida só para mostrar o gesto. Agora decida você as duas linhas.
 
-[warm, curious voice] Coloquei um pacote no pedido A. O pedido B continua vazio.
+[warm, curious voice] Foi demitida. Sem justa causa
 
-[warm, curious voice] Agora cada pedido tem um pacote. Compare as quantidades aproveitáveis.
+[warm, curious voice] Pediu para sair. A decisão foi dela
 
-[warm, curious voice] Retirei o pacote B. O pedido A ficou como estava. Agora é a sua vez.
+[warm, curious voice] O FGTS fica guardado, e não há multa.
 
-[warm, curious voice] Cada pedido deve atingir 1.500 g sozinho.
+[warm, curious voice] Ela saca o FGTS e recebe R$ 4.000 de multa.
 
-[warm, curious voice] A traz 750 g por R$ 72. B traz 1 kg por R$ 90. Os dois pedidos atendem à meta de 1.500 g.
+[warm, curious voice] Quem pede para sair perde o décimo terceiro dos meses trabalhados?
 
-[warm, curious voice] 750 g são três partes de 250 g. Um quilo tem quatro dessas partes.
+[warm, curious voice] Perde
 
-[warm, curious voice] Peso útil por pacote · A 675 g  /  B 800 g
+[warm, curious voice] Não perde
 
-[warm, curious voice] Dois pacotes de A rendem 675 g úteis cada. Eles atendem a um pedido de 1.600 g?
+[warm, curious voice] Na demissão sem justa causa, a multa é de 40% de R$ 10.000. Quem pede para sair deixa o FGTS guardado.
 
-[warm, curious voice] Faltam 250 g
+[warm, curious voice] Separe o que ela já ganhou trabalhando do que protege quem foi demitido.
 
-[warm, curious voice] Sobram 250 g
+[warm, curious voice] Exemplo de treino · Uma pessoa tem R$ 5.000 no FGTS e foi demitida sem justa causa. A multa é de 40%.
 
-[warm, curious voice] Para 1.600 g úteis, A custa R$ 240 e B custa R$ 228 com frete.
+[warm, curious voice] Um exemplo separado, que não é o seu caso. Uma pessoa tem R$ 5.000 no FGTS e foi demitida sem justa causa. A multa é de 40%.
 
-[warm, curious voice] Some R$ 18 ao total de B. O frete entra uma vez por pedido.
+[warm, curious voice] A frase A tem apoio nos dados do exemplo. 40% de R$ 5.000 são R$ 2.000.
 
-[warm, curious voice] Exemplo de treino · Júlio precisa de 8 copos. Cada pacote traz 5, e um vem quebrado. O pacote custa R$ 10, e o frete, R$ 6.
+[warm, curious voice] Marquei a B para conferir. Quem paga é a empresa, por fora.
 
-[warm, curious voice] Um exemplo separado, que não é o seu caso. Júlio precisa de 8 copos. Cada pacote traz 5, e um vem quebrado. O pacote custa R$ 10, e o frete, R$ 6.
+[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. R$ 5.000 mais R$ 2.000 dá R$ 7.000. Agora é a sua vez, com o seu caso.
 
-[warm, curious voice] A frase A tem apoio nos dados do exemplo. 5 menos 1 dá 4.
+[warm, curious voice] A empresa pode pagar só no fim do mês.
 
-[warm, curious voice] Marquei a B para conferir. São 4 copos bons, e ele precisa de 8.
+[warm, curious voice] O dinheiro precisa chegar até 20 de junho.
 
-[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. 2 vezes R$ 10 dá R$ 20. Mais R$ 6, são R$ 26. Agora é a sua vez, com o seu caso.
+[warm, curious voice] Júlio pode pedir o seguro-desemprego.
 
-[warm, curious voice] Duas peças dão 2,4 kg de carne limpa.
+[warm, curious voice] Conferir um boleto antes de pagar
 
-[warm, curious voice] A entrega é cobrada por peça.
+[warm, curious voice] Beneficiário é quem recebe o dinheiro do boleto. O aplicativo do banco mostra esse nome antes de você confirmar. Um boleto falso copia a aparência, mas manda o dinheiro para outra conta.
 
-[warm, curious voice] O pedido completo custa R$ 160.
+[warm, curious voice] Beneficiário · Quem recebe o dinheiro. Linha digitável · Os números do pagamento. Vencimento · Último dia sem multa
+
+[warm, curious voice] Compare o nome e o CNPJ da tela com os do contrato. CNPJ é o número de registro da empresa.
+
+[warm, curious voice] Leia o primeiro bilhete. São 47 números que o aplicativo usa para achar a cobrança.
+
+[warm, curious voice] Para mostrar o gesto, escolhi a ficha Vencimento. Ainda não é uma resposta.
+
+[warm, curious voice] São 47 números que o aplicativo usa para achar a cobrança.
+
+[warm, curious voice] Na tela aparecem o nome Faculdade Serra e um CNPJ.
+
+[warm, curious voice] Depois do dia 10, a mensalidade fica mais cara.
+
+[warm, curious voice] Linha digitável. Os números do pagamento
+
+[warm, curious voice] Vencimento. Último dia sem multa
+
+[warm, curious voice] Beneficiário. Quem recebe o dinheiro
+
+[warm, curious voice] Observe a primeira situação. O dinheiro iria para a conta errada.
+
+[warm, curious voice] Coloquei a ficha Boleto A na primeira linha. Agora vou trocar pela outra.
+
+[warm, curious voice] Agora está a ficha Boleto B. Para trocar, toque na outra ficha.
+
+[warm, curious voice] Voltei à ficha Boleto A só para mostrar o gesto. Agora decida você as duas linhas.
+
+[warm, curious voice] Boleto A. Recebe a Faculdade Serra
+
+[warm, curious voice] Boleto B. Recebe uma pessoa física
+
+[warm, curious voice] O dinheiro iria para a conta errada.
+
+[warm, curious voice] O nome é o mesmo do contrato.
+
+[warm, curious voice] O logotipo da faculdade prova que o boleto é verdadeiro?
+
+[warm, curious voice] Prova
+
+[warm, curious voice] Não prova
+
+[warm, curious voice] O valor é igual nos dois boletos. O nome de quem recebe mostra qual é o certo.
+
+[warm, curious voice] Quanto antes o banco souber, maior a chance de parar o dinheiro.
+
+[warm, curious voice] Exemplo de treino · Júlio paga a escola de inglês pelo aplicativo. O banco mostra o mesmo nome e o mesmo CNPJ do contrato.
+
+[warm, curious voice] Um exemplo separado, que não é o seu caso. Júlio paga a escola de inglês pelo aplicativo. O banco mostra o mesmo nome e o mesmo CNPJ do contrato.
+
+[warm, curious voice] A frase A tem apoio nos dados do exemplo. É o primeiro dado que ele confere.
+
+[warm, curious voice] Marquei a B para conferir. Vale para qualquer valor.
+
+[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. Nome e número conferem juntos. Agora é a sua vez, com o seu caso.
+
+[warm, curious voice] O CNPJ diferente é um sinal de alerta.
+
+[warm, curious voice] O valor igual mostra que o boleto é da empresa.
+
+[warm, curious voice] A data mudou sem explicação.
 
 [warm, curious voice] Emprestar ou participar?
 
@@ -3823,8 +3897,6 @@
 [warm, curious voice] R$ 900. R$ 1.200 menos R$ 300 dá R$ 900. A devolução faz parte do dinheiro voltar para Helena.
 
 [warm, curious voice] A oficina devolveu R$ 300 de uma peça que não usou. Quanto saiu, no fim, da conta de Helena?
-
-[warm, curious voice] R$ 900.
 
 [warm, curious voice] R$ 1.500.
 
@@ -4010,6 +4082,8 @@
 
 [warm, curious voice] 25%.
 
+[warm, curious voice] 20%.
+
 [warm, curious voice] 30%.
 
 [warm, curious voice] Júlio pegou R$ 2.000 emprestados numa financeira, a juros simples neste exemplo. A taxa mensal incide sempre sobre o valor inicial.
@@ -4075,8 +4149,6 @@
 [warm, curious voice] Sobre qual valor os juros do terceiro mês serão calculados?
 
 [warm, curious voice] R$ 1.210.
-
-[warm, curious voice] R$ 1.200.
 
 [warm, curious voice] À vista, a geladeira custa R$ 2.400. A loja oferece 4 parcelas iguais, sem entrada ou taxas extras.
 
@@ -4542,6 +4614,8 @@
 
 [warm, curious voice] 4%.
 
+[warm, curious voice] 10%.
+
 [warm, curious voice] 14%.
 
 [warm, curious voice] Júlio pode receber hoje R$ 5.000 por um trabalho ou aceitar uma proposta para daqui a um mês. Taxa composta de 5% ao mês, sem custos. Taxa inventada para facilitar a conta.
@@ -4658,63 +4732,77 @@
 
 [warm, curious voice] A Previc.
 
-[warm, curious voice] O contrato do financiamento de Helena e o extrato da aplicação dela citam três siglas. Encontre a função de cada uma.
+[warm, curious voice] Júlio foi contratado em 1º de agosto, com salário de R$ 2.400. Quanto ele recebe de décimo terceiro neste ano, antes dos descontos?
 
-[warm, curious voice] TR · Taxa Referencial. CDI · Referência de juros. IPCA · Índice de preços.
+[warm, curious voice] Marque o salário e conte os meses que valem.
 
-[warm, curious voice] Júlio compara duas aplicações para a reserva. Cada cláusula cita uma referência diferente.
+[warm, curious voice] Conte nos dedos, começando em agosto e terminando em dezembro.
 
-[warm, curious voice] 0,9 vezes 12% dá 10,8%. É um pouco menos que o CDI.
+[warm, curious voice] De agosto a dezembro são 5 meses. Cada mês vale R$ 200, e 5 vezes R$ 200 dá R$ 1.000.
 
-[warm, curious voice] A cláusula A paga 90% do CDI, e o CDI vale 12%. Quanto ela paga?
+[warm, curious voice] Helena foi contratada em 20 de março, com salário de R$ 3.000. Um mês só conta com 15 dias ou mais de trabalho. Quanto é o décimo terceiro dela?
 
-[warm, curious voice] 12%.
+[warm, curious voice] Marque o salário e conte só os meses que valem.
 
-[warm, curious voice] 10,8%.
+[warm, curious voice] Quantos dias Helena trabalhou em março? Decida se esse mês conta.
 
-[warm, curious voice] Multiplicar uma taxa positiva por 0,9 diminui o valor.
+[warm, curious voice] De 10 a 31 de março são 22 dias, e o mês passa a contar. São 10 meses de R$ 250.
 
-[warm, curious voice] O financiamento de Helena é corrigido pela TR, mais juros de 8% ao ano. Um site calculou a parcela com o IPCA no lugar da TR.
+[warm, curious voice] E se Helena tivesse começado em 10 de março?
 
-[warm, curious voice] A TR do período e os juros do contrato. O contrato usa a TR mais juros de 8% ao ano. As duas partes entram na conta, e o IPCA fica de fora.
+[warm, curious voice] Seriam 10 meses, e ela receberia R$ 2.500.
 
-[warm, curious voice] O que Helena deve conferir para refazer a conta?
+[warm, curious voice] Seriam 9 meses, e ela receberia R$ 2.250.
 
-[warm, curious voice] O IPCA do período e os juros do contrato.
+[warm, curious voice] Seriam 12 meses, e ela receberia R$ 3.000.
 
-[warm, curious voice] Só a TR do período.
+[warm, curious voice] De 20 a 31 de março são 12 dias. Faltam 3 para o mês contar.
 
-[warm, curious voice] A TR do período e os juros do contrato.
+[warm, curious voice] O décimo terceiro de Helena é de R$ 3.000. Ela recebeu R$ 1.500 em novembro e R$ 1.251,40 em dezembro.
 
-[warm, curious voice] Helena pôs a primeira parte da reserva na poupança em 15 de julho e deixou o valor lá por um mês.
+[warm, curious voice] O desconto do INSS sai todo na segunda. A primeira parcela é um adiantamento e vem sem desconto. Por isso, conte com menos dinheiro em dezembro.
 
-[warm, curious voice] Depósito · Entrada inicial. Aniversário · Crédito mensal. Acesso · Possibilidade de saque.
+[warm, curious voice] Por que os R$ 248,60 não saíram também da primeira parcela?
 
-[warm, curious voice] Helena pensa em sacar todo o depósito de 15 de julho em uma de duas datas. Não houve outras movimentações.
+[warm, curious voice] A primeira parcela é um presente da empresa.
 
-[warm, curious voice] Dá para sacar em qualquer dia, mas o rendimento só entra quando o depósito completa mais um mês. Quem saca antes perde o ciclo em curso.
+[warm, curious voice] O desconto do INSS sai todo na segunda.
 
-[warm, curious voice] A poupança de Helena permite saque a qualquer hora. Então o rendimento entra todo dia?
+[warm, curious voice] O INSS só cobra de quem ganha mais de R$ 3.000.
 
-[warm, curious voice] Não. O crédito segue o aniversário.
+[warm, curious voice] Júlio abriu um MEI para consertar computadores. Todo mês, ele paga um boleto chamado DAS. Ligue cada pedaço do boleto ao nome.
 
-[warm, curious voice] Sim, cada dia tem um crédito.
+[warm, curious voice] Um pedaço protege Júlio no futuro. Os outros dois são impostos e mudam com o tipo de trabalho.
 
-[warm, curious voice] Sim, se ela sacar tudo.
+[warm, curious voice] INSS · Dá direito à aposentadoria. ISS · Imposto de quem presta serviço. ICMS · Imposto de quem vende produto.
 
-[warm, curious voice] O aniversário de 15 de agosto ainda não tinha chegado.
+[warm, curious voice] O INSS do MEI é de R$ 81,05 por mês em 2026. Serviço soma R$ 5 e comércio soma R$ 1. Ligue cada boleto à atividade.
 
-[warm, curious voice] Júlio pôs na poupança, em 12 de setembro, o que sobrou do salário. Ele sacou tudo em 11 de outubro.
+[warm, curious voice] Some o INSS com o imposto de cada atividade.
 
-[warm, curious voice] 12 de outubro. O depósito foi em 12 de setembro. Um mês depois é um dia após o saque. Por isso o rendimento não entrou.
+[warm, curious voice] R$ 81,05 mais R$ 5 e mais R$ 1 dá R$ 87,05. Com as duas atividades, o boleto continua sendo um só.
 
-[warm, curious voice] Para receber o primeiro rendimento, até que dia Júlio deveria ter esperado?
+[warm, curious voice] Júlio vai consertar computadores e também vender peças. Quanto fica o boleto dele?
 
-[warm, curious voice] 30 de setembro.
+[warm, curious voice] R$ 168,10.
 
-[warm, curious voice] 12 de outubro.
+[warm, curious voice] R$ 82,05.
 
-[warm, curious voice] 11 de outubro.
+[warm, curious voice] R$ 87,05.
+
+[warm, curious voice] O valor é fixo e vence todo dia 20, com venda ou sem venda.
+
+[warm, curious voice] Em 2026, o MEI pode faturar até R$ 81 mil no ano. De janeiro a setembro, a loja de Helena faturou R$ 63 mil.
+
+[warm, curious voice] R$ 18 mil. R$ 81 mil menos R$ 63 mil dá R$ 18 mil, ou R$ 6 mil por mês. Quem percebe isso em setembro ainda tem tempo de se preparar.
+
+[warm, curious voice] Quanto a loja ainda pode faturar de outubro a dezembro sem passar do limite?
+
+[warm, curious voice] R$ 18 mil.
+
+[warm, curious voice] R$ 21 mil.
+
+[warm, curious voice] R$ 81 mil.
 
 [warm, curious voice] Helena guarda a reserva e a aposentadoria em três títulos do Tesouro. Relacione as pistas do extrato dela.
 
@@ -5012,35 +5100,43 @@
 
 [warm, curious voice] 11%.
 
-[warm, curious voice] Júlio tem R$ 160 mil em CDB elegível num grupo de bancos. O teto ordinário é de R$ 250 mil por grupo e o limite global está livre.
+[warm, curious voice] Helena recebe R$ 2.000 por mês, depois dos descontos. As parcelas do consignado podem usar até 35% disso. Qual é a maior parcela que cabe?
 
-[warm, curious voice] Ajuste o segundo CDB do mesmo grupo ao maior valor integralmente coberto no caso.
+[warm, curious voice] Marque a renda e procure a maior parcela que cabe na margem.
 
-[warm, curious voice] O teto ordinário do FGC considera a soma por titular e grupo de bancos.
+[warm, curious voice] 10% de R$ 2.000 são R$ 200. Monte 35% com pedaços de 10% e de 5%.
 
-[warm, curious voice] Júlio tem R$ 160 mil em CDB elegível no grupo. Teto ordinário de R$ 250 mil. Restam R$ 180 mil do limite global de quatro anos.
+[warm, curious voice] 35% de R$ 2.000 são R$ 700. É o máximo que o banco pode descontar do salário por mês.
 
-[warm, curious voice] R$ 1.000 mil menos R$ 180 mil dá R$ 820 mil. O teto global soma tudo o que o FGC pagou à mesma pessoa em quatro anos.
+[warm, curious voice] Júlio recebe R$ 2.800 por mês, depois dos descontos, e já paga R$ 380 de um consignado. A margem é de 35%. Qual é a maior parcela nova que cabe?
 
-[warm, curious voice] O teto global é de R$ 1 milhão e só restam R$ 180 mil. Quanto já foi usado nesses quatro anos?
+[warm, curious voice] Marque a renda e procure a maior parcela nova que cabe.
 
-[warm, curious voice] R$ 70 mil.
+[warm, curious voice] Ache a margem inteira. A parcela antiga já ocupa um pedaço dela.
 
-[warm, curious voice] R$ 820 mil.
+[warm, curious voice] R$ 380 mais R$ 600 dá R$ 980 de parcelas. R$ 2.800 menos R$ 980 deixa R$ 1.820 para viver o mês.
 
-[warm, curious voice] R$ 750 mil.
+[warm, curious voice] Com as duas parcelas, quanto sobra da renda de Júlio por mês?
 
-[warm, curious voice] Os dois limites se aplicam ao mesmo tempo. Vale o menor valor disponível.
+[warm, curious voice] R$ 2.200.
 
-[warm, curious voice] O CPF de Helena tem R$ 180 mil em CDB e R$ 120 mil em LCA elegíveis do mesmo grupo de bancos. O teto ordinário é R$ 250 mil e o limite global está livre.
+[warm, curious voice] R$ 1.820.
 
-[warm, curious voice] R$ 220 mil. Vale o menor dos três valores. O teto do grupo permite mais, mas do limite global só resta isso.
+[warm, curious voice] R$ 2.420.
 
-[warm, curious voice] Se restarem só R$ 220 mil do limite global, qual é o máximo coberto?
+[warm, curious voice] A margem é uma só. As parcelas antigas e as novas dividem o mesmo espaço.
 
-[warm, curious voice] R$ 300 mil.
+[warm, curious voice] Helena tem carteira assinada. O banco oferece R$ 7.200 no consignado, em 36 parcelas de R$ 300.
 
-[warm, curious voice] R$ 220 mil.
+[warm, curious voice] Desistir em até 7 dias e devolver o dinheiro. Depois desse prazo, o contrato continua valendo, mesmo que ela troque de emprego.
+
+[warm, curious voice] Helena assinou o contrato ontem e se arrependeu. O que ela pode fazer?
+
+[warm, curious voice] Ficar com o dinheiro e cancelar as parcelas.
+
+[warm, curious voice] Esperar a última parcela para desistir.
+
+[warm, curious voice] Desistir em até 7 dias e devolver o dinheiro.
 
 [warm, curious voice] Júlio recebe R$ 3.600 de salário líquido. As despesas fixas do mês somam R$ 2.250.
 
@@ -5068,131 +5164,137 @@
 
 [warm, curious voice] R$ 140.
 
-[warm, curious voice] Helena simula os R$ 5.000 da reserva de emergência a 1% ao mês, sem custos ou aportes.
+[warm, curious voice] Helena deve R$ 4.000 a um banco e está fechando um acordo. Ligue cada papel ao que ele faz.
 
-[warm, curious voice] Avance até atingir R$ 5.200 em juros simples.
+[warm, curious voice] Pense na ordem. Um papel vem antes de assinar, outro na hora e outro no fim.
 
-[warm, curious voice] Em juros simples, cada mês rende R$ 50. Nos compostos, a base cresce.
+[warm, curious voice] Proposta · Diz quanto e como pagar. Contrato do acordo · Troca a dívida antiga pela nova. Recibo de quitação · Prova que a dívida acabou.
 
-[warm, curious voice] Helena compara os dois regimes para os R$ 5.000 da reserva, a 1% ao mês, sem custos ou aportes.
+[warm, curious voice] Helena deve R$ 4.000. Ela tem R$ 1.000 guardados e sobram R$ 300 por mês. O banco oferece dois acordos.
 
-[warm, curious voice] Busque o primeiro mês com diferença de pelo menos R$ 7,50 entre os regimes.
+[warm, curious voice] Compare cada proposta com os R$ 1.000 guardados e com os R$ 300 do mês.
 
-[warm, curious voice] 1% de R$ 5.000 são R$ 50. Nos simples, todo mês rende isso. Nos compostos, a base cresce com os juros já ganhos.
+[warm, curious voice] A parcela de R$ 250 cabe e deixa R$ 50 de folga por mês. A de R$ 340 passa do que sobra. Se o acordo cai, a dívida antiga volta.
 
-[warm, curious voice] Os saldos ficaram em R$ 5.300 e R$ 5.307,60. O que explica a diferença?
+[warm, curious voice] Pelo contrato, o acordo cai com duas parcelas atrasadas. O banco também oferece 8 parcelas de R$ 340. O que protege Helena?
 
-[warm, curious voice] Os simples usam uma taxa menor.
+[warm, curious voice] Ficar com a parcela de R$ 250.
 
-[warm, curious voice] Houve um depósito a mais.
+[warm, curious voice] Pegar a de R$ 340 e acabar antes.
 
-[warm, curious voice] Nos compostos, os juros também rendem.
+[warm, curious voice] Pegar a de R$ 340 e pagar quando sobrar.
 
-[warm, curious voice] No primeiro mês a base é igual. No segundo, os juros compostos já incidem sobre R$ 5.050.
+[warm, curious voice] 12 vezes R$ 250 dá R$ 3.000. São R$ 1.000 a menos que a dívida.
 
-[warm, curious voice] Helena pegou R$ 2.500 emprestados e simulou a dívida por dois meses a 2% ao mês, sem pagamentos nem tarifas, nos juros simples e nos compostos.
+[warm, curious voice] Helena quitou o acordo na segunda, dia 3. O credor tem cinco dias úteis para tirar o nome da lista de devedores.
 
-[warm, curious voice] Dos juros sobre os R$ 50 do primeiro mês. 2% de R$ 50 são R$ 1. Nos simples, a base não muda. Nos compostos, os juros do primeiro mês entram nela.
+[warm, curious voice] Mostra o recibo ao credor e pede a correção. A dívida acabou, e quem cobrava precisa avisar a lista. Se não resolver, ela leva o recibo ao Procon.
 
-[warm, curious voice] De onde vem o R$ 1 de diferença?
+[warm, curious voice] No dia 12, o nome dela ainda está na lista. O que Helena faz primeiro?
 
-[warm, curious voice] Dos juros sobre os R$ 50 do primeiro mês.
+[warm, curious voice] Paga a dívida de novo, para garantir.
 
-[warm, curious voice] De um pagamento feito no segundo mês.
+[warm, curious voice] Mostra o recibo ao credor e pede a correção.
 
-[warm, curious voice] De uma taxa maior no segundo mês.
+[warm, curious voice] Contrata alguém que promete limpar o nome.
 
-[warm, curious voice] Os gastos de Helena com comida e transporte somam R$ 2.500 por mês, com quantidades fixas. Alimentos sobem 10%. Transporte fica estável.
+[warm, curious voice] Helena vai alugar um apartamento e lê o contrato antes de assinar. Ligue cada parte ao que ela resolve.
 
-[warm, curious voice] Simule uma cesta com 60% de alimentos. Confira a alta do conjunto.
+[warm, curious voice] Uma parte olha o imóvel, outra olha o valor e outra olha o prazo.
 
-[warm, curious voice] A alta de 10% afeta R$ 1.500 dos R$ 2.500. A cesta fica 6% mais cara.
+[warm, curious voice] Vistoria · Registra como o imóvel estava. Reajuste · Muda o valor uma vez por ano. Multa · Preço de sair antes do prazo.
 
-[warm, curious voice] Os gastos de Helena com comida e transporte somam R$ 2.500, com quantidades fixas. Alimentos sobem 20%. Transporte cai 10%.
+[warm, curious voice] O aluguel de Júlio é de R$ 1.200. O contrato pede reajuste pelo IPCA, que subiu 5%. Outro índice, o IGP-M, subiu 8%.
 
-[warm, curious voice] Descubra qual peso dos alimentos deixa a alta da cesta em 8%.
+[warm, curious voice] Calcule 5% e 8% de R$ 1.200. Some cada um ao aluguel.
 
-[warm, curious voice] R$ 200 dividido por R$ 2.500 dá 0,08, ou seja, 8%. A renda precisa subir o mesmo que a cesta.
+[warm, curious voice] R$ 1.296 menos R$ 1.260 dá R$ 36 por mês. Em 12 meses, são R$ 432. Júlio mostra o contrato e pede o valor certo.
 
-[warm, curious voice] A cesta foi de R$ 2.500 para R$ 2.700. Quanto a renda precisa subir para comprar a mesma cesta?
+[warm, curious voice] O dono cobrou R$ 1.296 por mês, sem avisar. Quanto Júlio pagaria a mais em um ano?
 
-[warm, curious voice] 8%.
+[warm, curious voice] R$ 36.
 
-[warm, curious voice] Metade de 20% menos metade de 10% resulta em 5%.
+[warm, curious voice] R$ 1.152.
 
-[warm, curious voice] Júlio gasta R$ 1.500 com moradia e R$ 500 com transporte por mês. A moradia sobe 6% e a passagem cai 4%. O consumo não muda.
+[warm, curious voice] R$ 432.
 
-[warm, curious voice] R$ 10. 3% de R$ 2.000 são R$ 60, e a verba vai para R$ 2.060. R$ 2.070 menos R$ 2.060 dá R$ 10.
+[warm, curious voice] Vale o índice que está no contrato. Para trocar, os dois precisam concordar.
 
-[warm, curious voice] Os gastos foram para R$ 2.070. Se a verba de R$ 2.000 subir 3%, quanto falta?
+[warm, curious voice] Helena devolveu o apartamento. O dono cobra R$ 600 por um risco na parede, que já estava na vistoria de entrada.
 
-[warm, curious voice] Helena vai pagar a matrícula da pós no fim do mês 3 com o dinheiro de uma aplicação. O crédito ocorre no fim da carência.
+[warm, curious voice] Fotos com data, do dia da mudança. Elas mostram como o imóvel estava no começo. Júlio pode mandar as fotos ao dono logo nos primeiros dias.
 
-[warm, curious voice] Encontre a carência mais longa que ainda atende ao prazo.
+[warm, curious voice] Júlio alugou outro apartamento e não fez vistoria na entrada. O que ainda ajuda como prova?
 
-[warm, curious voice] O último mês possível é o terceiro. Uma rentabilidade maior não recupera um prazo perdido.
+[warm, curious voice] Fotos com data, do dia da mudança.
 
-[warm, curious voice] Helena vai pagar a matrícula da pós no fim do mês 5. O crédito da aplicação demora mais um mês depois da carência.
+[warm, curious voice] O valor do primeiro aluguel.
 
-[warm, curious voice] O começo do mês vem antes do fim. O número do mês é igual, mas a conta vence antes de o dinheiro cair.
+[warm, curious voice] Um recibo do último mês.
 
-[warm, curious voice] O dinheiro chega no fim do mês 5. Se o pagamento mudar para o começo do mês 5, o plano ainda funciona?
+[warm, curious voice] Júlio saiu do emprego e lê a folha da rescisão. Ligue cada linha ao nome.
 
-[warm, curious voice] Não. O dinheiro chega depois.
+[warm, curious voice] Uma linha paga dias de trabalho, outra fala de antecedência e outra só a empresa paga.
 
-[warm, curious voice] Sim. É o mesmo mês.
+[warm, curious voice] Saldo de salário · Dias já trabalhados. Aviso prévio · Avisar antes de sair. Multa do FGTS · 40% sobre os depósitos.
 
-[warm, curious voice] Sim, com uma taxa maior.
+[warm, curious voice] Helena vai deixar o emprego. A empresa já depositou R$ 10.000 no FGTS dela. Ligue cada saída ao que acontece.
 
-[warm, curious voice] O mês de espera para o crédito também conta no prazo.
+[warm, curious voice] Veja quem decidiu a saída. A multa é paga por quem demite.
 
-[warm, curious voice] Helena vai pagar a entrada de um apartamento no fim do mês 6. A carência da aplicação termina no fim do mês 5 e a liberação leva mais dois meses.
+[warm, curious voice] Ela recebe os dias trabalhados, as férias com um terço a mais e o décimo terceiro proporcional. A multa e o seguro-desemprego são de quem foi demitido sem justa causa.
 
-[warm, curious voice] Um mês. 6 menos 5 dá 1. Com esse prazo, o dinheiro chega no fim do mês 6, junto com a entrada.
+[warm, curious voice] Helena pediu para sair. O que ela ainda recebe?
 
-[warm, curious voice] Depois da carência, qual é o maior prazo de liberação que ainda serve?
+[warm, curious voice] Nada, porque a decisão foi dela.
 
-[warm, curious voice] Dois meses.
+[warm, curious voice] Salário dos dias, férias e décimo terceiro.
 
-[warm, curious voice] Um mês.
+[warm, curious voice] Tudo isso e mais o seguro-desemprego.
 
-[warm, curious voice] Três meses.
+[warm, curious voice] O que já foi trabalhado continua sendo pago, nas duas saídas.
 
-[warm, curious voice] Júlio compra castanha-de-caju para a semana. A tem 750 g por R$ 72. B tem 1 kg por R$ 90. Sem frete nem perdas.
+[warm, curious voice] Depois de três anos, Júlio foi demitido sem justa causa em 10 de junho. A empresa tem 10 dias corridos para pagar.
 
-[warm, curious voice] Em cada oferta, use o mínimo de pacotes inteiros para ter pelo menos 1.500 g.
+[warm, curious voice] Três. Três meses custam R$ 7.500, e sobram R$ 1.500. Fazer essa conta no primeiro dia ajuda a planejar a procura por trabalho.
 
-[warm, curious voice] R$ 72 dividido por 3 dá R$ 24 por 250 g. 4 vezes R$ 24 dá R$ 96. O quilo de A é mais caro que o de B, mas dois pacotes de A já bastam e custam menos.
+[warm, curious voice] Júlio recebeu R$ 9.000 e gasta R$ 2.500 por mês. Isso paga quantos meses inteiros?
 
-[warm, curious voice] A oferta A tem 750 g por R$ 72. Quanto custaria 1 kg pelo mesmo preço?
+[warm, curious voice] Dois.
 
-[warm, curious voice] R$ 54.
+[warm, curious voice] Helena vai pagar o boleto da faculdade pelo aplicativo do banco. Ligue cada parte ao que ela mostra.
 
-[warm, curious voice] R$ 96.
+[warm, curious voice] Uma parte diz para quem, outra diz até quando e outra é só para o aplicativo ler.
 
-[warm, curious voice] Parte das castanhas chega quebrada. A custa R$ 72 por 750 g e perde 10%. B custa R$ 90 por 1 kg e perde 20%. Frete por pedido de R$ 24 em A e R$ 48 em B.
+[warm, curious voice] Beneficiário · Quem recebe o dinheiro. Linha digitável · Os números do pagamento. Vencimento · Último dia sem multa.
 
-[warm, curious voice] Em cada oferta, use o mínimo de pacotes inteiros para ter pelo menos 1.600 g úteis.
+[warm, curious voice] Chegaram dois boletos de R$ 380 da faculdade de Helena. Antes de confirmar, o banco mostra quem recebe cada um.
 
-[warm, curious voice] R$ 228 mais R$ 18 dá R$ 246. A outra oferta não mudou de preço e passa a custar menos.
+[warm, curious voice] Leia o nome que o banco mostra em cada boleto.
 
-[warm, curious voice] Para 1.600 g úteis, A custa R$ 240 e B custa R$ 228. Se o frete de B aumentar R$ 18, qual será a melhor compra?
+[warm, curious voice] O banco pode tentar segurar o dinheiro, e o comprovante mostra para onde ele foi. Depois, Helena avisa a faculdade e registra um boletim de ocorrência.
 
-[warm, curious voice] B por R$ 228.
+[warm, curious voice] Helena pagou o boleto B sem olhar. O que ela faz primeiro?
 
-[warm, curious voice] As duas custarão R$ 246.
+[warm, curious voice] Avisa o banco logo e guarda o comprovante.
 
-[warm, curious voice] A por R$ 240.
+[warm, curious voice] Espera a faculdade cobrar de novo.
 
-[warm, curious voice] Dois pacotes fornecem 1.350 g depois das perdas.
+[warm, curious voice] Paga o boleto A e esquece o outro.
 
-[warm, curious voice] Júlio precisa de 2,4 kg de carne limpa para um churrasco. A peça de 1,5 kg custa R$ 75 e perde 20% na limpeza. O açougue cobra R$ 10 de entrega por pedido.
+[warm, curious voice] É fácil copiar um logotipo. O nome de quem recebe aparece na tela do banco.
 
-[warm, curious voice] Três. 2 vezes 0,9 dá 1,8 kg, e ainda falta. 3 vezes 0,9 dá 2,7 kg, que já cobre o churrasco.
+[warm, curious voice] Júlio paga R$ 99 de internet no dia 15. Por mensagem, chegou um boleto de R$ 99, com outro CNPJ, para o dia 5.
 
-[warm, curious voice] Se a perda subir para 40%, quantas peças serão necessárias?
+[warm, curious voice] No aplicativo da empresa de internet. Júlio já conhece esse caminho, e ele não passou por quem mandou a mensagem.
 
-[warm, curious voice] Duas.
+[warm, curious voice] Onde Júlio pega um boleto seguro?
+
+[warm, curious voice] No link que veio na mensagem.
+
+[warm, curious voice] Com a pessoa que mandou a cobrança.
+
+[warm, curious voice] No aplicativo da empresa de internet.
 
 [warm, curious voice] Helena recebeu por e-mail duas ofertas de investimento com o mesmo ganho projetado. Ligue cada trecho à ficha.
 

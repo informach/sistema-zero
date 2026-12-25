@@ -8,7 +8,12 @@
     "slug": "computacao-arquiteto-avancado",
     "title": "Computação • Arquiteto • Avançado",
     "description": "Mostra em Movimento para 13 e 14 anos. Coordene rotas e bilheterias, programe funções, analise dados públicos e proponha melhorias de acesso.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Mostra em Movimento",
+      "invitation": "Rotas, bilheterias e gráficos que tentam convencer. Coordene a mostra inteira.",
+      "label": "Computação · 3 de 3"
+    }
   },
   "activities": [
     {

@@ -8,7 +8,12 @@
     "slug": "matematica-arquiteto-basico",
     "title": "Matemática · Arquiteto · Básico",
     "description": "25 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Atalhos e Armadilhas",
+      "invitation": "Contas que encurtam o caminho e porcentagens que enganam. Aprenda a ver a diferença.",
+      "label": "Matemática · 1 de 3"
+    }
   },
   "activities": [
     {

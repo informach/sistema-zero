@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-arquiteto-basico",
     "title": "Educação financeira • Arquiteto • Básico",
     "description": "48 atividades para investigar escolhas financeiras. Três estrelas por atividade, com demonstrações, caderno e comparação de resultados.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Pra Onde Foi Meu Dinheiro?",
+      "invitation": "Parcelas, oferta relâmpago e taxa escondida. Siga o rastro até o último real.",
+      "label": "Educação financeira · 1 de 3"
+    }
   },
   "activities": [
     {

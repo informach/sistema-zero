@@ -6,6 +6,7 @@ import {
   visionarioAdvancedGames,
   visionarioIntermediateGames,
 } from '@sistemazero/core/activity-games/arquiteto-financas'
+import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import IC from '../vila/icons.json'
 import { advancedChart, advancedStyles, mountSearch } from './arquiteto-avancado'
 import {
@@ -14,7 +15,14 @@ import {
 } from './arquiteto-avancado-calculos'
 import { M, model, num, pct, readData } from './arquiteto-intermediario-calculos'
 import { usarEscalaDoJogo } from './escala-do-dinheiro'
-import { faltaNaMesa, montarFala, painelDoAcerto, pistaDaMesa } from './fala-das-maiores'
+import {
+  faltaNaMesa,
+  manterValoresInteiros,
+  montarFala,
+  painelDoAcerto,
+  paraVoz,
+  pistaDaMesa,
+} from './fala-das-maiores'
 import { realizadorStyles } from './realizador'
 import { mountAdultAdvanced, stylesRA } from './realizador-avancado'
 import { EXPERIMENTOS_RA } from './realizador-avancado-casos'
@@ -226,6 +234,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
           ? advancedStyles
           : '') +
     '</style><div id="surface"><main id="trail" hidden></main><main id="play" hidden></main><dialog id="library"></dialog><div id="notice" role="status" hidden></div></div>'
+  manterValoresInteiros(root, life.signal)
   const frame = root.getElementById('surface')
   const field = host.screen === 'field'
   if (field) frame.classList.add('field')
@@ -469,6 +478,12 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     if (advanced && !vision) mountSearch(d, active, done, { $, ico, games })
     d.showModal()
     d.scrollTop = 0
+  }
+  // O nome do botão da terceira estrela segue o que ele abre: o teste com o controle ou as fontes do caso.
+  function temTeste() {
+    if (!vision || advanced) return Boolean(experiments[n])
+    const teste = experimentVI(n, experiments, bonus, casosDoVisionario)
+    return Boolean(teste && (proof || !evidenceSets[n]))
   }
   function trialTools() {
     const d = $('library'),
@@ -1025,15 +1040,17 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   const $ = (id) => root.getElementById(id),
     ico = (k) => IC[k].replace('<svg', '<svg aria-hidden="true"'),
     pic = (k, cl = '') => `<img alt="" draggable="false" class="pic ${cl}" src="${ART[k]}">`
-  const band = adultAdvanced
-    ? 'Educação Financeira · Realizador · Avançado'
+  const mapa = adultAdvanced
+    ? 'realizador-avancado'
     : realizador
-      ? 'Educação Financeira · Realizador · Intermediário'
+      ? 'realizador-intermediario'
       : visionAdvanced
-        ? 'Educação Financeira · Visionário · Avançado'
+        ? 'visionario-avancado'
         : vision
-          ? 'Educação Financeira · Visionário · Intermediário'
-          : 'Educação Financeira · Arquiteto · ' + (advanced ? 'Avançado' : 'Intermediário')
+          ? 'visionario-intermediario'
+          : 'arquiteto-' + (advanced ? 'avancado' : 'intermediario')
+  /** O nome que a criança lê, com a matéria e a ordem. */
+  const nome = libraryLearnerName('educacao-financeira-' + mapa)
   const groups = [
     [1, 5, advanced ? 'Valor e consumo' : 'Feira e consumo'],
     [6, 5, 'Metas e taxas'],
@@ -1046,8 +1063,8 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     [38, 5, 'Carteiras e limites'],
     [43, 6, 'Laboratórios'],
   ]
-  // O Visionário tem jogos próprios (25/12/2026): as partes do mapa levam o nome dos assuntos dele.
-  const partesDoVisionario = {
+  // O Visionário e o Realizador têm jogos próprios (25/12/2026): as partes do mapa levam o nome dos assuntos.
+  const partesDaFaixa = {
     'visionario-intermediario': [
       'Valor e consumo',
       'Salário, metas e juros',
@@ -1072,8 +1089,32 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       'Cotas, dólar e prazos',
       'Compras, títulos e golpes',
     ],
+    'realizador-intermediario': [
+      'Compras e contas',
+      'Metas e juros',
+      'Crédito e preços',
+      'Poupar e investir',
+      'Ativos e riscos',
+      'Valor, oferta e imposto',
+      'Regras, dívida e prazos',
+      'Emissão e dívida',
+      'Carteiras e rescisão',
+      'INSS, Pix e aluguel',
+    ],
+    'realizador-avancado': [
+      'Valor e consumo',
+      'Metas e taxas',
+      'Crédito e preços',
+      'Poupar e investir',
+      'Ativos e riscos',
+      'Valor e decisão',
+      'Dívidas, regras e prazos',
+      'Proteção e aposentadoria',
+      'Carteiras e MEI',
+      'Previdência, INSS e crédito',
+    ],
   }[host.tier]
-  partesDoVisionario?.forEach((nome, i) => {
+  partesDaFaixa?.forEach((nome, i) => {
     groups[i][2] = nome
   })
   const pages = ['Fundamentos', 'Aplicações'],
@@ -1363,7 +1404,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
         Math.max(4500, demoText().length * 85),
       )
     audioUI(true)
-    host.speak([texts].flat().filter(Boolean))
+    host.speak([texts].flat().filter(Boolean).map(paraVoz))
   }
   const jump = (j) => groups.findIndex(([a, c]) => j >= a && j < a + c) % 5
   function menu(t = tab) {
@@ -1386,7 +1427,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       total = Object.keys(book.done).length,
       ix = resume(focus)
     $('trail').innerHTML =
-      `<div class="mapTop">${btn('map', ico('ArrowLeft'), 'exitMap', title(host.exitLabel ?? 'Voltar às bibliotecas'))}<div><strong>${band}</strong><h1>Mapa de atividades</h1></div>
+      `<div class="mapTop">${btn('map', ico('ArrowLeft'), 'exitMap', title(host.exitLabel ?? 'Voltar às bibliotecas'))}<div><strong>${nome.label}</strong><h1>${nome.title}</h1></div>
  ${btn(suggestion?.action ?? 'enter:' + focus, pic('ztalk') + '<span>' + (count(focus) === 3 ? 'Rever' : suggestion || book.draft[focus + '-' + ix] || count(focus) ? 'Continuar' : 'Começar') + ' · ' + focus + '<br><b>' + DATA[focus - 1][0] + '</b></span>' + ico('ArrowRight'), '', 'id="goMap"')}
  <button class="score" data-do="summaryMap" title="Meu percurso" aria-label="${total} / 144 estrelas · Meu percurso"><span>★</span> ${total} / 144 <span class="down">⌄</span></button>
  ${btn('listen', ico('Volume2') + '<span>Ouvir</span>', 'mapAudio', title('Ouvir o mapa'))}</div>
@@ -2337,7 +2378,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       scroll = $('play').scrollTop
     $('play').innerHTML = `<div class="top">
  ${btn('map', ico('ArrowLeft'), '', title('Voltar ao mapa') + ' id="back"')}
- <div class="identity"><span id="no">${n}</span><div class="labels"><span class="libraryName">${band}</span><h1>${name}</h1></div></div>
+ <div class="identity"><span id="no">${n}</span><div class="labels"><span class="libraryName">${nome.title}</span><h1>${name}</h1></div></div>
  <div id="progress"><div class="stars">${range3.map((i) => (i ? '<i></i>' : '') + btn('level:' + i, ico('Star'), (won(n, i) ? 'won ' : '') + (i === r ? 'current' : ''), title('Estrela ' + (i + 1) + ' · ' + levels[i] + (won(n, i) ? ' · conquistada' : '')) + (i === r ? ' aria-current="step"' : ''))).join('')}</div></div>
  ${btn('adult', ico(realizador ? 'CircleHelp' : 'Users'), '', title(realizador ? 'Como praticar' : 'Para a família') + ' id="adultButton"')}${btn('listen', ico('Volume2') + '<span>Ouvir</span>', '', title('Ouvir a atividade') + ' id="audio"')}</div>
  <div class="talk">${btn('prompt', pic(wonNow ? 'zwin' : tone === 'warn' ? 'zlook' : 'ztalk'), '', title('Ouvir a missão'))}<div id="speech" class="${tone}" aria-live="off">${demo ? '<span>' + (innerWidth < 741 ? demoText() : m.q) + '</span>' : fala.balao()}${btn('voice', ico('Volume2'), '', title('Ouvir o Zappy') + ' id="readagain"')}</div></div>
@@ -2435,7 +2476,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
         'beforeend',
         btn(
           'tryIt',
-          ico('Search') + (experiments[n] ? ' Testar mudança' : ' Investigar o caso'),
+          ico('Search') + (temTeste() ? ' Testar mudança' : ' Investigar o caso'),
           'example examine',
         ),
       )
@@ -2481,7 +2522,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
         'beforeend',
         btn(
           'tryIt',
-          ico('Search') + (experiments[n] ? ' Testar mudança' : ' Investigar o caso'),
+          ico('Search') + (temTeste() ? ' Testar mudança' : ' Investigar o caso'),
           'example examine',
         ),
       )

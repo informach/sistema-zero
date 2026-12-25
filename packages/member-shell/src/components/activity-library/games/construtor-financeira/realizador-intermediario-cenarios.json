@@ -259,10 +259,14 @@
     "h": "O chip continua sendo pago uma vez. Some só as mensalidades cobradas e compare com B."
   },
   {
-    "ask": "Se o saldo final fosse R$ 2.710 e o campo pedisse a taxa de ganho do período, o que preencher?",
-    "opts": ["8,4%.", "R$ 210.", "108,4%."],
-    "explain": "8,4%.",
-    "h": "A taxa compara o ganho com o que foi aplicado no começo. Qual valor fica embaixo na divisão?"
+    "ask": "Se a renda de Júlio fosse de R$ 30.000, qual modelo descontaria mais?",
+    "opts": [
+      "O completo, com R$ 7.561,50.",
+      "O simplificado, com R$ 10.000.",
+      "Os dois descontariam o mesmo."
+    ],
+    "explain": "O completo, com R$ 7.561,50.",
+    "h": "Refaça os 20% com a renda nova."
   },
   {
     "ask": "Se a apostila trocasse o fundo de pensão por um plano de previdência aberta vendido por uma seguradora, que órgão caberia?",
@@ -288,14 +292,10 @@
     "h": "A regra cita uma referência e uma parte fixa. Qual das duas muda e precisa ser consultada?"
   },
   {
-    "ask": "Se Júlio tivesse esperado até o dia 16 para sacar, o que mudaria no ciclo?",
-    "opts": [
-      "Os R$ 2.000 também completariam o ciclo do dia 15.",
-      "O banco cobraria uma multa pelo atraso.",
-      "O rendimento do mês anterior seria cancelado."
-    ],
-    "explain": "Os R$ 2.000 também completariam o ciclo do dia 15.",
-    "h": "Compare a data do saque com a do aniversário. Que parte do dinheiro estaria na conta no dia 15?"
+    "ask": "Se Helena pagasse só R$ 150, como ficaria a dívida depois de um mês?",
+    "opts": ["Subiria para R$ 3.030.", "Cairia para R$ 2.850.", "Continuaria em R$ 3.000."],
+    "explain": "Subiria para R$ 3.030.",
+    "h": "Compare os R$ 150 com os juros do mês."
   },
   {
     "ask": "Se a inflação do prazo vier abaixo do esperado, qual título mantém o valor nominal combinado na compra?",
@@ -392,10 +392,10 @@
     "h": "Acima de 8,5% ao ano a regra é outra. Em que faixa cai a meta nova?"
   },
   {
-    "ask": "Se o CDB e a LCI fossem do mesmo grupo de bancos, com o limite global livre, quanto ficaria coberto?",
-    "opts": ["R$ 285 mil.", "R$ 250 mil.", "R$ 210 mil."],
-    "explain": "R$ 250 mil.",
-    "h": "Junte os créditos por grupo de bancos antes de aplicar o teto."
+    "ask": "Se Helena trabalhasse 15 dos 30 dias do aviso, quanto sobraria dos R$ 4.200?",
+    "opts": ["R$ 2.700.", "R$ 1.200.", "R$ 4.200."],
+    "explain": "R$ 2.700.",
+    "h": "Desconte só os dias que faltaram. Cada dia vale R$ 100."
   },
   {
     "ask": "Se o prazo virar nove meses, qual o menor aporte mensal igual, em centavos?",
@@ -404,36 +404,51 @@
     "h": "Divida o que falta pelo prazo novo. Quando a conta fecha nos centavos, ainda é preciso arredondar?"
   },
   {
-    "ask": "Que regra faria o total ser exatamente R$ 5.300, com a mesma taxa e o mesmo prazo?",
+    "ask": "Se Júlio tivesse parado há oito meses, ainda teria a proteção?",
     "opts": [
-      "Reaplicar os juros todo mês.",
-      "Manter os R$ 5.000 como base fixa.",
-      "Capitalizar os juros a cada mês."
+      "Sim, por mais quatro meses.",
+      "Não, ela acaba no primeiro mês sem pagar.",
+      "Sim, ela nunca acaba."
     ],
-    "explain": "Manter os R$ 5.000 como base fixa.",
-    "h": "R$ 300 em quatro meses dá quanto por mês? Que base produz sempre esse valor?"
+    "explain": "Sim, por mais quatro meses.",
+    "h": "Compare oito meses com o prazo de 12."
   },
   {
-    "ask": "Se os preços também subissem 9%, qual seria o ganho real?",
-    "opts": ["0%.", "9%.", "4,5%."],
-    "explain": "0%.",
-    "h": "Ponha os dois fatores lado a lado. O que acontece com a razão quando eles são iguais?"
-  },
-  {
-    "ask": "Se a liberação atrasar três meses, como fica a parcela?",
+    "ask": "Helena mandou R$ 200 para a chave errada, por engano dela. O que ela faz?",
     "opts": [
-      "O dinheiro chega dois meses depois da parcela.",
-      "Chega um mês antes.",
-      "Chega no mesmo dia."
+      "Contesta no banco como golpe.",
+      "Pede a quem recebeu que devolva.",
+      "Espera os 80 dias passarem."
     ],
-    "explain": "O dinheiro chega dois meses depois da parcela.",
-    "h": "Some o atraso ao mês da liberação e compare com o vencimento."
+    "explain": "Pede a quem recebeu que devolva.",
+    "h": "A contestação serve para golpe. Aqui, quem errou foi ela.",
+    "sources": [
+      "De quem foi o erro",
+      "Foi de Helena",
+      "Foi um golpe",
+      "Ela digitou a chave errada. Precisa falar com quem recebeu.",
+      "Alguém enganou Helena. Ela pode contestar no banco.",
+      "Lista de contatos do celular",
+      "Regras da contestação",
+      "A lista não mostra o que o banco pode fazer.",
+      "As regras dizem em quais casos a contestação vale."
+    ]
   },
   {
-    "ask": "Com perda de 15% em cada saco, quantos sacos seriam necessários?",
-    "opts": ["Três sacos.", "Quatro sacos.", "Cinco sacos."],
-    "explain": "Quatro sacos.",
-    "h": "Calcule o peso útil de um saco com essa perda e some saco a saco até passar de 3.400 g."
+    "ask": "Se Helena saísse por vontade própria, faltando 6 meses, quanto pagaria?",
+    "opts": ["R$ 1.440.", "R$ 720.", "R$ 2.880."],
+    "explain": "R$ 720.",
+    "h": "Divida os R$ 3.600 pelos 30 meses e multiplique pelos meses que faltam."
+  },
+  {
+    "ask": "Se o aluguel fosse de R$ 1.500, a caução de R$ 4.000 caberia no limite?",
+    "opts": [
+      "Sim, o limite seria de R$ 4.500.",
+      "Não, o limite seria de R$ 3.000.",
+      "Não, porque caução nunca é em dinheiro."
+    ],
+    "explain": "Sim, o limite seria de R$ 4.500.",
+    "h": "Refaça o limite com o aluguel novo."
   },
   {
     "ask": "Se a alta depois da queda fosse de 40%, como ficaria a posição frente à compra?",

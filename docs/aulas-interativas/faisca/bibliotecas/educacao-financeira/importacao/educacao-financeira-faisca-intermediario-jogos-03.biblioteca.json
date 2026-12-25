@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-faisca-intermediario",
     "title": "Educação financeira • Faísca • Intermediário",
     "description": "Moedinhas e escolhas. Oito paradas, dezesseis atividades e um baú para brincar de pagar, escolher, guardar e planejar. Cada jogo tem três rodadas.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "O Passeio das Moedinhas",
+      "invitation": "As moedinhas vão ao parque! O que comprar e o que deixar para depois?",
+      "label": "Educação financeira · 2 de 3"
+    }
   },
   "activities": [
     {

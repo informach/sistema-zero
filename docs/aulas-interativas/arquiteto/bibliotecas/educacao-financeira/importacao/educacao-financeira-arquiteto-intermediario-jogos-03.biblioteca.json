@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-arquiteto-intermediario",
     "title": "Educação financeira • Arquiteto • Intermediário",
     "description": "48 atividades para investigar escolhas financeiras. Três estrelas por atividade, com demonstrações, caderno e comparação de resultados.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "A Conta Não Fecha",
+      "invitation": "O extra no caixa, a promessa do anúncio, a etiqueta que mudou. Descubra o erro.",
+      "label": "Educação financeira · 2 de 3"
+    }
   },
   "activities": [
     {

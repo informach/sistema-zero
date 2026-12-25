@@ -8,7 +8,12 @@
     "slug": "matematica-explorador-avancado",
     "title": "Matemática · Explorador · Avançado",
     "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "A Montanha dos Enigmas",
+      "invitation": "Junte pistas, invente um colar e ache o caminho até o topo.",
+      "label": "Matemática · 3 de 3"
+    }
   },
   "activities": [
     {

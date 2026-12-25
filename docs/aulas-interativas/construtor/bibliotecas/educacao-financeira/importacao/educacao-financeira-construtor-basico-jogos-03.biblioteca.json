@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-construtor-basico",
     "title": "Educação financeira • Construtor • Básico",
     "description": "44 atividades para planejar, comparar e explicar decisões. Três estrelas por atividade, com exemplos, pistas e novas tentativas.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "A Barraca da Turma",
+      "invitation": "Monte o caixa, escolha o pacote e faça o dinheiro chegar até a meta.",
+      "label": "Educação financeira · 1 de 3"
+    }
   },
   "activities": [
     {

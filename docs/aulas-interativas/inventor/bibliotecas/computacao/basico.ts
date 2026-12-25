@@ -6,6 +6,7 @@ import {
   evidence,
   games,
 } from '../../../../../packages/community-kids/public/computacao-inventor/basico/roteiro.json'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { diagnoseActivityDraft } from '../../../../../packages/core/src/activity-library/publication-readiness'
 import {
   ActivityManifestSchema,
@@ -185,6 +186,7 @@ const manifest = ActivityManifestSchema.parse({
     description:
       'Rali Lunar para 11 e 12 anos. Programe e depure um placar, reconstrua uma foto enviada em pacotes e teste ideias com colegas simulados.',
     curriculumFramework: 'BNCC',
+    learner: libraryLearnerName(key),
   },
   activities: games.map((game, i) => {
     const [slug, primaryArea, goal] = temas[i]!

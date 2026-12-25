@@ -8,6 +8,7 @@ import {
   missions,
   words,
 } from '../../../../../packages/community-kids/public/computacao-explorador/avancado/roteiro.json'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { diagnoseActivityDraft } from '../../../../../packages/core/src/activity-library/publication-readiness'
 import {
   ActivityManifestSchema,
@@ -43,6 +44,11 @@ const temas = [
     'show',
     'pc-repeticao',
     'Dividir um show em partes, escolher o que faz parte dele e refazer só a parte que falhou.',
+  ],
+  [
+    'ajudante',
+    'pc-logica-decisoes',
+    'Comparar a figura do ajudante com o pedido e decidir se ela serve, parte por parte.',
   ],
 ] as const
 function interaction(i: number, j: number, row: string[]) {
@@ -192,6 +198,30 @@ function interaction(i: number, j: number, row: string[]) {
         },
         'O robô chegou à estrela e a música tocou na chegada. As luzes acenderam antes de ele sair. O que refazer?',
       )
+    case 6:
+      if (!j)
+        return choice('avenao-frutasim', {
+          'avesim-frutasim': 'A ave é um tucano, e a fruta é uma banana.',
+          'avesim-frutanao': 'A ave é um tucano, e a fruta não é uma banana.',
+          'avenao-frutanao': 'A ave não é um tucano, e a fruta não é uma banana.',
+          'avenao-frutasim': 'A ave não é um tucano, e a fruta é uma banana.',
+        })
+      if (j === 1)
+        return choice('figb', {
+          figa: 'Figura 1: tucano com banana',
+          figb: 'Figura 2: tucano com maçã',
+          figc: 'Figura 3: arara com maçã',
+        })
+      return choice(
+        'macaw-grape-outrafruta',
+        {
+          'macaw-grape-serve': 'Pedir arara e uva. A figura serve.',
+          'macaw-grape-outrafruta': 'Pedir arara e uva. A figura não serve, a fruta é outra.',
+          'macaw-grape-outraave': 'Pedir arara e uva. A figura não serve, a ave é outra.',
+          'toucan-grape-serve': 'Pedir tucano e uva. A figura serve.',
+        },
+        'A história diz que a arara encontrou um cacho de uvas. O ajudante mostrou uma arara com uma maçã. Qual é o pedido, e a figura serve?',
+      )
     default:
       throw Error('Missão desconhecida')
   }
@@ -206,8 +236,9 @@ const manifest = ActivityManifestSchema.parse({
     slug: key,
     title: 'Computação • Explorador • Avançado',
     description:
-      'Parque das Descobertas para crianças de 7 e 8 anos. Seis missões sobre repetição com condição, decomposição, formatos de arquivo, pesquisa e privacidade.',
+      'Parque das Descobertas para crianças de 7 e 8 anos. Sete missões sobre repetição com condição, decomposição, formatos de arquivo, pesquisa, privacidade e como conferir o que o computador sugere.',
     curriculumFramework: 'BNCC',
+    learner: libraryLearnerName(key),
   },
   activities: games.map((game, i) => {
     const [slug, primaryArea, goal] = temas[i]!
@@ -282,7 +313,10 @@ const manifest = ActivityManifestSchema.parse({
             estimatedMinutes: 6,
             prerequisites: [],
             supports: ['Figuras e voz do Zappy.'],
-            alternatives: ['Apontar e pedir que um adulto toque.'],
+            alternatives: [
+              // No ajudante, a criança faz tudo sozinha.
+              i === 6 ? 'Escolher com o teclado.' : 'Apontar e pedir que um adulto toque.',
+            ],
             steps: game.rounds.map((row, j) => ({
               key: criteria[j],
               title: steps[j],
@@ -300,7 +334,7 @@ const manifest = ActivityManifestSchema.parse({
 if (manifest.kind !== 'library') throw Error()
 for (const item of manifest.activities) {
   const { issues } = diagnoseActivityDraft(
-    materializeActivityManifestContent(item.content, randomUUID),
+    materializeActivityManifestContent(item.content, () => randomUUID()),
     manifest.library,
   )
   if (issues.length) throw Error(JSON.stringify(issues))

@@ -96,48 +96,107 @@
       "title": "Previsão sob revisão",
       "treina": "Ver como uma IA aprende e conferir o que ela escreve.",
       "bncc": ["EM13CO10", "EM13CO11"],
-      "context": "Uma IA aprende com exemplos. A equipe quer que ela separe as mensagens em dúvida ou reclamação. Coloque os passos em ordem.",
-      "order": [
-        "Testar com mensagens que ela nunca viu",
-        "Dar à IA as mensagens já marcadas",
-        "Marcar cada mensagem como dúvida ou reclamação"
-      ],
-      "sequence": [2, 1, 0],
-      "hint": "A IA só aprende com mensagens que alguém já marcou. E o teste precisa ser novo para ela.",
-      "prompt": "A palavra “atrasou” apareceu em 20 mensagens marcadas. Chegam 10 mensagens novas com essa palavra. Seguindo os exemplos, quantas a IA espera que sejam reclamação?",
-      "param": "Reclamações em 10 mensagens",
-      "min": 0,
-      "max": 10,
-      "target": 8,
-      "model": "padrao",
-      "out": "Parte das 10 mensagens, em %",
-      "formula": "Os exemplos eram 20 e agora são 10. O que acontece com as 16 reclamações?",
-      "transfer": "Uma IA de texto fez este cartaz. O texto está claro. O que fazer antes de publicar?",
-      "choices": [
-        "Conferir cada dado no regulamento e corrigir o prazo",
-        "Publicar, porque o texto está bem escrito",
-        "Pedir à IA que confirme se o prazo é sexta"
-      ],
-      "correct": 0,
-      "why": "A IA monta frases prováveis e pode escrever um dado errado com toda a certeza. Quem publica confere na fonte.",
-      "replies": [
-        "",
-        "Um texto bem escrito também pode trazer um dado errado. O que diz o regulamento?",
-        "A IA pode repetir o próprio erro. Ela não leu o regulamento."
-      ],
-      "clue": "Compare as duas linhas do quadro. Qual delas vale como prova do prazo?",
-      "low": "Nos exemplos, a parte de reclamações era maior do que essa.",
-      "high": "Nos exemplos, a parte de reclamações era menor do que essa.",
-      "done": "16 em 20 é o mesmo que 8 em 10. A IA repete o padrão dos exemplos. Uma gíria que nunca apareceu neles pode confundir a IA.",
+      "why": "A IA repete o padrão dos exemplos que recebeu. Conferir continua sendo trabalho de quem publica.",
       "exemplos": [
-        "Exemplo: para ensinar a diferença entre manga e mamão, você mostra frutas com o nome, deixa a pessoa estudar e testa com uma fruta que ela ainda não viu.",
+        "Exemplo: para ensinar a diferença entre manga e mamão, alguém mostra várias frutas e diz o nome de cada uma.",
         "Exemplo: em 12 dias nublados, choveu em 9. Em 4 dias nublados, o mesmo padrão prevê chuva em 3.",
         "Exemplo: a IA disse que o museu abre às segundas. A página do museu diz que ele fecha. Vale a página, e o texto é corrigido."
       ],
-      "quadro": [
-        null,
-        [["“atrasou” em reclamações", "16 mensagens"], ["“atrasou” em dúvidas", "4 mensagens"]],
-        [["Cartaz da IA", "Inscrições até sexta"], ["Regulamento", "Inscrições até quinta"]]
+      "fases": ["Marcar exemplos", "Prever", "Conferir"],
+      "telas": [
+        {
+          "pergunta": "IA é a sigla de inteligência artificial. Uma IA que separa mensagens aprende com exemplos que alguém já marcou. Marque estes: dúvida ou reclamação?",
+          "dica": "Quem escreveu quer uma informação ou conta um problema que já aconteceu?",
+          "falta": "Falta marcar:",
+          "destinos": ["Dúvida", "Reclamação"],
+          "itens": [
+            "“Meu pedido atrasou de novo.”",
+            "“Vocês abrem no domingo?”",
+            "“O copo chegou quebrado.”",
+            "“Entregam no meu bairro?”",
+            "“Paguei e não recebi nada.”"
+          ],
+          "certa": [1, 0, 1, 0, 1],
+          "enganos": [
+            "A pessoa conta um problema que já aconteceu.",
+            "A pessoa só quer saber o horário.",
+            "A pessoa conta um problema que já aconteceu.",
+            "A pessoa só quer uma informação.",
+            "A pessoa conta um problema que já aconteceu."
+          ],
+          "fim": "A IA procura o que se repete nos exemplos marcados. Se alguém marcar errado, ela aprende errado.",
+          "evidencia": "Marcar exemplos para uma IA aprender."
+        },
+        {
+          "pergunta": "A IA contou quantas vezes a palavra “atrasou” apareceu nos exemplos. Agora chegam 10 mensagens novas com essa palavra. Quantas ela espera que sejam reclamação?",
+          "tabela": {
+            "cabeca": ["Exemplos com “atrasou”", "Quantos"],
+            "linhas": [["Reclamações", "16"], ["Dúvidas", "4"]]
+          },
+          "dica": "Os exemplos eram 16 + 4 = 20. As mensagens novas são a metade disso.",
+          "campos": [
+            {
+              "nome": "Reclamações em 10 mensagens",
+              "certo": 8,
+              "enganos": {
+                "16": "16 eram em 20 exemplos. Agora são 10 mensagens.",
+                "10": "Nem todo exemplo com “atrasou” era reclamação.",
+                "2": "2 são as dúvidas que ela espera."
+              },
+              "baixo": "Nos exemplos, a parte de reclamações era maior.",
+              "alto": "Nos exemplos, a parte de reclamações era menor."
+            }
+          ],
+          "grupos": [
+            {
+              "nome": "Chega “A entrega micou de vez”. A IA nunca viu “micou”. O que pode acontecer?",
+              "opcoes": [
+                "Ela pergunta a uma pessoa o que a palavra quer dizer",
+                "Ela pode errar, porque não aprendeu com essa palavra",
+                "Ela entende, porque a frase é parecida com as outras"
+              ],
+              "certa": 1,
+              "enganos": [
+                "Ela só faria isso se alguém tivesse programado essa ajuda.",
+                null,
+                "Para uma pessoa, sim. A IA depende das palavras que viu nos exemplos."
+              ],
+              "forma": "vertical"
+            }
+          ],
+          "fim": "16 em 20 é o mesmo que 8 em 10. A IA repete o padrão dos exemplos e se perde no que nunca apareceu neles.",
+          "evidencia": "Prever o que a IA faz a partir dos exemplos e dizer onde ela falha."
+        },
+        {
+          "pergunta": "Uma IA de texto fez este cartaz. O texto está claro. O que fazer antes de publicar?",
+          "tabela": {
+            "cabeca": ["Onde", "O que diz"],
+            "linhas": [
+              ["Cartaz da IA", "Inscrições até sexta"],
+              ["Regulamento", "Inscrições até quinta"]
+            ]
+          },
+          "dica": "Compare as duas linhas do quadro. Qual delas vale como prova do prazo?",
+          "grupos": [
+            {
+              "nome": "Antes de publicar…",
+              "opcoes": [
+                "Conferir cada dado no regulamento e corrigir o prazo",
+                "Publicar, porque o texto está bem escrito",
+                "Pedir à IA que confirme se o prazo é sexta"
+              ],
+              "certa": 0,
+              "enganos": [
+                null,
+                "Um texto bem escrito também pode trazer um dado errado. O que diz o regulamento?",
+                "A IA pode repetir o próprio erro. Ela não leu o regulamento."
+              ],
+              "forma": "vertical"
+            }
+          ],
+          "fim": "A IA monta frases prováveis e pode escrever um dado errado com toda a certeza. Quem publica confere na fonte.",
+          "evidencia": "Conferir na fonte um texto feito por IA."
+        }
       ]
     },
     {
@@ -233,44 +292,455 @@
       "title": "Créditos em dia",
       "treina": "Usar fotos e músicas com permissão e crédito.",
       "bncc": ["EM13CO22", "EM13CO26"],
-      "context": "A equipe vai publicar uma apresentação com fotos e áudio feitos por outras pessoas. Coloque em ordem os passos para usar tudo com permissão.",
-      "order": [
-        "Revisar e publicar a versão aprovada",
-        "Ver o que a licença de cada obra permite",
-        "Montar a peça com os créditos e o texto do áudio"
-      ],
-      "sequence": [1, 2, 0],
-      "hint": "Licença é o que o autor permite fazer com a obra. Dar o crédito não substitui a licença.",
-      "prompt": "Dos 9 arquivos, 4 estão liberados e 2 receberam autorização hoje. Quantos precisam ser trocados?",
-      "param": "Arquivos trocados",
-      "min": 0,
-      "max": 9,
-      "target": 3,
-      "model": "direitos",
-      "out": "Arquivos sem autorização",
-      "formula": "Some os 4 liberados com os 2 autorizados hoje. Quantos dos 9 ficam de fora?",
-      "transfer": "A licença da música não deixa mudar a gravação, e a montagem precisa de um remix. O que fazer?",
-      "choices": [
-        "Usar só dez segundos, sem olhar a licença",
-        "Tirar o nome do artista e mudar a velocidade",
-        "Escolher uma música que permita remix e dar os créditos"
-      ],
-      "correct": 2,
-      "why": "Um trecho curto também precisa de permissão. Procure uma obra com licença que sirva para a montagem.",
-      "replies": [
-        "Um trecho curto continua sendo a mesma música. A licença vale para ele também.",
-        "Mudar a velocidade é adaptar, e a licença proíbe isso. Tirar o nome ainda apaga o crédito.",
-        ""
-      ],
-      "clue": "A montagem precisa mudar a música. Qual caminho tem permissão para isso?",
-      "low": "Ainda fica arquivo sem autorização.",
-      "high": "Você trocou um arquivo que já podia ser usado.",
-      "done": "4 + 2 = 6 arquivos podem ser usados. Dos 9, restam 3 para trocar.",
+      "why": "Crédito e licença são coisas diferentes: um diz quem fez, a outra diz o que você pode fazer.",
       "exemplos": [
-        "Exemplo: para usar um desenho em um cartaz, veja se a licença permite. Depois monte o cartaz com o crédito. Por fim, revise e publique.",
-        "Exemplo: de 12 fotos, 7 estão liberadas e 1 foi autorizada hoje. 7 + 1 = 8, então 4 precisam ser trocadas.",
+        "Exemplo: uma fonte de letra é livre para uso em casa. Em um cartaz de loja, ela não pode ser usada assim.",
+        "Exemplo: “Pôr do sol no cais, de Dedé. Uso livre com crédito.” O texto traz a obra, a autoria e a licença.",
         "Exemplo: uma foto não pode ser recortada, e o cartaz precisa de recorte. Procure outra que permita recortar e diga quem fotografou."
+      ],
+      "fases": ["Abrir as fichas", "Dar o crédito", "Trocar"],
+      "telas": [
+        {
+          "pergunta": "A cooperativa vai publicar um vídeo de graça na internet. Licença é o que o autor deixa fazer com a obra. Abra a ficha de cada arquivo e decida se ele pode ser usado assim.",
+          "titulo": "Arquivos do vídeo",
+          "nome": "No vídeo, este arquivo…",
+          "dica": "Leia a licença e depois como o arquivo aparece no vídeo. As duas linhas combinam?",
+          "falta": "Falta decidir sobre:",
+          "destinos": ["Pode ser usado assim", "Não pode ser usado assim"],
+          "fichas": [
+            [
+              ["Autoria", "Helena"],
+              ["Licença", "Pode usar e mudar, com crédito"],
+              ["No vídeo", "Recortada, com crédito"]
+            ],
+            [
+              ["Autoria", "Banda Maré"],
+              ["Licença", "Pode usar com crédito. Não pode mudar"],
+              ["No vídeo", "Cortada pela metade, com crédito"]
+            ],
+            [
+              ["Autoria", "Ateliê Norte"],
+              ["Licença", "Pode usar com crédito. Não pode vender"],
+              ["No vídeo", "Inteiro, com crédito"]
+            ],
+            [
+              ["Autoria", "Não informada"],
+              ["Licença", "Não informada"],
+              ["No vídeo", "Inteira, sem crédito"]
+            ],
+            [
+              ["Autoria", "Acervo público"],
+              ["Licença", "Livre para qualquer uso"],
+              ["No vídeo", "Inteiro, sem crédito"]
+            ]
+          ],
+          "itens": [
+            "Foto da feira",
+            "Música da abertura",
+            "Desenho do mapa",
+            "Foto da praia",
+            "Som de chuva"
+          ],
+          "certa": [0, 1, 0, 1, 0],
+          "enganos": [
+            "A licença deixa mudar, e o crédito está lá.",
+            "Cortar pela metade é mudar a obra, e a licença não deixa.",
+            "O vídeo é de graça e o desenho aparece inteiro, com crédito.",
+            "Sem saber a licença, não há permissão. Estar na internet não basta.",
+            "Livre para qualquer uso inclui usar sem crédito."
+          ],
+          "fim": "Três podem ficar. A música está cortada, e a foto da praia não tem licença conhecida.",
+          "evidencia": "Decidir se cada arquivo pode ser usado, pela licença."
+        },
+        {
+          "pergunta": "A foto da feira precisa de crédito. Um bom crédito diz o nome da obra, quem fez e a licença. Escreva o crédito dela.",
+          "tabela": {
+            "cabeca": ["Ficha", "Foto da feira"],
+            "linhas": [
+              ["Obra", "Feira de domingo"],
+              ["Autoria", "Helena"],
+              ["Licença", "Uso livre com crédito"]
+            ]
+          },
+          "dica": "Junte as três linhas da ficha em um texto só.",
+          "campos": [
+            {
+              "nome": "Crédito",
+              "exige": [
+                {
+                  "tem": ["feira de domingo", "feira do domingo"],
+                  "falta": "Falta o nome da obra."
+                },
+                {
+                  "tem": ["helena"],
+                  "falta": "Falta dizer quem fez a foto."
+                },
+                {
+                  "tem": ["uso livre*", "livre*", "licenca*", "com credito"],
+                  "falta": "Falta dizer a licença, para outra pessoa saber se pode usar."
+                }
+              ],
+              "longo": true
+            }
+          ],
+          "fim": "Quem vê o vídeo sabe de quem é a foto e em que condição pode usar também.",
+          "evidencia": "Escrever um crédito com obra, autoria e licença."
+        },
+        {
+          "pergunta": "A abertura do vídeo precisa de uma música cortada, e a licença daquela não deixa mudar. O que fazer?",
+          "dica": "O vídeo precisa mudar a música. Que caminho tem permissão para isso?",
+          "grupos": [
+            {
+              "nome": "O melhor caminho",
+              "opcoes": [
+                "Usar só dez segundos da mesma música",
+                "Tirar o nome da banda e mudar a velocidade",
+                "Escolher uma música que possa ser mudada e dar o crédito"
+              ],
+              "certa": 2,
+              "enganos": [
+                "Um trecho curto continua sendo a mesma música. A licença vale para ele também.",
+                "Mudar a velocidade é mudar a obra. E tirar o nome ainda apaga o crédito.",
+                null
+              ],
+              "forma": "vertical"
+            }
+          ],
+          "fim": "Procure uma obra com a licença que o seu projeto precisa. Pedir autorização à banda, por escrito, também seria um caminho.",
+          "evidencia": "Trocar uma obra por outra com a licença adequada."
+        }
       ]
+    },
+    {
+      "slug": "profissoes",
+      "title": "Um dia de trabalho",
+      "treina": "Ver onde a tecnologia entra em cada profissão.",
+      "bncc": ["EM13CO09"],
+      "fases": ["Ligar", "Separar", "Comparar"],
+      "telas": [
+        {
+          "pergunta": "Padaria, enfermagem e transporte usam ferramentas digitais todos os dias. Que ferramenta ajuda em cada tarefa?",
+          "dica": "Olhe o que a tarefa precisa saber: o que já vendeu, o que foi feito, onde há trânsito ou se algo passou do limite.",
+          "falta": "Falta escolher a ferramenta:",
+          "destinos": [
+            "Planilha de vendas",
+            "Prontuário eletrônico",
+            "Mapa com trânsito",
+            "Sensor com alarme"
+          ],
+          "itens": [
+            "Padaria: decidir quanto pão assar no sábado",
+            "Enfermagem: ver a que horas o paciente tomou o remédio",
+            "Transporte: desviar de uma rua fechada agora",
+            "Padaria: saber se o forno esquentou demais",
+            "Enfermagem: saber na hora se o pulso do paciente caiu"
+          ],
+          "certa": [0, 1, 2, 3, 3],
+          "enganos": [
+            "A resposta está nas vendas dos outros sábados.",
+            "Prontuário é a ficha de saúde do paciente. É nela que cada remédio fica anotado.",
+            "É preciso ver as ruas neste momento.",
+            "Algo precisa medir o forno o tempo todo e avisar.",
+            "Algo precisa medir o pulso o tempo todo e avisar."
+          ],
+          "fim": "O mesmo tipo de ferramenta serve a profissões diferentes: o sensor com alarme está no forno e no quarto do hospital.",
+          "evidencia": "Ligar tarefas de três profissões às ferramentas digitais."
+        },
+        {
+          "pergunta": "A ferramenta mede, conta e avisa. A pessoa decide, com o que sabe do caso. De quem é cada parte?",
+          "dica": "A ferramenta faz o que cabe em uma regra. E quando é preciso conhecer a pessoa ou o dia?",
+          "falta": "Falta dizer de quem é:",
+          "destinos": ["A ferramenta faz", "A pessoa decide"],
+          "itens": [
+            "Somar os pães vendidos em cada sábado",
+            "Assar menos, porque a rua estará em obra",
+            "Tocar quando o pulso fica abaixo do limite",
+            "Escolher o que fazer com o paciente",
+            "Calcular o caminho mais curto até o hospital",
+            "Esperar a passageira que anda devagar"
+          ],
+          "certa": [0, 1, 0, 1, 0, 1],
+          "enganos": [
+            "É só uma conta, e a planilha soma sem errar.",
+            "A planilha só conhece as vendas passadas. Ela não sabe da obra.",
+            "O sensor compara o número com o limite.",
+            "O alarme avisa, mas não conhece a história do paciente.",
+            "O mapa compara as ruas e soma as distâncias.",
+            "O mapa mostra atraso. Quem está no carro vê a pessoa."
+          ],
+          "fim": "A ferramenta tira das pessoas a parte repetida. A decisão que pede cuidado e contexto continua com quem trabalha.",
+          "evidencia": "Separar o que a ferramenta faz do que a pessoa decide."
+        },
+        {
+          "pergunta": "A padaria passou a receber encomendas por um aplicativo. A tabela mostra o tempo gasto por dia, antes e depois. O que mudou no trabalho?",
+          "tabela": {
+            "cabeca": ["Tarefa", "Antes", "Depois"],
+            "linhas": [
+              ["Anotar encomendas", "2 horas", "0"],
+              ["Conferir encomendas no aplicativo", "0", "30 minutos"],
+              ["Responder mensagens de clientes", "15 minutos", "45 minutos"]
+            ]
+          },
+          "dica": "Some cada coluna. Depois veja que tarefas diminuíram e quais apareceram.",
+          "campos": [
+            {
+              "nome": "Minutos por dia que a padaria ganhou",
+              "certo": 60,
+              "enganos": {
+                "120": "As 2 horas de anotar sumiram, mas outras tarefas cresceram.",
+                "90": "Falta contar as mensagens, que também cresceram.",
+                "75": "75 é quanto se gasta depois. Compare com o tempo de antes.",
+                "135": "135 é quanto se gastava antes. Compare com o tempo de depois.",
+                "1": "Escreva em minutos. Uma hora tem 60."
+              },
+              "baixo": "Some de novo as duas colunas, em minutos.",
+              "alto": "Tire o tempo de depois do tempo de antes."
+            }
+          ],
+          "grupos": [
+            {
+              "nome": "O que a tabela mostra?",
+              "opcoes": [
+                "O aplicativo faz todo o trabalho com encomendas",
+                "Uma tarefa acabou, outra nasceu e o tempo total caiu",
+                "O trabalho com encomendas ficou igual, só mudou de lugar"
+              ],
+              "certa": 1,
+              "enganos": [
+                "Conferir e responder mensagens ainda tomam 75 minutos por dia.",
+                null,
+                "O total passou de 135 para 75 minutos."
+              ],
+              "forma": "vertical"
+            }
+          ],
+          "fim": "Antes, 120 + 15 = 135 minutos. Depois, 30 + 45 = 75. A padaria ganhou 60 minutos, e o trabalho passou a pedir outra habilidade: lidar com o aplicativo.",
+          "evidencia": "Ler em uma tabela como uma tecnologia mudou o trabalho."
+        }
+      ],
+      "exemplos": [
+        "Exemplo: na escola, um diário digital mostra quem faltou. Na oficina, um leitor ligado ao carro mostra que peça falhou.",
+        "Exemplo: o detector de fumaça toca sozinho. Quem escolhe a saída mais segura é a pessoa que conhece o prédio.",
+        "Exemplo: a lavadora tirou 3 horas de tanque por semana. Estender e dobrar ainda levam 1 hora. O ganho é de 2 horas."
+      ],
+      "why": "A tecnologia muda as tarefas de uma profissão. Algumas somem, outras aparecem, e decidir continua sendo das pessoas."
+    },
+    {
+      "slug": "aviso",
+      "title": "Meu aviso no ar",
+      "treina": "Escrever, descrever e publicar um aviso.",
+      "bncc": ["EM13CO21", "EM13CO22"],
+      "fases": ["Escrever", "Descrever a imagem", "Adaptar"],
+      "telas": [
+        {
+          "pergunta": "A Biblioteca do Bairro vai dar uma oficina gratuita de currículo, no sábado, 14 de março, às 9h. Quem informou foi a própria biblioteca. Escreva o aviso.",
+          "desenho": "aviso",
+          "dica": "Pense em quem nunca ouviu falar da oficina. O que essa pessoa precisa saber para ir e para confiar?",
+          "campos": [
+            {
+              "nome": "Título",
+              "exige": [
+                {
+                  "tem": ["curriculo*"],
+                  "falta": "O título ainda não diz do que é a oficina."
+                }
+              ]
+            },
+            {
+              "nome": "Dia e hora",
+              "exige": [
+                {
+                  "tem": ["14", "quatorze", "catorze"],
+                  "falta": "Falta a data. Só “sábado” pode ser qualquer sábado."
+                },
+                {
+                  "tem": ["9", "09", "9h*", "09h*", "nove"],
+                  "falta": "Falta dizer a que horas começa."
+                }
+              ]
+            },
+            {
+              "nome": "Fonte de quem informou",
+              "exige": [
+                {
+                  "tem": ["biblioteca*"],
+                  "falta": "Quem confirma essa informação? Diga o nome do lugar."
+                }
+              ]
+            }
+          ],
+          "fim": "O aviso diz o que é, quando é e quem garante. Com a fonte, qualquer pessoa pode conferir.",
+          "evidencia": "Escrever um aviso com título, data, hora e fonte."
+        },
+        {
+          "pergunta": "O aviso leva a imagem de um cartaz. O que está escrito nela não aparece em outro lugar. Veja o aviso dos dois jeitos e escreva o texto que substitui a imagem.",
+          "desenho": "cartaz",
+          "testes": {
+            "titulo": "Ver o aviso",
+            "itens": ["Com a imagem", "Sem a imagem"],
+            "falta": "Falta ver o aviso dos dois jeitos."
+          },
+          "dica": "Esse texto se chama texto alternativo. O leitor de tela lê o que você escrever no lugar da imagem.",
+          "campos": [
+            {
+              "nome": "Texto alternativo",
+              "exige": [
+                {
+                  "tem": ["document*", "identidade", "rg"],
+                  "falta": "Quem só ouve não sabe o que levar."
+                },
+                {
+                  "tem": ["rua de tras", "tras", "fundos", "atras"],
+                  "falta": "Quem só ouve não sabe por onde entrar."
+                }
+              ],
+              "longo": true
+            }
+          ],
+          "fim": "Sem a imagem, a informação continua lá. “Imagem de um cartaz” não bastaria: o que vale é o que o cartaz diz.",
+          "evidencia": "Escrever o texto alternativo com a informação da imagem."
+        },
+        {
+          "pergunta": "O mesmo aviso vai para quatro lugares. Cada lugar pede uma forma. Que versão vai para onde?",
+          "dica": "Pense em como a pessoa recebe: lendo de longe, só ouvindo, com pressa ou com tempo para clicar.",
+          "falta": "Falta escolher o lugar de:",
+          "destinos": ["Rádio", "Grupo de mensagens", "Página na internet", "Cartaz na rua"],
+          "itens": [
+            "Texto inteiro, com mapa, perguntas e inscrição",
+            "Fala de 20 segundos, com o dia dito duas vezes",
+            "Uma frase em letras grandes, com o dia e o endereço",
+            "Três linhas curtas, com o link da inscrição"
+          ],
+          "certa": [2, 0, 3, 1],
+          "enganos": [
+            "Isso pede tempo, espaço e um lugar para clicar.",
+            "Quem ouve não pode voltar a frase. Por isso o dia se repete.",
+            "Quem passa andando lê poucas palavras, de longe.",
+            "Quem lê no celular está com pressa e pode tocar no link."
+          ],
+          "fim": "A informação é a mesma nos quatro. Mudam o tamanho, o som, a imagem e o que a pessoa pode fazer ali.",
+          "evidencia": "Adaptar o mesmo conteúdo a mídias diferentes."
+        }
+      ],
+      "exemplos": [
+        "Exemplo: “Vacina contra a gripe, dia 5 de maio, às 8h, no posto do centro. Fonte: Secretaria de Saúde.” Dá para ir e dá para conferir.",
+        "Exemplo: a imagem mostra uma placa. “Foto de placa” não ajuda. “Placa: piso molhado, use a escada da direita” ajuda.",
+        "Exemplo: a mesma receita vira um vídeo de um minuto, um cartão para imprimir e um áudio com as medidas repetidas."
+      ],
+      "why": "Quem publica escolhe a forma, dá a fonte e garante que todos recebam a informação."
+    },
+    {
+      "slug": "sono",
+      "title": "Quatro semanas de celular",
+      "treina": "Ler dados sobre telas, sono e corpo.",
+      "bncc": ["EM13CO24"],
+      "fases": ["Achar a semana", "Cuidar", "Concluir"],
+      "telas": [
+        {
+          "pergunta": "Júlio anotou, por quatro semanas, quanto usa o celular depois das 22h e quanto dorme. Em que semana os dois números mudaram juntos?",
+          "tabela": {
+            "cabeca": ["Semana", "Celular depois das 22h", "Sono por noite"],
+            "linhas": [
+              ["1", "2 horas", "6 horas"],
+              ["2", "2 horas", "6 horas e meia"],
+              ["3", "30 minutos", "7 horas e meia"],
+              ["4", "30 minutos", "7 horas"]
+            ]
+          },
+          "dica": "Compare cada linha com a de cima. Procure onde as duas colunas mudam.",
+          "grupos": [
+            {
+              "nome": "Mudaram juntos na…",
+              "opcoes": ["Semana 2", "Semana 3", "Semana 4"],
+              "certa": 1,
+              "enganos": [
+                "Na semana 2, o uso do celular ficou igual.",
+                null,
+                "Na semana 4, o uso do celular ficou igual."
+              ]
+            },
+            {
+              "nome": "Nessa semana, houve…",
+              "opcoes": [
+                "menos celular e mais sono",
+                "mais celular e menos sono",
+                "menos celular e menos sono"
+              ],
+              "certa": 0,
+              "enganos": [
+                null,
+                "O uso caiu de 2 horas para 30 minutos.",
+                "O sono foi de 6 horas e meia para 7 horas e meia."
+              ],
+              "forma": "vertical"
+            }
+          ],
+          "fim": "Na semana 3, o celular caiu uma hora e meia, e o sono subiu uma hora. Nas outras, só o sono mudou.",
+          "evidencia": "Achar em uma tabela quando duas medidas mudam juntas."
+        },
+        {
+          "pergunta": "Telas e redes mexem com o sono, o corpo, a atenção e o humor. Que mudança cuida de cada problema?",
+          "dica": "Ache primeiro o que causa o problema. A mudança precisa mexer nessa causa.",
+          "falta": "Falta cuidar de:",
+          "destinos": [
+            "Erguer a tela até os olhos",
+            "Parar as telas antes de deitar",
+            "Silenciar os avisos por um tempo",
+            "Deixar de seguir o que faz mal"
+          ],
+          "itens": [
+            "Dor no pescoço depois de uma hora olhando para baixo",
+            "Demora para dormir depois de ver vídeos na cama",
+            "Perde o fio do trabalho a cada notificação",
+            "Fica triste ao comparar a vida com as fotos dos outros"
+          ],
+          "certa": [0, 1, 2, 3],
+          "enganos": [
+            "A dor vem da posição da cabeça.",
+            "Os vídeos deixam a pessoa acordada na hora de dormir.",
+            "O problema é a interrupção, que chega a toda hora.",
+            "O que mexe com o humor é o que aparece na rede."
+          ],
+          "fim": "Cada problema tem a sua causa. Se a dor, a tristeza ou a falta de sono continuarem, procure um profissional de saúde.",
+          "evidencia": "Ligar efeitos do uso de telas a cuidados possíveis."
+        },
+        {
+          "pergunta": "Volte às quatro semanas de Júlio. O que os dados mostram, e o que eles não provam?",
+          "tabela": {
+            "cabeca": ["Semana", "Celular depois das 22h", "Sono por noite"],
+            "linhas": [
+              ["1", "2 horas", "6 horas"],
+              ["2", "2 horas", "6 horas e meia"],
+              ["3", "30 minutos", "7 horas e meia"],
+              ["4", "30 minutos", "7 horas"]
+            ]
+          },
+          "dica": "Se dá para apontar na tabela, os dados mostram. Se fala de outras pessoas ou da causa, veja se há prova.",
+          "falta": "Falta decidir sobre:",
+          "destinos": ["Os dados mostram", "Não provam"],
+          "itens": [
+            "Nas semanas com menos celular, Júlio dormiu mais",
+            "O celular era a única causa do sono curto",
+            "Todo mundo dorme mais quando larga o celular",
+            "O sono mudou da semana 3 para a 4, e o celular não"
+          ],
+          "certa": [0, 1, 1, 0],
+          "enganos": [
+            "Compare as semanas 1 e 2 com as semanas 3 e 4.",
+            "Na semana 2, o sono mudou sem o celular mudar. Há outras causas.",
+            "São os dados de uma pessoa só.",
+            "O sono foi de 7 horas e meia para 7 horas. O celular ficou em 30 minutos."
+          ],
+          "fim": "Os dados mostram que as duas coisas andaram juntas. Para saber a causa, seria preciso testar mais pessoas e mudar uma coisa por vez.",
+          "evidencia": "Separar o que os dados mostram do que eles não provam."
+        }
+      ],
+      "exemplos": [
+        "Exemplo: em maio, a conta de água e o número de visitas ficaram iguais. Em junho, os dois subiram. Foi em junho que mudaram juntos.",
+        "Exemplo: quem força os olhos em letra pequena aumenta a letra. Desligar os avisos não resolveria isso.",
+        "Exemplo: “Vendi mais sorvete nos dias quentes” está nos dados. “O calor é o único motivo” não está: pode ter sido feriado."
+      ],
+      "why": "Dados sobre telas ajudam a decidir quando dizem o que foi medido, em quem e por quanto tempo."
     }
   ]
 }

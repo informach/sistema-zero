@@ -274,6 +274,7 @@ test.each([
   'inventor',
   'arquiteto',
   'visionario',
+  'realizador',
 ] as const)('a segunda prova do %s é outra forma da mesma atividade e abre na mesma casca, em quatro trechos de cinco, com o jogo de cada questão', (faixa) => {
   const publicacao = publicacaoDaFaixa(faixa)
   expect(publicacao.variants.map(({ audience }) => audience)).toEqual([

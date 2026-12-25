@@ -144,7 +144,7 @@ test('básico do Realizador · bilhetes, fichas e relatórios não repetem o cas
       if (qs.has(m.q)) repetidos.push(`${g + 1}.${r + 1}: ${m.q}`)
     }
   expect(repetidos).toEqual([])
-  expect(proprios).toBe(100)
+  expect(proprios).toBe(106)
 })
 
 test('básico do Realizador · as dicas, as falas e o caderno não voltam a entregar a resposta', () => {
@@ -222,11 +222,10 @@ test('básico do Realizador · os laboratórios têm enunciado próprio e o dinh
       if (!/sua vez/.test(m.lines?.[3] ?? '')) falhas.push(`${id}: a última fala não devolve a vez`)
     }
   expect(falhas).toEqual([])
-  expect(laboratorios).toBe(44)
-  // Os mesmos jogos sem escala do Visionário: o número é a regra (FGC) ou não é dinheiro (meses).
-  expect(Object.keys(SEM_ESCALA_DO_REALIZADOR.basico)).toEqual(
-    Object.keys(SEM_ESCALA_DO_VISIONARIO.basico),
-  )
+  // Em 25/12/2026, o 30 ganhou laboratório e o 44 ao 47 deixaram de ter (jogos próprios).
+  expect(laboratorios).toBe(38)
+  // Sem escala só os laboratórios com conta própria do Realizador (25/12/2026).
+  expect(Object.keys(SEM_ESCALA_DO_REALIZADOR.basico)).toEqual(['30', '42'])
 })
 
 test('O retorno do laboratório do básico do Realizador fala o dinheiro na escala dele', () => {

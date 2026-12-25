@@ -34,9 +34,10 @@ import {
   ilhaCurta,
   ilhasDaLegenda,
   materiaDoNivel,
+  NOME_CURTO,
   NOME_DA_EXPEDICAO,
-  NOME_DO_NIVEL,
   nomeDoMapa,
+  nomeParaCrianca,
   type QualMapa,
   tituloDaBiblioteca,
 } from './faisca-mapa-dados'
@@ -139,9 +140,9 @@ export function falaDoMapa(paradas: readonly FaiscaParada[], situacoes: readonly
   if (parada.level === 'financas-basico')
     return `Toque numa parada para brincar com as moedinhas. ${onde}`
   if (parada.level === 'avancado')
-    return `Nível Avançado! Aqui você inventa, acha todos e descobre quando eu erro. ${onde}`
+    return `Esta é a Ilha dos Mistérios! Aqui você inventa, acha todos e descobre quando eu erro. ${onde}`
   return parada.level === 'intermediario'
-    ? `Nível Intermediário! Agora cada jogo junta duas ideias. ${onde}`
+    ? `Esta é a Ilha das Surpresas! Agora cada jogo junta duas ideias. ${onde}`
     : `Toque numa parada para brincar. ${onde}`
 }
 
@@ -607,7 +608,7 @@ export function faiscaNiveis(
     return biblioteca
       ? [
           {
-            nome: NOME_DO_NIVEL[level],
+            nome: NOME_CURTO[perfil][level],
             pontos,
             href: `/bibliotecas/${biblioteca.libraryId}`,
             atual: biblioteca.libraryId === atual,
@@ -626,12 +627,15 @@ export function FaiscaMapaBarra({
   niveis,
   estrelas,
   fala,
+  titulo,
   materia = 'matematica',
 }: {
   voltar: Readonly<{ href: string; label: string }>
   niveis: readonly FaiscaNivel[]
   estrelas: number
   fala: string
+  /** O nome que a criança lê (“A Ilha dos Bichinhos”). */
+  titulo: string
   materia?: FaiscaMateria
 }) {
   const financas = materia === 'financas'
@@ -671,7 +675,7 @@ export function FaiscaMapaBarra({
             </svg>
           )}
         </span>
-        <span className="truncate">{financas ? 'Educação financeira' : 'Matemática'}</span>
+        <span className="truncate">{titulo}</span>
       </h1>
       <NiveisDoMapa niveis={niveis} />
       <span className="hidden flex-1 md:block" />
@@ -914,11 +918,7 @@ export function FaiscaBibliotecaMapaTela({
   if (nivel === 'financas-intermediario' || nivel === 'financas-avancado')
     return (
       <section
-        aria-label={
-          nivel === 'financas-avancado'
-            ? 'Mapa da biblioteca · Avançado'
-            : 'Mapa da biblioteca · Intermediário'
-        }
+        aria-label={nomeDoMapa({ perfil: trilha.perfil, level: nivel })}
         className="w-full flex-1 bg-[#e9eef5]"
       >
         <MapaDosPlanos header {...{ paradas, situacoes, estrelas, href, fala }} />
@@ -927,6 +927,7 @@ export function FaiscaBibliotecaMapaTela({
     )
   const qual: QualMapa = { perfil: trilha.perfil, level: nivel }
   const explorador = qual.perfil === 'explorador'
+  const nome = nomeParaCrianca(qual)
   const niveis = faiscaNiveis(dados.bibliotecas, libraryId, qual.perfil)
   const ganhas = estrelas.reduce((soma, each) => soma + each, 0)
   return (
@@ -945,8 +946,8 @@ export function FaiscaBibliotecaMapaTela({
         {explorador ? (
           <ExpedicaoMapaBarra
             voltar={voltar}
-            titulo={NOME_DA_EXPEDICAO}
-            subtitulo={tituloDaBiblioteca(qual)}
+            titulo={nome.title}
+            subtitulo={`${NOME_DA_EXPEDICAO} · ${nome.label.split(' · ')[1]}`}
             niveis={<NiveisDoMapa niveis={niveis} expedicao />}
             estrelas={ganhas}
             total={paradas.length * 3}
@@ -959,6 +960,7 @@ export function FaiscaBibliotecaMapaTela({
             niveis={niveis}
             estrelas={ganhas}
             fala={fala}
+            titulo={nome.title}
             materia={materiaDoNivel(nivel)}
           />
         )}

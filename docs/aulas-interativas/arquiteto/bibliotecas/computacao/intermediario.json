@@ -8,7 +8,12 @@
     "slug": "computacao-arquiteto-intermediario",
     "title": "Computação • Arquiteto • Intermediário",
     "description": "Estúdio em Rede para 13 e 14 anos. Programe a entrada, ordene reservas, simule uma rede e crie uma campanha com fontes e créditos.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Estúdio em Rede",
+      "invitation": "Do cartaz em viagem à conta tomada: mantenha o estúdio funcionando e seguro.",
+      "label": "Computação · 2 de 3"
+    }
   },
   "activities": [
     {

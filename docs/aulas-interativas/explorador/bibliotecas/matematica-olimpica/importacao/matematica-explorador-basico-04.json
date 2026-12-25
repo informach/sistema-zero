@@ -8,7 +8,12 @@
     "slug": "matematica-explorador-basico",
     "title": "Matemática · Explorador · Básico",
     "description": "32 jogos para 7 e 8 anos, um por aula do curso “Detetives dos números e das formas”, com três rodadas cada: o objeto, o desenho e o número. Dezenas, padrões, formas, barras, medidas, direções, tabelas, balança, caminhos, área, certeza, códigos, grupos, unidades, calendário e o maior número. E o que a BNCC do 2º e do 3º ano e as provas pedem: contas com troca, tabuada, divisão, partes do inteiro, sólidos, figuras planas, simetria, horas e minutos, litro, quilo e metro, chance, pesquisa e lógica. O jogo confere sozinho, com a voz do Zappy e sem teclado.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "A Floresta dos Números",
+      "invitation": "Abra a loja de figurinhas, guie o robô e descubra os pesos escondidos.",
+      "label": "Matemática · 1 de 3"
+    }
   },
   "activities": [
     {

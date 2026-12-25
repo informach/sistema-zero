@@ -8,7 +8,12 @@
     "slug": "avaliacao-realizador-intermediaria",
     "title": "Avaliação reservada · Prova intermediária · Realizador",
     "description": "A prova intermediária do Realizador: comparar e decidir (custos, escalas, gráficos, chances e crescimento). 20 questões em 4 trechos, com figura, calculadora e consulta, \"Antes da calculadora: quanto deve dar?\", \"Ler em partes\", plano da prova e do dia, duas voltas e leitura pelo Zappy. A correção traz dois caminhos, o que cada engano indica, um \"E se…?\" e onde a conta aparece na vida. Simulado autoral da plataforma. Não é prova oficial nem tem nota de corte.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Prova intermediária: comparar e decidir",
+      "invitation": "Custos, escalas, gráficos, chances e crescimento. Escolha e justifique.",
+      "label": "Matemática · simulado"
+    }
   },
   "activities": [
     {

@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-construtor-avaliacao",
     "title": "Educação financeira • Construtor • Revisão final",
     "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Simulado de Educação Financeira",
+      "invitation": "Mostre o que você já sabe e veja o que vale treinar de novo.",
+      "label": "Educação financeira · simulado"
+    }
   },
   "activities": [
     {

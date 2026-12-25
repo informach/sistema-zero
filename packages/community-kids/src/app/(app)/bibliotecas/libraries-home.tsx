@@ -195,6 +195,7 @@ export function LibrariesHome({ subjectKey }: { subjectKey: string }) {
                   href={`/bibliotecas/${library.libraryId}`}
                   className="kids-carta flex min-h-11 flex-col gap-1 p-4"
                 >
+                  {library.label ? <span className="text-sm">{library.label}</span> : null}
                   <span className="font-semibold">{library.title}</span>
                   {library.description ? (
                     <span className="text-sm">{library.description}</span>

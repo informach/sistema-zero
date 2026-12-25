@@ -9,6 +9,7 @@ import {
   marks,
   sequences,
 } from '../../../../../packages/community-kids/public/computacao-visionario/intermediario/roteiro.json'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { diagnoseActivityDraft } from '../../../../../packages/core/src/activity-library/publication-readiness'
 import {
   ActivityManifestSchema,
@@ -228,6 +229,7 @@ const manifest = ActivityManifestSchema.parse({
     description:
       'Cidade em Movimento para 15 a 17 anos. Teste um serviço de bicicletas, compare custos, analise dados de mobilidade e modere uma comunidade simulada.',
     curriculumFramework: 'BNCC',
+    learner: libraryLearnerName(key),
   },
   activities: games.map((game, i) => {
     const [slug, primaryArea, goal] = temas[i]!

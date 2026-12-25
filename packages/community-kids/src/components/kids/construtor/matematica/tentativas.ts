@@ -60,7 +60,7 @@ function transferCatalogue(cases: typeof basic) {
 }
 function stepOf(view: View, n: number, cases = basic) {
   const c = cases[n]
-  if (!c || view.activityTitle !== c.atividade) throw Error()
+  if (!c || view.attempt.activityId !== c.id) throw Error()
   const step = view.content.steps[c.etapa]
   if (step?.workspace.kind !== 'interactive' || step.workspace.interaction.kind !== c.tipo)
     throw Error()
@@ -268,9 +268,8 @@ export function answerState(view: View, input: Answer, cases = basic): State {
 }
 export async function connect(library: string, items: readonly Item[], signal: AbortSignal) {
   const level = constructorLevel(items)
-  const indexed = level === 'basico' ? null : catalogues[level]
-  const cases = indexed ?? basic
-  const keys = indexed ? indexed.map((c) => c.id) : basic.map((c) => c.atividade)
+  const cases: typeof basic = level === 'basico' ? basic : catalogues[level]
+  const keys = cases.map((c) => c.id)
   const [access, history] = await Promise.all([
     fetch(`/api/bibliotecas/acesso/${library}`, { cache: 'no-store', signal }),
     fetch(`/api/bibliotecas/tentativas?libraryId=${encodeURIComponent(library)}`, {
@@ -282,28 +281,24 @@ export async function connect(library: string, items: readonly Item[], signal: A
   const license = LearnerLibraryAccessSchema.parse(await access.json())
   if (license.libraryId !== library) throw Error()
   const cards = ActivityAttemptCardSchema.array().parse(await history.json())
-  const catalog = new Map(items.map((i) => [indexed ? i.activityId : i.title, i]))
+  const catalog = new Map(items.map((i) => [i.activityId, i]))
   const views = new Map<string, View>()
   const opened = new Map<string, string>()
   const completed = new Set<number>()
   for (const card of cards.sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))) {
-    if (
-      card.libraryId !== library ||
-      card.sharedSessionId ||
-      catalog.get(indexed ? card.activityId : card.activityTitle)?.activityId !== card.activityId
-    )
+    if (card.libraryId !== library || card.sharedSessionId || !catalog.has(card.activityId))
       continue
     if (active.has(card.state) && !opened.has(card.activityId))
       opened.set(card.activityId, card.attemptId)
     if (card.state === 'completed')
       cases.forEach((_, n) => {
-        if (keys[n] === (indexed ? card.activityId : card.activityTitle)) completed.add(n)
+        if (keys[n] === card.activityId) completed.add(n)
       })
   }
   // Somente as atividades com várias etapas podem render estrelas parciais.
   await Promise.all(
-    [...new Set(keys.filter((_, n) => cases[n]?.etapa))].map(async (title) => {
-      const item = catalog.get(title)
+    [...new Set(keys.filter((_, n) => cases[n]?.etapa))].map(async (activityId) => {
+      const item = catalog.get(activityId)
       if (!item) return
       const attempt = opened.get(item.activityId)
       if (!attempt) return
@@ -311,7 +306,7 @@ export async function connect(library: string, items: readonly Item[], signal: A
       if (view.attempt.revisionId !== item.revisionId) return
       views.set(item.activityId, view)
       cases.forEach((_, n) => {
-        if (keys[n] !== title) return
+        if (keys[n] !== activityId) return
         const result = stepOf(view, n, cases).prior?.result
         if (result === 'passed' || result === 'recorded') completed.add(n)
       })

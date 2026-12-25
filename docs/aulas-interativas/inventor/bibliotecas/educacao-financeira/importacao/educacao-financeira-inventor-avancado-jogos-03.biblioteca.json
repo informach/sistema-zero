@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-inventor-avancado",
     "title": "Educação financeira • Inventor • Avançado",
     "description": "46 atividades para investigar escolhas financeiras. Três estrelas por atividade, com demonstrações, caderno e comparação de resultados.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "O Cofre Aberto",
+      "invitation": "Veja por dentro o que rende, o que protege e o que só parece lucro.",
+      "label": "Educação financeira · 3 de 3"
+    }
   },
   "activities": [
     {

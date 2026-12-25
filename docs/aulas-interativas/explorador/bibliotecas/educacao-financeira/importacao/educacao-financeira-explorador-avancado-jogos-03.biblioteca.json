@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-explorador-avancado",
     "title": "Educação financeira • Explorador • Avançado",
     "description": "Vila das Moedas. 44 missões para explorar, comparar e explicar como uma mudança afeta uma decisão financeira.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "O Grande Plano da Vila",
+      "invitation": "A meta mudou e o dinheiro já tinha destino. Ajude a vila a decidir.",
+      "label": "Educação financeira · 3 de 3"
+    }
   },
   "activities": [
     {

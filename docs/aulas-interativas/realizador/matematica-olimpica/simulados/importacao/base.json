@@ -8,7 +8,12 @@
     "slug": "avaliacao-realizador-base",
     "title": "Avaliação reservada · Prova de base · Realizador",
     "description": "A prova de base do Realizador: contas do dia a dia (troco, porcentagem, frações, medidas, horários e tabelas). 15 questões em 3 trechos, com figura, calculadora e consulta, \"Antes da calculadora: quanto deve dar?\", \"Ler em partes\", plano da prova e do dia, duas voltas e leitura pelo Zappy. A correção traz dois caminhos, o que cada engano indica, um \"E se…?\" e onde a conta aparece na vida. Simulado autoral da plataforma. Não é prova oficial nem tem nota de corte.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Prova de base: contas do dia a dia",
+      "invitation": "Troco, porcentagem, medidas, horários e tabelas.",
+      "label": "Matemática · simulado"
+    }
   },
   "activities": [
     {

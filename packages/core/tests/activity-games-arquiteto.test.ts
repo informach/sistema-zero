@@ -227,7 +227,7 @@ test('Intermediário · a pista identifica o único valor que precisa mudar', ()
   expect(result.marks).toEqual(['controle-1'])
   // Primeira linha: o engano, com o número da mesa. Segunda: o próximo passo.
   expect(result.feedback).toBe(
-    'Você pôs R$ 0 em “Entrada extra”. No caso, esse número é outro.\nAumente “Entrada extra” até o número do caso.',
+    'O mês fecharia com R$ 260. No caso, ele fecha com R$ 265.\nAumente “Entrada extra”.',
   )
 })
 test('Contrasta alternativas da feira, orçamento com imprevisto e juros sem arredondamento intermediário', () => {
@@ -268,17 +268,18 @@ test('A demonstração de evidências usa outro caso. As fichas pertencem à úl
   expect(() => parseFaiscaGameState(other, trial)).toThrow()
 })
 
-test('Avançado · o ganho real usa os valores da própria estrela', () => {
+test('Avançado · a única dupla de taxas aceita deixa o mesmo ganho depois do imposto de 20%', () => {
   const game = arquitetoAdvancedGames[24]
   for (const [j, target] of [
-    [0, [110, 105]],
-    [1, [112, 106]],
+    [0, [10, 8]],
+    [1, [12.5, 10]],
   ] as const) {
     const round = arquitetoAdvancedCatalogue[24]?.rounds[j]
     const controls = game?.rounds[j]?.visual.controls
-    if (!round || !controls) throw Error('Falta a simulação da cesta')
+    if (!round || !controls) throw Error('Falta a simulação das taxas')
     const prices = round.solution.accepted.map((row) => row.map((v, i) => controls[i]?.values[v]))
     expect(prices).toEqual([[...target]])
+    expect(target[0] * 0.8).toBeCloseTo(target[1])
   }
 })
 test('Avançado · o orçamento aceita todas as divisões viáveis e exige alcançar a meta a tempo', () => {

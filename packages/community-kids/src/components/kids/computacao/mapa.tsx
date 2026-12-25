@@ -7,33 +7,9 @@ import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { faixaDeComputacao, type Item, mapaDeComputacao, type Nivel } from './catalogo'
-import { carregarTela } from './tela'
+import { carregarTela, nomeDaBiblioteca } from './tela'
 import { conectar } from './tentativas'
 
-const nomes: Record<Nivel, string> = {
-  'realizador-basico': 'Realizador · Básico',
-  'realizador-intermediario': 'Realizador · Intermediário',
-  'realizador-avancado': 'Realizador · Avançado',
-
-  'visionario-avancado': 'Visionário · Avançado',
-  'visionario-intermediario': 'Visionário · Intermediário',
-  'visionario-basico': 'Visionário · Básico',
-  'arquiteto-avancado': 'Arquiteto · Avançado',
-  'arquiteto-intermediario': 'Arquiteto · Intermediário',
-  'arquiteto-basico': 'Arquiteto · Básico',
-  'inventor-intermediario': 'Inventor · Intermediário',
-  'inventor-avancado': 'Inventor · Avançado',
-  'inventor-basico': 'Inventor · Básico',
-  basico: 'Faísca · Básico',
-  intermediario: 'Faísca · Intermediário',
-  avancado: 'Faísca · Avançado',
-  'explorador-basico': 'Explorador · Básico',
-  'explorador-intermediario': 'Explorador · Intermediário',
-  'explorador-avancado': 'Explorador · Avançado',
-  'construtor-basico': 'Construtor · Básico',
-  'construtor-avancado': 'Construtor · Avançado',
-  'construtor-intermediario': 'Construtor · Intermediário',
-}
 const arquivos: Partial<Record<Nivel, string>> = {
   'realizador-basico': 'Realizador-basico',
   'realizador-intermediario': 'Realizador-intermediario',
@@ -461,7 +437,7 @@ export function MapaComputacao({
       <iframe
         ref={frame}
         sandbox="allow-scripts"
-        title={nivel ? 'Computação · ' + nomes[nivel] : 'Computação'}
+        title={nivel ? nomeDaBiblioteca(nivel).title : 'Computação'}
         className={`w-full border-0 ${pronto ? 'block' : 'invisible absolute inset-0'} ${telaCheia ? 'h-dvh' : 'h-[calc(100dvh-9.5rem)] md:h-dvh'} ${nivel?.startsWith('realizador-') || nivel?.startsWith('visionario-') || nivel?.startsWith('arquiteto-') || nivel?.startsWith('inventor-') || nivel?.startsWith('construtor-') || nivel === 'explorador-avancado' ? 'portrait:min-h-[568px] landscape:min-h-[320px]' : ''}`}
       />
     </div>

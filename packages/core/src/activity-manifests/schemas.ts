@@ -246,8 +246,8 @@ export const ActivityManifestMetadataSchema = z
     slug: libraryFields.slug,
     title: libraryFields.title,
     description: libraryFields.description,
-    learner: libraryFields.learner,
     curriculumFramework: libraryFields.curriculumFramework,
+    learner: libraryFields.learner,
   })
   .readonly()
 export type ActivityManifestMetadata = z.infer<typeof ActivityManifestMetadataSchema>

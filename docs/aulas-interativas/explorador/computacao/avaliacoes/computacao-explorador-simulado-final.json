@@ -8,7 +8,12 @@
     "slug": "computacao-explorador-simulado-final",
     "title": "Computação · Explorador · Simulado final",
     "description": "Aplicar conceitos de Computação a situações dos três eixos da BNCC.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Simulado de Computação",
+      "invitation": "Mostre o que você já sabe e veja o que vale treinar de novo.",
+      "label": "Computação · simulado"
+    }
   },
   "activities": [
     {

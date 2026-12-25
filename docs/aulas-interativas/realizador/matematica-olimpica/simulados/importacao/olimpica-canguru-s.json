@@ -8,7 +8,12 @@
     "slug": "avaliacao-canguru-s-realizador",
     "title": "Avaliação reservada · Canguru S · 3º ano · Realizador",
     "description": "A prova olímpica do Realizador, no formato da Canguru S · 3º ano. 30 questões em 3 blocos, com figura, calculadora e consulta, \"Antes da calculadora: quanto deve dar?\", plano da prova e do dia, duas voltas e leitura pelo Zappy. A correção traz dois caminhos, o que cada engano indica, um \"E se…?\" e onde a conta aparece na vida. Na abertura, a pessoa escolhe com calculadora ou como na prova de verdade, sem. Os pontos do Canguru ficam no resumo. Simulado autoral da plataforma. Não é prova oficial nem tem nota de corte.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Simulado do Canguru S",
+      "invitation": "30 questões, com pausa quando você quiser e a correção no final.",
+      "label": "Simulado · 3º ano do Ensino Médio"
+    }
   },
   "activities": [
     {

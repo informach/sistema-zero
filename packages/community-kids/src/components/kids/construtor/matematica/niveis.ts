@@ -3,9 +3,9 @@ import architect from './arquiteto-basico.json'
 import architectIntermediate from './arquiteto-intermediario.json'
 import advanced from './avancado.json'
 import {
+  isConstructorBasicItem,
   isConstructorBasicLibrary,
-  isConstructorBasicTitle,
-  TOTAL_TITULOS_BASICOS,
+  TOTAL_ATIVIDADES_BASICAS,
 } from './catalogo-basico'
 import intermediate from './intermediario.json'
 import inventor from './inventor.json'
@@ -20,9 +20,10 @@ import visionaryIntermediate from './visionario-intermediario.json'
 
 /**
  * Qual mapa de Matemática (do Construtor ao Realizador) uma biblioteca abre. Só dados: a página da
- * trilha pergunta no servidor, sem carregar o que joga.
+ * trilha pergunta no servidor, sem carregar o que joga. O reconhecimento é pela identidade da
+ * atividade, nunca pelo título: o título é o nome que a criança lê.
  */
-type Item = { activityId: string; title: string; ageBand?: string | null }
+type Item = { activityId: string }
 export const catalogues = {
   'realizador-basico': realizador,
   'realizador-intermediario': realizadorIntermediate,
@@ -42,14 +43,14 @@ export const catalogues = {
 // A ordem de registro também define a ordem de reconhecimento. Indexe cada acervo uma vez.
 const levels = (Object.keys(catalogues) as (keyof typeof catalogues)[]).map((level) => ({
   level,
-  index: new Map(catalogues[level].map((c) => [c.id, c.atividade] as const)),
+  ids: new Set(catalogues[level].map((c) => c.id)),
 }))
 export function constructorLevel(items: readonly Item[]) {
-  for (const { level, index } of levels) {
+  for (const { level, ids } of levels) {
     if (
-      items.length === index.size &&
-      new Set(items.map((item) => item.activityId)).size === index.size &&
-      items.every((item) => index.get(item.activityId) === item.title)
+      items.length === ids.size &&
+      new Set(items.map((item) => item.activityId)).size === ids.size &&
+      items.every((item) => ids.has(item.activityId))
     )
       return level
   }
@@ -59,18 +60,11 @@ export function isConstructorLibrary(items: readonly Item[]) {
   return constructorLevel(items) !== 'basico' || isConstructorBasicLibrary(items)
 }
 export function possibleConstructorLibrary(items: readonly Item[]) {
+  if (!items.length) return false
   return (
-    (!!items.length &&
-      levels.some(
-        ({ index }) =>
-          items.length < index.size &&
-          items.every((item) => index.get(item.activityId) === item.title),
-      )) ||
-    (!!items.length &&
-      items.length < TOTAL_TITULOS_BASICOS &&
-      items.every((i) => isConstructorBasicTitle(i.title)) &&
-      items.some(
-        (i) => i.ageBand === 'construtor' || i.title === 'Contar sem esquecer e sem repetir',
-      ))
+    levels.some(
+      ({ ids }) => items.length < ids.size && items.every((item) => ids.has(item.activityId)),
+    ) ||
+    (items.length < TOTAL_ATIVIDADES_BASICAS && items.every(isConstructorBasicItem))
   )
 }

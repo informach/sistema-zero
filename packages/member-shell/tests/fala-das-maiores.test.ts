@@ -1,6 +1,18 @@
 // A fala do Zappy nas finanças do Arquiteto, do Visionário e do Realizador: a pergunta não sai do balão, o
 // recado fica embaixo, e errar de novo não repete a frase.
-import { expect, test } from 'bun:test'
+import { afterAll, beforeAll, expect, test } from 'bun:test'
+import { GlobalRegistrator } from '@happy-dom/global-registrator'
+import {
+  arquitetoAdvancedGames,
+  arquitetoGames,
+  arquitetoIntermediateGames,
+  realizadorAdvancedGames,
+  realizadorGames,
+  realizadorIntermediateGames,
+  visionarioAdvancedGames,
+  visionarioGames,
+  visionarioIntermediateGames,
+} from '@sistemazero/core/activity-games/arquiteto-financas'
 import {
   faltaNaMesa,
   montarFala,
@@ -8,6 +20,15 @@ import {
   parteFeita,
   pistaDaMesa,
 } from '../src/components/activity-library/games/construtor-financeira/fala-das-maiores'
+
+const ligouOHappyDom = typeof document === 'undefined'
+beforeAll(() => {
+  if (ligouOHappyDom) GlobalRegistrator.register()
+  window.matchMedia = ((query: string) => ({ matches: true, media: query })) as never
+})
+afterAll(async () => {
+  if (ligouOHappyDom) await GlobalRegistrator.unregister()
+})
 
 const mesa = {
   kind: 'lab',
@@ -136,3 +157,70 @@ test('a lição do acerto não repete a resposta que já está no balão', () =>
   expect(painel(why)).toBe('A ideia do tema.')
   expect(painel(success)).toBe('A ideia do tema.')
 })
+
+// O "R$" nunca fica numa linha e o valor na outra ("de R$ / 306."), em nenhum lugar da tela. A voz recebe o
+// texto de antes, com o espaço comum.
+const edicoes = [
+  ['arquiteto', arquitetoGames],
+  ['arquiteto-intermediario', arquitetoIntermediateGames],
+  ['arquiteto-avancado', arquitetoAdvancedGames],
+  ['visionario', visionarioGames],
+  ['visionario-intermediario', visionarioIntermediateGames],
+  ['visionario-avancado', visionarioAdvancedGames],
+  ['realizador', realizadorGames],
+  ['realizador-intermediario', realizadorIntermediateGames],
+  ['realizador-avancado', realizadorAdvancedGames],
+] as const
+for (const [tier, jogos] of edicoes)
+  test(`${tier} · o cifrão fica colado no valor em toda a tela`, async () => {
+    const { mountFinance } = await import(
+      '../src/components/activity-library/games/construtor-financeira/board.js'
+    )
+    const falhas: string[] = []
+    let valores = 0
+    // Um jogo a cada cinco, com as três rodadas: passa por todos os tipos de mesa.
+    for (let g = 0; g < jogos.length; g += 5)
+      for (const nivel of [0, 1, 2]) {
+        const falas: string[] = []
+        const element = document.createElement('div')
+        document.body.append(element)
+        const board = mountFinance(element, {
+          tier,
+          screen: 'attempt',
+          game: g + 1,
+          level: nivel,
+          progress: { done: {}, draft: {}, last: g + 1, rounds: {} },
+          speak: (textos: string[]) => falas.push(...textos),
+          stop: () => {},
+        })
+        const root = element.shadowRoot
+        const conferir = async (onde: string) => {
+          await new Promise((pronto) => setTimeout(pronto, 0))
+          const textos: string[] = []
+          const andar = (no: Node) => {
+            if (no.nodeType === 3) textos.push((no as Text).data)
+            else if ((no as Element).localName !== 'style') no.childNodes.forEach(andar)
+          }
+          if (root) andar(root)
+          valores += textos.filter((t) => t.includes('$\u00a0')).length
+          for (const t of textos)
+            if (/\$ |\d (?:mil|milhão|milhões)(?![a-zà-ú])/.test(t))
+              falhas.push(`${g + 1}.${nivel + 1} ${onde}: ${t}`)
+        }
+        const clicar = (acao: string) =>
+          (root?.querySelector(`[data-do="${acao}"]`) as HTMLElement | null)?.click()
+        await conferir('mesa')
+        clicar('hint')
+        await conferir('dica')
+        clicar('listen')
+        if (!falas.length) falhas.push(`${g + 1}.${nivel + 1}: sem voz`)
+        if (falas.some((t) => t.includes('\u00a0')))
+          falhas.push(`${g + 1}.${nivel + 1}: a voz recebeu o espaço da tela`)
+        clicar('demo')
+        await conferir('exemplo')
+        board.destroy()
+        element.remove()
+      }
+    expect(falhas).toEqual([])
+    expect(valores).toBeGreaterThan(10)
+  }, 60_000)

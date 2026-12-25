@@ -1,685 +1,822 @@
 [
   {
+    "id": "ebda5046-3dae-5347-8efb-fee3eb25bebf",
     "atividade": "Contar sem esquecer e sem repetir",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "ebda5046-3dae-5347-8efb-fee3eb25bebf",
     "atividade": "Contar sem esquecer e sem repetir",
     "etapa": 1,
     "tipo": "choice"
   },
   {
+    "id": "ebda5046-3dae-5347-8efb-fee3eb25bebf",
     "atividade": "Contar sem esquecer e sem repetir",
     "etapa": 2,
     "tipo": "numeric"
   },
   {
+    "id": "ebda5046-3dae-5347-8efb-fee3eb25bebf",
     "atividade": "Contar sem esquecer e sem repetir",
     "etapa": 3,
     "tipo": "choice"
   },
   {
+    "id": "ebda5046-3dae-5347-8efb-fee3eb25bebf",
     "atividade": "Contar sem esquecer e sem repetir",
     "etapa": 4,
     "tipo": "numeric"
   },
   {
+    "id": "ebda5046-3dae-5347-8efb-fee3eb25bebf",
     "atividade": "Contar sem esquecer e sem repetir",
     "etapa": 5,
     "tipo": "choice"
   },
   {
+    "id": "ebda5046-3dae-5347-8efb-fee3eb25bebf",
     "atividade": "Contar sem esquecer e sem repetir",
     "etapa": 6,
     "tipo": "numeric"
   },
   {
+    "id": "ebda5046-3dae-5347-8efb-fee3eb25bebf",
     "atividade": "Contar sem esquecer e sem repetir",
     "etapa": 7,
     "tipo": "choice"
   },
   {
+    "id": "835531f4-16ed-5f9f-aea4-3453a4db52a4",
     "atividade": "Contar com organização: novo encontro 1",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "835531f4-16ed-5f9f-aea4-3453a4db52a4",
     "atividade": "Contar com organização: novo encontro 1",
     "etapa": 1,
     "tipo": "numeric"
   },
   {
+    "id": "835531f4-16ed-5f9f-aea4-3453a4db52a4",
     "atividade": "Contar com organização: novo encontro 1",
     "etapa": 2,
     "tipo": "numeric"
   },
   {
+    "id": "244b2475-8d79-5d64-81e0-cc6cc791e497",
     "atividade": "Contar com organização: novo encontro 2",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "244b2475-8d79-5d64-81e0-cc6cc791e497",
     "atividade": "Contar com organização: novo encontro 2",
     "etapa": 1,
     "tipo": "numeric"
   },
   {
+    "id": "244b2475-8d79-5d64-81e0-cc6cc791e497",
     "atividade": "Contar com organização: novo encontro 2",
     "etapa": 2,
     "tipo": "numeric"
   },
   {
+    "id": "ee8a2951-a389-5f87-b788-27a7a0f05a16",
     "atividade": "Ler tabelas: novo encontro 1",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "ee8a2951-a389-5f87-b788-27a7a0f05a16",
     "atividade": "Ler tabelas: novo encontro 1",
     "etapa": 1,
     "tipo": "numeric"
   },
   {
+    "id": "ee8a2951-a389-5f87-b788-27a7a0f05a16",
     "atividade": "Ler tabelas: novo encontro 1",
     "etapa": 2,
     "tipo": "numeric"
   },
   {
+    "id": "8a54c1de-7095-53f5-b7a5-382ac51f4679",
     "atividade": "Ler tabelas: novo encontro 2",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "8a54c1de-7095-53f5-b7a5-382ac51f4679",
     "atividade": "Ler tabelas: novo encontro 2",
     "etapa": 1,
     "tipo": "numeric"
   },
   {
+    "id": "8a54c1de-7095-53f5-b7a5-382ac51f4679",
     "atividade": "Ler tabelas: novo encontro 2",
     "etapa": 2,
     "tipo": "numeric"
   },
   {
+    "id": "ef84efee-ce6a-594a-9523-84980fffa4ed",
     "atividade": "Organize para contar",
     "etapa": 0,
     "tipo": "lab"
   },
   {
+    "id": "099d747c-2f8f-5b5f-a621-1809e52c9eb7",
     "atividade": "Repartir sem perder",
     "etapa": 0,
     "tipo": "lab"
   },
   {
+    "id": "83171aaa-3d19-5c1d-aed4-28dab95ed8f8",
     "atividade": "Caixas completas",
     "etapa": 0,
     "tipo": "lab"
   },
   {
+    "id": "3eb51485-166d-5052-948d-990f3d513079",
     "atividade": "Pulos do mesmo tamanho",
     "etapa": 0,
     "tipo": "lab"
   },
   {
+    "id": "94d2e9aa-8eaa-5d36-bb85-cb8efbb46667",
     "atividade": "Quem ficou de fora?",
     "etapa": 0,
     "tipo": "lab"
   },
   {
+    "id": "481f8872-b44e-5d8a-9fba-f7d6bc20c78d",
     "atividade": "Uma unidade adequada",
     "etapa": 0,
     "tipo": "lab"
   },
   {
+    "id": "9354f8ba-a810-55b9-bff4-6c530e64c398",
     "atividade": "Gramas e quilogramas",
     "etapa": 0,
     "tipo": "lab"
   },
   {
+    "id": "29284b7e-2731-51b6-b323-4c62d7c5234b",
     "atividade": "Monte uma figura",
     "etapa": 0,
     "tipo": "lab"
   },
   {
+    "id": "2e41d252-1ea6-5198-bf86-da6d64e4b780",
     "atividade": "Girar a peça",
     "etapa": 0,
     "tipo": "lab"
   },
   {
+    "id": "2452cb79-b773-5067-96b3-97e4e56c6d6c",
     "atividade": "Onde está o ponto?",
     "etapa": 0,
     "tipo": "lab"
   },
   {
+    "id": "bc2f4cad-628a-536a-bd4d-faa5c1b9602d",
     "atividade": "Qual prato pesa mais?",
     "etapa": 0,
     "tipo": "lab"
   },
   {
+    "id": "c349fb14-3f38-5daf-a2f9-f926e58f5f8b",
     "atividade": "Do mais leve ao mais pesado",
     "etapa": 0,
     "tipo": "lab"
   },
   {
+    "id": "b9e46974-6cd1-50ed-8ee2-d4dbe3709c24",
     "atividade": "O encontro da linha com a coluna",
     "etapa": 0,
     "tipo": "lab"
   },
   {
+    "id": "741bdd7b-8d7f-5bf4-9ee0-ede6db467844",
     "atividade": "Básico · Desafio 01",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "f3874fe4-93c8-59ba-b5f2-75b14edf4cc5",
     "atividade": "Básico · Desafio 02",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "5f24ed14-650b-5d6e-82b6-2ae3178b9ac2",
     "atividade": "Básico · Desafio 03",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "5c58b35e-8fe8-5469-beee-938c4bbcbb31",
     "atividade": "Básico · Desafio 04",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "82967940-96c6-5cc4-b918-e3f817e50ca7",
     "atividade": "Básico · Desafio 05",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "59951700-d71d-579f-b5a2-63cb3b750fa8",
     "atividade": "Básico · Desafio 06",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "e5404075-a7ef-5ad7-bb77-b2ac57d6461c",
     "atividade": "Básico · Desafio 07",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "5fe877ed-c42e-508c-b25c-3bcb7676c5e4",
     "atividade": "Básico · Desafio 08",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "6d563c03-02e8-54ec-bceb-52160a07c86b",
     "atividade": "Básico · Desafio 09",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "93096af9-0bd3-54e8-ad69-382ccf7ad0a9",
     "atividade": "Básico · Desafio 10",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "e5d718d1-beec-579f-9e80-b51582e6774e",
     "atividade": "Básico · Desafio 11",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "183ad15a-456c-5631-b1fe-803e82e920f3",
     "atividade": "Básico · Desafio 12",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "4b06013a-5973-5cab-a93a-b0f5bfd7fda1",
     "atividade": "Básico · Desafio 13",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "176783df-0814-5fdc-9b30-5026f3d4f302",
     "atividade": "Básico · Desafio 14",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "5ede6de6-fd50-5fd7-bb40-848b0621b28a",
     "atividade": "Básico · Desafio 15",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "027beb6e-4a61-58d5-81c7-157b6e48a2f0",
     "atividade": "Básico · Desafio 16",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "6eae556f-1cc3-5eb5-9e94-1bd44fbd30d6",
     "atividade": "Básico · Desafio 17",
     "etapa": 0,
     "tipo": "choice"
   },
   {
+    "id": "189dbaa9-a921-57ee-834b-fbb1df704477",
     "atividade": "Básico · Desafio 18",
     "etapa": 0,
     "tipo": "choice"
   },
   {
+    "id": "5233d2ad-30f4-5e8c-8bab-aaeb8a13525a",
     "atividade": "Básico · Desafio 19",
     "etapa": 0,
     "tipo": "choice"
   },
   {
+    "id": "77f449bd-657f-5844-af5c-2af4b6eb8132",
     "atividade": "Básico · Desafio 20",
     "etapa": 0,
     "tipo": "choice"
   },
   {
+    "id": "3940339e-9a57-51ef-9867-2e2aa2fcc80b",
     "atividade": "Básico · Desafio 21",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "ffede77a-2945-598f-a3a9-5b0bda657d73",
     "atividade": "Básico · Desafio 22",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "b93bcecf-0fa4-5061-a3ae-9f8c09dd24c0",
     "atividade": "Básico · Desafio 23",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "0495408a-dbb3-5dbf-8bf9-703b04c0bb9c",
     "atividade": "Básico · Desafio 24",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "51581e29-32d3-556a-8f4d-632300990f5c",
     "atividade": "Básico · Desafio 25",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "c45eccf6-0727-5f95-be03-0fc079f09ee8",
     "atividade": "Básico · Desafio 26",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "2c043f6c-9bb9-5d78-8a6d-f4a5d67746cc",
     "atividade": "Básico · Desafio 27",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "65210183-a1b6-5439-9cfa-e191888f14e4",
     "atividade": "Básico · Desafio 28",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "e8c3122e-79c8-50d5-b260-691b6fac0f39",
     "atividade": "Básico · Desafio 29",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "b19b81b5-41e6-5204-9e07-61fb59c69297",
     "atividade": "Básico · Desafio 30",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "efe48420-0623-5e0b-98cd-d39d2170d176",
     "atividade": "Básico · Desafio 31",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "79811499-6d37-52a0-96ba-1fc31348664b",
     "atividade": "Básico · Desafio 32",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "256d5fd2-568d-57e7-aa46-8e69e936e9fc",
     "atividade": "Básico · Desafio 33",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "47d1283d-71a9-5ce8-b69d-054d3327d7d7",
     "atividade": "Básico · Desafio 34",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "2abd3ff1-29ec-5634-a94d-b6cc0dd214be",
     "atividade": "Básico · Desafio 35",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "8f44c252-665a-5215-84c7-24f391410e67",
     "atividade": "Básico · Desafio 36",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "3ac12942-8f29-5be8-acc0-9c4fc371bbe9",
     "atividade": "Básico · Desafio 37",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "0dcb59b9-8091-5024-8943-71b41d9f9832",
     "atividade": "Básico · Desafio 38",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "b7b4575f-ebf2-5245-9146-ca8ceba12221",
     "atividade": "Básico · Desafio 39",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "5bf2078a-ae84-54af-8783-c099f3570e99",
     "atividade": "Básico · Desafio 40",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "0c6aebe0-b162-50a6-91cd-7966e2966a24",
     "atividade": "Básico · Desafio 41",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "ff61cca5-9825-592a-90e7-cd9cc1fb21da",
     "atividade": "Básico · Desafio 42",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "1c51d016-86b1-5655-b952-e6cc3d994db4",
     "atividade": "Básico · Desafio 43",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "1123bb96-1970-5744-9bdb-59789cb087cf",
     "atividade": "Básico · Desafio 44",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "2e8ae21f-426d-5cb6-855e-5ad697536a18",
     "atividade": "Básico · Desafio 45",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "84692c09-9d6a-547a-8000-7c28a440d6c0",
     "atividade": "Básico · Desafio 46",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "917789fd-0786-5232-ae1d-697b203a3bf0",
     "atividade": "Básico · Desafio 47",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "4c714b06-58ad-5500-a719-e6c6828580be",
     "atividade": "Básico · Desafio 48",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "3f06cf5d-d831-5a69-abf5-10fb9ff13552",
     "atividade": "Básico · Desafio 49",
     "etapa": 0,
     "tipo": "choice"
   },
   {
+    "id": "d81893e7-d57b-567c-9168-9a4df5494b94",
     "atividade": "Básico · Desafio 50",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "f1ff2e81-9dfd-5b60-aa0b-33c0eaab1a75",
     "atividade": "Básico · Desafio 51",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "40eb4b5f-cdc2-5daf-9462-c2cf17852a48",
     "atividade": "Básico · Desafio 52",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "090a4187-705f-5150-923d-9a85a31c8b8e",
     "atividade": "Básico · Desafio 53",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "5b4124f8-814a-5efe-ac67-5dbebe79c96e",
     "atividade": "Básico · Desafio 54",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "9c969ac5-8529-5cd1-b89d-88e12c2bca9e",
     "atividade": "Básico · Desafio 55",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "06c598fa-cbf4-54ea-a89b-0779f9502a6c",
     "atividade": "Básico · Desafio 56",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "cae49479-ef95-50dd-a4ec-f21a21e838a5",
     "atividade": "Básico · Desafio 57",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "532e809e-44dd-521d-b985-a079bde6a205",
     "atividade": "Básico · Desafio 58",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "9d2cc7bb-f022-562f-9f23-47ae257e32d0",
     "atividade": "Básico · Desafio 59",
     "etapa": 0,
     "tipo": "choice"
   },
   {
+    "id": "904ff7d6-2dbc-587c-9150-e4151c1bea45",
     "atividade": "Básico · Desafio 60",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "f3b2bbb5-f436-5fb3-be50-6724c9a1a77d",
     "atividade": "Básico · Desafio 61",
     "etapa": 0,
     "tipo": "choice"
   },
   {
+    "id": "f497d28f-7880-561d-b68c-6f7fbeb3f7a1",
     "atividade": "Básico · Desafio 62",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "a2c7d20b-1fcd-504e-8210-c2db33a0b7d9",
     "atividade": "Básico · Desafio 63",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "e18ab664-0f7b-57e0-8d03-dfb1e0a16edc",
     "atividade": "Básico · Desafio 64",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "304c2e3f-fc42-50f1-a8c7-4f2379512341",
     "atividade": "Básico · Desafio 65",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "52646d44-4851-5333-9419-be4e954decf5",
     "atividade": "Básico · Desafio 66",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "f8152d31-f02e-53a2-99d5-fe5b2e42b70e",
     "atividade": "Básico · Desafio 67",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "9f89b891-f42b-5deb-8aea-2c5339300076",
     "atividade": "Básico · Desafio 68",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "ec8739c6-b3b8-5f5d-aa4f-3e334fd1511d",
     "atividade": "Básico · Desafio 69",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "5437cbba-7400-522b-8533-ce9f8313b29f",
     "atividade": "Básico · Desafio 70",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "30574f47-14bd-5b64-8574-069a33d05dcf",
     "atividade": "Básico · Desafio 71",
     "etapa": 0,
     "tipo": "choice"
   },
   {
+    "id": "f22023de-0885-58bf-96cc-2c66f5691e47",
     "atividade": "Básico · Desafio 72",
     "etapa": 0,
     "tipo": "choice"
   },
   {
+    "id": "724e759e-2524-5374-b61f-24c41fb62873",
     "atividade": "Básico · Desafio 73",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "ece75c8a-ee52-5457-9e57-9fa7e81d91ea",
     "atividade": "Básico · Desafio 74",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "75fb0fde-ee49-5b88-9f9b-f2b703690d6a",
     "atividade": "Básico · Desafio 75",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "6a6078f4-d378-5694-8e9c-df3a56aec4f5",
     "atividade": "Básico · Desafio 76",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "64aab6ab-244b-595e-be6d-bb31f1e1f955",
     "atividade": "Básico · Desafio 77",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "3cdca448-52d4-5829-9606-5423f706a5e8",
     "atividade": "Básico · Desafio 78",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "3fed370a-8466-5336-b0c1-1278ef5b057d",
     "atividade": "Básico · Desafio 79",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "51801730-0849-5a57-b7e4-193f8cbb3be4",
     "atividade": "Básico · Desafio 80",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "e79d64b1-3151-5a41-a878-bc8e0d304877",
     "atividade": "Básico · Desafio 81",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "4e1c3ab5-3596-5011-ac0b-2f879d435385",
     "atividade": "Básico · Desafio 82",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "64c6d8a3-3b81-5a24-9c9a-39c521384201",
     "atividade": "Básico · Desafio 83",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "0dac0cbf-9111-5e5c-8791-5d9dbc411b6a",
     "atividade": "Básico · Desafio 84",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "61665bc7-49b0-5366-9327-5a7f80ab636b",
     "atividade": "Básico · Desafio 85",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "44b4752b-d6d1-52ff-a052-04be12d6dce5",
     "atividade": "Básico · Desafio 86",
     "etapa": 0,
     "tipo": "choice"
   },
   {
+    "id": "048b743d-d07d-5322-b93c-82dea468741c",
     "atividade": "Básico · Desafio 87",
     "etapa": 0,
     "tipo": "choice"
   },
   {
+    "id": "47859315-a456-523c-878d-1c82763330fb",
     "atividade": "Básico · Desafio 88",
     "etapa": 0,
     "tipo": "choice"
   },
   {
+    "id": "8c00b702-fb32-5dcf-a644-6cbbcaff34df",
     "atividade": "Básico · Desafio 89",
     "etapa": 0,
     "tipo": "choice"
   },
   {
+    "id": "d7cb4189-44cf-5393-a3ed-f62ad2a68425",
     "atividade": "Básico · Desafio 90",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "8fb54538-9715-5d17-ae6c-22a4168760e0",
     "atividade": "Básico · Desafio 91",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "88709853-8765-5926-bc47-ab5573be3d1b",
     "atividade": "Básico · Desafio 92",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "f40b2242-89ee-53b6-bd06-e6a159bbf4a0",
     "atividade": "Básico · Desafio 93",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "0bac2028-922a-548e-88b2-419de1c02328",
     "atividade": "Básico · Desafio 94",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "310fbd25-8f9b-5058-b1e7-b7c431dd5eb3",
     "atividade": "Básico · Desafio 95",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "18cbbb93-df0a-56c4-ab98-25a7bc364a72",
     "atividade": "Básico · Desafio 96",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "13c05638-1183-512b-b460-d272b6a44c5a",
     "atividade": "Básico · Desafio 97",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "0b4710cc-b8ac-56c3-99b8-beaf86f62e2d",
     "atividade": "Básico · Desafio 98",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "4d98f5ee-3f69-5e68-86cb-5989dacca9ad",
     "atividade": "Básico · Desafio 99",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "99eccb16-166d-53b9-b75e-e4c732095e4f",
     "atividade": "Básico · Desafio 100",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "27748342-b3fc-50da-b0dc-dc685c08e125",
     "atividade": "Básico · Desafio 101",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "3da22434-6b7e-59ae-9f4d-c69165a4cf33",
     "atividade": "Oficina de peças · Básico",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
+    "id": "3da22434-6b7e-59ae-9f4d-c69165a4cf33",
     "atividade": "Oficina de peças · Básico",
     "etapa": 1,
     "tipo": "pieces"
   },
   {
+    "id": "3da22434-6b7e-59ae-9f4d-c69165a4cf33",
     "atividade": "Oficina de peças · Básico",
     "etapa": 2,
     "tipo": "choice"

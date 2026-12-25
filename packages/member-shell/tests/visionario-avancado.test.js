@@ -9,7 +9,6 @@ import {
   calculateFilm,
   filmCash,
   investigationIndex,
-  legendaDaLiberacao,
   pedidoDoTeste,
   recadoDoTeste,
 } from '../src/components/activity-library/games/construtor-financeira/visionario-avancado'
@@ -101,8 +100,6 @@ test('O pedido e o recado do teste usam os números do caso, no Visionário e no
       expect(recados(antes)).not.toEqual(recados(depois))
     }
   }
-  expect(legendaDaLiberacao(EXPERIMENTOS_RA[46], 10)).toBe('Liberação até o mês 10.')
-  expect(legendaDaLiberacao(EXPERIMENTOS_RA[46], 11)).toBe('Atraso em meses · 1')
 })
 test('Os testes próprios do Visionário avançado batem com a conta refeita', () => {
   // A resposta da segunda pergunta de cada jogo, calculada de outro jeito.

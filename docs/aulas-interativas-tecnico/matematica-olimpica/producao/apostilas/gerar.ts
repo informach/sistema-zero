@@ -55,7 +55,7 @@ function paginasDaAula(
       pagina(
         'crianca',
         cores,
-        `${topo(n, sobre, a.titulo, true)}<div class="engano"><h3>${t(a.engano.t)}</h3><div class="fala">${cara(a.engano.quem)}<q>${t(a.engano.diz)}</q></div>${figura(a.engano.fig)}${ps(a.engano.p)}</div><p class="lembre"><b>Lembre.</b> ${t(a.lembre)}</p><h3 class="titulo sua">Sua vez</h3><div class="vez">${a.vez.map(questao).join('')}</div><p class="jogo">Quer treinar mais? Na biblioteca de Matemática, abra o jogo ${n}, <b>${t(livro.jogos![n - 1]!)}</b>${/[?!]$/.test(livro.jogos![n - 1]!) ? '' : '.'}</p>`,
+        `${topo(n, sobre, a.titulo, true)}<div class="engano"><h3>${t(a.engano.t)}</h3><div class="fala">${cara(a.engano.quem)}<q>${t(a.engano.diz)}</q></div>${figura(a.engano.fig)}${ps(a.engano.p)}</div><p class="lembre"><b>Lembre.</b> ${t(a.lembre)}</p><h3 class="titulo sua">Sua vez</h3><div class="vez">${a.vez.map(questao).join('')}</div><p class="jogo">Quer mais? Na biblioteca A Floresta dos Números, abra o jogo ${n}, <b>${t(livro.jogos![n - 1]!)}</b>${/[?!]$/.test(livro.jogos![n - 1]!) ? '' : '.'}</p>`,
       ),
     ]
   const q = a.semana.quadro

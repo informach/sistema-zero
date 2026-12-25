@@ -1430,3 +1430,327 @@ export const duasRotinas = desenho(
   texto(30, 206, 'Rotina B', 24, 'blue'),
   programa(220, [[0, 'ler a lista inteira 2 vezes', 'blue']]),
 )
+export const tresAgendas = desenho(
+  'O teste dos três sistemas',
+  'Sistema X: 2 minutos, 4 erros, funciona com leitor de tela. Sistema Y: 1 minuto, 1 erro, não funciona com leitor de tela. Sistema Z: 3 minutos, 2 erros, funciona com leitor de tela.',
+  tabela(10, 40, [110, 110, 90, 190], 54, [
+    ['sistema', 'tempo', 'erros', 'leitor de tela'],
+    ['X', '2 min', '4', 'funciona'],
+    ['Y', '1 min', '1', 'não funciona'],
+    ['Z', '3 min', '2', 'funciona'],
+  ]),
+)
+export const redeDaClinica = desenho(
+  'A rede da clínica',
+  'O computador da recepção e o computador do consultório estão ligados ao roteador. O roteador está ligado ao servidor 1 e ao servidor 2.',
+  linha([
+    [160, 85],
+    [205, 150],
+  ]),
+  linha([
+    [160, 215],
+    [205, 150],
+  ]),
+  linha([
+    [325, 150],
+    [370, 85],
+  ]),
+  linha([
+    [325, 150],
+    [370, 215],
+  ]),
+  caixa(16, 55, 144, 60, 'teal'),
+  noMeio(88, 85, 'recepção', 22),
+  caixa(16, 185, 144, 60, 'teal'),
+  noMeio(88, 215, 'consultório', 22),
+  caixa(205, 120, 120, 60, 'violet'),
+  noMeio(270, 150, 'roteador', 22),
+  caixa(370, 55, 136, 60, 'blue'),
+  noMeio(438, 85, 'servidor 1', 22),
+  caixa(370, 185, 136, 60, 'blue'),
+  noMeio(438, 215, 'servidor 2', 22),
+)
+export const pedidosDeConserto = desenho(
+  'Os pedidos de conserto',
+  'Apartamento 12, água. Apartamento 15, luz. Apartamento 12, água. Apartamento 31, água. Apartamento 15, água. Apartamento 20, luz. Apartamento 12, luz.',
+  tabela(90, 14, [180, 160], 34, [
+    ['apartamento', 'problema'],
+    ['12', 'água'],
+    ['15', 'luz'],
+    ['12', 'água'],
+    ['31', 'água'],
+    ['15', 'água'],
+    ['20', 'luz'],
+    ['12', 'luz'],
+  ]),
+)
+export const pecasProntas = desenho(
+  'As quatro peças',
+  'Peça A: recebe um arquivo e entrega uma lista. Peça B: recebe uma lista e entrega um total. Peça C: recebe um texto e entrega o aviso enviado. Peça D: recebe um total e entrega um texto.',
+  tabela(30, 24, [100, 160, 200], 50, [
+    ['peça', 'recebe', 'entrega'],
+    ['A', 'arquivo', 'lista'],
+    ['B', 'lista', 'total'],
+    ['C', 'texto', 'aviso enviado'],
+    ['D', 'total', 'texto'],
+  ]),
+)
+export const entraESai = desenho(
+  'O que entra e o que sai',
+  'Programa 1: entram as vendas do mês e sai um gráfico. Programa 2: entra a tabela de preços e sai um programa que calcula o frete. Programa 3: entra um programa e sai uma lista de erros. Programa 4: entra uma foto e sai uma foto menor.',
+  tabela(6, 24, [40, 210, 258], 50, [
+    ['nº', 'entra', 'sai'],
+    ['1', 'vendas do mês', 'gráfico'],
+    ['2', 'tabela de preços', 'programa do frete'],
+    ['3', 'programa', 'lista de erros'],
+    ['4', 'foto', 'foto menor'],
+  ]),
+)
+export const embalarPecas = desenho(
+  'O programa das peças',
+  'Leia PEÇAS. Repita até PEÇAS valer 0: embale 3 peças e tire 3 de PEÇAS. Mostre a palavra fim.',
+  programa(26, [
+    [0, 'Leia PEÇAS'],
+    [0, 'Repita até PEÇAS valer 0', 'violet'],
+    [1, 'Embale 3 peças'],
+    [1, 'Tire 3 de PEÇAS'],
+    [0, 'Mostre “fim”'],
+  ]),
+)
+export const esteiraDoDeposito = desenho(
+  'O programa da esteira',
+  'Leia o PESO e se a caixa é FRÁGIL. Se o PESO passar de 10 quilos, mande para a esquerda. Senão, se for FRÁGIL, mande para a direita. Senão, siga em frente.',
+  programa(50, [
+    [0, 'Leia PESO e FRÁGIL'],
+    [0, 'Se PESO passar de 10: esquerda', 'amber'],
+    [0, 'Senão, se for FRÁGIL: direita', 'amber'],
+    [0, 'Senão: em frente', 'amber'],
+  ]),
+)
+export const tarefasDoSite = desenho(
+  'As tarefas do site',
+  'Textos: 4 dias, não precisam de nada. Fotos: 2 dias, não precisam de nada. Montar: 3 dias, precisa dos textos e das fotos. Revisar: 1 dia, precisa do site montado.',
+  tabela(20, 24, [140, 90, 250], 50, [
+    ['tarefa', 'dias', 'precisa de'],
+    ['textos', '4', 'nada'],
+    ['fotos', '2', 'nada'],
+    ['montar', '3', 'textos e fotos'],
+    ['revisar', '1', 'site montado'],
+  ]),
+)
+export const testeDaAgenda = desenho(
+  'O teste no posto',
+  'Espera ao telefone: 40 minutos. Espera pela internet: 15 minutos. Pessoas no teste: 60. Pediram ajuda: 9.',
+  tabela(30, 40, [320, 130], 54, [
+    ['teste', 'resultado'],
+    ['espera ao telefone', '40 min'],
+    ['espera pela internet', '15 min'],
+    ['pediram ajuda', '9 de 60'],
+  ]),
+)
+export const avisoDoCondominio = desenho(
+  'O aviso do condomínio',
+  'A imagem do aviso diz: vai faltar água na quinta, dia 9. Guarde um pouco. Não há hora nem o nome de quem informou.',
+  caixa(40, 40, 440, 200, 'blue'),
+  noMeio(282, 90, 'Vai faltar água', 34, 'blue'),
+  noMeio(280, 145, 'na quinta, dia 9', 28),
+  noMeio(263, 200, 'Guarde um pouco!', 24),
+)
+export const tempoDaMarcenaria = desenho(
+  'O tempo por móvel',
+  'Cortar: antes, 3 horas; depois, 20 minutos. Desenhar: antes, nada; depois, 1 hora. Conferir: antes, 10 minutos; depois, 20 minutos.',
+  tabela(35, 40, [170, 140, 140], 54, [
+    ['tarefa', 'antes', 'depois'],
+    ['desenhar', 'nada', '1 h'],
+    ['cortar', '3 h', '20 min'],
+    ['conferir', '10 min', '20 min'],
+  ]),
+)
+export const paradasDeHelena = desenho(
+  'Os quatro dias de Helena',
+  'Dia 1: 12 paradas, cansaço 8. Dia 2: 11 paradas, cansaço 8. Dia 3: 3 paradas, cansaço 4. Dia 4: 2 paradas, cansaço 3.',
+  tabela(35, 24, [110, 160, 180], 50, [
+    ['dia', 'paradas', 'cansaço'],
+    ['1', '12', '8'],
+    ['2', '11', '8'],
+    ['3', '3', '4'],
+    ['4', '2', '3'],
+  ]),
+)
+export const mensagensDaEquipe = desenho(
+  'As mensagens da semana',
+  'Conversa e piadas: 90 mensagens. Avisos de trabalho: 12. Urgências: 3.',
+  tabela(40, 40, [280, 150], 54, [
+    ['tipo', 'mensagens'],
+    ['conversa e piadas', '90'],
+    ['avisos de trabalho', '12'],
+    ['urgências', '3'],
+  ]),
+)
+export const programaDoEstacionamento = desenho(
+  'O programa do estacionamento',
+  'HORAS vale só as horas completas. Se HORAS for 1 ou menos, cobre 10 reais. Senão, cobre 10 reais mais 4 para cada hora depois da primeira.',
+  programa(50, [
+    [0, 'HORAS vale só as horas completas'],
+    [0, 'Se HORAS for 1 ou menos', 'amber'],
+    [1, 'Cobre 10'],
+    [0, 'Senão: 10 + 4 × (HORAS − 1)', 'amber'],
+  ]),
+)
+export const testeDoLeitor = desenho(
+  'O teste do leitor de etiquetas',
+  'Sem luva: 90 leituras e 9 erros. Com luva: 16 leituras e 4 erros.',
+  tabela(50, 60, [140, 150, 130], 56, [
+    ['grupo', 'leituras', 'erros'],
+    ['sem luva', '90', '9'],
+    ['com luva', '16', '4'],
+  ]),
+)
+export const cadastrosDaManha = desenho(
+  'Os cadastros da manhã',
+  'Das 8 às 9 horas: 5 cadastros. Das 9 às 10 horas: 12. Das 10 às 11 horas: 9. Das 11 horas às 11 e 50: 7.',
+  tabela(50, 24, [250, 170], 50, [
+    ['período', 'cadastros'],
+    ['8h às 9h', '5'],
+    ['9h às 10h', '12'],
+    ['10h às 11h', '9'],
+    ['11h às 11h50', '7'],
+  ]),
+)
+export const entradasDaConta = desenho(
+  'As entradas na conta',
+  'Computador, em Recife, às 9 horas. Celular, em Recife, ao meio-dia. Computador, em Curitiba, ao meio-dia e 5.',
+  tabela(20, 44, [190, 150, 140], 54, [
+    ['aparelho', 'cidade', 'hora'],
+    ['computador', 'Recife', '9h'],
+    ['celular', 'Recife', '12h'],
+    ['computador', 'Curitiba', '12h05'],
+  ]),
+)
+export const programaDaDivida = desenho(
+  'O programa da dívida',
+  'DÍVIDA vale 1.000. Repita 2 vezes: some 10 por cento à DÍVIDA e tire 300 da DÍVIDA. Mostre a DÍVIDA.',
+  programa(26, [
+    [0, 'DÍVIDA vale 1.000'],
+    [0, 'Repita 2 vezes', 'violet'],
+    [1, 'Some 10% à DÍVIDA'],
+    [1, 'Tire 300 da DÍVIDA'],
+    [0, 'Mostre DÍVIDA'],
+  ]),
+)
+export const resumoDoContrato = desenho(
+  'O resumo e o contrato',
+  'Resumo da IA: para sair antes, a multa é de 2 aluguéis. Contrato, cláusula 8: para sair antes, a multa é de 3 aluguéis.',
+  texto(30, 44, 'Resumo da IA', 24, 'violet'),
+  caixa(30, 58, 460, 66, 'violet'),
+  texto(50, 99, 'Sair antes: multa de 2 aluguéis', 24),
+  texto(30, 176, 'Contrato, cláusula 8', 24, 'blue'),
+  caixa(30, 190, 460, 66, 'blue'),
+  texto(50, 231, 'Sair antes: multa de 3 aluguéis', 24),
+)
+export const comprasDaPapelaria = desenho(
+  'As compras da papelaria',
+  'Cliente 12, maio. Cliente 15, maio. Cliente 12, maio. Cliente 31, maio. Cliente 15, maio. Cliente 20, junho. Cliente 12, junho.',
+  tabela(110, 14, [150, 150], 34, [
+    ['cliente', 'mês'],
+    ['12', 'maio'],
+    ['15', 'maio'],
+    ['12', 'maio'],
+    ['31', 'maio'],
+    ['15', 'maio'],
+    ['20', 'junho'],
+    ['12', 'junho'],
+  ]),
+)
+export const programaDoRecibo = desenho(
+  'O programa do recibo',
+  'Leia CLIENTE e VALOR. Escreva: Loja Centro. Escreva CLIENTE e VALOR. Imprima.',
+  programa(50, [
+    [0, 'Leia CLIENTE e VALOR'],
+    [0, 'Escreva “Loja Centro”'],
+    [0, 'Escreva CLIENTE e VALOR'],
+    [0, 'Imprima'],
+  ]),
+)
+export const moldeDoDesconto = desenho(
+  'O molde do desconto',
+  'Leia PREÇO. Se PREÇO for MÍNIMO ou mais, tire TAXA por cento de PREÇO. Mostre PREÇO.',
+  programa(50, [
+    [0, 'Leia PREÇO'],
+    [0, 'Se PREÇO for MÍNIMO ou mais', 'amber'],
+    [1, 'Tire TAXA% de PREÇO'],
+    [0, 'Mostre PREÇO'],
+  ]),
+)
+export const tempoDasOrdens = desenho(
+  'O tempo do programa',
+  'Com 8 pedidos: 1 minuto. Com 9: 9 minutos. Com 10: 90 minutos. Com 11: a pergunta.',
+  tabela(70, 24, [180, 200], 50, [
+    ['pedidos', 'tempo'],
+    ['8', '1 min'],
+    ['9', '9 min'],
+    ['10', '90 min'],
+    ['11', '?'],
+  ]),
+)
+export const roboDeLimpeza = desenho(
+  'O programa do robô de limpeza',
+  'Repita sempre: leia a DISTÂNCIA até a parede. Se DISTÂNCIA for 30 ou menos, pare. Senão, ande 40 centímetros.',
+  programa(26, [
+    [0, 'Repita sempre', 'violet'],
+    [1, 'Leia DISTÂNCIA'],
+    [1, 'Se DISTÂNCIA for 30 ou menos', 'amber'],
+    [2, 'Pare'],
+    [1, 'Senão, ande 40 centímetros', 'amber'],
+  ]),
+)
+export const tempoDaEquipe = desenho(
+  'O tempo da equipe',
+  'Helena faz os textos e tem 1 dia livre. O monitor faz a montagem e tem 4 dias livres. Júlio fazia as fotos e saiu do projeto.',
+  tabela(20, 44, [150, 160, 170], 54, [
+    ['pessoa', 'tarefa', 'dias livres'],
+    ['Helena', 'textos', '1'],
+    ['monitor', 'montagem', '4'],
+    ['Júlio', 'fotos', 'saiu'],
+  ]),
+)
+export const partesDoSite = desenho(
+  'As partes do site',
+  'Textos: 2 dias. Montagem do site: 3 dias. Loja dentro do site: 3 dias.',
+  tabela(60, 44, [270, 130], 54, [
+    ['parte', 'dias'],
+    ['textos', '2'],
+    ['montagem do site', '3'],
+    ['loja dentro do site', '3'],
+  ]),
+)
+export const cartazDaFeira = desenho(
+  'O cartaz e o aviso',
+  'Cartaz na rua: feira do bairro, dia 12, às 9 horas. Aviso da prefeitura, de hoje: a feira passou para o dia 14, na mesma hora.',
+  texto(30, 44, 'Cartaz na rua', 24, 'violet'),
+  caixa(30, 58, 460, 66, 'violet'),
+  texto(50, 99, 'Feira do bairro: dia 12, às 9h', 24),
+  texto(30, 176, 'Prefeitura, hoje', 24, 'blue'),
+  caixa(30, 190, 460, 66, 'blue'),
+  texto(50, 231, 'Feira: agora dia 14, mesma hora', 24),
+)
+export const diaDeConserto = desenho(
+  'Um dia de conserto',
+  'Consertar: 4 horas. Ir de um cliente a outro: 1 hora e meia. Procurar peças: 40 minutos. Anotar: 20 minutos.',
+  tabela(40, 24, [310, 130], 50, [
+    ['tarefa', 'tempo'],
+    ['consertar', '4 h'],
+    ['ir de um cliente a outro', '1h30'],
+    ['procurar peças', '40 min'],
+    ['anotar', '20 min'],
+  ]),
+)
+export const grupoDeVendas = desenho(
+  'O grupo antes e depois',
+  'Antes da mediação: 120 anúncios e 9 golpes. Depois: 80 anúncios e 1 golpe.',
+  tabela(40, 60, [160, 140, 140], 56, [
+    ['um mês', 'antes', 'depois'],
+    ['anúncios', '120', '80'],
+    ['golpes', '9', '1'],
+  ]),
+)

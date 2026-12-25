@@ -8,7 +8,12 @@
     "slug": "matematica-explorador-intermediario",
     "title": "Matemática · Explorador · Intermediário",
     "description": "32 jogos para 7 e 8 anos, um por aula do curso “Detetives dos números e das formas”, com três rodadas cada. Cada jogo junta duas ideias e pede um passo a mais: duas etapas, achar todos, dois jeitos ou conferir a resposta do Dedé. Centenas, sequências, vistas, problemas de dois passos, metro e troco, giros, combinações, tabelas, balança, caminhos, dobras, padrões, certeza, pistas, grupos, quilo, calendário e relógio, e o melhor possível. E o que a BNCC do 2º e do 3º ano e as provas pedem: contas com troca, tabuada, divisão, partes do inteiro, sólidos, figuras planas, simetria, horas e minutos, litro, quilo e metro, chance, pesquisa e lógica. O jogo confere sozinho, com a voz do Zappy e sem teclado.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "O Rio das Trocas",
+      "invitation": "Troque, meça e combine: tem fábrica de centenas, trem no túnel e um cofre de pistas.",
+      "label": "Matemática · 2 de 3"
+    }
   },
   "activities": [
     {

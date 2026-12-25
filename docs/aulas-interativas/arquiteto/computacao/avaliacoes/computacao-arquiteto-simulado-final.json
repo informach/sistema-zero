@@ -8,7 +8,12 @@
     "slug": "computacao-arquiteto-simulado-final",
     "title": "Computação · Arquiteto · Simulado final",
     "description": "Aplicar conceitos de Computação a situações dos três eixos da BNCC.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Simulado de Computação",
+      "invitation": "Mostre o que você já sabe e veja o que vale treinar de novo.",
+      "label": "Computação · simulado"
+    }
   },
   "activities": [
     {
@@ -3427,7 +3432,7 @@
                 },
                 "learning": {
                   "skillKey": "EF08CO01",
-                  "problemFamilyKey": "simulado-arquiteto:computacao-2:q-1",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:segunda:q-1",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "computacao-arquiteto-simulado-final:segunda:q-1"
@@ -3613,7 +3618,7 @@
                 },
                 "learning": {
                   "skillKey": "EF08CO03",
-                  "problemFamilyKey": "simulado-arquiteto:computacao-2:q-2",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:segunda:q-2",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "computacao-arquiteto-simulado-final:segunda:q-2"
@@ -3782,7 +3787,7 @@
                 },
                 "learning": {
                   "skillKey": "EF09CO03",
-                  "problemFamilyKey": "simulado-arquiteto:computacao-2:q-3",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:segunda:q-3",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "computacao-arquiteto-simulado-final:segunda:q-3"
@@ -4038,7 +4043,7 @@
                 },
                 "learning": {
                   "skillKey": "EF08CO05",
-                  "problemFamilyKey": "simulado-arquiteto:computacao-2:q-4",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:segunda:q-4",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "computacao-arquiteto-simulado-final:segunda:q-4"
@@ -4260,7 +4265,7 @@
                 },
                 "learning": {
                   "skillKey": "EF09CO01",
-                  "problemFamilyKey": "simulado-arquiteto:computacao-2:q-5",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:segunda:q-5",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "computacao-arquiteto-simulado-final:segunda:q-5"
@@ -4317,7 +4322,7 @@
                 },
                 "learning": {
                   "skillKey": "EF09CO04",
-                  "problemFamilyKey": "simulado-arquiteto:computacao-2:q-6",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:segunda:q-6",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "computacao-arquiteto-simulado-final:segunda:q-6"
@@ -4374,7 +4379,7 @@
                 },
                 "learning": {
                   "skillKey": "EF08CO11",
-                  "problemFamilyKey": "simulado-arquiteto:computacao-2:q-7",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:segunda:q-7",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "computacao-arquiteto-simulado-final:segunda:q-7"
@@ -4476,7 +4481,7 @@
                 },
                 "learning": {
                   "skillKey": "EF09CO09",
-                  "problemFamilyKey": "simulado-arquiteto:computacao-2:q-8",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:segunda:q-8",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "computacao-arquiteto-simulado-final:segunda:q-8"
@@ -4533,7 +4538,7 @@
                 },
                 "learning": {
                   "skillKey": "EF09CO10",
-                  "problemFamilyKey": "simulado-arquiteto:computacao-2:q-9",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:segunda:q-9",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "computacao-arquiteto-simulado-final:segunda:q-9"
@@ -4590,7 +4595,7 @@
                 },
                 "learning": {
                   "skillKey": "EF08CO07",
-                  "problemFamilyKey": "simulado-arquiteto:computacao-2:q-10",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:segunda:q-10",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "computacao-arquiteto-simulado-final:segunda:q-10"
@@ -4731,7 +4736,7 @@
                 },
                 "learning": {
                   "skillKey": "EF69CO03",
-                  "problemFamilyKey": "simulado-arquiteto:computacao-2:q-11",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:segunda:q-11",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "computacao-arquiteto-simulado-final:segunda:q-11"
@@ -4947,7 +4952,7 @@
                 },
                 "learning": {
                   "skillKey": "EF69CO05",
-                  "problemFamilyKey": "simulado-arquiteto:computacao-2:q-12",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:segunda:q-12",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "computacao-arquiteto-simulado-final:segunda:q-12"
@@ -5193,7 +5198,7 @@
                 },
                 "learning": {
                   "skillKey": "EF69CO04",
-                  "problemFamilyKey": "simulado-arquiteto:computacao-2:q-13",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:segunda:q-13",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "computacao-arquiteto-simulado-final:segunda:q-13"
@@ -5439,7 +5444,7 @@
                 },
                 "learning": {
                   "skillKey": "EF08CO04",
-                  "problemFamilyKey": "simulado-arquiteto:computacao-2:q-14",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:segunda:q-14",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "computacao-arquiteto-simulado-final:segunda:q-14"
@@ -5604,7 +5609,7 @@
                 },
                 "learning": {
                   "skillKey": "EF69CO07",
-                  "problemFamilyKey": "simulado-arquiteto:computacao-2:q-15",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:segunda:q-15",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "computacao-arquiteto-simulado-final:segunda:q-15"
@@ -5850,7 +5855,7 @@
                 },
                 "learning": {
                   "skillKey": "EF69CO08",
-                  "problemFamilyKey": "simulado-arquiteto:computacao-2:q-16",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:segunda:q-16",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "computacao-arquiteto-simulado-final:segunda:q-16"
@@ -5907,7 +5912,7 @@
                 },
                 "learning": {
                   "skillKey": "EF09CO07",
-                  "problemFamilyKey": "simulado-arquiteto:computacao-2:q-17",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:segunda:q-17",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "computacao-arquiteto-simulado-final:segunda:q-17"
@@ -5964,7 +5969,7 @@
                 },
                 "learning": {
                   "skillKey": "EF69CO12",
-                  "problemFamilyKey": "simulado-arquiteto:computacao-2:q-18",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:segunda:q-18",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "computacao-arquiteto-simulado-final:segunda:q-18"
@@ -6150,7 +6155,7 @@
                 },
                 "learning": {
                   "skillKey": "EF09CO06",
-                  "problemFamilyKey": "simulado-arquiteto:computacao-2:q-19",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:segunda:q-19",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "computacao-arquiteto-simulado-final:segunda:q-19"
@@ -6396,7 +6401,7 @@
                 },
                 "learning": {
                   "skillKey": "EF08CO09",
-                  "problemFamilyKey": "simulado-arquiteto:computacao-2:q-20",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:segunda:q-20",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "computacao-arquiteto-simulado-final:segunda:q-20"

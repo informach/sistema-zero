@@ -8,7 +8,12 @@
     "slug": "computacao-realizador-basico",
     "title": "Computação • Realizador • Básico",
     "description": "Balcão da cooperativa. Organize a recepção, confira os dados e proteja quem usa o serviço.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Balcão da Cooperativa",
+      "invitation": "Organize a recepção, confira os dados e proteja quem usa o serviço.",
+      "label": "Computação · 1 de 3"
+    }
   },
   "activities": [
     {
@@ -246,18 +251,18 @@
       "contentVersion": 1,
       "content": {
         "title": "A lista de presença",
-        "description": "Contar pessoas em uma lista com repetições.",
+        "description": "Filtrar uma tabela e contar sem repetir.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Contar pessoas em uma lista com repetições.",
+            "observableResult": "Filtrar uma tabela e contar sem repetir.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Ordenar as ações de A lista de presença e justificar a dependência.",
+            "statement": "Filtrar uma tabela para responder a uma pergunta.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -265,7 +270,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Em 18 leituras aparecem 14 cartões diferentes. Quantas leituras são repetidas?",
+            "statement": "Contar pessoas em registros com repetição.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -273,7 +278,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Justificar uma decisão no novo cenário. Estas são as leituras do turno. Que resumo publicar?",
+            "statement": "Escolher um resumo que respeite os dados.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -295,17 +300,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Cada vez que alguém passa o cartão, o sistema anota uma linha. A mesma pessoa pode passar duas vezes. Coloque em ordem os passos para contar quantas pessoas vieram no turno.",
+        "startingInstructions": "Cada vez que alguém passa o cartão, o sistema anota uma linha. Filtrar é mostrar só as linhas que interessam. Use os filtros e responda.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Os cartões são A, B e C. As cinco leituras respondem a outra pergunta: quantas vezes alguém passou.",
+          "Contar linhas responde quantas vezes. Contar cartões sem repetir responde quantas pessoas.",
           "Que mudança faria você rever sua decisão?"
         ],
         "professionalGuidance": [
-          "Contar pessoas em uma lista com repetições.",
-          "Os cartões são A, B e C. As cinco leituras respondem a outra pergunta: quantas vezes alguém passou.",
+          "Filtrar uma tabela e contar sem repetir.",
+          "Contar linhas responde quantas vezes. Contar cartões sem repetir responde quantas pessoas.",
           "Que mudança faria você rever sua decisão?"
         ],
         "variants": [
@@ -330,37 +335,35 @@
             "steps": [
               {
                 "key": "rodada-1",
-                "title": "Planejar",
+                "title": "Filtrar",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cada vez que alguém passa o cartão, o sistema anota uma linha. A mesma pessoa pode passar duas vezes. Coloque em ordem os passos para contar quantas pessoas vieram no turno.",
+                    "prompt": "Cada vez que alguém passa o cartão, o sistema anota uma linha. Filtrar é mostrar só as linhas que interessam. Use os filtros e responda.",
                     "hints": [
-                      "O código do cartão diz quem é a pessoa. Cada linha diz só que ela passou."
+                      "Escolha Tarde no filtro de turno e conte as linhas. Depois junte o filtro do cartão."
                     ],
-                    "kind": "ordering",
+                    "kind": "choice",
                     "config": {
-                      "steps": [
+                      "choices": [
                         {
-                          "id": "s0",
-                          "label": "Juntar as linhas que têm o mesmo código"
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
                         },
                         {
-                          "id": "s1",
-                          "label": "Contar os grupos que se formaram"
-                        },
-                        {
-                          "id": "s2",
-                          "label": "Ler as linhas do turno, uma por uma, até acabar"
+                          "id": "certa",
+                          "label": "Linhas do turno da tarde: 4 · Linhas da tarde com o cartão C: 2"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["s2", "s0", "s1"],
-                      "explanation": "Ler as linhas do turno, uma por uma, até acabar → Juntar as linhas que têm o mesmo código → Contar os grupos que se formaram"
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Escolha Tarde no filtro de turno e conte as linhas. Depois junte o filtro do cartão."
+                      },
+                      "explanation": "À tarde há 4 linhas, e 2 são do cartão C. Os dois filtros juntos mostram só o que obedece aos dois."
                     }
                   }
                 },
@@ -369,24 +372,35 @@
               },
               {
                 "key": "rodada-2",
-                "title": "Simular",
+                "title": "Contar pessoas",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em 18 leituras aparecem 14 cartões diferentes. Quantas leituras são repetidas?",
-                    "hints": ["Cada cartão conta uma vez só. Tire os 14 cartões das 18 leituras."],
-                    "kind": "numeric",
+                    "prompt": "A mesma pessoa pode passar o cartão mais de uma vez. Cada cartão é de uma pessoa. Quantas pessoas vieram?",
+                    "hints": [
+                      "Anote as letras de cada turno sem repetir. Para o dia todo, comece de novo."
+                    ],
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Leituras repetidas",
-                      "acceptedForms": ["integer"]
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Pessoas de manhã: 2 · Pessoas à tarde: 3 · Pessoas no dia todo: 4"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 4,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Leituras repetidas = 4. 18 − 14 = 4 leituras repetidas. O total do turno é 14 pessoas, não 18."
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Anote as letras de cada turno sem repetir. Para o dia todo, comece de novo."
+                      },
+                      "explanation": "De manhã, A e B. À tarde, C, B e D. No dia todo são 4 pessoas, e não 5, porque B veio nos dois turnos."
                     }
                   }
                 },
@@ -395,40 +409,38 @@
               },
               {
                 "key": "rodada-3",
-                "title": "Decidir",
+                "title": "Resumir",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Estas são as leituras do turno. Que resumo publicar?",
-                    "hints": [
-                      "Faça a lista dos cartões sem repetir nenhum código. Depois conte as leituras."
-                    ],
+                    "prompt": "Que resumo do dia está certo e serve para quem não viu a tabela?",
+                    "hints": ["Confira cada número do resumo com o que você contou."],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "c0",
-                          "label": "Três cartões distintos e cinco leituras"
+                          "id": "opcao-1",
+                          "label": "7 pessoas passaram pela recepção"
                         },
                         {
-                          "id": "c1",
-                          "label": "Dois cartões porque só dois se repetem"
+                          "id": "opcao-2",
+                          "label": "4 pessoas passaram o cartão 7 vezes. Uma veio nos dois turnos"
                         },
                         {
-                          "id": "c2",
-                          "label": "Cinco pessoas diferentes"
+                          "id": "opcao-3",
+                          "label": "5 pessoas: 2 de manhã e 3 à tarde"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "c0",
+                      "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "c1": "A e B se repetem, mas o cartão C também passou. Ele ficou fora da sua conta.",
-                        "c2": "Cinco é o número de leituras. Os cartões A e B foram lidos duas vezes cada um."
+                        "opcao-1": "7 é quantas vezes alguém passou o cartão.",
+                        "opcao-3": "O cartão B entrou na conta dos dois turnos. Ele é uma pessoa só."
                       },
-                      "explanation": "Os cartões são A, B e C. As cinco leituras respondem a outra pergunta: quantas vezes alguém passou."
+                      "explanation": "O resumo diz quantas pessoas, quantas vezes e por que os turnos somam mais do que o dia."
                     }
                   }
                 },
@@ -456,8 +468,8 @@
                 "to": "basic"
               },
               "status": "reviewed",
-              "rationale": "Os cartões são A, B e C. As cinco leituras respondem a outra pergunta: quantas vezes alguém passou.",
-              "objective": "Contar pessoas em uma lista com repetições.",
+              "rationale": "Contar linhas responde quantas vezes. Contar cartões sem repetir responde quantas pessoas.",
+              "objective": "Filtrar uma tabela e contar sem repetir.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
@@ -942,7 +954,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Ordenar as ações de Um painel para todos e justificar a dependência.",
+            "statement": "Dizer que informação depende só da cor.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -950,7 +962,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Das 7 barras, 2 já têm rótulo. Cada uma das outras precisa de um nome e de um valor. Quantos textos faltam?",
+            "statement": "Escrever rótulos que funcionam sem a cor.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -958,7 +970,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Justificar uma decisão no novo cenário. Qual frase descreve este gráfico para quem não pode vê-lo?",
+            "statement": "Descrever um gráfico em uma frase completa.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -980,17 +992,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Um gráfico mostra os dias só pela cor das barras. Quem não distingue as cores, ou ouve a tela, fica sem a informação. Coloque em ordem os passos para consertar.",
+        "startingInstructions": "Um gráfico mostra os atendimentos de dois dias só pela cor das barras. Veja o gráfico dos três jeitos. O que se perde sem as cores?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "A frase diz os dias, os números e a mudança. E não promete nada sobre as outras semanas.",
+          "Um gráfico é para todos quando o texto diz o mesmo que a cor.",
           "Que mudança faria você rever sua decisão?"
         ],
         "professionalGuidance": [
           "Fazer um gráfico que todos consigam ler.",
-          "A frase diz os dias, os números e a mudança. E não promete nada sobre as outras semanas.",
+          "Um gráfico é para todos quando o texto diz o mesmo que a cor.",
           "Que mudança faria você rever sua decisão?"
         ],
         "variants": [
@@ -1015,35 +1027,38 @@
             "steps": [
               {
                 "key": "rodada-1",
-                "title": "Planejar",
+                "title": "Ver sem cores",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um gráfico mostra os dias só pela cor das barras. Quem não distingue as cores, ou ouve a tela, fica sem a informação. Coloque em ordem os passos para consertar.",
-                    "hints": ["Primeiro descubra qual informação se perde."],
-                    "kind": "ordering",
+                    "prompt": "Um gráfico mostra os atendimentos de dois dias só pela cor das barras. Veja o gráfico dos três jeitos. O que se perde sem as cores?",
+                    "hints": ["Compare o que você ainda consegue responder em cada jeito."],
+                    "kind": "choice",
                     "config": {
-                      "steps": [
+                      "choices": [
                         {
-                          "id": "s0",
-                          "label": "Descobrir o que cada cor mostra"
+                          "id": "opcao-1",
+                          "label": "quantas barras há"
                         },
                         {
-                          "id": "s1",
-                          "label": "Testar a leitura sem ver as cores"
+                          "id": "opcao-2",
+                          "label": "qual barra é maior"
                         },
                         {
-                          "id": "s2",
-                          "label": "Escrever o nome e o valor em cada barra"
+                          "id": "opcao-3",
+                          "label": "de que dia é cada barra"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["s0", "s2", "s1"],
-                      "explanation": "Descobrir o que cada cor mostra → Escrever o nome e o valor em cada barra → Testar a leitura sem ver as cores"
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "As duas barras continuam na tela.",
+                        "opcao-2": "O tamanho das barras continua igual."
+                      },
+                      "explanation": "A cor era a única pista do dia. Quem não distingue as cores ou ouve a tela fica sem essa informação."
                     }
                   }
                 },
@@ -1052,26 +1067,35 @@
               },
               {
                 "key": "rodada-2",
-                "title": "Simular",
+                "title": "Escrever rótulos",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Das 7 barras, 2 já têm rótulo. Cada uma das outras precisa de um nome e de um valor. Quantos textos faltam?",
+                    "prompt": "A barra verde é da terça, com 12 atendimentos. A laranja é da quarta, com 8. Escreva o rótulo de cada barra, com o dia e o número. O gráfico já aparece sem cores.",
                     "hints": [
-                      "Primeiro ache as barras sem rótulo: 7 − 2. Cada uma pede dois textos."
+                      "O rótulo precisa funcionar sozinho, sem a cor e sem esta explicação."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Textos novos",
-                      "acceptedForms": ["integer"]
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Barra de cima: com as informações pedidas · Barra de baixo: com as informações pedidas"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 10,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Textos novos = 10. 7 − 2 = 5 barras sem rótulo. Com 2 textos em cada uma, são 10."
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "O rótulo precisa funcionar sozinho, sem a cor e sem esta explicação."
+                      },
+                      "explanation": "Agora o gráfico funciona em preto e branco. A cor pode voltar, mas ninguém depende dela."
                     }
                   }
                 },
@@ -1080,40 +1104,35 @@
               },
               {
                 "key": "rodada-3",
-                "title": "Decidir",
+                "title": "Descrever",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual frase descreve este gráfico para quem não pode vê-lo?",
+                    "prompt": "Agora escreva uma frase para quem não pode ver o gráfico. Diga os dois dias, os dois números e o que mudou de um dia para o outro.",
                     "hints": [
-                      "Leia a descrição sem olhar para o gráfico. Dá para saber os dias e os números?"
+                      "Leia a sua frase sem olhar o gráfico. Dá para saber os dias, os números e se subiu ou caiu?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "c0",
-                          "label": "A terça é sempre o dia de maior procura"
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
                         },
                         {
-                          "id": "c1",
-                          "label": "Terça teve 12 e quarta 8, uma queda de 4"
-                        },
-                        {
-                          "id": "c2",
-                          "label": "O verde supera o azul"
+                          "id": "certa",
+                          "label": "Descrição do gráfico: com as informações pedidas"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "c1",
+                      "answerId": "certa",
                       "feedbackByChoiceId": {
-                        "c0": "O gráfico mostra uma terça e uma quarta. Dois dias não provam o que acontece sempre.",
-                        "c2": "Quem não vê as cores não sabe qual dia é o verde e qual é o azul. Os números também ficaram de fora."
+                        "outra": "Leia a sua frase sem olhar o gráfico. Dá para saber os dias, os números e se subiu ou caiu?"
                       },
-                      "explanation": "A frase diz os dias, os números e a mudança. E não promete nada sobre as outras semanas."
+                      "explanation": "Quem ouve a sua frase sabe os dias, os números e a mudança. É isso que a descrição de um gráfico precisa dar."
                     }
                   }
                 },
@@ -1141,7 +1160,7 @@
                 "to": "basic"
               },
               "status": "reviewed",
-              "rationale": "A frase diz os dias, os números e a mudança. E não promete nada sobre as outras semanas.",
+              "rationale": "Um gráfico é para todos quando o texto diz o mesmo que a cor.",
               "objective": "Fazer um gráfico que todos consigam ler.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
@@ -1376,6 +1395,1401 @@
               "status": "reviewed",
               "rationale": "Um grupo que acolhe respeita o horário de cada pessoa, apoia quem foi atingido e age contra o abuso.",
               "objective": "Combinar descanso, urgência e respeito no grupo.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-realizador-basico-arquivo",
+      "contentVersion": 1,
+      "content": {
+        "title": "Onde está meu arquivo?",
+        "description": "Guardar, abrir e achar um arquivo.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Guardar, abrir e achar um arquivo.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Separar o que está guardado no aparelho do que está na nuvem.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Prever quais arquivos abrem sem internet.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Achar um arquivo baixado pela data e explicar o nome repetido.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Arquivo é o que você guarda com um nome: uma foto, um recibo, um texto. Ele pode ficar no aparelho, que é o seu celular ou computador. Ou na nuvem, que são computadores de uma empresa, acessados pela internet. Onde está cada um?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Saber onde o arquivo está diz quando ele abre e em qual aparelho.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "professionalGuidance": [
+          "Guardar, abrir e achar um arquivo.",
+          "Saber onde o arquivo está diz quando ele abre e em qual aparelho.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar · Balcão da cooperativa",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Guardar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Arquivo é o que você guarda com um nome: uma foto, um recibo, um texto. Ele pode ficar no aparelho, que é o seu celular ou computador. Ou na nuvem, que são computadores de uma empresa, acessados pela internet. Onde está cada um?",
+                    "hints": ["Pense em abrir o arquivo em outro aparelho. Dá, sem copiar nada?"],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Trocar o lugar de uma ficha"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Foto que você tirou e ainda não enviou: No aparelho. Planilha que três pessoas abrem pelo mesmo link: Na nuvem. Recibo salvo na pasta Documentos do computador: No aparelho. Fotos que voltam quando você entra na sua conta em um celular novo: Na nuvem"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Pense em abrir o arquivo em outro aparelho. Dá, sem copiar nada?"
+                      },
+                      "explanation": "O que está no aparelho abre só nele. O que está na nuvem abre em qualquer aparelho com a sua conta e internet."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Sem internet",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A internet da loja vai cair por uma hora. O quadro mostra onde cada arquivo está guardado. Quais ainda abrem?",
+                    "hints": [
+                      "Sem internet, o aparelho não alcança a nuvem. O que já está nele continua lá."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Só o recibo"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O recibo e a escala"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Os três arquivos"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A escala também tem uma cópia no aparelho.",
+                        "opcao-3": "O contrato está só na nuvem, e o caminho até ela caiu."
+                      },
+                      "explanation": "O recibo e a escala abrem. Para usar o contrato sem internet, salve antes uma cópia no aparelho."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Achar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Baixar é copiar um arquivo da internet para o aparelho. Hoje, 3 de novembro, você baixou o boleto de novembro. Ele foi para a pasta Downloads. Qual é ele?",
+                    "hints": [
+                      "A data diz quando o arquivo chegou à pasta. O nome sozinho pode enganar."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "boleto (1).pdf · Já havia um boleto.pdf na pasta"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "A data diz quando o arquivo chegou à pasta. O nome sozinho pode enganar."
+                      },
+                      "explanation": "O aparelho não troca um arquivo pelo outro. Ele muda o nome do novo. Um nome como “boleto novembro” ajuda a achar depois."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Saber onde o arquivo está diz quando ele abre e em qual aparelho.",
+              "objective": "Guardar, abrir e achar um arquivo.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-realizador-basico-portaria",
+      "contentVersion": 1,
+      "content": {
+        "title": "A rotina da portaria",
+        "description": "Montar um programa com ordem, decisão e repetição.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Montar um programa com ordem, decisão e repetição.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Colocar as ordens de um programa na sequência que funciona.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Completar uma decisão e testá-la nos dois casos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Escolher uma repetição que funcione com qualquer tamanho de fila.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Um programa é uma lista de ordens. O computador segue uma por vez, de cima para baixo. Monte a rotina da portaria, do começo ao fim do dia.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Ordem, decisão e repetição: com essas três peças se monta qualquer programa.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "professionalGuidance": [
+          "Montar um programa com ordem, decisão e repetição.",
+          "Ordem, decisão e repetição: com essas três peças se monta qualquer programa.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar · Balcão da cooperativa",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Ordem",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um programa é uma lista de ordens. O computador segue uma por vez, de cima para baixo. Monte a rotina da portaria, do começo ao fim do dia.",
+                    "hints": ["Quem está na fila só entra com o portão aberto."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Deixar um passo fora do lugar"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Pôr os passos na ordem que funciona no teste"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Quem está na fila só entra com o portão aberto."
+                      },
+                      "explanation": "Abrir, atender, fechar. Com as mesmas ordens fora do lugar, o programa faria outra coisa."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Decisão",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Agora o programa decide. A fila não pode se molhar, e em dia seco a tenda fica guardada. Complete a regra: primeiro o que ele confere, depois o que ele faz.",
+                    "hints": [
+                      "Leia a regra inteira em voz alta, para um dia seco e para um dia de chuva."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "chover · abrir a tenda"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Leia a regra inteira em voz alta, para um dia seco e para um dia de chuva."
+                      },
+                      "explanation": "O programa confere a condição e só age quando ela é verdade. Nos dias secos, ele segue sem abrir a tenda."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Repetição",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Hoje há 5 pessoas na fila. Amanhã devem vir 8. O programa atende uma pessoa por vez. Que ordem atende todo mundo nos dois dias?",
+                    "hints": ["Teste cada ordem com 5 pessoas e depois com 8."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "3 vezes"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "5 vezes"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "até a fila acabar"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Hoje já ficam 2 pessoas sem atendimento.",
+                        "opcao-2": "Hoje dá certo. Amanhã, 3 pessoas ficam de fora."
+                      },
+                      "explanation": "A repetição que olha a fila serve para qualquer dia. Um número fixo só serve quando você já sabe quantas pessoas vêm."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Ordem, decisão e repetição: com essas três peças se monta qualquer programa.",
+              "objective": "Montar um programa com ordem, decisão e repetição.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-realizador-basico-caixa",
+      "contentVersion": 1,
+      "content": {
+        "title": "O caixa do dia",
+        "description": "Seguir um valor que o programa guarda e muda.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Seguir um valor que o programa guarda e muda.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Prever o valor guardado depois de cada passo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Distinguir um valor que soma de um valor que conta.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Explicar um resultado errado pelo valor que ficou guardado.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO11",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Um programa guarda valores com um nome. Aqui, TOTAL começa em 0. As vendas foram de R$ 8, R$ 5 e R$ 12. Quanto TOTAL guarda depois de cada uma?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Quem sabe o que cada nome guarda descobre de onde veio um número estranho.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "professionalGuidance": [
+          "Seguir um valor que o programa guarda e muda.",
+          "Quem sabe o que cada nome guarda descobre de onde veio um número estranho.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar · Balcão da cooperativa",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Guardar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um programa guarda valores com um nome. Aqui, TOTAL começa em 0. As vendas foram de R$ 8, R$ 5 e R$ 12. Quanto TOTAL guarda depois de cada uma?",
+                    "hints": [
+                      "TOTAL não esquece. O valor da venda entra em cima do que já estava guardado."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "TOTAL depois da venda de R$ 8: 8 · TOTAL depois da venda de R$ 5: 13 · TOTAL depois da venda de R$ 12: 25"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "TOTAL não esquece. O valor da venda entra em cima do que já estava guardado."
+                      },
+                      "explanation": "TOTAL passou por 0, 8, 13 e 25. O programa usa sempre a mesma ordem, e o valor guardado muda."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Contar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O programa ganhou outro valor guardado: VENDAS, que soma 1 a cada venda. Depois das três vendas, entrou mais uma, de R$ 15. O que cada nome guarda agora?",
+                    "hints": ["Um nome junta o dinheiro. O outro conta quantas vezes houve venda."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "TOTAL: 40 · VENDAS: 4"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Um nome junta o dinheiro. O outro conta quantas vezes houve venda."
+                      },
+                      "explanation": "TOTAL guarda 40, e VENDAS guarda 4. Com os dois, dá para achar a média: 40 ÷ 4 = 10 reais por venda."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Recomeçar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No dia seguinte, houve duas vendas: R$ 10 e R$ 20. O programa mostrou TOTAL 70. O que faltou no programa?",
+                    "hints": ["As vendas do dia somam 30. De onde vieram os outros 40?"],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Somar a segunda venda do dia"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Voltar TOTAL para 0 antes da primeira venda"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Trocar o nome TOTAL a cada dia"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "As duas entraram: 10 + 20 = 30. O que sobra é de ontem.",
+                        "opcao-3": "Com outro nome, as ordens que usam TOTAL deixariam de funcionar."
+                      },
+                      "explanation": "TOTAL ainda guardava os 40 de ontem: 40 + 30 = 70. Um valor guardado só volta para 0 quando o programa manda."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Quem sabe o que cada nome guarda descobre de onde veio um número estranho.",
+              "objective": "Seguir um valor que o programa guarda e muda.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-realizador-basico-formatos",
+      "contentVersion": 1,
+      "content": {
+        "title": "Lista, ficha ou tabela?",
+        "description": "Escolher onde guardar e como procurar um dado.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Escolher onde guardar e como procurar um dado.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Escolher lista, ficha ou tabela conforme os dados.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Localizar um dado pela linha e pela coluna.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Consultar uma tabela por linha e por coluna.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO12",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO13",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Uma lista guarda uma coisa embaixo da outra. Uma ficha guarda vários dados de uma coisa só. Uma tabela junta várias fichas, uma em cada linha. O que combina com cada caso?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O jeito de guardar decide se o dado vai ser fácil de achar.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "professionalGuidance": [
+          "Escolher onde guardar e como procurar um dado.",
+          "O jeito de guardar decide se o dado vai ser fácil de achar.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar · Balcão da cooperativa",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Escolher",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma lista guarda uma coisa embaixo da outra. Uma ficha guarda vários dados de uma coisa só. Uma tabela junta várias fichas, uma em cada linha. O que combina com cada caso?",
+                    "hints": [
+                      "Conte primeiro quantas coisas são. Depois, quantos dados cada uma tem."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Trocar o lugar de uma ficha"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "O que falta comprar: Lista. Nome, telefone e endereço de um cliente: Ficha. Preço e estoque de 30 produtos: Tabela. Quem chegou primeiro na fila de espera: Lista. Horário de cinco pessoas em cada dia da semana: Tabela"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Conte primeiro quantas coisas são. Depois, quantos dados cada uma tem."
+                      },
+                      "explanation": "Uma coisa por linha: lista. Vários dados de uma coisa: ficha. Várias coisas com vários dados: tabela."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Colocar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A entrega do gás é na cozinha, na terça. Em que linha e em que coluna da tabela ela entra?",
+                    "hints": ["A linha vai de um lado ao outro. A coluna vai de cima para baixo."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Cozinha · Terça"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "A linha vai de um lado ao outro. A coluna vai de cima para baixo."
+                      },
+                      "explanation": "Linha Cozinha, coluna Terça. O encontro das duas é um lugar só da tabela."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Procurar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A tabela está completa. Procure as duas respostas.",
+                    "hints": ["Para um dia, desça pela coluna. Para um setor, siga a linha."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Quantas entregas chegam na quarta?: 3 · Limpeza"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Para um dia, desça pela coluna. Para um setor, siga a linha."
+                      },
+                      "explanation": "Na quarta chegam papel, pão e sabão. A limpeza recebe só o sabão. A mesma tabela responde às duas perguntas."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "O jeito de guardar decide se o dado vai ser fácil de achar.",
+              "objective": "Escolher onde guardar e como procurar um dado.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-realizador-basico-troco",
+      "contentVersion": 1,
+      "content": {
+        "title": "O troco saiu errado",
+        "description": "Rodar um programa, achar o erro e corrigir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Rodar um programa, achar o erro e corrigir.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Seguir um programa e dizer o que ele mostra.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Achar o passo errado pelo valor que cada um guardou.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Corrigir a regra e testar com mais de um caso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "A compra custou R$ 18, e o cliente pagou com R$ 50. Siga o programa, passo por passo. Que número ele mostra?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Rode, compare com o certo, ache o primeiro passo errado e teste a correção com outro caso.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "professionalGuidance": [
+          "Rodar um programa, achar o erro e corrigir.",
+          "Rode, compare com o certo, ache o primeiro passo errado e teste a correção com outro caso.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar · Balcão da cooperativa",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A compra custou R$ 18, e o cliente pagou com R$ 50. Siga o programa, passo por passo. Que número ele mostra?",
+                    "hints": ["Faça a conta na ordem em que o passo 3 está escrito."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "32"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "−32"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "68"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Esse é o troco certo. O programa faz a conta do jeito que está escrita.",
+                        "opcao-3": "Essa conta soma. O passo 3 tira um valor do outro."
+                      },
+                      "explanation": "O programa mostra −32. Ele não sabe o que é troco. Só segue o que está escrito."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Achar o erro",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O certo era R$ 32, e o programa mostrou −32. Que passo está errado?",
+                    "hints": [
+                      "Confira um passo por vez. Qual é o primeiro que deixa um número errado?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Passo 1"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Passo 2"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Passo 3"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Passo 4"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "PREÇO guardou 18, e a compra custou 18.",
+                        "opcao-2": "PAGO guardou 50, e o cliente pagou 50.",
+                        "opcao-4": "Ele mostrou o que estava guardado em TROCO. O número já chegou errado."
+                      },
+                      "explanation": "Os dois primeiros guardaram o número certo. O passo 3 fez a conta ao contrário."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Corrigir",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Corrija o passo 3. O programa será testado com duas compras: R$ 18 paga com R$ 50 e R$ 7 paga com R$ 10.",
+                    "hints": [
+                      "O passo certo precisa funcionar também em compras que você ainda não viu."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "TROCO vale 32"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "TROCO vale PREÇO + PAGO"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "TROCO vale PAGO − PREÇO"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Serve para a primeira compra. Na segunda, o troco seria 3, e ele mostra 32.",
+                        "opcao-2": "A soma cobra em vez de devolver: 18 + 50 = 68."
+                      },
+                      "explanation": "Deu certo nas duas compras. Testar com mais de um caso mostra se você corrigiu a regra ou só um número."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Rode, compare com o certo, ache o primeiro passo errado e teste a correção com outro caso.",
+              "objective": "Rodar um programa, achar o erro e corrigir.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-realizador-basico-golpe",
+      "contentVersion": 1,
+      "content": {
+        "title": "É golpe?",
+        "description": "Reconhecer um golpe e proteger a conta.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Reconhecer um golpe e proteger a conta.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Reconhecer sinais de golpe em mensagens.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Conferir quem recebe antes de pagar um boleto.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Explicar o que a segunda etapa protege e quando ela falha.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO08",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Golpe costuma vir com três sinais: pressa, pedido de dinheiro ou de senha, e um contato que você não conhece. Quais mensagens têm sinal de golpe?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Pare, compare e confira por um caminho que você já conhece.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "professionalGuidance": [
+          "Reconhecer um golpe e proteger a conta.",
+          "Pare, compare e confira por um caminho que você já conhece.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar · Balcão da cooperativa",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Desconfiar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Golpe costuma vir com três sinais: pressa, pedido de dinheiro ou de senha, e um contato que você não conhece. Quais mensagens têm sinal de golpe?",
+                    "hints": [
+                      "Pergunte de cada uma: ela pede dinheiro ou senha? Ela não quer que você confira?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Trocar o lugar de uma ficha"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "“Troquei de número. Faz um Pix de R$ 900 agora? Depois explico.”: Tem sinal de golpe. “Sua consulta de amanhã é às 14h.” Você marcou essa consulta: Não tem. “Pacote preso. Pague R$ 4 neste link em 10 minutos.”: Tem sinal de golpe. “Aqui é do banco. Confirme sua senha neste site.”: Tem sinal de golpe. “O boleto do mês está no aplicativo do condomínio.”: Não tem"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Pergunte de cada uma: ela pede dinheiro ou senha? Ela não quer que você confira?"
+                      },
+                      "explanation": "Um sinal já basta para parar e conferir por outro caminho."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Comparar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A conta de luz deste mês chegou por mensagem. Compare com a do mês passado, que você pagou no aplicativo da empresa. O que está estranho, e o que fazer?",
+                    "hints": ["O valor da luz muda todo mês. O que não deveria mudar?"],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Quem recebe · Pegar o boleto no aplicativo da empresa"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "O valor da luz muda todo mês. O que não deveria mudar?"
+                      },
+                      "explanation": "O dinheiro iria para outra pessoa. Antes de pagar, leia quem recebe. O aplicativo do banco mostra esse nome."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Proteger",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na verificação em duas etapas, a conta pede a senha e também um código que chega no seu celular. Alguém descobriu a sua senha. Em que casos essa pessoa entra na conta?",
+                    "hints": ["Com as duas etapas ligadas, faltou alguma coisa para essa pessoa?"],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Trocar o lugar de uma ficha"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Só a senha protege a conta: Entra. Duas etapas ligadas, e o código ficou só com você: Não entra. Duas etapas ligadas, e você mandou o código por mensagem: Entra. Você trocou a senha e não contou para ninguém: Não entra"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Com as duas etapas ligadas, faltou alguma coisa para essa pessoa?"
+                      },
+                      "explanation": "A segunda etapa segura a conta mesmo quando a senha vaza. Ligue nas configurações de segurança. E não passe o código para ninguém."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Pare, compare e confira por um caminho que você já conhece.",
+              "objective": "Reconhecer um golpe e proteger a conta.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],

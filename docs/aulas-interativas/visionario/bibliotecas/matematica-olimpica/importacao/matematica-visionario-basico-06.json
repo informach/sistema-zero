@@ -8,7 +8,12 @@
     "slug": "matematica-visionario-basico",
     "title": "Matemática · Visionário · Básico",
     "description": "25 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Padrões Invisíveis",
+      "invitation": "Funções, progressões e chances escondem uma regra. Encontre antes de calcular.",
+      "label": "Matemática · 1 de 3"
+    }
   },
   "activities": [
     {

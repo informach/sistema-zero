@@ -515,7 +515,9 @@ function map() {
     btn('exit', 'Voltar à trilha', icon('arrow-left'), 'back') +
     '<div class="title"><small>' +
     label +
-    '</small><h1>Mapa de atividades</h1></div></div>' +
+    '</small><h1>' +
+    title +
+    '</h1></div></div>' +
     btn(
       'open:' + a,
       v + ' ' + games[a].title + ', rodada ' + (nextRound + 1),
@@ -523,7 +525,7 @@ function map() {
         '<div><small>' +
         v +
         ' · ' +
-        (data.drafts[a] || data.stars[a] % 3 ? 'Rodada ' + (nextRound + 1) : 'Missão Órbita') +
+        (data.drafts[a] || data.stars[a] % 3 ? 'Rodada ' + (nextRound + 1) : a + 1) +
         '</small><strong>' +
         games[a].title +
         '</strong></div>' +

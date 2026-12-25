@@ -3,7 +3,9 @@
  * com três rodadas cada, proposta do canvas de 16/12/2026). Privado: leva as soluções. Só o
  * gerador de docs, os testes e a prévia local importam este arquivo.
  */
+
 import { INTERACTIVE_CRITERION_RULE_REF } from '../activity-library/criteria'
+import { libraryLearnerName } from '../activity-library/learner-names'
 import {
   type ActivityManifest,
   ActivityManifestSchema,
@@ -254,6 +256,7 @@ export function createFaiscaFinancasBasicoManifest(): ActivityManifest {
       description:
         '9 jogos de dinheiro para 5 e 6 anos, com três rodadas cada: pagar, escolher, guardar e planejar com moedinhas, e o baú do Desafio da Faísca. Situações do dia a dia, com a voz do Zappy e sem precisar ler.',
       curriculumFramework: null,
+      learner: libraryLearnerName(FAISCA_FINANCAS_BASICO_LIBRARY_KEY),
     },
     activities: FAISCA_FINANCAS_BASICO_ACTIVITIES.map(financasActivityEntry),
   })

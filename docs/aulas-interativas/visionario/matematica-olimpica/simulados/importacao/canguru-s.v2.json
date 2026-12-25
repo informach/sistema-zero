@@ -8,7 +8,12 @@
     "slug": "avaliacao-canguru-s",
     "title": "Avaliação reservada · Canguru S · 3º EM",
     "description": "Simulado autoral no formato do Canguru S · 3º ano, na linguagem do Visionário: 30 questões em 3 blocos, com figura, folha de consulta, estimativa antes da conta, plano da prova e do dia, duas voltas e leitura pelo Zappy. Os pontos e o desconto do Canguru ficam só no relatório. Não é prova oficial nem tem nota de corte.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Simulado do Canguru S",
+      "invitation": "30 questões, com pausa quando você quiser e a correção no final.",
+      "label": "Simulado · 3º ano do Ensino Médio"
+    }
   },
   "activities": [
     {

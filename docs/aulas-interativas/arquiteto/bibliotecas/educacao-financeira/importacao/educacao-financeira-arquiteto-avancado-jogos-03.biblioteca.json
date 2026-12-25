@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-arquiteto-avancado",
     "title": "Educação financeira • Arquiteto • Avançado",
     "description": "48 atividades para investigar escolhas financeiras. Três estrelas por atividade, com demonstrações, caderno e comparação de resultados.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "O Jogo dos Juros",
+      "invitation": "Quem ganha, quem paga e quanto sobra de verdade quando o tempo entra na conta.",
+      "label": "Educação financeira · 3 de 3"
+    }
   },
   "activities": [
     {

@@ -3,10 +3,18 @@ import {
   realizadorGames,
   visionarioGames,
 } from '@sistemazero/core/activity-games/arquiteto-financas'
+import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import IC from '../vila/icons.json'
 import { M, mil, model, num, pct, readData } from './arquiteto-calculos'
 import { usarEscalaDoJogo } from './escala-do-dinheiro'
-import { faltaNaMesa, montarFala, painelDoAcerto, pistaDaMesa } from './fala-das-maiores'
+import {
+  faltaNaMesa,
+  manterValoresInteiros,
+  montarFala,
+  painelDoAcerto,
+  paraVoz,
+  pistaDaMesa,
+} from './fala-das-maiores'
 import { mountRealizador, realizadorStyles } from './realizador'
 import { mountVisionario, visionStyles } from './visionario'
 
@@ -181,6 +189,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     (vision ? visionStyles : '') +
     (realizador ? realizadorStyles : '') +
     '</style><div id="surface"><main id="trail" hidden></main><main id="play" hidden></main><dialog id="library"></dialog><div id="notice" role="status" hidden></div></div>'
+  manterValoresInteiros(root, life.signal)
   const frame = root.getElementById('surface')
   const field = host.screen === 'field'
   if (field) frame.classList.add('field')
@@ -201,6 +210,8 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   // O valor em reais sem o símbolo, na escala do jogo (as contas que dividem reais por reais).
   const reaisSemSimbolo = (x) => M(x).replace(/^-?R\$ /, (s) => (s.startsWith('-') ? '-' : ''))
   function equation() {
+    // O laboratório com conta própria já traz a conta por extenso.
+    if (m.propria) return [m.explain(S)]
     const [x, y] = m.values(S)
     const gap = (a, b) => M(a) + ' − ' + M(b) + ' = ' + M(a - b)
     switch (n) {
@@ -548,11 +559,9 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   const $ = (id) => root.getElementById(id),
     ico = (k) => IC[k].replace('<svg', '<svg aria-hidden="true"'),
     pic = (k, cl = '') => `<img alt="" draggable="false" class="pic ${cl}" src="${ART[k]}">`
-  const band = realizador
-    ? 'Educação Financeira · Realizador · Básico'
-    : vision
-      ? 'Educação Financeira · Visionário · Básico'
-      : 'Educação Financeira · Arquiteto · Básico'
+  const mapa = realizador ? 'realizador-basico' : vision ? 'visionario-basico' : 'arquiteto-basico'
+  /** O nome que a criança lê, com a matéria e a ordem. */
+  const nome = libraryLearnerName('educacao-financeira-' + mapa)
   const groups = [
     [1, 5, realizador ? 'Compras e contas' : vision ? 'Projeto e consumo' : 'Feira e consumo'],
     [6, 5, 'Metas e taxas'],
@@ -563,7 +572,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     [29, 5, 'Regras e prazos'],
     [34, 4, 'Emissão e proteção'],
     [38, 5, 'Carteiras e limites'],
-    [43, 6, 'Laboratórios'],
+    [43, 6, realizador ? 'Contratos e decisões' : 'Laboratórios'],
   ]
   const pages = ['Fundamentos', 'Aplicações'],
     levels = ['Explorar', 'Comparar', 'Argumentar']
@@ -771,7 +780,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
         Math.max(4500, demoText().length * 85),
       )
     audioUI(true)
-    host.speak([texts].flat().filter(Boolean))
+    host.speak([texts].flat().filter(Boolean).map(paraVoz))
   }
   const jump = (j) => groups.findIndex(([a, c]) => j >= a && j < a + c) % 5
   function menu(t = tab) {
@@ -799,7 +808,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       total = Object.keys(book.done).length,
       ix = resume(focus)
     $('trail').innerHTML =
-      `<div class="mapTop">${btn('map', ico('ArrowLeft'), 'exitMap', title(host.exitLabel ?? 'Voltar às bibliotecas'))}<div><strong>${band}</strong><h1>Mapa de atividades</h1></div>
+      `<div class="mapTop">${btn('map', ico('ArrowLeft'), 'exitMap', title(host.exitLabel ?? 'Voltar às bibliotecas'))}<div><strong>${nome.label}</strong><h1>${nome.title}</h1></div>
  ${btn((suggest ? 'pathGo:' + book.route + ':' : 'enter:') + focus, pic('ztalk') + '<span>' + (count(focus) === 3 ? 'Rever' : suggest ? 'Continuar' : book.draft[focus + '-' + ix] || count(focus) ? 'Continuar' : 'Começar') + ' · ' + focus + '<br><b>' + DATA[focus - 1][0] + '</b></span>' + ico('ArrowRight'), '', 'id="goMap"')}
  <div class="score" aria-label="${total} de 144 estrelas"><span>★</span> ${total} / 144</div>
  ${btn('listen', ico('Volume2') + '<span>Ouvir</span>', 'mapAudio', title('Ouvir o mapa'))}</div>
@@ -1484,7 +1493,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       scroll = $('play').scrollTop
     $('play').innerHTML = `<div class="top">
  ${btn('map', ico('ArrowLeft'), '', title('Voltar ao mapa') + ' id="back"')}
- <div class="identity"><span id="no">${n}</span><div class="labels"><span class="libraryName">${band}</span><h1>${name}</h1></div></div>
+ <div class="identity"><span id="no">${n}</span><div class="labels"><span class="libraryName">${nome.title}</span><h1>${name}</h1></div></div>
  <div id="progress"><div class="stars">${range3.map((i) => (i ? '<i></i>' : '') + btn('level:' + i, ico('Star'), (won(n, i) ? 'won ' : '') + (i === r ? 'current' : ''), title('Estrela ' + (i + 1) + ' · ' + levels[i] + (won(n, i) ? ' · conquistada' : '')) + (i === r ? ' aria-current="step"' : ''))).join('')}</div></div>
  ${btn('adult', ico(realizador ? 'CircleHelp' : 'Users'), '', title(realizador ? 'Como praticar' : 'Para a família') + ' id="adultButton"')}${btn('listen', ico('Volume2') + '<span>Ouvir</span>', '', title('Ouvir a atividade') + ' id="audio"')}</div>
  <div class="talk">${btn('prompt', pic(wonNow ? 'zwin' : tone === 'warn' ? 'zlook' : 'ztalk'), '', title('Ouvir a missão'))}<div id="speech" class="${tone}" aria-live="off">${demo ? '<span>' + (innerWidth < 741 ? demoText() : m.q) + '</span>' : fala.balao()}${btn('voice', ico('Volume2'), '', title('Ouvir o Zappy') + ' id="readagain"')}</div></div>

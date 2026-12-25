@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-visionario-intermediario",
     "title": "Educação financeira • Visionário • Intermediário",
     "description": "48 atividades para investigar escolhas financeiras. Três estrelas por atividade, com demonstrações, caderno e comparação de resultados.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Primeiro Salário",
+      "invitation": "Contracheque, estágio, parcela e investimento: o que muda quando o dinheiro é seu.",
+      "label": "Educação financeira · 2 de 3"
+    }
   },
   "activities": [
     {
@@ -4826,7 +4831,7 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "A dívida com o credor vem antes. O sócio só recebe se houver lucro para repassar.",
+                      "detail": "A dívida vem antes. O sócio só recebe se houver lucro.",
                       "prediction": "Credor",
                       "accepted": [[0, 1]],
                       "reason": 1,
@@ -6922,7 +6927,7 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "O índice está escrito no contrato. Para mudar, os dois lados precisam concordar.",
+                      "detail": "O índice fica no contrato. Mudar exige acordo dos dois.",
                       "prediction": "Não pode",
                       "accepted": [[1, 0]],
                       "reason": 1,
@@ -10382,7 +10387,7 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "A troca baixa os juros de R$ 84 para R$ 18 no primeiro mês. A dívida de R$ 600 continua, só que mais barata.",
+                      "detail": "Os juros caem de R$ 84 para R$ 18 no mês. A dívida continua.",
                       "prediction": "Pode, com juros menores",
                       "accepted": [[0, 1]],
                       "reason": 1,

@@ -7,6 +7,7 @@ import {
   missions,
   words,
 } from '../../../../../packages/community-kids/public/computacao-explorador/roteiro.json'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { diagnoseActivityDraft } from '../../../../../packages/core/src/activity-library/publication-readiness'
 import {
   ActivityManifestSchema,
@@ -207,6 +208,7 @@ const manifest = ActivityManifestSchema.parse({
     description:
       'Vila dos Comandos para crianças de 7 e 8 anos. Seis missões para experimentar instruções, criar mapas e desenhos, usar o tablet e interpretar dados.',
     curriculumFramework: 'BNCC',
+    learner: libraryLearnerName(key),
   },
   activities: games.map((game, i) => {
     const [slug, primaryArea, goal, steps] = temas[i]!

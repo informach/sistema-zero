@@ -8,7 +8,12 @@
     "slug": "computacao-faisca-avancado",
     "title": "Computação • Faísca • Avançado",
     "description": "Seis jogos em três ilhas para crianças de 5 e 6 anos. Comparar caminhos, ajustar planos, combinar sinais e proteger dados pessoais.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "O Jardim Secreto",
+      "invitation": "A ponte muda de lugar e o sino avisa. Ache a saída do jardim.",
+      "label": "Computação · 3 de 3"
+    }
   },
   "activities": [
     {

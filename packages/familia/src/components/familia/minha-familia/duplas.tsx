@@ -330,7 +330,7 @@ function CurrentPairsClient({
                       setChoice(null)
                     }}
                   >
-                    {item.title}
+                    {item.label ? `${item.title} (${item.label})` : item.title}
                   </Button>
                 ))}
                 {!libraries.page.items.length ? (

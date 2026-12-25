@@ -8,7 +8,12 @@
     "slug": "matematica-inventor-intermediario",
     "title": "Matemática · Inventor · Intermediário",
     "description": "25 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Código Quebrado",
+      "invitation": "Senhas, máquinas inversas e exceções. Refaça o caminho e ache o que não encaixa.",
+      "label": "Matemática · 2 de 3"
+    }
   },
   "activities": [
     {

@@ -6,7 +6,32 @@ const emLista = (itens) =>
 const letra = (i) => String.fromCharCode(65 + i)
 // Entre aspas, sem dobrar as que o texto já traz.
 const citar = (t) => '“' + String(t).replace(/^“([^“”]*)”$/, '$1') + '”'
-const naMesmaLinha = (t) => String(t ?? '').replaceAll('R$ ', 'R$\u00a0')
+// O valor inteiro fica na mesma linha: "R$ 306", "US$ 40", "R$ 170 mil".
+const naMesmaLinha = (t) =>
+  String(t ?? '')
+    .replaceAll('$ ', '$\u00a0')
+    .replace(/(\d) (?=(?:mil|milhão|milhões|bilhão|bilhões)(?![a-zà-ú]))/g, '$1\u00a0')
+// Para a voz, o texto volta a ter o espaço comum: a fala é a mesma de antes.
+export const paraVoz = (t) => String(t).replaceAll('\u00a0', ' ')
+
+// Todo texto que chega à tela passa por aqui, venha da mesa, do Caderno, do teste ou da resposta do
+// servidor. A troca acontece antes de a tela ser pintada. Os dados da rodada continuam como estavam.
+export function manterValoresInteiros(raiz, sinal) {
+  const arrumar = (no) => {
+    if (no.nodeType === 3) {
+      const inteiro = naMesmaLinha(no.data)
+      if (inteiro !== no.data && no.parentNode?.localName !== 'textarea') no.data = inteiro
+    } else for (const filho of no.childNodes) arrumar(filho)
+  }
+  const observador = new MutationObserver((mudancas) => {
+    for (const { type, target, addedNodes } of mudancas)
+      if (type === 'characterData') arrumar(target)
+      else for (const no of addedNodes) arrumar(no)
+  })
+  arrumar(raiz)
+  observador.observe(raiz, { childList: true, characterData: true, subtree: true })
+  sinal.addEventListener('abort', () => observador.disconnect())
+}
 
 // O que a pessoa fez na primeira parte, com os dados da mesa dela. Quem diz se está certo é o servidor.
 export function parteFeita(m, S) {

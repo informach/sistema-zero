@@ -1,4 +1,5 @@
 // A prova da 3ª rodada usa os casos próprios do Realizador (revisão de 22/12/2026), não os do Visionário.
+import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import { PRATICA_R as practiceR, FONTES_R as refsV, TESTES_R as testsV } from './realizador-casos'
 import { planRead, quizHint, quizVA } from './realizador-pratica.json'
 export const realizadorStyles = `#library #testNotice,#library #quizReply{padding:10px 12px;border-radius:13px;background:#e8effe;color:#164398;line-height:1.3;font-size:16px;font-weight:850}
@@ -200,7 +201,7 @@ export function mountRealizador({
     const g = testsV[n]
     return g ? (practiceR[n][0] - g[1]) / g[3] : Number(reverse(n))
   }
-  const reverse = (j) => [13, 20, 22, 29, 32, 35, 36, 39, 48].includes(j)
+  const reverse = (j) => [13, 20, 22, 29, 32, 35, 36, 39, 47, 48].includes(j)
   function enter(j, l) {
     if (l !== undefined) book.resumeAt = [j, l]
     persist()
@@ -243,7 +244,7 @@ export function mountRealizador({
     const macro = (i) =>
       [23, 24, 38, 39, 40].includes(i)
         ? 3
-        : [15, 16, 17, 18, 19, 20, 21, 22, 30, 31, 32, 33, 34, 35, 36, 41, 42, 46, 48].includes(i)
+        : [15, 16, 17, 18, 19, 20, 21, 22, 32, 33, 34, 35, 36, 41, 48].includes(i)
           ? 2
           : 1
     vOpen(
@@ -577,7 +578,7 @@ export function mountRealizador({
     }
   }
 
-  const setVA = [1, 3, 4, 5, 8, 9, 10, 11, 12, 27, 15, 16, 17, 19, 21, 32, 36, 42, 23, 39]
+  const setVA = [1, 3, 4, 5, 8, 9, 10, 11, 12, 27, 15, 16, 17, 19, 21, 32, 36, 22, 23, 39]
   function reviewVA() {
     const state = reviewState(),
       seen = setVA.filter((j) => state[j]).length
@@ -623,13 +624,13 @@ export function mountRealizador({
       'wallet',
       'Organizar o mês',
       'Separe o que entra, o que sai e o que tem destino certo.',
-      [4, 6, 43, 46],
+      [4, 6, 43, 30],
     ],
     [
       'basket',
       'Comparar compras',
       'Confira o custo por unidade, descontos e parcelamentos.',
-      [5, 8, 11, 47],
+      [5, 8, 11, 12],
     ],
     [
       'phone',
@@ -1415,7 +1416,8 @@ export function mountRealizador({
       toTextR(
         'orcamento-do-mes.txt',
         [
-          'Educação Financeira · Realizador · Simulação com dados fictícios',
+          libraryLearnerName('educacao-financeira-realizador-basico').title +
+            ' · Simulação com dados fictícios',
           'Meta de R$ 200 e saldo sempre igual ou superior a zero.',
           ...f.tests.map((t, i) => {
             const m = simulate(t)

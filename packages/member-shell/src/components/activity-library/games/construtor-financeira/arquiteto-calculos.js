@@ -1,3 +1,4 @@
+import { lerLaboratorioProprio } from '@sistemazero/core/activity-games/laboratorios-proprios'
 import { escalaDaConta, escalaDoDinheiro } from './escala-do-dinheiro'
 
 export const M = (valor) => {
@@ -388,10 +389,12 @@ export function model(scene, n, r) {
   if (scene.kind === 'link') return { ...scene }
   const controls = v.controls.map((c) => ({ ...c, show: (x) => c.labels[c.values.indexOf(x)] }))
   const values = (s) => s.map((j, i) => controls[i].values[j])
-  const read = (s) => calculate(n, r, ...values(s))
+  const read = (s) =>
+    v.conta ? lerLaboratorioProprio(v.conta, v.dados, ...values(s)) : calculate(n, r, ...values(s))
   return {
     ...scene,
     table: true,
+    propria: Boolean(v.conta),
     turn: Boolean(scene.evidence),
     weights: n === 45,
     curve: v.curve,

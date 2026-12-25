@@ -8,7 +8,12 @@
     "slug": "computacao-realizador-avancado",
     "title": "Computação • Realizador • Avançado",
     "description": "Oficina de automação. Crie regras, teste limites e decida quando é necessário interromper uma automação.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Oficina de Automação",
+      "invitation": "Crie regras, teste os limites e decida quando a máquina precisa parar.",
+      "label": "Computação · 3 de 3"
+    }
   },
   "activities": [
     {
@@ -28,7 +33,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Ordenar as ações de Uma regra que cria regras e justificar a dependência.",
+            "statement": "Preencher um molde e ver os programas que ele cria.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -36,7 +41,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "O molde criou um programa que tira uma porcentagem de uma compra de R$ 200. Com qual taxa inteira o preço final é R$ 174?",
+            "statement": "Rodar os programas criados e conferir o resultado.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -44,7 +49,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Justificar uma decisão no novo cenário. O que mostra que o molde cria programas, e não só calcula um preço?",
+            "statement": "Ampliar o molde e explicar que a saída dele é um programa.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -66,17 +71,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Cada loja dá um desconto diferente. Em vez de escrever um programa para cada uma, a equipe faz um molde que cria os programas. Coloque os passos em ordem.",
+        "startingInstructions": "Cada loja dá um desconto diferente. Em vez de escrever um programa para cada uma, a equipe fez um molde com a TAXA em branco. A loja A dá 10% e a loja B dá 25%. Preencha e veja os programas que o molde cria.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O programa criado calcula quantas vendas quiser, sem usar o molde outra vez.",
+          "Um programa pode receber dados e escrever outro programa. O que muda de um caso para outro vira um espaço no molde.",
           "Que mudança faria você rever sua decisão?"
         ],
         "professionalGuidance": [
           "Fazer um programa que cria outros programas.",
-          "O programa criado calcula quantas vendas quiser, sem usar o molde outra vez.",
+          "Um programa pode receber dados e escrever outro programa. O que muda de um caso para outro vira um espaço no molde.",
           "Que mudança faria você rever sua decisão?"
         ],
         "variants": [
@@ -101,37 +106,33 @@
             "steps": [
               {
                 "key": "rodada-1",
-                "title": "Planejar",
+                "title": "Preencher o molde",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cada loja dá um desconto diferente. Em vez de escrever um programa para cada uma, a equipe faz um molde que cria os programas. Coloque os passos em ordem.",
-                    "hints": [
-                      "O molde recebe a taxa e devolve um programa. A venda só entra depois."
-                    ],
-                    "kind": "ordering",
+                    "prompt": "Cada loja dá um desconto diferente. Em vez de escrever um programa para cada uma, a equipe fez um molde com a TAXA em branco. A loja A dá 10% e a loja B dá 25%. Preencha e veja os programas que o molde cria.",
+                    "hints": ["O molde só muda no lugar da TAXA. O resto do programa sai igual."],
+                    "kind": "choice",
                     "config": {
-                      "steps": [
+                      "choices": [
                         {
-                          "id": "s0",
-                          "label": "Testar os programas criados em uma venda"
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
                         },
                         {
-                          "id": "s1",
-                          "label": "Fazer o molde com a taxa em branco"
-                        },
-                        {
-                          "id": "s2",
-                          "label": "Criar um programa para cada taxa"
+                          "id": "certa",
+                          "label": "TAXA da loja A: 10 · TAXA da loja B: 25"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["s1", "s2", "s0"],
-                      "explanation": "Fazer o molde com a taxa em branco → Criar um programa para cada taxa → Testar os programas criados em uma venda"
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "O molde só muda no lugar da TAXA. O resto do programa sai igual."
+                      },
+                      "explanation": "O molde escreveu dois programas. Ninguém digitou as ordens deles, uma por uma."
                     }
                   }
                 },
@@ -140,26 +141,35 @@
               },
               {
                 "key": "rodada-2",
-                "title": "Simular",
+                "title": "Rodar os programas",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O molde criou um programa que tira uma porcentagem de uma compra de R$ 200. Com qual taxa inteira o preço final é R$ 174?",
+                    "prompt": "Os dois programas estão prontos. Uma compra de R$ 200 passa em cada loja. Quanto cada programa mostra?",
                     "hints": [
-                      "Cada 1% de desconto tira 2 reais dos R$ 200. Quantos reais faltam tirar para chegar a R$ 174?"
+                      "Ache primeiro quanto é 1% de R$ 200. Depois tire o desconto do preço."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Taxa em porcentagem",
-                      "acceptedForms": ["integer"]
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Programa da loja A mostra: 180 · Programa da loja B mostra: 150"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 13,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Taxa em porcentagem = 13. 200 − 174 = 26 reais de desconto. Com 2 reais por ponto, a taxa é 13%."
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Ache primeiro quanto é 1% de R$ 200. Depois tire o desconto do preço."
+                      },
+                      "explanation": "R$ 180 na loja A e R$ 150 na loja B. O molde já não participa: cada programa roda sozinho, em quantas compras vierem."
                     }
                   }
                 },
@@ -168,40 +178,33 @@
               },
               {
                 "key": "rodada-3",
-                "title": "Decidir",
+                "title": "Ampliar",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O que mostra que o molde cria programas, e não só calcula um preço?",
-                    "hints": [
-                      "O que você recebe no fim: um número pronto ou algo que ainda calcula outras vendas?"
-                    ],
+                    "prompt": "A loja C dá 10%, mas só em compras a partir de R$ 80. O molde de hoje só tem o espaço TAXA. E o que o molde entrega, afinal?",
+                    "hints": ["Um espaço em branco serve para o que muda de uma loja para outra."],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "c0",
-                          "label": "A média dos preços do dia"
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
                         },
                         {
-                          "id": "c1",
-                          "label": "O total da última venda com desconto"
-                        },
-                        {
-                          "id": "c2",
-                          "label": "Um programa com a taxa escolhida, pronto para outras vendas"
+                          "id": "certa",
+                          "label": "Pôr no molde um segundo espaço, MÍNIMO · Um programa pronto para outras compras"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "c2",
+                      "answerId": "certa",
                       "feedbackByChoiceId": {
-                        "c0": "A média é um número pronto. Ela não calcula a próxima venda.",
-                        "c1": "Esse total vale só para uma venda. Uma calculadora de preços também chega a ele."
+                        "outra": "Um espaço em branco serve para o que muda de uma loja para outra."
                       },
-                      "explanation": "O programa criado calcula quantas vendas quiser, sem usar o molde outra vez."
+                      "explanation": "Com TAXA e MÍNIMO, o mesmo molde serve às três lojas: nas duas primeiras, o mínimo é 0. A saída do molde é um programa, não um número."
                     }
                   }
                 },
@@ -229,7 +232,7 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "O programa criado calcula quantas vendas quiser, sem usar o molde outra vez.",
+              "rationale": "Um programa pode receber dados e escrever outro programa. O que muda de um caso para outro vira um espaço no molde.",
               "objective": "Fazer um programa que cria outros programas.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
@@ -477,18 +480,18 @@
       "contentVersion": 1,
       "content": {
         "title": "O carrinho da oficina",
-        "description": "Usar a leitura de um sensor para frear na hora certa.",
+        "description": "Montar e ajustar o programa de um robô.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Usar a leitura de um sensor para frear na hora certa.",
+            "observableResult": "Montar e ajustar o programa de um robô.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Ordenar as ações de O carrinho da oficina e justificar a dependência.",
+            "statement": "Montar o programa de um robô que lê, compara e age.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -504,7 +507,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Justificar uma decisão no novo cenário. Com carga, o carrinho anda 5 m depois de frear. Como manter os mesmos 2 m livres?",
+            "statement": "Recalcular o limite e testar dos dois lados dele.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -526,17 +529,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Um carrinho entrega peças. O sensor mede a distância até a parede, e o programa decide quando frear. Coloque os passos em ordem.",
+        "startingInstructions": "Um carrinho entrega peças e precisa parar antes da parede. O sensor mede a distância. Monte o programa. O valor de LIMITE fica para a próxima etapa.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "5 + 2 = 7. O peso muda a distância. Teste uma leitura antes dos 7 m e outra depois.",
+          "Um robô repete: lê o sensor, compara com o limite e manda no motor. Quando a situação muda, o limite muda.",
           "Que mudança faria você rever sua decisão?"
         ],
         "professionalGuidance": [
-          "Usar a leitura de um sensor para frear na hora certa.",
-          "5 + 2 = 7. O peso muda a distância. Teste uma leitura antes dos 7 m e outra depois.",
+          "Montar e ajustar o programa de um robô.",
+          "Um robô repete: lê o sensor, compara com o limite e manda no motor. Quando a situação muda, o limite muda.",
           "Que mudança faria você rever sua decisão?"
         ],
         "variants": [
@@ -561,37 +564,35 @@
             "steps": [
               {
                 "key": "rodada-1",
-                "title": "Planejar",
+                "title": "Montar",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um carrinho entrega peças. O sensor mede a distância até a parede, e o programa decide quando frear. Coloque os passos em ordem.",
+                    "prompt": "Um carrinho entrega peças e precisa parar antes da parede. O sensor mede a distância. Monte o programa. O valor de LIMITE fica para a próxima etapa.",
                     "hints": [
-                      "O motor obedece à comparação, e a comparação precisa de uma leitura."
+                      "Para decidir, o carrinho precisa da medida. E a medida muda enquanto ele anda."
                     ],
-                    "kind": "ordering",
+                    "kind": "choice",
                     "config": {
-                      "steps": [
+                      "choices": [
                         {
-                          "id": "s0",
-                          "label": "Mandar o motor parar ou seguir"
+                          "id": "outra",
+                          "label": "Deixar um passo fora do lugar"
                         },
                         {
-                          "id": "s1",
-                          "label": "Comparar com a distância combinada"
-                        },
-                        {
-                          "id": "s2",
-                          "label": "Ler a distância no sensor"
+                          "id": "certa",
+                          "label": "Pôr os passos na ordem que funciona no teste"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["s2", "s1", "s0"],
-                      "explanation": "Ler a distância no sensor → Comparar com a distância combinada → Mandar o motor parar ou seguir"
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Para decidir, o carrinho precisa da medida. E a medida muda enquanto ele anda."
+                      },
+                      "explanation": "Ler, comparar e agir, sem parar de repetir. Um robô funciona assim: sensor, decisão e motor."
                     }
                   }
                 },
@@ -600,7 +601,7 @@
               },
               {
                 "key": "rodada-2",
-                "title": "Simular",
+                "title": "Achar o limite",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
@@ -628,40 +629,35 @@
               },
               {
                 "key": "rodada-3",
-                "title": "Decidir",
+                "title": "Testar com carga",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com carga, o carrinho anda 5 m depois de frear. Como manter os mesmos 2 m livres?",
+                    "prompt": "Com carga, o carrinho anda 5 m depois de frear. Ele ainda precisa parar a pelo menos 2 m da parede. Qual é o novo LIMITE, e como testar?",
                     "hints": [
-                      "Junte a distância que o carrinho anda freando com a que precisa sobrar."
+                      "Junte o que ele anda freando com o que precisa sobrar. Depois teste em volta desse número."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "c0",
-                          "label": "Frear a 3 m da parede"
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
                         },
                         {
-                          "id": "c1",
-                          "label": "Frear a 7 m e testar com carga"
-                        },
-                        {
-                          "id": "c2",
-                          "label": "Frear a 5 m, como antes"
+                          "id": "certa",
+                          "label": "LIMITE com carga, em metros: 7 · Uma de 8 m e outra de 7 m"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "c1",
+                      "answerId": "certa",
                       "feedbackByChoiceId": {
-                        "c0": "Com carga, o carrinho ainda anda 5 m depois de frear. Freando a 3 m, ele bate.",
-                        "c2": "O carrinho anda os 5 m inteiros. Quanto sobra até a parede?"
+                        "outra": "Junte o que ele anda freando com o que precisa sobrar. Depois teste em volta desse número."
                       },
-                      "explanation": "5 + 2 = 7. O peso muda a distância. Teste uma leitura antes dos 7 m e outra depois."
+                      "explanation": "5 + 2 = 7. A 8 m ele segue, a 7 m ele freia. Testar dos dois lados do limite mostra se a regra vira na hora certa."
                     }
                   }
                 },
@@ -689,8 +685,8 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "5 + 2 = 7. O peso muda a distância. Teste uma leitura antes dos 7 m e outra depois.",
-              "objective": "Usar a leitura de um sensor para frear na hora certa.",
+              "rationale": "Um robô repete: lê o sensor, compara com o limite e manda no motor. Quando a situação muda, o limite muda.",
+              "objective": "Montar e ajustar o programa de um robô.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
@@ -952,7 +948,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Ordenar as ações de Auditoria de triagem e justificar a dependência.",
+            "statement": "Comparar erros de grupos de tamanhos diferentes.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -960,7 +956,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Quantos erros no grupo B dão a mesma porcentagem de erros do grupo A?",
+            "statement": "Separar o que uma tabela prova do que ela não diz.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -968,7 +964,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Justificar uma decisão no novo cenário. As porcentagens ficaram iguais, mas o grupo B tem só 20 pedidos. O que ainda falta olhar?",
+            "statement": "Explicar por que porcentagens iguais não bastam.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -996,17 +992,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Um sistema decide quais pedidos são atendidos primeiro. A equipe quer saber se ele erra mais com um grupo do que com outro. Coloque os passos em ordem.",
+        "startingInstructions": "Um sistema decide que pedidos de ajuda são atendidos primeiro. A equipe conferiu os erros dele em dois grupos. Em cada 100 pedidos, quantos erros ele faz em cada grupo?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Porcentagens iguais podem esconder erros diferentes. Olhe os casos e deixe uma pessoa rever as decisões.",
+          "Compare pela proporção, veja que tipo de erro cada grupo sofre e deixe uma pessoa rever as decisões.",
           "Que mudança faria você rever sua decisão?"
         ],
         "professionalGuidance": [
           "Comparar os erros de um sistema em grupos diferentes.",
-          "Porcentagens iguais podem esconder erros diferentes. Olhe os casos e deixe uma pessoa rever as decisões.",
+          "Compare pela proporção, veja que tipo de erro cada grupo sofre e deixe uma pessoa rever as decisões.",
           "Que mudança faria você rever sua decisão?"
         ],
         "variants": [
@@ -1031,35 +1027,35 @@
             "steps": [
               {
                 "key": "rodada-1",
-                "title": "Planejar",
+                "title": "Calcular",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um sistema decide quais pedidos são atendidos primeiro. A equipe quer saber se ele erra mais com um grupo do que com outro. Coloque os passos em ordem.",
-                    "hints": ["Seis erros em 60 pedidos não pesam o mesmo que seis erros em 20."],
-                    "kind": "ordering",
+                    "prompt": "Um sistema decide que pedidos de ajuda são atendidos primeiro. A equipe conferiu os erros dele em dois grupos. Em cada 100 pedidos, quantos erros ele faz em cada grupo?",
+                    "hints": [
+                      "Some os dois tipos de erro de cada grupo. Depois veja quantas vezes os pedidos cabem em 100."
+                    ],
+                    "kind": "choice",
                     "config": {
-                      "steps": [
+                      "choices": [
                         {
-                          "id": "s0",
-                          "label": "Separar os pedidos por grupo"
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
                         },
                         {
-                          "id": "s1",
-                          "label": "Comparar as porcentagens e investigar a diferença"
-                        },
-                        {
-                          "id": "s2",
-                          "label": "Dividir os erros pelo total de cada grupo"
+                          "id": "certa",
+                          "label": "Grupo A, erros em cada 100: 10 · Grupo B, erros em cada 100: 20"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["s0", "s2", "s1"],
-                      "explanation": "Separar os pedidos por grupo → Dividir os erros pelo total de cada grupo → Comparar as porcentagens e investigar a diferença"
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Some os dois tipos de erro de cada grupo. Depois veja quantas vezes os pedidos cabem em 100."
+                      },
+                      "explanation": "6 em 60 são 10 em 100. 4 em 20 são 20 em 100. O grupo A tem mais erros no total, mas o B erra o dobro em proporção."
                     }
                   }
                 },
@@ -1068,26 +1064,35 @@
               },
               {
                 "key": "rodada-2",
-                "title": "Simular",
+                "title": "Ler a tabela",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos erros no grupo B dão a mesma porcentagem de erros do grupo A?",
+                    "prompt": "Agora leia a mesma tabela com cuidado. O que ela mostra, e o que ela não diz?",
                     "hints": [
-                      "Ache a porcentagem de A: 6 erros em 60 pedidos. Depois procure a mesma em 20 pedidos."
+                      "Procure o número que prova cada frase. Se a frase fala de intenção ou de futuro, ele não está ali."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Erros no grupo B",
-                      "acceptedForms": ["integer"]
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Trocar o lugar de uma ficha"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "No grupo B, a maior parte dos erros é pedido negado: A tabela mostra. Quem fez o sistema quis prejudicar o grupo B: A tabela não diz. O grupo A tem mais erros no total: A tabela mostra. No mês que vem, o grupo B terá 4 erros de novo: A tabela não diz"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 2,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Erros no grupo B = 2. 6 erros em 60 pedidos são 10%. Em 20 pedidos, 10% são 2 erros."
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Procure o número que prova cada frase. Se a frase fala de intenção ou de futuro, ele não está ali."
+                      },
+                      "explanation": "A tabela mostra que os erros caem de forma desigual. Para saber o motivo, é preciso abrir os casos."
                     }
                   }
                 },
@@ -1096,13 +1101,13 @@
               },
               {
                 "key": "rodada-3",
-                "title": "Decidir",
+                "title": "Rever",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As porcentagens ficaram iguais, mas o grupo B tem só 20 pedidos. O que ainda falta olhar?",
+                    "prompt": "A equipe ajustou o sistema. Agora são 6 erros em 60 no grupo A e 2 em 20 no grupo B: 10% nos dois. O que ainda falta olhar?",
                     "hints": [
                       "Um erro que atrasa e um erro que nega o pedido contam igual na porcentagem. E para a pessoa?"
                     ],
@@ -1110,24 +1115,24 @@
                     "config": {
                       "choices": [
                         {
-                          "id": "c0",
+                          "id": "opcao-1",
                           "label": "Se o sistema responde mais rápido"
                         },
                         {
-                          "id": "c1",
+                          "id": "opcao-2",
                           "label": "Nada: a igualdade prova que ele é justo"
                         },
                         {
-                          "id": "c2",
-                          "label": "Que erros são esses e o que eles causam a cada pessoa"
+                          "id": "opcao-3",
+                          "label": "Que erros são esses e o que causam a cada pessoa"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "c2",
+                      "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "c0": "A rapidez não mostra quem foi prejudicado pelos erros.",
-                        "c1": "O grupo B tem só 20 pedidos. Um erro a mais já levaria a porcentagem dele de 10% para 15%."
+                        "opcao-1": "A rapidez não mostra quem foi prejudicado pelos erros.",
+                        "opcao-2": "O grupo B tem só 20 pedidos. Um erro a mais já levaria a porcentagem dele de 10% para 15%."
                       },
                       "explanation": "Porcentagens iguais podem esconder erros diferentes. Olhe os casos e deixe uma pessoa rever as decisões."
                     }
@@ -1157,7 +1162,7 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Porcentagens iguais podem esconder erros diferentes. Olhe os casos e deixe uma pessoa rever as decisões.",
+              "rationale": "Compare pela proporção, veja que tipo de erro cada grupo sofre e deixe uma pessoa rever as decisões.",
               "objective": "Comparar os erros de um sistema em grupos diferentes.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."

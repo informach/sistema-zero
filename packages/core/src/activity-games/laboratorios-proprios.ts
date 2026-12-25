@@ -39,6 +39,32 @@ const sobraOuFalta = (x: number) =>
 const depositos = (aporte: number, meses: number, taxa: number) =>
   (aporte * ((1 + taxa / 100) ** meses - 1)) / (taxa / 100)
 
+/** Uma dívida que recebe o mesmo pagamento todo mês: quantos meses ela dura e quanto se paga ao todo. */
+const quitar = (divida: number, pagamento: number, taxa: number) => {
+  if (pagamento <= (divida * taxa) / 100 + 1e-9) return { meses: 0, total: 0 }
+  let resta = divida,
+    meses = 0,
+    total = 0
+  while (resta > 0.005) {
+    resta *= 1 + taxa / 100
+    const parte = Math.min(pagamento, resta)
+    resta -= parte
+    total += parte
+    meses++
+  }
+  return { meses, total }
+}
+const tempo = (meses: number) => {
+  const anos = Math.floor(meses / 12),
+    resto = meses % 12
+  return (
+    anos +
+    (anos === 1 ? ' ano' : ' anos') +
+    (resto ? ' e ' + resto + (resto === 1 ? ' mês' : ' meses') : '')
+  )
+}
+const meses = (n: number) => n + (n === 1 ? ' mês' : ' meses')
+
 const CONTAS = {
   // Um depósito igual no fim de cada mês, com juros compostos.
   depositos: {
@@ -269,6 +295,261 @@ const CONTAS = {
           (dado === 0 ? 'o preço da ação.' : 'o dólar.') +
           ' O BDR segue os dois.',
       ]
+    },
+  },
+  // O décimo terceiro de quem não trabalhou o ano inteiro: um doze avos por mês que conta.
+  decimo: {
+    ler(_, x, y) {
+      const valor = (x * y) / 12
+      return [
+        'Décimo terceiro · ' + reais(valor),
+        reais(x) + ' ÷ 12 × ' + y + ' = ' + reais(valor),
+        dinheiro('Salário', x),
+        dinheiro('Décimo terceiro', valor),
+        [['Por mês que conta', reais(x / 12)]],
+      ]
+    },
+    engano(d, _, y) {
+      return y < (d.meses ?? 0)
+        ? [
+            'Você contou ' + meses(y) + '. Ficou mês de fora.',
+            'Conte todos os meses com 15 dias ou mais de trabalho, até dezembro.',
+          ]
+        : [
+            'Você contou ' + meses(y) + '. Entrou mês a mais.',
+            'Comece no mês da contratação. Ele só conta com 15 dias ou mais de trabalho.',
+          ]
+    },
+  },
+  // A parte da renda que pode virar parcela de consignado.
+  margem: {
+    ler(d, x, y) {
+      const inteira = (x * (d.limite ?? 0)) / 100,
+        livre = inteira - (d.outra ?? 0)
+      return [
+        sobraOuFalta(livre - y),
+        porcento(d.limite ?? 0) +
+          ' de ' +
+          reais(x) +
+          ' = ' +
+          reais(inteira) +
+          (d.outra ? '. Menos ' + reais(d.outra) + ' = ' + reais(livre) : ''),
+        dinheiro('Margem livre', livre),
+        dinheiro('Nova parcela', y),
+        [],
+      ]
+    },
+    engano(d, x, y) {
+      const inteira = (x * (d.limite ?? 0)) / 100,
+        livre = inteira - (d.outra ?? 0)
+      if (y <= livre)
+        return [
+          'A parcela de ' + reais(y) + ' cabe, e ainda sobra margem.',
+          'Aumente a parcela um passo e confira.',
+        ]
+      return d.outra && y <= inteira
+        ? [
+            'A parcela de ' + reais(y) + ' não cabe junto com a que já existe.',
+            'Tire os ' + reais(d.outra) + ' da parcela antiga antes de escolher a nova.',
+          ]
+        : [
+            'A parcela de ' + reais(y) + ' passa da margem.',
+            'Passaram ' + reais(y - livre) + '. Diminua a parcela.',
+          ]
+    },
+  },
+  // Os dois modelos da declaração do imposto de renda.
+  declaracao: {
+    ler(d, x, y) {
+      const vinte = x * 0.2,
+        simples = Math.min(vinte, d.limite ?? vinte),
+        dif = y - simples
+      return [
+        Math.abs(dif) < 0.005
+          ? 'Descontos iguais'
+          : (dif > 0 ? 'Completo' : 'Simplificado') + ' · ' + reais(Math.abs(dif)) + ' a mais',
+        '20% de ' +
+          reais(x) +
+          ' = ' +
+          reais(vinte) +
+          (simples < vinte ? '. O limite é ' + reais(simples) : ''),
+        dinheiro('Completo', y),
+        dinheiro('Simplificado', simples),
+        [],
+      ]
+    },
+    engano(d, x, y) {
+      const simples = Math.min(x * 0.2, d.limite ?? x),
+        dif = y - simples
+      if (dif < -0.005)
+        return [
+          'Com ' + reais(y) + ' de gastos, o simplificado ainda desconta mais.',
+          'Faltam ' + reais(-dif) + ' para empatar. Aumente os gastos.',
+        ]
+      return dif < 0.005
+        ? [
+            'Com ' + reais(y) + ', os dois modelos descontam igual.',
+            'O completo precisa passar. Aumente os gastos um passo.',
+          ]
+        : [
+            'Com ' + reais(y) + ', o completo já passou do simplificado.',
+            'Procure a menor soma que passa. Diminua os gastos um passo.',
+          ]
+    },
+  },
+  // Uma dívida com juros todo mês e um pagamento sempre igual.
+  quitacao: {
+    ler(d, x, y) {
+      const juros = (x * (d.taxa ?? 0)) / 100,
+        fim = quitar(x, y, d.taxa ?? 0)
+      return [
+        fim.meses ? 'Acaba em ' + meses(fim.meses) : 'A dívida não acaba',
+        'No primeiro mês, são ' + reais(juros) + ' de juros e ' + reais(y) + ' de pagamento.',
+        dinheiro('Juros do mês', juros),
+        dinheiro('Pagamento', y),
+        fim.meses ? [['Total pago', reais(fim.total)]] : [],
+      ]
+    },
+    engano(d, x, y) {
+      const juros = (x * (d.taxa ?? 0)) / 100,
+        fim = quitar(x, y, d.taxa ?? 0)
+      if (!fim.meses)
+        return [
+          y < juros
+            ? 'Com ' + reais(y) + ' por mês, a dívida cresce.'
+            : 'Com ' + reais(y) + ' por mês, a dívida fica parada.',
+          'Os juros do mês são ' + reais(juros) + '. O pagamento precisa passar disso.',
+        ]
+      if (d.prazo && fim.meses > d.prazo)
+        return [
+          'Com ' + reais(y) + ' por mês, a dívida acaba em ' + meses(fim.meses) + '.',
+          'O caso pede até ' + meses(d.prazo) + '. Aumente o pagamento.',
+        ]
+      return [
+        'Com ' + reais(y) + ' por mês, dá certo. Um pagamento menor também dá.',
+        'Diminua o pagamento um passo e confira.',
+      ]
+    },
+  },
+  // Férias e décimo terceiro proporcionais, com contagens de meses diferentes.
+  rescisao: {
+    ler(d, x, y) {
+      const mes = (d.salario ?? 0) / 12,
+        ferias = (mes * x * 4) / 3,
+        decimo = mes * y
+      return [
+        'Total · ' + reais(ferias + decimo),
+        'Férias com um terço · ' + reais(ferias) + '. Décimo terceiro · ' + reais(decimo),
+        dinheiro('Férias com um terço', ferias),
+        dinheiro('Décimo terceiro', decimo),
+        [['Um doze avos do salário', reais(mes)]],
+      ]
+    },
+    engano(d, x, y) {
+      if (x === d.decimo && y === d.ferias)
+        return [
+          'As duas contagens estão trocadas.',
+          'As férias contam desde a contratação. O décimo terceiro conta só este ano.',
+        ]
+      return x !== d.ferias
+        ? [
+            'Para as férias, não são ' + meses(x) + '.',
+            'Conte os meses completos desde o dia da contratação.',
+          ]
+        : [
+            'Para o décimo terceiro, não são ' + meses(y) + '.',
+            'Conte só os meses deste ano com 15 dias ou mais de trabalho.',
+          ]
+    },
+  },
+  // A multa por sair do aluguel antes do fim, na proporção do que falta.
+  multa: {
+    ler(d, x, y) {
+      const prazo = d.prazo ?? 1,
+        valor = (x * y) / prazo
+      return [
+        'Multa a pagar · ' + reais(valor),
+        reais(x) + ' ÷ ' + prazo + ' × ' + y + ' = ' + reais(valor),
+        dinheiro('Multa inteira', x),
+        dinheiro('A pagar', valor),
+        [['Por mês que falta', reais(x / prazo)]],
+      ]
+    },
+    engano(d, x, y) {
+      if (x !== d.multa)
+        return [
+          'A multa inteira deste contrato não é de ' + reais(x) + '.',
+          'Multiplique o aluguel pelo número de aluguéis que o contrato pede.',
+        ]
+      return y === (d.prazo ?? 0) - (d.faltam ?? 0)
+        ? [
+            y + ' são os meses que já passaram.',
+            'A multa olha os meses que faltam. Tire ' + y + ' de ' + (d.prazo ?? 0) + '.',
+          ]
+        : ['Não faltam ' + meses(y) + '.', 'Tire os meses que já passaram do prazo do contrato.']
+    },
+  },
+  // Uma reserva que rende todo mês e paga uma retirada todo mês, em dinheiro de hoje.
+  retirada: {
+    ler(d, x, y) {
+      const rende = (x * (d.taxa ?? 0)) / 100,
+        fim = quitar(x, y, d.taxa ?? 0)
+      return [
+        fim.meses ? 'Dura ' + tempo(fim.meses) : 'O dinheiro não acaba',
+        'No primeiro mês, rende ' + reais(rende) + ' e saem ' + reais(y) + '.',
+        dinheiro('Rende no mês', rende),
+        dinheiro('Retirada', y),
+        [],
+      ]
+    },
+    engano(d, x, y) {
+      const rende = (x * (d.taxa ?? 0)) / 100,
+        fim = quitar(x, y, d.taxa ?? 0)
+      if (!d.anos)
+        return y > rende
+          ? [
+              'Com ' + reais(y) + ' por mês, sai mais do que rende.',
+              'A reserva diminui todo mês. Diminua a retirada.',
+            ]
+          : [
+              'Com ' + reais(y) + ' por mês, a reserva ainda cresce.',
+              'Aumente a retirada um passo e confira.',
+            ]
+      return fim.meses && fim.meses < d.anos * 12
+        ? [
+            'Com ' + reais(y) + ' por mês, o dinheiro dura ' + tempo(fim.meses) + '.',
+            'O caso pede ' + d.anos + ' anos ou mais. Diminua a retirada.',
+          ]
+        : [
+            'Com ' + reais(y) + ' por mês, passa dos ' + d.anos + ' anos.',
+            'Uma retirada maior também pode servir. Aumente um passo e confira.',
+          ]
+    },
+  },
+  // A aposentadoria do INSS: 60% da média e mais 2 pontos por ano além do tempo mínimo.
+  beneficio: {
+    ler(d, x, y) {
+      const alem = Math.max(0, y - (d.base ?? 0)),
+        parte = 60 + 2 * alem
+      return [
+        'Aposentadoria · ' + reais((x * parte) / 100),
+        '60% + ' + alem + ' × 2% = ' + parte + '% da média',
+        dinheiro('Média', x),
+        dinheiro('Aposentadoria', (x * parte) / 100),
+        [['Anos além de ' + (d.base ?? 0), String(alem)]],
+      ]
+    },
+    engano(d, _, y) {
+      const parte = 60 + 2 * Math.max(0, y - (d.base ?? 0))
+      return parte < (d.alvo ?? 0)
+        ? [
+            'Com ' + y + ' anos, a aposentadoria é de ' + parte + '% da média.',
+            'Cada ano a mais soma 2 pontos. Aumente os anos.',
+          ]
+        : [
+            'Com ' + y + ' anos, a aposentadoria já é de ' + parte + '% da média.',
+            'O caso pede menos que isso. Diminua os anos.',
+          ]
     },
   },
 } satisfies Record<string, Conta>

@@ -9,6 +9,7 @@ import {
   marks,
   sequences,
 } from '../../../../../packages/community-kids/public/computacao-visionario/basico/roteiro.json'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { diagnoseActivityDraft } from '../../../../../packages/core/src/activity-library/publication-readiness'
 import {
   ActivityManifestSchema,
@@ -192,6 +193,7 @@ const manifest = ActivityManifestSchema.parse({
     description:
       'Festival em Dados para 15 a 17 anos. Modele uma fila, teste programas, confronte fontes e produza um infográfico sobre o festival.',
     curriculumFramework: 'BNCC',
+    learner: libraryLearnerName(key),
   },
   activities: games.map((game, i) => {
     const [slug, primaryArea, goal] = temas[i]!

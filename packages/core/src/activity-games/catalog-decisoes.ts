@@ -1,3 +1,4 @@
+import { libraryLearnerName } from '../activity-library/learner-names'
 import { ActivityManifestSchema } from '../activity-manifests/schemas'
 import type { FaiscaFinCatalogActivity } from './catalog-financas'
 import { cenaDecisao } from './cenas-decisoes'
@@ -434,6 +435,7 @@ export function createFaiscaFinancasAvancadoManifest() {
       description:
         'Moedinhas e planos. Compare compras, prazos e combinados em oito paradas e um baú, com três rodadas por jogo.',
       curriculumFramework: null,
+      learner: libraryLearnerName(key),
     },
     activities: DECISOES_FINANCEIRAS.map(financasActivityEntry),
   })

@@ -57,7 +57,7 @@ const data = {
 }
 function restore() {
   const limits = [
-    [1, 1],
+    [2, 2],
     [12],
     [12, 12],
     [2, 2, 2],
@@ -65,12 +65,12 @@ function restore() {
     [2, 2],
     [2, 2],
     [40, 65],
-    [2, 1],
+    [2, 2],
     [],
     [2, 2],
     [2, 2],
     [60, 2],
-    [2, 1],
+    [2, 2],
     [3, 1, 2],
     [2, 2],
     [2, 2],
@@ -317,7 +317,9 @@ function map() {
     btn('exit', 'Voltar à trilha', icon('arrow-left'), 'back') +
     '<div class="title"><small>' +
     label +
-    '</small><h1>Mapa de atividades</h1></div></div>' +
+    '</small><h1>' +
+    title +
+    '</h1></div></div>' +
     btn(
       all ? 'gallery' : 'open:' + a,
       all ? 'Ver mostra' : v + ' ' + games[a].title,
@@ -1260,6 +1262,11 @@ function compile(type, max) {
   if (type === 0)
     return { label: 'inteiro de 1 a ' + max, run: (x) => Number.isInteger(x) && x >= 1 && x <= max }
   if (type === 1) return { label: 'texto não vazio', run: (x) => String(x).trim().length > 0 }
+  if (type === 2)
+    return {
+      label: 'número de 1 a ' + max,
+      run: (x) => typeof x === 'number' && x >= 1 && x <= max,
+    }
   return { label: '?', run: () => null }
 }
 function verdict(v) {
@@ -1308,11 +1315,13 @@ const visitas = (cidades, active = -1) =>
     active,
   )
 const degrees = (x) => (x == null ? 'Sem sinal' : x + '%')
-function cycle(readings, low, high, stop = true, valid = true) {
+/** `direto`: a bomba liga quando o sinal volta, sem olhar o número da leitura. */
+function cycle(readings, low, high, stop = true, valid = true, direto = false) {
   let on = false
   return readings.map((v, i) => {
     const prior = on
     if (v == null) on = !valid && i > 0 && readings[i - 1] === null ? true : stop ? false : prior
+    else if (direto && i > 0 && readings[i - 1] === null) on = true
     else if (v < low) on = true
     else if (v >= high) on = false
     return { v, on, prior }
@@ -1321,7 +1330,7 @@ function cycle(readings, low, high, stop = true, valid = true) {
 function simulation() {
   return mode() === 7
     ? cycle([35, 34, 54, 55], val(), val(1))
-    : cycle([29, null, null, 60], 35, 55, val() === 1, val(1) === 0)
+    : cycle([29, null, null, 60], 35, 55, val() === 1, val(1) !== 1, val(1) === 2)
 }
 function garden(on = false, art = 0, moist = 35) {
   const soil = art ? '#e6a351' : '#c98457'
@@ -1409,6 +1418,7 @@ function readReason(x, low, high, i, valid) {
         ? 'O tempo passou, mas ainda não há leitura.'
         : 'Sem sinal, a bomba continuou ligada.'
       : 'Sinal ausente. Bomba em parada segura.'
+  if (x.on && x.v >= high) return 'O sinal voltou, e a bomba ligou sem olhar os ' + x.v + '%.'
   if (x.v < low) return x.v + '% abaixo de ' + low + '% · ligar.'
   if (x.v >= high) return x.v + '% atingiu ou superou ' + high + '% · desligar.'
   return x.v + '% entre os limites · manter ' + (x.prior ? 'ligada.' : 'desligada.')
@@ -1445,7 +1455,7 @@ function robot() {
   return (
     garden(active.on, 0, active.v) +
     meter(seq, index) +
-    note(readReason(active, limits ? val() : 35, limits ? val(1) : 55, index, val(1) === 0))
+    note(readReason(active, limits ? val() : 35, limits ? val(1) : 55, index, val(1) !== 1))
   )
 }
 function budget(a, b) {
@@ -1493,6 +1503,8 @@ function budget(a, b) {
   )
 }
 
+/** As regras do gerador, na ordem do `compile`. */
+const REGRAS = ['Inteiro de 1 a 6', 'Texto não vazio', 'Número de 1 a 6']
 function scene() {
   const m = mode(),
     a = val(),
@@ -1515,8 +1527,7 @@ function scene() {
               ['Vagas · 2,5', verdict(g.run(2.5))],
             ],
           ),
-        o(0, 'Título · texto obrigatório', ['Inteiro de 1 a 6', 'Texto não vazio']) +
-          o(1, 'Vagas · contagem de 1 a 6', ['Inteiro de 1 a 6', 'Texto não vazio']),
+        o(0, 'Título · texto obrigatório', REGRAS) + o(1, 'Vagas · contagem de 1 a 6', REGRAS),
       )
     }
     case 1:
@@ -1593,7 +1604,11 @@ function scene() {
             ? robot()
             : garden(true, 0, 29) + note('29% → sem sinal → sem sinal → 60%')),
         o(0, 'Ao perder o sinal', ['Manter estado', 'Desligar', 'Repetir a última leitura']) +
-          o(1, 'Voltar a operar', ['Com leitura válida', 'Após 1 minuto']),
+          o(1, 'Voltar a operar', [
+            'Com leitura válida',
+            'Após 1 minuto',
+            'Ligar assim que o sinal voltar',
+          ]),
       )
     default:
       return project(m, a, b, v)
@@ -1786,7 +1801,11 @@ function project(m, a, b, v) {
           o(
             1,
             'O que dizer ao conselho?',
-            ['O robô passou no teste e é seguro', 'Falta testar a sonda presa'],
+            [
+              'O robô passou no teste e é seguro',
+              'Falta testar a sonda presa',
+              'Falta testar a sonda sem sinal',
+            ],
             'vertical',
           ),
       )
@@ -1932,7 +1951,7 @@ function feedback() {
     a = val(),
     b = val(1)
   const reason = [
-    a !== 1 ? 0 : 1,
+    a !== 1 ? 0 : b === 2 ? 2 : 1,
     a < 8 ? 0 : a === 8 ? 1 : 2,
     a === 7 ? 0 : b === 9 ? 1 : 2,
     a !== 0 ? 0 : b !== 2 ? 1 : 2,
@@ -1940,12 +1959,12 @@ function feedback() {
     a === 0 ? 0 : a === 2 ? 1 : b === 0 ? 2 : 3,
     a === 1 ? 0 : a === 2 ? 2 : b === 0 ? 1 : 3,
     a > 35 ? 0 : a < 35 ? 1 : b < 55 ? 2 : 3,
-    a === 0 ? 0 : a === 2 ? 2 : 1,
+    a === 0 ? 0 : a === 2 ? 2 : b === 2 ? 3 : 1,
     s.list[0] === 1 ? 0 : s.list[0] === 0 ? 1 : 2,
     a === 0 ? 0 : a === 2 ? 2 : b === 1 ? 1 : 3,
     a === 0 ? 0 : a === 1 ? 1 : b === 0 ? 2 : 3,
     a !== 30 ? 0 : b === 1 ? 1 : 2,
-    a === 0 ? 0 : a === 2 ? 1 : 2,
+    a === 0 ? 0 : a === 2 ? 1 : b === 2 ? 3 : 2,
     a * 120 + (b === 1 ? 40 : 0) > 180 ? 0 : b !== 1 ? 1 : val(2) === 1 ? 2 : 3,
     a === 0 ? 0 : a === 2 ? 2 : b === 1 ? 1 : 3,
     a !== 0 ? 0 : 1,
@@ -2024,7 +2043,7 @@ function trace() {
         (x.prior ? 'ligada' : 'desligada') +
         ' → depois · ' +
         (x.on ? 'ligada' : 'desligada') +
-        note(readReason(x, m === 7 ? a : 35, m === 7 ? b : 55, i, b === 0)),
+        note(readReason(x, m === 7 ? a : 35, m === 7 ? b : 55, i, b !== 1)),
     ])
   if (m === 9)
     return s.list.map((x) => [

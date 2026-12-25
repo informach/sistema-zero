@@ -18,6 +18,7 @@ import {
   intermediateDemos,
 } from '../../../../../packages/core/src/activity-games/vila-map'
 import { INTERACTIVE_CRITERION_RULE_REF } from '../../../../../packages/core/src/activity-library/criteria'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { ActivityManifestSchema } from '../../../../../packages/core/src/activity-manifests'
 
 for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
@@ -157,6 +158,7 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
           ? 'Vila das Moedas. 44 missões para comparar planos, prever consequências e explicar escolhas em três rodadas.'
           : 'Vila das Moedas. 44 missões em seis bairros para experimentar, comparar e planejar. Três rodadas em cada missão.',
       curriculumFramework: null,
+      learner: libraryLearnerName(slug),
     },
     activities,
   })

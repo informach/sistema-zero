@@ -375,9 +375,9 @@
         "accepted": [[1, 0]],
         "reason": 0,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Plano A: R$ 6.000 mais R$ 360 dá R$ 6.360. Plano B: 5 vezes R$ 1.272,95 dá R$ 6.364,75. Quem abate a dívida mais cedo paga menos juros. No contrato, eles se chamam SAC e Price.",
+        "lesson": "No A, R$ 6.000 mais R$ 360 dá R$ 6.360. No B, são R$ 6.364,75. Quem abate antes paga menos. No contrato, A é SAC e B é Price.",
         "prediction": "Não",
-        "detail": "A dívida diminui a cada mês, e os juros diminuem junto. A parte que abate a dívida é que cresce."
+        "detail": "A dívida cai todo mês, e os juros caem junto."
       },
       {
         "mechanic": "fin_realizador",
@@ -654,7 +654,7 @@
         "accepted": [[0, 1, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 220 mil. 170 mais 50 dá 220. São R$ 220 mil, menos que os R$ 250 mil, então nada fica de fora.",
+        "lesson": "R$ 170 mil. Sobrariam R$ 400 mil do limite, e Helena tinha R$ 170 mil no banco. O FGC devolve só o que ela tinha.",
         "investigation": 3
       }
     ]
@@ -797,7 +797,7 @@
         "explanation": "Você diferenciou os dois casos.",
         "lesson": "O extrato mostra se houve Pix. A “conta segura” é do golpista, e o dinheiro que vai para lá quase nunca volta.",
         "prediction": "Não serve",
-        "detail": "Esse número pode ser do golpista. O contato certo está na página oficial do banco."
+        "detail": "O número pode ser do golpista. O certo está na página do banco."
       },
       {
         "mechanic": "fin_realizador",
@@ -827,7 +827,7 @@
         "explanation": "Você diferenciou os dois casos.",
         "lesson": "10% de R$ 200 são R$ 20 por mês. Doze vezes R$ 20 dá R$ 240. Quem aposta mais vezes chega mais perto dessa média.",
         "prediction": "Não tem",
-        "detail": "Cada aposta começa do zero. A casa continua ficando com R$ 10 de cada R$ 100, em média."
+        "detail": "Cada aposta começa do zero. Em média, a casa fica com R$ 10 de cada R$ 100."
       },
       {
         "mechanic": "fin_realizador",
@@ -875,26 +875,26 @@
     "rounds": [
       {
         "mechanic": "fin_realizador",
-        "accepted": [[3, 5]],
+        "accepted": [[1, 2, 0]],
         "reason": -1,
-        "explanation": "Montagem conferida.",
-        "lesson": "R$ 440 são 11% de R$ 4.000. 11% são 110% dos 10% do CDI."
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Maior taxa primeiro · Corta os juros mais caros. Menor dívida primeiro · Acaba logo com uma cobrança. Só o mínimo · A dívida quase não diminui."
       },
       {
         "mechanic": "fin_realizador",
-        "accepted": [[3, 4]],
-        "reason": 1,
-        "explanation": "Montagem conferida.",
-        "lesson": "110% de 8% são 8,8%. Com essa taxa, R$ 4.000 rendem R$ 352, e não R$ 4.400.",
+        "accepted": [[1, 0]],
+        "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "R$ 580,72 menos R$ 383,85 dá R$ 196,87. O mesmo dinheiro evita mais juros na dívida de maior taxa.",
         "prediction": "Sim",
-        "detail": "Com CDI de 8%, o modelo resulta em 8,8% sobre o capital."
+        "detail": "Os dois acabam no mês 4. O que muda é o total de juros."
       },
       {
         "mechanic": "fin_realizador",
-        "accepted": [[1, 0, 1]],
-        "reason": 2,
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 285. 95% de 10% são 9,5%. 9,5% de R$ 3.000 são R$ 285. Primeiro vem a taxa do contrato. Depois, o dinheiro.",
+        "lesson": "R$ 56. R$ 64 menos R$ 8 dá R$ 56. Os R$ 8 são os juros que ele evitaria na dívida de 1%.",
         "investigation": 3
       }
     ]
@@ -1085,26 +1085,26 @@
     "rounds": [
       {
         "mechanic": "fin_realizador",
-        "accepted": [[4, 4]],
+        "accepted": [[1, 2]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "R$ 250 mil mais R$ 110 mil dá R$ 360 mil. A metade é R$ 180 mil. Bancos do mesmo grupo dividem um teto só."
+        "lesson": "0,4% de R$ 300.000 são R$ 1.200. Quem tira só o que a reserva rende não mexe nela."
       },
       {
         "mechanic": "fin_realizador",
-        "accepted": [[7, 3]],
-        "reason": 0,
+        "accepted": [[1, 1]],
+        "reason": 1,
         "explanation": "Montagem conferida.",
-        "lesson": "No mesmo grupo vale um teto só. R$ 450 mil menos R$ 250 mil dá R$ 200 mil de fora.",
-        "prediction": "Sim",
-        "detail": "O que fica de fora é só do banco A. B tem menos que o teto do grupo dele."
+        "lesson": "R$ 300.000 dividido por R$ 1.800 dá quase 167 meses, ou cerca de 14 anos. O rendimento faz o dinheiro durar uns 9 anos a mais.",
+        "prediction": "Não",
+        "detail": "Dura 17 anos e 9 meses. Falta pouco mais de dois anos."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[1, 1, 0]],
-        "reason": 1,
+        "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 280 mil. 140 mais 140 dá 280. Cada grupo tem o próprio teto, e cada saldo fica abaixo dele.",
+        "lesson": "R$ 240. R$ 1.200 menos R$ 960 dá R$ 240. A reserva diminui devagar e dura muitos anos.",
         "investigation": 3
       }
     ]
@@ -1235,26 +1235,26 @@
     "rounds": [
       {
         "mechanic": "fin_realizador",
-        "accepted": [[5, 5]],
+        "accepted": [[1, 2, 0]],
         "reason": -1,
-        "explanation": "Montagem conferida.",
-        "lesson": "R$ 1.000 mil menos R$ 100 mil dá R$ 900 mil. Só cabem R$ 100 mil até o fim dos quatro anos."
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Dentro do limite · Continua no MEI. Até 20% acima · Deixa o MEI em janeiro. Mais de 20% acima · Perde o MEI desde o começo do ano."
       },
       {
         "mechanic": "fin_realizador",
-        "accepted": [[2, 5]],
+        "accepted": [[1, 0]],
         "reason": 1,
-        "explanation": "Montagem conferida.",
-        "lesson": "1.000 menos 700 dá 300. Cabem R$ 300 mil, mas só há R$ 250 mil a receber, que é também o teto do grupo.",
-        "prediction": "Não",
-        "detail": "Restavam R$ 300 mil, e sobraram R$ 50 mil depois do pagamento."
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "R$ 110 mil menos R$ 97,2 mil dá R$ 12,8 mil. Por isso, vale somar as vendas todo mês, e não só em dezembro.",
+        "prediction": "Não perde",
+        "detail": "Até 20% acima do limite, a mudança só vale no ano seguinte."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[1, 1, 0]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 210 mil. 1.000 menos 790 dá 210. O espaço que resta é menor que o crédito, então ele é o limite que vale.",
+        "lesson": "Acabou em janeiro de 2026. Júlio passou R$ 1.500, e 20% de R$ 40.500 são R$ 8.100. Ele ficou na primeira faixa.",
         "investigation": 3
       }
     ]
@@ -1336,26 +1336,26 @@
     "rounds": [
       {
         "mechanic": "fin_realizador",
-        "accepted": [[4, 12]],
+        "accepted": [[2, 0, 1]],
         "reason": -1,
-        "explanation": "Montagem conferida.",
-        "lesson": "No mês 11, o saldo é R$ 9.946,99. No mês 12, chega a R$ 10.145,93. Com juros simples, ainda seriam R$ 9.920."
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "PGBL · Desconto no imposto do ano. VGBL · Imposto só sobre o ganho. Tabela regressiva · O imposto cai com o tempo."
       },
       {
         "mechanic": "fin_realizador",
-        "accepted": [[3, 9]],
-        "reason": 2,
-        "explanation": "Montagem conferida.",
-        "lesson": "Nos juros compostos, os juros de um mês entram na base do mês seguinte. Em nove meses, isso soma R$ 100,68 a mais.",
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "No simplificado, o depósito no PGBL não diminui o imposto. Com o VGBL, Júlio não perde nada agora e paga menos no resgate.",
         "prediction": "Não",
-        "detail": "No primeiro mês, os dois regimes calculam sobre os mesmos R$ 12.000."
+        "detail": "O PGBL também diminuiu o imposto no ano do depósito."
       },
       {
         "mechanic": "fin_realizador",
-        "accepted": [[0, 1, 1]],
+        "accepted": [[1, 1, 0]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "No fim do segundo mês. No primeiro mês, os juros são R$ 32 nas duas contas. Depois, só os compostos rendem também sobre esse valor.",
+        "lesson": "R$ 3.300. 27,5% de R$ 12.000 são R$ 3.300. No resgate, o plano paga imposto sobre tudo, então parte da conta só fica para depois.",
         "investigation": 3
       }
     ]
@@ -1396,26 +1396,26 @@
     "rounds": [
       {
         "mechanic": "fin_realizador",
-        "accepted": [[6, 4]],
+        "accepted": [[1, 2]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "O uso é no mês 4, e o dinheiro só sai no mês 6. O saldo chega, mas dois meses tarde."
+        "lesson": "R$ 3.200 são 80% de R$ 4.000. Faltam 20% além dos 60%, e isso pede 10 anos a mais. São 25 anos pagos."
       },
       {
         "mechanic": "fin_realizador",
-        "accepted": [[8, 9]],
-        "reason": 0,
+        "accepted": [[1, 4]],
+        "reason": 1,
         "explanation": "Montagem conferida.",
-        "lesson": "A conta supõe que a instituição vai pagar. Antes de aplicar, é preciso ver quem emitiu e se há garantia.",
-        "prediction": "Sim",
-        "detail": "O líquido de R$ 13.336,54 passa dos R$ 12.800, e a liberação no mês 8 vem antes do mês 9."
+        "lesson": "2% de R$ 5.000 são R$ 100. Esse aumento vale em todos os meses da aposentadoria.",
+        "prediction": "Não",
+        "detail": "São 15 anos além dos 20. 60% mais 30% dá 90% da média."
       },
       {
         "mechanic": "fin_realizador",
-        "accepted": [[1, 1, 0]],
+        "accepted": [[1, 0, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "O dinheiro chegaria tarde. O valor cobre a meta, mas só sai dois meses depois. Ter o dinheiro não basta se ele está preso.",
+        "lesson": "R$ 3.600. Faltam R$ 300 por mês, e 12 vezes R$ 300 dá R$ 3.600. Uma reserva própria completa a aposentadoria.",
         "investigation": 3
       }
     ]
@@ -1426,26 +1426,26 @@
     "rounds": [
       {
         "mechanic": "fin_realizador",
-        "accepted": [[3, 2]],
+        "accepted": [[1, 2, 0]],
         "reason": -1,
-        "explanation": "Montagem conferida.",
-        "lesson": "Três pacotes de A custam R$ 160. Dois de B custam R$ 152. B poupa R$ 8."
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Saldo devedor · O que falta pagar hoje. Troco · O dinheiro que sobra na mão. Novo prazo · O tempo começa de novo."
       },
       {
         "mechanic": "fin_realizador",
-        "accepted": [[4, 3]],
-        "reason": 2,
-        "explanation": "Montagem conferida.",
-        "lesson": "R$ 256 menos R$ 16 dá R$ 240. R$ 240 menos R$ 224 dá R$ 16. B precisa de menos pacotes.",
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "As parcelas a mais somam R$ 6.000. R$ 6.000 menos R$ 3.500 dá R$ 2.500. Esse é o preço do troco.",
         "prediction": "Não",
-        "detail": "Com os fretes, A custa R$ 256 e B, R$ 224."
+        "detail": "A parcela é a mesma, mas são 20 meses a mais."
       },
       {
         "mechanic": "fin_realizador",
-        "accepted": [[1, 0, 1]],
-        "reason": 0,
+        "accepted": [[1, 1, 0]],
+        "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "A, por R$ 6. R$ 180 mais R$ 28 dá R$ 208. R$ 208 menos R$ 202 dá R$ 6. Só o frete mudou, e a escolha mudou junto.",
+        "lesson": "O total pago em cada empréstimo. Com o troco, Helena paga R$ 2.100 além do que recebeu. Pedir só o que precisa deixa a dívida menor.",
         "investigation": 3
       }
     ]
@@ -1456,26 +1456,26 @@
     "rounds": [
       {
         "mechanic": "fin_realizador",
-        "accepted": [[2, 1]],
+        "accepted": [[1, 0, 2]],
         "reason": -1,
-        "explanation": "Montagem conferida.",
-        "lesson": "A carteira foi a R$ 6.600 e perdeu R$ 330. Isso é 5% de R$ 6.600. No total, sobrou um ganho de 4,5%."
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Registrato · Mostra as dívidas no seu nome. Bloqueio no Meu INSS · Impede consignado novo no benefício. Contestação no banco · Pede a anulação do contrato."
       },
       {
         "mechanic": "fin_realizador",
-        "accepted": [[2, 3]],
-        "reason": 0,
-        "explanation": "Montagem conferida.",
-        "lesson": "A queda tirou R$ 900 de R$ 9.000. Os mesmos R$ 900 são cerca de 11,11% de R$ 8.100, a base nova.",
-        "prediction": "Não",
-        "detail": "10% de R$ 9.000 são R$ 900. 10% de R$ 8.100 são só R$ 810."
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "O dinheiro separado volta para o banco quando o contrato é anulado. Júlio também guarda o número do atendimento e registra um boletim de ocorrência.",
+        "prediction": "Não pode",
+        "detail": "Quando o contrato é anulado, o dinheiro precisa voltar para o banco."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[1, 0, 1]],
-        "reason": 2,
+        "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "−6,25%. 1,25 vezes 0,75 dá 0,9375. 25% da alta e 25% da queda partem de valores diferentes, então não se anulam.",
+        "lesson": "R$ 440. 4 vezes R$ 110 dá R$ 440. Ela também pede o fim dos descontos e guarda a resposta do banco.",
         "investigation": 3
       }
     ]

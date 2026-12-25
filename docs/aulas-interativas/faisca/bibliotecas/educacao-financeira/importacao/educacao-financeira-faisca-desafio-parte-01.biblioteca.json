@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-faisca-desafio",
     "title": "Educação financeira • Faísca • Pequenas escolhas",
     "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "As Pequenas Escolhas",
+      "invitation": "Suas moedinhas, suas escolhas. Vamos ver como você se sai?",
+      "label": "Educação financeira · desafio final"
+    }
   },
   "activities": [
     {

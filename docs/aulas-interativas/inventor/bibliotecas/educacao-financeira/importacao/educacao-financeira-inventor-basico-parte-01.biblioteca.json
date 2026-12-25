@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-inventor-basico",
     "title": "Educação financeira • Inventor • Básico",
     "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Dinheiro em Jogo",
+      "invitation": "Festival, clube e feira: cada escolha mexe no caixa. O que vale a pena levar?",
+      "label": "Educação financeira · 1 de 3"
+    }
   },
   "activities": [
     {

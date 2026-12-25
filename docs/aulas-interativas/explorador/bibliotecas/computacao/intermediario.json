@@ -8,7 +8,12 @@
     "slug": "computacao-explorador-intermediario",
     "title": "Computação • Explorador • Intermediário",
     "description": "Estação dos Comandos para crianças de 7 e 8 anos. Seis missões sobre repetição, negação, entrada e saída, criação de convites, senha e cuidado com o aparelho.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Estação dos Comandos",
+      "invitation": "Carimbe o trem, ensaie a dança e prepare um convite para todos.",
+      "label": "Computação · 2 de 3"
+    }
   },
   "activities": [
     {

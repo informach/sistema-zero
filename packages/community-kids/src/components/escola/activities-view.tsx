@@ -195,6 +195,9 @@ export function ActivitiesView({
                     prefetch={false}
                     className={`${CARD} min-h-11`}
                   >
+                    {library.label ? (
+                      <span className="text-muted-foreground text-sm">{library.label}</span>
+                    ) : null}
                     <span className="font-bold">{library.title}</span>
                     {library.description ? (
                       <span className="text-muted-foreground text-sm">{library.description}</span>

@@ -1,6 +1,7 @@
 import {
   alagamentos,
   arquivosDaEquipe,
+  avisoDoCondominio,
   caixasDoRobo,
   chegadasNoEvento,
   chuvaDeQuatroSemanas,
@@ -14,8 +15,11 @@ import {
   duasCopias,
   duasMaquinas,
   duasRotinas,
+  embalarPecas,
+  entraESai,
   escadaDeSomas,
   esperaNoPosto,
+  esteiraDoDeposito,
   fichaDoJogador,
   fichasDeLivros,
   filaPorTurno,
@@ -27,11 +31,15 @@ import {
   lugaresDasSalas,
   mapaDaFeira,
   mapaDeLigacoes,
+  mensagensDaEquipe,
   mesaDaTurma,
   modelosDeTablet,
   mostraAteCinco,
   noitesDeDede,
   pacotesDaFoto,
+  paradasDeHelena,
+  pecasProntas,
+  pedidosDeConserto,
   plantaDaEscola,
   pontesDoBairro,
   portaoComTempo,
@@ -39,15 +47,20 @@ import {
   recadoComChaveDois,
   redeComTempos,
   redeDaCasa,
+  redeDaClinica,
   roboEPorta,
   roboRepete,
   semSistema,
   tabletAberto,
   tarefasDaPagina,
+  tarefasDoSite,
   tarefasDoTeatro,
   telaDeNoveQuadrados,
+  tempoDaMarcenaria,
   termoDoJogo,
+  testeDaAgenda,
   testesDaIdade,
+  tresAgendas,
   voltasComSino,
   vozNoComputador,
 } from './desenhos'
@@ -2174,26 +2187,26 @@ export const questoes = {
   realizador: [
     {
       codigo: 'EM13CO02',
-      tema: 'Definir antes de programar',
+      tema: 'Da regra ao programa',
       enunciado:
-        'Uma equipe vai fazer um programa para organizar os pedidos. O que fazer antes de programar?',
-      certa: 'Listar dados, regras e exemplos de resultado',
+        'Uma oficina paga R$ 20 por hora até 8 horas no dia. Cada hora além da 8ª vale R$ 30. Que regra paga certo em qualquer dia?',
+      certa: 'Até 8 horas, 20 por hora. Acima disso, 160 mais 30 por hora a mais',
       erradas: [
         [
-          'Escolher a linguagem e o servidor mais novos',
-          'A ferramenta vem depois. Ainda não se sabe o que o programa precisa fazer.',
+          'Até 8 horas, 20 por hora. Acima disso, 30 por todas as horas',
+          'Com 9 horas, daria 270. As 8 primeiras continuam valendo 20: o certo é 160 + 30 = 190.',
         ],
         [
-          'Copiar todos os dados da empresa para testar',
-          'São dados demais, e ninguém disse ainda qual resultado é o certo.',
+          'Todo dia, 160 pelo dia e mais 30 por hora acima da 8ª hora',
+          'Quem trabalhou 5 horas receberia 160. O certo é 5 × 20 = 100.',
         ],
         [
-          'Pedir à equipe os relatórios que já existem',
-          'Eles ajudam a conhecer o trabalho, mas não dizem as regras do programa novo.',
+          'Todo dia, 20 por todas as horas e mais 30 por hora acima da 8ª',
+          'A 9ª hora seria paga duas vezes: 180 + 30 = 210. O certo é 190.',
         ],
       ],
       comoPensar:
-        'Com os dados, as regras e alguns exemplos prontos, dá para comparar o que o programa faz com o que era esperado.',
+        'Teste cada regra com um dia curto e um dia longo. Com 5 horas, 100. Com 9 horas, 160 + 30 = 190.',
     },
     {
       codigo: 'EM13CO03',
@@ -2224,51 +2237,53 @@ export const questoes = {
       outras: ['EM13CO15'],
       tema: 'Escolher um sistema',
       enunciado:
-        'Uma associação escolhe um sistema de inscrições. O sistema X é mais rápido. O Y deixa continuar de onde parou quando a conexão cai. Muita gente usa celular com sinal fraco. Como comparar?',
-      certa: 'Testar os dois com celulares e sinal fraco',
+        'Uma clínica testou três sistemas de agenda com 20 pessoas cada um. Duas pessoas da recepção usam leitor de tela. Cada erro vira uma ligação para remarcar. Qual sistema escolher?',
+      certa: 'O Z: funciona para todos e erra menos que o X',
       erradas: [
         [
-          'Medir o tempo dos dois no computador do escritório',
-          'No escritório a conexão é boa. O teste não mostra o que acontece quando ela cai.',
+          'O Y: é o mais rápido e o que tem menos erros',
+          'Quem usa leitor de tela não conseguiria marcar nada nele.',
         ],
         [
-          'Escolher o mais usado por outras associações',
-          'Elas podem ter outro público, com outra conexão.',
+          'O X: funciona para todos e é mais rápido que o Z',
+          'Ganha 1 minuto, mas tem o dobro de erros. Cada um vira uma ligação.',
         ],
         [
-          'Escolher o X, porque o tempo é o que mais importa',
-          'Se a conexão cair no meio, a pessoa recomeça. O tempo total pode ser maior.',
+          'Qualquer um: os três marcam a consulta do mesmo jeito',
+          'No Y, parte da recepção fica sem trabalhar. A escolha faz diferença.',
         ],
       ],
       comoPensar:
-        'O teste precisa parecer com o uso de verdade: as mesmas pessoas, os mesmos aparelhos e a mesma conexão.',
+        'Comece pelo que não pode faltar: funcionar com leitor de tela. Entre os dois que sobram, compare os erros: 4 no X e 2 no Z.',
+      desenho: tresAgendas,
     },
     {
       codigo: 'EM13CO07',
       tema: 'Quando o serviço cai',
       enunciado:
-        'Todos os computadores de uma clínica usam um único serviço de cadastro. Quando ele cai, o atendimento para. Qual mudança resolve isso?',
-      certa: 'Ter um segundo serviço e testar a troca',
+        'A clínica tem dois servidores com os mesmos cadastros. Se um para, o outro assume. O desenho mostra a rede. Que peça, sozinha, ainda pode parar tudo?',
+      certa: 'O roteador, porque toda ligação passa por ele',
       erradas: [
         [
-          'Trocar por um computador mais rápido',
-          'Continua sendo um só. Se ele cair, tudo para de novo.',
+          'O servidor 1, porque ele guarda os cadastros',
+          'O servidor 2 guarda os mesmos cadastros e assume.',
         ],
         [
-          'Fazer uma cópia dos cadastros toda noite',
-          'A cópia protege os dados, mas o atendimento continua parado.',
+          'O computador da recepção, porque ele marca as consultas',
+          'O consultório continua ligado à rede e pode marcar.',
         ],
         [
-          'Combinar horários diferentes de acesso',
-          'Diminui a fila, mas o serviço único ainda pode cair.',
+          'Nenhuma peça, porque agora existem dois servidores',
+          'Os dois servidores dependem de uma peça que é uma só.',
         ],
       ],
       comoPensar:
-        'Se um cair, o outro atende. O teste mostra se a troca funciona antes do dia do problema.',
+        'Tape uma peça do desenho por vez. Ainda existe caminho entre algum computador e algum servidor? Só sem o roteador não existe.',
+      desenho: redeDaClinica,
     },
     {
       codigo: 'EM13CO08',
-      tema: 'Código de verificação',
+      tema: 'Proteger a sua conta',
       enunciado:
         'Alguém diz ser do suporte e pede, por mensagem, o código que acabou de chegar no seu celular. O que fazer?',
       certa: 'Recusar e procurar o canal oficial',
@@ -2291,7 +2306,6 @@ export const questoes = {
     },
     {
       codigo: 'EM13CO11',
-      outras: ['EM13CO12', 'EM13CO13'],
       tema: 'Previsão e dados reais',
       enunciado:
         'Uma previsão diz que chegam 40 pessoas por hora. Num dia de evento, chegaram 10 às 9h, 85 às 10h e 25 às 11h. O que a previsão não mostrou?',
@@ -2313,7 +2327,7 @@ export const questoes = {
     },
     {
       codigo: 'EM13CO10',
-      outras: ['EM13CO14', 'EM13CO20'],
+      outras: ['EM13CO14'],
       tema: 'Conferir o texto da IA',
       enunciado:
         'A IA escreveu um aviso bem claro, com um horário de reunião que não está na agenda. O que fazer antes de enviar?',
@@ -2337,8 +2351,7 @@ export const questoes = {
     },
     {
       codigo: 'EM13CO25',
-      outras: ['EM13CO23'],
-      tema: 'Ofensas na reunião',
+      tema: 'Ofensas e ameaças',
       enunciado:
         'Em uma reunião online, mensagens que ofendem um grupo de pessoas começam a aparecer. O que protege quem foi atingido?',
       certa: 'Chamar a moderação e guardar o registro',
@@ -2377,6 +2390,264 @@ export const questoes = {
       ],
       comoPensar:
         'A finalidade manda: para confirmar presença, bastam nome e contato. A lei de dados pessoais pede isso.',
+    },
+    {
+      codigo: 'EM13CO12',
+      outras: ['EM13CO13'],
+      tema: 'Dados que respondem à pergunta',
+      enunciado:
+        'Cada linha da tabela é um pedido de conserto em um prédio. O síndico quer um resumo da semana. Qual está certo?',
+      certa: 'Água: 4 pedidos de 3 apartamentos',
+      erradas: [
+        [
+          'Água: 4 pedidos de 4 apartamentos',
+          'O apartamento 12 pediu duas vezes. São 12, 31 e 15.',
+        ],
+        [
+          'Luz: 3 pedidos de 2 apartamentos',
+          'Os pedidos de luz são do 15, do 20 e do 12: três apartamentos.',
+        ],
+        [
+          'Total: 7 pedidos de 7 apartamentos',
+          'Os apartamentos 12 e 15 aparecem mais de uma vez. São 4 no total.',
+        ],
+      ],
+      comoPensar:
+        'Separe primeiro as linhas de água. Conte as linhas para saber os pedidos e, sem repetir, os apartamentos.',
+      desenho: pedidosDeConserto,
+    },
+    {
+      codigo: 'EM13CO01',
+      tema: 'Aproveitar peças prontas',
+      enunciado:
+        'A equipe já tem quatro peças de programa prontas. A tabela diz o que cada uma recebe e o que entrega. Em que ordem usar as peças para ir do arquivo de vendas até o aviso enviado?',
+      certa: 'A, B, D e C',
+      erradas: [
+        ['A, B, C e D', 'A peça C precisa de um texto, e a B entrega um total.'],
+        ['A, D, B e C', 'A peça D precisa de um total, e a A entrega uma lista.'],
+        ['A e C', 'A peça C não aceita uma lista. Falta alguém fazer a passagem.'],
+      ],
+      comoPensar:
+        'Ligue o que uma peça entrega ao que a próxima recebe: arquivo, lista, total, texto e aviso.',
+      desenho: pecasProntas,
+    },
+    {
+      codigo: 'EM13CO04',
+      tema: 'Programas que criam programas',
+      enunciado:
+        'A tabela mostra o que entra e o que sai de quatro programas de uma transportadora. Qual deles cria outro programa?',
+      certa: 'O 2: o que sai pode ser executado muitas vezes',
+      erradas: [
+        [
+          'O 3: ele lê um programa inteiro, linha por linha',
+          'Entra um programa, mas sai uma lista de erros, que serve para ler.',
+        ],
+        [
+          'O 1: o gráfico que sai muda a cada mês',
+          'O gráfico muda, mas é um desenho pronto. Ele não calcula nada.',
+        ],
+        [
+          'O 4: ele transforma uma coisa em outra',
+          'Todo programa transforma. Aqui entra foto e sai foto.',
+        ],
+      ],
+      comoPensar:
+        'Olhe a coluna do que sai. Só um deles entrega algo que recebe dados e faz contas: o programa que calcula o frete.',
+      desenho: entraESai,
+    },
+    {
+      codigo: 'EM13CO05',
+      tema: 'Até onde o programa vai',
+      enunciado:
+        'O programa do desenho embala 3 peças por vez. Com 9 peças, ele terminou. Com 10, nunca parou. Por quê?',
+      certa: 'PEÇAS vai de 1 para −2 e nunca vale 0',
+      erradas: [
+        [
+          '10 peças são muitas para esse programa',
+          'Com 12 ele para. O que importa é se a conta passa pelo 0.',
+        ],
+        [
+          'Falta esperar mais tempo até chegar a 0',
+          'Depois de 1 vêm −2, −5 e −8. Quanto mais ele roda, mais longe fica.',
+        ],
+        [
+          'O computador é lento para tirar de 3 em 3',
+          'Um computador rápido só daria mais voltas, sem sair do lugar.',
+        ],
+      ],
+      comoPensar:
+        'Siga os valores: 10, 7, 4, 1, −2. A regra precisa servir para qualquer número: repetir até PEÇAS ser 0 ou menos.',
+      desenho: embalarPecas,
+    },
+    {
+      codigo: 'EM13CO16',
+      tema: 'Regras de uma máquina',
+      enunciado:
+        'A esteira de um depósito segue o programa do desenho. Uma caixa frágil de 12 quilos foi para a esquerda, com as pesadas, e quebrou. Como corrigir o programa?',
+      certa: 'Perguntar se é FRÁGIL antes de olhar o PESO',
+      erradas: [
+        [
+          'Trocar o limite de 10 quilos por 15 quilos',
+          'Essa caixa passaria. Mas uma caixa frágil de 16 quilos quebraria.',
+        ],
+        [
+          'Ler o PESO duas vezes para ter certeza da medida',
+          'A leitura estava certa: 12 quilos. O que falhou veio depois dela.',
+        ],
+        [
+          'Mandar para a direita tudo o que passar de 10 quilos',
+          'As pesadas iriam para o lado das frágeis e cairiam em cima delas.',
+        ],
+      ],
+      comoPensar:
+        'Siga o programa com a caixa: 12 passa de 10, ela vai para a esquerda, e a segunda pergunta nem acontece.',
+      desenho: esteiraDoDeposito,
+    },
+    {
+      codigo: 'EM13CO18',
+      outras: ['EM13CO17'],
+      tema: 'Projeto em equipe',
+      enunciado:
+        'Uma associação vai montar um site. A tabela mostra as tarefas. Pessoas diferentes fazem os textos e as fotos, ao mesmo tempo. Que plano termina antes, sem perder o trabalho de ninguém?',
+      certa: '8 dias, todos no mesmo arquivo, com histórico',
+      erradas: [
+        [
+          '10 dias, uma tarefa por vez, no mesmo arquivo',
+          '4 + 2 + 3 + 1 = 10. Mas as fotos cabem nos 4 dias dos textos.',
+        ],
+        [
+          '8 dias, cada pessoa com a sua cópia do site',
+          'O prazo está certo. Com cópias separadas, uma versão apaga a outra.',
+        ],
+        [
+          '6 dias, montando o site antes dos textos',
+          'Montar precisa dos textos, e eles levam 4 dias.',
+        ],
+      ],
+      comoPensar:
+        'Textos e fotos juntos levam 4 dias. Depois vêm 3 para montar e 1 para revisar: 8. O histórico mostra quem mudou o quê.',
+      desenho: tarefasDoSite,
+    },
+    {
+      codigo: 'EM13CO19',
+      outras: ['EM13CO21'],
+      tema: 'Uma proposta honesta',
+      enunciado:
+        'Um posto testou marcar consultas pela internet com 60 pessoas. A tabela mostra o resultado. Que quadro ajuda a direção a decidir sem esconder nada?',
+      certa: 'De 40 para 15 min, e 9 com ajuda: manter o telefone',
+      erradas: [
+        [
+          'De 40 para 15 min, e todos gostaram: usar em todos',
+          'O teste não perguntou quem gostou. E 9 pessoas não conseguiram sem ajuda.',
+        ],
+        [
+          'De 40 para 15 min: desligar o telefone já',
+          'Falta contar que 9 pessoas pediram ajuda. Elas ficariam sem atendimento.',
+        ],
+        [
+          'Teste com 60 pessoas: os números estão na tabela',
+          'É verdade, mas não propõe nada. A direção fica sem saber o que decidir.',
+        ],
+      ],
+      comoPensar: 'Uma boa proposta mostra o ganho, o problema que apareceu e o que fazer com ele.',
+      desenho: testeDaAgenda,
+    },
+    {
+      codigo: 'EM13CO22',
+      outras: ['EM13CO20'],
+      tema: 'Publicar e corrigir',
+      enunciado:
+        'Um condomínio publicou na internet o aviso do desenho. Ele é só uma imagem, sem texto alternativo. Muita gente perguntou a que horas começa e se era verdade. Que versão resolve tudo?',
+      certa: 'Com hora, fonte e um texto alternativo que diga o mesmo',
+      erradas: [
+        [
+          'Com letras mais grossas e uma imagem três vezes maior',
+          'Quem usa leitor de tela continua sem o aviso. E a hora ainda não aparece.',
+        ],
+        [
+          'Com a hora e o texto alternativo “imagem de um aviso”',
+          'Esse texto não diz o que está na imagem. E ninguém sabe quem confirmou.',
+        ],
+        [
+          'Com a hora, a fonte e a imagem, sem texto alternativo',
+          'Quem usa leitor de tela não recebe nenhuma dessas informações.',
+        ],
+      ],
+      comoPensar:
+        'Procure o que cada pessoa não recebeu: a hora, quem confirma e o texto para quem não vê a imagem. Só uma versão traz os três.',
+      desenho: avisoDoCondominio,
+    },
+    {
+      codigo: 'EM13CO09',
+      tema: 'Tecnologia no trabalho',
+      enunciado:
+        'Uma marcenaria comprou uma máquina que corta a madeira a partir de um desenho feito no computador. A tabela mostra o tempo por móvel. O que mudou no trabalho?',
+      certa: 'Cortar ficou rápido, desenhar virou tarefa nova, e sobra 1h30',
+      erradas: [
+        [
+          'A máquina faz tudo sozinha, e sobram quase 3 horas por móvel',
+          'Desenhar e conferir ainda tomam 1 hora e 20 minutos.',
+        ],
+        [
+          'Nada mudou, porque cortar só passou da pessoa para a máquina',
+          'O total caiu de 3h10 para 1h40, e apareceu uma tarefa que não existia.',
+        ],
+        [
+          'Ficou mais demorado, porque agora há três tarefas em vez de duas',
+          'São mais tarefas, mas o total caiu de 3h10 para 1h40.',
+        ],
+      ],
+      comoPensar:
+        'Some cada coluna: antes, 3h + 10 min = 3h10. Depois, 20 min + 1h + 20 min = 1h40. A diferença é 1h30.',
+      desenho: tempoDaMarcenaria,
+    },
+    {
+      codigo: 'EM13CO24',
+      tema: 'Redes, corpo e atenção',
+      enunciado:
+        'Helena anotou, por quatro dias, quantas vezes parou o trabalho para ver o celular e o cansaço no fim do dia, de 0 a 10. O que a tabela permite dizer?',
+      certa: 'Nos dias com menos paradas, o cansaço foi menor',
+      erradas: [
+        [
+          'As paradas são a única causa do cansaço dela',
+          'Os dois números caíram juntos. Isso não descarta outras causas.',
+        ],
+        [
+          'Sem nenhuma parada, o cansaço dela seria 0',
+          'Nenhum dia teve zero parada. A tabela não mostra esse caso.',
+        ],
+        [
+          'Parar para ver o celular não muda o cansaço',
+          'De 11 para 3 paradas, o cansaço caiu de 8 para 4.',
+        ],
+      ],
+      comoPensar:
+        'Diga só o que a tabela mostra. Um passo possível é silenciar os avisos no trabalho e continuar anotando.',
+      desenho: paradasDeHelena,
+    },
+    {
+      codigo: 'EM13CO23',
+      tema: 'Combinados de um grupo',
+      enunciado:
+        'O grupo de uma equipe tem 20 pessoas, e muitas desligaram o som. A tabela mostra as mensagens de uma semana. Que acordo resolve, sem perder as urgências?',
+      certa: 'Separar a conversa dos avisos e dizer quem atende urgência',
+      erradas: [
+        [
+          'Pedir que todos deixem o som ligado, de dia e de noite',
+          'As 90 mensagens de conversa também tocariam, e ninguém descansaria.',
+        ],
+        [
+          'Deixar como está, porque as urgências são só 3',
+          'São poucas, mas quem desligou o som não vê nenhuma delas.',
+        ],
+        [
+          'Acabar com o grupo e não combinar outro caminho',
+          'Os 12 avisos e as 3 urgências ficariam sem lugar.',
+        ],
+      ],
+      comoPensar:
+        'De 105 mensagens, 90 são conversa. O acordo precisa cuidar das duas coisas: o descanso e a urgência.',
+      desenho: mensagensDaEquipe,
     },
   ],
 } satisfies Record<string, readonly Questao[]>

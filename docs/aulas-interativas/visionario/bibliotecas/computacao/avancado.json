@@ -8,7 +8,12 @@
     "slug": "computacao-visionario-avancado",
     "title": "Computação • Visionário • Avançado",
     "description": "Mostra Sustentável para 15 a 17 anos. Programe um robô, avalie limites da automação e defenda uma proposta com dados em uma exposição digital.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Mostra Sustentável",
+      "invitation": "Um robô de irrigação, um modelo que precisa parar e uma proposta para defender.",
+      "label": "Computação · 3 de 3"
+    }
   },
   "activities": [
     {
@@ -119,6 +124,10 @@
                         {
                           "id": "plano-1-1",
                           "label": "Ambos em texto"
+                        },
+                        {
+                          "id": "plano-1-2",
+                          "label": "Título em texto e vagas em qualquer número"
                         }
                       ]
                     },
@@ -126,7 +135,8 @@
                       "answerId": "plano-1-0",
                       "feedbackByChoiceId": {
                         "plano-0-1": "Teste a palavra Horta em cada regra. Alguma delas recusaria esse título?",
-                        "plano-1-1": "Teste a palavra Horta em cada regra. Alguma delas recusaria esse título?"
+                        "plano-1-1": "Teste a palavra Horta em cada regra. Alguma delas recusaria esse título?",
+                        "plano-1-2": "Teste a palavra Horta em cada regra. Alguma delas recusaria esse título?"
                       },
                       "explanation": "Você programou um gerador. Cada descrição agora produz uma instrução de validação."
                     }
@@ -685,6 +695,10 @@
                         {
                           "id": "plano-1-1",
                           "label": "Desligar por um minuto"
+                        },
+                        {
+                          "id": "plano-1-2",
+                          "label": "Desligar e ligar assim que o sinal voltar"
                         }
                       ]
                     },
@@ -692,7 +706,8 @@
                       "answerId": "plano-1-0",
                       "feedbackByChoiceId": {
                         "plano-0-0": "Sem leitura não dá para saber se o canteiro ainda precisa de água.",
-                        "plano-1-1": "Sem leitura não dá para saber se o canteiro ainda precisa de água."
+                        "plano-1-1": "Sem leitura não dá para saber se o canteiro ainda precisa de água.",
+                        "plano-1-2": "Sem leitura não dá para saber se o canteiro ainda precisa de água."
                       },
                       "explanation": "O robô interrompeu a rega e esperou uma medição válida. A leitura de 60% manteve a bomba desligada."
                     }
@@ -1128,6 +1143,10 @@
                         {
                           "id": "plano-1-0",
                           "label": "Sonda presa em 20%, e o robô é seguro"
+                        },
+                        {
+                          "id": "plano-1-2",
+                          "label": "Sonda presa em 20%, e falta testar a sonda sem sinal"
                         }
                       ]
                     },
@@ -1135,7 +1154,8 @@
                       "answerId": "plano-1-1",
                       "feedbackByChoiceId": {
                         "plano-0-0": "Imagine a sonda parada em cada caso. Em qual deles a bomba nunca recebe a leitura de 55%?",
-                        "plano-1-0": "Imagine a sonda parada em cada caso. Em qual deles a bomba nunca recebe a leitura de 55%?"
+                        "plano-1-0": "Imagine a sonda parada em cada caso. Em qual deles a bomba nunca recebe a leitura de 55%?",
+                        "plano-1-2": "Imagine a sonda parada em cada caso. Em qual deles a bomba nunca recebe a leitura de 55%?"
                       },
                       "explanation": "Com a sonda presa em 20%, a leitura nunca chega a 55% e a bomba não para. O teste mostrou só a perda do sinal. Conte isso ao conselho e faça o teste que falta."
                     }

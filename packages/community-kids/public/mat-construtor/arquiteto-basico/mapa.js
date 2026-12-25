@@ -5088,7 +5088,7 @@ function menu() {
     try {
       history.replaceState(null, '', location.pathname + location.search)
     } catch {}
-  home.innerHTML = `<div class="mapTop"><div><strong>Matemática · Arquiteto · Básico</strong><h1>Mapa de atividades</h1></div>
+  home.innerHTML = `<div class="mapTop"><div><strong>${biblioteca.label}</strong><h1>${biblioteca.title}</h1></div>
  <button id="goMap" onclick="resumeGame(${focus})"><img src="${pics[next < 0 ? 2 : 1]}" alt=""><span>${next < 0 ? 'Rever · ' + (focus + 1) : action + ' · ' + (focus + 1)}<br><b>${games[focus][0]}</b></span>➜</button>
  <div class="score" aria-label="${total} de 75 estrelas"><span>★</span> ${total} / 75</div>
  <button class="mapAudio" onclick="readMap()" aria-label="Ouvir" ${narracao ? '' : 'hidden'}>${get('audio').innerHTML}</button></div>

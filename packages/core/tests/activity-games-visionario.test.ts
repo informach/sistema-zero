@@ -246,7 +246,7 @@ test('Visionário intermediário reconhece a saída correta e orienta apenas o a
   })
   expect(attempt.result).toBe('not_yet')
   expect(attempt.feedback).toBe(
-    'Você pôs R$ 0 em “Entrada extra”. No caso, esse número é outro.\nAumente “Entrada extra” até o número do caso.',
+    'O mês fecharia com R$ 1.020. No caso, ele fecha com R$ 1.030.\nAumente “Entrada extra”.',
   )
   expect(attempt.marks).toEqual(['controle-1'])
 })

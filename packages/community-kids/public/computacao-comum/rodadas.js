@@ -1,14 +1,15 @@
-// As rodadas descritas no roteiro (`telas`): ordenar, separar, testar e escolher. A `tela.ts` coloca
+// As rodadas descritas no roteiro (`telas`): ordenar, separar, testar, escrever e escolher. A `tela.ts` coloca
 // este arquivo antes do jogo dos níveis com `telas`. O que muda de um nível para outro, os
 // desenhos (`desenhos`), as classes das listas (`listas`) e as peças da tela (`btn`, `block`…), vem
 // do `jogos.js` do nível.
 const novas = (() => {
-  const tem = (i) => !!games[i]?.telas
+  const tem = (i, j) => !!games[i]?.telas && (j === undefined || !!games[i].telas[j])
   const tela = () => games[id].telas[r]
   const estado = () => ({
     list: [],
     picks: [-1, -1, -1],
     itens: (tela().itens ?? []).map(() => -1),
+    campos: (tela().campos ?? []).map(() => ''),
     seen: [],
     sel: -1,
     step: 0,
@@ -22,6 +23,7 @@ const novas = (() => {
     const t = games[i].telas[draft.r],
       v = draft.s ?? {},
       itens = t.itens ?? [],
+      campos = v.campos ?? [],
       testes = t.testes?.itens ?? []
     if (![v.list, v.picks, v.itens, v.seen].every(Array.isArray)) return null
     const fichas = v.list.filter((n) => n !== null)
@@ -33,6 +35,8 @@ const novas = (() => {
       !v.picks.every((n, k) => cabe(n, -1, (t.grupos?.[k]?.opcoes.length ?? 0) - 1)) ||
       v.itens.length !== itens.length ||
       !v.itens.every((n) => cabe(n, -1, t.destinos.length - 1)) ||
+      campos.length !== (t.campos ?? []).length ||
+      !campos.every((x) => typeof x === 'string' && x.length <= 200) ||
       !v.seen.every((n) => cabe(n, 0, testes.length - 1)) ||
       !unicos(v.seen) ||
       !cabe(v.sel, -1, Math.max(itens.length, testes.length) - 1)
@@ -45,6 +49,7 @@ const novas = (() => {
         list,
         picks,
         itens: v.itens,
+        campos,
         seen,
         sel,
         step: 0,
@@ -173,6 +178,7 @@ const novas = (() => {
     return (
       (!t.ordem || cheia()) &&
       s.itens.every((n) => n >= 0) &&
+      s.campos.every((v) => v.trim()) &&
       testado(t) &&
       (t.grupos ?? []).every((_, k) => s.picks[k] >= 0)
     )
@@ -185,8 +191,12 @@ const novas = (() => {
       (n) => n >= 0,
     )
     return [
-      feitas.length + s.seen.length,
-      (t.ordem?.certa.length ?? 0) + s.itens.length + grupos.length + (t.testes?.itens.length ?? 0),
+      feitas.length + s.seen.length + s.campos.filter((v) => v.trim()).length,
+      (t.ordem?.certa.length ?? 0) +
+        s.itens.length +
+        s.campos.length +
+        grupos.length +
+        (t.testes?.itens.length ?? 0),
     ]
   }
   /** O que falta para o botão da ação, com o nome que está na tela. */
@@ -196,8 +206,10 @@ const novas = (() => {
       const vaga = s.list.indexOf(null)
       return fala.lugar(vaga < 0 ? s.list.length : vaga)
     }
-    if (t.itens) return ['Falta escolher o que é:', t.itens[s.itens.indexOf(-1)]]
+    if (t.itens) return [t.falta ?? 'Falta escolher o que é:', t.itens[s.itens.indexOf(-1)]]
     if (!testado(t)) return t.testes.falta
+    const vazio = s.campos.findIndex((v) => !v.trim())
+    if (vazio >= 0) return ['Falta escrever:', t.campos[vazio].nome]
     return fala.grupo(root.querySelector('.arena'), (n) => s.picks[n] >= 0)
   }
   function mover(k, a, b) {
@@ -207,6 +219,7 @@ const novas = (() => {
       if (!s.seen.includes(a)) s.seen.push(a)
       return
     }
+    if (k === 'write') s.campos[a] = b
     if (k === 'item') s.sel = a
     if (k === 'pick' && t.itens) {
       s.itens[s.sel] = b
@@ -225,6 +238,50 @@ const novas = (() => {
     s.step = 0
     s.tested = false
   }
+  /** Sem acento, sem maiúscula e sem pontuação, com um espaço em volta de cada palavra. */
+  const palavras = (v) =>
+    ' ' +
+    v
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim() +
+    ' '
+  /**
+   * O engano do que a pessoa escreveu, ou nada. No número, vale o valor (`certo`). Na frase, valem as
+   * informações que ela precisa trazer (`exige`), com qualquer palavra da lista: `cai*` aceita o
+   * começo da palavra. Com `pares`, “terça 8, quarta 12” também é engano: cada nome tem o seu valor.
+   */
+  function faltou(campo, escrito) {
+    if (campo.exige) {
+      const frase = palavras(escrito)
+      const falha = campo.exige.find(
+        ({ tem }) =>
+          !tem.some((x) => frase.includes(' ' + (x.endsWith('*') ? x.slice(0, -1) : x + ' '))),
+      )
+      if (falha || !campo.pares) return falha?.falta
+      const achados = frase
+        .split(' ')
+        .flatMap((palavra) =>
+          campo.pares.flatMap(({ nome, valor }, k) =>
+            nome.includes(palavra) ? [['nome', k]] : valor.includes(palavra) ? [['valor', k]] : [],
+          ),
+        )
+      const [a, b, c, d] = achados
+      const alterna = d && a[0] !== b[0] && b[0] !== c[0] && c[0] !== d[0]
+      return alterna && a[1] !== b[1] ? campo.trocado : undefined
+    }
+    // “1.000” é mil: o ponto de milhar sai antes da conta.
+    const cru = escrito
+      .replace('−', '-')
+      .replace(/[^\d,.-]/g, '')
+      .replace(/\.(?=\d{3}(?!\d))/g, '')
+    const n = cru ? Number(cru.replace(',', '.')) : NaN
+    if (n === campo.certo) return undefined
+    if (Number.isNaN(n)) return 'Escreva só o número.'
+    return campo.enganos?.[n] ?? (n < campo.certo ? campo.baixo : campo.alto)
+  }
   /** O primeiro engano da rodada: a frase e o botão que ela marca. */
   function engano() {
     const t = tela()
@@ -239,7 +296,9 @@ const novas = (() => {
       s.sel = i
       return [t.enganos[i], 'item:' + i]
     }
-    const k = t.grupos.findIndex((v, n) => s.picks[n] !== v.certa)
+    const c = s.campos.findIndex((v, n) => faltou(t.campos[n], v))
+    if (c >= 0) return [faltou(t.campos[c], s.campos[c]), 'write:' + c]
+    const k = (t.grupos ?? []).findIndex((v, n) => s.picks[n] !== v.certa)
     return k < 0 ? null : [t.grupos[k].enganos[s.picks[k]], 'pick:' + k + ':' + s.picks[k]]
   }
   function conferir() {
@@ -266,18 +325,24 @@ const novas = (() => {
     )
   }
   /** Só o nome da alternativa do manifesto vai à conta. */
-  function responder(i, j, { list, picks, itens }) {
+  function responder(i, j, { list, picks, itens, campos }) {
     const t = games[i].telas[j]
     if (t.ordem) return list.join() === t.ordem.certa.join() ? 'certa' : 'outra'
     if (t.itens) return itens.join() === t.certa.join() ? 'certa' : 'outra'
+    const marcadas = (t.grupos ?? []).every((v, k) => picks[k] === v.certa)
+    if (t.campos)
+      return marcadas && t.campos.every((c, k) => !faltou(c, campos[k])) ? 'certa' : 'outra'
     if (t.grupos.length === 1) return picks[0] < 0 ? 'outra' : 'opcao-' + (picks[0] + 1)
-    return t.grupos.every((v, k) => picks[k] === v.certa) ? 'certa' : 'outra'
+    return marcadas ? 'certa' : 'outra'
   }
   function descrever() {
     const t = tela()
     if (t.ordem) return s.list.map((n) => t.ordem.fichas[n]).join(' → ')
     if (t.itens) return t.itens.map((v, i) => v + ' → ' + t.destinos[s.itens[i]]).join(' · ')
-    return t.grupos.map((v, k) => v.nome + ' ' + v.opcoes[s.picks[k]]).join(' · ')
+    return [
+      ...(t.campos ?? []).map((v, k) => v.nome + ' ' + s.campos[k]),
+      ...(t.grupos ?? []).map((v, k) => v.nome + ' ' + v.opcoes[s.picks[k]]),
+    ].join(' · ')
   }
   return {
     tem,

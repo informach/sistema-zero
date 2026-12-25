@@ -8,7 +8,8 @@
 // com a posição da prática no teste ((prática − mínimo) ÷ passo) ou com a posição do documento certo nas
 // fontes (`reverse` em realizador.js). Cada teste novo tem o MESMO número de posições (`testLimit` da rodada)
 // e a prática no MESMO índice de antes, então o gabarito não muda; o teste do member-shell
-// (tests/realizador-basico-laboratorios.test.ts) confere os dois.
+// (tests/realizador-basico-laboratorios.test.ts) confere os dois. Os jogos 30, 31, 42 e 44 a 47 são só do
+// Realizador (25/12/2026): neles o gabarito e o `testLimit` foram escritos junto com o caso.
 //
 // TESTES_R[n] = [rótulo do controle, mínimo, máximo, passo, inicial, formato, contexto (lido no Ouvir),
 //   ler(x) → [nome do resultado, resultado, conta, sentido]]
@@ -353,20 +354,22 @@ export const TESTES_R = {
     'Passagem de R$ 480. Compare a economia com o valor a pagar.',
     (x) => ['Economia', M(4.8 * x), `R$ 480 × ${pct(x)}`, `A pagar · ${M(480 - 4.8 * x)}`],
   ],
-  // testLimit 19, investigation 11: (12 − 1) ÷ 1 = 11. Crédito em 12 de outubro.
+  // testLimit 10, investigation 5: (6.500 − 4.000) ÷ 500 = 5. Ano de R$ 78.000, sobram R$ 3.000.
   31: [
-    'Dia do saque em outubro',
-    1,
-    20,
-    1,
-    5,
-    num,
-    'Depósito em 12 de setembro. O rendimento é creditado em 12 de outubro.',
+    'Faturamento por mês',
+    4000,
+    9000,
+    500,
+    5000,
+    M,
+    'Em 2026, o MEI pode faturar até R$ 81 mil no ano. A loja abre os 12 meses.',
     (x) => [
-      'Ciclos completos',
-      x >= 12 ? '1' : '0',
-      `Saque em ${x} de outubro`,
-      x < 12 ? 'Saque antes do aniversário.' : 'O depósito recebeu o primeiro rendimento.',
+      'Faturamento do ano',
+      M(12 * x),
+      `12 × ${M(x)}`,
+      12 * x > 81000
+        ? `Passa do limite em ${M(12 * x - 81000)}.`
+        : `Cabe no limite. Sobram ${M(81000 - 12 * x)}.`,
     ],
   ],
   33: [
@@ -399,19 +402,24 @@ export const TESTES_R = {
       'Compare os custos com o ganho bruto de R$ 32.',
     ],
   ],
+  // testLimit 10, investigation 6: (840 − 600) ÷ 40 = 6. 35% de 2.400 = 840.
   42: [
-    'Limite global livre',
-    130,
-    330,
-    10,
-    330,
-    mil,
-    'Helena tem R$ 300 mil elegíveis no mesmo grupo de bancos. Teto ordinário de R$ 250 mil.',
+    'Nova parcela',
+    600,
+    1000,
+    40,
+    720,
+    M,
+    'Renda de R$ 2.400 depois dos descontos. Margem de 35%, sem outra parcela.',
     (x) => [
-      'Cobertura máxima',
-      mil(Math.min(250, x)),
-      `Menor entre R$ 300 mil, R$ 250 mil e ${mil(x)}`,
-      `${mil(300 - Math.min(250, x))} ficam fora do limite que vale.`,
+      'Fica para o mês',
+      M(2400 - x),
+      `R$ 2.400 − ${M(x)}`,
+      x === 840
+        ? 'A parcela usa a margem inteira.'
+        : x < 840
+          ? `Ainda sobram ${M(840 - x)} de margem.`
+          : `Passa da margem em ${M(x - 840)}.`,
     ],
   ],
   43: [
@@ -424,70 +432,50 @@ export const TESTES_R = {
     'Júlio tem R$ 3.100, com R$ 2.200 de fixos, R$ 400 da reserva e R$ 300 do curso já separados.',
     (x) => ['Saldo livre', M(200 - x), `R$ 200 − ${M(x)}`, saldo(200 - x)],
   ],
+  // testLimit 8, investigation 2: (200 − 150) ÷ 25 = 2. 12 × 200 = 2.400, desconto de 1.600.
   44: [
-    'Meses',
-    0,
-    8,
-    1,
-    0,
-    num,
-    'Dívida de R$ 2.500 a 2% ao mês, sem pagamentos.',
-    (x) => {
-      const a = 2500 + 50 * x,
-        b = 2500 * 1.02 ** x
-      return [
-        'Diferença',
-        M(b - a),
-        `Compostos ${M(b)} − simples ${M(a)}`,
-        x < 2
-          ? 'Os saldos ainda coincidem.'
-          : 'No composto, os juros que já entraram também rendem juros.',
-      ]
-    },
+    'Parcela do acordo',
+    150,
+    350,
+    25,
+    250,
+    M,
+    'Dívida de R$ 4.000. O acordo tem 12 parcelas iguais.',
+    (x) => [
+      'Total do acordo',
+      M(12 * x),
+      `12 × ${M(x)}`,
+      12 * x < 4000
+        ? `São ${M(4000 - 12 * x)} a menos que a dívida.`
+        : `São ${M(12 * x - 4000)} a mais que a dívida.`,
+    ],
   ],
+  // testLimit 10, investigation 4: 4% de 1.500 = 60, aluguel de 1.560 e 720 a mais no ano.
   45: [
-    'Reajuste da verba',
+    'Reajuste',
     0,
     10,
     1,
     0,
     pct,
-    'Verba de R$ 2.000. Moradia de R$ 1.500 sobe 6%. Transporte de R$ 500 cai 4%.',
+    'Aluguel de R$ 1.500. O novo valor vale por 12 meses.',
     (x) => [
-      'Saldo depois das contas',
-      M(20 * x - 70),
-      `${M(2000 + 20 * x)} − (R$ 1.590 + R$ 480)`,
-      saldo(20 * x - 70),
+      'Novo aluguel',
+      M(1500 + 15 * x),
+      `R$ 1.500 + ${M(15 * x)}`,
+      x ? `No ano, são ${M(180 * x)} a mais.` : 'O aluguel não muda.',
     ],
   ],
+  // testLimit 10, investigation 5: (7.000 − 2.000) ÷ 1.000 = 5. Multa de 2.800, 9.800 ao todo.
   46: [
-    'Meses de liberação',
-    0,
-    4,
-    1,
-    2,
-    num,
-    'Carência até o fim do mês 5. Entrada do apartamento no fim do mês 6.',
-    (x) => ['Mês em que o dinheiro chega', String(5 + x), `5 + ${x}`, prazo(5 + x, 6)],
-  ],
-  47: [
-    'Perda na limpeza',
-    20,
-    60,
-    5,
-    20,
-    pct,
-    'Júlio precisa de 2,4 kg limpos. A peça de 1,5 kg custa R$ 75. Entrega de R$ 10 por pedido.',
-    (x) => {
-      const a = 1500 - 15 * x,
-        b = Math.ceil(2400 / a)
-      return [
-        'Peças necessárias',
-        String(b),
-        `${num(a)} g limpos por peça · ${num(a * b)} g no pedido`,
-        `Pedido com entrega · ${M(b * 75 + 10)}`,
-      ]
-    },
+    'Depósitos no FGTS',
+    2000,
+    12000,
+    1000,
+    3000,
+    M,
+    'Demissão sem justa causa. A multa é de 40% dos depósitos, e quem paga é a empresa.',
+    (x) => ['Multa', M(0.4 * x), `40% de ${M(x)}`, `Com os depósitos, são ${M(1.4 * x)}.`],
   ],
 }
 
@@ -514,15 +502,14 @@ export const PRATICA_R = {
   26: [2200, 'Compare a proposta de R$ 2.200 com o valor de hoje levado ao mês 2.'],
   27: [3, 'Confira quanto Helena gasta nos três meses da fidelidade.'],
   28: [25, 'Aplique 25% de desconto e separe a economia do valor a pagar.'],
-  31: [12, 'Teste um saque em 12 de outubro e veja quantos ciclos se completam.'],
+  31: [6500, 'Teste R$ 6.500 por mês e veja se o ano cabe no limite.'],
   33: [20, 'Conte as parcelas dos 20 anos de renda do RendA+.'],
   40: [27, 'Teste o resultado com R$ 27 de custos totais.'],
-  42: [220, 'Reduza o limite global livre para R$ 220 mil e confira a cobertura.'],
+  42: [840, 'Procure a parcela que usa a margem inteira.'],
   43: [340, 'Confira o saldo livre com um conserto de R$ 340.'],
-  44: [2, 'Compare os dois regimes no fim do mês 2.'],
-  45: [3, 'Simule um reajuste de 3% na verba de Júlio.'],
-  46: [1, 'Procure o maior tempo de liberação que ainda cabe antes do mês 6.'],
-  47: [40, 'Simule uma perda de 40% na limpeza.'],
+  44: [200, 'Teste uma parcela de R$ 200 e veja o desconto sobre a dívida.'],
+  45: [4, 'Aplique um reajuste de 4% e veja quanto o aluguel sobe no ano.'],
+  46: [7000, 'Calcule a multa de quem tem R$ 7.000 de depósitos no FGTS.'],
 }
 
 export const FONTES_R = {
@@ -591,12 +578,12 @@ export const FONTES_R = {
     'Procure a atividade fiscalizada. A palavra banco não decide uma questão sobre ações.',
   ],
   30: [
-    'Qual índice corrige o financiamento de Helena?',
-    'Cláusula de correção',
-    'O saldo devedor é corrigido pela Taxa Referencial, mais juros de 8% ao ano.',
-    'Notícia de inflação',
-    'O IPCA do mês foi divulgado hoje pelo IBGE.',
-    'O nome do índice está escrito no contrato.',
+    'O que foi descontado da segunda parcela de Helena?',
+    'Contracheque de dezembro',
+    'Décimo terceiro de R$ 3.000. Adiantado em novembro, R$ 1.500. INSS, R$ 248,60.',
+    'Aviso da empresa',
+    'A segunda parcela cai na conta até o dia 20 de dezembro.',
+    'O contracheque mostra cada desconto. O aviso só diz a data do pagamento.',
   ],
   32: [
     'Por quanto o Prefixado de Helena pode ser vendido hoje?',
@@ -661,6 +648,14 @@ export const FONTES_R = {
     'Extrato da poupança',
     'Saldo no início do mês · R$ 3.400.',
     'O saldo serve para calcular reais. A faixa depende da meta anual.',
+  ],
+  47: [
+    'Para quem vai o dinheiro do boleto da mensagem?',
+    'Tela de confirmação do banco',
+    'Quem recebe · RF Cobranças, com um CNPJ que não está no contrato de Júlio.',
+    'Mensagem recebida',
+    'Sua internet vence no dia 5. Pague hoje para não ficar sem sinal.',
+    'A tela do banco mostra quem recebe. A mensagem só tenta apressar.',
   ],
   48: [
     'Se o banco quebrar, Helena recebe o dinheiro no dia seguinte?',

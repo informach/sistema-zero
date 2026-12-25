@@ -8,7 +8,12 @@
     "slug": "matematica-visionario-avancado",
     "title": "Matemática · Visionário · Avançado",
     "description": "25 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Sem Saída Óbvia",
+      "invitation": "Problemas que não avisam por onde começar. Escolha a estratégia e defenda a sua.",
+      "label": "Matemática · 3 de 3"
+    }
   },
   "activities": [
     {

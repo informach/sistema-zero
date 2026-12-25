@@ -1,5 +1,15 @@
+import type { LibraryLearnerPresentation } from '@sistemazero/core/activity-library'
+import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import type { Nivel } from './catalogo'
 import { textosDoJogo } from './falas'
+
+/** O nome que a criança lê neste mapa, com a matéria e a ordem ("Computação · 1 de 3"). */
+export function nomeDaBiblioteca(nivel: Nivel): LibraryLearnerPresentation {
+  const slug = `computacao-${nivel.includes('-') ? nivel : `faisca-${nivel}`}`
+  const nome = libraryLearnerName(slug)
+  if (!nome) throw new Error(`Biblioteca sem nome para a criança: ${slug}`)
+  return nome
+}
 
 // Como nos mapas de Matemática, o pai lê os recursos locais. O iframe mantém
 // origem opaca e recebe somente os dados dos jogos e uma porta privada.
@@ -12,7 +22,9 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
   const path = '/computacao-faisca/'
   const ilhasDoFaisca = !nivel.includes('-')
   // Os níveis com atividades descritas no roteiro (`telas`).
-  const comRodadas = /^(inventor-|arquiteto-(?!basico)|visionario-intermediario)/.test(nivel)
+  const comRodadas = /^(inventor-|arquiteto-(?!basico)|visionario-intermediario|realizador-)/.test(
+    nivel,
+  )
   const pastas: Record<Nivel, string> = {
     'realizador-basico': '/computacao-realizador/basico/',
     'realizador-intermediario': '/computacao-realizador/intermediario/',
@@ -122,14 +134,21 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     nivel === 'inventor-intermediario'
       ? (await import('./pacote')).prepararMissao(await text('mapa.svg'))
       : undefined
+  const nome = nomeDaBiblioteca(nivel)
+  falas.add(nome.title)
   const config = JSON.stringify({
     estudo: estudo?.dados,
     arquivo: missao?.dados,
     images: Object.fromEntries(images),
-    roteiro: JSON.parse(roteiro, (_, value) => {
-      if (typeof value === 'string') falas.add(value)
-      return value
-    }),
+    // O título e a etiqueta que a criança lê são os da biblioteca, os mesmos da lista e da trilha.
+    roteiro: {
+      ...JSON.parse(roteiro, (_, value) => {
+        if (typeof value === 'string') falas.add(value)
+        return value
+      }),
+      title: nome.title,
+      label: nome.label,
+    },
     icons: JSON.parse(icons),
   }).replaceAll('<', '\\u003c')
   const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

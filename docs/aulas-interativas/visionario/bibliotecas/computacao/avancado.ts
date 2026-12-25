@@ -8,6 +8,7 @@ import {
   games,
   sequences,
 } from '../../../../../packages/community-kids/public/computacao-visionario/avancado/roteiro.json'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { diagnoseActivityDraft } from '../../../../../packages/core/src/activity-library/publication-readiness'
 import {
   ActivityManifestSchema,
@@ -60,6 +61,7 @@ const planos: Record<number, Record<string, string>> = {
     '1-0': 'Título em texto e vagas em número inteiro',
     '0-1': 'Título em número inteiro e vagas em texto',
     '1-1': 'Ambos em texto',
+    '1-2': 'Título em texto e vagas em qualquer número',
   },
   '1': {
     '8': '8 vagas',
@@ -100,6 +102,7 @@ const planos: Record<number, Record<string, string>> = {
     '1-0': 'Desligar e aguardar leitura válida',
     '0-0': 'Manter estado até a leitura',
     '1-1': 'Desligar por um minuto',
+    '1-2': 'Desligar e ligar assim que o sinal voltar',
   },
   '10': {
     '1-1': 'Nova versão, minha medição',
@@ -120,6 +123,7 @@ const planos: Record<number, Record<string, string>> = {
     '0-0': 'Sonda sem sinal, e o robô é seguro',
     '1-1': 'Sonda presa em 20%, e falta esse teste',
     '1-0': 'Sonda presa em 20%, e o robô é seguro',
+    '1-2': 'Sonda presa em 20%, e falta testar a sonda sem sinal',
   },
   '14': {
     '1-1-1': 'Um canteiro com vistoria e ampliação imediata',
@@ -203,6 +207,7 @@ const manifest = ActivityManifestSchema.parse({
     description:
       'Mostra Sustentável para 15 a 17 anos. Programe um robô, avalie limites da automação e defenda uma proposta com dados em uma exposição digital.',
     curriculumFramework: 'BNCC',
+    learner: libraryLearnerName(key),
   },
   activities: games.map((game, i) => {
     const [slug, primaryArea, goal] = temas[i]!

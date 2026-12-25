@@ -8,7 +8,12 @@
     "slug": "matematica-faisca-intermediario",
     "title": "Matemática · Faísca · Intermediário",
     "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "A Ilha das Surpresas",
+      "invitation": "Tem trem, ônibus e uma borboleta no espelho. O que será que falta?",
+      "label": "Matemática · 2 de 3"
+    }
   },
   "activities": [
     {

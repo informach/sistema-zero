@@ -8,7 +8,12 @@
     "slug": "matematica-inventor-avancado",
     "title": "Matemática · Inventor · Avançado",
     "description": "25 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Casos Impossíveis",
+      "invitation": "Dá para garantir? Dá para provar que não dá? Aqui um exemplo só não basta.",
+      "label": "Matemática · 3 de 3"
+    }
   },
   "activities": [
     {

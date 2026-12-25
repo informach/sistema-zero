@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
+import { libraryLearnerName } from '../../../../packages/core/src/activity-library/learner-names'
 import { ActivityManifestSchema } from '../../../../packages/core/src/activity-manifests'
 import { AGE_BAND_DEFINITIONS } from '../../../../packages/core/src/age-bands'
 import { bnccSkillAppliesToBand, findBnccSkill } from '../../../../packages/core/src/bncc'
@@ -28,7 +29,7 @@ const posicoes = {
   inventor: [3, 1, 0, 2, 1, 2, 3, 0, 1, 2, 0, 3, 1, 0, 3, 2, 0, 1, 2, 3],
   arquiteto: [1, 0, 2, 3, 2, 0, 1, 2, 3, 0, 3, 1, 0, 2, 1, 3, 0, 1, 3, 2],
   visionario: [2, 3, 1, 0, 3, 1, 0, 3, 2, 1, 0, 2, 3, 1, 0, 2, 0, 3, 1, 2],
-  realizador: [0, 2, 3, 1, 0, 3, 2, 1, 0],
+  realizador: [0, 3, 1, 2, 0, 3, 1, 2, 0, 3, 2, 1, 0, 3, 1, 2, 1, 3, 0, 2],
 } as const
 
 /** A segunda prova tem as certas em outros lugares. */
@@ -37,6 +38,7 @@ const posicoesDaSegunda: Readonly<Record<keyof typeof segundaProva, readonly num
   inventor: [1, 3, 2, 0, 3, 0, 1, 2, 0, 3, 2, 1, 3, 2, 1, 0, 3, 2, 0, 1],
   arquiteto: [3, 1, 0, 2, 0, 3, 2, 1, 0, 1, 2, 3, 0, 3, 1, 2, 0, 2, 3, 1],
   visionario: [0, 1, 3, 2, 1, 0, 3, 2, 0, 3, 2, 1, 0, 2, 3, 1, 2, 1, 3, 0],
+  realizador: [1, 2, 0, 1, 3, 1, 2, 3, 2, 0, 1, 2, 3, 0, 2, 3, 0, 1, 3, 0],
 }
 const temSegundaProva = (band: string): band is keyof typeof segundaProva => band in segundaProva
 
@@ -48,6 +50,7 @@ const quantidades = {
   inventor: 20,
   arquiteto: 20,
   visionario: 20,
+  realizador: 20,
 } as Readonly<Record<string, number>>
 const minutos = {
   faisca: 15,
@@ -56,6 +59,7 @@ const minutos = {
   inventor: 50,
   arquiteto: 50,
   visionario: 50,
+  realizador: 50,
 } as Readonly<Record<string, number>>
 
 /** As faixas com conteúdo revisto depois da primeira importação, que sobem de versão. */
@@ -151,7 +155,8 @@ for (const band of Object.keys(niveis) as (keyof typeof niveis)[]) {
         learning: {
           skillKey: codigo,
           problemFamilyKey:
-            (faisca ? slug : 'simulado-' + band + ':computacao' + (daSegunda ? '-2' : '')) +
+            // Sempre com ":computacao:": é por ele que a correção e o relatório conhecem a matéria.
+            (faisca ? slug : 'simulado-' + band + ':computacao' + (daSegunda ? ':segunda' : '')) +
             ':q-' +
             (i + 1),
           purpose: faisca ? 'guided-practice' : 'assessment',
@@ -192,6 +197,7 @@ for (const band of Object.keys(niveis) as (keyof typeof niveis)[]) {
       title: 'Computação · ' + nome + ' · ' + nomeDaProva,
       description: objective,
       curriculumFramework: 'BNCC',
+      learner: libraryLearnerName(slug),
     },
     activities: [
       {

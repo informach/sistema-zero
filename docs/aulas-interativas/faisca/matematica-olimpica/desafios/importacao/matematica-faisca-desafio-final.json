@@ -8,7 +8,12 @@
     "slug": "matematica-faisca-desafio-final",
     "title": "Matemática · Faísca · Desafio final",
     "description": "Usar o que você descobriu em Matemática para resolver seis brincadeiras da feira.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "A Feira das Brincadeiras",
+      "invitation": "Seis brincadeiras na feira para usar tudo o que você descobriu.",
+      "label": "Matemática · desafio final"
+    }
   },
   "activities": [
     {

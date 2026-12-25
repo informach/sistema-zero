@@ -558,7 +558,7 @@ export const aulas: AulaDeAdulto[] = [
       {
         t: 'A resposta certa com nota baixa',
         antes: [
-          'Na segunda fase da OBMEP, uma aluna do ensino médio escreveu: “tentei de vários jeitos e não deu”. Ganhou poucos pontos. A prova é discursiva, com 6 questões em 3 horas, e conta o caminho escrito. A rubrica procura três evidências:',
+          'Na segunda fase da OBMEP, uma aluna do ensino médio escreveu: “tentei de vários jeitos e não deu”. Ganhou poucos pontos. A prova dessa fase é discursiva, e conta o caminho escrito. No regulamento de 2026, são 6 questões em 3 horas; confira sempre o do ano. A rubrica procura três evidências:',
         ],
         fig: desenho(
           640,

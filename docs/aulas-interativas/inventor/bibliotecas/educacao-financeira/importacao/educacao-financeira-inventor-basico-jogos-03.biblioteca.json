@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-inventor-basico",
     "title": "Educação financeira • Inventor • Básico",
     "description": "46 atividades para investigar escolhas financeiras. Três estrelas por atividade, com demonstrações, caderno e comparação de resultados.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Dinheiro em Jogo",
+      "invitation": "Festival, clube e feira: cada escolha mexe no caixa. O que vale a pena levar?",
+      "label": "Educação financeira · 1 de 3"
+    }
   },
   "activities": [
     {

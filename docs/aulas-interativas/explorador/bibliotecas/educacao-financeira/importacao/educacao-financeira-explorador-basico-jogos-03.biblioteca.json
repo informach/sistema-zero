@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-explorador-basico",
     "title": "Educação financeira • Explorador • Básico",
     "description": "Vila das Moedas. 44 missões em seis bairros para experimentar, comparar e planejar. Três rodadas em cada missão.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "O Dia da Feira",
+      "invitation": "A Vila das Moedas abriu a feira. Compre, dê o troco e cuide do caixa.",
+      "label": "Educação financeira · 1 de 3"
+    }
   },
   "activities": [
     {

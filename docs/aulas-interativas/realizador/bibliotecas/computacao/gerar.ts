@@ -5,17 +5,100 @@ import { $ } from 'bun'
 import avancado from '../../../../../packages/community-kids/public/computacao-realizador/avancado/roteiro.json'
 import basico from '../../../../../packages/community-kids/public/computacao-realizador/basico/roteiro.json'
 import intermediario from '../../../../../packages/community-kids/public/computacao-realizador/intermediario/roteiro.json'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { diagnoseActivityDraft } from '../../../../../packages/core/src/activity-library/publication-readiness'
 import {
   ActivityManifestSchema,
   materializeActivityManifestContent,
 } from '../../../../../packages/core/src/activity-manifests'
+import { respostasDaRodada } from '../../../inventor/bibliotecas/computacao/rodadas'
 
 const outputs: string[] = []
 const sourceNamespace = 'informach.computacao'
-const levels = { basico, intermediario, avancado }
-function interactions(g: (typeof basico.games)[number]) {
-  const choices = g.choices.map((label, i) => ({ label, id: 'c' + i }))
+/** As três etapas de forma fixa: ordenar, ajustar um número e escolher. */
+interface Antigas {
+  context: string
+  order: string[]
+  sequence: number[]
+  hint: string
+  prompt: string
+  param: string
+  target: number
+  formula: string
+  done: string
+  transfer: string
+  choices: string[]
+  correct: number
+  clue: string
+  replies: string[]
+}
+/** Uma etapa descrita no roteiro. A resposta dela é conferida pelo nome. */
+interface Tela {
+  pergunta: string
+  dica: string
+  fim: string
+  evidencia: string
+  campos?: unknown[]
+  grupos?: { opcoes: string[]; enganos: (string | null)[] }[]
+}
+interface Jogo extends Partial<Antigas> {
+  slug: string
+  title: string
+  treina: string
+  bncc: string[]
+  why: string
+  fases?: string[]
+  telas?: (Tela | null)[]
+}
+const levels = { basico, intermediario, avancado } as unknown as Record<
+  'basico' | 'intermediario' | 'avancado',
+  { level: string; title: string; goal: string; games: Jogo[] }
+>
+const etapas = (g: Jogo) => g.fases ?? ['Planejar', 'Simular', 'Decidir']
+/** A conferência de cada etapa: a do roteiro, quando há, ou a da forma fixa. */
+function interactions(g: Jogo) {
+  const antigas = g.telas?.every(Boolean) ? [] : fixas(g as Jogo & Antigas)
+  return [0, 1, 2].map((j) => {
+    const tela = g.telas?.[j]
+    const nova = respostasDaRodada(g, j)
+    if (!tela || !nova) return antigas[j]!
+    const enganos = tela.grupos?.length === 1 && !tela.campos ? tela.grupos[0]!.enganos : []
+    return {
+      version: 1,
+      kind: 'choice',
+      prompt: tela.pergunta,
+      hints: [tela.dica],
+      config: {
+        choices: Object.entries(nova.opcoes).map(([id, label]) => ({ id, label })),
+      },
+      solution: {
+        answerId: nova.certa,
+        explanation: tela.fim,
+        // Com várias respostas na mesma etapa, a tela diz qual delas falhou. Aqui fica a dica.
+        feedbackByChoiceId:
+          nova.certa === 'certa'
+            ? { outra: tela.dica }
+            : Object.fromEntries(
+                enganos.flatMap((texto, n) => (texto ? [['opcao-' + (n + 1), texto]] : [])),
+              ),
+      },
+    }
+  })
+}
+function evidencias(g: Jogo) {
+  return [0, 1, 2].map(
+    (j) =>
+      g.telas?.[j]?.evidencia ??
+      [
+        'Ordenar as ações de ' + g.title + ' e justificar a dependência.',
+        g.prompt!,
+        'Justificar uma decisão no novo cenário. ' + g.transfer,
+      ][j]!,
+  )
+}
+function fixas(g: Jogo & Antigas) {
+  // A etapa do meio de uma atividade refeita é a única que usa a forma antiga.
+  const choices = (g.choices ?? []).map((label, i) => ({ label, id: 'c' + i }))
   return [
     {
       version: 1,
@@ -62,11 +145,7 @@ for (const [nivel, lib] of Object.entries(levels)) {
   const key = 'computacao-realizador-' + nivel
   const diff = { basico: 'basic', intermediario: 'intermediate', avancado: 'advanced' }[nivel]
   const games = lib.games
-  const evidence = games.map((g) => [
-    'Ordenar as ações de ' + g.title + ' e justificar a dependência.',
-    g.prompt,
-    'Justificar uma decisão no novo cenário. ' + g.transfer,
-  ])
+  const evidence = games.map(evidencias)
   const manifest = ActivityManifestSchema.parse({
     schemaVersion: 1,
     kind: 'library',
@@ -78,6 +157,7 @@ for (const [nivel, lib] of Object.entries(levels)) {
       title: 'Computação • Realizador • ' + lib.level,
       description: lib.title + '. ' + lib.goal,
       curriculumFramework: 'BNCC',
+      learner: libraryLearnerName(key),
     },
     activities: games.map((game, i) => {
       const slug = game.slug,
@@ -89,7 +169,7 @@ for (const [nivel, lib] of Object.entries(levels)) {
             : ['07', '08'].includes(game.bncc[0]!.slice(-2))
               ? 'pc-codigos-maquinas'
               : 'pc-logica-decisoes'
-      const steps = ['Planejar', 'Simular', 'Decidir']
+      const steps = etapas(game)
       const criteria = steps.map((_, j) => 'rodada-' + (j + 1))
       const ask = 'Que mudança faria você rever sua decisão?'
       return {
@@ -116,7 +196,7 @@ for (const [nivel, lib] of Object.entries(levels)) {
               'https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf',
             practice: 'playing',
           })),
-          startingInstructions: game.context,
+          startingInstructions: game.telas?.[0]?.pergunta ?? game.context,
           playtestProcedure: [],
           homeGuide: null,
           professionalGuide: null,

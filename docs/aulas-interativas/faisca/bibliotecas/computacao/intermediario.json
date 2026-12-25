@@ -8,7 +8,12 @@
     "slug": "computacao-faisca-intermediario",
     "title": "Computação • Faísca • Intermediário",
     "description": "Seis jogos em três ilhas para crianças de 5 e 6 anos. Criar ritmos, usar aparelhos, combinar pausas e enviar convites com sons.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "A Banda do Zappy",
+      "invitation": "Repita a batida, acenda as luzes e mande o convite com som.",
+      "label": "Computação · 2 de 3"
+    }
   },
   "activities": [
     {

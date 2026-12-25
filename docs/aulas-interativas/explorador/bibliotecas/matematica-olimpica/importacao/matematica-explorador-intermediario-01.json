@@ -8,7 +8,12 @@
     "slug": "matematica-explorador-intermediario",
     "title": "Matemática · Explorador · Intermediário",
     "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "O Rio das Trocas",
+      "invitation": "Troque, meça e combine: tem fábrica de centenas, trem no túnel e um cofre de pistas.",
+      "label": "Matemática · 2 de 3"
+    }
   },
   "activities": [
     {

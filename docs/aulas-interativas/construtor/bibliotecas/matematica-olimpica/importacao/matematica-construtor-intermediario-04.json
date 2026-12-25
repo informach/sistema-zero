@@ -8,7 +8,12 @@
     "slug": "matematica-construtor-intermediario",
     "title": "Matemática · Construtor · Intermediário",
     "description": "25 jogos em cinco ilhas. Em cada jogo, explore três rodadas e compare estratégias. Volte ao mapa para acompanhar suas estrelas.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Fábrica de Estratégias",
+      "invitation": "Abra a máquina de padrões, descubra o segredo da caixa e planeje a última viagem.",
+      "label": "Matemática · 2 de 3"
+    }
   },
   "activities": [
     {

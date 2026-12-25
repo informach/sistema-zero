@@ -752,7 +752,7 @@ export const aulas: AulaDeAdulto[] = [
           ),
         ),
         depois: [
-          'As questões são de múltipla escolha, e celular não entra. As regras podem mudar de um ano para o outro: confira o regulamento no site oficial.',
+          'As questões são de múltipla escolha, e celular não entra. Os números da tabela são do regulamento de 2026. Cada edição tem o seu: antes da prova, confira o do ano no site oficial.',
         ],
       },
       {
@@ -812,7 +812,7 @@ export const aulas: AulaDeAdulto[] = [
       {
         caso: 'O seu filho vai para a segunda fase da OBMEP e treinou as contas sempre com calculadora.',
         pergunta: 'O que fazer nas próximas semanas?',
-        r: 'Fazer no papel as contas dos próximos problemas. A prova não permite calculadora, e o ensaio segue as mesmas condições.',
+        r: 'Fazer no papel as contas dos próximos problemas. Na segunda fase, calculadora não entra na sala, e o ensaio segue as mesmas condições.',
       },
       {
         caso: 'Na véspera, a sua filha pede mais uma lista de problemas antes de dormir.',

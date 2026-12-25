@@ -8,7 +8,12 @@
     "slug": "avaliacao-obmep-3-fase-1-realizador",
     "title": "Avaliação reservada · OBMEP 3 · 1ª fase · Realizador",
     "description": "A prova olímpica do Realizador, no formato da OBMEP 3 · 1ª fase. 20 questões em 4 trechos, com figura, calculadora e consulta, \"Antes da calculadora: quanto deve dar?\", plano da prova e do dia, duas voltas e leitura pelo Zappy. A correção traz dois caminhos, o que cada engano indica, um \"E se…?\" e onde a conta aparece na vida. Na abertura, a pessoa escolhe com calculadora ou como na prova de verdade, sem. Simulado autoral da plataforma. Não é prova oficial nem tem nota de corte.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Simulado da OBMEP nível 3 · 1ª fase",
+      "invitation": "20 questões, com pausa quando você quiser e a correção no final.",
+      "label": "Simulado · Ensino Médio"
+    }
   },
   "activities": [
     {

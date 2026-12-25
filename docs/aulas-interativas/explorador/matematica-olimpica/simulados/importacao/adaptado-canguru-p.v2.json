@@ -8,7 +8,12 @@
     "slug": "avaliacao-canguru-p-explorador",
     "title": "Avaliação reservada · Canguru P · 3º–4º anos · Explorador",
     "description": "Simulado autoral no formato do Canguru P, adaptado para o Explorador: 24 questões em 3 blocos, com figura e leitura pelo Zappy. Os pontos e a regra do Canguru ficam só no relatório do adulto. Não é prova oficial nem tem nota de corte.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Simulado do Canguru P",
+      "invitation": "24 questões, com pausa quando você quiser e a correção no final.",
+      "label": "Simulado · 3º e 4º anos"
+    }
   },
   "activities": [
     {

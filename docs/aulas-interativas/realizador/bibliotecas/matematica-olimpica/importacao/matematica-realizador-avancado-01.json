@@ -8,7 +8,12 @@
     "slug": "matematica-realizador-avancado",
     "title": "Matemática · Realizador · Avançado",
     "description": "25 jogos em cinco áreas. Teste hipóteses, compare estratégias e justifique suas conclusões em três rodadas por jogo e um desafio final.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Problemas de Respeito",
+      "invitation": "Garantias, funções e provas para quem gosta de um problema que resiste.",
+      "label": "Matemática · 3 de 3"
+    }
   },
   "activities": [
     {

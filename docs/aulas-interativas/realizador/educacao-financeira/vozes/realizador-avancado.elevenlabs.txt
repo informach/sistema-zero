@@ -362,21 +362,25 @@ Mude uma condição pertinente da situação e explique o que continuaria válid
 
 [warm, curious voice] Aceitar demonstração ou fala sem exigir memorização de siglas.
 
-[warm, curious voice] Um anúncio informa 110% do CDI, sem dizer o CDI futuro. Podemos afirmar que o capital ganhará 110%?
+[warm, curious voice] Uma pessoa tem três dívidas e um dinheiro extra. Ela quer gastar o mínimo com juros. Qual dívida recebe esse dinheiro primeiro?
 
-[warm, curious voice] Não. O percentual se aplica à referência, e não diretamente como esse ganho sobre o capital.
+[warm, curious voice] A menor de todas.
 
-[warm, curious voice] TR é o nome de uma empresa de energia.
+[warm, curious voice] A mais antiga.
 
-[warm, curious voice] Todo percentual mede inflação.
+[warm, curious voice] A de maior taxa.
 
-[warm, curious voice] TR significa Taxa Referencial; CDI e IPCA têm outras funções.
+[warm, curious voice] O mesmo dinheiro evita mais juros onde a taxa é maior.
 
-[warm, curious voice] Um anúncio informa 110% do CDI, sem dizer o CDI futuro. Podemos afirmar que o capital ganhará 110%?
+[warm, curious voice] Uma pessoa tem três dívidas e um dinheiro extra. Ela quer gastar o mínimo com juros. Qual dívida recebe esse dinheiro primeiro?
 
-Mude uma condição pertinente da situação e explique o que continuaria válido e o que precisaria ser analisado de novo.
+Explique quando valeria a pena começar pela menor dívida.
 
-[warm, curious voice] Um anúncio informa 110% do CDI, sem dizer o CDI futuro. Podemos afirmar que o capital ganhará 110%? Não. O percentual se aplica à referência, e não diretamente como esse ganho sobre o capital.
+[warm, curious voice] Comparar as taxas das dívidas.
+
+[warm, curious voice] Dizer uma vantagem de começar pela menor dívida.
+
+[warm, curious voice] Vale quando acabar logo com uma cobrança ajuda a pessoa a seguir o plano, mesmo pagando um pouco mais de juros.
 
 [warm, curious voice] Um saldo aumentou depois de um depósito. Só isso demonstra que o produto rendeu essa diferença?
 
@@ -474,21 +478,25 @@ Mude uma condição pertinente da situação e explique o que continuaria válid
 
 [warm, curious voice] Um material usa FGC e FGCoop como nomes intercambiáveis. Qual revisão precisa fazer? Distinguir os mecanismos e consultar as regras de cada um.
 
-[warm, curious voice] Dois produtos cobertos pertencem ao mesmo grupo de bancos. Podemos tratar cada nome como se criasse automaticamente um limite separado?
+[warm, curious voice] Uma reserva rende R$ 1.000 por mês, e a pessoa tira R$ 1.300 por mês. O que acontece com a reserva?
 
-[warm, curious voice] Tudo que aparece no aplicativo de banco tem FGC.
+[warm, curious voice] Diminui um pouco mais a cada mês.
 
-[warm, curious voice] Não. A cobertura ordinária soma créditos elegíveis por grupo de bancos, observadas as demais regras.
+[warm, curious voice] Fica igual, porque continua rendendo.
 
-[warm, curious voice] Um logotipo elimina qualquer limite de cobertura.
+[warm, curious voice] Cresce R$ 300 por mês.
 
-[warm, curious voice] O canal de venda não transforma toda aplicação em produto coberto pelo FGC.
+[warm, curious voice] Saem R$ 300 a mais do que entra. Com a reserva menor, o rendimento também diminui.
 
-[warm, curious voice] Dois produtos cobertos pertencem ao mesmo grupo de bancos. Podemos tratar cada nome como se criasse automaticamente um limite separado?
+[warm, curious voice] Uma reserva rende R$ 1.000 por mês, e a pessoa tira R$ 1.300 por mês. O que acontece com a reserva?
 
-Mude uma condição pertinente da situação e explique o que continuaria válido e o que precisaria ser analisado de novo.
+Mude um número do caso para a reserva parar de diminuir e explique.
 
-[warm, curious voice] Dois produtos cobertos pertencem ao mesmo grupo de bancos. Podemos tratar cada nome como se criasse automaticamente um limite separado? Não. A cobertura ordinária soma créditos elegíveis por grupo de bancos, observadas as demais regras.
+[warm, curious voice] Comparar a retirada com o rendimento do mês.
+
+[warm, curious voice] Dizer um número novo que mantém a reserva.
+
+[warm, curious voice] A retirada precisa ser de R$ 1.000 ou menos, ou a reserva precisa render R$ 1.300 por mês ou mais.
 
 [warm, curious voice] Um fundo recebeu rendimento no mês anterior. Isso prova que distribuirá sempre o mesmo valor?
 
@@ -556,19 +564,25 @@ Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga 
 
 [warm, curious voice] Distinguir referência, período ou agrupamento; não repetir só o número.
 
-[warm, curious voice] Num exercício, o período de quatro anos ainda não acabou, e uma pessoa já recebeu R$ 900.000 do FGC. O teto global é de R$ 1.000.000. Um novo crédito elegível seria limitado a R$ 250.000 pela regra ordinária. As demais condições estão atendidas. Qual teto ainda mais restrito precisa ser considerado?
+[warm, curious voice] Um MEI que funcionou o ano inteiro de 2025 faturou R$ 95 mil. O limite era de R$ 81 mil, e a faixa de 20% ia até R$ 97,2 mil. O que aconteceu?
 
-[warm, curious voice] Restam R$ 100.000 no limite global. O teto por grupo não cria um limite novo.
+[warm, curious voice] Perdeu o MEI desde o começo de 2025.
 
-[warm, curious voice] Cada novo produto reinicia automaticamente os quatro anos e o milhão.
+[warm, curious voice] Deixou o MEI em janeiro de 2026.
 
-[warm, curious voice] Os R$ 250.000 sempre são somados sem considerar indenizações anteriores.
+[warm, curious voice] Continuou no MEI sem mudar nada.
 
-[warm, curious voice] R$ 1.000.000 − R$ 900.000 = R$ 100.000. No modelo, esse saldo é menor que o teto ordinário. Não transfira o resultado para uma situação real sem conferir todos os requisitos.
+[warm, curious voice] R$ 95 mil passam do limite, mas ficam dentro da faixa de 20%.
 
-[warm, curious voice] Num exercício, o período de quatro anos ainda não acabou, e uma pessoa já recebeu R$ 900.000 do FGC. O teto global é de R$ 1.000.000. Um novo crédito elegível seria limitado a R$ 250.000 pela regra ordinária. As demais condições estão atendidas. Qual teto ainda mais restrito precisa ser considerado?
+[warm, curious voice] Um MEI que funcionou o ano inteiro de 2025 faturou R$ 95 mil. O limite era de R$ 81 mil, e a faixa de 20% ia até R$ 97,2 mil. O que aconteceu?
 
-Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga uma condição que precisaria ser conferida em outro caso.
+Mude o faturamento e explique o que mudaria.
+
+[warm, curious voice] Comparar o faturamento com o limite e com a faixa de 20%.
+
+[warm, curious voice] Dizer o que muda no novo caso.
+
+[warm, curious voice] Com R$ 100 mil, passaria da faixa de 20%, e a mudança valeria desde o começo de 2025. Com R$ 80 mil, nada mudaria.
 
 [warm, curious voice] Você troca quatro notas de R$ 20 por uma de R$ 50 e uma de R$ 20. Quanto falta receber para manter o valor?
 
@@ -766,7 +780,7 @@ Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga 
 
 [warm, curious voice] Localize o emissor no comprovante.
 
-[warm, curious voice] No mesmo grupo de bancos, uma pessoa tem dois créditos elegíveis de R$ 155 mil e R$ 120 mil, já com juros. Com limite de R$ 250 mil e margem global suficiente, quanto fica fora da cobertura?
+[warm, curious voice] No mesmo grupo de bancos, uma pessoa tem dois créditos elegíveis de R$ 155 mil e R$ 120 mil, já com juros. O limite é de R$ 250 mil por grupo, e o de R$ 1 milhão ainda está livre. Quanto fica fora da cobertura?
 
 [warm, curious voice] São R$ 275 mil somados. R$ 25 mil ultrapassam o teto desse grupo de bancos.
 
@@ -838,11 +852,11 @@ Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga 
 
 [warm, curious voice] Confira a origem do material de forma independente.
 
-[warm, curious voice] Uma aplicação acompanha 90% de uma referência. A referência foi de 10% no período. Na aproximação linear, qual taxa bruta resulta?
+[warm, curious voice] Júlio tem R$ 500 para pagar uma de duas dívidas. Uma cobra 9% ao mês, e a outra cobra 2% ao mês. Pagando a de maior taxa, quanto de juros a mais ele evita por mês?
 
-[warm, curious voice] Noventa por cento de 10% correspondem a 9%, antes de custos e impostos.
+[warm, curious voice] 9% de R$ 500 são R$ 45, e 2% de R$ 500 são R$ 10. A diferença é de R$ 35.
 
-[warm, curious voice] O percentual do contrato vale sobre a referência, não sobre o capital.
+[warm, curious voice] Calcule os juros que os R$ 500 evitam em cada dívida.
 
 [warm, curious voice] Uma conta começou com R$ 700. Entraram R$ 200 em depósitos e saíram R$ 50 em retiradas. O saldo final foi de R$ 880. Quanto veio de rendimento líquido?
 
@@ -904,11 +918,11 @@ Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga 
 
 [warm, curious voice] Investigue o mecanismo de cada tipo de instituição.
 
-[warm, curious voice] Você tem R$ 160 mil em cada um de dois bancos que agora pertencem ao mesmo grupo de bancos. Na simulação, a regra de agrupamento já vale, sem transição. Com teto de R$ 250 mil, quanto excede o limite?
+[warm, curious voice] Uma reserva de R$ 500.000 rende 0,4% ao mês acima da inflação. Quanto dá para tirar por mês sem diminuir a reserva?
 
-[warm, curious voice] R$ 320 mil menos R$ 250 mil deixam R$ 70 mil além do limite.
+[warm, curious voice] 0,4% de R$ 500.000 são R$ 2.000. Tirando só isso, a reserva continua inteira.
 
-[warm, curious voice] Some os dois créditos e desconte um único teto.
+[warm, curious voice] Ache o rendimento de um mês.
 
 [warm, curious voice] Seu extrato mostra R$ 80 de um fundo já creditados. O relatório prevê mais R$ 90. Quanto está disponível agora, considerando só esses fluxos?
 
@@ -940,11 +954,11 @@ Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga 
 
 [warm, curious voice] Nos juros compostos, o segundo mês rende também sobre os juros do primeiro.
 
-[warm, curious voice] Uma pessoa recebeu R$ 880 mil do FGC no mesmo período de quatro anos. Novo crédito elegível de R$ 200 mil em outro grupo. Com teto global de R$ 1 milhão, quanto ainda pode receber agora?
+[warm, curious voice] Júlio abre um MEI em 1º de setembro. Com limite de R$ 6.750 por mês de atividade, quanto ele pode faturar até dezembro?
 
-[warm, curious voice] Restam R$ 120 mil de margem. Esse valor limita o pagamento mesmo com o crédito abaixo de R$ 250 mil.
+[warm, curious voice] De setembro a dezembro são 4 meses. 4 vezes R$ 6.750 dá R$ 27.000.
 
-[warm, curious voice] Compare o crédito com a margem que resta no limite global.
+[warm, curious voice] Conte os meses até dezembro, com setembro na conta.
 
 [warm, curious voice] Uma meta de R$ 2.000 já conta com R$ 560. Sem juros, quanto você precisa reservar por mês para completar a meta em nove meses?
 
@@ -952,11 +966,11 @@ Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga 
 
 [warm, curious voice] Divida apenas o valor que ainda falta pelo número de meses.
 
-[warm, curious voice] R$ 3.000 rendem 10% ao mês durante dois meses. Taxa inventada para facilitar a conta. Qual a diferença em reais entre os montantes com juros compostos e simples?
+[warm, curious voice] Um VGBL recebeu R$ 20.000 e chegou a R$ 50.000. Com imposto de 10% no resgate, quanto a pessoa paga?
 
-[warm, curious voice] O regime composto resulta em R$ 3.630. O simples, em R$ 3.600. A diferença é R$ 30.
+[warm, curious voice] O ganho foi de R$ 30.000. 10% de R$ 30.000 são R$ 3.000.
 
-[warm, curious voice] Calcule os dois montantes mês a mês e compare.
+[warm, curious voice] No VGBL, só o ganho paga imposto.
 
 [warm, curious voice] Uma cesta tem 70% do custo em alimentos e 30% em transporte. Alimentos sobem 10% e transporte fica estável. Qual a alta percentual da cesta fixa?
 
@@ -964,29 +978,29 @@ Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga 
 
 [warm, curious voice] Aplique o reajuste apenas à parte que mudou.
 
-[warm, curious voice] O resgate solicitado na sexta é creditado apenas na segunda. Uma despesa vence no sábado. Qual é o problema?
+[warm, curious voice] Uma mulher pagou o INSS por 20 anos, e a média dela é de R$ 3.500. A conta começa em 60% com 15 anos e soma 2% por ano a mais. Quanto ela recebe por mês?
 
-[warm, curious voice] Falta dinheiro disponível na data do pagamento.
+[warm, curious voice] São 5 anos a mais, ou 10%. 70% de R$ 3.500 são R$ 2.450.
 
-[warm, curious voice] A taxa do produto necessariamente ficou negativa.
+[warm, curious voice] Some 2% para cada ano depois dos 15.
 
-[warm, curious voice] O crédito na segunda elimina qualquer atraso.
+[warm, curious voice] Faltam 15 parcelas de R$ 200 numa dívida. O contrato novo tem 30 parcelas de R$ 200 e dá R$ 2.000 de troco. Quanto a pessoa paga além do troco?
 
-[warm, curious voice] O saldo futuro pode bastar, mas no sábado o recurso ainda não chegou.
+[warm, curious voice] São 15 parcelas a mais, ou R$ 3.000. R$ 3.000 menos R$ 2.000 dá R$ 1.000.
 
-[warm, curious voice] Compare as datas de crédito e vencimento.
+[warm, curious voice] Ache o que ela paga a mais em parcelas e tire o troco.
 
-[warm, curious voice] Você precisa de 1.800 g úteis. Cada pacote de 500 g perde 10% e custa R$ 9. O frete é de R$ 7 pelo pedido. Qual o custo total mínimo?
+[warm, curious voice] Qual serviço gratuito do Banco Central mostra os empréstimos ligados ao seu CPF?
 
-[warm, curious voice] Cada pacote rende 450 g úteis. Quatro pacotes custam R$ 36. Com o frete, são R$ 43.
+[warm, curious voice] O Registrato.
 
-[warm, curious voice] Calcule o peso útil por pacote e cobre o frete só uma vez.
+[warm, curious voice] O Meu INSS.
 
-[warm, curious voice] Uma carteira cai 20%. Qual alta percentual sobre o novo saldo é necessária para retornar ao valor anterior?
+[warm, curious voice] O aplicativo de qualquer banco.
 
-[warm, curious voice] Recuperar R$ 20 sobre R$ 80 exige alta de 25%.
+[warm, curious voice] O Registrato junta as contas e os empréstimos de todos os bancos num relatório.
 
-[warm, curious voice] A alta de volta parte do saldo depois da queda, que é menor que o de antes.
+[warm, curious voice] Só um deles reúne as informações de todos os bancos.
 
 [warm, curious voice] Planeje a mostra de cinema. Escolha a sala, o preço e o público esperado. Guarde duas propostas para comparar.
 
@@ -2264,7 +2278,7 @@ Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga 
 
 [warm, curious voice] Depósito que Helena fez na semana passada.
 
-[warm, curious voice] Um depósito de 2006 muda de regra se ficar na conta até hoje?
+[warm, curious voice] Um depósito de 2006 muda de regra com o tempo?
 
 [warm, curious voice] Muda
 
@@ -2330,7 +2344,7 @@ Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga 
 
 [warm, curious voice] O título acompanha a inflação mais uma taxa fixa.
 
-[warm, curious voice] A taxa do título mostra em que dia o dinheiro cai na conta?
+[warm, curious voice] A taxa mostra quando o dinheiro cai na conta?
 
 [warm, curious voice] O resgate pedido numa segunda cai na conta na terça. → Disponibilidade. O título acompanha a inflação mais uma taxa fixa. → Remuneração.
 
@@ -2420,7 +2434,7 @@ Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga 
 
 [warm, curious voice] Proteção tem cobertura e limite
 
-[warm, curious voice] O FGC soma o que a pessoa tem no mesmo grupo de bancos, chamado de conglomerado. Só entram as aplicações elegíveis, que têm a garantia.
+[warm, curious voice] O FGC soma o que a pessoa tem no mesmo grupo de bancos, chamado de conglomerado. Só entram as aplicações elegíveis, que têm a garantia. Cada pessoa também tem um limite de R$ 1 milhão a cada quatro anos.
 
 [warm, curious voice] Some os créditos de um mesmo grupo. Só então aplique o limite por titular.
 
@@ -2456,23 +2470,23 @@ Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga 
 
 [warm, curious voice] Dentro dos limites · R$ 250 mil. Excedente · R$ 50 mil.
 
-[warm, curious voice] Some R$ 170 mil e R$ 50 mil. Compare com o teto de R$ 250 mil.
+[warm, curious voice] Veja o que sobraria de R$ 1 milhão. Depois compare com o dinheiro que ela tinha no banco.
 
-[warm, curious voice] Exemplo de treino · O pai de Júlio tem R$ 180 mil e R$ 100 mil no mesmo grupo de bancos. O teto é de R$ 250 mil.
+[warm, curious voice] Exemplo de treino · Uma pessoa recebeu R$ 950 mil do FGC em dois anos. Outro banco quebrou, e ela tinha R$ 80 mil nele. O limite é de R$ 1 milhão.
 
-[warm, curious voice] Um exemplo separado, que não é o seu caso. O pai de Júlio tem R$ 180 mil e R$ 100 mil no mesmo grupo de bancos. O teto é de R$ 250 mil.
+[warm, curious voice] Um exemplo separado, que não é o seu caso. Uma pessoa recebeu R$ 950 mil do FGC em dois anos. Outro banco quebrou, e ela tinha R$ 80 mil nele. O limite é de R$ 1 milhão.
 
-[warm, curious voice] A frase A tem apoio nos dados do exemplo. R$ 180 mil mais R$ 100 mil dá R$ 280 mil.
+[warm, curious voice] A frase A tem apoio nos dados do exemplo. R$ 1 milhão menos R$ 950 mil dá R$ 50 mil.
 
-[warm, curious voice] Marquei a B para conferir. No mesmo grupo, os valores se somam.
+[warm, curious voice] Marquei a B para conferir. Só sobram R$ 50 mil do limite.
 
-[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. R$ 280 mil menos R$ 250 mil dá R$ 30 mil. Agora é a sua vez, com o seu caso.
+[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. R$ 80 mil menos R$ 50 mil dá R$ 30 mil. Agora é a sua vez, com o seu caso.
 
-[warm, curious voice] Cada banco tem o seu próprio teto.
+[warm, curious voice] Ela recebe R$ 170 mil, porque é menos que R$ 250 mil.
 
-[warm, curious voice] Os dois somam R$ 280 mil.
+[warm, curious voice] Sobram R$ 100 mil do limite de R$ 1 milhão.
 
-[warm, curious voice] R$ 30 mil passam do teto de R$ 250 mil.
+[warm, curious voice] R$ 70 mil ficam sem a garantia.
 
 [warm, curious voice] Emprestar e ser sócio são papéis diferentes
 
@@ -2732,7 +2746,7 @@ Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga 
 
 [warm, curious voice] Helena procura o canal de atendimento no aplicativo oficial do banco.
 
-[warm, curious voice] Ligar para o número que veio na mensagem serve para conferir?
+[warm, curious voice] Ligar para o número da mensagem serve?
 
 [warm, curious voice] O suposto gerente pede que ela confirme a senha do cartão por telefone. → Interromper. Helena procura o canal de atendimento no aplicativo oficial do banco. → Verificar.
 
@@ -2898,43 +2912,67 @@ Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga 
 
 [warm, curious voice] O Banco Central fiscaliza a conduta.
 
-[warm, curious voice] A referência de uma regra
+[warm, curious voice] Ordem de pagamento de duas dívidas
 
-[warm, curious voice] CDI é a taxa dos empréstimos de um dia entre bancos. IPCA mede a alta dos preços. TR é uma taxa do Banco Central, usada na poupança.
+[warm, curious voice] Quem tem mais de uma dívida pode escolher por qual começar. Começar pela maior taxa gasta menos com juros. Começar pela menor dívida acaba logo com uma cobrança.
 
-[warm, curious voice] A referência vira taxa. A taxa atua sobre o capital.
+[warm, curious voice] Maior taxa primeiro · Corta os juros mais caros. Menor dívida primeiro · Acaba logo com uma cobrança. Só o mínimo · A dívida quase não diminui
 
-[warm, curious voice] Veja a montagem inicial. Ganho bruto · R$ 216.
+[warm, curious voice] Calcule os juros que o mesmo dinheiro evita em cada dívida.
 
-[warm, curious voice] Regra do contrato · 100%. Ganho bruto · R$ 240.
+[warm, curious voice] Leia o primeiro bilhete. No primeiro mês, a conta da loja some da lista.
 
-[warm, curious voice] CDI suposto · 8%. Ganho bruto · R$ 320.
+[warm, curious voice] Para mostrar o gesto, escolhi a ficha Só o mínimo. Ainda não é uma resposta.
 
-[warm, curious voice] Voltei um passo. CDI suposto · 6%. Ganho bruto · R$ 240. Agora é a sua vez.
+[warm, curious voice] No primeiro mês, a conta da loja some da lista.
 
-[warm, curious voice] Com CDI de 8%, calcule 110% de 8%.
+[warm, curious voice] Quase todo o pagamento só cobre os juros.
 
-[warm, curious voice] O ganho de R$ 352 supera 8% de R$ 4.000?
+[warm, curious voice] O dinheiro vai antes para o cartão, que cobra 10% ao mês.
 
-[warm, curious voice] Ganho bruto · R$ 352. Taxa simulada · 8,8%.
+[warm, curious voice] Menor dívida primeiro. Acaba logo com uma cobrança
 
-[warm, curious voice] Ache 95% de 10%. Depois aplique essa taxa em R$ 3.000.
+[warm, curious voice] Só o mínimo. A dívida quase não diminui
 
-[warm, curious voice] Exemplo de treino · O CDB que Helena tem paga 100% do CDI. O CDI do exemplo foi de 9%.
+[warm, curious voice] Maior taxa primeiro. Corta os juros mais caros
 
-[warm, curious voice] Um exemplo separado, que não é o seu caso. O CDB que Helena tem paga 100% do CDI. O CDI do exemplo foi de 9%.
+[warm, curious voice] Subtraia os dois totais de juros.
 
-[warm, curious voice] A frase A tem apoio nos dados do exemplo. 9% de R$ 1.000 são R$ 90.
+[warm, curious voice] Coloquei a ficha Cartão primeiro na primeira linha. Agora vou trocar pela outra.
 
-[warm, curious voice] Marquei a B para conferir. 100% do CDI são os 9%.
+[warm, curious voice] Agora está a ficha Loja primeiro. Para trocar, toque na outra ficha.
 
-[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. O CDB acompanha a taxa. Agora é a sua vez, com o seu caso.
+[warm, curious voice] Voltei à ficha Cartão primeiro só para mostrar o gesto. Agora decida você as duas linhas.
 
-[warm, curious voice] A taxa simulada é de 11,4%.
+[warm, curious voice] Cartão primeiro. Maior taxa
 
-[warm, curious voice] O anúncio garante ganho de R$ 2.850.
+[warm, curious voice] Loja primeiro. Menor dívida
 
-[warm, curious voice] O ganho bruto simulado é R$ 342.
+[warm, curious voice] No fim do mês 1, sobra uma dívida só.
+
+[warm, curious voice] No fim do mês 1, o cartão cai para R$ 1.100.
+
+[warm, curious voice] Os dois planos acabam no mesmo mês?
+
+[warm, curious voice] No fim do mês 1, sobra uma dívida só. → Loja primeiro. No fim do mês 1, o cartão cai para R$ 1.100. → Cartão primeiro.
+
+[warm, curious voice] Na outra dívida, os R$ 800 também evitam juros. Tire essa parte.
+
+[warm, curious voice] Exemplo de treino · Uma pessoa tem R$ 1.000 para pagar uma de duas dívidas. A primeira cobra 12% ao mês. A segunda cobra 3% ao mês.
+
+[warm, curious voice] Um exemplo separado, que não é o seu caso. Uma pessoa tem R$ 1.000 para pagar uma de duas dívidas. A primeira cobra 12% ao mês. A segunda cobra 3% ao mês.
+
+[warm, curious voice] A frase A tem apoio nos dados do exemplo. 12% de R$ 1.000 são R$ 120.
+
+[warm, curious voice] Marquei a B para conferir. 3% de R$ 1.000 são só R$ 30.
+
+[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. R$ 120 menos R$ 30 dá R$ 90. Agora é a sua vez, com o seu caso.
+
+[warm, curious voice] Na dívida de 8%, os R$ 800 evitam R$ 64 de juros por mês.
+
+[warm, curious voice] Na dívida de 1%, os R$ 800 acabam com uma cobrança.
+
+[warm, curious voice] As duas escolhas economizam o mesmo.
 
 [warm, curious voice] Acesso e crédito do rendimento
 
@@ -3160,7 +3198,7 @@ Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga 
 
 [warm, curious voice] O regulamento diz que o resgate pedido depois das 17h cai no dia seguinte.
 
-[warm, curious voice] A aplicação que rende mais libera o dinheiro mais cedo?
+[warm, curious voice] O que rende mais libera o dinheiro antes?
 
 [warm, curious voice] Nem sempre
 
@@ -3320,37 +3358,71 @@ Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga 
 
 [warm, curious voice] Importa se a instituição é associada.
 
-[warm, curious voice] Cobertura por produto e instituição
+[warm, curious voice] Retirada mensal de uma reserva
 
-[warm, curious voice] Elegível quer dizer que o FGC cobre a aplicação. Comprar no aplicativo do banco não basta: ação e cota de fundo ficam de fora.
+[warm, curious voice] Quem vive de uma reserva tira um pouco todo mês, e o que fica continua rendendo. Render acima da inflação é ganhar mais do que a alta dos preços. Assim, a conta vale em dinheiro de hoje.
 
-[warm, curious voice] Consulte o grupo de cada emissor.
+[warm, curious voice] Compare a retirada com o que a reserva rende no mês. Se sai mais do que entra, ela diminui.
 
-[warm, curious voice] Some os dois saldos e aplique um teto só.
+[warm, curious voice] Ache quanto falta para os gastos e quanto a reserva rende por mês.
 
-[warm, curious voice] Exemplo de treino. Compare o saldo de cada grupo com seu próprio limite. Depois some os valores cobertos.
+[warm, curious voice] Exemplo de treino. Mude um controle de cada vez e veja se a reserva acaba.
 
-[warm, curious voice] O dinheiro do banco B fica todo garantido?
+[warm, curious voice] Veja os valores deste teste. Dura 45 anos e 11 meses.
 
-[warm, curious voice] Dentro dos limites · R$ 400 mil. Excedente · R$ 50 mil.
+[warm, curious voice] Retirada por mês · R$ 1.000. Dura 33 anos e 8 meses.
 
-[warm, curious voice] Compare cada saldo de R$ 140 mil com um teto de R$ 250 mil.
+[warm, curious voice] Reserva · R$ 300.000. O dinheiro não acaba.
 
-[warm, curious voice] Exemplo de treino · O avô de Júlio tem R$ 200 mil em um banco e vai aplicar mais R$ 100 mil. O teto é de R$ 250 mil.
+[warm, curious voice] Voltei um passo. Reserva · R$ 200.000. Dura 33 anos e 8 meses. Agora é a sua vez.
 
-[warm, curious voice] Um exemplo separado, que não é o seu caso. O avô de Júlio tem R$ 200 mil em um banco e vai aplicar mais R$ 100 mil. O teto é de R$ 250 mil.
+[warm, curious voice] Reserva. R$ 200.000.
 
-[warm, curious voice] A frase A tem apoio nos dados do exemplo. R$ 300 mil menos R$ 250 mil dá R$ 50 mil.
+[warm, curious voice] Retirada por mês. R$ 900.
 
-[warm, curious voice] Marquei a B para conferir. A agência é do mesmo banco.
+[warm, curious voice] Dura 45 anos e 11 meses
 
-[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. Lá, a conta começa do zero. Agora é a sua vez, com o seu caso.
+[warm, curious voice] No primeiro mês, rende R$ 800 e saem R$ 900.
 
-[warm, curious voice] A soma é R$ 280 mil.
+[warm, curious voice] Divida a reserva pela retirada. Depois passe os meses para anos.
 
-[warm, curious voice] R$ 30 mil ficam acima do teto do grupo.
+[warm, curious voice] Exemplo de treino. Mude um controle de cada vez e veja quanto tempo o dinheiro dura.
 
-[warm, curious voice] Cada marca de banco abre um limite novo.
+[warm, curious voice] Veja os valores deste teste. Dura 12 anos e 4 meses.
+
+[warm, curious voice] Retirada por mês · R$ 2.100. Dura 10 anos e 1 mês.
+
+[warm, curious voice] Reserva · R$ 300.000. Dura 17 anos e 9 meses.
+
+[warm, curious voice] Voltei um passo. Reserva · R$ 200.000. Dura 10 anos e 1 mês. Agora é a sua vez.
+
+[warm, curious voice] Retirada por mês. R$ 1.500.
+
+[warm, curious voice] Dura 15 anos e 11 meses
+
+[warm, curious voice] No primeiro mês, rende R$ 800 e saem R$ 1.500.
+
+[warm, curious voice] Com R$ 2.100 por mês, o dinheiro dura 20 anos?
+
+[warm, curious voice] Com R$ 1.800 por mês, a reserva dura 23 anos. Com R$ 2.100, dura 17 anos e 9 meses.
+
+[warm, curious voice] Uma parte da retirada sai do rendimento.
+
+[warm, curious voice] Exemplo de treino · Uma reserva de R$ 100.000 rende R$ 400 por mês. A pessoa tira R$ 500 por mês.
+
+[warm, curious voice] Um exemplo separado, que não é o seu caso. Uma reserva de R$ 100.000 rende R$ 400 por mês. A pessoa tira R$ 500 por mês.
+
+[warm, curious voice] A frase A tem apoio nos dados do exemplo. R$ 500 menos R$ 400 dá R$ 100.
+
+[warm, curious voice] Marquei a B para conferir. Todo mês sai mais do que entra.
+
+[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. Sairia só o que ela rende. Agora é a sua vez, com o seu caso.
+
+[warm, curious voice] A reserva rende R$ 960 no primeiro mês.
+
+[warm, curious voice] Faltam R$ 1.200 por mês para pagar os gastos.
+
+[warm, curious voice] O rendimento cobre tudo o que falta.
 
 [warm, curious voice] O mês seguinte
 
@@ -3600,55 +3672,71 @@ Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga 
 
 [warm, curious voice] A de 18% é sempre maior porque o número é maior.
 
-[warm, curious voice] FGC · somar créditos e considerar os limites
+[warm, curious voice] Faturamento acima do limite do MEI
 
-[warm, curious voice] O FGC tem dois limites: R$ 250 mil por grupo de bancos e R$ 1 milhão pagos à mesma pessoa em quatro anos. Vale o mais apertado.
+[warm, curious voice] Em 2025 e em 2026, o MEI pode faturar até R$ 81 mil no ano. Quem passa em até 20% deixa o MEI só em janeiro. Quem passa em mais de 20% perde o MEI desde o começo do ano. A lei já prevê limites maiores nos próximos anos.
 
-[warm, curious voice] Use o menor valor entre a margem global e o crédito dentro do limite ordinário.
+[warm, curious voice] Dentro do limite · Continua no MEI. Até 20% acima · Deixa o MEI em janeiro. Mais de 20% acima · Perde o MEI desde o começo do ano
 
-[warm, curious voice] Compare o limite ordinário e o espaço que resta no global.
+[warm, curious voice] Multiplique o limite do mês pelos meses de atividade. Depois compare com o faturamento.
 
-[warm, curious voice] Exemplo de treino. Use o menor valor entre a margem global e o crédito dentro do limite ordinário.
+[warm, curious voice] Leia o primeiro bilhete. A loja de roupas faturou R$ 90 mil.
 
-[warm, curious voice] Veja a montagem inicial. Pagamento possível · R$ 100 mil.
+[warm, curious voice] Para mostrar o gesto, escolhi a ficha Mais de 20% acima. Ainda não é uma resposta.
 
-[warm, curious voice] Já pago · R$ 750 mil. Margem global · R$ 250 mil.
+[warm, curious voice] A loja de roupas faturou R$ 90 mil.
 
-[warm, curious voice] Crédito · R$ 150 mil. Pagamento possível · R$ 150 mil.
+[warm, curious voice] A oficina faturou R$ 105 mil.
 
-[warm, curious voice] Voltei um passo. Crédito · R$ 100 mil. Pagamento possível · R$ 100 mil. Agora é a sua vez.
+[warm, curious voice] O salão de beleza faturou R$ 78 mil.
 
-[warm, curious voice] Já pago. R$ 0.
+[warm, curious voice] Até 20% acima. Deixa o MEI em janeiro
 
-[warm, curious voice] Crédito. R$ 0.
+[warm, curious voice] Mais de 20% acima. Perde o MEI desde o começo do ano
 
-[warm, curious voice] Pagamento possível · R$ 0
+[warm, curious voice] Dentro do limite. Continua no MEI
 
-[warm, curious voice] Margem global · R$ 1 milhão
+[warm, curious voice] A faixa de 20% termina em R$ 97,2 mil.
 
-[warm, curious voice] Compare o valor do novo crédito com o espaço que resta.
+[warm, curious voice] Coloquei a ficha Helena na primeira linha. Agora vou trocar pela outra.
 
-[warm, curious voice] O novo crédito usou todo o espaço que restava?
+[warm, curious voice] Agora está a ficha Júlio. Para trocar, toque na outra ficha.
 
-[warm, curious voice] Pagamento possível · R$ 250 mil. Margem global · R$ 300 mil.
+[warm, curious voice] Voltei à ficha Helena só para mostrar o gesto. Agora decida você as duas linhas.
 
-[warm, curious voice] Tire R$ 790 mil de R$ 1 milhão. Compare com o crédito de R$ 250 mil.
+[warm, curious voice] Helena. Faturou R$ 88 mil
 
-[warm, curious voice] Exemplo de treino · O FGC já pagou R$ 900 mil à tia de Helena em quatro anos. O limite do período é de R$ 1 milhão.
+[warm, curious voice] Júlio. Faturou R$ 110 mil
 
-[warm, curious voice] Um exemplo separado, que não é o seu caso. O FGC já pagou R$ 900 mil à tia de Helena em quatro anos. O limite do período é de R$ 1 milhão.
+[warm, curious voice] Refaz os impostos do ano inteiro.
 
-[warm, curious voice] A frase A tem apoio nos dados do exemplo. R$ 1 milhão menos R$ 900 mil dá R$ 100 mil.
+[warm, curious voice] Paga uma diferença e muda em janeiro.
 
-[warm, curious voice] Marquei a B para conferir. O limite do período junta todos os bancos.
+[warm, curious voice] Quem passa R$ 1 do limite perde o MEI desde janeiro daquele ano?
 
-[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. R$ 150 mil menos R$ 100 mil dá R$ 50 mil. Agora é a sua vez, com o seu caso.
+[warm, curious voice] Perde
 
-[warm, curious voice] Restam R$ 180 mil no teto global de R$ 1 milhão.
+[warm, curious voice] Não perde
 
-[warm, curious voice] O teto global limita este pagamento.
+[warm, curious voice] Refaz os impostos do ano inteiro. → Júlio. Paga uma diferença e muda em janeiro. → Helena.
 
-[warm, curious voice] O produto novo reinicia os quatro anos.
+[warm, curious voice] Ache 20% de R$ 40.500 e veja se Júlio passou disso.
+
+[warm, curious voice] Exemplo de treino · Uma pessoa abriu um MEI em 1º de outubro e faturou R$ 15 mil até dezembro. O limite é de R$ 6.750 por mês de atividade.
+
+[warm, curious voice] Um exemplo separado, que não é o seu caso. Uma pessoa abriu um MEI em 1º de outubro e faturou R$ 15 mil até dezembro. O limite é de R$ 6.750 por mês de atividade.
+
+[warm, curious voice] A frase A tem apoio nos dados do exemplo. 3 vezes R$ 6.750 dá R$ 20.250.
+
+[warm, curious voice] Marquei a B para conferir. Esse é o limite de 12 meses.
+
+[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. R$ 15 mil é menos que R$ 20.250. Agora é a sua vez, com o seu caso.
+
+[warm, curious voice] O limite de Júlio era de R$ 40.500.
+
+[warm, curious voice] Júlio passou R$ 1.500 do limite.
+
+[warm, curious voice] Júlio ficou dentro, porque R$ 42 mil é menos que R$ 81 mil.
 
 [warm, curious voice] O dinheiro tem um lugar
 
@@ -3712,63 +3800,67 @@ Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga 
 
 [warm, curious voice] Separando R$ 150 para lazer, sobram R$ 130 depois do aporte.
 
-[warm, curious voice] Dois caminhos para o saldo
+[warm, curious voice] Previdência privada e imposto
 
-[warm, curious voice] Os juros simples usam o capital inicial. Os compostos usam o saldo atualizado. Arredonde só o resultado final.
+[warm, curious voice] Previdência privada é um plano para guardar dinheiro para o futuro. No PGBL, o depósito diminui o imposto do ano, e o resgate paga imposto sobre tudo. No VGBL, o depósito não diminui o imposto, e o resgate paga só sobre o ganho.
 
-[warm, curious voice] No regime simples só o capital inicial rende. Compare os meses 1 e 2.
+[warm, curious voice] PGBL · Desconto no imposto do ano. VGBL · Imposto só sobre o ganho. Tabela regressiva · O imposto cai com o tempo
 
-[warm, curious voice] Compare as bases depois do primeiro crédito de juros.
+[warm, curious voice] O desconto do PGBL vai até 12% da renda do ano. Ele vale para quem usa o modelo completo e também paga o INSS.
 
-[warm, curious voice] Exemplo de treino. No regime simples só o capital inicial rende. Compare os meses 1 e 2.
+[warm, curious voice] Leia o primeiro bilhete. Quem espera mais de dez anos paga só 10% no resgate.
 
-[warm, curious voice] Veja a montagem inicial. Montante · R$ 8.161,20.
+[warm, curious voice] Para mostrar o gesto, escolhi a ficha PGBL. Ainda não é uma resposta.
 
-[warm, curious voice] Taxa mensal · 1%. Montante · R$ 8.324,83.
+[warm, curious voice] Quem espera mais de dez anos paga só 10% no resgate.
 
-[warm, curious voice] Meses · 5. Montante · R$ 8.408,08.
+[warm, curious voice] O depósito ajuda na declaração, mas o resgate paga sobre o valor inteiro.
 
-[warm, curious voice] Voltei um passo. Meses · 4. Montante · R$ 8.324,83. Agora é a sua vez.
+[warm, curious voice] No resgate, o dinheiro que ela depositou fica livre.
 
-[warm, curious voice] Montante · R$ 8.000
+[warm, curious voice] VGBL. Imposto só sobre o ganho
 
-[warm, curious voice] Simples R$ 8.000 · Diferença R$ 0
+[warm, curious voice] Tabela regressiva. O imposto cai com o tempo
 
-[warm, curious voice] As duas contas usam 1,5% ao mês. Veja de que valor cada uma parte no segundo mês.
+[warm, curious voice] PGBL. Desconto no imposto do ano
 
-[warm, curious voice] Veja a montagem inicial. Montante · R$ 12.241,81.
+[warm, curious voice] O desconto do PGBL só existe no modelo completo.
 
-[warm, curious voice] Taxa mensal · 1%. Montante · R$ 12.487,25.
+[warm, curious voice] Coloquei a ficha PGBL na primeira linha. Agora vou trocar pela outra.
 
-[warm, curious voice] Meses · 5. Montante · R$ 12.612,12.
+[warm, curious voice] Agora está a ficha VGBL. Para trocar, toque na outra ficha.
 
-[warm, curious voice] Voltei um passo. Meses · 4. Montante · R$ 12.487,25. Agora é a sua vez.
+[warm, curious voice] Voltei à ficha PGBL só para mostrar o gesto. Agora decida você as duas linhas.
 
-[warm, curious voice] Montante · R$ 12.000
+[warm, curious voice] PGBL. Paga sobre tudo
 
-[warm, curious voice] Simples R$ 12.000 · Diferença R$ 0
+[warm, curious voice] VGBL. Paga sobre o ganho
 
-[warm, curious voice] Os saldos já diferem no primeiro mês?
+[warm, curious voice] O imposto do resgate é de R$ 1.500.
 
-[warm, curious voice] Montante · R$ 13.720,68. Simples R$ 13.620 · Diferença R$ 100,68.
+[warm, curious voice] O imposto do resgate é de R$ 2.500.
 
-[warm, curious voice] No primeiro mês, as duas contas partem de R$ 4.000. Veja quando as bases ficam diferentes.
+[warm, curious voice] O PGBL é sempre pior, porque paga mais imposto no resgate?
 
-[warm, curious voice] Exemplo de treino · Helena aplicou R$ 100 a 2% ao mês, em juros compostos.
+[warm, curious voice] O imposto do resgate é de R$ 1.500. → VGBL. O imposto do resgate é de R$ 2.500. → PGBL.
 
-[warm, curious voice] Um exemplo separado, que não é o seu caso. Helena aplicou R$ 100 a 2% ao mês, em juros compostos.
+[warm, curious voice] Calcule 27,5% só da parte que entra no desconto.
 
-[warm, curious voice] A frase A tem apoio nos dados do exemplo. R$ 102 vezes 1,02 dá R$ 104,04.
+[warm, curious voice] Exemplo de treino · Uma pessoa teve renda de R$ 50.000 no ano, usa o modelo completo e depositou R$ 4.000 num PGBL.
 
-[warm, curious voice] Marquei a B para conferir. Os juros sobre juros deixam o ganho maior.
+[warm, curious voice] Um exemplo separado, que não é o seu caso. Uma pessoa teve renda de R$ 50.000 no ano, usa o modelo completo e depositou R$ 4.000 num PGBL.
 
-[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. R$ 100 vezes 1,02, dez vezes, dá cerca de R$ 121,90. Agora é a sua vez, com o seu caso.
+[warm, curious voice] A frase A tem apoio nos dados do exemplo. 12% de R$ 50.000 são R$ 6.000.
 
-[warm, curious voice] A diferença entre os regimes é um depósito extra.
+[warm, curious voice] Marquei a B para conferir. R$ 4.000 ficam abaixo do limite.
 
-[warm, curious voice] Em juros simples, o montante é R$ 4.320.
+[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. Ele não passa de R$ 6.000. Agora é a sua vez, com o seu caso.
 
-[warm, curious voice] Em juros compostos, chega a R$ 4.331,77.
+[warm, curious voice] R$ 12.000 entram no desconto.
+
+[warm, curious voice] R$ 3.000 ficam sem desconto neste ano.
+
+[warm, curious voice] O depósito inteiro diminui o imposto deste ano.
 
 [warm, curious voice] Dinheiro e preços em movimento
 
@@ -3832,157 +3924,193 @@ Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga 
 
 [warm, curious voice] O mercado retira 2,6 pontos percentuais.
 
-[warm, curious voice] O recurso chega a tempo?
+[warm, curious voice] Valor da aposentadoria do INSS
 
-[warm, curious voice] A liquidez indica a possibilidade de transformar o investimento em dinheiro. O valor líquido desconta os custos.
+[warm, curious voice] O INSS faz a média dos salários sobre os quais a pessoa pagou. A aposentadoria começa em 60% dessa média. Cada ano a mais soma 2%, depois de 15 anos pagos para mulheres e de 20 anos para homens.
 
-[warm, curious voice] Verifique a data antes do saldo. O líquido projetado vale no fim da aplicação, sem novos aportes.
+[warm, curious voice] Veja quantos por cento faltam. Cada ano a mais vale 2%.
 
-[warm, curious voice] Confira se o recurso estará disponível no dia da despesa.
+[warm, curious voice] Compare cada aposentadoria com o gasto do mês.
 
-[warm, curious voice] Exemplo de treino. Verifique a data antes do saldo. O líquido projetado vale no fim da aplicação, sem novos aportes.
+[warm, curious voice] Exemplo de treino. Mude um controle de cada vez e veja a aposentadoria.
 
-[warm, curious voice] Veja a montagem inicial. Acesso a tempo.
+[warm, curious voice] Veja os valores deste teste. Aposentadoria · R$ 1.800.
 
-[warm, curious voice] Liberação · 2. Acesso atrasado.
+[warm, curious voice] Anos pagos · 20. Aposentadoria · R$ 2.100.
 
-[warm, curious voice] Uso · 2. Acesso a tempo.
+[warm, curious voice] Média dos salários · R$ 4.000. Aposentadoria · R$ 2.800.
 
-[warm, curious voice] Voltei um passo. Uso · 1. Acesso atrasado. Agora é a sua vez.
+[warm, curious voice] Voltei um passo. Média dos salários · R$ 3.000. Aposentadoria · R$ 2.100. Agora é a sua vez.
 
-[warm, curious voice] Liberação. 0.
+[warm, curious voice] Média dos salários. R$ 3.000.
 
-[warm, curious voice] Uso. 0.
+[warm, curious voice] Anos pagos. 15.
 
-[warm, curious voice] Marque os dois meses
+[warm, curious voice] Aposentadoria · R$ 1.800
 
-[warm, curious voice] Líquido no mês 6 · R$ 8.353,73
+[warm, curious voice] 60% + 0 × 2% = 60% da média
 
-[warm, curious voice] Veja o que a tela já calculou e o que ela só supôs.
+[warm, curious voice] Calcule 2% da média dele.
 
-[warm, curious voice] Líquido no mês 9 · R$ 13.336,54
+[warm, curious voice] Veja os valores deste teste. Aposentadoria · R$ 2.800.
 
-[warm, curious voice] A projeção líquida basta e a data permite acesso?
+[warm, curious voice] Anos pagos · 30. Aposentadoria · R$ 3.200.
 
-[warm, curious voice] Acesso a tempo. Líquido no mês 9 · R$ 13.336,54.
+[warm, curious voice] Média dos salários · R$ 5.000. Aposentadoria · R$ 4.000.
 
-[warm, curious voice] O dinheiro é para o mês 10. Compare com o mês 12.
+[warm, curious voice] Voltei um passo. Média dos salários · R$ 4.000. Aposentadoria · R$ 3.200. Agora é a sua vez.
 
-[warm, curious voice] Exemplo de treino · Helena tem R$ 500 que liberam no mês 6. A conta de R$ 480 vence no mês 7.
+[warm, curious voice] Média dos salários. R$ 4.000.
 
-[warm, curious voice] Um exemplo separado, que não é o seu caso. Helena tem R$ 500 que liberam no mês 6. A conta de R$ 480 vence no mês 7.
+[warm, curious voice] Anos pagos. 20.
 
-[warm, curious voice] A frase A tem apoio nos dados do exemplo. O mês 6 vem antes do mês 7.
+[warm, curious voice] Aposentadoria · R$ 2.400
 
-[warm, curious voice] Marquei a B para conferir. Um valor maior no mês 8 não serviria.
+[warm, curious voice] Com 35 anos pagos, Júlio recebe a média inteira?
 
-[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. R$ 500 menos R$ 480 dá R$ 20. Agora é a sua vez, com o seu caso.
+[warm, curious voice] Faltam 40% para a média inteira. Com 2% por ano, são 20 anos além dos 20.
 
-[warm, curious voice] O resgate é liberado antes do mês da entrada.
+[warm, curious voice] Ache o que falta por mês. Depois conte 12 meses.
 
-[warm, curious voice] O valor previsto cobre a entrada.
+[warm, curious voice] Exemplo de treino · A média de uma pessoa é de R$ 3.000, e ela recebe 70% dessa média do INSS.
 
-[warm, curious voice] A projeção elimina todos os riscos.
+[warm, curious voice] Um exemplo separado, que não é o seu caso. A média de uma pessoa é de R$ 3.000, e ela recebe 70% dessa média do INSS.
 
-[warm, curious voice] O preço que aparece e o total
+[warm, curious voice] A frase A tem apoio nos dados do exemplo. 70% de R$ 3.000 são R$ 2.100.
 
-[warm, curious voice] Peso útil é a quantidade que sobra depois da perda. Pague pelo pacote inteiro e inclua um frete por pedido.
+[warm, curious voice] Marquei a B para conferir. Faltam 30% para isso.
 
-[warm, curious voice] Calcule o peso útil de cada pacote. Arredonde o número de pacotes para cima e some o frete uma vez.
+[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. 2% de R$ 3.000 são R$ 60. Agora é a sua vez, com o seu caso.
 
-[warm, curious voice] Compare os pedidos completos, com um frete por oferta.
+[warm, curious voice] Dez anos a mais aumentam R$ 800 por mês.
 
-[warm, curious voice] Exemplo de treino. Calcule o peso útil de cada pacote. Arredonde o número de pacotes para cima e some o frete uma vez.
+[warm, curious voice] Com 15 anos pagos, ela cobre todos os gastos.
 
-[warm, curious voice] Veja a montagem inicial. A · R$ 64   /   B · R$ 92.
+[warm, curious voice] Com 25 anos pagos, ainda falta dinheiro no mês.
 
-[warm, curious voice] Pacotes A · 2. A · R$ 112   /   B · R$ 92.
+[warm, curious voice] Refinanciamento com troco
 
-[warm, curious voice] Pacotes B · 2. A · R$ 112   /   B · R$ 152.
+[warm, curious voice] Refinanciar é trocar uma dívida por outra, com prazo novo. O troco é o dinheiro que sobra depois de quitar a dívida antiga. Ele também é empréstimo e também paga juros.
 
-[warm, curious voice] Voltei um passo. Pacotes B · 1. A · R$ 112   /   B · R$ 92. Agora é a sua vez.
+[warm, curious voice] Saldo devedor · O que falta pagar hoje. Troco · O dinheiro que sobra na mão. Novo prazo · O tempo começa de novo
 
-[warm, curious voice] Pacotes A. 0.
+[warm, curious voice] Some as parcelas que faltam em cada contrato e compare com o troco.
 
-[warm, curious voice] Pacotes B. 0.
+[warm, curious voice] Leia o primeiro bilhete. Caem R$ 3.500 na conta de Júlio.
 
-[warm, curious voice] A · R$ 0   /   B · R$ 0
+[warm, curious voice] Para mostrar o gesto, escolhi a ficha Novo prazo. Ainda não é uma resposta.
 
-[warm, curious voice] A · 0 g úteis   /   B · 0 g úteis
+[warm, curious voice] Caem R$ 3.500 na conta de Júlio.
 
-[warm, curious voice] A custava R$ 256 com o frete. Tire R$ 16 e compare com R$ 224.
+[warm, curious voice] Faltavam 20 parcelas, e agora são 40.
 
-[warm, curious voice] Veja a montagem inicial. A · R$ 76   /   B · R$ 96.
+[warm, curious voice] O contrato novo usa R$ 5.000 para acabar com o antigo.
 
-[warm, curious voice] Pacotes A · 2. A · R$ 136   /   B · R$ 96.
+[warm, curious voice] Troco. O dinheiro que sobra na mão
 
-[warm, curious voice] Pacotes B · 2. A · R$ 136   /   B · R$ 160.
+[warm, curious voice] Novo prazo. O tempo começa de novo
 
-[warm, curious voice] Voltei um passo. Pacotes B · 1. A · R$ 136   /   B · R$ 96. Agora é a sua vez.
+[warm, curious voice] Saldo devedor. O que falta pagar hoje
 
-[warm, curious voice] O frete maior impede B de ser a mais barata?
+[warm, curious voice] Ache o que ele paga a mais em parcelas. Depois tire o troco.
 
-[warm, curious voice] A · R$ 256   /   B · R$ 224. A · 2.700 g úteis   /   B · 2.400 g úteis.
+[warm, curious voice] Coloquei a ficha Seguir como está na primeira linha. Agora vou trocar pela outra.
 
-[warm, curious voice] Some R$ 180 de B com o novo frete. Compare com os R$ 202 de A.
+[warm, curious voice] Agora está a ficha Refinanciar. Para trocar, toque na outra ficha.
 
-[warm, curious voice] Exemplo de treino · Júlio compra sacos de 2 kg de laranja. Em cada um, 10% se perde.
+[warm, curious voice] Voltei à ficha Seguir como está só para mostrar o gesto. Agora decida você as duas linhas.
 
-[warm, curious voice] Um exemplo separado, que não é o seu caso. Júlio compra sacos de 2 kg de laranja. Em cada um, 10% se perde.
+[warm, curious voice] Seguir como está. 20 parcelas de R$ 300
 
-[warm, curious voice] A frase A tem apoio nos dados do exemplo. 10% de 2 kg são 0,2 kg.
+[warm, curious voice] Refinanciar. 40 parcelas de R$ 300
 
-[warm, curious voice] Marquei a B para conferir. Falta tirar a perda.
+[warm, curious voice] Ainda saem R$ 12.000 do salário.
 
-[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. 5 vezes 1,8 dá 9. Agora é a sua vez, com o seu caso.
+[warm, curious voice] Ainda saem R$ 6.000 do salário.
 
-[warm, curious voice] A exige cinco pacotes e custa R$ 202.
+[warm, curious voice] A parcela continua em R$ 300. O troco sai de graça?
 
-[warm, curious voice] A sai mais barata porque o pacote custa menos.
+[warm, curious voice] Ainda saem R$ 12.000 do salário. → Refinanciar. Ainda saem R$ 6.000 do salário. → Seguir como está.
 
-[warm, curious voice] B exige quatro pacotes e custa R$ 200.
+[warm, curious voice] Procure o número que mostra o preço inteiro.
 
-[warm, curious voice] Emprestar ou participar?
+[warm, curious voice] Exemplo de treino · Faltam 10 parcelas de R$ 100 numa dívida. O contrato novo tem 20 parcelas de R$ 100 e dá R$ 800 de troco.
 
-[warm, curious voice] Aplique o segundo fator ao saldo já modificado pelo primeiro. Desconte o capital para encontrar o resultado.
+[warm, curious voice] Um exemplo separado, que não é o seu caso. Faltam 10 parcelas de R$ 100 numa dívida. O contrato novo tem 20 parcelas de R$ 100 e dá R$ 800 de troco.
 
-[warm, curious voice] A queda incide sobre o saldo após a alta.
+[warm, curious voice] A frase A tem apoio nos dados do exemplo. 10 vezes R$ 100 dá R$ 1.000.
 
-[warm, curious voice] Veja a montagem inicial. Retorno · -0,25%.
+[warm, curious voice] Marquei a B para conferir. R$ 800 é menos que R$ 1.000.
 
-[warm, curious voice] Queda · 10%. Retorno · -5,5%.
+[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. R$ 1.000 menos R$ 800 dá R$ 200. Agora é a sua vez, com o seu caso.
 
-[warm, curious voice] Alta · 10%. Retorno · -1%.
+[warm, curious voice] Helena vai pagar 24 parcelas a mais.
 
-[warm, curious voice] Voltei um passo. Alta · 5%. Retorno · -5,5%. Agora é a sua vez.
+[warm, curious voice] As parcelas a mais somam R$ 6.000.
 
-[warm, curious voice] Retorno · 0%
+[warm, curious voice] A parcela não mudou, então a dívida também não mudou.
 
-[warm, curious voice] Veja de que valor cada porcentagem partiu.
+[warm, curious voice] Dívida desconhecida no seu nome
 
-[warm, curious voice] Queda de R$ 0 · Alta de R$ 0
+[warm, curious voice] O Registrato é um serviço gratuito do Banco Central. Ele mostra as contas e os empréstimos ligados ao seu CPF. Quem acha um empréstimo que não pediu procura o banco e pede a anulação.
 
-[warm, curious voice] Uma alta de 10% traz o valor de volta?
+[warm, curious voice] Registrato · Mostra as dívidas no seu nome. Bloqueio no Meu INSS · Impede consignado novo no benefício. Contestação no banco · Pede a anulação do contrato
 
-[warm, curious voice] Retorno · 0%. Queda de R$ 900 · Alta de R$ 900.
+[warm, curious voice] Compare cada dívida do relatório com as que a pessoa conhece.
 
-[warm, curious voice] Com a alta, o saldo foi a R$ 10.000. Tire 25% dele e compare com R$ 8.000.
+[warm, curious voice] Leia o primeiro bilhete. Um aposentado fecha a porta antes que alguém peça por ele.
 
-[warm, curious voice] Exemplo de treino · A carteira de Helena caiu 50%.
+[warm, curious voice] Para mostrar o gesto, escolhi a ficha Contestação no banco. Ainda não é uma resposta.
 
-[warm, curious voice] Um exemplo separado, que não é o seu caso. A carteira de Helena caiu 50%.
+[warm, curious voice] Um aposentado fecha a porta antes que alguém peça por ele.
 
-[warm, curious voice] A frase A tem apoio nos dados do exemplo. Metade de R$ 200 é R$ 100.
+[warm, curious voice] Um relatório lista três empréstimos ligados ao CPF.
 
-[warm, curious voice] Marquei a B para conferir. 50% de R$ 100 são só R$ 50.
+[warm, curious voice] Helena diz que não assinou e pede as provas da contratação.
 
-[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. R$ 100 mais R$ 100 dá R$ 200. Agora é a sua vez, com o seu caso.
+[warm, curious voice] Bloqueio no Meu INSS. Impede consignado novo no benefício
 
-[warm, curious voice] A alta leva a carteira a R$ 10.000.
+[warm, curious voice] Contestação no banco. Pede a anulação do contrato
 
-[warm, curious voice] O retorno acumulado é de 15%.
+[warm, curious voice] Registrato. Mostra as dívidas no seu nome
 
-[warm, curious voice] A queda retira R$ 1.000.
+[warm, curious voice] Esse dinheiro vai precisar voltar para alguém. Veja para quem.
+
+[warm, curious voice] Coloquei a ficha Devolver por Pix na primeira linha. Agora vou trocar pela outra.
+
+[warm, curious voice] Agora está a ficha Contestar no banco. Para trocar, toque na outra ficha.
+
+[warm, curious voice] Voltei à ficha Devolver por Pix só para mostrar o gesto. Agora decida você as duas linhas.
+
+[warm, curious voice] Devolver por Pix. Para quem ligou
+
+[warm, curious voice] Contestar no banco. Pelo aplicativo oficial
+
+[warm, curious voice] Júlio fica sem o dinheiro e continua com a dívida.
+
+[warm, curious voice] O contrato pode ser anulado, e as parcelas param.
+
+[warm, curious voice] Júlio não pediu o empréstimo. Ele pode gastar os R$ 3.000?
+
+[warm, curious voice] Júlio fica sem o dinheiro e continua com a dívida. → Devolver por Pix. O contrato pode ser anulado, e as parcelas param. → Contestar no banco.
+
+[warm, curious voice] Some tudo o que já saiu da conta dela.
+
+[warm, curious voice] Exemplo de treino · O relatório de uma pessoa mostra dois cartões de crédito. Ela só pediu um.
+
+[warm, curious voice] Um exemplo separado, que não é o seu caso. O relatório de uma pessoa mostra dois cartões de crédito. Ela só pediu um.
+
+[warm, curious voice] A frase A tem apoio nos dados do exemplo. Alguém pode ter pedido no nome dela.
+
+[warm, curious voice] Marquei a B para conferir. Outra pessoa pode estar usando.
+
+[warm, curious voice] Tirei a B. A frase C também tem apoio nos dados. O relatório só mostra o que existe. Agora é a sua vez, com o seu caso.
+
+[warm, curious voice] Helena precisa perguntar ao banco sobre os R$ 5.000.
+
+[warm, curious voice] Se está no relatório, foi Helena quem pediu.
+
+[warm, curious voice] As dívidas que ela conhece somam R$ 9.200.
 
 [warm, curious voice] Escolha uma atividade ou um objetivo. Você pode retomar o percurso, revisar ou montar um projeto.
 
@@ -4456,9 +4584,9 @@ Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga 
 
 [warm, curious voice] No plano que abate sempre o mesmo valor, os juros caem todo mês.
 
-[warm, curious voice] Plano A: R$ 6.000 mais R$ 360 dá R$ 6.360. Plano B: 5 vezes R$ 1.272,95 dá R$ 6.364,75. Quem abate a dívida mais cedo paga menos juros. No contrato, eles se chamam SAC e Price.
+[warm, curious voice] No A, R$ 6.000 mais R$ 360 dá R$ 6.360. No B, são R$ 6.364,75. Quem abate antes paga menos. No contrato, A é SAC e B é Price.
 
-[warm, curious voice] No plano A, os juros dos cinco meses são R$ 120, R$ 96, R$ 72, R$ 48 e R$ 24. Qual plano custa menos no total?
+[warm, curious voice] Os juros do plano A são R$ 120, R$ 96, R$ 72, R$ 48 e R$ 24. Qual plano custa menos?
 
 [warm, curious voice] O plano A.
 
@@ -4466,7 +4594,7 @@ Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga 
 
 [warm, curious voice] Os dois custam o mesmo.
 
-[warm, curious voice] A dívida diminui a cada mês, e os juros diminuem junto. A parte que abate a dívida é que cresce.
+[warm, curious voice] A dívida cai todo mês, e os juros caem junto.
 
 [warm, curious voice] Meta Selic de 11,25% ao ano. O consignado de Júlio cobra 23% ao ano, antes do imposto (IOF) e das tarifas.
 
@@ -4664,7 +4792,7 @@ Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga 
 
 [warm, curious voice] Os depósitos até 03/05/2012 recebem 0,5% ao mês. Os novos recebem isso só com a Selic acima de 8,5% ao ano. Até 8,5%, recebem 70% da Selic. Nos dois, soma-se a TR.
 
-[warm, curious voice] Um gerente diz que a poupança paga sempre a mesma parcela, com qualquer Selic. Qual é o problema?
+[warm, curious voice] Um gerente diz que a poupança rende igual com qualquer Selic. Qual é o problema?
 
 [warm, curious voice] A regra muda com a Selic e a data.
 
@@ -4778,19 +4906,19 @@ Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga 
 
 [warm, curious voice] Os dois saldos somam R$ 300 mil. No mesmo grupo, o teto continua em R$ 250 mil.
 
-[warm, curious voice] Helena aplicou a indenização em dois bancos do mesmo grupo de bancos: R$ 170 mil e R$ 110 mil elegíveis. Há folga no teto global.
+[warm, curious voice] Nos últimos três anos, Helena recebeu R$ 900 mil do FGC. Agora quebrou outro banco, onde ela tinha um CDB de R$ 170 mil. O FGC paga até R$ 1 milhão por pessoa a cada quatro anos.
 
-[warm, curious voice] Os dois bancos contam como um só grupo?
+[warm, curious voice] Veja quanto sobra do limite de R$ 1 milhão.
 
-[warm, curious voice] R$ 220 mil. 170 mais 50 dá 220. São R$ 220 mil, menos que os R$ 250 mil, então nada fica de fora.
+[warm, curious voice] R$ 170 mil. Sobrariam R$ 400 mil do limite, e Helena tinha R$ 170 mil no banco. O FGC devolve só o que ela tinha.
 
-[warm, curious voice] Se o segundo crédito cair para R$ 50 mil, quanto fica dentro do limite?
+[warm, curious voice] Se Helena só tivesse recebido R$ 600 mil antes, quanto o FGC pagaria agora?
+
+[warm, curious voice] R$ 100 mil.
 
 [warm, curious voice] R$ 170 mil.
 
-[warm, curious voice] R$ 220 mil.
-
-[warm, curious voice] R$ 250 mil.
+[warm, curious voice] R$ 400 mil.
 
 [warm, curious voice] Uma cota de fundo imobiliário de Júlio custou R$ 400 e distribuiu R$ 24. Depois da venda, o ganho total foi de R$ 24, sem custos. Por quanto ela foi vendida?
 
@@ -4956,7 +5084,7 @@ Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga 
 
 [warm, curious voice] Responder com os dados.
 
-[warm, curious voice] Esse número pode ser do golpista. O contato certo está na página oficial do banco.
+[warm, curious voice] O número pode ser do golpista. O certo está na página do banco.
 
 [warm, curious voice] Um SMS diz que o cartão de Helena foi clonado e pede, com pressa, que ela confirme um código. Traz o nome do banco e os quatro últimos números do cartão.
 
@@ -4992,7 +5120,7 @@ Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga 
 
 [warm, curious voice] R$ 2.160.
 
-[warm, curious voice] Cada aposta começa do zero. A casa continua ficando com R$ 10 de cada R$ 100, em média.
+[warm, curious voice] Cada aposta começa do zero. Em média, a casa fica com R$ 10 de cada R$ 100.
 
 [warm, curious voice] Um grupo promete 10% ao mês, sem risco. Cada pessoa paga R$ 500 e precisa trazer três novas para receber.
 
@@ -5038,43 +5166,41 @@ Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga 
 
 [warm, curious voice] O correspondente, com a oferta.
 
-[warm, curious voice] Helena aplicou R$ 4.000 do décimo terceiro num CDB. Com CDI de 10% no período, rendeu R$ 440, sem custos. Quantos por cento do CDI o contrato paga?
+[warm, curious voice] Helena tem duas dívidas e quer montar um plano. Ligue cada bilhete ao nome do plano.
 
-[warm, curious voice] Ponha o CDI e ache a regra do contrato que dá esse ganho.
+[warm, curious voice] Veja para qual dívida o dinheiro vai primeiro em cada bilhete.
 
-[warm, curious voice] Ache que parte de R$ 4.000 são R$ 440. Depois compare com o CDI.
+[warm, curious voice] Maior taxa primeiro · Corta os juros mais caros. Menor dívida primeiro · Acaba logo com uma cobrança. Só o mínimo · A dívida quase não diminui.
 
-[warm, curious voice] R$ 440 são 11% de R$ 4.000. 11% são 110% dos 10% do CDI.
+[warm, curious voice] Helena deve R$ 2.000 no cartão, a 10% ao mês, e R$ 1.000 numa loja, a 2% ao mês. Ela paga R$ 1.100 por mês ao todo. Quem fica para depois aceita esperar, com juros.
 
-[warm, curious voice] Os R$ 4.000 do décimo terceiro de Helena renderam R$ 352, antes do imposto, num CDB que paga 110% do CDI. De quanto foi o CDI?
+[warm, curious voice] Some os juros do primeiro mês. Depois tire os R$ 1.100 na ordem de cada plano.
 
-[warm, curious voice] Fixe o contrato em 110%. Ajuste a referência até obter R$ 352.
+[warm, curious voice] R$ 580,72 menos R$ 383,85 dá R$ 196,87. O mesmo dinheiro evita mais juros na dívida de maior taxa.
 
-[warm, curious voice] Divida R$ 352 por R$ 4.000 para achar a taxa do contrato. Depois divida essa taxa por 1,10.
+[warm, curious voice] Com o cartão primeiro, os juros somam R$ 383,85. Com a loja primeiro, somam R$ 580,72. Quanto Helena economiza na melhor ordem?
 
-[warm, curious voice] 110% de 8% são 8,8%. Com essa taxa, R$ 4.000 rendem R$ 352, e não R$ 4.400.
+[warm, curious voice] R$ 196,87.
 
-[warm, curious voice] O anúncio diz 110% do CDI. O dinheiro vai render 110%?
+[warm, curious voice] R$ 964,57.
 
-[warm, curious voice] Sim, se a taxa for anual.
+[warm, curious voice] R$ 383,85.
 
-[warm, curious voice] Não. São 110% da taxa do CDI.
+[warm, curious voice] Os dois acabam no mês 4. O que muda é o total de juros.
 
-[warm, curious voice] Sim. O dinheiro mais que dobra.
+[warm, curious voice] Júlio deve R$ 5.000, a 8% ao mês, e R$ 800, a 1% ao mês. Ele recebeu R$ 800 e vai pagar uma parte das dívidas.
 
-[warm, curious voice] Com CDI de 8%, o modelo resulta em 8,8% sobre o capital.
+[warm, curious voice] Calcule os juros que os R$ 800 evitam em cada dívida.
 
-[warm, curious voice] O CDB da primeira aplicação de Helena paga 95% do CDI. Ela supõe CDI de 12% no período e aplica R$ 3.000.
+[warm, curious voice] R$ 56. R$ 64 menos R$ 8 dá R$ 56. Os R$ 8 são os juros que ele evitaria na dívida de 1%.
 
-[warm, curious voice] 95% de quê? Ache a taxa do cenário antes de olhar o capital.
+[warm, curious voice] Pagando a dívida de 8%, quanto de juros a mais Júlio evita por mês?
 
-[warm, curious voice] R$ 285. 95% de 10% são 9,5%. 9,5% de R$ 3.000 são R$ 285. Primeiro vem a taxa do contrato. Depois, o dinheiro.
+[warm, curious voice] R$ 64.
 
-[warm, curious voice] Se o CDI for de 10%, qual será o ganho na simulação?
+[warm, curious voice] R$ 56.
 
-[warm, curious voice] R$ 3.285.
-
-[warm, curious voice] R$ 285.
+[warm, curious voice] R$ 8.
 
 [warm, curious voice] A aplicação de Júlio tinha R$ 2.000 em janeiro, recebeu um depósito de R$ 600 e rendeu R$ 100, sem saídas. Com quanto terminou o ano?
 
@@ -5274,39 +5400,39 @@ Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga 
 
 [warm, curious voice] Ela deixa de existir.
 
-[warm, curious voice] Depois da fusão de dois bancos, Helena ficou com duas contas de mesmo saldo, no mesmo grupo de bancos. Juntas, elas passam R$ 110 mil do teto de R$ 250 mil do FGC. Quanto há em cada uma?
+[warm, curious voice] Helena juntou R$ 300.000 para a aposentadoria. O dinheiro rende 0,4% ao mês acima da inflação. Qual é a maior retirada por mês que não diminui a reserva?
 
-[warm, curious voice] Ache os dois saldos iguais que passam R$ 110 mil do teto.
+[warm, curious voice] Marque a reserva e procure a maior retirada que não diminui a reserva.
 
-[warm, curious voice] R$ 250 mil mais R$ 110 mil dá R$ 360 mil. A metade é R$ 180 mil. Bancos do mesmo grupo dividem um teto só.
+[warm, curious voice] Ache quanto a reserva rende em um mês.
 
-[warm, curious voice] Helena mudou um depósito de banco e ficou com R$ 450 mil em dois bancos de grupos diferentes. O FGC garante até R$ 250 mil por grupo, e R$ 50 mil do banco A ficam de fora. Quanto há em cada banco?
+[warm, curious voice] 0,4% de R$ 300.000 são R$ 1.200. Quem tira só o que a reserva rende não mexe nela.
 
-[warm, curious voice] Ache os dois saldos. Aplique o teto em cada grupo.
+[warm, curious voice] Agora Helena quer que os R$ 300.000 durem 20 anos ou mais. Eles rendem 0,4% ao mês acima da inflação. Qual é a maior retirada por mês que serve?
 
-[warm, curious voice] O que ficou de fora mostra quanto A passa do teto. O resto está em B.
+[warm, curious voice] Marque a reserva e procure a maior retirada que dura 20 anos ou mais.
 
-[warm, curious voice] No mesmo grupo vale um teto só. R$ 450 mil menos R$ 250 mil dá R$ 200 mil de fora.
+[warm, curious voice] Teste uma retirada e veja quanto tempo o dinheiro dura.
 
-[warm, curious voice] E se os dois bancos fossem do mesmo grupo? Quanto ficaria garantido?
+[warm, curious voice] R$ 300.000 dividido por R$ 1.800 dá quase 167 meses, ou cerca de 14 anos. O rendimento faz o dinheiro durar uns 9 anos a mais.
 
-[warm, curious voice] R$ 400 mil.
+[warm, curious voice] Se a reserva não rendesse nada, por quanto tempo pagaria R$ 1.800 por mês?
 
-[warm, curious voice] R$ 450 mil.
+[warm, curious voice] Cerca de 23 anos.
 
-[warm, curious voice] O que fica de fora é só do banco A. B tem menos que o teto do grupo dele.
+[warm, curious voice] Cerca de 14 anos.
 
-[warm, curious voice] Júlio tem R$ 140 mil elegíveis em cada um de dois bancos do mesmo grupo de bancos. Há folga global.
+[warm, curious voice] Cerca de 20 anos.
 
-[warm, curious voice] De que grupo é cada banco?
+[warm, curious voice] Dura 17 anos e 9 meses. Falta pouco mais de dois anos.
 
-[warm, curious voice] R$ 280 mil. 140 mais 140 dá 280. Cada grupo tem o próprio teto, e cada saldo fica abaixo dele.
+[warm, curious voice] Júlio tem uma reserva de R$ 240.000, que rende 0,4% ao mês acima da inflação. Ele gasta R$ 3.000 por mês e recebe R$ 1.800 do INSS.
 
-[warm, curious voice] E se fossem dois grupos independentes? Quanto ficaria dentro dos tetos?
+[warm, curious voice] R$ 240. R$ 1.200 menos R$ 960 dá R$ 240. A reserva diminui devagar e dura muitos anos.
 
-[warm, curious voice] R$ 140 mil.
+[warm, curious voice] Quanto a reserva diminui no primeiro mês?
 
-[warm, curious voice] R$ 280 mil.
+[warm, curious voice] R$ 960.
 
 [warm, curious voice] Helena anota os números do fundo imobiliário em que aplicou parte do 13º. Que critério combina com cada bilhete?
 
@@ -5444,43 +5570,39 @@ Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga 
 
 [warm, curious voice] 1,50%.
 
-[warm, curious voice] O FGC paga até R$ 1 milhão a Helena em quatro anos. De um novo crédito de R$ 250 mil, só R$ 100 mil ainda cabem nesse teto. Quanto ele já tinha pago?
+[warm, curious voice] Três negócios com MEI funcionaram o ano inteiro de 2025. Ligue cada faturamento ao que aconteceu.
 
-[warm, curious voice] Ponha o crédito novo e ache quanto já foi pago.
+[warm, curious voice] O limite é de R$ 81 mil. Com 20% a mais, chega a R$ 97,2 mil.
 
-[warm, curious voice] Tire do teto de R$ 1 milhão a parte que ainda cabe.
+[warm, curious voice] Dentro do limite · Continua no MEI. Até 20% acima · Deixa o MEI em janeiro. Mais de 20% acima · Perde o MEI desde o começo do ano.
 
-[warm, curious voice] R$ 1.000 mil menos R$ 100 mil dá R$ 900 mil. Só cabem R$ 100 mil até o fim dos quatro anos.
+[warm, curious voice] Helena e Júlio têm MEI. Em 2025, Helena faturou R$ 88 mil, e Júlio faturou R$ 110 mil. O limite era de R$ 81 mil no ano.
 
-[warm, curious voice] Em outra simulação, o FGC já tinha pago R$ 700 mil a Helena nos quatro anos. Um novo crédito foi pago inteiro, e ainda sobraram R$ 50 mil do teto de R$ 1 milhão. De quanto era o crédito?
+[warm, curious voice] Compare cada faturamento com R$ 81 mil e com R$ 97,2 mil.
 
-[warm, curious voice] Ponha o que já foi pago e ache o crédito que deixa essa sobra.
+[warm, curious voice] R$ 110 mil menos R$ 97,2 mil dá R$ 12,8 mil. Por isso, vale somar as vendas todo mês, e não só em dezembro.
 
-[warm, curious voice] Veja quanto cabia no teto. Depois tire o que sobrou.
+[warm, curious voice] Quanto Júlio passou da faixa de 20%?
 
-[warm, curious voice] 1.000 menos 700 dá 300. Cabem R$ 300 mil, mas só há R$ 250 mil a receber, que é também o teto do grupo.
+[warm, curious voice] R$ 29 mil.
 
-[warm, curious voice] Restam R$ 300 mil no teto global. Por que o FGC paga só R$ 250 mil?
+[warm, curious voice] R$ 12,8 mil.
 
-[warm, curious voice] O histórico foi apagado.
+[warm, curious voice] R$ 16,2 mil.
 
-[warm, curious voice] O crédito é só de R$ 250 mil.
+[warm, curious voice] Até 20% acima do limite, a mudança só vale no ano seguinte.
 
-[warm, curious voice] O período de quatro anos acabou.
+[warm, curious voice] Júlio abriu um MEI em 1º de julho de 2025 e faturou R$ 42 mil até dezembro. Para quem abre no meio do ano, o limite é de R$ 6.750 por mês de atividade.
 
-[warm, curious voice] Restavam R$ 300 mil, e sobraram R$ 50 mil depois do pagamento.
+[warm, curious voice] Acabou em janeiro de 2026. Júlio passou R$ 1.500, e 20% de R$ 40.500 são R$ 8.100. Ele ficou na primeira faixa.
 
-[warm, curious voice] No mesmo período de quatro anos, o FGC já pagou R$ 820 mil a Helena. Um novo crédito elegível chega ao teto ordinário de R$ 250 mil.
+[warm, curious voice] O que aconteceu com o MEI de Júlio?
 
-[warm, curious voice] Qual dos dois limites está mais apertado neste caso?
+[warm, curious voice] Acabou desde julho de 2025.
 
-[warm, curious voice] R$ 210 mil. 1.000 menos 790 dá 210. O espaço que resta é menor que o crédito, então ele é o limite que vale.
+[warm, curious voice] Continuou sem mudar nada.
 
-[warm, curious voice] Se o FGC já tivesse pago R$ 790 mil, quanto poderia pagar agora?
-
-[warm, curious voice] R$ 180 mil.
-
-[warm, curious voice] R$ 210 mil.
+[warm, curious voice] Acabou em janeiro de 2026.
 
 [warm, curious voice] Renda de Helena: R$ 4.500. Compromissos: R$ 3.300. Ela já tem R$ 600 para juntar R$ 3.600 de reserva em 8 meses, sem juros.
 
@@ -5512,45 +5634,41 @@ Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga 
 
 [warm, curious voice] R$ 467.
 
-[warm, curious voice] Júlio projeta R$ 8.000 da rescisão a 2% ao mês, com juros compostos, sem novos depósitos. Em que mês o saldo passa de R$ 10.000 pela primeira vez?
+[warm, curious voice] Helena compara planos de previdência privada. Ligue cada bilhete ao nome.
 
-[warm, curious voice] Ponha a taxa e ache o primeiro mês que passa desse valor.
+[warm, curious voice] Veja quando cada um paga imposto e sobre qual parte do dinheiro.
 
-[warm, curious voice] Com juros simples, seriam R$ 160 por mês. Avance os meses e veja onde os compostos passam antes.
+[warm, curious voice] PGBL · Desconto no imposto do ano. VGBL · Imposto só sobre o ganho. Tabela regressiva · O imposto cai com o tempo.
 
-[warm, curious voice] No mês 11, o saldo é R$ 9.946,99. No mês 12, chega a R$ 10.145,93. Com juros simples, ainda seriam R$ 9.920.
+[warm, curious voice] Dois planos receberam R$ 10.000 e chegaram a R$ 25.000. Depois de mais de dez anos, o imposto do resgate é de 10%.
 
-[warm, curious voice] R$ 12.000 do FGTS de Júlio ficam 9 meses rendendo juros compostos, sem novos depósitos. Entre as taxas da régua, qual é a menor que passa de R$ 13.600?
+[warm, curious voice] Ache o ganho. Depois calcule 10% da parte que paga imposto em cada plano.
 
-[warm, curious voice] Ponha os meses e ache a menor taxa que passa desse valor.
+[warm, curious voice] No simplificado, o depósito no PGBL não diminui o imposto. Com o VGBL, Júlio não perde nada agora e paga menos no resgate.
 
-[warm, curious voice] Teste uma taxa e olhe o saldo do mês 9. Se já passou, veja se uma menor também passa.
+[warm, curious voice] Júlio declara o imposto de renda pelo modelo simplificado. Qual plano combina com ele?
 
-[warm, curious voice] Nos juros compostos, os juros de um mês entram na base do mês seguinte. Em nove meses, isso soma R$ 100,68 a mais.
+[warm, curious voice] O PGBL, para ganhar o desconto.
 
-[warm, curious voice] De onde vêm os R$ 100,68 de diferença?
+[warm, curious voice] O VGBL, para pagar só sobre o ganho.
 
-[warm, curious voice] De uma taxa maior.
+[warm, curious voice] Tanto faz, porque o imposto é igual.
 
-[warm, curious voice] De um aporte extra.
+[warm, curious voice] O PGBL também diminuiu o imposto no ano do depósito.
 
-[warm, curious voice] De juros sobre juros.
+[warm, curious voice] Helena teve renda de R$ 100.000 no ano e usa o modelo completo. Ela depositou R$ 15.000 num PGBL. O desconto vai até 12% da renda.
 
-[warm, curious voice] No primeiro mês, os dois regimes calculam sobre os mesmos R$ 12.000.
+[warm, curious voice] Ache 12% da renda e compare com o depósito.
 
-[warm, curious voice] Júlio deixa R$ 4.000 da reserva a 0,8% ao mês, sem novos aportes, por dez meses.
+[warm, curious voice] R$ 3.300. 27,5% de R$ 12.000 são R$ 3.300. No resgate, o plano paga imposto sobre tudo, então parte da conta só fica para depois.
 
-[warm, curious voice] Em qual regime os juros do primeiro mês entram na base do segundo?
+[warm, curious voice] Helena paga 27,5% sobre essa parte da renda. Quanto o imposto dela diminui?
 
-[warm, curious voice] No fim do segundo mês. No primeiro mês, os juros são R$ 32 nas duas contas. Depois, só os compostos rendem também sobre esse valor.
+[warm, curious voice] R$ 3.300.
 
-[warm, curious voice] Quando aparece a primeira diferença entre os regimes?
+[warm, curious voice] R$ 4.125.
 
-[warm, curious voice] No fim do segundo mês.
-
-[warm, curious voice] No fim do primeiro mês.
-
-[warm, curious voice] Só no fim do prazo.
+[warm, curious voice] R$ 12.000.
 
 [warm, curious voice] No orçamento de uma família, a cesta fixa tem 60% em alimentos e o resto em transporte. O transporte caiu 5%, e a cesta ficou 4% mais cara. Quanto por cento os alimentos subiram?
 
@@ -5590,112 +5708,106 @@ Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga 
 
 [warm, curious voice] Alta de 6,4%.
 
-[warm, curious voice] Helena usa R$ 8.240 de entrada do carro no mês 4. A aplicação de R$ 8.000 rende 1% ao mês por 6 meses, mas o bloqueio só acaba 2 meses depois do uso. Em que mês o dinheiro é liberado?
+[warm, curious voice] A média de Helena no INSS é de R$ 4.000. Com 15 anos pagos, ela recebe 60% da média, e cada ano a mais soma 2%. Com quantos anos ela recebe R$ 3.200?
 
-[warm, curious voice] Ponha o mês do uso e ache o da liberação. A tela já desconta R$ 40 de tarifa e 20% de imposto sobre o ganho (de 181 a 360 dias).
+[warm, curious voice] Marque a média e procure os anos que levam a R$ 3.200.
 
-[warm, curious voice] A data vem antes do saldo. Conte os meses a partir do uso.
+[warm, curious voice] Descubra quantos por cento da média são R$ 3.200.
 
-[warm, curious voice] O uso é no mês 4, e o dinheiro só sai no mês 6. O saldo chega, mas dois meses tarde.
+[warm, curious voice] R$ 3.200 são 80% de R$ 4.000. Faltam 20% além dos 60%, e isso pede 10 anos a mais. São 25 anos pagos.
 
-[warm, curious voice] A entrada passou para R$ 12.800. A aplicação de R$ 12.000 rende 1,5% ao mês por 9 meses. O bloqueio acaba no mês 8, um mês antes do uso. Em que mês é o uso?
+[warm, curious voice] A média de Júlio é de R$ 5.000. Para homens, são 60% da média com 20 anos pagos, e cada ano a mais soma 2%. Com quantos anos ele recebe a média inteira?
 
-[warm, curious voice] Ponha o mês da liberação e ache o do uso. A tela já desconta R$ 40 de tarifa e 20% de imposto sobre o ganho (de 181 a 360 dias).
+[warm, curious voice] Marque a média e procure os anos que levam à média inteira.
 
-[warm, curious voice] A data vem antes do saldo. Conte os meses a partir da liberação.
+[warm, curious voice] Ache quanto falta para 100% e veja quantos anos somam isso.
 
-[warm, curious voice] A conta supõe que a instituição vai pagar. Antes de aplicar, é preciso ver quem emitiu e se há garantia.
+[warm, curious voice] 2% de R$ 5.000 são R$ 100. Esse aumento vale em todos os meses da aposentadoria.
 
-[warm, curious voice] O plano chega a R$ 13.336,54 no mês 9. O que ainda falta conferir?
+[warm, curious voice] Quanto cada ano a mais aumenta na aposentadoria de Júlio, por mês?
 
-[warm, curious voice] O risco de quem emitiu.
+[warm, curious voice] R$ 50.
 
-[warm, curious voice] O imposto e a tarifa.
+[warm, curious voice] R$ 100.
 
-[warm, curious voice] A data do resgate.
+[warm, curious voice] R$ 3.000.
 
-[warm, curious voice] O líquido de R$ 13.336,54 passa dos R$ 12.800, e a liberação no mês 8 vem antes do mês 9.
+[warm, curious voice] São 15 anos além dos 20. 60% mais 30% dá 90% da média.
 
-[warm, curious voice] Júlio precisa de R$ 5.000 no mês 10 para a entrada de uma moto. A projeção líquida é R$ 5.230 no mês 10, com resgate liberado a partir do mês 7.
+[warm, curious voice] A média de Helena é de R$ 4.000. Com 15 anos pagos, ela recebe R$ 2.400 do INSS. Com 25 anos, recebe R$ 3.200. Ela gasta R$ 3.500 por mês.
 
-[warm, curious voice] Compare o mês de liberação com o mês da entrada.
+[warm, curious voice] R$ 3.600. Faltam R$ 300 por mês, e 12 vezes R$ 300 dá R$ 3.600. Uma reserva própria completa a aposentadoria.
 
-[warm, curious voice] O dinheiro chegaria tarde. O valor cobre a meta, mas só sai dois meses depois. Ter o dinheiro não basta se ele está preso.
+[warm, curious voice] Com 25 anos pagos, quanto a reserva de Helena precisa cobrir em um ano?
 
-[warm, curious voice] E se o bloqueio fosse até o mês 12? Qual seria o problema?
+[warm, curious voice] R$ 3.600.
 
-[warm, curious voice] O rendimento seria zero.
+[warm, curious voice] R$ 13.200.
 
-[warm, curious voice] O dinheiro chegaria tarde.
+[warm, curious voice] O banco oferece a Júlio um novo consignado com troco. Ligue cada bilhete ao nome.
 
-[warm, curious voice] A meta mudaria de mês.
+[warm, curious voice] Um bilhete fala da dívida antiga, outro fala do tempo e outro fala do dinheiro que chega.
 
-[warm, curious voice] Para o casamento da irmã, Helena precisa de 1.600 g úteis de camarão limpo. A tem 750 g por R$ 48, perda de 10% e frete de R$ 16. B tem 1 kg por R$ 60, perda de 20% e frete de R$ 32. A compra é em uma loja só.
+[warm, curious voice] Saldo devedor · O que falta pagar hoje. Troco · O dinheiro que sobra na mão. Novo prazo · O tempo começa de novo.
 
-[warm, curious voice] Simule dois pedidos separados. Use o mínimo de pacotes inteiros em cada oferta.
+[warm, curious voice] Faltam 20 parcelas de R$ 300 no consignado de Júlio. O banco oferece um contrato novo, com 40 parcelas de R$ 300 e R$ 3.500 de troco.
 
-[warm, curious voice] Três pacotes de A custam R$ 160. Dois de B custam R$ 152. B poupa R$ 8.
+[warm, curious voice] Multiplique a parcela pelo número de meses em cada caminho.
 
-[warm, curious voice] A lista de convidados cresceu: Helena precisa de 2.200 g úteis. A tem 750 g por R$ 60, perda de 10% e frete de R$ 16. B tem 1 kg por R$ 64, perda de 20% e frete de R$ 32. A compra é em uma loja só.
+[warm, curious voice] As parcelas a mais somam R$ 6.000. R$ 6.000 menos R$ 3.500 dá R$ 2.500. Esse é o preço do troco.
 
-[warm, curious voice] R$ 256 menos R$ 16 dá R$ 240. R$ 240 menos R$ 224 dá R$ 16. B precisa de menos pacotes.
+[warm, curious voice] Quanto Júlio paga além dos R$ 3.500 que recebe?
 
-[warm, curious voice] E se o frete de A fosse grátis? Qual oferta, sozinha, custaria menos?
+[warm, curious voice] R$ 6.000.
 
-[warm, curious voice] A, por R$ 16.
+[warm, curious voice] R$ 2.500.
 
-[warm, curious voice] As duas empatariam.
+[warm, curious voice] R$ 8.500.
 
-[warm, curious voice] B, por R$ 16.
+[warm, curious voice] A parcela é a mesma, mas são 20 meses a mais.
 
-[warm, curious voice] Com os fretes, A custa R$ 256 e B, R$ 224.
+[warm, curious voice] Faltavam 12 parcelas de R$ 250 no consignado de Helena. Ela aceitou um contrato novo, com 36 parcelas de R$ 250, e recebeu R$ 3.900 de troco.
 
-[warm, curious voice] O escritório de Helena precisa de 4.000 g úteis de café. A rende 900 g por pacote de R$ 38, com frete de R$ 12. B rende 1.200 g por R$ 45, com frete de R$ 20. A compra é em uma loja só.
+[warm, curious voice] O total pago em cada empréstimo. Com o troco, Helena paga R$ 2.100 além do que recebeu. Pedir só o que precisa deixa a dívida menor.
 
-[warm, curious voice] Quantos pacotes inteiros cada pedido exige para chegar aos 4.000 g?
+[warm, curious voice] Helena só precisava de R$ 1.000 para consertar o carro. O que ela devia comparar antes?
 
-[warm, curious voice] A, por R$ 6. R$ 180 mais R$ 28 dá R$ 208. R$ 208 menos R$ 202 dá R$ 6. Só o frete mudou, e a escolha mudou junto.
+[warm, curious voice] O valor da parcela de cada mês.
 
-[warm, curious voice] Se o frete de B subir para R$ 28, qual oferta, sozinha, custa menos?
+[warm, curious voice] O troco oferecido por cada banco.
 
-[warm, curious voice] A, por R$ 6.
+[warm, curious voice] O total pago em cada empréstimo.
 
-[warm, curious voice] B, por R$ 2.
+[warm, curious voice] Helena quer se proteger de empréstimos feitos no nome dela. Ligue cada bilhete ao serviço.
 
-[warm, curious voice] A carteira de ações de Júlio, de R$ 6.000, sobe 10%. Depois cai e termina em R$ 6.270. De quanto por cento foi a queda?
+[warm, curious voice] Um serviço mostra, outro impede e outro desfaz.
 
-[warm, curious voice] Ponha a alta e ache a queda que chega ao valor final.
+[warm, curious voice] Registrato · Mostra as dívidas no seu nome. Bloqueio no Meu INSS · Impede consignado novo no benefício. Contestação no banco · Pede a anulação do contrato.
 
-[warm, curious voice] Ache o valor depois da alta. A queda se compara com ele.
+[warm, curious voice] Caíram R$ 3.000 na conta de Júlio, de um empréstimo que ele não pediu. Uma pessoa liga e pede que ele devolva o dinheiro por Pix.
 
-[warm, curious voice] A carteira foi a R$ 6.600 e perdeu R$ 330. Isso é 5% de R$ 6.600. No total, sobrou um ganho de 4,5%.
+[warm, curious voice] Siga o dinheiro. Depois veja o que acontece com a dívida.
 
-[warm, curious voice] O fundo de Júlio, de R$ 9.000, cai 10%. Depois disso, que alta traz o valor de volta a R$ 9.000?
+[warm, curious voice] O dinheiro separado volta para o banco quando o contrato é anulado. Júlio também guarda o número do atendimento e registra um boletim de ocorrência.
 
-[warm, curious voice] Ponha a queda e ache a alta que devolve o valor do começo.
+[warm, curious voice] O que Júlio faz com os R$ 3.000 enquanto o banco analisa o caso?
 
-[warm, curious voice] Ache quantos reais a queda tirou. Compare com o valor que ficou.
+[warm, curious voice] Gasta, porque o erro não foi dele.
 
-[warm, curious voice] A queda tirou R$ 900 de R$ 9.000. Os mesmos R$ 900 são cerca de 11,11% de R$ 8.100, a base nova.
+[warm, curious voice] Manda para a pessoa que ligou.
 
-[warm, curious voice] Por que a alta precisa ser maior que a queda?
+[warm, curious voice] Deixa separado, sem gastar.
 
-[warm, curious voice] Ela conta sobre um valor menor.
+[warm, curious voice] Quando o contrato é anulado, o dinheiro precisa voltar para o banco.
 
-[warm, curious voice] O fundo cobra uma taxa.
+[warm, curious voice] O relatório de Helena mostra três dívidas. São R$ 1.200 no cartão, R$ 8.000 do carro e R$ 5.000 num banco que ela não conhece.
 
-[warm, curious voice] A queda foi maior em reais.
+[warm, curious voice] Compare cada dívida do relatório com as que Helena conhece.
 
-[warm, curious voice] 10% de R$ 9.000 são R$ 900. 10% de R$ 8.100 são só R$ 810.
+[warm, curious voice] R$ 440. 4 vezes R$ 110 dá R$ 440. Ela também pede o fim dos descontos e guarda a resposta do banco.
 
-[warm, curious voice] A carteira de ações de Júlio, de R$ 8.000, sobe 25% e depois cai 10%.
+[warm, curious voice] O empréstimo falso já descontou 4 parcelas de R$ 110. Quanto Helena pede de volta?
 
-[warm, curious voice] A queda é calculada sobre os R$ 8.000 ou sobre o valor depois da alta?
+[warm, curious voice] R$ 110.
 
-[warm, curious voice] −6,25%. 1,25 vezes 0,75 dá 0,9375. 25% da alta e 25% da queda partem de valores diferentes, então não se anulam.
-
-[warm, curious voice] Se a queda fosse de 25%, qual seria o retorno no fim?
-
-[warm, curious voice] −25%.
-
-[warm, curious voice] −6,25%.
+[warm, curious voice] R$ 5.000.

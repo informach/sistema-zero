@@ -233,7 +233,7 @@ function announce(text) {
   node.innerText = text
 }
 function reportV(n) {
-  const lines = ['Matemática · Visionário · Avançado', games[game][0], bridges[game][0]]
+  const lines = [biblioteca.title, games[game][0], bridges[game][0]]
   if (n.strategy != null) lines.push('Estratégia escolhida · ' + strategyNames[n.strategy])
   if (n[0]) lines.push('Previsão\n' + n[0])
   for (const [j, x] of (n.tests || []).entries())

@@ -1802,7 +1802,7 @@
           "Agora está a ficha Plano B. Para trocar, toque na outra ficha.",
           "Voltei à ficha Plano A só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "No plano A, os juros dos quatro meses são R$ 24, R$ 18, R$ 12 e R$ 6. Qual plano custa menos no total?",
+        "ask": "Os juros do plano A são R$ 24, R$ 18, R$ 12 e R$ 6. Qual plano custa menos?",
         "proof": ["O plano A.", "O plano B.", "Os dois custam o mesmo."],
         "evidence": "A última parcela é igual à primeira. → Plano B. A primeira parcela é de R$ 324, e a última, de R$ 306. → Plano A.",
         "cue": "Some o empréstimo e os juros do plano A. Depois multiplique a parcela do plano B pelos meses.",
@@ -2660,7 +2660,7 @@
           "Agora está a ficha Depósito antigo. Para trocar, toque na outra ficha.",
           "Voltei à ficha Depósito novo só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "Um vídeo diz que a poupança paga sempre a mesma parcela, com qualquer Selic. Qual é o problema?",
+        "ask": "Um vídeo diz que a poupança rende igual com qualquer Selic. Qual é o problema?",
         "proof": [
           "A regra muda com a Selic e a data.",
           "A poupança só paga a TR.",
@@ -2668,11 +2668,7 @@
         ],
         "evidence": "Valor depositado em 2011 e mantido na conta. → Depósito antigo. Depósito feito este ano na mesma conta. → Depósito novo.",
         "cue": "Um depósito é de antes de maio de 2012 e o outro, de depois. Veja se os dois seguem a mesma regra.",
-        "forecast": [
-          "Um depósito de 2011 muda de regra se ficar na conta até hoje?",
-          "Muda",
-          "Não muda"
-        ],
+        "forecast": ["Um depósito de 2011 muda de regra com o tempo?", "Muda", "Não muda"],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
           "init": [-1, -1]
@@ -2820,7 +2816,7 @@
         ],
         "evidence": "Neste título, quem pede na terça à noite recebe na quarta. → Disponibilidade. O valor acompanha a Selic. → Remuneração.",
         "cue": "Neste título, quem pede na terça à noite recebe na quarta. Veja onde isso está escrito.",
-        "forecast": ["A taxa do título mostra em que dia o dinheiro cai na conta?", "Não", "Sim"],
+        "forecast": ["A taxa mostra quando o dinheiro cai na conta?", "Não", "Sim"],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
           "init": [-1, -1]
@@ -5324,11 +5320,7 @@
         ],
         "evidence": "Vale R$ 1.620. → Bicicleta. Vale R$ 1.280. → Celular.",
         "cue": "Compare com o valor do celular depois de 2 anos, não com o preço do novo.",
-        "forecast": [
-          "O celular perde R$ 400 no primeiro ano. No segundo ano, ele perde R$ 400 de novo?",
-          "Perde",
-          "Não perde"
-        ],
+        "forecast": ["O celular perde mais R$ 400 no segundo ano?", "Perde", "Não perde"],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
           "init": [-1, -1]
@@ -6081,11 +6073,7 @@
         "proof": ["13 meses.", "14 meses.", "17 meses."],
         "evidence": "Chega em 21 meses. → 2% ao mês. Chega em 41 meses. → 1% ao mês.",
         "cue": "Divida 0,176 por 0,0128. Depois pense no mês completo.",
-        "forecast": [
-          "Com R$ 2.000 no começo e meta de R$ 3.000, o prazo muda?",
-          "Muda",
-          "Não muda"
-        ],
+        "forecast": ["Com R$ 2.000 e meta de R$ 3.000, o prazo muda?", "Muda", "Não muda"],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
           "init": [-1, -1]

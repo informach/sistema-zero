@@ -2988,11 +2988,7 @@
         "proof": ["Credor, como antes.", "Sócio da empresa.", "Fiador da empresa."],
         "evidence": "Tem direito a receber juros e o valor de volta na data. → Credor. Fica com uma pequena parte do capital da empresa. → Sócio.",
         "cue": "Veja o que a pessoa tem depois da troca: uma dívida ou uma parte da empresa.",
-        "forecast": [
-          "Se a empresa der prejuízo, quem tem direito de receber primeiro?",
-          "Credor",
-          "Sócio"
-        ],
+        "forecast": ["Se der prejuízo, quem recebe primeiro?", "Credor", "Sócio"],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
           "init": [-1, -1]

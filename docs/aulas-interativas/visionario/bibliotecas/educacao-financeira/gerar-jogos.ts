@@ -13,6 +13,7 @@ import {
   visionarioIntermediateCatalogue,
 } from '../../../../../packages/core/src/activity-games/catalog-visionario'
 import { INTERACTIVE_CRITERION_RULE_REF } from '../../../../../packages/core/src/activity-library/criteria'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { ActivityManifestSchema } from '../../../../../packages/core/src/activity-manifests'
 import advancedPractice from '../../../../../packages/member-shell/src/components/activity-library/games/construtor-financeira/visionario-avancado-pratica.json'
 import practice from '../../../../../packages/member-shell/src/components/activity-library/games/construtor-financeira/visionario-pratica.json'
@@ -309,6 +310,7 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
       description:
         '48 atividades para investigar escolhas financeiras. Três estrelas por atividade, com demonstrações, caderno e comparação de resultados.',
       curriculumFramework: null,
+      learner: libraryLearnerName(slug),
     },
     activities,
   })

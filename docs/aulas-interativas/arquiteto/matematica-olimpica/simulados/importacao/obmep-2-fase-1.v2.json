@@ -8,7 +8,12 @@
     "slug": "avaliacao-obmep-2-fase-1",
     "title": "Avaliação reservada · OBMEP 2 · 1ª fase",
     "description": "Simulado autoral no formato da prova OBMEP 2 · 1ª fase: 20 questões com figura, em 4 trechos com pausa, plano da prova, duas voltas e leitura pelo Zappy. A correção traz dois caminhos, o que cada engano indica e um \"E se…?\". Não é prova oficial nem tem nota de corte.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Simulado da OBMEP nível 2 · 1ª fase",
+      "invitation": "20 questões, com pausa quando você quiser e a correção no final.",
+      "label": "Simulado · 8º e 9º anos"
+    }
   },
   "activities": [
     {

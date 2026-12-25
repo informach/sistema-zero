@@ -8,7 +8,12 @@
     "slug": "computacao-inventor-avancado",
     "title": "Computação • Inventor • Avançado",
     "description": "Horta em Rede para 11 e 12 anos. Programe a chuva e a rega, transmita mensagens, investigue o destino dos sensores e produza um boletim acessível.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Horta em Rede",
+      "invitation": "Programe a chuva, leia o sensor e publique o boletim da horta.",
+      "label": "Computação · 3 de 3"
+    }
   },
   "activities": [
     {

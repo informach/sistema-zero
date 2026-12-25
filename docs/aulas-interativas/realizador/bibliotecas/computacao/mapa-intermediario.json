@@ -27,9 +27,9 @@
       "titulo": "Previsão sob revisão",
       "bncc": ["EM13CO10", "EM13CO11"],
       "evidencias": [
-        "Ordenar as ações de Previsão sob revisão e justificar a dependência.",
-        "A palavra “atrasou” apareceu em 20 mensagens marcadas. Chegam 10 mensagens novas com essa palavra. Seguindo os exemplos, quantas a IA espera que sejam reclamação?",
-        "Justificar uma decisão no novo cenário. Uma IA de texto fez este cartaz. O texto está claro. O que fazer antes de publicar?"
+        "Marcar exemplos para uma IA aprender.",
+        "Prever o que a IA faz a partir dos exemplos e dizer onde ela falha.",
+        "Conferir na fonte um texto feito por IA."
       ]
     },
     {
@@ -57,9 +57,39 @@
       "titulo": "Créditos em dia",
       "bncc": ["EM13CO22", "EM13CO26"],
       "evidencias": [
-        "Ordenar as ações de Créditos em dia e justificar a dependência.",
-        "Dos 9 arquivos, 4 estão liberados e 2 receberam autorização hoje. Quantos precisam ser trocados?",
-        "Justificar uma decisão no novo cenário. A licença da música não deixa mudar a gravação, e a montagem precisa de um remix. O que fazer?"
+        "Decidir se cada arquivo pode ser usado, pela licença.",
+        "Escrever um crédito com obra, autoria e licença.",
+        "Trocar uma obra por outra com a licença adequada."
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-intermediario-profissoes",
+      "titulo": "Um dia de trabalho",
+      "bncc": ["EM13CO09"],
+      "evidencias": [
+        "Ligar tarefas de três profissões às ferramentas digitais.",
+        "Separar o que a ferramenta faz do que a pessoa decide.",
+        "Ler em uma tabela como uma tecnologia mudou o trabalho."
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-intermediario-aviso",
+      "titulo": "Meu aviso no ar",
+      "bncc": ["EM13CO21", "EM13CO22"],
+      "evidencias": [
+        "Escrever um aviso com título, data, hora e fonte.",
+        "Escrever o texto alternativo com a informação da imagem.",
+        "Adaptar o mesmo conteúdo a mídias diferentes."
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-intermediario-sono",
+      "titulo": "Quatro semanas de celular",
+      "bncc": ["EM13CO24"],
+      "evidencias": [
+        "Achar em uma tabela quando duas medidas mudam juntas.",
+        "Ligar efeitos do uso de telas a cuidados possíveis.",
+        "Separar o que os dados mostram do que eles não provam."
       ]
     }
   ]

@@ -281,7 +281,7 @@ class Livro:
                 p.paragraph_format.tab_stops.add_tab_stop(Cm(LARGURA), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.LINES)
         jogo = self.d['jogos'][n - 1]
         self.vao(3)
-        self.faixa(f'Quer treinar mais? Na biblioteca de Matemática, abra o jogo {n}, **{jogo}**' + ('' if jogo[-1] in '?!' else '.'), clara, tam=11, depois=0)
+        self.faixa(f'Quer mais? Na biblioteca A Floresta dos Números, abra o jogo {n}, **{jogo}**' + ('' if jogo[-1] in '?!' else '.'), clara, tam=11, depois=0)
 
     def verso_do_adulto(self, a, n, forte, clara):
         sobra = self.folga.get(len(self.trechos), 0)

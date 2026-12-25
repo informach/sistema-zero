@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-visionario-avancado",
     "title": "Educação financeira • Visionário • Avançado",
     "description": "48 atividades para investigar escolhas financeiras. Três estrelas por atividade, com demonstrações, caderno e comparação de resultados.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Jogo Longo",
+      "invitation": "Começar cedo, esperar ou vender? Teste decisões que só aparecem anos depois.",
+      "label": "Educação financeira · 3 de 3"
+    }
   },
   "activities": [
     {
@@ -2952,12 +2957,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "A dívida diminui a cada mês, e os juros diminuem junto. A parte que abate a dívida é que cresce.",
+                      "detail": "A dívida cai todo mês, e os juros caem junto.",
                       "prediction": "Não",
                       "accepted": [[1, 0]],
                       "reason": 0,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "Plano A: R$ 1.200 mais R$ 60 dá R$ 1.260. Plano B: 4 vezes R$ 315,15 dá R$ 1.260,60. Quem abate a dívida mais cedo paga menos juros. No contrato, eles se chamam SAC e Price."
+                      "lesson": "No A, R$ 1.200 mais R$ 60 dá R$ 1.260. No B, são R$ 1.260,60. Quem abate antes paga menos. No contrato, A é SAC e B é Price."
                     }
                   }
                 },
@@ -6210,7 +6215,7 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Esse número pode ser do golpista. O contato certo está na página oficial do banco.",
+                      "detail": "O número pode ser do golpista. O certo está na página do banco.",
                       "prediction": "Não serve",
                       "accepted": [[0, 1]],
                       "reason": 1,
@@ -9681,7 +9686,7 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Nos dois casos, o dinheiro cresce 50%. O prazo depende do fator, e não do valor do começo.",
+                      "detail": "Nos dois casos, o dinheiro cresce 50%. O prazo é igual.",
                       "prediction": "Não muda",
                       "accepted": [[1, 0]],
                       "reason": 1,

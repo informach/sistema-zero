@@ -125,7 +125,7 @@ test('Bilhetes, fichas em linhas e relatórios têm caso próprio, sem repetir o
       for (const item of (m.visual.items ?? []) as string[])
         if (frases.has(item)) repetidos.push(`${g + 1}.${r + 1}: ${item}`)
     }
-  expect(texto).toBe(96)
+  expect(texto).toBe(100)
   expect(repetidos).toEqual([])
 })
 
@@ -174,7 +174,7 @@ test('Os gabaritos seguem a regra da lição e da previsão', () => {
 
 // Os laboratórios usam as calculadoras do Arquiteto com o dinheiro na escala do jogo
 // (realizador-laboratorios.ts; registro jogos_laboratorios_intermediario_20261222.ts). O enunciado é sempre
-// próprio e os números só repetem os do Arquiteto nos jogos de SEM_ESCALA (FGC, percentuais, meses e peças).
+// próprio e os números só repetem os do Arquiteto nos jogos de SEM_ESCALA (percentuais, meses, peças e contas próprias).
 const numeros = (t: string) => [...t.matchAll(/\d[\d.]*(?:,\d+)?/g)].map((m) => m[0]).sort()
 test('Os laboratórios têm enunciado próprio e o dinheiro numa escala própria', () => {
   const repetidos: string[] = [],
@@ -202,7 +202,8 @@ test('Os laboratórios têm enunciado próprio e o dinheiro numa escala própria
       }
     })
   })
-  expect(laboratorios).toBe(48)
+  // Em 25/12/2026, o 31 ganhou laboratório e o 44, o 45 e o 47 deixaram de ter (jogos próprios).
+  expect(laboratorios).toBe(44)
   expect(repetidos).toEqual([])
   expect(mesmosNumeros).toEqual([])
   // Só jogos de laboratório na tabela, e nenhum jogo nas duas listas.

@@ -1,3 +1,4 @@
+import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import { M, mil, num, pct } from './arquiteto-intermediario-calculos'
 import { EXPERIMENTOS_VI, GRAFICOS_VI, OUTROS_TESTES_VI } from './visionario-intermediario-casos'
 import defaultPractice from './visionario-pratica.json'
@@ -610,12 +611,12 @@ export function mountNotebook({
   })
   const xclose = () => btn('close', ico('X'), 'cross', title('Fechar'))
   function finder() {
-    // Os temas do Realizador e os do Visionário, que tem jogos próprios desde 25/12/2026.
+    // O Realizador e o Visionário têm jogos próprios (25/12/2026), então cada um tem a sua lista de temas.
     const temas = adult
       ? {
           variavel: [23, 24, 38, 39, 40, 48],
-          // no Realizador, o jogo 37 compara dívidas: é finança básica
-          fixa: [15, 16, 17, 18, 19, 20, 21, 22, 30, 31, 32, 33, 34, 35, 36, 41, 42, 46],
+          // no Realizador, os jogos 31, 37 e 42 falam de dívida e de rescisão: são finanças básicas
+          fixa: [15, 16, 17, 18, 19, 20, 21, 22, 30, 32, 33, 34, 35, 36, 41],
         }
       : {
           variavel: [23, 24, 38, 39],
@@ -1278,8 +1279,8 @@ export function mountNotebook({
       'caderno-visionario-intermediario',
       [
         adult
-          ? 'Educação Financeira · Realizador · Intermediário'
-          : 'Educação Financeira · Visionário · Intermediário',
+          ? libraryLearnerName('educacao-financeira-realizador-intermediario').title
+          : libraryLearnerName('educacao-financeira-visionario-intermediario').title,
         ...recordKeys().map((k) => proofV(book.entries[k], k)),
       ].join('\n\n'),
     )

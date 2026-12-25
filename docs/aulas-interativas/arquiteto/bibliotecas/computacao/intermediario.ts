@@ -6,6 +6,7 @@ import {
   evidence,
   games,
 } from '../../../../../packages/community-kids/public/computacao-arquiteto/intermediario/roteiro.json'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { diagnoseActivityDraft } from '../../../../../packages/core/src/activity-library/publication-readiness'
 import {
   ActivityManifestSchema,
@@ -321,6 +322,7 @@ const manifest = ActivityManifestSchema.parse({
     description:
       'Estúdio em Rede para 13 e 14 anos. Programe a entrada, ordene reservas, simule uma rede e crie uma campanha com fontes e créditos.',
     curriculumFramework: 'BNCC',
+    learner: libraryLearnerName(key),
   },
   activities: games.map((game, i) => {
     const [slug, primaryArea, goal] = temas[i]!

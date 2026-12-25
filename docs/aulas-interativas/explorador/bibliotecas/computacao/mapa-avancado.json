@@ -77,6 +77,18 @@
         "Escolhe as tarefas que fazem parte do show e deixa as outras de fora.",
         "Testa o plano, encontra a parte que falhou e refaz só essa parte."
       ]
+    },
+    {
+      "numero": 7,
+      "atividade": "computacao-explorador-avancado-ajudante",
+      "titulo": "O ajudante sugeriu",
+      "bncc": ["EF03CO01"],
+      "rodadas": ["Igual ao pedido?", "Qual figura serve?", "Monte o pedido"],
+      "evidencias": [
+        "Compara a figura com o pedido e responde sim ou não sobre a ave e sobre a fruta.",
+        "Escolhe, entre três figuras, a que tem a ave e a fruta do pedido.",
+        "Monta o pedido a partir da história e diz que parte da figura não serve."
+      ]
     }
   ]
 }

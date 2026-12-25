@@ -324,7 +324,8 @@
   "why": [
     [
       "Um título com letras falhou. Qual teste verifica se há conteúdo sem exigir um número?",
-      "Com a sua regra, duas vagas e meia passam. Escolha a instrução que verifica se o valor é inteiro."
+      "Com a sua regra, duas vagas e meia passam. Escolha a instrução que verifica se o valor é inteiro.",
+      "A sua regra confere se é número e se fica entre 1 e 6. E 2,5 passa nas duas perguntas. O que mais uma contagem de vagas precisa ser?"
     ],
     [
       "O grupo de oito ainda foi recusado. Veja a capacidade gerada na linha nova.",
@@ -366,7 +367,8 @@
     [
       "O sensor parou de medir. A umidade passou a ser desconhecida. Evite regar sem saber a umidade.",
       "A bomba voltou a ligar na segunda leitura ausente. Tempo decorrido não é sinal recuperado.",
-      "A última leitura é de antes da falha. A terra pode já estar encharcada, e a bomba continuaria ligada."
+      "A última leitura é de antes da falha. A terra pode já estar encharcada, e a bomba continuaria ligada.",
+      "O sinal voltou com 60%, e a bomba ligou sem olhar o número. A partir de 55%, a terra já tem água."
     ],
     [
       "A análise não tem um robô para testar. Veja qual entrega precisa vir antes.",
@@ -393,7 +395,8 @@
     [
       "Sem sinal, a bomba parou no teste. Que defeito mostra um número baixo o tempo todo?",
       "Sem energia, a bomba nem gira. Que defeito deixa a bomba ligada?",
-      "Um teste cobre um defeito só. O que ainda não foi testado?"
+      "Um teste cobre um defeito só. O que ainda não foi testado?",
+      "A sonda sem sinal você acabou de testar, e a bomba parou. Que defeito ainda não passou por teste?"
     ],
     [
       "O custo ultrapassa o orçamento. Reduza a quantidade e mantenha a vistoria.",

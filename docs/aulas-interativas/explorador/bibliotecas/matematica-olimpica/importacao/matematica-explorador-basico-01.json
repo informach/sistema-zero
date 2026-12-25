@@ -8,7 +8,12 @@
     "slug": "matematica-explorador-basico",
     "title": "Matemática · Explorador · Básico",
     "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "A Floresta dos Números",
+      "invitation": "Abra a loja de figurinhas, guie o robô e descubra os pesos escondidos.",
+      "label": "Matemática · 1 de 3"
+    }
   },
   "activities": [
     {

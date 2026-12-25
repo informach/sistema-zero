@@ -8,7 +8,12 @@
     "slug": "missao-saber-laboratorios-visionario",
     "title": "Missão Saber · Laboratórios · Visionário",
     "description": "Investigações de matemática com dois casos, previsão, montagens, observação e explicação. Anos e faixas seguem os vínculos da fonte e precisam de revisão editorial antes de publicar.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Laboratório das Grandes Ideias",
+      "invitation": "Uma hipótese, dois casos e a sua explicação para o que se repete.",
+      "label": "Matemática · laboratório"
+    }
   },
   "activities": [
     {

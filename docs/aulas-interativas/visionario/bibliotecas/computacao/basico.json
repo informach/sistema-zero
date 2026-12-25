@@ -8,7 +8,12 @@
     "slug": "computacao-visionario-basico",
     "title": "Computação • Visionário • Básico",
     "description": "Festival em Dados para 15 a 17 anos. Modele uma fila, teste programas, confronte fontes e produza um infográfico sobre o festival.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Festival em Dados",
+      "invitation": "Preveja a fila, confira a segunda fonte e desenhe o sistema em uma página.",
+      "label": "Computação · 1 de 3"
+    }
   },
   "activities": [
     {

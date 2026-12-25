@@ -8,7 +8,12 @@
     "slug": "computacao-arquiteto-basico",
     "title": "Computação • Arquiteto • Básico",
     "description": "Festival em Código para 13 e 14 anos. Programe reservas, teste regras, proteja os dados da turma e negocie horários.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Festival em Código",
+      "invitation": "Faça a fila andar, trate um alerta inesperado e decida para que serve cada dado.",
+      "label": "Computação · 1 de 3"
+    }
   },
   "activities": [
     {

@@ -16,6 +16,7 @@ import {
   vilaPasso,
   vilaSegredo,
 } from '@sistemazero/core/activity-games/vila-recados'
+import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import { advancedStyles } from './advanced-styles'
 import figures from './art.json'
 import I from './icons.json'
@@ -216,8 +217,13 @@ export function mountVila(element, host) {
       button('hear', I.Volume2 + '<span>Ouvir</span>', 'yellow top', 'Ouvir de novo')
     )
   }
+  /** O nome que a criança lê neste mapa; a Vila das Moedas é o lugar dos três. */
+  const nome = libraryLearnerName(
+    'educacao-financeira-explorador-' +
+      (advanced ? 'avancado' : guided ? 'intermediario' : 'basico'),
+  )
   function header() {
-    return `<header>${view === 'map' ? `${button('map', I.ArrowLeft, 'white back', host.exitLabel ?? 'Voltar às bibliotecas')}<div class="brand">${art('coin', 58)}<div><h1>Vila das Moedas</h1><small>Educação Financeira · Explorador · Nível ${advanced ? 'avançado' : guided ? 'intermediário' : 'básico'}</small></div></div><div class="spacer"></div>${meter()}` : `${button('map', I.ArrowLeft, 'white back', 'Voltar ao mapa')}<div class="brand gamebrand"><span>${art(g.icon, 46)}</span><div><h1>${g.title}</h1><small>Explorador · Nível ${advanced ? 'avançado' : guided ? 'intermediário' : 'básico'}</small></div></div><nav aria-label="Rodadas">${list(3, (i) => button('round:' + i, passed(id, i) ? star : i + 1, (i === level ? 'here ' : '') + (passed(id, i) ? 'done' : ''), 'Rodada ' + (i + 1) + ' · ' + roundNames[i], i === level ? 'aria-current="step"' : ''))}</nav>`}${controls()}</header>`
+    return `<header>${view === 'map' ? `${button('map', I.ArrowLeft, 'white back', host.exitLabel ?? 'Voltar às bibliotecas')}<div class="brand">${art('coin', 58)}<div><h1>${nome.title}</h1><small>Vila das Moedas · ${nome.label.split(' · ')[1]}</small></div></div><div class="spacer"></div>${meter()}` : `${button('map', I.ArrowLeft, 'white back', 'Voltar ao mapa')}<div class="brand gamebrand"><span>${art(g.icon, 46)}</span><div><h1>${g.title}</h1><small>${nome.title}</small></div></div><nav aria-label="Rodadas">${list(3, (i) => button('round:' + i, passed(id, i) ? star : i + 1, (i === level ? 'here ' : '') + (passed(id, i) ? 'done' : ''), 'Rodada ' + (i + 1) + ' · ' + roundNames[i], i === level ? 'aria-current="step"' : ''))}</nav>`}${controls()}</header>`
   }
   /**
    * A pergunta fica no alto do balão o tempo todo, com o que já foi feito (✓) logo acima. O recado

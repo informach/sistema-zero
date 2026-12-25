@@ -8,7 +8,12 @@
     "slug": "computacao-construtor-avancado",
     "title": "Computação • Construtor • Avançado",
     "description": "Feira em Cena para 9 e 10 anos. Programe um mosaico, organize a recepção, compare fontes e crie um guia acessível.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "A Feira em Cena",
+      "invitation": "O público chegou! Cuide do atendimento, desfaça um boato e apresente o trabalho.",
+      "label": "Computação · 3 de 3"
+    }
   },
   "activities": [
     {

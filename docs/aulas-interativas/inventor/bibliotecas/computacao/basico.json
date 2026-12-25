@@ -8,7 +8,12 @@
     "slug": "computacao-inventor-basico",
     "title": "Computação • Inventor • Básico",
     "description": "Rali Lunar para 11 e 12 anos. Programe e depure um placar, reconstrua uma foto enviada em pacotes e teste ideias com colegas simulados.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Rali Lunar",
+      "invitation": "Um placar confiável, uma foto em pacotes e uma equipe que precisa se entender.",
+      "label": "Computação · 1 de 3"
+    }
   },
   "activities": [
     {

@@ -648,7 +648,11 @@ function map() {
     back() +
     '<div class="brand">' +
     art(computer) +
-    '<div><h1>Vila dos Comandos</h1><small>Computação · Explorador · Básico</small></div></div><div class="space"></div><div class="meter">' +
+    '<div><h1>' +
+    roteiro.title +
+    '</h1><small>' +
+    roteiro.label +
+    '</small></div></div><div class="space"></div><div class="meter">' +
     star(true) +
     total() +
     ' <small>/ 18</small></div>' +
@@ -910,7 +914,9 @@ function render() {
     stars(r + (won ? 1 : 0), !won) +
     '<div class="heading"><h1>' +
     game().title +
-    '</h1><small>Computação · Explorador · Básico</small></div><div class="space"></div>' +
+    '</h1><small>' +
+    roteiro.title +
+    '</small></div><div class="space"></div>' +
     btn(
       'hint',
       'Dica',

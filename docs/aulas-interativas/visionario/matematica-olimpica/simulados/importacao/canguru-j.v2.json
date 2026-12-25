@@ -8,7 +8,12 @@
     "slug": "avaliacao-canguru-j",
     "title": "Avaliação reservada · Canguru J · 1º–2º EM",
     "description": "Simulado autoral no formato do Canguru J · 1º e 2º anos, na linguagem do Visionário: 30 questões em 3 blocos, com figura, folha de consulta, estimativa antes da conta, plano da prova e do dia, duas voltas e leitura pelo Zappy. Os pontos e o desconto do Canguru ficam só no relatório. Não é prova oficial nem tem nota de corte.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Simulado do Canguru J",
+      "invitation": "30 questões, com pausa quando você quiser e a correção no final.",
+      "label": "Simulado · 1º e 2º anos do Ensino Médio"
+    }
   },
   "activities": [
     {

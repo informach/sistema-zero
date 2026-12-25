@@ -8,7 +8,12 @@
     "slug": "matematica-faisca-intermediario",
     "title": "Matemática · Faísca · Intermediário",
     "description": "13 jogos para 5 e 6 anos que juntam duas condições: contar de dois em dois, trocas, padrões longe da vista, espelho, caminhos com paradas, medidas, dias da semana, pistas, chance e combinações. A terceira rodada é um cartão de desafio com três alternativas, lidas pelo Zappy.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "A Ilha das Surpresas",
+      "invitation": "Tem trem, ônibus e uma borboleta no espelho. O que será que falta?",
+      "label": "Matemática · 2 de 3"
+    }
   },
   "activities": [
     {

@@ -1,3 +1,8 @@
+import type { LibraryLearnerPresentation } from '@sistemazero/core/activity-library'
+import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
+
+const semAcento = (texto: string) => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+
 export const levelNames = {
   basico: 'Básico',
   intermediario: 'Intermediário',
@@ -51,6 +56,13 @@ export function mathBand(level: keyof typeof levelNames) {
   if (level.startsWith('visionario-')) return 'Visionário'
   if (level.startsWith('arquiteto-')) return 'Arquiteto'
   return level.startsWith('inventor') ? 'Inventor' : 'Construtor'
+}
+/** O nome que a criança lê neste mapa, com a matéria e a ordem ("Matemática · 1 de 3"). */
+export function mathLibraryName(level: keyof typeof levelNames): LibraryLearnerPresentation {
+  const slug = `matematica-${semAcento(mathBand(level))}-${semAcento(levelNames[level])}`
+  const nome = libraryLearnerName(slug)
+  if (!nome) throw new Error(`Biblioteca sem nome para a criança: ${slug}`)
+  return nome
 }
 // Intermediário e Avançado do Visionário compartilham o desenho da oficina.
 // Mantemos o endereço do Intermediário para os navegadores que já carregaram o mapa.
@@ -111,14 +123,19 @@ export async function gameDocument(signal: AbortSignal, level: keyof typeof leve
     asset('comum.js'),
     band === 'Realizador' ? [] : Promise.all(['thinking', 'speaking', 'celebrating'].map(mascot)),
   ])
-  const code = [`const pics=${JSON.stringify(images)};`, map, draw, play, examples, comum].join(
-    '\n;\n',
-  )
+  const biblioteca = mathLibraryName(level)
+  const code = [
+    `const pics=${JSON.stringify(images)},biblioteca=${JSON.stringify(biblioteca)};`,
+    map,
+    draw,
+    play,
+    examples,
+    comum,
+  ].join('\n;\n')
   return html
-    .replaceAll('Construtor', band)
+    .replaceAll('<!-- NOME -->', biblioteca.title)
     .replaceAll('Para o adulto', band === 'Visionário' ? 'Revisar o plano' : 'Para o adulto')
     .replace('data-band="construtor"', `data-band="${theme}"`)
-    .replaceAll('Básico', levelNames[level])
     .replace(
       '<!-- ESTILOS -->',
       () => `<style>${css}${inventorCss}${sharedCss}${panelsCss}${extra}</style>`,

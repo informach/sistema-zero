@@ -1836,7 +1836,7 @@
 
 [warm, curious voice] Depósito feito este ano na mesma conta.
 
-[warm, curious voice] Um depósito de 2011 muda de regra se ficar na conta até hoje?
+[warm, curious voice] Um depósito de 2011 muda de regra com o tempo?
 
 [warm, curious voice] Muda
 
@@ -1900,7 +1900,7 @@
 
 [warm, curious voice] O valor acompanha a Selic.
 
-[warm, curious voice] A taxa do título mostra em que dia o dinheiro cai na conta?
+[warm, curious voice] A taxa mostra quando o dinheiro cai na conta?
 
 [warm, curious voice] Neste título, quem pede na terça à noite recebe na quarta. → Disponibilidade. O valor acompanha a Selic. → Remuneração.
 
@@ -2942,7 +2942,7 @@
 
 [warm, curious voice] Vale R$ 1.280.
 
-[warm, curious voice] O celular perde R$ 400 no primeiro ano. No segundo ano, ele perde R$ 400 de novo?
+[warm, curious voice] O celular perde mais R$ 400 no segundo ano?
 
 [warm, curious voice] Perde
 
@@ -3274,7 +3274,7 @@
 
 [warm, curious voice] Chega em 41 meses.
 
-[warm, curious voice] Com R$ 2.000 no começo e meta de R$ 3.000, o prazo muda?
+[warm, curious voice] Com R$ 2.000 e meta de R$ 3.000, o prazo muda?
 
 [warm, curious voice] Chega em 21 meses. → 2% ao mês. Chega em 41 meses. → 1% ao mês.
 
@@ -4130,9 +4130,9 @@
 
 [warm, curious voice] No plano que abate sempre o mesmo valor, os juros caem todo mês.
 
-[warm, curious voice] Plano A: R$ 1.200 mais R$ 60 dá R$ 1.260. Plano B: 4 vezes R$ 315,15 dá R$ 1.260,60. Quem abate a dívida mais cedo paga menos juros. No contrato, eles se chamam SAC e Price.
+[warm, curious voice] No A, R$ 1.200 mais R$ 60 dá R$ 1.260. No B, são R$ 1.260,60. Quem abate antes paga menos. No contrato, A é SAC e B é Price.
 
-[warm, curious voice] No plano A, os juros dos quatro meses são R$ 24, R$ 18, R$ 12 e R$ 6. Qual plano custa menos no total?
+[warm, curious voice] Os juros do plano A são R$ 24, R$ 18, R$ 12 e R$ 6. Qual plano custa menos?
 
 [warm, curious voice] O plano A.
 
@@ -4140,7 +4140,7 @@
 
 [warm, curious voice] Os dois custam o mesmo.
 
-[warm, curious voice] A dívida diminui a cada mês, e os juros diminuem junto. A parte que abate a dívida é que cresce.
+[warm, curious voice] A dívida cai todo mês, e os juros caem junto.
 
 [warm, curious voice] No plano com amortização fixa, a dívida de R$ 1.200 cai R$ 300 por mês. Os juros são de 2% ao mês.
 
@@ -4338,7 +4338,7 @@
 
 [warm, curious voice] Os depósitos até 03/05/2012 recebem 0,5% ao mês. Os novos recebem isso só com a Selic acima de 8,5% ao ano. Até 8,5%, recebem 70% da Selic. Nos dois, soma-se a TR.
 
-[warm, curious voice] Um vídeo diz que a poupança paga sempre a mesma parcela, com qualquer Selic. Qual é o problema?
+[warm, curious voice] Um vídeo diz que a poupança rende igual com qualquer Selic. Qual é o problema?
 
 [warm, curious voice] A regra muda com a Selic e a data.
 
@@ -4618,7 +4618,7 @@
 
 [warm, curious voice] Perguntar quem é e esperar.
 
-[warm, curious voice] Esse número pode ser do golpista. O contato certo está na página oficial do banco.
+[warm, curious voice] O número pode ser do golpista. O certo está na página do banco.
 
 [warm, curious voice] Uma mensagem para Debinha promete lucro garantido, pede segredo e um código de acesso. Ela traz o logotipo do banco.
 
@@ -5130,7 +5130,7 @@
 
 [warm, curious voice] 17 meses.
 
-[warm, curious voice] Nos dois casos, o dinheiro cresce 50%. O prazo depende do fator, e não do valor do começo.
+[warm, curious voice] Nos dois casos, o dinheiro cresce 50%. O prazo é igual.
 
 [warm, curious voice] Uma dívida de R$ 1.000 cresce 10% ao mês, e ninguém paga nada.
 

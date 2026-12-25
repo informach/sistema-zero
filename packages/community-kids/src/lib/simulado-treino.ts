@@ -127,15 +127,15 @@ type AcervoDoMapa = Readonly<{
   ehItem: (item: ItemDoAcervo) => boolean
   ehAcervo: (itens: readonly ItemDoAcervo[]) => boolean
 }>
-type Catalogo = readonly { id: string; atividade: string }[]
+type Catalogo = readonly { id: string }[]
 
 /** O maior acervo de um nível tem 270 atividades (14 páginas de 20); folga para mudanças. */
 const PAGINAS_DE_MATEMATICA = 16
 
-/** O acervo que o mapa reconhece: todas as atividades do catálogo, pelo id e pelo título. */
+/** O acervo que o mapa reconhece: todas as atividades do catálogo, pela identidade. */
 function acervoDoCatalogo(catalogo: Catalogo): AcervoDoMapa {
-  const indice = new Map(catalogo.map((item) => [item.id, item.atividade] as const))
-  const ehItem = (item: ItemDoAcervo) => indice.get(item.activityId) === item.title
+  const indice = new Set(catalogo.map((item) => item.id))
+  const ehItem = (item: ItemDoAcervo) => indice.has(item.activityId)
   return {
     ehItem,
     ehAcervo: (itens) =>
@@ -153,13 +153,12 @@ const CATALOGOS: Readonly<
   Record<FaixaComCatalogo, Readonly<Record<NivelDeMatematica, () => Promise<AcervoDoMapa>>>>
 > = {
   construtor: {
-    // O Básico do Construtor é reconhecido só pelos títulos, como no mapa.
     basico: async () => {
-      const { isConstructorBasicTitle, isConstructorBasicLibrary } = await import(
+      const { isConstructorBasicItem, isConstructorBasicLibrary } = await import(
         '@/components/kids/construtor/matematica/catalogo-basico'
       )
       return {
-        ehItem: (item) => isConstructorBasicTitle(item.title),
+        ehItem: isConstructorBasicItem,
         ehAcervo: isConstructorBasicLibrary,
       }
     },

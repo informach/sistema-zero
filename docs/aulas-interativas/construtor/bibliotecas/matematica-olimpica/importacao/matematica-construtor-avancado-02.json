@@ -8,7 +8,12 @@
     "slug": "matematica-construtor-avancado",
     "title": "Matemática · Construtor · Avançado",
     "description": "25 jogos em cinco ilhas. Em cada jogo, explore três rodadas e compare estratégias. Volte ao mapa para acompanhar suas estrelas.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Torre dos Desafios",
+      "invitation": "Senhas sem repetição, caixas em camadas e o segredo do ciclo. Até que andar você sobe?",
+      "label": "Matemática · 3 de 3"
+    }
   },
   "activities": [
     {

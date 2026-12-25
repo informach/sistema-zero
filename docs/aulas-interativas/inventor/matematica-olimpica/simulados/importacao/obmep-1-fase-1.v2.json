@@ -8,7 +8,12 @@
     "slug": "avaliacao-obmep-1-fase-1",
     "title": "Avaliação reservada · OBMEP 1 · 1ª fase",
     "description": "Simulado autoral no formato da prova OBMEP 1 · 1ª fase: 20 questões com figura, em 4 trechos com pausa, plano da prova e leitura pelo Zappy. Não é prova oficial nem tem nota de corte.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Simulado da OBMEP nível 1 · 1ª fase",
+      "invitation": "20 questões, com pausa quando você quiser e a correção no final.",
+      "label": "Simulado · 6º e 7º anos"
+    }
   },
   "activities": [
     {

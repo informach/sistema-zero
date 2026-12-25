@@ -132,7 +132,7 @@ test('Bilhetes, fichas em linhas e relatórios têm caso próprio, sem repetir o
         : []
     }),
   )
-  expect(rodadas).toBe(88)
+  expect(rodadas).toBe(98)
   expect(repetidos).toEqual([])
 })
 
@@ -216,7 +216,8 @@ test('Os laboratórios têm enunciado próprio e o dinheiro numa escala diferent
         escalas.push(`#${n}: a escala do Visionário`)
     }
   })
-  expect(laboratorios).toBe(56)
+  // Em 25/12/2026, o 30, o 42, o 44, o 47 e o 48 deixaram de ter laboratório (jogos próprios).
+  expect(laboratorios).toBe(46)
   expect(repetidos).toEqual([])
   expect(mesmosNumeros).toEqual([])
   expect(escalas).toEqual([])

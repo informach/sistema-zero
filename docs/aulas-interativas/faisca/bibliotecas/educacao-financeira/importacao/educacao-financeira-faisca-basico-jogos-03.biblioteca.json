@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-faisca-basico",
     "title": "Educação financeira • Faísca • Básico",
     "description": "9 jogos de dinheiro para 5 e 6 anos, com três rodadas cada: pagar, escolher, guardar e planejar com moedinhas, e o baú do Desafio da Faísca. Situações do dia a dia, com a voz do Zappy e sem precisar ler.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "O Mercadinho da Vila",
+      "invitation": "Pague com moedinhas, escolha o lanche e encha o cofrinho da bola.",
+      "label": "Educação financeira · 1 de 3"
+    }
   },
   "activities": [
     {

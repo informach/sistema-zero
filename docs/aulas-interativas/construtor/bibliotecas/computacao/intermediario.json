@@ -8,7 +8,12 @@
     "slug": "computacao-construtor-intermediario",
     "title": "Computação • Construtor • Intermediário",
     "description": "Oficina da Feira para 9 e 10 anos. Programe uma esteira, trace caminhos, transmita desenhos e organize o uso dos equipamentos.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Oficina da Feira",
+      "invitation": "Programe a esteira, abra as portas e transmita um desenho por sinais.",
+      "label": "Computação · 2 de 3"
+    }
   },
   "activities": [
     {

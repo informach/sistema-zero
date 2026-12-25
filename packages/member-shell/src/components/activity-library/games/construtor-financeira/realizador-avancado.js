@@ -86,7 +86,7 @@ const range = (k) => Array.from({ length: k }, (_, j) => j)
 const roundVA = (x) =>
   (Math.sign(x) * Math.round((Math.abs(x) + Number.EPSILON * Math.max(1, Math.abs(x)) * 4) * 100)) /
     100 || 0
-const reviewIds = [1, 3, 4, 5, 8, 9, 10, 11, 12, 27, 15, 16, 17, 19, 21, 32, 37, 42, 23, 39]
+const reviewIds = [1, 3, 4, 5, 8, 9, 10, 11, 12, 27, 15, 16, 17, 19, 21, 32, 22, 36, 23, 39]
 
 function calcRA(anchor, input) {
   const wrap = document.createElement('details')

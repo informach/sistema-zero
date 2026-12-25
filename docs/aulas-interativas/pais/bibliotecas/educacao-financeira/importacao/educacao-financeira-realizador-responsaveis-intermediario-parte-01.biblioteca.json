@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-realizador-responsaveis-intermediario",
     "title": "Educação financeira • Pais • intermediario",
     "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Acompanhar sem Decidir",
+      "invitation": "Como ajudar a pensar, dar retorno e deixar a decisão com quem aprende.",
+      "label": "Para a família · 2 de 3"
+    }
   },
   "activities": [
     {

@@ -181,6 +181,36 @@
         "Exemplo: para gravar uma história, as partes são escrever as falas, gravar cada fala e juntar tudo. Ver um filme fica de fora.",
         "Exemplo: na gravação da história, só a fala do lobo saiu cortada. Grave de novo a fala do lobo. As outras já estão boas."
       ]
+    },
+    {
+      "title": "O ajudante sugeriu",
+      "bncc": "EF03CO01",
+      "adult": "O ajudante é de brincadeira, e as figuras já estão prontas no jogo. A criança compara cada figura com o pedido e decide sozinha se ela serve. Uma figura do computador pode vir errada, mesmo quando o pedido está certo.",
+      "rounds": [
+        [
+          "Igual ao pedido?",
+          "O ajudante do computador mostrou uma figura para o seu pedido. A ave é a mesma? E a fruta?",
+          "Olhe o bico e as cores da ave. Depois olhe a fruta. Compare com o seu pedido.",
+          "A fruta é a banana, mas a ave é uma arara. Essa figura não serve. O ajudante também erra!"
+        ],
+        [
+          "Qual figura serve?",
+          "O ajudante mostrou três figuras para um novo pedido. Escolha a que serve.",
+          "Em cada figura, confira duas coisas: a ave e a fruta.",
+          "Tucano e maçã, igual ao pedido. Desta vez, uma das figuras serviu!"
+        ],
+        [
+          "Monte o pedido",
+          "Agora o pedido é seu. Leia a história e escolha a ave e a fruta.",
+          "Quem aparece na história? O que essa ave achou?",
+          "Seu pedido estava certo, e mesmo assim veio a fruta errada. Quem decide se a figura serve é você!"
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: pedi um gato de chapéu e veio um cachorro de chapéu. O chapéu é o mesmo. O bicho, não.",
+        "Exemplo: pedi um gato com uma bola. A figura do gato com uma pipa não serve, porque a bola não veio.",
+        "Exemplo: a história diz “O gato achou uma bola”. No pedido, escolho gato e bola. Depois confiro a figura."
+      ]
     }
   ],
   "missions": [
@@ -189,7 +219,8 @@
     ["Uma história, três arquivos!", "Como guardar o jeito de falar do tucano?"],
     ["Você pesquisou!", "Que pistas ajudaram você a achar a resposta nas duas ferramentas?"],
     ["Foto protegida!", "O que pode acontecer se alguém repassar uma foto sem perguntar?"],
-    ["O parque se iluminou!", "Se a música falhasse, que parte você refaria?"]
+    ["O parque se iluminou!", "Se a música falhasse, que parte você refaria?"],
+    ["Você conferiu tudo!", "Por que é bom olhar com calma o que o computador mostra?"]
   ],
   "words": {
     "test": "Testar",
@@ -260,7 +291,17 @@
     "snack": "Comer um lanche",
     "reading": "Ler um livro",
     "songlast": "Na chegada",
-    "songeach": "A cada passo"
+    "songeach": "A cada passo",
+    "avesim": "É tucano",
+    "avenao": "Não é tucano",
+    "frutasim": "É banana",
+    "frutanao": "Não é banana",
+    "figa": "Figura 1",
+    "figb": "Figura 2",
+    "figc": "Figura 3",
+    "serve": "Serve",
+    "outraave": "Não serve, a ave é outra",
+    "outrafruta": "Não serve, a fruta é outra"
   },
   "msg": {
     "forward": "E se alguém da família repassar a foto? O que uma pessoa de fora vai conseguir ver?",
@@ -336,12 +377,23 @@
     "semluz": "O palco ficou escuro. Falta a parte da luz.",
     "semsom": "O show ficou mudo. Falta a parte do som.",
     "caminho": "O robô parou na bandeira. O caminho já estava certo antes.",
-    "som": "A música tocou picada, um pedaço a cada passo. O som já estava certo antes."
+    "som": "A música tocou picada, um pedaço a cada passo. O som já estava certo antes.",
+    "pedidoAve": "Você marcou que a ave é um tucano. Compare o bico dela com o do pedido.",
+    "pedidoFruta": "Você marcou que a fruta não é uma banana. Olhe a fruta da figura outra vez.",
+    "figuraFruta": "Na figura 1, a ave é a do pedido. Agora olhe a fruta dela.",
+    "figuraAve": "Na figura 3, a fruta é a do pedido. Agora olhe a ave dela.",
+    "historiaAve": "Você pediu um tucano. Leia de novo quem aparece na história.",
+    "historiaFruta": "A fruta do seu pedido não é a da história. Leia de novo o que a ave achou.",
+    "sugeriu": "O ajudante mostrou esta figura para o seu pedido. Ela serve?",
+    "sugeriuDica": "Compare a figura com o pedido: primeiro a ave, depois a fruta.",
+    "sugeriuServe": "Você marcou que a figura serve. No pedido tem uva. Que fruta está na figura?",
+    "sugeriuAve": "Você marcou que a ave é outra. A ave da figura é uma arara, como no pedido."
   },
   "stories": {
     "banana": "O tucano encontrou uma banana!",
     "apple": "O tucano encontrou uma maçã!",
-    "grape": "O tucano encontrou um cacho de uvas!"
+    "grape": "O tucano encontrou um cacho de uvas!",
+    "pedido": "A arara encontrou um cacho de uvas!"
   },
   "edits": {
     "saw": "viu",
@@ -395,6 +447,11 @@
       "Coloca em ordem duas paradas, cada uma com a sua luz.",
       "Escolhe as tarefas que fazem parte do show e deixa as outras de fora.",
       "Testa o plano, encontra a parte que falhou e refaz só essa parte."
+    ],
+    [
+      "Compara a figura com o pedido e responde sim ou não sobre a ave e sobre a fruta.",
+      "Escolhe, entre três figuras, a que tem a ave e a fruta do pedido.",
+      "Monta o pedido a partir da história e diz que parte da figura não serve."
     ]
   ],
   "sentences": [

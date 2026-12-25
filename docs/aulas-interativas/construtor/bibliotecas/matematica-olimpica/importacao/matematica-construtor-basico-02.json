@@ -8,7 +8,12 @@
     "slug": "matematica-construtor-basico",
     "title": "Matemática · Construtor · Básico",
     "description": "25 jogos em cinco ilhas. Em cada jogo, explore duas rodadas e resolva um cartão de desafio. Volte ao mapa para acompanhar suas estrelas.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Oficina dos Quebra-Cabeças",
+      "invitation": "Um bloco escondido, uma régua sem o zero e a última peça. Qual você encaixa primeiro?",
+      "label": "Matemática · 1 de 3"
+    }
   },
   "activities": [
     {

@@ -44,6 +44,15 @@ python $A/word.py explorador        # Word; mede no Word instalado e mantém a m
 
 Depois de imprimir, olhe todas as páginas. A conferência automática pega texto fora da página, desenho pequeno e linha sobre texto, mas não pega um desenho errado.
 
+**Regras das provas citadas nas apostilas** (consulta em 25/12/2026, nos sites oficiais; o regulamento de 2027 não apareceu em nenhum dos dois). Quando sair um regulamento novo, confira estes números e troque o ano no texto das aulas 7 (família) e 6 (quem ensina):
+
+| O que a apostila diz | Fonte |
+| --- | --- |
+| OBMEP, primeira fase: 20 questões de múltipla escolha, 2 h 30 min, sem celular | [regulamento da 21ª OBMEP, 2026](https://obmep.org.br/docs/2026/21a_OBMEP_REGULAMENTO-2.pdf), itens 4.1.1, 4.2.2 e 4.4.14 |
+| OBMEP, segunda fase: discursiva, 6 questões, 3 h, sem calculadora nem celular | o mesmo regulamento, itens 5.1.1, 5.2.7 e 5.4.5 |
+| Cada escola classifica um número limitado de alunos por nível, pelas notas | o mesmo regulamento, itens 4.6 e 4.7 |
+| OBMEP Mirim: 15 questões de múltipla escolha, 1 h 30 min nas duas fases, sem aparelho eletrônico | [regulamento da 5ª Olimpíada Mirim, 2026](https://olimpiadamirim.obmep.org.br/regulamento), itens 7.1, 9.4, 9.7, 12.5 e 12.7 |
+
 As outras apostilas e os simulados usam o gerador comum. Ele usa diretamente [visual.ts](../recursos/caderno-visual/visual.ts) e a [receita de capa e seções](../recursos/caderno-visual/README.md): `capaHtml`, `cssDoCaderno`, `cabecalho`, `caixa`, `passo`, `nota`, `entrega`, `icone` e `rodape`. A capa conserva arte superior, painel, pílula, título em duas cores e marca canônica. O nome do material é Apostila do curso, porque a preparação não é um projeto de jogo. As marcas adultas usam os arquivos canônicos correspondentes, sem recolorir.
 
 A adaptação por perfil altera densidade, fonte, apoio visual, mediação e forma de resposta. Faísca tem ilustração dominante e comando curto. Nas faixas seguintes, diagramas conectam casos, registros e relações. No Realizador, a apresentação e o tratamento são adultos. [Didática por perfil](PERFIS-E-DIDATICA.md), [continuidade dos personagens](IDENTIDADE-E-PERSONAGENS.md).

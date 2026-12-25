@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { ActivityInteractionDefinition } from '../../../../../packages/core/src/activity-interactions'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { ActivityManifestSchema } from '../../../../../packages/core/src/activity-manifests'
 import { formatarJson } from '../../../../aulas-interativas-tecnico/qa/formatar-json'
 
@@ -301,6 +302,7 @@ export const manifesto = ActivityManifestSchema.parse({
     title: 'Matemática · Faísca · Desafio final',
     description: objective,
     curriculumFramework: null,
+    learner: libraryLearnerName(slug),
   },
   activities: [
     {

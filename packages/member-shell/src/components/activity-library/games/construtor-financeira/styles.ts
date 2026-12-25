@@ -1908,4 +1908,6 @@ article {
 @media(max-width:650px){.exitMap{padding:6px}.mapTop .score{margin-left:auto}.mapTop{gap:6px}.mapTop>div:first-of-type{flex:auto}.mapTop>div:first-of-type strong{font-size:10px}}
 /* Tablet deitado e baixo: a barraca da troca e a lista de cinco comprovantes cabem sem rolar. */
 @media(max-width:1020px) and (max-height:700px){.store.swap .awning{height:24px}.store.swap .swapline{padding-block:8px}.store.swap .offerline{padding-block:6px}.receipts:has(>:nth-child(5)) button{padding-block:8px}}
+/* Tela baixa: os botões do fim da estrela ficam dois por linha, e o de seguir não sai da tela. */
+@media(min-width:741px) and (max-height:699px){#play .side .endActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}#play .side .endActions button{width:100%;white-space:normal}}
 `

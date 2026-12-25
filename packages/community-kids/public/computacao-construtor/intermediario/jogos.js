@@ -385,7 +385,9 @@ function map() {
     btn('exit', 'Voltar à trilha', icon('arrow-left'), 'back') +
     '<div class="heading"><small>' +
     label +
-    '</small><h1>Mapa de atividades</h1></div>' +
+    '</small><h1>' +
+    title +
+    '</h1></div>' +
     btn(
       'open:' + a,
       (n < 0 ? 'Jogar de novo' : resume ? 'Continuar' : 'Começar') + ' ' + games[a].title,

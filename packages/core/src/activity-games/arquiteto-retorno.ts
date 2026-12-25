@@ -489,12 +489,16 @@ function retornoDoLaboratorio(c: FinanceConfig, p: FinanceMove, s: FinanceAnswer
       }
       case 4: {
         if (segunda ? y !== b : x !== a) return copia(dois(0, 1))
+        // As entradas do mês mudam por faixa, como na conta da tela (`arquiteto-intermediario-calculos.js`).
+        const entradas =
+          scene.visual.opening ??
+          (c.mechanic === 'fin_visionario' ? dois(1020, 1040) : dois(520, 540))
         return procura(
           dois(1, 0),
           'O mês fecharia com ' +
-            R(dois(520, 540) - x + y) +
+            R(entradas - x + y) +
             '. No caso, ele fecha com ' +
-            R(dois(265, 280)) +
+            R(entradas - a + b) +
             '.',
         )
       }
@@ -597,7 +601,7 @@ function retornoDoLaboratorio(c: FinanceConfig, p: FinanceMove, s: FinanceAnswer
           (sobra < 0 ? 'Faltariam ' : 'Sobrariam ') +
             R(sobra) +
             ' depois da compra. No caso, sobram ' +
-            R(dois(5, 6)) +
+            R(a - b) +
             '.',
         )
       }

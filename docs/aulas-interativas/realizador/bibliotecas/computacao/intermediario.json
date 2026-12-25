@@ -8,7 +8,12 @@
     "slug": "computacao-realizador-intermediario",
     "title": "Computação • Realizador • Intermediário",
     "description": "Central de serviços. Compare ferramentas e redes, investigue falhas e justifique suas escolhas com testes.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Central de Serviços",
+      "invitation": "Compare ferramentas, investigue falhas e justifique as suas escolhas.",
+      "label": "Computação · 2 de 3"
+    }
   },
   "activities": [
     {
@@ -482,7 +487,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Ordenar as ações de Previsão sob revisão e justificar a dependência.",
+            "statement": "Marcar exemplos para uma IA aprender.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -490,7 +495,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "A palavra “atrasou” apareceu em 20 mensagens marcadas. Chegam 10 mensagens novas com essa palavra. Seguindo os exemplos, quantas a IA espera que sejam reclamação?",
+            "statement": "Prever o que a IA faz a partir dos exemplos e dizer onde ela falha.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -498,7 +503,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Justificar uma decisão no novo cenário. Uma IA de texto fez este cartaz. O texto está claro. O que fazer antes de publicar?",
+            "statement": "Conferir na fonte um texto feito por IA.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -520,17 +525,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Uma IA aprende com exemplos. A equipe quer que ela separe as mensagens em dúvida ou reclamação. Coloque os passos em ordem.",
+        "startingInstructions": "IA é a sigla de inteligência artificial. Uma IA que separa mensagens aprende com exemplos que alguém já marcou. Marque estes: dúvida ou reclamação?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "A IA monta frases prováveis e pode escrever um dado errado com toda a certeza. Quem publica confere na fonte.",
+          "A IA repete o padrão dos exemplos que recebeu. Conferir continua sendo trabalho de quem publica.",
           "Que mudança faria você rever sua decisão?"
         ],
         "professionalGuidance": [
           "Ver como uma IA aprende e conferir o que ela escreve.",
-          "A IA monta frases prováveis e pode escrever um dado errado com toda a certeza. Quem publica confere na fonte.",
+          "A IA repete o padrão dos exemplos que recebeu. Conferir continua sendo trabalho de quem publica.",
           "Que mudança faria você rever sua decisão?"
         ],
         "variants": [
@@ -555,37 +560,35 @@
             "steps": [
               {
                 "key": "rodada-1",
-                "title": "Planejar",
+                "title": "Marcar exemplos",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma IA aprende com exemplos. A equipe quer que ela separe as mensagens em dúvida ou reclamação. Coloque os passos em ordem.",
+                    "prompt": "IA é a sigla de inteligência artificial. Uma IA que separa mensagens aprende com exemplos que alguém já marcou. Marque estes: dúvida ou reclamação?",
                     "hints": [
-                      "A IA só aprende com mensagens que alguém já marcou. E o teste precisa ser novo para ela."
+                      "Quem escreveu quer uma informação ou conta um problema que já aconteceu?"
                     ],
-                    "kind": "ordering",
+                    "kind": "choice",
                     "config": {
-                      "steps": [
+                      "choices": [
                         {
-                          "id": "s0",
-                          "label": "Testar com mensagens que ela nunca viu"
+                          "id": "outra",
+                          "label": "Trocar o lugar de uma ficha"
                         },
                         {
-                          "id": "s1",
-                          "label": "Dar à IA as mensagens já marcadas"
-                        },
-                        {
-                          "id": "s2",
-                          "label": "Marcar cada mensagem como dúvida ou reclamação"
+                          "id": "certa",
+                          "label": "“Meu pedido atrasou de novo.”: Reclamação. “Vocês abrem no domingo?”: Dúvida. “O copo chegou quebrado.”: Reclamação. “Entregam no meu bairro?”: Dúvida. “Paguei e não recebi nada.”: Reclamação"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["s2", "s1", "s0"],
-                      "explanation": "Marcar cada mensagem como dúvida ou reclamação → Dar à IA as mensagens já marcadas → Testar com mensagens que ela nunca viu"
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Quem escreveu quer uma informação ou conta um problema que já aconteceu?"
+                      },
+                      "explanation": "A IA procura o que se repete nos exemplos marcados. Se alguém marcar errado, ela aprende errado."
                     }
                   }
                 },
@@ -594,26 +597,35 @@
               },
               {
                 "key": "rodada-2",
-                "title": "Simular",
+                "title": "Prever",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A palavra “atrasou” apareceu em 20 mensagens marcadas. Chegam 10 mensagens novas com essa palavra. Seguindo os exemplos, quantas a IA espera que sejam reclamação?",
+                    "prompt": "A IA contou quantas vezes a palavra “atrasou” apareceu nos exemplos. Agora chegam 10 mensagens novas com essa palavra. Quantas ela espera que sejam reclamação?",
                     "hints": [
-                      "Os exemplos eram 20 e agora são 10. O que acontece com as 16 reclamações?"
+                      "Os exemplos eram 16 + 4 = 20. As mensagens novas são a metade disso."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Reclamações em 10 mensagens",
-                      "acceptedForms": ["integer"]
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Reclamações em 10 mensagens: 8 · Ela pode errar, porque não aprendeu com essa palavra"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 8,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Reclamações em 10 mensagens = 8. 16 em 20 é o mesmo que 8 em 10. A IA repete o padrão dos exemplos. Uma gíria que nunca apareceu neles pode confundir a IA."
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Os exemplos eram 16 + 4 = 20. As mensagens novas são a metade disso."
+                      },
+                      "explanation": "16 em 20 é o mesmo que 8 em 10. A IA repete o padrão dos exemplos e se perde no que nunca apareceu neles."
                     }
                   }
                 },
@@ -622,7 +634,7 @@
               },
               {
                 "key": "rodada-3",
-                "title": "Decidir",
+                "title": "Conferir",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
@@ -636,24 +648,24 @@
                     "config": {
                       "choices": [
                         {
-                          "id": "c0",
+                          "id": "opcao-1",
                           "label": "Conferir cada dado no regulamento e corrigir o prazo"
                         },
                         {
-                          "id": "c1",
+                          "id": "opcao-2",
                           "label": "Publicar, porque o texto está bem escrito"
                         },
                         {
-                          "id": "c2",
+                          "id": "opcao-3",
                           "label": "Pedir à IA que confirme se o prazo é sexta"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "c0",
+                      "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "c1": "Um texto bem escrito também pode trazer um dado errado. O que diz o regulamento?",
-                        "c2": "A IA pode repetir o próprio erro. Ela não leu o regulamento."
+                        "opcao-2": "Um texto bem escrito também pode trazer um dado errado. O que diz o regulamento?",
+                        "opcao-3": "A IA pode repetir o próprio erro. Ela não leu o regulamento."
                       },
                       "explanation": "A IA monta frases prováveis e pode escrever um dado errado com toda a certeza. Quem publica confere na fonte."
                     }
@@ -683,7 +695,7 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "A IA monta frases prováveis e pode escrever um dado errado com toda a certeza. Quem publica confere na fonte.",
+              "rationale": "A IA repete o padrão dos exemplos que recebeu. Conferir continua sendo trabalho de quem publica.",
               "objective": "Ver como uma IA aprende e conferir o que ela escreve.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
@@ -1171,7 +1183,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Ordenar as ações de Créditos em dia e justificar a dependência.",
+            "statement": "Decidir se cada arquivo pode ser usado, pela licença.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1179,7 +1191,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Dos 9 arquivos, 4 estão liberados e 2 receberam autorização hoje. Quantos precisam ser trocados?",
+            "statement": "Escrever um crédito com obra, autoria e licença.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1187,7 +1199,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Justificar uma decisão no novo cenário. A licença da música não deixa mudar a gravação, e a montagem precisa de um remix. O que fazer?",
+            "statement": "Trocar uma obra por outra com a licença adequada.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1209,17 +1221,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "A equipe vai publicar uma apresentação com fotos e áudio feitos por outras pessoas. Coloque em ordem os passos para usar tudo com permissão.",
+        "startingInstructions": "A cooperativa vai publicar um vídeo de graça na internet. Licença é o que o autor deixa fazer com a obra. Abra a ficha de cada arquivo e decida se ele pode ser usado assim.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Um trecho curto também precisa de permissão. Procure uma obra com licença que sirva para a montagem.",
+          "Crédito e licença são coisas diferentes: um diz quem fez, a outra diz o que você pode fazer.",
           "Que mudança faria você rever sua decisão?"
         ],
         "professionalGuidance": [
           "Usar fotos e músicas com permissão e crédito.",
-          "Um trecho curto também precisa de permissão. Procure uma obra com licença que sirva para a montagem.",
+          "Crédito e licença são coisas diferentes: um diz quem fez, a outra diz o que você pode fazer.",
           "Que mudança faria você rever sua decisão?"
         ],
         "variants": [
@@ -1244,37 +1256,35 @@
             "steps": [
               {
                 "key": "rodada-1",
-                "title": "Planejar",
+                "title": "Abrir as fichas",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A equipe vai publicar uma apresentação com fotos e áudio feitos por outras pessoas. Coloque em ordem os passos para usar tudo com permissão.",
+                    "prompt": "A cooperativa vai publicar um vídeo de graça na internet. Licença é o que o autor deixa fazer com a obra. Abra a ficha de cada arquivo e decida se ele pode ser usado assim.",
                     "hints": [
-                      "Licença é o que o autor permite fazer com a obra. Dar o crédito não substitui a licença."
+                      "Leia a licença e depois como o arquivo aparece no vídeo. As duas linhas combinam?"
                     ],
-                    "kind": "ordering",
+                    "kind": "choice",
                     "config": {
-                      "steps": [
+                      "choices": [
                         {
-                          "id": "s0",
-                          "label": "Revisar e publicar a versão aprovada"
+                          "id": "outra",
+                          "label": "Trocar o lugar de uma ficha"
                         },
                         {
-                          "id": "s1",
-                          "label": "Ver o que a licença de cada obra permite"
-                        },
-                        {
-                          "id": "s2",
-                          "label": "Montar a peça com os créditos e o texto do áudio"
+                          "id": "certa",
+                          "label": "Foto da feira: Pode ser usado assim. Música da abertura: Não pode ser usado assim. Desenho do mapa: Pode ser usado assim. Foto da praia: Não pode ser usado assim. Som de chuva: Pode ser usado assim"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["s1", "s2", "s0"],
-                      "explanation": "Ver o que a licença de cada obra permite → Montar a peça com os créditos e o texto do áudio → Revisar e publicar a versão aprovada"
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Leia a licença e depois como o arquivo aparece no vídeo. As duas linhas combinam?"
+                      },
+                      "explanation": "Três podem ficar. A música está cortada, e a foto da praia não tem licença conhecida."
                     }
                   }
                 },
@@ -1283,26 +1293,33 @@
               },
               {
                 "key": "rodada-2",
-                "title": "Simular",
+                "title": "Dar o crédito",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dos 9 arquivos, 4 estão liberados e 2 receberam autorização hoje. Quantos precisam ser trocados?",
-                    "hints": [
-                      "Some os 4 liberados com os 2 autorizados hoje. Quantos dos 9 ficam de fora?"
-                    ],
-                    "kind": "numeric",
+                    "prompt": "A foto da feira precisa de crédito. Um bom crédito diz o nome da obra, quem fez e a licença. Escreva o crédito dela.",
+                    "hints": ["Junte as três linhas da ficha em um texto só."],
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Arquivos trocados",
-                      "acceptedForms": ["integer"]
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Crédito: com as informações pedidas"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 3,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Arquivos trocados = 3. 4 + 2 = 6 arquivos podem ser usados. Dos 9, restam 3 para trocar."
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Junte as três linhas da ficha em um texto só."
+                      },
+                      "explanation": "Quem vê o vídeo sabe de quem é a foto e em que condição pode usar também."
                     }
                   }
                 },
@@ -1311,40 +1328,40 @@
               },
               {
                 "key": "rodada-3",
-                "title": "Decidir",
+                "title": "Trocar",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A licença da música não deixa mudar a gravação, e a montagem precisa de um remix. O que fazer?",
+                    "prompt": "A abertura do vídeo precisa de uma música cortada, e a licença daquela não deixa mudar. O que fazer?",
                     "hints": [
-                      "A montagem precisa mudar a música. Qual caminho tem permissão para isso?"
+                      "O vídeo precisa mudar a música. Que caminho tem permissão para isso?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "c0",
-                          "label": "Usar só dez segundos, sem olhar a licença"
+                          "id": "opcao-1",
+                          "label": "Usar só dez segundos da mesma música"
                         },
                         {
-                          "id": "c1",
-                          "label": "Tirar o nome do artista e mudar a velocidade"
+                          "id": "opcao-2",
+                          "label": "Tirar o nome da banda e mudar a velocidade"
                         },
                         {
-                          "id": "c2",
-                          "label": "Escolher uma música que permita remix e dar os créditos"
+                          "id": "opcao-3",
+                          "label": "Escolher uma música que possa ser mudada e dar o crédito"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "c2",
+                      "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "c0": "Um trecho curto continua sendo a mesma música. A licença vale para ele também.",
-                        "c1": "Mudar a velocidade é adaptar, e a licença proíbe isso. Tirar o nome ainda apaga o crédito."
+                        "opcao-1": "Um trecho curto continua sendo a mesma música. A licença vale para ele também.",
+                        "opcao-2": "Mudar a velocidade é mudar a obra. E tirar o nome ainda apaga o crédito."
                       },
-                      "explanation": "Um trecho curto também precisa de permissão. Procure uma obra com licença que sirva para a montagem."
+                      "explanation": "Procure uma obra com a licença que o seu projeto precisa. Pedir autorização à banda, por escrito, também seria um caminho."
                     }
                   }
                 },
@@ -1372,8 +1389,695 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Um trecho curto também precisa de permissão. Procure uma obra com licença que sirva para a montagem.",
+              "rationale": "Crédito e licença são coisas diferentes: um diz quem fez, a outra diz o que você pode fazer.",
               "objective": "Usar fotos e músicas com permissão e crédito.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-realizador-intermediario-profissoes",
+      "contentVersion": 1,
+      "content": {
+        "title": "Um dia de trabalho",
+        "description": "Ver onde a tecnologia entra em cada profissão.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Ver onde a tecnologia entra em cada profissão.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Ligar tarefas de três profissões às ferramentas digitais.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Separar o que a ferramenta faz do que a pessoa decide.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Ler em uma tabela como uma tecnologia mudou o trabalho.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO09",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Padaria, enfermagem e transporte usam ferramentas digitais todos os dias. Que ferramenta ajuda em cada tarefa?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "A tecnologia muda as tarefas de uma profissão. Algumas somem, outras aparecem, e decidir continua sendo das pessoas.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "professionalGuidance": [
+          "Ver onde a tecnologia entra em cada profissão.",
+          "A tecnologia muda as tarefas de uma profissão. Algumas somem, outras aparecem, e decidir continua sendo das pessoas.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar · Central de serviços",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Ligar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Padaria, enfermagem e transporte usam ferramentas digitais todos os dias. Que ferramenta ajuda em cada tarefa?",
+                    "hints": [
+                      "Olhe o que a tarefa precisa saber: o que já vendeu, o que foi feito, onde há trânsito ou se algo passou do limite."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Trocar o lugar de uma ficha"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Padaria: decidir quanto pão assar no sábado: Planilha de vendas. Enfermagem: ver a que horas o paciente tomou o remédio: Prontuário eletrônico. Transporte: desviar de uma rua fechada agora: Mapa com trânsito. Padaria: saber se o forno esquentou demais: Sensor com alarme. Enfermagem: saber na hora se o pulso do paciente caiu: Sensor com alarme"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Olhe o que a tarefa precisa saber: o que já vendeu, o que foi feito, onde há trânsito ou se algo passou do limite."
+                      },
+                      "explanation": "O mesmo tipo de ferramenta serve a profissões diferentes: o sensor com alarme está no forno e no quarto do hospital."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Separar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A ferramenta mede, conta e avisa. A pessoa decide, com o que sabe do caso. De quem é cada parte?",
+                    "hints": [
+                      "A ferramenta faz o que cabe em uma regra. E quando é preciso conhecer a pessoa ou o dia?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Trocar o lugar de uma ficha"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Somar os pães vendidos em cada sábado: A ferramenta faz. Assar menos, porque a rua estará em obra: A pessoa decide. Tocar quando o pulso fica abaixo do limite: A ferramenta faz. Escolher o que fazer com o paciente: A pessoa decide. Calcular o caminho mais curto até o hospital: A ferramenta faz. Esperar a passageira que anda devagar: A pessoa decide"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "A ferramenta faz o que cabe em uma regra. E quando é preciso conhecer a pessoa ou o dia?"
+                      },
+                      "explanation": "A ferramenta tira das pessoas a parte repetida. A decisão que pede cuidado e contexto continua com quem trabalha."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Comparar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A padaria passou a receber encomendas por um aplicativo. A tabela mostra o tempo gasto por dia, antes e depois. O que mudou no trabalho?",
+                    "hints": [
+                      "Some cada coluna. Depois veja que tarefas diminuíram e quais apareceram."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Minutos por dia que a padaria ganhou: 60 · Uma tarefa acabou, outra nasceu e o tempo total caiu"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Some cada coluna. Depois veja que tarefas diminuíram e quais apareceram."
+                      },
+                      "explanation": "Antes, 120 + 15 = 135 minutos. Depois, 30 + 45 = 75. A padaria ganhou 60 minutos, e o trabalho passou a pedir outra habilidade: lidar com o aplicativo."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "A tecnologia muda as tarefas de uma profissão. Algumas somem, outras aparecem, e decidir continua sendo das pessoas.",
+              "objective": "Ver onde a tecnologia entra em cada profissão.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-realizador-intermediario-aviso",
+      "contentVersion": 1,
+      "content": {
+        "title": "Meu aviso no ar",
+        "description": "Escrever, descrever e publicar um aviso.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Escrever, descrever e publicar um aviso.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Escrever um aviso com título, data, hora e fonte.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Escrever o texto alternativo com a informação da imagem.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Adaptar o mesmo conteúdo a mídias diferentes.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO21",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO22",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "A Biblioteca do Bairro vai dar uma oficina gratuita de currículo, no sábado, 14 de março, às 9h. Quem informou foi a própria biblioteca. Escreva o aviso.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Quem publica escolhe a forma, dá a fonte e garante que todos recebam a informação.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "professionalGuidance": [
+          "Escrever, descrever e publicar um aviso.",
+          "Quem publica escolhe a forma, dá a fonte e garante que todos recebam a informação.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar · Central de serviços",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Escrever",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A Biblioteca do Bairro vai dar uma oficina gratuita de currículo, no sábado, 14 de março, às 9h. Quem informou foi a própria biblioteca. Escreva o aviso.",
+                    "hints": [
+                      "Pense em quem nunca ouviu falar da oficina. O que essa pessoa precisa saber para ir e para confiar?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Título: com as informações pedidas · Dia e hora: com as informações pedidas · Fonte de quem informou: com as informações pedidas"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Pense em quem nunca ouviu falar da oficina. O que essa pessoa precisa saber para ir e para confiar?"
+                      },
+                      "explanation": "O aviso diz o que é, quando é e quem garante. Com a fonte, qualquer pessoa pode conferir."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Descrever a imagem",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O aviso leva a imagem de um cartaz. O que está escrito nela não aparece em outro lugar. Veja o aviso dos dois jeitos e escreva o texto que substitui a imagem.",
+                    "hints": [
+                      "Esse texto se chama texto alternativo. O leitor de tela lê o que você escrever no lugar da imagem."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Texto alternativo: com as informações pedidas"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Esse texto se chama texto alternativo. O leitor de tela lê o que você escrever no lugar da imagem."
+                      },
+                      "explanation": "Sem a imagem, a informação continua lá. “Imagem de um cartaz” não bastaria: o que vale é o que o cartaz diz."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Adaptar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O mesmo aviso vai para quatro lugares. Cada lugar pede uma forma. Que versão vai para onde?",
+                    "hints": [
+                      "Pense em como a pessoa recebe: lendo de longe, só ouvindo, com pressa ou com tempo para clicar."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Trocar o lugar de uma ficha"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Texto inteiro, com mapa, perguntas e inscrição: Página na internet. Fala de 20 segundos, com o dia dito duas vezes: Rádio. Uma frase em letras grandes, com o dia e o endereço: Cartaz na rua. Três linhas curtas, com o link da inscrição: Grupo de mensagens"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Pense em como a pessoa recebe: lendo de longe, só ouvindo, com pressa ou com tempo para clicar."
+                      },
+                      "explanation": "A informação é a mesma nos quatro. Mudam o tamanho, o som, a imagem e o que a pessoa pode fazer ali."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Quem publica escolhe a forma, dá a fonte e garante que todos recebam a informação.",
+              "objective": "Escrever, descrever e publicar um aviso.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-realizador-intermediario-sono",
+      "contentVersion": 1,
+      "content": {
+        "title": "Quatro semanas de celular",
+        "description": "Ler dados sobre telas, sono e corpo.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Ler dados sobre telas, sono e corpo.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Achar em uma tabela quando duas medidas mudam juntas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Ligar efeitos do uso de telas a cuidados possíveis.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Separar o que os dados mostram do que eles não provam.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO24",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Júlio anotou, por quatro semanas, quanto usa o celular depois das 22h e quanto dorme. Em que semana os dois números mudaram juntos?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Dados sobre telas ajudam a decidir quando dizem o que foi medido, em quem e por quanto tempo.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "professionalGuidance": [
+          "Ler dados sobre telas, sono e corpo.",
+          "Dados sobre telas ajudam a decidir quando dizem o que foi medido, em quem e por quanto tempo.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar · Central de serviços",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Achar a semana",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Júlio anotou, por quatro semanas, quanto usa o celular depois das 22h e quanto dorme. Em que semana os dois números mudaram juntos?",
+                    "hints": [
+                      "Compare cada linha com a de cima. Procure onde as duas colunas mudam."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Semana 3 · menos celular e mais sono"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Compare cada linha com a de cima. Procure onde as duas colunas mudam."
+                      },
+                      "explanation": "Na semana 3, o celular caiu uma hora e meia, e o sono subiu uma hora. Nas outras, só o sono mudou."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Cuidar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Telas e redes mexem com o sono, o corpo, a atenção e o humor. Que mudança cuida de cada problema?",
+                    "hints": [
+                      "Ache primeiro o que causa o problema. A mudança precisa mexer nessa causa."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Trocar o lugar de uma ficha"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Dor no pescoço depois de uma hora olhando para baixo: Erguer a tela até os olhos. Demora para dormir depois de ver vídeos na cama: Parar as telas antes de deitar. Perde o fio do trabalho a cada notificação: Silenciar os avisos por um tempo. Fica triste ao comparar a vida com as fotos dos outros: Deixar de seguir o que faz mal"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Ache primeiro o que causa o problema. A mudança precisa mexer nessa causa."
+                      },
+                      "explanation": "Cada problema tem a sua causa. Se a dor, a tristeza ou a falta de sono continuarem, procure um profissional de saúde."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Concluir",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Volte às quatro semanas de Júlio. O que os dados mostram, e o que eles não provam?",
+                    "hints": [
+                      "Se dá para apontar na tabela, os dados mostram. Se fala de outras pessoas ou da causa, veja se há prova."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Trocar o lugar de uma ficha"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Nas semanas com menos celular, Júlio dormiu mais: Os dados mostram. O celular era a única causa do sono curto: Não provam. Todo mundo dorme mais quando larga o celular: Não provam. O sono mudou da semana 3 para a 4, e o celular não: Os dados mostram"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Se dá para apontar na tabela, os dados mostram. Se fala de outras pessoas ou da causa, veja se há prova."
+                      },
+                      "explanation": "Os dados mostram que as duas coisas andaram juntas. Para saber a causa, seria preciso testar mais pessoas e mudar uma coisa por vez."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Dados sobre telas ajudam a decidir quando dizem o que foi medido, em quem e por quanto tempo.",
+              "objective": "Ler dados sobre telas, sono e corpo.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],

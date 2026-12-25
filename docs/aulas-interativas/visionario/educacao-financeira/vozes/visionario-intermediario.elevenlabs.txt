@@ -1920,7 +1920,7 @@
 
 [warm, curious voice] Fica com uma pequena parte do capital da empresa.
 
-[warm, curious voice] Se a empresa der prejuízo, quem tem direito de receber primeiro?
+[warm, curious voice] Se der prejuízo, quem recebe primeiro?
 
 [warm, curious voice] Credor
 
@@ -4568,7 +4568,7 @@
 
 [warm, curious voice] Fiador da empresa.
 
-[warm, curious voice] A dívida com o credor vem antes. O sócio só recebe se houver lucro para repassar.
+[warm, curious voice] A dívida vem antes. O sócio só recebe se houver lucro.
 
 [warm, curious voice] A empresa de energia emitiu uma debênture sem conversão. O contrato fixa juros e vencimento.
 
@@ -4854,7 +4854,7 @@
 
 [warm, curious voice] Os dois sobem igual.
 
-[warm, curious voice] O índice está escrito no contrato. Para mudar, os dois lados precisam concordar.
+[warm, curious voice] O índice fica no contrato. Mudar exige acordo dos dois.
 
 [warm, curious voice] No resumo de Debinha, o IPCA aparece como inflação ao consumidor, e CDI e TR aparecem como a mesma taxa.
 
@@ -5368,7 +5368,7 @@
 
 [warm, curious voice] Até R$ 684.
 
-[warm, curious voice] A troca baixa os juros de R$ 84 para R$ 18 no primeiro mês. A dívida de R$ 600 continua, só que mais barata.
+[warm, curious voice] Os juros caem de R$ 84 para R$ 18 no mês. A dívida continua.
 
 [warm, curious voice] Debinha pagou R$ 200 de uma fatura de R$ 500 e parou de usar o cartão. O resto ficou no rotativo a 15% ao mês, sem outras taxas.
 

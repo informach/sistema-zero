@@ -86,9 +86,11 @@ test('o jogo pedido pelo endereço do mapa vai de 1 a 48, o maior mapa', () => {
 
 const uuid = (prefixo: string, n: number) =>
   `${prefixo}000000-0000-4000-8000-${String(n).padStart(12, '0')}`
-const titulos = [...new Set(casos.map((c) => c.atividade))]
+/** As partidas do Básico, pela identidade: é por ela, e nunca pelo nome, que o mapa se reconhece. */
+const partidas = [...new Set(casos.map((c) => c.id))]
+const UUID = /^[0-9a-f]{8}-/
 const item = (n: number, title: string) => ({
-  activityId: uuid('9b', n),
+  activityId: UUID.test(title) ? title : uuid('9b', n),
   revisionId: uuid('9e', 1),
   number: n,
   title,
@@ -144,7 +146,7 @@ function rede(acervos: Record<string, string[]>) {
 test('Treinar: acha a biblioteca do Básico do Construtor pelo acervo do mapa e abre o mapa no jogo', async () => {
   const { buscar } = rede({
     'Avaliação reservada · Mirim 2 · 1ª fase': ['Mirim 2 · 1ª fase'],
-    'Matemática · Construtor · Básico': titulos,
+    'Matemática · Construtor · Básico': partidas,
   })
   const jogos = await jogosDeMatematica('construtor', ['basico'], buscar)
   // O jogo pelo número (a prova sem destino) e pela posição do jogo escrito na questão.
@@ -153,9 +155,9 @@ test('Treinar: acha a biblioteca do Básico do Construtor pelo acervo do mapa e 
 })
 
 test('Treinar some sem a biblioteca do Básico: incompleta, misturada ou a rede caída', async () => {
-  const incompleta = rede({ 'Matemática · Construtor · Básico': titulos.slice(0, 100) })
+  const incompleta = rede({ 'Matemática · Construtor · Básico': partidas.slice(0, 100) })
   expect(await jogosDeMatematica('construtor', ['basico'], incompleta.buscar)).toEqual({})
-  const mista = rede({ 'Jogos do Construtor': [...titulos.slice(0, 30), 'Outro jogo'] })
+  const mista = rede({ 'Jogos do Construtor': [...partidas.slice(0, 30), 'Outro jogo'] })
   expect(await jogosDeMatematica('construtor', ['basico'], mista.buscar)).toEqual({})
   // Outra biblioteca qualquer: lê uma página só do acervo e desiste.
   const outra = rede({ 'Minha biblioteca': Array.from({ length: 60 }, (_, k) => `Jogo ${k}`) })

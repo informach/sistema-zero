@@ -375,9 +375,9 @@
         "accepted": [[1, 0]],
         "reason": 0,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Plano A: R$ 1.200 mais R$ 60 dá R$ 1.260. Plano B: 4 vezes R$ 315,15 dá R$ 1.260,60. Quem abate a dívida mais cedo paga menos juros. No contrato, eles se chamam SAC e Price.",
+        "lesson": "No A, R$ 1.200 mais R$ 60 dá R$ 1.260. No B, são R$ 1.260,60. Quem abate antes paga menos. No contrato, A é SAC e B é Price.",
         "prediction": "Não",
-        "detail": "A dívida diminui a cada mês, e os juros diminuem junto. A parte que abate a dívida é que cresce."
+        "detail": "A dívida cai todo mês, e os juros caem junto."
       },
       {
         "mechanic": "fin_visionario",
@@ -797,7 +797,7 @@
         "explanation": "Você diferenciou os dois casos.",
         "lesson": "O código abre a conta. O banco de verdade atende no aplicativo e na página oficial, e não pede o código por mensagem.",
         "prediction": "Não serve",
-        "detail": "Esse número pode ser do golpista. O contato certo está na página oficial do banco."
+        "detail": "O número pode ser do golpista. O certo está na página do banco."
       },
       {
         "mechanic": "fin_visionario",
@@ -1247,7 +1247,7 @@
         "explanation": "Você diferenciou os dois casos.",
         "lesson": "0,176 ÷ 0,0128 = 13,75. No mês 13, o saldo é de cerca de R$ 2.937. A meta só chega quando o mês 14 se completa.",
         "prediction": "Não muda",
-        "detail": "Nos dois casos, o dinheiro cresce 50%. O prazo depende do fator, e não do valor do começo."
+        "detail": "Nos dois casos, o dinheiro cresce 50%. O prazo é igual."
       },
       {
         "mechanic": "fin_visionario",

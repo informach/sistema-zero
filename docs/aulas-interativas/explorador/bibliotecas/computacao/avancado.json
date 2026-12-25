@@ -7,8 +7,13 @@
   "library": {
     "slug": "computacao-explorador-avancado",
     "title": "Computação • Explorador • Avançado",
-    "description": "Parque das Descobertas para crianças de 7 e 8 anos. Seis missões sobre repetição com condição, decomposição, formatos de arquivo, pesquisa e privacidade.",
-    "curriculumFramework": "BNCC"
+    "description": "Parque das Descobertas para crianças de 7 e 8 anos. Sete missões sobre repetição com condição, decomposição, formatos de arquivo, pesquisa, privacidade e como conferir o que o computador sugere.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Parque das Descobertas",
+      "invitation": "Pare no sino, siga o som e conte a história do tucano no show das luzes.",
+      "label": "Computação · 3 de 3"
+    }
   },
   "activities": [
     {
@@ -1499,6 +1504,255 @@
               "status": "reviewed",
               "rationale": "A criança divide o show em partes: monta duas paradas, escolhe quais tarefas fazem parte e refaz só a parte que falhou.",
               "objective": "Dividir um show em partes, escolher o que faz parte dele e refazer só a parte que falhou.",
+              "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-explorador-avancado-ajudante",
+      "contentVersion": 1,
+      "content": {
+        "title": "O ajudante sugeriu",
+        "description": "Comparar a figura do ajudante com o pedido e decidir se ela serve, parte por parte.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Comparar a figura do ajudante com o pedido e decidir se ela serve, parte por parte.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Compara a figura com o pedido e responde sim ou não sobre a ave e sobre a fruta.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Escolhe, entre três figuras, a que tem a ave e a fruta do pedido.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Monta o pedido a partir da história e diz que parte da figura não serve.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "O ajudante do computador mostrou uma figura para o seu pedido. A ave é a mesma? E a fruta?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O ajudante é de brincadeira, e as figuras já estão prontas no jogo. A criança compara cada figura com o pedido e decide sozinha se ela serve. Uma figura do computador pode vir errada, mesmo quando o pedido está certo.",
+          "Por que é bom olhar com calma o que o computador mostra?"
+        ],
+        "professionalGuidance": [
+          "Comparar a figura do ajudante com o pedido e decidir se ela serve, parte por parte.",
+          "O ajudante é de brincadeira, e as figuras já estão prontas no jogo. A criança compara cada figura com o pedido e decide sozinha se ela serve. Uma figura do computador pode vir errada, mesmo quando o pedido está certo.",
+          "Por que é bom olhar com calma o que o computador mostra?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o parque",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Escolher com o teclado."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Igual ao pedido?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Igual ao pedido? O ajudante do computador mostrou uma figura para o seu pedido. A ave é a mesma? E a fruta?",
+                    "hints": [
+                      "Olhe o bico e as cores da ave. Depois olhe a fruta. Compare com o seu pedido."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "avesim-frutasim",
+                          "label": "A ave é um tucano, e a fruta é uma banana."
+                        },
+                        {
+                          "id": "avesim-frutanao",
+                          "label": "A ave é um tucano, e a fruta não é uma banana."
+                        },
+                        {
+                          "id": "avenao-frutanao",
+                          "label": "A ave não é um tucano, e a fruta não é uma banana."
+                        },
+                        {
+                          "id": "avenao-frutasim",
+                          "label": "A ave não é um tucano, e a fruta é uma banana."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "avenao-frutasim",
+                      "feedbackByChoiceId": {
+                        "avesim-frutasim": "Olhe o bico e as cores da ave. Depois olhe a fruta. Compare com o seu pedido.",
+                        "avesim-frutanao": "Olhe o bico e as cores da ave. Depois olhe a fruta. Compare com o seu pedido.",
+                        "avenao-frutanao": "Olhe o bico e as cores da ave. Depois olhe a fruta. Compare com o seu pedido."
+                      },
+                      "explanation": "A fruta é a banana, mas a ave é uma arara. Essa figura não serve. O ajudante também erra!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Qual figura serve?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual figura serve? O ajudante mostrou três figuras para um novo pedido. Escolha a que serve.",
+                    "hints": ["Em cada figura, confira duas coisas: a ave e a fruta."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "figa",
+                          "label": "Figura 1: tucano com banana"
+                        },
+                        {
+                          "id": "figb",
+                          "label": "Figura 2: tucano com maçã"
+                        },
+                        {
+                          "id": "figc",
+                          "label": "Figura 3: arara com maçã"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "figb",
+                      "feedbackByChoiceId": {
+                        "figa": "Em cada figura, confira duas coisas: a ave e a fruta.",
+                        "figc": "Em cada figura, confira duas coisas: a ave e a fruta."
+                      },
+                      "explanation": "Tucano e maçã, igual ao pedido. Desta vez, uma das figuras serviu!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Monte o pedido",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A história diz que a arara encontrou um cacho de uvas. O ajudante mostrou uma arara com uma maçã. Qual é o pedido, e a figura serve?",
+                    "hints": ["Quem aparece na história? O que essa ave achou?"],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "macaw-grape-serve",
+                          "label": "Pedir arara e uva. A figura serve."
+                        },
+                        {
+                          "id": "macaw-grape-outrafruta",
+                          "label": "Pedir arara e uva. A figura não serve, a fruta é outra."
+                        },
+                        {
+                          "id": "macaw-grape-outraave",
+                          "label": "Pedir arara e uva. A figura não serve, a ave é outra."
+                        },
+                        {
+                          "id": "toucan-grape-serve",
+                          "label": "Pedir tucano e uva. A figura serve."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "macaw-grape-outrafruta",
+                      "feedbackByChoiceId": {
+                        "macaw-grape-serve": "Quem aparece na história? O que essa ave achou?",
+                        "macaw-grape-outraave": "Quem aparece na história? O que essa ave achou?",
+                        "toucan-grape-serve": "Quem aparece na história? O que essa ave achou?"
+                      },
+                      "explanation": "Seu pedido estava certo, e mesmo assim veio a fruta errada. Quem decide se a figura serve é você!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "O ajudante é de brincadeira, e as figuras já estão prontas no jogo. A criança compara cada figura com o pedido e decide sozinha se ela serve. Uma figura do computador pode vir errada, mesmo quando o pedido está certo.",
+              "objective": "Comparar a figura do ajudante com o pedido e decidir se ela serve, parte por parte.",
               "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
               "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1

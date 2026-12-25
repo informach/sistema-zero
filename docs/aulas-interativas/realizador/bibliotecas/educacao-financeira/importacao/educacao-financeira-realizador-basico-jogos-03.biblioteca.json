@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-realizador-basico",
     "title": "Educação financeira • Realizador • Básico",
     "description": "48 atividades para investigar escolhas financeiras. Três estrelas por atividade, com demonstrações, caderno e comparação de resultados.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Dinheiro em Ordem",
+      "invitation": "Do caixa do mês às parcelas: deixe cada conta no lugar.",
+      "label": "Educação financeira · 1 de 3"
+    }
   },
   "activities": [
     {
@@ -6388,8 +6393,8 @@
       "key": "olitef-realizador-basico-autoral-distincao-02",
       "contentVersion": 3,
       "content": {
-        "title": "Qual referência? · Finanças do Realizador · Básico",
-        "description": "Distinguir funções e condições: A referência de uma regra",
+        "title": "O décimo terceiro proporcional · Finanças do Realizador · Básico",
+        "description": "Contar os meses que valem para o décimo terceiro e calcular o valor proporcional.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6400,7 +6405,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1 de Qual referência?.",
+            "statement": "Resolver a rodada 1 de O décimo terceiro proporcional.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -6408,7 +6413,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2 de Qual referência?.",
+            "statement": "Resolver a rodada 2 de O décimo terceiro proporcional.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -6416,7 +6421,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3 de Qual referência?.",
+            "statement": "Resolver a rodada 3 de O décimo terceiro proporcional.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -6425,7 +6430,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "O contrato do financiamento de Helena e o extrato da aplicação dela citam três siglas. Encontre a função de cada uma.",
+        "startingInstructions": "Júlio foi contratado em 1º de agosto, com salário de R$ 2.400. Quanto ele recebe de décimo terceiro neste ano, antes dos descontos?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6434,7 +6439,7 @@
           "Que dado sustenta a decisão? Em que condições a recomendação mudaria?"
         ],
         "professionalGuidance": [
-          "Distinguir funções e condições: A referência de uma regra",
+          "Contar os meses que valem para o décimo terceiro e calcular o valor proporcional.",
           "Observe como o estudante testa, compara e explica a mudança. Ele pode apontar, falar ou mostrar na tela."
         ],
         "variants": [
@@ -6471,23 +6476,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O contrato do financiamento de Helena e o extrato da aplicação dela citam três siglas. Encontre a função de cada uma.",
-                    "hints": [
-                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
-                    ],
+                    "prompt": "Júlio foi contratado em 1º de agosto, com salário de R$ 2.400. Quanto ele recebe de décimo terceiro neste ano, antes dos descontos?",
+                    "hints": ["Conte nos dedos, começando em agosto e terminando em dezembro."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_realizador", "game": 30, "round": 1 },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "accepted": [[0, 1, 2]],
+                      "accepted": [[1, 4]],
                       "reason": -1,
-                      "explanation": "As três pistas têm explicação.",
-                      "lesson": "TR · Taxa Referencial. CDI · Referência de juros. IPCA · Índice de preços."
+                      "explanation": "Montagem conferida.",
+                      "lesson": "De agosto a dezembro são 5 meses. Cada mês vale R$ 200, e 5 vezes R$ 200 dá R$ 1.000."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Distinguir funções e condições: A referência de uma regra",
+                  "skillKey": "Contar os meses que valem para o décimo terceiro e calcular o valor proporcional.",
                   "problemFamilyKey": "olitef-realizador-basico-autoral-distincao-02",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -6504,23 +6507,23 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Júlio compara duas aplicações para a reserva. Cada cláusula cita uma referência diferente.",
-                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
+                    "prompt": "Helena foi contratada em 20 de março, com salário de R$ 3.000. Um mês só conta com 15 dias ou mais de trabalho. Quanto é o décimo terceiro dela?",
+                    "hints": ["Quantos dias Helena trabalhou em março? Decida se esse mês conta."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_realizador", "game": 30, "round": 2 },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "detail": "Multiplicar uma taxa positiva por 0,9 diminui o valor.",
-                      "prediction": "Menor que o CDI",
-                      "accepted": [[1, 0]],
-                      "reason": 1,
-                      "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "0,9 vezes 12% dá 10,8%. É um pouco menos que o CDI."
+                      "detail": "De 20 a 31 de março são 12 dias. Faltam 3 para o mês contar.",
+                      "prediction": "Não",
+                      "accepted": [[1, 8]],
+                      "reason": 0,
+                      "explanation": "Montagem conferida.",
+                      "lesson": "De 10 a 31 de março são 22 dias, e o mês passa a contar. São 10 meses de R$ 250."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Distinguir funções e condições: A referência de uma regra",
+                  "skillKey": "Contar os meses que valem para o décimo terceiro e calcular o valor proporcional.",
                   "problemFamilyKey": "olitef-realizador-basico-autoral-distincao-02",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -6537,24 +6540,22 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O financiamento de Helena é corrigido pela TR, mais juros de 8% ao ano. Um site calculou a parcela com o IPCA no lugar da TR.",
-                    "hints": [
-                      "Leia no contrato qual índice foi combinado antes de procurar o número."
-                    ],
+                    "prompt": "O décimo terceiro de Helena é de R$ 3.000. Ela recebeu R$ 1.500 em novembro e R$ 1.251,40 em dezembro.",
+                    "hints": ["Some as duas parcelas e compare com o salário."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_realizador", "game": 30, "round": 3 },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "accepted": [[1, 0, 1]],
-                      "reason": 2,
+                      "accepted": [[1, 1, 0]],
+                      "reason": 1,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "A TR do período e os juros do contrato. O contrato usa a TR mais juros de 8% ao ano. As duas partes entram na conta, e o IPCA fica de fora.",
+                      "lesson": "O desconto do INSS sai todo na segunda. A primeira parcela é um adiantamento e vem sem desconto. Por isso, conte com menos dinheiro em dezembro.",
                       "investigation": 0
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Distinguir funções e condições: A referência de uma regra",
+                  "skillKey": "Contar os meses que valem para o décimo terceiro e calcular o valor proporcional.",
                   "problemFamilyKey": "olitef-realizador-basico-autoral-distincao-02",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -6606,8 +6607,8 @@
       "key": "olitef-realizador-basico-autoral-distincao-03",
       "contentVersion": 3,
       "content": {
-        "title": "Saque e aniversário · Finanças do Realizador · Básico",
-        "description": "Distinguir funções e condições: Acesso e crédito do rendimento",
+        "title": "O boleto do MEI · Finanças do Realizador · Básico",
+        "description": "Reconhecer o que o boleto mensal do MEI paga e comparar o faturamento com o limite do ano.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6618,7 +6619,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1 de Saque e aniversário.",
+            "statement": "Resolver a rodada 1 de O boleto do MEI.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -6626,7 +6627,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2 de Saque e aniversário.",
+            "statement": "Resolver a rodada 2 de O boleto do MEI.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -6634,7 +6635,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3 de Saque e aniversário.",
+            "statement": "Resolver a rodada 3 de O boleto do MEI.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -6643,7 +6644,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Helena pôs a primeira parte da reserva na poupança em 15 de julho e deixou o valor lá por um mês.",
+        "startingInstructions": "Júlio abriu um MEI para consertar computadores. Todo mês, ele paga um boleto chamado DAS. Ligue cada pedaço do boleto ao nome.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6652,7 +6653,7 @@
           "Que dado sustenta a decisão? Em que condições a recomendação mudaria?"
         ],
         "professionalGuidance": [
-          "Distinguir funções e condições: Acesso e crédito do rendimento",
+          "Reconhecer o que o boleto mensal do MEI paga e comparar o faturamento com o limite do ano.",
           "Observe como o estudante testa, compara e explica a mudança. Ele pode apontar, falar ou mostrar na tela."
         ],
         "variants": [
@@ -6689,23 +6690,23 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Helena pôs a primeira parte da reserva na poupança em 15 de julho e deixou o valor lá por um mês.",
+                    "prompt": "Júlio abriu um MEI para consertar computadores. Todo mês, ele paga um boleto chamado DAS. Ligue cada pedaço do boleto ao nome.",
                     "hints": [
-                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                      "Um pedaço protege Júlio no futuro. Os outros dois são impostos e mudam com o tipo de trabalho."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_realizador", "game": 31, "round": 1 },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "accepted": [[0, 1, 2]],
+                      "accepted": [[1, 0, 2]],
                       "reason": -1,
                       "explanation": "As três pistas têm explicação.",
-                      "lesson": "Depósito · Entrada inicial. Aniversário · Crédito mensal. Acesso · Possibilidade de saque."
+                      "lesson": "INSS · Dá direito à aposentadoria. ISS · Imposto de quem presta serviço. ICMS · Imposto de quem vende produto."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Distinguir funções e condições: Acesso e crédito do rendimento",
+                  "skillKey": "Reconhecer o que o boleto mensal do MEI paga e comparar o faturamento com o limite do ano.",
                   "problemFamilyKey": "olitef-realizador-basico-autoral-distincao-03",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -6722,23 +6723,23 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Helena pensa em sacar todo o depósito de 15 de julho em uma de duas datas. Não houve outras movimentações.",
-                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
+                    "prompt": "O INSS do MEI é de R$ 81,05 por mês em 2026. Serviço soma R$ 5 e comércio soma R$ 1. Ligue cada boleto à atividade.",
+                    "hints": ["Some o INSS com o imposto de cada atividade."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_realizador", "game": 31, "round": 2 },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "detail": "O aniversário de 15 de agosto ainda não tinha chegado.",
-                      "prediction": "Ainda não",
+                      "detail": "O valor é fixo e vence todo dia 20, com venda ou sem venda.",
+                      "prediction": "Paga",
                       "accepted": [[1, 0]],
-                      "reason": 0,
+                      "reason": 2,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "Dá para sacar em qualquer dia, mas o rendimento só entra quando o depósito completa mais um mês. Quem saca antes perde o ciclo em curso."
+                      "lesson": "R$ 81,05 mais R$ 5 e mais R$ 1 dá R$ 87,05. Com as duas atividades, o boleto continua sendo um só."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Distinguir funções e condições: Acesso e crédito do rendimento",
+                  "skillKey": "Reconhecer o que o boleto mensal do MEI paga e comparar o faturamento com o limite do ano.",
                   "problemFamilyKey": "olitef-realizador-basico-autoral-distincao-03",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -6755,24 +6756,22 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Júlio pôs na poupança, em 12 de setembro, o que sobrou do salário. Ele sacou tudo em 11 de outubro.",
-                    "hints": [
-                      "Em que dia o depósito completa o primeiro mês? Compare com o dia do saque."
-                    ],
+                    "prompt": "Em 2026, o MEI pode faturar até R$ 81 mil no ano. De janeiro a setembro, a loja de Helena faturou R$ 63 mil.",
+                    "hints": ["Faturar é tudo o que entra das vendas, antes de tirar os custos."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_realizador", "game": 31, "round": 3 },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "accepted": [[0, 1, 1]],
-                      "reason": 1,
+                      "accepted": [[1, 0, 1]],
+                      "reason": 0,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "12 de outubro. O depósito foi em 12 de setembro. Um mês depois é um dia após o saque. Por isso o rendimento não entrou.",
-                      "investigation": 11
+                      "lesson": "R$ 18 mil. R$ 81 mil menos R$ 63 mil dá R$ 18 mil, ou R$ 6 mil por mês. Quem percebe isso em setembro ainda tem tempo de se preparar.",
+                      "investigation": 5
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Distinguir funções e condições: Acesso e crédito do rendimento",
+                  "skillKey": "Reconhecer o que o boleto mensal do MEI paga e comparar o faturamento com o limite do ano.",
                   "problemFamilyKey": "olitef-realizador-basico-autoral-distincao-03",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -8990,8 +8989,8 @@
       "key": "olitef-realizador-basico-regra-fgc",
       "contentVersion": 3,
       "content": {
-        "title": "Limites do FGC · Finanças do Realizador · Básico",
-        "description": "Aplicar o teto ordinário ao conglomerado e distinguir esse teto da janela global de cobertura.",
+        "title": "O consignado cabe? · Finanças do Realizador · Básico",
+        "description": "Calcular a parte da renda que pode virar parcela de consignado e o custo total do empréstimo.",
         "objectives": [
           {
             "key": "objetivo",
@@ -9002,7 +9001,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1 de Limites do FGC.",
+            "statement": "Resolver a rodada 1 de O consignado cabe?.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -9010,7 +9009,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2 de Limites do FGC.",
+            "statement": "Resolver a rodada 2 de O consignado cabe?.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -9018,7 +9017,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3 de Limites do FGC.",
+            "statement": "Resolver a rodada 3 de O consignado cabe?.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -9027,7 +9026,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Júlio tem R$ 160 mil em CDB elegível num grupo de bancos. O teto ordinário é de R$ 250 mil por grupo e o limite global está livre.",
+        "startingInstructions": "Helena recebe R$ 2.000 por mês, depois dos descontos. As parcelas do consignado podem usar até 35% disso. Qual é a maior parcela que cabe?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -9036,7 +9035,7 @@
           "Que dado sustenta a decisão? Em que condições a recomendação mudaria?"
         ],
         "professionalGuidance": [
-          "Aplicar o teto ordinário ao conglomerado e distinguir esse teto da janela global de cobertura.",
+          "Calcular a parte da renda que pode virar parcela de consignado e o custo total do empréstimo.",
           "Observe como o estudante testa, compara e explica a mudança. Ele pode apontar, falar ou mostrar na tela."
         ],
         "variants": [
@@ -9073,23 +9072,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Júlio tem R$ 160 mil em CDB elegível num grupo de bancos. O teto ordinário é de R$ 250 mil por grupo e o limite global está livre.",
-                    "hints": [
-                      "Compare o total do mesmo titular com o menor dos limites ainda disponíveis."
-                    ],
+                    "prompt": "Helena recebe R$ 2.000 por mês, depois dos descontos. As parcelas do consignado podem usar até 35% disso. Qual é a maior parcela que cabe?",
+                    "hints": ["10% de R$ 2.000 são R$ 200. Monte 35% com pedaços de 10% e de 5%."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_realizador", "game": 42, "round": 1 },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "accepted": [[9]],
+                      "accepted": [[1, 2]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "O teto ordinário do FGC considera a soma por titular e grupo de bancos."
+                      "lesson": "35% de R$ 2.000 são R$ 700. É o máximo que o banco pode descontar do salário por mês."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Aplicar o teto ordinário ao conglomerado e distinguir esse teto da janela global de cobertura.",
+                  "skillKey": "Calcular a parte da renda que pode virar parcela de consignado e o custo total do empréstimo.",
                   "problemFamilyKey": "olitef-realizador-basico-regra-fgc",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -9106,25 +9103,23 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Júlio tem R$ 160 mil em CDB elegível no grupo. Teto ordinário de R$ 250 mil. Restam R$ 180 mil do limite global de quatro anos.",
-                    "hints": [
-                      "Compare o total do mesmo titular com o menor dos limites ainda disponíveis."
-                    ],
+                    "prompt": "Júlio recebe R$ 2.800 por mês, depois dos descontos, e já paga R$ 380 de um consignado. A margem é de 35%. Qual é a maior parcela nova que cabe?",
+                    "hints": ["Ache a margem inteira. A parcela antiga já ocupa um pedaço dela."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_realizador", "game": 42, "round": 2 },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "detail": "Os dois limites se aplicam ao mesmo tempo. Vale o menor valor disponível.",
-                      "prediction": "R$ 180 mil",
-                      "accepted": [[2]],
+                      "detail": "A margem é uma só. As parcelas antigas e as novas dividem o mesmo espaço.",
+                      "prediction": "Não",
+                      "accepted": [[2, 2]],
                       "reason": 1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "R$ 1.000 mil menos R$ 180 mil dá R$ 820 mil. O teto global soma tudo o que o FGC pagou à mesma pessoa em quatro anos."
+                      "lesson": "R$ 380 mais R$ 600 dá R$ 980 de parcelas. R$ 2.800 menos R$ 980 deixa R$ 1.820 para viver o mês."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Aplicar o teto ordinário ao conglomerado e distinguir esse teto da janela global de cobertura.",
+                  "skillKey": "Calcular a parte da renda que pode virar parcela de consignado e o custo total do empréstimo.",
                   "problemFamilyKey": "olitef-realizador-basico-regra-fgc",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -9141,24 +9136,24 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O CPF de Helena tem R$ 180 mil em CDB e R$ 120 mil em LCA elegíveis do mesmo grupo de bancos. O teto ordinário é R$ 250 mil e o limite global está livre.",
+                    "prompt": "Helena tem carteira assinada. O banco oferece R$ 7.200 no consignado, em 36 parcelas de R$ 300.",
                     "hints": [
-                      "Some os créditos do grupo. Depois veja qual limite aperta primeiro."
+                      "Multiplique a parcela pelo número de meses e compare com o dinheiro recebido."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_realizador", "game": 42, "round": 3 },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "accepted": [[1, 1, 0]],
+                      "accepted": [[1, 0, 1]],
                       "reason": 2,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "R$ 220 mil. Vale o menor dos três valores. O teto do grupo permite mais, mas do limite global só resta isso.",
-                      "investigation": 9
+                      "lesson": "Desistir em até 7 dias e devolver o dinheiro. Depois desse prazo, o contrato continua valendo, mesmo que ela troque de emprego.",
+                      "investigation": 6
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Aplicar o teto ordinário ao conglomerado e distinguir esse teto da janela global de cobertura.",
+                  "skillKey": "Calcular a parte da renda que pode virar parcela de consignado e o custo total do empréstimo.",
                   "problemFamilyKey": "olitef-realizador-basico-regra-fgc",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -9432,8 +9427,8 @@
       "key": "olitef-realizador-basico-experiencia-juros",
       "contentVersion": 3,
       "content": {
-        "title": "Dois regimes · Finanças do Realizador · Básico",
-        "description": "A base do segundo período distingue simples e composto.",
+        "title": "Acordo da dívida · Finanças do Realizador · Básico",
+        "description": "Comparar propostas de acordo com o dinheiro que sobra e guardar a prova de que a dívida acabou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -9444,7 +9439,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1 de Dois regimes.",
+            "statement": "Resolver a rodada 1 de Acordo da dívida.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -9452,7 +9447,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2 de Dois regimes.",
+            "statement": "Resolver a rodada 2 de Acordo da dívida.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -9460,7 +9455,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3 de Dois regimes.",
+            "statement": "Resolver a rodada 3 de Acordo da dívida.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -9469,7 +9464,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Helena simula os R$ 5.000 da reserva de emergência a 1% ao mês, sem custos ou aportes.",
+        "startingInstructions": "Helena deve R$ 4.000 a um banco e está fechando um acordo. Ligue cada papel ao que ele faz.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -9478,7 +9473,7 @@
           "Que dado sustenta a decisão? Em que condições a recomendação mudaria?"
         ],
         "professionalGuidance": [
-          "A base do segundo período distingue simples e composto.",
+          "Comparar propostas de acordo com o dinheiro que sobra e guardar a prova de que a dívida acabou.",
           "Observe como o estudante testa, compara e explica a mudança. Ele pode apontar, falar ou mostrar na tela."
         ],
         "variants": [
@@ -9515,21 +9510,23 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Helena simula os R$ 5.000 da reserva de emergência a 1% ao mês, sem custos ou aportes.",
-                    "hints": ["Arraste o controle de meses e consulte os saldos na tabela."],
+                    "prompt": "Helena deve R$ 4.000 a um banco e está fechando um acordo. Ligue cada papel ao que ele faz.",
+                    "hints": [
+                      "Pense na ordem. Um papel vem antes de assinar, outro na hora e outro no fim."
+                    ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_realizador", "game": 44, "round": 1 },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "accepted": [[4]],
+                      "accepted": [[0, 2, 1]],
                       "reason": -1,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "Em juros simples, cada mês rende R$ 50. Nos compostos, a base cresce."
+                      "explanation": "As três pistas têm explicação.",
+                      "lesson": "Proposta · Diz quanto e como pagar. Contrato do acordo · Troca a dívida antiga pela nova. Recibo de quitação · Prova que a dívida acabou."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "A base do segundo período distingue simples e composto.",
+                  "skillKey": "Comparar propostas de acordo com o dinheiro que sobra e guardar a prova de que a dívida acabou.",
                   "problemFamilyKey": "olitef-realizador-basico-experiencia-juros",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -9546,23 +9543,25 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Helena compara os dois regimes para os R$ 5.000 da reserva, a 1% ao mês, sem custos ou aportes.",
-                    "hints": ["Arraste o controle de meses e consulte os saldos na tabela."],
+                    "prompt": "Helena deve R$ 4.000. Ela tem R$ 1.000 guardados e sobram R$ 300 por mês. O banco oferece dois acordos.",
+                    "hints": [
+                      "Compare cada proposta com os R$ 1.000 guardados e com os R$ 300 do mês."
+                    ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_realizador", "game": 44, "round": 2 },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "detail": "No primeiro mês a base é igual. No segundo, os juros compostos já incidem sobre R$ 5.050.",
-                      "prediction": "No segundo mês",
-                      "accepted": [[6]],
-                      "reason": 2,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "1% de R$ 5.000 são R$ 50. Nos simples, todo mês rende isso. Nos compostos, a base cresce com os juros já ganhos."
+                      "detail": "12 vezes R$ 250 dá R$ 3.000. São R$ 1.000 a menos que a dívida.",
+                      "prediction": "Sim",
+                      "accepted": [[1, 0]],
+                      "reason": 0,
+                      "explanation": "Você diferenciou os dois casos.",
+                      "lesson": "A parcela de R$ 250 cabe e deixa R$ 50 de folga por mês. A de R$ 340 passa do que sobra. Se o acordo cai, a dívida antiga volta."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "A base do segundo período distingue simples e composto.",
+                  "skillKey": "Comparar propostas de acordo com o dinheiro que sobra e guardar a prova de que a dívida acabou.",
                   "problemFamilyKey": "olitef-realizador-basico-experiencia-juros",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -9579,22 +9578,24 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Helena pegou R$ 2.500 emprestados e simulou a dívida por dois meses a 2% ao mês, sem pagamentos nem tarifas, nos juros simples e nos compostos.",
-                    "hints": ["Qual é a base de cálculo do segundo mês em cada regime?"],
+                    "prompt": "Helena quitou o acordo na segunda, dia 3. O credor tem cinco dias úteis para tirar o nome da lista de devedores.",
+                    "hints": [
+                      "Conte só os dias úteis, de segunda a sexta. Comece no dia depois do pagamento."
+                    ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_realizador", "game": 44, "round": 3 },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "accepted": [[0, 1, 1]],
-                      "reason": 0,
+                      "accepted": [[1, 1, 0]],
+                      "reason": 1,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Dos juros sobre os R$ 50 do primeiro mês. 2% de R$ 50 são R$ 1. Nos simples, a base não muda. Nos compostos, os juros do primeiro mês entram nela.",
+                      "lesson": "Mostra o recibo ao credor e pede a correção. A dívida acabou, e quem cobrava precisa avisar a lista. Se não resolver, ela leva o recibo ao Procon.",
                       "investigation": 2
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "A base do segundo período distingue simples e composto.",
+                  "skillKey": "Comparar propostas de acordo com o dinheiro que sobra e guardar a prova de que a dívida acabou.",
                   "problemFamilyKey": "olitef-realizador-basico-experiencia-juros",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -9646,8 +9647,8 @@
       "key": "olitef-realizador-basico-experiencia-cesta",
       "contentVersion": 3,
       "content": {
-        "title": "Índice da cesta · Finanças do Realizador · Básico",
-        "description": "Crescimento nominal precisa ser comparado à mudança de preços.",
+        "title": "Contrato de aluguel · Finanças do Realizador · Básico",
+        "description": "Ler no contrato de aluguel o índice do reajuste e usar a vistoria como prova.",
         "objectives": [
           {
             "key": "objetivo",
@@ -9658,7 +9659,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1 de Índice da cesta.",
+            "statement": "Resolver a rodada 1 de Contrato de aluguel.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -9666,7 +9667,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2 de Índice da cesta.",
+            "statement": "Resolver a rodada 2 de Contrato de aluguel.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -9674,7 +9675,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3 de Índice da cesta.",
+            "statement": "Resolver a rodada 3 de Contrato de aluguel.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -9683,7 +9684,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Os gastos de Helena com comida e transporte somam R$ 2.500 por mês, com quantidades fixas. Alimentos sobem 10%. Transporte fica estável.",
+        "startingInstructions": "Helena vai alugar um apartamento e lê o contrato antes de assinar. Ligue cada parte ao que ela resolve.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -9692,7 +9693,7 @@
           "Que dado sustenta a decisão? Em que condições a recomendação mudaria?"
         ],
         "professionalGuidance": [
-          "Crescimento nominal precisa ser comparado à mudança de preços.",
+          "Ler no contrato de aluguel o índice do reajuste e usar a vistoria como prova.",
           "Observe como o estudante testa, compara e explica a mudança. Ele pode apontar, falar ou mostrar na tela."
         ],
         "variants": [
@@ -9729,23 +9730,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Os gastos de Helena com comida e transporte somam R$ 2.500 por mês, com quantidades fixas. Alimentos sobem 10%. Transporte fica estável.",
-                    "hints": [
-                      "Multiplique cada mudança pelo peso inicial daquele grupo. Depois some os dois efeitos."
-                    ],
+                    "prompt": "Helena vai alugar um apartamento e lê o contrato antes de assinar. Ligue cada parte ao que ela resolve.",
+                    "hints": ["Uma parte olha o imóvel, outra olha o valor e outra olha o prazo."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_realizador", "game": 45, "round": 1 },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "accepted": [[6]],
+                      "accepted": [[2, 0, 1]],
                       "reason": -1,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "A alta de 10% afeta R$ 1.500 dos R$ 2.500. A cesta fica 6% mais cara."
+                      "explanation": "As três pistas têm explicação.",
+                      "lesson": "Vistoria · Registra como o imóvel estava. Reajuste · Muda o valor uma vez por ano. Multa · Preço de sair antes do prazo."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Crescimento nominal precisa ser comparado à mudança de preços.",
+                  "skillKey": "Ler no contrato de aluguel o índice do reajuste e usar a vistoria como prova.",
                   "problemFamilyKey": "olitef-realizador-basico-experiencia-cesta",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -9762,25 +9761,23 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Os gastos de Helena com comida e transporte somam R$ 2.500, com quantidades fixas. Alimentos sobem 20%. Transporte cai 10%.",
-                    "hints": [
-                      "Multiplique cada mudança pelo peso inicial daquele grupo. Depois some os dois efeitos."
-                    ],
+                    "prompt": "O aluguel de Júlio é de R$ 1.200. O contrato pede reajuste pelo IPCA, que subiu 5%. Outro índice, o IGP-M, subiu 8%.",
+                    "hints": ["Calcule 5% e 8% de R$ 1.200. Some cada um ao aluguel."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_realizador", "game": 45, "round": 2 },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "detail": "Metade de 20% menos metade de 10% resulta em 5%.",
-                      "prediction": "Alta de 5%",
-                      "accepted": [[6]],
-                      "reason": 1,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "R$ 200 dividido por R$ 2.500 dá 0,08, ou seja, 8%. A renda precisa subir o mesmo que a cesta."
+                      "detail": "Vale o índice que está no contrato. Para trocar, os dois precisam concordar.",
+                      "prediction": "Não pode",
+                      "accepted": [[1, 0]],
+                      "reason": 2,
+                      "explanation": "Você diferenciou os dois casos.",
+                      "lesson": "R$ 1.296 menos R$ 1.260 dá R$ 36 por mês. Em 12 meses, são R$ 432. Júlio mostra o contrato e pede o valor certo."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Crescimento nominal precisa ser comparado à mudança de preços.",
+                  "skillKey": "Ler no contrato de aluguel o índice do reajuste e usar a vistoria como prova.",
                   "problemFamilyKey": "olitef-realizador-basico-experiencia-cesta",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -9797,22 +9794,22 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Júlio gasta R$ 1.500 com moradia e R$ 500 com transporte por mês. A moradia sobe 6% e a passagem cai 4%. O consumo não muda.",
-                    "hints": ["Calcule a mudança de cada grupo em reais, sobre o valor de antes."],
+                    "prompt": "Helena devolveu o apartamento. O dono cobra R$ 600 por um risco na parede, que já estava na vistoria de entrada.",
+                    "hints": ["Compare o que a vistoria de entrada mostra com o que o dono cobra."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_realizador", "game": 45, "round": 3 },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "accepted": [[0, 1, 1]],
-                      "reason": 2,
+                      "accepted": [[1, 1, 0]],
+                      "reason": 0,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "R$ 10. 3% de R$ 2.000 são R$ 60, e a verba vai para R$ 2.060. R$ 2.070 menos R$ 2.060 dá R$ 10.",
-                      "investigation": 3
+                      "lesson": "Fotos com data, do dia da mudança. Elas mostram como o imóvel estava no começo. Júlio pode mandar as fotos ao dono logo nos primeiros dias.",
+                      "investigation": 4
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Crescimento nominal precisa ser comparado à mudança de preços.",
+                  "skillKey": "Ler no contrato de aluguel o índice do reajuste e usar a vistoria como prova.",
                   "problemFamilyKey": "olitef-realizador-basico-experiencia-cesta",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -9864,8 +9861,8 @@
       "key": "olitef-realizador-basico-experiencia-liquidez",
       "contentVersion": 3,
       "content": {
-        "title": "Calendário de resgate · Finanças do Realizador · Básico",
-        "description": "Uma taxa maior não resolve uma data de acesso incompatível.",
+        "title": "Demissão ou pedido? · Finanças do Realizador · Básico",
+        "description": "Diferenciar o que recebe quem foi demitido sem justa causa e quem pediu para sair.",
         "objectives": [
           {
             "key": "objetivo",
@@ -9876,7 +9873,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1 de Calendário de resgate.",
+            "statement": "Resolver a rodada 1 de Demissão ou pedido?.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -9884,7 +9881,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2 de Calendário de resgate.",
+            "statement": "Resolver a rodada 2 de Demissão ou pedido?.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -9892,7 +9889,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3 de Calendário de resgate.",
+            "statement": "Resolver a rodada 3 de Demissão ou pedido?.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -9901,7 +9898,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Helena vai pagar a matrícula da pós no fim do mês 3 com o dinheiro de uma aplicação. O crédito ocorre no fim da carência.",
+        "startingInstructions": "Júlio saiu do emprego e lê a folha da rescisão. Ligue cada linha ao nome.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -9910,7 +9907,7 @@
           "Que dado sustenta a decisão? Em que condições a recomendação mudaria?"
         ],
         "professionalGuidance": [
-          "Uma taxa maior não resolve uma data de acesso incompatível.",
+          "Diferenciar o que recebe quem foi demitido sem justa causa e quem pediu para sair.",
           "Observe como o estudante testa, compara e explica a mudança. Ele pode apontar, falar ou mostrar na tela."
         ],
         "variants": [
@@ -9947,23 +9944,23 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Helena vai pagar a matrícula da pós no fim do mês 3 com o dinheiro de uma aplicação. O crédito ocorre no fim da carência.",
+                    "prompt": "Júlio saiu do emprego e lê a folha da rescisão. Ligue cada linha ao nome.",
                     "hints": [
-                      "Some o tempo de crédito à carência. Compare o resultado com a data do uso."
+                      "Uma linha paga dias de trabalho, outra fala de antecedência e outra só a empresa paga."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_realizador", "game": 46, "round": 1 },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "accepted": [[3]],
+                      "accepted": [[0, 2, 1]],
                       "reason": -1,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "O último mês possível é o terceiro. Uma rentabilidade maior não recupera um prazo perdido."
+                      "explanation": "As três pistas têm explicação.",
+                      "lesson": "Saldo de salário · Dias já trabalhados. Aviso prévio · Avisar antes de sair. Multa do FGTS · 40% sobre os depósitos."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Uma taxa maior não resolve uma data de acesso incompatível.",
+                  "skillKey": "Diferenciar o que recebe quem foi demitido sem justa causa e quem pediu para sair.",
                   "problemFamilyKey": "olitef-realizador-basico-experiencia-liquidez",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -9980,25 +9977,23 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Helena vai pagar a matrícula da pós no fim do mês 5. O crédito da aplicação demora mais um mês depois da carência.",
-                    "hints": [
-                      "Some o tempo de crédito à carência. Compare o resultado com a data do uso."
-                    ],
+                    "prompt": "Helena vai deixar o emprego. A empresa já depositou R$ 10.000 no FGTS dela. Ligue cada saída ao que acontece.",
+                    "hints": ["Veja quem decidiu a saída. A multa é paga por quem demite."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_realizador", "game": 46, "round": 2 },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "detail": "O mês de espera para o crédito também conta no prazo.",
-                      "prediction": "Não atende",
-                      "accepted": [[4]],
-                      "reason": 0,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "O começo do mês vem antes do fim. O número do mês é igual, mas a conta vence antes de o dinheiro cair."
+                      "detail": "O que já foi trabalhado continua sendo pago, nas duas saídas.",
+                      "prediction": "Não perde",
+                      "accepted": [[1, 0]],
+                      "reason": 1,
+                      "explanation": "Você diferenciou os dois casos.",
+                      "lesson": "Ela recebe os dias trabalhados, as férias com um terço a mais e o décimo terceiro proporcional. A multa e o seguro-desemprego são de quem foi demitido sem justa causa."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Uma taxa maior não resolve uma data de acesso incompatível.",
+                  "skillKey": "Diferenciar o que recebe quem foi demitido sem justa causa e quem pediu para sair.",
                   "problemFamilyKey": "olitef-realizador-basico-experiencia-liquidez",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -10015,24 +10010,24 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Helena vai pagar a entrada de um apartamento no fim do mês 6. A carência da aplicação termina no fim do mês 5 e a liberação leva mais dois meses.",
+                    "prompt": "Depois de três anos, Júlio foi demitido sem justa causa em 10 de junho. A empresa tem 10 dias corridos para pagar.",
                     "hints": [
-                      "Junte a carência ao tempo de liberação e compare com a data do pagamento."
+                      "Conte 10 dias corridos depois do fim do contrato. Sábado e domingo entram."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_realizador", "game": 46, "round": 3 },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "accepted": [[1, 1, 0]],
-                      "reason": 1,
+                      "accepted": [[0, 1, 1]],
+                      "reason": 2,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Um mês. 6 menos 5 dá 1. Com esse prazo, o dinheiro chega no fim do mês 6, junto com a entrada.",
-                      "investigation": 1
+                      "lesson": "Três. Três meses custam R$ 7.500, e sobram R$ 1.500. Fazer essa conta no primeiro dia ajuda a planejar a procura por trabalho.",
+                      "investigation": 5
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Uma taxa maior não resolve uma data de acesso incompatível.",
+                  "skillKey": "Diferenciar o que recebe quem foi demitido sem justa causa e quem pediu para sair.",
                   "problemFamilyKey": "olitef-realizador-basico-experiencia-liquidez",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -10084,8 +10079,8 @@
       "key": "olitef-realizador-basico-experiencia-ofertas",
       "contentVersion": 3,
       "content": {
-        "title": "Custo por quilo · Finanças do Realizador · Básico",
-        "description": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+        "title": "Quem recebe o boleto? · Finanças do Realizador · Básico",
+        "description": "Conferir quem recebe o dinheiro de um boleto e reconhecer sinais de boleto falso.",
         "objectives": [
           {
             "key": "objetivo",
@@ -10096,7 +10091,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1 de Custo por quilo.",
+            "statement": "Resolver a rodada 1 de Quem recebe o boleto?.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -10104,7 +10099,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2 de Custo por quilo.",
+            "statement": "Resolver a rodada 2 de Quem recebe o boleto?.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -10112,7 +10107,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3 de Custo por quilo.",
+            "statement": "Resolver a rodada 3 de Quem recebe o boleto?.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -10121,7 +10116,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Júlio compra castanha-de-caju para a semana. A tem 750 g por R$ 72. B tem 1 kg por R$ 90. Sem frete nem perdas.",
+        "startingInstructions": "Helena vai pagar o boleto da faculdade pelo aplicativo do banco. Ligue cada parte ao que ela mostra.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -10130,7 +10125,7 @@
           "Que dado sustenta a decisão? Em que condições a recomendação mudaria?"
         ],
         "professionalGuidance": [
-          "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+          "Conferir quem recebe o dinheiro de um boleto e reconhecer sinais de boleto falso.",
           "Observe como o estudante testa, compara e explica a mudança. Ele pode apontar, falar ou mostrar na tela."
         ],
         "variants": [
@@ -10167,23 +10162,23 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Júlio compra castanha-de-caju para a semana. A tem 750 g por R$ 72. B tem 1 kg por R$ 90. Sem frete nem perdas.",
+                    "prompt": "Helena vai pagar o boleto da faculdade pelo aplicativo do banco. Ligue cada parte ao que ela mostra.",
                     "hints": [
-                      "Não some as duas ofertas. Faça cada pedido atingir a meta com o menor número de pacotes."
+                      "Uma parte diz para quem, outra diz até quando e outra é só para o aplicativo ler."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_realizador", "game": 47, "round": 1 },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "accepted": [[2, 2]],
-                      "reason": 1,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "R$ 72 dividido por 3 dá R$ 24 por 250 g. 4 vezes R$ 24 dá R$ 96. O quilo de A é mais caro que o de B, mas dois pacotes de A já bastam e custam menos."
+                      "accepted": [[1, 0, 2]],
+                      "reason": -1,
+                      "explanation": "As três pistas têm explicação.",
+                      "lesson": "Beneficiário · Quem recebe o dinheiro. Linha digitável · Os números do pagamento. Vencimento · Último dia sem multa."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+                  "skillKey": "Conferir quem recebe o dinheiro de um boleto e reconhecer sinais de boleto falso.",
                   "problemFamilyKey": "olitef-realizador-basico-experiencia-ofertas",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -10200,25 +10195,23 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Parte das castanhas chega quebrada. A custa R$ 72 por 750 g e perde 10%. B custa R$ 90 por 1 kg e perde 20%. Frete por pedido de R$ 24 em A e R$ 48 em B.",
-                    "hints": [
-                      "Não some as duas ofertas. Faça cada pedido atingir a meta com o menor número de pacotes."
-                    ],
+                    "prompt": "Chegaram dois boletos de R$ 380 da faculdade de Helena. Antes de confirmar, o banco mostra quem recebe cada um.",
+                    "hints": ["Leia o nome que o banco mostra em cada boleto."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_realizador", "game": 47, "round": 2 },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "detail": "Dois pacotes fornecem 1.350 g depois das perdas.",
-                      "prediction": "Faltam 250 g",
-                      "accepted": [[3, 2]],
-                      "reason": 2,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "R$ 228 mais R$ 18 dá R$ 246. A outra oferta não mudou de preço e passa a custar menos."
+                      "detail": "É fácil copiar um logotipo. O nome de quem recebe aparece na tela do banco.",
+                      "prediction": "Não prova",
+                      "accepted": [[1, 0]],
+                      "reason": 0,
+                      "explanation": "Você diferenciou os dois casos.",
+                      "lesson": "O banco pode tentar segurar o dinheiro, e o comprovante mostra para onde ele foi. Depois, Helena avisa a faculdade e registra um boletim de ocorrência."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+                  "skillKey": "Conferir quem recebe o dinheiro de um boleto e reconhecer sinais de boleto falso.",
                   "problemFamilyKey": "olitef-realizador-basico-experiencia-ofertas",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -10235,24 +10228,24 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Júlio precisa de 2,4 kg de carne limpa para um churrasco. A peça de 1,5 kg custa R$ 75 e perde 20% na limpeza. O açougue cobra R$ 10 de entrega por pedido.",
+                    "prompt": "Júlio paga R$ 99 de internet no dia 15. Por mensagem, chegou um boleto de R$ 99, com outro CNPJ, para o dia 5.",
                     "hints": [
-                      "Quanto sobra de cada peça depois da limpeza? Só depois conte as peças."
+                      "Compare o nome e o CNPJ da tela com os do contrato. CNPJ é o número de registro da empresa."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_realizador", "game": 47, "round": 3 },
                     "solution": {
                       "mechanic": "fin_realizador",
                       "accepted": [[1, 0, 1]],
-                      "reason": 0,
+                      "reason": 2,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Três. 2 vezes 0,9 dá 1,8 kg, e ainda falta. 3 vezes 0,9 dá 2,7 kg, que já cobre o churrasco.",
-                      "investigation": 4
+                      "lesson": "No aplicativo da empresa de internet. Júlio já conhece esse caminho, e ele não passou por quem mandou a mensagem.",
+                      "investigation": 1
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+                  "skillKey": "Conferir quem recebe o dinheiro de um boleto e reconhecer sinais de boleto falso.",
                   "problemFamilyKey": "olitef-realizador-basico-experiencia-ofertas",
                   "purpose": "independent-practice",
                   "domain": "olitef",

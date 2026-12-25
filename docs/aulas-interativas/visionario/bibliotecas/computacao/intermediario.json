@@ -8,7 +8,12 @@
     "slug": "computacao-visionario-intermediario",
     "title": "Computação • Visionário • Intermediário",
     "description": "Cidade em Movimento para 15 a 17 anos. Teste um serviço de bicicletas, compare custos, analise dados de mobilidade e modere uma comunidade simulada.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Cidade em Movimento",
+      "invitation": "Um serviço de bicicletas, muitos dados e uma sugestão automática. Dá para confiar?",
+      "label": "Computação · 2 de 3"
+    }
   },
   "activities": [
     {

@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-realizador-educadores-basico",
     "title": "Educação financeira • Educadores • basico",
     "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Dinheiro na Sala de Aula",
+      "invitation": "Ensinar contas e economia do concreto à representação, com a turma que você tem.",
+      "label": "Para quem ensina · 1 de 3"
+    }
   },
   "activities": [
     {

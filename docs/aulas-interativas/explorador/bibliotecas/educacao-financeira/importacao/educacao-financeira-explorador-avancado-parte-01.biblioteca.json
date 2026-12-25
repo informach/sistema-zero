@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-explorador-avancado",
     "title": "Educação financeira • Explorador • Avançado",
     "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "O Grande Plano da Vila",
+      "invitation": "A meta mudou e o dinheiro já tinha destino. Ajude a vila a decidir.",
+      "label": "Educação financeira · 3 de 3"
+    }
   },
   "activities": [
     {

@@ -17,9 +17,9 @@
       "titulo": "A lista de presença",
       "bncc": ["EM13CO12", "EM13CO13"],
       "evidencias": [
-        "Ordenar as ações de A lista de presença e justificar a dependência.",
-        "Em 18 leituras aparecem 14 cartões diferentes. Quantas leituras são repetidas?",
-        "Justificar uma decisão no novo cenário. Estas são as leituras do turno. Que resumo publicar?"
+        "Filtrar uma tabela para responder a uma pergunta.",
+        "Contar pessoas em registros com repetição.",
+        "Escolher um resumo que respeite os dados."
       ]
     },
     {
@@ -47,9 +47,9 @@
       "titulo": "Um painel para todos",
       "bncc": ["EM13CO15", "EM13CO21"],
       "evidencias": [
-        "Ordenar as ações de Um painel para todos e justificar a dependência.",
-        "Das 7 barras, 2 já têm rótulo. Cada uma das outras precisa de um nome e de um valor. Quantos textos faltam?",
-        "Justificar uma decisão no novo cenário. Qual frase descreve este gráfico para quem não pode vê-lo?"
+        "Dizer que informação depende só da cor.",
+        "Escrever rótulos que funcionam sem a cor.",
+        "Descrever um gráfico em uma frase completa."
       ]
     },
     {
@@ -60,6 +60,66 @@
         "Ordenar as ações de O grupo do turno e justificar a dependência.",
         "Júlio anotou o próprio sono em 5 noites com o celular tocando e em 5 noites com ele no silencioso. Quantas horas de sono ele ganhou nas 5 noites?",
         "Justificar uma decisão no novo cenário. Zombaram de uma colega porque ela não responde à noite. O que protege essa pessoa?"
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-basico-arquivo",
+      "titulo": "Onde está meu arquivo?",
+      "bncc": ["EM13CO07"],
+      "evidencias": [
+        "Separar o que está guardado no aparelho do que está na nuvem.",
+        "Prever quais arquivos abrem sem internet.",
+        "Achar um arquivo baixado pela data e explicar o nome repetido."
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-basico-portaria",
+      "titulo": "A rotina da portaria",
+      "bncc": ["EM13CO02"],
+      "evidencias": [
+        "Colocar as ordens de um programa na sequência que funciona.",
+        "Completar uma decisão e testá-la nos dois casos.",
+        "Escolher uma repetição que funcione com qualquer tamanho de fila."
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-basico-caixa",
+      "titulo": "O caixa do dia",
+      "bncc": ["EM13CO02", "EM13CO11"],
+      "evidencias": [
+        "Prever o valor guardado depois de cada passo.",
+        "Distinguir um valor que soma de um valor que conta.",
+        "Explicar um resultado errado pelo valor que ficou guardado."
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-basico-formatos",
+      "titulo": "Lista, ficha ou tabela?",
+      "bncc": ["EM13CO12", "EM13CO13"],
+      "evidencias": [
+        "Escolher lista, ficha ou tabela conforme os dados.",
+        "Localizar um dado pela linha e pela coluna.",
+        "Consultar uma tabela por linha e por coluna."
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-basico-troco",
+      "titulo": "O troco saiu errado",
+      "bncc": ["EM13CO02", "EM13CO01"],
+      "evidencias": [
+        "Seguir um programa e dizer o que ele mostra.",
+        "Achar o passo errado pelo valor que cada um guardou.",
+        "Corrigir a regra e testar com mais de um caso."
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-basico-golpe",
+      "titulo": "É golpe?",
+      "bncc": ["EM13CO08"],
+      "evidencias": [
+        "Reconhecer sinais de golpe em mensagens.",
+        "Conferir quem recebe antes de pagar um boleto.",
+        "Explicar o que a segunda etapa protege e quando ela falha."
       ]
     }
   ]

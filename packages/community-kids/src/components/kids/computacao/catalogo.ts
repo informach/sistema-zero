@@ -51,6 +51,7 @@ export const parque = [
   'Busca no acervo',
   'Antes de compartilhar',
   'O show das luzes',
+  'O ajudante sugeriu',
 ] as const
 export const feira = [
   'A planta da feira',
@@ -196,6 +197,12 @@ const niveis = {
     'O aviso corrigido',
     'Um painel para todos',
     'O grupo do turno',
+    'Onde está meu arquivo?',
+    'A rotina da portaria',
+    'O caixa do dia',
+    'Lista, ficha ou tabela?',
+    'O troco saiu errado',
+    'É golpe?',
   ],
   'realizador-intermediario': [
     'Tempo de busca',
@@ -204,6 +211,9 @@ const niveis = {
     'Trabalho em equipe',
     'Uma entrega possível',
     'Créditos em dia',
+    'Um dia de trabalho',
+    'Meu aviso no ar',
+    'Quatro semanas de celular',
   ],
   'realizador-avancado': [
     'Uma regra que cria regras',

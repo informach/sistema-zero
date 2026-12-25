@@ -99,7 +99,7 @@ h2.grande{font-size:21pt!important}.topo.menor .grande+small{font-size:11pt}
 .escreva{flex:none;display:flex;align-items:flex-end;gap:2mm;font-size:10.4pt;font-weight:700;color:#5d6a83}
 .escreva span{flex:1;border-bottom:.35mm solid #aab6cc;height:7.4mm}
 .espaco{flex:1 1 9mm;min-height:4mm}
-.jogo{margin-top:3mm;border-radius:4mm;background:var(--clara);padding:2.6mm 5mm;font-weight:700;color:#0f1a33;font-size:11.4pt}
+.jogo{margin-top:3mm;border-radius:4mm;background:var(--clara);padding:2.6mm 4mm;font-weight:700;color:#0f1a33;font-size:11.2pt}
 .capa{padding:0;color:#fff;background:var(--forte)}
 .capa .ceu{position:absolute;left:0;right:0;top:110mm;height:187mm;background:color-mix(in srgb,var(--forte) 86%,#fff);clip-path:circle(118mm at 50% 118mm)}
 .capa .ceu+.ceu{background:color-mix(in srgb,var(--forte) 74%,#fff);clip-path:circle(82mm at 50% 118mm)}

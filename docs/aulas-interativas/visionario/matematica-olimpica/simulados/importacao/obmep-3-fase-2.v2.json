@@ -8,7 +8,12 @@
     "slug": "avaliacao-obmep-3-fase-2",
     "title": "Avaliação reservada · OBMEP 3 · 2ª fase",
     "description": "Simulado autoral no formato da prova OBMEP 3 · 2ª fase: 6 questões com figura, cada uma com os itens a e b (resposta em número) e c (um argumento ou um limite em três partes, escrito, desenhado ou falado, revisado pela própria pessoa com os critérios), com a folha de consulta à mão. Até 20 pontos por questão. Não é prova oficial nem tem nota de corte.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Simulado da OBMEP nível 3 · 2ª fase",
+      "invitation": "6 questões, com pausa quando você quiser e a correção no final.",
+      "label": "Simulado · Ensino Médio"
+    }
   },
   "activities": [
     {

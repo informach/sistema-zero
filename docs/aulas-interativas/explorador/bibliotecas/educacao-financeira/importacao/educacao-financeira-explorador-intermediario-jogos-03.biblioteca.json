@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-explorador-intermediario",
     "title": "Educação financeira • Explorador • Intermediário",
     "description": "Vila das Moedas. 44 missões para comparar planos, prever consequências e explicar escolhas em três rodadas.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "As Lojas da Praça",
+      "invitation": "Frete, parcelas e ofertas escondidas: descubra qual loja faz o melhor negócio.",
+      "label": "Educação financeira · 2 de 3"
+    }
   },
   "activities": [
     {

@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-visionario-basico",
     "title": "Educação financeira • Visionário • Básico",
     "description": "48 atividades para investigar escolhas financeiras. Três estrelas por atividade, com demonstrações, caderno e comparação de resultados.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Meu Dinheiro, Minhas Regras",
+      "invitation": "Festival, viagem e cineclube: decida com números, e não na pressão.",
+      "label": "Educação financeira · 1 de 3"
+    }
   },
   "activities": [
     {

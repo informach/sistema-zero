@@ -91,6 +91,7 @@
     "./guardianship": "./src/guardianship/index.ts",
     "./consents": "./src/consents/index.ts",
     "./activity-library": "./src/activity-library/index.ts",
+    "./activity-library/learner-names": "./src/activity-library/learner-names.ts",
     "./activity-manifests": "./src/activity-manifests/index.ts",
     "./activity-manifests/pilot": "./src/activity-manifests/pilot.ts",
     "./activity-learning": "./src/activity-learning/index.ts",

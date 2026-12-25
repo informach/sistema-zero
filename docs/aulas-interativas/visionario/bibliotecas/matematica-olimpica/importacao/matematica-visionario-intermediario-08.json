@@ -8,7 +8,12 @@
     "slug": "matematica-visionario-intermediario",
     "title": "Matemática · Visionário · Intermediário",
     "description": "35 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "O Truque por Trás",
+      "invitation": "Contagem, geometria e provas que parecem mágica até você ver como funcionam.",
+      "label": "Matemática · 2 de 3"
+    }
   },
   "activities": [
     {

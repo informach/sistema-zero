@@ -815,26 +815,26 @@
     "rounds": [
       {
         "mechanic": "fin_realizador",
-        "accepted": [[3, 4]],
+        "accepted": [[1, 3]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "O montante é R$ 5.600, mas a questão pede apenas os R$ 600 de juros."
+        "lesson": "20% de R$ 60.000 são R$ 12.000. Com R$ 14.000 de gastos aceitos, o completo desconta R$ 2.000 a mais."
       },
       {
         "mechanic": "fin_realizador",
-        "accepted": [[5, 6]],
-        "reason": 0,
-        "explanation": "Montagem conferida.",
-        "lesson": "Montante é o capital mais os juros. R$ 7.500 mais R$ 900 dá R$ 8.400.",
-        "prediction": "Não pode",
-        "detail": "O montante já inclui R$ 900 de juros. Sem eles, sobra o capital, R$ 7.500."
-      },
-      {
-        "mechanic": "fin_realizador",
-        "accepted": [[1, 1, 0]],
+        "accepted": [[2, 2]],
         "reason": 1,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 22.000 menos R$ 17.640 dá R$ 4.360. Júlio escolhe o modelo completo.",
+        "prediction": "Não",
+        "detail": "20% de R$ 100.000 são R$ 20.000, mas o desconto para em R$ 17.640."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 120. R$ 2.620 menos R$ 2.500 dá R$ 120. O saldo mudou, mas o pedido continua sendo só o ganho.",
+        "lesson": "O simplificado, com R$ 10.000. No completo, R$ 3.561,50 mais R$ 4.000 dá R$ 7.561,50. Vale refazer essa conta todo ano.",
         "investigation": 3
       }
     ]
@@ -857,7 +857,7 @@
         "explanation": "Você diferenciou os dois casos.",
         "lesson": "Ela cuida dos seguros privados e da previdência aberta. A Previc fica com a previdência fechada.",
         "prediction": "Não",
-        "detail": "O Banco Central cuida das cooperativas de crédito. A CVM cuida do mercado de ações e de debêntures."
+        "detail": "O Banco Central cuida da cooperativa, e a CVM, da bolsa."
       },
       {
         "mechanic": "fin_realizador",
@@ -887,7 +887,7 @@
         "explanation": "Você diferenciou os dois casos.",
         "lesson": "1% é menor que 5%. Nenhum dos dois é sempre o mais baixo. O IGP-M varia mais, porque também mede os preços entre empresas.",
         "prediction": "Não pode",
-        "detail": "O índice está escrito no contrato. Para mudar, os dois lados precisam concordar."
+        "detail": "O índice fica no contrato. Mudar exige acordo dos dois."
       },
       {
         "mechanic": "fin_realizador",
@@ -905,26 +905,26 @@
     "rounds": [
       {
         "mechanic": "fin_realizador",
-        "accepted": [[0, 1, 2]],
+        "accepted": [[1, 2]],
         "reason": -1,
-        "explanation": "As três pistas têm explicação.",
-        "lesson": "Acesso · Saque permitido. Crédito · Juros lançados. Espera · Ciclo em andamento."
+        "explanation": "Montagem conferida.",
+        "lesson": "5% de R$ 2.000 são R$ 100. Com R$ 120, sobram R$ 20 para diminuir a dívida no primeiro mês."
       },
       {
         "mechanic": "fin_realizador",
-        "accepted": [[1, 0]],
-        "reason": 0,
-        "explanation": "Você diferenciou os dois casos.",
-        "lesson": "O dinheiro que saiu não completou o ciclo. O outro ficou até o dia 15 e recebe o rendimento.",
-        "prediction": "Não",
-        "detail": "Poder sacar é uma coisa. Completar o mês da poupança é outra."
-      },
-      {
-        "mechanic": "fin_realizador",
-        "accepted": [[0, 1, 1]],
+        "accepted": [[1, 2]],
         "reason": 1,
+        "explanation": "Montagem conferida.",
+        "lesson": "A dívida acaba em 11 meses, e não em 15. São quatro meses a menos de juros, e Júlio economiza R$ 223.",
+        "prediction": "Não",
+        "detail": "R$ 2.000 dividido por R$ 200 dá 10, mas falta contar os juros. A dívida leva 15 meses."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 1, 0]],
+        "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Não. Veio só do que ficou na conta. Os R$ 2.000 saíram um dia antes de fechar o ciclo. O rendimento foi calculado sobre o resto.",
+        "lesson": "A dívida cai para R$ 2.940. R$ 240 menos R$ 180 dá R$ 60, e só essa parte diminui a dívida. No mês seguinte, os juros já são menores.",
         "investigation": 3
       }
     ]
@@ -1235,26 +1235,26 @@
     "rounds": [
       {
         "mechanic": "fin_realizador",
-        "accepted": [[3, 2]],
+        "accepted": [[5, 2]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "R$ 250 mil mais R$ 20 mil dá R$ 270 mil. Tirando os R$ 180 mil do CDB, o RDB tem R$ 90 mil."
+        "lesson": "De outubro a maio são 8 meses de férias, que valem R$ 3.200 com o terço a mais. De janeiro a maio são 5 meses de décimo terceiro, que valem R$ 1.500. O total é de R$ 4.700."
       },
       {
         "mechanic": "fin_realizador",
-        "accepted": [[2, 3]],
+        "accepted": [[1, 2]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "R$ 270 mil menos R$ 250 mil dá R$ 20 mil. Vale sempre o menor dos dois limites.",
-        "prediction": "Sim",
-        "detail": "Restam R$ 200 mil no limite global. É menos que o teto de R$ 250 mil do grupo."
+        "lesson": "Um terço de R$ 600 é R$ 200. R$ 600 mais R$ 200 dá R$ 800.",
+        "prediction": "Conta",
+        "detail": "De 10 a 28 de fevereiro são 19 dias. Um mês conta com 15 dias ou mais."
       },
       {
         "mechanic": "fin_realizador",
-        "accepted": [[1, 1, 0]],
-        "reason": 2,
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 45 mil. R$ 210 mil mais R$ 75 mil dá R$ 285 mil. R$ 285 mil menos R$ 240 mil dá R$ 45 mil.",
+        "lesson": "R$ 1.200. R$ 4.200 menos R$ 3.000 dá R$ 1.200. Quem cumpre o aviso trabalha esses dias e recebe por eles.",
         "investigation": 3
       }
     ]
@@ -1295,26 +1295,26 @@
     "rounds": [
       {
         "mechanic": "fin_realizador",
-        "accepted": [[2, 6]],
+        "accepted": [[1, 2, 0]],
         "reason": -1,
-        "explanation": "Montagem conferida.",
-        "lesson": "No mês 5, os juros somam R$ 255,05. No mês 6, chegam a R$ 307,60 e passam de R$ 300."
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "MEI · 5% do salário mínimo. Plano simplificado · 11% do salário mínimo. Plano normal · 20% do que a pessoa declara."
       },
       {
         "mechanic": "fin_realizador",
-        "accepted": [[4, 8]],
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "9% de R$ 1.621 são R$ 145,89. Quem completa a diferença passa a contar como no plano normal.",
+        "prediction": "Não",
+        "detail": "O plano normal conta os R$ 3.000. O simplificado conta só o salário mínimo."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 1, 0]],
         "reason": 2,
-        "explanation": "Montagem conferida.",
-        "lesson": "2% de R$ 7.500 são R$ 150. No segundo mês, a taxa vale sobre R$ 7.650, com os juros já dentro.",
-        "prediction": "Cresce",
-        "detail": "O saldo aumenta todo mês. Então a mesma taxa rende mais a cada mês."
-      },
-      {
-        "mechanic": "fin_realizador",
-        "accepted": [[0, 1, 1]],
-        "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Cerca de R$ 6,82. 4 vezes R$ 75 dá R$ 300, e o saldo simples fica em R$ 5.300. O composto chega a cerca de R$ 5.306,82. Essa diferença são os juros sobre juros.",
+        "lesson": "Os novos meses voltam a contar. Eles se somam aos meses pagos antes da parada. O período sem pagamento continua sem proteção.",
         "investigation": 3
       }
     ]
@@ -1325,26 +1325,26 @@
     "rounds": [
       {
         "mechanic": "fin_realizador",
-        "accepted": [[6, 2]],
+        "accepted": [[1, 0, 2]],
         "reason": -1,
-        "explanation": "Montagem conferida.",
-        "lesson": "Em seis meses, um saldo de R$ 100 vai a R$ 106,15. Com 0,5% ao mês, os preços vão de R$ 100 a R$ 103,04. A diferença deixa cerca de 3% a mais de compra."
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Devolver no Pix recebido · Volta para a conta de origem. Fazer um novo Pix · Vai para a chave escolhida. Contestar no banco · Pede de volta um Pix de golpe."
       },
       {
         "mechanic": "fin_realizador",
-        "accepted": [[9, 3]],
-        "reason": 1,
-        "explanation": "Montagem conferida.",
-        "lesson": "O resultado mostra quantas cestas o saldo compra no fim. O que passa de 1 é o ganho real. Subtrair as taxas dá só um valor aproximado.",
-        "prediction": "Zero",
-        "detail": "Com altas iguais, o saldo compra a mesma cesta do começo."
-      },
-      {
-        "mechanic": "fin_realizador",
-        "accepted": [[0, 1, 1]],
+        "accepted": [[1, 0]],
         "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Entraram R$ 300 e saíram R$ 600. Júlio perdeu R$ 300. Com o botão de devolver, ele não perderia nada.",
+        "prediction": "Não pode",
+        "detail": "O dinheiro é de outra pessoa. Quem fica com ele pode responder na Justiça."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 1, 0]],
+        "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Cai cerca de 1,80%. 1,09 dividido por 1,11 dá cerca de 0,9820. O que falta para 1 é a perda.",
+        "lesson": "29 de dezembro. Faltavam 24 dias em 5 de dezembro. Quanto antes ela avisar, maior a chance de ainda haver dinheiro na outra conta.",
         "investigation": 3
       }
     ]
@@ -1355,26 +1355,26 @@
     "rounds": [
       {
         "mechanic": "fin_realizador",
-        "accepted": [[5, 3]],
+        "accepted": [[2, 1]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "O mês 4 mais 2 dá o mês 6. O dinheiro chega depois da conta, e nem uma taxa maior resolve isso."
+        "lesson": "A multa inteira é de R$ 4.500, ou R$ 150 por mês de contrato. Faltam 10 meses, e 10 vezes R$ 150 dá R$ 1.500."
       },
       {
         "mechanic": "fin_realizador",
-        "accepted": [[7, 8]],
+        "accepted": [[1, 2]],
         "reason": 0,
         "explanation": "Montagem conferida.",
-        "lesson": "8 mais 2 dá 10. O dinheiro chegaria no fim do mês 10, e a folga era de um mês só.",
-        "prediction": "Sim",
-        "detail": "O dinheiro chega no mês 8 e a conta vence no mês 9."
+        "lesson": "A multa certa é de R$ 600. R$ 2.400 menos R$ 600 dá R$ 1.800. Júlio mostra o contrato e pede a conta pela parte que falta.",
+        "prediction": "Não",
+        "detail": "No fim do mês 2, faltam 10 meses. No fim do mês 9, faltam 3."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[1, 1, 0]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Não. Chega sem folga. As duas datas caem no mesmo dia. Dá para pagar, mas qualquer novo atraso deixa a conta vencida.",
+        "lesson": "1º de junho. De 1º de junho a 1º de julho são 30 dias. O aviso precisa ser por escrito, para servir de prova.",
         "investigation": 3
       }
     ]
@@ -1385,26 +1385,26 @@
     "rounds": [
       {
         "mechanic": "fin_realizador",
-        "accepted": [[3, 1]],
+        "accepted": [[1, 2, 0]],
         "reason": -1,
-        "explanation": "Montagem conferida.",
-        "lesson": "Três pacotes somam 2.250 g. O custo é R$ 108 mais R$ 12."
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Caução · Dinheiro guardado até o fim. Fiador · Outra pessoa responde pela dívida. Seguro-fiança · Pagamento que não volta."
       },
       {
         "mechanic": "fin_realizador",
-        "accepted": [[3, 1]],
-        "reason": 2,
-        "explanation": "Montagem conferida.",
-        "lesson": "4 vezes R$ 45 dá R$ 180. R$ 180 mais R$ 12 dá R$ 192. Faltavam só 10 g, mas o pacote vem inteiro.",
-        "prediction": "Não",
-        "detail": "Três pacotes têm 2.250 g. Dá para os 2.200 g."
-      },
-      {
-        "mechanic": "fin_realizador",
-        "accepted": [[1, 0, 1]],
+        "accepted": [[1, 0]],
         "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "R$ 5.000 menos R$ 4.500 dá R$ 500. O dinheiro volta no fim, mas até lá a reserva fica pequena para uma emergência.",
+        "prediction": "Não",
+        "detail": "Saem R$ 4.500 nas duas, mas só a caução volta."
+      },
+      {
+        "mechanic": "fin_realizador",
+        "accepted": [[1, 1, 0]],
+        "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 244. 3 vezes 1.104 dá 3.312, e ainda falta. 4 vezes R$ 58 dá R$ 232. R$ 232 mais R$ 12 dá R$ 244.",
+        "lesson": "R$ 3.600. São 3 vezes R$ 1.200. O dinheiro fica na poupança, e o rendimento é de Júlio.",
         "investigation": 3
       }
     ]

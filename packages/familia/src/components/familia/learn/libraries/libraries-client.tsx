@@ -452,6 +452,9 @@ function ViewerLibrariesClient({
                       />
                       <span className="flex flex-col items-start gap-2 px-4 py-3.5 max-sm:px-3 max-sm:py-3">
                         <b className="text-[0.95rem] [overflow-wrap:anywhere]">{item.title}</b>
+                        {item.label ? (
+                          <span className="text-[0.85rem] text-muted-foreground">{item.label}</span>
+                        ) : null}
                         {etiqueta ? (
                           <span
                             className={cn(
@@ -495,7 +498,7 @@ function ViewerLibrariesClient({
                   : ''}
               </h2>
               <span className="text-[0.85rem] text-muted-foreground">
-                Organizada por faixa e nível
+                {library.label ?? 'Organizada por faixa e nível'}
               </span>
             </div>
             {library.description ? (
@@ -725,6 +728,7 @@ function Ficha({
         <dt className="font-extrabold text-muted-foreground">Biblioteca</dt>
         <dd className="m-0 [overflow-wrap:anywhere]">
           {library.title}
+          {library.label ? ` · ${library.label}` : ''}
           {acesso ? ` · ${acesso}` : ''}
         </dd>
       </dl>

@@ -6,6 +6,7 @@ import {
   JOGOS_DE_MATEMATICA,
   NIVEIS_DE_MATEMATICA,
 } from '@sistemazero/core/activity-games/jogos-de-matematica'
+import { libraryLearnerName } from '@sistemazero/core/activity-library'
 import { chaveDoJogo } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/treino-computacao'
 import { catalogues, constructorLevel } from '../src/components/kids/construtor/matematica/niveis'
 import { jogosDeMatematica } from '../src/lib/simulado-treino'
@@ -17,35 +18,24 @@ type Faixa = Exclude<(typeof FAIXAS_COM_TREINO)[number], 'explorador'>
 /** No Explorador cada jogo tem a sua ficha: conferido em `explorador-simulado.test.ts`. */
 const FAIXAS = FAIXAS_COM_TREINO.filter((faixa): faixa is Faixa => faixa !== 'explorador')
 type Nivel = (typeof NIVEIS_DE_MATEMATICA)[number]
-/** O nome do mapa em `niveis.ts`; o Construtor não tem prefixo, e o Básico dele só tem títulos. */
+/** O nome do mapa em `niveis.ts`; o Construtor não tem prefixo. */
 const mapaDe = (faixa: Faixa, nivel: Nivel) =>
   faixa === 'construtor'
     ? nivel
     : faixa === 'inventor' && nivel === 'basico'
       ? 'inventor'
       : `${faixa}-${nivel}`
-const NOMES = {
-  construtor: 'Construtor',
-  inventor: 'Inventor',
-  arquiteto: 'Arquiteto',
-  visionario: 'Visionário',
-  realizador: 'Realizador',
-  basico: 'Básico',
-  intermediario: 'Intermediário',
-  avancado: 'Avançado',
-}
-const titulosDoConstrutor = (
+const casosDoConstrutor = (
   JSON.parse(
     readFileSync(
       resolve(import.meta.dir, '../src/components/kids/construtor/matematica/casos.json'),
       'utf8',
     ),
-  ) as { atividade: string }[]
-).map((c) => c.atividade)
+  ) as { id: string; atividade: string }[]
+).map((c): [string, string] => [c.id, c.atividade])
 function acervoDe(faixa: Faixa, nivel: Nivel): [string, string][] {
   const mapa = mapaDe(faixa, nivel)
-  if (mapa === 'basico')
-    return [...new Set(titulosDoConstrutor)].map((t, i) => [uuid('9b', i + 1), t])
+  if (mapa === 'basico') return [...new Map(casosDoConstrutor)]
   const itens = catalogues[mapa as keyof typeof catalogues]
   return [...new Map(itens.map((c) => [c.id, c.atividade] as const))]
 }
@@ -61,7 +51,9 @@ function rede(acervos: Record<string, [string, string][]>) {
         libraries: {
           items: nomes.map((title, i) => ({
             libraryId: uuid('9d', i + 1),
-            title,
+            // Como no servidor: o endereço fixo e o nome que a criança lê.
+            slug: title,
+            title: libraryLearnerName(title)?.title ?? title,
             description: '',
             libraryLicenseId: uuid('9f', i + 1),
           })),
@@ -99,7 +91,7 @@ function rede(acervos: Record<string, [string, string][]>) {
   }
   return { buscar, urls }
 }
-const biblioteca = (faixa: Faixa, nivel: Nivel) => `Matemática · ${NOMES[faixa]} · ${NOMES[nivel]}`
+const biblioteca = (faixa: Faixa, nivel: Nivel) => `matematica-${faixa}-${nivel}`
 
 test('uma função para as cinco faixas: o endereço de cada jogo dos três níveis', async () => {
   for (const faixa of FAIXAS) {

@@ -597,7 +597,7 @@
         "explanation": "Você diferenciou os dois casos.",
         "lesson": "A ação é uma parte da empresa. Depois da troca, não há mais juros para cobrar. O ganho passa a depender dos resultados.",
         "prediction": "Credor",
-        "detail": "A dívida com o credor vem antes. O sócio só recebe se houver lucro para repassar."
+        "detail": "A dívida vem antes. O sócio só recebe se houver lucro."
       },
       {
         "mechanic": "fin_visionario",
@@ -858,7 +858,7 @@
         "explanation": "Você diferenciou os dois casos.",
         "lesson": "1% é menor que 5%. Nenhum dos dois é sempre o mais baixo. O IGP-M varia mais, porque também mede os preços entre empresas.",
         "prediction": "Não pode",
-        "detail": "O índice está escrito no contrato. Para mudar, os dois lados precisam concordar."
+        "detail": "O índice fica no contrato. Mudar exige acordo dos dois."
       },
       {
         "mechanic": "fin_visionario",
@@ -1293,7 +1293,7 @@
         "explanation": "Você diferenciou os dois casos.",
         "lesson": "Os juros param em R$ 600, o valor da dívida original. R$ 600 de dívida mais R$ 600 de juros são R$ 1.200.",
         "prediction": "Pode, com juros menores",
-        "detail": "A troca baixa os juros de R$ 84 para R$ 18 no primeiro mês. A dívida de R$ 600 continua, só que mais barata."
+        "detail": "Os juros caem de R$ 84 para R$ 18 no mês. A dívida continua."
       },
       {
         "mechanic": "fin_visionario",

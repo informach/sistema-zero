@@ -156,11 +156,7 @@ function announce(text) {
   node.innerText = text
 }
 function reportV(n) {
-  const lines = [
-    'Matemática · Realizador · Intermediário',
-    games[game][0],
-    'Aplicação prática · ' + bridges[game][0],
-  ]
+  const lines = [biblioteca.title, games[game][0], 'Aplicação prática · ' + bridges[game][0]]
   if (n.strategy != null) lines.push('Estratégia escolhida · ' + strategyNames[n.strategy])
   if (n[0]) lines.push('Previsão\n' + n[0])
   for (const [j, x] of (n.tests || []).entries())
@@ -742,12 +738,12 @@ function menu() {
       history.replaceState(null, '', location.pathname + location.search)
     } catch {}
   home.innerHTML = `<div class="rWrap">
- <div class="rHead"><div class="eyebrow"><div class="bookR">${ui['book-open']}</div>Matemática <i>${ui['chevron-right']}</i> Realizador <i>${ui['chevron-right']}</i> <b>Intermediário</b></div>
+ <div class="rHead"><div class="eyebrow"><div class="bookR">${ui['book-open']}</div>${biblioteca.label}</div>
  <div class="tallyR"><div class="rProgress"><div>Rodadas <strong class="score">${total} / 75</strong></div><progress max="75" value="${total}" aria-label="Rodadas concluídas"></progress></div><div class="rProgress"><div>Desafios finais<strong class="score">${finals} / 25</strong></div><progress aria-label="Desafios concluídos" max="25" value="${finals}"></progress></div></div></div>
  <div class="feature">${heroArt}<div class="nextR"><div class="kicker"><b>Jogo ${String(focus + 1).padStart(2, '0')}</b> ${islands[Math.floor(focus / 5)]}</div>
  <div class="nextTitle">${games[focus][0]}</div><div class="purposeR">${purpose[focus]}</div>
  <button id="goMap" onclick="resumeGame(${focus})">${start} ${ui['arrow-right']}</button></div></div>
- <div class="toolsR"><div class="titleR"><h1>Mapa de atividades</h1><span id="found" aria-live="polite"></span></div>
+ <div class="toolsR"><div class="titleR"><h1>${biblioteca.title}</h1><span id="found" aria-live="polite"></span></div>
  <div class="findR">${ui.search}<input id="searchR" type="search" value="${esc(filter)}" oninput="filter=this.value;filterMap()" placeholder="Buscar assunto ou aplicação" aria-label="Buscar por assunto ou aplicação"><button id="resetSearch" aria-label="Limpar busca" onclick="filter=get('searchR').value='';filterMap();get('searchR').focus()">${ui.x}</button></div>
  <button id="pending" onclick="pendingOnly=!pendingOnly;filterMap()">${ui['circle-check']}Pendentes</button><button onclick="mapHelp()">${ui.compass}Como usar</button></div>
  <div class="rAreas">${islands
@@ -1009,7 +1005,8 @@ function guideGame() {
         ? 'Falta um jogo.'
         : 'Faltam ' + g + ' jogos.'
   say(
-    'Matemática, Realizador, intermediário. ' +
+    biblioteca.title +
+      '. ' +
       txt +
       ' ' +
       get('goMap').innerText +

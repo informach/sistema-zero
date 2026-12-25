@@ -6,6 +6,7 @@ import {
   type FaiscaGameConfigOf,
   type FaiscaGamePlayOf,
 } from '@sistemazero/core/activity-games'
+import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import { useModalA11y } from '@sistemazero/ui/use-modal-a11y'
 import { ArrowLeft, ArrowRight, Play, Star, Users, X } from 'lucide-react'
 import type { CSSProperties, ReactNode } from 'react'
@@ -138,11 +139,12 @@ export function FaiscaGameBar({
           </span>
           {plano && (
             <span className="hidden text-sm font-extrabold sm:block">
-              Faísca
-              {/* Fora da trilha (o desafio final) não há nível. */}
+              {/* Fora da trilha (o desafio final) não há biblioteca. */}
               {stop.number === null
-                ? ''
-                : ` · Nível ${stop.avancado ? 'avançado' : 'intermediário'}`}
+                ? 'Faísca'
+                : libraryLearnerName(
+                    `educacao-financeira-faisca-${stop.avancado ? 'avancado' : 'intermediario'}`,
+                  )?.title}
             </span>
           )}
         </span>

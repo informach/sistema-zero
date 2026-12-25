@@ -91,7 +91,7 @@ test('25 jogos do Avançado cobrem as 143 etapas publicadas e preservam o contra
           id: ids.get(item.key)!,
         })
         const view = {
-          activityTitle: item.content.title,
+          attempt: { activityId: cases[n]!.id },
           content: variant,
         } as unknown as ActivityPlayerView
         const resposta = respostas[n]

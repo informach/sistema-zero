@@ -8,43 +8,108 @@
       "title": "Uma regra que cria regras",
       "treina": "Fazer um programa que cria outros programas.",
       "bncc": ["EM13CO01", "EM13CO04"],
-      "context": "Cada loja dá um desconto diferente. Em vez de escrever um programa para cada uma, a equipe faz um molde que cria os programas. Coloque os passos em ordem.",
-      "order": [
-        "Testar os programas criados em uma venda",
-        "Fazer o molde com a taxa em branco",
-        "Criar um programa para cada taxa"
-      ],
-      "sequence": [1, 2, 0],
-      "hint": "O molde recebe a taxa e devolve um programa. A venda só entra depois.",
-      "prompt": "O molde criou um programa que tira uma porcentagem de uma compra de R$ 200. Com qual taxa inteira o preço final é R$ 174?",
-      "param": "Taxa em porcentagem",
-      "min": 0,
-      "max": 20,
-      "target": 13,
-      "model": "taxa",
-      "out": "Preço em reais",
-      "formula": "Cada 1% de desconto tira 2 reais dos R$ 200. Quantos reais faltam tirar para chegar a R$ 174?",
-      "transfer": "O que mostra que o molde cria programas, e não só calcula um preço?",
-      "choices": [
-        "A média dos preços do dia",
-        "O total da última venda com desconto",
-        "Um programa com a taxa escolhida, pronto para outras vendas"
-      ],
-      "correct": 2,
-      "why": "O programa criado calcula quantas vendas quiser, sem usar o molde outra vez.",
-      "replies": [
-        "A média é um número pronto. Ela não calcula a próxima venda.",
-        "Esse total vale só para uma venda. Uma calculadora de preços também chega a ele.",
-        ""
-      ],
-      "clue": "O que você recebe no fim: um número pronto ou algo que ainda calcula outras vendas?",
-      "low": "Com essa taxa, o preço ainda fica acima de R$ 174.",
-      "high": "Com essa taxa, o preço fica abaixo de R$ 174.",
-      "done": "200 − 174 = 26 reais de desconto. Com 2 reais por ponto, a taxa é 13%.",
+      "why": "Um programa pode receber dados e escrever outro programa. O que muda de um caso para outro vira um espaço no molde.",
       "exemplos": [
-        "Exemplo: crie um modelo de convite com o nome em branco. Gere um convite para cada pessoa. Só então mostre um deles para testar.",
-        "Exemplo: em uma venda de R$ 300, cada 1% tira 3 reais. Para chegar a R$ 270, faltam 30 reais, então a taxa é 10%.",
-        "Exemplo: um molde de camiseta não é uma camiseta pronta. Com ele, você ainda faz muitas camisetas."
+        "Exemplo: um convite tem um espaço para o nome. Com “Júlio”, sai o convite de Júlio. O resto do texto não muda.",
+        "Exemplo: com 5% de desconto, uma compra de R$ 300 tem R$ 15 a menos. O programa mostra R$ 285.",
+        "Exemplo: um molde de camiseta com o espaço TAMANHO faz P, M e G. Para mudar também a cor, ele ganha o espaço COR."
+      ],
+      "fases": ["Preencher o molde", "Rodar os programas", "Ampliar"],
+      "telas": [
+        {
+          "pergunta": "Cada loja dá um desconto diferente. Em vez de escrever um programa para cada uma, a equipe fez um molde com a TAXA em branco. A loja A dá 10% e a loja B dá 25%. Preencha e veja os programas que o molde cria.",
+          "desenho": "moldes",
+          "dica": "O molde só muda no lugar da TAXA. O resto do programa sai igual.",
+          "campos": [
+            {
+              "nome": "TAXA da loja A",
+              "certo": 10,
+              "enganos": {
+                "25": "25% é o desconto da outra loja."
+              },
+              "baixo": "Olhe de novo o desconto da loja A.",
+              "alto": "Olhe de novo o desconto da loja A."
+            },
+            {
+              "nome": "TAXA da loja B",
+              "certo": 25,
+              "enganos": {
+                "10": "10% é o desconto da outra loja."
+              },
+              "baixo": "Olhe de novo o desconto da loja B.",
+              "alto": "Olhe de novo o desconto da loja B."
+            }
+          ],
+          "fim": "O molde escreveu dois programas. Ninguém digitou as ordens deles, uma por uma.",
+          "evidencia": "Preencher um molde e ver os programas que ele cria."
+        },
+        {
+          "pergunta": "Os dois programas estão prontos. Uma compra de R$ 200 passa em cada loja. Quanto cada programa mostra?",
+          "desenho": "moldesProntos",
+          "dica": "Ache primeiro quanto é 1% de R$ 200. Depois tire o desconto do preço.",
+          "campos": [
+            {
+              "nome": "Programa da loja A mostra",
+              "certo": 180,
+              "enganos": {
+                "20": "R$ 20 é o desconto. O programa mostra o preço que sobra.",
+                "190": "Você tirou 10 reais. O desconto é de 10%."
+              },
+              "baixo": "O desconto da loja A é de R$ 20.",
+              "alto": "Ainda falta tirar desconto do preço."
+            },
+            {
+              "nome": "Programa da loja B mostra",
+              "certo": 150,
+              "enganos": {
+                "50": "R$ 50 é o desconto. O programa mostra o preço que sobra.",
+                "175": "Você tirou 25 reais. O desconto é de 25%."
+              },
+              "baixo": "O desconto da loja B é de R$ 50.",
+              "alto": "Ainda falta tirar desconto do preço."
+            }
+          ],
+          "fim": "R$ 180 na loja A e R$ 150 na loja B. O molde já não participa: cada programa roda sozinho, em quantas compras vierem.",
+          "evidencia": "Rodar os programas criados e conferir o resultado."
+        },
+        {
+          "pergunta": "A loja C dá 10%, mas só em compras a partir de R$ 80. O molde de hoje só tem o espaço TAXA. E o que o molde entrega, afinal?",
+          "dica": "Um espaço em branco serve para o que muda de uma loja para outra.",
+          "grupos": [
+            {
+              "nome": "Como atender a loja C e as próximas?",
+              "opcoes": [
+                "Escrever à mão o programa da loja C",
+                "Pôr no molde um segundo espaço, MÍNIMO",
+                "Trocar a TAXA da loja C por 80"
+              ],
+              "certa": 1,
+              "enganos": [
+                "Funciona hoje. Na próxima loja com valor mínimo, seria mais um programa à mão.",
+                null,
+                "Ela daria 80% de desconto em qualquer compra."
+              ],
+              "forma": "vertical"
+            },
+            {
+              "nome": "O que o molde entrega?",
+              "opcoes": [
+                "O total da última compra",
+                "A média dos preços do dia",
+                "Um programa pronto para outras compras"
+              ],
+              "certa": 2,
+              "enganos": [
+                "Esse número vale para uma compra só. Uma calculadora também chega a ele.",
+                "A média é um número pronto. Ela não calcula a próxima compra.",
+                null
+              ],
+              "forma": "vertical"
+            }
+          ],
+          "fim": "Com TAXA e MÍNIMO, o mesmo molde serve às três lojas: nas duas primeiras, o mínimo é 0. A saída do molde é um programa, não um número.",
+          "evidencia": "Ampliar o molde e explicar que a saída dele é um programa."
+        }
       ]
     },
     {
@@ -94,7 +159,7 @@
     {
       "slug": "robo",
       "title": "O carrinho da oficina",
-      "treina": "Usar a leitura de um sensor para frear na hora certa.",
+      "treina": "Montar e ajustar o programa de um robô.",
       "bncc": ["EM13CO16", "EM13CO02"],
       "context": "Um carrinho entrega peças. O sensor mede a distância até a parede, e o programa decide quando frear. Coloque os passos em ordem.",
       "order": [
@@ -119,7 +184,7 @@
         "Frear a 5 m, como antes"
       ],
       "correct": 1,
-      "why": "5 + 2 = 7. O peso muda a distância. Teste uma leitura antes dos 7 m e outra depois.",
+      "why": "Um robô repete: lê o sensor, compara com o limite e manda no motor. Quando a situação muda, o limite muda.",
       "replies": [
         "Com carga, o carrinho ainda anda 5 m depois de frear. Freando a 3 m, ele bate.",
         "",
@@ -133,6 +198,75 @@
         "Exemplo: a porta automática percebe a pessoa, compara com a distância combinada e só então abre.",
         "Exemplo: uma bicicleta anda 4 m depois de frear, e precisam sobrar 3 m. O freio é acionado a 7 m.",
         "Exemplo: na chuva, a bicicleta anda 6 m depois de frear. Para sobrarem 3 m, o freio é acionado a 9 m. Depois vale testar na chuva."
+      ],
+      "fases": ["Montar", "Achar o limite", "Testar com carga"],
+      "telas": [
+        {
+          "pergunta": "Um carrinho entrega peças e precisa parar antes da parede. O sensor mede a distância. Monte o programa. O valor de LIMITE fica para a próxima etapa.",
+          "desenho": "carrinho",
+          "dica": "Para decidir, o carrinho precisa da medida. E a medida muda enquanto ele anda.",
+          "ordem": {
+            "titulo": "Ordens do carrinho",
+            "fichas": [
+              "Pare o motor",
+              "Leia DISTÂNCIA no sensor",
+              "Senão, siga em frente",
+              "Repita sempre",
+              "Se DISTÂNCIA chegou ao LIMITE"
+            ],
+            "certa": [3, 1, 4, 0, 2],
+            "recuos": [2, 1, 1, 0, 1],
+            "enganos": [
+              "Se o programa só ler uma vez, ele não vê a parede chegar.",
+              "O carrinho ainda não sabe a que distância está.",
+              "Falta comparar a medida antes de mandar no motor.",
+              "Falta dizer o que fazer quando chega ao limite.",
+              "Falta dizer o que fazer longe da parede."
+            ]
+          },
+          "passos": 5,
+          "acao": "Executar",
+          "ritmo": 600,
+          "fim": "Ler, comparar e agir, sem parar de repetir. Um robô funciona assim: sensor, decisão e motor.",
+          "evidencia": "Montar o programa de um robô que lê, compara e age."
+        },
+        null,
+        {
+          "pergunta": "Com carga, o carrinho anda 5 m depois de frear. Ele ainda precisa parar a pelo menos 2 m da parede. Qual é o novo LIMITE, e como testar?",
+          "dica": "Junte o que ele anda freando com o que precisa sobrar. Depois teste em volta desse número.",
+          "campos": [
+            {
+              "nome": "LIMITE com carga, em metros",
+              "certo": 7,
+              "enganos": {
+                "5": "Os 5 m são só da freada. Quanto sobra até a parede?",
+                "3": "Freando a 3 m, ele bate: anda 5 m depois de frear.",
+                "2": "2 m é o que precisa sobrar depois de parar."
+              },
+              "baixo": "Com esse limite, não sobram 2 m até a parede.",
+              "alto": "É seguro, mas dá para frear mais perto da parede."
+            }
+          ],
+          "grupos": [
+            {
+              "nome": "Que leituras testar?",
+              "opcoes": [
+                "Só uma leitura de 12 m",
+                "Uma de 8 m e outra de 7 m",
+                "Só uma leitura de 7 m"
+              ],
+              "certa": 1,
+              "enganos": [
+                "A 12 m ele segue em frente. O teste não mostra se ele freia.",
+                null,
+                "Mostra que ele freia, mas não que esperou a hora certa."
+              ],
+              "forma": "vertical"
+            }
+          ],
+          "fim": "5 + 2 = 7. A 8 m ele segue, a 7 m ele freia. Testar dos dois lados do limite mostra se a regra vira na hora certa.",
+          "evidencia": "Recalcular o limite e testar dos dois lados dele."
+        }
       ]
     },
     {
@@ -180,48 +314,96 @@
       "title": "Auditoria de triagem",
       "treina": "Comparar os erros de um sistema em grupos diferentes.",
       "bncc": ["EM13CO06", "EM13CO12", "EM13CO13"],
-      "context": "Um sistema decide quais pedidos são atendidos primeiro. A equipe quer saber se ele erra mais com um grupo do que com outro. Coloque os passos em ordem.",
-      "order": [
-        "Separar os pedidos por grupo",
-        "Comparar as porcentagens e investigar a diferença",
-        "Dividir os erros pelo total de cada grupo"
-      ],
-      "sequence": [0, 2, 1],
-      "hint": "Seis erros em 60 pedidos não pesam o mesmo que seis erros em 20.",
-      "prompt": "Quantos erros no grupo B dão a mesma porcentagem de erros do grupo A?",
-      "param": "Erros no grupo B",
-      "min": 0,
-      "max": 10,
-      "target": 2,
-      "model": "taxas",
-      "out": "Erros do grupo B, em %",
-      "formula": "Ache a porcentagem de A: 6 erros em 60 pedidos. Depois procure a mesma em 20 pedidos.",
-      "transfer": "As porcentagens ficaram iguais, mas o grupo B tem só 20 pedidos. O que ainda falta olhar?",
-      "choices": [
-        "Se o sistema responde mais rápido",
-        "Nada: a igualdade prova que ele é justo",
-        "Que erros são esses e o que eles causam a cada pessoa"
-      ],
-      "correct": 2,
-      "why": "Porcentagens iguais podem esconder erros diferentes. Olhe os casos e deixe uma pessoa rever as decisões.",
-      "replies": [
-        "A rapidez não mostra quem foi prejudicado pelos erros.",
-        "O grupo B tem só 20 pedidos. Um erro a mais já levaria a porcentagem dele de 10% para 15%.",
-        ""
-      ],
-      "clue": "Um erro que atrasa e um erro que nega o pedido contam igual na porcentagem. E para a pessoa?",
-      "low": "A porcentagem de B ainda está menor que a de A.",
-      "high": "A porcentagem de B ficou maior que a de A.",
-      "done": "6 erros em 60 pedidos são 10%. Em 20 pedidos, 10% são 2 erros.",
+      "why": "Compare pela proporção, veja que tipo de erro cada grupo sofre e deixe uma pessoa rever as decisões.",
       "exemplos": [
-        "Exemplo: para comparar os erros de duas turmas, separe as provas por turma, divida os erros pelo total de cada uma e só então compare.",
-        "Exemplo: 8 erros em 40 casos são 1 em cada 5. Em 15 casos, a mesma taxa são 3 erros.",
+        "Exemplo: 8 erros em 40 casos são 1 em cada 5. Em 100 casos, seriam 20.",
+        "Exemplo: a tabela diz que choveu em 9 dias de maio. “Choveu mais do que em abril” não está nela, se abril não aparece.",
         "Exemplo: dois filtros de mensagem erram 5% cada. Um deixa passar propaganda e o outro apaga recado importante. A taxa é igual, o prejuízo não."
       ],
-      "quadro": [
-        null,
-        [["Grupo A · 60 pedidos", "6 erros"], ["Grupo B · 20 pedidos", "? erros"]],
-        null
+      "fases": ["Calcular", "Ler a tabela", "Rever"],
+      "telas": [
+        {
+          "pergunta": "Um sistema decide que pedidos de ajuda são atendidos primeiro. A equipe conferiu os erros dele em dois grupos. Em cada 100 pedidos, quantos erros ele faz em cada grupo?",
+          "tabela": {
+            "cabeca": ["Grupo", "Pedidos", "Atendido tarde", "Negado por engano"],
+            "linhas": [["A", "60", "5", "1"], ["B", "20", "1", "3"]]
+          },
+          "dica": "Some os dois tipos de erro de cada grupo. Depois veja quantas vezes os pedidos cabem em 100.",
+          "campos": [
+            {
+              "nome": "Grupo A, erros em cada 100",
+              "certo": 10,
+              "enganos": {
+                "6": "6 são os erros em 60 pedidos. E em 100?",
+                "5": "Falta somar o pedido negado por engano.",
+                "1": "Falta somar os pedidos atendidos tarde."
+              },
+              "baixo": "Some os dois tipos de erro e leve para 100 pedidos.",
+              "alto": "6 erros em 60 são 1 em cada 10."
+            },
+            {
+              "nome": "Grupo B, erros em cada 100",
+              "certo": 20,
+              "enganos": {
+                "4": "4 são os erros em 20 pedidos. E em 100?",
+                "15": "Falta somar o pedido atendido tarde.",
+                "5": "Falta somar os pedidos negados por engano."
+              },
+              "baixo": "Some os dois tipos de erro e leve para 100 pedidos.",
+              "alto": "4 erros em 20 são 1 em cada 5."
+            }
+          ],
+          "fim": "6 em 60 são 10 em 100. 4 em 20 são 20 em 100. O grupo A tem mais erros no total, mas o B erra o dobro em proporção.",
+          "evidencia": "Comparar erros de grupos de tamanhos diferentes."
+        },
+        {
+          "pergunta": "Agora leia a mesma tabela com cuidado. O que ela mostra, e o que ela não diz?",
+          "tabela": {
+            "cabeca": ["Grupo", "Pedidos", "Atendido tarde", "Negado por engano"],
+            "linhas": [["A", "60", "5", "1"], ["B", "20", "1", "3"]]
+          },
+          "dica": "Procure o número que prova cada frase. Se a frase fala de intenção ou de futuro, ele não está ali.",
+          "falta": "Falta decidir sobre:",
+          "destinos": ["A tabela mostra", "A tabela não diz"],
+          "itens": [
+            "No grupo B, a maior parte dos erros é pedido negado",
+            "Quem fez o sistema quis prejudicar o grupo B",
+            "O grupo A tem mais erros no total",
+            "No mês que vem, o grupo B terá 4 erros de novo"
+          ],
+          "certa": [0, 1, 0, 1],
+          "enganos": [
+            "São 3 dos 4 erros do grupo B.",
+            "A tabela conta erros. Ela não diz a intenção de ninguém.",
+            "São 6 erros no A e 4 no B.",
+            "Ela conta o que já aconteceu, com só 20 pedidos no grupo B."
+          ],
+          "fim": "A tabela mostra que os erros caem de forma desigual. Para saber o motivo, é preciso abrir os casos.",
+          "evidencia": "Separar o que uma tabela prova do que ela não diz."
+        },
+        {
+          "pergunta": "A equipe ajustou o sistema. Agora são 6 erros em 60 no grupo A e 2 em 20 no grupo B: 10% nos dois. O que ainda falta olhar?",
+          "dica": "Um erro que atrasa e um erro que nega o pedido contam igual na porcentagem. E para a pessoa?",
+          "grupos": [
+            {
+              "nome": "Falta olhar…",
+              "opcoes": [
+                "Se o sistema responde mais rápido",
+                "Nada: a igualdade prova que ele é justo",
+                "Que erros são esses e o que causam a cada pessoa"
+              ],
+              "certa": 2,
+              "enganos": [
+                "A rapidez não mostra quem foi prejudicado pelos erros.",
+                "O grupo B tem só 20 pedidos. Um erro a mais já levaria a porcentagem dele de 10% para 15%.",
+                null
+              ],
+              "forma": "vertical"
+            }
+          ],
+          "fim": "Porcentagens iguais podem esconder erros diferentes. Olhe os casos e deixe uma pessoa rever as decisões.",
+          "evidencia": "Explicar por que porcentagens iguais não bastam."
+        }
       ]
     },
     {

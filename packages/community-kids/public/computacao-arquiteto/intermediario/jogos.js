@@ -475,7 +475,9 @@ function map() {
     btn('exit', 'Voltar à trilha', icon('arrow-left'), 'back') +
     '<div class="title"><small>' +
     label +
-    '</small><h1>Mapa de atividades</h1></div></div>' +
+    '</small><h1>' +
+    title +
+    '</h1></div></div>' +
     btn(
       'open:' + a,
       v + ' ' + games[a].title + ', rodada ' + (nextRound + 1),
@@ -489,7 +491,7 @@ function map() {
             ? teto + ' de ' + teto
             : total()
               ? games[a].stops[0]
-              : 'Estúdio em Rede') +
+              : a + 1) +
         '</small><strong>' +
         games[a].title +
         '</strong></div>' +

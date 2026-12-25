@@ -126,6 +126,9 @@ for (const [band, segunda, daFaixa] of provas) {
         expect(interaction.config.choices).toHaveLength(5)
         expect(interaction.config.choices.some(({ id }) => id === 'blank')).toBe(true)
         expect(review[i]?.answerId).toBe(interaction.solution.answerId)
+        // "Por que as outras não" sai daqui, nas duas provas. O relatório lê o mesmo ":computacao:".
+        expect(review[i]?.feedbackByChoiceId).toEqual(interaction.solution.feedbackByChoiceId)
+        expect(step.learning?.problemFamilyKey).toContain('simulado-' + band + ':computacao:')
         for (const option of interaction.config.choices) {
           const outcome = evaluateActivityInteraction(interaction, {
             kind: 'choice',
@@ -179,12 +182,15 @@ const COMPLETAS: readonly AgeBand[] = [
   'inventor',
   'arquiteto',
   'visionario',
+  'realizador',
 ]
 for (const [band, segunda, daFaixa] of provas) {
   if (!COMPLETAS.includes(band)) continue
   test('a prova cobre todas as habilidades · ' + nomeDa(band, segunda), () => {
     // O Explorador cobra as do 2º e do 3º ano; as do 1º ao 5º (EF15) entram no Construtor.
-    const todas = bnccSkillsForBand(band).filter(({ document }) => document === 'computacao')
+    // O Realizador já terminou a escola: a prova dele cobra as do Ensino Médio, que são as do Visionário.
+    const anos = band === 'realizador' ? 'visionario' : band
+    const todas = bnccSkillsForBand(anos).filter(({ document }) => document === 'computacao')
     // A BNCC repete no EF69 o texto de várias do 6º e do 8º ano: a repetida não pede outra questão.
     const repetidas = new Set(
       todas

@@ -1,3 +1,4 @@
+import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import { M, mil, num } from './arquiteto-intermediario-calculos'
 import { EXPERIMENTOS_RA, FONTES_RA, METAS_RA } from './realizador-avancado-casos'
 import { EXPERIMENTOS_VA, METAS_VA } from './visionario-avancado-casos'
@@ -401,12 +402,6 @@ export function recadoDoTeste(n, testes, metas, x) {
       : 'Já existe diferença. Volte até encontrar o primeiro mês em que ela aparece.'
   return 'Você testou ' + fmt(x) + '. Confira a condição pedida na pergunta e ajuste o valor.'
 }
-export function legendaDaLiberacao(teste, mes) {
-  const limite = Math.max(...teste[1].filter((m) => teste[5](m) === 'A tempo'))
-  return mes <= limite
-    ? 'Liberação até o mês ' + limite + '.'
-    : 'Atraso em meses · ' + (mes - limite)
-}
 export function mountAdvanced({
   $,
   btn,
@@ -646,10 +641,10 @@ export function mountAdvanced({
       }),
   })
   function finder() {
-    // O Visionário tem jogos próprios (25/12/2026), então o tema de alguns números muda por faixa.
-    const variavel = adult ? [23, 24, 38, 39, 40, 48] : [23, 24, 30, 38, 39, 40],
-      fixa = [15, 16, 17, 18, 19, 20, 21, 22, 31, 32, 33, 34, 35, 36, 41, 46]
-    if (adult) fixa.push(30, 37, 42)
+    // As duas faixas têm jogos próprios (25/12/2026), então o tema de alguns números muda por faixa.
+    const variavel = adult ? [23, 24, 38, 39, 40] : [23, 24, 30, 38, 39, 40],
+      fixa = [15, 16, 17, 18, 19, 20, 21, 22, 31, 32, 33, 34, 35, 36, 41]
+    if (!adult) fixa.push(46)
     const macro = (i) => (variavel.includes(i) ? 3 : fixa.includes(i) ? 2 : 1)
     vOpen(
       'finder',
@@ -796,7 +791,7 @@ export function mountAdvanced({
     saveTextVI(
       'caderno-visionario-avancado',
       [
-        'Educação Financeira · Visionário · Avançado',
+        libraryLearnerName('educacao-financeira-visionario-avancado').title,
         ...recordKeys().map((k) => proofV(book.entries[k], k)),
       ].join('\n\n'),
     )
@@ -1524,9 +1519,6 @@ export function mountAdvanced({
       notice.classList.remove('good')
     }
     function graphVA(items, initial, i, fn, format) {
-      // Só o teste de datas (jogo 46 do Realizador) responde com palavras no lugar de um número.
-      if (items.some((x) => fn(x) === 'A tempo'))
-        return '<small>' + legendaDaLiberacao(experiments[n], items[i]) + '</small>'
       const v = items.map((x) =>
         Number(
           fn(x)

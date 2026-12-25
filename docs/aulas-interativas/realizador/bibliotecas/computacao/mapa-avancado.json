@@ -7,9 +7,9 @@
       "titulo": "Uma regra que cria regras",
       "bncc": ["EM13CO01", "EM13CO04"],
       "evidencias": [
-        "Ordenar as ações de Uma regra que cria regras e justificar a dependência.",
-        "O molde criou um programa que tira uma porcentagem de uma compra de R$ 200. Com qual taxa inteira o preço final é R$ 174?",
-        "Justificar uma decisão no novo cenário. O que mostra que o molde cria programas, e não só calcula um preço?"
+        "Preencher um molde e ver os programas que ele cria.",
+        "Rodar os programas criados e conferir o resultado.",
+        "Ampliar o molde e explicar que a saída dele é um programa."
       ]
     },
     {
@@ -27,9 +27,9 @@
       "titulo": "O carrinho da oficina",
       "bncc": ["EM13CO16", "EM13CO02"],
       "evidencias": [
-        "Ordenar as ações de O carrinho da oficina e justificar a dependência.",
+        "Montar o programa de um robô que lê, compara e age.",
         "Depois de frear, o carrinho ainda anda 3 m. Ele precisa parar a pelo menos 2 m da parede. Qual é a menor distância segura para frear?",
-        "Justificar uma decisão no novo cenário. Com carga, o carrinho anda 5 m depois de frear. Como manter os mesmos 2 m livres?"
+        "Recalcular o limite e testar dos dois lados dele."
       ]
     },
     {
@@ -47,9 +47,9 @@
       "titulo": "Auditoria de triagem",
       "bncc": ["EM13CO06", "EM13CO12", "EM13CO13"],
       "evidencias": [
-        "Ordenar as ações de Auditoria de triagem e justificar a dependência.",
-        "Quantos erros no grupo B dão a mesma porcentagem de erros do grupo A?",
-        "Justificar uma decisão no novo cenário. As porcentagens ficaram iguais, mas o grupo B tem só 20 pedidos. O que ainda falta olhar?"
+        "Comparar erros de grupos de tamanhos diferentes.",
+        "Separar o que uma tabela prova do que ela não diz.",
+        "Explicar por que porcentagens iguais não bastam."
       ]
     },
     {

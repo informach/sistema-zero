@@ -23,10 +23,16 @@ const docs = resolve(
   import.meta.dirname,
   '../../../docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica',
 )
-test('Matemática do Construtor só troca a lista pelo mapa quando os 120 títulos estão presentes', () => {
-  const items = Array.from(new Set(cases.map((c) => c.atividade)), (title) => ({
-    title,
-    ageBand: 'construtor',
+/** A visão da primeira partida do Básico (o caso 0). */
+const daPrimeiraPartida = (view: ActivityPlayerView): ActivityPlayerView => ({
+  ...view,
+  attempt: { ...view.attempt, activityId: cases[0]!.id },
+})
+test('Matemática do Construtor só troca a lista pelo mapa quando as 120 atividades estão presentes', () => {
+  // O nome da partida não entra no reconhecimento: ele é da criança e pode mudar.
+  const items = Array.from(new Set(cases.map((c) => c.id)), (activityId) => ({
+    activityId,
+    title: 'Um nome qualquer',
   })) as ActivityCataloguePage['items']
   expect(items.length).toBe(120)
   expect(possibleConstructorLibrary(items.slice(0, 20))).toBe(true)
@@ -48,6 +54,12 @@ test('os 25 jogos cobrem as 137 etapas uma vez e a montagem é conferida pelo av
       }
     }
   }
+  const receipt = JSON.parse(
+    await readFile(resolve(docs, 'cadastro-staging.json'), 'utf8'),
+  ).libraries.find((x: { slug: string }) => x.slug === 'matematica-construtor-basico')
+  const ids = new Map<string, string>(
+    receipt.items.map((x: { key: string; activityId: string }) => [x.key, x.activityId]),
+  )
   let n = 0
   for (let index = 1; index <= 4; index++) {
     const lib = parseActivityManifestJson(
@@ -68,13 +80,14 @@ test('os 25 jogos cobrem as 137 etapas uma vez e a montagem é conferida pelo av
         expect(links.get(n)?.chave).toBe(activity.key)
         expect(links.get(n)?.etapa).toBe(j + 1)
         expect(cases[n]).toEqual({
+          id: ids.get(activity.key)!,
           atividade: activity.content.title,
           etapa: j,
           tipo: step.workspace.interaction.kind,
         })
         if (n === 135 || n === 0 || n === 1) {
           const view = {
-            activityTitle: activity.content.title,
+            attempt: { activityId: cases[n]!.id },
             content: variant,
           } as unknown as ActivityPlayerView
           const state = answerState(view, {
@@ -109,7 +122,7 @@ test('a licença e a revisão vêm do catálogo. Um erro e um acerto usam a mesm
   if (!home) throw Error()
   const ids = PLAYER_IDS
   const item = {
-    activityId: ids.activity,
+    activityId: cases[0]!.id,
     revisionId: ids.revision,
     variants: [{ id: home.variantId, title: home.variantTitle }],
     title: home.title,
@@ -119,7 +132,7 @@ test('a licença e a revisão vêm do catálogo. Um erro e um acerto usam a mesm
   }
   const before = globalThis.fetch
   const commands: unknown[] = []
-  const view = playerView({ content: home, activityTitle: home.title })
+  const view = daPrimeiraPartida(playerView({ content: home, activityTitle: home.title }))
   const calls = async (url: RequestInfo | URL, init?: RequestInit) => {
     const path = String(url)
     if (path.endsWith('/acesso/' + ids.library))
@@ -191,12 +204,12 @@ test('com a partida aberta numa edição anterior, a jogada recomeça na ediçã
   const nova = '7c0e6f0a-4d5b-4f58-9a56-0f6a5f3f9c11'
   const recomecada = '0b5f6a77-6f1d-4a39-8e0c-6f7f1f0f2a22'
   const item = {
-    activityId: ids.activity,
+    activityId: cases[0]!.id,
     revisionId: nova,
     variants: [{ id: home.variantId, title: home.variantTitle }],
     title: home.title,
   } as unknown as ActivityCataloguePage['items'][number]
-  const antiga = playerView({ content: home, activityTitle: home.title })
+  const antiga = daPrimeiraPartida(playerView({ content: home, activityTitle: home.title }))
   const atual = {
     ...antiga,
     attempt: { ...antiga.attempt, id: recomecada, revisionId: nova, version: 1 },
@@ -215,7 +228,7 @@ test('com a partida aberta numa edição anterior, a jogada recomeça na ediçã
     if (path.endsWith(`/tentativas?libraryId=${ids.library}`))
       return Response.json([
         {
-          activityId: ids.activity,
+          activityId: cases[0]!.id,
           activityTitle: home.title,
           libraryId: ids.library,
           attemptId: ids.attempt,
@@ -261,11 +274,11 @@ test('com a partida aberta numa edição anterior, a jogada recomeça na ediçã
 test('ao reabrir o mapa, só o laboratório individual ativo da biblioteca volta como atalho', async () => {
   const ids = PLAYER_IDS
   const item = {
-    activityId: ids.activity,
+    activityId: cases[20]!.id,
     title: cases[20]!.atividade,
   } as ActivityCataloguePage['items'][number]
   const card = {
-    activityId: ids.activity,
+    activityId: item.activityId,
     activityTitle: item.title,
     libraryId: ids.library,
     attemptId: ids.attempt,

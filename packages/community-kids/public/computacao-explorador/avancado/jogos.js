@@ -315,7 +315,15 @@ const festival =
       rect(2, 84, 96, 10, 5, '#dd5b7b'),
     3.5,
   ) + g(26, 40, 0.5, starArt)
-const landmarks = [bellArt, robot('wave') + g(55, 51, 0.54, bellArt), bird(), lens, photo, festival]
+const landmarks = [
+  bellArt,
+  robot('wave') + g(55, 51, 0.54, bellArt),
+  bird(),
+  lens,
+  photo,
+  festival,
+  computer + g(24, 14, 0.52, bird(true)),
+]
 function ferris(x, y, s) {
   return g(
     x,
@@ -396,7 +404,7 @@ function village(m) {
     lake +
     '" fill="none" stroke="#b6f4ff" stroke-dasharray="15 30 48 65" stroke-width="4"/>'
   const trail = m
-    ? 'M-10 128Q140 198 291 144C450 119 391 388 314 424S203 391 100 402C-10 428 -17 672 127 647S323 609 426 709'
+    ? 'M-10 128Q140 168 291 128C450 100 391 290 300 312S180 300 100 312C-10 330 -10 480 100 496S220 480 300 496C420 520 400 670 291 680S120 690 -10 760'
     : 'M-18 201Q162 138 268 180T590 172T935 162C1205 142 1171 464 936 405S715 452 554 421S338 402 206 419T-20 472'
   v +=
     line(trail, '#e8b568', 39) +
@@ -488,7 +496,7 @@ function newState(i, j) {
     order: [],
     verb: '',
     passed: false,
-    fruit: j === 2 ? data.fruit : '',
+    fruit: j === 2 && i !== 6 ? data.fruit : '',
     light: j ? data.light : '',
     partes: [],
     som: 'songlast',
@@ -676,7 +684,7 @@ function listen() {
     return
   }
   if (modal.open && modal.dataset.kind === 'won')
-    return speak(missions[id][0], missions[id][1], ...(total() === 18 ? [done] : []))
+    return speak(missions[id][0], missions[id][1], ...(total() === games.length * 3 ? [done] : []))
   if (view === 'map') return speak(say, ...games.map((g) => g.title))
   if (state.won) return speak(...fala.ler(ask(), say, r === 2 ? words.end : words.next))
   const opts = Array.from(root.querySelectorAll('[data-voice]')).map((x) => x.dataset.voice)
@@ -696,10 +704,16 @@ function map() {
     back() +
     '<div class="brand">' +
     art(computer) +
-    '<div><h1>Parque das Descobertas</h1><small>Computação · Explorador · Avançado</small></div></div><div class="space"></div><div class="meter">' +
+    '<div><h1>' +
+    roteiro.title +
+    '</h1><small>' +
+    roteiro.label +
+    '</small></div></div><div class="space"></div><div class="meter">' +
     star(true) +
     total() +
-    ' <small>/ 18</small></div>' +
+    ' <small>/ ' +
+    games.length * 3 +
+    '</small></div>' +
     btn('adult', 'Para o adulto', icon('users') + '<span>Para o adulto</span>', 'btn adult') +
     sound() +
     '</header><section class="atlas" aria-label="Mapa do parque">' +
@@ -715,15 +729,15 @@ function map() {
           '<li class="' +
           (here ? 'here' : paused ? 'paused' : s === 3 ? 'complete' : '') +
           '" style="--x:' +
-          [18.5, 50, 81.5, 81.5, 50, 18.5][i] +
+          [13, 37.7, 62.3, 87, 81.5, 50, 18.5][i] +
           '%;--y:' +
-          (i < 3 ? 29 : 73) +
+          (i < 4 ? 29 : 73) +
           '%;--mx:' +
-          [26, 74, 74, 26, 26, 74][i] +
+          [26, 74, 74, 26, 26, 74, 74][i] +
           '%;--my:' +
-          [20, 20, 50, 50, 80, 80][i] +
+          [15, 15, 38, 38, 61, 61, 84][i] +
           '%;--hue:' +
-          ['#ad185a', '#2564c8', '#7841bd', '#137c81', '#146c43', '#a4470a'][i] +
+          ['#ad185a', '#2564c8', '#7841bd', '#137c81', '#146c43', '#a4470a', '#ad185a'][i] +
           '">' +
           btn(
             'open:' + i,
@@ -774,7 +788,9 @@ function info(kind) {
         game().title +
         ' · ' +
         total() +
-        ' de 18 estrelas</p><div class="reward">' +
+        ' de ' +
+        games.length * 3 +
+        ' estrelas</p><div class="reward">' +
         art(prize()) +
         '<strong>' +
         missions[id][0] +
@@ -785,7 +801,11 @@ function info(kind) {
         btn('close', 'Mapa', icon('map') + 'Mapa', 'btn') +
         cta('open:' + (n < 0 ? id : n), n < 0 ? 'Jogar de novo' : 'Próxima missão') +
         '</div>'
-      : '<h2>Para o adulto</h2><p>Computação · Explorador · Avançado<br>7 e 8 anos · 6 missões · 18 rodadas</p>' +
+      : '<h2>Para o adulto</h2><p>Computação · Explorador · Avançado<br>7 e 8 anos · ' +
+        games.length +
+        ' missões · ' +
+        games.length * 3 +
+        ' rodadas</p>' +
         (initial.narracao
           ? '<label class="auto"><input id="voicePref" type="checkbox" ' +
             (auto ? 'checked' : '') +
@@ -816,7 +836,7 @@ function info(kind) {
               '</p></details>',
           )
           .join('') +
-        '<p>O avançado trabalha cinco habilidades. O acervo é local. A pesquisa em dois navegadores acontece dentro da página. O mapa da BNCC distingue o básico, o intermediário e o avançado.</p><p>' +
+        '<p>O avançado trabalha cinco habilidades e retoma uma do intermediário. O acervo é local. A pesquisa em dois navegadores acontece dentro da página. O mapa da BNCC distingue o básico, o intermediário e o avançado.</p><p>' +
         (stored
           ? 'As estrelas ficam na conta. As jogadas em andamento ficam neste navegador.'
           : 'As estrelas ficam na conta. O navegador não permitiu guardar os rascunhos.') +
@@ -868,6 +888,7 @@ function instruction() {
 }
 function hint() {
   if (id === 4 && state.stage) return msg.forwardHint
+  if (id === 6 && state.stage) return msg.sugeriuDica
   if (id === 2 && r === 2 && state.stage) return state.file === 'text' ? msg.wordHint : msg.textHint
   if (id === 3 && r === 2 && state.stage)
     return state.opened && targetPage() ? msg.compare : msg.sourceHint
@@ -881,6 +902,7 @@ function ask() {
   if (id === 2 && r === 2 && s.stage) return [fala.feita(q), msg.edit]
   if (id === 3 && s.stage) return [q, s.opened && targetPage() ? msg.compare : msg.againSearch]
   if (id === 4 && s.stage) return [fala.feita(q), msg.forward]
+  if (id === 6 && s.stage) return [fala.feita(q), msg.sugeriu]
   return [q]
 }
 /** O que falta fazer antes de testar ou conferir. */
@@ -906,6 +928,12 @@ function falta() {
   }
   if (id === 4)
     return s.stage ? 'Falta escolher o que ainda aparece.' : 'Falta escolher quem pode ver a foto.'
+  if (id === 6) {
+    if (s.stage) return 'Falta marcar se a figura serve.'
+    if (r === 1) return 'Falta escolher uma figura.'
+    if (!s.animal) return r ? 'Falta escolher a ave.' : 'Falta responder sobre a ave.'
+    return r ? 'Falta escolher a fruta.' : 'Falta responder sobre a fruta.'
+  }
   if (r) return 'Falta marcar uma parte do show.'
   return s.order.length ? msg.second : 'Falta escolher o primeiro passo.'
 }
@@ -927,6 +955,7 @@ function guide() {
     if (s.aud) return msg.coverFirst
   }
   if (id === 5 && r < 2 && ready()) return msg.readyShow
+  if (id === 6) return ready() ? msg.verifyChoice : s.stage ? msg.sugeriu : row()[1]
   if (id === 2 && r === 2 && s.stage) return msg.edit
   if (id === 2 && r === 1 && s.fruit && s.files.length < 3)
     return s.files.length === 2 ? msg.one : msg.save
@@ -947,7 +976,8 @@ function start(d) {
 function render() {
   const { won } = state,
     plan = program()
-  root.className = 'play g' + id + ' r' + r + (busy ? ' running' : '')
+  // O ajudante usa as peças e as medidas da história do tucano.
+  root.className = 'play g' + (id === 6 ? 2 : id) + ' r' + r + (busy ? ' running' : '')
   const focus = document.activeElement?.dataset?.go
 
   const replay =
@@ -974,7 +1004,9 @@ function render() {
     stars(r + (won ? 1 : 0), !won) +
     '<div class="heading"><h1>' +
     game().title +
-    '</h1><small>Computação · Explorador · Avançado</small></div><div class="space"></div>' +
+    '</h1><small>' +
+    roteiro.title +
+    '</small></div><div class="space"></div>' +
     btn(
       'hint',
       'Dica',
@@ -1060,6 +1092,9 @@ function answer(game, round, s) {
           .filter((k) => s.partes.includes(k))
           .join('-')
       return [s.target, s.when, s.som].join('-')
+    case 6:
+      if (!round) return [s.animal, s.topic].join('-')
+      return round === 1 ? s.choice : [s.animal, s.fruit, s.choice].join('-')
     default:
       throw Error('Missão desconhecida')
   }
@@ -1274,7 +1309,17 @@ function note(freq, whistle = false) {
     o.stop(t + 0.4)
   } catch {}
 }
+// As figuras do ajudante: a ave e a fruta que ele desenhou.
+const sugestoes = {
+    figa: ['toucan', 'banana'],
+    figb: ['toucan', 'apple'],
+    figc: ['macaw', 'apple'],
+  },
+  figura = ([ave, fruta]) => bird(ave === 'macaw') + g(52, 54, 0.48, fruits[fruta])
 const glyphs = {
+  figa: figura(sugestoes.figa),
+  figb: figura(sugestoes.figb),
+  figc: figura(sugestoes.figc),
   drawing: bird(),
   address: shape(
     rect(6, 20, 88, 62, 10, '#ffeeb9') + line('M22 38H74M22 52H56M22 66H70', '#905332', 6),
@@ -1307,6 +1352,13 @@ const glyphs = {
   sand: path('M1 77Q32 18 61 63Q81 53 99 77Z', '#eeb859', navy, 3),
 }
 const marks = {
+  avesim: 'check',
+  avenao: 'x',
+  frutasim: 'check',
+  frutanao: 'x',
+  serve: 'check',
+  outraave: 'x',
+  outrafruta: 'x',
   two: 'footprints',
   look: 'eye',
   turn: 'arrow-right-left',
@@ -1895,8 +1947,69 @@ function album() {
     '</section>'
   )
 }
+/** O pedido fica do lado das respostas, e a figura do ajudante, no quadro grande. */
+function ajudante() {
+  const s = state,
+    pedido = [
+      ['toucan', 'banana'],
+      ['toucan', 'apple'],
+      ['macaw', 'grape'],
+    ][r],
+    vista = r === 1 ? sugestoes[s.choice] : r ? ['macaw', 'apple'] : ['macaw', 'banana'],
+    escreve = r === 2 && !s.stage
+  const quadro = escreve
+    ? '<div class="paper">' +
+      icon('book-open') +
+      '<strong data-voice="' +
+      stories.pedido +
+      '">' +
+      stories.pedido +
+      '</strong></div>'
+    : '<div class="drawing" role="img" aria-label="' +
+      (vista ? words[vista[0]] + ' com ' + words[vista[1]] : 'Nenhuma figura escolhida') +
+      '">' +
+      meadow() +
+      (vista
+        ? art(bird(vista[0] === 'macaw'), 'storybird') + art(fruits[vista[1]], 'treat')
+        : '<b>?</b>') +
+      '</div>'
+  const ficha =
+    '<div class="fixed" role="img" aria-label="Pedido: ' +
+    pedido.map((k) => words[k]).join(' com ') +
+    '">' +
+    pedido.map((k) => fig(k) + '<strong>' + words[k] + '</strong>').join('') +
+    '</div>'
+  return (
+    '<section class="fileview">' +
+    quadro +
+    '<div class="notice">' +
+    (escreve
+      ? 'A história'
+      : r === 1
+        ? s.choice
+          ? words[s.choice]
+          : 'Toque em uma figura'
+        : 'Figura do ajudante') +
+    '</div></section><section class="work">' +
+    title(escreve ? 'Seu pedido' : 'Pedido', true) +
+    (escreve
+      ? block('Qual ave?', options(['toucan', 'macaw'], s.animal, 'inline')) +
+        block('Qual fruta?', options(fruitKeys, s.fruit))
+      : ficha +
+        (r === 1
+          ? block('Qual figura serve?', options(Object.keys(sugestoes), s.choice))
+          : r
+            ? block('A figura serve?', options(['serve', 'outraave', 'outrafruta'], s.choice))
+            : block('A ave é um tucano?', options(['avesim', 'avenao'], s.animal, 'inline')) +
+              block(
+                'A fruta é uma banana?',
+                options(['frutasim', 'frutanao'], s.topic, 'inline'),
+              ))) +
+    '</section>'
+  )
+}
 function challenge() {
-  return [plans, plans, story, search, album, plans][id]()
+  return [plans, plans, story, search, album, plans, ajudante][id]()
 }
 function ready() {
   const s = state
@@ -1906,6 +2019,7 @@ function ready() {
     return r === 1 ? s.files.length === 3 : s.stage && s.file === 'text' ? !!s.verb : !!s.file
   if (id === 3) return s.opened && targetPage() && !!s.choice
   if (id === 4) return s.stage ? !!s.choice : !!s.aud
+  if (id === 6) return r === 1 || s.stage ? !!s.choice : !!(s.animal && (r ? s.fruit : s.topic))
   return r === 2 || (r ? s.partes.length > 0 : s.order.length === 4)
 }
 function clearRun() {
@@ -1985,6 +2099,12 @@ function move(cmd, k) {
     else if (['crop', 'cover', 'restore', 'uncover'].includes(k))
       s.covered = k === 'crop' || k === 'cover'
     else s.aud = k
+  }
+  if (id === 6) {
+    if (['toucan', 'macaw', 'avesim', 'avenao'].includes(k)) s.animal = k
+    else if (['frutasim', 'frutanao'].includes(k)) s.topic = k
+    else if (fruitKeys.includes(k)) s.fruit = k
+    else s.choice = k
   }
   draft()
   tone = ''
@@ -2171,6 +2291,21 @@ async function check(replay = false) {
             ? msg.only
             : msg.who,
     )
+  }
+  if (id === 6) {
+    if (!r)
+      return result(
+        s.animal === 'avesim' ? msg.pedidoAve : s.topic === 'frutanao' ? msg.pedidoFruta : '',
+      )
+    if (r === 1) return result({ figa: msg.figuraFruta, figb: '', figc: msg.figuraAve }[s.choice])
+    if (s.stage)
+      return result({ serve: msg.sugeriuServe, outraave: msg.sugeriuAve, outrafruta: '' }[s.choice])
+    if (s.animal !== 'macaw') return result(msg.historiaAve)
+    if (s.fruit !== 'grape') return result(msg.historiaFruta)
+    s.stage = 1
+    s.choice = ''
+    draft()
+    return feedback(msg.sugeriu, 'yes')
   }
   if (id === 5 || (id === 1 && !r)) return ensaio(replay)
   const route = routing()

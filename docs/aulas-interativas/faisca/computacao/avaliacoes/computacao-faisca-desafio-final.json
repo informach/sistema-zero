@@ -8,7 +8,12 @@
     "slug": "computacao-faisca-desafio-final",
     "title": "Computação · Faísca · Desafio final",
     "description": "Resolver situações de passos, aparelhos, segredos e cuidado no uso de telas.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "O Grande Dia do Farol",
+      "invitation": "Passos, aparelhos e cuidado: use tudo o que você descobriu.",
+      "label": "Computação · desafio final"
+    }
   },
   "activities": [
     {

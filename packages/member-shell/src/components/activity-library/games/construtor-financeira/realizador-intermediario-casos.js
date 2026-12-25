@@ -183,17 +183,26 @@ export const EXPERIMENTOS_RI = {
     (v) => M(49 + 39 * v),
     'R$ 49 de chip e ativação + R$ 39 por mês. B custa R$ 270.',
   ],
-  // Capital de R$ 2.500.
+  // O completo soma R$ 3.561,50 da pós (limite) e R$ 4.000 do dentista.
   28: [
-    'Saldo final',
-    [2500, 2560, 2620, 2650, 2710],
-    3,
+    'Renda do ano',
+    [30000, 35000, 40000, 50000, 60000],
+    2,
     M,
-    'Juros e taxa do período',
-    (v) => M(v - 2500) + ' · ' + pct(((v - 2500) / 2500) * 100),
-    'Subtraia o capital de R$ 2.500. Para a taxa, divida o ganho pelo capital. Confira a grandeza pedida.',
+    'Desconto do simplificado',
+    (v) => M(v * 0.2),
+    '20% da renda. O modelo completo de Júlio soma R$ 7.561,50.',
   ],
   // Educa+ com 60 créditos e RendA+ com 240, começando juntos.
+  31: [
+    'Pagamento por mês',
+    [150, 180, 210, 240, 300],
+    1,
+    M,
+    'Dívida depois de um mês',
+    (v) => M(3180 - v),
+    'R$ 3.000 da dívida + R$ 180 de juros − pagamento',
+  ],
   33: [
     'Meses pagos',
     [0, 30, 54, 60, 66, 90, 120],
@@ -223,13 +232,13 @@ export const EXPERIMENTOS_RI = {
     'Depósitos novos. ¹ A referência anual ainda precisa virar mensal. Observe quando a regra muda.',
   ],
   42: [
-    'Limite global restante',
-    [200, 240, 260, 285, 300, 350],
-    5,
-    (v) => M(v) + ' mil',
-    'Fora da cobertura',
-    (v) => (v >= 285 ? 'R$ 0' : M(285 - v) + ' mil'),
-    'Em grupos independentes, cada depósito cabe no seu teto. Compare os R$ 285 mil somados com o limite global ainda livre.',
+    'Dias de aviso que faltaram',
+    [0, 10, 15, 20, 30],
+    1,
+    num,
+    'Sobra da rescisão',
+    (v) => M(4200 - 100 * v),
+    'R$ 4.200 da rescisão menos R$ 100 por dia que faltou',
   ],
   43: [
     'Prazo em meses',
@@ -241,43 +250,31 @@ export const EXPERIMENTOS_RI = {
     'R$ 3.600 divididos pelo prazo. Arredonde para cima no centavo.',
   ],
   44: [
-    'Base dos juros',
-    ['Inicial', 'Atualizada'],
-    1,
-    String,
-    'Saldo em quatro meses',
-    (v) => M(v === 'Inicial' ? 5300 : 5000 * 1.015 ** 4),
-    'R$ 5.000 a 1,5% ao mês, sem novos movimentos. Subtraia os saldos para comparar.',
-  ],
-  45: [
-    'Alta dos preços',
-    [0, 4, 6, 9, 11, 14],
-    1,
-    pct,
-    'Variação real',
-    (v) => pct((109 / (100 + v) - 1) * 100),
-    'O saldo cresce 9%. Compare o fator 1,09 com o fator dos preços.',
-  ],
-  46: [
-    'Atraso em meses',
-    [0, 1, 2, 3],
+    'Meses sem pagar',
+    [0, 4, 8, 12, 18, 24],
     0,
     num,
-    'Mês da liberação',
-    (v) => 'Mês ' + (10 + v),
-    'A parcela vence no fim do mês 11. Compare o mês da liberação com o vencimento e com a sobra de um mês.',
+    'Proteção do INSS',
+    (v) => (v < 12 ? `Vale por mais ${12 - v} meses` : v === 12 ? 'Está no limite' : 'Já acabou'),
+    'A proteção continua por 12 meses depois do último pagamento.',
+  ],
+  46: [
+    'Meses que faltam',
+    [3, 6, 9, 12, 15, 24],
+    2,
+    num,
+    'Multa sem a transferência',
+    (v) => M(120 * v),
+    'R$ 3.600 divididos por 30 meses dão R$ 120 por mês que falta.',
   ],
   47: [
-    'Perda por saco',
-    [0, 2, 5, 8, 10, 15],
-    0,
-    pct,
-    'Sacos e custo com frete',
-    (v) => {
-      const q = Math.ceil(3400 / (1200 * (1 - v / 100)))
-      return q + ' × 1.200 g · ' + M(q * 58 + 12)
-    },
-    'Desconte a perda de cada saco. Divida 3.400 g pelo peso útil e arredonde para cima. Some R$ 12 uma vez, além dos R$ 58 por saco.',
+    'Caução pedida',
+    [1200, 2400, 3600, 4000, 4800],
+    3,
+    M,
+    'Quantos aluguéis',
+    (v) => num(v / 1200),
+    'Divida a caução pelo aluguel de R$ 1.200. A lei aceita até 3.',
   ],
   48: [
     'Alta após a perda',
@@ -349,14 +346,14 @@ export const OUTROS_TESTES_RI = {
     'O saque é de R$ 400. Mude o dia da retirada em relação ao crédito do rendimento e confira a base.',
   ],
   // Grupo D
-  42: [
-    'Organização dos emissores',
-    ['Mesmo grupo', 'Grupos independentes'],
+  47: [
+    'Valor do aluguel',
+    [1000, 1200, 1500, 1800],
     1,
-    String,
-    'Total coberto',
-    (v) => (v === 'Mesmo grupo' ? 'R$ 250 mil' : 'R$ 285 mil'),
-    'CDB de R$ 210 mil e LCI de R$ 75 mil, elegíveis. Teto de R$ 250 mil por grupo de bancos, limite global livre.',
+    M,
+    'Maior caução permitida',
+    (v) => M(3 * v),
+    'Três aluguéis é o máximo. Compare com a caução de R$ 4.000.',
   ],
 }
 
@@ -472,8 +469,15 @@ export const GRAFICOS_RI = {
   }),
   28: (v) => ({
     rows: [
-      ['Capital', 2500],
-      ['Saldo', v],
+      ['Simplificado', v * 0.2],
+      ['Completo', 7561.5],
+    ],
+    tip: v * 0.2 > 7561.5 ? 'O simplificado desconta mais' : 'O completo desconta mais',
+  }),
+  31: (v) => ({
+    rows: [
+      ['Hoje', 3000],
+      ['Depois', 3180 - v],
     ],
   }),
   33: (v) => ({
@@ -501,10 +505,9 @@ export const GRAFICOS_RI = {
   }),
   42: (v) => ({
     rows: [
-      ['Total', 285],
-      ['Coberto', Math.min(v, 285)],
+      ['Rescisão', 4200],
+      ['Sobra', 4200 - 100 * v],
     ],
-    fmt: mil,
   }),
   43: (v) => ({
     rows: [
@@ -513,35 +516,25 @@ export const GRAFICOS_RI = {
     ],
     tip: 'Total de ' + v + ' aportes, com arredondamento para cima',
   }),
-  44: () => ({
+  44: (v) => ({
     rows: [
-      ['Simples', 300],
-      ['Compostos', 5000 * 1.015 ** 4 - 5000],
+      ['Sem pagar', v],
+      ['Proteção', 12],
     ],
-    tip: 'Juros acumulados em quatro meses',
-  }),
-  45: (v) => ({
-    rows: [
-      ['Saldo', 109],
-      ['Preços', 100 + v],
-    ],
-    tip: 'Índices com base 100',
+    tip: 'Em meses',
     fmt: num,
   }),
   46: (v) => ({
     rows: [
-      ['Liberação', 10 + v],
-      ['Vencimento', 11],
+      ['Inteira', 3600],
+      ['A pagar', 120 * v],
     ],
-    fmt: (x) => 'Mês ' + x,
   }),
   47: (v) => ({
     rows: [
-      ['3 sacos', 3600 * (1 - v / 100)],
-      ['Pedido', 3400],
+      ['Pedida', v],
+      ['Limite', 3600],
     ],
-    tip: 'Peso útil depois das perdas',
-    fmt: (x) => num(x) + ' g',
   }),
   48: (v) => ({
     rows: [
@@ -573,17 +566,17 @@ export const ALVOS_RI = {
   25: [3, 1],
   26: [3, 1],
   27: [3, 2],
-  28: [2, 4],
+  28: [3, 0], // renda de 50.000 (simplificado) · 30.000 (completo)
+  31: [3, 0], // pagamento de 240 · de 150
   33: [5, 4],
   // Grupo D
   40: [3, 2], // R$ 150 de rendimentos; R$ 90 no bônus
   41: [3, 6], // meta de 7,5%; 11% no bônus
-  42: [1, 0], // R$ 240 mil livres; no bônus, "Mesmo grupo" (OUTROS_TESTES)
+  42: [4, 2], // 30 dias sem cumprir · 15 dias
   43: [1, 3], // 7 meses; 9 meses no bônus
-  44: [0, 0], // base inicial (juros simples) nos dois cenários
-  45: [4, 3], // preços +11%; +9% no bônus
-  46: [1, 3], // um mês de atraso; três no bônus
-  47: [3, 5], // perda de 8%; 15% no bônus
+  44: [5, 2], // 24 meses sem pagar · 8 meses
+  46: [3, 1], // faltam 12 meses · faltam 6
+  47: [2, 2], // caução de 3.600 · aluguel de 1.500 (OUTROS_TESTES)
   48: [3, 5], // alta de 25%; 40% no bônus
 }
 

@@ -1,37 +1,53 @@
 import {
   alturasDaPlanta,
+  cadastrosDaManha,
   caixaDagua,
   caminhoDosPedidos,
+  cartazDaFeira,
   catraca,
   chuvaNosBairros,
+  comprasDaPapelaria,
   contagemDoFoguete,
   contaMalas,
   contaTemperaturas,
   corridasDaSemana,
+  diaDeConserto,
   doisFormularios,
   duasEscadas,
   duasTabelas,
+  entradasDaConta,
   escadaDeDobras,
   fichasDoCampeonato,
   fichasDoRobo,
   fotoNoComputador,
   geradorDeTela,
+  grupoDeVendas,
   horasDosCasos,
   jeitosDeGuardar,
   licencaDaMusica,
   mapaDeCinco,
   mapaDoZoologico,
+  moldeDoDesconto,
   pacotesDoAudio,
+  partesDoSite,
   partesDoVideo,
   precosComDesconto,
+  programaDaDivida,
+  programaDoEstacionamento,
   programaDoPortao,
+  programaDoRecibo,
   recadoComChaveTres,
   redeComDesvio,
   reservasDaOficina,
+  resumoDoContrato,
   roboDaDistancia,
+  roboDeLimpeza,
   tarefasDoJornal,
   telaDoX,
+  tempoDaEquipe,
+  tempoDasOrdens,
   temposDaLista,
+  testeDoLeitor,
   testesDaPalavra,
   trechosAteAEscola,
   tresConversores,
@@ -1843,6 +1859,431 @@ export const segundaProva = {
       ],
       comoPensar:
         'Uma boa resposta acolhe o aviso e procura uma data em que todos possam participar.',
+    },
+  ],
+  realizador: [
+    {
+      codigo: 'EM13CO02',
+      tema: 'Da regra ao programa',
+      enunciado:
+        'Um estacionamento cobra R$ 10 até 1 hora e R$ 4 por hora a mais. Hora começada conta como inteira. Por 3 horas e 20 minutos, o programa do desenho cobrou R$ 18. O que corrigir?',
+      certa: 'Contar mais uma hora quando sobrarem minutos',
+      erradas: [
+        [
+          'Cobrar R$ 4 também pela primeira hora',
+          'Neste caso daria 22, o valor certo. Mas quem fica só 1 hora pagaria 14.',
+        ],
+        [
+          'Cobrar os 20 minutos como um terço de hora',
+          'O combinado é contar a hora começada como inteira.',
+        ],
+        [
+          'Somar R$ 4 no fim de todas as cobranças',
+          'Quem fica exatas 3 horas pagaria 22, e o certo é 18.',
+        ],
+      ],
+      comoPensar:
+        '3 horas e 20 minutos contam como 4 horas: 10 + 3 × 4 = 22. O programa jogou fora os 20 minutos.',
+      desenho: programaDoEstacionamento,
+    },
+    {
+      codigo: 'EM13CO03',
+      tema: 'Trabalho que cresce',
+      enunciado:
+        'O sensor de uma câmara fria gasta 2 unidades de bateria em cada medida. A bateria tem 960 unidades e precisa durar 80 horas. Qual é o menor tempo possível entre uma medida e a seguinte?',
+      certa: '10 minutos',
+      erradas: [
+        ['5 minutos', 'São 12 medidas por hora, ou 24 unidades. A bateria acabaria em 40 horas.'],
+        ['6 minutos', '6 é quantas medidas cabem em uma hora. Falta achar os minutos entre elas.'],
+        ['12 minutos', 'Duraria 96 horas. Dá para medir mais vezes e ainda chegar às 80.'],
+      ],
+      comoPensar:
+        '960 ÷ 2 = 480 medidas. Em 80 horas, são 480 ÷ 80 = 6 por hora: uma a cada 10 minutos.',
+    },
+    {
+      codigo: 'EM13CO06',
+      outras: ['EM13CO15'],
+      tema: 'Escolher um sistema',
+      enunciado:
+        'Um depósito testou um leitor de etiquetas com dois grupos: quem trabalha sem luva e quem precisa usar luva. A tabela mostra o teste. O que a equipe deve fazer antes de comprar?',
+      certa: 'Ajustar para quem usa luva: ali, 25% das leituras falham',
+      erradas: [
+        [
+          'Ajustar para quem não usa luva: ali há mais erros no total',
+          'São 9 em 90, ou 10%. Esse grupo só fez muito mais leituras.',
+        ],
+        [
+          'Comprar: em 106 leituras, só 13 falharam, ou cerca de 12%',
+          'A conta junta os grupos e esconde quem mais sofre com o aparelho.',
+        ],
+        [
+          'Comprar e pedir que todos trabalhem sem luva no depósito',
+          'A luva protege a mão. É o aparelho que precisa servir às pessoas.',
+        ],
+      ],
+      comoPensar:
+        'Compare em proporção: 9 ÷ 90 = 10% e 4 ÷ 16 = 25%. Um bom sistema funciona para todos que vão usar.',
+      desenho: testeDoLeitor,
+    },
+    {
+      codigo: 'EM13CO07',
+      tema: 'Quando o serviço cai',
+      enunciado:
+        'Uma loja copia os cadastros às 8h, às 10h e às 12h. O computador queimou às 11h50. A tabela mostra os cadastros feitos em cada período. Quantos se perderam?',
+      certa: '16 cadastros',
+      erradas: [
+        [
+          '7 cadastros',
+          'A última cópia foi às 10h. Os do período das 10h às 11h também se perderam.',
+        ],
+        ['28 cadastros', 'Os das 9h às 10h entraram na cópia das 10h.'],
+        ['33 cadastros', 'Essa é a soma da manhã inteira. A cópia das 10h guardou uma parte.'],
+      ],
+      comoPensar: 'Ache a última cópia antes das 11h50: 10h. Depois dela foram feitos 9 + 7 = 16.',
+      desenho: cadastrosDaManha,
+    },
+    {
+      codigo: 'EM13CO08',
+      tema: 'Proteger a sua conta',
+      enunciado:
+        'Você usa a conta de trabalho em Recife, só no seu computador e no seu celular. A lista de entradas da conta está no desenho. O que fazer primeiro?',
+      certa: 'Sair de todos os aparelhos e trocar a senha',
+      erradas: [
+        [
+          'Trocar a senha e não mexer nos aparelhos',
+          'Em muitos serviços, quem já entrou continua dentro até você mandar sair.',
+        ],
+        [
+          'Esperar para ver se a entrada estranha se repete',
+          'Enquanto isso, a pessoa lê as mensagens e pode trocar a sua senha.',
+        ],
+        [
+          'Apagar as mensagens mais importantes da conta',
+          'A pessoa já pode ter lido, e continua dentro da conta.',
+        ],
+      ],
+      comoPensar:
+        'Uma das entradas não é sua: em 5 minutos, ninguém vai de Recife a Curitiba. Tire quem entrou e ligue a verificação em duas etapas.',
+      desenho: entradasDaConta,
+    },
+    {
+      codigo: 'EM13CO11',
+      tema: 'Previsão e dados reais',
+      enunciado:
+        'Uma dívida de R$ 1.000 cresce 10% por mês. Depois dos juros, a pessoa paga R$ 300. O programa do desenho simula 2 meses. Que valor ele mostra?',
+      certa: 'R$ 580',
+      erradas: [
+        ['R$ 400', 'São só os dois pagamentos. Faltam os juros de cada mês.'],
+        ['R$ 600', 'No segundo mês, os juros são sobre 800, e não sobre 1.000.'],
+        ['R$ 880', 'Falta tirar o pagamento do segundo mês.'],
+      ],
+      comoPensar: '1.000 vira 1.100 e cai para 800. Depois, 800 vira 880 e cai para 580.',
+      desenho: programaDaDivida,
+    },
+    {
+      codigo: 'EM13CO10',
+      outras: ['EM13CO14'],
+      tema: 'Conferir o texto da IA',
+      enunciado:
+        'Uma IA resumiu o seu contrato de aluguel. O desenho mostra um trecho do resumo e a cláusula do contrato. Você precisa responder à imobiliária hoje. O que fazer?',
+      certa: 'Usar a cláusula e conferir o resto do resumo',
+      erradas: [
+        [
+          'Usar o resumo, que foi feito depois do contrato',
+          'Vale o que foi assinado. O resumo não muda o contrato.',
+        ],
+        [
+          'Trocar só o número da multa e usar o resumo',
+          'Se um dado saiu errado, outros também podem estar errados.',
+        ],
+        [
+          'Pedir outro resumo à IA e usar o segundo',
+          'O segundo também pode trazer erro e precisa da mesma conferência.',
+        ],
+      ],
+      comoPensar:
+        'A IA escreve o que parece provável. O resumo ajuda a achar o assunto, e a prova está no documento.',
+      desenho: resumoDoContrato,
+    },
+    {
+      codigo: 'EM13CO25',
+      tema: 'Ofensas e ameaças',
+      enunciado:
+        'No grupo do bairro, você discordou de uma obra, com respeito. Depois disso, uma pessoa passou a mandar ameaças para você em conversa particular. O que fazer?',
+      certa: 'Não responder, guardar as mensagens e denunciar',
+      erradas: [
+        [
+          'Apagar as mensagens, sair do grupo e esquecer',
+          'Sem as mensagens, fica difícil provar. E a pessoa pode ameaçar outras.',
+        ],
+        [
+          'Responder no mesmo tom, para a pessoa ter medo',
+          'A briga cresce, e a sua resposta também pode ser usada contra você.',
+        ],
+        [
+          'Pedir desculpa no grupo por ter discordado',
+          'Discordar com respeito é um direito. Quem errou foi quem ameaçou.',
+        ],
+      ],
+      comoPensar:
+        'Ameaça é crime. Guarde as mensagens com a data, denuncie no aplicativo e à polícia e só então bloqueie a pessoa.',
+    },
+    {
+      codigo: 'EM13CO26',
+      tema: 'Pedir só o necessário',
+      enunciado:
+        'Uma escola tirou uma foto de Helena para o crachá. Meses depois, usou a mesma foto em um anúncio de matrículas na internet, sem avisar. O que Helena pode fazer?',
+      certa: 'Pedir que tirem a foto do anúncio',
+      erradas: [
+        [
+          'Nada, porque a escola é dona da foto',
+          'Quem tira a foto não ganha o direito de usar o rosto da pessoa em tudo.',
+        ],
+        [
+          'Nada, porque ela aceitou tirar a foto',
+          'Ela aceitou o crachá. O anúncio é outro uso e pede outra autorização.',
+        ],
+        [
+          'Pedir que ponham o nome dela no anúncio',
+          'Com o nome, a foto continua ali sem a permissão dela.',
+        ],
+      ],
+      comoPensar:
+        'A autorização vale para o uso combinado. Para outro uso, é preciso pedir de novo.',
+    },
+    {
+      codigo: 'EM13CO12',
+      outras: ['EM13CO13'],
+      tema: 'Dados que respondem à pergunta',
+      enunciado:
+        'Cada linha da tabela é uma compra em uma papelaria. Quantos clientes diferentes compraram em maio?',
+      certa: '3 clientes',
+      erradas: [
+        ['4 clientes', 'É o total dos dois meses. O cliente 20 só comprou em junho.'],
+        ['5 clientes', 'São 5 compras em maio. Os clientes 12 e 15 compraram duas vezes.'],
+        ['7 clientes', 'É o número de linhas da tabela, com os dois meses.'],
+      ],
+      comoPensar:
+        'Separe as linhas de maio: 12, 15, 12, 31 e 15. Depois conte cada número uma vez só.',
+      desenho: comprasDaPapelaria,
+    },
+    {
+      codigo: 'EM13CO01',
+      tema: 'Aproveitar peças prontas',
+      enunciado:
+        'O programa de recibos de uma loja está no desenho. A empresa abriu mais duas lojas. Como aproveitar o programa?',
+      certa: 'Trocar o nome fixo por um dado, LOJA, lido em cada recibo',
+      erradas: [
+        [
+          'Copiar o programa duas vezes e trocar o nome em cada cópia',
+          'Um conserto no recibo teria de ser feito em três programas.',
+        ],
+        [
+          'Usar como está e corrigir o nome à mão depois de imprimir',
+          'O trabalho que o programa fazia volta para a pessoa.',
+        ],
+        [
+          'Escrever do zero um programa novo para cada uma das lojas',
+          'Tudo já funciona, menos o nome. Só essa parte precisa mudar.',
+        ],
+      ],
+      comoPensar:
+        'Procure o que muda de uma loja para outra. Só isso vira um dado, e o resto é aproveitado.',
+      desenho: programaDoRecibo,
+    },
+    {
+      codigo: 'EM13CO04',
+      tema: 'Programas que criam programas',
+      enunciado:
+        'Uma equipe usa o molde do desenho para criar programas de desconto. Criou um com TAXA 15 e MÍNIMO 80. Uma compra de R$ 60 passa por esse programa. Que valor ele mostra?',
+      certa: 'R$ 60',
+      erradas: [
+        ['R$ 45', 'A taxa é uma porcentagem, e não reais. E 60 não chega ao mínimo.'],
+        ['R$ 51', 'É 60 menos 15%. Mas o desconto só vale a partir de R$ 80.'],
+        ['R$ 68', 'É 80 menos 15%. A compra foi de R$ 60.'],
+      ],
+      comoPensar:
+        'Ponha 15 e 80 no lugar dos nomes. 60 não chega a 80, então o programa criado pula o desconto.',
+      desenho: moldeDoDesconto,
+    },
+    {
+      codigo: 'EM13CO05',
+      tema: 'Até onde o programa vai',
+      enunciado:
+        'Um programa testa todas as ordens possíveis de produzir os pedidos de uma fábrica. A tabela mostra o tempo. Cada pedido a mais multiplica o tempo pelo novo número de pedidos. Quanto ele leva com 11?',
+      certa: 'Mais de 16 horas',
+      erradas: [
+        [
+          'Cerca de 1 hora e meia',
+          'Esse é o tempo com 10 pedidos: 90 minutos. Falta multiplicar por 11.',
+        ],
+        ['Cerca de 1 hora e 40', 'Somou 11 a 90. Cada pedido a mais multiplica o tempo, não soma.'],
+        [
+          'Cerca de 3 horas',
+          'Dobrou o tempo de 10 pedidos. De 10 para 11, o tempo é multiplicado por 11.',
+        ],
+      ],
+      comoPensar:
+        '90 × 11 = 990 minutos, ou 16 horas e meia. Com mais pedidos, o jeito é aceitar uma ordem boa, sem testar todas.',
+      desenho: tempoDasOrdens,
+    },
+    {
+      codigo: 'EM13CO16',
+      tema: 'Regras de uma máquina',
+      enunciado:
+        'O programa de um robô de limpeza está no desenho. Ele começa a 90 centímetros da parede. A que distância da parede ele para?',
+      certa: '10 centímetros',
+      erradas: [
+        ['30 centímetros', 'Ele lê 50, anda 40 e só então lê de novo. Passa pelos 30 sem medir.'],
+        ['50 centímetros', '50 é mais que 30, então ele ainda anda.'],
+        ['Nenhuma: ele bate', 'A leitura seguinte à de 50 é 10. Com 10, ele para antes de bater.'],
+      ],
+      comoPensar:
+        'Lê 90 e anda. Lê 50 e anda. Lê 10 e para. Para parar mais perto dos 30, ele teria de medir mais vezes.',
+      desenho: roboDeLimpeza,
+    },
+    {
+      codigo: 'EM13CO18',
+      outras: ['EM13CO17'],
+      tema: 'Projeto em equipe',
+      enunciado:
+        'Júlio fazia as fotos do site da associação e saiu do projeto. Faltam 6 fotos, e cada uma leva meio dia. A senha dele ainda abre o site. A tabela mostra quem tem tempo nesta semana. O que fazer?',
+      certa: 'Passar as fotos ao monitor e tirar o acesso de Júlio',
+      erradas: [
+        [
+          'Passar as fotos a Helena e tirar o acesso de Júlio',
+          'As 6 fotos levam 3 dias, e Helena só tem 1 dia livre.',
+        ],
+        [
+          'Passar as fotos ao monitor e manter o acesso de Júlio',
+          'A tarefa anda. Mas quem saiu continua podendo mudar tudo.',
+        ],
+        [
+          'Dividir as fotos entre os três e manter os acessos',
+          'Júlio saiu do projeto. A parte dele ficaria parada.',
+        ],
+      ],
+      comoPensar:
+        '6 fotos de meio dia são 3 dias. Veja quem tem esse tempo. Depois, acerte quem pode mexer no projeto.',
+      desenho: tempoDaEquipe,
+    },
+    {
+      codigo: 'EM13CO19',
+      outras: ['EM13CO21'],
+      tema: 'Uma proposta honesta',
+      enunciado:
+        'Um cliente precisa de um site em 5 dias. A tabela mostra as partes, que são feitas uma de cada vez. Que linha do tempo é honesta e atende o cliente?',
+      certa: 'Dia 5: site com textos. Dia 8: loja aberta',
+      erradas: [
+        [
+          'Dia 5: site com textos e loja aberta',
+          'São 8 dias de trabalho. No dia 5, a loja ainda não existe.',
+        ],
+        [
+          'Dia 5: loja aberta. Dia 8: site com textos',
+          'A loja fica dentro do site. Sem a montagem, não há onde abrir.',
+        ],
+        [
+          'Dia 8: site com textos e loja aberta',
+          'É verdade. Mas dá para entregar uma parte no dia 5, e o cliente precisa saber.',
+        ],
+      ],
+      comoPensar:
+        'Some o que cabe em 5 dias: textos 2 + montagem 3. A loja leva mais 3, até o dia 8. Duas datas claras deixam o cliente escolher.',
+      desenho: partesDoSite,
+    },
+    {
+      codigo: 'EM13CO22',
+      outras: ['EM13CO20'],
+      tema: 'Publicar e corrigir',
+      enunciado:
+        'O cartaz da feira do bairro já está na rua, e a prefeitura avisou uma mudança. Você vai gravar o aviso para o rádio. Que fala usar?',
+      certa: '“A feira mudou para o dia 14, às 9h. Anote: dia 14, às 9h.”',
+      erradas: [
+        [
+          '“A feira mudou de dia. Olhe a data nova no cartaz da rua.”',
+          'Quem ouve não vê o cartaz. E o cartaz da rua tem a data antiga.',
+        ],
+        [
+          '“A feira do bairro é no dia 12, às 9h. Anote: dia 12, às 9h.”',
+          'É a data do cartaz. A prefeitura já mudou o dia.',
+        ],
+        [
+          '“Parece que a feira mudou de dia. Pode ser no dia 14.”',
+          'A prefeitura confirmou. Falar com dúvida faz as pessoas não confiarem.',
+        ],
+      ],
+      comoPensar:
+        'No rádio, a pessoa só ouve e não pode voltar. Confirme a data na fonte, diga o que mudou e repita.',
+      desenho: cartazDaFeira,
+    },
+    {
+      codigo: 'EM13CO09',
+      tema: 'Tecnologia no trabalho',
+      enunciado:
+        'Uma pessoa conserta geladeiras na casa dos clientes. A tabela mostra para onde vai o tempo dela em um dia. Que ferramenta poupa mais tempo sem decidir no lugar dela?',
+      certa: 'Um mapa que põe as visitas na melhor ordem',
+      erradas: [
+        [
+          'Um programa que escolhe sozinho qual peça trocar',
+          'O conserto pede a decisão de quem está vendo a geladeira.',
+        ],
+        ['Um aplicativo que anota as peças usadas', 'Ajuda. Mas anotar toma só 20 minutos.'],
+        [
+          'Um site que mostra onde há cada peça',
+          'Ajuda. Mas procurar peças toma 40 minutos, e há algo que toma mais.',
+        ],
+      ],
+      comoPensar:
+        'Separe o que é repetição do que é decisão. Consertar é decisão. Entre as repetições, a maior é o caminho: 1h30.',
+      desenho: diaDeConserto,
+    },
+    {
+      codigo: 'EM13CO24',
+      tema: 'Redes, corpo e atenção',
+      enunciado:
+        'Júlio abre um aplicativo no almoço para ver um vídeo de 10 minutos. Quando um vídeo acaba, outro começa sozinho. Júlio só percebe depois de 70 minutos e volta ao trabalho com dor nos olhos. Que mudança ataca a causa?',
+      certa: 'Desligar a opção que começa o próximo vídeo',
+      erradas: [
+        [
+          'Diminuir o brilho da tela do celular',
+          'Alivia os olhos, mas os vídeos continuam entrando sozinhos.',
+        ],
+        [
+          'Escolher sempre vídeos mais curtos',
+          'O próximo ainda começa sozinho. Seriam só mais vídeos.',
+        ],
+        [
+          'Prometer que amanhã vai parar antes',
+          'O aplicativo continua igual, feito para ninguém sair.',
+        ],
+      ],
+      comoPensar:
+        'Procure o que faz o tempo passar sem uma decisão: um vídeo puxa o outro. Tirando isso, cada vídeo vira uma escolha.',
+    },
+    {
+      codigo: 'EM13CO23',
+      tema: 'Combinados de um grupo',
+      enunciado:
+        'Um grupo de vendas do bairro passou a ter mediação: alguém revisa cada anúncio antes de publicar. A tabela compara um mês antes e um mês depois. O que dá para concluir?',
+      certa: 'Há menos golpes e menos anúncios. Falta ouvir quem parou',
+      erradas: [
+        [
+          'A mediação acabou de vez com os golpes no grupo',
+          'Ainda houve 1 golpe, e a tabela mostra só um mês depois.',
+        ],
+        [
+          'O grupo piorou, porque agora tem menos anúncios',
+          'Há menos anúncios, mas os golpes caíram de 9 para 1.',
+        ],
+        [
+          'Nada mudou, porque ainda aparece golpe no grupo',
+          'Antes eram 9 golpes em 120 anúncios. Depois, 1 em 80.',
+        ],
+      ],
+      comoPensar:
+        'Olhe as duas linhas juntas. A regra protegeu o grupo e também pode ter afastado gente honesta. Os números não dizem por quê.',
+      desenho: grupoDeVendas,
     },
   ],
 } as const satisfies Readonly<Record<string, readonly Questao[]>>

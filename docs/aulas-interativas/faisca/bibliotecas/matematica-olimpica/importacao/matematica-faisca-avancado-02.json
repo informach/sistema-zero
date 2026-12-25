@@ -8,7 +8,12 @@
     "slug": "matematica-faisca-avancado",
     "title": "Matemática · Faísca · Avançado",
     "description": "13 jogos para 5 e 6 anos que pedem inventar outro jeito, achar todos, achar o mínimo e mostrar quando o Zappy erra: carrinhos, elevador, balanças, figuras que crescem, quadrados escondidos, programas com defeito, dominós, régua quebrada, noites, pistas, meias no escuro, bandeiras e vistas de cima. A terceira rodada é um cartão de desafio com cinco alternativas, lidas pelo Zappy.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "A Ilha dos Mistérios",
+      "invitation": "Uma pista sumiu e a régua quebrou. Descubra o que aconteceu!",
+      "label": "Matemática · 3 de 3"
+    }
   },
   "activities": [
     {

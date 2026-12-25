@@ -8,7 +8,12 @@
     "slug": "avaliacao-realizador-aberta",
     "title": "Avaliação reservada · Prova intermediária · questão aberta · Realizador",
     "description": "A questão aberta da prova intermediária: uma decisão com números, em itens a e b (resposta em número) e c (a recomendação em três partes, com o que ainda falta saber), escrita, desenhada ou falada. Calculadora e consulta à mão. Simulado autoral da plataforma. Não é prova oficial nem tem nota de corte.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Questão aberta: uma decisão com números",
+      "invitation": "Uma situação só, para calcular e explicar.",
+      "label": "Matemática · simulado"
+    }
   },
   "activities": [
     {

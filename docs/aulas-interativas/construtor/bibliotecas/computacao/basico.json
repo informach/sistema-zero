@@ -8,7 +8,12 @@
     "slug": "computacao-construtor-basico",
     "title": "Computação • Construtor • Básico",
     "description": "Feira das Invenções para 9 e 10 anos. Organize as bancas, teste uma cabine de fotos, compare fontes e monte um manual ilustrado.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Feira das Invenções",
+      "invitation": "Organize as bancas, conserte a cabine de fotos e monte o manual da feira.",
+      "label": "Computação · 1 de 3"
+    }
   },
   "activities": [
     {

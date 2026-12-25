@@ -4,6 +4,7 @@ import { runInNewContext } from 'node:vm'
 import { prepararEstudio } from '../../src/components/kids/computacao/estudio'
 import { textosDoJogo } from '../../src/components/kids/computacao/falas'
 import { prepararMissao } from '../../src/components/kids/computacao/pacote'
+import { nomeDaBiblioteca } from '../../src/components/kids/computacao/tela'
 
 // Abre os jogos de Computação como a `tela.ts` monta o iframe, sem navegador, mídia nem conta.
 const pasta = resolve(import.meta.dirname, '../../public')
@@ -35,11 +36,18 @@ export function abrirTela(faixa: Faixa, nivel: Nivel, inicio: { stars?: number; 
   const base = 'computacao-' + faixa + '/'
   const local = base + (nivel === 'basico' && NA_RAIZ.includes(faixa) ? '' : nivel + '/')
   const roteiro = JSON.parse(ler(local + 'roteiro.json'))
+  // O nome da biblioteca é o que a criança lê, como a página faz ao abrir a tela.
+  const nome = nomeDaBiblioteca(faixa === 'faisca' ? nivel : `${faixa}-${nivel}`)
+  roteiro.title = nome.title
+  roteiro.label = nome.label
   const icons =
     faixa === 'realizador' ? {} : JSON.parse(ler(local + 'icons.json').replace(/^\uFEFF/, ''))
   const fala = ler('computacao-comum/fala.js')
   const rodadas =
-    faixa === 'inventor' || (faixa === 'arquiteto' && nivel !== 'basico')
+    faixa === 'inventor' ||
+    faixa === 'realizador' ||
+    (faixa === 'arquiteto' && nivel !== 'basico') ||
+    (faixa === 'visionario' && nivel === 'intermediario')
       ? ler('computacao-comum/rodadas.js')
       : ''
   const ilhas = faixa === 'faisca' ? ler(base + 'ilhas.js') : ''

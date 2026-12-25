@@ -38,7 +38,7 @@ const items = games.map((g) => ({
   learningArea: 'computacao',
   publishedAt: new Date().toISOString(),
 }))
-test('o Parque exige as seis missões, a área, a faixa e as variantes do avançado', () => {
+test('o Parque exige as sete missões, a área, a faixa e as variantes do avançado', () => {
   expect(mapaDeComputacao(items)).toBe('explorador-avancado')
   expect(ordemDosJogos([...items].reverse())).toEqual(items)
   expect(ordemDosJogos(items.slice(1))).toBeNull()
@@ -46,10 +46,10 @@ test('o Parque exige as seis missões, a área, a faixa e as variantes do avanç
   expect(ordemDosJogos(items.map((a) => ({ ...a, variants: [] })))).toBeNull()
   expect(ordemDosJogos(items.map((a) => ({ ...a, learningArea: 'matematica' })))).toBeNull()
 })
-test('as 18 rodadas e suas evidências correspondem ao roteiro e às cinco habilidades do nível', () => {
+test('as 21 rodadas e suas evidências correspondem ao roteiro e às habilidades do nível', () => {
   const map = JSON.parse(readFileSync(resolve(dir, 'mapa-avancado.json'), 'utf8'))
   expect(map.biblioteca).toBe('computacao-explorador-avancado')
-  expect(map.paradas).toHaveLength(6)
+  expect(map.paradas).toHaveLength(7)
   expect(map.paradas[1].atividade).toBe('computacao-explorador-avancado-dupla')
   expect(map.paradas[1].titulo).toBe('Caminho e som')
   expect(games.map((g) => g.title)).toEqual([...parque])
@@ -70,6 +70,8 @@ test('as 18 rodadas e suas evidências correspondem ao roteiro e às cinco habil
     }
   }
   expect([...new Set(roteiro.games.flatMap((g) => g.bncc.split(' · ')))].sort()).toEqual([
+    // Retomada do intermediário em “O ajudante sugeriu”.
+    'EF03CO01',
     'EF03CO02',
     'EF03CO03',
     'EF03CO05',
@@ -121,8 +123,13 @@ const plays = [
     { partes: ['path', 'lights', 'song'] },
     { target: 'star', when: 'last', som: 'songlast' },
   ],
+  [
+    { animal: 'avenao', topic: 'frutasim' },
+    { choice: 'figb' },
+    { animal: 'macaw', fruit: 'grape', choice: 'outrafruta' },
+  ],
 ]
-test('o Core confere as 18 jogadas do Parque, inclusive as escolhas livres e os casos de erro', () => {
+test('o Core confere as 21 jogadas do Parque, inclusive as escolhas livres e os casos de erro', () => {
   for (const [i, rows] of plays.entries())
     for (const [j, state] of rows.entries()) expect(verify(i, j, state)).toBe('passed')
   for (const fruit of ['banana', 'apple', 'grape']) {
@@ -148,6 +155,39 @@ test('o Core confere as 18 jogadas do Parque, inclusive as escolhas livres e os 
   expect(verify(4, 1, { aud: 'classroom', covered: false })).toBe('not_yet')
   expect(verify(4, 2, { aud: 'family', covered: true, choice: 'address' })).toBe('not_yet')
   expect(verify(5, 2, { target: 'flag', when: 'last', som: 'songlast' })).toBe('not_yet')
+  for (const [animal, topic] of [
+    ['avesim', 'frutasim'],
+    ['avesim', 'frutanao'],
+    ['avenao', 'frutanao'],
+  ])
+    expect(verify(6, 0, { animal, topic })).toBe('not_yet')
+  for (const choice of ['figa', 'figc']) expect(verify(6, 1, { choice })).toBe('not_yet')
+  for (const choice of ['serve', 'outraave'])
+    expect(verify(6, 2, { animal: 'macaw', fruit: 'grape', choice })).toBe('not_yet')
+})
+
+test('no ajudante, cada engano ganha o seu recado e a criança faz tudo sozinha', () => {
+  const { msg, words, exemplos } = {
+    ...roteiro,
+    exemplos: roteiro.games[6]!.exemplos,
+  } as { msg: Record<string, string>; words: Record<string, string>; exemplos: string[] }
+  const recados = [
+    'pedidoAve',
+    'pedidoFruta',
+    'figuraFruta',
+    'figuraAve',
+    'historiaAve',
+    'historiaFruta',
+    'sugeriuServe',
+    'sugeriuAve',
+  ].map((k) => msg[k])
+  expect(recados.every(Boolean)).toBeTrue()
+  expect(new Set(recados).size).toBe(recados.length)
+  for (const k of ['figa', 'figb', 'figc', 'serve', 'outraave', 'outrafruta'])
+    expect(words[k]?.length).toBeGreaterThan(0)
+  expect(exemplos.every((x) => x.startsWith('Exemplo: '))).toBeTrue()
+  const ficha = games[6]!
+  expect(JSON.stringify([ficha.variants, ficha.startingInstructions])).not.toMatch(/adulto|papel/i)
 })
 
 test('a retomada recupera a fruta e o texto na etapa correta, sem depender do navegador', async () => {

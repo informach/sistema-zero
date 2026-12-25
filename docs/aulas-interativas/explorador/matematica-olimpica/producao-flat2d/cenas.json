@@ -4167,7 +4167,7 @@
       "clipe": "video-11-ideia",
       "aula": 11,
       "titulo": "Girar a peça para caber",
-      "duracaoEstimadaS": 60,
+      "duracaoEstimadaS": 62,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -4182,7 +4182,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Ela já pôs uma peça quadrada de quatro.",
+          "ancora": "Ela já pôs uma peça quadrada de quatro, bem no meio.",
           "plano": "superior",
           "alvo": "chao"
         },
@@ -4212,19 +4212,19 @@
           "pose": "agachado"
         },
         {
-          "ancora": "Ela já pôs uma peça quadrada de quatro.",
+          "ancora": "Ela já pôs uma peça quadrada de quatro, bem no meio.",
           "alvo": "chao",
           "mecanismo": "aparecer",
-          "detalhe": "Vista de cima do chão: a peça quadrada à esquerda e o espaço vazio à direita; as duas peças compridas fora, deitadas."
+          "detalhe": "Vista de cima do chão: a peça quadrada no meio, cobrindo as duas linhas, e uma coluna vazia de dois quadradinhos de cada lado; as duas peças compridas fora, deitadas."
         },
         {
-          "ancora": "Deitada, a peça comprida cabe no espaço que sobrou?",
+          "ancora": "Deitada, a peça comprida cabe no espaço que sobrou de um lado?",
           "alvo": "peca-comprida",
           "mecanismo": "mover",
-          "detalhe": "Uma peça comprida, deitada, para sobre o espaço e passa da borda."
+          "detalhe": "Uma peça comprida, deitada, para sobre a coluna vazia da esquerda: metade cobre o quadradinho vazio e metade passa da borda do chão."
         },
         {
-          "ancora": "Deitada, a peça comprida cabe no espaço que sobrou?",
+          "ancora": "Deitada, a peça comprida cabe no espaço que sobrou de um lado?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -4238,7 +4238,7 @@
           "ancora": "Nada de cortar, Zappy!",
           "alvo": "peca-comprida",
           "mecanismo": "mover",
-          "detalhe": "A peça gira e encaixa em pé; a segunda peça entra do mesmo jeito."
+          "detalhe": "A peça gira, fica em pé e encaixa na coluna da esquerda; a segunda peça gira e encaixa em pé na coluna da direita."
         },
         {
           "ancora": "Nada de cortar, Zappy!",

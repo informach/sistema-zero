@@ -17,6 +17,7 @@ import {
 } from '../../../../../packages/core/src/activity-games/construtor-financas'
 import { FALAS_DOS_CASOS_PROPRIOS } from '../../../../../packages/core/src/activity-games/exemplos-financas'
 import { INTERACTIVE_CRITERION_RULE_REF } from '../../../../../packages/core/src/activity-library/criteria'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { ActivityManifestSchema } from '../../../../../packages/core/src/activity-manifests'
 
 // O que o Zappy diz na segunda pergunta de qualquer jogo. O resumo com ✓ sai da mesa da criança.
@@ -193,6 +194,7 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
       description:
         '44 atividades para planejar, comparar e explicar decisões. Três estrelas por atividade, com exemplos, pistas e novas tentativas.',
       curriculumFramework: null,
+      learner: libraryLearnerName(slug),
     },
     activities,
   })

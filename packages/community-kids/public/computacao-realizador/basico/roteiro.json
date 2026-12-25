@@ -50,56 +50,142 @@
     {
       "slug": "cadastro",
       "title": "A lista de presença",
-      "treina": "Contar pessoas em uma lista com repetições.",
+      "treina": "Filtrar uma tabela e contar sem repetir.",
       "bncc": ["EM13CO12", "EM13CO13"],
-      "context": "Cada vez que alguém passa o cartão, o sistema anota uma linha. A mesma pessoa pode passar duas vezes. Coloque em ordem os passos para contar quantas pessoas vieram no turno.",
-      "order": [
-        "Juntar as linhas que têm o mesmo código",
-        "Contar os grupos que se formaram",
-        "Ler as linhas do turno, uma por uma, até acabar"
-      ],
-      "sequence": [2, 0, 1],
-      "hint": "O código do cartão diz quem é a pessoa. Cada linha diz só que ela passou.",
-      "prompt": "Em 18 leituras aparecem 14 cartões diferentes. Quantas leituras são repetidas?",
-      "param": "Leituras repetidas",
-      "min": 0,
-      "max": 8,
-      "target": 4,
-      "model": "lista",
-      "out": "Cartões diferentes",
-      "formula": "Cada cartão conta uma vez só. Tire os 14 cartões das 18 leituras.",
-      "transfer": "Estas são as leituras do turno. Que resumo publicar?",
-      "choices": [
-        "Três cartões distintos e cinco leituras",
-        "Dois cartões porque só dois se repetem",
-        "Cinco pessoas diferentes"
-      ],
-      "correct": 0,
-      "why": "Os cartões são A, B e C. As cinco leituras respondem a outra pergunta: quantas vezes alguém passou.",
-      "replies": [
-        "",
-        "A e B se repetem, mas o cartão C também passou. Ele ficou fora da sua conta.",
-        "Cinco é o número de leituras. Os cartões A e B foram lidos duas vezes cada um."
-      ],
-      "clue": "Faça a lista dos cartões sem repetir nenhum código. Depois conte as leituras.",
-      "low": "Com tão poucas repetidas, sobrariam mais de 14 cartões.",
-      "high": "Com tantas repetidas, sobrariam menos de 14 cartões.",
-      "done": "18 − 14 = 4 leituras repetidas. O total do turno é 14 pessoas, não 18.",
+      "why": "Contar linhas responde quantas vezes. Contar cartões sem repetir responde quantas pessoas.",
       "exemplos": [
-        "Exemplo: para contar os títulos de uma estante, você pega todos os livros, junta os iguais e só então conta os montes.",
-        "Exemplo: em 9 leituras aparecem 7 cartões diferentes. 9 − 7 = 2, então 2 leituras são repetidas.",
-        "Exemplo: nas leituras D, E e D passaram dois cartões, D e E. As leituras foram três."
+        "Exemplo: em uma lista de compras de várias lojas, filtre pela farmácia. Depois filtre também por “falta comprar”. Sobram só os itens que servem aos dois.",
+        "Exemplo: de manhã vieram X e Y. À noite vieram Y e Z. São 2 e 2, mas no dia vieram 3: X, Y e Z.",
+        "Exemplo: três pessoas entregaram 5 trabalhos. Dizer “5 pessoas” erra. Dizer “3 pessoas, 5 trabalhos” acerta."
       ],
-      "quadro": [
-        null,
-        null,
-        [
-          ["1ª leitura", "A"],
-          ["2ª leitura", "B"],
-          ["3ª leitura", "A"],
-          ["4ª leitura", "C"],
-          ["5ª leitura", "B"]
-        ]
+      "fases": ["Filtrar", "Contar pessoas", "Resumir"],
+      "telas": [
+        {
+          "pergunta": "Cada vez que alguém passa o cartão, o sistema anota uma linha. Filtrar é mostrar só as linhas que interessam. Use os filtros e responda.",
+          "tabela": {
+            "cabeca": ["Cartão", "Turno", "Hora"],
+            "filtros": [1, 0],
+            "linhas": [
+              ["A", "Manhã", "7h"],
+              ["B", "Manhã", "8h"],
+              ["A", "Manhã", "12h"],
+              ["C", "Tarde", "13h"],
+              ["B", "Tarde", "14h"],
+              ["D", "Tarde", "14h"],
+              ["C", "Tarde", "18h"]
+            ]
+          },
+          "dica": "Escolha Tarde no filtro de turno e conte as linhas. Depois junte o filtro do cartão.",
+          "campos": [
+            {
+              "nome": "Linhas do turno da tarde",
+              "certo": 4,
+              "enganos": {
+                "7": "7 são todas as linhas do dia.",
+                "3": "3 são as linhas da manhã."
+              },
+              "baixo": "Falta alguma linha da tarde.",
+              "alto": "Entrou alguma linha da manhã."
+            },
+            {
+              "nome": "Linhas da tarde com o cartão C",
+              "certo": 2,
+              "enganos": {
+                "4": "4 são todas as linhas da tarde.",
+                "1": "O cartão C passou mais de uma vez à tarde."
+              },
+              "baixo": "Procure a letra C nas linhas da tarde.",
+              "alto": "Conte só as linhas em que aparece o C."
+            }
+          ],
+          "fim": "À tarde há 4 linhas, e 2 são do cartão C. Os dois filtros juntos mostram só o que obedece aos dois.",
+          "evidencia": "Filtrar uma tabela para responder a uma pergunta."
+        },
+        {
+          "pergunta": "A mesma pessoa pode passar o cartão mais de uma vez. Cada cartão é de uma pessoa. Quantas pessoas vieram?",
+          "tabela": {
+            "cabeca": ["Cartão", "Turno", "Hora"],
+            "filtros": [1, 0],
+            "linhas": [
+              ["A", "Manhã", "7h"],
+              ["B", "Manhã", "8h"],
+              ["A", "Manhã", "12h"],
+              ["C", "Tarde", "13h"],
+              ["B", "Tarde", "14h"],
+              ["D", "Tarde", "14h"],
+              ["C", "Tarde", "18h"]
+            ]
+          },
+          "dica": "Anote as letras de cada turno sem repetir. Para o dia todo, comece de novo.",
+          "campos": [
+            {
+              "nome": "Pessoas de manhã",
+              "certo": 2,
+              "enganos": {
+                "3": "De manhã há 3 linhas, mas um cartão passou duas vezes."
+              },
+              "baixo": "Mais de um cartão passou de manhã.",
+              "alto": "Conte cada cartão uma vez só."
+            },
+            {
+              "nome": "Pessoas à tarde",
+              "certo": 3,
+              "enganos": {
+                "4": "À tarde há 4 linhas, mas um cartão passou duas vezes."
+              },
+              "baixo": "Falta algum cartão da tarde.",
+              "alto": "Conte cada cartão uma vez só."
+            },
+            {
+              "nome": "Pessoas no dia todo",
+              "certo": 4,
+              "enganos": {
+                "5": "2 + 3 dá 5, mas um cartão veio nos dois turnos.",
+                "7": "7 é o número de linhas, não de pessoas."
+              },
+              "baixo": "Falta algum cartão nessa conta.",
+              "alto": "Conte cada cartão uma vez só."
+            }
+          ],
+          "fim": "De manhã, A e B. À tarde, C, B e D. No dia todo são 4 pessoas, e não 5, porque B veio nos dois turnos.",
+          "evidencia": "Contar pessoas em registros com repetição."
+        },
+        {
+          "pergunta": "Que resumo do dia está certo e serve para quem não viu a tabela?",
+          "tabela": {
+            "cabeca": ["Cartão", "Turno", "Hora"],
+            "filtros": [1, 0],
+            "linhas": [
+              ["A", "Manhã", "7h"],
+              ["B", "Manhã", "8h"],
+              ["A", "Manhã", "12h"],
+              ["C", "Tarde", "13h"],
+              ["B", "Tarde", "14h"],
+              ["D", "Tarde", "14h"],
+              ["C", "Tarde", "18h"]
+            ]
+          },
+          "dica": "Confira cada número do resumo com o que você contou.",
+          "grupos": [
+            {
+              "nome": "Resumo do dia",
+              "opcoes": [
+                "7 pessoas passaram pela recepção",
+                "4 pessoas passaram o cartão 7 vezes. Uma veio nos dois turnos",
+                "5 pessoas: 2 de manhã e 3 à tarde"
+              ],
+              "certa": 1,
+              "enganos": [
+                "7 é quantas vezes alguém passou o cartão.",
+                null,
+                "O cartão B entrou na conta dos dois turnos. Ele é uma pessoa só."
+              ],
+              "forma": "vertical"
+            }
+          ],
+          "fim": "O resumo diz quantas pessoas, quantas vezes e por que os turnos somam mais do que o dia.",
+          "evidencia": "Escolher um resumo que respeite os dados."
+        }
       ]
     },
     {
@@ -195,48 +281,137 @@
       "title": "Um painel para todos",
       "treina": "Fazer um gráfico que todos consigam ler.",
       "bncc": ["EM13CO15", "EM13CO21"],
-      "context": "Um gráfico mostra os dias só pela cor das barras. Quem não distingue as cores, ou ouve a tela, fica sem a informação. Coloque em ordem os passos para consertar.",
-      "order": [
-        "Descobrir o que cada cor mostra",
-        "Testar a leitura sem ver as cores",
-        "Escrever o nome e o valor em cada barra"
-      ],
-      "sequence": [0, 2, 1],
-      "hint": "Primeiro descubra qual informação se perde.",
-      "prompt": "Das 7 barras, 2 já têm rótulo. Cada uma das outras precisa de um nome e de um valor. Quantos textos faltam?",
-      "param": "Textos novos",
-      "min": 0,
-      "max": 14,
-      "target": 10,
-      "model": "grafico",
-      "out": "Textos que ainda faltam",
-      "formula": "Primeiro ache as barras sem rótulo: 7 − 2. Cada uma pede dois textos.",
-      "transfer": "Qual frase descreve este gráfico para quem não pode vê-lo?",
-      "choices": [
-        "A terça é sempre o dia de maior procura",
-        "Terça teve 12 e quarta 8, uma queda de 4",
-        "O verde supera o azul"
-      ],
-      "correct": 1,
-      "why": "A frase diz os dias, os números e a mudança. E não promete nada sobre as outras semanas.",
-      "replies": [
-        "O gráfico mostra uma terça e uma quarta. Dois dias não provam o que acontece sempre.",
-        "",
-        "Quem não vê as cores não sabe qual dia é o verde e qual é o azul. Os números também ficaram de fora."
-      ],
-      "clue": "Leia a descrição sem olhar para o gráfico. Dá para saber os dias e os números?",
-      "low": "Ainda fica barra sem nome ou sem valor.",
-      "high": "Há texto sobrando. Duas das 7 barras já têm rótulo.",
-      "done": "7 − 2 = 5 barras sem rótulo. Com 2 textos em cada uma, são 10.",
+      "why": "Um gráfico é para todos quando o texto diz o mesmo que a cor.",
       "exemplos": [
-        "Exemplo: em um mapa, veja primeiro o que cada cor mostra. Depois escreva o nome ao lado dela. Por fim, confira se dá para entender em preto e branco.",
-        "Exemplo: de 9 fotos, 5 já têm legenda. As outras 4 pedem título e data. 4 × 2 = 8 textos.",
-        "Exemplo: em vez de dizer que a linha vermelha caiu, diga que choveu 30 mm em maio e 10 mm em junho."
+        "Exemplo: em um mapa, só a cor mostra onde chove. Impresso em preto e branco, ninguém sabe onde levar o guarda-chuva.",
+        "Exemplo: em vez de “barra azul”, o rótulo diz “Maio: 30 mm”. Assim, o mês e a chuva aparecem juntos.",
+        "Exemplo: “Choveu 30 mm em maio e 10 mm em junho. A chuva caiu 20 mm.” A frase traz os meses, os números e a mudança."
       ],
-      "quadro": [
-        null,
-        null,
-        [["Terça (barra verde)", "12 atendimentos"], ["Quarta (barra azul)", "8 atendimentos"]]
+      "fases": ["Ver sem cores", "Escrever rótulos", "Descrever"],
+      "telas": [
+        {
+          "pergunta": "Um gráfico mostra os atendimentos de dois dias só pela cor das barras. Veja o gráfico dos três jeitos. O que se perde sem as cores?",
+          "desenho": "barras",
+          "testes": {
+            "titulo": "Ver o gráfico",
+            "itens": ["Com cores", "Sem cores", "Com leitor de tela"],
+            "falta": "Falta ver o gráfico dos três jeitos."
+          },
+          "dica": "Compare o que você ainda consegue responder em cada jeito.",
+          "grupos": [
+            {
+              "nome": "Sem as cores, não dá para saber…",
+              "opcoes": ["quantas barras há", "qual barra é maior", "de que dia é cada barra"],
+              "certa": 2,
+              "enganos": [
+                "As duas barras continuam na tela.",
+                "O tamanho das barras continua igual.",
+                null
+              ],
+              "forma": "vertical"
+            }
+          ],
+          "fim": "A cor era a única pista do dia. Quem não distingue as cores ou ouve a tela fica sem essa informação.",
+          "evidencia": "Dizer que informação depende só da cor."
+        },
+        {
+          "pergunta": "A barra verde é da terça, com 12 atendimentos. A laranja é da quarta, com 8. Escreva o rótulo de cada barra, com o dia e o número. O gráfico já aparece sem cores.",
+          "desenho": "rotulos",
+          "dica": "O rótulo precisa funcionar sozinho, sem a cor e sem esta explicação.",
+          "campos": [
+            {
+              "nome": "Barra de cima",
+              "exige": [
+                {
+                  "tem": ["terca", "ter", "3a"],
+                  "falta": "Quem lê a barra de cima ainda não sabe o dia."
+                },
+                {
+                  "tem": ["12", "doze"],
+                  "falta": "Na barra de cima, falta o número de atendimentos."
+                }
+              ]
+            },
+            {
+              "nome": "Barra de baixo",
+              "exige": [
+                {
+                  "tem": ["quarta", "qua", "4a"],
+                  "falta": "Quem lê a barra de baixo ainda não sabe o dia."
+                },
+                {
+                  "tem": ["8", "oito"],
+                  "falta": "Na barra de baixo, falta o número de atendimentos."
+                }
+              ]
+            }
+          ],
+          "fim": "Agora o gráfico funciona em preto e branco. A cor pode voltar, mas ninguém depende dela.",
+          "evidencia": "Escrever rótulos que funcionam sem a cor."
+        },
+        {
+          "pergunta": "Agora escreva uma frase para quem não pode ver o gráfico. Diga os dois dias, os dois números e o que mudou de um dia para o outro.",
+          "desenho": "rotulosProntos",
+          "dica": "Leia a sua frase sem olhar o gráfico. Dá para saber os dias, os números e se subiu ou caiu?",
+          "campos": [
+            {
+              "nome": "Descrição do gráfico",
+              "exige": [
+                {
+                  "tem": ["terca", "ter", "3a"],
+                  "falta": "Falta dizer o primeiro dia."
+                },
+                {
+                  "tem": ["12", "doze"],
+                  "falta": "Falta dizer quantos atendimentos houve na terça."
+                },
+                {
+                  "tem": ["quarta", "qua", "4a"],
+                  "falta": "Falta dizer o segundo dia."
+                },
+                {
+                  "tem": ["8", "oito"],
+                  "falta": "Falta dizer quantos atendimentos houve na quarta."
+                },
+                {
+                  "tem": [
+                    "cai*",
+                    "caiu",
+                    "qued*",
+                    "dimin*",
+                    "menos",
+                    "menor*",
+                    "baix*",
+                    "desc*",
+                    "reduz*",
+                    "reduc*",
+                    "mais",
+                    "maior*",
+                    "diferen*",
+                    "perd*",
+                    "recu*",
+                    "encolh*"
+                  ],
+                  "falta": "De 12 para 8, o número subiu ou caiu? Diga isso na frase."
+                }
+              ],
+              "longo": true,
+              "pares": [
+                {
+                  "nome": ["terca", "ter", "3a"],
+                  "valor": ["12", "doze"]
+                },
+                {
+                  "nome": ["quarta", "qua", "4a"],
+                  "valor": ["8", "oito"]
+                }
+              ],
+              "trocado": "Os números estão trocados. A terça teve 12, e a quarta, 8."
+            }
+          ],
+          "fim": "Quem ouve a sua frase sabe os dias, os números e a mudança. É isso que a descrição de um gráfico precisa dar.",
+          "evidencia": "Descrever um gráfico em uma frase completa."
+        }
       ]
     },
     {
@@ -287,6 +462,701 @@
         [["Celular tocando", "6 horas por noite"], ["Celular no silencioso", "8 horas por noite"]],
         null
       ]
+    },
+    {
+      "slug": "arquivo",
+      "title": "Onde está meu arquivo?",
+      "treina": "Guardar, abrir e achar um arquivo.",
+      "bncc": ["EM13CO07"],
+      "fases": ["Guardar", "Sem internet", "Achar"],
+      "telas": [
+        {
+          "pergunta": "Arquivo é o que você guarda com um nome: uma foto, um recibo, um texto. Ele pode ficar no aparelho, que é o seu celular ou computador. Ou na nuvem, que são computadores de uma empresa, acessados pela internet. Onde está cada um?",
+          "dica": "Pense em abrir o arquivo em outro aparelho. Dá, sem copiar nada?",
+          "falta": "Falta dizer onde está:",
+          "destinos": ["No aparelho", "Na nuvem"],
+          "itens": [
+            "Foto que você tirou e ainda não enviou",
+            "Planilha que três pessoas abrem pelo mesmo link",
+            "Recibo salvo na pasta Documentos do computador",
+            "Fotos que voltam quando você entra na sua conta em um celular novo"
+          ],
+          "certa": [0, 1, 0, 1],
+          "enganos": [
+            "A foto não saiu do celular. Em outro aparelho, ela não aparece.",
+            "Três aparelhos abrem a mesma planilha. Ela não pode estar só em um deles.",
+            "A pasta é daquele computador. Ninguém enviou o recibo pela internet.",
+            "O celular é novo e estava vazio. De onde as fotos vieram?"
+          ],
+          "fim": "O que está no aparelho abre só nele. O que está na nuvem abre em qualquer aparelho com a sua conta e internet.",
+          "evidencia": "Separar o que está guardado no aparelho do que está na nuvem."
+        },
+        {
+          "pergunta": "A internet da loja vai cair por uma hora. O quadro mostra onde cada arquivo está guardado. Quais ainda abrem?",
+          "tabela": {
+            "cabeca": ["Arquivo", "Onde está"],
+            "linhas": [
+              ["Recibo da luz", "No aparelho"],
+              ["Contrato de aluguel", "Na nuvem"],
+              ["Escala da semana", "No aparelho e na nuvem"]
+            ]
+          },
+          "dica": "Sem internet, o aparelho não alcança a nuvem. O que já está nele continua lá.",
+          "grupos": [
+            {
+              "nome": "Quais abrem sem internet?",
+              "opcoes": ["Só o recibo", "O recibo e a escala", "Os três arquivos"],
+              "certa": 1,
+              "enganos": [
+                "A escala também tem uma cópia no aparelho.",
+                null,
+                "O contrato está só na nuvem, e o caminho até ela caiu."
+              ],
+              "forma": "vertical"
+            }
+          ],
+          "passos": 3,
+          "acao": "Desligar a internet",
+          "prova": {
+            "cabeca": ["Arquivo", "Onde está", "Sem internet"],
+            "casos": {
+              "0": [
+                ["Recibo da luz", "No aparelho", "Abre"],
+                ["Contrato de aluguel", "Na nuvem", "Não abre"],
+                ["Escala da semana", "No aparelho e na nuvem", "Abre"]
+              ],
+              "1": [
+                ["Recibo da luz", "No aparelho", "Abre"],
+                ["Contrato de aluguel", "Na nuvem", "Não abre"],
+                ["Escala da semana", "No aparelho e na nuvem", "Abre"]
+              ],
+              "2": [
+                ["Recibo da luz", "No aparelho", "Abre"],
+                ["Contrato de aluguel", "Na nuvem", "Não abre"],
+                ["Escala da semana", "No aparelho e na nuvem", "Abre"]
+              ]
+            }
+          },
+          "fim": "O recibo e a escala abrem. Para usar o contrato sem internet, salve antes uma cópia no aparelho.",
+          "evidencia": "Prever quais arquivos abrem sem internet."
+        },
+        {
+          "pergunta": "Baixar é copiar um arquivo da internet para o aparelho. Hoje, 3 de novembro, você baixou o boleto de novembro. Ele foi para a pasta Downloads. Qual é ele?",
+          "tabela": {
+            "cabeca": ["Nome", "Data"],
+            "linhas": [
+              ["boleto.pdf", "3 de outubro"],
+              ["foto do boleto.jpg", "28 de outubro"],
+              ["boleto (1).pdf", "3 de novembro"]
+            ]
+          },
+          "dica": "A data diz quando o arquivo chegou à pasta. O nome sozinho pode enganar.",
+          "grupos": [
+            {
+              "nome": "Qual é o boleto de novembro?",
+              "opcoes": ["boleto.pdf", "foto do boleto.jpg", "boleto (1).pdf"],
+              "certa": 2,
+              "enganos": [
+                "Esse chegou em 3 de outubro. É o boleto do mês passado.",
+                "É uma foto e chegou em outubro.",
+                null
+              ]
+            },
+            {
+              "nome": "Por que apareceu o (1)?",
+              "opcoes": [
+                "O arquivo veio com defeito",
+                "Já havia um boleto.pdf na pasta",
+                "Ele só pode ser aberto uma vez"
+              ],
+              "certa": 1,
+              "enganos": [
+                "O arquivo está bom. O número só muda o nome dele.",
+                null,
+                "Você pode abrir quantas vezes quiser. O número só muda o nome."
+              ],
+              "forma": "vertical"
+            }
+          ],
+          "fim": "O aparelho não troca um arquivo pelo outro. Ele muda o nome do novo. Um nome como “boleto novembro” ajuda a achar depois.",
+          "evidencia": "Achar um arquivo baixado pela data e explicar o nome repetido."
+        }
+      ],
+      "exemplos": [
+        "Exemplo: um áudio gravado agora está no celular. O mesmo áudio, depois de salvo na sua conta on-line, também está na nuvem.",
+        "Exemplo: uma música baixada toca no avião. Uma música que só toca pela internet para.",
+        "Exemplo: você baixou a mesma foto duas vezes. A pasta mostra “praia.jpg” e “praia (1).jpg”. A segunda chegou depois."
+      ],
+      "why": "Saber onde o arquivo está diz quando ele abre e em qual aparelho."
+    },
+    {
+      "slug": "portaria",
+      "title": "A rotina da portaria",
+      "treina": "Montar um programa com ordem, decisão e repetição.",
+      "bncc": ["EM13CO02"],
+      "fases": ["Ordem", "Decisão", "Repetição"],
+      "telas": [
+        {
+          "pergunta": "Um programa é uma lista de ordens. O computador segue uma por vez, de cima para baixo. Monte a rotina da portaria, do começo ao fim do dia.",
+          "dica": "Quem está na fila só entra com o portão aberto.",
+          "cenas": [
+            "Portão fechado, 3 pessoas na fila",
+            "Portão aberto, 3 pessoas na fila",
+            "Portão aberto, fila vazia",
+            "Portão fechado, fila vazia"
+          ],
+          "ordem": {
+            "titulo": "Ordens da portaria",
+            "fichas": ["Atender a fila", "Fechar o portão", "Abrir o portão"],
+            "certa": [2, 0, 1],
+            "enganos": [
+              "O portão estava fechado. O programa parou na primeira ordem.",
+              "Ainda há 3 pessoas na fila, e essa ordem deixa todas de fora.",
+              "Falta terminar o dia da portaria."
+            ],
+            "intrusos": {}
+          },
+          "passos": 3,
+          "acao": "Executar",
+          "ritmo": 700,
+          "fim": "Abrir, atender, fechar. Com as mesmas ordens fora do lugar, o programa faria outra coisa.",
+          "evidencia": "Colocar as ordens de um programa na sequência que funciona."
+        },
+        {
+          "pergunta": "Agora o programa decide. A fila não pode se molhar, e em dia seco a tenda fica guardada. Complete a regra: primeiro o que ele confere, depois o que ele faz.",
+          "dica": "Leia a regra inteira em voz alta, para um dia seco e para um dia de chuva.",
+          "grupos": [
+            {
+              "nome": "Se…",
+              "opcoes": ["chover", "parar de chover", "o portão abrir"],
+              "certa": 0,
+              "enganos": [
+                null,
+                "Quando para de chover, a fila já se molhou.",
+                "O portão abre todo dia. Em dia seco, a tenda também sairia."
+              ]
+            },
+            {
+              "nome": "então…",
+              "opcoes": ["guardar a tenda", "fechar o portão", "abrir a tenda"],
+              "certa": 2,
+              "enganos": [
+                "Com chuva, a tenda guardada não protege ninguém.",
+                "A fila fica do lado de fora, na chuva.",
+                null
+              ]
+            }
+          ],
+          "passos": 2,
+          "acao": "Testar a regra",
+          "prova": {
+            "cabeca": ["Dia", "O que a regra fez"],
+            "casos": {
+              "0-0": [["Seco", "Nada. Tenda guardada"], ["Chuva", "Guardou a tenda"]],
+              "0-1": [["Seco", "Nada. Tenda guardada"], ["Chuva", "Fechou o portão"]],
+              "0-2": [["Seco", "Nada. Tenda guardada"], ["Chuva", "Abriu a tenda"]],
+              "1-0": [["Seco", "Nada. Tenda guardada"], ["Chuva", "Só agiu depois da chuva"]],
+              "1-1": [["Seco", "Nada. Tenda guardada"], ["Chuva", "Só agiu depois da chuva"]],
+              "1-2": [["Seco", "Nada. Tenda guardada"], ["Chuva", "Só agiu depois da chuva"]],
+              "2-0": [["Seco", "Guardou a tenda"], ["Chuva", "Guardou a tenda"]],
+              "2-1": [["Seco", "Fechou o portão"], ["Chuva", "Fechou o portão"]],
+              "2-2": [["Seco", "Abriu a tenda"], ["Chuva", "Abriu a tenda"]]
+            }
+          },
+          "fim": "O programa confere a condição e só age quando ela é verdade. Nos dias secos, ele segue sem abrir a tenda.",
+          "evidencia": "Completar uma decisão e testá-la nos dois casos."
+        },
+        {
+          "pergunta": "Hoje há 5 pessoas na fila. Amanhã devem vir 8. O programa atende uma pessoa por vez. Que ordem atende todo mundo nos dois dias?",
+          "dica": "Teste cada ordem com 5 pessoas e depois com 8.",
+          "grupos": [
+            {
+              "nome": "Atender uma pessoa e repetir…",
+              "opcoes": ["3 vezes", "5 vezes", "até a fila acabar"],
+              "certa": 2,
+              "enganos": [
+                "Hoje já ficam 2 pessoas sem atendimento.",
+                "Hoje dá certo. Amanhã, 3 pessoas ficam de fora.",
+                null
+              ]
+            }
+          ],
+          "passos": 2,
+          "acao": "Executar",
+          "prova": {
+            "cabeca": ["Dia", "Ficaram na fila"],
+            "casos": {
+              "0": [["Hoje, 5 pessoas", "2"], ["Amanhã, 8 pessoas", "5"]],
+              "1": [["Hoje, 5 pessoas", "0"], ["Amanhã, 8 pessoas", "3"]],
+              "2": [["Hoje, 5 pessoas", "0"], ["Amanhã, 8 pessoas", "0"]]
+            }
+          },
+          "fim": "A repetição que olha a fila serve para qualquer dia. Um número fixo só serve quando você já sabe quantas pessoas vêm.",
+          "evidencia": "Escolher uma repetição que funcione com qualquer tamanho de fila."
+        }
+      ],
+      "exemplos": [
+        "Exemplo: para fazer café, você ferve a água, passa o café e serve. Servir antes de passar deixa a xícara vazia.",
+        "Exemplo: se o farol estiver vermelho, então pare. Com o farol verde, a ordem não acontece.",
+        "Exemplo: para guardar as compras, “guarde 4 itens” falha com 10 itens. “Guarde um item até a sacola esvaziar” sempre serve."
+      ],
+      "why": "Ordem, decisão e repetição: com essas três peças se monta qualquer programa."
+    },
+    {
+      "slug": "caixa",
+      "title": "O caixa do dia",
+      "treina": "Seguir um valor que o programa guarda e muda.",
+      "bncc": ["EM13CO02", "EM13CO11"],
+      "fases": ["Guardar", "Contar", "Recomeçar"],
+      "telas": [
+        {
+          "pergunta": "Um programa guarda valores com um nome. Aqui, TOTAL começa em 0. As vendas foram de R$ 8, R$ 5 e R$ 12. Quanto TOTAL guarda depois de cada uma?",
+          "programa": [
+            [0, "TOTAL vale 0"],
+            [0, "Para cada venda"],
+            [1, "Some o valor da venda em TOTAL"],
+            [0, "Mostre TOTAL"]
+          ],
+          "dica": "TOTAL não esquece. O valor da venda entra em cima do que já estava guardado.",
+          "campos": [
+            {
+              "nome": "TOTAL depois da venda de R$ 8",
+              "certo": 8,
+              "enganos": {
+                "0": "TOTAL começa em 0, e a venda já entrou."
+              },
+              "baixo": "Depois da primeira venda, TOTAL já guarda o valor dela.",
+              "alto": "Só uma venda entrou até aqui."
+            },
+            {
+              "nome": "TOTAL depois da venda de R$ 5",
+              "certo": 13,
+              "enganos": {
+                "5": "5 é só a segunda venda. TOTAL já guardava 8."
+              },
+              "baixo": "Falta juntar a segunda venda com o que já estava guardado.",
+              "alto": "Até aqui entraram só duas vendas."
+            },
+            {
+              "nome": "TOTAL depois da venda de R$ 12",
+              "certo": 25,
+              "enganos": {
+                "12": "12 é só a última venda. O que já estava guardado continua lá.",
+                "17": "Essa soma esqueceu a primeira venda.",
+                "20": "Essa soma esqueceu a segunda venda."
+              },
+              "baixo": "Falta alguma venda nessa soma.",
+              "alto": "Passou da soma das três vendas."
+            }
+          ],
+          "fim": "TOTAL passou por 0, 8, 13 e 25. O programa usa sempre a mesma ordem, e o valor guardado muda.",
+          "evidencia": "Prever o valor guardado depois de cada passo."
+        },
+        {
+          "pergunta": "O programa ganhou outro valor guardado: VENDAS, que soma 1 a cada venda. Depois das três vendas, entrou mais uma, de R$ 15. O que cada nome guarda agora?",
+          "programa": [
+            [0, "TOTAL vale 0"],
+            [0, "VENDAS vale 0"],
+            [0, "Para cada venda"],
+            [1, "Some o valor da venda em TOTAL"],
+            [1, "Some 1 em VENDAS"]
+          ],
+          "tabela": {
+            "cabeca": ["Venda", "Valor"],
+            "linhas": [["1ª", "R$ 8"], ["2ª", "R$ 5"], ["3ª", "R$ 12"], ["4ª", "R$ 15"]]
+          },
+          "dica": "Um nome junta o dinheiro. O outro conta quantas vezes houve venda.",
+          "campos": [
+            {
+              "nome": "TOTAL",
+              "certo": 40,
+              "enganos": {
+                "15": "15 é só a venda nova. TOTAL já guardava 25.",
+                "4": "4 é quantas vendas houve. TOTAL guarda o dinheiro."
+              },
+              "baixo": "Falta alguma venda nessa soma.",
+              "alto": "Passou da soma das quatro vendas."
+            },
+            {
+              "nome": "VENDAS",
+              "certo": 4,
+              "enganos": {
+                "3": "Falta contar a venda nova.",
+                "15": "VENDAS não soma o valor. Ele soma 1 a cada venda.",
+                "40": "40 é o dinheiro. VENDAS conta quantas vezes houve venda."
+              },
+              "baixo": "Conte de novo as linhas da tabela.",
+              "alto": "Cada linha da tabela vale 1."
+            }
+          ],
+          "fim": "TOTAL guarda 40, e VENDAS guarda 4. Com os dois, dá para achar a média: 40 ÷ 4 = 10 reais por venda.",
+          "evidencia": "Distinguir um valor que soma de um valor que conta."
+        },
+        {
+          "pergunta": "No dia seguinte, houve duas vendas: R$ 10 e R$ 20. O programa mostrou TOTAL 70. O que faltou no programa?",
+          "programa": [
+            [0, "Para cada venda"],
+            [1, "Some o valor da venda em TOTAL"],
+            [0, "Mostre TOTAL"]
+          ],
+          "dica": "As vendas do dia somam 30. De onde vieram os outros 40?",
+          "grupos": [
+            {
+              "nome": "O que faltou?",
+              "opcoes": [
+                "Somar a segunda venda do dia",
+                "Voltar TOTAL para 0 antes da primeira venda",
+                "Trocar o nome TOTAL a cada dia"
+              ],
+              "certa": 1,
+              "enganos": [
+                "As duas entraram: 10 + 20 = 30. O que sobra é de ontem.",
+                null,
+                "Com outro nome, as ordens que usam TOTAL deixariam de funcionar."
+              ],
+              "forma": "vertical"
+            }
+          ],
+          "fim": "TOTAL ainda guardava os 40 de ontem: 40 + 30 = 70. Um valor guardado só volta para 0 quando o programa manda.",
+          "evidencia": "Explicar um resultado errado pelo valor que ficou guardado."
+        }
+      ],
+      "exemplos": [
+        "Exemplo: a caixa-d’água tem 10 litros. Entram 4 e depois mais 6. Ela guarda 14 e, no fim, 20.",
+        "Exemplo: em três partidas, você fez 2, 0 e 5 pontos. PONTOS guarda 7. PARTIDAS guarda 3.",
+        "Exemplo: a balança já marcava 200 gramas do pote. Com 300 gramas de arroz, ela mostrou 500. Faltou zerar a balança antes."
+      ],
+      "why": "Quem sabe o que cada nome guarda descobre de onde veio um número estranho."
+    },
+    {
+      "slug": "formatos",
+      "title": "Lista, ficha ou tabela?",
+      "treina": "Escolher onde guardar e como procurar um dado.",
+      "bncc": ["EM13CO12", "EM13CO13"],
+      "fases": ["Escolher", "Colocar", "Procurar"],
+      "telas": [
+        {
+          "pergunta": "Uma lista guarda uma coisa embaixo da outra. Uma ficha guarda vários dados de uma coisa só. Uma tabela junta várias fichas, uma em cada linha. O que combina com cada caso?",
+          "dica": "Conte primeiro quantas coisas são. Depois, quantos dados cada uma tem.",
+          "falta": "Falta escolher onde guardar:",
+          "destinos": ["Lista", "Ficha", "Tabela"],
+          "itens": [
+            "O que falta comprar",
+            "Nome, telefone e endereço de um cliente",
+            "Preço e estoque de 30 produtos",
+            "Quem chegou primeiro na fila de espera",
+            "Horário de cinco pessoas em cada dia da semana"
+          ],
+          "certa": [0, 1, 2, 0, 2],
+          "enganos": [
+            "Cada compra tem um dado só, o nome. Uma embaixo da outra já resolve.",
+            "São três dados, mas de uma pessoa só.",
+            "São 30 produtos, e cada um tem dois dados.",
+            "Aqui basta a ordem de chegada, um nome embaixo do outro.",
+            "São várias pessoas e vários dias ao mesmo tempo."
+          ],
+          "fim": "Uma coisa por linha: lista. Vários dados de uma coisa: ficha. Várias coisas com vários dados: tabela.",
+          "evidencia": "Escolher lista, ficha ou tabela conforme os dados."
+        },
+        {
+          "pergunta": "A entrega do gás é na cozinha, na terça. Em que linha e em que coluna da tabela ela entra?",
+          "tabela": {
+            "cabeca": ["Setor", "Segunda", "Terça", "Quarta"],
+            "linhas": [
+              ["Recepção", "cartas", "", "papel"],
+              ["Cozinha", "pão", "", "pão"],
+              ["Limpeza", "", "", "sabão"]
+            ]
+          },
+          "dica": "A linha vai de um lado ao outro. A coluna vai de cima para baixo.",
+          "grupos": [
+            {
+              "nome": "Linha",
+              "opcoes": ["Recepção", "Cozinha", "Limpeza"],
+              "certa": 1,
+              "enganos": [
+                "Essa linha é das entregas da recepção.",
+                null,
+                "Essa linha é das entregas da limpeza."
+              ]
+            },
+            {
+              "nome": "Coluna",
+              "opcoes": ["Segunda", "Terça", "Quarta"],
+              "certa": 1,
+              "enganos": [
+                "Na segunda, a cozinha recebe pão. O gás é em outro dia.",
+                null,
+                "Na quarta, a cozinha recebe pão de novo. O gás é em outro dia."
+              ]
+            }
+          ],
+          "fim": "Linha Cozinha, coluna Terça. O encontro das duas é um lugar só da tabela.",
+          "evidencia": "Localizar um dado pela linha e pela coluna."
+        },
+        {
+          "pergunta": "A tabela está completa. Procure as duas respostas.",
+          "tabela": {
+            "cabeca": ["Setor", "Segunda", "Terça", "Quarta"],
+            "linhas": [
+              ["Recepção", "cartas", "nada", "papel"],
+              ["Cozinha", "pão", "gás", "pão"],
+              ["Limpeza", "nada", "nada", "sabão"]
+            ]
+          },
+          "dica": "Para um dia, desça pela coluna. Para um setor, siga a linha.",
+          "campos": [
+            {
+              "nome": "Quantas entregas chegam na quarta?",
+              "certo": 3,
+              "enganos": {
+                "2": "Esse é o total de uma linha. O dia está na coluna.",
+                "1": "Desça a coluna Quarta até o fim."
+              },
+              "baixo": "Falta alguma entrega da coluna Quarta.",
+              "alto": "Conte só a coluna Quarta."
+            }
+          ],
+          "grupos": [
+            {
+              "nome": "Que setor recebe uma vez só na semana?",
+              "opcoes": ["Recepção", "Cozinha", "Limpeza"],
+              "certa": 2,
+              "enganos": [
+                "A recepção recebe cartas e papel.",
+                "A cozinha recebe nos três dias.",
+                null
+              ]
+            }
+          ],
+          "fim": "Na quarta chegam papel, pão e sabão. A limpeza recebe só o sabão. A mesma tabela responde às duas perguntas.",
+          "evidencia": "Consultar uma tabela por linha e por coluna."
+        }
+      ],
+      "exemplos": [
+        "Exemplo: os filmes que você quer ver cabem em uma lista. O título, o ano e a nota de um filme formam uma ficha. Os mesmos dados de 20 filmes pedem uma tabela.",
+        "Exemplo: na tabela de um campeonato, o seu time é uma linha, e os gols são uma coluna. O número de gols dele fica no encontro das duas.",
+        "Exemplo: para saber quem tem aula na sexta, desça pela coluna Sexta. Para ver a semana de uma pessoa, siga a linha dela."
+      ],
+      "why": "O jeito de guardar decide se o dado vai ser fácil de achar."
+    },
+    {
+      "slug": "troco",
+      "title": "O troco saiu errado",
+      "treina": "Rodar um programa, achar o erro e corrigir.",
+      "bncc": ["EM13CO02", "EM13CO01"],
+      "fases": ["Rodar", "Achar o erro", "Corrigir"],
+      "telas": [
+        {
+          "pergunta": "A compra custou R$ 18, e o cliente pagou com R$ 50. Siga o programa, passo por passo. Que número ele mostra?",
+          "programa": [
+            [0, "Leia PREÇO"],
+            [0, "Leia PAGO"],
+            [0, "TROCO vale PREÇO − PAGO"],
+            [0, "Mostre TROCO"]
+          ],
+          "dica": "Faça a conta na ordem em que o passo 3 está escrito.",
+          "grupos": [
+            {
+              "nome": "O programa mostra…",
+              "opcoes": ["32", "−32", "68"],
+              "certa": 1,
+              "enganos": [
+                "Esse é o troco certo. O programa faz a conta do jeito que está escrita.",
+                null,
+                "Essa conta soma. O passo 3 tira um valor do outro."
+              ]
+            }
+          ],
+          "passos": 4,
+          "acao": "Executar",
+          "prova": {
+            "cabeca": ["Nome", "Vale"],
+            "casos": {
+              "0": [
+                ["PREÇO", "18"],
+                ["PAGO", "50"],
+                ["TROCO", "18 − 50 = −32"],
+                ["Na tela", "−32"]
+              ],
+              "1": [
+                ["PREÇO", "18"],
+                ["PAGO", "50"],
+                ["TROCO", "18 − 50 = −32"],
+                ["Na tela", "−32"]
+              ],
+              "2": [["PREÇO", "18"], ["PAGO", "50"], ["TROCO", "18 − 50 = −32"], ["Na tela", "−32"]]
+            }
+          },
+          "fim": "O programa mostra −32. Ele não sabe o que é troco. Só segue o que está escrito.",
+          "evidencia": "Seguir um programa e dizer o que ele mostra."
+        },
+        {
+          "pergunta": "O certo era R$ 32, e o programa mostrou −32. Que passo está errado?",
+          "programa": [
+            [0, "Leia PREÇO"],
+            [0, "Leia PAGO"],
+            [0, "TROCO vale PREÇO − PAGO"],
+            [0, "Mostre TROCO"]
+          ],
+          "tabela": {
+            "cabeca": ["Nome", "Depois de rodar"],
+            "linhas": [["PREÇO", "18"], ["PAGO", "50"], ["TROCO", "−32"]]
+          },
+          "dica": "Confira um passo por vez. Qual é o primeiro que deixa um número errado?",
+          "grupos": [
+            {
+              "nome": "O erro está no…",
+              "opcoes": ["Passo 1", "Passo 2", "Passo 3", "Passo 4"],
+              "certa": 2,
+              "enganos": [
+                "PREÇO guardou 18, e a compra custou 18.",
+                "PAGO guardou 50, e o cliente pagou 50.",
+                null,
+                "Ele mostrou o que estava guardado em TROCO. O número já chegou errado."
+              ]
+            }
+          ],
+          "fim": "Os dois primeiros guardaram o número certo. O passo 3 fez a conta ao contrário.",
+          "evidencia": "Achar o passo errado pelo valor que cada um guardou."
+        },
+        {
+          "pergunta": "Corrija o passo 3. O programa será testado com duas compras: R$ 18 paga com R$ 50 e R$ 7 paga com R$ 10.",
+          "dica": "O passo certo precisa funcionar também em compras que você ainda não viu.",
+          "grupos": [
+            {
+              "nome": "Passo 3",
+              "opcoes": ["TROCO vale 32", "TROCO vale PREÇO + PAGO", "TROCO vale PAGO − PREÇO"],
+              "certa": 2,
+              "enganos": [
+                "Serve para a primeira compra. Na segunda, o troco seria 3, e ele mostra 32.",
+                "A soma cobra em vez de devolver: 18 + 50 = 68.",
+                null
+              ],
+              "forma": "vertical"
+            }
+          ],
+          "passos": 2,
+          "acao": "Testar",
+          "prova": {
+            "cabeca": ["Compra", "Certo", "O programa mostrou"],
+            "casos": {
+              "0": [["18, pago com 50", "32", "32"], ["7, pago com 10", "3", "32"]],
+              "1": [["18, pago com 50", "32", "68"], ["7, pago com 10", "3", "17"]],
+              "2": [["18, pago com 50", "32", "32"], ["7, pago com 10", "3", "3"]]
+            }
+          },
+          "fim": "Deu certo nas duas compras. Testar com mais de um caso mostra se você corrigiu a regra ou só um número.",
+          "evidencia": "Corrigir a regra e testar com mais de um caso."
+        }
+      ],
+      "exemplos": [
+        "Exemplo: um programa manda somar 2 e depois multiplicar por 3. Com 4, ele guarda 6 e mostra 18, mesmo que você esperasse 14.",
+        "Exemplo: a receita pedia 2 ovos, e o bolo ficou seco. A farinha estava na medida, os ovos também, e o forno ficou ligado o dobro do tempo. O erro é do forno.",
+        "Exemplo: a conta da gorjeta de 10% dava certo com R$ 50 e errava com R$ 80. Alguém tinha escrito “5 reais” no lugar de “10% do valor”."
+      ],
+      "why": "Rode, compare com o certo, ache o primeiro passo errado e teste a correção com outro caso."
+    },
+    {
+      "slug": "golpe",
+      "title": "É golpe?",
+      "treina": "Reconhecer um golpe e proteger a conta.",
+      "bncc": ["EM13CO08"],
+      "fases": ["Desconfiar", "Comparar", "Proteger"],
+      "telas": [
+        {
+          "pergunta": "Golpe costuma vir com três sinais: pressa, pedido de dinheiro ou de senha, e um contato que você não conhece. Quais mensagens têm sinal de golpe?",
+          "dica": "Pergunte de cada uma: ela pede dinheiro ou senha? Ela não quer que você confira?",
+          "falta": "Falta olhar esta mensagem:",
+          "destinos": ["Tem sinal de golpe", "Não tem"],
+          "itens": [
+            "“Troquei de número. Faz um Pix de R$ 900 agora? Depois explico.”",
+            "“Sua consulta de amanhã é às 14h.” Você marcou essa consulta",
+            "“Pacote preso. Pague R$ 4 neste link em 10 minutos.”",
+            "“Aqui é do banco. Confirme sua senha neste site.”",
+            "“O boleto do mês está no aplicativo do condomínio.”"
+          ],
+          "certa": [0, 1, 0, 0, 1],
+          "enganos": [
+            "Número novo, dinheiro e pressa. Ligue para o número antigo antes de qualquer coisa.",
+            "Ela não pede nada, e você já sabia da consulta.",
+            "O valor é pequeno para você não pensar. A pressa e o link são os sinais.",
+            "Banco não pede senha por mensagem.",
+            "Ela não traz link nem pede dinheiro ali. Você mesmo abre o aplicativo que já usa."
+          ],
+          "fim": "Um sinal já basta para parar e conferir por outro caminho.",
+          "evidencia": "Reconhecer sinais de golpe em mensagens."
+        },
+        {
+          "pergunta": "A conta de luz deste mês chegou por mensagem. Compare com a do mês passado, que você pagou no aplicativo da empresa. O que está estranho, e o que fazer?",
+          "tabela": {
+            "cabeca": ["No boleto", "Mês passado", "Este mês"],
+            "linhas": [
+              ["Valor", "R$ 138", "R$ 142"],
+              ["Vencimento", "dia 10", "dia 10"],
+              ["Quem recebe", "Companhia de Luz", "J. S. Comércio"]
+            ]
+          },
+          "dica": "O valor da luz muda todo mês. O que não deveria mudar?",
+          "grupos": [
+            {
+              "nome": "Que linha é o sinal?",
+              "opcoes": ["Valor", "Vencimento", "Quem recebe"],
+              "certa": 2,
+              "enganos": [
+                "A conta de luz varia um pouco todo mês.",
+                "O dia é o mesmo do mês passado.",
+                null
+              ]
+            },
+            {
+              "nome": "O que fazer?",
+              "opcoes": [
+                "Pagar e pedir o dinheiro de volta depois",
+                "Pegar o boleto no aplicativo da empresa",
+                "Responder à mensagem e perguntar se é verdade"
+              ],
+              "certa": 1,
+              "enganos": [
+                "Dinheiro de golpe quase nunca volta. Confira antes de pagar.",
+                null,
+                "Quem mandou o boleto falso também responde que é verdade."
+              ],
+              "forma": "vertical"
+            }
+          ],
+          "fim": "O dinheiro iria para outra pessoa. Antes de pagar, leia quem recebe. O aplicativo do banco mostra esse nome.",
+          "evidencia": "Conferir quem recebe antes de pagar um boleto."
+        },
+        {
+          "pergunta": "Na verificação em duas etapas, a conta pede a senha e também um código que chega no seu celular. Alguém descobriu a sua senha. Em que casos essa pessoa entra na conta?",
+          "dica": "Com as duas etapas ligadas, faltou alguma coisa para essa pessoa?",
+          "falta": "Falta decidir este caso:",
+          "destinos": ["Entra", "Não entra"],
+          "itens": [
+            "Só a senha protege a conta",
+            "Duas etapas ligadas, e o código ficou só com você",
+            "Duas etapas ligadas, e você mandou o código por mensagem",
+            "Você trocou a senha e não contou para ninguém"
+          ],
+          "certa": [0, 1, 0, 1],
+          "enganos": [
+            "A senha é a única porta, e essa pessoa já tem a senha.",
+            "Ela tem a senha, mas o código chegou no seu celular.",
+            "Agora ela tem as duas partes: a senha e o código.",
+            "A senha que ela descobriu não serve mais."
+          ],
+          "fim": "A segunda etapa segura a conta mesmo quando a senha vaza. Ligue nas configurações de segurança. E não passe o código para ninguém.",
+          "evidencia": "Explicar o que a segunda etapa protege e quando ela falha."
+        }
+      ],
+      "exemplos": [
+        "Exemplo: “Você ganhou um prêmio! Responda em 5 minutos com os dados do cartão.” Há pressa, há pedido de dados e ninguém conhece quem mandou.",
+        "Exemplo: o aluguel sempre foi pago para a imobiliária. Este mês, o recado pede para pagar na conta de outra pessoa. Você liga para a imobiliária no número do contrato.",
+        "Exemplo: a porta do prédio pede a chave e a digital. Quem achou a sua chave na rua não passa pela segunda parte."
+      ],
+      "why": "Pare, compare e confira por um caminho que você já conhece."
     }
-  ]
+  ],
+  "mapa": [6, 7, 8, 9, 10, 11, 0, 1, 2, 3, 4, 5]
 }

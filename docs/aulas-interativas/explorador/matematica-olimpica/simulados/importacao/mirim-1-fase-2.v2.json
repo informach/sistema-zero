@@ -8,7 +8,12 @@
     "slug": "avaliacao-mirim-1-fase-2",
     "title": "Avaliação reservada · Mirim 1 · 2ª fase",
     "description": "Simulado autoral no formato da prova Mirim 1 · 2ª fase: 15 questões com figura, em 3 trechos com pausa, lidas pelo Zappy. Não é prova oficial nem tem nota de corte.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Simulado da OBMEP Mirim 1 · 2ª fase",
+      "invitation": "15 questões, com pausa quando você quiser e a correção no final.",
+      "label": "Simulado · 2º e 3º anos"
+    }
   },
   "activities": [
     {

@@ -23,6 +23,7 @@ import {
   inventorGames,
   inventorIntermediateGames,
 } from '@sistemazero/core/activity-games/inventor-financas'
+import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import images from '../vila/art.json'
 import IC from '../vila/icons.json'
 import { arquitetoStyles, mountArquiteto } from './arquiteto'
@@ -410,14 +411,15 @@ export function mountFinance(element, host) {
     ico = (k) => IC[k].replace('<svg', '<svg aria-hidden="true"'),
     pic = (k, cl = '') =>
       `<img alt="" draggable="false" class="pic ${cl}" src="${ART[advancedInventor && k === 'juice' ? 'mug' : k]}">`
-  const band = advancedInventor
-    ? 'Educação Financeira · Inventor · Avançado'
+  const mapa = advancedInventor
+    ? 'inventor-avancado'
     : investigating
-      ? 'Educação Financeira · Inventor · Intermediário'
+      ? 'inventor-intermediario'
       : inventor
-        ? 'Educação Financeira · Inventor · Básico'
-        : 'Educação Financeira · Construtor · ' +
-          (advanced ? 'Avançado' : intermediate ? 'Intermediário' : 'Básico')
+        ? 'inventor-basico'
+        : 'construtor-' + (advanced ? 'avancado' : intermediate ? 'intermediario' : 'basico')
+  /** O nome que a criança lê, com a matéria e a ordem. */
+  const nome = libraryLearnerName('educacao-financeira-' + mapa)
   const groups = research
     ? [
         [1, 5, 'Trocas e escolhas'],
@@ -555,7 +557,7 @@ export function mountFinance(element, host) {
       total = Object.keys(book.done).length,
       ix = resume(focus)
     $('trail').innerHTML =
-      `<div class="mapTop">${btn('map', ico('ArrowLeft'), 'exitMap', title(host.exitLabel ?? 'Voltar às bibliotecas'))}<div><strong>${band}</strong><h1>Mapa de atividades</h1></div>
+      `<div class="mapTop">${btn('map', ico('ArrowLeft'), 'exitMap', title(host.exitLabel ?? 'Voltar às bibliotecas'))}<div><strong>${nome.label}</strong><h1>${nome.title}</h1></div>
  ${btn('enter:' + focus, pic('ztalk') + '<span>' + (count(focus) === 3 ? 'Rever' : book.draft[focus + '-' + ix] || count(focus) ? 'Continuar' : 'Começar') + ' · ' + focus + '<br><b>' + DATA[focus - 1][0] + '</b></span>' + ico('ArrowRight'), '', 'id="goMap"')}
  <div class="score" aria-label="${total} de ${games.length * 3} estrelas"><span>★</span> ${total} / ${games.length * 3}</div>
  ${btn('listen', ico('Volume2') + '<span>Ouvir</span>', 'mapAudio', title('Ouvir o mapa'))}</div>
@@ -1048,7 +1050,7 @@ export function mountFinance(element, host) {
       scroll = $('play').scrollTop
     $('play').innerHTML = `<div class="top">
  ${btn('map', ico('ArrowLeft'), '', title('Voltar ao mapa') + ' id="back"')}
- <div class="identity"><span id="no">${n}</span><div class="labels"><span class="libraryName">${band}</span><h1>${name}</h1></div></div>
+ <div class="identity"><span id="no">${n}</span><div class="labels"><span class="libraryName">${nome.title}</span><h1>${name}</h1></div></div>
  <div id="progress"><div class="stars">${range3.map((i) => (i ? '<i></i>' : '') + btn('level:' + i, ico('Star'), (won(n, i) ? 'won ' : '') + (i === r ? 'current' : ''), title('Estrela ' + (i + 1) + ' · ' + levels[i] + (won(n, i) ? ' · conquistada' : '')) + (i === r ? ' aria-current="step"' : ''))).join('')}</div></div>
  ${btn('adult', ico('Users'), '', title('Para a família') + ' id="adultButton"')}${btn('listen', ico('Volume2') + '<span>Ouvir</span>', '', title('Ouvir a atividade') + ' id="audio"')}</div>
  <div class="talk">${btn('prompt', pic(wonNow ? 'zwin' : tone === 'warn' ? 'zlook' : 'ztalk'), '', title('Ouvir a missão'))}<div id="speech" class="${tone}" aria-live="off">${balao()}${btn('voice', ico('Volume2'), '', title('Ouvir o Zappy') + ' id="readagain"')}</div></div>
