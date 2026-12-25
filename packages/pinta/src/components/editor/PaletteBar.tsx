@@ -54,7 +54,7 @@ import { PaletteMenu, usePaletteMenu } from './PaletteMenu'
 
 /**
  * "Cores de uma imagem" puxa decoder + quantizador — pedaço separado do
- * bundle, só entra quando a criança abre (padrão LazyImportImageDialog).
+ * bundle, só entra quando a criança abre (como o `TrazerUmaFoto` da galeria).
  */
 const LazyPaletteFromImageDialog = lazy(() =>
   import('./PaletteFromImageDialog').then((m) => ({ default: m.PaletteFromImageDialog })),

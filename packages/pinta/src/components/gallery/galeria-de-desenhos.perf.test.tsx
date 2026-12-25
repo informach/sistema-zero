@@ -10,7 +10,6 @@
  */
 import { beforeEach, describe, expect, it } from 'bun:test'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { COPY } from '../../core/copy'
 import { createPixelBackgroundAsset, createPixelSpriteAsset } from '../../core/project'
 import { clearIdbMock, idbMockStats } from '../../testing/idbMock'
 
@@ -20,6 +19,8 @@ const { createGalleryStore } = await import('../../state/galleryStore')
 
 const SPRITES = 500
 const BACKGROUNDS = 20
+/** A lista mostra uma leva por vez. */
+const LEVA = 60
 
 beforeEach(() => {
   clearIdbMock()
@@ -36,7 +37,7 @@ function log(label: string, ms: number, extra: Record<string, unknown> = {}): vo
 }
 
 describe('galeria com centenas de desenhos (medição)', () => {
-  it(`${SPRITES} personagens + ${BACKGROUNDS} cenários 256×256: abre inteira e a busca acha um deles`, async () => {
+  it(`${SPRITES} personagens + ${BACKGROUNDS} cenários 256×256: mostra a primeira leva e a busca acha um deles`, async () => {
     const seed = createGalleryStore()
     const seedStart = performance.now()
     await seed
@@ -55,16 +56,16 @@ describe('galeria com centenas de desenhos (medição)', () => {
     const { container } = render(<PintaApp />)
     await waitFor(
       () => {
-        expect(openButtons(container).length).toBe(SPRITES + BACKGROUNDS)
+        expect(openButtons(container).length).toBe(LEVA)
       },
       { timeout: 60_000, interval: 50 },
     )
-    log('abrir a galeria até todos os cards', performance.now() - renderStart, {
+    log('abrir a galeria até os primeiros cards', performance.now() - renderStart, {
       cards: SPRITES + BACKGROUNDS,
     })
 
     const searchStart = performance.now()
-    fireEvent.change(screen.getByRole('searchbox', { name: COPY.gallery.search }), {
+    fireEvent.change(screen.getByRole('searchbox'), {
       target: { value: 'heroi-477' },
     })
     await waitFor(

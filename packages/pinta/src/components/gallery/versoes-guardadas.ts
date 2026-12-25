@@ -1,6 +1,6 @@
-import type { PintaWorkshopAsset } from '../../../core/assetMemory'
-import { importPintaJson } from '../../../export/projectJson'
-import type { PintaPersistence } from '../../../state/persistence'
+import type { PintaWorkshopAsset } from '../../core/assetMemory'
+import { importPintaJson } from '../../export/projectJson'
+import type { PintaPersistence } from '../../state/persistence'
 
 /** A mudança que ficou neste aparelho e não entrou na conta, com o desenho de que ela é. */
 export interface VersaoGuardada {
@@ -35,7 +35,7 @@ export async function lerVersoesGuardadas(
         blob.stream().pipeThrough(new DecompressionStream('gzip')),
       ).text()
       const { assets } = persistence.workshopReader
-        ? await (await import('../../../export/workshopDocument')).readPintaWorkshopBackup(texto)
+        ? await (await import('../../export/workshopDocument')).readPintaWorkshopBackup(texto)
         : importPintaJson(texto)
       const desenho = assets.find((asset) => asset.id === itemId)
       if (desenho) saida.push({ opId, itemId, desenho })

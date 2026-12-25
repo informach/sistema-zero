@@ -29,10 +29,30 @@ const abrir =
 /** Abre "O que você quer criar?", escolhe e continua. */
 const criarNoMolda = (titulo, oque, ...depois) =>
   abrir(titulo, /^(Criar novo|Novo projeto)/, oque, 'Continuar', ...depois)
+const CRIAR_DESENHO = /^(Criar novo|Novo projeto)/
+/** Escolhe "Pixel art", continua e segue pelos toques. */
+const criarNoPinta = (titulo, ...depois) =>
+  abrir(titulo, CRIAR_DESENHO, /^Pixel art/, 'Continuar', ...depois)
+/** Um PNG de um pontinho: basta para a janela abrir. */
+const PONTINHO =
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg=='
+const trazerFoto =
+  (titulo, ...daJanela) =>
+  async (p) => {
+    await p.locator('input[name="pinta-foto"]').setInputFiles({
+      name: 'foto.png',
+      mimeType: 'image/png',
+      buffer: Buffer.from(PONTINHO, 'base64'),
+    })
+    for (const nome of daJanela) await botao(p.getByRole('dialog').last(), nome).click()
+    await p.getByRole('heading', { name: titulo }).waitFor()
+  }
 const ONDE = 'Onde vai ser o seu jogo?'
 const FAZER = 'O que você quer fazer?'
 const CRIAR = 'O que você quer criar?'
 const CRIANCAS = ['faisca', 'explorador']
+const DESENHAR = 'Como você quer desenhar?'
+const TODAS = [...CRIANCAS, 'construtor', 'inventor', 'arquiteto', 'visionario', 'realizador']
 const JOVENS = ['construtor', 'arquiteto', 'realizador']
 
 /** [ferramenta, cena, nome da foto, faixas, toques, larguras] */
@@ -119,7 +139,7 @@ const TELAS = [
     'cheia',
     'MoldaNoJogo',
     ['explorador'],
-    abrir('Ele já está esperando no Estúdio', 'Usar num jogo'),
+    abrir('Pronto! Ele já está no Estúdio', 'Usar num jogo'),
   ],
   ['molda', 'cheia', 'MoldaOque', ['explorador'], abrir(FAZER, /^Começar do zero/), LARGURAS],
   ['molda', 'cheia', 'MoldaOque', JOVENS, abrir(CRIAR, /^(Criar novo|Novo projeto)/), LARGURAS],
@@ -202,152 +222,207 @@ const TELAS = [
     ['explorador'],
     abrir('Não deu para criar o modelo agora', /^Começar do zero/, 'Continuar', 'Começar a montar'),
   ],
-  // O Pinta e o Pensa ainda com a galeria própria do Explorador.
-  ['pinta', 'cheia', 'Pinta', null, LARGURAS],
-  ['pinta', 'vazia', 'PintaVazio', null, LARGURAS],
-  ['pinta', 'falha', 'PintaFalha', null, LARGURAS],
-  ['pinta', 'sumiu', 'PintaSumiu', null, LARGURAS],
-  ['pinta', 'missao', 'PintaMissao', null, LARGURAS],
-  ['pinta', 'cheia', 'PintaOpcoes', async (p) => p.locator('.xg-mais').first().click(), LARGURAS],
+  ['pinta', 'cheia', 'Pinta', TODAS, null, LARGURAS],
+  ['pinta', 'vazia', 'PintaVazio', TODAS],
+  ['pinta', 'falha', 'PintaFalha', ['explorador', 'realizador']],
+  ['pinta', 'sumiu', 'PintaSumiu', ['explorador', 'construtor']],
+  [
+    'pinta',
+    'versao',
+    'PintaVersao',
+    ['explorador', 'arquiteto'],
+    (p) => p.getByRole('heading', { name: 'Chegou uma versão nova!' }).waitFor(),
+  ],
+  [
+    'pinta',
+    'mudancas',
+    'PintaMudancas',
+    ['explorador', 'realizador'],
+    (p) =>
+      p
+        .getByText(/guardad[ao]s? neste aparelho/)
+        .first()
+        .waitFor(),
+  ],
   [
     'pinta',
     'cheia',
-    'PintaNome',
+    'PintaPresa',
+    ['explorador', 'construtor'],
     async (p) => {
-      await p.locator('.xg-mais').first().click()
-      await botao(p, 'Mudar o nome', false).click()
+      if (new URL(p.url()).searchParams.get('faixa') === 'explorador') {
+        await botao(p, 'Ver mais').click()
+        await botao(p, 'Mais opções de Peças da fase').click()
+        await botao(p.getByRole('dialog').last(), /^Tirar daqui/).click()
+      } else await botao(p, 'Tirar daqui pecas-da-fase').click()
+      await p.getByRole('dialog').getByRole('button', { name: 'Entendi' }).waitFor()
     },
+  ],
+  [
+    'pinta',
+    'cheia',
+    'PintaNoJogo',
+    ['explorador'],
+    abrir('Pronto! Ele já está no Estúdio', 'Usar num jogo'),
+  ],
+  ['pinta', 'missao', 'PintaMissao', ['explorador'], null, LARGURAS],
+  [
+    'pinta',
+    'missao',
+    'PintaMissaoQual',
+    ['explorador'],
+    abrir('Qual vai entrar no jogo?', /^Usar um que já fiz/),
+  ],
+  ['pinta', 'missao', 'PintaMissao', ['construtor'], (p) => p.getByRole('dialog').waitFor()],
+  [
+    'pinta',
+    'cheia',
+    'PintaOque',
+    ['faisca'],
+    abrir('O que você vai desenhar?', /^Desenhar/),
     LARGURAS,
-  ],
-  [
-    'pinta',
-    'cheia',
-    'PintaNomeJaTem',
-    async (p) => {
-      await p.locator('.xg-mais').first().click()
-      await botao(p, 'Mudar o nome', false).click()
-      await p.locator('.xg-campo > input').fill('gato  LARANJA')
-      await botao(p, 'Guardar o nome').click()
-      await p.getByRole('alert').first().waitFor()
-    },
-  ],
-  [
-    'pinta',
-    'cheia',
-    'PintaTirei',
-    async (p) => {
-      await p.locator('.xg-mais').first().click()
-      await botao(p, 'Tirar daqui', false).click()
-      await p.locator('.xg-aviso').waitFor()
-    },
-    LARGURAS,
-  ],
-  [
-    'pinta',
-    'cheia',
-    'PintaCaixa',
-    async (p) => {
-      await botao(p, 'Ver e trazer de volta').click()
-      await botao(p, 'Trazer de volta', false).first().waitFor()
-    },
-    LARGURAS,
-  ],
-  [
-    'pinta',
-    'cheia',
-    'PintaUsado',
-    async (p) => {
-      await botao(p, 'Opções de Peças da fase').click()
-      await botao(p, 'Tirar daqui', false).click()
-      await p.getByText('Este desenho está numa fase sua.').waitFor()
-    },
-  ],
-  [
-    'pinta',
-    'cheia',
-    'PintaLevou',
-    async (p) => {
-      await botao(p, 'Usar num jogo').first().click()
-      await p.getByText('Pronto! Ele já está no Estúdio.').waitFor()
-    },
   ],
   [
     'pinta',
     'cheia',
     'PintaOque',
-    async (p) => botao(p, 'Quer fazer o chão ou uma fase?', false).click(),
+    ['explorador'],
+    abrir('O que você quer desenhar?', /^Quer fazer o chão ou uma fase/),
     LARGURAS,
   ],
-  ['pinta', 'cheia', 'PintaJeito', async (p) => botao(p, 'Um personagem').click(), LARGURAS],
+  [
+    'pinta',
+    'cheia',
+    'PintaJeito',
+    ['explorador'],
+    abrir('Como você quer desenhar?', /^Um personagem/),
+    LARGURAS,
+  ],
+  ['pinta', 'cheia', 'PintaJeito', JOVENS, abrir(DESENHAR, CRIAR_DESENHO), LARGURAS],
+  ['pinta', 'cheia', 'PintaOque', JOVENS, criarNoPinta('O que você quer criar?'), LARGURAS],
   [
     'pinta',
     'cheia',
     'PintaTamanho',
-    async (p) => {
-      await botao(p, 'Um personagem').click()
-      await botao(p, 'Escolher: Com quadradinhos').click()
-      await botao(p, 'Do meu tamanho', false).waitFor()
-    },
+    ['explorador'],
+    abrir('Que tamanho ele vai ter?', /^Um personagem/, /^Com quadradinhos/, 'Continuar'),
     LARGURAS,
+  ],
+  ['pinta', 'cheia', 'PintaTamanho', JOVENS, criarNoPinta('Qual o tamanho?', 'Continuar')],
+  [
+    'pinta',
+    'cheia',
+    'PintaTamanhoFase',
+    ['construtor'],
+    criarNoPinta('Qual conjunto de peças o mapa vai usar?', /^Mapa/, 'Continuar'),
   ],
   [
     'pinta',
     'cheia',
     'PintaMedida',
-    async (p) => {
-      await botao(p, 'Um personagem').click()
-      await botao(p, 'Escolher: Com quadradinhos').click()
-      await botao(p, 'Do meu tamanho', false).click()
-      await botao(p, 'Aumentar Largura').click()
-    },
-    LARGURAS,
+    ['explorador'],
+    abrir(
+      'Escolha o tamanho',
+      /^Um personagem/,
+      /^Com quadradinhos/,
+      'Continuar',
+      /^Do meu tamanho/,
+      'Aumentar Largura',
+    ),
   ],
   [
     'pinta',
     'cheia',
     'PintaPecas',
-    async (p) => {
-      await botao(p, 'Quer fazer o chão ou uma fase?', false).click()
-      await botao(p, 'Uma fase', false).click()
-    },
-    LARGURAS,
+    ['explorador'],
+    abrir(
+      'Quais peças a fase vai usar?',
+      /^Quer fazer o chão ou uma fase/,
+      /^Uma fase/,
+      'Continuar',
+    ),
   ],
-  ['pinta', 'cheia', 'PintaModelos', async (p) => botao(p, 'Mudar um pronto').click(), LARGURAS],
   [
     'pinta',
     'cheia',
-    'PintaNomeNovo',
+    'PintaProntos',
+    ['faisca'],
+    abrir('Começar de um modelo', /^Começar de um modelo/),
+    LARGURAS,
+  ],
+  [
+    'pinta',
+    'cheia',
+    'PintaProntos',
+    ['explorador'],
+    abrir('Qual você quer mudar?', /^Mudar um pronto/),
+    LARGURAS,
+  ],
+  [
+    'pinta',
+    'cheia',
+    'PintaProntos',
+    JOVENS,
+    abrir('Escolha um modelo para começar', CRIAR_DESENHO, /^Modelos prontos/, 'Continuar'),
+    LARGURAS,
+  ],
+  [
+    'pinta',
+    'cheia',
+    'PintaNome',
+    ['explorador'],
+    abrir('Que nome vai ter?', /^Um personagem/, 'Continuar'),
+  ],
+  [
+    'pinta',
+    'cheia',
+    'PintaNome',
+    ['construtor'],
+    criarNoPinta('Qual o nome?', 'Continuar', 'Continuar'),
+  ],
+  [
+    'pinta',
+    'cheia',
+    'PintaNaoTrouxe',
+    ['inventor'],
     async (p) => {
-      await botao(p, 'Um personagem').click()
-      await botao(p, 'Escolher: Com formas').click()
-      await p.getByRole('dialog').waitFor()
+      await p
+        .locator('input[name="pinta-backup"]')
+        .setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{}') })
+      await p.getByRole('heading', { name: 'Este arquivo não é do Pinta' }).waitFor()
     },
+  ],
+  ['pinta', 'cheia', 'PintaCredito', ['inventor'], trazerFoto('De onde veio esta foto?')],
+  ['pinta', 'cheia', 'PintaFoto', ['arquiteto'], trazerFoto('O que essa imagem vira?')],
+  [
+    'pinta',
+    'cheia',
+    'PintaFotoTamanho',
+    ['arquiteto'],
+    trazerFoto('Escolha o tamanho', 'Continuar'),
     LARGURAS,
   ],
   ...[
-    ['naocriou', 'PintaNaoCriou', 'Não deu para criar o desenho agora.'],
-    ['cheio', 'PintaCheio', 'Seu espaço está cheio.'],
-  ].map(([cena, foto, frase]) => [
+    ['naocriou', 'PintaNaoCriou', 'Não deu para criar o desenho agora'],
+    ['cheio', 'PintaCheio', 'Seu espaço está cheio'],
+  ].map(([cena, foto, titulo]) => [
     'pinta',
     cena,
     foto,
-    async (p) => {
-      await botao(p, 'Um personagem').click()
-      await botao(p, 'Escolher: Com formas').click()
-      await botao(p, 'Começar a desenhar').click()
-      await p.getByText(frase).waitFor()
-    },
+    ['explorador'],
+    abrir(titulo, /^Um personagem/, 'Continuar', 'Começar a desenhar'),
   ]),
   [
     'pinta',
     'muitos',
     'PintaSemBusca',
+    ['explorador'],
     async (p) => {
       await p.getByRole('searchbox').fill('girafa')
       await botao(p, 'Ver todos').waitFor()
     },
-    LARGURAS,
   ],
+  // O Pensa ainda com a galeria própria do Explorador.
   ['pensa', 'cheia', 'Pensa', async (p) => p.locator('.xg-cena').first().waitFor(), LARGURAS],
   ['pensa', 'vazia', 'PensaVazio', null, LARGURAS],
   ['pensa', 'falha', 'PensaFalha'],

@@ -32,8 +32,8 @@ async function gallery(maps: 'one' | 'two' | 'none') {
 test('um mapa projetado aparece no catálogo comum com as ações de autoria', async () => {
   await gallery('one')
   expect(await screen.findByRole('button', { name: /Abrir praca/ })).toBeTruthy()
-  expect(screen.getByRole('button', { name: /Renomear praca/ })).toBeTruthy()
-  expect(screen.getByRole('button', { name: /Duplicar praca/ })).toBeTruthy()
+  expect(screen.getByRole('button', { name: /Mudar o nome de praca/ })).toBeTruthy()
+  expect(screen.getByRole('button', { name: /Fazer uma cópia de praca/ })).toBeTruthy()
   expect(screen.queryByRole('alert')).toBeNull()
 })
 

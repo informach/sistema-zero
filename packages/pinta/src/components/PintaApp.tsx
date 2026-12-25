@@ -277,12 +277,11 @@ export function PintaApp({
 
   // ⚠⚠ Navegação com identidade ESTÁVEL (18/09/2026, achado do full review da seta que
   // recolhe). O `context` depende do `adapter`, e o adapter passou a mudar de identidade a cada
-  // clique na seta do brief — com `openAsset` nascendo inline, o `onOpenCard` do
-  // `GalleryScreen` (que o tem nas deps) mudava junto e o `memo` do `AssetCard` quebrava para
-  // TODOS os cartões a cada clique, contra o invariante escrito no próprio `AssetCard`
-  // ("callbacks POR ID, estáveis na galeria"). Com o `useCallback`, só quem lê o adapter
-  // re-renderiza. Vale para todo host que troque o adapter por qualquer motivo.
+  // clique na seta do brief. Com o `useCallback`, só quem lê o adapter re-renderiza. Vale para todo
+  // host que troque o adapter por qualquer motivo.
   const openGeneration = useRef(0)
+  // O endereço pedia um desenho que não está mais aqui: a galeria conta e leva até a caixa.
+  const [missingDrawing, setMissingDrawing] = useState(false)
   const releaseEditor = useRef<(() => void) | null>(null)
   const focused = useRef<LocalRegionAuthorSession | null>(null)
   // A revisão com que a janela focal abriu: só uma janela que gravou atualiza o Estúdio.
@@ -303,12 +302,14 @@ export function PintaApp({
     releaseEditor.current = null
   }, [])
   useEffect(() => retireOpen, [retireOpen])
+  /** Termina quando o desenho abriu ou não deu: até lá a galeria mostra a espera. */
   const open = useCallback(
-    (id: string, options?: { fit?: true; initial?: true }) => {
+    (id: string, options?: { fit?: true; initial?: true }): Promise<void> => {
       const generation = ++openGeneration.current
       opening.current?.abort()
       opening.current = null
       setOpenFailure(null)
+      setMissingDrawing(false)
       const nextView = { screen: 'editor' as const, assetId: id, ...options }
       const { regionCards, assets } = gallery.getState()
       const card = regionCards.find((item) => item.id === id)
@@ -321,11 +322,11 @@ export function PintaApp({
       )
       if (!store.persistence.holdOpen && !card && !fullCatalog) {
         setView(nextView)
-        return
+        return Promise.resolve()
       }
       const controller = new AbortController()
       opening.current = controller
-      void (async () => {
+      return (async () => {
         const release = await store.persistence.holdOpen?.(id)
         try {
           if (generation !== openGeneration.current) return
@@ -443,9 +444,6 @@ export function PintaApp({
     releaseGalleryIndex.current = gallery.getState().holdFullInventory()
     setView({ screen: 'editor', assetId: asset.id })
   }
-  // O Explorador tem a página "Este desenho não está mais aqui", com o caminho para a caixa.
-  const contaQueSumiu = resolvedAdapter.presentation?.band === 'explorador'
-  const [missingDrawing, setMissingDrawing] = useState(false)
   const planReturn = resolvedAdapter.pensaPlanReturn
   const applyDrawingToPlan =
     view.screen === 'editor' && view.initial && planReturn?.assetId === view.assetId
@@ -576,8 +574,8 @@ export function PintaApp({
                     setMissingAssetId(id)
                     return false
                   }
-                  setMissingDrawing(contaQueSumiu)
-                  return contaQueSumiu
+                  setMissingDrawing(true)
+                  return true
                 }}
               />
               <div className="flex min-h-0 min-w-0 flex-1 flex-col">
