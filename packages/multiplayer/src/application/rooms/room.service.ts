@@ -330,6 +330,7 @@ export class RoomService {
       actor,
       origin,
       language: manifest.engine.language,
+      ...(resolved.extensions ? { extensions: resolved.extensions } : {}),
       now,
       ...(resolved.schoolStanding ? { schoolStanding: resolved.schoolStanding } : {}),
     })

@@ -49,6 +49,16 @@ do vínculo ou da licença. Revogação e liberação da vaga são conferidas a 
 Na implantação, atualizar o Hub antes do Members. Em caso de reversão, inverter a ordem.
 Provas em `tests/db/profile-hub-access.test.ts` e `tests/unit/access-check-clube.test.ts`.
 
+## Sala do Multiplayer: extensão que a criança ainda vai ganhar (25/12/2026)
+
+Na abertura, o Multiplayer manda em `extensions` as extensões instaladas no projeto (da cópia que ele
+compilou) e o `MultiplayerHostingService` recusa com `extension_locked` (no Multiplayer, `EXTENSION_LOCKED`) quem
+ainda vai ganhar alguma delas, pela MESMA regra do editor: `extensionsStillToEarn` de
+`@sistemazero/studio/earned-extensions` com os blocos conquistados que o `executeWithWindow` já leu
+(JavaScript pelo catálogo de blocos, Python pelos cursos Python). A prévia da equipe (`privileged`)
+abre com o catálogo inteiro; sem `extensions` (projeto sem lista, reconferência do prazo) nada muda.
+Testes: `tests/unit/multiplayer-hosting.test.ts` ("extensão que a criança ainda vai ganhar").
+
 ## Jogo hospedado do Mural: T + 12 meses (MP-26, 24/12/2026)
 
 `POST /members/internal/studio/hosted-play` (token interno + consumidor member-shell, sem gateway;

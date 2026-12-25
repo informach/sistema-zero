@@ -21,6 +21,9 @@ const PLAY_TOGETHER = {
   // Recusas que, na sala da equipe, falam da equipe ou do código da sala.
   'problem.HOSTING_UNAVAILABLE':
     'Você ainda não pode abrir uma sala com este jogo. Seu projeto foi preservado.',
+  // A mesma frase do editor quando o projeto usa uma ferramenta ainda não ganha (prova de 25/12).
+  'problem.EXTENSION_LOCKED':
+    'Este jogo usa ferramentas que você ainda vai ganhar nas aventuras. Ele continua guardado e vai abrir quando você ganhar essas ferramentas.',
   'problem.PARENT_PERMISSION_REQUIRED':
     'Quem cuida de você ainda não deixou abrir salas com os seus jogos. Peça para olharem em Limites, no app Família.',
   'problem.ACCESS_ENDED':
