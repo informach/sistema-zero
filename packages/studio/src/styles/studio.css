@@ -16,6 +16,7 @@
 /* A tela do Estúdio e as gavetas dos blocos, com as peças do design system do Kids. */
 @import "./kids.css";
 @import "./gavetas.css";
+@import "./codigo.css";
 
 /*
  * Paleta SISTEMA ZERO (alinhada ao tema kids novo, o mesmo do Funil Kids).

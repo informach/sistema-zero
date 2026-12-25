@@ -171,7 +171,8 @@ export function Shell({
                   {painelAoLado}
                 </main>
               ) : (
-                <main className="flex min-h-0 flex-1 flex-col">
+                <main className="relative flex min-h-0 flex-1 flex-col">
+                  {painelAoLado}
                   <PanelGroup
                     direction="vertical"
                     className="h-full w-full"
@@ -239,7 +240,10 @@ export function Shell({
               {/* ⚠️ O tutor vai SEMPRE embrulhado: um erro do Zappy não pode
                 derrubar o Estúdio (ver ZappyPanelBoundary.tsx). */}
               {!isPro && (
-                <ZappyPanelBoundary onError={(error) => onRenderError?.('zappy', error)} />
+                <ZappyPanelBoundary
+                  lugar={lugarDoPainel}
+                  onError={(error) => onRenderError?.('zappy', error)}
+                />
               )}
             </>
           )}

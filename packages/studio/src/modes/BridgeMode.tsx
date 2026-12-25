@@ -661,7 +661,7 @@ export function BridgeMode(): JSX.Element {
                         ? t('bridge.hideGeneratedInternals')
                         : t('bridge.showGeneratedInternals')
                     }
-                    className="rounded px-2 py-1 text-xs font-medium text-sz-fg hover:bg-sz-bg"
+                    className="sz-code-btn rounded px-2 py-1 text-xs font-medium text-sz-fg hover:bg-sz-bg"
                   >
                     {showCanvas3DInternals
                       ? t('bridge.hideGeneratedInternals')

@@ -1,3 +1,4 @@
+import { Botao, type PapelDoBotao, usePecasDoKids } from '@sistemazero/ui/kids'
 import type { ButtonHTMLAttributes, JSX, ReactNode } from 'react'
 import { cn } from './cn'
 
@@ -18,6 +19,14 @@ const variantClasses: Record<Variant, string> = {
   subtle: 'bg-sz-panel text-sz-fg hover:bg-sz-panel-soft',
 }
 
+/** No Kids o botão é a peça do design system, e a variante só diz o papel dele. */
+const PAPEL: Record<Variant, PapelDoBotao> = {
+  primary: 'seguir',
+  ghost: 'outro',
+  danger: 'tirar',
+  subtle: 'outro',
+}
+
 const sizeClasses = {
   sm: 'h-8 px-3.5 py-1.5 text-sm gap-1.5',
   md: 'h-10 px-4 py-2 text-base gap-2',
@@ -30,6 +39,12 @@ export function Button({
   children,
   ...rest
 }: ButtonProps): JSX.Element {
+  if (usePecasDoKids())
+    return (
+      <Botao papel={PAPEL[variant]} icone={null} {...rest}>
+        {children}
+      </Botao>
+    )
   return (
     <button
       type="button"

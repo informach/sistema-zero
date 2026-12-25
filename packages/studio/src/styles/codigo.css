@@ -1,0 +1,120 @@
+/*
+ * O alto do código (a Ponte, o Python e o Pro) no Kids, com a cara das peças do design system: as
+ * abas dos arquivos, "Arrumar código" e o tamanho da letra.
+ *
+ * Fora de `@layer`: o editor é o mesmo dos outros apps e lá usa as utilitárias, que venceriam.
+ */
+[data-sz-kids] .sz-code-head {
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.625rem calc(0.375rem + var(--fx-relevo));
+  border-bottom: 2px solid var(--sz-line);
+  background: var(--sz-card);
+}
+[data-sz-kids] .sz-code-tab {
+  flex: none;
+  border: 0;
+  border-radius: 0.75rem;
+  color: var(--sz-ink);
+}
+[data-sz-kids] .sz-code-tab[data-aberta] {
+  background: var(--kz-acao-suave);
+  color: var(--sz-action);
+}
+[data-sz-kids] .sz-code-tab > button {
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border-radius: 0.75rem;
+  font-weight: 900;
+  font-size: calc(var(--fx-letra) * 0.88);
+}
+[data-sz-kids] .sz-code-tab > .sz-code-tab__close {
+  min-width: 2.25rem;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  opacity: 1;
+}
+[data-sz-kids] .sz-code-head__fim {
+  flex: none;
+  gap: 0.375rem;
+  padding: 0;
+  border: 0;
+}
+[data-sz-kids] .sz-code-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0 0.7em;
+  border-radius: var(--fx-raio);
+  background: var(--sz-card);
+  box-shadow:
+    0 0 0 var(--fx-contorno) var(--sz-line),
+    0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+  color: var(--sz-ink);
+  font-weight: 900;
+  font-size: calc(var(--fx-letra) * 0.88);
+  text-decoration: none;
+}
+[data-sz-kids] .sz-code-btn[aria-pressed="true"] {
+  background: var(--kz-acao-suave);
+  box-shadow: inset 0 0 0 3px var(--sz-action);
+  color: var(--sz-action);
+}
+[data-sz-kids] .sz-code-btn:disabled {
+  background: var(--sz-ground-alt);
+  box-shadow: none;
+  color: var(--sz-ink-muted);
+  opacity: 1;
+}
+[data-sz-kids] :is(.sz-code-tab > button, .sz-code-btn):focus-visible {
+  outline: 3px solid var(--sz-ink);
+  outline-offset: 2px;
+}
+
+/* ── O cabeçalho dos blocos do Python ── */
+[data-sz-kids] .sz-py-head {
+  gap: 0.5rem;
+  padding: 0.4375rem 0.875rem calc(0.4375rem + var(--fx-relevo));
+  border-bottom: 2px solid var(--sz-line);
+  background: var(--sz-card);
+}
+[data-sz-kids] .sz-py-head__select {
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: var(--fx-raio);
+  background: var(--sz-ground);
+  color: var(--sz-ink);
+  font-weight: 900;
+  font-size: calc(var(--fx-letra) * 0.92);
+}
+[data-sz-kids] .sz-py-jump__panel {
+  border: 0;
+  border-radius: var(--fx-raio-carta);
+  background: var(--sz-card);
+  box-shadow:
+    0 0 0 max(var(--fx-contorno), 2px) var(--sz-line),
+    0 calc(var(--fx-relevo) + 2px) 0 max(var(--fx-contorno), 2px) var(--sz-card-step);
+}
+[data-sz-kids] .sz-py-jump__search {
+  min-height: 2.75rem;
+  border: 0;
+  background: var(--sz-card);
+  box-shadow: inset 0 0 0 1.5px var(--sz-field);
+  color: var(--sz-ink);
+  font-weight: 800;
+}
+[data-sz-kids] .sz-py-jump__list button {
+  min-height: 2.75rem;
+  color: var(--sz-ink);
+  font-weight: 800;
+}
+[data-sz-kids]
+  :is(.sz-py-head__select, .sz-py-jump__search, .sz-py-jump__list button):focus-visible {
+  outline: 3px solid var(--sz-ink);
+  outline-offset: 2px;
+}

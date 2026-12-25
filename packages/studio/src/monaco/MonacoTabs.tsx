@@ -43,7 +43,7 @@ configureMonacoWorkers()
  * encolhe na Ponte (3 painéis) ou quando o aluno reduz o painel, e o cabeçalho
  * reage à largura REAL dele, não à da página.
  */
-const MONACO_COMPACT_MAX_PX = 480
+const MONACO_COMPACT_MAX_PX = 560
 
 export interface MonacoTabsFile {
   name: string
@@ -1054,7 +1054,7 @@ export function MonacoTabs({
           compact,
         })
       ) : (
-        <div className="flex items-stretch border-b border-sz-border bg-sz-panel">
+        <div className="sz-code-head flex items-stretch border-b border-sz-border bg-sz-panel">
           <div className="flex flex-1 overflow-x-auto">
             {files.map((f) => {
               const isActive = f.name === current
@@ -1062,8 +1062,9 @@ export function MonacoTabs({
               return (
                 <div
                   key={f.name}
+                  data-aberta={isActive || undefined}
                   className={[
-                    'group flex items-center transition-colors',
+                    'sz-code-tab group flex items-center transition-colors',
                     isActive
                       ? 'border-b-2 border-sz-accent text-sz-fg'
                       : 'border-b-2 border-transparent text-sz-fg-soft hover:text-sz-fg',
@@ -1092,7 +1093,7 @@ export function MonacoTabs({
                         e.stopPropagation()
                         onCloseFile?.(f.name)
                       }}
-                      className="mr-1 rounded px-1 text-sz-fg-soft opacity-60 hover:bg-sz-border hover:opacity-100"
+                      className="sz-code-tab__close mr-1 rounded px-1 text-sz-fg-soft opacity-60 hover:bg-sz-border hover:opacity-100"
                       title={`Fechar ${f.name}`}
                       aria-label={`Fechar ${f.name}`}
                     >
@@ -1104,7 +1105,7 @@ export function MonacoTabs({
             })}
           </div>
           {formatLabel && (
-            <div className="flex items-center border-l border-sz-border px-2">
+            <div className="sz-code-head__fim flex items-center border-l border-sz-border px-2">
               <button
                 type="button"
                 onClick={handleFormat}
@@ -1112,14 +1113,16 @@ export function MonacoTabs({
                 aria-busy={formatBusy}
                 title={`${formatLabel} (Shift+Alt+F)`}
                 aria-label={formatLabel}
-                className="inline-flex items-center rounded px-2.5 py-1.5 text-xs font-medium leading-none text-sz-fg hover:bg-sz-bg disabled:opacity-50 disabled:hover:bg-transparent"
+                className="sz-code-btn inline-flex items-center rounded px-2.5 py-1.5 text-xs font-medium leading-none text-sz-fg hover:bg-sz-bg disabled:opacity-50 disabled:hover:bg-transparent"
               >
                 {compact ? <FormatGlyph /> : formatLabel}
               </button>
             </div>
           )}
           {tabsRightSlot && (
-            <div className="flex items-center border-l border-sz-border px-2">{tabsRightSlot}</div>
+            <div className="sz-code-head__fim flex items-center border-l border-sz-border px-2">
+              {tabsRightSlot}
+            </div>
           )}
         </div>
       )}
@@ -1135,7 +1138,7 @@ export function MonacoTabs({
             languageIssue !== 'Conferindo código e bibliotecas…' && (
               <button
                 type="button"
-                className="ml-2 underline"
+                className="sz-code-btn ml-2 underline"
                 onClick={() => setLanguageAttempt((attempt) => attempt + 1)}
               >
                 Reiniciar análise
