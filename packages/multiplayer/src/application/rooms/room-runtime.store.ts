@@ -19,6 +19,7 @@ import {
 import { SeatRepository } from '../../infrastructure/persistence/drizzle/seat.repository'
 import {
   type MultiplayerDatabase,
+  roomAuthorScope,
   withRoomTransaction,
 } from '../../infrastructure/persistence/drizzle/transaction'
 import type { JournalCommandRow, JournalStore, SealedBlobRow } from '../recovery/checkpoint.service'
@@ -134,7 +135,11 @@ export class RoomRuntimeStore implements JournalStore {
 
   private async scope(roomId: string) {
     const [room] = await this.deps.db
-      .select({ authorProfileId: rooms.authorProfileId, hostProfileId: rooms.hostProfileId })
+      .select({
+        audience: rooms.audience,
+        authorProfileId: rooms.authorProfileId,
+        hostProfileId: rooms.hostProfileId,
+      })
       .from(rooms)
       .where(eq(rooms.id, roomId.toLowerCase()))
     return room ?? null
@@ -151,7 +156,7 @@ export class RoomRuntimeStore implements JournalStore {
     if (!known) return refuse('INVITE_INVALID')
     return withRoomTransaction(
       this.deps.db,
-      { authorProfileId: known.authorProfileId, hostProfileIds: [known.hostProfileId] },
+      roomAuthorScope(known, [known.hostProfileId]),
       async (context) => {
         const room = await context.lockRoom(roomId)
         if (!room) return refuse('INVITE_INVALID')
@@ -765,10 +770,7 @@ export class RoomRuntimeStore implements JournalStore {
     for (const { profileId } of candidates) {
       const next = await withRoomTransaction(
         this.deps.db,
-        {
-          authorProfileId: known.authorProfileId,
-          hostProfileIds: [known.hostProfileId, profileId],
-        },
+        roomAuthorScope(known, [known.hostProfileId, profileId]),
         async (context) => {
           const room = await context.lockRoom(roomId.toLowerCase())
           if (

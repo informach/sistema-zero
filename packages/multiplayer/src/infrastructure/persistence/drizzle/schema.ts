@@ -177,10 +177,13 @@ export const rooms = multiplayer.table(
     ),
     unique('rooms_id_generation_uq').on(t.id, t.generation),
     unique('rooms_artifact_hashes_uq').on(t.id, t.rulesHash, t.kernelHash),
-    unique('rooms_author_slot_id_uq').on(t.authorProfileId, t.authorSlot, t.id),
+    // MP-09 (Passo 2): o autor é TIPADO pelo público (`adult` = `adult_account`, `kids` =
+    // `learner_profile`, o mesmo mapa do `saved-project.resolver`). Um adulto e um perfil infantil
+    // com o mesmo UUID são autores diferentes, cada um com as suas três salas.
+    unique('rooms_author_slot_id_uq').on(t.audience, t.authorProfileId, t.authorSlot, t.id),
     unique('rooms_host_id_uq').on(t.hostProfileId, t.id),
     uniqueIndex('rooms_active_author_slot_uq')
-      .on(t.authorProfileId, t.authorSlot)
+      .on(t.audience, t.authorProfileId, t.authorSlot)
       .where(sql`${t.status} <> 'closed'`),
     index('rooms_active_lease_idx').on(t.leaseUntil, t.id).where(sql`${t.status} <> 'closed'`),
     // Retenção do diário (6.5b): as salas fechadas mais antigas primeiro, sem varrer a tabela.
@@ -203,6 +206,12 @@ export const rooms = multiplayer.table(
 export const authorRoomSlots = multiplayer.table(
   'author_room_slots',
   {
+    /**
+     * MP-09 (Passo 2): o tipo do autor, pelo público da sala (`adult` = `adult_account`, `kids` =
+     * `learner_profile`). A cota de três salas é por autor tipado: o mesmo UUID nos dois tipos
+     * nunca divide as salas.
+     */
+    authorAudience: text('author_audience', { enum: ['kids', 'adult'] }).notNull(),
     profileId: uuid('profile_id').notNull(),
     slot: smallint('slot').notNull(),
     roomId: uuid('room_id'),
@@ -210,8 +219,9 @@ export const authorRoomSlots = multiplayer.table(
     leaseUntil: instant('lease_until'),
   },
   (t) => [
-    primaryKey({ columns: [t.profileId, t.slot] }),
+    primaryKey({ columns: [t.authorAudience, t.profileId, t.slot] }),
     strictCheck('author_room_slot_range', sql`${t.slot} between 1 and 3`),
+    strictCheck('author_room_slot_audience_allowed', sql`${t.authorAudience} in ('kids','adult')`),
     strictCheck('author_room_slot_generation_range', sql`${t.generation} between 0 and 4294967295`),
     strictCheck(
       'author_room_slot_lease_shape',
@@ -220,8 +230,8 @@ export const authorRoomSlots = multiplayer.table(
     uniqueIndex('author_room_slot_room_uq').on(t.roomId).where(sql`${t.roomId} is not null`),
     foreignKey({
       name: 'author_room_slot_binding_fk',
-      columns: [t.profileId, t.slot, t.roomId],
-      foreignColumns: [rooms.authorProfileId, rooms.authorSlot, rooms.id],
+      columns: [t.authorAudience, t.profileId, t.slot, t.roomId],
+      foreignColumns: [rooms.audience, rooms.authorProfileId, rooms.authorSlot, rooms.id],
     }),
     foreignKey({
       name: 'author_room_slot_generation_fk',

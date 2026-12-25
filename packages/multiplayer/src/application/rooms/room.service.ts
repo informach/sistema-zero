@@ -30,6 +30,7 @@ import { SlotRepository } from '../../infrastructure/persistence/drizzle/slot.re
 import {
   type MultiplayerDatabase,
   type RoomTransaction,
+  roomAuthorScope,
   withRoomTransaction,
 } from '../../infrastructure/persistence/drizzle/transaction'
 import type { CapacityNode, CapacityPolicy } from '../operations/capacity-policy'
@@ -352,15 +353,19 @@ export class RoomService {
     if (signal?.aborted) return refuse('SERVICE_UNAVAILABLE')
     // A vaga de anfitrião presa numa sala vencida de OUTRO autor sai antes, na transação do autor
     // dela: os locks de dois autores nunca são tomados juntos, então não há ordem a quebrar.
-    const blocking = await this.hostAbandonedRoom(host, author.profileId, now)
+    const blocking = await this.hostAbandonedRoom(host, author, now)
     if (blocking) await this.closeIfAbandoned(blocking)
     // Leitura sem lock só para conhecer os anfitriões das salas abandonadas do autor; dentro da
     // transação tudo é conferido de novo sob os locks.
-    const abandoned = await this.abandonedRooms(author.profileId, now)
+    const abandoned = await this.abandonedRooms(author, now)
     const hosts = [host, ...abandoned.map((room) => room.hostProfileId)]
     return withRoomTransaction(
       this.deps.db,
-      { authorProfileId: author.profileId, hostProfileIds: [...new Set(hosts)].slice(0, 4) },
+      {
+        authorAudience: author.audience,
+        authorProfileId: author.profileId,
+        hostProfileIds: [...new Set(hosts)].slice(0, 4),
+      },
       async (context) => {
         const idempotency = new IdempotencyRepository(context)
         const previous = await idempotency.lookup({
@@ -488,7 +493,7 @@ export class RoomService {
     if (!known) return refuse('INVITE_INVALID')
     return withRoomTransaction(
       this.deps.db,
-      { authorProfileId: known.authorProfileId, hostProfileIds: [known.hostProfileId] },
+      roomAuthorScope(known, [known.hostProfileId]),
       async (context) => {
         const now = this.deps.clock()
         const room = await context.lockRoom(input.roomId)
@@ -652,7 +657,7 @@ export class RoomService {
     if (known.hostProfileId !== actor.subjectId.toLowerCase()) return refuse('SPACE_FORBIDDEN')
     return withRoomTransaction(
       this.deps.db,
-      { authorProfileId: known.authorProfileId, hostProfileIds: [known.hostProfileId] },
+      roomAuthorScope(known, [known.hostProfileId]),
       async (context) => {
         const now = this.deps.clock()
         const room = await context.lockRoom(input.roomId)
@@ -678,6 +683,7 @@ export class RoomService {
     const candidates = await this.deps.db
       .select({
         id: rooms.id,
+        audience: rooms.audience,
         authorProfileId: rooms.authorProfileId,
         hostProfileId: rooms.hostProfileId,
         status: rooms.status,
@@ -720,12 +726,13 @@ export class RoomService {
 
   private closeIfAbandoned(candidate: {
     id: string
+    audience: 'kids' | 'adult'
     authorProfileId: string
     hostProfileId: string
   }): Promise<boolean> {
     return withRoomTransaction(
       this.deps.db,
-      { authorProfileId: candidate.authorProfileId, hostProfileIds: [candidate.hostProfileId] },
+      roomAuthorScope(candidate, [candidate.hostProfileId]),
       async (context) => {
         const room = await context.lockRoom(candidate.id)
         const at = this.deps.clock()
@@ -743,10 +750,15 @@ export class RoomService {
   }
 
   /** A sala vencida que prende a vaga deste anfitrião, se for de outro autor. */
-  private async hostAbandonedRoom(host: string, authorProfileId: string, now: Date) {
+  private async hostAbandonedRoom(
+    host: string,
+    author: { audience: 'kids' | 'adult'; profileId: string },
+    now: Date,
+  ) {
     const [room] = await this.deps.db
       .select({
         id: rooms.id,
+        audience: rooms.audience,
         authorProfileId: rooms.authorProfileId,
         hostProfileId: rooms.hostProfileId,
       })
@@ -759,17 +771,26 @@ export class RoomService {
           lte(rooms.leaseUntil, now),
         ),
       )
-    if (!room || room.authorProfileId === authorProfileId.toLowerCase()) return null
+    // O mesmo autor TIPADO (MP-09): o mesmo UUID no outro público é outro autor.
+    if (
+      !room ||
+      (room.authorProfileId === author.profileId.toLowerCase() && room.audience === author.audience)
+    )
+      return null
     return room
   }
 
-  private async abandonedRooms(authorProfileId: string, now: Date) {
+  private async abandonedRooms(
+    author: { audience: 'kids' | 'adult'; profileId: string },
+    now: Date,
+  ) {
     return this.deps.db
       .select({ id: rooms.id, hostProfileId: rooms.hostProfileId })
       .from(rooms)
       .where(
         and(
-          eq(rooms.authorProfileId, authorProfileId.toLowerCase()),
+          eq(rooms.audience, author.audience),
+          eq(rooms.authorProfileId, author.profileId.toLowerCase()),
           eq(rooms.status, 'reserved'),
           lte(rooms.leaseUntil, now),
         ),
@@ -784,6 +805,7 @@ export class RoomService {
       .from(rooms)
       .where(
         and(
+          eq(rooms.audience, context.scope.authorAudience),
           eq(rooms.authorProfileId, context.scope.authorProfileId),
           eq(rooms.status, 'reserved'),
           lte(rooms.leaseUntil, now),
@@ -805,7 +827,11 @@ export class RoomService {
 
   private async peek(roomId: string) {
     const [room] = await this.deps.db
-      .select({ authorProfileId: rooms.authorProfileId, hostProfileId: rooms.hostProfileId })
+      .select({
+        audience: rooms.audience,
+        authorProfileId: rooms.authorProfileId,
+        hostProfileId: rooms.hostProfileId,
+      })
       .from(rooms)
       .where(eq(rooms.id, roomId.toLowerCase()))
     return room ?? null

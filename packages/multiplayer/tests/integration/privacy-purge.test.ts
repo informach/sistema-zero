@@ -294,7 +294,7 @@ dbTest(
       status: 'reserved',
     })
     await f.rig.db.insertRoom(childRoom)
-    await sqlc`insert into multiplayer.author_room_slots(profile_id,slot,room_id,generation,lease_until) values (${child},1,${childRoom.id},1,now()+interval '1 minute')`
+    await sqlc`insert into multiplayer.author_room_slots(author_audience,profile_id,slot,room_id,generation,lease_until) values ('kids',${child},1,${childRoom.id},1,now()+interval '1 minute')`
     // A sala fechada do próprio adulto e uma sala fechada de outra família.
     const adultRoom = roomFixture({
       authorAccountId: account,

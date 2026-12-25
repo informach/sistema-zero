@@ -108,8 +108,12 @@ export async function createMultiplayerDatabaseRig(options: { isolatedDatabase?:
         await orm.insert(rooms).values(value)
         return value.id
       },
-      async insertAuthorSlot(value: { profileId: string; slot: number }) {
-        await client`insert into multiplayer.author_room_slots(profile_id,slot) values (${value.profileId},${value.slot})`
+      async insertAuthorSlot(value: {
+        profileId: string
+        slot: number
+        audience?: 'kids' | 'adult'
+      }) {
+        await client`insert into multiplayer.author_room_slots(author_audience,profile_id,slot) values (${value.audience ?? 'kids'},${value.profileId},${value.slot})`
       },
       async countAuthorSlots(profileId: string) {
         const rows = await client<

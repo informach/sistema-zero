@@ -43,6 +43,7 @@ import { purgeLock } from '../../infrastructure/persistence/drizzle/subject-fenc
 import {
   type MultiplayerDatabase,
   type RoomTransaction,
+  roomAuthorScope,
   withRoomTransaction,
 } from '../../infrastructure/persistence/drizzle/transaction'
 import { closeLockedRoom } from '../rooms/close-room'
@@ -254,7 +255,7 @@ export class SubjectPurgeService {
 
   private async fence(
     subjects: readonly Subject[],
-    source: 'account_purge' | 'adult_removal' | 'learner_removal' | 'restore',
+    source: 'account_purge' | 'adult_removal' | 'learner_removal' | 'guest_removal' | 'restore',
     fencedAt: Date,
     now: Date = fencedAt,
   ) {
@@ -331,6 +332,7 @@ export class SubjectPurgeService {
       const open = await this.deps.db
         .select({
           id: rooms.id,
+          audience: rooms.audience,
           authorProfileId: rooms.authorProfileId,
           hostProfileId: rooms.hostProfileId,
         })
@@ -384,6 +386,7 @@ export class SubjectPurgeService {
 
   private async closeRoom(known: {
     id: string
+    audience: 'kids' | 'adult'
     authorProfileId: string
     hostProfileId: string
   }): Promise<boolean> {
@@ -405,6 +408,7 @@ export class SubjectPurgeService {
       .select({
         roomId: roomParticipants.roomId,
         profileId: roomParticipants.profileId,
+        audience: rooms.audience,
         authorProfileId: rooms.authorProfileId,
         hostProfileId: rooms.hostProfileId,
       })
@@ -422,7 +426,12 @@ export class SubjectPurgeService {
     for (const [roomId, { known, profiles }] of byRoom) {
       const owner = await this.locate(roomId)
       const left = await this.inRoom(
-        { id: roomId, authorProfileId: known.authorProfileId, hostProfileId: known.hostProfileId },
+        {
+          id: roomId,
+          audience: known.audience,
+          authorProfileId: known.authorProfileId,
+          hostProfileId: known.hostProfileId,
+        },
         async (context, room) => {
           if (room.status === 'closed') return [] as string[]
           const now = this.deps.clock()
@@ -674,14 +683,19 @@ export class SubjectPurgeService {
 
   /** A sala travada na ordem do serviço; se a vez de anfitrião mudou no meio, lê de novo uma vez. */
   private async inRoom<T>(
-    known: { id: string; authorProfileId: string; hostProfileId: string },
+    known: {
+      id: string
+      audience: 'kids' | 'adult'
+      authorProfileId: string
+      hostProfileId: string
+    },
     work: (context: RoomTransaction, room: Room) => Promise<T>,
   ): Promise<T | null> {
     let scope = known
     for (let attempt = 0; attempt < 3; attempt++) {
       const result = await withRoomTransaction(
         this.deps.db,
-        { authorProfileId: scope.authorProfileId, hostProfileIds: [scope.hostProfileId] },
+        roomAuthorScope(scope, [scope.hostProfileId]),
         async (context) => {
           const room = await context.lockRoom(scope.id)
           return room ? { value: await work(context, room) } : null
@@ -689,7 +703,11 @@ export class SubjectPurgeService {
       )
       if (result) return result.value
       const [again] = await this.deps.db
-        .select({ authorProfileId: rooms.authorProfileId, hostProfileId: rooms.hostProfileId })
+        .select({
+          audience: rooms.audience,
+          authorProfileId: rooms.authorProfileId,
+          hostProfileId: rooms.hostProfileId,
+        })
         .from(rooms)
         .where(eq(rooms.id, scope.id))
       if (!again) return null
