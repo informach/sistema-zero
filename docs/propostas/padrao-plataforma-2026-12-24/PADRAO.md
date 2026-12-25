@@ -975,8 +975,8 @@ Resolver uma rodada mexendo no palco e conferir a resposta.
 #### Regras
 
 - A instrução fica sempre no balão, no mesmo lugar.
-- O pé tem sempre a mesma ordem.
-- Dica, certo e quase falam no próprio balão. Nada cobre o palco.
+- O pé tem sempre a mesma ordem. O botão da ação nunca fica desligado: tocado antes da hora, ele diz o que falta.
+- A pergunta não sai do balão. A dica, o certo e o quase entram embaixo dela, no mesmo balão. Nada cobre o palco.
 - A cena ocupa a maior parte da tela, em flat 2D.
 - O menu continua à vista.
 - No tablet e no celular, o exemplo desce para o pé.
@@ -2551,7 +2551,7 @@ Mostra uma fala curta do Zappy ou de alguém da família.
 
 ##### Como é
 
-- **Partes:** Personagem, caixa e bico. O bico continua a caixa: mesma cor, mesma linha.
+- **Partes:** Personagem, caixa e bico. O bico continua a caixa: mesma cor, mesma linha. Nos jogos, a pergunta fica na primeira linha e a dica ou o retorno entra embaixo dela.
 - **Texto:** Uma frase. Na Faísca, uma instrução por vez.
 - **Para todos usarem:** O bico é enfeite; o texto segue a ordem normal da tela.
 
@@ -3063,7 +3063,7 @@ Fica embaixo de todo jogo, com os mesmos três botões nos mesmos lugares.
 
 - **Partes:** Dica e Recomeçar à esquerda, Conferir à direita.
 - **Texto:** Dica, Recomeçar, Conferir. Depois do acerto, "Próxima rodada" e "Próxima parada".
-- **Para todos usarem:** Toda peça de arrastar também funciona tocando.
+- **Para todos usarem:** Toda peça de arrastar também funciona tocando. O botão da ação nunca fica desligado: tocado antes da hora, ele diz o que falta.
 
 ##### O que muda por faixa
 
