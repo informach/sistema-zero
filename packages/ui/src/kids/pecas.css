@@ -3935,6 +3935,15 @@
     min-width: 0;
     margin: 0;
   }
+  /* Sem largura para a frase, a ação desce inteira para a linha de baixo. */
+  @media (width < 40rem) {
+    .kz-editor__aviso {
+      flex-wrap: wrap;
+    }
+    .kz-editor__aviso > .kz-botao {
+      flex: 1 0 100%;
+    }
+  }
   .kz-editor__aviso strong {
     font-weight: 900;
   }
@@ -5847,16 +5856,6 @@
   }
   .kz-item__texto > * {
     display: block;
-  }
-  /* No celular estreito, a palavra comprida fica inteira e a chave, ou o botão, desce. */
-  .kz-item:has(> :is(.kz-chave, .kz-botao)) {
-    flex-wrap: wrap;
-  }
-  .kz-item:has(> :is(.kz-chave, .kz-botao)) > .kz-item__texto {
-    flex-basis: min-content;
-  }
-  .kz-item > :is(.kz-chave, .kz-botao) {
-    margin-inline-start: auto;
   }
   .kz-chave {
     position: relative;
