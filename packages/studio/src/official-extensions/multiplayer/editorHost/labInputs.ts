@@ -16,6 +16,7 @@ import {
 } from '@sistemazero/multiplayer-sim/committed-kernel'
 import { projectSourceKey } from '../../../state/projectSourceKey'
 import { findExtension } from '../../index'
+import { type AdapterSupport, isEngineHomologated } from '../adapterSupport'
 import { GAME_2D_PRESENTATION } from '../adapters/game2d'
 import { GAME_2D_ADVANCED_PRESENTATION } from '../adapters/game2dAdvancedPhysics'
 import type { Game2dReplicaAppearance } from '../adapters/game2dRuntimeBridge'
@@ -115,26 +116,35 @@ export type LabSupport =
 
 /**
  * Decide pelo projeto aberto, sem compilar: clássico, com um motor JavaScript da tabela ou, no
- * Python, com o Turtle, o Pygame Zero, o pygame-ce ou o Raylib (2D e 3D).
+ * Python, com o Turtle, o Pygame Zero, o pygame-ce ou o Raylib (2D e 3D). O motor também precisa
+ * estar homologado nos três modos pelo harness comum (`adapter-support.json`, MP-33): o catálogo
+ * só expõe o que foi provado, e um manifesto que não se reconhece não libera nenhum motor.
  */
-export function labSupport(project: {
-  readonly kind?: string
-  readonly programmingLanguage?: string
-  readonly installedExtensions?: readonly { readonly id: string }[]
-}): LabSupport {
+export function labSupport(
+  project: {
+    readonly kind?: string
+    readonly programmingLanguage?: string
+    readonly installedExtensions?: readonly { readonly id: string }[]
+  },
+  support?: AdapterSupport | null,
+): LabSupport {
+  const homologated = (engineId: string) =>
+    support === undefined ? isEngineHomologated(engineId) : isEngineHomologated(engineId, support)
   const ids = (project.installedExtensions ?? []).map((e) => e.id)
   if (!ids.includes('multiplayer')) return { ok: false, code: 'not-installed' }
   const roles = inspectExtensionRoles(ids)
   if (project.programmingLanguage === 'python') {
     // O Python Pro (Código) ainda não abre as quatro telas, com qualquer motor.
     if (project.kind === 'pro') return { ok: false, code: 'python-pro' }
-    if (!roles.ok || !isLabPythonEngine(roles.primaryId)) return { ok: false, code: 'python' }
+    if (!roles.ok || !isLabPythonEngine(roles.primaryId) || !homologated(roles.primaryId))
+      return { ok: false, code: 'python' }
     return { ok: true, engineId: roles.primaryId }
   }
   // MP-44: o Pro JavaScript já tem o descritor das cópias (`modes/pro/multiplayerDescriptor.ts`),
   // mas as quatro telas e a sala online ainda montam só o documento do Clássico (MP-50).
   if (project.kind === 'pro') return { ok: false, code: 'pro' }
-  if (!roles.ok || !isLabEngine(roles.primaryId)) return { ok: false, code: 'engine' }
+  if (!roles.ok || !isLabEngine(roles.primaryId) || !homologated(roles.primaryId))
+    return { ok: false, code: 'engine' }
   return { ok: true, engineId: roles.primaryId }
 }
 

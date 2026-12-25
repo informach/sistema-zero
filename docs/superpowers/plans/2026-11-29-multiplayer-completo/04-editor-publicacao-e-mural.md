@@ -184,8 +184,8 @@ test('simulação local e servidor produzem o mesmo resultado', async () => {
 
 Fixtures alimentam entradas fixas, não uma implementação alternativa das regras.
 - [ ] Rodar teste; implementar quatro instâncias de jogador/viewport ou foco alternável com teclas e toque mapeados, identificação acessível e perfis de RTT/perda. Cooperação, turno oculto e ação são simuláveis; cartas privadas não aparecem na janela de outro jogador.
-- [ ] Integrar pausa/reset e reload ao lifecycle; simulação local não consome slot nem requer pagamento ou internet, mas não envia ações a sala remota. Mostrar claramente que é teste local e que publicar/jogar online exige autorização.
-- [ ] Rodar E2E novo, teclado/toque e comparação de replay; testar consumo de memória em cem resets e troca de motor. Registrar MP-32 e comitar.
+- [x] Integrar pausa/reset e reload ao lifecycle; simulação local não consome slot nem requer pagamento ou internet, mas não envia ações a sala remota. Mostrar claramente que é teste local e que publicar/jogar online exige autorização. Em 25/12/2026: [Passo 3 Python](../../../qa/multiplayer/PASSO3-PYTHON-20261224.md).
+- [x] Rodar E2E novo, teclado/toque e comparação de replay; testar consumo de memória em cem resets e troca de motor. Registrar MP-32 e comitar. Em 25/12/2026: [Passo 3 Python](../../../qa/multiplayer/PASSO3-PYTHON-20261224.md).
 
 ## MP-33 · Harness comum de homologação de adaptadores
 
@@ -209,6 +209,6 @@ test('o harness detecta prêmio duplicado e descarte incompleto', async () => {
 ```
 
 `verifyFixtureAdapter` injeta somente adapter local de teste; runner de release não aceita fixtures como adapter oficial.
-- [ ] Rodar teste; implementar cenários compartilhados: jogador/dono, coleta concorrente, vez inválida, estado privado, colisão, reconnect, spawn/despawn, sala encerrada, reset e dispose. Incluir cenário híbrido cooperação/turno/ação em cada motor, valores choice/entity-ref/player-ref e entrada por ponto seguro. Capturar estado do kernel e apresentação observável, não só screenshot nem só import do módulo.
-- [ ] Gerar `adapter-support.json` a partir de resultados assinados por SHA/hash. Catálogo só expõe combinação homologada; manifesto desconhecido falha fechado sem destruir arquivo. Três modos por motor são obrigatórios no gate final, e Pro/native só nos alvos aplicáveis.
-- [ ] Rodar harness negativo e pelo menos um adapter real inicial; registrar contrato da saída JSON e CI exit nonzero em qualquer check reprovada. As tarefas MP-34 a MP-43 completam o catálogo. Registrar MP-33 e comitar.
+- [x] Rodar teste; implementar cenários compartilhados: jogador/dono, coleta concorrente, vez inválida, estado privado, colisão, reconnect, spawn/despawn, sala encerrada, reset e dispose. Incluir cenário híbrido cooperação/turno/ação em cada motor, valores choice/entity-ref/player-ref e entrada por ponto seguro. Capturar estado do kernel e apresentação observável, não só screenshot nem só import do módulo. Em 25/12/2026: [Passo 3 Python](../../../qa/multiplayer/PASSO3-PYTHON-20261224.md).
+- [x] Gerar `adapter-support.json` a partir de resultados assinados por SHA/hash. Catálogo só expõe combinação homologada; manifesto desconhecido falha fechado sem destruir arquivo. Três modos por motor são obrigatórios no gate final, e Pro/native só nos alvos aplicáveis. Em 25/12/2026: [Passo 3 Python](../../../qa/multiplayer/PASSO3-PYTHON-20261224.md).
+- [x] Rodar harness negativo e pelo menos um adapter real inicial; registrar contrato da saída JSON e CI exit nonzero em qualquer check reprovada. As tarefas MP-34 a MP-43 completam o catálogo. Registrar MP-33 e comitar. Em 25/12/2026: [Passo 3 Python](../../../qa/multiplayer/PASSO3-PYTHON-20261224.md).

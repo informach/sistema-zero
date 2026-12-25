@@ -4,7 +4,7 @@ import { defineConfig, devices } from '@playwright/test'
  * O simulador de quatro telas do editor com o Raylib 2D e o 3D (MP-42/MP-43) e o Python REAL: o
  * painel de verdade numa bancada Vite, quatro quadros protegidos do servidor de provas (Pyodide e o
  * WebGL do Raylib) e o quadro de análise da mesma distribuição. A release de QA precisa trazer as
- * marcas do Raylib (job `multiplayer-online-browser`). Chromium e Firefox, como a sala online.
+ * marcas do Raylib (jobs `multiplayer-online-browser` e `multiplayer-python-browser`). Chromium, Firefox e WebKit.
  *
  *   bunx playwright test --config playwright.python-raylib-lab.config.ts --project=chromium
  */
@@ -53,6 +53,14 @@ export default defineConfig({
           },
         },
       },
+    },
+    {
+      // O motor do iPad e do Safari: o WebGL2 do Raylib no WebKit com janela, sob o xvfb e o Mesa,
+      // como os motores 3D na sala online (WEBKIT-ONLINE-20261223). No CI roda no job
+      // `multiplayer-python-browser` (`--project=webkit`); Chromium e Firefox continuam no
+      // `multiplayer-online-browser`.
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'], viewport: { width: 1280, height: 1800 } },
     },
   ],
   webServer: {

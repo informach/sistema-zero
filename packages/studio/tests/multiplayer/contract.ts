@@ -37,6 +37,9 @@ export const CHECK_NAMES = [
   'stale-reference',
   'concurrent-collect',
   'invalid-turn',
+  // Valores `choice` e `entity-ref` pelo canal de ações: o válido muda o estado em todas as
+  // telas; o inválido (opção que não existe, geração ou definição erradas) é recusado sem mudar nada.
+  'action-values',
   'collision-authority',
   'reconnect',
   'pause',
@@ -269,6 +272,8 @@ export interface SeatSnapshot {
   readonly stage: { width: number; height: number }
   readonly definitions: ReadonlyMap<string, number>
   readonly descriptor: AdapterPresentationDescriptor
+  /** `false`: a tela não mostra o giro (a camada do Raylib 3D); a posição continua conferida. */
+  readonly rotationPresented?: boolean
 }
 
 /**
@@ -381,6 +386,8 @@ function inspectTransform(
         Math.max(...q.map((value, axis) => Math.abs(value - rotation[axis]!))),
         Math.max(...q.map((value, axis) => Math.abs(value + rotation[axis]!))),
       ) < EPSILON
+    // Sem giro na tela, nenhum giro pode aparecer: um quaternion ali seria inventado pela tela.
+    const rotation3d = seat.rotationPresented === false ? q === undefined : matches
     ledger.expect(
       'transform',
       scenario,
@@ -388,7 +395,7 @@ function inspectTransform(
         Math.abs(sprite.y - position[1] * scale) < EPSILON &&
         sprite.z !== undefined &&
         Math.abs(sprite.z - position[2] * scale) < EPSILON &&
-        matches,
+        rotation3d,
       () => `${at}: entidade ${entity.entityId}, posição 3D ou quaternion diverge do kernel`,
     )
     return
@@ -406,12 +413,13 @@ function inspectTransform(
   const full = 2 * Math.PI
   const turn = ((((sprite.angle ?? 0) - expectedAngle) % full) + full) % full
   const angleError = Math.min(turn, full - turn)
+  // Sem giro na tela (o rumo da tartaruga é o caminho dela), nenhum ângulo pode ser declarado.
+  const angleOk =
+    seat.rotationPresented === false ? sprite.angle === undefined : angleError < EPSILON
   ledger.expect(
     'transform',
     scenario,
-    Math.abs(sprite.x - expectedX) < EPSILON &&
-      Math.abs(sprite.y - expectedY) < EPSILON &&
-      angleError < EPSILON,
+    Math.abs(sprite.x - expectedX) < EPSILON && Math.abs(sprite.y - expectedY) < EPSILON && angleOk,
     () =>
       `${at}: entidade ${entity.entityId} em (${sprite.x}, ${sprite.y}) px e ${sprite.angle} rad; ` +
       `o kernel ${predicted ? 'previu' : 'confirmou'} (${expectedX}, ${expectedY}) px e ` +

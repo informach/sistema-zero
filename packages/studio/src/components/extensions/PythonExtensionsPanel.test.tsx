@@ -1,13 +1,20 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'bun:test'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { createEmptyProject } from '#core'
 import { createStudioRuntimeAuthority } from '../../runtime/authority'
+import { PYGAME_EXTENSION } from '../../runtime/python/pygame/contract'
 import { RAYLIB_2D_EXTENSION, RAYLIB_3D_EXTENSION } from '../../runtime/python/raylib/contract'
 import { pythonEnvironmentFixture } from '../../state/fixtures/pythonEnvironment'
 import { StudioStoresContext } from '../../state/storesContext'
 import { createStudioStores } from '../../state/studioStores'
 import { STANDALONE_CONFIG, StudioConfigProvider } from '../../studio/config'
+import { StudioLayoutProvider } from '../../studio/layoutContext'
+import {
+  StudioMultiplayerChildProvider,
+  StudioMultiplayerLabProvider,
+} from '../../studio/multiplayer-lab'
 import { StudioRuntimeEnvironmentProvider } from '../../studio/runtime-environment'
+import { ClassicDock } from '../layout/ClassicDock'
 import { ExtensionsPanel } from './ExtensionsPanel'
 
 afterEach(cleanup)
@@ -281,4 +288,95 @@ test('com a Raylib 2D instalada, a Raylib 3D oferece a troca em vez de pedir par
   expect(screen.getByRole('button', { name: 'Instalar Turtle' }).hasAttribute('disabled')).toBe(
     true,
   )
+})
+
+describe('o Multiplayer no painel Python (MP-30)', () => {
+  /** Um projeto Python com um motor e o ambiente cuja release declara o Multiplayer. */
+  async function withEngine(engine: { id: string; version: string }) {
+    const { project, environment } = await pythonEnvironmentFixture('classic', [], {
+      multiplayer: true,
+    })
+    const stores = createStudioStores({ persistence: 'none' })
+    stores.project.getState().setProject({
+      ...project,
+      installedExtensions: [{ ...engine, installedAt: 1 }],
+    })
+    return { stores, environment }
+  }
+  function panel(
+    stores: ReturnType<typeof createStudioStores>,
+    environment: Awaited<ReturnType<typeof pythonEnvironmentFixture>>['environment'],
+    gate: { lab?: boolean; child?: boolean; allowExtensions?: string[] },
+  ) {
+    return (
+      <StudioStoresContext.Provider value={stores}>
+        <StudioConfigProvider
+          value={{
+            ...STANDALONE_CONFIG,
+            learning: { ...STANDALONE_CONFIG.learning, allowExtensions: gate.allowExtensions },
+          }}
+        >
+          <StudioMultiplayerLabProvider value={gate.lab ?? false}>
+            <StudioMultiplayerChildProvider value={gate.child ?? false}>
+              <StudioRuntimeEnvironmentProvider value={environment}>
+                <StudioLayoutProvider value={{ width: 1440, isNarrow: false, isCompact: false }}>
+                  <ExtensionsPanel open onClose={() => {}} />
+                  <ClassicDock />
+                </StudioLayoutProvider>
+              </StudioRuntimeEnvironmentProvider>
+            </StudioMultiplayerChildProvider>
+          </StudioMultiplayerLabProvider>
+        </StudioConfigProvider>
+      </StudioStoresContext.Provider>
+    )
+  }
+  const tabNames = () => screen.getAllByRole('tab').map((tab) => tab.textContent)
+
+  test('sem o portão da equipe ou das salas da criança, o Multiplayer não aparece', async () => {
+    const { stores, environment } = await withEngine(PYGAME_EXTENSION)
+    render(panel(stores, environment, {}))
+    await screen.findByRole('button', { name: 'Remover Pygame-ce' })
+    expect(screen.queryByText('Multiplayer') === null).toBe(true)
+    expect(screen.queryByRole('button', { name: 'Instalar Multiplayer' }) === null).toBe(true)
+  })
+
+  test('numa aula ou biblioteca sem o Multiplayer na lista da tarefa, ele não aparece', async () => {
+    const { stores, environment } = await withEngine(PYGAME_EXTENSION)
+    render(panel(stores, environment, { child: true, allowExtensions: [PYGAME_EXTENSION.id] }))
+    await screen.findByRole('button', { name: 'Remover Pygame-ce' })
+    expect(screen.queryByRole('button', { name: 'Instalar Multiplayer' }) === null).toBe(true)
+  })
+
+  test('sem motor, a criança vê o Multiplayer e o motivo de não poder instalar', async () => {
+    const { project, environment } = await pythonEnvironmentFixture('classic', [], {
+      multiplayer: true,
+    })
+    const stores = createStudioStores({ persistence: 'none' })
+    stores.project.getState().setProject(project)
+    render(panel(stores, environment, { child: true }))
+    const install = await screen.findByRole('button', { name: 'Instalar Multiplayer' })
+    expect(install.hasAttribute('disabled')).toBe(true)
+    fireEvent.click(install)
+    expect(stores.project.getState().project?.installedExtensions).toEqual([])
+  })
+
+  for (const [gate, label] of [
+    [{ child: true }, 'a criança'],
+    [{ lab: true }, 'a equipe'],
+  ] as const)
+    test(`${label} põe o Multiplayer no projeto Python e a aba de jogar aparece`, async () => {
+      const { stores, environment } = await withEngine(PYGAME_EXTENSION)
+      render(panel(stores, environment, gate))
+      expect(tabNames().some((name) => name === 'Jogar junto' || name === 'Quatro jogadores')).toBe(
+        false,
+      )
+      fireEvent.click(await screen.findByRole('button', { name: 'Instalar Multiplayer' }))
+      await screen.findByRole('button', { name: 'Remover Multiplayer' })
+      expect(stores.project.getState().project?.installedExtensions.map((item) => item.id)).toEqual(
+        [PYGAME_EXTENSION.id, 'multiplayer'],
+      )
+      await waitFor(() =>
+        expect(tabNames().includes(gate.lab ? 'Quatro jogadores' : 'Jogar junto')).toBe(true),
+      )
+    })
 })
