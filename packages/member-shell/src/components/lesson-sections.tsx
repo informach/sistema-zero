@@ -1975,7 +1975,12 @@ function LessonSectionsContent({
                       {statusNaLinha && statusDaSecao ? (
                         statusDaSecao
                       ) : (
-                        <span className="hidden max-w-64 truncate text-sm text-muted-foreground sm:block">
+                        <span
+                          className={cn(
+                            'hidden max-w-64 truncate sm:block',
+                            pecasDoKids ? 'kz-apoio' : 'text-sm text-muted-foreground',
+                          )}
+                        >
                           {section.title}
                         </span>
                       )}

@@ -1,4 +1,4 @@
-import { AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import { chaveDeVoz, roteiroDoZappy } from '@sistemazero/core/learning/scene'
 import { CertificateBlockView } from '@sistemazero/member-shell/components/certificate-block'
 import { Botao } from '@sistemazero/member-shell/components/kids'
@@ -6,7 +6,7 @@ import type { LessonGame } from '@sistemazero/member-shell/components/lesson-pla
 import { LessonPlayerProvider } from '@sistemazero/member-shell/components/lesson-player-context'
 import { LessonSections } from '@sistemazero/member-shell/components/lesson-sections'
 import { LessonQuiz } from '@sistemazero/member-shell/components/lesson-ui/quiz'
-import type { ReactNode } from 'react'
+import { type ReactNode, useRef } from 'react'
 import { AltoDaAula } from '../../src/components/kids/aula/alto'
 import { Conte } from '../../src/components/kids/aula/conte'
 import { FimDaAula } from '../../src/components/kids/aula/fim'
@@ -14,6 +14,7 @@ import { ListaDeAulas } from '../../src/components/kids/aula/lista'
 import { RespostaDoProjeto } from '../../src/components/kids/aula/resposta'
 import { KidsLessonBlocks } from '../../src/components/kids/kids-lesson-blocks'
 import { KidsLessonCopy } from '../../src/components/kids/kids-lesson-copy'
+import { AjudaDaAula } from '../../src/components/kids/moldura/ajuda-da-aula'
 import { RetomarKids } from '../../src/components/kids/moldura/esperas'
 import { FaixaDaAula } from '../../src/components/kids/moldura/faixa'
 import { estadosDasPartes, partesFeitas } from '../../src/lib/andamento-da-aula'
@@ -313,7 +314,9 @@ function Fim({ cena }: { cena: string }) {
 export function Aula({ faixa, cena }: { faixa: AgeBand; cena: string }): ReactNode {
   const posicao = { index: 1, total: 3 }
   const cumpriu = cena === 'certa' ? true : cena === 'falta' ? false : null
-  const pequena = AGE_BANDS.indexOf(faixa) < 4
+  // Como no app: do Explorador ao Inventor a ajuda abre pelo alto; nas outras, pelo pé.
+  const helpOpener = useRef<(() => void) | null>(null)
+  const ajudaNoAlto = ['explorador', 'construtor', 'inventor'].includes(faixa)
   return (
     <FaixaDaAula band={faixa}>
       <KidsLessonCopy>
@@ -326,7 +329,8 @@ export function Aula({ faixa, cena }: { faixa: AgeBand; cena: string }): ReactNo
             initialPositionSeconds: null,
             creatorBand: faixa,
             creatorZappyVoice: true,
-            helpRequests: pequena,
+            renderHelpForm: (form) => <AjudaDaAula form={form} />,
+            ...(ajudaNoAlto ? { helpOpener } : {}),
           }}
         >
           <div className="flex min-w-0 flex-col gap-6" data-band={faixa}>
@@ -337,7 +341,10 @@ export function Aula({ faixa, cena }: { faixa: AgeBand; cena: string }): ReactNo
               percentual={partesFeitas(lesson.sectionProgress, posicao)}
               estrelas={1}
               moedas={120}
-              aoPedirAjuda={() => true}
+              aoPedirAjuda={() => {
+                helpOpener.current?.()
+                return true
+              }}
             />
             <LessonSections
               lesson={lesson}

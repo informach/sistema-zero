@@ -103,7 +103,7 @@
 }
 /* O aviso divide a linha com os botões e quebra dentro dela; só desce quando sobra menos que isto. */
 .sz-lesson-nav-inner:has(.kz-botao) > div:first-child:has(.sz-lesson-status) {
-  flex: 1 1 15rem;
+  flex: 1 1 20rem;
 }
 [data-band] .sz-lesson-sections .sz-lesson-status-item {
   gap: calc(var(--fx-icone) * 0.5);
