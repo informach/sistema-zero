@@ -2675,6 +2675,72 @@
     color: var(--kz-laranja-degrau);
   }
 
+  /* ── Caixinha de marcar ── */
+  .kz-caixinha {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6em;
+    min-height: 2.75rem;
+    padding-block: calc((2.75rem - 1.5rem) / 2);
+    border-radius: calc(var(--fx-raio) * 0.6);
+    color: var(--sz-ink);
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    line-height: 1.5rem;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .kz-caixinha > input {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0;
+    border: 0;
+    border-radius: 0.45rem;
+    background: var(--sz-card);
+    box-shadow: inset 0 0 0 max(var(--fx-contorno), 1.5px) var(--sz-field);
+    appearance: none;
+    cursor: inherit;
+  }
+  .kz-caixinha > input:checked {
+    background: var(--kz-verde);
+    box-shadow: none;
+  }
+  .kz-caixinha > input:checked::before {
+    display: block;
+    width: 0.4rem;
+    height: 0.8rem;
+    margin: 0.2rem auto 0;
+    border: solid #fff;
+    border-width: 0 0.2rem 0.2rem 0;
+    transform: rotate(45deg);
+    content: "";
+  }
+  .kz-caixinha > span {
+    min-width: 0;
+  }
+  .kz-caixinha > span > .kz-apoio {
+    display: block;
+    color: var(--sz-ink-muted);
+    line-height: 1.35;
+  }
+  .kz-caixinha:has(> input:focus-visible) {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: 2px;
+  }
+  .kz-caixinha > input:focus-visible {
+    outline: 0;
+  }
+  .kz-caixinha:has(> input:disabled) {
+    color: var(--sz-ink-muted);
+    cursor: not-allowed;
+  }
+  @media (forced-colors: active) {
+    .kz-caixinha > input {
+      appearance: auto;
+    }
+  }
+
   /* ── Balão: o bico continua a caixa, com a mesma cor e a mesma linha ── */
   .kz-balao {
     display: flex;
