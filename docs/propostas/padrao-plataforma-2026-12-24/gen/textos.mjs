@@ -288,7 +288,13 @@ ${tabela(['Peça', 'Estreita', 'Celular'], [
 - **Estreita e celular:** Blocos e Jogo viram partes. Do Construtor em diante entra Mensagens. O Rodar acompanha a parte dos blocos.
 - **Jogo com a tela deitada e baixa, na Faísca e no Explorador:** personagens e cenários vão para o lado, e o palco usa a altura toda. Em pé, eles ficam embaixo do palco.
 - **O Ouvir diz:** "No quebra-cabeça, você monta os blocos. No controle, você vê o jogo."
-- No celular as gavetas dos blocos ficam em cima, numa fileira, com o desenho e o nome.`
+- No celular as gavetas dos blocos ficam em cima, numa fileira, com o desenho e o nome.
+- **Estúdio de código, no celular:** Arquivos, Código, Jogo e Saída são as partes. Uma bolinha ao lado de Jogo mostra se ele está rodando.
+
+## Outras ferramentas
+
+- **Pensa, no celular:** Plano, Conversa e Carta do jogo.
+- **Molda, em tela estreita:** o painel da criação vira Peças, Pintura ou Movimentos, e Ajustar ou Pose.`
 export const PALAVRAS_MD = `# As palavras da tela
 
 ${tabela(['Use sempre', 'No lugar de'], [
