@@ -39,8 +39,8 @@ import { nomeDaCopia, nomeLivre, sugestoesDeNome } from '@sistemazero/ui/creator
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { usePensaHostChrome } from '../../components/hostChrome'
 import type { PensaHostAdapter } from '../../core/types'
-import { CenaDoQuadro, TiraDeQuadros } from './FigurasDosQuadros'
-import { QUADROS } from './nomesDosQuadros'
+import { CenaDoQuadro, TiraDeQuadros } from '../galeria/figuras'
+import { QUADROS } from '../galeria/nomes-dos-quadros'
 import {
   HISTORIAS_DO_EXPLORADOR,
   type HistoriaDoExplorador,
@@ -51,7 +51,7 @@ import {
   type QuadrosDaIdeia,
   quadroQueFalta,
   quadrosDaIdeia,
-} from './quadros'
+} from '../galeria/quadros'
 
 type IdeiaDaLista = ReturnType<typeof PensaBoardListSchema.parse>[number]
 

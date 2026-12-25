@@ -6,10 +6,7 @@ import { createMemoryPersistence as createMoldaMemory } from '../../../molda/src
 import { findTemplate as findMoldaTemplate } from '../../../molda/src/templates/catalog'
 import '../../../molda/src/styles/molda.css'
 import { type PensaBoardDocument, pensaBoardNode } from '@sistemazero/core/pensa'
-import {
-  HISTORIAS_DO_EXPLORADOR,
-  ideiaDaHistoria,
-} from '../../../pensa/src/board/explorador/quadros'
+import { HISTORIAS_DO_EXPLORADOR, ideiaDaHistoria } from '../../../pensa/src/board/galeria/quadros'
 import { PensaBoardApp } from '../../../pensa/src/board/PensaBoardApp'
 import { PensaHostChromeProvider } from '../../../pensa/src/components/hostChrome'
 import { PensaApp } from '../../../pensa/src/components/PensaApp'
@@ -116,7 +113,22 @@ function pinta(cena: string, faixa: AgeBand): ReactNode {
               throw cena === 'cheio' ? new PintaStorageBudgetError(0) : new Error('não gravou')
             },
           }
-        : base
+        : cena === 'versao'
+          ? {
+              ...base,
+              subscribe: () => () => {},
+              getReadIssues: () => [
+                { id: 'nova', name: 'vila', status: 'unsupported' as const, version: 99 },
+              ],
+            }
+          : cena === 'mudancas'
+            ? {
+                ...base,
+                needsRetainedRecovery: () => true,
+                describeRetainedRecovery: async () => [],
+                loadRetainedRecoveryFiles: async () => new Map(),
+              }
+            : base
   return (
     <PintaHostChromeProvider value={chrome}>
       <PintaApp

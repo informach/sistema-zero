@@ -9,7 +9,7 @@ import {
 } from '@sistemazero/core/pensa'
 import { exploradorStarterBoard } from '../exploradorStarterBoard'
 import { type FaiscaFigure, faiscaFigure } from '../faisca/model'
-import { QUADROS, type QuadroId, quadroDoGrupo } from './nomesDosQuadros'
+import { QUADROS, type QuadroId, quadroDoGrupo } from './nomes-dos-quadros'
 
 /**
  * A ideia do Explorador lida como história em três quadros (24/12/2026): Começo, Acontece e Final.

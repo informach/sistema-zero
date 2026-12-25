@@ -2,7 +2,7 @@ import { svgDataUrl } from '@sistemazero/core/cena-art'
 import { faiscaSketchSprite } from '@sistemazero/core/pensa/faisca'
 import { Plus } from '@sistemazero/ui/creator-gallery-band-icones'
 import { useEffect, useRef } from 'react'
-import { QUADROS } from './nomesDosQuadros'
+import { QUADROS } from './nomes-dos-quadros'
 import type { CoisaDoQuadro, QuadroDaIdeia, QuadrosDaIdeia } from './quadros'
 
 /** O que está dentro de um quadro: o lugar ao fundo, quem aparece na frente, ou as palavras. */

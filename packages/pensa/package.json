@@ -22,7 +22,8 @@
   },
   "dependencies": {
     "@sistemazero/core": "workspace:*",
-    "@sistemazero/ui": "workspace:*"
+    "@sistemazero/ui": "workspace:*",
+    "lucide-react": "^0.546.0"
   },
   "peerDependencies": {
     "react": "^19",

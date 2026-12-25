@@ -1197,6 +1197,7 @@
       "dependencies": {
         "@sistemazero/core": "workspace:*",
         "@sistemazero/ui": "workspace:*",
+        "lucide-react": "^0.546.0",
       },
       "devDependencies": {
         "@happy-dom/global-registrator": "^20.10.2",
