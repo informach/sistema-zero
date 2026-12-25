@@ -3795,6 +3795,22 @@
 [data-pinta-theme] .pin-original .pin-col--start .grid > :last-child:nth-child(odd) {
   grid-column: auto;
 }
+/* A coluna da direita tem a largura das outras telas quando a janela deixa, e o nome da camada cabe
+   entre os botões dela. */
+@container kz-ferramenta (width >= 56rem) {
+  [data-pinta-theme] .pin-original .pin-col--end {
+    width: 17rem;
+  }
+}
+@container kz-ferramenta (width >= 74rem) {
+  [data-pinta-theme] .pin-original .pin-col--end {
+    width: var(--kz-coluna);
+  }
+}
+[data-pinta-theme] .pin-original li[data-layer] :is(.min-w-11, .size-11) {
+  width: 2.125rem;
+  min-width: 2.125rem;
+}
 /* As três grossuras e as duas cores numa linha só: a altura fica para os instrumentos. */
 [data-pinta-theme] .pin-original .pin-col--start .grid:not(:has(> .kz-instrumento)) {
   grid-template-columns: repeat(3, auto);
