@@ -107,7 +107,7 @@ Uma experiência pode ter sua própria fala do Zappy junto aos controles. Ela en
 
 Uma seção sem vídeo também precisa de contexto e orientação. No quiz, a fala vem **antes das perguntas** e diz o que será retomado, que haverá explicações e que é possível corrigir. Não inventar um vídeo para preencher o modelo.
 
-Ordem dos blocos não é regra de bloqueio do player. A opção de assistir antes da atividade pertence à configuração do curso (`videoBeforeActivity`). Se estiver ativada, o player libera após o limiar de visualização, e só no jogo pronto e na experiência: uma seção só com Estúdio, Pinta, materiais ou entrega pela galeria não tranca, porque ali a criança faz junto com o vídeo (uma seção mista, com editor e experiência, tranca o painel inteiro; evitar); se estiver desativada, a atividade fica disponível junto do vídeo. Seção de quiz não tem vídeo e não recebe essa espera. Não escrever instruções que contrariem a configuração usada.
+A opção **Trancar a atividade até o vídeo ser visto** (`videoBeforeActivity`) pertence ao curso. Quando ligada, o jogo pronto e a experiência aguardam 90% do vídeo da parte. Nos cursos do Faísca, ligue essa opção e marque a faixa corretamente. A espera também vale para Estúdio, Pinta, Molda e Pensa. Nas outras faixas, os editores continuam disponíveis para montar junto. Evite misturar editor e experiência na mesma parte, pois a espera cobre o painel inteiro. Materiais de leitura e entregas pela galeria ficam livres. Quando a atividade está em uma parte separada, inclua os vídeos anteriores nos critérios de conclusão das respectivas partes. Confira o percurso com perfil de aluno.
 
 ## 2. Montagem guiada e conceito concreto
 

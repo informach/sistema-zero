@@ -67,6 +67,11 @@ export function buildLessonBaseView(input: {
     })
   }
 
+  // A prévia editorial fica livre. Em estudo, vale a faixa do curso, mesmo que o
+  // aluno tenha mudado de faixa ou entre por uma sessão da escola.
+  const videoBeforeActivity = course.videoBeforeActivity && !privileged
+  const videoBeforeEditors =
+    videoBeforeActivity && course.audience === 'kids' && course.ageBand === 'faisca'
   return {
     ...toLessonDetailView(
       lesson,
@@ -79,8 +84,8 @@ export function buildLessonBaseView(input: {
       // (é assim que a autoria confere a aula pelo "Ver como aluno").
       privileged,
     ),
-    // A equipe confere a aula inteira sem esperar vídeo nenhum.
-    videoBeforeActivity: course.videoBeforeActivity && !privileged,
+    videoBeforeActivity,
+    ...(videoBeforeEditors ? { videoBeforeEditors } : {}),
   }
 }
 

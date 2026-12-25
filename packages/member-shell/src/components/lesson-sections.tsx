@@ -896,13 +896,13 @@ function LessonSectionsContent({
   })
   const editorIds = new Set(editores.map((b) => b.id))
   const cenasAtivas = toolIds.filter((id) => !editorIds.has(id))
-  // "Assistir ao vídeo antes da atividade" (opção do curso, 03/10/2026). Sem player (prévia e
-  // ensaio do admin) nada tranca; a equipe recebe a opção desligada do members.
+  // Só a parte ativa controla o aviso, mesmo quando o editor continua montado entre partes.
   const videoGate = videoGateFor({
     blocks: ativos.map((b) => ({ ...paraSplit(b), blockRevision: b.blockRevision })),
     learningProgress: player?.learningProgress ?? lesson.learningProgress,
     localWatched,
     enabled: lesson.videoBeforeActivity === true && player !== null,
+    includeEditors: lesson.videoBeforeEditors === true,
     sectionCompleted:
       lesson.completed ||
       state?.sections.some((s) => s.id === section.id && s.status === 'completed') === true,

@@ -84,17 +84,39 @@ describe('Vídeo antes da atividade — a opção do curso', () => {
 })
 
 describe('Vídeo antes da atividade — o que chega à aula', () => {
-  function lessonWithFlag(flag: boolean) {
+  function lessonWithFlag(flag: boolean, band: 'faisca' | 'explorador' | null = null) {
     const built = buildApp()
     const seeded = seedSampleCourse(built.courses, 'curso-guiado', 'published', 'kids')
     const course = built.courses.courses.find((c) => c.slug === seeded.slug)
     if (!course) throw new Error('curso semeado não encontrado')
     course.videoBeforeActivity = flag
+    course.ageBand = band
     grantLifetime(built.entitlements, { userId: STUDENT, courseRef: seeded.slug })
     // A fixture usa a conta como perfil Kids admitido (o acesso ao curso Kids confere o registro).
     built.kidsJourneySnapshots.owners.set(STUDENT, STUDENT)
     return { ...built, ...seeded }
   }
+
+  test('só o curso do Faísca com a opção ligada pede vídeo antes dos editores', async () => {
+    for (const [band, flag, expected] of [
+      ['faisca', true, true],
+      ['faisca', false, false],
+      ['explorador', true, false],
+    ] as const) {
+      const {
+        app,
+        slug,
+        lessonIds: [lesson1],
+      } = lessonWithFlag(flag, band)
+      const path = `/members/courses/${slug}/lessons/${lesson1}`
+      const response = await get(app, path, student)
+      expect(response.status).toBe(200)
+      expect((await readJson(response)).videoBeforeEditors === true).toBe(expected)
+      const preview = await get(app, path, { ...staff, 'x-consumer-id': 'admin-bff' })
+      expect(preview.status).toBe(200)
+      expect((await readJson(preview)).videoBeforeEditors === true).toBe(false)
+    }
+  })
 
   test('o aluno recebe a opção ligada', async () => {
     const {
