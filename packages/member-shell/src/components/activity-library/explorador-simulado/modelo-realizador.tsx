@@ -5,9 +5,13 @@ import type {
   ActivityEstimateBand,
   ActivitySkipReason,
 } from '@sistemazero/core/activity-interactions'
-import type { AssessmentShareLinkLevel } from '@sistemazero/core/activity-learning'
+import {
+  ASSESSMENT_PLAN_DEFAULT,
+  ASSESSMENT_PLAN_FINANCE_GOAL,
+  type AssessmentShareLinkLevel,
+} from '@sistemazero/core/activity-learning'
 import { type Correcao, type Questao, quantasAlternativas, type Simulado } from './modelo'
-import type { Meta } from './modelo-arquiteto-telas'
+import { METAS, METAS_DE_FINANCAS, type Meta } from './modelo-arquiteto-telas'
 import {
   CARTOES_COM_CONSULTA,
   ehDeComputacao,
@@ -353,10 +357,25 @@ export function leituraDasPartes(questao: Questao): string[] {
 
 /** As metas do Realizador: sem meta (o padrão), 30 ou 45 minutos por trecho. */
 export const METAS_DO_REALIZADOR: readonly Meta[] = [0, 30, 45]
+/** A prova de Educação financeira (a mesma do Arquiteto ao Realizador). */
+export const ehDeFinancas = (simulado: Readonly<{ titulo: string }>) =>
+  simulado.titulo === 'Simulado de educação financeira'
+/** As metas que a prova oferece e a de quem ainda não escolheu. */
+export function metasDaProva(
+  prova: Readonly<{ realizador: boolean; financas: boolean }>,
+): Readonly<{ metas: readonly Meta[]; padrao: Meta }> {
+  if (prova.realizador)
+    return { metas: prova.financas ? [0, ...METAS_DE_FINANCAS] : METAS_DO_REALIZADOR, padrao: 0 }
+  return prova.financas
+    ? { metas: METAS_DE_FINANCAS, padrao: ASSESSMENT_PLAN_FINANCE_GOAL }
+    : { metas: METAS, padrao: ASSESSMENT_PLAN_DEFAULT.goalMinutes }
+}
 export const rotuloDaMeta = (meta: Meta) => (meta ? `${meta} min` : 'Sem meta')
-/** A meta lida do servidor, na régua do Realizador (fora dela, sem meta). */
-export const metaDoRealizador = (meta: number | null | undefined): Meta =>
-  meta === 30 || meta === 45 ? meta : 0
+/** A meta lida do servidor, na régua da prova (fora dela, a de quem ainda não escolheu). */
+export const metaNaProva = (
+  { metas, padrao }: ReturnType<typeof metasDaProva>,
+  meta: number | null | undefined,
+): Meta => metas.find((m) => m === meta) ?? padrao
 export const falaDaMeta = (meta: Meta) =>
   meta ? `Meta de ${meta} minutos por trecho.` : 'Sem meta de tempo: o tempo é seu.'
 export const falaDoTempoDoRealizador = (ligado: boolean) =>

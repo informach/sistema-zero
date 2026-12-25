@@ -39,8 +39,10 @@ import {
 
 export type Estrategia = 'order' | 'two_passes'
 /** A meta por trecho; `0` = sem meta (só no Realizador, o padrão dele). */
-export type Meta = 0 | 30 | 38 | 45
+export type Meta = 0 | 20 | 25 | 30 | 38 | 45
 export const METAS: readonly Meta[] = [30, 38, 45]
+/** Educação financeira: 100 minutos em quatro trechos dão 25 por trecho. */
+export const METAS_DE_FINANCAS: readonly Meta[] = [20, 25, 30]
 
 /** As estratégias da abertura, na ordem do protótipo: o nome e a explicação. */
 export function estrategiasDaProva(

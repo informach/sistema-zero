@@ -321,8 +321,11 @@ function lessonOfSkill(skillKey: string | null | undefined): number | null {
  */
 export const ASSESSMENT_PLAN_STRATEGIES = ['order', 'two_passes'] as const
 /** A meta por trecho; `0` = sem meta (só no Realizador, o padrão dele: o tempo não entra no
- * resultado). Quem confere a faixa é o serviço. */
-export const ASSESSMENT_PLAN_GOALS = [0, 30, 38, 45] as const
+ * resultado). Quem confere a faixa é o serviço. 20 e 25 são da prova de Educação financeira, que
+ * leva 100 minutos em quatro trechos. */
+export const ASSESSMENT_PLAN_GOALS = [0, 20, 25, 30, 38, 45] as const
+/** A meta de quem ainda não escolheu na prova de Educação financeira (100 minutos em 4 trechos). */
+export const ASSESSMENT_PLAN_FINANCE_GOAL = 25
 /**
  * O que o adulto vê (Visionário, o acompanhamento combinado): só que fez a prova (`done`), os
  * acertos e o tempo (`scores`, o padrão) ou também o processo (`process`).
@@ -330,7 +333,7 @@ export const ASSESSMENT_PLAN_GOALS = [0, 30, 38, 45] as const
 export const ASSESSMENT_SHARE_LEVELS = ['done', 'scores', 'process'] as const
 export type AssessmentShareLevel = (typeof ASSESSMENT_SHARE_LEVELS)[number]
 const planStrategy = z.enum(ASSESSMENT_PLAN_STRATEGIES)
-const planGoal = z.union([z.literal(0), z.literal(30), z.literal(38), z.literal(45)])
+const planGoal = z.literal(ASSESSMENT_PLAN_GOALS)
 /** A calculadora na prova olímpica do Realizador: ligada (o padrão) ou "como na OBMEP" (`off`). */
 export const ASSESSMENT_PLAN_CALCULATOR = ['on', 'off'] as const
 export type AssessmentPlanCalculator = (typeof ASSESSMENT_PLAN_CALCULATOR)[number]

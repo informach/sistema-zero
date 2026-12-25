@@ -88,6 +88,7 @@ import {
   CRITERIOS_DO_REALIZADOR,
   calculadoraEConsulta,
   type EscolhaDaCalculadora,
+  ehDeFinancas,
   ehProvaOlimpica,
   escoposDoDiaDoRealizador,
   falaDaConsulta,
@@ -100,8 +101,8 @@ import {
   jogoDaAulaDoRealizador,
   leituraDasPartes,
   lembreteDaSegundaVoltaDoRealizador,
-  METAS_DO_REALIZADOR,
-  metaDoRealizador,
+  metaNaProva,
+  metasDaProva,
   nomeDaConsulta,
   PLANO_NA_FICHA_DO_REALIZADOR,
   rotuloDoTreinoDoRealizador,
@@ -426,11 +427,11 @@ const modoInicial = (e: Explicacao | null | undefined): ModoDaExplicacao =>
       : 'escrever'
 
 /** O plano da prova: o do servidor (lido uma vez) e o que a criança escolhe na tela. */
-function usePlanoDaProva(api: PlanoDoSimulado | undefined, realizador = false) {
-  // O Realizador começa sem meta e lê a meta na régua dele (sem meta, 30 ou 45).
+function usePlanoDaProva(api: PlanoDoSimulado | undefined, regua: ReturnType<typeof metasDaProva>) {
+  // Cada prova tem as suas metas: a lida do servidor só vale se estiver entre elas.
   const [plano, setPlano] = useState<PlanoNaTela>({
     strategy: ASSESSMENT_PLAN_DEFAULT.strategy,
-    goalMinutes: realizador ? 0 : ASSESSMENT_PLAN_DEFAULT.goalMinutes,
+    goalMinutes: regua.padrao,
     shareProcess: ASSESSMENT_PLAN_DEFAULT.shareProcess,
     shareLevel: ASSESSMENT_PLAN_DEFAULT.shareLevel,
     todaySections: ASSESSMENT_PLAN_DEFAULT.todaySections,
@@ -460,9 +461,7 @@ function usePlanoDaProva(api: PlanoDoSimulado | undefined, realizador = false) {
           strategy: mexeu.current.has('strategy') ? antes.strategy : lido.strategy,
           goalMinutes: mexeu.current.has('goalMinutes')
             ? antes.goalMinutes
-            : realizador
-              ? metaDoRealizador(lido.goalMinutes)
-              : lido.goalMinutes,
+            : metaNaProva(regua, lido.goalMinutes),
           shareProcess: mexeu.current.has('shareProcess') ? antes.shareProcess : lido.shareProcess,
           shareLevel: mexeu.current.has('shareLevel')
             ? antes.shareLevel
@@ -481,7 +480,7 @@ function usePlanoDaProva(api: PlanoDoSimulado | undefined, realizador = false) {
     return () => {
       vivo = false
     }
-  }, [api, realizador])
+  }, [api, regua])
   /**
    * Muda o plano na tela e grava. Falha de rede: a estratégia, a meta e o plano do dia ficam só na
    * tela; o "Mostrar ao adulto" (e, no Visionário, o nível) volta ao que era, com um aviso curto.
@@ -544,7 +543,7 @@ export function PlayerDoArquiteto({
     () => (realizador ? simuladoSemQuebra(simuladoDoConteudo) : simuladoDoConteudo),
     [realizador, simuladoDoConteudo],
   )
-  const educacaoFinanceira = simulado.titulo === 'Simulado de educação financeira'
+  const educacaoFinanceira = ehDeFinancas(simulado)
   /** A prova de Computação: sem conta, sem calculadora, sem meta de tempo e com a consulta dela. */
   const computacao = ehDeComputacao(simulado)
   const olimpica = realizador && ehProvaOlimpica(simulado)
@@ -564,7 +563,11 @@ export function PlayerDoArquiteto({
     )
     return realizador ? { ...doArquiteto, tempo: falaDoTempoDoRealizador } : doArquiteto
   }, [unidades, daUnidade, simulado, realizador])
-  const doPlano = usePlanoDaProva(planoApi, realizador)
+  const regua = useMemo(
+    () => metasDaProva({ realizador, financas: educacaoFinanceira }),
+    [realizador, educacaoFinanceira],
+  )
+  const doPlano = usePlanoDaProva(planoApi, regua)
   const { plano } = doPlano
   const estado = useSimulado({
     ...props,
@@ -945,8 +948,8 @@ export function PlayerDoArquiteto({
     ...(computacao
       ? { metas: [] }
       : realizador
-        ? { metas: METAS_DO_REALIZADOR, tituloDaMeta: 'Meta de tempo por trecho (opcional)' }
-        : {}),
+        ? { metas: regua.metas, tituloDaMeta: 'Meta de tempo por trecho (opcional)' }
+        : { metas: regua.metas }),
     extra:
       hojeEuFaco || escolhaDaCalculadora ? (
         <>
@@ -1504,7 +1507,7 @@ export function PlayerDoArquiteto({
         respire={respire}
         meta={meta}
         onMeta={escolhasDoPlano.onMeta}
-        metas={computacao ? [] : realizador ? METAS_DO_REALIZADOR : undefined}
+        metas={computacao ? [] : regua.metas}
         tempo={tempo}
         onContinuar={() => estado.irQuestao(q + 1)}
         onPlano={estado.irRevisar}
@@ -1961,7 +1964,7 @@ export function AberturaDoArquiteto({
               ? questoesDoTrecho(unidades, t)
               : realizador
                 ? 'sem meta'
-                : `meta ${ASSESSMENT_PLAN_DEFAULT.goalMinutes} min`,
+                : `meta ${metasDaProva({ realizador, financas: ehDeFinancas(simulado) }).padrao} min`,
             atual: false,
             unidades: unidades.flatMap((u, k) => (u.trecho === t ? [k] : [])),
           }))}

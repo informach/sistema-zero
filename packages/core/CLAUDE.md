@@ -296,7 +296,8 @@ Estúdio ficam para depois. Teste: `tests/guardian-studio-games.test.ts`.
 - Investigue: `linear-vs-linear` (dois planos fixo + por unidade, `money`), `thousands: 'dot'`
   (milhar com ponto) e `compound-doubling` com `params.ruleOf` 70 (padrão, o Visionário) ou 72.
 - Plano: `ASSESSMENT_PLAN_GOALS` ganhou `0` (sem meta; o members só aceita no Realizador) e
-  `calculator` (`on|off|null`, a olímpica).
+  `calculator` (`on|off|null`, a olímpica). `20` e `25` (0351) são da prova de Educação financeira,
+  de 100 minutos em quatro trechos; as metas de cada prova saem de `metasDaProva` (member-shell).
 - Relatório: `activityAssessmentReport({ audience })` só muda o Realizador: `owner` (tudo),
   `link-scores`/`link-process` (o recorte do link, `shareLevel` scores/process) e `guardian` ou
   ausente (só a entrega, `done`). Sem tempo por questão nem Ouvir em nenhum.

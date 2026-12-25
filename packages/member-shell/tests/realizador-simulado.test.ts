@@ -15,7 +15,8 @@ import {
   escoposDoDiaDoRealizador,
   leituraDasPartes,
   lembreteDaSegundaVoltaDoRealizador,
-  metaDoRealizador,
+  metaNaProva,
+  metasDaProva,
   rotuloDoTreinoDoRealizador,
   semQuebra,
   simuladoSemQuebra,
@@ -155,8 +156,22 @@ test('os textos: abertura, meta, prova olímpica, dicas, quem vê o resumo, cons
     'A prova toda',
     '1 trecho hoje',
   ])
-  expect(metaDoRealizador(38)).toBe(0)
-  expect(metaDoRealizador(45)).toBe(45)
+  const doRealizador = metasDaProva({ realizador: true, financas: false })
+  expect(metaNaProva(doRealizador, 38)).toBe(0)
+  expect(metaNaProva(doRealizador, 45)).toBe(45)
+  // A prova de Educação financeira leva 100 minutos em quatro trechos.
+  const deFinancas = metasDaProva({ realizador: false, financas: true })
+  expect(deFinancas).toEqual({ metas: [20, 25, 30], padrao: 25 })
+  expect(metaNaProva(deFinancas, 38)).toBe(25)
+  expect(metaNaProva(deFinancas, 20)).toBe(20)
+  expect(metasDaProva({ realizador: true, financas: true })).toEqual({
+    metas: [0, 20, 25, 30],
+    padrao: 0,
+  })
+  expect(metasDaProva({ realizador: false, financas: false })).toEqual({
+    metas: [30, 38, 45],
+    padrao: 38,
+  })
   expect(ehProvaOlimpica(simulado)).toBe(false)
   expect(ehProvaOlimpica({ ...simulado, titulo: 'Prova olímpica · OBMEP 3 · 1ª fase' })).toBe(true)
   expect(lembreteDaSegundaVoltaDoRealizador('start', false)).toEqual({
