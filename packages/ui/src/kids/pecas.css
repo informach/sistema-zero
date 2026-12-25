@@ -5738,6 +5738,8 @@
     margin-inline-start: auto;
   }
   .kz-painel__pe {
+    display: grid;
+    gap: calc(var(--fx-vao) * 0.6);
     margin-top: auto;
   }
   .kz-opcoes {

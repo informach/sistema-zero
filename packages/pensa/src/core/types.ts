@@ -177,6 +177,8 @@ export interface PensaHostChromeBack {
 export interface PensaHostChrome {
   menu: PensaHostChromeMenu | null
   back: PensaHostChromeBack | null
+  /** "Me ajuda", na barra do quadro aberto: abre ao lado, sem sair dele. */
+  askHelp?: { label: string; href: string; onNavigate?: () => void; open?: boolean } | null
   /**
    * A moldura do Família (lote D do Pensa do Família): as quatro ferramentas com nome, coleção e
    * ação, da fonte única `familia/src/lib/criar.ts`. O quadro adulto lê o seletor daqui; sem ela
