@@ -7,7 +7,7 @@ import { botao, depois, esperar, percorrerTelas, tocar } from './fixtures/percor
  * diário, os certificados, o ranking, o personagem e o quarto. Confere o de sempre (`fixtures/percorrer-telas.mjs`) e, com
  * `--fotos`, guarda tudo em `.cache/fase1-familias/espaco/`.
  */
-const mudarNome = depois(tocar(/mudar .*nome/i), (p) => p.getByRole('dialog').waitFor())
+const mudarNome = depois(tocar(/^(mudar )?meu nome$/i), (p) => p.getByRole('dialog').waitFor())
 
 const CERTIFICADOS = [
   ['certificados', 'cheia', 'Certificados', esperar('O robô explorador')],

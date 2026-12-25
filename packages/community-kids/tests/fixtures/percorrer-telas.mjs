@@ -5,16 +5,21 @@ import { join } from 'node:path'
 export const LARGURAS = [1280, 768, 390]
 
 const argumento = (nome) => process.argv.find((a) => a.startsWith(`--${nome}=`))?.split('=')[1]
+/** Um ou vários, separados por vírgula; sem o argumento, todos servem. */
+const serve = (nome) => {
+  const pedidos = argumento(nome)?.split(',')
+  return (valor) => !pedidos || pedidos.includes(valor)
+}
 
 /**
- * `--faixa=faisca` roda só uma faixa, `--so=clube` só uma tela, `--nome=ClubeNova` só uma foto, e
- * `--fotos` guarda tudo.
+ * `--faixa=faisca` roda só uma faixa, `--so=clube` só uma tela, `--nome=ClubeNova` só uma foto (os três
+ * aceitam uma lista com vírgulas), e `--fotos` guarda tudo.
  */
 export const pedido = {
   fotos: process.argv.includes('--fotos'),
-  faixa: argumento('faixa'),
-  so: argumento('so'),
-  nome: argumento('nome'),
+  faixa: serve('faixa'),
+  tela: serve('so'),
+  nome: serve('nome'),
 }
 
 export const botao = (p, name) => p.getByRole('button', { name, exact: true })
@@ -78,8 +83,7 @@ export async function percorrerTelas({ page, origin, artifacts }, roteiros) {
   const falhas = []
   page.setDefaultTimeout(8000)
   for (const [faixa, tela, cena, nome, toques] of roteiros) {
-    if (pedido.faixa && faixa !== pedido.faixa) continue
-    if ((pedido.so && tela !== pedido.so) || (pedido.nome && nome !== pedido.nome)) continue
+    if (!pedido.faixa(faixa) || !pedido.tela(tela) || !pedido.nome(nome)) continue
     for (const largura of LARGURAS) {
       try {
         await page.setViewportSize({ width: largura, height: largura < 500 ? 844 : 900 })
