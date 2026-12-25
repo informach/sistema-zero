@@ -12,7 +12,6 @@ import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared
 import type { ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { AvatarConfiguratorClient } from '../../src/components/kids/avatar3d/configurator-client'
-import { Acervo } from '../../src/components/kids/explorador/espaco/acervo'
 import {
   Ajuda,
   AssuntoDaAjuda,
@@ -29,7 +28,6 @@ import { KidsBand } from '../../src/components/kids/kids-band'
 import { AltoDaPagina } from '../../src/components/kids/moldura/alto-da-pagina'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { RoomBuilder } from '../../src/components/kids/room/room-builder'
-import type { CriacaoDoAcervo } from '../../src/lib/acervo-explorador'
 import { CONQUISTA_EXPLORADOR, conquistasDoExplorador } from '../../src/lib/conquistas-explorador'
 
 /** As telas do Meu espaço, da liga, da ajuda e das oficinas do Explorador: `?tela=<nome>`. */
@@ -142,33 +140,6 @@ const medalhas = (ganhas: number) =>
     })) as Parameters<typeof conquistasDoExplorador>[0],
     { comDias: true },
   )
-
-const criacao = (
-  i: number,
-  ferramenta: CriacaoDoAcervo['ferramenta'],
-  titulo: string,
-  capa: string | null,
-): CriacaoDoAcervo => ({
-  chave: `${ferramenta}-${i}`,
-  ferramenta,
-  titulo,
-  capa,
-  href: '/criar',
-  quando: `2026-12-${String(24 - i).padStart(2, '0')}T12:00:00.000Z`,
-})
-const CRIACOES = [
-  criacao(0, 'estudio-completo', 'Gato na praia', '/ilustra/explorador/c-gatopraia.svg'),
-  criacao(1, 'pinta', 'Meu dragão', '/ilustra/explorador/d-dragao.svg'),
-  criacao(2, 'molda', 'Castelo alto', '/ilustra/explorador/m-castelo.svg'),
-  criacao(
-    3,
-    'estudio-completo',
-    'O sapo que pula de pedra em pedra',
-    '/ilustra/explorador/c-sapo.svg',
-  ),
-  criacao(4, 'pinta', 'Nave', '/ilustra/explorador/d-nave.svg'),
-  criacao(5, 'pensa', 'O jogo do foguete', null),
-]
 
 const pessoa = (position: number, xp: number, firstName: string | null, isMe = false) => ({
   position,
@@ -367,22 +338,6 @@ const TELAS: Record<string, () => ReactNode> = {
   ferias: () => dias(true),
   certificados: () => certificados,
   'certificados-vazio': () => certificados,
-  acervo: () => (
-    <Pagina>
-      <AltoDaPagina titulo="Minhas criações" fala={['Minhas criações']} voltar={volta} />
-      <Acervo
-        viewerId={EU}
-        criar="/criar"
-        inicial={{ itens: CRIACOES, cursores: {}, falhou: false }}
-      />
-    </Pagina>
-  ),
-  'acervo-vazio': () => (
-    <Pagina>
-      <AltoDaPagina titulo="Minhas criações" fala={['Minhas criações']} voltar={volta} />
-      <Acervo viewerId={EU} criar="/criar" inicial={{ itens: [], cursores: {}, falhou: false }} />
-    </Pagina>
-  ),
   liga: () => <LigaDoExplorador estado="ok" ranking={RANKING} liga={LIGA} podePublicar />,
   'liga-desligada': () => (
     <LigaDoExplorador estado="desligada" ranking={null} liga={null} podePublicar={false} />

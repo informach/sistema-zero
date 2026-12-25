@@ -1,5 +1,6 @@
 'use client'
 
+import { quandoFoi } from '@sistemazero/member-shell/components/kids'
 import { FlaskConical } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useId, useState } from 'react'
@@ -13,7 +14,6 @@ import {
 } from '@/lib/diario-de-testes'
 import { diarioDaCrianca } from '@/lib/diario-na-conta'
 import { savePlatformPreference } from '@/lib/save-platform-preference'
-import { quandoFoi } from '../construtor/construtor-acervo'
 
 /**
  * O Meu espaço do Inventor (proposta visual de 11/12/2026, prancha P13): o diário de testes da

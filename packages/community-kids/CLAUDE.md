@@ -401,28 +401,26 @@ deles, com `faixa` obrigatória.
 - ⚠️ O Ouvir dos estados só lê frases fixas (vão ao serviço de voz); nunca nome de criação.
 - Testes: `tests/faisca-estados.test.tsx` e `tests/embedded-app-loading.test.tsx`.
 
-## O Criar da Faísca (16/12/2026, guiado pelo guia de perfis pedagógicos)
+## Criar e Minhas criações, nas sete faixas (25/12/2026)
 
-- `/criar` da Faísca tem ramo próprio (`visual === 'faisca'` em `app/(app)/criar/page.tsx`); o
-  ramo `jeitoPequeno` ficou só para o Explorador, igual ao que era. Peças em
-  `components/kids/faisca/faisca-criar.tsx` (`FaiscaCriar`, `FaiscaEscolhas`, `FaiscaContinuar`,
-  `FaiscaMinhasCriacoes`) e `mais-criacoes.tsx` (o "Ver mais criações", com o foco na primeira nova).
-- A ordem: título com Ouvir e Apoios, a fala do Zappy (`kidsPageCopy('faisca').create`, que cita as
-  quatro escolhas), Continuar (a criação mais recente, de qualquer ferramenta, ideias do Pensa
-  inclusas), as escolhas em 2×2 em toda largura (o mesmo desenho do bloco Criar do Início) e Minhas
-  criações (`readCreationsGrid`, o `CriacaoLadrilho` do Início, as ferramentas misturadas).
-- ⚠️ O título de cada escolha é o botão de começar da galeria que ela abre (`FAISCA_ESCOLHA`:
-  Desenhar, Montar, Criar um jogo, Nova ideia). É cópia do `CREATOR_GALLERY_BAND_COPY` do ui
-  (arquivo `'use client'`, que não entra em Server Component); `tests/faisca-criar.test.tsx` confere
-  as duas, a fala do core e a ordem igual à do Início.
-- Estados de cada escolha: `abre`, `adulto` (fora do acesso da conta: o `ChameUmAdulto` com
-  `bloco`, cinza e com cadeado) e `fechada` (consulta falhou: cinza, "Agora não abre"). Ferramenta da
-  próxima faixa não aparece.
-- ⚠️ O Ouvir do topo (`falaDoCriar`) nunca lê o nome das criações: ele vai ao serviço de voz.
-- Minhas criações vazia segue o molde das galerias ("Ainda não tem criação aqui. Escolha uma das
-  quatro e faça a primeira!"); falha mostra o recado e "Tentar de novo". Renomear e apagar ficam nas
-  galerias. Fotos: `tests/faisca-visual-browser.mjs criar` (com `state=start|erro|adulto`).
-- "Minhas criações" também é o título no Início da Faísca, do Explorador e do Arquiteto.
+- Uma tela só, `components/kids/criar/`: `criar.tsx` (a ordem da página), `continuar.tsx`,
+  `escolhas.tsx` (as quatro ferramentas), `minhas-criacoes.tsx`, `todas.tsx` (`/criar/acervo` do
+  Explorador), `por-ferramenta.tsx` (do Visionário em diante e `/criar/acervo` do Construtor ao
+  Arquiteto), `orientacao.tsx`, `oficinas.tsx`. As cores, os verbos e as frases de cada ferramenta
+  ficam em `ferramentas.ts`; a página (`app/(app)/criar/page.tsx`) só lê os dados.
+- **O amarelo é o Continuar** (a criação mais recente que abre). Sem ela, é "Novo projeto" ou "Nova
+  criação"; a Faísca e o Explorador não têm botão de novo: as escolhas já são.
+- O que muda pela faixa: a Faísca e o Explorador escolhem pelo verbo, em blocos grandes; o Construtor e
+  o Inventor veem a situação de cada criação em tabela (o Inventor, com tamanho e hora); o Arquiteto,
+  cartões com filtro; do Visionário em diante, uma parte por ferramenta.
+- Estados de cada escolha: `abre`, `cursos`, `acesso` (some no Construtor e no Inventor), `faixa` (só do
+  Arquiteto em diante) e `falhou`.
+- Renomear, copiar e tirar ficam nas galerias. O nome escrito pela criança é lido pela voz do aparelho
+  (`OuvirTexto`); o Ouvir do alto (`falaDoCriar`) nunca o lê.
+- Prova: `node tests/criar-browser.mjs [--fotos] [--so=criar|todas|ferramentas|porta] [--faixa=…]`, em
+  1440, 768 e 390, com as medidas de `tests/fixtures/conferir-telas.mjs`. Testes: `tests/criar.test.tsx` e
+  `tests/criacoes-da-conta.test.ts`.
+
 ## Recado do adulto no pedido aprovado do Mural (Mesa da família, lote 3, 16/12/2026)
 
 `SeusPedidos` (`components/kids/mural-mostrar-faixas.tsx`) mostra o recado do adulto também no
@@ -3442,59 +3440,26 @@ eram 44/60rem e 40/52rem): 960px de altura numa coluna de metade da tela viravam
 comprido. Quem quer mais espaço usa o "Expandir". A mudança é no member-shell, então **vale também
 no adulto** (como sempre valeu a altura de lá).
 
-## Telas de produto bloqueado (Estúdio/Pinta/Pensa/Molda/Clube/Mural + Comunidade), revistas em 20/10/2026
+## As portas das ferramentas (20/10/2026; uma tela só desde 25/12/2026)
 
-As 6 telas de produto que a CONTA não tem (nunca assinou ou a assinatura acabou),
-`kids-locked-{studio,pinta,pensa,molda,clube,mural}.tsx`, são **wrappers finos** do componente
-compartilhado **`kids-locked-product.tsx`** (`KidsLockedProduct`, Server Component): mascote
-dormindo + título (o nome do produto) + pílula **"Parte da Comunidade"** + prévia (`preview`) + o
-**cartão da Comunidade dos Criadores** na faixa lilás. Cada wrapper passa `product` (a chave de
-`LOCKED_PRODUCTS`), `title`, `intro` e `preview`; os quatro de ferramenta aceitam `opensAt`.
+`components/kids/ferramenta-fechada.tsx` vale para as quatro ferramentas e as sete faixas:
+`FerramentaForaDoAcesso` (a conta não tem), `FerramentaDeOutraFaixa` e `EstudioSemBlocos`. Até o
+Explorador, um recado que convida a mostrar para um adulto; do Construtor em diante, o que tem dentro e
+o caminho da Comunidade. O Mural e o Clube fechados são de `convivio/fechado.tsx`.
 
-- **A promessa antiga era falsa** ("fica tudo liberado" com a assinatura). Na Comunidade as
-  FERRAMENTAS abrem por posto da Jornada; só o Clube e o Mural abrem direto com a assinatura.
-  Copy aprovada: título do cartão "O {Estúdio|Pinta|Pensa|Molda|Clube|Mural} faz parte da
-  Comunidade dos Criadores"; ferramentas: "Na Comunidade, cada posto da Jornada abre ferramentas
-  novas. O Pinta abre no posto Construtor(a). Chame o seu responsável para ver com você como
-  entrar na Comunidade."; Clube: "Com a assinatura, o Clube abre para você conversar com a turma
-  e mostrar as suas criações. …"; Mural: "Com a assinatura, o Mural abre para você publicar e
-  comentar. …". Botão **"Ver com o meu responsável"** (`target="_blank"`). A frase mora em
-  `lockedProductText`, e o pedido ao responsável é o `LOCKED_PRODUCT_ASK`.
-- **Quem volta depois do fim da assinatura e já chegou ao posto** (`journey.earned` cobre a
-  ferramenta, `toolEarnedInJourney` de `lib/tool-opens-at.ts`; as capacidades ficam com a
-  criança): "Você já chegou ao posto Construtor(a). Com a assinatura, o Pinta volta a abrir para
-  você. …" (sem posto conhecido, só a volta). As páginas passam `earned` junto do `opensAt`.
-- **O posto vem da política, nunca digitado:** `toolOpensAtLevel(tool, journey)`
-  (`lib/tool-opens-at.ts`) roda o MESMO `kidsCreativeToolAvailability` do core como se a criança
-  começasse sem capacidades (o real responde `not-included` sem posto para quem não tem o
-  produto), e o nome sai do `levelInfo` (o mesmo "Construtor(a)" do `/criar`). Política pausada,
-  sem horizonte, prévia da equipe ou jornada indisponível → `null`, e a frase do posto sai
-  inteira. As páginas (`/estudio`, `/estudio/pro/[id]`, `/pinta`, `/pensa`, `/molda`) já tinham a
-  gamificação em mãos e passam `<ToolRouteRecado screen={<KidsLockedPinta opensAt={…} />} />`
-  (o `ToolRouteRecado` aceita o componente sem props OU o elemento montado).
+- **Sem promessa falsa:** na Comunidade as ferramentas chegam com a FAIXA, nunca "tudo liberado". A
+  faixa vem de `toolOpensAtBand` (`lib/tool-opens-at.ts`), nunca digitada; sem ela, a frase sai inteira.
+  Quem já tinha a ferramenta (`toolInBand` → `earned`) lê que o que fez continua guardado.
+- As páginas passam `<ToolRouteRecado screen={<FerramentaForaDoAcesso … />} />`: o recado rola na
+  própria caixa, porque essas rotas travam a altura na janela.
 - **Link:** a página de continuidade com UTM, `comunidadeContinuarUrl(origem)` em `lib/links.ts`
   (`…/kids/comunidade-dos-criadores/oferta/continuar?utm_source=plataforma&utm_medium=app&utm_content=<origem>`),
-  aqui `ferramenta-<estudio|pinta|pensa|molda|clube|mural>`. Os outros links da Comunidade usam
-  o mesmo helper com origem própria: `perfis-nao-incluidos` (`ProfilesNotIncluded`),
-  `pais-limite-perfis` (`ProfileAllowanceNote`), `criar-oficinas-ao-vivo` (`/criar`). A constante
-  `COMUNIDADE_OFERTA_URL` (sem UTM) segue como base dos links derivados. Constante nomeada, NÃO
-  env (kids segue sem `FUNNEL_URL` de env).
-- **Guarda:** `tests/copy-produto-bloqueado.test.tsx` reprova "tudo liberado" em qualquer texto
-  de tela do `src/` e trava a pílula, o título, o pedido ao responsável, o botão, o
-  `utm_content=ferramenta-` e o posto vindo da política (seed: Estúdio e Pinta no Construtor(a),
-  Pensa no Inventor(a), Molda no Explorador(a) de Mundos).
-- **Pensa (Canvas "Estados", 20/10/2026):** a prévia virou os três passos que o Pensa faz
-  ("Conte a ideia do jogo, escrevendo ou falando", "Confira o plano que o Zappy monta com você",
-  "Construa uma missão de cada vez no Estúdio, no Pinta e no Molda") em ladrilhos âmbar
-  numerados (`numbered`, opcional no `KidsLockedProduct`; as outras telas seguem com emoji). A
-  antiga prometia "desenhar as telas e o fluxo do jogo". Quem já conquistou lê que os jogos e os
-  planos estão guardados. O posto que falta (`KidsJourneyLockedPensa`) diz "O Pensa abre num
-  próximo posto da Jornada" (`heading`/`detail` opcionais no `KidsJourneyLockedProduct`). O cartão da Comunidade não mudou (sem fluxo de "mostrar para quem cuida da conta").
-- ⚠️ **NÃO usar `KidsLockedProduct` na tela genérica `KidsLockedSpace`** (coringa de qualquer
-  espaço do hub, que pode ser gateado por curso/cargo e não só pela assinatura: o botão prometeria
-  errado); a genérica fica sem CTA. As telas transientes `kids-*-unavailable.tsx` ("tente de
-  novo"), o posto que falta com o produto comprado (`KidsJourneyLocked*`) e a trava de aula
-  `kids-locked-lesson.tsx` são gates diferentes e seguem sem o cartão da Comunidade.
+  aqui `ferramenta-<estudio|pinta|pensa|molda>`. Os outros links da Comunidade usam o mesmo helper com
+  origem própria: `perfis-nao-incluidos` (`ProfilesNotIncluded`), `pais-limite-perfis`
+  (`ProfileAllowanceNote`), `criar-oficinas-ao-vivo` (`/criar`). A constante `COMUNIDADE_OFERTA_URL`
+  (sem UTM) segue como base. Constante nomeada, NÃO env.
+- **Guarda:** `tests/ferramenta-fechada.test.tsx` trava as palavras, o botão e o endereço, e
+  `tests/copy-produto-bloqueado.test.ts` reprova "tudo liberado" em qualquer texto de tela do `src/`.
 
 **Na área dos pais (20/10/2026):**
 
@@ -5068,7 +5033,7 @@ A validação em staging e a promoção para produção estão em `../../docs/pl
   e os trabalhos disponíveis conforme a posse da conta e a Jornada do Criador.
 - Início, cartões, mapa e curso usam a política comum: aulas concluídas e publicação são marcos
   distintos; aulas novas não apagam conquistas. Celebração usa progresso da resposta do servidor.
-- `creator-works.tsx` lista metadados da nuvem e planos; criações somente locais ficam nas galerias.
+- `criar/por-ferramenta.tsx` lista o que está na conta e os planos; criações somente locais ficam nas galerias.
   Retomar Estúdio pelo ID conserva a preferência pelo rascunho local e os conflitos existentes.
 - Molda aceita `?missao=` do Pensa e recebe `PensaMissionHandoff`. `MoldaMissionGuide` vincula criações guardadas a cada parte do jogo e exige guardar/fechar pelo Voltar nativo antes de concluir ou sair. Progresso e entregas são persistidos no servidor; o browser guarda somente preferências visuais.
 - `/responsavel` exige sessão da conta e verificação de responsável. Reusa o dashboard com jornada,
@@ -5260,9 +5225,8 @@ Uma implementação só, em `components/kids/mural/`. A faixa vem de `useFaixa()
   `/recados/me-incomodou`.
 - Prova: a mesma do Mural, com `--so=clube` ou `--so=recados`.
 
-## Criar e as galerias do Explorador (24/12/2026)
+## As galerias do Explorador (24/12/2026)
 
-- `components/kids/explorador/criar.tsx` e `ferramenta-fechada.tsx` (vale para as quatro ferramentas).
 - CSS em `app/explorador-criar.css`, em `@layer components`; figuras em `public/ilustra/explorador/`.
 - `server/voz-do-nome.ts`: o "Falar" do nome segue a escolha da família. Nome de criação só é lido pela voz do
   aparelho; a voz do Zappy, só em frases fixas.

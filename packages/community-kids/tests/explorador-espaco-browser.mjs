@@ -23,8 +23,6 @@ const TELAS = [
   'ferias',
   'certificados',
   'certificados-vazio',
-  'acervo',
-  'acervo-vazio',
   'liga',
   'liga-desligada',
   'ajuda',

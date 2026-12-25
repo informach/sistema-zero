@@ -4,8 +4,10 @@ import {
   learnerTools,
   moldaToolAccessFromTools,
 } from '@sistemazero/member-shell/lib/learner-tools'
-import { KidsBandLockedTool } from '@/components/kids/kids-band-locked-tool'
-import { KidsLockedMolda } from '@/components/kids/kids-locked-molda'
+import {
+  FerramentaDeOutraFaixa,
+  FerramentaForaDoAcesso,
+} from '@/components/kids/ferramenta-fechada'
 import { MoldaClient } from '@/components/kids/molda-client'
 import { FerramentaNaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { ToolRouteRecado } from '@/components/kids/tool-route-recado'
@@ -60,7 +62,11 @@ export default async function MoldaPage() {
     const lockedTools = gam?.status === 200 ? learnerTools(gam.body) : null
     const opensAt = toolOpensAtBand('molda', lockedTools)
     const earned = toolInBand('molda', lockedTools)
-    return <ToolRouteRecado screen={<KidsLockedMolda opensAt={opensAt} earned={earned} />} />
+    return (
+      <ToolRouteRecado
+        screen={<FerramentaForaDoAcesso ferramenta="molda" opensAt={opensAt} earned={earned} />}
+      />
+    )
   }
   if (gam?.status !== 200) return NAO_ABRIU
   // As ferramentas da faixa (Trilhas por faixa, T8); sem a leitura, indisponível.
@@ -69,7 +75,9 @@ export default async function MoldaPage() {
   if (!hasTool(tools, 'molda')) {
     return (
       <ToolRouteRecado
-        screen={<KidsBandLockedTool tool="molda" opensAt={toolOpensAtBand('molda', tools)} />}
+        screen={
+          <FerramentaDeOutraFaixa ferramenta="molda" opensAt={toolOpensAtBand('molda', tools)} />
+        }
       />
     )
   }

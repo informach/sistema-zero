@@ -6,8 +6,10 @@ import {
   pintaAllowToolsFromTools,
 } from '@sistemazero/member-shell/lib/learner-tools'
 import { newDrawingSizeFromGamification } from '@sistemazero/member-shell/lib/pinta-paper-size'
-import { KidsBandLockedTool } from '@/components/kids/kids-band-locked-tool'
-import { KidsLockedPinta } from '@/components/kids/kids-locked-pinta'
+import {
+  FerramentaDeOutraFaixa,
+  FerramentaForaDoAcesso,
+} from '@/components/kids/ferramenta-fechada'
 import { FerramentaNaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { PintaClient } from '@/components/kids/pinta-client'
 import { ToolRouteRecado } from '@/components/kids/tool-route-recado'
@@ -56,7 +58,11 @@ export default async function PintaPage() {
     const lockedTools = gam?.status === 200 ? learnerTools(gam.body) : null
     const opensAt = toolOpensAtBand('pinta', lockedTools)
     const earned = toolInBand('pinta', lockedTools)
-    return <ToolRouteRecado screen={<KidsLockedPinta opensAt={opensAt} earned={earned} />} />
+    return (
+      <ToolRouteRecado
+        screen={<FerramentaForaDoAcesso ferramenta="pinta" opensAt={opensAt} earned={earned} />}
+      />
+    )
   }
   if (gam?.status !== 200) return NAO_ABRIU
   // As ferramentas da faixa (Trilhas por faixa, T8); sem a leitura, indisponível.
@@ -65,7 +71,9 @@ export default async function PintaPage() {
   if (!hasTool(tools, 'pinta')) {
     return (
       <ToolRouteRecado
-        screen={<KidsBandLockedTool tool="pinta" opensAt={toolOpensAtBand('pinta', tools)} />}
+        screen={
+          <FerramentaDeOutraFaixa ferramenta="pinta" opensAt={toolOpensAtBand('pinta', tools)} />
+        }
       />
     )
   }

@@ -3,10 +3,10 @@ import { join } from 'node:path'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 
 /**
- * Criar e as quatro galerias do Explorador no Chromium (24/12/2026): cada tela aparece, as imagens
+ * As quatro galerias do Explorador no Chromium (24/12/2026): cada tela aparece, as imagens
  * existem, nada passa da largura, os botões têm 44 px e há no máximo um botão amarelo. Os toques
  * levam às janelas. `--fotos` guarda cada tela em `.cache/fase1-familias/explorador-criar/`;
- * `--so=criar,porta` roda só essas telas; `--so=EstudioCelular`, só essa foto.
+ * `--so=estudio,pinta` roda só essas telas; `--so=EstudioCelular`, só essa foto.
  */
 const fotos = process.argv.includes('--fotos')
 const so = process.argv
@@ -219,28 +219,6 @@ const ROTEIROS = [
     },
     LARGURAS,
   ],
-  ['criar', 'cheia', 'Criar', null, LARGURAS],
-  ['criar', 'vazia', 'CriarPrimeira', null, LARGURAS],
-  ['criar', 'fechada', 'CriarFechada', null, LARGURAS],
-  ['criar', 'falha', 'CriarFalha'],
-  ['criar', 'algumas', 'CriarAlgumas'],
-  [
-    'criar',
-    'cheia',
-    'CriarOpcoes',
-    async (p) => p.locator('article button').nth(1).click(),
-    LARGURAS,
-  ],
-  ['porta', 'fechada', 'FerramentaFechada', null, LARGURAS],
-  [
-    'porta',
-    'fechada',
-    'FerramentaMostrar',
-    async (p) => botao(p, 'Mostrar para um adulto').click(),
-  ],
-  ['porta', 'guardada', 'FerramentaGuardada'],
-  ['porta', 'faixa', 'FerramentaFaixa', null, LARGURAS],
-  ['porta', 'semblocos', 'EstudioSemBlocos'],
   ['pensa', 'cheia', 'Pensa', async (p) => p.locator('.xg-cena').first().waitFor(), LARGURAS],
   ['pensa', 'vazia', 'PensaVazio', null, LARGURAS],
   ['pensa', 'falha', 'PensaFalha'],

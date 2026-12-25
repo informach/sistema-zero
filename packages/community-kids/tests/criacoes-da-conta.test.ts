@@ -1,58 +1,9 @@
-import { afterEach, expect, test } from 'bun:test'
-import { cleanup, fireEvent, render } from '@testing-library/react'
-import {
-  ConstrutorAcervo,
-  quandoComHora,
-  quandoFoi,
-  tamanhoLegivel,
-} from '../src/components/kids/construtor/construtor-acervo'
+import { expect, test } from 'bun:test'
 import { acervoPublicados } from '../src/lib/acervo-marcas'
-import { readCreationArchive } from '../src/lib/home-data-read'
+import { readCreationArchive, readCreationsGrid } from '../src/lib/home-data-read'
 
-afterEach(cleanup)
-
-const criacao = (
-  title: string,
-  tool: 'estudio-completo' | 'pinta' | 'pensa',
-  updatedAt: string,
-) => ({
-  kind: 'creation' as const,
-  title,
-  href: `/abrir/${title}`,
-  description: '',
-  coverImageUrl: null,
-  updatedAt,
-  tool,
-})
-
-test('quando foi: hoje, ontem, o dia da semana e depois a data', () => {
-  const agora = new Date(2026, 11, 11, 15)
-  expect(quandoFoi(new Date(2026, 11, 11, 9).toISOString(), agora)).toBe('hoje')
-  expect(quandoFoi(new Date(2026, 11, 10, 22).toISOString(), agora)).toBe('ontem')
-  expect(quandoFoi(new Date(2026, 11, 7, 10).toISOString(), agora)).toBe('segunda')
-  expect(quandoFoi(new Date(2026, 10, 20).toISOString(), agora)).toContain('20')
-  expect(quandoFoi('não é data', agora)).toBe('')
-})
-
-test('o acervo numa lista só, com os filtros das ferramentas que têm criação', () => {
-  const view = render(
-    <ConstrutorAcervo
-      completo
-      criacoes={[
-        criacao('Coleta na floresta', 'estudio-completo', '2026-12-11T10:00:00Z'),
-        criacao('Herói em 4 quadros', 'pinta', '2026-12-10T10:00:00Z'),
-      ]}
-    />,
-  )
-  expect(view.getAllByRole('listitem')).toHaveLength(2)
-  expect(view.getByRole('button', { name: 'Tudo' }).getAttribute('aria-pressed')).toBe('true')
-  expect(view.queryByRole('button', { name: 'Molda' }) === null).toBe(true)
-  fireEvent.click(view.getByRole('button', { name: 'Pinta' }))
-  expect(view.getAllByRole('listitem')).toHaveLength(1)
-  expect(view.getByRole('link', { name: 'Abrir Herói em 4 quadros' }).getAttribute('href')).toBe(
-    '/abrir/Herói em 4 quadros',
-  )
-})
+/** As criações que estão na conta, das quatro ferramentas, como o Início e o Criar as leem. */
+const QUADRO = 'data:image/svg+xml,%3Csvg%2F%3E'
 
 test('o leitor junta as ferramentas da mais nova para a mais antiga', async () => {
   const pagina = (name: string, itemUpdatedAt: string) => ({
@@ -76,33 +27,6 @@ test('o leitor junta as ferramentas da mais nova para a mais antiga', async () =
   expect(acervo.items.map((item) => item.title)).toEqual(['desenho', 'ponte', 'jogo'])
   expect(acervo.items.find((item) => item.title === 'ponte')?.href).toBe('/criar#acervo')
   expect(acervo.complete).toBe(true)
-})
-
-test('Inventor: o formato de cada criação e quando mudou com a hora', () => {
-  const agora = new Date(2026, 11, 11, 15)
-  expect(quandoComHora(new Date(2026, 11, 10, 19, 40).toISOString(), agora)).toBe('ontem às 19h40')
-  expect(quandoComHora('não é data', agora)).toBe('')
-  const view = render(
-    <ConstrutorAcervo
-      completo
-      inventor
-      criacoes={[
-        {
-          ...criacao('Estação Órbita', 'estudio-completo', '2026-12-11T10:00:00Z'),
-          bytes: 123_456,
-        },
-        criacao('Plano', 'pensa', '2026-12-10T10:00:00Z'),
-      ]}
-    />,
-  )
-  expect(view.getByText(/Projeto do Estúdio · editável · 123 KB/)).toBeTruthy()
-  // O Pensa não manda tamanho: nada é inventado.
-  expect(view.getByText(/Quadro do Pensa · editável/).textContent?.includes('KB')).toBe(false)
-  expect(tamanhoLegivel(800)).toBe('800 B')
-  expect(tamanhoLegivel(1_400_000)).toBe('1,4 MB')
-  expect(
-    view.getByRole('link', { name: 'Abrir Estação Órbita' }).className.includes('fx-botao--in'),
-  ).toBe(true)
 })
 
 test('os selos vêm em duas leituras em lote: Publicado no Estúdio e Imagem no Pinta', async () => {
@@ -204,27 +128,24 @@ test('só o post no ar vira "Publicado"; resposta torta não inventa selo', () =
   expect(() => acervoPublicados({ itens: [] }, url)).toThrow()
 })
 
-test('a lista mostra Publicado com o Ver do post e Imagem com o formato', () => {
-  const view = render(
-    <ConstrutorAcervo
-      completo
-      criacoes={[
-        {
-          ...criacao('Coleta na floresta', 'estudio-completo', '2026-12-11T10:00:00Z'),
-          publicado: { href: '/mural-dos-criadores?thread=t1' },
-        },
-        {
-          ...criacao('Herói em 4 quadros', 'pinta', '2026-12-10T10:00:00Z'),
-          imagem: { formato: 'png', exportadoEm: '2026-12-10T12:00:00Z' },
-        },
-        criacao('Plano', 'pensa', '2026-12-09T10:00:00Z'),
-      ]}
-    />,
-  )
-  expect(view.getAllByText('Publicado')).toHaveLength(1)
-  expect(
-    view.getByRole('link', { name: 'Ver Coleta na floresta no Mural' }).getAttribute('href'),
-  ).toBe('/mural-dos-criadores?thread=t1')
-  expect(view.getByText(/PNG baixada/).textContent).toContain('PNG')
-  expect(view.queryAllByRole('link', { name: /^Ver / })).toHaveLength(1)
+test('o quadro do Pensa chega ao Início e às listas com a miniatura desenhada', async () => {
+  const read = (async (path: string) => {
+    if (path === '/members/pensa/boards')
+      return {
+        status: 200,
+        body: [
+          {
+            id: '00000000-0000-4000-8000-000000000001',
+            title: 'Castelo',
+            revision: 2,
+            updatedAt: '2026-12-12T10:00:00.000Z',
+            thumb: QUADRO,
+          },
+        ],
+      }
+    return { status: 503, body: null }
+  }) as unknown as Parameters<typeof readCreationsGrid>[0]['read']
+  const grade = await readCreationsGrid({ read, editable: () => true })
+  const quadro = grade.items.find((item) => item.tool === 'pensa')
+  expect(quadro?.coverImageUrl).toBe(QUADRO)
 })

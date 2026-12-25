@@ -8,14 +8,13 @@ import type { ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { TELAS_DAS_GALERIAS } from './explorador-criar-galerias'
-import { TELAS_DO_CRIAR } from './explorador-criar-paginas'
 
 /**
- * Criar e as quatro galerias do Explorador, sozinhas: `?tela=<criar|estudio|…>&cena=<cheia|vazia|…>`.
+ * As quatro galerias do Explorador, sozinhas: `?tela=<estudio|pinta|…>&cena=<cheia|vazia|…>`.
  * Dados de exemplo; a gravação é a de verdade de cada ferramenta (o armazenamento do navegador).
  */
 const params = new URLSearchParams(location.search)
-const tela = params.get('tela') ?? 'criar'
+const tela = params.get('tela') ?? 'estudio'
 const cena = params.get('cena') ?? 'cheia'
 const VIEWER = '11111111-1111-4111-8111-111111111111'
 const router = {
@@ -29,8 +28,7 @@ const router = {
   prefetch() {},
 }
 
-const ferramenta = tela in TELAS_DAS_GALERIAS
-const montar = ferramenta ? TELAS_DAS_GALERIAS[tela] : TELAS_DO_CRIAR[tela]
+const montar = TELAS_DAS_GALERIAS[tela]
 if (!montar) throw Error(`Tela desconhecida: ${tela}`)
 const conteudo: ReactNode = await montar(cena)
 
@@ -48,29 +46,25 @@ createRoot(root).render(
           <main
             data-sz-pagina
             data-tela={tela}
-            className={`bg-background lg:pl-[17.5rem] ${ferramenta ? 'flex h-dvh flex-col' : 'min-h-dvh'}`}
+            className="flex h-dvh flex-col bg-background lg:pl-[17.5rem]"
           >
-            {ferramenta ? (
-              <CreatorPresentationProvider
-                value={creatorPedagogicalPresentation(
-                  tela === 'estudio' ? 'studio' : (tela as 'pinta' | 'molda' | 'pensa'),
-                  'explorador',
-                )}
+            <CreatorPresentationProvider
+              value={creatorPedagogicalPresentation(
+                tela === 'estudio' ? 'studio' : (tela as 'pinta' | 'molda' | 'pensa'),
+                'explorador',
+              )}
+            >
+              <ExploradorHostDaFerramenta
+                viewerId={VIEWER}
+                enabled
+                voice={false}
+                context="Prova"
+                pinta
+                mural
               >
-                <ExploradorHostDaFerramenta
-                  viewerId={VIEWER}
-                  enabled
-                  voice={false}
-                  context="Prova"
-                  pinta
-                  mural
-                >
-                  <div className="flex min-h-0 flex-1 flex-col">{conteudo}</div>
-                </ExploradorHostDaFerramenta>
-              </CreatorPresentationProvider>
-            ) : (
-              conteudo
-            )}
+                <div className="flex min-h-0 flex-1 flex-col">{conteudo}</div>
+              </ExploradorHostDaFerramenta>
+            </CreatorPresentationProvider>
           </main>
         </PlatformSupports>
       </SearchParamsContext.Provider>

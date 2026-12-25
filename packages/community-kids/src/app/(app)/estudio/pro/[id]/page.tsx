@@ -1,6 +1,6 @@
 import { learnerToolsForSession } from '@sistemazero/member-shell/lib/learner-tools'
 import { redirect } from 'next/navigation'
-import { KidsLockedStudio } from '@/components/kids/kids-locked-studio'
+import { FerramentaForaDoAcesso } from '@/components/kids/ferramenta-fechada'
 import { FerramentaNaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { StudioProClient } from '@/components/kids/studio-pro-client'
 import { ToolRouteRecado } from '@/components/kids/tool-route-recado'
@@ -73,7 +73,11 @@ export default async function EstudioProPage({
   if (!access.allowed && access.code === 'STUDIO_ACCESS_REQUIRED') {
     const opensAt = toolOpensAtBand('estudio-completo', tools)
     const earned = toolInBand('estudio-completo', tools)
-    return <ToolRouteRecado screen={<KidsLockedStudio opensAt={opensAt} earned={earned} />} />
+    return (
+      <ToolRouteRecado
+        screen={<FerramentaForaDoAcesso ferramenta="estudio" opensAt={opensAt} earned={earned} />}
+      />
+    )
   }
   // A página é protegida pelo proxy, mas mantém o redirect defensivo para URL direta.
   if (!access.allowed) redirect('/estudio')

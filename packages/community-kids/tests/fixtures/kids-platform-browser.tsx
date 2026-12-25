@@ -1,10 +1,8 @@
 import { AGE_BAND_DEFINITIONS, AgeBandSchema } from '@sistemazero/core/age-bands'
-import { kidsPageCopy } from '@sistemazero/core/kids-platform'
 import { PecasDoKids } from '@sistemazero/ui/kids'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import { createRoot } from 'react-dom/client'
-import { ArquitetoCriacoes } from '../../src/components/kids/arquiteto/arquiteto-criacoes'
 import {
   ArquitetoAulaTrancada,
   ArquitetoCurso,
@@ -23,7 +21,6 @@ import {
   FaiscaAulaTopo,
   FaiscaRespostaFaixa,
 } from '../../src/components/kids/faisca/faisca-aula'
-import { FaiscaCriar, type FaiscaEscolha } from '../../src/components/kids/faisca/faisca-criar'
 import { FaiscaCursoHeroi } from '../../src/components/kids/faisca/faisca-curso-heroi'
 import { FaiscaEspacoTopo } from '../../src/components/kids/faisca/faisca-espaco'
 import { FaiscaPedacoNaoVeio, FaiscaVazio } from '../../src/components/kids/faisca/faisca-estados'
@@ -66,36 +63,6 @@ import { learningTrack, learningTrackItem, learningTracks } from './learning-tra
 // This fixture does not prove Auth, BFF, database authorization or deployed application readiness.
 // Native anchor navigation retains the fixture persona, which production resolves from its session.
 const params = new URLSearchParams(location.search)
-// O Criar da Faísca: as quatro escolhas (`?state=adulto` põe o Molda fora do acesso da conta) e
-// Minhas criações com as ferramentas misturadas, a ideia do Pensa incluída.
-const criarEscolhas: FaiscaEscolha[] = (
-  [
-    ['pinta', 'Pinta', '/pinta'],
-    ['molda', 'Molda', '/molda'],
-    ['estudio-completo', 'Estúdio', '/estudio'],
-    ['pensa', 'Pensa', '/pensa'],
-  ] as const
-).map(([id, nome, href]) => ({
-  id,
-  frase: `no ${nome}`,
-  estado:
-    id === 'molda' && params.get('state') === 'adulto'
-      ? { tipo: 'adulto' }
-      : { tipo: 'abre', href },
-}))
-const criarCriacoes = [
-  homeCreation,
-  { ...homeCreation, title: 'A festa do gato', href: '/pensa?quadro=1', tool: 'pensa' as const },
-  {
-    ...homeCreation,
-    title: 'O gato e a estrela',
-    href: '/estudio?p=1',
-    tool: 'estudio-completo' as const,
-  },
-  { ...homeCreation, title: 'Torre', href: '/molda?m=1', tool: 'molda' as const },
-  { ...homeCreation, title: 'A casa da vovó', href: '/pinta?d=2' },
-  { ...homeCreation, title: 'Meu foguete', href: '/molda?m=2', tool: 'molda' as const },
-]
 const band = AgeBandSchema.parse(params.get('band') ?? sessionStorage.getItem('visual-band'))
 sessionStorage.setItem('visual-band', band)
 const state = params.get('state') ?? 'start'
@@ -168,25 +135,6 @@ function Fixture() {
                       />
                     ) : location.pathname === '/estados' ? (
                       <EstadosFixture state={state} />
-                    ) : location.pathname === '/criar' && band === 'arquiteto' ? (
-                      <ArquitetoCriacoes
-                        criacoes={arqCriacoes}
-                        incompleta={false}
-                        etiquetas={{ '/criacao-3': '3 dúvidas abertas' }}
-                      />
-                    ) : location.pathname === '/criar' ? (
-                      <FaiscaCriar
-                        fala={kidsPageCopy('faisca').create}
-                        escolhas={criarEscolhas}
-                        criacoes={
-                          params.get('state') === 'erro'
-                            ? null
-                            : params.get('state') === 'start'
-                              ? []
-                              : criarCriacoes
-                        }
-                        completo={params.get('state') !== 'erro'}
-                      />
                     ) : location.pathname === '/espaco' ? (
                       <FaiscaEspacoTopo
                         nome="Lia"

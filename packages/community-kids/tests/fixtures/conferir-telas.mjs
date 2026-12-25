@@ -1,0 +1,74 @@
+import assert from 'node:assert/strict'
+import { join } from 'node:path'
+
+/**
+ * Passa por cada tela nas três larguras e confere o que vale para todas: nada passa da largura, as
+ * imagens existem, os botões têm 44 px e há no máximo um botão amarelo. Com uma janela aberta, só ela
+ * conta: a página de trás está coberta. `roteiros`: `{ nome, endereco, toques }`.
+ */
+export async function conferirTelas(
+  { page, origin, artifacts },
+  { roteiros, fotos = false, larguras = [1440, 768, 390], pausa = 250 },
+) {
+  const falhas = []
+  page.setDefaultTimeout(8000)
+  for (const { nome, endereco, toques, amarelos = 1 } of roteiros)
+    for (const largura of larguras) {
+      try {
+        await page.setViewportSize({ width: largura, height: largura < 500 ? 844 : 900 })
+        await page.goto(`${origin}/?${endereco}`)
+        await page.locator('[data-tela] h1').first().waitFor()
+        if (toques) await toques(page)
+        await page.waitForTimeout(pausa)
+        const medida = await page.evaluate(medir)
+        assert.ok(medida.sobra <= 0, `passa ${medida.sobra}px da largura`)
+        assert.equal(medida.passa, null, 'um elemento passa da largura')
+        assert.deepEqual(medida.quebradas, [], 'imagem quebrada')
+        assert.deepEqual(medida.pequenos, [], 'botão com menos de 44 px')
+        assert.ok(medida.amarelos <= amarelos, `${medida.amarelos} botões amarelos`)
+      } catch (error) {
+        const dito = String(error?.message ?? error)
+          .split('\n')
+          .slice(0, 6)
+          .join(' ')
+        falhas.push(`${nome}/${largura}: ${dito}`)
+      }
+      if (fotos)
+        await page.screenshot({
+          path: join(artifacts, `${nome}-${largura}.png`),
+          fullPage: (await page.locator('[role="dialog"], dialog[open]').count()) === 0,
+        })
+    }
+  assert.deepEqual(falhas, [])
+}
+
+/** Roda dentro da página. */
+function medir() {
+  const janelas = [...document.querySelectorAll('[role="dialog"], dialog[open]')]
+  const caixa = janelas.at(-1) ?? document.querySelector('[data-tela]')
+  const visivel = (el) => {
+    const r = el.getBoundingClientRect()
+    return (
+      r.width > 0 && r.height > 0 && !el.closest('.sr-only, .kz-so-leitor, [aria-hidden="true"]')
+    )
+  }
+  const nomeDe = (el) =>
+    `${el.tagName} ${(el.getAttribute('aria-label') ?? el.textContent).slice(0, 40)}`
+  const passa = [...caixa.querySelectorAll('*')]
+    .filter(visivel)
+    .find((el) => !el.closest('svg') && el.getBoundingClientRect().right > innerWidth + 1)
+  return {
+    sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    passa: passa ? nomeDe(passa) : null,
+    quebradas: [...document.images]
+      .filter((i) => i.complete && i.naturalWidth === 0)
+      .map((i) => i.src),
+    pequenos: [...caixa.querySelectorAll('button, a, select')]
+      .filter(visivel)
+      .filter((el) => el.getBoundingClientRect().height < 43.5)
+      .map(nomeDe),
+    amarelos: [...caixa.querySelectorAll('.kz-botao')].filter(
+      (el) => visivel(el) && getComputedStyle(el).backgroundColor === 'rgb(255, 191, 46)',
+    ).length,
+  }
+}

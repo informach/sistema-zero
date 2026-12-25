@@ -16,10 +16,6 @@ const telas = [
   ['inicio-rever', '/?band=faisca&state=review'],
   ['aprender', '/trilhas?band=faisca'],
   ['curso', '/curso?band=faisca'],
-  ['criar', '/criar?band=faisca'],
-  ['criar-primeira-vez', '/criar?band=faisca&state=start'],
-  ['criar-erro', '/criar?band=faisca&state=erro'],
-  ['criar-adulto', '/criar?band=faisca&state=adulto'],
   ['espaco', '/espaco?band=faisca'],
   ['aula-isso', '/aula?band=faisca&state=isso'],
   ['aula-quase', '/aula?band=faisca&state=quase'],
@@ -113,7 +109,7 @@ await runKidsComponentBrowser(
           fullPage: true,
           animations: 'disabled',
         })
-        if (nome === 'criar' && width === 1440) {
+        if (nome === 'espaco' && width === 1440) {
           await page.goto(`${origin}/ajuda?band=faisca`)
           await page.getByRole('button', { name: 'Chamar um adulto' }).click()
           await page.getByRole('dialog').waitFor()

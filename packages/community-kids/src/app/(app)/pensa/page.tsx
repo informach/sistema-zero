@@ -6,7 +6,7 @@ import {
   learnerToolsForSession,
 } from '@sistemazero/member-shell/lib/learner-tools'
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
-import { KidsLockedPensa } from '@/components/kids/kids-locked-pensa'
+import { FerramentaForaDoAcesso } from '@/components/kids/ferramenta-fechada'
 import { FerramentaNaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { PensaClient } from '@/components/kids/pensa-client'
 import { ToolRouteRecado } from '@/components/kids/tool-route-recado'
@@ -52,7 +52,11 @@ export default async function PensaPage({
     const lockedTools = gam?.status === 200 ? learnerTools(gam.body) : null
     const opensAt = toolOpensAtBand('pensa', lockedTools)
     const earned = toolInBand('pensa', lockedTools)
-    return <ToolRouteRecado screen={<KidsLockedPensa opensAt={opensAt} earned={earned} />} />
+    return (
+      <ToolRouteRecado
+        screen={<FerramentaForaDoAcesso ferramenta="pensa" opensAt={opensAt} earned={earned} />}
+      />
+    )
   }
   if (gam?.status !== 200) return NAO_ABRIU
   // As ferramentas da faixa (Trilhas por faixa, T8); sem a leitura, indisponível.
