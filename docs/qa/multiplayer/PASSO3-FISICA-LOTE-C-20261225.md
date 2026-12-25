@@ -61,7 +61,9 @@ triangular; carona por atrito; sem vidas nem forma; contato, abaixo).
 `controller-parity` do Jogo 2D Avançado nos três modos; o teste do plano está em
 `mp35-integration-review.test.ts`). A campanha individual roda no motor real (`playCampaign`, tecla
 → ação, relógio fixo de 60 Hz, dois passos por tick); o kernel roda a aventura compilada da MESMA
-fase na sala local da MP-32 (rede ideal, a vez e a rodada de verdade), com as MESMAS entradas. Mede o
+fase no kernel qualificado, com os frames como a sala local da MP-32 os monta (o tick de abertura e
+a entrada de cada tick; a vez e a rodada de verdade; uma instância do WASM por trecho), com as
+MESMAS entradas. Mede o
 canto do herói em px da fase a cada tick. Tolerância: **1 px**, decidida antes da medida (abaixo de
 um pixel a tela não mostra diferença). Sete trechos, cada um do zero:
 
@@ -127,11 +129,19 @@ chão de uma tela tem de ser o de todas):
 
 ## Arquivos gerados
 
-`gen:multiplayer-bootstrap` regerado aqui com o Bun 1.3.11 (os cinco inícios oficiais mudam: o Core
-do mapa de colisão entra em todos; o do Jogo 2D Avançado também pela fase da aventura).
-`check:pro-engine-copies` e `check:validation-profile` passaram aqui sem diferença. O
-`adapter-support.json` (as entradas do Jogo 2D Avançado ganham a `controller-parity` e o hash do
-módulo da aventura) e o manifesto da MP-53 vão pelo CI (abaixo).
+Todos com o Bun 1.3.11 (a versão do CI), depois do merge da origin/staging:
+
+- `gen:multiplayer-bootstrap`: os cinco inícios oficiais mudam (o Core do mapa de colisão entra em
+  todos; o do Jogo 2D Avançado também pela fase da aventura).
+- `gen:pro-runtime-declarations`: o contrato da porta nativa ganhou a aventura (o CI apontou).
+- `adapter-support.json`: as seis entradas do Jogo 2D (o tipo da aparência ganhou o cenário) e do
+  Jogo 2D Avançado (a `controller-parity` e o módulo da aventura), pelo mesmo harness
+  (`verifyAdapter`, alvo `browser`); os três motores 3D conferidos iguais; os Python como vieram.
+- Manifesto da MP-53 (`release-artifacts.ts --python <CPython 3.14.2> --gravar`): o SDK do navegador
+  mudou com o Core; o hash calculado aqui é o mesmo que o CI calculou. **Colide com o lote B**, que
+  também regrava a mesma linha de `packages/multiplayer-sim/releases/1.0.0.json`: quem juntar depois
+  regera.
+- `check:pro-engine-copies` e `check:validation-profile`: sem diferença.
 
 ## Decisões tomadas pela recomendação
 
@@ -169,4 +179,14 @@ módulo da aventura) e o manifesto da MP-53 vão pelo CI (abaixo).
 
 ## CI
 
-(preenchido abaixo)
+- `qa/multiplayer-passo3c-20261225-a` (`9531d6177e`, run `51838632819`, cancelado no fim e ref
+  apagada): apontou as declarações do Pro (`check:pro-runtime-declarations`), o manifesto da MP-53, um
+  tipo em `game2dAdvancedCampaign.ts` e no teste dele (typecheck e o build do Kids no e2e), a guarda
+  de template do runtime (`mpCampaignDraw` fora da lista) e falta de memória no
+  `mp35-integration-review.test.ts` (a paridade abria cinco instâncias do kernel por trecho; agora uma,
+  e uma medida por modo). Duas falhas que não eram deste lote: `ci-multiplayer` (MP-56, interleavings
+  das salas contra o Postgres, `pg_advisory_xact_lock`) e `ci-banco` (lembretes do curso, Postgres
+  real, tempo esgotado); as duas passaram no run seguinte sem mudança nesses pacotes.
+- `qa/multiplayer-passo3c-20261225-b` (`7b556aeecb`, depois do merge da origin/staging, run
+  `51844831055`): **CI completo verde**, todos os jobs.
+- Ref final: ver o relatório do lote (a ref `-c`, com este recibo).
