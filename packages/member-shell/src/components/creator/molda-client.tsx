@@ -13,7 +13,6 @@ import type {
 import { MOLDA_MAX_READ_VERSION } from '@sistemazero/molda/assets'
 import type { MoldaToolAccess } from '@sistemazero/molda/tools'
 import { PensaMissionLayout } from '@sistemazero/ui/pensa-mission-panel'
-import { RefreshCw } from 'lucide-react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { concluirMolda } from '../../lib/arquipelago-molda'
@@ -34,7 +33,7 @@ import {
 import { createCloudMirroredPintaPersistence } from '../../lib/pinta-cloud-persistence'
 import { pintaHiddenDrawings } from '../../lib/pinta-hidden-drawings'
 import { createStudioGameMarks, MOLDA_MODEL_MARKS_API } from '../../lib/studio-game-marks'
-import { EsperaDaFaixa, NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
+import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import { ComAjudaAoLado, useAjudaAoLado } from './ajuda-ao-lado'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { ExploradorHostDaFerramenta } from './explorador-host'
@@ -42,7 +41,12 @@ import { quietGuardianInbox } from './faisca-tool-host'
 import { useFocusMode } from './focus-mode'
 import { inventorVoiceInput } from './inventor-host'
 import { type MoldaGuidePersistence, MoldaMissionGuide } from './molda-mission-guide'
-import { PensaMissionBlocked } from './pensa-mission-blocked'
+import {
+  enderecoDoPlano,
+  FerramentaNaoAbriu,
+  MissaoDeOutraPessoa,
+  MissaoNaoAbriu,
+} from './nao-abriu'
 import { usePintaAccount } from './pinta-account-scope'
 import { useCreatorPresentationState } from './use-creator-presentation-state'
 import { HostChromeAnnouncer, useHostChrome } from './use-host-chrome'
@@ -505,51 +509,21 @@ export function MoldaClient({
     // invisível em vez de um piscar.
     <div className={EMBEDDED_APP_FRAME}>
       {loadError ? (
-        <NaoAbriuDaFaixa
-          ferramenta="molda"
-          tentarDeNovo={() => void loadMolda()}
-          padrao={
-            <div className="grid flex-1 place-items-center p-6 text-center">
-              <div className="flex max-w-sm flex-col items-center gap-3">
-                <p className="font-semibold">Não consegui carregar o Molda.</p>
-                <button
-                  type="button"
-                  onClick={() => void loadMolda()}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 font-bold text-primary-foreground"
-                >
-                  <RefreshCw className="size-4" /> Tentar de novo
-                </button>
-              </div>
-            </div>
-          }
-        />
+        <FerramentaNaoAbriu ferramenta="molda" tentarDeNovo={() => void loadMolda()} />
       ) : mod === null ? (
         <EmbeddedAppLoadingBody label="Carregando o Molda…" ferramenta="molda" />
       ) : taskId && handoff.status !== 'success' ? (
-        <div className="grid flex-1 place-content-center gap-4 p-6">
-          {handoff.error ? (
-            <p role="status">{handoff.error}</p>
-          ) : (
-            <EsperaDaFaixa ferramenta="pensa" frase="Buscando o Guia do Pensa" />
-          )}
-          {handoff.status === 'error' ? (
-            <button
-              type="button"
-              onClick={handoff.retry}
-              className="min-h-11 rounded-xl border px-4 font-bold"
-            >
-              Tentar novamente
-            </button>
-          ) : null}
-        </div>
+        handoff.status === 'error' ? (
+          <MissaoNaoAbriu motivo={handoff.error} tentarDeNovo={handoff.retry} />
+        ) : (
+          <EsperaDaFaixa ferramenta="pensa" frase="Buscando o seu plano" />
+        )
       ) : handoff.data && !canOpenPensaMission(handoff.data) ? (
         // A missão é de quem programa (ou de outra artista que já começou): sem o guia e sem
         // concluir, com o caminho de volta ao plano.
-        <PensaMissionBlocked
-          reason={handoff.data.availability.message}
-          onBackToPlan={() =>
-            router.push(`/pensa?plano=${encodeURIComponent(handoff.data!.project.id)}`)
-          }
+        <MissaoDeOutraPessoa
+          motivo={handoff.data.availability.message}
+          aoVoltar={() => router.push(enderecoDoPlano(handoff.data?.project.id))}
         />
       ) : (
         <>

@@ -15,7 +15,6 @@ import {
   CreatorPresentationActionsProvider,
   CreatorPresentationProvider,
 } from '@sistemazero/ui/creator-presentation'
-import { RefreshCw } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { enderecoDoPro } from '../../lib/arquipelago-pro-mensagem'
@@ -55,11 +54,19 @@ import { createStudioGameMarks } from '../../lib/studio-game-marks'
 import { authorizeJavaScriptCreation } from '../../lib/studio-javascript-creation'
 import { studioPresentationForTier } from '../../lib/studio-presentation'
 import { ArquipelagoProFrame } from '../arquipelago-pro-frame'
-import { NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
+import { AvisoDeFalha, Botao, EsperaCurta } from '../kids'
 import { ComAjudaAoLado, useAjudaAoLado } from './ajuda-ao-lado'
 import { EMBEDDED_STUDIO_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { ExploradorHostDaFerramenta } from './explorador-host'
-import { PensaMissionBlocked } from './pensa-mission-blocked'
+import {
+  enderecoDoPlano,
+  FerramentaNaoAbriu,
+  JogoEmOutroAparelho,
+  JogoNaoAbriu,
+  MissaoDeOutraPessoa,
+  MissaoNaoAbriu,
+  SemModoPro,
+} from './nao-abriu'
 import { StudioFullEditor } from './studio-full-editor'
 import * as studioGallery from './studio-gallery'
 import { VozDoZappyNoEstudio } from './studio-zappy-voice'
@@ -847,128 +854,35 @@ export function StudioFullClient({
       <VozDoZappyNoEstudio />
       {taskHandoffStatus === 'error' ||
       // Missão de outra pessoa: depois de reler o guia, a tela certa é a da missão bloqueada
-      // (com "Voltar ao plano"), e não o erro da abertura.
+      // (com "Voltar para o plano"), e não o erro da abertura.
       (taskError && !(taskHandoff && !canOpenPensaMission(taskHandoff))) ? (
-        <div className="grid h-full place-items-center p-6 text-center">
-          <div className="flex max-w-sm flex-col items-center gap-3">
-            <p className="font-semibold">{taskHandoffError ?? taskError}</p>
-            <div className="flex flex-wrap justify-center gap-2">
-              <button
-                type="button"
-                // Enquanto o guia é relido, tentar de novo começaria uma abertura que a releitura
-                // derruba no meio (a criança ficava sem tela e sem erro).
-                disabled={taskHandoffStatus === 'loading'}
-                onClick={() => {
-                  setTaskError(null)
-                  openedTaskKeyRef.current = null
-                  if (taskHandoffStatus === 'error') retryTaskHandoff()
-                  else setOpenAttempt((n) => n + 1)
-                }}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 font-bold text-primary-foreground disabled:opacity-60"
-              >
-                <RefreshCw className="size-4" /> Tentar de novo
-              </button>
-              {taskId ? (
-                // A frase costuma mandar voltar ao plano ("a missão saiu do plano"): a saída
-                // precisa estar aqui, e não só o "Tentar de novo" que repete a mesma recusa.
-                <a
-                  href={
-                    handoffProjectId
-                      ? `/pensa?plano=${encodeURIComponent(handoffProjectId)}`
-                      : '/pensa'
-                  }
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-border px-4 font-bold"
-                >
-                  Voltar ao plano
-                </a>
-              ) : null}
-            </div>
-          </div>
-        </div>
+        <MissaoNaoAbriu
+          motivo={taskHandoffError ?? taskError}
+          planoId={handoffProjectId}
+          relendo={taskHandoffStatus === 'loading'}
+          tentarDeNovo={() => {
+            setTaskError(null)
+            openedTaskKeyRef.current = null
+            if (taskHandoffStatus === 'error') retryTaskHandoff()
+            else setOpenAttempt((n) => n + 1)
+          }}
+        />
       ) : taskHandoff && !canOpenPensaMission(taskHandoff) ? (
         // A missão é de outra pessoa da equipe (ou a conta não tem o Estúdio): sem guia, sem
         // concluir, e com o caminho de volta ao plano.
-        <PensaMissionBlocked
-          reason={taskHandoff.availability.message}
-          onBackToPlan={() =>
-            router.push(`/pensa?plano=${encodeURIComponent(taskHandoff.project.id)}`)
-          }
+        <MissaoDeOutraPessoa
+          motivo={taskHandoff.availability.message}
+          aoVoltar={() => router.push(enderecoDoPlano(taskHandoff.project.id))}
         />
       ) : missingTaskProject ? (
-        <div className="grid h-full place-items-center p-6 text-center">
-          <div className="flex max-w-md flex-col items-center gap-3">
-            <h2 className="font-black text-xl">Este projeto não está neste aparelho</h2>
-            <p className="text-muted-foreground">
-              Seu plano e seu progresso continuam guardados. Vamos buscar o jogo salvo na sua conta
-              para continuar.
-            </p>
-            <button
-              type="button"
-              onClick={() => void restoreMissingTaskProject()}
-              className="min-h-11 rounded-full bg-primary px-5 font-bold text-primary-foreground"
-            >
-              Buscar jogo na conta
-            </button>
-            <button
-              type="button"
-              onClick={() => window.location.assign('/pensa')}
-              className="min-h-11 rounded-full border border-border px-5 font-bold"
-            >
-              Voltar ao meu plano
-            </button>
-          </div>
-        </div>
-      ) : loadError ? (
-        <NaoAbriuDaFaixa
-          ferramenta="estudio"
-          tentarDeNovo={() => void loadStudio()}
-          padrao={
-            <div className="grid h-full place-items-center p-6 text-center">
-              <div className="flex max-w-sm flex-col items-center gap-3">
-                <p className="font-semibold">Não consegui carregar o Estúdio.</p>
-                <button
-                  type="button"
-                  onClick={() => void loadStudio()}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 font-bold text-primary-foreground"
-                >
-                  <RefreshCw className="size-4" /> Tentar de novo
-                </button>
-              </div>
-            </div>
-          }
+        <JogoEmOutroAparelho
+          aoBuscar={() => void restoreMissingTaskProject()}
+          aoVoltar={() => window.location.assign(enderecoDoPlano())}
         />
+      ) : loadError ? (
+        <FerramentaNaoAbriu ferramenta="estudio" tentarDeNovo={() => void loadStudio()} />
       ) : openingProject === 'error' ? (
-        <div className="grid h-full place-items-center p-6 text-center">
-          <div className="flex max-w-md flex-col gap-3">
-            <h2 className="sz-display text-xl">Não conseguimos abrir este jogo</h2>
-            <p className="text-sm text-muted-foreground">
-              {openingError ??
-                'Ele pode estar em outro aparelho ou aguardando conexão. Tente novamente ou procure na sua galeria.'}
-            </p>
-            <button
-              type="button"
-              onClick={() => window.location.reload()}
-              className="min-h-11 rounded-full bg-primary px-5 font-bold text-primary-foreground"
-            >
-              Tentar novamente
-            </button>
-            {openingPlanId ? (
-              <a
-                href={`/pensa?plano=${encodeURIComponent(openingPlanId)}`}
-                className="inline-flex min-h-11 items-center justify-center font-bold text-primary"
-              >
-                Voltar ao meu plano
-              </a>
-            ) : (
-              <a
-                href="/estudio"
-                className="inline-flex min-h-11 items-center justify-center font-bold text-primary"
-              >
-                Voltar à galeria
-              </a>
-            )}
-          </div>
-        </div>
+        <JogoNaoAbriu motivo={openingError} planoId={openingPlanId} />
       ) : openingProject === 'loading' ? (
         <EmbeddedAppLoadingBody label="Abrindo seu jogo…" ferramenta="estudio" />
       ) : // Espera do guia da tarefa (deep link do Pensa) e espera do pacote viram
@@ -999,22 +913,20 @@ export function StudioFullClient({
                     <div className="flex h-full min-h-0 flex-col">
                       {pythonCreationVisible &&
                         (freeOptions.loading || freeOptions.error || freeOptions.unavailable) && (
-                          <div
-                            role={freeOptions.error ? 'alert' : 'status'}
-                            className="flex flex-wrap items-center gap-2 px-3 py-2 text-sm"
-                          >
-                            {freeOptions.error ??
-                              (freeOptions.loading
-                                ? 'Consultando ambientes Python…'
-                                : 'Python ainda não está disponível para novos projetos.')}
-                            {freeOptions.error && (
-                              <button
-                                type="button"
-                                className="min-h-10 rounded px-3 font-semibold underline"
-                                onClick={freeOptions.retry}
-                              >
-                                Tentar novamente
-                              </button>
+                          <div className="kz-linha px-(--fx-vao) pt-(--fx-vao)">
+                            {freeOptions.error ? (
+                              <>
+                                <AvisoDeFalha>{freeOptions.error}</AvisoDeFalha>
+                                <Botao papel="denovo" onClick={freeOptions.retry}>
+                                  Tentar de novo
+                                </Botao>
+                              </>
+                            ) : freeOptions.loading ? (
+                              <EsperaCurta>Procurando o Python</EsperaCurta>
+                            ) : (
+                              <p role="status" className="kz-apoio">
+                                Python ainda não está disponível para novos projetos.
+                              </p>
                             )}
                           </div>
                         )}
@@ -1045,19 +957,7 @@ export function StudioFullClient({
                       </div>
                     </div>
                   ) : view.name === 'pro-denied' ? (
-                    <div
-                      role="alert"
-                      className="grid h-full place-content-center gap-4 p-6 text-center"
-                    >
-                      <p>O modo Pro não está disponível nesta conta ou neste dispositivo.</p>
-                      <button
-                        type="button"
-                        onClick={() => setView({ name: 'list' })}
-                        className="rounded-full bg-primary px-5 py-2 font-semibold text-primary-foreground"
-                      >
-                        Voltar à galeria
-                      </button>
-                    </div>
+                    <SemModoPro aoVoltar={() => setView({ name: 'list' })} />
                   ) : view.name === 'pro' ? (
                     // O modo Código por cima do jogo abre a rota isolada num quadro (lacunas, 01/11/2026):
                     // a página do jogo fica sem `unsafe-eval`; o quadro reconcilia a nuvem e, ao sair,

@@ -246,7 +246,7 @@ test('missão de outra pessoa mostra a disponibilidade do servidor e volta ao pl
     expect(await screen.findByText('Essa missão é de quem cuida das artes.')).not.toBeNull()
     expect(screen.queryByTestId('pinta-app')).toBeNull()
     router.push.mockClear()
-    fireEvent.click(screen.getByRole('button', { name: 'Voltar ao plano' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Voltar para o plano' }))
     expect(router.push).toHaveBeenCalledWith(`/pensa?plano=${handoff.project.id}`)
     view.unmount()
   } finally {

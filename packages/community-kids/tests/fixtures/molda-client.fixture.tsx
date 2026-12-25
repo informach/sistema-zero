@@ -250,7 +250,7 @@ test('falha após ligar a biblioteca solta a ponte antes de tentar novamente', a
   const before = paletteBridgeDetaches
   const view = render(<MoldaClient viewerId={null} studioAvailable={false} />)
   try {
-    await screen.findByText('Não consegui carregar o Molda.')
+    await screen.findByText('O Molda não abriu agora')
     expect(paletteBridgeDetaches).toBe(before + 1)
     failMoldaPersistence = false
     fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
@@ -428,7 +428,7 @@ test('missão ocupada mostra a frase autorizada e volta ao plano sem montar o Mo
   ).not.toBeNull()
   expect(screen.queryByTestId('molda-opened')).toBeNull()
   router.push.mockClear()
-  fireEvent.click(screen.getByRole('button', { name: 'Voltar ao plano' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Voltar para o plano' }))
   expect(router.push).toHaveBeenCalledWith(`/pensa?plano=${handoff.project.id}`)
 })
 
