@@ -119,27 +119,20 @@ function recordPorts() {
       },
     })
   }
-  const add = MessagePort.prototype.addEventListener
-  MessagePort.prototype.addEventListener = function (
-    this: MessagePort,
-    type: string,
-    listener: EventListenerOrEventListenerObject | null,
-    options?: boolean | AddEventListenerOptions,
-  ) {
-    if (type === 'message' && listener)
-      add.call(this, 'message', (event) => note('<-', (event as MessageEvent).data), options)
-    return add.call(this, type, listener, options)
-  } as typeof MessagePort.prototype.addEventListener
-  const post = MessagePort.prototype.postMessage
-  MessagePort.prototype.postMessage = function (
-    this: MessagePort,
-    ...args: Parameters<MessagePort['postMessage']>
-  ) {
+  // Sem os tipos do DOM nos argumentos: o registro só repassa o que o quadro pediu.
+  type Loose = (this: MessagePort, ...args: unknown[]) => unknown
+  const add = MessagePort.prototype.addEventListener as unknown as Loose
+  MessagePort.prototype.addEventListener = function (this: MessagePort, ...args: unknown[]) {
+    if (args[0] === 'message' && args[1])
+      add.call(this, 'message', (event: MessageEvent) => note('<-', event.data), args[2])
+    return add.apply(this, args)
+  } as unknown as typeof MessagePort.prototype.addEventListener
+  const post = MessagePort.prototype.postMessage as unknown as Loose
+  MessagePort.prototype.postMessage = function (this: MessagePort, ...args: unknown[]) {
     note('->', args[0])
-    return post.apply(this, args as never)
-  } as typeof MessagePort.prototype.postMessage
+    return post.apply(this, args)
+  } as unknown as typeof MessagePort.prototype.postMessage
 }
-
 const encoder = new TextEncoder()
 const key = (name: string) => {
   const bytes = encoder.encode(name)
