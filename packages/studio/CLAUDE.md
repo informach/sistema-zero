@@ -94,7 +94,7 @@ Recibo: `docs/qa/multiplayer/MP-51-REFERENCIAS-20261224.md`; guia da equipe:
 As telas são as dos canvases das faixas ("Editores"). Quem manda é `usePecasDoKids()`: ligado (community-kids,
 playground com `?faixa=`), o Estúdio usa `@sistemazero/ui/kids`; desligado (Admin, Família, testes), o desenho de
 sempre. A barra do alto é a `BarraDaFaixa` nas sete faixas (`useBarraDoKids()`: Faísca e Explorador sempre, as outras
-no Kids). Na Faísca ela leva o som e o Desfazer com a palavra, e "Mais opções" só existe quando algo não coube; dentro
+no Kids). Na Faísca ela leva o Desfazer com a palavra, e "Mais opções" só existe quando algo não coube; dentro
 da aula em tela cheia ela recebe os botões da aula. O miolo (palco claro, mesa, gaveta de baixo) segue
 `useTelaDoKids()`: Explorador sempre, do Construtor em diante só no Kids; a Faísca tem o palco dela.
 
@@ -617,17 +617,13 @@ palavra) e as palavras TAMBÉM na Faísca (antes a Faísca era só figura e voz)
   (`dressZoomButtons` em `blockly/workspaceControls.ts`; a figura fica transparente e continua
   recebendo o toque), com um traço até a lixeira (`sz-dock-traco`) e sem o cartão. O Explorador tem
   botões próprios (`BotoesDaMesa`).
-- **Barra de cima da Faísca** (`Topbar.tsx` + `[data-sz-faisca] .sz-bar` em `studio.css`): os apoios
-  (`CreatorPresentationControls lado="fim"`) saem da esquerda e vão para a direita, entre o som e o
-  desfazer; quadrados brancos de cantos 16 com fio e degrau; marca de 2rem; nome e "Salvo" em
-  pílulas; o Compartilhar amarelo com degrau. As classes não mudaram (os testes conferem a
-  `className` exata dos botões).
+- **Barra de cima da Faísca**: desde 25/12/2026 é a `BarraDaFaixa` do design system, a mesma das outras
+  faixas (ver a seção das peças). O som do jogo mora no alto do palco (`SomDoJogo.tsx`), junto da tela cheia.
 - **Palco escuro** (`runtimeStage.ts`, `runtimeView2D.ts`): fundo `#1b2547`, botões redondos com
   degrau (Rodar verde, Parar vermelho, Começo azul), estrelas douradas vazadas; o tabuleiro cobre a
   cena inteira (`LEFT = TOP = 0`, `CELL_W = W/6`, `CELL_H = H/4`), com a grade tracejada branca e,
   parado, a casa do escolhido dourada. Catraca do motor: 72.252 (teto 73.150 mantido).
-  Cabeçalho do palco (`sz-pro-stage__head--cena`): título maior, pílula com bolinha, traço antes do
-  "Jogo maior". Na Faísca o palco nasce com 44% da largura (`BlocksMode`, `[56, 44]`).
+  O alto do palco é o `CabecalhoDoJogo` das outras faixas. Na Faísca o palco nasce com 44% da largura (`BlocksMode`, `[56, 44]`).
 - **Painel de arrumação escuro** (`CenaArrumacao.tsx` + `.sz-cena-*`): o painel vai até o fim da tela
   (pedido dela). Duas colunas em grade: Personagens (as miniaturas QUEBRAM LINHA, nada escondido numa
   rolagem de lado; com rolagem o tracejado do "+" saía cortado) e Cenários com o traço.
@@ -692,7 +688,7 @@ palavra) e as palavras TAMBÉM na Faísca (antes a Faísca era só figura e voz)
 - **Controles do Blockly** (A6): na Faísca, zoom e lixeira sem o botão de centralizar; no Explorador,
   `BotoesDaMesa`. **Tocar para pôr** (F5):
   `revealBox` rola o mínimo, fora do cartão, e numa pilha mais alta que a tela mostra o fim dela.
-- **Som** (F10): o botão de som da barra da Faísca (`uiStore.soundOff`) só aparece quando o host
+- **Som** (F10): o botão de som do palco da Faísca (`uiStore.soundOff`) só aparece quando o host
   não passa `projectMuted` (que continua mandando; `StudioExecutionPolicy.soundControl`).
 - Catraca do motor (`cena-viva/__tests__/runtime.test.ts`): 66.947 antes da proposta, 65.550
   depois do L2 (a faixa saiu do jogo), **68.224 depois do L4**, 68.461 com a conferência

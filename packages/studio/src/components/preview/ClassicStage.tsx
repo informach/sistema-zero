@@ -14,13 +14,15 @@ import { useUIStore } from '../../state/uiStore'
 import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
 import { useStudioLayout } from '../../studio/layoutContext'
-import { useTelaDoKids } from '../../studio/useTelaDoKids'
+import { useStudioExecution } from '../../studio/observation'
+import { useBarraDoKids, useTelaDoKids } from '../../studio/useTelaDoKids'
 import { proLayoutTier } from '../layout/layoutBreakpoints'
 import { BotaoDeRodar, RodarEParar } from '../layout/topbar/RodarEParar'
 import { CabecalhoDoJogo } from './CabecalhoDoJogo'
 import { ConstrutorConferencia } from './ConstrutorConferencia'
 import { InventorPartes } from './InventorPartes'
 import { ProStageState, type ProStageSubject } from './ProStageState'
+import { SomDoJogo } from './SomDoJogo'
 import { stagePillFor } from './stagePill'
 import { UmaMudancaUmTeste } from './UmaMudancaUmTeste'
 import { useLadoDoJogo } from './useLadoDoJogo'
@@ -97,10 +99,13 @@ export function ClassicStage({
   const fullscreen = useFullscreen(card)
   const compact = phone || (width > 0 && width < STAGE_HEAD_COMPACT_MAX_PX)
   const stageLarge = useUIStore((s) => s.stageLarge)
-  // No Kids, o lado do jogo usa as peças do design system (`CabecalhoDoJogo`). O Explorador ainda
-  // tem o palco dele (`palcoExplorador.ts`), com o Rodar e o Parar dentro.
+  // No Kids, o lado do jogo usa as peças do design system; o alto dele (`CabecalhoDoJogo`) é o mesmo
+  // nas sete faixas. O Explorador ainda tem o palco dele (`palcoExplorador.ts`), com o Rodar e o
+  // Parar dentro, e a Faísca, o palco escuro.
   const claro = useTelaDoKids()
-  const doExplorador = useStudioConfig().explorador
+  const cabecalhoDoKids = useBarraDoKids()
+  const { explorador: doExplorador, faisca } = useStudioConfig()
+  const { soundControl } = useStudioExecution()
   // A Cena Viva: o palco ocupa a largura toda na proporção dele (sem faixas) e a arrumação mora
   // embaixo, no Estúdio. Só no jogo em JavaScript (a extensão não existe no Python).
   const cena = useProjectStore(
@@ -135,19 +140,21 @@ export function ClassicStage({
       // A gaveta da Cena Viva (Trazer do Pinta e do Molda) sobe por cima do palco inteiro.
       className={cn(
         'sz-pro-stage flex h-full min-h-0 flex-col',
-        claro ? 'sz-jogo' : 'bg-sz-bg',
+        claro ? 'sz-jogo' : faisca ? 'sz-jogo-escuro' : 'bg-sz-bg',
         cena && 'relative',
       )}
     >
-      {claro ? (
+      {cabecalhoDoKids ? (
         <CabecalhoDoJogo
           subject={subject}
           onToggleLarge={phone ? undefined : onToggleLarge}
           cheia={fullscreen.active}
           onCheia={() => void fullscreen.toggle().catch(() => undefined)}
-        />
+        >
+          {faisca && soundControl ? <SomDoJogo /> : null}
+        </CabecalhoDoJogo>
       ) : (
-        <header className={cn('sz-pro-stage__head', cena && 'sz-pro-stage__head--cena')}>
+        <header className="sz-pro-stage__head">
           <h2 className="sz-pro-stage__title">{t(`pro.stage.title.${subject}`)}</h2>
           {pill ? (
             <span role="status" className={cn('sz-pro-pill', pill.tone)}>
@@ -155,7 +162,6 @@ export function ClassicStage({
             </span>
           ) : null}
           <span className="flex-1" />
-          {cena ? <span aria-hidden="true" className="sz-pro-stage__sep" /> : null}
           {onToggleLarge && !phone ? (
             <button
               type="button"

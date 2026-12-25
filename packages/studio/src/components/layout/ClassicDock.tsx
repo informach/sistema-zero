@@ -39,6 +39,15 @@ const PlayTogetherPanel = lazy(
 )
 
 /**
+ * A gaveta só abre sozinha com altura para ela (até 300px) e para o jogo. Dentro da aula, com os
+ * objetivos embaixo, ela fica fechada até a criança pedir.
+ */
+function cabeAberta(gaveta: HTMLElement | null): boolean {
+  const altura = gaveta?.parentElement?.clientHeight ?? 0
+  return altura === 0 || altura >= 860
+}
+
+/**
  * A gaveta de baixo do Estúdio clássico (blocos e Ponte, JavaScript e Python; redesenho de
  * 11/2026, D4): sempre à vista, fechada só com as abas e os contadores. Duas abas, com as
  * classes da gaveta do Pro: **Mensagens do jogo** (o console, sem os erros: eles moram nos
@@ -80,11 +89,12 @@ export function ClassicDock({
   const hasTests = useProjectStore((s) =>
     Boolean(s.project && 'studentTests' in s.project && s.project.studentTests?.length),
   )
+  const gaveta = useRef<HTMLElement>(null)
   const openedTests = useRef(false)
   useEffect(() => {
     if (openedTests.current || !arquiteto || !hasTests || variant === 'tab') return
     openedTests.current = true
-    if (selected === 'closed') setSelected('tests')
+    if (selected === 'closed' && cabeAberta(gaveta.current)) setSelected('tests')
   }, [arquiteto, hasTests, selected, setSelected, variant])
   // No Python as Mensagens são também o "Experimentar comandos": o erro de um comando digitado
   // tem de aparecer ali, então só o JavaScript tira os erros das Mensagens.
@@ -152,7 +162,7 @@ export function ClassicDock({
   useEffect(() => {
     if (!construtor || tabMode || abriuOsValores.current) return
     abriuOsValores.current = true
-    if (selected === 'closed') setSelected('investigate')
+    if (selected === 'closed' && cabeAberta(gaveta.current)) setSelected('investigate')
   }, [construtor, tabMode, selected, setSelected])
   // Os painéis ficam montados enquanto medem ou investigam, para desligar quando a gaveta fecha.
   const devtoolsMounted = useUIStore(
@@ -167,6 +177,7 @@ export function ClassicDock({
   if (tabs.length === 0) return null
   return (
     <section
+      ref={gaveta}
       className="sz-pro-dock sz-classic-dock"
       data-variant={variant}
       aria-label={t('pro.dock.label')}

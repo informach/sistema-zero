@@ -48,6 +48,17 @@
   .sz-jogo > .sz-jogo__linha {
     margin-top: 10px;
   }
+  /* Na Faísca o palco é escuro e vai até as bordas; o alto dele é o mesmo das outras faixas. */
+  .sz-jogo-escuro {
+    container: sz-jogo / inline-size;
+    background: #1b2547;
+    font-family: var(--font-family-sans);
+  }
+  .sz-jogo-escuro > .sz-jogo__linha {
+    padding: 8px 12px 11px;
+    background: var(--sz-card);
+    color: var(--sz-ink);
+  }
   .sz-jogo__linha .kz-selo {
     white-space: nowrap;
   }
@@ -1378,6 +1389,23 @@
   }
   .sz-lugar-do-painel .kz-painel {
     width: var(--sz-lado-do-jogo, 27rem);
+  }
+  /* "Deite o tablet": por cima do Estúdio inteiro, gavetas do Blockly incluídas. */
+  .sz-deite {
+    position: absolute;
+    inset: 0;
+    z-index: 110;
+    display: grid;
+    overflow: auto;
+    padding: var(--fx-vao);
+    background: rgb(15 26 51 / 0.66);
+  }
+  .sz-deite > .kz-recado {
+    width: min(41.25rem, 100%);
+    margin: auto;
+  }
+  .sz-deite .kz-ladrilho {
+    --kz-lado: 6rem;
   }
   @container sz-jogo (width < 440px) {
     .sz-trazer-jogo__painel {

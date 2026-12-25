@@ -58,7 +58,6 @@ import { useStudioHostChrome } from '../../studio/host-chrome'
 import { useT } from '../../studio/i18n'
 import { useStudioLayout } from '../../studio/layoutContext'
 import { useStudioMoldaLibrary } from '../../studio/molda-library'
-import { useStudioExecution } from '../../studio/observation'
 import { useStudioOpenProject } from '../../studio/open-project'
 import { useStudioRuntimeEnvironment } from '../../studio/runtime-environment'
 import { useStudioShare, useStudioShareDisabledReason } from '../../studio/share'
@@ -198,7 +197,6 @@ export function Topbar({
   const setShowTerminal = useUIStore((s) => s.setShowTerminal)
   const config = useStudioConfig()
   const barraDoKids = useBarraDoKids()
-  const execution = useStudioExecution()
   const runtimeEnvironment = useStudioRuntimeEnvironment()
   const showConsole = resolveConsoleVisibility(projectMode, consoleVisibilityOverride)
   const { width, isNarrow, isCompact } = useStudioLayout()
@@ -758,7 +756,6 @@ export function Topbar({
           }}
           desfazer={undoRedo}
           secoes={config.faisca ? SEM_SECOES : sections}
-          som={config.faisca && execution.soundControl}
           porExtenso={config.faisca}
           compartilhar={
             share

@@ -2987,46 +2987,6 @@
   .sz-cena-palco {
     flex: 0 1 auto;
   }
-  /* O cabeçalho do palco da Cena Viva no desenho do canvas: "Jogo" grande, a pílula redonda e um
-     separador antes do "Jogo maior". */
-  .sz-pro-stage__head--cena .sz-pro-stage__title {
-    font: 800 1.875rem / 1 var(--font-family-display);
-  }
-  .sz-pro-stage__head--cena .sz-pro-pill {
-    min-height: 2.125rem;
-    padding: 0 0.875rem;
-    border-radius: 999px;
-    background: color-mix(in oklab, var(--sz-pro-pill-tone) 12%, #ffffff);
-    color: #0f1a33;
-    font: 800 1rem / 1 var(--font-family-display);
-  }
-  .sz-pro-stage__head--cena .sz-pro-pill::before {
-    display: block;
-    width: 0.625rem;
-    height: 0.625rem;
-    background: var(--sz-pro-pill-tone);
-  }
-  .sz-pro-stage__head--cena .sz-pro-btn--sm {
-    min-height: 3rem;
-    padding-inline: 1.125rem;
-    border-radius: 999px;
-    color: #0f1a33;
-    font: 800 1.0625rem / 1 var(--font-family-display);
-  }
-  .sz-pro-stage__head--cena .sz-pro-btn--sm.sz-pro-btn--icon {
-    width: 3rem;
-    padding-inline: 0;
-    border-radius: 0.875rem;
-  }
-  .sz-pro-stage__head.sz-pro-stage__head--cena .sz-pro-btn--sm > svg {
-    width: 1.25rem;
-    height: 1.25rem;
-  }
-  .sz-pro-stage__sep {
-    width: 2px;
-    height: 2.125rem;
-    background: #e3e8f2;
-  }
   /* Base zero: o que o painel tem dentro (a bandeja aberta) rola nele e não aperta o palco; o
      palco só encolhe quando o painel não teria nem o mínimo (o `min-height` do componente). */
   .sz-cena-arrumacao-slot {

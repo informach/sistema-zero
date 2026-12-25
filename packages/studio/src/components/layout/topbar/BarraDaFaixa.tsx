@@ -21,8 +21,6 @@ import {
   Sparkles,
   TriangleAlert,
   Undo2,
-  Volume2,
-  VolumeX,
 } from 'lucide-react'
 import { type JSX, lazy, type MouseEvent, type ReactNode, Suspense, useId, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -66,8 +64,6 @@ export interface BarraDaFaixaProps {
   desfazer: UndoRedoState | null
   /** As seções do menu "⋯" (`menuLayout.ts`). */
   secoes: readonly MenuSection[]
-  /** O botão que liga e desliga o som do jogo (Faísca). */
-  som?: boolean
   /** Desfazer com a palavra ao lado e sempre à vista (Faísca). */
   porExtenso?: boolean
   compartilhar: { rotulo: string; porQueNao: string | null; abrir: () => void } | null
@@ -113,17 +109,6 @@ function EstadoDoJogo({
   return <Guardado naBarra estado={estaGuardado(pendente, conta)} />
 }
 
-/** O som do jogo liga e desliga pela barra quando quem hospeda o Estúdio não o fixou. */
-export function useSomDoJogo() {
-  const ui = useUIStoreApi()
-  const desligado = useUIStore((s) => s.soundOff)
-  return {
-    desligado,
-    rotulo: desligado ? 'Ligar o som do jogo' : 'Desligar o som do jogo',
-    alternar: () => ui.setState({ soundOff: !desligado }),
-  }
-}
-
 /** Ctrl, Cmd e o botão do meio ficam com o navegador: a ajuda abre em outra aba. */
 const cliqueSimples = (e: MouseEvent) =>
   e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey
@@ -160,7 +145,6 @@ export function BarraDaFaixa({
   guardar,
   desfazer,
   secoes,
-  som = false,
   porExtenso = false,
   compartilhar,
   rodar,
@@ -179,7 +163,6 @@ export function BarraDaFaixa({
   // Na aula não há Voltar nem nome comprido: o lugar só aperta no celular.
   const estreita = celular || (onSair !== undefined && width < STUDIO_TABLET_BAR_MAX_PX)
   const id = useId()
-  const somDoJogo = useSomDoJogo()
   // Onde há Zappy, a ajuda da barra é ele.
   const ajuda = zappy ? null : (host?.askHelp ?? null)
   const conta = host?.status ?? null
@@ -304,14 +287,6 @@ export function BarraDaFaixa({
             {ajuda ? <MeAjuda ajuda={ajuda} onAbrir={abrirAjuda} /> : null}
           </>
         )}
-        {som && !celular ? (
-          <BotaoDeDesenho
-            rotulo={somDoJogo.rotulo}
-            icone={somDoJogo.desligado ? VolumeX : Volume2}
-            aria-pressed={somDoJogo.desligado}
-            onClick={somDoJogo.alternar}
-          />
-        ) : null}
         {desfazer && porExtenso && !estreita ? (
           <BotaoComFigura
             acao="desfazer"
@@ -376,13 +351,6 @@ export function BarraDaFaixa({
                         disabled={!refazer.canRedo}
                         onClick={() => refazer.adapter?.redo()}
                       />
-                      {som ? (
-                        <Opcao
-                          icone={somDoJogo.desligado ? VolumeX : Volume2}
-                          nome={somDoJogo.rotulo}
-                          onClick={somDoJogo.alternar}
-                        />
-                      ) : null}
                     </Opcoes>
                   ) : null}
                   {estreita && (onSair || zappy) ? (

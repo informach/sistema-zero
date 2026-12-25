@@ -11,7 +11,6 @@ import { useUIStore } from '../../state/uiStore'
 import { STANDALONE_CONFIG, StudioConfigProvider } from '../../studio/config'
 import { type StudioHostChrome, StudioHostChromeProvider } from '../../studio/host-chrome'
 import { type StudioLayout, StudioLayoutProvider } from '../../studio/layoutContext'
-import { StudioExecutionProvider } from '../../studio/observation'
 import {
   type StudioShareAdapter,
   StudioShareDisabledProvider,
@@ -857,12 +856,6 @@ it('palavras opcionais preservam os nomes acessíveis de Rodar e Parar', () => {
 })
 
 describe('A barra da Faísca', () => {
-  const EXECUCAO = {
-    editingAccess: 'author',
-    autoRun: true,
-    requireIsolatedPreview: false,
-    muted: false,
-  } as const
   const naFaisca = (width: number) => {
     const stores = createStudioStores({ persistence: 'none' })
     const project = createEmptyProject('01J00000000000000000000FAI', 'Meu jogo')
@@ -870,28 +863,23 @@ describe('A barra da Faísca', () => {
     return mount(width, null, (node) => (
       <StudioStoresContext.Provider value={stores}>
         <StudioConfigProvider value={{ ...STANDALONE_CONFIG, faisca: true }}>
-          <StudioExecutionProvider value={{ ...EXECUCAO, soundControl: true }}>
-            {node}
-          </StudioExecutionProvider>
+          {node}
         </StudioConfigProvider>
       </StudioStoresContext.Provider>
     ))
   }
 
-  it('é a do design system, com Desfazer e o som à vista e sem "Mais opções"', () => {
+  it('é a do design system, com o Desfazer por extenso e sem "Mais opções"', () => {
     naFaisca(1600)
     expect(document.querySelector('.kz-editor') !== null).toBe(true)
     expect(document.querySelector('.sz-bar') === null).toBe(true)
     expect(screen.getByRole('button', { name: 'Desfazer' }).textContent).toBe('Desfazer')
     expect(screen.queryByRole('button', { name: 'Mais opções' }) === null).toBe(true)
-    fireEvent.click(screen.getByRole('button', { name: 'Desligar o som do jogo' }))
-    expect(screen.queryByRole('button', { name: 'Ligar o som do jogo' }) !== null).toBe(true)
   })
 
   it('no celular, o Desfazer continua na barra e o resto vai para "Mais opções"', () => {
     naFaisca(390)
     expect(screen.getAllByRole('button', { name: 'Desfazer' })).toHaveLength(1)
-    expect(screen.queryByRole('button', { name: 'Desligar o som do jogo' }) === null).toBe(true)
     expect(screen.getByRole('button', { name: 'Mais opções' }) !== null).toBe(true)
   })
 })
