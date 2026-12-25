@@ -1390,11 +1390,11 @@
   .sz-lugar-do-painel .kz-painel {
     width: var(--sz-lado-do-jogo, 27rem);
   }
-  /* "Deite o tablet": por cima do Estúdio inteiro, gavetas do Blockly incluídas. */
+  /* "Deite o tablet": por cima das gavetas do Blockly (70), por baixo dos painéis da barra (80). */
   .sz-deite {
     position: absolute;
     inset: 0;
-    z-index: 110;
+    z-index: 75;
     display: grid;
     overflow: auto;
     padding: var(--fx-vao);

@@ -511,7 +511,7 @@ export function JavaScriptExtensionsPanel({ open, onClose }: ExtensionsPanelProp
                     </div>
                   )}
                   {showExamples && (examplesByExtension[ext.manifest.id]?.length ?? 0) > 0 && (
-                    <div className="mt-2 flex flex-wrap items-center gap-1 border-t border-sz-border pt-2">
+                    <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-sz-border pt-2">
                       <span className="text-[10px] uppercase tracking-wide text-sz-fg-mute">
                         {t('extensions.loadExample')}:
                       </span>

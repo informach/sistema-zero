@@ -127,7 +127,6 @@ export function Shell({
             Studio só ganhar tamanho depois (ex.: montado oculto). */}
           {layout.width > 0 && (
             <>
-              {config.faisca ? <FaiscaTabletNotice narrow={layout.isNarrow} /> : null}
               {speechRecorder && recordedSpeech ? (
                 <SpeechRecorderDialog
                   onClose={() => uiApi.setState({ speechRecorder: null })}
@@ -159,7 +158,12 @@ export function Shell({
                 <NarrowLayout
                   projectMode={projectMode}
                   projectId={projectId}
-                  aoLado={painelAoLado}
+                  aoLado={
+                    <>
+                      {config.faisca ? <FaiscaTabletNotice /> : null}
+                      {painelAoLado}
+                    </>
+                  }
                 />
               ) : classicDock ? (
                 <main className="relative flex min-h-0 flex-1 flex-col">
