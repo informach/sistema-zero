@@ -1,16 +1,19 @@
 /*
- * O lado do jogo do Estúdio com as peças do design system (`@sistemazero/ui/kids`). Hoje quem usa é
- * o Explorador (canvas dele, página 7c, 24/12/2026). Aqui fica só o que é do Estúdio: a disposição,
- * os cartões de personagem e de cenário e a bandeja. Cores e medidas saem da régua da faixa (`--fx-*`,
- * `--kz-*`) e da paleta (`--sz-*`); o host importa `kids/regua.css` e `kids/pecas.css`.
+ * A tela do Estúdio com as peças do design system (`@sistemazero/ui/kids`), do Explorador ao
+ * Realizador (`studio/useTelaDoKids.ts`). Aqui fica só o que é do Estúdio: a disposição do lado do
+ * jogo, os botões da mesa, a gaveta de baixo e, no Explorador, os cartões de personagem e de cenário.
+ * Cores e medidas saem da régua da faixa (`--fx-*`, `--kz-*`) e da paleta (`--sz-*`); o host importa
+ * `kids/regua.css` e `kids/pecas.css`.
  *
- * O palco (Rodar, Parar, Começo, estrelas e a cena) é desenhado dentro da prévia:
+ * O palco do Explorador (Rodar, Parar, Começo, estrelas e a cena) é desenhado dentro da prévia:
  * `official-extensions/cena-viva/palcoExplorador.ts`.
  */
 @layer components {
   .sz-jogo {
-    --sz-jogo-margem: 26px;
-    --sz-jogo-vao: 10px;
+    --sz-jogo-margem: calc(var(--fx-vao) * 0.6);
+    --sz-jogo-vao: 12px;
+    /* A linha dos botões do palco da Cena Viva. */
+    --sz-jogo-barra: 100px;
     --sz-jogo-figura: 3.625rem;
     /* A folga do documento do palco, para o contorno e o degrau dos botões (`palcoExplorador.ts`). */
     --sz-jogo-folga: 6px;
@@ -18,6 +21,11 @@
     background: var(--sz-card);
     color: var(--sz-ink);
     font-family: var(--font-family-sans);
+  }
+  .sz-jogo[data-palco="explorador"] {
+    --sz-jogo-margem: 26px;
+    --sz-jogo-vao: 10px;
+    --sz-jogo-barra: 76px;
   }
   /* O aviso por cima do jogo ocupa o quadro da cena, sem a folga do documento. */
   .sz-jogo__aviso {
@@ -65,6 +73,229 @@
     color: var(--kz-vermelho-degrau);
   }
 
+  /* ── O quadro do jogo ── */
+  .sz-jogo > .sz-jogo__quadro {
+    overflow: hidden;
+    margin-bottom: var(--sz-jogo-margem);
+    border-radius: var(--fx-raio);
+    background: color-mix(in oklab, var(--sz-ground) 70%, var(--sz-card));
+  }
+  .sz-jogo__quadro > .sz-jogo__aviso {
+    margin-inline: 0;
+  }
+  .sz-jogo__play.kz-quadrado {
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 50%;
+    color: var(--sz-action);
+  }
+  .sz-jogo__play > svg {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  /* No celular, Rodar e Parar embaixo do jogo, de fora a fora. */
+  .sz-jogo > .sz-jogo__pe {
+    flex: none;
+    margin-top: 0;
+    padding-bottom: calc(var(--sz-jogo-margem) + var(--fx-relevo));
+  }
+
+  /* ── Rodar e Parar ── */
+  .sz-rodar {
+    display: flex;
+    gap: calc(var(--fx-vao) * 0.4);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .sz-rodar > .kz-botao {
+    white-space: nowrap;
+  }
+  .sz-jogo__pe > .sz-rodar > .kz-botao {
+    flex: 1 1 auto;
+  }
+
+  /* ── Blocos e Ponte, na barra ── */
+  .sz-modos.kz-abas {
+    gap: 3px;
+    margin: 0;
+    padding: 4px;
+    border: 0;
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+    box-shadow: none;
+  }
+  .sz-modos.kz-abas > button {
+    min-height: 2.75rem;
+    padding-inline: 0.5em;
+    border-radius: calc(var(--fx-raio) - 3px);
+  }
+  .sz-modos.kz-abas > button:is([aria-pressed="true"]) {
+    box-shadow: none;
+  }
+
+  /* ── A lista de conferência (Construtor e Inventor) e as partes do projeto (Inventor) ── */
+  .sz-conferir {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 8px;
+    font-weight: 900;
+    font-size: calc(var(--fx-letra) * 0.92);
+    line-height: 1.2;
+  }
+  .sz-conferir__casos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px 8px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .sz-conferir__alto {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0;
+  }
+  .sz-conferir__alto > span {
+    color: var(--sz-ink-muted);
+  }
+  .sz-conferir__caso {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 2.75rem;
+    padding: 0 11px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--sz-ground);
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .sz-conferir__caso:has(:checked) {
+    background: var(--kz-acao-suave);
+  }
+  .sz-conferir__caso > input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--sz-action);
+  }
+  .sz-conferir__caso:is(:focus-visible, :has(:focus-visible)) {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: 3px;
+  }
+  .sz-conferir .kz-painel-botao,
+  .sz-conferir .kz-quadrado {
+    height: 2.75rem;
+    min-width: 2.75rem;
+    padding: 0 0.7em;
+  }
+  .sz-conferir__partes {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sz-conferir__partes > li,
+  .sz-conferir__nova {
+    display: flex;
+    gap: 8px;
+    min-width: 0;
+  }
+  .sz-conferir__partes > li > .sz-conferir__caso {
+    flex: 1;
+    min-width: 0;
+    gap: 0.3em;
+  }
+  .sz-conferir__caso > span {
+    min-width: 0;
+  }
+  .sz-conferir__partes .sz-conferir__caso > span {
+    color: var(--sz-ink-muted);
+  }
+  .sz-conferir__nova > .kz-campo__caixa {
+    flex: 1;
+    min-width: 0;
+    min-height: 2.75rem;
+    border-radius: 12px;
+    font-size: 1rem;
+  }
+  .sz-conferir__teste {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 7px 8px 9px 12px;
+    border-radius: 12px;
+    background: #eee8fd;
+    color: #4b2a9a;
+  }
+  .sz-conferir__teste > span {
+    flex: 1;
+  }
+
+  /* ── A gaveta de baixo ── */
+  [data-sz-kids] .sz-classic-dock {
+    border-top: 2px solid var(--sz-line);
+    background: var(--sz-card);
+    color: var(--sz-ink);
+  }
+  .sz-gaveta__alto {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 14px calc(4px + var(--fx-relevo));
+  }
+  .sz-gaveta__alto > [role="tablist"] {
+    gap: 4px;
+  }
+  .sz-gaveta__aba {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 7px;
+    min-height: 2.875rem;
+    padding: 0 13px;
+    border: 0;
+    background: none;
+    color: var(--sz-ink);
+    font: inherit;
+    font-weight: 900;
+    font-size: calc(var(--fx-letra) * 0.92);
+    line-height: 1.1;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .sz-gaveta__aba[aria-selected="true"] {
+    box-shadow: inset 0 -4px 0 var(--sz-action);
+    color: var(--sz-action);
+  }
+  .sz-gaveta__aba:focus-visible {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: -3px;
+  }
+  .sz-gaveta__abrir.kz-painel-botao {
+    flex: none;
+    height: 2.75rem;
+    background: var(--sz-card);
+    color: inherit;
+  }
+  .sz-gaveta__abrir.kz-painel-botao[aria-expanded="true"] {
+    box-shadow:
+      0 0 0 var(--fx-contorno) var(--sz-line),
+      0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+  }
+
   /* ── "Uma mudança, um teste" ── */
   .sz-jogo__lembrete {
     display: flex;
@@ -90,7 +321,11 @@
   /* ── O palco: a largura toda, na proporção da cena, com a linha dos botões em cima ── */
   .sz-jogo > .sz-cena-palco {
     margin-inline: calc(var(--sz-jogo-margem) - var(--sz-jogo-folga));
-    --sz-jogo-inteiro: calc((100cqw - 2 * var(--sz-jogo-margem)) * 600 / 1180 + 76px);
+    --sz-jogo-inteiro: calc(
+      (100cqw - 2 * var(--sz-jogo-margem)) *
+      600 / 1180 +
+      var(--sz-jogo-barra)
+    );
     height: var(--sz-jogo-inteiro);
   }
   /* Com pouca altura (a aula na tela toda), a cena diminui até os personagens e os cenários caberem
@@ -467,7 +702,7 @@
 
   /* ── Tablet deitado, e o celular ── */
   @container sz-jogo (width < 600px) {
-    .sz-jogo > * {
+    .sz-jogo[data-palco="explorador"] > * {
       --sz-jogo-margem: 18px;
       --sz-jogo-vao: 8px;
       --sz-jogo-figura: 2.875rem;
@@ -511,14 +746,24 @@
     box-shadow: 0 var(--fx-relevo) 0 var(--kz-vermelho-degrau);
     color: #fff;
   }
+  /* A dica do Zappy, ao lado dos botões da mesa. */
+  .sz-mesa__dica {
+    position: absolute;
+    right: 7rem;
+    bottom: 26px;
+    pointer-events: auto;
+  }
   /* A mesa anda com o dedo ou com a roda, e "Achar os blocos" volta para eles. */
-  [data-sz-explorador] :is(.blocklyTrash, .blocklyMainWorkspaceScrollbar) {
+  [data-sz-kids] :is(.blocklyTrash, .blocklyMainWorkspaceScrollbar) {
     display: none;
   }
-  /* No celular, por cima do Rodar que flutua no canto. Sem altura para os quatro, dois a dois. */
+  /* No espaço estreito, por cima do Rodar que flutua no canto. Sem altura para os quatro, dois a dois. */
   @container sz-mesa (width < 640px) {
     .sz-mesa__botoes {
       right: 14px;
+      bottom: 92px;
+    }
+    .sz-mesa__dica {
       bottom: 92px;
     }
   }
@@ -526,6 +771,9 @@
   @container sz-mesa (height < 400px) or ((width < 480px) and (height < 560px)) {
     .sz-mesa__botoes {
       grid-template-columns: repeat(2, auto);
+    }
+    .sz-mesa__dica {
+      right: 9rem;
     }
   }
   /* As abas do celular dividem a tela inteira. */

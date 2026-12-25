@@ -38,26 +38,26 @@ export function ZappyDicaDaFaixa({
     return () => observer.disconnect()
   }, [workspace, visivel])
   if (!visivel || !dica) return null
-  // No celular a paleta fica em cima e o Rodar flutua embaixo: a dica sobe para não o cobrir.
-  const deitada = workspace?.horizontalLayout === true
   return (
-    <aside
-      aria-label="Dica do Zappy"
-      className="pointer-events-auto absolute right-28 z-10"
-      style={{ left: `calc(${recuo}px + 1rem)`, bottom: deitada ? '6rem' : '1.625rem' }}
-      data-sz-zappy-dica=""
-    >
-      <Lembrete
-        icone={Lightbulb}
-        ouvir={<OuvirFrase texto={dica} rotulo="Ouvir a dica" />}
-        acoes={
-          <Botao papel="outro" icone={null} onClick={() => setEscondida(true)}>
-            Esconder
-          </Botao>
-        }
+    <div className="sz-mesa">
+      <aside
+        aria-label="Dica do Zappy"
+        className="sz-mesa__dica"
+        style={{ left: `calc(${recuo}px + 1rem)` }}
+        data-sz-zappy-dica=""
       >
-        {dica}
-      </Lembrete>
-    </aside>
+        <Lembrete
+          icone={Lightbulb}
+          ouvir={<OuvirFrase texto={dica} rotulo="Ouvir a dica" />}
+          acoes={
+            <Botao papel="outro" icone={null} onClick={() => setEscondida(true)}>
+              Esconder
+            </Botao>
+          }
+        >
+          {dica}
+        </Lembrete>
+      </aside>
+    </div>
   )
 }

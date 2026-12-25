@@ -81,9 +81,11 @@ body{margin:0;background:#fff;color:var(--sz-ink);font-family:Nunito,system-ui,s
 .sz-palco__repetindo{display:none;position:absolute;left:12px;bottom:12px;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:4px 14px 4px 10px;border-radius:999px;background:#fff;font-weight:900;font-size:17px}
 .sz-palco__repetindo::before{content:"";width:24px;height:24px;background:${desenho(REPETE, '#b55a00')} center/contain no-repeat}
 .sz-palco__sem3d{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--sz-ground);font-weight:800;font-size:18px;line-height:1.35;text-align:center}
-@media (max-width:560px){
+@media (max-width:640px){
 .sz-palco__botoes{gap:8px}
 .sz-palco__b{gap:7px;padding:0 14px}
+}
+@media (max-width:560px){
 .sz-palco__estrelas{position:absolute;z-index:3;top:${CENA_BARRA_EXPLORADOR_PX + 8}px;right:${CENA_FOLGA_EXPLORADOR_PX + 8}px;height:auto;padding:3px 10px 3px 6px;border-radius:999px;background:#fff}
 }
 @media (max-width:380px){
