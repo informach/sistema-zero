@@ -4,12 +4,12 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import type { ReactNode } from 'react'
 import { handoffFixture, PROFILE_ID } from '../../pensa/src/components/pensa.fixture'
 import { missionSessionFixture } from '../../ui/tests/mission-fixture'
+import { fingirNavegacao } from './support/rota'
 
 // CÓPIAS das exportações, não os namespaces: o `mock.module` do Bun reescreve as exportações
 // vivas, inclusive no arquivo de origem (`state/persistence.ts`), e o namespace guardado passaria
 // a devolver o falso. Restaurado com ele, o `createPintaPersistence` falso (sem paletas) vazava
 // para os arquivos seguintes (o `pinta-palette-writer.test.ts`, no CI de 23/11/2026).
-const actualNavigation = { ...(await import('next/navigation')) }
 const actualPinta = { ...(await import('@sistemazero/pinta')) }
 const actualPersonal = { ...(await import('@sistemazero/studio/personal-assets')) }
 const namespaces: string[] = []
@@ -76,12 +76,11 @@ function ObservedPintaApp({
 /** A query string da vez (`?missao=` é o deep link do Pensa). */
 let searchParams = new URLSearchParams()
 
-mock.module('next/navigation', () => ({
-  ...actualNavigation,
+await fingirNavegacao({
   usePathname: () => '/pinta',
   useRouter: () => router,
   useSearchParams: () => searchParams,
-}))
+})
 
 mock.module('@sistemazero/pinta', () => ({
   ...actualPinta,
@@ -146,7 +145,6 @@ test('o Pinta comunica a abertura do desenho ao menu do shell', async () => {
 })
 
 afterAll(() => {
-  mock.module('next/navigation', () => actualNavigation)
   mock.module('@sistemazero/pinta', () => actualPinta)
   mock.module('@sistemazero/studio/personal-assets', () => actualPersonal)
 })

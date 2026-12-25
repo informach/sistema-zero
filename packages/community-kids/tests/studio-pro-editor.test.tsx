@@ -14,8 +14,8 @@ import {
   setProjectStorageNamespace,
 } from '../../studio/src/state/projectStorageRuntime'
 import { useKidsStudioTutor } from '../src/components/kids/use-studio-tutor'
+import { fingirNavegacao } from './support/rota'
 
-const actualNavigation = await import('next/navigation')
 const actualLoader = await import('../../member-shell/src/components/studio/studio-pro-loader')
 // Resolve the browser bundle outside the test's interaction deadline.
 await import('@sistemazero/studio')
@@ -36,11 +36,10 @@ function createPersistence(options: { namespace?: string } = {}): StudioPersiste
     save: async () => {},
   }
 }
-mock.module('next/navigation', () => ({
-  ...actualNavigation,
+await fingirNavegacao({
   useRouter: () => router,
   usePathname: () => '/estudio/pro/host-pro',
-}))
+})
 mock.module('../../member-shell/src/components/studio/studio-pro-loader', () => ({
   ...actualLoader,
   loadStudioProModule: async () => ({
@@ -77,7 +76,6 @@ afterEach(() => {
   captured = undefined
 })
 afterAll(() => {
-  mock.module('next/navigation', () => actualNavigation)
   mock.module('../../member-shell/src/components/studio/studio-pro-loader', () => actualLoader)
 })
 
