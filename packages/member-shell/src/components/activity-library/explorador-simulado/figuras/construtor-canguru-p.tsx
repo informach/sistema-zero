@@ -280,7 +280,10 @@ function Relogio({ v }: Readonly<{ v: Valores }>) {
 
 /** Cinco pessoas escrevem os números em ordem, um de cada vez (uma coluna para cada uma). */
 function Ciclo({ v }: Readonly<{ v: Valores }>) {
-  const nomes = lista<string>(v, 'nomes', ['Ana', 'Bia', 'Caio', 'Dedé', 'Edu']).slice(0, 5)
+  const nomes = lista<string>(v, 'nomes', ['Debinha', 'Dedé', 'Helena', 'Júlio', 'Zappy']).slice(
+    0,
+    5,
+  )
   const linhas = entre(num(v, 'linhas', 3), 1, 3)
   const k = Math.max(1, nomes.length)
   const w = 480 / k
@@ -298,7 +301,7 @@ function Ciclo({ v }: Readonly<{ v: Valores }>) {
             stroke={TINTA}
             strokeWidth={3}
           />
-          <Txt x={20 + c * w + w / 2} y={45} size={24} fill="#fff">
+          <Txt x={20 + c * w + w / 2} y={44} size={nome.length > 6 ? 20 : 24} fill="#fff">
             {nome}
           </Txt>
           {contagem(linhas).map((l) => (

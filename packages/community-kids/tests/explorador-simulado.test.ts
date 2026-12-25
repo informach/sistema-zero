@@ -1,11 +1,12 @@
 import { expect, test } from 'bun:test'
 import { EXPLORADOR_BASICO_STOPS, FAISCA_TRAILS } from '@sistemazero/core/activity-games'
+import { chaveDoJogo } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/treino-computacao'
 import {
   simuladoPublicado,
   tentativaDoSimulado,
 } from '../../member-shell/tests/support/simulado-falso'
 import { ehSimuladoDoExplorador } from '../src/components/kids/explorador/simulado'
-import { jogosDoExploradorBasico } from '../src/lib/simulado-treino'
+import { jogosDeMatematica } from '../src/lib/simulado-treino'
 
 const content = tentativaDoSimulado(simuladoPublicado('mirim-1-fase-1')).view().content
 
@@ -96,8 +97,10 @@ test('Treinar: acha a biblioteca do Explorador Básico pelos títulos e leva à 
     'Avaliação reservada · Mirim 1 · 1ª fase': [{ title: 'Mirim 1 · 1ª fase' }],
     'Matemática · Explorador · Básico': [...EXPLORADOR_BASICO_STOPS],
   })
-  const jogos = await jogosDoExploradorBasico(buscar)
-  expect(Object.keys(jogos)).toHaveLength(EXPLORADOR_BASICO_STOPS.length)
+  const jogos = await jogosDeMatematica('explorador', ['basico'], buscar)
+  // O número sozinho (prova antiga, sem destino) e a chave do nível.
+  expect(Object.keys(jogos)).toHaveLength(EXPLORADOR_BASICO_STOPS.length * 2)
+  expect(jogos[chaveDoJogo('basico', 15)]).toBe(jogos[15] as string)
   const quinze = EXPLORADOR_BASICO_STOPS.findIndex((s) => s.number === 15)
   expect(jogos[15]).toBe(
     `/bibliotecas/atividade/${uuid('9b', quinze + 1)}?revisao=${uuid('9e', 1)}&biblioteca=${uuid('9d', 3)}`,
@@ -110,9 +113,29 @@ test('Treinar some sem a biblioteca: misturada, só a Faísca ou a rede caída',
   const mista = rede({
     'Jogos do Explorador': [...EXPLORADOR_BASICO_STOPS.slice(0, 5), { title: 'Outro jogo' }],
   })
-  expect(await jogosDoExploradorBasico(mista.buscar)).toEqual({})
+  expect(await jogosDeMatematica('explorador', ['basico'], mista.buscar)).toEqual({})
   const nenhuma = rede({ 'Minha biblioteca': [] })
-  expect(await jogosDoExploradorBasico(nenhuma.buscar)).toEqual({})
+  expect(await jogosDeMatematica('explorador', ['basico'], nenhuma.buscar)).toEqual({})
   const caiu = async () => new Response('{}', { status: 503 })
-  await expect(jogosDoExploradorBasico(caiu)).rejects.toThrow()
+  await expect(jogosDeMatematica('explorador', ['basico'], caiu)).rejects.toThrow()
+})
+
+test('Treinar: a questão do Intermediário e a do Avançado abrem o jogo do seu nível', async () => {
+  const stops = (nivel: 'intermediario' | 'avancado') => [
+    ...(FAISCA_TRAILS.find((t) => t.perfil === 'explorador' && t.level === nivel)?.stops ?? []),
+  ]
+  const { buscar } = rede({
+    'Matemática · Explorador · Intermediário': stops('intermediario'),
+    'Matemática · Explorador · Avançado': stops('avancado'),
+  })
+  const jogos = await jogosDeMatematica(
+    'explorador',
+    ['basico', 'intermediario', 'avancado'],
+    buscar,
+  )
+  expect(jogos[chaveDoJogo('intermediario', 19)]).toEndWith(`biblioteca=${uuid('9d', 1)}`)
+  expect(jogos[chaveDoJogo('avancado', 21)]).toEndWith(`biblioteca=${uuid('9d', 2)}`)
+  // Sem o Básico na rede, nenhum endereço dele.
+  expect(jogos[chaveDoJogo('basico', 1)]).toBeUndefined()
+  expect(jogos[1]).toBeUndefined()
 })

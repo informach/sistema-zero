@@ -55,9 +55,9 @@
       "atividade": "computacao-construtor-avancado-mapa",
       "titulo": "O mapa em trânsito",
       "bncc": ["EF15CO05"],
-      "rodadas": ["Guarde o caminho", "Desvio no caminho", "Reconstrua a rota"],
+      "rodadas": ["Luzes que contam", "Desvio no caminho", "Reconstrua a rota"],
       "evidencias": [
-        "Codifica as posições.",
+        "Representa um número com zeros e uns.",
         "Edita o trajeto e envia movimentos.",
         "Reconstrói os pontos a partir das setas."
       ]
@@ -79,7 +79,7 @@
       "atividade": "computacao-construtor-avancado-trabalho",
       "titulo": "Um trabalho que mudou",
       "bncc": ["EF05CO10"],
-      "rodadas": ["Entreviste Joana", "O que mudou?", "Sua história em três cenas"],
+      "rodadas": ["Entreviste Helena", "O que mudou?", "Sua história em três cenas"],
       "evidencias": [
         "Recupera informação de uma entrevista.",
         "Compara ganho e risco.",
@@ -91,11 +91,11 @@
       "atividade": "computacao-construtor-avancado-ferramenta",
       "titulo": "Ferramenta certa",
       "bncc": ["EF05CO011"],
-      "rodadas": ["Dois mapas na entrada", "A rede caiu", "Prepare a visita"],
+      "rodadas": ["Dois mapas na entrada", "Prepare a visita", "Que ferramenta usar?"],
       "evidencias": [
         "Testa a atualização em rede.",
-        "Contrasta disponibilidade e atualidade.",
-        "Prepara e defende a escolha com base no teste."
+        "Prepara a cópia, testa sem rede e defende a escolha.",
+        "Escolhe a ferramenta pelo que cada tarefa pede."
       ]
     },
     {
@@ -120,6 +120,42 @@
         "Confere a licença de uso.",
         "Repara um conflito entre imagem e público.",
         "Monta a versão autorizada com atribuição."
+      ]
+    },
+    {
+      "numero": 11,
+      "atividade": "computacao-construtor-avancado-apresentacao",
+      "titulo": "Nossa apresentação",
+      "bncc": ["EF04CO06"],
+      "rodadas": ["Quatro quadros", "Foto, som ou texto?", "Monte o vídeo"],
+      "evidencias": [
+        "Ordena os quadros de uma apresentação.",
+        "Escolhe foto, som ou texto conforme o que o quadro precisa.",
+        "Cria um vídeo curto com título, legenda e som."
+      ]
+    },
+    {
+      "numero": 12,
+      "atividade": "computacao-construtor-avancado-sugestao",
+      "titulo": "Confira a sugestão",
+      "bncc": ["EF05CO08"],
+      "rodadas": ["Quem tem razão?", "De onde veio isso?", "Teste a conta"],
+      "evidencias": [
+        "Compara a resposta do ajudante com a fonte oficial e explica a escolha.",
+        "Encontra a frase que a fonte não confirma.",
+        "Testa um resultado antes de usar."
+      ]
+    },
+    {
+      "numero": 13,
+      "atividade": "computacao-construtor-avancado-visitas",
+      "titulo": "Duas visitas, dois trabalhos",
+      "bncc": ["EF05CO10"],
+      "rodadas": ["Na plantação", "Na biblioteca", "O que mudou nos dois?"],
+      "evidencias": [
+        "Separa o que ficou mais fácil do que foi preciso aprender na plantação.",
+        "Faz a mesma comparação na biblioteca.",
+        "Reconhece a mudança que aconteceu nos dois trabalhos."
       ]
     }
   ]

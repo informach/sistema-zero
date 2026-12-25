@@ -1,0 +1,1 @@
+[engaging, conversational voice] Liste os pares que somam 2. Depois liste os que somam 7: comece com 1 e 6, passe para 2 e 5 e siga até o primeiro dado dar 6.

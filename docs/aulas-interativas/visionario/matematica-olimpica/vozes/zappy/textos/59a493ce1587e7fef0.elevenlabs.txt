@@ -1,0 +1,1 @@
+[engaging, conversational voice] Um fluxograma pergunta: n é par? No “sim”, ele divide n por 2. No “não”, ele faz 3 vezes n mais 1. Com n é igual a 7, que número sai?

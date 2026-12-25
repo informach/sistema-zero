@@ -1,5 +1,6 @@
 'use client'
 
+import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import type {
   SchoolMessageView,
   SchoolStudentActivityView,
@@ -23,7 +24,8 @@ const CARD = 'flex flex-col gap-4 rounded-3xl border border-border bg-card p-5 s
 /** O rascunho de cada conversa (por atividade) e o recado mandado nela, na lista do "Sair". */
 const draftKey = (activityId: string) => `recado:${activityId}`
 const sentKey = (activityId: string) => `recado-enviado:${activityId}`
-const workLabel = (activity: SchoolStudentActivityView) => `Recado sobre ${activity.content.title}`
+const workLabel = (activity: SchoolStudentActivityView) =>
+  `Recado sobre ${activityLearnerTitle(activity.content.title)}`
 
 /** A linha de cima de cada recado: quem escreveu e quando (o chamado diz que chamou). */
 function byline(message: SchoolMessageView, now: Date): string {
@@ -169,7 +171,9 @@ export function SchoolMessagesView({
                   {nicknameInitial(item.teacherName ?? 'P')}
                 </span>
                 <span className="min-w-0">
-                  <span className="block truncate font-bold">{item.content.title}</span>
+                  <span className="block truncate font-bold">
+                    {activityLearnerTitle(item.content.title)}
+                  </span>
                   <span className="block truncate text-muted-foreground text-sm">
                     {`${item.teacherName ? `Professora ${item.teacherName}` : 'Professora'}${item.unreadMessages > 0 ? ' · nova resposta' : ''}`}
                   </span>
@@ -186,7 +190,7 @@ export function SchoolMessagesView({
                       Da escola
                     </span>
                     <h2 id="k4-conversa" className="sz-display mt-2 text-2xl">
-                      {activity.content.title}
+                      {activityLearnerTitle(activity.content.title)}
                     </h2>
                   </div>
                   <Link

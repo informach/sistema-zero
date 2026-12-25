@@ -1,3 +1,4 @@
+import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import { type AgeBand, ageBandIndex } from '@sistemazero/core/age-bands'
 import type { SchoolLearnerHomeActivityView } from '@sistemazero/core/institutions'
 import {
@@ -119,7 +120,7 @@ export function pedidoDe(
       chave: `escola:${item.activityId}`,
       origem: 'escola',
       de: daEscola(faixa),
-      titulo: item.title,
+      titulo: activityLearnerTitle(item.title),
       // Quem lê pouco vê só o dia ("Até sexta"); quem mandou fica fora do cartão.
       detalhe: faixa === 'faisca' ? quando : [quem, quando].filter(Boolean).join(' · ') || null,
       quando,
@@ -140,7 +141,7 @@ export function pedidoDe(
       chave: `familia:${item.suggestion.suggestionId}`,
       origem: 'familia',
       de: crianca(faixa) ? 'Da sua família' : 'Sugestão da família',
-      titulo: item.suggestion.activityTitle,
+      titulo: activityLearnerTitle(item.suggestion.activityTitle),
       detalhe: faixa === 'explorador' ? 'Quando você quiser' : null,
       quando: faixa === 'explorador' ? 'Quando você quiser' : null,
       ...doEstado(item.state, faixa),
@@ -154,7 +155,7 @@ export function pedidoDe(
     chave: `comecou:${item.attempt.attemptId}`,
     origem: 'comecou',
     de: 'Você começou',
-    titulo: item.attempt.activityTitle,
+    titulo: activityLearnerTitle(item.attempt.activityTitle),
     detalhe: null,
     quando: null,
     ...doEstado(item.state, faixa),
@@ -170,7 +171,7 @@ export function pedidosFeitos(view: ParaFazerView): Pedido[] {
     chave: `feito:${attempt.attemptId}`,
     origem: 'feito',
     de: 'Você terminou',
-    titulo: attempt.activityTitle,
+    titulo: activityLearnerTitle(attempt.activityTitle),
     detalhe: null,
     quando: null,
     estado: 'feito',

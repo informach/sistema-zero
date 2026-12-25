@@ -1,0 +1,1 @@
+ALTER TABLE "members"."activity_libraries" ADD COLUMN "learner" jsonb;

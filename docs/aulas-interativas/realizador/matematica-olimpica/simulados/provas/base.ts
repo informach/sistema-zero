@@ -19,6 +19,7 @@ export const BASE: ProvaDoRealizador = {
     {
       tema: 'Troco',
       aula: 54,
+      treino: { nivel: 'basico', jogo: 2, caso: 'mo.realizador.trocas-posicionais.basic.3' },
       enunciado:
         'Na padaria, a compra deu R$ 23,40. A pessoa pagou com uma nota de R$ 50,00. Quanto ela deve receber de troco?',
       figura: {
@@ -58,6 +59,7 @@ export const BASE: ProvaDoRealizador = {
     {
       tema: 'Desconto',
       aula: 20,
+      treino: { nivel: 'basico', jogo: 7, caso: 'mo.realizador.porcentagem.basic.2' },
       enunciado:
         'Uma panela de pressão custa R$ 85,00 e está com 10% de desconto. Quanto se paga por ela com o desconto?',
       figura: {
@@ -96,6 +98,7 @@ export const BASE: ProvaDoRealizador = {
     {
       tema: 'Litros e copos',
       aula: 5,
+      treino: { nivel: 'basico', jogo: 6, caso: 'mo.realizador.medidas-unidades.basic.2' },
       enunciado: 'Uma garrafa tem 1,5 L de suco. Quantos copos de 250 mL dá para encher com ela?',
       figura: {
         desenho: 'rb-garrafa',
@@ -136,6 +139,7 @@ export const BASE: ProvaDoRealizador = {
     {
       tema: 'Horário de saída',
       aula: 2,
+      treino: { nivel: 'basico', jogo: 5, caso: 'mo.realizador.relogio.basic.2' },
       enunciado:
         'Um turno de trabalho começa às 7h40 e dura 8 horas e 20 minutos, com o almoço incluído. A que horas ele termina?',
       figura: {
@@ -182,6 +186,7 @@ export const BASE: ProvaDoRealizador = {
     {
       tema: 'Tabela de horários',
       aula: 8,
+      treino: { nivel: 'intermediario', jogo: 5, caso: 'mo.realizador.relogio.intermediate.1' },
       enunciado:
         'Pela tabela da linha, o ônibus sai do bairro às 6h45 e chega ao centro às 7h30. Quanto tempo dura a viagem?',
       figura: {
@@ -225,6 +230,7 @@ export const BASE: ProvaDoRealizador = {
     {
       tema: 'Piso',
       aula: 11,
+      treino: { nivel: 'basico', jogo: 9, caso: 'mo.realizador.area.basic.3' },
       enunciado:
         'Um cômodo retangular mede 3 m por 4 m. Cada caixa de piso cobre 2 m². Quantas caixas são necessárias para cobrir o chão?',
       figura: {
@@ -266,6 +272,7 @@ export const BASE: ProvaDoRealizador = {
     {
       tema: 'Escala de mapa',
       aula: 36,
+      treino: { nivel: 'basico', jogo: 8, caso: 'mo.realizador.semelhanca.basic.1' },
       enunciado:
         'Num mapa, cada 1 cm representa 2 km. Duas cidades estão a 3,5 cm uma da outra no mapa. Qual é a distância real entre elas?',
       figura: {
@@ -304,6 +311,7 @@ export const BASE: ProvaDoRealizador = {
     {
       tema: 'Dias até o vencimento',
       aula: 51,
+      treino: { nivel: 'basico', jogo: 5, caso: 'mo.realizador.calendario.basic.4' },
       enunciado:
         'Hoje é dia 27, e o mês tem 30 dias. Uma conta vence no dia 10 do mês seguinte. Quantos dias faltam para o vencimento?',
       figura: {
@@ -343,6 +351,7 @@ export const BASE: ProvaDoRealizador = {
     {
       tema: 'Divisão que sobra',
       aula: 56,
+      treino: { nivel: 'basico', jogo: 4, caso: 'mo.realizador.divisao-euclidiana.basic.2' },
       enunciado:
         'Uma excursão vai levar 50 pessoas. Cada van leva no máximo 12 pessoas. Quantas vans são necessárias para levar todo mundo?',
       figura: {
@@ -382,6 +391,7 @@ export const BASE: ProvaDoRealizador = {
     {
       tema: 'Média de gastos',
       aula: 58,
+      treino: { nivel: 'basico', jogo: 10, caso: 'mo.realizador.dados.basic.2' },
       enunciado:
         'Com transporte, uma pessoa gastou R$ 210 em março, R$ 190 em abril e R$ 260 em maio. Qual foi o gasto médio por mês?',
       figura: {
@@ -425,6 +435,7 @@ export const BASE: ProvaDoRealizador = {
     {
       tema: 'Receita para mais gente',
       aula: 21,
+      treino: { nivel: 'basico', jogo: 8, caso: 'mo.realizador.proporcao.basic.2' },
       enunciado:
         'Uma receita de arroz leva 2 xícaras para servir 4 pessoas. Quantas xícaras de arroz são necessárias para servir 10 pessoas?',
       figura: {
@@ -471,6 +482,7 @@ export const BASE: ProvaDoRealizador = {
     {
       tema: 'Preço por quilo',
       aula: 49,
+      treino: { nivel: 'basico', jogo: 3, caso: 'mo.realizador.multiplicar-decompor.basic.3' },
       enunciado:
         'Um pacote de 400 g de biscoito custa R$ 6,00. Nesse mesmo preço, quanto custaria 1 kg do biscoito?',
       figura: {
@@ -509,6 +521,7 @@ export const BASE: ProvaDoRealizador = {
     {
       tema: 'Parcelado ou à vista',
       aula: 34,
+      treino: { nivel: 'basico', jogo: 7, caso: 'mo.realizador.porcentagem.basic.3' },
       enunciado:
         'Uma TV custa R$ 1.500 à vista ou 10 parcelas de R$ 165. Quanto se paga a mais no parcelado, em reais?',
       figura: {
@@ -551,6 +564,7 @@ export const BASE: ProvaDoRealizador = {
     {
       tema: 'Gráfico com escala',
       aula: 8,
+      treino: { nivel: 'basico', jogo: 10, caso: 'mo.realizador.dados.basic.3' },
       enunciado:
         'Um gráfico mostra os visitantes de uma feira por dia. Cada quadradinho vale 50 pessoas. A barra de sábado tem 7 quadradinhos. Quantas pessoas foram à feira no sábado?',
       figura: {
@@ -593,6 +607,7 @@ export const BASE: ProvaDoRealizador = {
     {
       tema: 'Estimar antes da conta',
       aula: 55,
+      treino: { nivel: 'basico', jogo: 2, caso: 'mo.realizador.trocas-posicionais.basic.4' },
       enunciado:
         'No mercado, uma pessoa leva 4 itens de R$ 19,90 cada. Sem fazer a conta exata, de qual valor o total fica mais perto?',
       figura: {

@@ -14,6 +14,7 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
     {
       tema: 'Valor de cada casa, com troca',
       aula: 1,
+      treino: { nivel: 'basico', jogo: 17, caso: 'mo.construtor.decimal.basic.4' },
       enunciado:
         'No quadro há 3 fichas no milhar, 12 na centena, nenhuma na dezena e 5 na unidade. Que número o quadro mostra?',
       figura: {
@@ -37,6 +38,7 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
     {
       tema: 'Fração de um inteiro',
       aula: 4,
+      treino: { nivel: 'basico', jogo: 4, caso: 'mo.construtor.fracoes.basic.3' },
       enunciado:
         'A barra tem 12 quadradinhos. Pintaram ¾ da barra. Quantos quadradinhos ficaram sem pintar?',
       figura: {
@@ -60,6 +62,7 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
     {
       tema: 'Padrão que cresce',
       aula: 3,
+      treino: { nivel: 'avancado', jogo: 16, caso: 'padroes-iniciais-4#3' },
       enunciado:
         'Com palitos, a figura cresce: 1 quadrado usa 4 palitos, 2 quadrados usam 7 e 3 usam 10. Quantos palitos tem a 10ª figura?',
       figura: {
@@ -83,6 +86,7 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
     {
       tema: 'Contorno não é superfície',
       aula: 8,
+      treino: { nivel: 'intermediario', jogo: 13, caso: 'mo.construtor.perimetro.intermediate.4' },
       enunciado:
         'A figura em forma de L foi feita com quadradinhos de 1 cm. Quantos centímetros tem o contorno dela?',
       figura: {
@@ -116,6 +120,7 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
     {
       tema: 'Ler o gráfico antes de calcular',
       aula: 11,
+      treino: { nivel: 'basico', jogo: 11, caso: 'mo.construtor.dados.basic.3' },
       enunciado:
         'O gráfico mostra o esporte preferido da turma. Quantos alunos a mais escolheram futebol do que vôlei?',
       figura: {
@@ -144,6 +149,11 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
     {
       tema: 'Porcentagem sobre uma base',
       aula: 13,
+      treino: {
+        nivel: 'intermediario',
+        jogo: 25,
+        caso: 'mo.construtor.porcentagem.intermediate.2',
+      },
       enunciado:
         'Um livro custa 40 reais. Na promoção, ele tem 25% de desconto. Quanto custa o livro na promoção?',
       figura: {
@@ -166,6 +176,7 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
     {
       tema: 'Caminhos possíveis',
       aula: 10,
+      treino: { nivel: 'intermediario', jogo: 7, caso: 'mo.construtor.caminhos.intermediate.2' },
       enunciado:
         'Da casa até a escola, andando só para a direita ou para cima pelas ruas, quantos caminhos diferentes existem?',
       figura: {
@@ -189,6 +200,7 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
     {
       tema: 'Contar pelo que falta',
       aula: 9,
+      treino: { nivel: 'avancado', jogo: 17, caso: 'mo.construtor.ciclo.advanced.4' },
       enunciado: 'Quantos números de 1 a 30 não são múltiplos de 3?',
       figura: {
         desenho: 'co-quadro-numeros',
@@ -210,6 +222,7 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
     {
       tema: 'Igualdade na balança',
       aula: 5,
+      treino: { nivel: 'intermediario', jogo: 3, caso: 'mo.construtor.igualdade.intermediate.1' },
       enunciado:
         'Na balança, 3 caixas iguais e 4 bolinhas pesam o mesmo que 1 caixa e 12 bolinhas. Quantas bolinhas pesa cada caixa?',
       figura: {
@@ -233,6 +246,7 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
     {
       tema: 'Garantir no pior caso',
       aula: 15,
+      treino: { nivel: 'intermediario', jogo: 19, caso: 'mo.construtor.gavetas.intermediate.3' },
       enunciado:
         'Na caixa há 5 bolas vermelhas, 4 azuis e 3 verdes. Sem olhar, quantas bolas você precisa tirar para ter certeza de 3 da mesma cor?',
       figura: {
@@ -256,6 +270,7 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
     {
       tema: 'Conjuntos que se sobrepõem',
       aula: 16,
+      treino: { nivel: 'intermediario', jogo: 19, caso: 'mo.construtor.conjuntos.intermediate.1' },
       enunciado:
         'Na turma, 15 alunos gostam de futebol, 12 de vôlei e 5 dos dois. Todos gostam de pelo menos um. Quantos alunos tem a turma?',
       figura: {
@@ -279,6 +294,7 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
     {
       tema: 'Dividir e interpretar o resto',
       aula: 21,
+      treino: { nivel: 'basico', jogo: 21, caso: 'mo.construtor.divisao-euclidiana.basic.2' },
       enunciado:
         'Cada van leva no máximo 8 crianças. Quantas vans são necessárias para levar 50 crianças ao passeio?',
       figura: {
@@ -301,12 +317,13 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
     {
       tema: 'Proporção numa receita',
       aula: 14,
+      treino: { nivel: 'basico', jogo: 14, caso: 'mo.construtor.proporcao.basic.2' },
       enunciado:
-        'Para 4 bolos, a Debinha usa 6 ovos. Do mesmo jeito, quantos ovos ela usa para 10 bolos?',
+        'Para 4 bolos, Debinha usa 6 ovos. Do mesmo jeito, quantos ovos ela usa para 10 bolos?',
       figura: {
         desenho: 'co-receita',
-        titulo: 'A receita da Debinha',
-        descricao: 'O cartão da receita da Debinha: 4 bolos, uma seta com a palavra usam e 6 ovos.',
+        titulo: 'A receita de Debinha',
+        descricao: 'O cartão da receita de Debinha: 4 bolos, uma seta com a palavra usam e 6 ovos.',
         valores: { dona: 'Debinha', bolos: 4, ovos: 6 },
       },
       alternativas: ['15', '12', '20', '60', '24'],
@@ -322,6 +339,7 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
     {
       tema: 'Intervalos de tempo',
       aula: 23,
+      treino: { nivel: 'intermediario', jogo: 21, caso: 'mo.construtor.calendario.intermediate.2' },
       enunciado: 'O filme começou às 14h50 e durou 1 hora e 35 minutos. A que horas ele terminou?',
       figura: {
         desenho: 'co-relogio-duracao',
@@ -343,6 +361,7 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
     {
       tema: 'Saber que não existe melhor',
       aula: 24,
+      treino: { nivel: 'basico', jogo: 24, caso: 'mo.construtor.extremos.basic.4' },
       enunciado:
         'Use as cartas 1, 2, 3 e 4 sem repetir nenhuma. Forme dois números de dois algarismos. Qual é a maior soma possível?',
       figura: {

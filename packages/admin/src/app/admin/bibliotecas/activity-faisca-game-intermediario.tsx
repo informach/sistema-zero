@@ -74,12 +74,16 @@ const HOUSE_ITEM_LABELS: Record<HouseItem, string> = {
   caio: 'Caio',
   lia: 'Lia',
   teo: 'Téo',
+  debinha: 'Debinha',
+  dede: 'Dedé',
+  zappy: 'Zappy',
 }
 const HOUSE_RULE_LABELS = {
   em: 'mora na casa',
   nao_em: 'não mora na casa',
   pontas: 'mora numa ponta',
   nao_pontas: 'não mora nas pontas',
+  direita: 'mora à direita de',
   antes: 'é mais alto(a) que',
 } as const
 const HOUSE_SLOTS = ['Azul (esquerda)', 'Amarela (meio)', 'Verde (direita)'] as const
@@ -1558,7 +1562,10 @@ export function CasasFields({
   onSolution: (solution: SolutionOf<'casas'>) => void
 }) {
   const fila = config.mode === 'fila'
-  const pool: readonly HouseItem[] = fila ? ['ana', 'bia', 'caio'] : ['gato', 'cachorro', 'coelho']
+  // Ana, Bia e Caio só para abrir o conteúdo antigo.
+  const pool: readonly HouseItem[] = fila
+    ? ['debinha', 'dede', 'zappy', 'ana', 'bia', 'caio']
+    : ['gato', 'cachorro', 'coelho']
   const itemOptions = config.items.map((item) => [item, HOUSE_ITEM_LABELS[item]] as const)
   const slots = fila ? QUEUE_SLOTS : HOUSE_SLOTS
   const rules = FAISCA_HOUSE_RULES.filter((rule) => (rule === 'antes') === fila)
@@ -1579,10 +1586,10 @@ export function CasasFields({
                 ? {
                     ...config,
                     mode,
-                    items: ['ana', 'bia', 'caio'],
+                    items: ['debinha', 'dede', 'zappy'],
                     clues: [
-                      { item: 'ana', rule: 'antes', other: 'bia' },
-                      { item: 'bia', rule: 'antes', other: 'caio' },
+                      { item: 'debinha', rule: 'antes', other: 'dede' },
+                      { item: 'dede', rule: 'antes', other: 'zappy' },
                     ],
                   }
                 : {
@@ -1646,8 +1653,12 @@ export function CasasFields({
                 set(
                   rule === 'em' || rule === 'nao_em'
                     ? { ...base, rule, slot: clue.slot ?? 0 }
-                    : rule === 'antes'
-                      ? { ...base, rule, other: clue.other ?? config.items[1] }
+                    : rule === 'antes' || rule === 'direita'
+                      ? {
+                          ...base,
+                          rule,
+                          other: clue.other ?? config.items.find((item) => item !== clue.item),
+                        }
                       : { ...base, rule },
                 )
               }}
@@ -2106,7 +2117,7 @@ export function CardEditor({
   return (
     <Optional
       id={`${id}-card`}
-      label="Cartão de desafio: figura parada e cinco alternativas, de A a E (rodada 3)"
+      label="Cartão de desafio: figura parada e alternativas com letra (rodada 3)"
       on={card !== undefined}
       onToggle={(on) =>
         on
@@ -2153,7 +2164,7 @@ export function CardEditor({
           </Field>
           <fieldset className="flex flex-wrap gap-4">
             <legend className="text-sm font-medium">Alternativa certa</legend>
-            {FAISCA_CARD_LETTERS.map((letter, index) => (
+            {FAISCA_CARD_LETTERS.slice(0, card.options.length).map((letter, index) => (
               <label key={letter} className="flex min-h-11 items-center gap-2 text-sm">
                 <input
                   id={`${id}-card-answer-${letter}`}

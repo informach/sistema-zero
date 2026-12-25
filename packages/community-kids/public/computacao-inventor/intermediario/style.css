@@ -4102,6 +4102,194 @@ dialog.records[open] {
   align-self: flex-start;
   margin: 0.12rem 0.4rem 0.67rem;
 }
+/* Mapa em duas colunas, igual ao do Arquiteto Intermediário */
+.lane6 {
+  --wash: #f1fcfb;
+  --accent: #00797a;
+  --tint: #72cecf;
+  --head: #065157;
+}
+.lane7 {
+  --wash: #fff6fc;
+  --accent: #9a3390;
+  --tint: #e9abe1;
+  --head: #71246f;
+}
+.map .lanes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 1.35dvh 1.2vw;
+}
+.map .lane {
+  grid-template-columns: 15% 1fr auto auto;
+  grid-template-rows: 40% 60%;
+  grid-template-areas: "art name stars arrow" "art trail trail arrow";
+  column-gap: 0.72rem;
+  row-gap: 0;
+  padding: 0.25rem 1rem 0.38rem 0.62rem;
+}
+.map .lane .art {
+  grid-area: art;
+  display: block;
+  max-height: 9dvh;
+}
+.map .lane .name {
+  grid-area: name;
+  line-height: 1.02;
+}
+.map .name strong {
+  font-size: 1.44rem;
+  margin: 0;
+}
+.map .name small {
+  display: none;
+}
+.map .lane .nextIcon {
+  grid-area: arrow;
+  width: 1.45em;
+  display: block;
+}
+.map .lane .stars {
+  grid-area: stars;
+}
+.map .lane .trail {
+  grid-area: trail;
+  width: 100%;
+  justify-self: center;
+}
+.map .lane .trail:before {
+  top: 1.1rem;
+  height: 0;
+}
+.map .lane .stop i {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 27%;
+  margin: 0;
+}
+.map .lane .stop i b {
+  font-size: 0.76rem;
+  width: 1.13rem;
+  height: 1.13rem;
+}
+.map .lane .stop {
+  gap: 0.26rem;
+}
+.map .lane .stop span {
+  font-size: 1.02rem;
+}
+.map .lane .stars i {
+  width: 1.16rem;
+  height: 1.16rem;
+}
+.map .title h1 {
+  font-size: 2.08rem;
+}
+.map .lane.active {
+  border-color: var(--accent);
+}
+@media (max-width: 1050px), (max-height: 663px) {
+  .map .lane {
+    grid-template-columns: 13% 1fr auto;
+    grid-template-areas: "art name stars" "art trail trail";
+    column-gap: 0.48rem;
+    padding: 0.15rem 0.65rem;
+  }
+  .map .lane .nextIcon {
+    display: none;
+  }
+  .map .name strong {
+    font-size: 1.27rem;
+  }
+  .map .lane .stop i {
+    width: 1.91rem;
+    height: 1.91rem;
+  }
+  .map .lane .trail:before {
+    top: 0.88rem;
+  }
+  .map .lane .stop span {
+    font-size: 0.92rem;
+  }
+}
+@media (max-width: 740px) and (orientation: portrait) {
+  .map .lanes {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(8, minmax(0, 1fr));
+    gap: 1dvh;
+  }
+  .map .lane {
+    grid-template-columns: 15% 1fr auto auto;
+    grid-template-areas: "art name stars arrow";
+    grid-template-rows: 1fr;
+    column-gap: 0.55rem;
+    padding: 0.12rem 0.68rem;
+  }
+  .map .lane .nextIcon {
+    display: block;
+    width: 1.15rem;
+  }
+  .map .lane .art {
+    max-height: 6.55dvh;
+  }
+  .map .lane .name small {
+    display: block;
+    font-size: 0.74rem;
+    margin-bottom: 0.24rem;
+  }
+  .map .lane .name strong {
+    font-size: 1.16rem;
+  }
+  .map .lane .trail {
+    display: none;
+  }
+  .map .lane .stars i {
+    width: 1.12rem;
+    height: 1.12rem;
+  }
+  .map .title h1 {
+    font-size: 1.26rem;
+  }
+}
+@media (max-height: 740px) and (orientation: portrait) {
+  .map .lane .name small {
+    display: none;
+  }
+  .map .lane .name strong {
+    font-size: 1.05rem;
+  }
+  .map .lane .stars i {
+    width: 1rem;
+    height: 1rem;
+  }
+  .map .lane {
+    column-gap: 0.25rem;
+    padding: 0.11rem 0.45rem;
+  }
+  .map .title h1 {
+    font-size: 1.12rem;
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .map .lane {
+    grid-template-columns: 17% 1fr auto;
+    grid-template-areas: "art name stars";
+    grid-template-rows: 1fr;
+  }
+  .map .lane .trail {
+    display: none;
+  }
+  .map .lane .name strong {
+    font-size: 1.06rem;
+  }
+  .map .lane .stars i {
+    width: 1rem;
+    height: 1rem;
+  }
+  .map .title h1 {
+    font-size: 1.2rem;
+  }
+}
 @media (max-width: 405px) {
   .map .heading {
     gap: 0.36rem;

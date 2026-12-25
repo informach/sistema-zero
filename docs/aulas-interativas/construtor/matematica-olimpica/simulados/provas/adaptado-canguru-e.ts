@@ -16,12 +16,17 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     {
       tema: 'Centavos que viram reais',
       aula: 19,
+      treino: {
+        nivel: 'avancado',
+        jogo: 23,
+        caso: 'mo.construtor.multiplicar-decompor.advanced.1',
+      },
       pontos: 3,
       enunciado:
         'Dedé tem 3 moedas de 50 centavos, 4 moedas de 25 centavos e 2 moedas de 10 centavos. Quanto dinheiro ele tem?',
       figura: {
         desenho: 'coe-moedas',
-        titulo: 'As moedas do Dedé',
+        titulo: 'As moedas de Dedé',
         descricao:
           'Três grupos de moedas: 3 moedas de 50 centavos, 4 moedas de 25 centavos e 2 moedas de 10 centavos. Embaixo: 100 centavos fazem 1 real.',
         valores: { moedas: [50, 25, 10], quantas: [3, 4, 2] },
@@ -40,37 +45,39 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     {
       tema: 'Frações equivalentes com o mesmo inteiro',
       aula: 4,
+      treino: { nivel: 'intermediario', jogo: 25, caso: 'mo.construtor.fracoes.intermediate.3' },
       pontos: 3,
       enunciado:
-        'Os murais são iguais. Ana dividiu o seu em 10 partes iguais e pintou 4. Caio dividiu o seu em 5 partes iguais. Quantas ele pinta para pintar o mesmo?',
+        'Os murais são iguais. Debinha dividiu o seu em 10 partes iguais e pintou 4. Dedé dividiu o seu em 5 partes iguais. Quantas ele pinta para pintar o mesmo?',
       figura: {
         desenho: 'coe-murais',
         titulo: 'Os dois murais',
         descricao:
-          'Dois murais retangulares do mesmo tamanho. O da Ana está dividido em 10 partes iguais (5 colunas e 2 fileiras), com 4 partes da fileira de cima pintadas. O do Caio está dividido em 5 partes iguais (5 colunas), sem nada pintado.',
+          'Dois murais retangulares do mesmo tamanho. O de Debinha está dividido em 10 partes iguais (5 colunas e 2 fileiras), com 4 partes da fileira de cima pintadas. O de Dedé está dividido em 5 partes iguais (5 colunas), sem nada pintado.',
         valores: {
           grades: [
             [5, 2],
             [5, 1],
           ],
           pintadas: [4, 0],
-          nomes: ['Ana', 'Caio'],
+          nomes: ['Debinha', 'Dedé'],
         },
       },
       alternativas: ['2', '6', '4', '3', '5'],
       certa: 0,
       porques: {
-        1: '6 são as partes que a Ana deixou sem pintar.',
+        1: '6 são as partes que Debinha deixou sem pintar.',
         2: 'Contou o mesmo número de partes, mas as dele são o dobro das dela.',
-        3: '3 são as partes que ficariam sem pintar no mural do Caio.',
-        4: '5 é o mural inteiro do Caio. Ele pinta só uma parte.',
+        3: '3 são as partes que ficariam sem pintar no mural de Dedé.',
+        4: '5 é o mural inteiro de Dedé. Ele pinta só uma parte.',
       },
       comoPensar:
-        'Cada parte do Caio vale 2 partes da Ana. As 4 partes dela formam 2 pares: ele pinta 2 partes. Quatro décimos e dois quintos são a mesma parte do mural.',
+        'Cada parte de Dedé vale 2 partes de Debinha. As 4 partes dela formam 2 pares: ele pinta 2 partes. Quatro décimos e dois quintos são a mesma parte do mural.',
     },
     {
       tema: 'Porcentagem que falta',
       aula: 13,
+      treino: { nivel: 'basico', jogo: 13, caso: 'mo.construtor.porcentagem.basic.3' },
       pontos: 3,
       enunciado:
         'Cheio, o tanque leva 60 litros. Agora ele está 75% cheio. Quantos litros faltam para encher o tanque?',
@@ -95,6 +102,7 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     {
       tema: 'Andar no plano com coordenadas',
       aula: 10,
+      treino: { nivel: 'basico', jogo: 10, caso: 'mo.construtor.caminhos.basic.2' },
       pontos: 3,
       enunciado:
         'No mapa, o barco está no ponto (2, 3). Ele anda 3 casas para a direita e 1 casa para cima. Em que ponto ele chega?',
@@ -119,6 +127,7 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     {
       tema: 'Ângulos retos nos polígonos',
       aula: 25,
+      treino: { nivel: 'intermediario', jogo: 14, caso: 'mo.construtor.poligonos.intermediate.2' },
       pontos: 3,
       enunciado:
         'Quantos cantos com ângulo reto há, ao todo, nas cinco figuras desenhadas na malha?',
@@ -138,21 +147,22 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
         4: 'Contou os cantos do losango. Eles não são retos.',
       },
       comoPensar:
-        'Confira cada canto com a ponta de uma folha. Quadrado: 4. Retângulo: 4. Triângulo: 1. Trapézio: 2. Losango: nenhum. 4 + 4 + 1 + 2 = 11.',
+        'Canto reto é igual ao canto de um quadrado. Aqui, ele tem um lado deitado e um lado em pé. Quadrado: 4. Retângulo: 4. Triângulo: 1. Trapézio: 2. Losango: nenhum. 4 + 4 + 1 + 2 = 11.',
     },
     {
       tema: 'Média é repartir igualmente',
       aula: 11,
+      treino: { nivel: 'avancado', jogo: 20, caso: 'mo.construtor.dados.advanced.1' },
       pontos: 3,
       enunciado:
-        'A tabela mostra quantas maçãs cada criança colheu. Se juntarem tudo e repartirem igualmente, com quantas maçãs cada uma fica?',
+        'A tabela mostra quantas maçãs cada um colheu. Se juntarem tudo e repartirem igualmente, com quantas maçãs cada um fica?',
       figura: {
         desenho: 'tabela-dupla',
         titulo: 'As maçãs colhidas',
         descricao:
-          'Uma tabela de uma linha: Ana colheu 9 maçãs, Bia colheu 1, Caio colheu 7 e Dedé colheu 7.',
+          'Uma tabela de uma linha: Dedé colheu 9 maçãs, Helena colheu 1, Júlio colheu 7 e Zappy colheu 7.',
         valores: {
-          colunas: ['Ana', 'Bia', 'Caio', 'Dedé'],
+          colunas: ['Dedé', 'Helena', 'Júlio', 'Zappy'],
           linhas: ['maçãs'],
           numeros: [[9, 1, 7, 7]],
           titulo: 'maçãs colhidas',
@@ -162,16 +172,17 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
       certa: 1,
       porques: {
         0: '9 é quem colheu mais.',
-        2: '24 é o total. Falta repartir entre as 4 crianças.',
+        2: '24 é o total. Falta repartir entre os 4.',
         3: 'Achou o meio entre 9 e 1. Os dois 7 também entram na conta.',
         4: '7 é o número que mais aparece, não a parte de cada um.',
       },
       comoPensar:
-        'Juntas: 9 + 1 + 7 + 7 = 24 maçãs. Repartindo entre 4 crianças, cada uma fica com 6. Confira: 6 + 6 + 6 + 6 = 24.',
+        'Juntas: 9 + 1 + 7 + 7 = 24 maçãs. Repartindo entre os 4, cada um fica com 6. Confira: 6 + 6 + 6 + 6 = 24.',
     },
     {
       tema: 'Ampliar multiplica, não soma',
       aula: 2,
+      treino: { nivel: 'avancado', jogo: 22, caso: 'mo.construtor.perimetro.advanced.2' },
       pontos: 3,
       enunciado:
         'Uma foto de 10 cm por 15 cm foi ampliada sem deformar. O lado menor passou a medir 20 cm. Quanto mede agora o lado maior?',
@@ -196,12 +207,13 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     {
       tema: 'Troco com centavos',
       aula: 18,
+      treino: { nivel: 'basico', jogo: 19, caso: 'mo.construtor.trocas-posicionais.basic.3' },
       pontos: 3,
       enunciado:
         'Debinha comprou um caderno de R$ 12,50 e uma caneta de R$ 2,85. Pagou com uma nota de R$ 20,00. Quanto recebeu de troco?',
       figura: {
         desenho: 'coe-compras',
-        titulo: 'A compra da Debinha',
+        titulo: 'A compra de Debinha',
         descricao:
           'Duas etiquetas: caderno, R$ 12,50; caneta, R$ 2,85. Ao lado, uma nota de R$ 20,00, usada para pagar.',
         valores: {
@@ -225,6 +237,7 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     {
       tema: 'Volume contado em cubinhos',
       aula: 6,
+      treino: { nivel: 'basico', jogo: 6, caso: 'mo.construtor.cubos.basic.4' },
       pontos: 4,
       enunciado:
         'Quantos cubinhos faltam para esta construção virar um bloco completo de 3 por 3 por 3 cubinhos? Não há buracos escondidos.',
@@ -255,6 +268,7 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     {
       tema: 'Proporção com duas grandezas',
       aula: 14,
+      treino: { nivel: 'intermediario', jogo: 24, caso: 'tempo-e-medidas-5#3' },
       pontos: 4,
       enunciado:
         'Uma torneira enche 12 litros em 3 minutos. Duas torneiras iguais a essa, abertas juntas, enchem quantos litros em 5 minutos?',
@@ -284,6 +298,7 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     {
       tema: 'Três regiões: só um, os dois e nenhum',
       aula: 16,
+      treino: { nivel: 'avancado', jogo: 21, caso: 'mo.construtor.conjuntos.advanced.4' },
       pontos: 4,
       enunciado:
         'Dos 40 convidados da festa, 26 comeram bolo, 21 tomaram sorvete e 4 não comeram nenhum dos dois. Quantos comeram só bolo?',
@@ -315,9 +330,10 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     {
       tema: 'O resto mostra a posição no ciclo',
       aula: 21,
+      treino: { nivel: 'intermediario', jogo: 16, caso: 'padroes-iniciais-3#10' },
       pontos: 4,
       enunciado:
-        'Lia escreve a palavra CANGURU sem parar: CANGURUCANGURUCANGURU… Qual é a 100ª letra que ela escreve?',
+        'Debinha escreve a palavra CANGURU sem parar: CANGURUCANGURUCANGURU… Qual é a 100ª letra que ela escreve?',
       figura: {
         desenho: 'coe-palavra',
         titulo: 'A palavra repetida',
@@ -339,6 +355,7 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     {
       tema: 'Contar placares com uma tabela',
       aula: 9,
+      treino: { nivel: 'intermediario', jogo: 4, caso: 'mo.construtor.contagem.intermediate.2' },
       pontos: 4,
       enunciado:
         'No jogo entre Azul e Verde, cada time marcou de 0 a 3 gols. Em quantos placares diferentes o Azul venceu?',
@@ -368,6 +385,7 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     {
       tema: 'Somar intervalos iguais de tempo',
       aula: 23,
+      treino: { nivel: 'intermediario', jogo: 21, caso: 'tempo-e-medidas-5#2' },
       pontos: 4,
       enunciado:
         'O primeiro ônibus sai às 6h40. Depois, sai um ônibus a cada 25 minutos. A que horas sai o 5º ônibus?',
@@ -392,6 +410,7 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     {
       tema: 'Mesmo contorno, áreas diferentes',
       aula: 8,
+      treino: { nivel: 'avancado', jogo: 22, caso: 'mo.construtor.perimetro.advanced.3' },
       pontos: 4,
       enunciado:
         'Com 18 metros de cerca, Dedé vai cercar uma horta retangular com lados de metros inteiros. Qual é a maior área possível, em metros quadrados?',
@@ -416,6 +435,7 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     {
       tema: 'Chance como fração',
       aula: 4,
+      treino: { nivel: 'intermediario', jogo: 19, caso: 'mo.construtor.gavetas.intermediate.2' },
       pontos: 4,
       enunciado:
         'A roleta tem 8 partes iguais. Girando uma vez, qual é a chance de a seta parar numa parte azul ou verde?',
@@ -443,12 +463,13 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     {
       tema: 'Um contraexemplo derruba a regra',
       aula: 12,
+      treino: { nivel: 'avancado', jogo: 25, caso: 'mo.construtor.area.advanced.1' },
       pontos: 5,
       enunciado:
         'Debinha disse: “Quando multiplico dois números, o resultado sempre fica maior que cada um deles.” Qual conta mostra que ela está errada?',
       figura: {
         desenho: 'coe-balao',
-        titulo: 'O que a Debinha disse',
+        titulo: 'O que Debinha disse',
         descricao:
           'Uma menina, Debinha, com um balão de fala: multiplicando dois números, o resultado sempre fica maior que cada um deles!',
         valores: {
@@ -470,6 +491,7 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     {
       tema: 'Pior caso com as gavetas',
       aula: 15,
+      treino: { nivel: 'intermediario', jogo: 19, caso: 'mo.construtor.gavetas.intermediate.3' },
       pontos: 5,
       enunciado:
         'Qual é o menor número de crianças de um grupo para ter certeza de que pelo menos 3 delas nasceram no mesmo dia da semana?',
@@ -494,9 +516,10 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     {
       tema: 'O que não muda na troca',
       aula: 7,
+      treino: { nivel: 'avancado', jogo: 23, caso: 'mo.construtor.porcentagem.advanced.1' },
       pontos: 5,
       enunciado:
-        'Na lousa estão os números de 1 a 12. Ana apaga dois números e escreve a soma deles. Ela repete isso até sobrar um número só. Que número sobra?',
+        'Na lousa estão os números de 1 a 12. Helena apaga dois números e escreve a soma deles. Ela repete isso até sobrar um número só. Que número sobra?',
       figura: {
         desenho: 'coe-lousa',
         titulo: 'A lousa',
@@ -518,6 +541,7 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     {
       tema: 'Código com pistas',
       aula: 17,
+      treino: { nivel: 'avancado', jogo: 18, caso: 'mo.construtor.decimal.advanced.2' },
       pontos: 5,
       enunciado:
         'O cadeado abre com um código de 3 algarismos diferentes. Use as pistas do quadro. Qual é o código?',
@@ -555,6 +579,7 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     {
       tema: 'Da planificação ao sólido',
       aula: 25,
+      treino: { nivel: 'avancado', jogo: 10, caso: 'mo.construtor.oficina-pecas.advanced#3' },
       pontos: 5,
       enunciado:
         'Recortando e dobrando esta planificação, de um quadrado e 4 triângulos iguais, monta-se uma pirâmide. Quantas arestas tem a pirâmide?',
@@ -579,6 +604,7 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     {
       tema: 'Padrão que cresce, de trás para frente',
       aula: 3,
+      treino: { nivel: 'intermediario', jogo: 16, caso: 'mo.construtor.ciclo.intermediate.2' },
       pontos: 5,
       enunciado:
         'Cada figura é a borda de um quadrado de quadradinhos: a 1ª tem 8, a 2ª tem 12, a 3ª tem 16. Qual figura tem 100 quadradinhos?',
@@ -603,6 +629,7 @@ export const ADAPTADO_CANGURU_E: ProvaDoConstrutor = {
     {
       tema: 'O menor caminho com obstáculos',
       aula: 10,
+      treino: { nivel: 'avancado', jogo: 11, caso: 'laboratorio.l07.restricoes' },
       pontos: 5,
       enunciado:
         'O robô anda de casa em casa, para cima, para baixo ou para os lados, sem entrar nas pedras. Qual é o menor número de passos da saída à chegada?',

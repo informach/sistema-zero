@@ -37,6 +37,9 @@ import {
   type Simulado,
   trechoQueTerminaEm,
 } from './modelo'
+import type { AcharOutraProva } from './outra-prova'
+import type { NivelDoJogo } from './treino-computacao'
+import { niveisDoTreino } from './treino-matematica'
 
 /**
  * O estado e o servidor do simulado, comuns às cascas do Explorador, do Construtor, do Inventor e
@@ -85,7 +88,10 @@ export type SimuladoApi = Pick<
   ActivityPlayerApi,
   'get' | 'interact' | 'complete' | 'pause' | 'resume'
 >
-/** `aula → endereço do jogo da mesma aula` (o host acha a biblioteca do Básico da faixa). */
+/**
+ * A posição (`chaveDoTreino`: o jogo escrito na questão, a missão ou a aula) → o endereço do jogo. O
+ * host acha as bibliotecas da faixa.
+ */
 export type TreinosDoSimulado = Readonly<Record<number, string>>
 
 export type Tela = 'inicio' | 'questao' | 'pausa' | 'revisar' | 'volta' | 'resultado' | 'correcao'
@@ -137,8 +143,21 @@ export type PropsDoSimulado = Readonly<{
   /** Abrir já na questão (a ficha mostrou a abertura e a criança tocou Começar ou Continuar). */
   pularAbertura?: boolean
   /** Os jogos para treinar, lidos uma vez quando o resultado aparece; sem eles, o botão some. */
-  treinos?: () => Promise<TreinosDoSimulado>
+  /**
+   * A prova de Educação financeira treina nas missões dela (`financas`) e a de Computação, nos jogos
+   * de Computação da faixa (`computacao`), não no jogo da aula.
+   */
+  treinos?: (
+    prova: Readonly<{
+      financas: boolean
+      computacao?: boolean
+      /** Matemática: os níveis dos jogos que a correção oferece. */
+      niveis?: readonly NivelDoJogo[]
+    }>,
+  ) => Promise<TreinosDoSimulado>
   abrirTreino?: (href: string) => void
+  /** Fazer de novo, ou outra forma da mesma atividade: procurada quando o resultado aparece. */
+  outraProva?: AcharOutraProva
   /** O relógio da medição, em milissegundos (`performance.now`); os testes passam um falso. */
   relogio?: () => number
 }>
@@ -452,23 +471,31 @@ export function useSimulado({
     }
   }, [naQuestao, medidor, chave])
 
+  const correcao = useMemo(
+    () => (encerrada ? corrigir(simulado, encerrada) : null),
+    [simulado, encerrada],
+  )
+
   // Os jogos para treinar: uma leitura só, quando o resultado aparece.
   useEffect(() => {
-    if (!encerrada || !treinos || pediuTreinos.current) return
+    if (!correcao || !treinos || pediuTreinos.current) return
     pediuTreinos.current = true
-    treinos()
+    const financas = correcao.some((c) => c.missao !== undefined)
+    treinos({
+      financas,
+      ...(simulado.materia === 'computacao'
+        ? { computacao: true }
+        : financas
+          ? {}
+          : { niveis: niveisDoTreino(correcao) }),
+    })
       .then((achados) => {
         if (montado.current) setTreino(achados)
       })
       .catch(() => {
         if (montado.current) setTreino({})
       })
-  }, [encerrada, treinos])
-
-  const correcao = useMemo(
-    () => (encerrada ? corrigir(simulado, encerrada) : null),
-    [simulado, encerrada],
-  )
+  }, [correcao, treinos, simulado.materia])
 
   // ── Servidor ──
   const riscaEm = (index: number) => comRiscar && simulado.questoes[index]?.tipo === 'escolha'

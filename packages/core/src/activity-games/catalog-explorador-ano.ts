@@ -2,10 +2,13 @@ import type { FaiscaCatalogActivity } from './catalog'
 import { type NivelDoAno, paginasDoAno, paradasDoAno } from './explorador-ano'
 import type { FaiscaGameConfig, FaiscaGameSolution } from './schemas'
 
-/** Uma rodada escrita: a pergunta, a dica e o par configuração e solução. */
+/**
+ * Uma rodada escrita: a pergunta, a dica e o par configuração e solução. Com segunda pergunta
+ * (`depois`), são duas dicas: a do quadro e a da pergunta.
+ */
 export type RodadaEscrita = readonly [
   prompt: string,
-  hint: string,
+  dica: string | readonly [doQuadro: string, daPergunta: string],
   jogo: Readonly<{ config: FaiscaGameConfig; solution: FaiscaGameSolution }>,
 ]
 
@@ -22,8 +25,11 @@ export function montarJogosDoAno(
     const [primeira, segunda, terceira] = rodadas
     if (!primeira || !segunda || !terceira || rodadas.length !== 3)
       throw new Error(`Esperadas três rodadas na parada ${parada.number}`)
-    function montar([prompt, hint, { config, solution }]: RodadaEscrita) {
-      return { prompt, hints: [hint], config, solution }
+    function montar([prompt, dica, { config, solution }]: RodadaEscrita) {
+      const hints = typeof dica === 'string' ? [dica] : dica
+      if ((hints.length === 2) !== ('depois' in config && config.depois !== undefined))
+        throw new Error(`Uma dica para cada pergunta: ${prompt}`)
+      return { prompt, hints, config, solution }
     }
     return {
       number: parada.number,

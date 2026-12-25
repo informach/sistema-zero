@@ -2,242 +2,242 @@ Simulado de educação financeira
 
 Escute a situação e cada alternativa antes de escolher.
 
-Questão 1. Uma compra no crédito aparece para pagar na próxima fatura. Como registrá-la no orçamento?
+Questão 1. Na feira da escola, um kit custa R$ 60 e a entrega custa R$ 6. A equipe tem R$ 76. Quanto sobra depois da compra?
 
-Alternativa A. Como se fosse renda nova.
+Alternativa A. R$ 6
+
+Alternativa B. R$ 22
+
+Alternativa C. R$ 10
+
+Alternativa D. R$ 16
+
+Alternativa E. R$ 66
+
+Questão 2. Uma conta de R$ 250 tem 10% de desconto para quem paga hoje. Quanto se paga hoje?
+
+Alternativa A. R$ 275
+
+Alternativa B. R$ 240
+
+Alternativa C. R$ 225
+
+Alternativa D. R$ 25
+
+Alternativa E. R$ 200
+
+Questão 3. Na feira da escola, a equipe recebeu R$ 250. Os materiais custam R$ 90, e metade já foi paga. Quanto há no caixa agora?
+
+Alternativa A. R$ 205
+
+Alternativa B. R$ 250
+
+Alternativa C. R$ 295
+
+Alternativa D. R$ 160
+
+Alternativa E. R$ 45
+
+Questão 4. Uma cesta de frutas custava R$ 60 e passou a custar R$ 66. De quanto por cento foi o aumento?
+
+Alternativa A. 5%
+
+Alternativa B. 10%
+
+Alternativa C. 9%
+
+Alternativa D. 6%
+
+Alternativa E. 110%
+
+Questão 5. Em março, Júlio comprou um tênis no cartão de crédito. A fatura vence em abril. Quando essa compra entra no orçamento dele?
+
+Alternativa A. Nunca, porque quem paga é o banco.
 
 Alternativa B. Só quando o limite do cartão acabar.
 
-Alternativa C. Como compromisso com a data e o valor da fatura.
+Alternativa C. Só no mês em que a fatura for paga.
 
-Alternativa D. Só depois de pagar juros.
+Alternativa D. Só se ele pagar a fatura com atraso.
 
-Alternativa E. No orçamento da loja, sem registrar o do comprador.
+Alternativa E. Já em março, com o valor e a data da fatura.
 
-Questão 2. Uma pessoa compara seu rendimento com a inflação. Qual comparação faz sentido?
+Questão 6. Helena aplicou R$ 250 a juros simples de 10% ao ano. Quanto ela ganha só de juros em 3 anos?
 
-Alternativa A. Comparar somente os nomes dos produtos.
+Alternativa A. R$ 30
 
-Alternativa B. Usar apenas o rendimento anunciado antes dos custos.
+Alternativa B. R$ 25
 
-Alternativa C. Usar o rendimento líquido e a inflação do mesmo período.
+Alternativa C. R$ 325
 
-Alternativa D. Comparar qualquer taxa anual com a inflação de um dia.
+Alternativa D. R$ 82,75
 
-Alternativa E. Somar a inflação ao saldo final como se fosse depósito.
+Alternativa E. R$ 75
 
-Questão 3. Na feira da escola. A equipe recebeu 250 reais. Dos 90 reais previstos para materiais, metade foi paga agora. Quanto ainda está em caixa antes dos próximos pagamentos?
+Questão 7. A equipe quer juntar R$ 250 para a feira. Já tem R$ 90 e vai guardar R$ 60 por mês, durante 3 meses. No fim, quanto vai passar da meta?
 
-Alternativa A. R$ 205,00
+Alternativa A. R$ 270
 
-Alternativa B. R$ 250,00
+Alternativa B. R$ 180
 
-Alternativa C. R$ 295,00
+Alternativa C. R$ 20
 
-Alternativa D. R$ 45,00
+Alternativa D. R$ 90
 
-Alternativa E. R$ 160,00
+Alternativa E. R$ 160
 
-Questão 4. Na feira da escola. Um fornecedor pede 60 reais à vista. Outro cobra 3 parcelas de 22 reais, sem taxa além das parcelas. Quanto custa a oferta parcelada no total?
+Questão 8. Em um ano, o dinheiro de Helena rendeu 6%, já sem o imposto. No mesmo ano, os preços subiram 8%. O que mudou para ela?
 
-Alternativa A. R$ 60,00
+Alternativa A. Tem mais reais e compra mais.
 
-Alternativa B. R$ 66,00
+Alternativa B. Tem os mesmos reais e compra menos.
 
-Alternativa C. R$ 62,00
+Alternativa C. Tem menos reais e compra menos.
 
-Alternativa D. R$ 22,00
+Alternativa D. Tem mais reais, mas compra menos.
 
-Alternativa E. R$ 63,00
+Alternativa E. Tem menos reais, mas compra mais.
 
-Questão 5. Na feira da escola. Uma cesta que custava 60 reais passou a custar 66 reais. Qual foi o aumento percentual dessa cesta?
+Questão 9. Júlio aplicou R$ 250 a juros compostos de 10% ao ano. Qual é o saldo depois de 2 anos?
+
+Alternativa A. R$ 300
+
+Alternativa B. R$ 270
+
+Alternativa C. R$ 52,50
+
+Alternativa D. R$ 302,50
+
+Alternativa E. R$ 275
+
+Questão 10. À vista, um jogo custa R$ 200. A prazo, são R$ 50 de entrada e 3 parcelas de R$ 60. Quanto por cento a mais custa a prazo?
 
 Alternativa A. 15%
 
-Alternativa B. 9%
+Alternativa B. 13%
 
-Alternativa C. 5%
+Alternativa C. 25%
 
-Alternativa D. 20%
+Alternativa D. 30%
 
-Alternativa E. 10%
+Alternativa E. 115%
 
-Questão 6. Na feira da escola. Uma simulação aplica juros simples de 10% por período a 250 reais durante 3 períodos. Qual é só o total de juros?
+Questão 11. O aplicativo do Banco Sol vende um CDB feito pelo Banco Lua. Quem tem de devolver o dinheiro a quem comprou?
 
-Alternativa A. R$ 0,00
+Alternativa A. O governo federal.
 
-Alternativa B. R$ 25,00
+Alternativa B. Os dois bancos, metade cada um.
 
-Alternativa C. R$ 50,00
+Alternativa C. A bolsa de valores.
 
-Alternativa D. R$ 325,00
+Alternativa D. O Banco Sol.
 
-Alternativa E. R$ 75,00
+Alternativa E. O Banco Lua.
 
-Questão 7. Na feira da escola. Num modelo sem taxas ou aportes, 250 reais rendem 10% de juros compostos por rodada. Qual é o saldo após duas rodadas?
+Questão 12. Júlio quer um título público que acompanhe a alta dos preços e ainda pague uma taxa combinada. Qual combina com ele?
 
-Alternativa A. R$ 327,50
+Alternativa A. Tesouro Prefixado
 
-Alternativa B. R$ 250,00
+Alternativa B. Uma LCI
 
-Alternativa C. R$ 302,50
+Alternativa C. Um CDB
 
-Alternativa D. R$ 300,00
+Alternativa D. Tesouro Selic
 
-Alternativa E. R$ 275,00
+Alternativa E. Tesouro IPCA+
 
-Questão 8. Na feira da escola. O kit custa 60 reais e a entrega custa mais 6. O orçamento é de 76 reais. Quanto sobra?
+Questão 13. Um investimento tem carência de 90 dias e vence em um ano. Depois da carência, dá para resgatar em qualquer dia. Quando é possível fazer o primeiro resgate?
 
-Alternativa A. R$ 6,00
+Alternativa A. Depois de completar 90 dias.
 
-Alternativa B. R$ 66,00
+Alternativa B. Depois de um ano e 90 dias.
 
-Alternativa C. R$ 16,00
+Alternativa C. Depois de 30 dias.
 
-Alternativa D. R$ 10,00
+Alternativa D. Só depois de um ano.
 
-Alternativa E. R$ 60,00
+Alternativa E. No dia da aplicação.
 
-Questão 9. Na feira da escola. A equipe já separou 90 reais para uma meta de 250 reais. Vai guardar mais 60 reais por mês durante 3 meses. Qual será a diferença entre o total guardado e a meta? Responda com o valor positivo.
+Questão 14. Uma empresa pegou dinheiro emprestado com Helena. No dia combinado, a empresa ficou sem dinheiro para pagar. Que risco apareceu?
 
-Alternativa A. R$ 250,00
+Alternativa A. O risco de câmbio.
 
-Alternativa B. R$ 60,00
+Alternativa B. O risco de crédito.
 
-Alternativa C. R$ 0,00
+Alternativa C. O risco de liquidez.
 
-Alternativa D. R$ 20,00
+Alternativa D. O risco de mercado.
 
-Alternativa E. R$ 90,00
+Alternativa E. O risco de inflação.
 
-Questão 10. Na feira da escola. Um pagamento de 250 reais pode ser feito hoje com redução de 10%. Qual é o valor a pagar?
+Questão 15. Um CDB paga 90% do CDI, uma taxa que muda com o tempo. O que já se sabe no dia da aplicação?
 
-Alternativa A. R$ 225,00
+Alternativa A. Que o dinheiro vai crescer 90%.
 
-Alternativa B. R$ 250,00
+Alternativa B. A regra da conta, que é 90% do CDI.
 
-Alternativa C. R$ 25,00
+Alternativa C. Que ele vai render mais que a inflação.
 
-Alternativa D. R$ 275,00
+Alternativa D. Que o CDI não vai cair.
 
-Alternativa E. R$ 200,00
+Alternativa E. O valor em reais no fim do prazo.
 
-Questão 11. Uma aplicação promete pagar 90% de uma taxa que mudará no futuro. O que o contrato já permite saber?
+Questão 16. O aplicativo de um banco vende uma debênture de uma fábrica. Quem deve o dinheiro? O FGC protege?
 
-Alternativa A. Que a taxa nunca cairá.
+Alternativa A. A fábrica deve, e o FGC não protege.
 
-Alternativa B. Que o rendimento será de 90% do dinheiro aplicado.
+Alternativa B. A fábrica deve, e o FGC protege.
 
-Alternativa C. Que não existe risco de crédito.
+Alternativa C. Ninguém deve, pois quem compra vira sócio.
 
-Alternativa D. O valor final exato em reais.
+Alternativa D. O banco deve, e o FGC protege.
 
-Alternativa E. A regra de cálculo, que será aplicada à taxa do período.
+Alternativa E. O banco deve, e o FGC não protege.
 
-Questão 12. O pagamento vence em uma semana. Um título só pode ser vendido depois de um mês. Qual condição deve entrar na decisão?
+Questão 17. Helena depositou R$ 1.000 na poupança no dia 10. No dia 4 do mês seguinte, tirou R$ 400. No dia 10, o rendimento entra sobre qual valor?
 
-Alternativa A. O vencimento da despesa muda quando se compra o título.
+Alternativa A. R$ 400, o valor que saiu.
 
-Alternativa B. O nome do emissor substitui a data de acesso.
+Alternativa B. R$ 0, pois houve um saque.
 
-Alternativa C. A existência de inflação elimina a diferença de prazo.
+Alternativa C. R$ 600, o menor saldo do mês.
 
-Alternativa D. A taxa mais alta antecipa a data de venda.
+Alternativa D. R$ 1.000, o maior saldo do mês.
 
-Alternativa E. O dinheiro precisa estar disponível até a data de pagar a despesa.
+Alternativa E. R$ 800, a média dos dois saldos.
 
-Questão 13. O aplicativo do Banco Sol oferece um CDB emitido pelo Banco Lua. Quem assume a dívida com quem investiu?
+Questão 18. O Copom baixou a meta da Selic. Júlio tem um empréstimo com parcela fixa de R$ 120. Quanto ele paga no mês seguinte?
 
-Alternativa A. O Banco Lua.
+Alternativa A. Nada, até a próxima reunião do Copom.
 
-Alternativa B. O governo federal.
+Alternativa B. Mais de R$ 120, para o banco não perder.
 
-Alternativa C. Os dois em partes iguais.
+Alternativa C. Menos de R$ 120, pois a Selic caiu.
 
-Alternativa D. A bolsa de valores.
+Alternativa D. R$ 120, como está no contrato.
 
-Alternativa E. O Banco Sol.
+Alternativa E. O valor que o Copom decidir.
 
-Questão 14. Uma corretora oferece uma debênture de uma empresa. Quem é o devedor?
+Questão 19. Júlio comprou uma ação por R$ 40, recebeu R$ 3 de dividendo e vendeu a ação por R$ 38. Sem custos, qual foi o resultado?
 
-Alternativa A. O administrador do índice de ações.
+Alternativa A. Ganhou R$ 3.
 
-Alternativa B. A empresa emissora da debênture.
+Alternativa B. Ganhou R$ 1.
 
-Alternativa C. A corretora em qualquer situação.
+Alternativa C. Ganhou R$ 41.
 
-Alternativa D. Quem comprou o papel.
+Alternativa D. Perdeu R$ 5.
 
-Alternativa E. O Banco Central.
+Alternativa E. Perdeu R$ 2.
 
-Questão 15. Uma debênture é oferecida no aplicativo de um banco. Que conclusão sobre o FGC é correta?
+Questão 20. Helena comprou uma cota de um FII, um fundo que investe em imóveis. Dedé pensa que ela vai receber um aluguel fixo e garantido. O que está errado nessa ideia?
 
-Alternativa A. A maior taxa garante cobertura maior.
+Alternativa A. O preço da cota só muda se um prédio for vendido.
 
-Alternativa B. A venda pelo banco não torna a debênture elegível à garantia ordinária.
+Alternativa B. Quem garante o dinheiro da cota é o FGC.
 
-Alternativa C. A garantia cobre qualquer perda na revenda.
+Alternativa C. O pagamento só muda uma vez por ano.
 
-Alternativa D. Toda dívida de empresa é um depósito bancário.
+Alternativa D. O pagamento e o preço da cota podem mudar.
 
-Alternativa E. Tudo que aparece no aplicativo recebe cobertura.
-
-Questão 16. Houve retirada da poupança antes do aniversário do depósito. Que informação ajuda a entender o próximo crédito de rendimento?
-
-Alternativa A. A regra de aniversário e o menor saldo do período.
-
-Alternativa B. A marca do cartão da conta.
-
-Alternativa C. A data da próxima fatura do cartão.
-
-Alternativa D. O rendimento passado do Ibovespa.
-
-Alternativa E. O preço atual de uma ação.
-
-Questão 17. Uma empresa emitiu um título de dívida e ficou sem caixa para pagar na data combinada. Qual risco apareceu?
-
-Alternativa A. O de receber tudo antes do prazo.
-
-Alternativa B. O de o índice de preços deixar de existir.
-
-Alternativa C. O de crédito, ligado à capacidade de pagar.
-
-Alternativa D. O de perder a senha do aplicativo.
-
-Alternativa E. O de o dinheiro mudar de moeda.
-
-Questão 18. Um depósito tem carência de 90 dias e vencimento em um ano. O contrato permite resgate diário depois da carência. Quando é possível pedir o primeiro resgate?
-
-Alternativa A. Somente após um ano.
-
-Alternativa B. A partir do segundo dia.
-
-Alternativa C. No dia do depósito.
-
-Alternativa D. Depois de completar os 90 dias.
-
-Alternativa E. Apenas depois de receber juros duas vezes.
-
-Questão 19. Um ETF tem como objetivo acompanhar um índice de ações. O que esse objetivo significa?
-
-Alternativa A. O fundo garante que sempre haverá ganho.
-
-Alternativa B. O fundo procura reproduzir o desempenho de uma referência segundo sua estratégia.
-
-Alternativa C. O índice se torna devedor de quem investe.
-
-Alternativa D. Todos os ETFs contêm uma única ação.
-
-Alternativa E. A compra vira um depósito bancário com a mesma proteção.
-
-Questão 20. Uma pessoa diz que comprar uma cota de FII equivale a receber um aluguel fixo garantido. O que precisa corrigir?
-
-Alternativa A. Todo fundo é obrigado a distribuir exatamente o mesmo valor a cada mês.
-
-Alternativa B. A cota dá direito a morar em qualquer imóvel do fundo.
-
-Alternativa C. Todo FII garante o capital pelo FGC.
-
-Alternativa D. Os resultados e o preço da cota podem variar, conforme o fundo e seus ativos.
-
-Alternativa E. O preço da cota só muda quando um prédio é vendido.
+Alternativa E. Nada, pois todo FII paga sempre o mesmo valor.

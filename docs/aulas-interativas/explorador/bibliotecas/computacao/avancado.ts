@@ -8,6 +8,7 @@ import {
   missions,
   words,
 } from '../../../../../packages/community-kids/public/computacao-explorador/avancado/roteiro.json'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { diagnoseActivityDraft } from '../../../../../packages/core/src/activity-library/publication-readiness'
 import {
   ActivityManifestSchema,
@@ -22,7 +23,7 @@ const temas = [
     // A chave já identifica as tentativas da atividade. O título visível vem do roteiro.
     'dupla',
     'pc-repeticao',
-    'Decompor o plano em caminho e toque, testar a direção e reunir as duas partes.',
+    'Dividir a missão em partes, testar a direção e reunir o caminho e o toque.',
   ],
   [
     'tucano',
@@ -42,7 +43,12 @@ const temas = [
   [
     'show',
     'pc-repeticao',
-    'Programar uma caminhada até a estrela e acender as luzes uma única vez na chegada.',
+    'Dividir um show em partes, escolher o que faz parte dele e refazer só a parte que falhou.',
+  ],
+  [
+    'ajudante',
+    'pc-logica-decisoes',
+    'Comparar a figura do ajudante com o pedido e decidir se ela serve, parte por parte.',
   ],
 ] as const
 function interaction(i: number, j: number, row: string[]) {
@@ -79,7 +85,13 @@ function interaction(i: number, j: number, row: string[]) {
       if (j === 1) return choice('bell', { two: words.two, bell: words.bell })
       return choice('look', { walk: words.walk, look: words.look })
     case 1: {
-      if (!j) return exact({ ring: words.ring, go: words.go }, ['go', 'ring'])
+      if (!j)
+        return exact({ ring: words.ring, home: words.home, go: words.go, turn: words.turn }, [
+          'turn',
+          'go',
+          'ring',
+          'home',
+        ])
       return choice(
         j === 1 ? 'right-last' : 'left-last',
         {
@@ -149,9 +161,9 @@ function interaction(i: number, j: number, row: string[]) {
         return choice('classroom', { me: words.me, classroom: words.classroom, all: words.all })
       if (j === 1)
         return choice('crop-classroom', {
-          'restore-classroom': 'Mostrar o Leo à turma',
-          'crop-all': 'Tirar o Leo e mostrar a todos',
-          'crop-classroom': 'Tirar o Leo e mostrar à turma',
+          'restore-classroom': 'Mostrar o Dedé à turma',
+          'crop-all': 'Tirar o Dedé e mostrar a todos',
+          'crop-classroom': 'Tirar o Dedé e mostrar à turma',
         })
       return choice('cover-family-drawing', {
         'cover-family-drawing': 'Placa coberta, só família. No repasse ainda se vê o desenho.',
@@ -160,35 +172,56 @@ function interaction(i: number, j: number, row: string[]) {
       })
     case 5:
       if (!j)
-        return order(
+        return exact(
           {
+            tostar: words.tostar,
             pinklight: words.pinklight,
-            star: 'Andar até a estrela',
             bluelight: words.bluelight,
-            sunlight: words.sunlight,
+            toflag: words.toflag,
           },
-          {
-            mode: 'precedence',
-            constraints: [
-              ['pinklight', 'star'],
-              ['bluelight', 'star'],
-              ['sunlight', 'star'],
-            ],
-          },
-          'Ponha sua cor preferida primeiro, depois as outras e termine com a regra que leva o robô à estrela.',
+          ['toflag', 'bluelight', 'tostar', 'pinklight'],
         )
       if (j === 1)
-        return choice('right-star-last', {
-          'right-two-last': 'Andar duas casas e acender',
-          'right-star-each': 'Acender a cada passo até a estrela',
-          'right-star-last': 'Andar até a estrela e só então acender',
+        return choice('path-lights-song', {
+          'path-lights': 'Andar até a estrela e acender as luzes',
+          'path-lights-song': 'Andar até a estrela, acender as luzes e tocar a música',
+          'path-lights-song-snack': 'Andar, acender as luzes, tocar a música e comer um lanche',
+          'path-song-reading': 'Andar, tocar a música e ler um livro',
         })
-      return choice('left-star-last', {
-        'right-star-last': 'Ir à direita e acender na estrela',
-        'left-star-each': 'Ir à esquerda e acender a cada passo',
-        'left-flag-last': 'Ir à esquerda e acender na bandeira',
-        'left-star-last': 'Ir à esquerda e acender só na estrela',
-      })
+      return choice(
+        'star-last-songlast',
+        {
+          'flag-last-songlast': 'Parar na bandeira e acender as luzes na chegada',
+          'star-last-songlast': 'Deixar o caminho e o som e acender as luzes na chegada',
+          'star-last-songeach': 'Acender as luzes na chegada e tocar a música a cada passo',
+          'star-before-songlast': 'Deixar o plano como está',
+        },
+        'O robô chegou à estrela e a música tocou na chegada. As luzes acenderam antes de ele sair. O que refazer?',
+      )
+    case 6:
+      if (!j)
+        return choice('avenao-frutasim', {
+          'avesim-frutasim': 'A ave é um tucano, e a fruta é uma banana.',
+          'avesim-frutanao': 'A ave é um tucano, e a fruta não é uma banana.',
+          'avenao-frutanao': 'A ave não é um tucano, e a fruta não é uma banana.',
+          'avenao-frutasim': 'A ave não é um tucano, e a fruta é uma banana.',
+        })
+      if (j === 1)
+        return choice('figb', {
+          figa: 'Figura 1: tucano com banana',
+          figb: 'Figura 2: tucano com maçã',
+          figc: 'Figura 3: arara com maçã',
+        })
+      return choice(
+        'macaw-grape-outrafruta',
+        {
+          'macaw-grape-serve': 'Pedir arara e uva. A figura serve.',
+          'macaw-grape-outrafruta': 'Pedir arara e uva. A figura não serve, a fruta é outra.',
+          'macaw-grape-outraave': 'Pedir arara e uva. A figura não serve, a ave é outra.',
+          'toucan-grape-serve': 'Pedir tucano e uva. A figura serve.',
+        },
+        'A história diz que a arara encontrou um cacho de uvas. O ajudante mostrou uma arara com uma maçã. Qual é o pedido, e a figura serve?',
+      )
     default:
       throw Error('Missão desconhecida')
   }
@@ -203,8 +236,9 @@ const manifest = ActivityManifestSchema.parse({
     slug: key,
     title: 'Computação • Explorador • Avançado',
     description:
-      'Parque das Descobertas para crianças de 7 e 8 anos. Seis missões sobre repetição com condição, decomposição, formatos de arquivo, pesquisa e privacidade.',
+      'Parque das Descobertas para crianças de 7 e 8 anos. Sete missões sobre repetição com condição, decomposição, formatos de arquivo, pesquisa, privacidade e como conferir o que o computador sugere.',
     curriculumFramework: 'BNCC',
+    learner: libraryLearnerName(key),
   },
   activities: games.map((game, i) => {
     const [slug, primaryArea, goal] = temas[i]!
@@ -279,7 +313,10 @@ const manifest = ActivityManifestSchema.parse({
             estimatedMinutes: 6,
             prerequisites: [],
             supports: ['Figuras e voz do Zappy.'],
-            alternatives: ['Apontar e pedir que um adulto toque.'],
+            alternatives: [
+              // No ajudante, a criança faz tudo sozinha.
+              i === 6 ? 'Escolher com o teclado.' : 'Apontar e pedir que um adulto toque.',
+            ],
             steps: game.rounds.map((row, j) => ({
               key: criteria[j],
               title: steps[j],
@@ -297,7 +334,7 @@ const manifest = ActivityManifestSchema.parse({
 if (manifest.kind !== 'library') throw Error()
 for (const item of manifest.activities) {
   const { issues } = diagnoseActivityDraft(
-    materializeActivityManifestContent(item.content, randomUUID),
+    materializeActivityManifestContent(item.content, () => randomUUID()),
     manifest.library,
   )
   if (issues.length) throw Error(JSON.stringify(issues))

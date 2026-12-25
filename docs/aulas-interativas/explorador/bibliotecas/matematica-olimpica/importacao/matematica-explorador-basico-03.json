@@ -8,7 +8,12 @@
     "slug": "matematica-explorador-basico",
     "title": "Matemática · Explorador · Básico",
     "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "A Floresta dos Números",
+      "invitation": "Abra a loja de figurinhas, guie o robô e descubra os pesos escondidos.",
+      "label": "Matemática · 1 de 3"
+    }
   },
   "activities": [
     {
@@ -17,7 +22,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 55",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "description": "Maior e menor possível: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -133,7 +138,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -170,7 +175,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 56",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "description": "Maior e menor possível: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -286,7 +291,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -323,7 +328,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 57",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "description": "Maior e menor possível: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -439,7 +444,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -476,7 +481,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 58",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -721,7 +726,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -758,7 +763,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 59",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1075,7 +1080,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1112,7 +1117,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 60",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1317,7 +1322,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1354,7 +1359,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 61",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1623,7 +1628,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1660,7 +1665,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 62",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1776,7 +1781,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1813,7 +1818,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 63",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1929,7 +1934,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1966,7 +1971,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 64",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2082,7 +2087,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2119,7 +2124,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 65",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2235,7 +2240,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"

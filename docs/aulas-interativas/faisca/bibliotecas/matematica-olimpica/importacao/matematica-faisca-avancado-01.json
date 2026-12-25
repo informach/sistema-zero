@@ -8,7 +8,12 @@
     "slug": "matematica-faisca-avancado",
     "title": "Matemática · Faísca · Avançado",
     "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "A Ilha dos Mistérios",
+      "invitation": "Uma pista sumiu e a régua quebrou. Descubra o que aconteceu!",
+      "label": "Matemática · 3 de 3"
+    }
   },
   "activities": [
     {
@@ -17,7 +22,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 01",
-        "description": "Resolver, conferir e explicar uma relação de contar.",
+        "description": "Contar: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -224,7 +229,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 02",
-        "description": "Resolver, conferir e explicar uma relação de contar.",
+        "description": "Contar: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -445,7 +450,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 03",
-        "description": "Resolver, conferir e explicar uma relação de contar.",
+        "description": "Contar: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -680,7 +685,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 04",
-        "description": "Resolver, conferir e explicar uma relação de contar.",
+        "description": "Contar: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -929,7 +934,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 05",
-        "description": "Resolver, conferir e explicar uma relação de operar.",
+        "description": "Juntar e tirar: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1150,7 +1155,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 06",
-        "description": "Resolver, conferir e explicar uma relação de operar.",
+        "description": "Juntar e tirar: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1385,7 +1390,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 07",
-        "description": "Resolver, conferir e explicar uma relação de operar.",
+        "description": "Juntar e tirar: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1634,7 +1639,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 08",
-        "description": "Resolver, conferir e explicar uma relação de operar.",
+        "description": "Juntar e tirar: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1897,7 +1902,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 09",
-        "description": "Resolver, conferir e explicar uma relação de padrao.",
+        "description": "Padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2107,7 +2112,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 10",
-        "description": "Resolver, conferir e explicar uma relação de forma.",
+        "description": "Formas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2306,7 +2311,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 11",
-        "description": "Resolver, conferir e explicar uma relação de caminho.",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2610,7 +2615,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 12",
-        "description": "Resolver, conferir e explicar uma relação de medida.",
+        "description": "Medidas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2798,7 +2803,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 13",
-        "description": "Resolver, conferir e explicar uma relação de pistas.",
+        "description": "Pistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2992,7 +2997,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 14",
-        "description": "Resolver, conferir e explicar uma relação de chance.",
+        "description": "Chance: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3187,7 +3192,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 15",
-        "description": "Resolver, conferir e explicar uma relação de tempo.",
+        "description": "Tempo: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3447,7 +3452,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 16",
-        "description": "Resolver, conferir e explicar uma relação de montagem.",
+        "description": "Montar figuras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",

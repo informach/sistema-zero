@@ -1,0 +1,1 @@
+[engaging, conversational voice] Num quadrado mágico, cada linha, coluna e diagonal soma 15. O centro é 5, e um canto é 8. Que número fica no canto oposto?

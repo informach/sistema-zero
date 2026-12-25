@@ -3568,6 +3568,22 @@ dialog.journal .entries .good b {
     display: none;
   }
 }
+/* Opções uma embaixo da outra, igual ao Avançado */
+.mission .group.vertical > div {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.62rem;
+}
+@media (max-aspect-ratio: 1 / 1), (max-width: 740px) and (min-height: 556px) {
+  .mission .group.vertical > div {
+    gap: 0.48rem;
+  }
+}
+@media (max-height: 685px), (max-width: 350px) {
+  .mission .group.vertical > div {
+    gap: 0.39rem;
+  }
+}
 .lane6 {
   --wash: #f1fcfb;
   --accent: #00797a;
@@ -3594,7 +3610,7 @@ dialog.journal .entries .good b {
 }
 .map .lanes {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(7, minmax(0, 1fr));
   gap: 1.35dvh 1.2vw;
 }
 .map .lane {
@@ -3665,7 +3681,7 @@ dialog.journal .entries .good b {
 .map .lane.active {
   border-color: var(--accent);
 }
-@media (max-width: 1050px), (max-height: 663px) {
+@media (max-width: 1050px), (orientation: landscape) {
   .map .lane {
     grid-template-columns: 13% 1fr auto;
     grid-template-areas: "art name stars" "art trail trail";
@@ -3689,10 +3705,30 @@ dialog.journal .entries .good b {
     font-size: 0.92rem;
   }
 }
+/* Sete linhas de atividades cabem na tela deitada */
+@media (orientation: landscape) {
+  .map .title h1 {
+    font-size: 1.65rem;
+    white-space: nowrap;
+  }
+  .map .lanes {
+    gap: 1dvh 1.2vw;
+  }
+  .map .lane .stop i {
+    width: 1.72rem;
+    height: 1.72rem;
+  }
+  .map .lane .trail:before {
+    top: 0.8rem;
+  }
+  .map .lane .stop {
+    gap: 0.16rem;
+  }
+}
 @media (max-width: 740px) and (orientation: portrait) {
   .map .lanes {
     grid-template-columns: 1fr;
-    grid-template-rows: repeat(10, minmax(0, 1fr));
+    grid-template-rows: repeat(13, minmax(0, 1fr));
     gap: 1dvh;
   }
   .map .lane {

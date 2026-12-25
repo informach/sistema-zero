@@ -7,8 +7,13 @@
   "library": {
     "slug": "computacao-explorador-intermediario",
     "title": "Computação • Explorador • Intermediário",
-    "description": "Estação dos Comandos para crianças de 7 e 8 anos. Seis missões sobre repetição, negação, entrada e saída, criação de convites e segurança digital.",
-    "curriculumFramework": "BNCC"
+    "description": "Estação dos Comandos para crianças de 7 e 8 anos. Seis missões sobre repetição, negação, entrada e saída, criação de convites, senha e cuidado com o aparelho.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Estação dos Comandos",
+      "invitation": "Carimbe o trem, ensaie a dança e prepare um convite para todos.",
+      "label": "Computação · 2 de 3"
+    }
   },
   "activities": [
     {
@@ -17,11 +22,11 @@
       "contentVersion": 1,
       "content": {
         "title": "O trem dos carimbos",
-        "description": "Montar o par de carimbos e alterar a contagem sem reconstruir a sequência.",
+        "description": "Montar o grupo de carimbos que se repete e separar o vagão que é diferente.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Montar o par de carimbos e alterar a contagem sem reconstruir a sequência.",
+            "observableResult": "Montar o grupo de carimbos que se repete e separar o vagão que é diferente.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -36,7 +41,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Envolve o par em uma repetição de três voltas.",
+            "statement": "Monta um grupo de três carimbos e o repete três vezes.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -44,7 +49,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Modifica de três para quatro voltas sem refazer o par.",
+            "statement": "Separa o que se repete do que é diferente e planeja as duas partes.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -65,13 +70,13 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Apontar o trecho que se repete e mudar a quantidade sem reconstruir a fila. Observe se o par volta inteiro e na mesma ordem.",
-          "Se chegar outro vagão, o que muda?"
+          "Apontar o trecho que se repete e mudar a quantidade sem reconstruir a fila. Observe se o grupo de carimbos volta inteiro e na mesma ordem.",
+          "Se o primeiro vagão também fosse diferente, o que mudaria no plano?"
         ],
         "professionalGuidance": [
-          "Montar o par de carimbos e alterar a contagem sem reconstruir a sequência.",
-          "Apontar o trecho que se repete e mudar a quantidade sem reconstruir a fila. Observe se o par volta inteiro e na mesma ordem.",
-          "Se chegar outro vagão, o que muda?"
+          "Montar o grupo de carimbos que se repete e separar o vagão que é diferente.",
+          "Apontar o trecho que se repete e mudar a quantidade sem reconstruir a fila. Observe se o grupo de carimbos volta inteiro e na mesma ordem.",
+          "Se o primeiro vagão também fosse diferente, o que mudaria no plano?"
         ],
         "variants": [
           {
@@ -128,50 +133,45 @@
               },
               {
                 "key": "rodada-2",
-                "title": "Três vagões, o mesmo par",
+                "title": "Três vagões, três carimbos",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há três vagões. Quantas vezes repetir o par de carimbos para preencher todos?",
+                    "prompt": "Há três vagões iguais, com estrela, lua e lua. Que grupo se repete, e quantas vezes?",
                     "hints": [
-                      "Toque em Repetir. Cada volta enche um vagão. Use mais ou menos para mudar as voltas."
+                      "Carimbe um vagão: estrela, lua, lua. Depois conte os vagões. Cada volta enche um."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "voltas-1",
-                          "label": "Uma vez"
+                          "id": "star-moon-moon-1",
+                          "label": "Estrela, lua, lua · uma vez"
                         },
                         {
-                          "id": "voltas-2",
-                          "label": "Duas vezes"
+                          "id": "star-moon-moon-3",
+                          "label": "Estrela, lua, lua · três vezes"
                         },
                         {
-                          "id": "voltas-3",
-                          "label": "Três vezes"
+                          "id": "star-star-moon-3",
+                          "label": "Estrela, estrela, lua · três vezes"
                         },
                         {
-                          "id": "voltas-4",
-                          "label": "Quatro vezes"
-                        },
-                        {
-                          "id": "voltas-5",
-                          "label": "Cinco vezes"
+                          "id": "star-moon-moon-4",
+                          "label": "Estrela, lua, lua · quatro vezes"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "voltas-3",
+                      "answerId": "star-moon-moon-3",
                       "feedbackByChoiceId": {
-                        "voltas-1": "Toque em Repetir. Cada volta enche um vagão. Use mais ou menos para mudar as voltas.",
-                        "voltas-2": "Toque em Repetir. Cada volta enche um vagão. Use mais ou menos para mudar as voltas.",
-                        "voltas-4": "Toque em Repetir. Cada volta enche um vagão. Use mais ou menos para mudar as voltas.",
-                        "voltas-5": "Toque em Repetir. Cada volta enche um vagão. Use mais ou menos para mudar as voltas."
+                        "star-moon-moon-1": "Carimbe um vagão: estrela, lua, lua. Depois conte os vagões. Cada volta enche um.",
+                        "star-star-moon-3": "Carimbe um vagão: estrela, lua, lua. Depois conte os vagões. Cada volta enche um.",
+                        "star-moon-moon-4": "Carimbe um vagão: estrela, lua, lua. Depois conte os vagões. Cada volta enche um."
                       },
-                      "explanation": "O par voltou três vezes. Um plano curto fez seis marcas!"
+                      "explanation": "O grupo de três carimbos voltou três vezes. Um plano curto fez nove marcas!"
                     }
                   }
                 },
@@ -180,48 +180,45 @@
               },
               {
                 "key": "rodada-3",
-                "title": "Chegou mais um vagão!",
+                "title": "O último vagão é diferente",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Chegou mais um vagão. Quantas voltas do par são necessárias agora para os quatro vagões?",
-                    "hints": ["Olhe o último vagão. Quantas voltas vão preencher todos?"],
+                    "prompt": "São quatro vagões. Três levam estrela, lua e lua. O último leva três estrelas. Qual plano enche o trem?",
+                    "hints": [
+                      "Conte só os vagões iguais ao modelo. O último fica fora das voltas."
+                    ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "voltas-1",
-                          "label": "Uma vez"
+                          "id": "voltas-4-fim-star",
+                          "label": "Quatro voltas e depois três estrelas"
                         },
                         {
-                          "id": "voltas-2",
-                          "label": "Duas vezes"
+                          "id": "voltas-3-fim-moon",
+                          "label": "Três voltas e depois três luas"
                         },
                         {
-                          "id": "voltas-3",
-                          "label": "Três vezes"
+                          "id": "voltas-3-fim-star",
+                          "label": "Três voltas e depois três estrelas"
                         },
                         {
-                          "id": "voltas-4",
-                          "label": "Quatro vezes"
-                        },
-                        {
-                          "id": "voltas-5",
-                          "label": "Cinco vezes"
+                          "id": "voltas-2-fim-star",
+                          "label": "Duas voltas e depois três estrelas"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "voltas-4",
+                      "answerId": "voltas-3-fim-star",
                       "feedbackByChoiceId": {
-                        "voltas-1": "Olhe o último vagão. Quantas voltas vão preencher todos?",
-                        "voltas-2": "Olhe o último vagão. Quantas voltas vão preencher todos?",
-                        "voltas-3": "Olhe o último vagão. Quantas voltas vão preencher todos?",
-                        "voltas-5": "Olhe o último vagão. Quantas voltas vão preencher todos?"
+                        "voltas-4-fim-star": "Conte só os vagões iguais ao modelo. O último fica fora das voltas.",
+                        "voltas-3-fim-moon": "Conte só os vagões iguais ao modelo. O último fica fora das voltas.",
+                        "voltas-2-fim-star": "Conte só os vagões iguais ao modelo. O último fica fora das voltas."
                       },
-                      "explanation": "Você mudou de três para quatro. O par continuou igual!"
+                      "explanation": "Três voltas para os vagões iguais e um carimbo diferente no fim. Seu plano tem duas partes!"
                     }
                   }
                 },
@@ -252,8 +249,8 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Apontar o trecho que se repete e mudar a quantidade sem reconstruir a fila. Observe se o par volta inteiro e na mesma ordem.",
-              "objective": "Montar o par de carimbos e alterar a contagem sem reconstruir a sequência.",
+              "rationale": "Apontar o trecho que se repete e mudar a quantidade sem reconstruir a fila. Observe se o grupo de carimbos volta inteiro e na mesma ordem.",
+              "objective": "Montar o grupo de carimbos que se repete e separar o vagão que é diferente.",
               "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
               "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1
@@ -269,11 +266,11 @@
       "contentVersion": 1,
       "content": {
         "title": "O passo da dança",
-        "description": "Corrigir a ordem de dois movimentos e criar uma dança que se repete três vezes.",
+        "description": "Corrigir a ordem de dois movimentos e criar uma dança de três movimentos que se repete.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Corrigir a ordem de dois movimentos e criar uma dança que se repete três vezes.",
+            "observableResult": "Corrigir a ordem de dois movimentos e criar uma dança de três movimentos que se repete.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -296,7 +293,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cria um par diferente e o executa três vezes.",
+            "statement": "Cria uma dança com três movimentos diferentes e a executa duas vezes.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -321,7 +318,7 @@
           "Como fazer a mesma dança com uma volta a menos?"
         ],
         "professionalGuidance": [
-          "Corrigir a ordem de dois movimentos e criar uma dança que se repete três vezes.",
+          "Corrigir a ordem de dois movimentos e criar uma dança de três movimentos que se repete.",
           "Leve a repetição do trem para os movimentos. A criança pode inventar uma dupla de passos, executar e comparar com outra combinação.",
           "Como fazer a mesma dança com uma volta a menos?"
         ],
@@ -421,9 +418,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Coloque dois movimentos diferentes no começo. Deixe o movimento que sobrou em terceiro e o comando de repetir no fim.",
+                    "prompt": "Coloque os três movimentos na ordem que você quiser e deixe o comando de repetir no fim.",
                     "hints": [
-                      "Escolha dois movimentos e conte as bolinhas. Cada uma vale uma volta."
+                      "Coloque palma, pulo e aceno no plano. Depois conte as bolinhas: cada uma vale uma volta."
                     ],
                     "kind": "ordering",
                     "config": {
@@ -433,8 +430,8 @@
                           "label": "Pulo"
                         },
                         {
-                          "id": "voltas-3",
-                          "label": "Repetir os dois primeiros movimentos três vezes"
+                          "id": "voltas-2",
+                          "label": "Repetir os três movimentos duas vezes"
                         },
                         {
                           "id": "clap",
@@ -449,11 +446,11 @@
                     "solution": {
                       "mode": "precedence",
                       "constraints": [
-                        ["clap", "voltas-3"],
-                        ["jump", "voltas-3"],
-                        ["wave", "voltas-3"]
+                        ["clap", "voltas-2"],
+                        ["jump", "voltas-2"],
+                        ["wave", "voltas-2"]
                       ],
-                      "explanation": "Sua dança tem dois movimentos e três voltas. Você criou o plano do robô!"
+                      "explanation": "Sua dança tem três movimentos e duas voltas. O robô fez seis passos com um plano curto!"
                     }
                   }
                 },
@@ -485,7 +482,7 @@
               },
               "status": "reviewed",
               "rationale": "Leve a repetição do trem para os movimentos. A criança pode inventar uma dupla de passos, executar e comparar com outra combinação.",
-              "objective": "Corrigir a ordem de dois movimentos e criar uma dança que se repete três vezes.",
+              "objective": "Corrigir a ordem de dois movimentos e criar uma dança de três movimentos que se repete.",
               "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
               "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1
@@ -501,11 +498,11 @@
       "contentVersion": 1,
       "content": {
         "title": "A caixa e a bola",
-        "description": "Comparar uma frase e sua negação antes e depois de guardar a bola.",
+        "description": "Comparar uma frase e sua negação e contar as bolas antes e depois de guardar mais uma.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Comparar uma frase e sua negação antes e depois de guardar a bola.",
+            "observableResult": "Comparar uma frase e sua negação e contar as bolas antes e depois de guardar mais uma.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -528,7 +525,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Compara as duas frases antes e depois de guardar a bola.",
+            "statement": "Conta as bolas e compara a frase com a sua negação antes e depois de guardar mais uma.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -549,13 +546,13 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Relacione a frase ao estado da caixa. Convide a criança a dizer uma frase contrária e verificar as duas depois de guardar a bola.",
-          "O que acontece se você tirar a bola?"
+          "Relacione a frase ao que está dentro da caixa. Convide a criança a dizer a frase contrária e a contar as bolas de novo quando uma entra.",
+          "Com uma bola a menos, qual frase muda?"
         ],
         "professionalGuidance": [
-          "Comparar uma frase e sua negação antes e depois de guardar a bola.",
-          "Relacione a frase ao estado da caixa. Convide a criança a dizer uma frase contrária e verificar as duas depois de guardar a bola.",
-          "O que acontece se você tirar a bola?"
+          "Comparar uma frase e sua negação e contar as bolas antes e depois de guardar mais uma.",
+          "Relacione a frase ao que está dentro da caixa. Convide a criança a dizer a frase contrária e a contar as bolas de novo quando uma entra.",
+          "Com uma bola a menos, qual frase muda?"
         ],
         "variants": [
           {
@@ -586,7 +583,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A bola está fora e não há mais nada na caixa. A frase “A caixa está vazia” é verdadeira ou falsa?",
-                    "hints": ["A caixa está sem brinquedos? Veja o fundo dela."],
+                    "hints": ["Olhe a abertura da caixa, em cima. Tem algum brinquedo aparecendo?"],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -603,7 +600,7 @@
                     "solution": {
                       "answerId": "yes",
                       "feedbackByChoiceId": {
-                        "no": "A caixa está sem brinquedos? Veja o fundo dela."
+                        "no": "Olhe a abertura da caixa, em cima. Tem algum brinquedo aparecendo?"
                       },
                       "explanation": "Sem a bola, a frase “A caixa está vazia” é verdadeira."
                     }
@@ -659,15 +656,15 @@
               },
               {
                 "key": "rodada-3",
-                "title": "A bola muda tudo?",
+                "title": "E se entrar mais uma bola?",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de guardar a bola, avalie na ordem “A caixa está vazia” e “A caixa não está vazia”.",
+                    "prompt": "A caixa tinha 2 bolas e entrou mais uma. Avalie na ordem “Há 3 bolas na caixa” e “Não há 3 bolas na caixa”.",
                     "hints": [
-                      "Uma frase diz o contrário da outra. Verifique qual combina com a caixa agora."
+                      "Aponte uma bola de cada vez. A conta dá 3? Uma frase diz o contrário da outra."
                     ],
                     "kind": "choice",
                     "config": {
@@ -691,13 +688,13 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "no-yes",
+                      "answerId": "yes-no",
                       "feedbackByChoiceId": {
-                        "yes-no": "Uma frase diz o contrário da outra. Verifique qual combina com a caixa agora.",
-                        "yes-yes": "Uma frase diz o contrário da outra. Verifique qual combina com a caixa agora.",
-                        "no-no": "Uma frase diz o contrário da outra. Verifique qual combina com a caixa agora."
+                        "no-yes": "Aponte uma bola de cada vez. A conta dá 3? Uma frase diz o contrário da outra.",
+                        "yes-yes": "Aponte uma bola de cada vez. A conta dá 3? Uma frase diz o contrário da outra.",
+                        "no-no": "Aponte uma bola de cada vez. A conta dá 3? Uma frase diz o contrário da outra."
                       },
-                      "explanation": "A bola entrou. A frase que era verdadeira ficou falsa, e a outra ficou verdadeira."
+                      "explanation": "Com a terceira bola dentro, a frase que era falsa ficou verdadeira, e a outra ficou falsa."
                     }
                   }
                 },
@@ -728,8 +725,8 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Relacione a frase ao estado da caixa. Convide a criança a dizer uma frase contrária e verificar as duas depois de guardar a bola.",
-              "objective": "Comparar uma frase e sua negação antes e depois de guardar a bola.",
+              "rationale": "Relacione a frase ao que está dentro da caixa. Convide a criança a dizer a frase contrária e a contar as bolas de novo quando uma entra.",
+              "objective": "Comparar uma frase e sua negação e contar as bolas antes e depois de guardar mais uma.",
               "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
               "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1
@@ -756,7 +753,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Escolhe o teclado para produzir uma nota.",
+            "statement": "Escolhe o teclado musical para produzir uma nota.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -772,7 +769,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Restabelece o som mantendo a entrada do teclado.",
+            "statement": "Restabelece o som mantendo a entrada do teclado musical.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -788,7 +785,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Toque na peça que envia uma tecla para o computador. Depois teste o som.",
+        "startingInstructions": "Qual peça manda uma nota quando você aperta uma tecla? Toque nela e depois em Testar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -829,7 +826,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tecla, uma nota Toque na peça que envia uma tecla para o computador. Depois teste o som.",
+                    "prompt": "Uma tecla, uma nota Qual peça manda uma nota quando você aperta uma tecla? Toque nela e depois em Testar.",
                     "hints": ["Qual peça tem teclas? O alto-falante já está ligado na saída."],
                     "kind": "choice",
                     "config": {
@@ -840,7 +837,7 @@
                         },
                         {
                           "id": "key",
-                          "label": "Teclado"
+                          "label": "Teclado musical"
                         }
                       ]
                     },
@@ -849,7 +846,7 @@
                       "feedbackByChoiceId": {
                         "mic": "Qual peça tem teclas? O alto-falante já está ligado na saída."
                       },
-                      "explanation": "A tecla enviou o comando e o alto-falante tocou a nota."
+                      "explanation": "A nota entrou pelo teclado musical e saiu pelo alto-falante."
                     }
                   }
                 },
@@ -865,15 +862,13 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "O assobio da estação Ligue a entrada que capta o assobio e a saída que permite ouvi-lo.",
-                    "hints": [
-                      "O microfone capta sons. O alto-falante toca o que veio do computador."
-                    ],
+                    "hints": ["Qual peça ouve o assobio? E qual peça faz a gente ouvir de novo?"],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "key-out",
-                          "label": "Teclado e alto-falante"
+                          "label": "Teclado musical e alto-falante"
                         },
                         {
                           "id": "mic-off",
@@ -885,16 +880,16 @@
                         },
                         {
                           "id": "key-off",
-                          "label": "Teclado sem saída"
+                          "label": "Teclado musical sem saída"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "mic-out",
                       "feedbackByChoiceId": {
-                        "key-out": "O microfone capta sons. O alto-falante toca o que veio do computador.",
-                        "mic-off": "O microfone capta sons. O alto-falante toca o que veio do computador.",
-                        "key-off": "O microfone capta sons. O alto-falante toca o que veio do computador."
+                        "key-out": "Qual peça ouve o assobio? E qual peça faz a gente ouvir de novo?",
+                        "mic-off": "Qual peça ouve o assobio? E qual peça faz a gente ouvir de novo?",
+                        "key-off": "Qual peça ouve o assobio? E qual peça faz a gente ouvir de novo?"
                       },
                       "explanation": "O assobio entrou pelo microfone e saiu pelo alto-falante."
                     }
@@ -1066,7 +1061,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Qual carimbo anuncia a festa “Passeio de trem”?",
-                    "hints": ["O trem convida para o passeio. O robô convida para a dança."],
+                    "hints": [
+                      "Olhe os dois carimbos. Qual desenho conta a festa que você escolheu?"
+                    ],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -1083,7 +1080,7 @@
                     "solution": {
                       "answerId": "ride",
                       "feedbackByChoiceId": {
-                        "dance": "O trem convida para o passeio. O robô convida para a dança."
+                        "dance": "Olhe os dois carimbos. Qual desenho conta a festa que você escolheu?"
                       },
                       "explanation": "O desenho já conta qual é a festa. Agora vamos colocar palavras."
                     }
@@ -1200,7 +1197,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Qual carimbo anuncia a festa “Dança do robô”?",
-                    "hints": ["O trem convida para o passeio. O robô convida para a dança."],
+                    "hints": [
+                      "Olhe os dois carimbos. Qual desenho conta a festa que você escolheu?"
+                    ],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -1217,7 +1216,7 @@
                     "solution": {
                       "answerId": "dance",
                       "feedbackByChoiceId": {
-                        "ride": "O trem convida para o passeio. O robô convida para a dança."
+                        "ride": "Olhe os dois carimbos. Qual desenho conta a festa que você escolheu?"
                       },
                       "explanation": "O desenho já conta qual é a festa. Agora vamos colocar palavras."
                     }
@@ -1345,11 +1344,11 @@
       "contentVersion": 1,
       "content": {
         "title": "O tablet da turma",
-        "description": "Proteger a conta e os dados de outra pessoa no tablet compartilhado.",
+        "description": "Proteger a conta e a senha e cuidar do tablet compartilhado.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Proteger a conta e os dados de outra pessoa no tablet compartilhado.",
+            "observableResult": "Proteger a conta e a senha e cuidar do tablet compartilhado.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -1364,7 +1363,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Pede ajuda diante de um prêmio inesperado.",
+            "statement": "Mantém a senha em segredo, inteira ou em parte, e pede ajuda.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1372,7 +1371,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Protege o endereço de outra pessoa e encerra a sessão com segurança.",
+            "statement": "Reconhece o que pode estragar o aparelho ou machucar e deixa o que protege.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1388,18 +1387,18 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "A Bia terminou de usar o tablet. Como proteger a conta dela antes de passar o aparelho?",
+        "startingInstructions": "A Debinha terminou de usar o tablet. Como proteger a conta dela antes de passar o aparelho?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Use apenas a conta fictícia da cena. Teste a diferença entre fechar uma janela e sair da conta. Combine a quem recorrer diante de um alerta estranho.",
-          "A quem você pediria ajuda com um aviso estranho?"
+          "Use apenas a conta fictícia da cena. Teste a diferença entre fechar uma janela e sair da conta. Converse sobre o que é uma senha e por que ela fica em segredo.",
+          "Onde você deixaria o copo de água?"
         ],
         "professionalGuidance": [
-          "Proteger a conta e os dados de outra pessoa no tablet compartilhado.",
-          "Use apenas a conta fictícia da cena. Teste a diferença entre fechar uma janela e sair da conta. Combine a quem recorrer diante de um alerta estranho.",
-          "A quem você pediria ajuda com um aviso estranho?"
+          "Proteger a conta e a senha e cuidar do tablet compartilhado.",
+          "Use apenas a conta fictícia da cena. Teste a diferença entre fechar uma janela e sair da conta. Converse sobre o que é uma senha e por que ela fica em segredo.",
+          "Onde você deixaria o copo de água?"
         ],
         "variants": [
           {
@@ -1429,7 +1428,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "É a vez de outra pessoa A Bia terminou de usar o tablet. Como proteger a conta dela antes de passar o aparelho?",
+                    "prompt": "É a vez de outra pessoa A Debinha terminou de usar o tablet. Como proteger a conta dela antes de passar o aparelho?",
                     "hints": [
                       "Fechar a janela pode deixar a conta aberta. Procure a porta de saída."
                     ],
@@ -1456,7 +1455,7 @@
                         "hide": "Fechar a janela pode deixar a conta aberta. Procure a porta de saída.",
                         "pass": "Fechar a janela pode deixar a conta aberta. Procure a porta de saída."
                       },
-                      "explanation": "Você saiu da conta. A próxima pessoa não verá as coisas da Bia."
+                      "explanation": "Você saiu da conta. A próxima pessoa não verá as coisas da Debinha."
                     }
                   }
                 },
@@ -1465,20 +1464,26 @@
               },
               {
                 "key": "rodada-2",
-                "title": "Apareceu um aviso estranho",
+                "title": "Um prêmio quer a senha",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Apareceu um aviso estranho Um prêmio surpresa pede um toque. Escolha uma ação segura.",
-                    "hints": ["Antes de responder a uma surpresa, procure um adulto de confiança."],
+                    "prompt": "Um prêmio quer a senha Um aviso promete uma roupa nova no jogo. Para receber, ele pede a senha da Debinha. O que ela faz?",
+                    "hints": [
+                      "Para que serve a senha? Pense no que uma pessoa desconhecida faz com ela."
+                    ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "prize",
-                          "label": "Abrir prêmio"
+                          "label": "Escrever a senha"
+                        },
+                        {
+                          "id": "half",
+                          "label": "Contar um pedaço"
                         },
                         {
                           "id": "adult",
@@ -1489,9 +1494,10 @@
                     "solution": {
                       "answerId": "adult",
                       "feedbackByChoiceId": {
-                        "prize": "Antes de responder a uma surpresa, procure um adulto de confiança."
+                        "prize": "Para que serve a senha? Pense no que uma pessoa desconhecida faz com ela.",
+                        "half": "Para que serve a senha? Pense no que uma pessoa desconhecida faz com ela."
                       },
-                      "explanation": "Você parou e pediu ajuda sem abrir o prêmio."
+                      "explanation": "A Debinha guardou o segredo e mostrou o aviso a um adulto. Senha não se conta, nem um pedaço."
                     }
                   }
                 },
@@ -1500,33 +1506,43 @@
               },
               {
                 "key": "rodada-3",
-                "title": "Um pedido estranho",
+                "title": "Cuide do tablet",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um pedido estranho O jogo pediu o endereço da Bia. Proteja a Bia e deixe o tablet pronto para outra pessoa.",
-                    "hints": [
-                      "Não informe onde a Bia mora. Chame um adulto de confiança e depois encerre a conta."
-                    ],
-                    "kind": "ordering",
+                    "prompt": "Cuide do tablet Olhe a mesa da turma. Marque tudo o que pode estragar o tablet ou machucar alguém.",
+                    "hints": ["Olhe uma coisa de cada vez. O que pode molhar, cair ou dar choque?"],
+                    "kind": "choice",
                     "config": {
-                      "steps": [
+                      "choices": [
                         {
-                          "id": "exit",
-                          "label": "Sair da conta"
+                          "id": "cup",
+                          "label": "Só o copo de água"
                         },
                         {
-                          "id": "adult",
-                          "label": "Pedir ajuda"
+                          "id": "cup-edge-cable",
+                          "label": "O copo de água, o tablet na beirada e o fio rasgado"
+                        },
+                        {
+                          "id": "cup-edge-cover",
+                          "label": "O copo de água, o tablet na beirada e a capa"
+                        },
+                        {
+                          "id": "book-cover",
+                          "label": "O livro e a capa"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["adult", "exit"],
-                      "explanation": "Você pediu ajuda e saiu da conta. Agora outra pessoa pode começar."
+                      "answerId": "cup-edge-cable",
+                      "feedbackByChoiceId": {
+                        "cup": "Olhe uma coisa de cada vez. O que pode molhar, cair ou dar choque?",
+                        "cup-edge-cover": "Olhe uma coisa de cada vez. O que pode molhar, cair ou dar choque?",
+                        "book-cover": "Olhe uma coisa de cada vez. O que pode molhar, cair ou dar choque?"
+                      },
+                      "explanation": "O copo foi para longe, o tablet saiu da beirada e um adulto vai trocar o fio rasgado."
                     }
                   }
                 },
@@ -1557,8 +1573,8 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Use apenas a conta fictícia da cena. Teste a diferença entre fechar uma janela e sair da conta. Combine a quem recorrer diante de um alerta estranho.",
-              "objective": "Proteger a conta e os dados de outra pessoa no tablet compartilhado.",
+              "rationale": "Use apenas a conta fictícia da cena. Teste a diferença entre fechar uma janela e sair da conta. Converse sobre o que é uma senha e por que ela fica em segredo.",
+              "objective": "Proteger a conta e a senha e cuidar do tablet compartilhado.",
               "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
               "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1

@@ -486,14 +486,7 @@ export function ContornoAv({
   return (
     <div className="flex w-full flex-col items-center gap-3">
       <div className="min-h-[88px] w-full">
-        <PlacaDoZappy
-          config={config}
-          round={round}
-          onSay={onSay}
-          disabled={disabled}
-          mostre="Mostre! Toque em cada lado da borda das duas figuras."
-          entaoMostre="Então mostre! Toque em cada lado da borda. A formiga conta a volta."
-        />
+        <PlacaDoZappy config={config} round={round} onSay={onSay} disabled={disabled} />
       </div>
       <Encolhe
         largura={larga.largura}

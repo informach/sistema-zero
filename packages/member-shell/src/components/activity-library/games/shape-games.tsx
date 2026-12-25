@@ -102,7 +102,14 @@ const PIECE_COLORS = [
   { hex: '#1b5cf3', name: 'azul' },
 ] as const
 
-export function EncaixeGame({ config, play, disabled, marks, onPlay }: FaiscaGameProps<'encaixe'>) {
+export function EncaixeGame({
+  config,
+  play,
+  disabled,
+  marks,
+  onPlay,
+  onSay,
+}: FaiscaGameProps<'encaixe'>) {
   const pieces = faiscaEncaixePieces(config)
   const several = pieces.length > 1
   const selectedId = play.piece ?? pieces[0]?.id
@@ -116,7 +123,16 @@ export function EncaixeGame({ config, play, disabled, marks, onPlay }: FaiscaGam
   }
   const selected = pieces.find((piece) => piece.id === selectedId) ?? pieces[0]
   const shape = faiscaRotateCells(selected?.cells ?? [], play.turns)
-  const rotate = () => onPlay({ ...play, turns: (play.turns + 1) % 4, hole: null })
+  const rotate = () => {
+    const turns = (play.turns + 1) % 4
+    onPlay({ ...play, turns, hole: null })
+    // Com uma peça só, o Zappy conta os giros junto.
+    if (several) return
+    const giros = (turns - config.startTurns + 4) % 4
+    onSay(
+      giros === 0 ? 'Voltou ao começo.' : `${['', 'Um giro', 'Dois giros', 'Três giros'][giros]}.`,
+    )
+  }
   /** Pegar outra peça: ela começa no giro inicial, fora do buraco. */
   const choose = (id: string) =>
     id === selectedId

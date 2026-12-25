@@ -8,7 +8,12 @@
     "slug": "matematica-construtor-avancado",
     "title": "Matemática · Construtor · Avançado",
     "description": "25 jogos em cinco ilhas. Em cada jogo, explore três rodadas e compare estratégias. Volte ao mapa para acompanhar suas estrelas.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Torre dos Desafios",
+      "invitation": "Senhas sem repetição, caixas em camadas e o segredo do ciclo. Até que andar você sobe?",
+      "label": "Matemática · 3 de 3"
+    }
   },
   "activities": [
     {
@@ -16,8 +21,8 @@
       "key": "mo.construtor.fracoes.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 22",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Restaram vinte peças",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -28,7 +33,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -85,24 +90,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas pessoas usam uma coleção de 60 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
+                    "prompt": "Dedé usou um terço das peças dele. Depois usou a metade do que sobrou. Ficou com 20 peças. Quantas ele tinha no começo?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Comece pelo fim. 20 é a metade de quanto?",
+                      "Ele tinha usado um terço, então o que sobrou são dois terços. Quanto vale cada terço?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Ambas deixam 20. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-                      "rubric": [
-                        "Atualiza a base em cada etapa.",
-                        "Calcula ou representa as duas sobras.",
-                        "Explica por que os fatores produzem a mesma proporção."
+                      "value": 60,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 40,
+                          "feedback": "40 é o que ele tinha antes de usar a metade."
+                        },
+                        {
+                          "value": 90,
+                          "feedback": "Com 90 peças, ele ficaria com 30."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "Com 120 peças, ele ficaria com 40."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Com 30 peças, ele ficaria com 10."
+                        }
                       ],
-                      "explanation": "Ambas deixam 20. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total."
+                      "explanation": "Volte de trás para a frente. 20 é a metade, então antes ele tinha 40. Esses 40 são dois terços, e cada terço tem 20. Ao todo, 3 × 20 = 60."
                     },
                     "representationTools": "math-board"
                   }
@@ -136,7 +155,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -172,8 +191,8 @@
       "key": "mo.construtor.porcentagem.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 23",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "Apaga dois, escreve a soma",
+        "description": "Resolver e conferir um problema sobre somas que não mudam.",
         "objectives": [
           {
             "key": "objetivo",
@@ -184,7 +203,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -241,24 +260,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma quantidade aumenta 20% e depois diminui 20%. Ela volta ao início? Prove com fatores e explique a diferença entre as bases.",
+                    "prompt": "Na lousa estão os números 1, 2, 3, 4, 5 e 6. Dedé apaga dois deles e escreve a soma no lugar. Ele repete até sobrar um número só. Que número sobra?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Some todos os números da lousa antes de começar.",
+                      "Troque dois e some tudo outra vez. O total mudou?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Não. O fator é 1,2×0,8=0,96: fica 4% abaixo do início. O desconto usa a base já aumentada.",
-                      "rubric": [
-                        "Usa bases sucessivas.",
-                        "Calcula o fator 0,96.",
-                        "Interpreta a redução de 4% sobre a base inicial."
+                      "value": 21,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "11 é 5 mais 6. Os outros números também entram na soma."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 é a soma de 1 até 5. Faltou um número."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Quando dois saem, a soma deles fica na lousa. Nada se perde."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o maior número do começo. Cada troca junta dois números."
+                        }
                       ],
-                      "explanation": "Não. O fator é 1,2×0,8=0,96: fica 4% abaixo do início. O desconto usa a base já aumentada."
+                      "explanation": "Trocar dois números pela soma não muda o total da lousa. O total é 1 + 2 + 3 + 4 + 5 + 6 = 21, e é isso que sobra."
                     },
                     "representationTools": "math-board"
                   }
@@ -328,8 +361,8 @@
       "key": "mo.construtor.proporcao.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 24",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Dobrou o lado, dobrou a área?",
+        "description": "Resolver e conferir um problema sobre um exemplo que derruba a frase.",
         "objectives": [
           {
             "key": "objetivo",
@@ -397,24 +430,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma figura é ampliada com todos os comprimentos dobrados. Um colega diz que a área também dobra. Mostre se isso é correto e explique.",
+                    "prompt": "Dedé diz: “Se os lados de um quadrado dobram, a área também dobra.” Qual exemplo mostra que a frase é falsa?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O exemplo precisa ter o lado dobrado. Em qual isso acontece?",
+                      "Dobre os lados no desenho e conte os quadradinhos do quadrado grande."
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O lado vai de 2 para 3, e a área vai de 4 para 9"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O lado vai de 2 para 4, e a área vai de 4 para 16"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O lado vai de 2 para 4, e a área vai de 4 para 8"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Não: a área quadruplica. Um retângulo de lados x,y passa a 2x,2y e sua área vira 4xy; a decomposição em unidades quadradas mostra o mesmo fator.",
-                      "rubric": [
-                        "Distingue comprimento e área.",
-                        "Apresenta uma demonstração ou decomposição.",
-                        "Explica o fator quadrático."
-                      ],
-                      "explanation": "Não: a área quadruplica. Um retângulo de lados x,y passa a 2x,2y e sua área vira 4xy; a decomposição em unidades quadradas mostra o mesmo fator."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Aqui o lado não dobrou. O dobro de 2 é 4.",
+                        "opcao-3": "O quadrado de lado 4 não tem 8 quadradinhos. Conte de novo."
+                      },
+                      "explanation": "O lado dobrou, de 2 para 4. A área foi de 4 para 16, que é 4 vezes maior. Esse exemplo derruba a frase."
                     },
                     "representationTools": "math-board"
                   }
@@ -448,7 +492,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -484,8 +528,8 @@
       "key": "mo.construtor.perimetro.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 25",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Fila ou quadrado?",
+        "description": "Perímetro: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -496,7 +540,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -553,24 +597,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Usando 4 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
+                    "prompt": "Com 4 quadradinhos, dá para montar uma fila ou um quadrado de 2 por 2. Qual dos dois tem o maior contorno?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Meça o contorno das duas figuras.",
+                      "Conte só os lados que ficam do lado de fora."
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "A fila"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O quadrado de 2 por 2"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Os dois têm o mesmo contorno"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "O retângulo 2×2 tem perímetro 8; a fila 1×4 tem perímetro 10. A fila tem mais bordas expostas.",
-                      "rubric": [
-                        "Mantém a área de 2a unidades.",
-                        "Compara dois retângulos válidos.",
-                        "Relaciona o perímetro às bordas externas."
-                      ],
-                      "explanation": "O retângulo 2×2 tem perímetro 8; a fila 1×4 tem perímetro 10. A fila tem mais bordas expostas."
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Meça os dois. No quadrado, mais lados ficam encostados.",
+                        "opcao-3": "Os dois têm 4 quadradinhos. Mas o contorno conta só os lados de fora."
+                      },
+                      "explanation": "A fila mede 4 + 1 + 4 + 1 = 10 lados. O quadrado mede 2 + 2 + 2 + 2 = 8. A fila tem o maior contorno."
                     },
                     "representationTools": "math-board"
                   }
@@ -604,7 +659,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -640,8 +695,8 @@
       "key": "mo.construtor.perimetro.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 26",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "A foto que cresceu sem esticar",
+        "description": "Resolver e conferir um problema sobre a ampliação de uma foto.",
         "objectives": [
           {
             "key": "objetivo",
@@ -652,7 +707,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -709,24 +764,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Usando 6 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
+                    "prompt": "Uma foto mede 4 por 6 centímetros. Na foto ampliada, o lado menor passou a medir 8, e ela não ficou esticada. Quanto mede o lado maior?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "De 4 para 8, o lado menor ficou quantas vezes maior?",
+                      "Faça o mesmo com o lado de 6 centímetros."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "cm"
+                      }
                     },
                     "solution": {
-                      "sampleResponse": "O retângulo 2×3 tem perímetro 10; a fila 1×6 tem perímetro 14. A fila tem mais bordas expostas.",
-                      "rubric": [
-                        "Mantém a área de 2a unidades.",
-                        "Compara dois retângulos válidos.",
-                        "Relaciona o perímetro às bordas externas."
+                      "value": 12,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "10 é 6 mais 4. O lado menor não só aumentou 4: ele dobrou."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 era o lado maior de antes. A foto inteira cresceu."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "14 é 8 mais 6. O lado maior também precisa dobrar."
+                        }
                       ],
-                      "explanation": "O retângulo 2×3 tem perímetro 10; a fila 1×6 tem perímetro 14. A fila tem mais bordas expostas."
+                      "explanation": "O lado menor foi de 4 para 8: dobrou. O lado maior também dobra: 6 × 2 = 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -760,7 +828,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -796,8 +864,8 @@
       "key": "mo.construtor.perimetro.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 27",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Dezesseis metros de cerca",
+        "description": "Resolver e conferir um problema sobre a maior área com a mesma volta.",
         "objectives": [
           {
             "key": "objetivo",
@@ -808,7 +876,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -865,24 +933,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Usando 8 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
+                    "prompt": "Debinha tem 16 metros de cerca para dar a volta em um canteiro de 4 cantos retos. Com qual medida o canteiro tem mais espaço dentro?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "A cerca é sempre a mesma. Conte os quadradinhos de dentro de cada canteiro.",
+                      "Faça 1 × 7, 2 × 6, 3 × 5 e 4 × 4. Qual é o maior?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "1 por 7"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "2 por 6"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "3 por 5"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "4 por 4"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "O retângulo 2×4 tem perímetro 12; a fila 1×8 tem perímetro 18. A fila tem mais bordas expostas.",
-                      "rubric": [
-                        "Mantém a área de 2a unidades.",
-                        "Compara dois retângulos válidos.",
-                        "Relaciona o perímetro às bordas externas."
-                      ],
-                      "explanation": "O retângulo 2×4 tem perímetro 12; a fila 1×8 tem perímetro 18. A fila tem mais bordas expostas."
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "1 por 7 tem só 7 quadradinhos dentro.",
+                        "opcao-2": "2 por 6 tem 12 quadradinhos dentro. Existe um maior.",
+                        "opcao-3": "3 por 5 tem 15 quadradinhos dentro. Existe um maior."
+                      },
+                      "explanation": "Todos usam 16 metros de cerca. As áreas são 7, 12, 15 e 16. O quadrado de 4 por 4 tem a maior."
                     },
                     "representationTools": "math-board"
                   }
@@ -916,7 +1000,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -952,8 +1036,8 @@
       "key": "mo.construtor.perimetro.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 28",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Dez quadradinhos em fila",
+        "description": "Perímetro: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -964,7 +1048,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1021,24 +1105,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Usando 10 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
+                    "prompt": "Uma fila tem 10 quadradinhos, um ao lado do outro. Quanto mede o contorno da fila?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quantos lados há na parte de cima da fila? E na de baixo?",
+                      "Não esqueça as duas pontas."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "O retângulo 2×5 tem perímetro 14; a fila 1×10 tem perímetro 22. A fila tem mais bordas expostas.",
-                      "rubric": [
-                        "Mantém a área de 2a unidades.",
-                        "Compara dois retângulos válidos.",
-                        "Relaciona o perímetro às bordas externas."
+                      "value": 22,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "20 conta só a parte de cima e a de baixo. Faltam as pontas."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 são os quadradinhos. Conte os lados de fora."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "40 conta todos os lados, até os que ficam encostados."
+                        }
                       ],
-                      "explanation": "O retângulo 2×5 tem perímetro 14; a fila 1×10 tem perímetro 22. A fila tem mais bordas expostas."
+                      "explanation": "São 10 lados em cima, 10 embaixo e 1 em cada ponta: 10 + 10 + 1 + 1 = 22."
                     },
                     "representationTools": "math-board"
                   }
@@ -1072,7 +1166,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1108,8 +1202,8 @@
       "key": "mo.construtor.area.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 29",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "title": "Todo par é múltiplo de quatro?",
+        "description": "Resolver e conferir um problema sobre um exemplo que derruba a frase.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1177,24 +1271,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo e um retângulo têm a mesma base e a mesma altura perpendicular. Compare suas áreas e explique usando uma composição.",
+                    "prompt": "Debinha diz: “Todo número par é múltiplo de 4.” Qual número mostra que a frase é falsa?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O exemplo precisa ser um número par.",
+                      "Forme grupos de 4 com cada número par. Em qual sobra alguma coisa?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "8"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "7"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "10"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "12"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "O triângulo tem metade da área do retângulo. Duas cópias congruentes do triângulo formam um paralelogramo com essa base e altura; a área total é base×altura.",
-                      "rubric": [
-                        "Usa altura perpendicular.",
-                        "Apresenta composição ou decomposição válida.",
-                        "Conclui a razão de metade."
-                      ],
-                      "explanation": "O triângulo tem metade da área do retângulo. Duas cópias congruentes do triângulo formam um paralelogramo com essa base e altura; a área total é base×altura."
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "8 é par e é múltiplo de 4: 4 × 2 = 8. Ele combina com a frase.",
+                        "opcao-2": "7 é ímpar. A frase só fala dos números pares.",
+                        "opcao-4": "12 é par e é múltiplo de 4: 4 × 3 = 12. Ele combina com a frase."
+                      },
+                      "explanation": "10 é par. De 4 em 4, sobram 2: ele não é múltiplo de 4. Um exemplo já derruba a frase."
                     },
                     "representationTools": "math-board"
                   }
@@ -1228,7 +1338,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1264,8 +1374,8 @@
       "key": "mo.construtor.cubos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 30",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "title": "Torres de frente e de lado",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1276,7 +1386,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1333,24 +1443,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma vista de frente mostra alturas 2 e 2; uma vista de lado também mostra 2 e 2. O alvo é uma base 2×2, sem cubos suspensos. As vistas obrigam a existência de oito cubos? Dê duas montagens e justifique.",
+                    "prompt": "Numa base de 2 por 2, você vê duas torres de 2 cubos olhando de frente. De lado, também vê duas torres de 2 cubos. Qual é o menor número de cubos que dá essas duas vistas?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Teste no brinquedo: tire uma pilha e veja se a frente ou o lado mudou.",
+                      "Uma torre em cada canto oposto aparece nas duas vistas?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Não. Quatro colunas de altura 2 usam oito cubos. Duas colunas de altura 2 em cantos diagonais e as outras vazias usam quatro e produzem as mesmas alturas máximas em cada vista.",
-                      "rubric": [
-                        "Constrói duas montagens sem cubos suspensos.",
-                        "Confere as duas projeções.",
-                        "Distingue informação de vista e contagem total."
+                      "value": 4,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "Com 2 cubos só dá para montar uma torre de 2."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Com 6 dá certo, mas ainda dá para tirar cubos sem mudar as vistas."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é a base toda cheia. Tire cubos e olhe as duas vistas."
+                        }
                       ],
-                      "explanation": "Não. Quatro colunas de altura 2 usam oito cubos. Duas colunas de altura 2 em cantos diagonais e as outras vazias usam quatro e produzem as mesmas alturas máximas em cada vista."
+                      "explanation": "Ponha 2 cubos em um canto e 2 no canto oposto. De frente aparecem duas torres de 2, e de lado também. São 4 cubos. Com menos, falta uma torre em alguma vista."
                     },
                     "representationTools": "math-board"
                   }
@@ -1384,7 +1504,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1420,8 +1540,8 @@
       "key": "mo.construtor.transformacoes.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 31",
-        "description": "Resolver, conferir e explicar uma relação de transformacoes.",
+        "title": "Girar e espelhar ou o contrário?",
+        "description": "Transformações de figuras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1432,7 +1552,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1489,24 +1609,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Girar uma peça e depois refleti-la no mesmo espelho sempre dá o mesmo resultado que refletir primeiro e depois girar? Mostre um contraexemplo com uma marca assimétrica.",
+                    "prompt": "Gire a peça um quarto de volta e depois espelhe. Na outra peça, espelhe primeiro e depois gire um quarto de volta. As duas ficam iguais?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Teste no brinquedo: gire, espelhe e guarde. Depois faça na outra ordem.",
+                      "Compare só a marca amarela nas duas peças."
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Não. A marca amarela para em lugares diferentes"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Sim. Foram os mesmos dois movimentos"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Sim. Girar e espelhar não mudam a peça"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Não. Use uma seta para a direita, giro horário de 90° e espelho vertical. Girar e refletir deixa seta para baixo; refletir e girar deixa seta para cima.",
-                      "rubric": [
-                        "Especifica giro e eixo.",
-                        "Acompanha a mesma peça.",
-                        "Mostra resultados diferentes."
-                      ],
-                      "explanation": "Não. Use uma seta para a direita, giro horário de 90° e espelho vertical. Girar e refletir deixa seta para baixo; refletir e girar deixa seta para cima."
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Os movimentos são os mesmos, mas a ordem é outra. Olhe a marca amarela.",
+                        "opcao-3": "A forma continua a mesma. A posição da marca amarela pode mudar."
+                      },
+                      "explanation": "Na primeira peça a marca amarela para de um lado. Na segunda, para do outro. Trocar a ordem muda a posição final."
                     },
                     "representationTools": "math-board"
                   }
@@ -1540,7 +1671,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Transformacoes",
+              "topic": "Transformações de figuras",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1576,8 +1707,8 @@
       "key": "mo.construtor.conjuntos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 32",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Nem bola, nem natação",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1588,7 +1719,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1645,24 +1776,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um grupo de 20, 9 usam A, 12 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
+                    "prompt": "Numa turma de 20 alunos, 9 jogam bola, 12 nadam e 3 fazem as duas coisas. Quantos não fazem nenhuma das duas?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Ponha no meio os 3 alunos que fazem as duas coisas.",
+                      "Conte cada aluno uma vez só. Quantos estão dentro dos círculos?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "União: 18. Nenhum: 2. Só A=6; só B=9; ambos=3; nenhum=2.",
-                      "rubric": [
-                        "Conta a interseção uma vez.",
-                        "Determina o complemento.",
-                        "Confere regiões disjuntas e total."
+                      "value": 2,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "18 são os alunos que fazem pelo menos uma coisa."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 são os que fazem as duas coisas."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é 20 menos 12. Falta olhar quem só joga bola."
+                        }
                       ],
-                      "explanation": "União: 18. Nenhum: 2. Só A=6; só B=9; ambos=3; nenhum=2."
+                      "explanation": "Só jogam bola: 9 − 3 = 6. Só nadam: 12 − 3 = 9. Com os 3 das duas coisas: 6 + 9 + 3 = 18. Da turma sobram 20 − 18 = 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -1732,8 +1873,8 @@
       "key": "mo.construtor.conjuntos.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 33",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Quem desenha e não canta",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1744,7 +1885,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1801,24 +1942,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um grupo de 18, 10 usam A, 9 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
+                    "prompt": "Numa turma de 18 alunos, 10 desenham, 9 cantam e 3 fazem as duas coisas. Quantos só desenham?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Ponha no meio os 3 alunos que fazem as duas coisas.",
+                      "Do grupo que desenha, tire quem também canta."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "União: 16. Nenhum: 2. Só A=7; só B=6; ambos=3; nenhum=2.",
-                      "rubric": [
-                        "Conta a interseção uma vez.",
-                        "Determina o complemento.",
-                        "Confere regiões disjuntas e total."
+                      "value": 7,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "10 são todos os que desenham. Alguns deles também cantam."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Não é para somar. Os 3 que fazem as duas coisas já estão nos 10."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 são os que só cantam."
+                        }
                       ],
-                      "explanation": "União: 16. Nenhum: 2. Só A=7; só B=6; ambos=3; nenhum=2."
+                      "explanation": "Dos 10 que desenham, 3 também cantam. Só desenham 10 − 3 = 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -1888,8 +2039,8 @@
       "key": "mo.construtor.conjuntos.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 34",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Xadrez ou damas, só um",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1900,7 +2051,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1957,24 +2108,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um grupo de 20, 11 usam A, 10 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
+                    "prompt": "Numa turma de 20 alunos, 11 jogam xadrez, 10 jogam damas e 3 jogam os dois. Quantos jogam só um dos dois jogos?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quantos jogam xadrez, mas não jogam damas?",
+                      "Ache também quem só joga damas. Depois junte os dois grupos."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "União: 18. Nenhum: 2. Só A=8; só B=7; ambos=3; nenhum=2.",
-                      "rubric": [
-                        "Conta a interseção uma vez.",
-                        "Determina o complemento.",
-                        "Confere regiões disjuntas e total."
+                      "value": 15,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 21,
+                          "feedback": "21 conta duas vezes quem joga os dois."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "18 inclui os 3 que jogam os dois."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 são os que só jogam xadrez. Falta quem só joga damas."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 são os que não jogam nenhum."
+                        }
                       ],
-                      "explanation": "União: 18. Nenhum: 2. Só A=8; só B=7; ambos=3; nenhum=2."
+                      "explanation": "Só xadrez: 11 − 3 = 8. Só damas: 10 − 3 = 7. Juntos: 8 + 7 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -2044,8 +2209,8 @@
       "key": "mo.construtor.conjuntos.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 35",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Gato e cachorro na mesma casa",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2056,7 +2221,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -2113,24 +2278,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um grupo de 22, 12 usam A, 11 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
+                    "prompt": "Numa turma de 22 alunos, 12 têm gato e 11 têm cachorro. 2 não têm nenhum dos dois. Quantos têm gato e cachorro?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quantos alunos têm pelo menos um bicho?",
+                      "Some quem tem gato e quem tem cachorro. Quantos passaram desse total?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "União: 20. Nenhum: 2. Só A=9; só B=8; ambos=3; nenhum=2.",
-                      "rubric": [
-                        "Conta a interseção uma vez.",
-                        "Determina o complemento.",
-                        "Confere regiões disjuntas e total."
+                      "value": 3,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "12 mais 11 passa de 22 em 1. Mas 2 alunos não têm bicho nenhum."
+                        },
+                        {
+                          "value": 23,
+                          "feedback": "23 é 12 mais 11. Quem tem os dois foi contado duas vezes."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 são os alunos que têm pelo menos um bicho."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Não é para somar. Descubra quantos foram contados duas vezes."
+                        }
                       ],
-                      "explanation": "União: 20. Nenhum: 2. Só A=9; só B=8; ambos=3; nenhum=2."
+                      "explanation": "Com bicho são 22 − 2 = 20 alunos. Mas 12 + 11 = 23. Os 3 a mais foram contados duas vezes: 23 − 20 = 3 têm os dois."
                     },
                     "representationTools": "math-board"
                   }
@@ -2200,8 +2379,8 @@
       "key": "mo.construtor.contagem.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 36",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "AB e BA não são iguais",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2212,7 +2391,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -2269,24 +2448,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme códigos de duas letras distintas usando 4 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+                    "prompt": "As letras A, B, C e D formam códigos de 2 letras, sem repetir a letra. AB e BA são códigos diferentes. Quantos códigos existem?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Comece com a letra A. Que letras podem vir depois dela?",
+                      "Cada uma das 4 letras pode começar. Quantos códigos cada uma começa?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Com ordem: 12. Sem ordem: 6. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
-                      "rubric": [
-                        "Distingue com e sem ordem.",
-                        "Conta sem repetição.",
-                        "Justifica a divisão por dois."
+                      "value": 12,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 conta AB e BA como um só. Aqui são dois códigos."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 conta AA, BB, CC e DD. A letra não pode se repetir."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é 4 vezes 2. Depois da primeira letra ainda há 3 escolhas."
+                        }
                       ],
-                      "explanation": "Com ordem: 12. Sem ordem: 6. Cada par não ordenado aparece em duas ordens, e as letras são distintas."
+                      "explanation": "Há 4 letras para o primeiro lugar. Para cada uma sobram 3 para o segundo: 4 × 3 = 12 códigos."
                     },
                     "representationTools": "math-board"
                   }
@@ -2356,8 +2545,8 @@
       "key": "mo.construtor.contagem.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 37",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "Cinco amigos, quantas duplas?",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2368,7 +2557,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -2425,24 +2614,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme códigos de duas letras distintas usando 5 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+                    "prompt": "São 5 amigos: A, B, C, D e E. Quantas duplas diferentes eles podem formar? A dupla AB é a mesma que BA.",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Com quantos amigos o A pode fazer dupla?",
+                      "Passe para o B sem repetir a dupla AB. Depois o C e o D."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Com ordem: 20. Sem ordem: 10. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
-                      "rubric": [
-                        "Distingue com e sem ordem.",
-                        "Conta sem repetição.",
-                        "Justifica a divisão por dois."
+                      "value": 10,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "20 conta cada dupla duas vezes, como AB e BA."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 são os amigos. Cada um pode fazer dupla com os outros 4."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 conta também AA, BB e assim por diante. Ninguém faz dupla consigo mesmo."
+                        }
                       ],
-                      "explanation": "Com ordem: 20. Sem ordem: 10. Cada par não ordenado aparece em duas ordens, e as letras são distintas."
+                      "explanation": "O A faz 4 duplas. O B faz mais 3, o C mais 2 e o D mais 1: 4 + 3 + 2 + 1 = 10 duplas."
                     },
                     "representationTools": "math-board"
                   }
@@ -2512,8 +2711,8 @@
       "key": "mo.construtor.contagem.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 38",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "Será que sai a dupla AB?",
+        "description": "Resolver e conferir um problema sobre a chance de uma dupla.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2524,7 +2723,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -2581,24 +2780,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme códigos de duas letras distintas usando 6 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+                    "prompt": "Helena vai sortear uma dupla entre 4 amigos: A, B, C e D. Todas as duplas têm a mesma chance. Qual é a chance de sair a dupla A e B?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quantas duplas A pode formar?",
+                      "Junte as duplas sem A: BC, BD e CD. Quantas são ao todo?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "1 em 4"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "1 em 12"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "2 em 4"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "1 em 6"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Com ordem: 30. Sem ordem: 15. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
-                      "rubric": [
-                        "Distingue com e sem ordem.",
-                        "Conta sem repetição.",
-                        "Justifica a divisão por dois."
-                      ],
-                      "explanation": "Com ordem: 30. Sem ordem: 15. Cada par não ordenado aparece em duas ordens, e as letras são distintas."
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "4 são os amigos. Conte as duplas que podem sair.",
+                        "opcao-2": "12 conta cada dupla duas vezes. A com B é a mesma dupla que B com A.",
+                        "opcao-3": "A dupla tem 2 amigos, mas o sorteio é de duplas. Conte quantas existem."
+                      },
+                      "explanation": "As duplas são AB, AC, AD, BC, BD e CD. São 6, e só uma é AB: 1 em 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -2668,8 +2883,8 @@
       "key": "mo.construtor.contagem.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 39",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "Sete times, todos contra todos",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2680,7 +2895,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -2737,24 +2952,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme códigos de duas letras distintas usando 7 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+                    "prompt": "Num torneio com 7 times, cada time joga uma vez com cada um dos outros. Quantos jogos acontecem?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quantos jogos faz o time A?",
+                      "O jogo de A com B também é o jogo de B com A. Conte uma vez só."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Com ordem: 42. Sem ordem: 21. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
-                      "rubric": [
-                        "Distingue com e sem ordem.",
-                        "Conta sem repetição.",
-                        "Justifica a divisão por dois."
+                      "value": 21,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 42,
+                          "feedback": "42 conta cada jogo duas vezes, uma para cada time."
+                        },
+                        {
+                          "value": 49,
+                          "feedback": "49 é 7 vezes 7. Um time não joga contra ele mesmo."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 são os times. Cada um joga com os outros 6."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 são os jogos de um time só."
+                        }
                       ],
-                      "explanation": "Com ordem: 42. Sem ordem: 21. Cada par não ordenado aparece em duas ordens, e as letras são distintas."
+                      "explanation": "Cada um dos 7 times joga com 6: 7 × 6 = 42. Cada jogo foi contado pelos dois times: 42 ÷ 2 = 21 jogos."
                     },
                     "representationTools": "math-board"
                   }
@@ -2824,8 +3053,8 @@
       "key": "mo.construtor.caminhos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 40",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "Quais passam pelo ponto rosa?",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2836,7 +3065,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -2893,24 +3122,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na malha sem obstáculos, parta de (0,0) e chegue a (2,2), só para a direita ou para cima. Quantos caminhos passam por (1,1)? Quantos evitam esse ponto? Justifique.",
+                    "prompt": "Vá da bolinha verde até a estrela, só para a direita ou para cima. São 6 caminhos ao todo. Quantos passam pelo ponto rosa?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Trace um caminho que passa pelo ponto rosa e guarde.",
+                      "De quantos jeitos você chega ao ponto? E de quantos jeitos sai dele até a estrela?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Passam 4: C(2,1) até o ponto e duas ordens depois. Totais C(4,2)=6. Evitam 2.",
-                      "rubric": [
-                        "Divide o caminho no ponto obrigatório.",
-                        "Combina as duas partes sem repetição.",
-                        "Usa o complementar para evitar o ponto."
+                      "value": 4,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "2 são os caminhos que não passam pelo ponto rosa."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 são todos os caminhos. Alguns passam por fora do ponto."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Falta um. Há 2 jeitos de chegar ao ponto e 2 de sair dele."
+                        }
                       ],
-                      "explanation": "Passam 4: C(2,1) até o ponto e duas ordens depois. Totais C(4,2)=6. Evitam 2."
+                      "explanation": "Até o ponto rosa há 2 jeitos. Do ponto até a estrela há mais 2. Cada um combina com cada um: 2 × 2 = 4 caminhos."
                     },
                     "representationTools": "math-board"
                   }
@@ -2980,8 +3219,8 @@
       "key": "mo.construtor.caminhos.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 41",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "Caminhos que fogem do rosa",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2992,7 +3231,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -3049,24 +3288,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na malha sem obstáculos, parta de (0,0) e chegue a (3,2), só para a direita ou para cima. Quantos caminhos passam por (2,1)? Quantos evitam esse ponto? Justifique.",
+                    "prompt": "Vá da bolinha verde até a estrela, só para a direita ou para cima. São 10 caminhos ao todo. Quantos não passam pelo ponto rosa?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Conte primeiro os caminhos que passam pelo ponto rosa.",
+                      "Tire esses caminhos do total de 10."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Passam 6: C(3,1) até o ponto e duas ordens depois. Totais C(5,2)=10. Evitam 4.",
-                      "rubric": [
-                        "Divide o caminho no ponto obrigatório.",
-                        "Combina as duas partes sem repetição.",
-                        "Usa o complementar para evitar o ponto."
+                      "value": 4,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 são os caminhos que passam pelo ponto rosa."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 são todos os caminhos. Tire os que passam pelo ponto."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Há 3 jeitos de chegar ao ponto e 2 de sair dele. Quantos caminhos isso dá?"
+                        }
                       ],
-                      "explanation": "Passam 6: C(3,1) até o ponto e duas ordens depois. Totais C(5,2)=10. Evitam 4."
+                      "explanation": "Pelo ponto rosa passam 3 × 2 = 6 caminhos. Dos 10, sobram 10 − 6 = 4 que não passam."
                     },
                     "representationTools": "math-board"
                   }
@@ -3136,8 +3385,8 @@
       "key": "mo.construtor.caminhos.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 42",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "Quatro começos, dois finais",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3148,7 +3397,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -3205,24 +3454,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na malha sem obstáculos, parta de (0,0) e chegue a (4,2), só para a direita ou para cima. Quantos caminhos passam por (3,1)? Quantos evitam esse ponto? Justifique.",
+                    "prompt": "Da bolinha verde ao ponto rosa há 4 caminhos. Do ponto rosa à estrela há 2. Quantos caminhos vão da bolinha à estrela passando pelo ponto rosa?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Escolha um dos 4 começos. De quantos jeitos ele pode terminar?",
+                      "São 4 começos, e cada um termina de 2 jeitos."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Passam 8: C(4,1) até o ponto e duas ordens depois. Totais C(6,2)=15. Evitam 7.",
-                      "rubric": [
-                        "Divide o caminho no ponto obrigatório.",
-                        "Combina as duas partes sem repetição.",
-                        "Usa o complementar para evitar o ponto."
+                      "value": 8,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é 4 mais 2. Cada um dos 4 começos pode terminar de 2 jeitos."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 são os caminhos que passam por fora do ponto rosa."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 são todos os caminhos, com os que passam por fora também."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é só até o ponto rosa. Falta seguir até a estrela."
+                        }
                       ],
-                      "explanation": "Passam 8: C(4,1) até o ponto e duas ordens depois. Totais C(6,2)=15. Evitam 7."
+                      "explanation": "Cada um dos 4 começos pode seguir de 2 jeitos até a estrela: 4 × 2 = 8 caminhos."
                     },
                     "representationTools": "math-board"
                   }
@@ -3292,8 +3555,8 @@
       "key": "mo.construtor.logica.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 43",
-        "description": "Resolver, conferir e explicar uma relação de logica.",
+        "title": "A frase falsa dos cartões",
+        "description": "Lógica: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3361,24 +3624,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Neste conjunto há cartões triangulares. Negue corretamente: todo cartão triangular é listrado. Depois explique por que nenhum cartão triangular é listrado é uma afirmação mais forte que a negação.",
+                    "prompt": "A frase “todo cartão triangular é listrado” é falsa. O que dá para ter certeza?",
                     "hints": [
-                      "Confira cada pista sem trocar possível por necessário.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O que faz a palavra “todo” deixar de valer?",
+                      "Tire as listras de um cartão só. A frase ainda é verdadeira?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Nenhum cartão triangular é listrado"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Há pelo menos um cartão triangular sem listras"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Só um cartão triangular é listrado"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Todo cartão listrado é triangular"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Metade dos cartões triangulares é listrada"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Negação: existe ao menos um cartão triangular que não é listrado. Isso permite outros triângulos listrados; nenhum excluiria todos.",
-                      "rubric": [
-                        "Troca todo por existe um contraexemplo.",
-                        "Nega a propriedade corretamente.",
-                        "Distingue um contraexemplo da exclusão de todos."
-                      ],
-                      "explanation": "Negação: existe ao menos um cartão triangular que não é listrado. Isso permite outros triângulos listrados; nenhum excluiria todos."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Pode haver triângulos com listras. A frase falhou porque algum não tem.",
+                        "opcao-3": "Não dá para saber quantos têm listras. A frase falsa não conta os cartões.",
+                        "opcao-4": "A frase fala dos triângulos. Ela não diz nada sobre os outros cartões listrados.",
+                        "opcao-5": "Não dá para saber quantos têm listras. Podem ser poucos ou muitos."
+                      },
+                      "explanation": "Um só cartão triangular sem listras já derruba a palavra “todo”. Os outros podem ter listras ou não. Só temos certeza de que há pelo menos um sem listras."
                     },
                     "representationTools": "math-board"
                   }
@@ -3412,7 +3696,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Logica",
+              "topic": "Lógica",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3448,8 +3732,8 @@
       "key": "mo.construtor.dados.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 44",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Três dias com as mesmas páginas",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3460,7 +3744,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -3517,24 +3801,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 2, 4 e 9. Acrescenta-se 102. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
+                    "prompt": "Debinha leu 2 páginas na segunda, 4 na terça e 9 na quarta. Reparta as páginas para os três dias ficarem iguais. Quantas páginas ficam em cada dia?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Tire páginas da coluna mais alta e ponha na mais baixa.",
+                      "Junte todas as páginas e reparta por igual nos 3 dias."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Média inicial=5.0; final=29.25. Mediana inicial=4; final=6.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-                      "rubric": [
-                        "Calcula os centros antes e depois.",
-                        "Compara mudanças absolutas.",
-                        "Relaciona o efeito ao valor extremo."
+                      "value": 5,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "15 são todas as páginas juntas. Falta repartir nos 3 dias."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é o dia do meio. Com 4 em cada dia, ainda sobram páginas."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é o dia em que ela leu mais. Tire dele para os outros dias."
+                        }
                       ],
-                      "explanation": "Média inicial=5.0; final=29.25. Mediana inicial=4; final=6.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média."
+                      "explanation": "Juntando tudo: 2 + 4 + 9 = 15 páginas. Repartindo em 3 dias iguais: 15 ÷ 3 = 5. Esse número se chama média."
                     },
                     "representationTools": "math-board"
                   }
@@ -3568,7 +3862,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3604,8 +3898,8 @@
       "key": "mo.construtor.dados.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 45",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "A média de gols de Dedé",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3616,7 +3910,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -3673,24 +3967,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 3, 5 e 10. Acrescenta-se 103. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
+                    "prompt": "Dedé fez 3 gols em um jogo, 5 em outro e 10 em outro. Qual é a média de gols por jogo? A média é quanto seria se todos os jogos tivessem o mesmo número de gols.",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quantos gols ele fez nos três jogos juntos?",
+                      "Reparta esse total em 3 partes iguais."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Média inicial=6.0; final=30.25. Mediana inicial=5; final=7.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-                      "rubric": [
-                        "Calcula os centros antes e depois.",
-                        "Compara mudanças absolutas.",
-                        "Relaciona o efeito ao valor extremo."
+                      "value": 6,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "18 é o total de gols. Falta repartir nos 3 jogos."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é o jogo do meio. Com 5 em cada jogo, ainda sobram gols."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é o jogo com mais gols. A média reparte por igual."
+                        }
                       ],
-                      "explanation": "Média inicial=6.0; final=30.25. Mediana inicial=5; final=7.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média."
+                      "explanation": "Ao todo são 3 + 5 + 10 = 18 gols. Repartindo em 3 jogos: 18 ÷ 3 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -3724,7 +4028,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3760,8 +4064,8 @@
       "key": "mo.construtor.dados.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 46",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Um dia sem ler nada",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3772,7 +4076,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -3829,24 +4133,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 4, 6 e 11. Acrescenta-se 104. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
+                    "prompt": "Em três dias Debinha leu 4, 6 e 14 páginas. A média foi 8 por dia. No quarto dia ela não leu nada. O que acontece com a média dos quatro dias?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quantas páginas há ao todo? Esse total mudou no quarto dia?",
+                      "Reparta as mesmas 24 páginas em 4 dias."
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Fica igual, porque não entrou nenhuma página"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Diminui, porque o mesmo total se reparte em mais um dia"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Aumenta, porque agora há mais um dia"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Média inicial=7.0; final=31.25. Mediana inicial=6; final=8.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-                      "rubric": [
-                        "Calcula os centros antes e depois.",
-                        "Compara mudanças absolutas.",
-                        "Relaciona o efeito ao valor extremo."
-                      ],
-                      "explanation": "Média inicial=7.0; final=31.25. Mediana inicial=6; final=8.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O total é o mesmo, mas agora ele se reparte em 4 dias.",
+                        "opcao-3": "Entrou um dia, mas não entrou nenhuma página para repartir."
+                      },
+                      "explanation": "O total continua 24 páginas. Antes eram 24 ÷ 3 = 8 por dia. Agora são 24 ÷ 4 = 6. A média diminuiu."
                     },
                     "representationTools": "math-board"
                   }
@@ -3880,7 +4195,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3916,8 +4231,8 @@
       "key": "mo.construtor.dados.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 47",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Páginas que faltam para a média",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3928,7 +4243,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -3985,24 +4300,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 5, 7 e 12. Acrescenta-se 105. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
+                    "prompt": "Dedé quer uma média de 8 páginas por dia em três dias. No primeiro dia leu 5 e no segundo leu 7. Quantas precisa ler no terceiro?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quantas páginas são 8 por dia em 3 dias?",
+                      "Quantas ele já leu nos dois primeiros dias? Veja o que falta para o total."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Média inicial=8.0; final=32.25. Mediana inicial=7; final=9.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-                      "rubric": [
-                        "Calcula os centros antes e depois.",
-                        "Compara mudanças absolutas.",
-                        "Relaciona o efeito ao valor extremo."
+                      "value": 12,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Com 8 no terceiro dia, o total seria 20. Falta compensar os dias com menos de 8."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 é o total dos três dias. Tire o que ele já leu."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é a média dos dois primeiros dias. Ele precisa ler mais que 8 para compensar."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Com 9 no terceiro dia, o total seria 21. Precisa ser 3 vezes 8."
+                        }
                       ],
-                      "explanation": "Média inicial=8.0; final=32.25. Mediana inicial=7; final=9.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média."
+                      "explanation": "Para dar 8 em cada um dos 3 dias, o total precisa ser 3 × 8 = 24. Ele já leu 5 + 7 = 12. Faltam 24 − 12 = 12 páginas."
                     },
                     "representationTools": "math-board"
                   }
@@ -4036,7 +4365,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4072,8 +4401,8 @@
       "key": "mo.construtor.operacoes.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 48",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "Saquinhos de seis, resto seis?",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4141,24 +4470,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma divisão de um número natural por 6 deixou resto 6. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "prompt": "Debinha separou bolinhas em saquinhos de 6. Ela disse que o resto da divisão é 6. O que está certo?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quantas bolinhas enchem um saquinho?",
+                      "Olhe para o que sobrou. Dá para formar mais um grupo de 6?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O resto pode ser 6. A conta acabou"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Dá para encher mais um saquinho. O resto é 0"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O resto certo é 5, o maior que existe"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-                      "rubric": [
-                        "Relaciona resto e divisor.",
-                        "Corrige o quociente.",
-                        "Confere a identidade da divisão."
-                      ],
-                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Com 6 bolinhas de fora, ainda dá para encher mais um saquinho.",
+                        "opcao-3": "Numa divisão por 6, 5 é mesmo o maior resto. Mas aqui ficaram 6 bolinhas de fora."
+                      },
+                      "explanation": "Se sobraram 6, ainda cabe mais um grupo de 6. Aí não sobra nada: o resto é 0. Numa divisão por 6, o resto é sempre menor que 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -4192,7 +4532,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4228,8 +4568,8 @@
       "key": "mo.construtor.operacoes.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 49",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "Pistas sobre as figurinhas de Dedé",
+        "description": "Resolver e conferir um problema sobre um número que deixa sobras.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4297,24 +4637,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma divisão de um número natural por 3 deixou resto 3. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "prompt": "Dedé tem entre 20 e 30 figurinhas. De 4 em 4, sobra 1. De 5 em 5, sobram 4. Quantas figurinhas ele tem?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quais números de 20 a 30 deixam 1 de fora, de 4 em 4?",
+                      "Teste esses números de 5 em 5. Qual deixa 4 de fora?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-                      "rubric": [
-                        "Relaciona resto e divisor.",
-                        "Corrige o quociente.",
-                        "Confere a identidade da divisão."
+                      "value": 29,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 21,
+                          "feedback": "Com 21, de 4 em 4 sobra 1. Mas de 5 em 5 também sobra só 1."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Com 24, de 5 em 5 sobram 4. Mas de 4 em 4 não sobra nada."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Com 25, de 4 em 4 sobra 1. Mas de 5 em 5 não sobra nada."
+                        }
                       ],
-                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                      "explanation": "De 4 em 4 sobra 1 com 21, 25 e 29. De 5 em 5 sobram 4 com 24 e 29. Só o 29 está nas duas listas."
                     },
                     "representationTools": "math-board"
                   }
@@ -4348,7 +4698,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4384,8 +4734,8 @@
       "key": "mo.construtor.operacoes.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 50",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "Adesivos aos milhares",
+        "description": "Resolver e conferir um problema sobre divisão de números grandes por 1.000.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4453,24 +4803,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma divisão de um número natural por 4 deixou resto 4. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "prompt": "Uma fábrica fez 23.450 adesivos. Em cada caixa vão 1.000. Quantas caixas ficam cheias?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quantos adesivos cabem em 10 caixas? E em 20?",
+                      "Depois de 20 caixas ficam 3.450 adesivos. Quantas caixas ainda enchem?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-                      "rubric": [
-                        "Relaciona resto e divisor.",
-                        "Corrige o quociente.",
-                        "Confere a identidade da divisão."
+                      "value": 23,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "Na última caixa entram só 450 adesivos. Ela não fica cheia."
+                        },
+                        {
+                          "value": 234,
+                          "feedback": "234 caixas cheias seria com 100 adesivos em cada uma."
+                        },
+                        {
+                          "value": 450,
+                          "feedback": "450 são os adesivos que ficam de fora."
+                        }
                       ],
-                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                      "explanation": "Em 23.450 há 23 milhares inteiros. Ficam 23 caixas cheias e sobram 450 adesivos."
                     },
                     "representationTools": "math-board"
                   }
@@ -4504,7 +4864,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4540,8 +4900,8 @@
       "key": "mo.construtor.operacoes.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 51",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "Dez reais para quatro amigos",
+        "description": "Resolver e conferir um problema sobre dinheiro repartido por igual.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4609,24 +4969,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma divisão de um número natural por 5 deixou resto 5. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "prompt": "Quatro amigos vão repartir 10 reais por igual, sem sobrar nada. Quanto cada um recebe?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Dê 1 real para cada um, enquanto der. Quantos reais sobram?",
+                      "Troque os 2 reais que sobraram por 4 moedas iguais. Quanto vale cada uma?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 2,00"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 4,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 2,20"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 2,50"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-                      "rubric": [
-                        "Relaciona resto e divisor.",
-                        "Corrige o quociente.",
-                        "Confere a identidade da divisão."
-                      ],
-                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Com 2 reais para cada um, sobram 2 reais. Troque essa sobra por moedas.",
+                        "opcao-2": "Com 4 reais para cada um seriam 16 reais.",
+                        "opcao-3": "Quatro vezes R$ 2,20 são R$ 8,80. Ainda sobra dinheiro."
+                      },
+                      "explanation": "Cada um recebe 2 reais e sobram 2. Os 2 reais viram 4 moedas de 50 centavos, uma para cada um: R$ 2,50."
                     },
                     "representationTools": "math-board"
                   }
@@ -4660,7 +5036,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4696,8 +5072,8 @@
       "key": "mo.construtor.trocas-posicionais.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 52",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "title": "A centena trocada em dezenas",
+        "description": "Contas com trocas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4765,24 +5141,32 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ao trocar uma centena por dez dezenas durante uma subtração, o número muda de valor? Justifique.",
-                    "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
-                    ],
-                    "kind": "justification",
+                    "prompt": "Em uma conta de menos, Debinha trocou 1 centena por 10 dezenas. O número mudou de valor?",
+                    "hints": ["Quanto vale 1 dezena?", "Some 10 dezenas. Compare com 1 centena."],
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Sim. Aumentou, porque agora há mais peças"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Sim. Diminuiu, porque saiu uma centena"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Não. 10 dezenas valem o mesmo que 1 centena"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Não. Uma centena e dez dezenas representam cem unidades; a decomposição muda, mas o total é conservado.",
-                      "rubric": [
-                        "Relaciona as unidades das duas ordens.",
-                        "Mostra equivalência de cem unidades.",
-                        "Distingue valor e forma de registrar."
-                      ],
-                      "explanation": "Não. Uma centena e dez dezenas representam cem unidades; a decomposição muda, mas o total é conservado."
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Há mais peças, mas cada uma vale menos. Some o valor das 10 dezenas.",
+                        "opcao-2": "Saiu 1 centena, mas entraram 10 dezenas. Some o valor delas."
+                      },
+                      "explanation": "10 dezenas são 10 × 10 = 100, o mesmo que 1 centena. O número é escrito de outro jeito, mas o valor é igual."
                     },
                     "representationTools": "math-board"
                   }
@@ -4816,7 +5200,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4852,8 +5236,8 @@
       "key": "mo.construtor.multiplicar-decompor.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 53",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "title": "Um punhado de moedas misturadas",
+        "description": "Resolver e conferir um problema sobre moedas e centavos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4921,24 +5305,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Explique por que 26×14 pode ser calculado como 26×10+26×4. Use grupos ou um desenho.",
+                    "prompt": "Dedé juntou 5 moedas de 50 centavos, 3 de 25 e 4 de 10. Quanto dinheiro ele tem?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quanto valem juntas as 5 moedas de 50 centavos?",
+                      "Faça o mesmo com as de 25 e as de 10. Depois junte os três valores."
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 3,25"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 3,65"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 2,90"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 12,00"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Os catorze grupos se separam em dez e quatro, sem faltar nem repetir grupo. A distributividade conserva o total: 260+104=364.",
-                      "rubric": [
-                        "Decompõe catorze em dez e quatro.",
-                        "Evita repetição ou omissão.",
-                        "Relaciona a representação à conta."
-                      ],
-                      "explanation": "Os catorze grupos se separam em dez e quatro, sem faltar nem repetir grupo. A distributividade conserva o total: 260+104=364."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Faltaram as 4 moedas de 10 centavos.",
+                        "opcao-3": "Faltaram as 3 moedas de 25 centavos.",
+                        "opcao-4": "12 é o número de moedas, e não o dinheiro."
+                      },
+                      "explanation": "5 × 50 = 250, 3 × 25 = 75 e 4 × 10 = 40. Juntando: 250 + 75 + 40 = 365 centavos, que são R$ 3,65."
                     },
                     "representationTools": "math-board"
                   }
@@ -4972,7 +5372,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5008,8 +5408,8 @@
       "key": "mo.construtor.divisao-euclidiana.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 54",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "title": "Dois passageiros de sobra",
+        "description": "Divisão com resto: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5020,7 +5420,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -5077,24 +5477,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 1234 passageiros e cada veículo tem sete lugares. Por que usar o quociente inteiro da divisão não basta para decidir a quantidade de veículos?",
+                    "prompt": "1.234 passageiros vão viajar de van. Em cada van cabem 7. A conta 1.234 ÷ 7 dá 176 e sobram 2. Quantas vans são necessárias para levar todos?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Os 2 que sobraram também precisam viajar.",
+                      "As 176 vans já estão cheias. Quantas vans levam os 2 que faltam?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "1234=7×176+2. Cento e setenta e seis veículos deixam duas pessoas sem lugar; são necessários 177 para transportar todos.",
-                      "rubric": [
-                        "Obtém quociente e resto.",
-                        "Interpreta o resto.",
-                        "Justifica o veículo adicional."
+                      "value": 177,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 176,
+                          "feedback": "176 vans levam 1.232 passageiros. Dois ficam sem lugar."
+                        },
+                        {
+                          "value": 178,
+                          "feedback": "Com 178 vans, uma sai vazia."
+                        },
+                        {
+                          "value": 174,
+                          "feedback": "Os 2 que sobraram são passageiros, não vans para tirar."
+                        }
                       ],
-                      "explanation": "1234=7×176+2. Cento e setenta e seis veículos deixam duas pessoas sem lugar; são necessários 177 para transportar todos."
+                      "explanation": "176 vans cheias levam 176 × 7 = 1.232 pessoas. Os 2 que sobram precisam de mais uma van: 176 + 1 = 177."
                     },
                     "representationTools": "math-board"
                   }
@@ -5128,7 +5538,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5164,8 +5574,8 @@
       "key": "mo.construtor.medidas-unidades.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 55",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "title": "Clipe grande, clipe pequeno",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5176,7 +5586,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -5233,24 +5643,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita medida em blocos pequenos tem medida 12. A mesma fita mede 6 blocos grandes. O que se pode concluir sobre as unidades, se não há espaços nem sobreposição?",
+                    "prompt": "Um fio mede 12 clipes pequenos. O mesmo fio mede 6 clipes grandes. Quantos clipes pequenos têm o tamanho de 1 clipe grande?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Preencha as duas fitas. Onde termina o primeiro clipe grande?",
+                      "Reparta os 12 pequenos por igual entre os 6 grandes."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Um bloco grande equivale a dois pequenos. O comprimento é o mesmo; a quantidade de unidades varia inversamente com o tamanho de cada unidade.",
-                      "rubric": [
-                        "Mantém a mesma fita.",
-                        "Relaciona as duas contagens.",
-                        "Distingue grandeza e unidade."
+                      "value": 2,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 são os clipes grandes. Compare os dois tamanhos."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "18 é 12 mais 6. O fio é o mesmo, então não junte as medidas."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "72 é 12 vezes 6. Os 12 pequenos se repartem entre os 6 grandes."
+                        }
                       ],
-                      "explanation": "Um bloco grande equivale a dois pequenos. O comprimento é o mesmo; a quantidade de unidades varia inversamente com o tamanho de cada unidade."
+                      "explanation": "6 clipes grandes ocupam o lugar de 12 pequenos. Cada grande vale 12 ÷ 6 = 2 pequenos."
                     },
                     "representationTools": "math-board"
                   }
@@ -5284,7 +5704,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5320,8 +5740,8 @@
       "key": "mo.construtor.calendario.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 56",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "title": "A viagem que virou o mês",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5389,24 +5809,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De 28 de abril a 3 de maio passaram cinco dias, mas alguém contou seis datas. Como as duas contagens podem ser explicadas?",
+                    "prompt": "Uma viagem começou em 28 de abril e terminou em 3 de maio. Abril tem 30 dias. Quantos dias se passaram do primeiro ao último?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Escreva as datas em ordem: 28, 29, 30, 1, 2, 3.",
+                      "Conte os saltos de uma data para a outra. O dia da saída ainda não é um dia que passou."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Há cinco intervalos de um dia. Contando ambas as datas extremas, aparecem seis datas. A duração não conta a partida como um dia já transcorrido.",
-                      "rubric": [
-                        "Lista ou representa as datas.",
-                        "Distingue intervalos de pontos.",
-                        "Responde à duração solicitada."
+                      "value": 5,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 25,
+                          "feedback": "25 é 28 menos 3. Mas o mês mudou: abril acaba no dia 30."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 são as datas do calendário. Conte os saltos de uma data para a próxima."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Falta um salto. Depois do dia 30 de abril vem o dia 1 de maio."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é só o dia de maio. A viagem começou em abril."
+                        }
                       ],
-                      "explanation": "Há cinco intervalos de um dia. Contando ambas as datas extremas, aparecem seis datas. A duração não conta a partida como um dia já transcorrido."
+                      "explanation": "De 28 a 30 de abril são 2 saltos. De 30 de abril a 1 de maio é mais 1. Até 3 de maio são mais 2. Ao todo, 5 dias. As datas são 6, porque a primeira também aparece."
                     },
                     "representationTools": "math-board"
                   }
@@ -5440,7 +5874,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"

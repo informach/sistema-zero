@@ -17,6 +17,7 @@ import {
   intermediateGames,
 } from '../src/activity-games/construtor-financas'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
+import { PARTE_CERTA } from '../src/activity-games/planejamento'
 import {
   ActivityInteractionDefinitionSchema,
   toLearnerActivityInteraction,
@@ -147,7 +148,7 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
                   ...start,
                   play: { ...play, reason, proving: reason >= 0 },
                 })
-              expect(submit(-1).marks).toEqual(['justificar'])
+              expect(submit(-1).marks).toEqual(['justificar', PARTE_CERTA])
               expect(submit((solution.reason + 1) % 3).marks).toEqual(['justificativa'])
             } else
               expect(() =>
@@ -158,7 +159,7 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
             ).toThrow()
           }
         }
-      expect(passed).toBe(tier === 'basico' ? 160 : tier === 'avancado' ? 148 : 164)
+      expect(passed).toBe(tier === 'basico' ? 162 : tier === 'avancado' ? 148 : 162)
     },
   )
 }

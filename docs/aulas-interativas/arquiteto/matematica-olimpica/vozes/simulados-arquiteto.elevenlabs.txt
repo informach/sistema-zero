@@ -10,9 +10,9 @@
 
 [warm, clear voice, reading options slowly] A, 8,4. B, 15. C, 6. D, 4,2. E, 3.
 
-[warm, playful voice] Hoje a mãe de Rui tem o triplo da idade dele. Daqui a 12 anos, ela terá o dobro da idade dele. Quantos anos Rui tem hoje?
+[warm, playful voice] Hoje Helena tem o triplo da idade de Dedé. Daqui a 12 anos, ela terá o dobro da idade dele. Quantos anos Dedé tem hoje?
 
-[warm, clear voice] Na figura: Uma tabela com Rui e a mãe, hoje e daqui a 12 anos: hoje a mãe tem o triplo; depois, o dobro.
+[warm, clear voice] Na figura: Uma tabela com a idade de Dedé e a de Helena, hoje e daqui a 12 anos. Hoje, Helena tem o triplo; daqui a 12 anos, o dobro.
 
 [warm, clear voice, reading options slowly] A, 24. B, 12. C, 36. D, 8. E, 18.
 
@@ -94,11 +94,11 @@
 
 [warm, clear voice, reading options slowly] A, 400. B, 362. C, 59. D, 401. E, 441.
 
-[warm, playful voice] Numa ilha, cada pessoa sempre diz a verdade ou sempre mente. Ana diz: “Bruno mente”. Bruno: “Caio mente”. Caio: “Ana e Bruno mentem”. Quem mente?
+[warm, playful voice] Um dos quatro guardou a bola. Das quatro falas do cartão, só uma é verdadeira. Quem guardou a bola?
 
-[warm, clear voice] Na figura: Ana diz: Bruno mente. Bruno diz: Caio mente. Caio diz: Ana e Bruno mentem.
+[warm, clear voice] Na figura: Um cartão com quatro falas. Debinha: “Foi a Helena ou o Júlio.” Dedé: “Foi a Debinha.” Helena: “Não foi o Júlio.” Júlio: “Não foi o Dedé.”
 
-[warm, clear voice, reading options slowly] A, Só a Ana. B, Só o Caio. C, Ana e Caio. D, Bruno e Caio. E, Ninguém.
+[warm, clear voice, reading options slowly] A, Debinha. B, Helena. C, Dedé. D, Júlio. E, Não dá para saber.
 
 [warm, playful voice] Um cubo de madeira de aresta 4 cm é pintado por fora e cortado em 64 cubinhos de 1 cm. Quantos cubinhos têm exatamente duas faces pintadas?
 
@@ -262,9 +262,9 @@
 
 [warm, clear voice, reading options slowly] A, 451,2 m. B, 262,8 m. C, 125,6 m. D, 325,6 m. E, 1 456 m.
 
-[warm, playful voice] Cinco amigos vão sentar numa fila de 5 cadeiras. Ana e Bia não querem ficar lado a lado. De quantos jeitos eles podem sentar?
+[warm, playful voice] Cinco amigos vão sentar numa fila de 5 cadeiras. Debinha e Dedé não querem ficar lado a lado. De quantos jeitos eles podem sentar?
 
-[warm, clear voice] Na figura: Cinco cadeiras numa fila e os cinco amigos: Ana, Bia, Caio, Duda e Edu. Um aviso: Ana e Bia não ficam lado a lado.
+[warm, clear voice] Na figura: Cinco cadeiras numa fila e os cinco amigos: Debinha, Dedé, Helena, Júlio e Zappy. Um aviso: Debinha e Dedé não ficam lado a lado.
 
 [warm, clear voice, reading options slowly] A, 72. B, 120. C, 48. D, 96. E, 60.
 
@@ -306,9 +306,9 @@
 
 [warm, playful voice] Quatro amigos foram ou não a uma festa, e as quatro pistas do cartão são verdadeiras. Pelo menos dois foram. Quem foi à festa?
 
-[warm, clear voice] Na figura: Um cartão com quatro pistas. 1: se Ana foi, Beto foi. 2: se Beto foi, Caio não foi. 3: Caio ou Dani foi, ou os dois. 4: Dani só foi se Ana foi.
+[warm, clear voice] Na figura: Um cartão com quatro pistas. 1: se Helena foi, Júlio foi. 2: se Júlio foi, Dedé não foi. 3: Dedé ou Debinha foi, ou os dois. 4: Debinha só foi se Helena foi.
 
-[warm, clear voice, reading options slowly] A, Ana, Beto e Dani. B, Só o Caio. C, Os quatro. D, Caio e Dani. E, Ana e Beto.
+[warm, clear voice, reading options slowly] A, Helena, Júlio e Debinha. B, Só o Dedé. C, Os quatro. D, Dedé e Debinha. E, Helena e Júlio.
 
 [warm, playful voice] Piscinas quadradas de ladrilhos são cercadas por uma borda de ladrilhos iguais, como na figura. Uma borda usou 100 ladrilhos. Quantos ladrilhos tem essa piscina?
 
@@ -352,9 +352,9 @@
 
 [warm, clear voice, reading options slowly] A, 24. B, 8. C, 23. D, 12. E, Depende da ordem dos cortes.
 
-[warm, playful voice] Lia disse: “Todo número divisível por 4 e por 6 é divisível por 24.” Qual destes números mostra que a frase de Lia está errada?
+[warm, playful voice] Helena disse: “Todo número divisível por 4 e por 6 é divisível por 24.” Qual destes números mostra que a frase de Helena está errada?
 
-[warm, clear voice] Na figura: Um cartão com a frase de Lia: todo número divisível por 4 e por 6 é divisível por 24.
+[warm, clear voice] Na figura: Um cartão com a frase de Helena: todo número divisível por 4 e por 6 é divisível por 24.
 
 [warm, clear voice, reading options slowly] A, 24. B, 36. C, 18. D, 20. E, Nenhum: a frase é verdadeira.
 
@@ -370,11 +370,11 @@
 
 [warm, clear voice, reading options slowly] A, 8√2 cm. B, √68 cm. C, 34√2 cm. D, 8√4 cm. E, 2√2 cm.
 
-[warm, playful voice] Uma loja dá 30% de desconto numa jaqueta. No caixa, ainda tira mais 10% do novo preço. Qual foi o desconto total sobre o preço inicial?
+[warm, playful voice] O preço de um jogo aumentou 50% e, um mês depois, caiu 40%. O preço de agora é quantos por cento do preço do começo?
 
-[warm, clear voice] Na figura: O preço inicial da jaqueta, depois um desconto de 30% e, no caixa, mais 10% do novo preço. Embaixo, o desconto total com um ponto de interrogação.
+[warm, clear voice] Na figura: O preço do começo, depois um aumento de 50% e uma queda de 40% do novo preço. Embaixo, o preço de agora com um ponto de interrogação.
 
-[warm, clear voice, reading options slowly] A, 40%. B, 63%. C, 3%. D, 33%. E, 37%.
+[warm, clear voice, reading options slowly] A, 110%. B, 10%. C, 190%. D, 60%. E, 90%.
 
 [warm, playful voice] Num mapa na escala 1 : 50 000, um parque ocupa 6 cm². Qual é a área real do parque?
 
@@ -406,9 +406,9 @@
 
 [warm, clear voice, reading options slowly] A, 252 cm. B, 21 cm. C, 6 cm. D, 5 cm. E, 42 cm.
 
-[warm, playful voice] Lia gastou 1/3 da mesada num livro e 1/4 do que sobrou num lanche. Ficou com 30 reais. Qual era a mesada?
+[warm, playful voice] Debinha gastou 1/3 da mesada num livro e 1/4 do que sobrou num lanche. Ficou com 30 reais. Qual era a mesada?
 
-[warm, clear voice] Na figura: A mesada de Lia, com um ponto de interrogação. Primeiro, menos 1/3 da mesada no livro; depois, menos 1/4 do que sobrou no lanche. No fim, sobram 30 reais.
+[warm, clear voice] Na figura: A mesada de Debinha, com um ponto de interrogação. Primeiro, menos 1/3 da mesada no livro; depois, menos 1/4 do que sobrou no lanche. No fim, sobram 30 reais.
 
 [warm, clear voice, reading options slowly] A, R$ 72. B, R$ 60. C, R$ 40. D, R$ 45. E, R$ 10.
 
@@ -436,11 +436,11 @@
 
 [warm, clear voice, reading options slowly] A, 15 cm. B, 9 cm. C, 10 cm. D, 12 cm. E, 2,4 cm.
 
-[warm, playful voice] Uma caixa tem fundo de 3 cm por 4 cm e altura de 12 cm. Qual é o comprimento do maior palito reto que cabe dentro dela, fechada?
+[warm, playful voice] Uma caixa tem fundo de 2 cm por 3 cm e altura de 6 cm. Qual é o comprimento do maior palito reto que cabe dentro dela, fechada?
 
-[warm, clear voice] Na figura: Uma caixa fechada com fundo de 3 cm por 4 cm e altura de 12 cm, fora de escala. Um palito tracejado vai de um canto de baixo ao canto oposto de cima, com um ponto de interrogação.
+[warm, clear voice] Na figura: Uma caixa fechada com fundo de 2 cm por 3 cm e altura de 6 cm. Um palito tracejado vai de um canto de baixo ao canto oposto de cima, com um ponto de interrogação.
 
-[warm, clear voice, reading options slowly] A, 5 cm. B, 19 cm. C, 169 cm. D, cerca de 12,6 cm. E, 13 cm.
+[warm, clear voice, reading options slowly] A, 6 cm. B, 11 cm. C, 49 cm. D, cerca de 6,7 cm. E, 7 cm.
 
 [warm, playful voice] Cinco cartões, numerados de 1 a 5, estão virados para baixo. Sorteiam-se dois, sem devolver. Qual é a chance de a soma dos dois ser par?
 
@@ -484,11 +484,11 @@
 
 [warm, clear voice, reading options slowly] A, 4. B, 15. C, 13. D, 19. E, 17.
 
-[warm, playful voice] Cinco amigos correram. Gil chegou logo depois de Eva; Hana, logo antes de Fábio; Davi chegou antes de Hana, em 3º ou 4º. Quem chegou em 2º?
+[warm, playful voice] Cinco amigos correram. Júlio chegou logo depois de Helena; Debinha, logo antes de Dedé; Zappy chegou antes de Debinha, em 3º ou 4º. Quem chegou em 2º?
 
-[warm, clear voice] Na figura: Os lugares de 1º a 5º, vazios, com o 2º marcado com um ponto de interrogação. Ao lado, as pistas: Gil logo depois de Eva; Hana logo antes de Fábio; Davi antes de Hana; Davi em 3º ou 4º.
+[warm, clear voice] Na figura: Os lugares de 1º a 5º, vazios, com o 2º marcado com um ponto de interrogação. Ao lado, as pistas: Júlio logo depois de Helena; Debinha logo antes de Dedé; Zappy antes de Debinha; Zappy em 3º ou 4º.
 
-[warm, clear voice, reading options slowly] A, Eva. B, Davi. C, Gil. D, Hana. E, Fábio.
+[warm, clear voice, reading options slowly] A, Helena. B, Zappy. C, Júlio. D, Debinha. E, Dedé.
 
 [warm, playful voice] Qual é o menor valor que a expressão x² − 30x + 227 pode ter, para x real?
 
@@ -532,8 +532,8 @@
 
 [warm, clear voice, reading options slowly] A, 10%. B, 200%. C, 300%. D, 20%. E, cerca de 9%.
 
-[warm, playful voice] Rui diz: “Se a soma dos algarismos de um número é múltipla de 6, o número é múltiplo de 6.” Qual destes números mostra que Rui está errado?
+[warm, playful voice] Júlio diz: “Se a soma dos algarismos de um número é múltipla de 6, o número é múltiplo de 6.” Qual destes números mostra que Júlio está errado?
 
-[warm, clear voice] Na figura: Rui e um balão com a frase: se a soma dos algarismos de um número é múltipla de 6, o número é múltiplo de 6. Embaixo: qual número mostra que ele está errado?
+[warm, clear voice] Na figura: Um balão com a frase de Júlio: se a soma dos algarismos de um número é múltipla de 6, o número é múltiplo de 6. Embaixo: qual número mostra que ele está errado?
 
 [warm, clear voice, reading options slowly] A, 24. B, 15. C, 12. D, 16. E, Nenhum: a frase é verdadeira.

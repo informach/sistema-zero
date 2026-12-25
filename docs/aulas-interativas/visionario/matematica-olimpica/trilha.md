@@ -18,8 +18,8 @@ O ensino completo está planejado nos vídeos; a apostila serve para consultar e
 
 - [Curso e roteiros](README.md).
 - [Composição das três bibliotecas interativas](../bibliotecas/matematica-olimpica/composicao.json).
-- [Apoio opcional de atividades em PDF](materiais/atividades.pdf) e [Word](materiais/atividades.docx).
-- [Resoluções para mediação](materiais/resolucoes.pdf).
+- Caderno de desafios em [PDF](materiais/atividades.pdf) e [Word](materiais/atividades.docx): uma página por jogo, com as três rodadas. É opcional.
+- Resoluções comentadas em [PDF](materiais/resolucoes.pdf) e [Word](materiais/resolucoes.docx).
 - [Oficinas nativas de peças](experiencias/nativas/).
 - [Laboratório local com quatro experiências](experiencias/index.html).
 - [Percursos de avaliação](simulados/percursos.json).

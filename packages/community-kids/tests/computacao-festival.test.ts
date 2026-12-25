@@ -105,7 +105,7 @@ const plays = [
   [{ targets: [0, 1, 2] }, { picks: [1, 0] }, { picks: [1, 1] }],
   [{ targets: [1, 1, 2] }, { picks: [1], targets: [0, 0, 1] }, { picks: [0, 1] }],
   [{ list: [3, 0] }, { targets: [1, 2, 0] }, { picks: [1, 0] }],
-  [{ list: [2, 0, 1] }, { picks: [0, 1] }, { picks: [1, 1] }],
+  [{ list: [2, 0, 1] }, { targets: [2, 0, 3] }, { picks: [1, 1] }],
   [{ picks: [1] }, { picks: [1, 0] }, { picks: [1, 2] }],
 ]
 const mistakes = [
@@ -113,7 +113,7 @@ const mistakes = [
   [{ targets: [1, 1, 2] }, { picks: [0, 0] }, { picks: [0, 1] }],
   [{ targets: [0, 1, 2] }, { picks: [0], targets: [0, 0, 1] }, { picks: [1, 1] }],
   [{ list: [3, 0, 2] }, { targets: [1, 0, 2] }, { picks: [1, 1] }],
-  [{ list: [0, 2, 1] }, { picks: [1, 1] }, { picks: [1, 0] }],
+  [{ list: [0, 2, 1] }, { targets: [0, 2, 3] }, { picks: [1, 0] }],
   [{ picks: [0] }, { picks: [0, 0] }, { picks: [1, 1] }],
 ]
 test('o Core distingue as respostas e as alternativas válidas, sem enviar notas pessoais', () => {

@@ -61,6 +61,35 @@ export const CASO_DAS_PARTES = {
   init: [0, 0, 0, 0],
 } as const
 
+/** Partes iguais (kind `fraction`) do intermediário do Construtor e do Inventor: há rodada de uma parte só. */
+export const CASO_DA_COLECAO = {
+  q: 'No exemplo, a coleção tem 20 figurinhas, em quatro partes iguais.',
+  visual: { a: 20, d: 4, t: 5 },
+} as const
+
+/** Troco (kind `pay` com `note`) do básico do Construtor. */
+export const CASO_DO_TROCO = {
+  q: 'No exemplo, o pão custa R$ 4. O pagamento foi com uma nota de R$ 10.',
+  visual: { p: 6, a: 'bread', item: 'pão', price: 4, note: 10 },
+  lines: [
+    'Toque na nota de dois reais.',
+    'A nota entrou no troco. 4 mais 2 são 6. Agora ponha uma moeda.',
+    '4 mais 3 são 7. Para tirar a moeda, toque nela no troco.',
+    'A moeda saiu. O preço e o troco, juntos, têm de dar o valor da nota.',
+  ],
+} as const
+
+/** Gráfico de linha (kind `chart`) do básico do Construtor. */
+export const CASO_DO_GRAFICO = {
+  q: 'No exemplo, a linha mostra o preço do pão em cinco dias.',
+  visual: { prices: [6, 5, 7, 8, 6] },
+  lines: [
+    'Cada ponto é o preço de um dia.',
+    'O ponto do dia 1 está na altura de R$ 6.',
+    'O do dia 2 está mais baixo, em R$ 5. Compare a altura dos pontos.',
+  ],
+} as const
+
 /** Recibos (kind `ledger`) do básico do Construtor, que tem rodadas de dois recibos. */
 export const CASO_DOS_RECIBOS = {
   q: 'No exemplo, há uma venda de picolés e um gasto com palitos.',
@@ -86,6 +115,11 @@ export const FALAS_DOS_CASOS_PROPRIOS: readonly string[] = [
   CASO_DA_BASE.q,
   CASO_DO_PRAZO.q,
   CASO_DAS_PARTES.q,
+  CASO_DA_COLECAO.q,
+  CASO_DO_TROCO.q,
+  ...CASO_DO_TROCO.lines,
+  CASO_DO_GRAFICO.q,
+  ...CASO_DO_GRAFICO.lines,
   CASO_DOS_RECIBOS.q,
   CASO_DO_MENOR_SALDO.q,
 ]

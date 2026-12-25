@@ -6,6 +6,7 @@ import {
   type FaiscaGameConfigOf,
   type FaiscaGamePlayOf,
 } from '@sistemazero/core/activity-games'
+import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import { useModalA11y } from '@sistemazero/ui/use-modal-a11y'
 import { ArrowLeft, ArrowRight, Play, Star, Users, X } from 'lucide-react'
 import type { CSSProperties, ReactNode } from 'react'
@@ -138,7 +139,12 @@ export function FaiscaGameBar({
           </span>
           {plano && (
             <span className="hidden text-sm font-extrabold sm:block">
-              Faísca · Nível {stop.avancado ? 'avançado' : 'intermediário'}
+              {/* Fora da trilha (o desafio final) não há biblioteca. */}
+              {stop.number === null
+                ? 'Faísca'
+                : libraryLearnerName(
+                    `educacao-financeira-faisca-${stop.avancado ? 'avancado' : 'intermediario'}`,
+                  )?.title}
             </span>
           )}
         </span>
@@ -221,6 +227,8 @@ export function FaiscaGameBar({
         className={cn(
           FAISCA_OUVIR_BARRA,
           !inGame && '!bg-white hover:!bg-white shadow-[0_6px_0_var(--fg-ilha-linha,#cfe0ff)]',
+          // Seis rodadas (o desafio final) no tablet: o Ouvir fica só com o ícone, como no celular.
+          (rounds?.length ?? 0) > 3 && 'max-lg:w-14 max-lg:px-0 max-lg:[&>span]:sr-only',
         )}
       />
     </div>

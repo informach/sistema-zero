@@ -1,10 +1,18 @@
 """Verificação independente de invariantes editoriais e amostra matemática por enumeração."""
-import json,re,csv,math,itertools,hashlib
+import json,re,csv,math,itertools,hashlib,importlib.util
 from fractions import Fraction
 from collections import Counter
 from pathlib import Path
 from gerar_conteudo import ROOT,BASE,COMMON,BANDS,folder,bibliotecas,dump
 from ilustracoes import question_figure
+
+def contas_refeitas(band):
+    """Contas dos enunciados novos da faixa, refeitas por outro caminho (contas/README.md)."""
+    path=Path(__file__).parent/'contas'/f'{band}.py'
+    if not path.exists():return {}
+    spec=importlib.util.spec_from_file_location(f'contas_{band}',path)
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    return module.REFERENCIAS
 
 def oracle(q):
     s=q['prompt'];ns=[int(x) for x in re.findall(r'\d+',s)];t=q['topic'];basic=q['difficulty']=='basic'
@@ -201,10 +209,30 @@ def current_exams():
                 arquivos=[dict(arquivo=p.relative_to(ROOT).as_posix(), sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in sorted(files)])
 
 
+UNIDADES={'centímetros quadrados':'cm²','metros quadrados':'m²','cm²':'cm²','m²':'m²','cm³':'cm³','centímetros':'cm','milímetros':'mm','micrômetros':'µm','metros':'m','quilômetros':'km','mililitros':'mL','litros':'L','gramas':'g','quilos':'kg','toneladas':'t','minutos':'min','segundos':'s','horas':'h','dias':'dias','anos':'anos','graus':'graus °','reais':'reais R$','por cento':'%','kWh':'kWh','cm':'cm','m':'m'}
+
+def unidades_trocadas(band):
+    """A unidade ao lado do campo é a que a pergunta pede: "quantos litros" não pode mostrar cm."""
+    def itens(o):
+        if isinstance(o,dict):
+            if o.get('kind')=='numeric' and isinstance(o.get('config'),dict) and 'prompt' in o:yield o
+            for v in o.values():yield from itens(v)
+        elif isinstance(o,list):
+            for v in o:yield from itens(v)
+    for path in sorted((bibliotecas(band)/'importacao').glob('*.json')):
+        for q in itens(json.loads(path.read_text(encoding='utf8'))):
+            unidade=(q['config'].get('unit') or {}).get('symbol')
+            pedida=re.findall(r'quant[oa]s ([^?.,;]+)',q['prompt'],re.I)
+            if not unidade or not pedida:continue
+            nome=next((n for n in UNIDADES if re.match(re.escape(n)+r'(?!\w)',pedida[-1])),None)
+            if not nome or unidade not in UNIDADES[nome].split():
+                yield dict(faixa=band,arquivo=path.name,error='Unidade diferente da pedida na pergunta.',unidade=unidade,prompt=q['prompt'])
+
 def main():
-    errors=[];mathchecks=Counter();notchecked=Counter();closed=0;open_=0;allpractice=set();identities=set();counts=[];visualchecks=Counter()
+    errors=[];mathchecks=Counter();notchecked=Counter();closed=0;open_=0;choice_=0;allpractice=set();identities=set();counts=[];visualchecks=Counter()
     for band in BANDS:
         bank=json.loads((bibliotecas(band)/'banco-autoral.json').read_text(encoding='utf8'))
+        contas=contas_refeitas(band);usadas=set()
         for q in bank:
             if band=='faisca' and q['topic']=='f-contar' and q['difficulty']=='basic':
                 fig=question_figure(q,solution=True)
@@ -235,14 +263,24 @@ def main():
                 visualchecks['sequencia-preserva-bloco-e-linha']+=1
             assert q['id'] not in identities,q['id'];identities.add(q['id']);allpractice.add(q['prompt'])
             if q['kind']=='numeric':
-                closed+=1;ref=oracle(q)
+                closed+=1
+                if q['prompt'] in contas:ref=contas[q['prompt']]();usadas.add(q['prompt'])
+                else:
+                    try:ref=oracle(q)
+                    except (IndexError,StopIteration,ValueError,ZeroDivisionError,AttributeError):
+                        errors.append(dict(id=q['id'],error='Enunciado novo sem conta refeita em contas/.',prompt=q['prompt']));continue
                 if ref is not None:
                     mathchecks[q['topic']]+=1
                     if not math.isclose(float(ref),q['value'],rel_tol=1e-10,abs_tol=1e-10):errors.append(dict(id=q['id'],expected=str(ref),actual=q['value'],prompt=q['prompt']))
                 else:notchecked[q['topic']]+=1
+            elif q['kind']=='choice':
+                choice_+=1;labels=[c['label'] if isinstance(c,dict) else c for c in q['choices']]
+                if labels.count(q['answer'])!=1 or len(set(labels))!=len(labels) or not q['solution'].strip():errors.append(dict(id=q['id'],error='Alternativas sem uma única resposta certa.'))
             else:
                 open_+=1
                 if not q.get('rubric') or not q['solution'].strip():errors.append(dict(id=q['id'],error='Sem rubrica ou referência.'))
+        for sobra in sorted(set(contas)-usadas):errors.append(dict(faixa=band,error='Conta refeita sem questão no banco.',prompt=sobra))
+        errors+=unidades_trocadas(band)
         counts.append(dict(faixa=band,questoesNovas=len(bank)))
         comp=json.loads((bibliotecas(band)/'composicao.json').read_text(encoding='utf8'))
         for lib in comp:
@@ -277,7 +315,7 @@ def main():
                 assert sum(q['points'] for q in exam['items'])== (96 if exam['questoes']==24 else 120)
     matrix=list(csv.DictReader((COMMON/'matriz-de-cobertura.csv').open(encoding='utf-8-sig'),delimiter=';'))
     gaps=[dict(faixa=r['faixa'],aula=r['id']) for r in matrix if any(int(r[k])==0 for k in ['basicas','intermediarias','avancadas'])]
-    result=dict(questoesDePratica=len(identities),fechadas=closed,abertas=open_,verificadasPorReferenciaIndependente=sum(mathchecks.values()),porFamilia=mathchecks,fechadasSemRecalculoIndependente=notchecked,simulados=exams,questoesDeSimulado=examquestions,alternativasVerificadas=choicechecks,lacunasDaMatriz=gaps,errors=errors,contagens=counts,limite='A referência independente cobre as famílias listadas. As demais referências passaram pela leitura editorial da fonte; não declarar resolução independente de cada variante. Rubricas abertas exigem revisão humana; não houve ensaio com alunos.')
+    result=dict(questoesDePratica=len(identities),fechadas=closed,deEscolha=choice_,abertas=open_,verificadasPorReferenciaIndependente=sum(mathchecks.values()),porFamilia=mathchecks,fechadasSemRecalculoIndependente=notchecked,simulados=exams,questoesDeSimulado=examquestions,alternativasVerificadas=choicechecks,lacunasDaMatriz=gaps,errors=errors,contagens=counts,limite='A referência independente cobre as famílias listadas. As demais referências passaram pela leitura editorial da fonte; não declarar resolução independente de cada variante. Rubricas abertas exigem revisão humana; não houve ensaio com alunos.')
     result['verificacoesDaFuncaoVisual']=dict(visualchecks)
     result['questoesDeSimuladoRecalculadas']=exam_mathchecks
     result['enunciadosReservadosUnicos']=len(exam_prompts)

@@ -1,5 +1,6 @@
 // Adaptado de informach/informach-apps, Missão Saber, e26917c48774e10cd3587b060056de831790f597.
 import { z } from 'zod'
+import { casoDoVisionario } from '../../client/visionario'
 import type { ToolLaunch, ToolModule } from '../types'
 import { cardsTool } from './cards'
 import {
@@ -24,7 +25,7 @@ export const probabilitySchema = z
   })
   .strict()
 export type ProbabilityState = z.infer<typeof probabilitySchema>
-type Event = 'red' | 'both-red' | 'one-red' | 'any-red' | 'conditional' | 'gain'
+type Event = 'red' | 'both-red' | 'one-red' | 'any-red' | 'same-color' | 'conditional' | 'gain'
 export const probabilityDefinitions: Record<
   string,
   { title: string; event: Event; question: string }
@@ -33,67 +34,66 @@ export const probabilityDefinitions: Record<
     title: 'Veja cada ficha possível',
     event: 'red',
     question:
-      'Uma ficha é retirada ao acaso. Todas as fichas físicas têm a mesma chance. Qual é a probabilidade de sair uma ficha R?',
+      'Uma ficha sai da urna ao acaso, e todas têm a mesma chance. Qual é a probabilidade de sair uma vermelha?',
   },
   'espaco-amostral': {
     title: 'Resultados físicos e cores',
     event: 'one-red',
-    question:
-      'Retire duas fichas. Qual é a probabilidade de sair exatamente uma R? Observe que resultados de cores podem ter probabilidades diferentes.',
+    question: 'Retire duas fichas. Qual é a probabilidade de sair exatamente uma vermelha?',
   },
   'comparar-chances': {
     title: 'Mais fichas não é a mesma coisa que mais chance',
     event: 'red',
     question:
-      'Mude as quantidades das duas cores e compare a razão R/total. Qual é a chance de uma R na urna atual?',
+      'Mude as quantidades e compare as vermelhas com o total. Na urna que está na tela, qual é a chance de sair uma vermelha?',
   },
   'reposicao-e-ordem': {
     title: 'A segunda retirada depende da primeira?',
     event: 'both-red',
     question:
-      'Qual é a probabilidade de duas R seguidas? Compare retirar com reposição e sem reposição. As fichas são distinguidas por número.',
+      'Qual é a probabilidade de saírem duas vermelhas seguidas? Compare devolver e não devolver a primeira ficha.',
   },
   'arvore-com-sem-reposicao': {
     title: 'Uma árvore de duas retiradas',
     event: 'one-red',
     question:
-      'Qual é a probabilidade de exatamente uma R em duas retiradas? Una os caminhos R–A e A–R sem esquecer a regra de reposição.',
+      'Em duas retiradas, qual é a probabilidade de sair exatamente uma vermelha? Ela pode vir primeiro ou por último.',
   },
   'frequencia-e-teoria': {
     title: 'Uma amostra não é uma promessa',
     event: 'red',
     question:
-      'Simule várias retiradas e compare a frequência observada com o modelo. Informe a probabilidade teórica de R; a amostra não precisa coincidir com ela.',
+      'Simule várias retiradas e compare com a conta. Pela conta, qual é a probabilidade de sair uma vermelha?',
   },
   'contagem-combinatoria': {
     title: 'Contar duplas para calcular chances',
     event: 'both-red',
     question:
-      'Sem reposição, duas fichas são escolhidas. Qual é a chance de ambas serem R? Compare os pares ordenados com as duplas sem ordem.',
+      'Duas fichas saem, e nenhuma volta para a urna. Qual é a chance de as duas serem vermelhas?',
   },
   'uniao-complemento-independencia': {
     title: 'Pelo menos uma, pela união ou pelo complemento',
     event: 'any-red',
-    question:
-      'Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.',
+    question: 'Em duas retiradas, qual é a probabilidade de sair pelo menos uma vermelha?',
   },
   'condicional-arvore-tabela': {
-    title: 'Sabemos que a primeira foi A',
+    title: 'Sabemos que a primeira foi azul',
     event: 'conditional',
-    question:
-      'A primeira ficha foi A. Qual é a probabilidade de a segunda ser R? O denominador agora considera somente os caminhos que começam com A.',
+    question: 'A primeira ficha foi azul. Qual é a probabilidade de a segunda ser vermelha?',
   },
   'valor-esperado-e-risco': {
     title: 'Resultado médio e resultado de uma rodada',
     event: 'gain',
     question:
-      'Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.',
+      'Cada rodada retira duas fichas. O prêmio só sai se as duas forem vermelhas, e a entrada é paga sempre. Em média, quanto se ganha ou se perde por rodada, em reais?',
   },
 }
 export function probabilityDefinition(launch: ToolLaunch) {
   ensureMode(launch, 'L13', Object.keys(probabilityDefinitions))
   const definition = probabilityDefinitions[launch.mode]
   if (!definition) throw new Error('Modelo de probabilidade não publicado.')
+  if (definition.event === 'any-red' && casoDoVisionario(launch))
+    return { ...definition, event: 'same-color' as const }
   return definition
 }
 export function parseProbability(launch: ToolLaunch, raw: unknown) {
@@ -103,7 +103,7 @@ export function parseProbability(launch: ToolLaunch, raw: unknown) {
   if (state.red + state.blue < minimum)
     throw new Error('A urna precisa ter fichas suficientes para as retiradas.')
   if (definition.event === 'conditional' && state.blue === 0)
-    throw new Error('Condicionar a primeira ficha A exige que exista ao menos uma ficha A.')
+    throw new Error('Para a primeira ser azul, a urna precisa de pelo menos uma ficha azul.')
   if (launch.mode === 'contagem-combinatoria' && state.replacement)
     throw new Error('A escolha de duplas deste roteiro é sem reposição.')
   return state
@@ -130,7 +130,7 @@ export type Outcome = {
 export function probabilityOutcomes(launch: ToolLaunch, state: ProbabilityState): Outcome[] {
   const event = probabilityDefinition(launch).event
   const balls = [
-    ...Array.from({ length: state.red }, (_, i) => `R${i + 1}`),
+    ...Array.from({ length: state.red }, (_, i) => `V${i + 1}`),
     ...Array.from({ length: state.blue }, (_, i) => `A${i + 1}`),
   ]
   if (event === 'red')
@@ -138,14 +138,14 @@ export function probabilityOutcomes(launch: ToolLaunch, state: ProbabilityState)
       id: first,
       first,
       second: null,
-      favorable: first.startsWith('R'),
+      favorable: first.startsWith('V'),
       eligible: true,
     }))
   return balls.flatMap((first) =>
     balls
       .filter((second) => state.replacement || first !== second)
       .map((second) => {
-        const reds = Number(first.startsWith('R')) + Number(second.startsWith('R'))
+        const reds = Number(first.startsWith('V')) + Number(second.startsWith('V'))
         return {
           id: `${first}→${second}`,
           first,
@@ -153,12 +153,14 @@ export function probabilityOutcomes(launch: ToolLaunch, state: ProbabilityState)
           eligible: event !== 'conditional' || first.startsWith('A'),
           favorable:
             event === 'conditional'
-              ? second.startsWith('R')
+              ? second.startsWith('V')
               : event === 'one-red'
                 ? reds === 1
                 : event === 'any-red'
                   ? reds >= 1
-                  : reds === 2,
+                  : event === 'same-color'
+                    ? reds !== 1
+                    : reds === 2,
         }
       }),
   )
@@ -193,7 +195,7 @@ export function summarizeProbability(launch: ToolLaunch, state: ProbabilityState
     probabilityDefinition(launch).event === 'red'
       ? 'uma retirada por rodada'
       : `duas retiradas ${state.replacement ? 'com' : 'sem'} reposição`
-  return `${state.red} fichas R e ${state.blue} fichas A; ${draws}. Cada nova rodada começa com a urna completa. ${state.trials} rodadas; ${sample.favorable} favoráveis entre ${sample.eligible} rodadas da condição. Frequência: ${sample.frequency === null ? 'sem observações' : `${decimal(sample.frequency * 100)}%`}.`
+  return `${state.red} fichas vermelhas e ${state.blue} azuis; ${draws}. Cada nova rodada começa com a urna completa. ${state.trials} rodadas; ${sample.favorable} favoráveis entre ${sample.eligible} rodadas da condição. Frequência: ${sample.frequency === null ? 'sem observações' : `${decimal(sample.frequency * 100)}%`}.`
 }
 const urnTool: ToolModule = {
   family: 'L13',
@@ -229,8 +231,8 @@ const urnTool: ToolModule = {
       ? (model.probability * state.prizeCents - state.ticketCents) / 100
       : model.probability
     const explanation = isGain
-      ? `Multiplique a probabilidade ${fraction(model.favorable, model.total)} pelo prêmio e subtraia a entrada: ${decimal(expected)} reais por rodada em média. Arredonde apenas a resposta final aos centavos.`
-      : `O modelo tem ${model.favorable} resultados favoráveis em ${model.total} resultados da condição: ${fraction(model.favorable, model.total)}. A diferença da frequência simulada é esperada e não torna a amostra incorreta.`
+      ? `Multiplique a probabilidade ${fraction(model.favorable, model.total)} pelo prêmio e tire a entrada: ${decimal(expected)} reais por rodada, em média. Arredonde só no fim.`
+      : `São ${model.favorable} resultados favoráveis em ${model.total} possíveis: ${fraction(model.favorable, model.total)}. A simulação pode dar um pouco mais ou um pouco menos, e isso é normal.`
     const corrector = isGain ? roundedAssessment : numberAssessment
     return corrector(
       answer,

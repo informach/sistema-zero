@@ -1,0 +1,1 @@
+[engaging, conversational voice] Num quadrado mágico 3 vezes 3, você usa os números de 1 a 9, um em cada casa. As linhas têm todas a mesma soma. Qual é a soma de cada linha?

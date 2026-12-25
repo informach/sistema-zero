@@ -42,7 +42,7 @@ const items = games.map((g) => ({
   learningArea: 'computacao',
   publishedAt: new Date().toISOString(),
 }))
-test('a Oficina exige as dez missões, a área, a faixa e as variantes do intermediário', () => {
+test('a Oficina exige todas as missões, a área, a faixa e as variantes do intermediário', () => {
   expect(mapaDeComputacao(items)).toBe('construtor-intermediario')
   expect(ordemDosJogos([...items].reverse())).toEqual(items)
   expect(ordemDosJogos(items.slice(1))).toBeNull()
@@ -50,10 +50,10 @@ test('a Oficina exige as dez missões, a área, a faixa e as variantes do interm
   expect(ordemDosJogos(items.map((a) => ({ ...a, variants: [] })))).toBeNull()
   expect(ordemDosJogos(items.map((a) => ({ ...a, learningArea: 'matematica' })))).toBeNull()
 })
-test('as 30 rodadas e suas evidências correspondem ao roteiro e às onze habilidades do nível', () => {
+test('as rodadas e suas evidências correspondem ao roteiro e às habilidades do nível', () => {
   const map = JSON.parse(readFileSync(resolve(dir, 'mapa-intermediario.json'), 'utf8'))
   expect(map.biblioteca).toBe('computacao-construtor-intermediario')
-  expect(map.paradas).toHaveLength(10)
+  expect(map.paradas).toHaveLength(11)
   expect(games.map((g) => g.title)).toEqual([...oficina])
   for (const [i, g] of games.entries()) {
     const game = roteiro.games[i]!
@@ -71,6 +71,7 @@ test('as 30 rodadas e suas evidências correspondem ao roteiro e às onze habili
     }
   }
   expect([...new Set(roteiro.games.flatMap((g) => g.bncc.split(' · ')))].sort()).toEqual([
+    'EF04CO03',
     'EF04CO04',
     'EF04CO05',
     'EF04CO07',
@@ -112,7 +113,11 @@ const plays = [
   ],
   [{ links: ['AB', 'CD', 'BD', 'AC'] }, { sel: [0, 2, 3] }, { cut: true, sel: [2, 1] }],
   [{ bits: '101000101' }, { bits: '101010101' }, { bits: '101010101' }],
-  [{ bits: '010111010' }, { focus: 1, rgb: [255, 255, 0] }, { focus: 4, rgb: [255, 128, 0] }],
+  [
+    { letras: [67, 65, 66, 65] },
+    { focus: 1, rgb: [255, 255, 0] },
+    { focus: 4, rgb: [255, 128, 0] },
+  ],
   [{ picks: [1, 0] }, { picks: [0, 1] }, { picks: [0, 1] }],
   [{ media: 0 }, { media: 3 }, { picks: [1, 0] }],
   [
@@ -122,22 +127,27 @@ const plays = [
   ],
   [{ list: [0, 1, 2] }, { list: [0, 1] }, { paper: true, copy: false, tested: true }],
   [{ picks: [1, 0] }, { list: [0, 1, 2] }, { picks: [0, 1, 1] }],
+  [{ guess: 2 }, { picks: [0, 1, 1] }, { picks: [0, 1, 1] }],
 ]
-test('o Core avalia as 30 montagens e distingue os erros das dez missões', () => {
+test('o Core avalia as 33 montagens e distingue os erros de cada missão', () => {
   for (const [i, rounds] of plays.entries())
     for (const [j, state] of rounds.entries()) expect(verify(i, j, state)).toBe('passed')
   expect(verify(0, 1, { picks: [1, 1, 0] })).toBe('not_yet')
   expect(verify(1, 2, { picks: [1, 1], sel: [0, 1, 2] })).toBe('not_yet')
   expect(verify(2, 1, { sel: [3, 2, 0] })).toBe('not_yet')
   expect(verify(3, 1, { bits: '101000101' })).toBe('not_yet')
+  expect(verify(4, 0, { letras: [67, 66, 65, 65] })).toBe('not_yet')
   expect(verify(4, 1, { focus: 3, rgb: [255, 255, 0] })).toBe('not_yet')
   expect(verify(5, 0, { picks: [0, 0] })).toBe('not_yet')
   expect(verify(6, 1, { media: 2 })).toBe('not_yet')
   expect(verify(7, 2, { net: true, left: 1, remote: 1 })).toBe('not_yet')
   expect(verify(8, 2, { paper: true, tested: true, copy: true })).toBe('not_yet')
   expect(verify(9, 1, { list: [0, 2, 1] })).toBe('not_yet')
+  expect(verify(10, 0, { guess: 1 })).toBe('not_yet')
+  expect(verify(10, 1, { picks: [0, 0, 1] })).toBe('not_yet')
+  expect(verify(10, 2, { picks: [0, 0, 1] })).toBe('not_yet')
 })
-test('as estrelas das dez missões voltam pela tentativa mesmo sem rascunho local', async () => {
+test('as estrelas das missões voltam pela tentativa mesmo sem rascunho local', async () => {
   for (const game of plays.keys())
     for (const count of [1, 2, 3]) {
       const item = items[game]!,
@@ -198,7 +208,7 @@ test('as estrelas das dez missões voltam pela tentativa mesmo sem rascunho loca
     }
 })
 
-test('o painel associa as evidências das onze habilidades ao intermediário', () => {
+test('o painel associa as evidências das habilidades ao intermediário', () => {
   const panel = readFileSync(
     resolve(import.meta.dirname, '../public/computacao-explorador/bncc.html'),
     'utf8',
@@ -213,4 +223,13 @@ test('o painel associa as evidências das onze habilidades ao intermediário', (
       expect(lesson?.[4]).toBe('Manifesto')
       expect(lesson?.[5]).toEqual(roteiro.evidence[i]!)
     }
+})
+
+test('o caminho do pedido fora de ordem diz o que faltou antes', () => {
+  for (const [n, v] of [
+    [0, 1],
+    [0, 2],
+    [1, 2],
+  ] as const)
+    expect(roteiro.msg.first[n]?.[v]).toMatch(/\S.+[.]$/)
 })

@@ -7,6 +7,7 @@ import {
   evidence,
   games,
 } from '../../../../../packages/community-kids/public/computacao-construtor/roteiro.json'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { diagnoseActivityDraft } from '../../../../../packages/core/src/activity-library/publication-readiness'
 import {
   ActivityManifestSchema,
@@ -169,6 +170,7 @@ const manifest = ActivityManifestSchema.parse({
     description:
       'Feira das Invenções para 9 e 10 anos. Organize as bancas, teste uma cabine de fotos, compare fontes e monte um manual ilustrado.',
     curriculumFramework: 'BNCC',
+    learner: libraryLearnerName(key),
   },
   activities: games.map((game, i) => {
     const [slug, primaryArea, goal] = temas[i]!

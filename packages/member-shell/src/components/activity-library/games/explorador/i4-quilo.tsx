@@ -177,14 +177,14 @@ const LAY_R0 = {
     maxOff: 24,
     bh: 16,
     sz: (g: number) =>
-      (g >= 500 ? [100, 84] : g >= 200 ? [86, 72] : [74, 62]) as readonly [number, number],
+      (g >= 500 ? [100, 92] : g >= 200 ? [90, 84] : [80, 78]) as readonly [number, number],
     mesa: [[0, 1, 2, 3, 4, 5, 6, 7, 8]],
     mbot: [536],
     mgap: [14],
     pkw: 140,
     pkh: 112,
     ach: [24, 44, 520, 64] as const,
-    conferir: [24, 128, 200, 72] as const,
+    conferir: [24, 126, 200, 78] as const,
     pilar: 46,
     H: PALCO.largo.H,
   },
@@ -325,25 +325,9 @@ function BalancaGame({
   return (
     <Palco4 medida={medida} largura={W} altura={L.H}>
       {retrato ? null : (
-        <>
-          <span
-            style={{
-              ...BALOO4,
-              ...em(616, 38, 500),
-              textAlign: 'right',
-              fontSize: 30,
-              lineHeight: 1.15,
-              color: I4.tinta,
-            }}
-          >
-            Equilibre o <b style={{ color: I4.ilha }}>1 kg</b> com os pesos.
-            <br />
-            Depois, ache <b style={{ color: I4.ilha }}>outro jeito</b>.
-          </span>
-          <span style={{ ...NUNITO4, ...em(24, 14), fontSize: 20, color: I4.funda }}>
-            Jeitos achados
-          </span>
-        </>
+        <span style={{ ...NUNITO4, ...em(24, 14), fontSize: 20, color: I4.funda }}>
+          Jeitos achados
+        </span>
       )}
       <ol
         aria-label="Jeitos achados"
@@ -587,7 +571,7 @@ function MedidorGame({
         gh: 48,
         tuboTopo: 70,
         cont: [524, 128, 300, 104] as const,
-        tirar: [524, 408, 300, 68] as const,
+        tirar: [524, 402, 300, 80] as const,
         fsMarca: [17, 20] as const,
         H: PALCO.largo.H,
       }
@@ -663,18 +647,6 @@ function MedidorGame({
 
   return (
     <Palco4 medida={medida} largura={W} altura={L.H}>
-      <span
-        style={{
-          ...BALOO4,
-          ...(retrato ? em(8, 6, 350) : em(524, 26, 590)),
-          fontSize: retrato ? 19 : 32,
-          lineHeight: 1.12,
-          color: I4.tinta,
-        }}
-      >
-        A sacola aguenta <b style={{ color: I4.ilha }}>1 kg</b> e já tem{' '}
-        <b style={{ color: I4.ilha }}>{`${tem} g`}</b>. Quanto ainda cabe?
-      </span>
       {retrato ? null : (
         <svg aria-hidden="true" width="190" height="210" viewBox="0 0 190 210" style={em(46, 288)}>
           <path
@@ -1061,8 +1033,8 @@ function GarrafaGame({
         x={retrato ? 192 : 656}
         y={retrato ? 352 : 350}
         w={retrato ? 162 : 300}
-        h={retrato ? 86 : 68}
-        size={retrato ? 20 : 22}
+        h={retrato ? 86 : 80}
+        size={retrato ? 20 : 26}
       />
     </Palco4>
   )
@@ -1105,19 +1077,11 @@ function QuiloFigura({ config }: Readonly<{ config: Config }>) {
     <div ref={medida}>
       <FiguraI4
         retrato={retrato}
+        recorte={retrato ? [65, 236] : [64, 262]}
         label={`${q} Uma garrafa de 1 litro e um copo de ${copo} mililitros.`}
       >
         {retrato ? (
           <>
-            <TextoSvg x={171} y={28} size={17}>
-              Uma garrafa tem 1 litro. Cada copo
-            </TextoSvg>
-            <TextoSvg x={171} y={50} size={17}>
-              {`tem ${copo} mililitros. Quantos copos`}
-            </TextoSvg>
-            <TextoSvg x={171} y={72} size={17}>
-              enchem a garrafa?
-            </TextoSvg>
             <g transform="translate(60 84) scale(.27)">{gar}</g>
             <TextoSvg x={82} y={228} size={20} baloo cor={I4.funda}>
               1 litro
@@ -1129,12 +1093,6 @@ function QuiloFigura({ config }: Readonly<{ config: Config }>) {
           </>
         ) : (
           <>
-            <TextoSvg x={552} y={42} size={27}>
-              {`Uma garrafa tem 1 litro. Cada copo tem ${copo} mililitros.`}
-            </TextoSvg>
-            <TextoSvg x={552} y={78} size={27}>
-              Quantos copos enchem a garrafa?
-            </TextoSvg>
             <g transform="translate(370 92) scale(.3)">{gar}</g>
             <TextoSvg x={476} y={190} size={34} baloo cor={I4.funda} anchor="start">
               1 litro

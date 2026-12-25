@@ -150,7 +150,7 @@ for (const level of ['basico', 'intermediario', 'avancado'] as const) {
                   ...start,
                   play: { ...play, reason, proving: reason >= 0 },
                 })
-              expect(submit(-1).marks).toEqual(['justificar'])
+              expect(submit(-1).marks).toEqual(['justificar', 'parte-certa'])
               expect(submit((solution.reason + 1) % 3).marks).toEqual(['justificativa'])
             } else
               expect(() =>
@@ -245,7 +245,9 @@ test('Visionário intermediário reconhece a saída correta e orienta apenas o a
     play: { mechanic: config.mechanic, values: [3, 0], reason: -1, proving: false },
   })
   expect(attempt.result).toBe('not_yet')
-  expect(attempt.feedback).toBe('Um dado já confere. Aumente o valor de “Entrada extra”.')
+  expect(attempt.feedback).toBe(
+    'O mês fecharia com R$ 1.020. No caso, ele fecha com R$ 1.030.\nAumente “Entrada extra”.',
+  )
   expect(attempt.marks).toEqual(['controle-1'])
 })
 

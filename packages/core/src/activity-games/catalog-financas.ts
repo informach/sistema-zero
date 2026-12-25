@@ -73,28 +73,39 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
         },
       ),
       round(
-        'A vovó pediu duas maçãs e uma banana. Compre só o pedido e conte o que sobrou.',
-        'Olhe a lista da vovó: duas maçãs e uma banana. Depois conte as moedinhas que ficaram.',
+        'Esta nota vale dois reais. Ela vale quantas moedas de um real?',
+        'Cada moeda vale um real. Junte moedas até dar dois reais.',
         {
-          mechanic: 'mercado',
-          coins: 5,
-          goal: 'pedido',
-          order: ['maca', 'banana', 'maca'],
-          items: [
-            { id: 'maca', product: 'maca', price: 1 },
-            { id: 'banana', product: 'banana', price: 1 },
+          mechanic: 'pergunta',
+          cena: {
+            quadros: [{ tipo: 'figuras', itens: [{ figura: 'nota-de-dois' }] }],
+            setas: true,
+            falta: true,
+          },
+          cartas: [
+            {
+              fala: 'Uma moeda.',
+              desenho: { tipo: 'figuras', itens: [{ figura: 'moeda-de-um' }] },
+            },
+            {
+              fala: 'Duas moedas.',
+              desenho: { tipo: 'figuras', itens: [{ figura: 'moeda-de-um', quantas: 2 }] },
+            },
+            {
+              fala: 'Três moedas.',
+              desenho: { tipo: 'figuras', itens: [{ figura: 'moeda-de-um', quantas: 3 }] },
+            },
           ],
-          ask: 'sobra',
-          options: [1, 2, 3],
-          theme: 'feira',
         },
         {
-          mechanic: 'mercado',
-          whys: whys(
-            [1, 'Foram três frutas, três moedinhas. Das cinco, quantas ficaram?'],
-            [3, 'Conte as frutas da sacola: foram três moedinhas para a barraca.'],
-          ),
-          explanation: 'Três frutas custam três moedinhas. Das cinco, sobram duas.',
+          mechanic: 'pergunta',
+          certa: 1,
+          porques: [
+            'Uma moeda vale só um real. A nota vale dois.',
+            '',
+            'Três moedas valem três reais. É mais do que a nota.',
+          ],
+          explanation: 'Isso! Uma nota de dois reais vale duas moedas de um real.',
         },
       ),
       round(
@@ -131,7 +142,7 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
     ...stop(2, 'mercadinho-do-piquenique'),
     rounds: [
       round(
-        'Escolha duas coisas diferentes para o piquenique que dá para pagar com cinco moedinhas.',
+        'Escolha duas coisas diferentes. Elas juntas podem custar até cinco moedinhas.',
         'Some as bolinhas dos dois preços. Precisa dar cinco ou menos.',
         {
           mechanic: 'mercado',
@@ -232,8 +243,8 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
         },
       ),
       round(
-        'Hora do lanche! Cabem duas coisas. O que mata a fome?',
-        'Pense no que a gente come e bebe no lanche.',
+        'Hora do lanche! Escolha duas coisas para comer ou beber. Doce fica para outra hora.',
+        'Uma coisa é para brincar ou para lanchar? Leve só o que é do lanche.',
         {
           mechanic: 'mochila',
           scene: 'lanche',
@@ -251,15 +262,18 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
           mechanic: 'mochila',
           needs: ['suco', 'maca', 'pao'],
           notes: notes(
-            ['pirulito', 'O pirulito é doce, mas não é lanche que alimenta.'],
+            [
+              'pirulito',
+              'O pirulito é um doce. Doce fica para outra hora. Troque por outra coisa do lanche.',
+            ],
             ['carrinho', 'O carrinho é para brincar, não para o lanche.'],
             ['pipa', 'A pipa fica para depois do lanche.'],
           ),
-          explanation: 'Suco, maçã ou pão: duas coisas que alimentam no lanche.',
+          explanation: 'Isso! Suco, maçã e pão são do lanche. Você levou dois deles.',
         },
       ),
       round(
-        'Agora tem preço! Três moedinhas e lugar para duas coisas do lanche.',
+        'Você tem três moedinhas. Compre duas coisas para o lanche. Doce fica para outra hora.',
         'Escolha comida que cabe nas três moedinhas.',
         {
           mechanic: 'mochila',
@@ -277,7 +291,10 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
           mechanic: 'mochila',
           needs: ['pao', 'maca'],
           notes: notes(
-            ['pirulito', 'O pirulito cabe nas moedinhas, mas não mata a fome.'],
+            [
+              'pirulito',
+              'O pirulito é um doce. Doce fica para outra hora. Troque por outra coisa do lanche.',
+            ],
             ['carrinho', 'O carrinho é para brincar: no lanche, a gente precisa comer.'],
           ),
           explanation: 'Pão e maçã: comida que cabe nas três moedinhas.',
@@ -307,23 +324,26 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
         },
       ),
       round(
-        'Agora você precisa de um suco e um pão. Onde comprar cada um?',
-        'Compare cada coisa separado: o suco num lugar, o pão no outro.',
+        'A mesma bola custa vinte e um, doze ou dezenove reais. Qual é o menor preço?',
+        'Olhe primeiro as barras de dez. Se empatar, olhe os soltos.',
         {
-          mechanic: 'mercado',
-          coins: 6,
-          goal: 'sobrar',
-          order: ['suco', 'pao'],
-          items: [
-            { id: 'suco-sol', product: 'suco', price: 3, stall: 'sol' },
-            { id: 'pao-sol', product: 'pao', price: 2, stall: 'sol' },
-            { id: 'suco-lua', product: 'suco', price: 2, stall: 'lua' },
-            { id: 'pao-lua', product: 'pao', price: 3, stall: 'lua' },
+          mechanic: 'pergunta',
+          cena: { quadros: [{ tipo: 'figuras', itens: [{ figura: 'bola' }] }] },
+          cartas: [
+            { fala: 'Vinte e um reais.', desenho: { tipo: 'numero', valor: 21 } },
+            { fala: 'Doze reais.', desenho: { tipo: 'numero', valor: 12 } },
+            { fala: 'Dezenove reais.', desenho: { tipo: 'numero', valor: 19 } },
           ],
         },
         {
-          mechanic: 'mercado',
-          explanation: 'Suco na Lua (dois) e pão no Sol (dois): quatro moedinhas, sobram duas.',
+          mechanic: 'pergunta',
+          certa: 1,
+          porques: [
+            'Vinte e um tem duas barras de dez. Procure um preço com uma barra só.',
+            '',
+            'Dezenove tem uma barra e nove soltos. Outro preço tem menos soltos.',
+          ],
+          explanation: 'Isso! Doze é o menor preço: uma barra de dez e só dois soltos.',
         },
       ),
       round(
@@ -377,7 +397,7 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
         },
       ),
       round(
-        'O carrinho custa três. Chega uma moedinha por dia, e o sorvete fica no caminho.',
+        'Junte três moedinhas para comprar o carrinho. Cuidado com o sorvete!',
         'Uma moedinha por dia: em quantos dias o cofrinho chega a três?',
         {
           mechanic: 'cofrinho',
@@ -398,7 +418,7 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
         'Conte de dois em dois: dois, quatro, seis… E o sete?',
         {
           mechanic: 'cofrinho',
-          income: [2, 2, 2, 2],
+          income: [2, 2, 2, 2, 2],
           target: 'bola',
           items: [{ id: 'bola', product: 'bola', price: 7 }],
           ask: 'dias',
@@ -420,8 +440,8 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
     ...stop(6, 'agora-ou-depois'),
     rounds: [
       round(
-        'Hoje dá para o pirulito. Esperando um dia, dá para a pipa. Qual você escolhe?',
-        'A pipa custa quatro. Se guardar hoje, amanhã chegam mais duas.',
+        'Você quer a pipa. Ela custa quatro. Hoje é melhor comprar o pirulito ou guardar?',
+        'Hoje você tem duas moedinhas. Amanhã chegam mais duas. Dá para a pipa se você guardar?',
         {
           mechanic: 'cofrinho',
           income: [2, 2],
@@ -433,12 +453,12 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
         },
         {
           mechanic: 'cofrinho',
-          explanation: 'Esperando um dia, as duas de hoje e as duas de amanhã compram a pipa.',
+          explanation: 'Isso! Duas de hoje e duas de amanhã: quatro moedinhas. A pipa é sua!',
         },
       ),
       round(
-        'Amanhã vai chover. O guarda-chuva custa três. E o sorvete de hoje?',
-        'Pense no amanhã: com chuva, o que você vai precisar?',
+        'Amanhã vai chover. Junte três moedinhas para o guarda-chuva.',
+        'Hoje você tem duas moedinhas. Amanhã chega mais uma. Guarde as de hoje.',
         {
           mechanic: 'cofrinho',
           income: [2, 1],
@@ -450,12 +470,13 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
         },
         {
           mechanic: 'cofrinho',
-          explanation: 'Guardando o sorvete de hoje, amanhã dá para o guarda-chuva da chuva.',
+          explanation:
+            'Isso! Duas de hoje e uma de amanhã: três moedinhas. Você não vai se molhar!',
         },
       ),
       round(
-        'Três dias até a festa! O bolo custa quatro. Cuidado: no caminho tem pirulito e sorvete.',
-        'Uma, mais uma, mais duas. Se gastar no caminho, o bolo chega?',
+        'Junte quatro moedinhas para o bolo da festa.',
+        'Guarde um dia de cada vez. Conte as moedinhas do cofrinho.',
         {
           mechanic: 'cofrinho',
           income: [1, 1, 2],
@@ -478,7 +499,7 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
     ...stop(7, 'cada-moedinha-num-lugar'),
     rounds: [
       round(
-        'Cinco moedinhas e três potes. O suco pede duas e a pipa também. E o resto?',
+        'Ponha duas no pote do lanche e duas no pote do brincar. O que sobrar vai para o cofrinho.',
         'Encha primeiro o lanche e o brincar. O que sobrar vai para o cofrinho.',
         {
           mechanic: 'potes',
@@ -496,7 +517,7 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
         },
       ),
       round(
-        'Seis moedinhas. O pão pede duas e o pirulito uma. Guarde o resto!',
+        'Agora são seis. Ponha duas no pote do lanche e uma no pote do brincar. O que sobrar vai para o cofrinho.',
         'Depois do lanche e do brincar, conte as que sobraram para o cofrinho.',
         {
           mechanic: 'potes',
@@ -514,7 +535,7 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
         },
       ),
       round(
-        'Quatro moedinhas. A maçã pede duas e a pipa três: não dá para as duas hoje!',
+        'Você tem quatro moedinhas. Primeiro pague a maçã, que custa duas. Guarde o resto.',
         'O lanche vem primeiro. O que sobra pode ir para a pipa ou para o cofrinho.',
         {
           mechanic: 'potes',
@@ -668,7 +689,7 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
         'Conte de três em três: três, seis… E depois?',
         {
           mechanic: 'cofrinho',
-          income: [3, 3, 3],
+          income: [3, 3, 3, 3],
           target: 'carrinho',
           items: [{ id: 'carrinho', product: 'carrinho', price: 8 }],
           ask: 'dias',

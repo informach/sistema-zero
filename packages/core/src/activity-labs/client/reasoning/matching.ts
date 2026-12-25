@@ -12,7 +12,7 @@ export const matchingSchema = z
 export type MatchingState = z.infer<typeof matchingSchema>
 export const matchingAnimals: MatchingState['pets'] = ['gato', 'cão', 'peixe']
 export function matchingPeople(launch: ToolLaunch) {
-  return launch.variant === 0 ? ['Ana', 'Bruno', 'Caio'] : ['Duda', 'Eli', 'Fábio']
+  return launch.variant === 0 ? ['Helena', 'Júlio', 'Dedé'] : ['Debinha', 'Helena', 'Júlio']
 }
 export function matchingClues(launch: ToolLaunch) {
   const names = matchingPeople(launch)

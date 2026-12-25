@@ -8,6 +8,7 @@ import type { FaiscaCatalogRound } from '@sistemazero/core/activity-games/catalo
 import { FAISCA_INTERMEDIARIO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-intermediario'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { rodadaAntigaDaFaisca } from '../../../core/tests/fixtures/faisca-rodadas-antigas'
 import { FaiscaGameFields } from '../../src/components/activity-library/games/faisca-game-fields'
 import {
   FAISCA_PACE,
@@ -155,7 +156,9 @@ test('filhotes e ônibus: rodadas 1 e 2 só com toques', async () => {
     result: 'passed',
   })
   await bus.unmount()
-  expect(await play(round(2, 1), (tap) => tap('5'))).toMatchObject({ result: 'passed' })
+  expect(await play(rodadaAntigaDaFaisca('i2.2'), (tap) => tap('5'))).toMatchObject({
+    result: 'passed',
+  })
 })
 
 test('melancia, trem e cubão: rodadas 1 e 2 só com toques', async () => {
@@ -174,9 +177,8 @@ test('melancia, trem e cubão: rodadas 1 e 2 só com toques', async () => {
   expect(await play(round(4, 1), (tap) => tap('Figura sol'))).toMatchObject({ result: 'passed' })
   expect(
     await play(round(13, 0), async (tap) => {
-      await tap('Buraco 1')
-      await tap('Buraco 2')
-      await tap('2')
+      for (let i = 1; i <= 4; i++) await tap(`Buraco ${i}`)
+      await tap('4')
     }),
   ).toMatchObject({ result: 'passed' })
   expect(await play(round(13, 1), (tap) => tap('4'))).toMatchObject({ result: 'passed' })

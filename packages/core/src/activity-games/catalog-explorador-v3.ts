@@ -1,4 +1,5 @@
 import type { FaiscaCatalogActivity, FaiscaCatalogRound } from './catalog'
+import { rodadaDoAno } from './explorador/ano-rodadas'
 import { EXPLORADOR_AVANCADO_STOPS } from './explorador-avancado'
 import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './schemas'
 
@@ -12,10 +13,23 @@ import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './s
  */
 const round = (
   prompt: string,
-  hint: string,
+  /** A dica; com mais de uma parte na rodada, uma lista: a da primeira, a da segunda… */
+  hint: string | readonly string[],
   config: FaiscaGameConfig,
   solution: FaiscaGameSolution,
-): FaiscaCatalogRound => ({ prompt, hints: [hint], config, solution })
+): FaiscaCatalogRound => ({
+  prompt,
+  hints: typeof hint === 'string' ? [hint] : hint,
+  config,
+  solution,
+})
+
+/** Uma rodada com o quadro do conteúdo do ano, dentro de um jogo de 1 a 18. */
+const doAno = (
+  prompt: string,
+  hint: string | readonly string[],
+  { config, solution }: ReturnType<typeof rodadaDoAno>,
+) => round(prompt, hint, config, solution)
 
 const numbers = (...values: number[]): FaiscaCardOption[] =>
   values.map((value) => ({ kind: 'numero', value }))
@@ -33,7 +47,7 @@ export const EXPLORADOR_V3_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     slug: 'o-triplo-e-a-troca',
     rounds: [
       round(
-        'O Dedé tem sempre o triplo. A Debinha diz: passar 5 sempre deixa iguais. Vale sempre?',
+        'O Dedé começa com o triplo da Debinha. Ela diz: se ele passar 5 para mim, ficamos iguais. Vale sempre?',
         'Teste 4 no pote da Debinha. Depois procure o que dá certo.',
         {
           mechanic: 'triplo',
@@ -116,7 +130,10 @@ export const EXPLORADOR_V3_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     rounds: [
       round(
         'Só para a direita ou para cima. Ache todos os caminhos da casa à escola que passam pela praça.',
-        'Primeiro chegue à praça por um lado. Depois saia pelos dois.',
+        [
+          'Primeiro chegue à praça por um lado. Depois saia pelos dois.',
+          'Conte os jeitos até a praça. Quantos jeitos de sair há para cada um?',
+        ],
         {
           mechanic: 'praca',
           stage: 'objeto',
@@ -147,7 +164,10 @@ export const EXPLORADOR_V3_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
       ),
       round(
         'As esquinas da borda já têm 1. Toque nas outras: cada uma soma a de baixo com a da esquerda.',
-        'Cada esquina soma a de baixo com a da esquerda.',
+        [
+          'Cada esquina soma a de baixo com a da esquerda.',
+          'Primeiro ache quantos passam pela praça. Depois tire do total.',
+        ],
         {
           mechanic: 'praca',
           stage: 'desenho',
@@ -203,7 +223,10 @@ export const EXPLORADOR_V3_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     rounds: [
       round(
         'Um retângulo de 4 por 3. Toque nele para contar os quadradinhos. Depois corte na diagonal.',
-        'Corte e ponha um triângulo em cima do outro.',
+        [
+          'Corte e ponha um triângulo em cima do outro.',
+          'Junte os dois triângulos. Que figura eles formam?',
+        ],
         {
           mechanic: 'metade',
           stage: 'objeto',
@@ -237,62 +260,139 @@ export const EXPLORADOR_V3_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           explanation: 'Dois triângulos iguais fazem o retângulo de 12: cada um tem 6.',
         },
       ),
-      round(
-        'Mesma base e mesma altura do retângulo. O Dedé diz: esse torto tem área diferente. Vale sempre?',
-        'Corte o retângulo em dois pela linha da ponta.',
-        {
-          mechanic: 'metade',
-          stage: 'desenho',
-          base: 4,
-          altura: 3,
-          ponta: 1,
-          placa: {
-            quem: 'dede',
-            texto: 'esse triângulo torto tem área diferente, porque é torto.',
-            sim: 'Vale sempre',
-            nao: 'Não vale',
+      doAno(
+        'Cortei dois retângulos iguais ao meio, cada um de um jeito. Ponha uma metade em cima da outra.',
+        [
+          'Mova a figura amarela até cobrir o máximo da azul.',
+          'Conte os quadradinhos que ficaram de fora em cada figura.',
+        ],
+        rodadaDoAno(
+          {
+            tipo: 'sobrepor',
+            colunas: 8,
+            linhas: 5,
+            fixa: {
+              nome: 'azul',
+              cor: 'azul',
+              casas: [
+                [0, 0],
+                [1, 0],
+                [0, 1],
+                [1, 1],
+                [0, 2],
+                [1, 2],
+              ],
+              lugar: [5, 1],
+            },
+            anda: {
+              nome: 'amarela',
+              cor: 'amarelo',
+              casas: [
+                [0, 0],
+                [1, 0],
+                [2, 0],
+                [0, 1],
+                [1, 1],
+                [0, 2],
+              ],
+              lugar: [0, 0],
+            },
           },
-          cartas: [6, 12, 4, 9],
-        },
-        {
-          mechanic: 'metade',
-          agree: 'Será? Corte o retângulo na linha da ponta.',
-          whys: [
-            { value: 12, text: '12 é o retângulo todo.' },
-            { value: 4, text: 'Some as duas metades: 1 e meio mais 4 e meio.' },
-            { value: 9, text: '9 é só o retângulo da direita.' },
-          ],
-          explanation: 'Cada pedaço é metade do seu retângulo: o torto também tem 6!',
-        },
-      ),
-      round(
-        'Um retângulo tem 20 quadradinhos. Com a mesma base e altura, qual é a área do triângulo?',
-        'O triângulo é a metade do retângulo.',
-        {
-          mechanic: 'metade',
-          stage: 'brinquedo',
-          base: 5,
-          altura: 4,
-          ponta: 3,
-          card: {
-            options: numbers(20, 40, 10, 5, 15),
-            toyPrompt: 'Corte na linha da ponta e vire os dois pedaços de fora.',
-          },
-        },
-        {
-          mechanic: 'metade',
-          explanation: 'Isso! Mesma base e mesma altura: metade de 20, 10.',
-          card: {
-            answer: 2,
-            reasons: [
-              'Esse é o retângulo inteiro.',
-              'Dobrou. O triângulo é a metade.',
-              '',
-              'Cinco seria um quarto.',
-              'Não é tirar 5: é a metade de 20.',
+          'Isso! Sobra 1 quadradinho de cada uma. As duas têm 6: a forma mudou, o tamanho não.',
+          {
+            depois: 'Olhe o que ficou de fora. Qual das duas figuras ocupa mais lugar?',
+            cartas: [
+              ['a azul', 'Ficou 1 quadradinho azul de fora. Conte também o amarelo.'],
+              ['a amarela', 'Ficou 1 quadradinho amarelo de fora. Conte também o azul.'],
+              ['as duas ocupam o mesmo', ''],
             ],
           },
-        },
+        ),
+      ),
+      doAno(
+        'Um retângulo tem 4 quadradinhos de um lado e 3 do outro. Qual pedaço é a metade dele?',
+        'Conte os quadradinhos do retângulo. Depois reparta em duas partes iguais.',
+        rodadaDoAno(
+          { tipo: 'pintar', forma: 'malha', partes: 12, alvo: 6, colunas: 4 },
+          'Isso! O retângulo tem 12 quadradinhos. A metade tem 6, mesmo com outra forma.',
+          {
+            cartao: {
+              brinquedo: 'Pinte metade do retângulo e conte os quadradinhos pintados.',
+              opcoes: [
+                [
+                  {
+                    label: 'a cruz',
+                    cells: [
+                      [1, 0],
+                      [0, 1],
+                      [1, 1],
+                      [2, 1],
+                      [1, 2],
+                    ],
+                  },
+                  'A cruz tem 5 quadradinhos. Falta 1 para a metade.',
+                ],
+                [
+                  {
+                    label: 'a letra U',
+                    cells: [
+                      [0, 0],
+                      [2, 0],
+                      [0, 1],
+                      [2, 1],
+                      [0, 2],
+                      [1, 2],
+                      [2, 2],
+                    ],
+                  },
+                  'A letra U tem 7 quadradinhos. Passou da metade.',
+                ],
+                [
+                  {
+                    label: 'o degrau',
+                    cells: [
+                      [0, 0],
+                      [1, 0],
+                      [0, 1],
+                      [1, 1],
+                      [2, 1],
+                      [3, 1],
+                    ],
+                  },
+                  '',
+                ],
+                [
+                  {
+                    label: 'a faixa',
+                    cells: [
+                      [0, 0],
+                      [1, 0],
+                      [2, 0],
+                      [3, 0],
+                      [0, 1],
+                      [1, 1],
+                      [2, 1],
+                      [3, 1],
+                    ],
+                  },
+                  'A faixa tem 8 quadradinhos. São duas das três fileiras.',
+                ],
+                [
+                  {
+                    label: 'o quadrado',
+                    cells: [
+                      [0, 0],
+                      [1, 0],
+                      [0, 1],
+                      [1, 1],
+                    ],
+                  },
+                  'O quadrado tem 4 quadradinhos. É a terça parte.',
+                ],
+              ],
+            },
+          },
+        ),
       ),
     ],
   },
@@ -301,8 +401,11 @@ export const EXPLORADOR_V3_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     slug: 'toques-e-intervalos',
     rounds: [
       round(
-        'O sinal toca 7 vezes, de 3 em 3 segundos. O Dedé diz: 7 vezes 3, 21 segundos. Vale sempre?',
-        'Conte os espaços entre os toques, não os toques.',
+        'O sinal toca 7 vezes, de 3 em 3 segundos. O Dedé diz: 7 vezes 3, passam 21 segundos. Está certo?',
+        [
+          'Conte os espaços entre os toques, não os toques.',
+          'Conte os toques e os espaços entre eles. São iguais?',
+        ],
         {
           mechanic: 'toques',
           stage: 'objeto',
@@ -311,8 +414,6 @@ export const EXPLORADOR_V3_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           placa: {
             quem: 'dede',
             texto: 'é só fazer 7 vezes 3. Passam 21 segundos.',
-            sim: 'Vale sempre',
-            nao: 'Não vale',
           },
           cartas: [18, 21, 24, 15],
           porque: {
@@ -337,7 +438,7 @@ export const EXPLORADOR_V3_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
             falas: [
               'Seis intervalos de 3 segundos: 18.',
               'Todos os toques são iguais. Conte os intervalos.',
-              'Com 10 segundos também seria 6 intervalos.',
+              'Com 10 segundos também seriam 6 intervalos.',
             ],
           },
           explanation: 'Entre 7 toques há 6 intervalos: 6 vezes 3, 18 segundos.',

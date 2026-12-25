@@ -8,7 +8,12 @@
     "slug": "matematica-visionario-avancado",
     "title": "Matemática · Visionário · Avançado",
     "description": "25 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Sem Saída Óbvia",
+      "invitation": "Problemas que não avisam por onde começar. Escolha a estratégia e defenda a sua.",
+      "label": "Matemática · 3 de 3"
+    }
   },
   "activities": [
     {
@@ -16,8 +21,8 @@
       "key": "mo.visionario.operacoes.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 86",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "Sempre sobra gente nos grupos",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -85,24 +90,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma divisão de um número natural por 5 deixou resto 5. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "prompt": "Em grupos de 3, sobram 2 pessoas. Em grupos de 5, sobram 3. Em grupos de 7, sobram 2. Qual é o menor número de pessoas?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Que números deixam resto 2 por 3 e também por 7?",
+                      "São 2, 23, 44… Qual deles deixa resto 3 por 5?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-                      "rubric": [
-                        "Relaciona resto e divisor.",
-                        "Corrige o quociente.",
-                        "Confere a identidade da divisão."
+                      "value": 23,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "Com 2 pessoas, em grupos de 5 sobram 2, e não 3."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 serve para 3 e para 5. Em grupos de 7, sobra 1."
+                        },
+                        {
+                          "value": 128,
+                          "feedback": "128 serve, mas há um número menor."
+                        },
+                        {
+                          "value": 44,
+                          "feedback": "Em grupos de 5, 44 deixa 4."
+                        }
                       ],
-                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                      "explanation": "2, 23 e 44 deixam resto 2 por 3 e por 7. Desses, 23 é o primeiro que deixa resto 3 por 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -136,7 +155,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -172,8 +191,8 @@
       "key": "mo.visionario.operacoes.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 87",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "Quem tira o último palito ganha",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -241,24 +260,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma divisão de um número natural por 6 deixou resto 6. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "prompt": "Há 22 palitos na mesa. Na sua vez, cada um tira 1, 2 ou 3. Quem tira o último ganha. Quantos você tira primeiro para garantir a vitória?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Se você deixar 4 palitos, o outro consegue ganhar?",
+                      "Deixe sempre um número que se divide por 4."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-                      "rubric": [
-                        "Relaciona resto e divisor.",
-                        "Corrige o quociente.",
-                        "Confere a identidade da divisão."
+                      "value": 2,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "Ficam 21. O outro tira 1, deixa 20 e passa a mandar no jogo."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Ficam 19. O outro tira 3, deixa 16 e passa a mandar no jogo."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Só dá para tirar 1, 2 ou 3."
+                        }
                       ],
-                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                      "explanation": "Tire 2 e deixe 20. Depois, complete 4 com o que o outro tirar: 16, 12, 8, 4 e 0."
                     },
                     "representationTools": "math-board"
                   }
@@ -292,7 +321,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -328,8 +357,8 @@
       "key": "mo.visionario.medidas-unidades.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 88",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "title": "Cinco impressoras, cem pôsteres",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -397,24 +426,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita medida em blocos pequenos tem medida 12. A mesma fita mede 6 blocos grandes. O que se pode concluir sobre as unidades, se não há espaços nem sobreposição?",
+                    "prompt": "5 impressoras imprimem 5 pôsteres em 5 minutos. Quantas impressoras imprimem 100 pôsteres em 100 minutos?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Em quantos minutos uma impressora faz um pôster?",
+                      "Uma impressora faz 1 pôster em 5 minutos. E em 100 minutos?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Um bloco grande equivale a dois pequenos. O comprimento é o mesmo; a quantidade de unidades varia inversamente com o tamanho de cada unidade.",
-                      "rubric": [
-                        "Mantém a mesma fita.",
-                        "Relaciona as duas contagens.",
-                        "Distingue grandeza e unidade."
+                      "value": 5,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 100,
+                          "feedback": "Com 100 impressoras, os 100 pôsteres saem em 5 minutos."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 é o que cada impressora faz em 100 minutos."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Uma impressora faz 1 pôster a cada 5 minutos: 20 em 100 minutos."
+                        }
                       ],
-                      "explanation": "Um bloco grande equivale a dois pequenos. O comprimento é o mesmo; a quantidade de unidades varia inversamente com o tamanho de cada unidade."
+                      "explanation": "Cada impressora faz 20 pôsteres em 100 minutos. Para 100 pôsteres, bastam 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -448,7 +487,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -484,8 +523,8 @@
       "key": "mo.visionario.calendario.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 89",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "title": "O ano com mais domingos",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -553,24 +592,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De 28 de abril a 3 de maio passaram cinco dias, mas alguém contou seis datas. Como as duas contagens podem ser explicadas?",
+                    "prompt": "Um ano tem 365 dias. Qual é o maior número de domingos que ele pode ter?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quantas semanas inteiras cabem em 365 dias?",
+                      "São 52 semanas e sobra 1 dia. Esse dia pode ser domingo?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Há cinco intervalos de um dia. Contando ambas as datas extremas, aparecem seis datas. A duração não conta a partida como um dia já transcorrido.",
-                      "rubric": [
-                        "Lista ou representa as datas.",
-                        "Distingue intervalos de pontos.",
-                        "Responde à duração solicitada."
+                      "value": 53,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 52,
+                          "feedback": "Sobra 1 dia depois das 52 semanas. Ele pode ser domingo."
+                        },
+                        {
+                          "value": 54,
+                          "feedback": "Para 54 domingos, o ano teria pelo menos 372 dias."
+                        },
+                        {
+                          "value": 365,
+                          "feedback": "Só 1 dia em cada 7 é domingo."
+                        }
                       ],
-                      "explanation": "Há cinco intervalos de um dia. Contando ambas as datas extremas, aparecem seis datas. A duração não conta a partida como um dia já transcorrido."
+                      "explanation": "365 = 52 × 7 + 1. Se o ano começa num domingo, são 53."
                     },
                     "representationTools": "math-board"
                   }
@@ -604,7 +653,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -640,8 +689,8 @@
       "key": "mo.visionario.extremos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 90",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "title": "Retângulos de 12 quadradinhos",
+        "description": "Maior e menor possível: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -709,24 +758,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Encontrar uma montagem de perímetro 14 com doze quadradinhos prova que 14 é o menor perímetro de um retângulo de lados inteiros? O que falta conferir?",
+                    "prompt": "Com 12 quadradinhos, quantos retângulos diferentes dá para montar, sem buraco? 3 × 4 e 4 × 3 contam como um só.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Procure os pares de números inteiros com produto 12.",
+                      "Comece com uma fila só e vá aumentando as filas."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "É preciso examinar todos os pares de fatores de doze ou provar um limite. Os pares 1×12, 2×6, 3×4 esgotam os retângulos, com perímetros 26,16,14.",
-                      "rubric": [
-                        "Distingue exemplo de prova do mínimo.",
-                        "Esgota os pares ou prova limite.",
-                        "Mantém o domínio de lados inteiros."
+                      "value": 3,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 conta 3 × 4 e 4 × 3 como dois. Aqui eles são um só."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Falta um. O retângulo de uma fila só também vale."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Cada retângulo vem de dois números com produto 12. Confira se repetiu algum."
+                        }
                       ],
-                      "explanation": "É preciso examinar todos os pares de fatores de doze ou provar um limite. Os pares 1×12, 2×6, 3×4 esgotam os retângulos, com perímetros 26,16,14."
+                      "explanation": "Os pares de números inteiros com produto 12 são 1 × 12, 2 × 6 e 3 × 4: três retângulos. Os perímetros são 26, 16 e 14."
                     },
                     "representationTools": "math-board"
                   }
@@ -760,7 +819,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -796,8 +855,8 @@
       "key": "mo.visionario.trocas-posicionais.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 91",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "title": "Uma centena vira dez dezenas",
+        "description": "Contas com trocas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -865,10 +924,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ao trocar uma centena por dez dezenas durante uma subtração, o número muda de valor? Justifique.",
+                    "prompt": "Numa subtração, você troca uma centena por dez dezenas. O número muda de valor? Explique.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quantas unidades há em uma centena?",
+                      "E em dez dezenas, quantas unidades há? Compare."
                     ],
                     "kind": "justification",
                     "config": {
@@ -876,13 +935,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não. Uma centena e dez dezenas representam cem unidades; a decomposição muda, mas o total é conservado.",
+                      "sampleResponse": "Não. Uma centena tem 100 unidades, e dez dezenas também. Muda o jeito de agrupar, e o valor continua o mesmo.",
                       "rubric": [
-                        "Relaciona as unidades das duas ordens.",
-                        "Mostra equivalência de cem unidades.",
-                        "Distingue valor e forma de registrar."
+                        "Você disse que uma centena tem 100 unidades?",
+                        "Você disse que dez dezenas também têm 100?",
+                        "Você concluiu que o valor não muda, só o jeito de agrupar?"
                       ],
-                      "explanation": "Não. Uma centena e dez dezenas representam cem unidades; a decomposição muda, mas o total é conservado."
+                      "explanation": "Uma centena e dez dezenas têm 100 unidades. O valor não muda."
                     },
                     "representationTools": "math-board"
                   }
@@ -916,7 +975,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -952,8 +1011,8 @@
       "key": "mo.visionario.multiplicar-decompor.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 92",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "title": "97 vezes 103 sem armar conta",
+        "description": "Multiplicar em partes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1021,24 +1080,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Explique por que 26×14 pode ser calculado como 26×10+26×4. Use grupos ou um desenho.",
+                    "prompt": "Quanto é 97 × 103? Use (100 − 3) × (100 + 3).",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Qual é o quadrado de 100? E o de 3?",
+                      "(100 − 3) × (100 + 3) é 100² − 3²."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Os catorze grupos se separam em dez e quatro, sem faltar nem repetir grupo. A distributividade conserva o total: 260+104=364.",
-                      "rubric": [
-                        "Decompõe catorze em dez e quatro.",
-                        "Evita repetição ou omissão.",
-                        "Relaciona a representação à conta."
+                      "value": 9991,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 10000,
+                          "feedback": "Falta tirar 3²."
+                        },
+                        {
+                          "value": 9994,
+                          "feedback": "O quadrado de 3 é 9, e não 6."
+                        },
+                        {
+                          "value": 10009,
+                          "feedback": "O 9 sai da conta: 100² − 3²."
+                        },
+                        {
+                          "value": 9997,
+                          "feedback": "Tire 3², e não 3."
+                        }
                       ],
-                      "explanation": "Os catorze grupos se separam em dez e quatro, sem faltar nem repetir grupo. A distributividade conserva o total: 260+104=364."
+                      "explanation": "100² − 3² = 10.000 − 9 = 9.991."
                     },
                     "representationTools": "math-board"
                   }
@@ -1072,7 +1145,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1108,8 +1181,8 @@
       "key": "mo.visionario.divisao-euclidiana.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 93",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "title": "Uma cadeira que sobra quase sempre",
+        "description": "Divisão com resto: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1177,24 +1250,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 1234 passageiros e cada veículo tem sete lugares. Por que usar o quociente inteiro da divisão não basta para decidir a quantidade de veículos?",
+                    "prompt": "De 2 em 2, 3 em 3, 4 em 4, 5 em 5 ou 6 em 6, sempre sobra 1 cadeira. De 7 em 7, não sobra nenhuma. Qual é o menor número de cadeiras?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Tirando 1 cadeira, o número se divide por 2, 3, 4, 5 e 6.",
+                      "Os candidatos são 61, 121, 181… Qual se divide por 7?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "1234=7×176+2. Cento e setenta e seis veículos deixam duas pessoas sem lugar; são necessários 177 para transportar todos.",
-                      "rubric": [
-                        "Obtém quociente e resto.",
-                        "Interpreta o resto.",
-                        "Justifica o veículo adicional."
+                      "value": 301,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 61,
+                          "feedback": "61 deixa resto 5 na divisão por 7."
+                        },
+                        {
+                          "value": 721,
+                          "feedback": "721 serve, mas há um número menor."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "Com 60, não sobra nenhuma nos grupos de 2 a 6."
+                        },
+                        {
+                          "value": 91,
+                          "feedback": "91 se divide por 7, mas de 4 em 4 sobram 3."
+                        }
                       ],
-                      "explanation": "1234=7×176+2. Cento e setenta e seis veículos deixam duas pessoas sem lugar; são necessários 177 para transportar todos."
+                      "explanation": "Os candidatos são 1 a mais que um múltiplo de 60: 61, 121, 181, 241, 301. E 301 = 7 × 43."
                     },
                     "representationTools": "math-board"
                   }
@@ -1228,7 +1315,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1264,8 +1351,8 @@
       "key": "mo.visionario.quadrados-magicos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 94",
-        "description": "Resolver, conferir e explicar uma relação de quadrados magicos.",
+        "title": "Por que o 5 no centro?",
+        "description": "Quadrados mágicos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1333,10 +1420,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No quadrado mágico 3×3 com 1 a 9, prove que o centro vale 5.",
+                    "prompt": "Um quadrado mágico 3 × 3 usa os números de 1 a 9. Por que o centro tem de ser 5? Explique.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "A soma de 1 a 9 é 45. Quanto soma cada linha?",
+                      "Quatro linhas passam pelo centro. Some as quatro: quantas vezes o centro entra?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1344,13 +1431,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "As quatro linhas que passam pelo centro somam 4×15=60. Contam os demais números uma vez e o centro quatro vezes. Logo 60=45+3c, de onde c=5.",
+                      "sampleResponse": "As três linhas deitadas somam 45, então cada uma soma 15. Quatro linhas passam pelo centro e somam 60. Nelas, cada número entra uma vez e o centro entra quatro: 45 + 3 × centro = 60. O centro é 5.",
                       "rubric": [
-                        "Obtém soma 15.",
-                        "Controla a multiplicidade do centro.",
-                        "Conclui pela equação ou argumento equivalente."
+                        "Você mostrou que cada linha soma 15?",
+                        "Você contou as quatro linhas que passam pelo centro?",
+                        "Você disse que o centro entra 4 vezes e chegou a 5?"
                       ],
-                      "explanation": "As quatro linhas que passam pelo centro somam 4×15=60. Contam os demais números uma vez e o centro quatro vezes. Logo 60=45+3c, de onde c=5."
+                      "explanation": "Cada linha soma 45 ÷ 3 = 15. As quatro linhas do centro somam 60, e 45 + 3 × centro = 60. O centro é 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -1384,7 +1471,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Quadrados magicos",
+              "topic": "Quadrados mágicos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1505,10 +1592,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes de montar, as peças têm, respectivamente, 11, 4, 3, 2, 2, 5 unidades. Quantas unidades há ao todo? Conte todas as camadas.",
+                    "prompt": "As peças têm 11, 4, 3, 2, 2 e 5 cubos. Quantos cubos há ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Junte a de 11 com a de 4. Quanto dá?",
+                      "Some 3, 2, 2 e 5 ao que você já tem."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1518,8 +1605,21 @@
                     "solution": {
                       "value": 27.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some as células de cada peça. O alvo completo tem 3×3×3=27 unidades."
+                      "misreads": [
+                        {
+                          "value": 22,
+                          "feedback": "Falta a última peça, de 5 cubos."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Falta a primeira peça, de 11 cubos."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Há duas peças de 2 cubos."
+                        }
+                      ],
+                      "explanation": "11 + 4 + 3 + 2 + 2 + 5 = 27, que é um cubo de 3 × 3 × 3."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -1810,11 +1910,10 @@
                   "interaction": {
                     "version": 1,
                     "kind": "pieces",
-                    "prompt": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+                    "prompt": "Monte o cubo com todas as peças, sem deixar buraco nem passar da borda.",
                     "hints": [
-                      "Procure os cantos e as bordas do alvo.",
-                      "Compare a peça escolhida em outra orientação.",
-                      "Nos sólidos, confira também uma vista diferente antes de concluir."
+                      "Comece pela peça de 11 cubos. Em que canto ela cabe?",
+                      "Depois ponha a de 3 em pé, numa coluna. Gire o cubo para ver atrás."
                     ],
                     "config": {
                       "challenge": {
@@ -1948,7 +2047,7 @@
                     },
                     "solution": {
                       "engineVersion": "pieces-v1",
-                      "explanation": "A referência é uma solução possível. Qualquer montagem que preencha o alvo, com todas as peças dentro e sem sobreposição, é geometricamente válida.",
+                      "explanation": "Vale qualquer montagem que complete o cubo com todas as peças.",
                       "referenceArrangement": {
                         "tipo": "malha",
                         "poses": {
@@ -2011,10 +2110,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+                    "prompt": "Duas construções diferentes podem ser iguais vistas de frente? Mostre um exemplo e diga de onde se vê a diferença.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Ponha uma fileira atrás da outra. A frente muda?",
+                      "Olhe de cima. O que aparece agora?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -2022,13 +2121,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+                      "sampleResponse": "Sim. Uma fileira de dois cubos e duas fileiras, uma atrás da outra, são iguais de frente. De cima, ou de lado, aparece a segunda fileira.",
                       "rubric": [
-                        "Constrói ou descreve dois exemplos válidos.",
-                        "Confere a mesma projeção frontal.",
-                        "Aponta uma informação que distingue os exemplos."
+                        "Você mostrou duas construções?",
+                        "Você disse que as duas são iguais de frente?",
+                        "Você disse que vista mostra a diferença?"
                       ],
-                      "explanation": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade."
+                      "explanation": "Uma fileira e duas fileiras, uma atrás da outra, são iguais de frente. De cima se vê a diferença."
                     },
                     "representationTools": "math-board"
                   }
@@ -2083,6 +2182,1970 @@
           "sourceKey": "mo.visionario.oficina-pecas.advanced",
           "sourceKind": "pieces",
           "skillKeys": ["composicao-de-figuras", "espaco"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.visionario.probabilidade.advanced.2",
+      "contentVersion": 2,
+      "content": {
+        "title": "O 4 como maior dos dois",
+        "description": "Probabilidade: resolver, conferir e explicar como pensou.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Mapa do Visionário · 20 · Risco e retorno. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Interpretar a situação e verificar os fundamentos realmente necessários. Retomar frações, operações, equações e gráficos se preciso.",
+          "Ensinar uma relação nova por vez. Conectar caso, representação e prova; explicitar domínio, hipóteses e o que precisa ser demonstrado.",
+          "Escolher um método e justificar sua adequação. Comparar uma alternativa, registrar passos e discutir limite ou fronteira.",
+          "Propor um caso com aparência diferente e pedir que selecione o método. Manter consulta a convenções e fórmulas quando isso não for o objetivo.",
+          "Demonstrar ou refutar com condições explícitas, conferir casos de fronteira e transferir para uma nova situação observada, sem presumir autonomia total."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dois dados são lançados. Qual é a chance de o maior número ser 4? Responda com uma fração.",
+                    "hints": [
+                      "Em quantos dos 36 pares os dois números vão só até 4?",
+                      "São 16 pares até 4. Tire os 9 que vão só até 3."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
+                    },
+                    "solution": {
+                      "value": 0.19444444444444445,
+                      "tolerance": 1e-9,
+                      "misreads": [
+                        {
+                          "value": 0.4444444444444444,
+                          "feedback": "16/36 conta também os pares que vão só até 3, sem nenhum 4."
+                        },
+                        {
+                          "value": 0.2222222222222222,
+                          "feedback": "Você contou o par 4 e 4 duas vezes."
+                        },
+                        {
+                          "value": 0.16666666666666666,
+                          "feedback": "Falta um par. Conte os que têm 4 no primeiro, no segundo e nos dois."
+                        },
+                        {
+                          "value": 0.3055555555555556,
+                          "feedback": "11/36 é a chance de sair algum 4. Em alguns desses pares há um 5 ou um 6."
+                        },
+                        {
+                          "value": 0.1944,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.194,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        }
+                      ],
+                      "explanation": "16 pares vão até 4, e 9 vão até 3: 16 − 9 = 7 têm o 4 como maior. A chance é 7/36."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "probabilidade",
+                  "problemFamilyKey": "mo:probabilidade:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.visionario.probabilidade.advanced.2"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "ma-acaso-chances",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Probabilidade",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.visionario.probabilidade.advanced.2",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["probabilidade"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.visionario.probabilidade.advanced.3",
+      "contentVersion": 2,
+      "content": {
+        "title": "Cara dá direito ao dado",
+        "description": "Probabilidade: resolver, conferir e explicar como pensou.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT511",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Mapa do Visionário · 20 · Risco e retorno. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Interpretar a situação e verificar os fundamentos realmente necessários. Retomar frações, operações, equações e gráficos se preciso.",
+          "Ensinar uma relação nova por vez. Conectar caso, representação e prova; explicitar domínio, hipóteses e o que precisa ser demonstrado.",
+          "Escolher um método e justificar sua adequação. Comparar uma alternativa, registrar passos e discutir limite ou fronteira.",
+          "Propor um caso com aparência diferente e pedir que selecione o método. Manter consulta a convenções e fórmulas quando isso não for o objetivo.",
+          "Demonstrar ou refutar com condições explícitas, conferir casos de fronteira e transferir para uma nova situação observada, sem presumir autonomia total."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Você lança uma moeda. Se der cara, lança um dado. Se der coroa, lança outra moeda. Qual é a chance de sair 6 no dado? Responda com uma fração.",
+                    "hints": [
+                      "Qual é a chance de chegar ao dado?",
+                      "É 1/2. Depois, a chance do 6 é 1/6. Multiplique."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
+                    },
+                    "solution": {
+                      "value": 0.08333333333333333,
+                      "tolerance": 1e-9,
+                      "misreads": [
+                        {
+                          "value": 0.125,
+                          "feedback": "São 8 resultados, mas eles não têm a mesma chance. Os da segunda moeda saem mais."
+                        },
+                        {
+                          "value": 0.16666666666666666,
+                          "feedback": "1/6 é a chance do 6 depois de chegar ao dado. Falta a chance da cara."
+                        },
+                        {
+                          "value": 0.6666666666666666,
+                          "feedback": "Você somou 1/2 com 1/6. Os dois passos precisam acontecer: multiplique."
+                        },
+                        {
+                          "value": 0.3333333333333333,
+                          "feedback": "Você dividiu 1/6 por 1/2. Os dois passos precisam acontecer: multiplique."
+                        },
+                        {
+                          "value": 0.0833,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.083,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        }
+                      ],
+                      "explanation": "1/2 de chance de dar cara, vezes 1/6 de sair 6: 1/12."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "probabilidade",
+                  "problemFamilyKey": "mo:probabilidade:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.visionario.probabilidade.advanced.3"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "ma-acaso-chances",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Probabilidade",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.visionario.probabilidade.advanced.3",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["probabilidade"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.visionario.probabilidade.advanced.4",
+      "contentVersion": 2,
+      "content": {
+        "title": "Duas máquinas e seus defeitos",
+        "description": "Probabilidade: resolver, conferir e explicar como pensou.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Mapa do Visionário · 20 · Risco e retorno. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Interpretar a situação e verificar os fundamentos realmente necessários. Retomar frações, operações, equações e gráficos se preciso.",
+          "Ensinar uma relação nova por vez. Conectar caso, representação e prova; explicitar domínio, hipóteses e o que precisa ser demonstrado.",
+          "Escolher um método e justificar sua adequação. Comparar uma alternativa, registrar passos e discutir limite ou fronteira.",
+          "Propor um caso com aparência diferente e pedir que selecione o método. Manter consulta a convenções e fórmulas quando isso não for o objetivo.",
+          "Demonstrar ou refutar com condições explícitas, conferir casos de fronteira e transferir para uma nova situação observada, sem presumir autonomia total."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma fábrica tem duas máquinas. A 1ª faz 60% das peças, e 2% delas saem com defeito. A 2ª faz o resto, e 5% saem com defeito. Que porcentagem das peças tem defeito?",
+                    "hints": [
+                      "Pense em 1.000 peças. Quantas vêm de cada máquina?",
+                      "São 600 e 400. Quanto é 2% de 600? E 5% de 400?"
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
+                    },
+                    "solution": {
+                      "value": 3.2,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "Você somou 2 com 5. Cada porcentagem vale só para as peças da sua máquina."
+                        },
+                        {
+                          "value": 3.5,
+                          "feedback": "3,5 é a média de 2 e 5. A 1ª máquina faz mais peças."
+                        },
+                        {
+                          "value": 0.032,
+                          "feedback": "Esse é o valor em decimal. Responda em porcentagem."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "32 é o número de peças com defeito em 1.000. Passe para porcentagem."
+                        },
+                        {
+                          "value": 3.8,
+                          "feedback": "Você trocou as máquinas. A que faz 60% tem 2% de defeito."
+                        }
+                      ],
+                      "explanation": "Em 1.000 peças, 12 com defeito são da 1ª e 20 da 2ª. São 32 em 1.000, ou 3,2%."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "probabilidade",
+                  "problemFamilyKey": "mo:probabilidade:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.visionario.probabilidade.advanced.4"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "ma-acaso-chances",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Probabilidade",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.visionario.probabilidade.advanced.4",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["probabilidade"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.visionario.condicional.advanced.2",
+      "contentVersion": 2,
+      "content": {
+        "title": "Trocar ou não de porta?",
+        "description": "Probabilidade condicional: resolver, conferir e explicar como pensou.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT106",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Mapa do Visionário · 20 · Risco e retorno. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Interpretar a situação e verificar os fundamentos realmente necessários. Retomar frações, operações, equações e gráficos se preciso.",
+          "Ensinar uma relação nova por vez. Conectar caso, representação e prova; explicitar domínio, hipóteses e o que precisa ser demonstrado.",
+          "Escolher um método e justificar sua adequação. Comparar uma alternativa, registrar passos e discutir limite ou fronteira.",
+          "Propor um caso com aparência diferente e pedir que selecione o método. Manter consulta a convenções e fórmulas quando isso não for o objetivo.",
+          "Demonstrar ou refutar com condições explícitas, conferir casos de fronteira e transferir para uma nova situação observada, sem presumir autonomia total."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um prêmio está atrás de uma de 3 portas. Você escolhe uma. O apresentador, que sabe onde ele está, abre outra porta, vazia. Trocando de porta, qual é a chance de ganhar? Responda com uma fração.",
+                    "hints": [
+                      "Sem trocar, em quantos dos 3 casos você ganha?",
+                      "Quando a primeira escolha erra, a porta que sobra tem o prêmio. Qual é a chance de errar a primeira?"
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
+                    },
+                    "solution": {
+                      "value": 0.6666666666666666,
+                      "tolerance": 1e-9,
+                      "misreads": [
+                        {
+                          "value": 0.5,
+                          "feedback": "Sobram 2 portas, mas elas não têm a mesma chance. A sua continua com 1/3."
+                        },
+                        {
+                          "value": 0.3333333333333333,
+                          "feedback": "1/3 é a chance de ganhar sem trocar."
+                        },
+                        {
+                          "value": 0.16666666666666666,
+                          "feedback": "Trocar não divide a chance. Veja os 3 lugares onde o prêmio pode estar."
+                        },
+                        {
+                          "value": 0.6667,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.667,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.67,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        }
+                      ],
+                      "explanation": "A primeira escolha erra em 2 dos 3 casos. Nesses, trocar leva ao prêmio: 2/3."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "condicional",
+                  "problemFamilyKey": "mo:condicional:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.visionario.condicional.advanced.2"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "ma-acaso-chances",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Chance condicional",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.visionario.condicional.advanced.2",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["condicional"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.visionario.planilha.advanced.1",
+      "contentVersion": 2,
+      "content": {
+        "title": "O que aparece na célula C1?",
+        "description": "Planilhas: resolver, conferir e explicar como pensou.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT106",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Mapa do Visionário · 20 · Risco e retorno. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Interpretar a situação e verificar os fundamentos realmente necessários. Retomar frações, operações, equações e gráficos se preciso.",
+          "Ensinar uma relação nova por vez. Conectar caso, representação e prova; explicitar domínio, hipóteses e o que precisa ser demonstrado.",
+          "Escolher um método e justificar sua adequação. Comparar uma alternativa, registrar passos e discutir limite ou fronteira.",
+          "Propor um caso com aparência diferente e pedir que selecione o método. Manter consulta a convenções e fórmulas quando isso não for o objetivo.",
+          "Demonstrar ou refutar com condições explícitas, conferir casos de fronteira e transferir para uma nova situação observada, sem presumir autonomia total."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Numa planilha, a coluna A tem os ganhos 100, 50 e 0. A coluna B tem as chances 0,2, 0,3 e 0,5. A célula C1 soma A * B de cada linha. Que número ela mostra?",
+                    "hints": [
+                      "O sinal * quer dizer vezes. Quanto dá a 1ª linha, 100 × 0,2?",
+                      "A 1ª linha dá 20, e a 2ª, 50 × 0,3. Some as três."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
+                    },
+                    "solution": {
+                      "value": 35,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 50,
+                          "feedback": "50 é a média simples dos três ganhos. Aqui as chances são diferentes."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 é só a 1ª linha. Falta somar as outras."
+                        },
+                        {
+                          "value": 150,
+                          "feedback": "150 é a soma dos ganhos. Falta multiplicar cada um pela sua chance."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 é só a 2ª linha. Falta somar as outras."
+                        }
+                      ],
+                      "explanation": "100 × 0,2 = 20, 50 × 0,3 = 15 e 0 × 0,5 = 0. A soma é 35, o ganho médio."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "planilha",
+                  "problemFamilyKey": "mo:planilha:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.visionario.planilha.advanced.1"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "ma-acaso-chances",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Planilhas",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.visionario.planilha.advanced.1",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["planilha"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.visionario.planilha.advanced.2",
+      "contentVersion": 2,
+      "content": {
+        "title": "A conta da seguradora",
+        "description": "Planilhas: resolver, conferir e explicar como pensou.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Mapa do Visionário · 20 · Risco e retorno. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Interpretar a situação e verificar os fundamentos realmente necessários. Retomar frações, operações, equações e gráficos se preciso.",
+          "Ensinar uma relação nova por vez. Conectar caso, representação e prova; explicitar domínio, hipóteses e o que precisa ser demonstrado.",
+          "Escolher um método e justificar sua adequação. Comparar uma alternativa, registrar passos e discutir limite ou fronteira.",
+          "Propor um caso com aparência diferente e pedir que selecione o método. Manter consulta a convenções e fórmulas quando isso não for o objetivo.",
+          "Demonstrar ou refutar com condições explícitas, conferir casos de fronteira e transferir para uma nova situação observada, sem presumir autonomia total."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A chance de um celular de R$ 2.000 ser roubado num ano é 5%. O seguro custa R$ 160 por ano e paga o celular. Em média, quantos reais a empresa ganha por cliente?",
+                    "hints": [
+                      "Em 100 clientes, quantos têm o celular roubado? Quanto a empresa paga?",
+                      "Ela paga 5 × 2.000 e recebe 100 × 160. Divida a diferença por 100."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
+                    },
+                    "solution": {
+                      "value": 60,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 100,
+                          "feedback": "100 é quanto ela paga, em média, por cliente. Falta tirar do preço."
+                        },
+                        {
+                          "value": 160,
+                          "feedback": "160 é quanto ela recebe. Falta tirar o que ela paga, em média."
+                        },
+                        {
+                          "value": 6000,
+                          "feedback": "6.000 é o ganho com 100 clientes. A pergunta é por cliente."
+                        },
+                        {
+                          "value": 152,
+                          "feedback": "Você tirou 5% de 160. Os 5% são a chance de ela pagar R$ 2.000."
+                        },
+                        {
+                          "value": -60,
+                          "feedback": "Confira a ordem: ela recebe 160 e paga 100, em média."
+                        }
+                      ],
+                      "explanation": "Em média, ela paga 5% de 2.000 = 100 reais. 160 − 100 = 60 reais."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "planilha",
+                  "problemFamilyKey": "mo:planilha:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.visionario.planilha.advanced.2"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "ma-acaso-chances",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Planilhas",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.visionario.planilha.advanced.2",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["planilha"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.visionario.cubos.advanced.2",
+      "contentVersion": 2,
+      "content": {
+        "title": "Cubinhos sujos de tinta",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Mapa do Visionário · 25 · Oficina 3D. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Interpretar a situação e verificar os fundamentos realmente necessários. Retomar frações, operações, equações e gráficos se preciso.",
+          "Ensinar uma relação nova por vez. Conectar caso, representação e prova; explicitar domínio, hipóteses e o que precisa ser demonstrado.",
+          "Escolher um método e justificar sua adequação. Comparar uma alternativa, registrar passos e discutir limite ou fronteira.",
+          "Propor um caso com aparência diferente e pedir que selecione o método. Manter consulta a convenções e fórmulas quando isso não for o objetivo.",
+          "Demonstrar ou refutar com condições explícitas, conferir casos de fronteira e transferir para uma nova situação observada, sem presumir autonomia total."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um cubo de 10 × 10 × 10 cubinhos foi pintado por fora. Quantos cubinhos têm pelo menos uma face pintada?",
+                    "hints": [
+                      "Conte primeiro os que não têm tinta. Que cubo sobra sem a casca?",
+                      "Sem a casca, sobra um cubo de 8 × 8 × 8. Tire do total."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
+                    },
+                    "solution": {
+                      "value": 488,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 512,
+                          "feedback": "512 são os que ficaram sem tinta. Tire do total."
+                        },
+                        {
+                          "value": 600,
+                          "feedback": "600 é 6 × 100. Os cubinhos das arestas e dos cantos entraram mais de uma vez."
+                        },
+                        {
+                          "value": 271,
+                          "feedback": "Você tirou uma camada de cada medida. A casca está nas duas pontas."
+                        },
+                        {
+                          "value": 1000,
+                          "feedback": "1.000 são todos. Os de dentro não têm tinta."
+                        },
+                        {
+                          "value": 384,
+                          "feedback": "384 são só os que têm 1 face pintada. Faltam as arestas e os cantos."
+                        }
+                      ],
+                      "explanation": "Sem a casca, sobram 8 × 8 × 8 = 512. Com tinta são 1.000 − 512 = 488."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "cubos",
+                  "problemFamilyKey": "mo:cubos:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.visionario.cubos.advanced.2"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Cubos, blocos e vistas",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.visionario.cubos.advanced.2",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["cubos"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.visionario.cubos.advanced.3",
+      "contentVersion": 2,
+      "content": {
+        "title": "96 cubinhos com uma face pintada",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Mapa do Visionário · 25 · Oficina 3D. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Interpretar a situação e verificar os fundamentos realmente necessários. Retomar frações, operações, equações e gráficos se preciso.",
+          "Ensinar uma relação nova por vez. Conectar caso, representação e prova; explicitar domínio, hipóteses e o que precisa ser demonstrado.",
+          "Escolher um método e justificar sua adequação. Comparar uma alternativa, registrar passos e discutir limite ou fronteira.",
+          "Propor um caso com aparência diferente e pedir que selecione o método. Manter consulta a convenções e fórmulas quando isso não for o objetivo.",
+          "Demonstrar ou refutar com condições explícitas, conferir casos de fronteira e transferir para uma nova situação observada, sem presumir autonomia total."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um cubo foi pintado por fora e cortado em cubinhos iguais. 96 deles têm só 1 face pintada. Quantos cubinhos há ao todo?",
+                    "hints": [
+                      "Esses 96 estão espalhados por 6 faces iguais. Quantos em cada uma?",
+                      "São 16 por face, num quadrado de 4 × 4. Junte a borda para achar a aresta."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
+                    },
+                    "solution": {
+                      "value": 216,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 64,
+                          "feedback": "4 é o lado do quadrado de dentro de cada face. Falta a borda, dos dois lados."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é quantos cubinhos há na aresta. A pergunta é o total."
+                        },
+                        {
+                          "value": 125,
+                          "feedback": "Você juntou a borda de um lado só. São 2 cubinhos a mais na aresta."
+                        },
+                        {
+                          "value": 576,
+                          "feedback": "Você multiplicou 96 por 6. Os 96 já são das 6 faces juntas."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 são os de uma face. Use esse número para achar a aresta."
+                        }
+                      ],
+                      "explanation": "96 ÷ 6 = 16 por face, que é 4 × 4. Com a borda, a aresta tem 6: 6 × 6 × 6 = 216."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "cubos",
+                  "problemFamilyKey": "mo:cubos:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.visionario.cubos.advanced.3"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Cubos, blocos e vistas",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.visionario.cubos.advanced.3",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["cubos"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.visionario.projecoes.advanced.1",
+      "contentVersion": 2,
+      "content": {
+        "title": "Quanto Mercator infla a área?",
+        "description": "Projeções de mapa: resolver, conferir e explicar como pensou.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT509",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Mapa do Visionário · 25 · Oficina 3D. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Interpretar a situação e verificar os fundamentos realmente necessários. Retomar frações, operações, equações e gráficos se preciso.",
+          "Ensinar uma relação nova por vez. Conectar caso, representação e prova; explicitar domínio, hipóteses e o que precisa ser demonstrado.",
+          "Escolher um método e justificar sua adequação. Comparar uma alternativa, registrar passos e discutir limite ou fronteira.",
+          "Propor um caso com aparência diferente e pedir que selecione o método. Manter consulta a convenções e fórmulas quando isso não for o objetivo.",
+          "Demonstrar ou refutar com condições explícitas, conferir casos de fronteira e transferir para uma nova situação observada, sem presumir autonomia total."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na latitude 45°, o mapa de Mercator multiplica a largura e a altura por √2. Por quanto ele multiplica a área?",
+                    "hints": ["A área é largura vezes altura. As duas mudam.", "Quanto é √2 × √2?"],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
+                    },
+                    "solution": {
+                      "value": 2,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 1.41,
+                          "feedback": "√2 é o aumento só da largura. A altura também cresce."
+                        },
+                        {
+                          "value": 2.83,
+                          "feedback": "Você somou √2 + √2. Na área, os aumentos se multiplicam."
+                        },
+                        {
+                          "value": 2.82,
+                          "feedback": "Você somou √2 + √2. Na área, os aumentos se multiplicam."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 seria com cada medida dobrada. Aqui cada uma é multiplicada por √2."
+                        }
+                      ],
+                      "explanation": "√2 × √2 = 2. A área aparece dobrada."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "projecoes",
+                  "problemFamilyKey": "mo:projecoes:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.visionario.projecoes.advanced.1"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Projeções de mapa",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.visionario.projecoes.advanced.1",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["projecoes"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.visionario.projecoes.advanced.2",
+      "contentVersion": 2,
+      "content": {
+        "title": "Largura em dobro, área guardada",
+        "description": "Projeções de mapa: resolver, conferir e explicar como pensou.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT509",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Mapa do Visionário · 25 · Oficina 3D. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Interpretar a situação e verificar os fundamentos realmente necessários. Retomar frações, operações, equações e gráficos se preciso.",
+          "Ensinar uma relação nova por vez. Conectar caso, representação e prova; explicitar domínio, hipóteses e o que precisa ser demonstrado.",
+          "Escolher um método e justificar sua adequação. Comparar uma alternativa, registrar passos e discutir limite ou fronteira.",
+          "Propor um caso com aparência diferente e pedir que selecione o método. Manter consulta a convenções e fórmulas quando isso não for o objetivo.",
+          "Demonstrar ou refutar com condições explícitas, conferir casos de fronteira e transferir para uma nova situação observada, sem presumir autonomia total."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um mapa cilíndrico guarda as áreas. Na latitude 60°, ele multiplica a largura por 2. Por quanto ele multiplica a altura? Responda com uma fração.",
+                    "hints": [
+                      "Para a área não mudar, o que a altura precisa fazer quando a largura dobra?",
+                      "2 vezes que número dá 1?"
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
+                    },
+                    "solution": {
+                      "value": 0.5,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "Com a altura também por 2, a área ficaria 4 vezes maior."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Com a altura igual, a área ficaria 2 vezes maior."
+                        },
+                        {
+                          "value": 0.25,
+                          "feedback": "Com 1/4, a área ficaria a metade."
+                        },
+                        {
+                          "value": -2,
+                          "feedback": "Uma medida não fica negativa. O número precisa encolher a altura."
+                        }
+                      ],
+                      "explanation": "Para a área ficar igual, 2 × 1/2 = 1. A altura cai pela metade, e as terras ficam achatadas."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "projecoes",
+                  "problemFamilyKey": "mo:projecoes:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.visionario.projecoes.advanced.2"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Projeções de mapa",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.visionario.projecoes.advanced.2",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["projecoes"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.visionario.projecoes.advanced.3",
+      "contentVersion": 2,
+      "content": {
+        "title": "O atalho do globo no mapa",
+        "description": "Projeções de mapa: resolver, conferir e explicar como pensou.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT509",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Mapa do Visionário · 25 · Oficina 3D. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Interpretar a situação e verificar os fundamentos realmente necessários. Retomar frações, operações, equações e gráficos se preciso.",
+          "Ensinar uma relação nova por vez. Conectar caso, representação e prova; explicitar domínio, hipóteses e o que precisa ser demonstrado.",
+          "Escolher um método e justificar sua adequação. Comparar uma alternativa, registrar passos e discutir limite ou fronteira.",
+          "Propor um caso com aparência diferente e pedir que selecione o método. Manter consulta a convenções e fórmulas quando isso não for o objetivo.",
+          "Demonstrar ou refutar com condições explícitas, conferir casos de fronteira e transferir para uma nova situação observada, sem presumir autonomia total."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Duas cidades estão na mesma latitude, no norte. No mapa de Mercator, a reta entre elas segue essa latitude. Como aparece nele o caminho mais curto do globo?",
+                    "hints": [
+                      "Olhe o globo pelo polo. De que lado passa o caminho mais curto?",
+                      "Ele passa mais perto do polo que a linha da latitude. Para que lado isso fica no mapa?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "o1",
+                          "label": "Como essa mesma reta"
+                        },
+                        {
+                          "id": "o2",
+                          "label": "Como uma curva que desce para o Equador"
+                        },
+                        {
+                          "id": "o3",
+                          "label": "Como uma curva que sobe para o polo"
+                        },
+                        {
+                          "id": "o4",
+                          "label": "Não dá para desenhar nesse mapa"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "o3",
+                      "explanation": "No globo, o caminho mais curto passa mais perto do polo. No mapa, ele vira uma curva que sobe.",
+                      "feedbackByChoiceId": {
+                        "o1": "No globo, ficar na mesma latitude dá uma volta maior. A reta do mapa não é o mais curto.",
+                        "o2": "Perto do Equador, a volta do globo é maior. O caminho ficaria mais comprido.",
+                        "o4": "Dá, sim. Marque os pontos do caminho e ligue: aparece uma curva."
+                      }
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "projecoes",
+                  "problemFamilyKey": "mo:projecoes:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.visionario.projecoes.advanced.3"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Projeções de mapa",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.visionario.projecoes.advanced.3",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["projecoes"],
           "prerequisiteKeys": [],
           "trackKeys": [],
           "stage": "challenge",

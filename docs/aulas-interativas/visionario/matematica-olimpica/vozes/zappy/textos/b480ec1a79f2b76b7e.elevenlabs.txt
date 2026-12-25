@@ -1,0 +1,1 @@
+[engaging, conversational voice] Uma sequência começa com 1 e 2. Cada termo novo é o resto da soma dos dois anteriores na divisão por 3. Quando ela se repete, e por quê?

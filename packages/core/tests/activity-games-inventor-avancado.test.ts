@@ -8,6 +8,7 @@ import {
 import { inventorAdvancedCatalogue as catalogue } from '../src/activity-games/catalog-inventor'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
 import { inventorAdvancedGames, inventorTitle } from '../src/activity-games/inventor-financas'
+import { PARTE_CERTA } from '../src/activity-games/planejamento'
 import {
   ActivityInteractionDefinitionSchema,
   toLearnerActivityInteraction,
@@ -109,7 +110,7 @@ test('Inventor · Avançado · 138 rodadas, alternativas válidas e revisão da 
               ...start,
               play: { ...play, reason, proving: reason >= 0 },
             })
-          expect(submit(-1).marks).toEqual(['justificar'])
+          expect(submit(-1).marks).toEqual(['justificar', PARTE_CERTA])
           expect(submit((solution.reason + 1) % 3).marks).toEqual(['justificativa'])
         } else
           expect(() =>
@@ -120,7 +121,7 @@ test('Inventor · Avançado · 138 rodadas, alternativas válidas e revisão da 
         ).toThrow()
       }
     }
-  expect(passed).toBe(151)
+  expect(passed).toBe(149)
 })
 
 test('Previsões não valem pontos. A nova decisão não pode ser pulada. Anotações livres ficam fora do servidor.', () => {
@@ -195,7 +196,7 @@ test('Cotação e contrato são diferentes na atividade 30. O orçamento aceita 
   ).toThrow()
 })
 
-test('A troca distingue falta, excesso e valor exato com quantidade inadequada', () => {
+test('A troca distingue moedas de outros países, falta, excesso e valor exato com quantidade inadequada', () => {
   function advise(i: number, values: number[]) {
     const round = catalogue[0]?.rounds[i]
     if (!round) throw Error('Rodada ausente')
@@ -204,7 +205,12 @@ test('A troca distingue falta, excesso e valor exato com quantidade inadequada',
       play: { mechanic: 'fin_inventor', values, proving: false, reason: -1 },
     }).feedback
   }
-  expect(advise(0, [0, 3])).toContain('Passou do valor')
-  expect(advise(0, [0, 1])).toContain('Ainda falta')
-  expect(advise(1, [0, 3])).toContain('O valor bateu')
+  // Na 1ª rodada, 12 dólares a R$ 5 valem o mesmo que 10 euros a R$ 6.
+  expect(advise(0, [0, 3])).toContain('monte os 12 dólares')
+  expect(advise(0, [4, 2])).toContain('ainda valem menos')
+  expect(advise(0, [4, 6])).toContain('já valem mais')
+  // Na 2ª, R$ 55 com oito notas.
+  expect(advise(1, [6, 4])).toContain('Passou do valor')
+  expect(advise(1, [0, 1])).toContain('Ainda falta')
+  expect(advise(1, [3, 4])).toContain('O valor bateu')
 })

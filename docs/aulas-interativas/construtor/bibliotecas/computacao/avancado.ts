@@ -7,6 +7,7 @@ import {
   evidence,
   games,
 } from '../../../../../packages/community-kids/public/computacao-construtor/avancado/roteiro.json'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { diagnoseActivityDraft } from '../../../../../packages/core/src/activity-library/publication-readiness'
 import {
   ActivityManifestSchema,
@@ -55,7 +56,7 @@ const temas = [
   [
     'ferramenta',
     'pc-codigos-maquinas',
-    'Comparar mapas locais e remotos e testar a disponibilidade da atualização sem rede.',
+    'Comparar mapas em rede e salvos e escolher a ferramenta que combina com cada tarefa.',
   ],
   [
     'guia',
@@ -66,6 +67,21 @@ const temas = [
     'revisao',
     'pc-logica-decisoes',
     'Verificar o uso de imagem, as permissões e a autoria antes da divulgação simulada.',
+  ],
+  [
+    'apresentacao',
+    'pc-dados-organizados',
+    'Montar uma apresentação e um vídeo curto, escolhendo foto, som e texto para cada parte.',
+  ],
+  [
+    'sugestao',
+    'pc-dados-organizados',
+    'Conferir as respostas de um ajudante de inteligência artificial na fonte oficial e com um teste.',
+  ],
+  [
+    'visitas',
+    'pc-dados-organizados',
+    'Comparar duas profissões e separar o que a tecnologia facilitou do que foi preciso aprender.',
   ],
 ] as const
 function interaction(i: number, j: number, row: string[]) {
@@ -131,6 +147,7 @@ function interaction(i: number, j: number, row: string[]) {
         ])
       return choice('route-3-0', {
         'route-3-1': 'B2 via Livros',
+        'route-3-2': 'B2 sem parada',
         'route-2-0': 'A2 via Jardim',
         'route-3-0': 'B2 via Jardim',
       })
@@ -144,13 +161,14 @@ function interaction(i: number, j: number, row: string[]) {
       if (j === 1)
         return choice('rule-01', {
           'rule-01': 'Cada pessoa, quem tem ingresso entra',
-          'rule-11': 'Verificar só Léo',
+          'rule-11': 'Verificar só a primeira pessoa',
+          'rule-02': 'Quem tem ingresso espera na fila',
           'rule-00': 'Quem tem ingresso vai ao balcão',
         })
       return choice('rule-10', {
-        'rule-01': 'Qualquer ingresso, Léo e Bia',
-        'rule-11': 'Válido, Léo e Bia',
-        'rule-10': 'Válido, só Bia',
+        'rule-01': 'Qualquer ingresso, Dedé e Debinha',
+        'rule-11': 'Válido, Dedé e Debinha',
+        'rule-10': 'Válido, só Debinha',
       })
     case 3:
       if (!j)
@@ -172,10 +190,10 @@ function interaction(i: number, j: number, row: string[]) {
       ])
     case 4:
       if (!j)
-        return choice('bits-110010011', {
-          'bits-100010011': '100 / 010 / 011',
-          'bits-110010011': '110 / 010 / 011',
-          'bits-110010010': '110 / 010 / 010',
+        return choice('luzes-1010', {
+          'luzes-1001': '1001',
+          'luzes-1010': '1010',
+          'luzes-0110': '0110',
         })
       if (j === 1)
         return choice('arrows-0101', {
@@ -193,10 +211,16 @@ function interaction(i: number, j: number, row: string[]) {
         return choice('news-1', {
           'news-0': 'Postagem',
           'news-1': 'Agenda',
+          'news-2': 'Feira antiga',
           unread: 'Só uma fonte',
         })
       if (j === 1)
-        return choice('news-0', { 'news-0': 'Rádio', 'news-1': 'Blog', unread: 'Só uma fonte' })
+        return choice('news-0', {
+          'news-0': 'Rádio',
+          'news-1': 'Blog',
+          'news-2': 'Vizinhos',
+          unread: 'Só uma fonte',
+        })
       return choice('news-10', {
         'news-00': 'Domingo, incerto',
         'news-10': 'Sábado, incerto',
@@ -208,13 +232,15 @@ function interaction(i: number, j: number, row: string[]) {
         return choice('photo-0', {
           'photo-1': 'Ver na tela',
           'photo-0': 'Revelar filme',
+          'photo-2': 'Repetir na hora',
           unread: 'Só uma resposta',
         })
       if (j === 1)
         return choice('photo-10', {
-          'photo-00': 'Nunca errar',
-          'photo-11': 'Ver na hora e apagar',
-          'photo-10': 'Ver na hora e fazer cópias',
+          'photo-00': 'Dispensar a cópia',
+          'photo-20': 'Revelar mais rápido',
+          'photo-11': 'Refazer na hora e usar um só cartão',
+          'photo-10': 'Refazer na hora e fazer cópias',
           unread: 'Só uma resposta',
         })
       return choice('story', {
@@ -228,26 +254,29 @@ function interaction(i: number, j: number, row: string[]) {
           'online-21-0': 'O mapa em rede recebe o aviso',
         })
       if (j === 1)
-        return choice('offline-01-1', {
-          'offline-01-1': 'Só o salvo abre',
-          'offline-01-0': 'O mapa remoto ainda abre',
+        return choice('offline-updated-0', {
+          'offline-old-0': 'Cópia antiga',
+          'offline-updated-1': 'Atualiza sozinha',
+          'offline-updated-0': 'Cópia atualizada abre sem rede',
         })
-      return choice('offline-updated-0', {
-        'offline-old-0': 'Cópia antiga',
-        'offline-updated-1': 'Atualiza sozinha',
-        'offline-updated-0': 'Cópia atualizada abre sem rede',
+      return choice('ferramenta-201', {
+        'ferramenta-012': 'Contas no editor, movimento na planilha, convite no vídeo',
+        'ferramenta-201': 'Convite no editor, contas na planilha, movimento no vídeo',
+        'ferramenta-210': 'Convite no editor, movimento na planilha, contas no vídeo',
       })
     case 8:
       if (!j)
         return choice('visit-1', {
           'visit-0': 'A, escada',
           'visit-1': 'B, rampa',
+          'visit-2': 'A ou B',
           unread: 'Só uma fonte',
         })
       if (j === 1)
         return choice('visit-01', {
           'visit-10': '9h, convite',
           'visit-00': '10h, convite',
+          'visit-21': 'Falta confirmar, agenda',
           'visit-01': '10h, agenda',
           unread: 'Só uma fonte',
         })
@@ -260,21 +289,87 @@ function interaction(i: number, j: number, row: string[]) {
     case 9:
       if (!j)
         return choice('rights-1', {
-          'rights-0': 'Cartaz de Davi',
-          'rights-1': 'Rampa de Lia',
+          'rights-0': 'Cartaz do Dedé',
+          'rights-1': 'Rampa da Debinha',
+          'rights-2': 'As duas',
           unread: 'Só uma licença',
         })
       if (j === 1)
         return choice('rights-10', {
           'rights-00': 'Manter a foto',
+          'rights-20': 'Recortar a foto',
           'rights-10': 'Desenho por falta de permissão da foto',
-          'rights-11': 'Trocar pela cor',
+          'rights-11': 'Desenho porque a foto ficou escura',
         })
       return choice('rights-101', {
         'rights-001': 'Foto para a feira',
         'rights-111': 'Omitir autoria',
         'rights-100': 'Só turma',
-        'rights-101': 'Desenho de Lia para a feira com crédito',
+        'rights-101': 'Desenho da Debinha para a feira com crédito',
+      })
+    case 10:
+      if (!j)
+        return exact(
+          {
+            problema: 'Faltava água no calor',
+            capa: 'Bebedouro dos pássaros',
+            fim: 'Obrigado por ouvir!',
+            solucao: 'Fizemos um bebedouro',
+          },
+          ['capa', 'problema', 'solucao', 'fim'],
+        )
+      if (j === 1)
+        return choice('quadros-120', {
+          'quadros-012': 'Foto no canto, som no dia, texto no bebedouro',
+          'quadros-120': 'Som no canto, texto no dia, foto no bebedouro',
+          'quadros-102': 'Som no canto, foto no dia, texto no bebedouro',
+        })
+      return choice('video-12', {
+        'video-02': 'Legenda repetida da cena 2',
+        'video-12': 'Legenda do bebedouro e canto baixo',
+        'video-10': 'Legenda do bebedouro e canto alto',
+        'sem-titulo': 'Sem título',
+      })
+    case 11:
+      if (!j)
+        return choice('ajuda-11', {
+          'ajuda-01': '9h, da resposta do ajudante',
+          'ajuda-11': '10h, porque é de quem organiza',
+          'ajuda-10': '10h, porque veio mais rápido',
+          unread: 'Só uma fonte',
+        })
+      if (j === 1)
+        return choice('ajuda-20', {
+          'ajuda-00': '12 bancas',
+          'ajuda-20': 'Autor famoso. Tirar a frase e perguntar',
+          'ajuda-21': 'Autor famoso. Deixar a frase no resumo',
+          unread: 'Só uma fonte',
+        })
+      return choice('ajuda-02', {
+        'ajuda-10': '21 reais, porque o ajudante calculou',
+        'ajuda-22': '11 reais',
+        'ajuda-02': '24 reais, somando 8 três vezes',
+        unread: 'Só uma fonte',
+      })
+    case 12:
+      if (!j)
+        return choice('visita-12', {
+          'visita-02': 'Ler as fotos ficou mais fácil',
+          'visita-10': 'Precisou aprender a andar pela plantação',
+          'visita-12': 'Achar as plantas ficou fácil, ler as fotos foi novo',
+          unread: 'Só uma resposta',
+        })
+      if (j === 1)
+        return choice('visita-01', {
+          'visita-01': 'Achar um livro ficou fácil, cadastrar foi novo',
+          'visita-11': 'Cadastrar os livros ficou mais fácil',
+          'visita-00': 'Precisou aprender a ler as fichas',
+          unread: 'Só uma resposta',
+        })
+      return choice('mudou-120', {
+        'mudou-012': 'Procurar mais rápido só na plantação',
+        'mudou-120': 'Fotos na plantação, cadastro na biblioteca, procurar nos dois',
+        'mudou-210': 'Cadastro na plantação e fotos na biblioteca',
       })
     default:
       throw Error('Atividade sem interação')
@@ -292,6 +387,7 @@ const manifest = ActivityManifestSchema.parse({
     description:
       'Feira em Cena para 9 e 10 anos. Programe um mosaico, organize a recepção, compare fontes e crie um guia acessível.',
     curriculumFramework: 'BNCC',
+    learner: libraryLearnerName(key),
   },
   activities: games.map((game, i) => {
     const [slug, primaryArea, goal] = temas[i]!

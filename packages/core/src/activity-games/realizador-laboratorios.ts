@@ -30,9 +30,6 @@ const ESCALA_BASICO: Readonly<Record<number, number>> = {
   26: 25,
   40: 5,
   43: 3,
-  44: 5,
-  45: 25,
-  47: 6,
 }
 // Intermediário do Realizador: jogo → escala. Nenhuma coincide com a do Visionário no mesmo jogo
 // (visionario-laboratorios.ts); o jogo 4 já parte de R$ 1.520, então a escala 3 leva a R$ 4.560.
@@ -49,11 +46,8 @@ const ESCALA_INTERMEDIARIO: Readonly<Record<number, number>> = {
   23: 20,
   25: 20,
   26: 25,
-  28: 25,
   40: 25,
   43: 5,
-  44: 5,
-  47: 3,
   48: 4,
 }
 // Avançado do Realizador: jogo → escala.
@@ -74,13 +68,8 @@ const ESCALA_AVANCADO: Readonly<Record<number, number>> = {
   23: 4,
   25: 40,
   26: 25,
-  30: 4,
   31: 20,
   43: 3,
-  44: 8,
-  46: 8,
-  47: 4,
-  48: 6,
 }
 
 export const ESCALA_DOS_LABORATORIOS_DO_REALIZADOR: Record<
@@ -90,27 +79,28 @@ export const ESCALA_DOS_LABORATORIOS_DO_REALIZADOR: Record<
 
 // Básico do Realizador: laboratórios que mantêm os números do Arquiteto, e por quê.
 const SEM_ESCALA_BASICO: Readonly<Record<number, string>> = {
-  42: 'Os limites do FGC são valores da regra (R$ 250 mil por grupo, R$ 1 milhão na janela).',
-  46: 'O laboratório só conta meses de carência e de crédito.',
+  30: 'Conta própria do Realizador: o décimo terceiro por mês trabalhado.',
+  42: 'Conta própria do Realizador: a parcela que cabe na margem do consignado.',
 }
 // Intermediário do Realizador: laboratórios que mantêm os números do Arquiteto, e por quê.
 const SEM_ESCALA_INTERMEDIARIO: Readonly<Record<number, string>> = {
   7: 'O laboratório só conta peças e percentuais.',
   18: 'O laboratório só usa percentuais do CDI.',
+  28: 'Conta própria do Realizador: os dois modelos da declaração do imposto de renda.',
+  31: 'Conta própria do Realizador: o pagamento que acaba com a dívida.',
   41: 'A regra da poupança usa a meta Selic e o corte de 8,5% ao ano.',
-  42: 'Os limites do FGC são valores da regra (R$ 250 mil por grupo, R$ 1 milhão na janela).',
-  45: 'O laboratório só usa taxas mensais e meses.',
-  46: 'O laboratório só conta meses de liberação e de vencimento.',
+  42: 'Conta própria do Realizador: as férias e o décimo terceiro da rescisão.',
+  46: 'Conta própria do Realizador: a multa do aluguel pelos meses que faltam.',
 }
 // Avançado do Realizador: laboratórios que mantêm os números do Arquiteto, e por quê.
 const SEM_ESCALA_AVANCADO: Readonly<Record<number, string>> = {
   7: 'O laboratório só conta peças e percentuais.',
   12: 'O laboratório só usa percentuais de ganho e de inflação.',
   22: 'Os limites do FGC são valores da regra (R$ 250 mil por grupo, R$ 1 milhão na janela).',
-  37: 'Os limites do FGC são valores da regra (R$ 250 mil por grupo, R$ 1 milhão na janela).',
+  37: 'Conta própria do Realizador: a retirada mensal de uma reserva.',
   41: 'O laboratório compara taxas mensal e anual da poupança.',
-  42: 'Os limites do FGC são valores da regra (R$ 250 mil por grupo, R$ 1 milhão na janela).',
   45: 'O laboratório só usa pesos e variações percentuais da cesta.',
+  46: 'Conta própria do Realizador: a aposentadoria do INSS por ano pago.',
 }
 
 /** Os laboratórios que mantêm os números do Arquiteto, e por quê (só a situação do enunciado muda). */

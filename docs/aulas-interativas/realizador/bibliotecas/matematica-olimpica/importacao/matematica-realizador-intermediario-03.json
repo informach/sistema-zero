@@ -8,7 +8,12 @@
     "slug": "matematica-realizador-intermediario",
     "title": "Matemática · Realizador · Intermediário",
     "description": "25 jogos em cinco áreas. Resolva situações práticas em três rodadas por jogo, consulte exemplos e registre suas estratégias antes do desafio final.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Pensar Diferente",
+      "invitation": "Tarifas, embalagens, mapas e chances: compare caminhos e escolha com critério.",
+      "label": "Matemática · 2 de 3"
+    }
   },
   "activities": [
     {
@@ -16,8 +21,8 @@
       "key": "mo.realizador.porcentagem.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 71",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "Dívida que cresce todo mês",
+        "description": "Porcentagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -85,21 +90,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma quantidade de 600 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+                    "prompt": "Uma dívida de R$ 1.000 cresce 10% ao mês, sempre sobre o total. Quantos reais ela tem depois de 3 meses?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "No primeiro mês a dívida vai a R$ 1.100. Os próximos 10% são sobre esse valor.",
+                      "No segundo mês vai a R$ 1.210. Quanto é 10% de 1.210? Some."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 540.0,
+                      "value": 1331.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "600×1,2×0,75=540."
+                      "misreads": [
+                        {
+                          "value": 1030,
+                          "feedback": "10% de 1.000 são 100, não 10."
+                        },
+                        {
+                          "value": 1100,
+                          "feedback": "Esse é o total depois de 1 mês."
+                        },
+                        {
+                          "value": 1210,
+                          "feedback": "Esse é o total depois de 2 meses."
+                        },
+                        {
+                          "value": 1300,
+                          "feedback": "Os 10% de cada mês são sobre o total novo, não sobre os R$ 1.000."
+                        }
+                      ],
+                      "explanation": "1.000 × 1,1 × 1,1 × 1,1 = R$ 1.331."
                     },
                     "representationTools": "math-board"
                   }
@@ -166,8 +191,8 @@
       "key": "mo.realizador.porcentagem.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 72",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "De oitenta para noventa e dois",
+        "description": "Porcentagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -235,21 +260,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma quantidade de 200 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+                    "prompt": "Um produto subiu de R$ 80 para R$ 92. De quantos por cento foi o aumento?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos reais ele subiu?",
+                      "Subiu R$ 12. Que parte de R$ 80 é isso? 10% de 80 são 8."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "%"
+                      }
                     },
                     "solution": {
-                      "value": 180.0,
+                      "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "200×1,2×0,75=180."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Esse é o aumento em reais. Compare com os R$ 80."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Você comparou com os R$ 92. A base é o preço antigo."
+                        },
+                        {
+                          "value": 87,
+                          "feedback": "Você dividiu ao contrário."
+                        },
+                        {
+                          "value": 115,
+                          "feedback": "Esse é o preço novo em relação ao antigo. O aumento é o que passa de 100%."
+                        }
+                      ],
+                      "explanation": "92 − 80 = 12 e 12 ÷ 80 = 0,15. O aumento foi de 15%."
                     },
                     "representationTools": "math-board"
                   }
@@ -316,8 +361,8 @@
       "key": "mo.realizador.porcentagem.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 73",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "Quanto custa parcelar o celular?",
+        "description": "Porcentagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -385,21 +430,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma quantidade de 300 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+                    "prompt": "Um celular custa R$ 1.000 à vista ou 6 vezes de R$ 200. Quantos por cento a mais se paga em 6 vezes?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto se paga ao todo em 6 vezes?",
+                      "São R$ 1.200, ou seja, R$ 200 a mais. Que porcentagem de R$ 1.000 é isso?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "%"
+                      }
                     },
                     "solution": {
-                      "value": 270.0,
+                      "value": 20.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "300×1,2×0,75=270."
+                      "misreads": [
+                        {
+                          "value": 17,
+                          "feedback": "Compare a diferença com o preço à vista, não com o total em 6 vezes."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "O total é 120% do preço à vista. O que passa de 100%?"
+                        },
+                        {
+                          "value": 200,
+                          "feedback": "Essa é a diferença em reais. Compare com R$ 1.000."
+                        },
+                        {
+                          "value": 1200,
+                          "feedback": "Esse é o total em 6 vezes."
+                        }
+                      ],
+                      "explanation": "1.200 − 1.000 = 200. E 200 é 20% de 1.000."
                     },
                     "representationTools": "math-board"
                   }
@@ -466,8 +531,8 @@
       "key": "mo.realizador.proporcao.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 74",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Escala de um para cinco mil",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -537,8 +602,8 @@
                     "version": 1,
                     "prompt": "Um mapa tem escala 1:5000. Um segmento de 3 cm representa quantos metros?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada centímetro do mapa vale muitos centímetros de verdade. A escala diz quantos.",
+                      "No mapa, 1 cm vale 5000 cm de verdade. Quanto valem 3 cm? Divida por 100 para passar a metros."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -551,7 +616,24 @@
                     "solution": {
                       "value": 150.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 15000,
+                          "feedback": "15000 está em centímetros. Falta passar para metros."
+                        },
+                        {
+                          "value": 1500,
+                          "feedback": "Para passar de centímetros para metros, divida por 100, e não por 10."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Para passar de centímetros para metros, divida por 100, e não por 1000."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "50 metros é o que vale 1 cm no mapa. O segmento tem 3 cm."
+                        }
+                      ],
                       "explanation": "3×5000 cm=15000 cm=150 m."
                     },
                     "representationTools": "math-board"
@@ -583,7 +665,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -619,8 +701,8 @@
       "key": "mo.realizador.proporcao.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 75",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Trilha no mapa, trilha no chão",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -688,24 +770,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um mapa tem escala 1:6000. Um segmento de 3 cm representa quantos metros?",
+                    "prompt": "Num mapa de escala 1:20.000, uma trilha mede 7,5 cm. Quantos quilômetros ela tem de verdade?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada centímetro do mapa vale 20.000 cm, que são 200 m.",
+                      "7,5 × 200 = 1.500 m. Passe para quilômetros."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "m"
+                        "symbol": "km"
                       }
                     },
                     "solution": {
-                      "value": 180.0,
+                      "value": 1.5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×6000 cm=18000 cm=180 m."
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "Confira os zeros: 150.000 cm são quantos metros?"
+                        },
+                        {
+                          "value": 1500,
+                          "feedback": "Esses são os metros. A pergunta pede quilômetros."
+                        },
+                        {
+                          "value": 150000,
+                          "feedback": "Esses são os centímetros. 1 km são 100.000 cm."
+                        },
+                        {
+                          "value": 0.15,
+                          "feedback": "Confira os zeros: 1.500 m são quantos quilômetros?"
+                        }
+                      ],
+                      "explanation": "1 cm vale 200 m. 7,5 × 200 = 1.500 m, que são 1,5 km."
                     },
                     "representationTools": "math-board"
                   }
@@ -736,7 +835,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -772,8 +871,8 @@
       "key": "mo.realizador.proporcao.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 76",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "A sala dentro da maquete",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -841,24 +940,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um mapa tem escala 1:2000. Um segmento de 3 cm representa quantos metros?",
+                    "prompt": "Uma maquete usa escala 1:50. A sala de verdade tem 6 m por 4 m. Quantos centímetros quadrados o piso ocupa na maquete?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Reduza cada lado: 6 m são 600 cm. Quanto é 600 ÷ 50?",
+                      "O piso fica com 12 cm por 8 cm. Qual é a área?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "m"
+                        "symbol": "cm²"
                       }
                     },
                     "solution": {
-                      "value": 60.0,
+                      "value": 96.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×2000 cm=6000 cm=60 m."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "Você somou os lados. A área multiplica."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Essa é a área de verdade, em metros quadrados."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "Esse é o contorno na maquete."
+                        },
+                        {
+                          "value": 4800,
+                          "feedback": "A escala vale para cada lado. Reduza os dois lados."
+                        }
+                      ],
+                      "explanation": "600 ÷ 50 = 12 cm e 400 ÷ 50 = 8 cm. A área é 12 × 8 = 96 cm²."
                     },
                     "representationTools": "math-board"
                   }
@@ -889,7 +1005,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -925,8 +1041,8 @@
       "key": "mo.realizador.proporcao.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 77",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Jardim em escala",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -994,24 +1110,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um mapa tem escala 1:3000. Um segmento de 3 cm representa quantos metros?",
+                    "prompt": "Numa planta de escala 1:200, um jardim ocupa 12 cm². Quantos metros quadrados ele tem de verdade?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "1 cm da planta vale 200 cm, que são 2 m.",
+                      "Um quadrado de 1 cm² vale 2 m por 2 m. Quantos m² são? Multiplique por 12."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "m"
+                        "symbol": "m²"
                       }
                     },
                     "solution": {
-                      "value": 90.0,
+                      "value": 48.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×3000 cm=9000 cm=90 m."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Na planta 1 cm vale 2 m, não 1 m."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Cada lado dobra em metros, e a área usa os dois lados."
+                        },
+                        {
+                          "value": 2400,
+                          "feedback": "A escala vale para os lados. Ache a área de 1 cm² da planta."
+                        },
+                        {
+                          "value": 0.24,
+                          "feedback": "Confira a área que 1 cm² da planta representa."
+                        }
+                      ],
+                      "explanation": "Cada cm² da planta vale 2 × 2 = 4 m². 12 × 4 = 48 m²."
                     },
                     "representationTools": "math-board"
                   }
@@ -1042,7 +1175,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1078,8 +1211,8 @@
       "key": "mo.realizador.perimetro.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 78",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Quadrados colados por um lado",
+        "description": "Perímetro: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1149,8 +1282,8 @@
                     "version": 1,
                     "prompt": "Dois quadrados de lado 5 cm são unidos por um lado inteiro. Qual é o perímetro externo?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte só os lados que ficam por fora. O lado colado não entra.",
+                      "Cada quadrado tem 4 lados de 5 cm. O lado colado some nos dois quadrados. Quantos lados de 5 cm continuam por fora?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1163,7 +1296,20 @@
                     "solution": {
                       "value": 30.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 40,
+                          "feedback": "Você somou os quatro lados dos dois quadrados. O lado colado não fica por fora."
+                        },
+                        {
+                          "value": 35,
+                          "feedback": "O lado colado some nos dois quadrados. Você descontou só um."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "Essa é a área. O perímetro é o contorno por fora."
+                        }
+                      ],
                       "explanation": "A soma dos perímetros é 40; o lado compartilhado foi contado duas vezes: 40−10=30."
                     },
                     "representationTools": "math-board"
@@ -1195,7 +1341,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1231,8 +1377,8 @@
       "key": "mo.realizador.perimetro.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 79",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Cerca num terreno em L",
+        "description": "Perímetro: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1300,24 +1446,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois quadrados de lado 6 cm são unidos por um lado inteiro. Qual é o perímetro externo?",
+                    "prompt": "Um terreno em L cabe num retângulo de 12 m por 9 m, com um canto retangular faltando. Quantos metros de cerca dão a volta nele?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Empurre os dois lados do canto para fora. O que aparece?",
+                      "Aparece o retângulo inteiro, com o mesmo contorno. Some os quatro lados dele."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "m"
                       }
                     },
                     "solution": {
-                      "value": 36.0,
+                      "value": 42.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos perímetros é 48; o lado compartilhado foi contado duas vezes: 48−12=36."
+                      "misreads": [
+                        {
+                          "value": 21,
+                          "feedback": "Você somou só dois lados. São quatro."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "O canto tira área, mas não tira contorno."
+                        },
+                        {
+                          "value": 48,
+                          "feedback": "O canto que falta não aumenta a volta."
+                        },
+                        {
+                          "value": 108,
+                          "feedback": "Essa é a área do retângulo."
+                        }
+                      ],
+                      "explanation": "A volta é a mesma do retângulo: 12 + 9 + 12 + 9 = 42 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -1348,7 +1511,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1384,8 +1547,8 @@
       "key": "mo.realizador.perimetro.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 80",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Retas e meias-voltas da pista",
+        "description": "Perímetro: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1453,24 +1616,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois quadrados de lado 2 cm são unidos por um lado inteiro. Qual é o perímetro externo?",
+                    "prompt": "Uma pista tem dois trechos retos de 100 m e duas pontas em meio círculo, de raio 30 m. Com π = 3,14, quantos metros tem uma volta?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "As duas pontas juntas formam um círculo inteiro. O contorno dele é 2 × π × raio.",
+                      "2 × 3,14 × 30 = 188,4 m. Junte os dois trechos retos."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "m"
                       }
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 388.4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos perímetros é 16; o lado compartilhado foi contado duas vezes: 16−4=12."
+                      "misreads": [
+                        {
+                          "value": 3026,
+                          "feedback": "Para o contorno, use 2 × π × raio."
+                        },
+                        {
+                          "value": 294.2,
+                          "feedback": "São duas pontas. Juntas, elas formam um círculo inteiro."
+                        },
+                        {
+                          "value": 288.4,
+                          "feedback": "São dois trechos retos."
+                        },
+                        {
+                          "value": 188.4,
+                          "feedback": "Essas são só as pontas. Faltam os trechos retos."
+                        }
+                      ],
+                      "explanation": "2 × 3,14 × 30 = 188,4 e 188,4 + 200 = 388,4 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -1501,7 +1681,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1537,8 +1717,8 @@
       "key": "mo.realizador.perimetro.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 81",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Quarenta metros de cerca",
+        "description": "Perímetro: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1606,24 +1786,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois quadrados de lado 3 cm são unidos por um lado inteiro. Qual é o perímetro externo?",
+                    "prompt": "Você tem 40 m de cerca para fechar um canteiro retangular. Um lado mede 14 m. Qual é a área do canteiro, em metros quadrados?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Dois lados medem 14 m. Quanto de cerca sobra para os outros dois?",
+                      "Sobram 40 − 28 = 12 m. Cada um dos outros lados mede 6 m. Faça a área."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "m²"
                       }
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 84.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos perímetros é 24; o lado compartilhado foi contado duas vezes: 24−6=18."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Esse é o outro lado. Falta a área."
+                        },
+                        {
+                          "value": 168,
+                          "feedback": "Sobram 12 m para dois lados. Cada um tem a metade."
+                        },
+                        {
+                          "value": 364,
+                          "feedback": "São dois lados de 14 m. Tire os dois da cerca."
+                        },
+                        {
+                          "value": 560,
+                          "feedback": "Você multiplicou a cerca inteira pelo lado."
+                        }
+                      ],
+                      "explanation": "40 − 28 = 12 e 12 ÷ 2 = 6 m. A área é 14 × 6 = 84 m²."
                     },
                     "representationTools": "math-board"
                   }
@@ -1654,7 +1851,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1690,8 +1887,8 @@
       "key": "mo.realizador.conjuntos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 82",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Quem usa A ou B",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1759,10 +1956,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "12 pessoas usam A, 12 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+                    "prompt": "12 pessoas usam A, 12 usam B e 3 usam os dois. Quantas pessoas usam pelo menos um?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quem usa os dois aparece nas duas contagens.",
+                      "Some 12 e 12. As 3 pessoas que usam os dois entraram duas vezes nessa soma. Quantas vezes elas devem contar?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1772,8 +1969,21 @@
                     "solution": {
                       "value": 21.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some e retire a interseção: 12+12−3=21."
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "As 3 pessoas que usam os dois foram contadas duas vezes."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "Não some as 3 de novo. Elas já estão nos dois grupos."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Você descontou as 3 duas vezes. Elas contam uma vez."
+                        }
+                      ],
+                      "explanation": "12 + 12 = 24 conta duas vezes as 3 que usam os dois. 24 − 3 = 21."
                     },
                     "representationTools": "math-board"
                   }
@@ -1840,8 +2050,8 @@
       "key": "mo.realizador.conjuntos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 83",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Notícias, podcast ou os dois",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1909,10 +2119,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "13 pessoas usam A, 9 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+                    "prompt": "De 50 pessoas, 28 leem notícias, 25 ouvem podcast e 10 não fazem nem um nem outro. Quantas fazem os dois?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantas fazem pelo menos uma das duas coisas?",
+                      "São 50 − 10 = 40. Mas 28 + 25 = 53. Por que passou?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1920,10 +2130,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 19.0,
+                      "value": 13.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some e retire a interseção: 13+9−3=19."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "As 10 que não fazem nada precisam sair do total."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Essas só ouvem podcast."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Essas só leem notícias."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "Essas fazem pelo menos um."
+                        },
+                        {
+                          "value": 53,
+                          "feedback": "Você somou os dois grupos. Alguém foi contado duas vezes."
+                        }
+                      ],
+                      "explanation": "50 − 10 = 40 fazem pelo menos um. 28 + 25 − 40 = 13 fazem os dois."
                     },
                     "representationTools": "math-board"
                   }
@@ -1990,8 +2221,8 @@
       "key": "mo.realizador.conjuntos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 84",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Jovens que não gostaram do filme",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2059,10 +2290,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "9 pessoas usam A, 10 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+                    "prompt": "De 60 pessoas numa pesquisa, 36 são adultas e as outras são jovens. Das 30 que gostaram do filme, 20 são adultas. Quantos jovens não gostaram?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos jovens há? E quantos deles gostaram?",
+                      "São 24 jovens. Gostaram 30 − 20 = 10 deles."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2070,10 +2301,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 14.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some e retire a interseção: 9+10−3=16."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "Esses são os jovens que gostaram."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Esses são os adultos que não gostaram."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Esses são todos os jovens. Alguns gostaram."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Esse é o total dos que não gostaram, com os adultos."
+                        }
+                      ],
+                      "explanation": "Jovens: 60 − 36 = 24. Gostaram 30 − 20 = 10. Não gostaram 24 − 10 = 14."
                     },
                     "representationTools": "math-board"
                   }
@@ -2140,8 +2388,8 @@
       "key": "mo.realizador.conjuntos.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 85",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Cinquenta respondem por oitocentos",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2209,10 +2457,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "10 pessoas usam A, 11 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+                    "prompt": "Uma escola tem 800 estudantes. Num grupo sorteado de 50, 12 vão a pé. Por esse grupo, quantos da escola devem ir a pé?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos grupos de 50 há em 800?",
+                      "São 16 grupos. Cada um tem perto de 12 pessoas que vão a pé."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2220,10 +2468,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 192.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some e retire a interseção: 10+11−3=18."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Esses são só os do grupo sorteado."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Essa é a porcentagem. Falta aplicar aos 800."
+                        },
+                        {
+                          "value": 600,
+                          "feedback": "Confira: são 12 em cada 50. Quantos grupos de 50 há em 800?"
+                        },
+                        {
+                          "value": 762,
+                          "feedback": "Você tirou e somou os números. Use a mesma parte: 12 em cada 50."
+                        }
+                      ],
+                      "explanation": "800 ÷ 50 = 16 e 16 × 12 = 192 estudantes. É uma estimativa."
                     },
                     "representationTools": "math-board"
                   }
@@ -2290,8 +2555,8 @@
       "key": "mo.realizador.trocas-posicionais.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 86",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "title": "Subtração com zeros no meio",
+        "description": "Contas com trocas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2359,10 +2624,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 4005−1766 e confira pela operação inversa.",
+                    "prompt": "Calcule 4005−1766. Confira somando de volta.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "As dezenas e as centenas do primeiro número são zero. Troque 1 milhar para ter de onde tirar.",
+                      "Troque um milhar: 4005 é o mesmo que 3 milhares, 9 centenas, 9 dezenas e 15 unidades. Agora tire 1766, uma ordem de cada vez."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2372,8 +2637,25 @@
                     "solution": {
                       "value": 2239.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Reagrupe pelas ordens e subtraia. O resultado é 2239; somando o que foi retirado, reconstrói 4005."
+                      "misreads": [
+                        {
+                          "value": 3761,
+                          "feedback": "Em cada coluna você tirou o menor do maior. Quando não dá para tirar, troque uma ordem maior."
+                        },
+                        {
+                          "value": 3239,
+                          "feedback": "Você trocou 1 milhar, mas não descontou ele. Ficam 3 milhares."
+                        },
+                        {
+                          "value": 2249,
+                          "feedback": "Uma dezena foi trocada por 10 unidades. Ficam 9 dezenas, e não 10."
+                        },
+                        {
+                          "value": 5771,
+                          "feedback": "Você somou. A conta é de menos."
+                        }
+                      ],
+                      "explanation": "4005 − 1766 = 2239. Confira: 2239 + 1766 = 4005."
                     },
                     "representationTools": "math-board"
                   }
@@ -2404,7 +2686,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2440,8 +2722,8 @@
       "key": "mo.realizador.trocas-posicionais.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 87",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "title": "Entrou, saiu, quanto ficou?",
+        "description": "Contas com trocas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2509,10 +2791,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 4006−1736 e confira pela operação inversa.",
+                    "prompt": "Um saldo estava em −120 reais. Entraram R$ 350 e saíram R$ 275. Qual é o saldo agora, em reais?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece em −120 e some os R$ 350.",
+                      "−120 + 350 = 230. Agora saem R$ 275. Dá para tirar tudo sem passar do zero?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2520,10 +2802,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2270.0,
+                      "value": -45.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Reagrupe pelas ordens e subtraia. O resultado é 2270; somando o que foi retirado, reconstrói 4006."
+                      "misreads": [
+                        {
+                          "value": 45,
+                          "feedback": "As saídas e a dívida passam das entradas. O saldo fica negativo."
+                        },
+                        {
+                          "value": 195,
+                          "feedback": "O saldo começou negativo. Ele não ajuda, ele tira."
+                        },
+                        {
+                          "value": 505,
+                          "feedback": "Os R$ 275 saíram da conta."
+                        },
+                        {
+                          "value": -745,
+                          "feedback": "Os R$ 350 entraram na conta."
+                        }
+                      ],
+                      "explanation": "−120 + 350 = 230 e 230 − 275 = −45 reais."
                     },
                     "representationTools": "math-board"
                   }
@@ -2554,7 +2853,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2590,8 +2889,8 @@
       "key": "mo.realizador.trocas-posicionais.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 88",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "title": "Saldo que encolhe todo mês",
+        "description": "Contas com trocas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2659,10 +2958,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 4002−1746 e confira pela operação inversa.",
+                    "prompt": "Seu saldo é de R$ 1.200. Todo mês entram R$ 150 e saem R$ 210. Em quantos meses o saldo chega a zero?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto o saldo cai em um mês?",
+                      "Cai 210 − 150 = 60 reais. Quantas vezes 60 cabe em 1.200?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2670,10 +2969,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2256.0,
+                      "value": 20.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Reagrupe pelas ordens e subtraia. O resultado é 2256; somando o que foi retirado, reconstrói 4002."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "Confira a queda de cada mês: 210 − 150."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você contou só as saídas. Também entra dinheiro."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você contou só as entradas. A cada mês o saldo cai a diferença."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "Essa é a queda de cada mês, em reais."
+                        }
+                      ],
+                      "explanation": "O saldo cai R$ 60 por mês: 1.200 ÷ 60 = 20 meses."
                     },
                     "representationTools": "math-board"
                   }
@@ -2704,7 +3020,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2740,8 +3056,8 @@
       "key": "mo.realizador.trocas-posicionais.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 89",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "title": "Pagar só parte do cartão",
+        "description": "Contas com trocas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2809,21 +3125,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 4003−1756 e confira pela operação inversa.",
+                    "prompt": "Você deve R$ 500 no cartão e paga R$ 200. O que falta recebe 10% de juros até o mês seguinte. Quantos reais você vai dever?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Primeiro ache o que ficou sem pagar.",
+                      "Faltam R$ 300. Quanto é 10% de 300? Some."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 2247.0,
+                      "value": 330.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Reagrupe pelas ordens e subtraia. O resultado é 2247; somando o que foi retirado, reconstrói 4003."
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "Esse é só o valor dos juros."
+                        },
+                        {
+                          "value": 300,
+                          "feedback": "Faltam os juros."
+                        },
+                        {
+                          "value": 310,
+                          "feedback": "10% de 300 são 30."
+                        },
+                        {
+                          "value": 350,
+                          "feedback": "Os juros são sobre o que falta, não sobre os R$ 500."
+                        },
+                        {
+                          "value": 550,
+                          "feedback": "Tire primeiro os R$ 200 que você pagou."
+                        }
+                      ],
+                      "explanation": "500 − 200 = 300. Com 10% de juros, 300 + 30 = R$ 330."
                     },
                     "representationTools": "math-board"
                   }
@@ -2854,7 +3194,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2890,8 +3230,8 @@
       "key": "mo.realizador.multiplicar-decompor.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 90",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "title": "Retângulo partido em quatro",
+        "description": "Multiplicar em partes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2961,8 +3301,8 @@
                     "version": 1,
                     "prompt": "Um retângulo mede 25 por 16. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Separe dezenas e unidades em cada lado. São quatro contas de vezes.",
+                      "Corte o 25 em 20 e 5. Corte o 16 em 10 e 6. São quatro contas: 20 × 10, 20 × 6, 5 × 10 e 5 × 6. Some os resultados."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2972,7 +3312,20 @@
                     "solution": {
                       "value": 400.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 230,
+                          "feedback": "Faltaram duas áreas: 20 × 6 e 5 × 10."
+                        },
+                        {
+                          "value": 250,
+                          "feedback": "Você fez só a parte do 10. Falta a parte do 6."
+                        },
+                        {
+                          "value": 82,
+                          "feedback": "Você somou os lados, que é o contorno. A pergunta é a soma das áreas."
+                        }
+                      ],
                       "explanation": "As parcelas são 200, 120, 50 e 30; a soma é 400."
                     },
                     "representationTools": "math-board"
@@ -3004,7 +3357,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3040,8 +3393,8 @@
       "key": "mo.realizador.multiplicar-decompor.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 91",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "title": "Perto de cinquenta vezes cinquenta",
+        "description": "Multiplicar em partes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3109,10 +3462,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo mede 26 por 13. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas?",
+                    "prompt": "Calcule 48 × 52. Pense nele como (50 − 2) × (50 + 2).",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece por 50 × 50. O 48 tem 2 a menos e o 52 tem 2 a mais.",
+                      "50 × 50 = 2.500. Tire 2 × 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3120,10 +3473,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 338.0,
+                      "value": 2496.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "As parcelas são 200, 60, 60 e 18; a soma é 338."
+                      "misreads": [
+                        {
+                          "value": 2400,
+                          "feedback": "Confira: 50 × 50 é 2.500."
+                        },
+                        {
+                          "value": 2480,
+                          "feedback": "Você tirou 20. Tire 2 × 2."
+                        },
+                        {
+                          "value": 2500,
+                          "feedback": "Faltou tirar 2 × 2."
+                        },
+                        {
+                          "value": 2504,
+                          "feedback": "O 2 × 2 sai da conta, não entra."
+                        }
+                      ],
+                      "explanation": "Os dois 100 se anulam: 2.500 − 4 = 2.496."
                     },
                     "representationTools": "math-board"
                   }
@@ -3154,7 +3524,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3190,8 +3560,8 @@
       "key": "mo.realizador.multiplicar-decompor.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 92",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "title": "Caixas da manhã e da tarde",
+        "description": "Multiplicar em partes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3259,10 +3629,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo mede 22 por 14. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas?",
+                    "prompt": "Uma loja vendeu 47 caixas de manhã e 53 à tarde. Cada caixa tem 63 peças. Quantas peças ela vendeu?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Junte as caixas antes de multiplicar.",
+                      "47 + 53 = 100 caixas. Cada uma tem 63 peças."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3270,10 +3640,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 308.0,
+                      "value": 6300.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "As parcelas são 200, 80, 20 e 8; a soma é 308."
+                      "misreads": [
+                        {
+                          "value": 100,
+                          "feedback": "Esse é o número de caixas. Falta multiplicar pelas peças."
+                        },
+                        {
+                          "value": 163,
+                          "feedback": "Você somou tudo. Cada caixa tem 63 peças."
+                        },
+                        {
+                          "value": 2961,
+                          "feedback": "Essas são só as peças da manhã."
+                        },
+                        {
+                          "value": 3339,
+                          "feedback": "Essas são só as peças da tarde."
+                        }
+                      ],
+                      "explanation": "47 × 63 + 53 × 63 = (47 + 53) × 63 = 100 × 63 = 6.300."
                     },
                     "representationTools": "math-board"
                   }
@@ -3304,7 +3691,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3340,8 +3727,8 @@
       "key": "mo.realizador.multiplicar-decompor.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 93",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "title": "O número que fecha o quadrado",
+        "description": "Multiplicar em partes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3409,10 +3796,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo mede 23 por 15. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas?",
+                    "prompt": "Um quadrado tem lado x + 3. A área dele é x² + 6x + mais um número. Que número é esse?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Corte o quadrado em quatro partes: x por x, duas de 3 por x e uma pequena.",
+                      "A parte pequena mede 3 por 3. Qual é a área dela?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3420,10 +3807,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 345.0,
+                      "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "As parcelas são 200, 100, 30 e 15; a soma é 345."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "Esse é o lado do pedacinho. A área dele é 3 × 3."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Esse número já apareceu junto do x."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você somou os quatro lados do pedacinho."
+                        }
+                      ],
+                      "explanation": "(x + 3)² = x² + 3x + 3x + 9. O número é 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -3454,7 +3854,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3490,8 +3890,8 @@
       "key": "mo.realizador.divisao-euclidiana.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 94",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "title": "Divide por sete e sobra quanto?",
+        "description": "Divisão com resto: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3561,8 +3961,8 @@
                     "version": 1,
                     "prompt": "Qual é o resto de 1106 dividido por 7?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Procure o maior número da tabuada do 7 que cabe no total.",
+                      "7 × 150 dá 1050. Tire 1050 de 1106. Divida só o que ficou por 7 e veja o que sobra."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3572,8 +3972,17 @@
                     "solution": {
                       "value": 0.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1106=7×158+0."
+                      "misreads": [
+                        {
+                          "value": 158,
+                          "feedback": "158 é quantas vezes o 7 cabe. A pergunta é o que sobra."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "O resto é sempre menor que 7. Se sobram 7, cabe mais um grupo."
+                        }
+                      ],
+                      "explanation": "1106 = 7 × 158 + 0. O resto é 0."
                     },
                     "representationTools": "math-board"
                   }
@@ -3604,7 +4013,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3640,8 +4049,8 @@
       "key": "mo.realizador.divisao-euclidiana.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 95",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "title": "O final das potências de três",
+        "description": "Divisão com resto: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3709,10 +4118,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de 1123 dividido por 7?",
+                    "prompt": "As potências de 3 terminam em 3, 9, 7, 1 e depois a lista se repete. Qual é o último algarismo de 3²²?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Os finais se repetem de 4 em 4. Quantos grupos de 4 cabem em 22?",
+                      "22 = 5 × 4 + 2. Olhe o segundo final da lista."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3720,10 +4129,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1123=7×160+3."
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "Esse é o final das potências 4, 8, 12…, 20."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Esse é o final das potências 1, 5, 9…, 21."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você fez 3 × 22. Aqui o 3 multiplica por ele mesmo."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Esse é o final das potências 3, 7, 11…, 23."
+                        }
+                      ],
+                      "explanation": "22 = 5 × 4 + 2. O segundo final da lista é 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -3754,7 +4180,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3790,8 +4216,8 @@
       "key": "mo.realizador.divisao-euclidiana.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 96",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "title": "Que número foi dividido?",
+        "description": "Divisão com resto: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3859,10 +4285,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de 1044 dividido por 7?",
+                    "prompt": "Dividindo um número por 8, o resultado é 15 e o resto é 5. Qual é o número?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Desfaça a divisão: 15 grupos de 8.",
+                      "15 × 8 = 120. Junte o que sobrou."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3870,10 +4296,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": 125.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1044=7×149+1."
+                      "misreads": [
+                        {
+                          "value": 28,
+                          "feedback": "Você somou os três números."
+                        },
+                        {
+                          "value": 83,
+                          "feedback": "Você trocou os papéis: 15 vezes 8 e mais 5."
+                        },
+                        {
+                          "value": 115,
+                          "feedback": "O resto entra, não sai."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "Faltou somar o resto."
+                        }
+                      ],
+                      "explanation": "15 × 8 + 5 = 120 + 5 = 125."
                     },
                     "representationTools": "math-board"
                   }
@@ -3904,7 +4347,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3940,8 +4383,8 @@
       "key": "mo.realizador.divisao-euclidiana.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 97",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "title": "De um a cem, por seis",
+        "description": "Divisão com resto: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4009,10 +4452,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de 1065 dividido por 7?",
+                    "prompt": "De 1 até 100, quantos números se dividem por 6 sem deixar resto?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "São os números 6, 12, 18… Qual é o último antes de 100?",
+                      "O último é 96. Ele é 6 vezes quanto?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4020,10 +4463,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": 16.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1065=7×152+1."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Conte 6, 12, 18… até 100."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "6 × 16 = 96 ainda cabe."
+                        },
+                        {
+                          "value": 17,
+                          "feedback": "6 × 17 = 102 passa de 100."
+                        },
+                        {
+                          "value": 16.67,
+                          "feedback": "Só valem os números inteiros. Fique com a parte inteira."
+                        }
+                      ],
+                      "explanation": "100 = 16 × 6 + 4. São 16 números, de 6 até 96."
                     },
                     "representationTools": "math-board"
                   }
@@ -4054,7 +4514,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4090,8 +4550,8 @@
       "key": "mo.realizador.poligonos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 98",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "title": "Por dentro do octógono",
+        "description": "Polígonos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4161,8 +4621,8 @@
                     "version": 1,
                     "prompt": "Qual é a soma dos ângulos internos de um polígono convexo com 8 lados?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De um canto só, trace retas até os outros cantos. Conte os triângulos.",
+                      "Ligue um só vértice aos outros. O número de triângulos é 2 a menos que os 8 lados. Cada triângulo vale 180°."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4172,7 +4632,24 @@
                     "solution": {
                       "value": 1080.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 1440,
+                          "feedback": "Você contou 8 triângulos. De um canto só saem menos que isso."
+                        },
+                        {
+                          "value": 135,
+                          "feedback": "Essa é a medida de um ângulo só. A pergunta é a soma de todos."
+                        },
+                        {
+                          "value": 360,
+                          "feedback": "360° é a soma em uma figura de 4 lados."
+                        },
+                        {
+                          "value": 1260,
+                          "feedback": "Você contou 7 triângulos. Trace as diagonais de um canto e conte de novo."
+                        }
+                      ],
                       "explanation": "São 6 triângulos de 180°: 1080°."
                     },
                     "representationTools": "math-board"
@@ -4204,7 +4681,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4240,8 +4717,8 @@
       "key": "mo.realizador.poligonos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 99",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "title": "Robô que vira em cada canto",
+        "description": "Polígonos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4309,10 +4786,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a soma dos ângulos internos de um polígono convexo com 9 lados?",
+                    "prompt": "Um robô anda reto e vira 40° em cada canto, sempre para o mesmo lado. Ele volta ao começo virado como saiu. Quantos lados tem o desenho?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto ele gira ao todo até ficar virado como saiu?",
+                      "Gira 360°. Quantos giros de 40° cabem?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4320,10 +4797,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1260.0,
+                      "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São 7 triângulos de 180°: 1260°."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Com 8 giros são 320°. Falta um."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Com 10 giros passa de 360°."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "Esse é o giro em cada canto."
+                        },
+                        {
+                          "value": 4.5,
+                          "feedback": "A volta completa tem 360°, não 180°."
+                        }
+                      ],
+                      "explanation": "360 ÷ 40 = 9 lados."
                     },
                     "representationTools": "math-board"
                   }
@@ -4354,7 +4848,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4390,8 +4884,8 @@
       "key": "mo.realizador.poligonos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 100",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "title": "Doze ângulos iguais",
+        "description": "Polígonos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4459,21 +4953,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a soma dos ângulos internos de um polígono convexo com 5 lados?",
+                    "prompt": "Quantos graus mede cada ângulo de dentro de um polígono regular de 12 lados?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O giro por fora em cada canto é 360 ÷ 12.",
+                      "Por fora são 30°. Por dentro é o que falta para 180°."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "°"
+                      }
                     },
                     "solution": {
-                      "value": 540.0,
+                      "value": 150.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São 3 triângulos de 180°: 540°."
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "Esse é o giro em cada canto, por fora."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "Esse é o ângulo do hexágono."
+                        },
+                        {
+                          "value": 180,
+                          "feedback": "Um ângulo de 180° seria uma linha reta."
+                        },
+                        {
+                          "value": 1800,
+                          "feedback": "Essa é a soma de todos. Divida por 12."
+                        }
+                      ],
+                      "explanation": "180 − 360 ÷ 12 = 180 − 30 = 150°."
                     },
                     "representationTools": "math-board"
                   }
@@ -4504,7 +5018,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4540,8 +5054,8 @@
       "key": "mo.realizador.poligonos.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 101",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "title": "Duas paralelas e um corte",
+        "description": "Polígonos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4609,10 +5123,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a soma dos ângulos internos de um polígono convexo com 6 lados?",
+                    "prompt": "Duas retas paralelas são cortadas por outra. Dois ângulos na mesma posição medem 3x + 10 e 100 graus. Quanto vale x?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Com retas paralelas, ângulos na mesma posição são iguais.",
+                      "3x + 10 = 100. Tire 10 dos dois lados e divida por 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4620,10 +5134,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 720.0,
+                      "value": 30.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São 4 triângulos de 180°: 720°."
+                      "misreads": [
+                        {
+                          "value": 90,
+                          "feedback": "Falta dividir por 3."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "Esse é o ângulo. A pergunta quer o x."
+                        },
+                        {
+                          "value": 36.67,
+                          "feedback": "Tire os 10 dos 100, não some."
+                        },
+                        {
+                          "value": 23.33,
+                          "feedback": "Esses ângulos são iguais. Eles não somam 180°."
+                        }
+                      ],
+                      "explanation": "3x + 10 = 100, então 3x = 90 e x = 30."
                     },
                     "representationTools": "math-board"
                   }
@@ -4654,7 +5185,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4690,8 +5221,8 @@
       "key": "mo.realizador.divisibilidade.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 102",
-        "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
+        "title": "Resto do triplo mais um",
+        "description": "Divisibilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4761,8 +5292,8 @@
                     "version": 1,
                     "prompt": "Um número deixa resto 2 na divisão por 5. Qual resto seu triplo mais 1 deixa por 5?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha um número que deixa resto 2 na divisão por 5 e faça a conta com ele.",
+                      "Escolha um número que deixa resto 2 na divisão por 5, como o 12. Faça o triplo dele e some 1. Divida por 5. O que sobra?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4772,7 +5303,16 @@
                     "solution": {
                       "value": 2.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 é o triplo de 2 mais 1. Falta dividir por 5 e ver o resto."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Esse é o resto do triplo. Faltou somar 1."
+                        }
+                      ],
                       "explanation": "3×2+1=7, cujo resto por 5 é 2."
                     },
                     "representationTools": "math-board"
@@ -4840,8 +5380,8 @@
       "key": "mo.realizador.mdc.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 103",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Dois sinais, o mesmo instante",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4911,8 +5451,8 @@
                     "version": 1,
                     "prompt": "Dois sinais repetem a cada 20 e 30 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escreva os tempos de cada sinal. Procure o primeiro que aparece nas duas listas.",
+                      "Escreva os tempos do sinal de 20 em 20 segundos e os do sinal de 30 em 30. Qual é o primeiro tempo que aparece nas duas listas?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4925,8 +5465,29 @@
                     "solution": {
                       "value": 60.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "MMC(20,30)=60."
+                      "misreads": [
+                        {
+                          "value": 600,
+                          "feedback": "Em 600 segundos eles tocam juntos, mas não é a primeira vez."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "Você somou os tempos. Aos 50 segundos, nenhum dos dois toca."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 divide 20 e 30. A pergunta é um tempo em que os dois tocam."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Aos 30 segundos só um dos sinais toca."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "Eles tocam juntos nesse tempo, mas já tocaram antes."
+                        }
+                      ],
+                      "explanation": "O sinal de 20 toca em 20, 40, 60. O de 30 toca em 30, 60. O primeiro tempo em comum é 60."
                     },
                     "representationTools": "math-board"
                   }
@@ -4957,7 +5518,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4993,8 +5554,8 @@
       "key": "mo.realizador.mdc.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 104",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Três avisos às oito horas",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5062,24 +5623,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois sinais repetem a cada 24 e 36 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?",
+                    "prompt": "Três avisos tocam juntos às 8 horas. Eles repetem a cada 6, 8 e 9 minutos. Quantos minutos depois tocam juntos de novo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Procure o primeiro tempo que se divide por 6, por 8 e por 9.",
+                      "Os tempos do de 9 são 9, 18, 27… Qual deles se divide também por 8?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "s"
+                        "symbol": "min"
                       }
                     },
                     "solution": {
                       "value": 72.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "MMC(24,36)=72."
+                      "misreads": [
+                        {
+                          "value": 23,
+                          "feedback": "Você somou os tempos. Procure um número que está nas três listas."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Aos 24 minutos só tocam o de 6 e o de 8."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Aos 36 minutos só tocam o de 6 e o de 9."
+                        },
+                        {
+                          "value": 432,
+                          "feedback": "Eles tocam juntos antes disso."
+                        }
+                      ],
+                      "explanation": "72 = 12 × 6 = 9 × 8 = 8 × 9. É o primeiro número que serve para os três."
                     },
                     "representationTools": "math-board"
                   }
@@ -5110,7 +5688,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5146,8 +5724,8 @@
       "key": "mo.realizador.mdc.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 105",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Postes em volta do terreno",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5215,24 +5793,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois sinais repetem a cada 8 e 12 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?",
+                    "prompt": "Um terreno de 84 m por 60 m recebe postes em toda a volta, um em cada canto e com a mesma distância entre vizinhos. Qual é o menor número de postes?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Para usar poucos postes, a distância precisa ser a maior que cabe certinho em 84 e em 60.",
+                      "A maior é 12 m. A volta mede 84 + 60 + 84 + 60 = 288 m. Quantos espaços de 12 m são?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "s"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 24.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "MMC(8,12)=24."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Essa é a maior distância entre postes, em metros."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "A volta se fecha. O último poste é o primeiro."
+                        },
+                        {
+                          "value": 48,
+                          "feedback": "Dá para usar uma distância maior que 6 m."
+                        },
+                        {
+                          "value": 288,
+                          "feedback": "Essa é a volta inteira, em metros."
+                        }
+                      ],
+                      "explanation": "A maior distância é 12 m. A volta tem 288 m, e 288 ÷ 12 = 24 postes."
                     },
                     "representationTools": "math-board"
                   }
@@ -5263,7 +5855,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"

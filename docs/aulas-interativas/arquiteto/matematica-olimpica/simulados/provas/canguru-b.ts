@@ -15,6 +15,7 @@ export const CANGURU_B: ProvaDoArquiteto = {
     {
       tema: 'Frações e decimais na reta',
       aula: 26,
+      treino: { nivel: 'basico', jogo: 4, caso: 'mo.arquiteto.divisao-euclidiana.basic.1' },
       pontos: 3,
       enunciado:
         'Na reta, as marcas estão à mesma distância umas das outras, e o 0 e o 1 estão escritos nela. Que número fica no ponto P?',
@@ -50,6 +51,7 @@ export const CANGURU_B: ProvaDoArquiteto = {
     {
       tema: 'Porcentagem de porcentagem',
       aula: 11,
+      treino: { nivel: 'intermediario', jogo: 11, caso: 'porcentagem-n2-1#8' },
       pontos: 3,
       enunciado:
         'Uma escola tem 800 alunos, e 45% deles são meninas. Das meninas, 30% jogam vôlei. Quantas meninas da escola jogam vôlei?',
@@ -95,6 +97,7 @@ export const CANGURU_B: ProvaDoArquiteto = {
     {
       tema: 'Razão entre duas partes',
       aula: 12,
+      treino: { nivel: 'intermediario', jogo: 14, caso: 'proporcao-1#3' },
       pontos: 3,
       enunciado:
         'Num clube, a razão entre meninos e meninas é 3 : 5, e há 12 meninas a mais que meninos. Quantas pessoas há no clube?',
@@ -133,6 +136,7 @@ export const CANGURU_B: ProvaDoArquiteto = {
     {
       tema: 'Potências de mesma base',
       aula: 23,
+      treino: { nivel: 'basico', jogo: 15, caso: 'mo.arquiteto.potencias.basic.2' },
       pontos: 3,
       enunciado: 'Qual é a metade de 4¹⁰?',
       figura: {
@@ -167,6 +171,7 @@ export const CANGURU_B: ProvaDoArquiteto = {
     {
       tema: 'Ângulos entre paralelas',
       aula: 31,
+      treino: { nivel: 'intermediario', jogo: 24, caso: 'mo.arquiteto.poligonos.intermediate.1' },
       pontos: 3,
       enunciado:
         'As retas r e s são paralelas. Os ângulos marcados medem 40° e 65°. Quanto mede o ângulo x, no bico entre elas?',
@@ -206,6 +211,7 @@ export const CANGURU_B: ProvaDoArquiteto = {
     {
       tema: 'Área no plano cartesiano',
       aula: 14,
+      treino: { nivel: 'intermediario', jogo: 19, caso: 'mo.arquiteto.area.intermediate.3' },
       pontos: 3,
       enunciado:
         'No plano cartesiano, os pontos A(−3, 1), B(5, 1) e C(2, 6) são os vértices de um triângulo. Qual é a área desse triângulo?',
@@ -254,6 +260,7 @@ export const CANGURU_B: ProvaDoArquiteto = {
     {
       tema: 'Média com frequências',
       aula: 25,
+      treino: { nivel: 'basico', jogo: 20, caso: 'mo.arquiteto.dados.basic.1' },
       pontos: 3,
       enunciado:
         'O gráfico mostra em quantos jogos o time fez 0, 1, 2, 3 e 4 gols. Qual é a média de gols por jogo?',
@@ -298,6 +305,7 @@ export const CANGURU_B: ProvaDoArquiteto = {
     {
       tema: 'Quantidade de divisores',
       aula: 7,
+      treino: { nivel: 'avancado', jogo: 12, caso: 'contagem-casos-5#7' },
       pontos: 3,
       enunciado: 'Quantos divisores positivos tem o número 144?',
       figura: {
@@ -332,6 +340,7 @@ export const CANGURU_B: ProvaDoArquiteto = {
     {
       tema: 'Equação de 1º grau',
       aula: 9,
+      treino: { nivel: 'basico', jogo: 23, caso: 'mo.arquiteto.angulos.basic.3' },
       pontos: 3,
       enunciado:
         'Os ângulos de um triângulo medem x, 2x e x + 20°. Quanto mede o maior ângulo desse triângulo?',
@@ -369,6 +378,7 @@ export const CANGURU_B: ProvaDoArquiteto = {
     {
       tema: 'Volume e capacidade',
       aula: 33,
+      treino: { nivel: 'basico', jogo: 6, caso: 'mo.arquiteto.fracoes.basic.1' },
       pontos: 3,
       enunciado:
         'Um aquário tem a forma de uma caixa de 60 cm de comprimento, 40 cm de largura e 50 cm de altura. Quantos litros cabem nele?',
@@ -408,6 +418,7 @@ export const CANGURU_B: ProvaDoArquiteto = {
     {
       tema: 'Sistema pela tabela',
       aula: 28,
+      treino: { nivel: 'intermediario', jogo: 17, caso: 'mo.arquiteto.sistemas.intermediate.1' },
       pontos: 4,
       enunciado:
         'Na lanchonete, 2 sucos e 1 sanduíche custam 22 reais, e 1 suco e 2 sanduíches custam 26 reais. Quanto custam juntos 1 suco e 1 sanduíche?',
@@ -449,6 +460,7 @@ export const CANGURU_B: ProvaDoArquiteto = {
     {
       tema: 'Proporção inversa',
       aula: 12,
+      treino: { nivel: 'intermediario', jogo: 15, caso: 'proporcao-recuperacao-2#2' },
       pontos: 4,
       enunciado:
         'Seis pintores pintam um muro em 10 dias. Depois de 4 dias de trabalho, 2 pintores saem. Em quantos dias, contando do começo, o muro fica pronto?',
@@ -493,6 +505,7 @@ export const CANGURU_B: ProvaDoArquiteto = {
     {
       tema: 'Área por decomposição',
       aula: 17,
+      treino: { nivel: 'intermediario', jogo: 19, caso: 'coordenadas-3#6' },
       pontos: 4,
       enunciado:
         'Na malha, cada quadradinho tem 1 cm de lado. Qual é a área do quadrilátero desenhado, em cm²?',
@@ -541,6 +554,7 @@ export const CANGURU_B: ProvaDoArquiteto = {
     {
       tema: 'Comprimento da circunferência',
       aula: 17,
+      treino: { nivel: 'basico', jogo: 24, caso: 'mo.arquiteto.circulo.basic.2' },
       pontos: 4,
       enunciado:
         'Uma pista tem duas retas de 100 m e duas curvas, cada uma meia circunferência de 40 m de diâmetro. Usando π ≈ 3,14, quanto mede uma volta?',
@@ -581,27 +595,28 @@ export const CANGURU_B: ProvaDoArquiteto = {
     {
       tema: 'Contagem com restrição',
       aula: 4,
+      treino: { nivel: 'avancado', jogo: 1, caso: 'contagem-casos-3#5' },
       pontos: 4,
       enunciado:
-        'Cinco amigos vão sentar numa fila de 5 cadeiras. Ana e Bia não querem ficar lado a lado. De quantos jeitos eles podem sentar?',
+        'Cinco amigos vão sentar numa fila de 5 cadeiras. Debinha e Dedé não querem ficar lado a lado. De quantos jeitos eles podem sentar?',
       figura: {
         desenho: 'arb-cadeiras',
         titulo: 'A fila de cadeiras',
         descricao:
-          'Cinco cadeiras numa fila e os cinco amigos: Ana, Bia, Caio, Duda e Edu. Um aviso: Ana e Bia não ficam lado a lado.',
+          'Cinco cadeiras numa fila e os cinco amigos: Debinha, Dedé, Helena, Júlio e Zappy. Um aviso: Debinha e Dedé não ficam lado a lado.',
         valores: {
           cadeiras: 5,
-          nomes: ['Ana', 'Bia', 'Caio', 'Duda', 'Edu'],
-          regra: 'Ana e Bia: não lado a lado',
+          nomes: ['Debinha', 'Dedé', 'Helena', 'Júlio', 'Zappy'],
+          regra: 'Debinha e Dedé: não lado a lado',
         },
       },
       alternativas: ['72', '120', '48', '96', '60'],
       certa: 0,
       porques: {
         1: '120 são todos os jeitos, sem a regra.',
-        2: '48 são os jeitos com as duas juntas, os que a regra proíbe.',
-        3: 'Contou as duas juntas só como Ana-Bia. Bia-Ana também conta: são 48, não 24.',
-        4: 'Deu 2 vizinhas para a Ana em todo lugar. Na ponta, ela só tem uma.',
+        2: '48 são os jeitos com os dois juntos, os que a regra proíbe.',
+        3: 'Contou os dois juntos só na ordem Debinha-Dedé. Dedé-Debinha também conta: são 48, não 24.',
+        4: 'Deu 2 vizinhos para a Debinha em todo lugar. Na ponta, ela só tem um.',
       },
       tipos: {
         1: 'pergunta',
@@ -610,20 +625,21 @@ export const CANGURU_B: ProvaDoArquiteto = {
         4: 'casos',
       },
       comoPensar:
-        'Comece pelos lugares das duas. Se a Ana fica numa ponta (2 jeitos), a Bia tem 3 cadeiras longe dela; se fica no meio (3 jeitos), a Bia tem 2. São 2 × 3 + 3 × 2 = 12. Os outros três ocupam as 3 cadeiras que sobram de 3 × 2 × 1 = 6 jeitos: 12 × 6 = 72.',
+        'Comece pelos lugares dos dois. Se a Debinha fica numa ponta (2 jeitos), o Dedé tem 3 cadeiras longe dela; se fica no meio (3 jeitos), o Dedé tem 2. São 2 × 3 + 3 × 2 = 12. Os outros três ocupam as 3 cadeiras que sobram de 3 × 2 × 1 = 6 jeitos: 12 × 6 = 72.',
       outroCaminho: {
-        rotulo: 'tirando as juntas',
+        rotulo: 'tirando os juntos',
         texto:
-          'Sem regra, são 5 × 4 × 3 × 2 × 1 = 120. Com as duas juntas, trate-as como um bloco: 4 peças, 24 jeitos, vezes 2 ordens dentro do bloco, 48. 120 − 48 = 72.',
+          'Sem regra, são 5 × 4 × 3 × 2 × 1 = 120. Com os dois juntos, trate-os como um bloco: 4 peças, 24 jeitos, vezes 2 ordens dentro do bloco, 48. 120 − 48 = 72.',
       },
       eSe: {
         pergunta: 'E se fossem 6 amigos em 6 cadeiras?',
-        resposta: '480: dos 720 jeitos, 240 deixam as duas juntas.',
+        resposta: '480: dos 720 jeitos, 240 deixam os dois juntos.',
       },
     },
     {
       tema: 'Chance numa tabela de dupla entrada',
       aula: 20,
+      treino: { nivel: 'intermediario', jogo: 3, caso: 'laboratorio.l14.percentuais-em-dados#1' },
       pontos: 4,
       enunciado:
         'A tabela mostra uma pesquisa com os 50 alunos de uma escola. Sorteando uma das meninas, qual é a chance de ela gostar de Matemática?',
@@ -666,6 +682,7 @@ export const CANGURU_B: ProvaDoArquiteto = {
     {
       tema: 'Dois conjuntos no diagrama',
       aula: 27,
+      treino: { nivel: 'avancado', jogo: 4, caso: 'mo.arquiteto.conjuntos.advanced.4' },
       pontos: 4,
       enunciado:
         'Numa turma de 40 alunos, 25 usam ônibus, 18 usam bicicleta e 5 não usam nenhum dos dois. Quantos alunos usam os dois?',
@@ -709,6 +726,7 @@ export const CANGURU_B: ProvaDoArquiteto = {
     {
       tema: 'Ciclos no calendário',
       aula: 34,
+      treino: { nivel: 'basico', jogo: 13, caso: 'mo.arquiteto.calendario.basic.1' },
       pontos: 4,
       enunciado:
         'Num ano, o dia 1º de março caiu num domingo. Em que dia da semana caiu o 1º de setembro desse mesmo ano?',
@@ -748,6 +766,7 @@ export const CANGURU_B: ProvaDoArquiteto = {
     {
       tema: 'Divisibilidade por 4 e por 9',
       aula: 7,
+      treino: { nivel: 'basico', jogo: 5, caso: 'mo.arquiteto.divisibilidade.basic.3' },
       pontos: 4,
       enunciado:
         'No número 3■4■, cada ■ é um algarismo, e os dois podem ser diferentes. Quantos números assim são múltiplos de 36?',
@@ -788,6 +807,7 @@ export const CANGURU_B: ProvaDoArquiteto = {
     {
       tema: 'Função dada por uma tabela',
       aula: 13,
+      treino: { nivel: 'basico', jogo: 14, caso: 'mo.arquiteto.funcao.basic.3' },
       pontos: 4,
       enunciado:
         'Uma máquina recebe um número e devolve outro, sempre pela mesma regra. A tabela mostra alguns resultados. Que número ela devolve quando recebe 50?',
@@ -827,6 +847,7 @@ export const CANGURU_B: ProvaDoArquiteto = {
     {
       tema: 'Garantir no pior caso',
       aula: 5,
+      treino: { nivel: 'basico', jogo: 17, caso: 'mo.arquiteto.gavetas.basic.4' },
       pontos: 5,
       enunciado:
         'Num pote escuro há 10 balas de morango, 7 de uva e 4 de limão. Quantas balas é preciso tirar, sem olhar, para garantir 6 do mesmo sabor?',
@@ -865,6 +886,7 @@ export const CANGURU_B: ProvaDoArquiteto = {
     {
       tema: 'Dedução em cadeia',
       aula: 21,
+      treino: { nivel: 'intermediario', jogo: 4, caso: 'logica-n2-recuperacao-2#1' },
       pontos: 5,
       enunciado:
         'Quatro amigos foram ou não a uma festa, e as quatro pistas do cartão são verdadeiras. Pelo menos dois foram. Quem foi à festa?',
@@ -872,24 +894,30 @@ export const CANGURU_B: ProvaDoArquiteto = {
         desenho: 'arb-cartao',
         titulo: 'As pistas da festa',
         descricao:
-          'Um cartão com quatro pistas. 1: se Ana foi, Beto foi. 2: se Beto foi, Caio não foi. 3: Caio ou Dani foi, ou os dois. 4: Dani só foi se Ana foi.',
+          'Um cartão com quatro pistas. 1: se Helena foi, Júlio foi. 2: se Júlio foi, Dedé não foi. 3: Dedé ou Debinha foi, ou os dois. 4: Debinha só foi se Helena foi.',
         valores: {
           titulo: 'pistas',
           linhas: [
-            '1. Se Ana foi, Beto foi.',
-            '2. Se Beto foi, Caio não foi.',
-            '3. Caio ou Dani foi (ou os dois).',
-            '4. Dani só foi se Ana foi.',
+            '1. Se Helena foi, Júlio foi.',
+            '2. Se Júlio foi, Dedé não foi.',
+            '3. Dedé ou Debinha foi (ou os dois).',
+            '4. Debinha só foi se Helena foi.',
           ],
         },
       },
-      alternativas: ['Ana, Beto e Dani', 'Só o Caio', 'Os quatro', 'Caio e Dani', 'Ana e Beto'],
+      alternativas: [
+        'Helena, Júlio e Debinha',
+        'Só o Dedé',
+        'Os quatro',
+        'Dedé e Debinha',
+        'Helena e Júlio',
+      ],
       certa: 0,
       porques: {
-        1: 'Só o Caio fecha as quatro pistas, mas é uma pessoa só. Foram pelo menos dois.',
-        2: 'Com o Beto lá, a pista 2 tira o Caio.',
-        3: 'Leu a pista 4 ao contrário. A Dani só vai se a Ana for, e aqui a Ana não foi.',
-        4: 'Parou antes: com o Caio fora, a pista 3 obriga a Dani a ir.',
+        1: 'Só o Dedé fecha as quatro pistas, mas é uma pessoa só. Foram pelo menos dois.',
+        2: 'Com o Júlio lá, a pista 2 tira o Dedé.',
+        3: 'Leu a pista 4 ao contrário. A Debinha só vai se a Helena for, e aqui a Helena não foi.',
+        4: 'Parou antes: com o Dedé fora, a pista 3 obriga a Debinha a ir.',
       },
       tipos: {
         1: 'testar',
@@ -898,20 +926,21 @@ export const CANGURU_B: ProvaDoArquiteto = {
         4: 'pergunta',
       },
       comoPensar:
-        'Teste a Ana. Se ela não foi, pela pista 4 a Dani não foi; pela 3, o Caio foi; e pela 2, com o Caio lá, o Beto não foi. Sobra só o Caio: não serve. Então a Ana foi: o Beto foi (pista 1), o Caio não (2) e a Dani foi (3). A pista 4 confere.',
+        'Teste a Helena. Se ela não foi, pela pista 4 a Debinha não foi; pela 3, o Dedé foi; e pela 2, com o Dedé lá, o Júlio não foi. Sobra só o Dedé: não serve. Então a Helena foi: o Júlio foi (pista 1), o Dedé não (2) e a Debinha foi (3). A pista 4 confere.',
       outroCaminho: {
-        rotulo: 'começando pelo Caio',
+        rotulo: 'começando pelo Dedé',
         texto:
-          'Se o Caio foi, pela pista 2 o Beto não foi; pela 1, a Ana também não; pela 4, a Dani também não. Seria só o Caio, menos de dois. Então o Caio não foi: a Dani foi (3), a Ana foi (4) e o Beto foi (1).',
+          'Se o Dedé foi, pela pista 2 o Júlio não foi; pela 1, a Helena também não; pela 4, a Debinha também não. Seria só o Dedé, menos de dois. Então o Dedé não foi: a Debinha foi (3), a Helena foi (4) e o Júlio foi (1).',
       },
       eSe: {
         pergunta: 'E se o cartão não dissesse que pelo menos dois foram?',
-        resposta: 'Haveria duas respostas: Ana, Beto e Dani, ou só o Caio.',
+        resposta: 'Haveria duas respostas: Helena, Júlio e Debinha, ou só o Dedé.',
       },
     },
     {
       tema: 'Padrão com expressão',
       aula: 3,
+      treino: { nivel: 'basico', jogo: 13, caso: 'mo.arquiteto.ciclo.basic.4' },
       pontos: 5,
       enunciado:
         'Piscinas quadradas de ladrilhos são cercadas por uma borda de ladrilhos iguais, como na figura. Uma borda usou 100 ladrilhos. Quantos ladrilhos tem essa piscina?',
@@ -951,6 +980,7 @@ export const CANGURU_B: ProvaDoArquiteto = {
     {
       tema: 'Procurar o maior com tabela',
       aula: 35,
+      treino: { nivel: 'intermediario', jogo: 19, caso: 'mo.arquiteto.area.intermediate.4' },
       pontos: 5,
       enunciado:
         'Escreva 14 como soma de inteiros positivos (pode repetir parcelas) e multiplique as parcelas. Qual é o maior produto possível?',
@@ -991,6 +1021,7 @@ export const CANGURU_B: ProvaDoArquiteto = {
     {
       tema: 'Vistas de uma construção',
       aula: 18,
+      treino: { nivel: 'avancado', jogo: 25, caso: 'mo.arquiteto.oficina-pecas.advanced#1' },
       pontos: 5,
       enunciado:
         'A figura é a vista de cima de uma construção de cubos iguais: cada número diz quantos cubos há empilhados ali. Quantos quadrados aparecem na vista de frente?',
@@ -1036,6 +1067,7 @@ export const CANGURU_B: ProvaDoArquiteto = {
     {
       tema: 'Códigos com repetição',
       aula: 24,
+      treino: { nivel: 'intermediario', jogo: 1, caso: 'mo.arquiteto.contagem.intermediate.3' },
       pontos: 5,
       enunciado:
         'Uma senha tem 4 algarismos e usa só o 1, o 2 e o 3, cada um pelo menos uma vez. Quantas senhas assim existem?',
@@ -1075,6 +1107,7 @@ export const CANGURU_B: ProvaDoArquiteto = {
     {
       tema: 'Diagonais de um polígono',
       aula: 31,
+      treino: { nivel: 'intermediario', jogo: 2, caso: 'contagem-casos-4#3' },
       pontos: 5,
       enunciado:
         'Doze pessoas sentam em volta de uma mesa redonda. Cada uma aperta a mão de todas as outras, menos das duas vizinhas. Quantos apertos de mão há?',
@@ -1114,6 +1147,7 @@ export const CANGURU_B: ProvaDoArquiteto = {
     {
       tema: 'Teorema de Pitágoras',
       aula: 16,
+      treino: { nivel: 'intermediario', jogo: 22, caso: 'pitagoras-2#2' },
       pontos: 5,
       enunciado:
         'Uma escada de 2,5 m está encostada numa parede, com o pé a 0,7 m dela. O pé escorrega 0,8 m para longe da parede. Quanto o topo desce?',
@@ -1153,6 +1187,7 @@ export const CANGURU_B: ProvaDoArquiteto = {
     {
       tema: 'O que não muda',
       aula: 22,
+      treino: { nivel: 'avancado', jogo: 10, caso: 'laboratorio.l15.processo-soma#1' },
       pontos: 5,
       enunciado:
         'Uma barra de chocolate tem 4 × 6 quadradinhos. Cada corte parte um só pedaço em dois, numa linha da grade. Quantos cortes separam os 24 quadradinhos?',
@@ -1192,16 +1227,17 @@ export const CANGURU_B: ProvaDoArquiteto = {
     {
       tema: 'Contraexemplo',
       aula: 21,
+      treino: { nivel: 'intermediario', jogo: 6, caso: 'restos-2#8' },
       pontos: 5,
       enunciado:
-        'Lia disse: “Todo número divisível por 4 e por 6 é divisível por 24.” Qual destes números mostra que a frase de Lia está errada?',
+        'Helena disse: “Todo número divisível por 4 e por 6 é divisível por 24.” Qual destes números mostra que a frase de Helena está errada?',
       figura: {
         desenho: 'arb-cartao',
-        titulo: 'A frase de Lia',
+        titulo: 'A frase de Helena',
         descricao:
-          'Um cartão com a frase de Lia: todo número divisível por 4 e por 6 é divisível por 24.',
+          'Um cartão com a frase de Helena: todo número divisível por 4 e por 6 é divisível por 24.',
         valores: {
-          titulo: 'Lia disse',
+          titulo: 'Helena disse',
           linhas: ['Todo número divisível', 'por 4 e por 6 é', 'divisível por 24.'],
         },
       },

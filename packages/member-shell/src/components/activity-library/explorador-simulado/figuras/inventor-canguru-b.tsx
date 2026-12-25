@@ -223,20 +223,29 @@ function Pessoa({ x, y, r, fill }: Readonly<{ x: number; y: number; r: number; f
   )
 }
 
-/** Q4: o recado em rodadas: quem manda, a 1ª e a 2ª rodada, e as seguintes em aberto. */
+/** Q4: o recado em rodadas: a placa com o nome de quem manda, a 1ª e a 2ª rodada, e as seguintes em aberto. */
 function Rodadas({ v }: Readonly<{ v: Valores }>) {
   const cada = entre(num(v, 'cada', 3), 2, 3)
   const ys1 = contagem(cada).map((k) => 60 + k * 80)
   const filhos = contagem(cada * cada)
   return (
     <>
-      <Pessoa x={50} y={140} r={20} fill={AMARELO} />
-      <Txt x={50} y={196} size={20}>
-        {txt(v, 'nome', 'Lia')}
+      <rect
+        x={2}
+        y={118}
+        width={94}
+        height={44}
+        rx={14}
+        fill={AMARELO}
+        stroke={TINTA}
+        strokeWidth={2.5}
+      />
+      <Txt x={49} y={147} size={20}>
+        {txt(v, 'nome', 'Debinha')}
       </Txt>
       {numerados(ys1).map(([y, k]) => (
         <g key={`a${k}`}>
-          <path d={`M74 140 L134 ${y}`} stroke={CINZA} strokeWidth={2.5} />
+          <path d={`M97 140 L134 ${y}`} stroke={CINZA} strokeWidth={2.5} />
           <Pessoa x={152} y={y} r={14} fill={AZUL_CLARO} />
         </g>
       ))}

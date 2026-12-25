@@ -8,7 +8,12 @@
     "slug": "matematica-arquiteto-intermediario",
     "title": "Matemática · Arquiteto · Intermediário",
     "description": "25 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Por Trás das Fórmulas",
+      "invitation": "Antes de decorar, descubra de onde vem: ciclos, escalas, triângulos e chances.",
+      "label": "Matemática · 2 de 3"
+    }
   },
   "activities": [
     {
@@ -16,12 +21,12 @@
       "key": "mo.arquiteto.combinatoria.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 50",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Júlio já está na equipe",
+        "description": "Contar grupos e caminhos em que a ordem não faz diferença.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Contar grupos e caminhos em que a ordem não faz diferença.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -36,7 +41,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 2 · Equipes e caminhos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -85,10 +97,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Distribua 4 objetos idênticos entre três caixas identificadas, permitindo caixas vazias. Quantas distribuições existem?",
+                    "prompt": "Uma equipe terá 3 pessoas, escolhidas entre 7. Júlio é uma das 7 e tem que entrar. Quantas equipes dá para formar?",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Júlio já está na equipe. Quantos lugares faltam?",
+                      "Faltam 2 lugares, para escolher entre 6 pessoas: 6 × 5 ÷ 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,10 +108,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 15,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Objetos e dois separadores: escolher duas posições em 6, total 15."
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "Cada dupla contou duas vezes. A ordem não importa."
+                        },
+                        {
+                          "value": 35,
+                          "feedback": "Essas são todas as equipes, também as sem Júlio."
+                        },
+                        {
+                          "value": 21,
+                          "feedback": "Você usou 7 pessoas. Júlio já entrou, sobram 6."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Você escolheu 3 entre 6. Só faltam 2."
+                        }
+                      ],
+                      "explanation": "Com Júlio dentro, faltam 2 pessoas das outras 6: 6 × 5 ÷ 2 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -133,7 +162,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -169,12 +198,12 @@
       "key": "mo.arquiteto.probabilidade.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 51",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "title": "A ficha volta ao saco",
+        "description": "Calcular a chance de dois acontecimentos, com e sem devolver.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Calcular a chance de dois acontecimentos, com e sem devolver.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -189,7 +218,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA22",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 3 · Grupos e chances. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -238,10 +280,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 6 peças A e 4 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+                    "prompt": "Um saco tem 6 fichas azuis e 4 brancas. Você tira uma, devolve e tira outra. Qual é a chance de as duas serem azuis?",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Qual é a chance de azul na 1ª tirada? E na 2ª, se a ficha voltou?",
+                      "6/10 nas duas vezes. Multiplique: 6/10 × 6/10."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -249,10 +291,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.3333333333333333,
-                      "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Primeira A: 6/10. Segunda A, após A: 5/9. Multiplique."
+                      "value": 0.36,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 0.3333333333333333,
+                          "feedback": "Você não devolveu a primeira. Aqui ela volta para o saco."
+                        },
+                        {
+                          "value": 0.6,
+                          "feedback": "Essa é a chance de uma tirada só."
+                        },
+                        {
+                          "value": 1.2,
+                          "feedback": "Uma chance nunca passa de 1. As duas se multiplicam."
+                        }
+                      ],
+                      "explanation": "A ficha volta, então são 6 azuis em 10 nas duas vezes: 6/10 × 6/10 = 36/100 = 9/25."
                     },
                     "representationTools": "math-board"
                   }
@@ -322,12 +377,12 @@
       "key": "mo.arquiteto.probabilidade.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 52",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "title": "A ficha não volta",
+        "description": "Calcular a chance de dois acontecimentos, com e sem devolver.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Calcular a chance de dois acontecimentos, com e sem devolver.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -342,7 +397,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA22",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 3 · Grupos e chances. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -391,10 +459,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 2 peças A e 5 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+                    "prompt": "Um saco tem 6 fichas azuis e 4 brancas. Você tira uma, guarda e tira outra. Qual é a chance de as duas serem azuis?",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Depois de sair uma azul, quantas azuis sobram? E quantas fichas?",
+                      "6/10 na primeira e 5/9 na segunda. Multiplique."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -402,10 +470,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.047619047619047616,
+                      "value": 0.3333333333333333,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Primeira A: 2/7. Segunda A, após A: 1/6. Multiplique."
+                      "misreads": [
+                        {
+                          "value": 0.36,
+                          "feedback": "Você devolveu a primeira. Aqui ela fica fora."
+                        },
+                        {
+                          "value": 0.6,
+                          "feedback": "Essa é a chance da 1ª tirada só."
+                        },
+                        {
+                          "value": 0.3,
+                          "feedback": "Na 2ª tirada são 9 fichas, e não 10."
+                        },
+                        {
+                          "value": 0.4,
+                          "feedback": "Na 2ª tirada são 5 azuis, e não 6."
+                        }
+                      ],
+                      "explanation": "6/10 × 5/9 = 30/90 = 1/3. Sem devolver, a 2ª chance muda."
                     },
                     "representationTools": "math-board"
                   }
@@ -475,12 +560,12 @@
       "key": "mo.arquiteto.probabilidade.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 53",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "title": "Pelo menos um seis",
+        "description": "Calcular a chance de dois acontecimentos, com e sem devolver.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Calcular a chance de dois acontecimentos, com e sem devolver.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -495,7 +580,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA22",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 3 · Grupos e chances. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -544,10 +642,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 3 peças A e 6 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+                    "prompt": "Você joga dois dados. Qual é a chance de sair pelo menos um 6?",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "São 6 × 6 = 36 resultados. Marque os que têm um 6.",
+                      "Há 6 com 6 no 1º dado e 6 com 6 no 2º. Um deles contou duas vezes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -555,10 +653,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.08333333333333333,
+                      "value": 0.3055555555555556,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Primeira A: 3/9. Segunda A, após A: 2/8. Multiplique."
+                      "misreads": [
+                        {
+                          "value": 0.3333333333333333,
+                          "feedback": "O 6 e 6 contou duas vezes."
+                        },
+                        {
+                          "value": 0.027777777777777776,
+                          "feedback": "Essa é a chance de dois 6."
+                        },
+                        {
+                          "value": 0.2777777777777778,
+                          "feedback": "Você contou só os que têm um 6. O 6 e 6 também vale."
+                        },
+                        {
+                          "value": 0.16666666666666666,
+                          "feedback": "Essa é a chance com um dado só."
+                        },
+                        {
+                          "value": 0.6944444444444444,
+                          "feedback": "Essa é a chance de não sair nenhum 6."
+                        }
+                      ],
+                      "explanation": "6 + 6 − 1 = 11 resultados com pelo menos um 6, em 36: 11/36."
                     },
                     "representationTools": "math-board"
                   }
@@ -628,12 +747,12 @@
       "key": "mo.arquiteto.probabilidade.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 54",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "title": "Duas fichas, duas cores",
+        "description": "Calcular a chance de dois acontecimentos, com e sem devolver.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Calcular a chance de dois acontecimentos, com e sem devolver.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -648,7 +767,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA22",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 3 · Grupos e chances. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -697,10 +829,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 4 peças A e 3 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+                    "prompt": "Um saco tem 3 fichas azuis e 2 brancas. Você tira duas, sem devolver. Qual é a chance de sair uma de cada cor?",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Pode sair azul e depois branca, ou branca e depois azul.",
+                      "Azul e branca: 3/5 × 2/4. Branca e azul: 2/5 × 3/4. Some as duas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -708,10 +840,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.2857142857142857,
-                      "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Primeira A: 4/7. Segunda A, após A: 3/6. Multiplique."
+                      "value": 0.6,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 0.3,
+                          "feedback": "Você contou uma ordem só. Pode sair branca primeiro."
+                        },
+                        {
+                          "value": 0.48,
+                          "feedback": "Você devolveu a primeira. Aqui ela fica fora."
+                        },
+                        {
+                          "value": 0.4,
+                          "feedback": "Essa é a chance de saírem duas da mesma cor."
+                        },
+                        {
+                          "value": 0.5,
+                          "feedback": "As cores não têm a mesma quantidade. Conte as duas ordens."
+                        }
+                      ],
+                      "explanation": "3/5 × 2/4 = 6/20 e 2/5 × 3/4 = 6/20. 6/20 + 6/20 = 12/20 = 3/5."
                     },
                     "representationTools": "math-board"
                   }
@@ -781,8 +930,8 @@
       "key": "mo.arquiteto.invariante.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 55",
-        "description": "Resolver, conferir e explicar uma relação de invariante.",
+        "title": "Saindo do 5, chega ao 12?",
+        "description": "O que nunca muda: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -850,10 +999,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você começa com 5 peças e cada jogada acrescenta ou retira duas. Pode chegar a 12? Justifique.",
+                    "prompt": "Você começa com 5 peças. A cada jogada, ganha 2 ou perde 2. Pode chegar a 12? Como você sabe?",
                     "hints": [
-                      "Compare uma operação com a propriedade que ela pode preservar.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Faça algumas jogadas: 5, 7, 9… O que esses números têm em comum?",
+                      "Somar ou tirar 2 de um ímpar dá sempre ímpar. E o 12?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -861,13 +1010,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não. Todas as quantidades alcançadas são ímpares; 12 é par.",
+                      "sampleResponse": "Não. O 5 é ímpar, e ganhar ou perder 2 deixa sempre um número ímpar. O 12 é par.",
                       "rubric": [
-                        "Identifica a propriedade inicial.",
-                        "Mostra conservação em ambas as jogadas.",
-                        "Compara com o objetivo."
+                        "Disse que 5 é ímpar.",
+                        "Disse que ganhar ou perder 2 mantém ímpar.",
+                        "Disse que 12 é par."
                       ],
-                      "explanation": "Não. Todas as quantidades alcançadas são ímpares; 12 é par."
+                      "explanation": "Não. O 5 é ímpar, e ganhar ou perder 2 deixa sempre um número ímpar. O 12 é par."
                     },
                     "representationTools": "math-board"
                   }
@@ -901,7 +1050,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Invariante",
+              "topic": "O que nunca muda",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -937,8 +1086,8 @@
       "key": "mo.arquiteto.logica.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 56",
-        "description": "Resolver, conferir e explicar uma relação de logica.",
+        "title": "Listrado, logo triângulo?",
+        "description": "Lógica: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1006,10 +1155,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Dê uma justificativa.",
+                    "prompt": "Todos os cartões de triângulo são listrados. Júlio tirou um cartão listrado. Ele é de triângulo com certeza? Como você sabe?",
                     "hints": [
-                      "Confira cada pista sem trocar possível por necessário.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "A frase fala dos triângulos. Ela diz algo sobre os quadrados?",
+                      "Imagine um cartão de quadrado listrado. Ele quebra a regra?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1017,12 +1166,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não. Pode existir cartão quadrado listrado; isso respeita a regra sobre os triângulos.",
+                      "sampleResponse": "Não. Um cartão de quadrado também pode ser listrado, e a regra continua valendo. Ela só diz como são os triângulos.",
                       "rubric": [
-                        "Não inverte a implicação.",
-                        "Constrói um contraexemplo permitido."
+                        "Disse que a regra fala só dos triângulos.",
+                        "Dei um exemplo de cartão listrado que não é triângulo."
                       ],
-                      "explanation": "Não. Pode existir cartão quadrado listrado; isso respeita a regra sobre os triângulos."
+                      "explanation": "Não. Um cartão de quadrado também pode ser listrado, e a regra continua valendo. Ela só diz como são os triângulos."
                     },
                     "representationTools": "math-board"
                   }
@@ -1056,7 +1205,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Logica",
+              "topic": "Lógica",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1092,12 +1241,12 @@
       "key": "mo.arquiteto.dados.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 57",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Um dado que prefere o seis",
+        "description": "Calcular a chance de dois acontecimentos, com e sem devolver.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Calcular a chance de dois acontecimentos, com e sem devolver.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -1112,7 +1261,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA22",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 3 · Grupos e chances. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1161,10 +1323,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 6, 8 e 13. Qual é a mediana?",
+                    "prompt": "Num dado diferente, o 6 sai com chance 1/2. Os outros cinco números têm chances iguais. Qual é a chance de sair o 1?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Todas as chances juntas dão 1. Quanto sobra para os outros cinco?",
+                      "Sobra 1/2 para repartir em 5 partes iguais."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1172,10 +1334,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 0.1,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Os valores estão em ordem; a mediana é o central."
+                      "misreads": [
+                        {
+                          "value": 0.16666666666666666,
+                          "feedback": "Isso é do dado comum. Aqui o 6 sai mais."
+                        },
+                        {
+                          "value": 0.5,
+                          "feedback": "Essa é a chance do 6."
+                        },
+                        {
+                          "value": 0.08333333333333333,
+                          "feedback": "São 5 números que repartem a metade, e não 6."
+                        },
+                        {
+                          "value": 0.2,
+                          "feedback": "Você repartiu 1 inteiro. Sobra só a metade."
+                        }
+                      ],
+                      "explanation": "1 − 1/2 = 1/2. Repartindo em 5: 1/2 ÷ 5 = 1/10."
                     },
                     "representationTools": "math-board"
                   }
@@ -1209,7 +1388,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1245,12 +1424,12 @@
       "key": "mo.arquiteto.dados.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 58",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Três moedas, duas caras",
+        "description": "Calcular a chance de dois acontecimentos, com e sem devolver.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Calcular a chance de dois acontecimentos, com e sem devolver.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -1265,7 +1444,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA22",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 3 · Grupos e chances. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1314,10 +1506,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 2, 4 e 9. Qual é a mediana?",
+                    "prompt": "Você joga três moedas. Qual é a chance de saírem exatamente duas caras?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "São 2 × 2 × 2 = 8 resultados. Quais têm duas caras?",
+                      "A coroa pode estar na 1ª, na 2ª ou na 3ª moeda."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1325,10 +1517,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 0.375,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Os valores estão em ordem; a mediana é o central."
+                      "misreads": [
+                        {
+                          "value": 0.25,
+                          "feedback": "A coroa pode estar em 3 lugares diferentes."
+                        },
+                        {
+                          "value": 0.5,
+                          "feedback": "Você contou também três caras. São exatamente duas."
+                        },
+                        {
+                          "value": 0.125,
+                          "feedback": "A coroa pode estar em 3 lugares diferentes."
+                        },
+                        {
+                          "value": 0.6666666666666666,
+                          "feedback": "São 8 resultados. Conte os que têm duas caras."
+                        }
+                      ],
+                      "explanation": "São 8 resultados. Com duas caras: CCK, CKC e KCC. A chance é 3/8."
                     },
                     "representationTools": "math-board"
                   }
@@ -1362,7 +1571,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1398,12 +1607,12 @@
       "key": "mo.arquiteto.dados.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 59",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Quando a primeira não interfere",
+        "description": "Calcular a chance de dois acontecimentos, com e sem devolver.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Calcular a chance de dois acontecimentos, com e sem devolver.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -1418,7 +1627,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA22",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 3 · Grupos e chances. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1467,21 +1689,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 3, 5 e 10. Qual é a mediana?",
+                    "prompt": "Em qual destes casos a segunda tirada não depende da primeira?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A segunda depende da primeira quando o saco muda.",
+                      "Em qual caso o saco volta a ser igual?"
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-f606e4ee141eb5207cbb05c9",
+                          "label": "Tirar uma ficha, guardar e tirar outra"
+                        },
+                        {
+                          "id": "opcao-af006eddd067810d77c0c497",
+                          "label": "Tirar duas fichas de uma vez"
+                        },
+                        {
+                          "id": "opcao-86dd8303b79062e80ed25612",
+                          "label": "Tirar uma ficha, devolver e tirar outra"
+                        },
+                        {
+                          "id": "opcao-1fc5207ef3ccf07689efcb32",
+                          "label": "Comer uma bala do saco e pegar outra"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 5.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Os valores estão em ordem; a mediana é o central."
+                      "answerId": "opcao-86dd8303b79062e80ed25612",
+                      "feedbackByChoiceId": {
+                        "opcao-f606e4ee141eb5207cbb05c9": "Falta uma ficha no saco. A chance muda.",
+                        "opcao-af006eddd067810d77c0c497": "É como tirar a segunda sem devolver a primeira.",
+                        "opcao-1fc5207ef3ccf07689efcb32": "Falta uma bala no saco. A chance muda."
+                      },
+                      "explanation": "Quando a ficha volta, o saco fica igual ao do começo. A segunda chance não muda: as tiradas são independentes."
                     },
                     "representationTools": "math-board"
                   }
@@ -1515,7 +1756,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1551,12 +1792,12 @@
       "key": "mo.arquiteto.dados.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 60",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Duzentos giros da roleta",
+        "description": "Calcular a chance de dois acontecimentos, com e sem devolver.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Calcular a chance de dois acontecimentos, com e sem devolver.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -1571,7 +1812,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA22",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 3 · Grupos e chances. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1620,10 +1874,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 4, 6 e 11. Qual é a mediana?",
+                    "prompt": "Uma roleta tem 4 partes iguais, e uma é azul. Em 200 giros, quantas vezes você espera que ela pare no azul?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Qual é a chance de azul em um giro?",
+                      "É 1 em cada 4 giros. Quantos grupos de 4 há em 200?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1631,10 +1885,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 50,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Os valores estão em ordem; a mediana é o central."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 são as partes da roleta."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "Seria 100 se o azul fosse a metade."
+                        },
+                        {
+                          "value": 800,
+                          "feedback": "Você multiplicou por 4. O azul sai em 1 de cada 4."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 é um quarto de 100. São 200 giros."
+                        }
+                      ],
+                      "explanation": "A chance é 1/4. Um quarto de 200 é 50. Na prática sai perto de 50, e não sempre 50."
                     },
                     "representationTools": "math-board"
                   }
@@ -1668,7 +1939,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1704,12 +1975,12 @@
       "key": "mo.arquiteto.espacial.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 61",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "title": "Por dentro da barraca",
+        "description": "Achar o volume de prismas, cilindros e pirâmides, e passar para litros.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Achar o volume de prismas, cilindros e pirâmides, e passar para litros.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -1724,7 +1995,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 25 · Oficina espacial. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1773,10 +2063,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pirâmide tem área da base 72 e altura 2. Qual é seu volume?",
+                    "prompt": "Uma barraca é um prisma. A frente é um triângulo com 2 m de base e 1,5 m de altura. Ela tem 3 m de comprimento. Quantos m³ cabem nela?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Qual é a área do triângulo da frente?",
+                      "2 × 1,5 ÷ 2 = 1,5 m². Multiplique pelo comprimento."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1784,10 +2074,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 48.0,
+                      "value": 4.5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=Ab×h/3=72×2/3=48."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 é o bloco inteiro. A frente é um triângulo: a metade."
+                        },
+                        {
+                          "value": 1.5,
+                          "feedback": "1,5 é a área da frente. Falta o comprimento."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "2 × 1,5 é o retângulo. Falta a metade e o comprimento."
+                        },
+                        {
+                          "value": 6.5,
+                          "feedback": "Você somou as medidas. Multiplique."
+                        }
+                      ],
+                      "explanation": "O triângulo tem 1,5 m². O volume é 1,5 × 3 = 4,5 m³."
                     },
                     "representationTools": "math-board"
                   }
@@ -1821,7 +2128,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1857,12 +2164,12 @@
       "key": "mo.arquiteto.espacial.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 62",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "title": "Quanto cabe nessa lata?",
+        "description": "Achar o volume de prismas, cilindros e pirâmides, e passar para litros.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Achar o volume de prismas, cilindros e pirâmides, e passar para litros.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -1877,7 +2184,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 25 · Oficina espacial. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1926,10 +2252,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pirâmide tem área da base 30 e altura 2. Qual é seu volume?",
+                    "prompt": "Uma lata é um cilindro. O fundo tem 50 cm² e a altura é 12 cm. Quantos litros cabem nela?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos cm³ cabem? Área do fundo vezes altura.",
+                      "São 600 cm³. Um litro tem 1.000 cm³."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1937,10 +2263,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 20.0,
+                      "value": 0.6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=Ab×h/3=30×2/3=20."
+                      "misreads": [
+                        {
+                          "value": 600,
+                          "feedback": "600 são os centímetros cúbicos. Falta passar para litros."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Um litro tem 1.000 cm³, e não 100."
+                        },
+                        {
+                          "value": 0.06,
+                          "feedback": "Um litro tem 1.000 cm³, e não 10.000."
+                        },
+                        {
+                          "value": 0.2,
+                          "feedback": "Um terço é da pirâmide e do cone. A lata é reta."
+                        }
+                      ],
+                      "explanation": "50 × 12 = 600 cm³. Como 1 litro são 1.000 cm³, cabe 0,6 litro."
                     },
                     "representationTools": "math-board"
                   }
@@ -1974,7 +2317,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2010,12 +2353,12 @@
       "key": "mo.arquiteto.espacial.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 63",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "title": "Caixa-d’água cheia até a boca",
+        "description": "Achar o volume de prismas, cilindros e pirâmides, e passar para litros.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Achar o volume de prismas, cilindros e pirâmides, e passar para litros.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2030,7 +2373,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 25 · Oficina espacial. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2079,10 +2441,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pirâmide tem área da base 54 e altura 2. Qual é seu volume?",
+                    "prompt": "Uma caixa-d’água mede 2 m por 1 m por 1 m. Quantos litros cabem nela?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos metros cúbicos ela tem?",
+                      "2 × 1 × 1 = 2 m³. Cada m³ tem 1.000 litros."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2090,10 +2452,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 36.0,
+                      "value": 2000,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=Ab×h/3=54×2/3=36."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "2 são os metros cúbicos. Falta passar para litros."
+                        },
+                        {
+                          "value": 200,
+                          "feedback": "1 m³ tem 1.000 litros, e não 100."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "1 m³ tem 1.000 litros, e não 10."
+                        },
+                        {
+                          "value": 4000,
+                          "feedback": "Você somou as medidas. Multiplique: 2 × 1 × 1."
+                        }
+                      ],
+                      "explanation": "2 × 1 × 1 = 2 m³. 2 × 1.000 = 2.000 litros."
                     },
                     "representationTools": "math-board"
                   }
@@ -2127,7 +2506,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2163,12 +2542,12 @@
       "key": "mo.arquiteto.espacial.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 64",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "title": "Pirâmide com a base do prisma",
+        "description": "Achar o volume de prismas, cilindros e pirâmides, e passar para litros.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Achar o volume de prismas, cilindros e pirâmides, e passar para litros.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2183,7 +2562,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 25 · Oficina espacial. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2232,10 +2630,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pirâmide tem área da base 36 e altura 2. Qual é seu volume?",
+                    "prompt": "Um prisma tem 60 cm³. Uma pirâmide tem a mesma base e a mesma altura dele. Qual é o volume da pirâmide, em cm³?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantas pirâmides enchem o prisma?",
+                      "São 3 pirâmides iguais. Divida 60 por 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2243,10 +2641,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 24.0,
+                      "value": 20,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=Ab×h/3=36×2/3=24."
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "A metade vale para o triângulo no plano. No espaço são 3 pirâmides."
+                        },
+                        {
+                          "value": 180,
+                          "feedback": "A pirâmide cabe dentro do prisma. Divida por 3."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "60 é o prisma. A pirâmide é mais fina em cima."
+                        }
+                      ],
+                      "explanation": "Três pirâmides iguais enchem o prisma. 60 ÷ 3 = 20 cm³."
                     },
                     "representationTools": "math-board"
                   }
@@ -2280,7 +2691,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2316,8 +2727,8 @@
       "key": "mo.arquiteto.sistemas.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 65",
-        "description": "Resolver, conferir e explicar uma relação de sistemas.",
+        "title": "Duas compras de ingresso",
+        "description": "Sistemas de equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2385,10 +2796,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois ingressos inteiros e um reduzido custam 26. Um inteiro e um reduzido custam 16. Quanto custa o inteiro?",
+                    "prompt": "Dois ingressos inteiros e uma meia-entrada custam R$ 25. Um inteiro e uma meia-entrada custam R$ 15. Quanto custa o inteiro?",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O que mudou de uma compra para a outra?",
+                      "A primeira compra tem um inteiro a mais. Quanto ela custa a mais: 25 − 15?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2398,8 +2809,29 @@
                     "solution": {
                       "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Subtraia as duas relações: resta um ingresso inteiro, de valor 10."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "R$ 5 é a meia-entrada. A pergunta pede o inteiro."
+                        },
+                        {
+                          "value": 7.5,
+                          "feedback": "Você dividiu 15 ao meio. Os dois ingressos têm preços diferentes."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "Você somou as compras. Tire uma da outra."
+                        },
+                        {
+                          "value": 8.3333,
+                          "feedback": "Você dividiu 25 por 3. Os ingressos têm preços diferentes."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "R$ 15 é um inteiro e uma meia juntos."
+                        }
+                      ],
+                      "explanation": "A primeira compra tem um inteiro a mais: 25 − 15 = R$ 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -2433,7 +2865,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2469,12 +2901,12 @@
       "key": "mo.arquiteto.sistemas.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 66",
-        "description": "Resolver, conferir e explicar uma relação de sistemas.",
+        "title": "Oito peças por 19 reais",
+        "description": "Escrever e resolver um sistema de duas equações.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Escrever e resolver um sistema de duas equações.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2489,7 +2921,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 17 · Duas condições. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2538,10 +2983,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois ingressos inteiros e um reduzido custam 16. Um inteiro e um reduzido custam 9. Quanto custa o inteiro?",
+                    "prompt": "Cada caneta custa R$ 2 e cada lápis, R$ 3. Helena comprou 8 peças e gastou R$ 19. Quantos lápis ela comprou?",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "E se fossem 8 canetas? Quanto ela gastaria?",
+                      "Gastaria R$ 16. Cada lápis no lugar de uma caneta soma R$ 1."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2549,10 +2994,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Subtraia as duas relações: resta um ingresso inteiro, de valor 7."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 são as canetas."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 lápis e 2 canetas dão R$ 22."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 lápis e 4 canetas dão R$ 20."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 são as peças ao todo."
+                        }
+                      ],
+                      "explanation": "8 canetas custam R$ 16. Faltam R$ 3, e cada lápis soma R$ 1: são 3 lápis e 5 canetas."
                     },
                     "representationTools": "math-board"
                   }
@@ -2586,7 +3048,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2622,12 +3084,12 @@
       "key": "mo.arquiteto.sistemas.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 67",
-        "description": "Resolver, conferir e explicar uma relação de sistemas.",
+        "title": "Um sistema, quantas saídas?",
+        "description": "Escrever e resolver um sistema de duas equações.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Escrever e resolver um sistema de duas equações.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2642,7 +3104,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 17 · Duas condições. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2691,21 +3166,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois ingressos inteiros e um reduzido custam 21. Um inteiro e um reduzido custam 12. Quanto custa o inteiro?",
+                    "prompt": "x + y = 8 e 2x + 2y = 16. Quantos pares (x, y) resolvem as duas?",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Divida a segunda equação por 2. O que aparece?",
+                      "As duas viram a mesma: x + y = 8."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-10760f89bda87bc38f29f70f",
+                          "label": "Nenhum"
+                        },
+                        {
+                          "id": "opcao-0354a96a222c6c2e4b51e943",
+                          "label": "Só um"
+                        },
+                        {
+                          "id": "opcao-d36774cd043ae9e2035e0964",
+                          "label": "Só dois"
+                        },
+                        {
+                          "id": "opcao-600c46621ec3465279b46e73",
+                          "label": "Infinitos pares"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 9.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Subtraia as duas relações: resta um ingresso inteiro, de valor 9."
+                      "answerId": "opcao-600c46621ec3465279b46e73",
+                      "feedbackByChoiceId": {
+                        "opcao-10760f89bda87bc38f29f70f": "Teste x = 5 e y = 3 nas duas.",
+                        "opcao-0354a96a222c6c2e4b51e943": "x = 5 e y = 3 serve, mas x = 4 e y = 4 também.",
+                        "opcao-d36774cd043ae9e2035e0964": "Teste números com vírgula, como 2,5 e 5,5."
+                      },
+                      "explanation": "A segunda é o dobro da primeira. As duas dizem a mesma coisa, então servem todos os pares que somam 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -2739,7 +3233,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2775,12 +3269,12 @@
       "key": "mo.arquiteto.sistemas.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 68",
-        "description": "Resolver, conferir e explicar uma relação de sistemas.",
+        "title": "Barco contra a correnteza",
+        "description": "Escrever e resolver um sistema de duas equações.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Escrever e resolver um sistema de duas equações.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2795,7 +3289,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 17 · Duas condições. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2844,10 +3351,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois ingressos inteiros e um reduzido custam 18. Um inteiro e um reduzido custam 11. Quanto custa o inteiro?",
+                    "prompt": "Um barco anda 18 km/h a favor da correnteza e 12 km/h contra ela. Qual é a velocidade da correnteza, em km/h?",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A favor, ela soma. Contra, ela tira: b + c = 18 e b − c = 12.",
+                      "Some as duas: 2b = 30. Quanto vale b?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2855,10 +3362,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Subtraia as duas relações: resta um ingresso inteiro, de valor 7."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é a diferença entre as duas. A correnteza conta duas vezes: soma e tira."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 é a velocidade do barco sozinho."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "30 é o dobro da velocidade do barco."
+                        }
+                      ],
+                      "explanation": "2b = 30, então o barco faz 15 km/h. 15 + c = 18, e c = 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -2892,7 +3412,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2928,8 +3448,8 @@
       "key": "mo.arquiteto.algoritmos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 69",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "title": "Rodar a máquina ao contrário",
+        "description": "Passos e máquinas de calcular: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2997,10 +3517,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra e depois soma 4. Sua saída foi 16. Qual era a entrada?",
+                    "prompt": "Uma máquina dobra o número e depois soma 4. Saiu 16. Que número entrou?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Volte do fim para o começo. O que desfaz “somar 4”?",
+                      "16 − 4 = 12. Agora desfaça o dobro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3010,8 +3530,33 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Desfaça na ordem inversa: (16−4)/2=6."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 é depois de tirar 4. Falta desfazer o dobro."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Você fez o caminho da ida. Aqui é preciso voltar."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Você dividiu antes de tirar. O último passo da máquina é o primeiro a desfazer."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você somou 4. Para desfazer “somar 4”, tire 4."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Você dobrou. Para desfazer o dobro, divida por 2."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você só desfez o dobro. Falta desfazer o “somar 4”."
+                        }
+                      ],
+                      "explanation": "De trás para a frente: 16 − 4 = 12 e 12 ÷ 2 = 6. Confere: 6 × 2 + 4 = 16."
                     },
                     "representationTools": "math-board"
                   }
@@ -3045,7 +3590,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3081,12 +3626,12 @@
       "key": "mo.arquiteto.algoritmos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 70",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "title": "Quem foi triplicado?",
+        "description": "Seguir uma regra passo a passo e voltar do resultado para o começo.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Seguir uma regra passo a passo e voltar do resultado para o começo.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3101,7 +3646,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 9 · Máquinas e sequências. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3150,10 +3708,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra e depois soma 5. Sua saída foi 9. Qual era a entrada?",
+                    "prompt": "Uma máquina triplica o número e depois tira 4. Saiu 11. Que número entrou?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Desfaça de trás para a frente. Qual foi a última conta?",
+                      "A última foi tirar 4: 11 + 4 = 15. Agora desfaça o triplo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3161,10 +3719,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Desfaça na ordem inversa: (9−5)/2=2."
+                      "misreads": [
+                        {
+                          "value": 29,
+                          "feedback": "Você fez a máquina para a frente. Volte do 11."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Falta desfazer o triplo."
+                        },
+                        {
+                          "value": 2.3333333333333335,
+                          "feedback": "Para desfazer o “tira 4”, some 4."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Primeiro desfaça o “tira 4”. Depois divida por 3."
+                        }
+                      ],
+                      "explanation": "11 + 4 = 15. 15 ÷ 3 = 5. Confira: 3 × 5 − 4 = 11."
                     },
                     "representationTools": "math-board"
                   }
@@ -3198,7 +3773,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3234,12 +3809,12 @@
       "key": "mo.arquiteto.algoritmos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 71",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "title": "Somou cinco e saiu três",
+        "description": "Seguir uma regra passo a passo e voltar do resultado para o começo.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Seguir uma regra passo a passo e voltar do resultado para o começo.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3254,7 +3829,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 9 · Máquinas e sequências. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3303,10 +3891,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra e depois soma 6. Sua saída foi 12. Qual era a entrada?",
+                    "prompt": "Uma máquina divide o número por 2 e depois soma 5. Saiu 3. Que número entrou?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Desfaça de trás para a frente. Qual foi a última conta?",
+                      "A última foi somar 5: 3 − 5 = −2. Agora desfaça a metade."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3314,10 +3902,35 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": -4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Desfaça na ordem inversa: (12−6)/2=3."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "Com 4, sai 7. Falta o sinal."
+                        },
+                        {
+                          "value": -2,
+                          "feedback": "−2 é antes do “soma 5”. Falta desfazer a metade."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Para desfazer o “soma 5”, tire 5."
+                        },
+                        {
+                          "value": 6.5,
+                          "feedback": "Você fez a máquina para a frente. Volte do 3."
+                        },
+                        {
+                          "value": -1,
+                          "feedback": "Para desfazer a metade, dobre."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Primeiro tire 5 do 3. Depois dobre."
+                        }
+                      ],
+                      "explanation": "3 − 5 = −2. −2 × 2 = −4. Confira: −4 ÷ 2 + 5 = 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -3351,7 +3964,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3387,12 +4000,12 @@
       "key": "mo.arquiteto.algoritmos.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 72",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "title": "Procura-se o 62 na sequência",
+        "description": "Seguir uma regra passo a passo e voltar do resultado para o começo.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Seguir uma regra passo a passo e voltar do resultado para o começo.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3407,7 +4020,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 9 · Máquinas e sequências. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3456,10 +4082,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra e depois soma 3. Sua saída foi 11. Qual era a entrada?",
+                    "prompt": "A sequência 5, 8, 11, 14… aumenta sempre de 3 em 3. Em que lugar está o 62?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto falta do 5 até o 62?",
+                      "Faltam 57. Quantos saltos de 3 são? E o 5 já ocupa o 1º lugar."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3467,10 +4093,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 20,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Desfaça na ordem inversa: (11−3)/2=4."
+                      "misreads": [
+                        {
+                          "value": 19,
+                          "feedback": "19 são os saltos. O 5 já ocupa o 1º lugar."
+                        },
+                        {
+                          "value": 57,
+                          "feedback": "57 é a distância do 5 ao 62. Falta dividir por 3."
+                        },
+                        {
+                          "value": 21,
+                          "feedback": "No 21º lugar está o 65."
+                        },
+                        {
+                          "value": 188,
+                          "feedback": "Esse é o número que está no lugar 62."
+                        }
+                      ],
+                      "explanation": "62 − 5 = 57, e 57 ÷ 3 = 19 saltos. O 5 é o 1º, então o 62 é o 20º."
                     },
                     "representationTools": "math-board"
                   }
@@ -3504,7 +4147,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3540,12 +4183,12 @@
       "key": "mo.arquiteto.quadrados-magicos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 73",
-        "description": "Resolver, conferir e explicar uma relação de quadrados magicos.",
+        "title": "Vinte ímpares empilhados",
+        "description": "Seguir uma regra passo a passo e voltar do resultado para o começo.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Seguir uma regra passo a passo e voltar do resultado para o começo.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3560,7 +4203,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 9 · Máquinas e sequências. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3609,10 +4265,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Usando os números de 1 a 9 uma vez em um quadrado mágico 3×3, qual é a soma de cada linha?",
+                    "prompt": "Quanto dá 1 + 3 + 5 + … + 39, a soma dos 20 primeiros números ímpares?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some só o começo: 1, 1 + 3, 1 + 3 + 5… Que números aparecem?",
+                      "1, 4, 9, 16: com 4 ímpares dá 4 × 4. E com 20?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3620,10 +4276,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 400,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma de todos é 45; as três linhas têm a mesma soma: 45/3=15."
+                      "misreads": [
+                        {
+                          "value": 1521,
+                          "feedback": "39 é o último número. São 20 parcelas, e não 39."
+                        },
+                        {
+                          "value": 210,
+                          "feedback": "210 é 1 + 2 + 3 + … + 20. Aqui são só os ímpares."
+                        },
+                        {
+                          "value": 380,
+                          "feedback": "São 20 × 20. Você fez 20 × 19."
+                        },
+                        {
+                          "value": 780,
+                          "feedback": "Junte as pontas: são 10 duplas de 40, e não 20."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "40 é a soma de uma dupla: 1 + 39. São 10 duplas."
+                        }
+                      ],
+                      "explanation": "As somas são 1, 4, 9, 16…: o número de parcelas vezes ele mesmo. Com 20 ímpares, 20 × 20 = 400."
                     },
                     "representationTools": "math-board"
                   }
@@ -3657,7 +4334,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Quadrados magicos",
+              "topic": "Quadrados mágicos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3693,12 +4370,12 @@
       "key": "mo.arquiteto.poligonos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 74",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "title": "Entre duas ruas paralelas",
+        "description": "Achar ângulos com ruas paralelas, triângulos e círculos.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Achar ângulos com ruas paralelas, triângulos e círculos.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3713,7 +4390,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 24 · Ângulos e setores. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3762,10 +4452,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a soma dos ângulos internos de um polígono convexo com 9 lados?",
+                    "prompt": "Duas ruas são paralelas, e uma avenida cruza as duas. Entre as ruas, um ângulo mede 65°. Quanto mede o outro, do mesmo lado da avenida?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Gire a avenida e compare os dois ângulos. Quanto dá a soma?",
+                      "Do mesmo lado, entre as paralelas, os dois somam 180°."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3773,10 +4463,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1260.0,
+                      "value": 115,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São 7 triângulos de 180°: 1260°."
+                      "misreads": [
+                        {
+                          "value": 65,
+                          "feedback": "65° seria o ângulo do outro lado da avenida."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Os dois somam 180°, e não 90°."
+                        },
+                        {
+                          "value": 295,
+                          "feedback": "Os dois somam 180°, e não 360°."
+                        }
+                      ],
+                      "explanation": "Entre as paralelas, do mesmo lado da avenida, os dois somam 180°. 180 − 65 = 115°."
                     },
                     "representationTools": "math-board"
                   }
@@ -3810,7 +4513,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3846,12 +4549,12 @@
       "key": "mo.arquiteto.poligonos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 75",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "title": "Visto do centro e da borda",
+        "description": "Achar ângulos com ruas paralelas, triângulos e círculos.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Achar ângulos com ruas paralelas, triângulos e círculos.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3866,7 +4569,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 24 · Ângulos e setores. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3915,10 +4631,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a soma dos ângulos internos de um polígono convexo com 5 lados?",
+                    "prompt": "Num círculo, o ângulo do centro mede 80°. O ponto P fica na borda e olha para o mesmo arco. Quanto mede o ângulo em P?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ligue P ao centro. Aparecem dois triângulos com lados iguais.",
+                      "O ângulo do centro é o dobro do ângulo da borda."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3926,10 +4642,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 540.0,
+                      "value": 40,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São 3 triângulos de 180°: 540°."
+                      "misreads": [
+                        {
+                          "value": 80,
+                          "feedback": "80° é o do centro. P está mais longe do arco."
+                        },
+                        {
+                          "value": 160,
+                          "feedback": "O do centro é que é o dobro."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "Eles não somam 180°. Compare com o centro."
+                        }
+                      ],
+                      "explanation": "O ângulo na borda é a metade do ângulo do centro: 80 ÷ 2 = 40°. Vale para P em qualquer lugar desse arco."
                     },
                     "representationTools": "math-board"
                   }
@@ -3963,7 +4692,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3999,12 +4728,12 @@
       "key": "mo.arquiteto.poligonos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 76",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "title": "Isósceles de ponta fina",
+        "description": "Achar ângulos com ruas paralelas, triângulos e círculos.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Achar ângulos com ruas paralelas, triângulos e círculos.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4019,7 +4748,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 24 · Ângulos e setores. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4068,10 +4810,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a soma dos ângulos internos de um polígono convexo com 6 lados?",
+                    "prompt": "Um triângulo isósceles tem dois lados iguais. O ângulo entre eles mede 40°. Quanto mede cada um dos outros dois?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Os três ângulos somam 180°. Quanto sobra para os outros dois?",
+                      "Sobram 140°. Os dois são iguais."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4079,10 +4821,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 720.0,
+                      "value": 70,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São 4 triângulos de 180°: 720°."
+                      "misreads": [
+                        {
+                          "value": 140,
+                          "feedback": "140° são os dois juntos."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "40° é o ângulo entre os lados iguais. Os outros dois é que são iguais."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "A soma é 180°, e não 90°."
+                        },
+                        {
+                          "value": 160,
+                          "feedback": "A soma é 180°, e não 360°."
+                        }
+                      ],
+                      "explanation": "180 − 40 = 140. Os outros dois são iguais: 140 ÷ 2 = 70°."
                     },
                     "representationTools": "math-board"
                   }
@@ -4116,7 +4875,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4152,12 +4911,12 @@
       "key": "mo.arquiteto.poligonos.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 77",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "title": "De borda a borda pelo centro",
+        "description": "Achar ângulos com ruas paralelas, triângulos e círculos.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Achar ângulos com ruas paralelas, triângulos e círculos.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4172,7 +4931,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 24 · Ângulos e setores. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4221,10 +4993,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a soma dos ângulos internos de um polígono convexo com 7 lados?",
+                    "prompt": "A linha azul passa pelo centro do círculo e vai de borda a borda. O ponto P fica na borda. Quanto mede o ângulo em P?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "No centro, a linha reta faz um ângulo de 180°.",
+                      "O ângulo da borda é a metade do ângulo do centro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4232,10 +5004,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 900.0,
+                      "value": 90,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São 5 triângulos de 180°: 900°."
+                      "misreads": [
+                        {
+                          "value": 180,
+                          "feedback": "180° é o do centro. Na borda é a metade."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "Metade de 180° é 90°."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "O triângulo não tem três lados iguais. Use o ângulo do centro."
+                        }
+                      ],
+                      "explanation": "No centro são 180°. Na borda é a metade: 90°. Todo triângulo assim tem um canto reto."
                     },
                     "representationTools": "math-board"
                   }
@@ -4269,7 +5054,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4305,12 +5090,12 @@
       "key": "mo.arquiteto.decimal.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 78",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "title": "Um segundo de luz",
+        "description": "Ler números muito grandes e muito pequenos, dízimas, raízes e potências.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Ler números muito grandes e muito pequenos, dízimas, raízes e potências.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4325,7 +5110,38 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA02",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 8 · Cálculo por partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4374,10 +5190,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 6, 7.",
+                    "prompt": "A luz anda cerca de 300.000 km em um segundo. Isso é 3 × 10 elevado a que número?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantas casas o 3 anda para virar 300.000?",
+                      "300.000 é 3 × 100.000. Quantos zeros tem o 100.000?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4385,10 +5201,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 760.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A maior ordem recebe 7, depois 6; zero fica na unidade."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 são os algarismos. Conte só os zeros."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 × 10³ é só 3.000."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "3 × 10⁴ é 30.000."
+                        },
+                        {
+                          "value": 100000,
+                          "feedback": "Esse é o valor de 10⁵. A pergunta é o número do alto."
+                        }
+                      ],
+                      "explanation": "100.000 tem 5 zeros: é 10⁵. Então 300.000 = 3 × 10⁵."
                     },
                     "representationTools": "math-board"
                   }
@@ -4422,7 +5255,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4458,12 +5291,12 @@
       "key": "mo.arquiteto.decimal.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 79",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "title": "Um 1 bem longe da vírgula",
+        "description": "Ler números muito grandes e muito pequenos, dízimas, raízes e potências.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Ler números muito grandes e muito pequenos, dízimas, raízes e potências.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4478,7 +5311,38 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA02",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 8 · Cálculo por partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4527,10 +5391,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 2, 3.",
+                    "prompt": "0,0000001 é 10 elevado a que número?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantas casas há depois da vírgula?",
+                      "São 7 casas. O número é menor que 1. Que sinal leva o número do alto?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4538,10 +5402,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 320.0,
+                      "value": -7,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A maior ordem recebe 3, depois 2; zero fica na unidade."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "10⁷ é 10.000.000. O número é menor que 1: falta o sinal."
+                        },
+                        {
+                          "value": -6,
+                          "feedback": "São 6 zeros depois da vírgula, mas 7 casas com o 1."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "São 7 casas depois da vírgula, e falta o sinal."
+                        },
+                        {
+                          "value": -8,
+                          "feedback": "Depois da vírgula são 7 casas. O zero antes dela não conta."
+                        }
+                      ],
+                      "explanation": "0,0000001 é 1 dividido por 10.000.000, que é 10⁷. Por isso é 10⁻⁷."
                     },
                     "representationTools": "math-board"
                   }
@@ -4575,7 +5456,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4611,12 +5492,12 @@
       "key": "mo.arquiteto.decimal.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 80",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "title": "Quatro sem fim",
+        "description": "Ler números muito grandes e muito pequenos, dízimas, raízes e potências.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Ler números muito grandes e muito pequenos, dízimas, raízes e potências.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4631,7 +5512,38 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA02",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 8 · Cálculo por partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4680,10 +5592,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 3, 4.",
+                    "prompt": "Que fração é igual a 0,444…, com o 4 sem fim?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Chame o número de x. Quanto dá 10x?",
+                      "10x = 4,444… Tire x dos dois lados. O que sobra?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4691,10 +5603,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 430.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A maior ordem recebe 4, depois 3; zero fica na unidade."
+                      "value": 0.4444444444444444,
+                      "tolerance": 1e-9,
+                      "misreads": [
+                        {
+                          "value": 0.4,
+                          "feedback": "2/5 é 0,4 e acaba. Este não acaba."
+                        },
+                        {
+                          "value": 0.44,
+                          "feedback": "44/100 é 0,44 e acaba."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é o que sobra de 10x − x. Falta dividir por 9."
+                        },
+                        {
+                          "value": 2.25,
+                          "feedback": "Você trocou os dois números de lugar. 9/4 passa de 2."
+                        }
+                      ],
+                      "explanation": "10x − x = 4,444… − 0,444… = 4. Então 9x = 4, e x = 4/9."
                     },
                     "representationTools": "math-board"
                   }
@@ -4728,7 +5657,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4764,12 +5693,12 @@
       "key": "mo.arquiteto.decimal.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 81",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "title": "Vinte e sete sem parar",
+        "description": "Ler números muito grandes e muito pequenos, dízimas, raízes e potências.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Ler números muito grandes e muito pequenos, dízimas, raízes e potências.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4784,7 +5713,38 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA02",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 8 · Cálculo por partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4833,10 +5793,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 4, 5.",
+                    "prompt": "Que fração é igual a 0,272727…, com o 27 sem fim?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Repetem dois algarismos. Quanto dá 100x?",
+                      "100x = 27,2727… Tire x. O que sobra?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4844,10 +5804,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 540.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A maior ordem recebe 5, depois 4; zero fica na unidade."
+                      "value": 0.2727272727272727,
+                      "tolerance": 1e-9,
+                      "misreads": [
+                        {
+                          "value": 0.27,
+                          "feedback": "27/100 é 0,27 e acaba."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "27 é o que sobra de 100x − x. Falta dividir por 99."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "100x − x são 99x, e não 9x."
+                        },
+                        {
+                          "value": 0.3,
+                          "feedback": "100x − x são 99x, e não 90x."
+                        },
+                        {
+                          "value": 0.2222222222222222,
+                          "feedback": "2/9 é 0,222… Aqui repete o 27."
+                        }
+                      ],
+                      "explanation": "100x − x = 27. Então 99x = 27, e x = 27/99, que é igual a 3/11."
                     },
                     "representationTools": "math-board"
                   }
@@ -4881,7 +5862,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4917,12 +5898,12 @@
       "key": "mo.arquiteto.igualdade.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 82",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "title": "Sabendo o y, achar o x",
+        "description": "Ligar a fórmula, os pontos e o gráfico de uma função.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Ligar a fórmula, os pontos e o gráfico de uma função.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4937,7 +5918,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 10 · Potências e expressões. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4986,21 +5980,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas peças iguais e mais 6 unidades somam 14. Quanto vale cada peça?",
-                    "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Na função y = 3x − 2, para qual x o y vale 13?",
+                    "hints": ["Troque o y por 13: 13 = 3x − 2.", "Some 2 dos dois lados: 15 = 3x."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Retire 6: sobram 8; divida por duas peças: 4."
+                      "misreads": [
+                        {
+                          "value": 37,
+                          "feedback": "Você pôs 13 no lugar do x. O 13 é o y."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 é o valor de 3x. Falta dividir por 3."
+                        },
+                        {
+                          "value": 3.6666666666666665,
+                          "feedback": "Para desfazer o −2, some 2."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 é o y. A pergunta é o x."
+                        }
+                      ],
+                      "explanation": "13 = 3x − 2. Somando 2: 15 = 3x. Então x = 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -5034,7 +6042,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5070,12 +6078,12 @@
       "key": "mo.arquiteto.igualdade.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 83",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "title": "Dois pontos e a fórmula",
+        "description": "Ligar a fórmula, os pontos e o gráfico de uma função.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Ligar a fórmula, os pontos e o gráfico de uma função.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -5090,7 +6098,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 10 · Potências e expressões. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5139,21 +6160,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas peças iguais e mais 2 unidades somam 12. Quanto vale cada peça?",
+                    "prompt": "Uma reta passa por (0, 4) e (2, 10). Qual é a fórmula dela?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quando x = 0, quanto vale y?",
+                      "De x = 0 a x = 2, o y sobe 6. Quanto sobe a cada 1?"
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-18b1d311b354840a37322c9b",
+                          "label": "y = 4x + 3"
+                        },
+                        {
+                          "id": "opcao-e365d8d78c42eccd8c588ef6",
+                          "label": "y = 6x + 4"
+                        },
+                        {
+                          "id": "opcao-c74a27853d3981f736a65854",
+                          "label": "y = 3x + 4"
+                        },
+                        {
+                          "id": "opcao-f703cf7327a3d836617521eb",
+                          "label": "y = 2x + 10"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 5.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Retire 2: sobram 10; divida por duas peças: 5."
+                      "answerId": "opcao-c74a27853d3981f736a65854",
+                      "feedbackByChoiceId": {
+                        "opcao-18b1d311b354840a37322c9b": "Com x = 0, essa dá 3. Precisa dar 4.",
+                        "opcao-e365d8d78c42eccd8c588ef6": "O 6 é a subida em 2 casas. Em cada casa são 3.",
+                        "opcao-f703cf7327a3d836617521eb": "Com x = 0, essa dá 10. Precisa dar 4."
+                      },
+                      "explanation": "Com x = 0, y = 4. A cada 1 no x, o y sobe 6 ÷ 2 = 3. Então y = 3x + 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -5187,7 +6227,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5223,12 +6263,12 @@
       "key": "mo.arquiteto.igualdade.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 84",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "title": "Chute para o alto",
+        "description": "Ligar a fórmula, os pontos e o gráfico de uma função.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Ligar a fórmula, os pontos e o gráfico de uma função.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -5243,7 +6283,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 10 · Potências e expressões. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5292,10 +6345,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas peças iguais e mais 3 unidades somam 15. Quanto vale cada peça?",
+                    "prompt": "Uma bola é chutada para cima. Depois de t segundos, a altura é 30t − 5t², em metros. Depois de quantos segundos ela volta ao chão?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "No chão, a altura é 0. Escreva 30t − 5t² = 0.",
+                      "Separe o 5t: 5t(6 − t) = 0. Quando o segundo pedaço dá 0?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5303,10 +6356,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Retire 3: sobram 12; divida por duas peças: 6."
+                      "misreads": [
+                        {
+                          "value": 0,
+                          "feedback": "0 é a hora do chute. A pergunta é a volta."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Em 3 segundos ela está no ponto mais alto."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Em 5 segundos ela ainda está a 25 m."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "30t − 5t² = 0. Divida os dois pedaços por 5t."
+                        }
+                      ],
+                      "explanation": "30t − 5t² = 5t(6 − t). Dá 0 com t = 0, na saída, e com t = 6, na volta."
                     },
                     "representationTools": "math-board"
                   }
@@ -5340,7 +6410,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"

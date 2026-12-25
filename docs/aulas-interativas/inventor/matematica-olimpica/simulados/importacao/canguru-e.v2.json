@@ -8,7 +8,12 @@
     "slug": "avaliacao-canguru-e",
     "title": "Avaliação reservada · Canguru E · 5º–6º anos",
     "description": "Simulado autoral no formato do Canguru E, na linguagem do Inventor: 24 questões em 3 blocos, com figura, plano da prova e leitura pelo Zappy. Os pontos e a regra do Canguru ficam só no relatório do adulto. Não é prova oficial nem tem nota de corte.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Simulado do Canguru E",
+      "invitation": "24 questões, com pausa quando você quiser e a correção no final.",
+      "label": "Simulado · 5º e 6º anos"
+    }
   },
   "activities": [
     {
@@ -69,7 +74,7 @@
           },
           {
             "key": "questao-03",
-            "statement": "Questão 3: Porcentagem de 10% em 10%.",
+            "statement": "Questão 3: Folha dobrada e furada.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -125,7 +130,7 @@
           },
           {
             "key": "questao-10",
-            "statement": "Questão 10: Ângulos do triângulo com dois lados iguais.",
+            "statement": "Questão 10: Encaixar duas peças iguais.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -157,7 +162,7 @@
           },
           {
             "key": "questao-14",
-            "statement": "Questão 14: Média de dois grupos.",
+            "statement": "Questão 14: Robô que repete a lista de ordens.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -173,7 +178,7 @@
           },
           {
             "key": "questao-16",
-            "statement": "Questão 16: Chance com dois dados.",
+            "statement": "Questão 16: O cubo que tomba.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -205,7 +210,7 @@
           },
           {
             "key": "questao-20",
-            "statement": "Questão 20: Quadrado mágico.",
+            "statement": "Questão 20: Descobrir a regra da máquina e voltar.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -229,7 +234,7 @@
           },
           {
             "key": "questao-23",
-            "statement": "Questão 23: Maior área com cerca fixa.",
+            "statement": "Questão 23: A menor diferença com cartões.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -351,7 +356,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-21",
-                  "problemFamilyKey": "simulado-inventor:canguru-e:3pts",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-03:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-e.v2.1"
@@ -367,7 +372,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Léo comprou um caderno de R$ 12,75 e uma caneta de R$ 3,60. Pagou com uma nota de R$ 20. Quanto recebeu de troco?",
+                    "prompt": "Dedé comprou um caderno de R$ 12,75 e uma caneta de R$ 3,60. Pagou com uma nota de R$ 20. Quanto recebeu de troco?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -425,7 +430,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-23",
-                  "problemFamilyKey": "simulado-inventor:canguru-e:3pts",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-06:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-e.v2.2"
@@ -441,30 +446,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma escola tem 240 alunos, e 35% deles vão a pé para a aula. Quantos alunos vão a pé?",
+                    "prompt": "Uma folha foi dobrada ao meio duas vezes. Depois, a folha dobrada levou 2 furos. Quantos furos aparecem quando a folha é aberta?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "72"
+                          "label": "2"
                         },
                         {
                           "id": "b",
-                          "label": "156"
+                          "label": "4"
                         },
                         {
                           "id": "c",
-                          "label": "35"
+                          "label": "6"
                         },
                         {
                           "id": "d",
-                          "label": "84"
+                          "label": "8"
                         },
                         {
                           "id": "e",
-                          "label": "96"
+                          "label": "16"
                         },
                         {
                           "id": "blank",
@@ -476,29 +481,28 @@
                       "answerId": "d",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "72 são 30%. Faltam os 5%, que são a metade de 10%: 12 alunos.",
-                        "b": "156 são os alunos que não vão a pé.",
-                        "c": "35% não são 35 alunos: são 35 de cada 100.",
-                        "e": "Usou 10% no lugar dos 5%. 5% é a metade de 10%: 12 alunos."
+                        "a": "Esses são os furos da folha dobrada. Embaixo dela há outras camadas, também furadas.",
+                        "b": "Abriu uma dobra só. A folha tem 2 dobras.",
+                        "c": "Somou 2 furos a cada dobra aberta. Ao abrir, os furos dobram: 2, 4, 8.",
+                        "e": "16 furos pedem 3 dobras. A folha tem 2."
                       },
-                      "explanation": "10% de 240 é 24. 30% é três vezes isso: 72. 5% é a metade de 10%: 12. Então 35% são 72 + 12 = 84 alunos.\n\nEm símbolos: 240 × 0,35 = 84"
+                      "explanation": "Abra uma dobra de cada vez. A dobra funciona como um espelho: cada furo aparece de novo do outro lado. Dobrada, a folha tem 2 furos. Aberta uma dobra, são 4. Aberta a outra, são 8. Confira pelas camadas: são 4 camadas com 2 furos cada, 4 × 2 = 8."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "Os 240 alunos em 10 partes",
-                      "description": "Uma barra com os 240 alunos, dividida em 10 partes iguais. Três partes e meia estão pintadas: 35% vão a pé.",
-                      "desenho": "ine-porcentagem",
+                      "title": "Dobrar, dobrar e furar",
+                      "description": "Uma folha quadrada, dobrada ao meio e depois ao meio de novo. Na folha dobrada, 2 furos. Depois, a pergunta: ao abrir, quantos?",
+                      "desenho": "papel-dobrado",
                       "valores": {
-                        "total": 240,
-                        "porcento": 35,
-                        "pergunta": "a pé: ?"
+                        "dobras": 2,
+                        "furos": 2
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "inventor-aula-03",
-                  "problemFamilyKey": "simulado-inventor:canguru-e:3pts",
+                  "skillKey": "inventor-aula-10",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-11:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-e.v2.3"
@@ -571,7 +575,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-31",
-                  "problemFamilyKey": "simulado-inventor:canguru-e:3pts",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-10:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-e.v2.4"
@@ -645,7 +649,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-10",
-                  "problemFamilyKey": "simulado-inventor:canguru-e:3pts",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-15:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-e.v2.5"
@@ -717,7 +721,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-13",
-                  "problemFamilyKey": "simulado-inventor:canguru-e:3pts",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-24:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-e.v2.6"
@@ -733,7 +737,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com palitos, Teo forma quadrados em fila: 1 quadrado usa 4 palitos, 2 usam 7, e 3 usam 10. Quantos palitos são necessários para 20 quadrados?",
+                    "prompt": "Com palitos, Dedé forma quadrados em fila: 1 quadrado usa 4 palitos, 2 usam 7, e 3 usam 10. Quantos palitos são necessários para 20 quadrados?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -789,7 +793,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-09",
-                  "problemFamilyKey": "simulado-inventor:canguru-e:3pts",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-11:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-e.v2.7"
@@ -866,7 +870,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-01",
-                  "problemFamilyKey": "simulado-inventor:canguru-e:3pts",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-23:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-e.v2.8"
@@ -939,7 +943,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-26",
-                  "problemFamilyKey": "simulado-inventor:canguru-e:4pts",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-17:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-e.v2.9"
@@ -955,30 +959,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem dois lados iguais. O ângulo entre esses dois lados mede 40°. Quanto mede cada um dos outros dois ângulos?",
+                    "prompt": "Duas peças iguais à da figura se encaixam, sem buraco e sem sobrepor, e formam um retângulo. Quantos quadradinhos medem os lados dele?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "140°"
+                          "label": "12 por 4"
                         },
                         {
                           "id": "b",
-                          "label": "60°"
+                          "label": "6 por 8"
                         },
                         {
                           "id": "c",
-                          "label": "70°"
+                          "label": "10 por 4"
                         },
                         {
                           "id": "d",
-                          "label": "40°"
+                          "label": "8 por 4"
                         },
                         {
                           "id": "e",
-                          "label": "100°"
+                          "label": "20 por 2"
                         },
                         {
                           "id": "blank",
@@ -990,27 +994,30 @@
                       "answerId": "c",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "140° é a soma dos dois. Eles são iguais: cada um tem a metade.",
-                        "b": "60° é o ângulo do triângulo com os três lados iguais. Aqui um ângulo tem 40°.",
-                        "d": "O 40° fica entre os lados iguais. Os outros dois são iguais entre si, não a ele.",
-                        "e": "Pôs 40° em mais um canto: 180 − 80 = 100. O 40° aparece uma vez só."
+                        "a": "Pôs as peças lado a lado sem encaixar. Sobram dois buracos nos cantos.",
+                        "b": "Empilhou as peças sem encaixar. 6 por 8 tem 48 quadradinhos, e as duas peças têm 40.",
+                        "d": "8 por 4 tem 32 quadradinhos. As duas peças juntas têm 40.",
+                        "e": "20 por 2 tem 40 quadradinhos, mas a peça tem 4 de altura: não cabe."
                       },
-                      "explanation": "Os três ângulos somam 180°. Tirando os 40°, sobram 140° para os dois ângulos de baixo, que são iguais: 70° cada. Conferindo: 40 + 70 + 70 = 180."
+                      "explanation": "Conte uma peça: 6 × 4 = 24, menos o canto de 2 × 2 = 4, são 20. As duas têm 40 quadradinhos. Gire uma delas meia volta: a parte mais comprida de uma entra no canto vazio da outra. A altura continua 4, e o comprimento é 6 + 4 = 10. Confira: 10 × 4 = 40."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "O triângulo com dois lados iguais",
-                      "description": "Um triângulo com os dois lados de cima marcados como iguais. O ângulo de cima, entre eles, mede 40°. Os dois ângulos de baixo têm um ponto de interrogação.",
-                      "desenho": "ine-isosceles",
+                      "title": "A peça",
+                      "description": "Uma peça de 6 quadradinhos de comprimento e 4 de altura, sem um canto de 2 por 2, em cima, à direita.",
+                      "desenho": "cp-recorte",
                       "valores": {
-                        "angulo": 40
+                        "colunas": 6,
+                        "linhas": 4,
+                        "corteColunas": 2,
+                        "corteLinhas": 2
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "inventor-aula-11",
-                  "problemFamilyKey": "simulado-inventor:canguru-e:4pts",
+                  "skillKey": "inventor-aula-12",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-17:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-e.v2.10"
@@ -1083,7 +1090,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-05",
-                  "problemFamilyKey": "simulado-inventor:canguru-e:4pts",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-07:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-e.v2.11"
@@ -1155,7 +1162,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-14",
-                  "problemFamilyKey": "simulado-inventor:canguru-e:4pts",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-05:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-e.v2.12"
@@ -1227,7 +1234,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-08",
-                  "problemFamilyKey": "simulado-inventor:canguru-e:4pts",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-12:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-e.v2.13"
@@ -1243,30 +1250,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na gincana, os 10 alunos do 6º A fizeram, em média, 6 pontos. Os 20 do 6º B fizeram, em média, 9. Qual é a média dos 30 alunos?",
+                    "prompt": "O robô segue as 3 ordens da lista e recomeça da primeira. Ele faz a lista inteira 7 vezes. Em que figura ele para?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "7,5"
+                          "label": "sol"
                         },
                         {
                           "id": "b",
-                          "label": "15"
+                          "label": "lua"
                         },
                         {
                           "id": "c",
-                          "label": "7"
+                          "label": "bola"
                         },
                         {
                           "id": "d",
-                          "label": "240"
+                          "label": "nuvem"
                         },
                         {
                           "id": "e",
-                          "label": "8"
+                          "label": "estrela"
                         },
                         {
                           "id": "blank",
@@ -1278,30 +1285,34 @@
                       "answerId": "e",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "7,5 é a média das duas médias. O 6º B tem o dobro de alunos e pesa mais.",
-                        "b": "Somou as duas médias. A média de todos fica entre 6 e 9.",
-                        "c": "Trocou as turmas: são os 20 alunos que fizeram 9 em média.",
-                        "d": "240 é o total de pontos. Falta dividir pelos 30 alunos."
+                        "a": "O sol é uma casa por onde ele passa no meio da 8ª lista. Ele para antes, no fim da 7ª.",
+                        "b": "Na lua ele está depois da 1ª lista, e de novo depois da 5ª. Faltam 2 listas.",
+                        "c": "Na bola ele está depois da 2ª lista, e de novo depois da 6ª. Falta mais uma.",
+                        "d": "Parou no meio da 7ª lista. Depois da nuvem, ele ainda vira e anda mais 1 casa."
                       },
-                      "explanation": "Ache os totais. 10 alunos com média 6 fazem 60 pontos; 20 alunos com média 9 fazem 180. Juntos: 240 pontos para 30 alunos. 240 ÷ 30 = 8."
+                      "explanation": "Siga a lista e anote onde o robô para. Depois da 1ª vez, ele está na lua, olhando para baixo. Depois da 2ª, na bola, olhando para a esquerda. Depois da 3ª, na estrela, olhando para cima. Depois da 4ª, está de novo no começo, olhando para a direita. A cada 4 listas, tudo recomeça. 7 listas são 4 e mais 3: valem o mesmo que 3. Ele para na estrela.\n\nEm símbolos: 7 = 1 × 4 + 3"
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "As duas turmas",
-                      "description": "Dois quadros. 6º A: 10 alunos, média de 6 pontos. 6º B: 20 alunos, média de 9 pontos.",
-                      "desenho": "ine-turmas",
+                      "title": "O robô e a lista de ordens",
+                      "description": "Uma malha de 5 colunas e 3 fileiras. O robô está na 3ª coluna da fileira de cima e olha para a direita. O sol está na 2ª coluna da fileira de cima. Na fileira do meio, a estrela está na 2ª coluna e a lua, na 4ª. Na de baixo, a nuvem está na 2ª coluna e a bola, na 3ª. Ordens: 1, anda 1 casa; 2, vira à direita; 3, anda 1 casa.",
+                      "desenho": "robo-malha",
                       "valores": {
-                        "turmas": ["6º A", "6º B"],
-                        "alunos": [10, 20],
-                        "medias": [6, 9],
-                        "pergunta": "média dos 30: ?"
+                        "colunas": 5,
+                        "linhas": 3,
+                        "robo": [2, 0],
+                        "olha": "direita",
+                        "formas": ["sol", "lua", "bola", "nuvem", "estrela"],
+                        "casas": [[1, 0], [3, 1], [2, 2], [1, 2], [1, 1]],
+                        "comandos": ["anda 1 casa", "vira à direita", "anda 1 casa"],
+                        "legenda": "o robô olha para a direita"
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "inventor-aula-20",
-                  "problemFamilyKey": "simulado-inventor:canguru-e:4pts",
+                  "skillKey": "inventor-aula-28",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-16:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-e.v2.14"
@@ -1376,7 +1387,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-04",
-                  "problemFamilyKey": "simulado-inventor:canguru-e:4pts",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-intermediario-17:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-e.v2.15"
@@ -1392,30 +1403,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Rafa lança dois dados comuns e soma os pontos. Qual é a chance de a soma dar 10?",
+                    "prompt": "A planificação vira um cubo, com a face A no chão. O cubo tomba 10 vezes, sempre para o mesmo lado. Que face fica no chão no fim?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "1/12"
+                          "label": "C"
                         },
                         {
                           "id": "b",
-                          "label": "1/11"
+                          "label": "A"
                         },
                         {
                           "id": "c",
-                          "label": "1/18"
+                          "label": "B"
                         },
                         {
                           "id": "d",
-                          "label": "1/36"
+                          "label": "D"
                         },
                         {
                           "id": "e",
-                          "label": "3/11"
+                          "label": "E"
                         },
                         {
                           "id": "blank",
@@ -1427,28 +1438,29 @@
                       "answerId": "a",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "b": "As somas de 2 a 12 não têm a mesma chance: o 7 sai de 6 jeitos, o 12 de um só.",
-                        "c": "Contou 4 e 6 e 6 e 4 como um caso só. Com dois dados, são casos diferentes.",
-                        "d": "Contou só o 5 e 5. A soma 10 sai de 3 jeitos.",
-                        "e": "Os 3 jeitos estão certos, mas são 36 resultados, não 11 somas."
+                        "b": "A face A volta ao chão a cada 4 tombos: 4, 8, 12. O 10 não está nessa lista.",
+                        "c": "B é vizinha da A no cubo. As vizinhas só vão ao chão com número ímpar de tombos.",
+                        "d": "D encosta na A quando o cubo fecha. Ela só pode ir ao chão com 9 ou 11 tombos, não com 10.",
+                        "e": "E também é vizinha da A quando o cubo fecha. Com 10 tombos, o chão não é uma vizinha."
                       },
-                      "explanation": "Monte a tabela 6 por 6: são 36 resultados, todos com a mesma chance. Soma 10: 4 e 6, 5 e 5, 6 e 4. São 3 casos em 36, e 3 em 36 é o mesmo que 1 em 12: 1/12."
+                      "explanation": "Na fila A, B, C, D, a face oposta à A é a C: há uma face entre elas. Quando o cubo tomba para o mesmo lado, o chão é uma vizinha, depois a oposta, depois outra vizinha, e então a A de novo: um ciclo de 4. 10 tombos são 2 voltas de 4 e mais 2. Dois tombos depois da A, o chão é a C.\n\nEm símbolos: 10 = 2 × 4 + 2"
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "Os dois dados",
-                      "description": "Dois dados comuns, de 1 a 6, ainda sem resultado, e a soma pedida: 10.",
-                      "desenho": "ine-dados",
+                      "title": "A planificação do cubo",
+                      "description": "Seis quadrados em cruz. Na fileira do meio, da esquerda para a direita: A, B, C e D. O E está em cima do B, e o F está embaixo do B.",
+                      "desenho": "cop-planificacao",
                       "valores": {
-                        "soma": 10,
-                        "pergunta": "chance: ?"
+                        "casas": [[1, 0], [0, 1], [1, 1], [2, 1], [3, 1], [1, 2]],
+                        "numeros": ["E", "A", "B", "C", "D", "F"],
+                        "legenda": "dobre nas linhas e feche o cubo"
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "inventor-aula-16",
-                  "problemFamilyKey": "simulado-inventor:canguru-e:4pts",
+                  "skillKey": "inventor-aula-13",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-25:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-e.v2.16"
@@ -1522,7 +1534,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-15",
-                  "problemFamilyKey": "simulado-inventor:canguru-e:5pts",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-09:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-e.v2.17"
@@ -1538,26 +1550,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na ilha, cada um sempre diz a verdade ou sempre mente. Duda diz: “Enzo mente”. Enzo diz: “Iara mente”. Iara diz: “Duda e Enzo mentem”. Quem diz a verdade?",
+                    "prompt": "Na ilha, cada um sempre diz a verdade ou sempre mente. Debinha diz: “Dedé mente”. Dedé diz: “Júlio mente”. Júlio diz: “Debinha e Dedé mentem”. Quem diz a verdade?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "Só a Duda"
+                          "label": "Só Debinha"
                         },
                         {
                           "id": "b",
-                          "label": "Só o Enzo"
+                          "label": "Só Dedé"
                         },
                         {
                           "id": "c",
-                          "label": "Só a Iara"
+                          "label": "Só Júlio"
                         },
                         {
                           "id": "d",
-                          "label": "A Duda e a Iara"
+                          "label": "Debinha e Júlio"
                         },
                         {
                           "id": "e",
@@ -1573,28 +1585,28 @@
                       "answerId": "b",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Se só a Duda dissesse a verdade, a Iara mentiria, e o Enzo, ao dizer “Iara mente”, diria a verdade.",
-                        "c": "Se só a Iara dissesse a verdade, o Enzo mentiria, e a Duda, ao dizer “Enzo mente”, diria a verdade.",
-                        "d": "A Iara diz que a Duda mente. As duas não podem dizer a verdade juntas.",
-                        "e": "Se todos mentissem, “Enzo mente” seria verdade, e a Duda não mentiria."
+                        "a": "Se só Debinha dissesse a verdade, Júlio mentiria, e Dedé, ao dizer “Júlio mente”, diria a verdade.",
+                        "c": "Se só Júlio dissesse a verdade, Dedé mentiria, e Debinha, ao dizer “Dedé mente”, diria a verdade.",
+                        "d": "Júlio diz que Debinha mente. Os dois não podem dizer a verdade juntos.",
+                        "e": "Se todos mentissem, “Dedé mente” seria verdade, e Debinha não mentiria."
                       },
-                      "explanation": "Teste a Duda. Se ela diz a verdade, o Enzo mente; então a Iara diz a verdade, mas a Iara diz que a Duda mente: não dá. Então a Duda mente, o Enzo diz a verdade e a Iara mente. Confira a Iara: não é verdade que Duda e Enzo mentem, então ela mente mesmo. Só o Enzo."
+                      "explanation": "Teste Debinha. Se ela diz a verdade, Dedé mente; então Júlio diz a verdade, mas Júlio diz que Debinha mente: não dá. Então Debinha mente, Dedé diz a verdade e Júlio mente. Confira Júlio: não é verdade que Debinha e Dedé mentem, então ele mente mesmo. Só Dedé."
                     },
                     "figure": {
                       "kind": "explorador",
                       "title": "O que cada um diz",
-                      "description": "Três moradores da ilha. Duda diz: Enzo mente. Enzo diz: Iara mente. Iara diz: Duda e Enzo mentem.",
+                      "description": "Três moradores da ilha. Debinha diz: Dedé mente. Dedé diz: Júlio mente. Júlio diz: Debinha e Dedé mentem.",
                       "desenho": "ine-ilha",
                       "valores": {
-                        "nomes": ["Duda", "Enzo", "Iara"],
-                        "falas": ["Enzo mente.", "Iara mente.", "Duda e Enzo mentem."]
+                        "nomes": ["Debinha", "Dedé", "Júlio"],
+                        "falas": ["Dedé mente.", "Júlio mente.", "Debinha e Dedé mentem."]
                       }
                     }
                   }
                 },
                 "learning": {
                   "skillKey": "inventor-aula-17",
-                  "problemFamilyKey": "simulado-inventor:canguru-e:5pts",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-avancado-07:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-e.v2.18"
@@ -1610,7 +1622,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Gabi tem uma folha. A cada vez, ela pega um pedaço e o corta em 4. Depois de alguns cortes, quantos pedaços ela pode ter?",
+                    "prompt": "Debinha tem uma folha. A cada vez, ela pega um pedaço e o corta em 4. Depois de alguns cortes, quantos pedaços ela pode ter?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1665,7 +1677,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-18",
-                  "problemFamilyKey": "simulado-inventor:canguru-e:5pts",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-08:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-e.v2.19"
@@ -1681,30 +1693,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No quadrado mágico, cada linha, coluna e diagonal tem a mesma soma. Que número vai na casa da estrela?",
+                    "prompt": "A máquina multiplica por um número e depois soma outro, sempre os mesmos. Veja a tabela. Que número entrou para sair 61?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "3"
+                          "label": "184"
                         },
                         {
                           "id": "b",
-                          "label": "9"
+                          "label": "56"
                         },
                         {
                           "id": "c",
-                          "label": "19"
+                          "label": "20"
                         },
                         {
                           "id": "d",
-                          "label": "1"
+                          "label": "33"
                         },
                         {
                           "id": "e",
-                          "label": "22"
+                          "label": "42"
                         },
                         {
                           "id": "blank",
@@ -1716,28 +1728,28 @@
                       "answerId": "c",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "3 é a casa vazia do meio da linha de cima. A estrela fica embaixo dela.",
-                        "b": "9 é o canto de baixo à esquerda.",
-                        "d": "Usou a soma 15, a do quadrado com os números de 1 a 9. Aqui a diagonal dá 33.",
-                        "e": "Fez 33 − 11 e esqueceu a casa de cima da coluna."
+                        "a": "Pôs o 61 para entrar: 3 × 61 + 1. O 61 é o número que saiu.",
+                        "b": "Viu o 2 virar 7 e achou que a máquina só soma 5. Com o 5 sairia 10, e saiu 16.",
+                        "d": "33 é quanto a saída subiu, de 28 para 61. Na entrada, isso vale 33 ÷ 3 = 11 a mais que 9.",
+                        "e": "Viu o 9 virar 28 e achou que a máquina só soma 19. Com o 2 sairia 21, e saiu 7."
                       },
-                      "explanation": "A diagonal já está completa: 17 + 11 + 5 = 33. Na linha de cima, falta 33 − 17 − 13 = 3. Na coluna do meio, 3 + 11 + estrela = 33, então a estrela é 33 − 14 = 19."
+                      "explanation": "Compare duas colunas: a entrada sobe de 2 para 5, 3 a mais; a saída sobe de 7 para 16, 9 a mais. Cada 1 na entrada vale 3 na saída: a máquina multiplica por 3. Com o 2, isso dá 6, e saiu 7: ela soma 1. Agora volte do 61: tire 1 e fica 60; divida por 3 e dá 20.\n\nEm símbolos: 3 × 20 + 1 = 61"
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "O quadrado mágico",
-                      "description": "Um quadrado 3 por 3. Na linha de cima: 17, uma casa vazia e 13. No centro: 11. No canto de baixo à direita: 5. A estrela está no meio da linha de baixo; as outras casas estão vazias.",
-                      "desenho": "ine-magico",
+                      "title": "A máquina e a tabela",
+                      "description": "Uma máquina com uma entrada e uma saída. A tabela: entra 2, sai 7; entra 5, sai 16; entra 9, sai 28; entra um número desconhecido, sai 61.",
+                      "desenho": "arb-maquina",
                       "valores": {
-                        "casas": [[17, 0, 13], [0, 11, 0], [0, 0, 5]],
-                        "estrela": [2, 1]
+                        "entradas": [2, 5, 9, "?"],
+                        "saidas": [7, 16, 28, 61]
                       }
                     }
                   }
                 },
                 "learning": {
                   "skillKey": "inventor-aula-27",
-                  "problemFamilyKey": "simulado-inventor:canguru-e:5pts",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-intermediario-12:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-e.v2.20"
@@ -1753,7 +1765,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O cadeado tem 3 rodas, cada uma de 0 a 9. Lia só lembra que os três algarismos somam 6. Quantos códigos têm essa soma?",
+                    "prompt": "O cadeado tem 3 rodas, cada uma de 0 a 9. Debinha só lembra que os três algarismos somam 6. Quantos códigos têm essa soma?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1810,7 +1822,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-19",
-                  "problemFamilyKey": "simulado-inventor:canguru-e:5pts",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-05:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-e.v2.21"
@@ -1883,7 +1895,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-13",
-                  "problemFamilyKey": "simulado-inventor:canguru-e:5pts",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-avancado-20:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-e.v2.22"
@@ -1899,30 +1911,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com 20 m de cerca, Bruno cerca um canteiro retangular encostado num muro, que fecha um dos lados. Os lados medem metros inteiros. Qual é a maior área possível?",
+                    "prompt": "Use quatro dos cinco cartões para formar dois números de dois algarismos. Qual é a menor diferença possível entre os dois números?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "48 m²"
+                          "label": "5"
                         },
                         {
                           "id": "b",
-                          "label": "50 m²"
+                          "label": "3"
                         },
                         {
                           "id": "c",
-                          "label": "25 m²"
+                          "label": "13"
                         },
                         {
                           "id": "d",
-                          "label": "100 m²"
+                          "label": "1"
                         },
                         {
                           "id": "e",
-                          "label": "42 m²"
+                          "label": "8"
                         },
                         {
                           "id": "blank",
@@ -1934,28 +1946,29 @@
                       "answerId": "b",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "48 m² vem de 4 por 12 ou de 6 por 8, os vizinhos do maior na tabela.",
-                        "c": "Pôs cerca nos 4 lados. O muro fecha um deles.",
-                        "d": "Cercou só dois lados. A cerca faz três: os dois que saem do muro e o da frente.",
-                        "e": "Fez os três lados quase iguais: 7, 6 e 7. Aqui o melhor não é o quadrado."
+                        "a": "5 é 41 − 36. Com o 8 no lugar do 6, o número menor cresce e chega mais perto.",
+                        "c": "13 é 61 − 48. As dezenas 6 e 4 estão longe. Procure duas dezenas vizinhas.",
+                        "d": "1 é a diferença entre os cartões 3 e 4. Falta olhar também as unidades.",
+                        "e": "8 é 46 − 38. Troque a unidade do número maior por uma menor."
                       },
-                      "explanation": "Os dois lados que saem do muro são iguais; o da frente leva o resto da cerca. Tabela: 1 e 18 → 18; 2 e 16 → 32; 3 e 14 → 42; 4 e 12 → 48; 5 e 10 → 50; 6 e 8 → 48; 7 e 6 → 42. Depois do 5, a área só diminui. A maior é 50 m²."
+                      "explanation": "Dois números ficam perto quando as dezenas são vizinhas. Aqui, só o 3 e o 4 são vizinhos. O número maior começa com 4 e deve ser o menor possível: 41. O número menor começa com 3 e deve ser o maior possível: 38. A diferença é 41 − 38 = 3."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "O canteiro junto ao muro",
-                      "description": "Um canteiro retangular encostado num muro. Os outros três lados têm cerca: 20 metros ao todo.",
-                      "desenho": "ine-muro",
+                      "title": "Os cinco cartões",
+                      "description": "Cinco cartões com os números 1, 3, 4, 6 e 8. Embaixo, quatro casas vazias. Legenda: dois números de dois algarismos.",
+                      "desenho": "cp-cartas",
                       "valores": {
-                        "cerca": 20,
-                        "pergunta": "maior área: ?"
+                        "cartas": [1, 3, 4, 6, 8],
+                        "vazias": 4,
+                        "legenda": "dois números de dois algarismos"
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "inventor-aula-32",
-                  "problemFamilyKey": "simulado-inventor:canguru-e:5pts",
+                  "skillKey": "inventor-aula-07",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-06:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-e.v2.23"
@@ -2029,7 +2042,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-08",
-                  "problemFamilyKey": "simulado-inventor:canguru-e:5pts",
+                  "problemFamilyKey": "simulado-inventor:canguru-e:treino-basico-12:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-e.v2.24"
@@ -2078,27 +2091,25 @@
           "sourceKind": "assessment-bank",
           "skillKeys": [
             "inventor-aula-01",
-            "inventor-aula-03",
             "inventor-aula-04",
             "inventor-aula-05",
+            "inventor-aula-07",
             "inventor-aula-08",
             "inventor-aula-09",
             "inventor-aula-10",
-            "inventor-aula-11",
+            "inventor-aula-12",
             "inventor-aula-13",
             "inventor-aula-14",
             "inventor-aula-15",
-            "inventor-aula-16",
             "inventor-aula-17",
             "inventor-aula-18",
             "inventor-aula-19",
-            "inventor-aula-20",
             "inventor-aula-21",
             "inventor-aula-23",
             "inventor-aula-26",
             "inventor-aula-27",
-            "inventor-aula-31",
-            "inventor-aula-32"
+            "inventor-aula-28",
+            "inventor-aula-31"
           ],
           "prerequisiteKeys": [],
           "trackKeys": [],

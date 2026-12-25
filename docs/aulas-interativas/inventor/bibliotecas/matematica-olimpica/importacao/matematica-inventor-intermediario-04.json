@@ -8,7 +8,12 @@
     "slug": "matematica-inventor-intermediario",
     "title": "Matemática · Inventor · Intermediário",
     "description": "25 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Código Quebrado",
+      "invitation": "Senhas, máquinas inversas e exceções. Refaça o caminho e ache o que não encaixa.",
+      "label": "Matemática · 2 de 3"
+    }
   },
   "activities": [
     {
@@ -16,8 +21,8 @@
       "key": "mo.inventor.area.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 20",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "title": "Um quadrado inclinado na malha",
+        "description": "Resolver, conferir e explicar: área de figura inclinada.",
         "objectives": [
           {
             "key": "objetivo",
@@ -85,10 +90,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De um retângulo 5 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+                    "prompt": "Na malha, cada quadradinho tem 1 cm². Qual é a área do quadrado inclinado, em centímetros quadrados?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ponha um quadrado reto em volta. Quais pedaços sobram nos cantos?",
+                      "O quadrado de fora tem 7 × 7 = 49. Cada canto é um triângulo de 4 por 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,12 +101,144 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 24.0,
+                      "value": 25,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Área total 30, menos 6: 24."
+                      "misreads": [
+                        {
+                          "value": 49,
+                          "feedback": "49 é o quadrado de fora. Tire os quatro cantos."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 são os quatro cantos juntos. A pergunta quer o quadrado do meio."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Cada canto é metade de 4 × 3, que são 6."
+                        },
+                        {
+                          "value": 43,
+                          "feedback": "43 tirou um canto só. São quatro."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "O lado inclinado mede mais que 4 quadradinhos."
+                        }
+                      ],
+                      "explanation": "O quadrado de fora tem 49. Os quatro cantos têm 6 cada, 24 ao todo. Sobram 49 − 24 = 25 cm²."
                     },
-                    "representationTools": "math-board"
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe o desenho",
+                      "description": "Malha de quadradinhos de 1 cm². O quadrado inclinado tem os cantos nos pontos (4, 0), (7, 4), (3, 7) e (0, 3) de um quadrado de 7 por 7.",
+                      "width": 800,
+                      "height": 460,
+                      "elements": [
+                        {
+                          "shape": "line",
+                          "points": [[225, 40], [575, 40]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[225, 40], [225, 390]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[225, 90], [575, 90]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[275, 40], [275, 390]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[225, 140], [575, 140]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[325, 40], [325, 390]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[225, 190], [575, 190]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[375, 40], [375, 390]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[225, 240], [575, 240]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[425, 40], [425, 390]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[225, 290], [575, 290]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[475, 40], [475, 390]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[225, 340], [575, 340]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[525, 40], [525, 390]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[225, 390], [575, 390]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[575, 40], [575, 390]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[425, 40], [575, 240], [375, 390], [225, 190]],
+                          "color": "violet",
+                          "outline": true
+                        }
+                      ]
+                    }
                   }
                 },
                 "learning": {
@@ -133,7 +270,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -169,8 +306,8 @@
       "key": "mo.inventor.cubos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 21",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "title": "A face de baixo do dado",
+        "description": "Resolver, conferir e explicar: faces opostas do dado.",
         "objectives": [
           {
             "key": "objetivo",
@@ -238,10 +375,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma construção tem três colunas de alturas 4, 5 e 6, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+                    "prompt": "Num dado comum, as faces opostas somam 7. O 2 está em cima. Que número está embaixo?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Embaixo fica a face oposta à de cima.",
+                      "As duas faces somam 7. Quanto falta para o 2 chegar a 7?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -249,162 +386,33 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as alturas: 4+5+6=15."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Uma construção tem três colunas de alturas 4, 5 e 6, todas apoiadas na mesa e completas. Quantos cubinhos há?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [140, 310],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
+                          "value": 2,
+                          "feedback": "2 é a face de cima."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [140, 270],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
+                          "value": 7,
+                          "feedback": "7 é a soma das duas faces."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [140, 230],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
+                          "value": 9,
+                          "feedback": "9 somou 7 com 2. A soma das duas é que dá 7."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [140, 190],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
+                          "value": 6,
+                          "feedback": "O 6 fica oposto ao 1."
                         },
                         {
-                          "shape": "text",
-                          "origin": [165, 405],
-                          "text": "4",
-                          "size": 28,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 310],
-                          "width": 80,
-                          "height": 40,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 270],
-                          "width": 80,
-                          "height": 40,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 230],
-                          "width": 80,
-                          "height": 40,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 190],
-                          "width": 80,
-                          "height": 40,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 150],
-                          "width": 80,
-                          "height": 40,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [385, 405],
-                          "text": "5",
-                          "size": 28,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 310],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 270],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 230],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 190],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 150],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 110],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [605, 405],
-                          "text": "6",
-                          "size": 28,
-                          "color": "ink"
+                          "value": 4,
+                          "feedback": "O 4 fica oposto ao 3."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "As faces opostas somam 7: 7 − 2 = 5."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -436,7 +444,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -472,8 +480,8 @@
       "key": "mo.inventor.cubos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 22",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "title": "Faces que ninguém vê",
+        "description": "Resolver, conferir e explicar: dados empilhados.",
         "objectives": [
           {
             "key": "objetivo",
@@ -541,10 +549,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma construção tem três colunas de alturas 5, 6 e 7, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+                    "prompt": "Três dados estão empilhados. No topo aparece o 3. As faces opostas de cada dado somam 7. Quanto somam as 5 faces escondidas entre os dados e na mesa?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada dado tem uma face em cima e uma embaixo. Quanto as duas somam?",
+                      "Nos três dados, as faces de cima e de baixo somam 21. Só o 3 do topo aparece."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -552,186 +560,33 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 18,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as alturas: 5+6+7=18."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Uma construção tem três colunas de alturas 5, 6 e 7, todas apoiadas na mesa e completas. Quantos cubinhos há?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [140, 312.85714285714283],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "teal",
-                          "outline": true
+                          "value": 21,
+                          "feedback": "21 conta também o 3 do topo, que aparece."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [140, 275.7142857142857],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "teal",
-                          "outline": true
+                          "value": 35,
+                          "feedback": "35 somou 7 para cada face. São 7 para cada dado."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [140, 238.57142857142856],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "teal",
-                          "outline": true
+                          "value": 14,
+                          "feedback": "14 são dois dados. O dado do topo também tem uma face escondida."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [140, 201.42857142857142],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "teal",
-                          "outline": true
+                          "value": 4,
+                          "feedback": "4 é só a face embaixo do dado do topo."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [140, 164.28571428571428],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [165, 405],
-                          "text": "5",
-                          "size": 28,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 312.85714285714283],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 275.7142857142857],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 238.57142857142856],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 201.42857142857142],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 164.28571428571428],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 127.14285714285711],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [385, 405],
-                          "text": "6",
-                          "size": 28,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 312.85714285714283],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 275.7142857142857],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 238.57142857142856],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 201.42857142857142],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 164.28571428571428],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 127.14285714285711],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 90.0],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [605, 405],
-                          "text": "7",
-                          "size": 28,
-                          "color": "ink"
+                          "value": 63,
+                          "feedback": "Só contam as faces de cima e de baixo, que ficam escondidas."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "Em cima e embaixo, cada dado soma 7: três dados somam 21. Tirando o 3 do topo: 18."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -763,7 +618,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -799,8 +654,8 @@
       "key": "mo.inventor.cubos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 23",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "title": "Quinze arestas e uma base",
+        "description": "Resolver, conferir e explicar: arestas de trás para a frente.",
         "objectives": [
           {
             "key": "objetivo",
@@ -868,10 +723,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma construção tem três colunas de alturas 6, 7 e 8, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+                    "prompt": "Um prisma tem 15 arestas. Quantos lados tem a base dele?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O prisma tem duas bases iguais e arestas em pé. Quantas arestas há para cada lado da base?",
+                      "Para cada lado há uma aresta embaixo, uma em cima e uma em pé: 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -879,210 +734,33 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 21.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as alturas: 6+7+8=21."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Uma construção tem três colunas de alturas 6, 7 e 8, todas apoiadas na mesa e completas. Quantos cubinhos há?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [140, 317.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
+                          "value": 15,
+                          "feedback": "15 é o total de arestas."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [140, 285.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
+                          "value": 7,
+                          "feedback": "7 é a quantidade de faces."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [140, 252.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
+                          "value": 10,
+                          "feedback": "10 é a quantidade de vértices."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [140, 220.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
+                          "value": 3,
+                          "feedback": "3 é quantas arestas cada lado da base traz."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [140, 187.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [140, 155.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [165, 405],
-                          "text": "6",
-                          "size": 28,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 317.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 285.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 252.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 220.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 187.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 155.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 122.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [385, 405],
-                          "text": "7",
-                          "size": 28,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 317.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 285.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 252.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 220.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 187.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 155.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 122.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 90.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [605, 405],
-                          "text": "8",
-                          "size": 28,
-                          "color": "ink"
+                          "value": 12,
+                          "feedback": "Cada lado da base traz 3 arestas. Divida 15 por 3."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "Cada lado da base traz 3 arestas: 15 ÷ 3 = 5 lados."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -1114,7 +792,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1150,8 +828,8 @@
       "key": "mo.inventor.cubos.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 24",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "title": "Uma caixa cheia de água",
+        "description": "Resolver, conferir e explicar: volume e litros.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1219,10 +897,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma construção tem três colunas de alturas 2, 3 e 4, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+                    "prompt": "Uma caixa mede 5 dm por 4 dm por 3 dm por dentro. Cada decímetro cúbico leva 1 litro. Quantos litros de água cabem?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Imagine cubos de 1 dm cobrindo o fundo da caixa. Quantos são?",
+                      "No fundo cabem 5 × 4 = 20 cubos. São 3 camadas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1230,114 +908,33 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 60,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as alturas: 2+3+4=9."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Uma construção tem três colunas de alturas 2, 3 e 4, todas apoiadas na mesa e completas. Quantos cubinhos há?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [140, 310],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
+                          "value": 12,
+                          "feedback": "12 somou as medidas. O volume multiplica as três."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [140, 270],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
+                          "value": 20,
+                          "feedback": "20 é só a camada de baixo."
                         },
                         {
-                          "shape": "text",
-                          "origin": [165, 405],
-                          "text": "2",
-                          "size": 28,
-                          "color": "ink"
+                          "value": 94,
+                          "feedback": "94 é a área das seis faces."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [360, 310],
-                          "width": 80,
-                          "height": 40,
-                          "color": "blue",
-                          "outline": true
+                          "value": 47,
+                          "feedback": "O volume é 5 × 4 × 3."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [360, 270],
-                          "width": 80,
-                          "height": 40,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 230],
-                          "width": 80,
-                          "height": 40,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [385, 405],
-                          "text": "3",
-                          "size": 28,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 310],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 270],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 230],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 190],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [605, 405],
-                          "text": "4",
-                          "size": 28,
-                          "color": "ink"
+                          "value": 600,
+                          "feedback": "Cada cubo de 1 dm leva 1 litro."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "São 20 cubos em cada camada e 3 camadas: 60 litros."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -1369,7 +966,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1405,8 +1002,8 @@
       "key": "mo.inventor.divisibilidade.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 25",
-        "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
+        "title": "O resto depois do triplo",
+        "description": "Divisibilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1474,10 +1071,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um número deixa resto 2 na divisão por 5. Qual resto seu triplo mais 1 deixa por 5?",
+                    "prompt": "Um número deixa resto 2 na divisão por 5. Você faz o triplo dele e soma 1. Que resto o resultado deixa na divisão por 5?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Teste com o 7, que deixa resto 2 na divisão por 5.",
+                      "3 × 7 + 1 = 22. Que resto 22 deixa na divisão por 5?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1485,10 +1082,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 2,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×2+1=7, cujo resto por 5 é 2."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "Em 7 ainda cabe um grupo de 5."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Você fez só 3 × 2 = 6, que deixa resto 1. Falta somar 1."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Você somou 2 + 1. Falta fazer o triplo."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é só o triplo do resto. Some 1 e tire o grupo de 5."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "O resto 2 vira 6 com o triplo. Some 1 e tire 5."
+                        }
+                      ],
+                      "explanation": "Com o 7: 3 × 7 + 1 = 22, e 22 = 4 × 5 + 2. O resto é 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -1558,8 +1176,8 @@
       "key": "mo.inventor.mdc.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 26",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "A cidade mais gelada",
+        "description": "Resolver, conferir e explicar: comparar números negativos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1627,24 +1245,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois sinais repetem a cada 16 e 24 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?",
+                    "prompt": "Numa manhã de inverno, três cidades marcavam −7 °C, −2 °C e 3 °C. Qual era a temperatura mais fria?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Na reta, os números ficam menores para a esquerda.",
+                      "−7 está 7 graus abaixo de zero, e −2 está 2 graus abaixo."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "s"
-                      }
+                      "choices": [
+                        {
+                          "id": "opcao-96557780b49a843adc22b74b",
+                          "label": "−7 °C"
+                        },
+                        {
+                          "id": "opcao-350137ba62e1c7d10394078f",
+                          "label": "−2 °C"
+                        },
+                        {
+                          "id": "opcao-df30f600b4748f1008676f91",
+                          "label": "3 °C"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 48.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "MMC(16,24)=48."
+                      "answerId": "opcao-96557780b49a843adc22b74b",
+                      "explanation": "−7 °C fica mais longe do zero, para o lado do frio. É a mais fria.",
+                      "feedbackByChoiceId": {
+                        "opcao-350137ba62e1c7d10394078f": "−2 fica 2 graus abaixo de zero. Há uma cidade ainda mais fria.",
+                        "opcao-df30f600b4748f1008676f91": "3 está acima de zero. É a mais quente."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -1678,7 +1307,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Mdc",
+              "topic": "Máximo divisor comum",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1714,8 +1343,8 @@
       "key": "mo.inventor.mdc.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 27",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Do frio da manhã à tarde",
+        "description": "Resolver, conferir e explicar: somar com negativos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1783,24 +1412,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois sinais repetem a cada 20 e 30 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?",
+                    "prompt": "De manhã fazia −5 °C. À tarde, a temperatura subiu 9 graus. Quanto o termômetro marcou?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece no −5 e suba. Quantos graus faltam para chegar ao zero?",
+                      "Do −5 ao 0 são 5 graus. Quantos faltam para os 9?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "s"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 60.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "MMC(20,30)=60."
+                      "misreads": [
+                        {
+                          "value": 14,
+                          "feedback": "14 esqueceu o sinal de menos do 5."
+                        },
+                        {
+                          "value": -14,
+                          "feedback": "Subir deixa mais quente. Ande para a direita."
+                        },
+                        {
+                          "value": -4,
+                          "feedback": "Depois do zero, os números não têm mais o sinal de menos."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Conte os passos: do −5 para o −4 é 1."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Conte os passos: do −5 para o −4 é 1."
+                        }
+                      ],
+                      "explanation": "Do −5 ao 0 são 5 graus, e sobram 4: −5 + 9 = 4 °C."
                     },
                     "representationTools": "math-board"
                   }
@@ -1834,7 +1481,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Mdc",
+              "topic": "Máximo divisor comum",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1870,8 +1517,8 @@
       "key": "mo.inventor.mdc.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 28",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Elevador abaixo do térreo",
+        "description": "Resolver, conferir e explicar: subtrair com negativos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1939,24 +1586,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois sinais repetem a cada 24 e 36 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?",
+                    "prompt": "O elevador está no andar −2 e desce 3 andares. Em que andar ele para?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Descer leva para números menores. Qual andar vem logo abaixo do −2?",
+                      "Abaixo do −2 vem o −3. Desça mais 2 andares."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "s"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 72.0,
+                      "value": -5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "MMC(24,36)=72."
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "1 subiu 3 andares."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Ele está abaixo do zero. Falta o sinal de menos."
+                        },
+                        {
+                          "value": -1,
+                          "feedback": "Do −2, descer leva ao −3, e não ao −1."
+                        },
+                        {
+                          "value": -6,
+                          "feedback": "Conte os passos: −3, −4, −5."
+                        },
+                        {
+                          "value": -4,
+                          "feedback": "Faltou um andar: −3, −4..."
+                        }
+                      ],
+                      "explanation": "Do −2, ele desce para −3, −4 e −5. Então −2 − 3 = −5."
                     },
                     "representationTools": "math-board"
                   }
@@ -1990,7 +1655,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Mdc",
+              "topic": "Máximo divisor comum",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2026,8 +1691,8 @@
       "key": "mo.inventor.mdc.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 29",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Dois jogadores no negativo",
+        "description": "Resolver, conferir e explicar: distância entre negativos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2095,24 +1760,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois sinais repetem a cada 8 e 12 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?",
+                    "prompt": "Num jogo, Dedé tem −6 pontos e Debinha tem −2 pontos. Quantos pontos separam os dois?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Marque os dois na reta. Quantos passos vão de um até o outro?",
+                      "Ande do −6 até o −2, contando os passos."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "s"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 24.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "MMC(8,12)=24."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 somou 6 com 2. Os dois estão do mesmo lado do zero."
+                        },
+                        {
+                          "value": -8,
+                          "feedback": "A distância entre dois pontos não é negativa. Conte os passos."
+                        },
+                        {
+                          "value": -4,
+                          "feedback": "A distância é uma quantidade de passos, sem sinal de menos."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Conte os passos: −5, −4, −3 e −2."
+                        }
+                      ],
+                      "explanation": "Do −6 ao −2 são 4 passos: −2 − (−6) = 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -2146,7 +1825,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Mdc",
+              "topic": "Máximo divisor comum",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2182,8 +1861,8 @@
       "key": "mo.inventor.paridade.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 30",
-        "description": "Resolver, conferir e explicar uma relação de paridade.",
+        "title": "Três ímpares podem somar par?",
+        "description": "Pares e ímpares: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2251,10 +1930,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "É possível que a soma de três números ímpares seja par? Explique por pares ou por expressões.",
+                    "prompt": "A soma de três números ímpares pode ser par? Conte por quê.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Teste com 1 + 3 + 5 e com 5 + 7 + 9.",
+                      "Dois ímpares dão um par. O que acontece ao somar o terceiro?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -2262,12 +1941,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não. Dois ímpares somam um par; somar outro ímpar produz ímpar.",
+                      "sampleResponse": "Não. Cada ímpar tem 1 sobrando. Com três ímpares sobram 3: duas sobras formam um par e ainda fica 1. Então a soma é sempre ímpar, como 1 + 3 + 5 = 9.",
                       "rubric": [
-                        "Usa a paridade de cada parcela.",
-                        "Explica a soma dos três, não só um exemplo."
+                        "Dei um exemplo com números.",
+                        "Disse o que acontece com as sobras."
                       ],
-                      "explanation": "Não. Dois ímpares somam um par; somar outro ímpar produz ímpar."
+                      "explanation": "Não. Cada ímpar tem 1 sobrando. Com três ímpares sobram 3: duas sobras formam um par e ainda fica 1. Então a soma é sempre ímpar, como 1 + 3 + 5 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -2301,7 +1980,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Paridade",
+              "topic": "Pares e ímpares",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2337,8 +2016,8 @@
       "key": "mo.inventor.gavetas.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 31",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Quatro peças na mesma caixa",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2408,8 +2087,8 @@
                     "version": 1,
                     "prompt": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 4 caixas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Encha as caixas o máximo que der sem chegar a 4 em nenhuma.",
+                      "3 em cada caixa são 4 × 3 = 12 peças. E se vier mais uma?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2417,10 +2096,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 13.0,
+                      "value": 13,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Sem quatro, cabem no máximo três por caixa: 12; mais uma garante quatro."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Com 12 podem ficar 3 em cada caixa, sem nenhuma com 4."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Com 16 acontece, mas dá para garantir com menos."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Com 5 você garante só 2 numa caixa."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 peças podem ir para caixas diferentes."
+                        }
+                      ],
+                      "explanation": "O pior caso é 3 em cada caixa: 12 peças. A próxima completa 4: são 13."
                     },
                     "representationTools": "math-board"
                   }
@@ -2454,7 +2150,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2490,8 +2186,8 @@
       "key": "mo.inventor.gavetas.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 32",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Dezesseis peças, quantas caixas?",
+        "description": "Resolver, conferir e explicar: garantia de trás para a frente.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2559,10 +2255,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 5 caixas?",
+                    "prompt": "Para garantir 4 peças numa mesma caixa, foi preciso guardar 16 peças. Quantas caixas havia?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Sem a última peça, nenhuma caixa tinha 4. Quantas peças eram?",
+                      "Eram 15 peças, com 3 em cada caixa. Quantas caixas são?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2570,10 +2266,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Sem quatro, cabem no máximo três por caixa: 15; mais uma garante quatro."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 caixas garantem com 13 peças: 4 × 3 + 1."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é a quantidade de peças."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 caixas pedem 19 peças: 6 × 3 + 1."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é quanto cabe em cada caixa sem chegar a 4."
+                        }
+                      ],
+                      "explanation": "Antes da última peça, eram 15: 3 em cada caixa. 15 ÷ 3 = 5 caixas."
                     },
                     "representationTools": "math-board"
                   }
@@ -2607,7 +2320,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2643,8 +2356,8 @@
       "key": "mo.inventor.gavetas.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 33",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Um lápis de cada cor",
+        "description": "Resolver, conferir e explicar: garantir uma de cada.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2712,10 +2425,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 6 caixas?",
+                    "prompt": "Um estojo fechado tem 5 lápis azuis, 4 verdes e 3 vermelhos. No escuro, quantos lápis é preciso tirar para garantir um de cada cor?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Pense no maior azar: você tira muitos lápis e ainda falta uma cor.",
+                      "O pior é tirar todos os azuis e todos os verdes. São 9. E o próximo?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2723,10 +2436,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 19.0,
+                      "value": 10,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Sem quatro, cabem no máximo três por caixa: 18; mais uma garante quatro."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 só acontece com sorte. Podem sair 3 azuis."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Com 9, ainda pode faltar o vermelho."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 são todos os lápis. Dá para garantir antes."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é 5 + 3. O pior é tirar as duas cores que têm mais lápis."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é 5 + 1. Depois dos azuis ainda podem sair só verdes."
+                        }
+                      ],
+                      "explanation": "No pior caso saem 5 azuis e 4 verdes. O 10º lápis é vermelho, com certeza."
                     },
                     "representationTools": "math-board"
                   }
@@ -2760,7 +2494,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2796,8 +2530,8 @@
       "key": "mo.inventor.gavetas.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 34",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Três bolas iguais no escuro",
+        "description": "Resolver, conferir e explicar: garantir quando uma cor tem poucas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2865,10 +2599,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 2 caixas?",
+                    "prompt": "Uma sacola tem 5 bolas azuis, 4 verdes e 1 vermelha. No escuro, quantas bolas é preciso tirar para garantir 3 da mesma cor?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "No maior azar, você tira 2 de cada cor. Mas há cor com menos de 2.",
+                      "Podem sair 2 azuis, 2 verdes e 1 vermelha. São 5, e nenhuma cor chegou a 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2876,10 +2610,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Sem quatro, cabem no máximo três por caixa: 6; mais uma garante quatro."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 vem de 2 + 2 + 2 + 1. Só há 1 bola vermelha, então não dá para tirar 2."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 só acontece com sorte."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Com 5, ainda podem sair 2 azuis, 2 verdes e a vermelha."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é 3 × 3. Nenhuma cor precisa chegar a 3 antes da última."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 são todas as bolas."
+                        }
+                      ],
+                      "explanation": "No pior caso saem 2 azuis, 2 verdes e 1 vermelha: 5 bolas. A 6ª faz 3 iguais."
                     },
                     "representationTools": "math-board"
                   }
@@ -2913,7 +2668,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2949,8 +2704,8 @@
       "key": "mo.inventor.equacao.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 35",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Júlio perdendo pontos",
+        "description": "Resolver, conferir e explicar: multiplicar um negativo.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3018,10 +2773,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois números somam 9; a diferença entre o maior e o menor é 1. Qual é o maior?",
+                    "prompt": "Em cada rodada, Júlio perdeu 3 pontos. Foram 4 rodadas, e ele começou com 0. Com quantos pontos ele terminou?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Perder 3 é andar 3 para baixo do zero. Isso acontece 4 vezes.",
+                      "Depois de 2 rodadas ele tem −6. E depois de mais duas?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3029,10 +2784,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": -12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as equações, duas vezes o maior é 10; maior=5."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Ele perdeu pontos. Terminou abaixo de zero."
+                        },
+                        {
+                          "value": -7,
+                          "feedback": "−7 somou 4 com 3. São 4 vezes o −3."
+                        },
+                        {
+                          "value": -3,
+                          "feedback": "−3 é só a primeira rodada."
+                        },
+                        {
+                          "value": -9,
+                          "feedback": "−9 são 3 rodadas. Falta uma."
+                        }
+                      ],
+                      "explanation": "São 4 vezes o −3: 4 × (−3) = −12 pontos."
                     },
                     "representationTools": "math-board"
                   }
@@ -3066,7 +2838,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3102,8 +2874,8 @@
       "key": "mo.inventor.equacao.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 36",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Parênteses no fim da conta",
+        "description": "Resolver, conferir e explicar: ordem das contas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3171,10 +2943,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois números somam 11; a diferença entre o maior e o menor é 1. Qual é o maior?",
+                    "prompt": "Quanto vale 3 + 2 × (7 − 4)?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Primeiro resolva o que está dentro dos parênteses.",
+                      "Fica 3 + 2 × 3. A multiplicação vem antes da soma."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3182,10 +2954,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 9,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as equações, duas vezes o maior é 12; maior=6."
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "15 fez 3 + 2 primeiro. A multiplicação vem antes."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 deixou de usar os parênteses: 3 + 14 − 4."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é 3 + 2 + 3. Entre o 2 e os parênteses há uma multiplicação."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é só a parte da multiplicação. Falta somar o 3."
+                        }
+                      ],
+                      "explanation": "Parênteses: 7 − 4 = 3. Multiplicação: 2 × 3 = 6. Soma: 3 + 6 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -3219,7 +3008,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3255,8 +3044,8 @@
       "key": "mo.inventor.equacao.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 37",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Somam nove, diferem três",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3326,8 +3115,8 @@
                     "version": 1,
                     "prompt": "Dois números somam 9; a diferença entre o maior e o menor é 3. Qual é o maior?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire a diferença do total. O que sobra são duas partes iguais.",
+                      "9 − 3 = 6. Metade disso é o menor. O maior tem mais 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3335,10 +3124,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as equações, duas vezes o maior é 12; maior=6."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 é o menor. A pergunta quer o maior."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é 9 + 3. Falta dividir por 2."
+                        },
+                        {
+                          "value": 4.5,
+                          "feedback": "Se os dois fossem 4,5, não haveria diferença."
+                        }
+                      ],
+                      "explanation": "9 − 3 = 6 e 6 ÷ 2 = 3, que é o menor. O maior é 3 + 3 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -3372,7 +3174,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3408,8 +3210,8 @@
       "key": "mo.inventor.equacao.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 38",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Trocaram base e expoente",
+        "description": "Resolver, conferir e explicar: potências numa expressão.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3477,10 +3279,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois números somam 6; a diferença entre o maior e o menor é 2. Qual é o maior?",
+                    "prompt": "Quanto vale 2³ + 3²?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "2³ são três números 2 multiplicados. E 3²?",
+                      "2³ = 2 × 2 × 2 = 8, e 3² = 3 × 3 = 9. Junte os dois."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3488,10 +3290,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 17,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as equações, duas vezes o maior é 8; maior=4."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 fez 2 × 3 e 3 × 2. O número pequeno diz quantas vezes multiplicar o mesmo número."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "72 multiplicou os resultados. O sinal entre eles é de mais."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 usou 2² no lugar de 2³."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 somou só os números grandes."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 é 5². Cada potência se resolve antes da soma."
+                        }
+                      ],
+                      "explanation": "2³ = 8 e 3² = 9. Então 8 + 9 = 17."
                     },
                     "representationTools": "math-board"
                   }
@@ -3525,7 +3348,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3561,8 +3384,8 @@
       "key": "mo.inventor.potencias.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 39",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Duas peças iguais no prato",
+        "description": "Resolver, conferir e explicar: igualdade na balança.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3630,10 +3453,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule a raiz quadrada principal de 64.",
+                    "prompt": "Na balança, duas peças iguais mais 4 unidades equilibram 14 unidades. Quanto vale cada peça?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire 4 unidades dos dois pratos. Quanto fica?",
+                      "Ficam duas peças de um lado e 10 do outro. E uma peça só?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3641,10 +3464,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "8²=64; a raiz principal é não negativa."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "10 são as duas peças juntas."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 somou 4. Tire os 4 dos dois pratos."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 dividiu 14 por 2 sem tirar os 4."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Com 3, o prato fica com 2 × 3 + 4 = 10. Falta."
+                        }
+                      ],
+                      "explanation": "Tirando 4 dos dois pratos, ficam 10. Cada peça vale 10 ÷ 2 = 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -3678,7 +3518,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3714,8 +3554,8 @@
       "key": "mo.inventor.potencias.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 40",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Peças nos dois pratos",
+        "description": "Resolver, conferir e explicar: incógnita dos dois lados.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3783,10 +3623,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule a raiz quadrada principal de 100.",
+                    "prompt": "Três peças iguais mais 2 unidades equilibram uma peça mais 14 unidades. Quanto vale cada peça?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire uma peça de cada prato. A balança continua em equilíbrio.",
+                      "Ficam 2 peças + 2 de um lado e 14 do outro. Agora tire 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3794,10 +3634,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "10²=100; a raiz principal é não negativa."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "Há uma peça do outro lado também. Tire uma de cada prato."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 são duas peças. Falta dividir."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Antes de dividir, tire as 2 unidades."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Tire as 2 unidades dos dois pratos, não some."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "De um lado sobram 2 peças, e não 4."
+                        }
+                      ],
+                      "explanation": "Tirando uma peça e 2 unidades de cada prato, ficam 2 peças e 12: cada uma vale 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -3831,7 +3692,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3867,8 +3728,8 @@
       "key": "mo.inventor.potencias.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 41",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Estrelas, luas e bolas",
+        "description": "Resolver, conferir e explicar: trocas na balança.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3936,10 +3797,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule a raiz quadrada principal de 144.",
+                    "prompt": "Uma estrela pesa o mesmo que 2 luas. Uma lua pesa o mesmo que 3 bolas. Duas estrelas e uma lua pesam o mesmo que quantas bolas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Troque cada estrela por luas. Quantas luas ficam ao todo?",
+                      "2 estrelas são 4 luas. Com mais 1, são 5 luas. Troque por bolas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3947,10 +3808,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 15,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "12²=144; a raiz principal é não negativa."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 são só as 2 estrelas. Falta a lua."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 trocou as estrelas por luas, mas não trocou todas as luas por bolas."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é o total em luas. Cada lua vale 3 bolas."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 usou só uma estrela."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é uma estrela em bolas."
+                        }
+                      ],
+                      "explanation": "2 estrelas + 1 lua = 5 luas. Cada lua vale 3 bolas: 5 × 3 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -3984,7 +3866,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4020,8 +3902,8 @@
       "key": "mo.inventor.potencias.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 42",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Somou sete e deu três",
+        "description": "Resolver, conferir e explicar: igualdade com negativo.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4089,10 +3971,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule a raiz quadrada principal de 16.",
+                    "prompt": "Que número somado com 7 dá 3? Em símbolos: □ + 7 = 3.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O resultado é menor que 7. Então o número escondido fica abaixo de zero.",
+                      "Para achar o □, volte 7 passos a partir do 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4100,10 +3982,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": -4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4²=16; a raiz principal é não negativa."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 + 7 = 11. O número precisa ser negativo."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 somou 7 com 3. Volte 7 a partir do 3."
+                        },
+                        {
+                          "value": -10,
+                          "feedback": "−10 + 7 = −3. O resultado é 3, sem sinal de menos."
+                        },
+                        {
+                          "value": -3,
+                          "feedback": "−3 + 7 = 4. Volte mais um."
+                        }
+                      ],
+                      "explanation": "Voltando 7 a partir do 3, chegamos ao −4. Confira: −4 + 7 = 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -4137,7 +4036,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4173,8 +4072,8 @@
       "key": "mo.inventor.angulos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 43",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "Três varetas que se fecham",
+        "description": "Resolver, conferir e explicar: quando três lados fecham um triângulo.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4242,24 +4141,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono regular tem 6 lados. Quanto mede a soma dos ângulos internos?",
+                    "prompt": "Qual destes trios de varetas fecha um triângulo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Junte as duas varetas menores. Elas passam do tamanho da maior?",
+                      "As somas das duas menores são 7, 7 e 10. Compare cada uma com a vareta maior."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "graus"
-                      }
+                      "choices": [
+                        {
+                          "id": "opcao-594b1ae955be62627ced24ae",
+                          "label": "3 cm, 4 cm e 8 cm"
+                        },
+                        {
+                          "id": "opcao-21b66f24cc315f55d670844e",
+                          "label": "2 cm, 5 cm e 7 cm"
+                        },
+                        {
+                          "id": "opcao-a2d76b17637ccf1a326f878f",
+                          "label": "4 cm, 6 cm e 9 cm"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 720.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, dividimos em 4 triângulos: 720°."
+                      "answerId": "opcao-a2d76b17637ccf1a326f878f",
+                      "explanation": "Para fechar, as duas menores juntas passam da maior: 4 + 6 = 10, que é mais que 9.",
+                      "feedbackByChoiceId": {
+                        "opcao-594b1ae955be62627ced24ae": "3 + 4 = 7. As duas menores não alcançam as pontas da maior.",
+                        "opcao-21b66f24cc315f55d670844e": "2 + 5 = 7. As duas menores deitam em cima da maior e não sobem."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -4293,7 +4203,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4329,8 +4239,8 @@
       "key": "mo.inventor.angulos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 44",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "Até onde vai a terceira vareta?",
+        "description": "Resolver, conferir e explicar: quando três lados fecham um triângulo.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4398,24 +4308,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono regular tem 7 lados. Quanto mede a soma dos ângulos internos?",
+                    "prompt": "Duas varetas medem 5 cm e 9 cm. A terceira mede um número inteiro de centímetros, e as três fecham um triângulo. Qual é a maior medida possível para ela?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A terceira vareta precisa ser menor que as outras duas juntas.",
+                      "As duas juntas medem 14 cm. Com 14, o triângulo fica achatado."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "graus"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 900.0,
+                      "value": 13,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, dividimos em 5 triângulos: 900°."
+                      "misreads": [
+                        {
+                          "value": 14,
+                          "feedback": "14 é 5 + 9. As duas deitam em cima da terceira, e o triângulo não sobe."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 fecha, mas dá para usar uma vareta maior."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é 9 − 5. Com 4, o triângulo também fica achatado."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "45 multiplicou. Compare com a soma das duas."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 fecha, mas dá para usar uma vareta maior."
+                        }
+                      ],
+                      "explanation": "A terceira fica menor que 5 + 9 = 14. O maior número inteiro é 13."
                     },
                     "representationTools": "math-board"
                   }
@@ -4449,7 +4377,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4485,8 +4413,8 @@
       "key": "mo.inventor.angulos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 45",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "Vinte graus a mais",
+        "description": "Resolver, conferir e explicar: ângulos do triângulo em etapas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4554,24 +4482,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono regular tem 8 lados. Quanto mede a soma dos ângulos internos?",
+                    "prompt": "Num triângulo, um ângulo mede 50°. Outro mede 20° a mais que ele. Quanto mede o terceiro?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache o segundo ângulo primeiro: 50 mais 20.",
+                      "Os dois juntos têm 50 + 70 = 120°. Os três somam 180°."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "graus"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1080.0,
+                      "value": 60,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, dividimos em 6 triângulos: 1080°."
+                      "misreads": [
+                        {
+                          "value": 110,
+                          "feedback": "110 usou 50 e 20. O segundo ângulo mede 70."
+                        },
+                        {
+                          "value": 70,
+                          "feedback": "70 é o segundo ângulo."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "120 é a soma dos dois primeiros. Quanto falta para 180?"
+                        },
+                        {
+                          "value": 130,
+                          "feedback": "130 tirou só o primeiro. Tire o segundo também."
+                        },
+                        {
+                          "value": 240,
+                          "feedback": "Os três ângulos somam 180°, e não 360°."
+                        }
+                      ],
+                      "explanation": "O segundo mede 70°. Falta 180 − 50 − 70 = 60°."
                     },
                     "representationTools": "math-board"
                   }
@@ -4605,7 +4551,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4641,8 +4587,8 @@
       "key": "mo.inventor.angulos.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 46",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "Um é o dobro do outro",
+        "description": "Resolver, conferir e explicar: ângulos entre paralelas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4710,24 +4656,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono regular tem 4 lados. Quanto mede a soma dos ângulos internos?",
+                    "prompt": "Duas ruas paralelas são cortadas por uma avenida. Os ângulos marcados, um em cada rua, juntos formam meia-volta. Um é o dobro do outro. Quanto mede o menor?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Meia-volta tem 180°. Reparta em partes: o menor é 1 parte e o maior são 2.",
+                      "São 3 partes iguais para 180°."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "graus"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 360.0,
+                      "value": 60,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, dividimos em 2 triângulos: 360°."
+                      "misreads": [
+                        {
+                          "value": 90,
+                          "feedback": "90° seria se os dois fossem iguais."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "120° é o maior."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "45° reparte 180 em 4 partes. São 3."
+                        },
+                        {
+                          "value": 180,
+                          "feedback": "180° são os dois juntos."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Os dois juntos têm 180°, e não 90°."
+                        }
+                      ],
+                      "explanation": "São 3 partes: 180 ÷ 3 = 60°. O maior mede 120°."
                     },
                     "representationTools": "math-board"
                   }
@@ -4761,7 +4725,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4797,8 +4761,8 @@
       "key": "mo.inventor.circulo.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 47",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Pizza de oito fatias",
+        "description": "Resolver, conferir e explicar: ângulo de um setor.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4866,10 +4830,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um setor circular tem raio 8 e ângulo de 90°. Qual é sua área dividida por π?",
+                    "prompt": "Uma pizza redonda foi cortada em 8 fatias iguais. Quantos graus tem o ângulo de cada fatia?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A volta inteira tem 360°. Reparta entre as fatias.",
+                      "4 fatias dariam 90° cada. Com 8, cada uma é metade disso."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4877,10 +4841,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 45,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "É um quarto do círculo: π×64/4=16π."
+                      "misreads": [
+                        {
+                          "value": 90,
+                          "feedback": "90° é o ângulo quando são 4 fatias."
+                        },
+                        {
+                          "value": 22.5,
+                          "feedback": "A volta inteira tem 360°, e não 180°."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é a quantidade de fatias."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "40° daria 9 fatias."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "60° daria 6 fatias."
+                        }
+                      ],
+                      "explanation": "A volta tem 360°: 360 ÷ 8 = 45° em cada fatia."
                     },
                     "representationTools": "math-board"
                   }
@@ -4914,7 +4899,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4950,8 +4935,8 @@
       "key": "mo.inventor.circulo.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 48",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Fatias de sessenta graus",
+        "description": "Resolver, conferir e explicar: quantos setores completam o círculo.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5019,10 +5004,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um setor circular tem raio 10 e ângulo de 90°. Qual é sua área dividida por π?",
+                    "prompt": "Cada fatia de um círculo tem um ângulo de 60°. Quantas fatias iguais a essa completam o círculo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto mede a volta inteira?",
+                      "A volta tem 360°. Quantas vezes 60 cabe em 360?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5030,10 +5015,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 25.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "É um quarto do círculo: π×100/4=25π."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 fatias completam só metade do círculo, 180°."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "60 é o ângulo de uma fatia."
+                        },
+                        {
+                          "value": 300,
+                          "feedback": "300 é o que falta depois de uma fatia. Conte quantas cabem."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 fatias dão 240°. Ainda falta."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 fatias dão 300°. Ainda falta uma."
+                        }
+                      ],
+                      "explanation": "A volta tem 360°: 360 ÷ 60 = 6 fatias."
                     },
                     "representationTools": "math-board"
                   }
@@ -5067,7 +5073,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5103,8 +5109,8 @@
       "key": "mo.inventor.circulo.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 49",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Quem vai de ônibus?",
+        "description": "Resolver, conferir e explicar: gráfico de setores.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5172,10 +5178,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um setor circular tem raio 12 e ângulo de 90°. Qual é sua área dividida por π?",
+                    "prompt": "O gráfico mostra como 36 alunos vão à escola. A fatia de quem vai de ônibus tem 90°. Quantos alunos vão de ônibus?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "90° é que parte da volta inteira?",
+                      "90° é um quarto de 360°. Ache um quarto de 36."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5183,10 +5189,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 36.0,
+                      "value": 9,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "É um quarto do círculo: π×144/4=36π."
+                      "misreads": [
+                        {
+                          "value": 90,
+                          "feedback": "90 é o ângulo da fatia, e não os alunos."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "18 é metade. A fatia de 90° é um quarto."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é um terço. 90° cabe 4 vezes na volta."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é quantas vezes 90° cabe na volta. Falta repartir os 36."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "27 são os que não vão de ônibus."
+                        }
+                      ],
+                      "explanation": "90° é um quarto da volta. Um quarto de 36 alunos são 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -5220,7 +5247,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5256,8 +5283,8 @@
       "key": "mo.inventor.circulo.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 50",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "A área de uma fatia",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5325,10 +5352,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um setor circular tem raio 4 e ângulo de 90°. Qual é sua área dividida por π?",
+                    "prompt": "Um círculo tem raio 4, e a área dele é raio × raio × π. Uma fatia de 90° tem quantas vezes π de área?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A fatia de 90° é que parte do círculo?",
+                      "O círculo todo tem 4 × 4 × π. A fatia é um quarto: 16 ÷ 4 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5336,10 +5363,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "É um quarto do círculo: π×16/4=4π."
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "16 é do círculo todo. A fatia de 90° é um quarto."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você fez 4 × 2. A área usa 4 × 4."
+                        },
+                        {
+                          "value": 1440,
+                          "feedback": "90° é um quarto da volta: divida por 4."
+                        }
+                      ],
+                      "explanation": "O círculo todo tem 4 × 4 = 16 vezes π. Um quarto disso é 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -5373,7 +5413,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5409,8 +5449,8 @@
       "key": "mo.inventor.coordenadas.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 51",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "title": "Robô em linha reta",
+        "description": "Resolver, conferir e explicar: distância na mesma linha.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5478,10 +5518,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A=(0,0) e B=(24,32). Qual é a distância AB?",
+                    "prompt": "Um robô vai em linha reta do ponto (2, 3) até o ponto (9, 3). Quantas casas ele anda?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O segundo número é o mesmo. Ele só anda para o lado.",
+                      "Vai do 2 até o 9. Quantos passos são?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5489,10 +5529,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 40.0,
+                      "value": 7,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Pitágoras: raiz de 576+1024=40."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 contou a casa de saída. Conte os passos."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 é 2 + 9. A distância é o que há entre eles."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 usou o 3. Os dois pontos têm o mesmo segundo número."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é onde ele chega. Ele saiu do 2."
+                        }
+                      ],
+                      "explanation": "Ele vai do 2 até o 9 na mesma altura: 9 − 2 = 7 casas."
                     },
                     "representationTools": "math-board"
                   }
@@ -5562,8 +5619,8 @@
       "key": "mo.inventor.coordenadas.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 52",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "title": "Subindo sem virar",
+        "description": "Resolver, conferir e explicar: distância na mesma coluna.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5631,10 +5688,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A=(0,0) e B=(30,40). Qual é a distância AB?",
+                    "prompt": "Um robô vai em linha reta do ponto (4, 1) até o ponto (4, 9). Quantas casas ele anda?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Agora é o primeiro número que não muda. Ele sobe ou anda para o lado?",
+                      "Ele sobe do 1 até o 9. Quantos passos são?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5642,10 +5699,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 50.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Pitágoras: raiz de 900+1600=50."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 é a altura de chegada. Ele saiu do 1."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é 1 + 9. A distância é o que há entre eles."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 usou o 4, que é igual nos dois pontos."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Conte os passos do 1 até o 9."
+                        }
+                      ],
+                      "explanation": "Ele sobe do 1 até o 9: 9 − 1 = 8 casas."
                     },
                     "representationTools": "math-board"
                   }
@@ -5715,8 +5789,8 @@
       "key": "mo.inventor.coordenadas.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 53",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "title": "O robô volta ao começo",
+        "description": "Resolver, conferir e explicar: volta de uma figura no plano.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5784,10 +5858,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A=(0,0) e B=(36,48). Qual é a distância AB?",
+                    "prompt": "Um robô passa pelos pontos (1, 1), (6, 1), (6, 4) e (1, 4), nessa ordem, e volta ao começo. Quantas casas ele anda?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache cada trecho. Quanto ele anda de (1, 1) até (6, 1)?",
+                      "São 5 para o lado e 3 para cima. Depois, quanto ele anda até fechar?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5795,10 +5869,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 60.0,
+                      "value": 16,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Pitágoras: raiz de 1296+2304=60."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é metade da volta. Ele ainda volta ao começo."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 deixou de fora o último trecho."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 é a área. A pergunta é quanto ele anda."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Do 1 ao 6 são 5 casas, e não 6."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Conte os passos de cada trecho: 5, 3, 5 e 3."
+                        }
+                      ],
+                      "explanation": "Os trechos medem 5, 3, 5 e 3 casas: 16 ao todo."
                     },
                     "representationTools": "math-board"
                   }
@@ -5868,8 +5963,8 @@
       "key": "mo.inventor.coordenadas.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 54",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "title": "Com parada antes do fim",
+        "description": "Resolver, conferir e explicar: distância com parada.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5937,10 +6032,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A=(0,0) e B=(12,16). Qual é a distância AB?",
+                    "prompt": "O robô só anda para os lados e para cima. Ele sai de (2, 1), passa por (5, 4) e termina em (9, 6). Quantas casas, no mínimo, ele anda?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Separe em dois trechos: até (5, 4) e dali até (9, 6).",
+                      "No primeiro trecho são 3 para o lado e 3 para cima. E no segundo?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5948,10 +6043,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 20.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Pitágoras: raiz de 144+256=20."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é só um dos trechos. São dois."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é quanto ele anda para o lado. Falta quanto ele sobe."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é quanto ele sobe. Falta quanto ele anda para o lado."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 é 9 + 6. Ele não saiu do (0, 0)."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "Conte cada trecho: 3 + 3 e 4 + 2."
+                        }
+                      ],
+                      "explanation": "São 3 + 3 = 6 casas até (5, 4) e 4 + 2 = 6 até (9, 6): 12 ao todo."
                     },
                     "representationTools": "math-board"
                   }

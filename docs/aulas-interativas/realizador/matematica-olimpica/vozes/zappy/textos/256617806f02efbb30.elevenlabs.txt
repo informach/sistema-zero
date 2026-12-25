@@ -1,0 +1,1 @@
+[engaging, conversational voice] Par ao quadrado deixa resto 0 e ímpar ao quadrado deixa resto 1. A soma de dois quadrados deixa 0, 1 ou 2. Como 2.027 deixa resto 3, ele não é soma de dois quadrados.

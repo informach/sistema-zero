@@ -96,12 +96,13 @@ test('A conta de cada laboratório escreve o dinheiro na escala do Realizador', 
   })
   expect([...new Set(contas)].slice(0, 40)).toEqual([])
   expect(falas).toEqual([])
-  expect(laboratorios).toBe(48)
+  // 24 jogos tinham laboratório. Em 25/12/2026, o 31 ganhou e o 44, o 45 e o 47 deixaram de ter.
+  expect(laboratorios).toBe(44)
   expect(conferidos).toBeGreaterThan(1000)
   // Todo jogo com escala mostra reais escalados em alguma posição; os de SEM_ESCALA ficam em 1.
   for (const n of Object.keys(SEM_ESCALA_DO_REALIZADOR.intermediario).map(Number))
     expect(escalaDoLaboratorioDoRealizador('intermediario', n)).toBe(1)
-  expect(escalados.size).toBe(18)
+  expect(escalados.size).toBe(15)
 })
 
 test('Os testes do relatório usam os casos próprios do Realizador e os alvos cabem neles', () => {
@@ -130,6 +131,11 @@ test('Os testes do relatório usam os casos próprios do Realizador e os alvos c
   expect(experimentVI(5, {}, false, CASOS_DO_REALIZADOR)).toBe(EXPERIMENTOS_RI[5])
   expect(experimentVI(1, {}, true, CASOS_DO_REALIZADOR)).toBe(OUTROS_TESTES_RI[1])
   expect(chartVi(1, 'Só dinheiro', true, 770, CASOS_DO_REALIZADOR)).toBe('')
+  // O jogo 47 tem um segundo teste próprio: no bônus, quem muda é o aluguel, e não a caução.
+  const aluguel = experimentVI(47, {}, true, CASOS_DO_REALIZADOR)
+  expect(aluguel).toBe(OUTROS_TESTES_RI[47])
+  expect(aluguel).not.toBe(EXPERIMENTOS_RI[47])
+  expect(chartVi(47, aluguel?.[1][0], true, 770, CASOS_DO_REALIZADOR)).toBe('')
   // Jogo de fontes: sem teste, o "Investigar o caso" usa as fontes.
   expect(experimentVI(2, {}, false, CASOS_DO_REALIZADOR)).toBeUndefined()
   expect(chartVi(2, 0, false, 770, CASOS_DO_REALIZADOR)).toBe('')

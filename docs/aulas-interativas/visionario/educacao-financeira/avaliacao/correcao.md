@@ -4,120 +4,120 @@ Faixa Visionário. Use depois da tentativa.
 
 ## Questão 1 • C
 
-O custo efetivo total e as datas das parcelas de cada proposta.
+O custo efetivo total (CET).
 
-Juros, tributos e outros encargos podem mudar o custo. As datas também precisam caber no orçamento.
+O CET junta em uma taxa só tudo o que se paga pelo crédito. Com ele, dá para comparar propostas diferentes.
 
 ## Questão 2 • A
 
-Ficou igual, pois o saldo e os preços cresceram na mesma proporção.
+Ficou igual.
 
-Dividir o fator do saldo, 1,10, pelo dos preços, 1,10, dá 1. O mesmo dinheiro atualizado compra a mesma quantidade.
+1,10 ÷ 1,10 = 1. O saldo compra a mesma cesta de antes.
 
 ## Questão 3 • B
 
-R$ 510,00
+R$ 510
 
-O caixa só registra o que já saiu: R$ 600,00 menos R$ 90,00.
+Metade de R$ 180 é R$ 90. Saíram R$ 90 dos R$ 600: ficam R$ 510.
 
 ## Questão 4 • A
 
-R$ 135,00
+Ficou igual. O aumento veio dos preços.
 
-Multiplique cada parcela de R$ 27,00 por 5.
+550 ÷ 500 = 1,10: em reais, o PIB subiu 10%. Os preços também subiram 10%. 1,10 ÷ 1,10 = 1, então a produção foi a mesma.
 
 ## Questão 5 • B
 
-20%
+O crédito fica mais caro e as pessoas compram menos a prazo.
 
-A diferença é 25 reais. Compare a diferença com o preço inicial, de 125 reais.
+Com juros mais altos, comprar a prazo custa mais e guardar rende mais. Com menos gente comprando, os preços sobem menos.
 
 ## Questão 6 • E
 
-R$ 600,00
+4,04%
 
-Cada período rende R$ 120,00 sobre o capital inicial. Multiplique por 5.
+1,02 × 1,02 = 1,0404. A dívida cresce 4,04%.
 
 ## Questão 7 • C
 
-R$ 864,00
+R$ 3.000
 
-Na primeira rodada, o saldo chega a R$ 720,00. Na segunda, aplique 20% sobre esse novo saldo.
+O valor de hoje, com mais 10%, precisa dar R$ 3.300. 3.300 ÷ 1,10 = R$ 3.000.
 
 ## Questão 8 • A
 
-R$ 120,00
+R$ 120
 
-O desconto incide sobre R$ 150,00, que é o preço depois do aumento.
+20% de R$ 150 são R$ 30. 150 − 30 = R$ 120.
 
 ## Questão 9 • C
 
-R$ 205,00
+R$ 1.050
 
-O total guardado será R$ 805,00. Compare com a meta de R$ 600,00.
+No primeiro mês, 5% de R$ 2.000 são R$ 100, e a dívida vai a R$ 2.100. Com o pagamento, ficam R$ 1.000. No segundo mês, 5% de R$ 1.000 são R$ 50. Faltam R$ 1.050.
 
 ## Questão 10 • D
 
-R$ 600,00
+12 meses
 
-Divida R$ 720,00 pelo fator correspondente a 100% + 20%.
+Multiplique por 1,06 a cada mês. Depois de 11 meses, dá cerca de 1,90. Depois de 12, cerca de 2,01. A dívida passa do dobro no mês 12.
 
 ## Questão 11 • C
 
-O resultado líquido no mesmo prazo, com os custos e condições de cada aplicação.
+Prometer um ganho muito alto e sem risco.
 
-O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.
+Com 10% ao mês, o dinheiro mais que triplica em um ano. Nenhuma aplicação séria garante isso. A pressa para depositar hoje é outro sinal.
 
 ## Questão 12 • B
 
-Na segunda-feira seguinte.
+Emitir debêntures simples.
 
-O pedido foi feito após o horário de corte. O dia útil seguinte é segunda-feira.
+Debênture simples é um empréstimo. A empresa devolve o dinheiro com juros, e quem emprestou não vira sócio.
 
 ## Questão 13 • E
 
-Emitir debêntures, assumindo uma obrigação de pagamento.
+O de a empresa não pagar.
 
-Debêntures simples são títulos de dívida. Já a emissão de ações para novos investidores amplia o quadro de acionistas.
+Os dois papéis dependem do mesmo devedor. Se a empresa tiver problema, os dois sofrem juntos.
 
 ## Questão 14 • D
 
-Os limites e critérios aplicáveis ao conjunto do conglomerado.
+A, com 9% contra 8,8%.
 
-A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.
+A rende 90% de 10%, ou 9%. B rende 11% e paga 20% disso: ficam 8,8%.
 
 ## Questão 15 • A
 
-O preço de venda naquele dia e os custos da operação.
+5,6%
 
-O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.
+Com a meta até 8,5% ao ano, a poupança nova paga 70% dela, mais a TR. 70% de 8% são 5,6%.
 
 ## Questão 16 • E
 
-As datas das despesas e das entradas previstas, mês a mês.
+R$ 250 mil
 
-Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.
+A soma é R$ 300 mil. O limite é de R$ 250 mil por pessoa em cada grupo de bancos. O FGC cobre R$ 250 mil, e R$ 50 mil ficam fora.
 
 ## Questão 17 • E
 
-A incidência de tributos e os custos de cada produto.
+R$ 1.000
 
-Compare o que sobra após taxas e impostos para o mesmo valor, prazo e condição de saída.
+1.210 ÷ 1,10 = 1.100, o valor daqui a um ano. 1.100 ÷ 1,10 = R$ 1.000, o valor de hoje.
 
 ## Questão 18 • D
 
-A dificuldade dessa empresa para honrar seus compromissos.
+R$ 495
 
-Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.
+400 dias ficam na faixa de 17,5%. 17,5% de R$ 600 são R$ 105. 600 − 105 = R$ 495.
 
 ## Questão 19 • D
 
-Precisa conferir as ações da carteira, pois o índice mede outra composição.
+Nada ainda. Precisa ver o preço das duas.
 
-A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.
+O Ibovespa acompanha um grupo de ações, cada uma com o seu peso. As de Júlio ficam fora desse grupo.
 
 ## Questão 20 • B
 
-O valor recebido na distribuição, a venda, o custo da compra e os custos da operação.
+Perda de R$ 130.
 
-O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.
+Entraram 1.800 da venda e 100 de dividendos: R$ 1.900. Saíram 2.000 da compra e 30 de custos: R$ 2.030. A perda é de R$ 130.

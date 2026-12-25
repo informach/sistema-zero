@@ -10,6 +10,11 @@
       "numero": 1,
       "tema": "Quantas dezenas cabem num número",
       "aula": 19,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 17,
+        "caso": "mo.construtor.decimal.basic.4"
+      },
       "prompt": "No cofre há 2350 reais. Quantas notas de 10 reais formam esse mesmo valor?",
       "correctChoice": "C",
       "answer": "235",
@@ -19,6 +24,11 @@
       "numero": 2,
       "tema": "A régua que não começa no zero",
       "aula": 22,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 22,
+        "caso": "mo.construtor.regua.basic.3"
+      },
       "prompt": "A régua quebrou e agora começa no 5. O lápis vai do 7 ao 16. Quantos centímetros mede o lápis?",
       "correctChoice": "A",
       "answer": "9",
@@ -28,6 +38,11 @@
       "numero": 3,
       "tema": "Ler o relógio e somar minutos",
       "aula": 2,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 2,
+        "caso": "mo.construtor.relogio.basic.2"
+      },
       "prompt": "O relógio mostra a hora em que o treino começou. Ele durou 50 minutos. A que horas o treino terminou?",
       "correctChoice": "E",
       "answer": "9h05",
@@ -37,15 +52,25 @@
       "numero": 4,
       "tema": "Padrão que se repete em ciclos",
       "aula": 3,
-      "prompt": "Ana, Bia, Caio, Dedé e Edu escrevem os números em ordem, um de cada vez: Ana escreve 1, Bia 2, e assim por diante. Quem escreve o 48?",
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 16,
+        "caso": "padroes-iniciais-3#4"
+      },
+      "prompt": "Debinha, Dedé, Helena, Júlio e Zappy escrevem os números em ordem, um de cada vez: Debinha escreve 1, Dedé 2, e assim por diante. Quem escreve o 48?",
       "correctChoice": "B",
-      "answer": "Caio",
+      "answer": "Helena",
       "points": 3
     },
     {
       "numero": 5,
       "tema": "Ler a escala do gráfico",
       "aula": 11,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 11,
+        "caso": "mo.construtor.dados.basic.1"
+      },
       "prompt": "O gráfico mostra quantos livros a turma leu em cada mês. Quantos livros a turma leu nos quatro meses juntos?",
       "correctChoice": "D",
       "answer": "70",
@@ -55,6 +80,11 @@
       "numero": 6,
       "tema": "A vista de cima diz a altura das torres",
       "aula": 6,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 15,
+        "caso": "laboratorio.l19.pecas-e-faces-ocultas"
+      },
       "prompt": "Na vista de cima, cada número diz quantos cubos há na torre. Quantos cubos é preciso tirar para nenhuma torre ficar com mais de 2?",
       "correctChoice": "A",
       "answer": "3",
@@ -64,6 +94,11 @@
       "numero": 7,
       "tema": "Completar pela simetria",
       "aula": 7,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 14,
+        "caso": "mo.construtor.proporcao.basic.3"
+      },
       "prompt": "Pinte só os quadradinhos que faltam para espelhar o desenho na linha tracejada. Quantos ficarão pintados ao todo?",
       "correctChoice": "C",
       "answer": "10",
@@ -71,26 +106,41 @@
     },
     {
       "numero": 8,
-      "tema": "Frações do mesmo inteiro",
-      "aula": 4,
-      "prompt": "A pizza tem 8 fatias iguais. O Dedé comeu um quarto da pizza e a Debinha, três oitavos. Quantas fatias sobraram?",
+      "tema": "A peça que completa a figura",
+      "aula": 6,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 15,
+        "caso": "mo.construtor.oficina-pecas.intermediate#2"
+      },
+      "prompt": "Falta uma peça para completar o quadrado de 4 por 4. A peça pode girar. Qual é ela?",
       "correctChoice": "E",
-      "answer": "3",
+      "answer": "peça em L",
       "points": 3
     },
     {
       "numero": 9,
-      "tema": "O lado encostado sai do contorno",
-      "aula": 8,
-      "prompt": "Dois retângulos iguais, de 5 cm por 2 cm, são encostados pelo lado de 5 cm. Quantos centímetros tem o contorno da nova figura?",
+      "tema": "Folha dobrada e furada",
+      "aula": 7,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 14,
+        "caso": "composicao-de-figuras-3#2"
+      },
+      "prompt": "Dedé dobrou uma folha ao meio duas vezes. Depois fez 2 furos nela, longe das dobras. Quantos furos aparecem quando a folha abre?",
       "correctChoice": "B",
-      "answer": "18",
+      "answer": "8",
       "points": 4
     },
     {
       "numero": 10,
       "tema": "O caminho mais rápido",
       "aula": 10,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 9,
+        "caso": "caminhos-2#1"
+      },
       "prompt": "Os números dizem quantos minutos leva cada trecho de rua. Qual é o menor tempo para ir da casa até a escola?",
       "correctChoice": "D",
       "answer": "7",
@@ -100,24 +150,39 @@
       "numero": 11,
       "tema": "Combinações pela árvore",
       "aula": 9,
-      "prompt": "A Debinha tem 3 blusas, 2 saias e 2 bonés. Ela sai com uma blusa, uma saia e um boné. De quantos jeitos diferentes ela pode se vestir?",
+      "treino": {
+        "nivel": "basico",
+        "jogo": 9,
+        "caso": "mo.construtor.contagem.basic.2"
+      },
+      "prompt": "Debinha tem 3 blusas, 2 saias e 2 bonés. Ela sai com uma blusa, uma saia e um boné. De quantos jeitos diferentes ela pode se vestir?",
       "correctChoice": "C",
       "answer": "12",
       "points": 4
     },
     {
       "numero": 12,
-      "tema": "O que o resto diz",
-      "aula": 21,
-      "prompt": "O Dedé tem 50 figurinhas e cada página do álbum tem 6 espaços. Ele enche uma página de cada vez. Quantas figurinhas faltam para completar a última página?",
+      "tema": "A construção vista de trás",
+      "aula": 6,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 15,
+        "caso": "mo.construtor.oficina-pecas.intermediate#3"
+      },
+      "prompt": "Você vê a construção de frente. Debinha olha por trás. Da esquerda para a direita, que alturas ela vê?",
       "correctChoice": "A",
-      "answer": "4",
+      "answer": "1, 3 e 2",
       "points": 4
     },
     {
       "numero": 13,
       "tema": "Quem não está em nenhum grupo",
       "aula": 16,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 21,
+        "caso": "mo.construtor.conjuntos.advanced.1"
+      },
       "prompt": "Na turma de 30 alunos, 18 têm cachorro, 10 têm gato e 6 têm os dois. Quantos alunos não têm nem cachorro nem gato?",
       "correctChoice": "E",
       "answer": "8",
@@ -125,17 +190,27 @@
     },
     {
       "numero": 14,
-      "tema": "Duas porcentagens da mesma base",
-      "aula": 13,
-      "prompt": "O muro tem 40 tijolos. A turma pintou 25% dos tijolos de azul e 10% de vermelho. Cada tijolo recebeu no máximo uma cor. Quantos tijolos ficaram sem pintar?",
+      "tema": "A fila contada dos dois lados",
+      "aula": 12,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 11,
+        "caso": "mo.construtor.fila.intermediate.2"
+      },
+      "prompt": "Debinha é a 6ª da frente para trás. Helena é a 4ª de trás para a frente. Entre as duas há 3 pessoas. Quantas pessoas há na fila?",
       "correctChoice": "B",
-      "answer": "26",
+      "answer": "13",
       "points": 4
     },
     {
       "numero": 15,
       "tema": "De um mês para o outro",
       "aula": 23,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 23,
+        "caso": "mo.construtor.calendario.basic.4"
+      },
       "prompt": "O dia 1º de março foi um domingo. Março tem 31 dias. Em que dia da semana cai o dia 1º de abril?",
       "correctChoice": "D",
       "answer": "quarta-feira",
@@ -145,6 +220,11 @@
       "numero": 16,
       "tema": "Trocar na balança",
       "aula": 5,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 1,
+        "caso": "balancas-2#5"
+      },
       "prompt": "Na balança 1, 3 bolas pesam o mesmo que 2 blocos. Na balança 2, há 6 blocos. Quantas bolas é preciso pôr no prato vazio para equilibrar?",
       "correctChoice": "C",
       "answer": "9",
@@ -154,6 +234,11 @@
       "numero": 17,
       "tema": "Garantir uma de cada no pior caso",
       "aula": 15,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 19,
+        "caso": "mo.construtor.gavetas.intermediate.4"
+      },
       "prompt": "No pote há 6 balas de morango, 4 de uva e 3 de limão. Sem olhar, quantas balas é preciso tirar para ter certeza de uma de cada sabor?",
       "correctChoice": "E",
       "answer": "11",
@@ -163,6 +248,11 @@
       "numero": 18,
       "tema": "Contar pelo que falta",
       "aula": 9,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 4,
+        "caso": "mo.construtor.contagem.intermediate.3"
+      },
       "prompt": "O cadeado tem 2 rodinhas, cada uma com os números de 1 a 5. Quantas senhas diferentes têm pelo menos um 5?",
       "correctChoice": "A",
       "answer": "9",
@@ -172,6 +262,11 @@
       "numero": 19,
       "tema": "Provar que é o maior",
       "aula": 24,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 24,
+        "caso": "mo.construtor.extremos.basic.4"
+      },
       "prompt": "Os algarismos de um número somam 10, e nenhum algarismo se repete. Qual é o maior número assim?",
       "correctChoice": "D",
       "answer": "43210",
@@ -190,6 +285,11 @@
       "numero": 21,
       "tema": "Sinais que tocam juntos",
       "aula": 3,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 17,
+        "caso": "mo.construtor.ciclo.advanced.3"
+      },
       "prompt": "Às 9h, o sino e a buzina tocaram juntos. O sino toca a cada 6 minutos; a buzina, a cada 8. Quando tocam juntos pela 2ª vez depois disso?",
       "correctChoice": "C",
       "answer": "9h48",
@@ -199,7 +299,12 @@
       "numero": 22,
       "tema": "Três caixas com o dobro, em barras",
       "aula": 18,
-      "prompt": "A Debinha guardou 42 lápis em três caixas. A do meio tem o dobro da menor, e a maior tem o dobro da do meio. Quantos lápis há na maior?",
+      "treino": {
+        "nivel": "basico",
+        "jogo": 18,
+        "caso": "mo.construtor.operacoes.basic.3"
+      },
+      "prompt": "Debinha guardou 42 lápis em três caixas. A do meio tem o dobro da menor, e a maior tem o dobro da do meio. Quantos lápis há na maior?",
       "correctChoice": "E",
       "answer": "24",
       "points": 5
@@ -208,6 +313,11 @@
       "numero": 23,
       "tema": "Montar o cubo pela planificação",
       "aula": 6,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 6,
+        "caso": "mo.construtor.oficina-pecas.basic#1"
+      },
       "prompt": "Com esta planificação, monta-se um cubo. Que número fica na face oposta ao 1?",
       "correctChoice": "A",
       "answer": "5",
@@ -215,11 +325,16 @@
     },
     {
       "numero": 24,
-      "tema": "Chance com casos igualmente prováveis",
-      "aula": 9,
-      "prompt": "Em cada roleta, as partes têm a mesma chance de sair. A Debinha gira as duas e soma os números. Qual é a chance de a soma dar 4?",
+      "tema": "O quadro sem figura repetida",
+      "aula": 12,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 19,
+        "caso": "mo.construtor.dados.intermediate.1"
+      },
+      "prompt": "Complete o quadro com estrela, lua, sol e coração, sem repetir figura na linha nem na coluna. Que figura fica no lugar do “?”?",
       "correctChoice": "B",
-      "answer": "2 em 6",
+      "answer": "coração",
       "points": 5
     }
   ]

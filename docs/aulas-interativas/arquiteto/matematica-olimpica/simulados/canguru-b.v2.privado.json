@@ -11,6 +11,11 @@
       "tema": "Frações e decimais na reta",
       "aula": 26,
       "jogo": 6,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 4,
+        "caso": "mo.arquiteto.divisao-euclidiana.basic.1"
+      },
       "prompt": "Na reta, as marcas estão à mesma distância umas das outras, e o 0 e o 1 estão escritos nela. Que número fica no ponto P?",
       "correctChoice": "A",
       "answer": "2,25",
@@ -21,6 +26,11 @@
       "tema": "Porcentagem de porcentagem",
       "aula": 11,
       "jogo": 7,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 11,
+        "caso": "porcentagem-n2-1#8"
+      },
       "prompt": "Uma escola tem 800 alunos, e 45% deles são meninas. Das meninas, 30% jogam vôlei. Quantas meninas da escola jogam vôlei?",
       "correctChoice": "B",
       "answer": "108",
@@ -31,6 +41,11 @@
       "tema": "Razão entre duas partes",
       "aula": 12,
       "jogo": 8,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 14,
+        "caso": "proporcao-1#3"
+      },
       "prompt": "Num clube, a razão entre meninos e meninas é 3 : 5, e há 12 meninas a mais que meninos. Quantas pessoas há no clube?",
       "correctChoice": "C",
       "answer": "48",
@@ -41,6 +56,11 @@
       "tema": "Potências de mesma base",
       "aula": 23,
       "jogo": 15,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 15,
+        "caso": "mo.arquiteto.potencias.basic.2"
+      },
       "prompt": "Qual é a metade de 4¹⁰?",
       "correctChoice": "D",
       "answer": "2¹⁹",
@@ -51,6 +71,11 @@
       "tema": "Ângulos entre paralelas",
       "aula": 31,
       "jogo": 23,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 24,
+        "caso": "mo.arquiteto.poligonos.intermediate.1"
+      },
       "prompt": "As retas r e s são paralelas. Os ângulos marcados medem 40° e 65°. Quanto mede o ângulo x, no bico entre elas?",
       "correctChoice": "E",
       "answer": "105°",
@@ -61,6 +86,11 @@
       "tema": "Área no plano cartesiano",
       "aula": 14,
       "jogo": 21,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 19,
+        "caso": "mo.arquiteto.area.intermediate.3"
+      },
       "prompt": "No plano cartesiano, os pontos A(−3, 1), B(5, 1) e C(2, 6) são os vértices de um triângulo. Qual é a área desse triângulo?",
       "correctChoice": "A",
       "answer": "20",
@@ -71,6 +101,11 @@
       "tema": "Média com frequências",
       "aula": 25,
       "jogo": 20,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 20,
+        "caso": "mo.arquiteto.dados.basic.1"
+      },
       "prompt": "O gráfico mostra em quantos jogos o time fez 0, 1, 2, 3 e 4 gols. Qual é a média de gols por jogo?",
       "correctChoice": "B",
       "answer": "1,8",
@@ -81,6 +116,11 @@
       "tema": "Quantidade de divisores",
       "aula": 7,
       "jogo": 5,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 12,
+        "caso": "contagem-casos-5#7"
+      },
       "prompt": "Quantos divisores positivos tem o número 144?",
       "correctChoice": "C",
       "answer": "15",
@@ -91,6 +131,11 @@
       "tema": "Equação de 1º grau",
       "aula": 9,
       "jogo": 11,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 23,
+        "caso": "mo.arquiteto.angulos.basic.3"
+      },
       "prompt": "Os ângulos de um triângulo medem x, 2x e x + 20°. Quanto mede o maior ângulo desse triângulo?",
       "correctChoice": "D",
       "answer": "80°",
@@ -101,6 +146,11 @@
       "tema": "Volume e capacidade",
       "aula": 33,
       "jogo": 6,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 6,
+        "caso": "mo.arquiteto.fracoes.basic.1"
+      },
       "prompt": "Um aquário tem a forma de uma caixa de 60 cm de comprimento, 40 cm de largura e 50 cm de altura. Quantos litros cabem nele?",
       "correctChoice": "E",
       "answer": "120 L",
@@ -111,6 +161,11 @@
       "tema": "Sistema pela tabela",
       "aula": 28,
       "jogo": 12,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 17,
+        "caso": "mo.arquiteto.sistemas.intermediate.1"
+      },
       "prompt": "Na lanchonete, 2 sucos e 1 sanduíche custam 22 reais, e 1 suco e 2 sanduíches custam 26 reais. Quanto custam juntos 1 suco e 1 sanduíche?",
       "correctChoice": "C",
       "answer": "16 reais",
@@ -121,6 +176,11 @@
       "tema": "Proporção inversa",
       "aula": 12,
       "jogo": 8,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 15,
+        "caso": "proporcao-recuperacao-2#2"
+      },
       "prompt": "Seis pintores pintam um muro em 10 dias. Depois de 4 dias de trabalho, 2 pintores saem. Em quantos dias, contando do começo, o muro fica pronto?",
       "correctChoice": "E",
       "answer": "13",
@@ -131,6 +191,11 @@
       "tema": "Área por decomposição",
       "aula": 17,
       "jogo": 24,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 19,
+        "caso": "coordenadas-3#6"
+      },
       "prompt": "Na malha, cada quadradinho tem 1 cm de lado. Qual é a área do quadrilátero desenhado, em cm²?",
       "correctChoice": "B",
       "answer": "18",
@@ -141,6 +206,11 @@
       "tema": "Comprimento da circunferência",
       "aula": 17,
       "jogo": 24,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 24,
+        "caso": "mo.arquiteto.circulo.basic.2"
+      },
       "prompt": "Uma pista tem duas retas de 100 m e duas curvas, cada uma meia circunferência de 40 m de diâmetro. Usando π ≈ 3,14, quanto mede uma volta?",
       "correctChoice": "D",
       "answer": "325,6 m",
@@ -151,7 +221,12 @@
       "tema": "Contagem com restrição",
       "aula": 4,
       "jogo": 18,
-      "prompt": "Cinco amigos vão sentar numa fila de 5 cadeiras. Ana e Bia não querem ficar lado a lado. De quantos jeitos eles podem sentar?",
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 1,
+        "caso": "contagem-casos-3#5"
+      },
+      "prompt": "Cinco amigos vão sentar numa fila de 5 cadeiras. Debinha e Dedé não querem ficar lado a lado. De quantos jeitos eles podem sentar?",
       "correctChoice": "A",
       "answer": "72",
       "points": 4
@@ -161,6 +236,11 @@
       "tema": "Chance numa tabela de dupla entrada",
       "aula": 20,
       "jogo": 20,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 3,
+        "caso": "laboratorio.l14.percentuais-em-dados#1"
+      },
       "prompt": "A tabela mostra uma pesquisa com os 50 alunos de uma escola. Sorteando uma das meninas, qual é a chance de ela gostar de Matemática?",
       "correctChoice": "C",
       "answer": "7/10",
@@ -171,6 +251,11 @@
       "tema": "Dois conjuntos no diagrama",
       "aula": 27,
       "jogo": 19,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 4,
+        "caso": "mo.arquiteto.conjuntos.advanced.4"
+      },
       "prompt": "Numa turma de 40 alunos, 25 usam ônibus, 18 usam bicicleta e 5 não usam nenhum dos dois. Quantos alunos usam os dois?",
       "correctChoice": "E",
       "answer": "8",
@@ -181,6 +266,11 @@
       "tema": "Ciclos no calendário",
       "aula": 34,
       "jogo": 13,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 13,
+        "caso": "mo.arquiteto.calendario.basic.1"
+      },
       "prompt": "Num ano, o dia 1º de março caiu num domingo. Em que dia da semana caiu o 1º de setembro desse mesmo ano?",
       "correctChoice": "B",
       "answer": "terça-feira",
@@ -191,6 +281,11 @@
       "tema": "Divisibilidade por 4 e por 9",
       "aula": 7,
       "jogo": 5,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 5,
+        "caso": "mo.arquiteto.divisibilidade.basic.3"
+      },
       "prompt": "No número 3■4■, cada ■ é um algarismo, e os dois podem ser diferentes. Quantos números assim são múltiplos de 36?",
       "correctChoice": "D",
       "answer": "3",
@@ -201,6 +296,11 @@
       "tema": "Função dada por uma tabela",
       "aula": 13,
       "jogo": 14,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 14,
+        "caso": "mo.arquiteto.funcao.basic.3"
+      },
       "prompt": "Uma máquina recebe um número e devolve outro, sempre pela mesma regra. A tabela mostra alguns resultados. Que número ela devolve quando recebe 50?",
       "correctChoice": "A",
       "answer": "154",
@@ -211,6 +311,11 @@
       "tema": "Garantir no pior caso",
       "aula": 5,
       "jogo": 17,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 17,
+        "caso": "mo.arquiteto.gavetas.basic.4"
+      },
       "prompt": "Num pote escuro há 10 balas de morango, 7 de uva e 4 de limão. Quantas balas é preciso tirar, sem olhar, para garantir 6 do mesmo sabor?",
       "correctChoice": "D",
       "answer": "15",
@@ -221,9 +326,14 @@
       "tema": "Dedução em cadeia",
       "aula": 21,
       "jogo": 16,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 4,
+        "caso": "logica-n2-recuperacao-2#1"
+      },
       "prompt": "Quatro amigos foram ou não a uma festa, e as quatro pistas do cartão são verdadeiras. Pelo menos dois foram. Quem foi à festa?",
       "correctChoice": "A",
-      "answer": "Ana, Beto e Dani",
+      "answer": "Helena, Júlio e Debinha",
       "points": 5
     },
     {
@@ -231,6 +341,11 @@
       "tema": "Padrão com expressão",
       "aula": 3,
       "jogo": 13,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 13,
+        "caso": "mo.arquiteto.ciclo.basic.4"
+      },
       "prompt": "Piscinas quadradas de ladrilhos são cercadas por uma borda de ladrilhos iguais, como na figura. Uma borda usou 100 ladrilhos. Quantos ladrilhos tem essa piscina?",
       "correctChoice": "E",
       "answer": "576",
@@ -241,6 +356,11 @@
       "tema": "Procurar o maior com tabela",
       "aula": 35,
       "jogo": 14,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 19,
+        "caso": "mo.arquiteto.area.intermediate.4"
+      },
       "prompt": "Escreva 14 como soma de inteiros positivos (pode repetir parcelas) e multiplique as parcelas. Qual é o maior produto possível?",
       "correctChoice": "C",
       "answer": "162",
@@ -251,6 +371,11 @@
       "tema": "Vistas de uma construção",
       "aula": 18,
       "jogo": 25,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 25,
+        "caso": "mo.arquiteto.oficina-pecas.advanced#1"
+      },
       "prompt": "A figura é a vista de cima de uma construção de cubos iguais: cada número diz quantos cubos há empilhados ali. Quantos quadrados aparecem na vista de frente?",
       "correctChoice": "B",
       "answer": "10",
@@ -261,6 +386,11 @@
       "tema": "Códigos com repetição",
       "aula": 24,
       "jogo": 18,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 1,
+        "caso": "mo.arquiteto.contagem.intermediate.3"
+      },
       "prompt": "Uma senha tem 4 algarismos e usa só o 1, o 2 e o 3, cada um pelo menos uma vez. Quantas senhas assim existem?",
       "correctChoice": "E",
       "answer": "36",
@@ -271,6 +401,11 @@
       "tema": "Diagonais de um polígono",
       "aula": 31,
       "jogo": 23,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 2,
+        "caso": "contagem-casos-4#3"
+      },
       "prompt": "Doze pessoas sentam em volta de uma mesa redonda. Cada uma aperta a mão de todas as outras, menos das duas vizinhas. Quantos apertos de mão há?",
       "correctChoice": "D",
       "answer": "54",
@@ -281,6 +416,11 @@
       "tema": "Teorema de Pitágoras",
       "aula": 16,
       "jogo": 22,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 22,
+        "caso": "pitagoras-2#2"
+      },
       "prompt": "Uma escada de 2,5 m está encostada numa parede, com o pé a 0,7 m dela. O pé escorrega 0,8 m para longe da parede. Quanto o topo desce?",
       "correctChoice": "A",
       "answer": "0,4 m",
@@ -291,6 +431,11 @@
       "tema": "O que não muda",
       "aula": 22,
       "jogo": 16,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 10,
+        "caso": "laboratorio.l15.processo-soma#1"
+      },
       "prompt": "Uma barra de chocolate tem 4 × 6 quadradinhos. Cada corte parte um só pedaço em dois, numa linha da grade. Quantos cortes separam os 24 quadradinhos?",
       "correctChoice": "C",
       "answer": "23",
@@ -301,7 +446,12 @@
       "tema": "Contraexemplo",
       "aula": 21,
       "jogo": 16,
-      "prompt": "Lia disse: “Todo número divisível por 4 e por 6 é divisível por 24.” Qual destes números mostra que a frase de Lia está errada?",
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 6,
+        "caso": "restos-2#8"
+      },
+      "prompt": "Helena disse: “Todo número divisível por 4 e por 6 é divisível por 24.” Qual destes números mostra que a frase de Helena está errada?",
       "correctChoice": "B",
       "answer": "36",
       "points": 5

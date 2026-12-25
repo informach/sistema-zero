@@ -408,13 +408,13 @@ function restore(d) {
   if (
     !int(d.rows, 1, 4) ||
     !int(d.cols, 1, 4) ||
-    !int(d.page, -1, 1) ||
+    !int(d.page, -1, 2) ||
     !int(d.focus, -1, id === 1 && r === 2 ? 3 : 2)
   )
     return
-  if (!valid(d.picks, 3, (id === 1 || id === 3) && !r ? 2 : 1, -1) || d.picks.length !== 3) return
+  if (!valid(d.picks, 3, 2, -1) || d.picks.length !== 3) return
   if (
-    !valid(d.seen, 2, 1) ||
+    !valid(d.seen, 3, 2) ||
     new Set(d.seen).size !== d.seen.length ||
     !valid(d.tests, 2, 2, -1) ||
     d.tests.length !== 2
@@ -424,14 +424,17 @@ function restore(d) {
   if (id === 4) {
     if (
       !valid(d.list, 4, r === 2 ? 8 : 3) ||
-      (r === 2 && !d.list.every((x, i) => x === routes[1][i + 1]))
+      (r === 2 && !d.list.every((x, i) => x === route[i + 1]))
     )
       return
-  } else if (!valid(d.list, 3, 2) || new Set(d.list).size !== d.list.length) return
+  } else {
+    const n = id === 10 ? 4 : 3
+    if (!valid(d.list, n, n - 1) || new Set(d.list).size !== d.list.length) return
+  }
   for (const key of ['rows', 'cols', 'page', 'focus', 'picks', 'seen', 'tests', 'bits', 'list'])
     v[key] = d[key]
-  for (const key of ['helped', 'net', 'current', 'sound']) v[key] = d[key] === true
-  if (id === 6 && r === 2) v.custom = safeTitle(d.custom)
+  for (const key of ['helped', 'net', 'current', 'sound', 'achou']) v[key] = d[key] === true
+  if ((id === 6 || id === 10) && r === 2) v.custom = safeTitle(d.custom)
   return v
 }
 for (const i of games.keys()) {
@@ -456,6 +459,20 @@ function save() {
   })
 }
 
+/** A tela nova usa as medidas da tela irmã: a tirinha, a consulta com duas perguntas ou as três fichas. */
+const medida = () => {
+  const [a, b] =
+    (id === 7 && r === 2) || (id === 10 && r === 1) || (id === 12 && r === 2)
+      ? [3, 0]
+      : id === 10
+        ? r
+          ? [6, 2]
+          : [3, 2]
+        : id > 10
+          ? [6, 1]
+          : [id, r]
+  return 'adv' + a + ' round' + b
+}
 const total = () => data.stars.reduce((a, b) => a + b, 0),
   row = () => games[id].rounds[r],
   after = (i) =>
@@ -511,11 +528,21 @@ function listen() {
   if (speaking) return silence()
   if (modal.open) return speak(asks[id])
   if (id < 0)
-    return speak(title, total() === 30 ? msg.end : total() ? msg.resume : msg.intro, ...groups)
-  if (s.won) return speak(say)
-  if (s.page >= 0 && sources[id]?.[r] && !tone)
-    return speak(...sources[id][r][s.page].slice(2), row()[1])
-  speak(...new Set([row()[0], row()[1], say]))
+    return speak(
+      title,
+      total() === games.length * 3 ? msg.end : total() ? msg.resume : msg.intro,
+      ...groups,
+    )
+  if (s.won) return speak(...fala.ler(ask(), say))
+  speak(
+    ...fala.ler(
+      row()[0],
+      ask(),
+      sources[id]?.[r]?.[s.page]?.slice(2),
+      fala.opcoes(root.querySelector('.arena')),
+      say,
+    ),
+  )
 }
 const listenBtn = () =>
   !initial.narracao ? '' : tool('listen', 'Ouvir', 'volume-2', 'sunny listen', busy)
@@ -534,7 +561,9 @@ function map() {
     btn('exit', 'Voltar à trilha', icon('arrow-left'), 'back') +
     '<div class="heading"><small>' +
     label +
-    '</small><h1>Mapa de atividades</h1></div>' +
+    '</small><h1>' +
+    title +
+    '</h1></div>' +
     btn(
       'open:' + a,
       (n < 0 ? 'Jogar de novo' : resume ? 'Continuar' : 'Começar') + ' ' + games[a].title,
@@ -552,7 +581,9 @@ function map() {
     '<div class="tools"><div class="meter">' +
     star(true) +
     total() +
-    ' / 30</div>' +
+    ' / ' +
+    games.length * 3 +
+    '</div>' +
     tool('adult', 'Para o adulto', 'users', 'adult') +
     listenBtn() +
     '</div></header><div class="lanes" aria-label="Mapa da Feira em Cena">' +
@@ -646,8 +677,8 @@ function render() {
           'main',
           busy,
         )
-      : btn('check', actionText(), icon(actionIcon()) + actionText(), 'main', busy || !ready())
-  root.className = 'play adv' + id + ' round' + r + (done ? ' won' : '')
+      : btn('check', actionText(), icon(actionIcon()) + actionText(), 'main', busy)
+  root.className = 'play ' + medida() + (done ? ' won' : '')
   root.innerHTML =
     '<header>' +
     btn('map', 'Voltar ao mapa', icon('arrow-left'), 'back', saving) +
@@ -660,13 +691,8 @@ function render() {
     '</h1></div>' +
     counter(r + (done ? 1 : 0), !done) +
     '<div class="tools">' +
-    tool(
-      'hint',
-      say === row()[2] ? 'Tarefa' : 'Dica',
-      say === row()[2] ? 'clipboard-check' : 'lightbulb',
-      'hint',
-      busy || done || !!pending,
-    ) +
+    tool('hint', 'Dica', 'lightbulb', 'hint', busy || done || !!pending) +
+    tool('exemplo', 'Ver exemplo', 'play', 'hint', busy || done || !!pending) +
     listenBtn() +
     '</div></header><section class="stage"><h2 tabindex="-1">' +
     row()[0] +
@@ -674,10 +700,10 @@ function render() {
     challenge() +
     '</div></section><footer>' +
     zappy(done ? 'celebrating' : tone ? 'thinking' : 'speaking') +
-    '<p role="status" class="bubble ' +
+    '<p class="bubble ' +
     tone +
     '">' +
-    say +
+    fala.balao(ask(), say, tone) +
     '</p><div class="actions">' +
     (again ? tool('again', 'Rever', 'rotate-ccw', '', busy) : '') +
     (done && (id === 6 || id === 9) && r === 2 ? tool('file:' + id, 'Baixar', 'download') : '') +
@@ -685,7 +711,6 @@ function render() {
     '</div></footer>'
   if (done || busy || pending)
     for (const b of root.querySelectorAll('.stage button')) b.disabled = true
-  if (tone === 'oops') root.querySelector('.bubble').setAttribute('role', 'alert')
   if (error === 'sound') root.querySelector('.soundTest')?.classList.add('bad')
   if (!busy && keyboard && !prev && (done || tone === 'oops')) {
     const dest = done
@@ -708,11 +733,12 @@ function feedback(t, kind = 'tip', read = true) {
   say = t
   tone = kind
   render()
-  if (read && data.auto) speak(t)
+  if (read && data.auto) speak(...[].concat(t))
 }
+const exemplo = () => games[id].exemplos[r]
 function fail(t, e = -1) {
   error = e
-  feedback(t, 'oops')
+  feedback(fala.engano(id + '.' + r + '.' + s.achou, t, dica(), exemplo()), 'oops')
 }
 // Os títulos e as ilustrações são locais. A tentativa registra somente a decisão pedagógica.
 function answer(i, j, state) {
@@ -740,7 +766,11 @@ function answer(i, j, state) {
           ? (sound ? 'tested-' : 'waiting-') + pair
           : list.map((n) => ['sound', 'notice', 'stage'][n])
     case 4:
-      return !j ? 'bits-' + bits : j === 1 ? 'arrows-' + list.join('') : 'cells-' + list.join('')
+      return !j
+        ? 'luzes-' + bits.slice(0, 4)
+        : j === 1
+          ? 'arrows-' + list.join('')
+          : 'cells-' + list.join('')
     case 5:
       return seen.length < 2 ? 'unread' : 'news-' + (j === 2 ? pair : p[0])
     case 6:
@@ -752,9 +782,10 @@ function answer(i, j, state) {
           ? 'unread'
           : 'photo-' + (j ? pair : p[0])
     case 7:
+      if (j === 2) return 'ferramenta-' + p.join('')
       return (
         (net ? 'online-' : 'offline-') +
-        (j === 2 ? (current && tests[1] === 2 ? 'updated' : 'old') : tests.join('')) +
+        (j ? (current && tests[1] === 2 ? 'updated' : 'old') : tests.join('')) +
         '-' +
         p[0]
       )
@@ -770,6 +801,18 @@ function answer(i, j, state) {
       return !j && seen.length < 2
         ? 'unread'
         : 'rights-' + (!j ? p[0] : j === 1 ? pair : p.join(''))
+    case 10:
+      return !j
+        ? list.map((n) => ['problema', 'capa', 'fim', 'solucao'][n])
+        : j === 1
+          ? 'quadros-' + p.join('')
+          : state.custom
+            ? 'video-' + pair
+            : 'sem-titulo'
+    case 11:
+      return seen.length < 2 ? 'unread' : 'ajuda-' + pair
+    case 12:
+      return j === 2 ? 'mudou-' + p.join('') : seen.length < 2 ? 'unread' : 'visita-' + pair
     default:
       throw Error('Atividade desconhecida')
   }
@@ -866,7 +909,11 @@ function info(adult) {
     (adult
       ? '<small>' +
         label +
-        '</small><h2>Feira em Cena</h2><p>9 e 10 anos · 10 atividades · 30 rodadas</p>' +
+        '</small><h2>Feira em Cena</h2><p>9 e 10 anos · ' +
+        games.length +
+        ' atividades · ' +
+        games.length * 3 +
+        ' rodadas</p>' +
         (initial.narracao
           ? '<label><input type="checkbox" id="voicePref" ' +
             (data.auto ? 'checked' : '') +
@@ -912,7 +959,9 @@ function info(adult) {
         games[id].title +
         ' · ' +
         total() +
-        ' de 30 estrelas</p><div class="ask"><strong>Desafio para explicar</strong><p>' +
+        ' de ' +
+        games.length * 3 +
+        ' estrelas</p><div class="ask"><strong>Desafio para explicar</strong><p>' +
         asks[id] +
         '</p>' +
         listenBtn() +
@@ -980,10 +1029,17 @@ function act(cmd) {
     s.helped = true
     draft()
     error = -1
-    return tone === 'tip' && say === row()[2] ? feedback(row()[1], '') : feedback(row()[2])
+    return feedback(dica())
+  }
+  if (k === 'exemplo') {
+    s.helped = true
+    draft()
+    error = -1
+    return feedback(exemplo())
   }
   if (k === 'check') {
-    if (ready()) check()
+    if (!ready()) return feedback(falta(), 'info')
+    check()
     return
   }
   error = -1
@@ -994,7 +1050,7 @@ function act(cmd) {
   draft()
   render()
   if (speaking) voiceUI(true)
-  if (data.auto && tone) speak(say)
+  if (data.auto && tone) speak(...[].concat(say))
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button[data-go]')
@@ -1018,15 +1074,19 @@ modal.onchange = (e) => {
 }
 function showPanel(mode) {
   silence()
-  const talk = id === 6,
+  const talk = id === 6 && mode !== 'compose',
     writing = mode === 'compose'
   const heading = writing
-    ? 'Dê um título à tirinha'
+    ? id === 10
+      ? 'Dê um título ao vídeo'
+      : 'Dê um título à tirinha'
     : talk
-      ? 'Duas respostas de Joana'
+      ? 'Duas respostas da Helena'
       : id === 9
         ? 'Quem pode usar?'
-        : 'Compare as fontes'
+        : id === 12
+          ? 'Compare as respostas'
+          : 'Compare as fontes'
   modal.className = 'editor ' + mode + 'Panel'
   modal.setAttribute('aria-label', heading)
   modal.innerHTML =
@@ -1037,7 +1097,11 @@ function showPanel(mode) {
     heading +
     '</h2>' +
     (writing
-      ? '<form><p>Resuma o que mudou. Guarde nomes e dados pessoais para você.</p><label>Seu título · até 22 caracteres<input type="text" maxlength="22" autocomplete="off" placeholder="Ex. Uma foto em segundos"></label><p class="limit" role="status"></p><div class="actions">' +
+      ? '<form><p>' +
+        (id === 10 ? 'Diga do que o vídeo fala.' : 'Resuma o que mudou.') +
+        ' Guarde nomes e dados pessoais para você.</p><label>Seu título · até 22 caracteres<input type="text" maxlength="22" autocomplete="off" placeholder="' +
+        (id === 10 ? 'Ex. Sede no pátio' : 'Ex. Uma foto em segundos') +
+        '"></label><p class="limit" role="status"></p><div class="actions">' +
         tool('close', 'Cancelar', 'x') +
         tool('use', 'Usar título', 'check', 'main', true) +
         '</div></form>'
@@ -1097,7 +1161,7 @@ function panelAction(k, i) {
     const text = safeTitle(modal.querySelector('input').value)
     if (!text) return
     s.custom = text
-    s.picks[1] = -1
+    if (id === 6) s.picks[1] = -1
     error = -1
     say = row()[1]
     tone = ''
@@ -1222,7 +1286,7 @@ async function download(i) {
     text(92, 162, heading, heading.length > 16 ? 30 : 42, white)
   if (comic) {
     const rows = [
-      ['Antes', 'Joana esperava a revelação do filme.', filmArt],
+      ['Antes', 'Helena esperava a revelação do filme.', filmArt],
       ['Hoje', 'Vê na hora. Sem cópia, pode perder a foto.', lens],
       ['E depois?', endText[end], end === 1 ? disk : faces[1]],
     ]
@@ -1265,7 +1329,7 @@ async function download(i) {
       })
     body +=
       text(84, 711, 'Fontes · Mapa de acesso e agenda de 15 de maio', 23) +
-      text(84, 752, 'Ilustração · Lia, com uso público autorizado', 23) +
+      text(84, 752, 'Ilustração · Debinha, com uso público autorizado', 23) +
       text(84, 800, 'Feira e permissões fictícias · Atividade educativa', 21, navy)
   } else {
     const { rows, cols, pattern } = studio,
@@ -1324,7 +1388,10 @@ const pair = (i, t, labels) =>
   (error === 'p' + i ? 'bad' : '') +
   '">' +
   (t ? '<b>' + t + '</b>' : '') +
-  '<div class="duo">' +
+  // Três respostas ficam lado a lado, com a mesma peça das abas. Assim as duas perguntas cabem na tela.
+  '<div class="' +
+  (labels.length > 2 ? 'docTabs' : 'duo') +
+  '">' +
   join(labels.map((x, j) => choice('pick:' + i + ':' + j, t + ', ' + x, x, s.picks[i] === j))) +
   '</div></div>'
 const panel = (what, name, info) =>
@@ -1344,13 +1411,14 @@ const fresh = (round = r) => ({
   phase: 0,
   rows: round === 2 ? 2 : 1,
   cols: round ? 3 : 2,
-  bits: '100000000',
+  bits: '000000000',
   page: -1,
   seen: [],
   net: true,
   current: false,
   tests: [-1, -1],
   sound: false,
+  achou: false,
   custom: '',
 })
 const tileSet = [
@@ -1434,9 +1502,16 @@ function paving() {
           '</div>',
   )
 }
+const fichas = {
+  1: ['Dados soltos', 'Ficha da banca', 'Falta tocar em um dado.'],
+  3: ['Tarefas da feira', 'Quem faz?', 'Falta tocar em uma tarefa.'],
+  7: ['Tarefas da turma', 'Qual ferramenta?', 'Falta tocar em uma tarefa.'],
+  10: ['O que a turma tem', 'Quadros', 'Falta tocar na foto, no som ou no texto.'],
+  12: ['Mudanças', 'Onde aconteceu?', 'Falta tocar em uma mudança.'],
+}
 function assign(values, fields, ics) {
   return layout(
-    head('list-checks', id === 1 ? 'Dados soltos' : 'Tarefas da feira') +
+    head('list-checks', fichas[id][0]) +
       join(
         values.map((v, i) =>
           choice(
@@ -1448,7 +1523,7 @@ function assign(values, fields, ics) {
           ),
         ),
       ),
-    id === 1 ? 'Ficha da banca' : 'Quem faz?',
+    fichas[id][1],
     join(
       fields.map((t, i) =>
         btn(
@@ -1456,7 +1531,6 @@ function assign(values, fields, ics) {
           t + ', ' + (values[s.picks[i]] || 'sem resposta'),
           '<b>' + t + '</b><span>' + (values[s.picks[i]] || '＋') + '</span>',
           'target ' + (error === 'p' + i ? 'bad' : ''),
-          s.focus < 0,
         ),
       ),
     ),
@@ -1478,29 +1552,53 @@ const orders = [
     [2, 0, 1],
     ['mic', 'megaphone', 'drama'],
   ],
+  [
+    [
+      'Faltava água no calor',
+      'Bebedouro dos pássaros',
+      'Obrigado por ouvir!',
+      'Fizemos um bebedouro',
+    ],
+    [1, 0, 3, 2],
+    ['thermometer', 'panel-top', 'hand-heart', 'wrench'],
+  ],
 ]
+const ordem = () => orders[id === 10 ? 3 : id - 1]
 function sequence() {
-  const [names, , images] = orders[id - 1]
+  const [names, , images] = ordem()
   return layout(
-    head('list-ordered', ['Lista de abertura', 'Recepção', 'Palco na sala 2'][id - 1]) +
-      repeat(3, (i) => {
+    head(
+      'list-ordered',
+      id === 10 ? 'Apresentação' : ['Lista de abertura', 'Recepção', 'Palco na sala 2'][id - 1],
+    ) +
+      repeat(names.length, (i) => {
         const x = s.list[i]
         return btn(
           'remove:' + i,
           x == null ? 'Passo ' + (i + 1) : 'Retirar ' + names[x],
-          '<b>' + (i + 1) + '</b>' + (x == null ? 'Escolha uma ação' : icon(images[x]) + names[x]),
+          '<b>' +
+            (i + 1) +
+            '</b>' +
+            (x == null
+              ? id === 10
+                ? 'Escolha um quadro'
+                : 'Escolha uma ação'
+              : icon(images[x]) + names[x]),
           'slot ' +
             (x == null ? 'vacant ' : s.phase > i ? 'passed ' : '') +
             (error === i ? 'bad' : ''),
           x == null,
         )
       }),
-    id === 1 ? 'Bancas' : 'Ações',
-    join(
-      names.map((t, i) =>
-        choice('add:' + i, t, icon(images[i]) + t, s.list.includes(i), 'stepBtn'),
-      ),
-    ) + note('Toque para colocar ou retirar.', 'mouse-pointer-click'),
+    id === 1 ? 'Bancas' : id === 10 ? 'Quadros' : 'Ações',
+    (id === 10 ? '<div class="duo">' : '') +
+      join(
+        names.map((t, i) =>
+          choice('add:' + i, t, icon(images[i]) + t, s.list.includes(i), 'stepBtn'),
+        ),
+      ) +
+      (id === 10 ? '</div>' : '') +
+      note('Toque para colocar ou retirar.', 'mouse-pointer-click'),
   )
 }
 function views() {
@@ -1532,34 +1630,37 @@ function views() {
                 (s.focus === i ? ' · ' + (i % 2 ? 'B' : 'A') + (1 + Math.floor(i / 2)) : ''),
               s.focus === i,
               error === i ? 'bad' : '',
+              s.achou,
             ),
         ),
       ) +
       '</div>',
     'Rede de caminhos',
-    '<div class="graph"><b>Entrada</b>' +
-      icon('arrow-right') +
-      '<div class="branches">' +
-      ['Jardim', 'Livros']
-        .map(
-          (t, i) =>
-            '<span class="' +
-            (s.picks[0] === i ? 'chosenStop' : '') +
-            '"><b>' +
-            t +
-            '</b>' +
-            icon('arrow-right') +
-            '<b>' +
-            (i ? 'Saída' : 'Arte') +
-            '</b></span>',
-        )
-        .join('') +
-      '</div>' +
-      '</div>' +
-      pair(0, 'Parada entre Entrada e Arte', ['Jardim', 'Livros']),
+    !s.achou
+      ? note('Primeiro, ache Arte na grade.', 'layout-grid')
+      : '<div class="graph"><b>Entrada</b>' +
+          icon('arrow-right') +
+          '<div class="branches">' +
+          ['Jardim', 'Livros']
+            .map(
+              (t, i) =>
+                '<span class="' +
+                (s.picks[0] === i ? 'chosenStop' : '') +
+                '"><b>' +
+                t +
+                '</b>' +
+                icon('arrow-right') +
+                '<b>' +
+                (i ? 'Saída' : 'Arte') +
+                '</b></span>',
+            )
+            .join('') +
+          '</div>' +
+          '</div>' +
+          pair(0, 'Parada entre Entrada e Arte', ['Jardim', 'Livros', 'Nenhuma']),
   )
 }
-const visitors = ['Léo', 'Bia', 'Dani']
+const visitors = ['Dedé', 'Debinha', 'Helena']
 function reception() {
   if (!r) return sequence()
   return layout(
@@ -1568,7 +1669,7 @@ function reception() {
       join(
         visitors.map((v, i) => {
           const a = r === 1 ? [1, 0, 1][i] : [2, 1, 0][i],
-            active = i < s.phase
+            active = r === 1 && s.picks[0] === 2 ? i === 2 && s.phase > 0 : i < s.phase
           return (
             '<div class="guest ' +
             (error === i ? 'bad' : '') +
@@ -1581,7 +1682,13 @@ function reception() {
             '</span><b class="' +
             (active ? (admit(i) ? 'ok' : 'halt') : '') +
             '">' +
-            (active ? (admit(i) ? 'Entra' : 'Balcão') : '…') +
+            (!active
+              ? '…'
+              : admit(i)
+                ? 'Entra'
+                : r === 1 && s.picks[1] === 2 && i !== 1
+                  ? 'Espera'
+                  : 'Balcão') +
             '</b></div>'
           )
         }),
@@ -1589,16 +1696,18 @@ function reception() {
       '</div>',
     'Minha regra',
     r === 1
-      ? pair(0, 'Verificar', ['Cada pessoa', 'Só Léo']) +
-          pair(1, 'Com ingresso', ['Balcão', 'Entra']) +
+      ? pair(0, 'Verificar', ['Cada pessoa', 'Só a primeira', 'Só a última']) +
+          pair(1, 'Com ingresso', ['Balcão', 'Entra', 'Espera na fila']) +
           note('Sem ingresso, use a outra saída.', 'ticket')
       : pair(0, 'Deixar entrar quem tem', ['Ingresso', 'Ingresso válido']) +
-          pair(1, 'Quem entra?', ['Só Bia', 'Léo e Bia']) +
+          pair(1, 'Quem entra?', ['Só Debinha', 'Dedé e Debinha', 'Todos da fila']) +
           note('Repita para cada visitante.', 'repeat-2'),
   )
 }
 const admit = (i) =>
-  r === 1 ? (i !== 1) === (s.picks[1] === 1) : i === 1 || (i === 0 && s.picks[0] === 0)
+  r === 1
+    ? s.picks[1] !== 2 && (i !== 1) === (s.picks[1] === 1)
+    : i === 1 || (i === 0 && s.picks[0] === 0)
 function team() {
   if (!r)
     return assign(
@@ -1627,7 +1736,7 @@ function team() {
         .join('') +
       '</div>',
     'Próximos passos',
-    pair(0, 'Antes de testar', ['Enviar aviso', 'Ligar cabo']) +
+    pair(0, 'Antes de testar', ['Enviar aviso', 'Ligar cabo', 'Abrir a feira']) +
       tool(
         'sound',
         s.sound ? 'Som testado' : 'Testar o som',
@@ -1635,18 +1744,15 @@ function team() {
         'soundTest',
         s.sound,
       ) +
-      pair(1, 'Quando avisar?', ['Após o teste', 'Ao montar']),
+      pair(1, 'Quando avisar?', ['Ao montar', 'Após o teste', 'Com a feira aberta']),
   )
 }
-const routes = [
-    [0, 1, 4, 7, 8],
-    [0, 3, 4, 7, 8],
-  ],
+const route = [0, 3, 4, 7, 8],
   dirs = ['arrow-down', 'arrow-right', 'arrow-up', 'arrow-left'],
   dirNames = ['Descer', 'Direita', 'Subir', 'Esquerda'],
   message = [0, 1, 0, 1]
 function routeGrid() {
-  const trace = r === 2 ? [0, ...s.list] : routes[r ? 1 : 0]
+  const trace = r === 2 ? [0, ...s.list] : route
   return (
     '<div class="walkMap">' +
     repeat(9, (i) => {
@@ -1694,6 +1800,36 @@ function routeGrid() {
     '</div>'
   )
 }
+/** O número em luzes: cada luz acesa soma o seu valor e vira 1 no código. */
+const luzes = [8, 4, 2, 1]
+const soma = () => luzes.reduce((t, v, i) => t + (s.bits[i] === '1' ? v : 0), 0)
+function contar() {
+  const acesas = luzes.filter((_, i) => s.bits[i] === '1')
+  return layout(
+    head('map-pinned', 'Mapa número 10') +
+      '<div class="tape">' +
+      repeat(4, (i) =>
+        choice(
+          'bit:' + i,
+          'Luz de valor ' + luzes[i] + (s.bits[i] === '1' ? ', acesa' : ', apagada'),
+          icon(s.bits[i] === '1' ? 'lightbulb' : 'circle-off') + luzes[i],
+          s.bits[i] === '1',
+          'arrow ' + (error === 'luz' ? 'bad' : ''),
+        ),
+      ) +
+      '</div>' +
+      note(acesas.length ? acesas.join(' + ') + ' = ' + soma() : 'Todas apagadas = 0', 'lightbulb'),
+    'Como o computador guarda',
+    '<div class="tape">' +
+      repeat(
+        4,
+        (i) =>
+          '<div class="arrow" role="img" aria-label="' + s.bits[i] + '">' + s.bits[i] + '</div>',
+      ) +
+      '</div>' +
+      note('1 acesa · 0 apagada', 'binary'),
+  )
+}
 function mapCode() {
   const tape = (a) =>
     '<div class="tape">' +
@@ -1712,23 +1848,10 @@ function mapCode() {
     ) +
     '</div>'
   return layout(
-    head('route', !r ? 'Rota original' : r === 1 ? 'Novo caminho' : 'Mapa recebido') + routeGrid(),
-    !r ? 'Código do mapa' : r === 1 ? 'Enviar setas' : 'Setas recebidas',
-    !r
-      ? '<div class="binaryGrid">' +
-          repeat(9, (i) =>
-            choice(
-              'bit:' + i,
-              'Casa ' + (i + 1) + ', ' + s.bits[i],
-              s.bits[i],
-              s.bits[i] === '1',
-              error === i ? 'bad' : '',
-            ),
-          ) +
-          '</div>' +
-          note('1 caminho · 0 vazio', 'binary')
-      : r === 1
-        ? tape(s.list) +
+    head('route', r === 1 ? 'Novo caminho' : 'Mapa recebido') + routeGrid(),
+    r === 1 ? 'Enviar setas' : 'Setas recebidas',
+    r === 1
+      ? tape(s.list) +
           '<div class="duo">' +
           join(
             dirs.map((v, i) =>
@@ -1736,7 +1859,7 @@ function mapCode() {
             ),
           ) +
           '</div>'
-        : tape(message) +
+      : tape(message) +
           tool('undo', 'Voltar um passo', 'undo-2', 'work', !s.list.length) +
           note('Siga uma seta de cada vez.', 'flag'),
   )
@@ -1746,11 +1869,79 @@ const sourcePrompt = {
   6: ['Antes da câmera digital', 'A mudança'],
   8: ['Entrada sem escadas', 'Horário do guia'],
   9: ['Uso no guia público'],
+  11: ['Que horas abre?', 'Resumo da feira', 'Preço dos livros'],
+  12: ['Trabalho na plantação', 'Trabalho na biblioteca'],
+}
+/** As perguntas de cada consulta. */
+const perguntas = {
+  5: [
+    () => pair(0, 'Fonte', ['Postagem', 'Agenda', 'Feira antiga']),
+    () => pair(0, 'Fonte', ['Rádio', 'Blog', 'Vizinhos']),
+    () =>
+      pair(0, 'Dia', ['Domingo', 'Sábado', 'Falta confirmar']) +
+      pair(1, 'Brindes', ['Falta confirmar', 'Garantidos', 'Cancelados']),
+  ],
+  6: [
+    () => pair(0, 'Primeira cena', ['Revelar filme', 'Ver na tela', 'Repetir na hora']),
+    () =>
+      pair(0, 'Ganho', ['Dispensar a cópia', 'Refazer na hora', 'Revelar mais rápido']) +
+      pair(1, 'Cuidado', ['Fazer cópias', 'Usar um só cartão', 'Deixar tudo na câmera']),
+  ],
+  8: [
+    () => pair(0, 'Indicar', ['A · escada', 'B · rampa', 'A ou B']),
+    () =>
+      pair(0, 'Início', ['10h', '9h', 'Falta confirmar']) +
+      pair(1, 'Fonte', ['Convite', 'Agenda', 'As duas']),
+  ],
+  9: [() => pair(0, 'Obra com crédito', ['Cartaz do Dedé', 'Rampa da Debinha', 'As duas'])],
+  11: [
+    () =>
+      pair(0, 'A feira abre às', ['9h', '10h', 'Falta confirmar']) +
+      pair(1, 'Confio nessa resposta porque', [
+        'Veio mais rápido',
+        'É de quem organiza',
+        'Tem mais certeza',
+      ]),
+    () =>
+      pair(0, 'Não está na página', ['12 bancas', 'Entrada de graça', 'Autor famoso']) +
+      pair(1, 'O que fazer com a frase?', [
+        'Tirar e perguntar',
+        'Deixar no resumo',
+        'Enfeitar a frase',
+      ]),
+    () =>
+      pair(0, 'Total', ['24 reais', '21 reais', '11 reais']) +
+      pair(1, 'Como você sabe?', [
+        'O ajudante calculou',
+        'O número parece bom',
+        'Somei 8 três vezes',
+      ]),
+  ],
+  12: [
+    () =>
+      pair(0, 'Ficou mais fácil', ['Ler as fotos', 'Achar plantas secas', 'Regar as plantas']) +
+      pair(1, 'Precisou aprender', [
+        'Andar pela plantação',
+        'Plantar as mudas',
+        'Ler as fotos do drone',
+      ]),
+    () =>
+      pair(0, 'Ficou mais fácil', [
+        'Achar um livro',
+        'Cadastrar os livros',
+        'Emprestar os livros',
+      ]) +
+      pair(1, 'Precisou aprender', [
+        'Ler as fichas',
+        'Cadastrar livros novos',
+        'Arrumar as estantes',
+      ]),
+  ],
 }
 function documents() {
   const docs = sources[id][r],
     doc = docs[s.page],
-    isTalk = id === 6
+    isTalk = id === 6 || id === 12
   const tabs =
     '<div class="docTabs">' +
     join(
@@ -1773,59 +1964,51 @@ function documents() {
     '<div class="sheet">' +
     (doc
       ? '<div class="sourceName">' +
-        (isTalk ? pic(faces[2]) : icon(doc[1])) +
+        (id === 6 ? pic(faces[2]) : icon(doc[1])) +
         doc[2] +
         '</div><p>' +
         doc[3] +
         '</p>'
-      : pic(isTalk ? lens : id === 9 ? paint : magnifier) +
+      : pic(id === 12 ? (r ? screen : lens) : isTalk ? lens : id === 9 ? paint : magnifier) +
         '<strong>' +
-        (isTalk ? 'Pergunte a Joana' : id === 9 ? 'Confira as permissões' : 'Abra os resultados') +
+        (id === 12
+          ? 'Faça as perguntas'
+          : isTalk
+            ? 'Pergunte à Helena'
+            : id === 9
+              ? 'Confira as permissões'
+              : 'Abra os resultados') +
         '</strong>') +
     '</div>'
-  const questions =
-    id === 5
-      ? [
-          pair(0, 'Fonte', ['Postagem', 'Agenda']),
-          pair(0, 'Fonte', ['Rádio', 'Blog']),
-          pair(0, 'Dia', ['Domingo', 'Sábado']) + pair(1, 'Brindes', ['Incerto', 'Garantidos']),
-        ][r]
-      : id === 6
-        ? !r
-          ? pair(0, 'Primeira cena', ['Revelar filme', 'Ver na tela'])
-          : pair(0, 'Ganho', ['Nunca errar', 'Ver na hora']) +
-            pair(1, 'Cuidado', ['Fazer cópias', 'Apagar tudo'])
-        : id === 8
-          ? !r
-            ? pair(0, 'Indicar', ['A · escada', 'B · rampa'])
-            : pair(0, 'Início', ['10h', '9h']) + pair(1, 'Fonte', ['Convite', 'Agenda'])
-          : pair(0, 'Obra com crédito', ['Cartaz de Davi', 'Rampa de Lia'])
-  return layout(
-    stage,
-    sourcePrompt[id][r],
-    questions +
-      (s.seen.length === 2
-        ? tool(
-            'compare',
-            isTalk ? 'Comparar respostas' : id === 9 ? 'Comparar permissões' : 'Comparar fontes',
-            'panels-top-left',
-            'compareSources',
-          )
-        : note(
-            s.seen.length + ' de 2 ' + (isTalk ? 'respostas' : 'fontes') + ' consultadas',
-            'book-open',
-          )),
-  )
+  // O cartão das fontes lado a lado fica embaixo da consulta: assim as perguntas cabem na tela.
+  const comparar =
+    s.seen.length === docs.length
+      ? tool(
+          'compare',
+          isTalk ? 'Comparar respostas' : id === 9 ? 'Comparar permissões' : 'Comparar fontes',
+          'panels-top-left',
+          'compareSources',
+        )
+      : note(
+          s.seen.length +
+            ' de ' +
+            docs.length +
+            ' ' +
+            (isTalk ? 'respostas' : 'fontes') +
+            ' consultadas',
+          'book-open',
+        )
+  return layout(stage + comparar, sourcePrompt[id][r], perguntas[id][r]())
 }
 const endText = ['A família recebe a foto mais cedo.', 'A equipe aprende a guardar cópias.'],
-  stripNames = ['Do filme à tela', 'O clique de Joana']
+  stripNames = ['Do filme à tela', 'O clique da Helena']
 function comics() {
   const [end, name] = s.picks
   return layout(
     head('panels-top-left', s.custom ? 'Minha tirinha' : stripNames[name] || 'Minha tirinha') +
       '<div class="comic">' +
       [
-        ['Antes', filmArt, 'Joana esperava a revelação.'],
+        ['Antes', filmArt, 'Helena esperava a revelação.'],
         ['Hoje', lens, 'Vê na hora. Sem cópia, pode perder a foto.'],
         [
           'E depois?',
@@ -1841,11 +2024,17 @@ function comics() {
       '</div>',
     'Roteiro',
     pair(0, 'Quem muda com a tecnologia?', ['Família', 'Equipe']) +
-      pair(1, safeTitle(s.custom) || 'Título', ['Do filme à tela', 'O clique de Joana']) +
+      pair(1, safeTitle(s.custom) || 'Título', ['Do filme à tela', 'O clique da Helena']) +
       tool('compose', s.custom ? 'Editar meu título' : 'Criar meu título', 'pencil', 'author'),
   )
 }
 function tools() {
+  if (r === 2)
+    return assign(
+      ['Somar as medidas da horta', 'Ensinar a amarrar o cadarço', 'Escrever o convite da feira'],
+      ['Editor de texto', 'Planilha', 'Vídeo'],
+      ['hash', 'footprints', 'mail'],
+    )
   const card = (i) => {
     const v = s.tests[i],
       state = ['Sem rede', 'A · ontem', 'B · hoje'][v]
@@ -1878,15 +2067,16 @@ function tools() {
       'network',
       !r,
     ) +
-      (r === 2
+      (r === 1
         ? tool(
             'update',
             s.current ? 'Cópia de hoje' : 'Atualizar cópia',
             'refresh-cw',
             'work',
             s.current,
-          ) + pair(0, 'Por que usar a cópia?', ['Abre sem rede', 'Muda sozinha'])
-        : pair(0, !r ? 'Recebe o aviso ao vivo' : 'Ainda abre sem rede', ['Em rede', 'Salvo'])) +
+          ) +
+          pair(0, 'Por que usar a cópia?', ['Abre sem rede', 'Muda sozinha', 'Traz avisos na hora'])
+        : pair(0, 'Recebe o aviso ao vivo', ['Em rede', 'Salvo'])) +
       (!r ? note('Ontem era A. Hoje é B.', 'calendar-days') : ''),
   )
 }
@@ -1896,7 +2086,7 @@ function guide() {
   const kind = id === 8 ? c : data.theme || 0
   const entrance = id === 8 ? ['A · escadas', 'B · rampa'][a] || 'Portão …' : 'B · rampa',
     hour = id === 8 ? ['10h', '9h'][b] || '…' : '10h'
-  const portrait = id === 9 && a === 0
+  const portrait = id === 9 && (a === 0 || a === 2)
   const diagram =
     kind === 0 && !portrait && entrance === 'B · rampa'
       ? '<div class="diagram">' + pic(rampArt) + icon('arrow-right') + pic(paint) + '</div>'
@@ -1920,10 +2110,12 @@ function guide() {
     (id === 8
       ? 'Mapa de acesso · Agenda de 15/5'
       : portrait
-        ? 'Foto da turma · Uso interno'
+        ? a === 2
+          ? 'Foto recortada · Uso interno'
+          : 'Foto da turma · Uso interno'
         : r === 1
-          ? 'Desenho de Lia'
-          : (b === 0 ? 'Desenho de Lia' : 'Crédito ausente') +
+          ? 'Desenho da Debinha'
+          : ({ 0: 'Desenho da Debinha', 2: 'Desenho do Dedé' }[b] || 'Crédito ausente') +
             (c === 1 ? ' · Feira aberta' : c === 0 ? ' · Só turma' : '')) +
     '</div></div>'
   )
@@ -1943,11 +2135,127 @@ function audit() {
   return layout(
     guide() + (r === 1 ? note('Foto · uso só na turma', 'lock-keyhole') : ''),
     'Versão do guia',
-    pair(0, 'Imagem', ['Foto da turma', 'Desenho']) +
+    pair(
+      0,
+      'Imagem',
+      r === 1 ? ['Foto da turma', 'Desenho', 'Foto recortada'] : ['Foto da turma', 'Desenho'],
+    ) +
       (r === 1
-        ? pair(1, 'Por que trocar?', ['Falta permissão', 'Por causa da cor'])
-        : pair(1, 'Crédito', ['Lia', 'Omitir']) + pair(2, 'Público', ['Só turma', 'Feira aberta'])),
+        ? pair(1, 'Por que trocar?', ['Falta permissão', 'Ficou escura', 'Falta cor'])
+        : pair(1, 'Crédito', ['Debinha', 'Omitir', 'Dedé']) +
+          pair(2, 'Público', ['Só turma', 'Feira aberta'])),
   )
+}
+const passaro =
+  shape(
+    path('M18 58L2 44L6 70Z', '#1f63d1') +
+      el(46, 58, 32, 23, '#3f9bff') +
+      ball(71, 38, 17, '#3f9bff') +
+      path('M86 34L99 41L86 47Z', yellow) +
+      path('M26 52Q44 42 58 57Q44 74 26 66Z', '#1f63d1') +
+      line('M40 82V94M54 82V94', '#ee8a1b', 4),
+    3,
+  ) + ball(75, 35, 3, navy)
+const bebedouro =
+  shape(
+    rect(26, 8, 28, 46, 8, '#a6e8ff') +
+      rect(31, 2, 18, 9, 3, red) +
+      rect(35, 52, 10, 12, 2, '#a6e8ff') +
+      rect(6, 64, 88, 14, 6, '#2ba7ec') +
+      line('M50 78V96M34 96H66', navy, 4),
+    3,
+  ) + g(48, 22, 0.44, passaro)
+const calor =
+  shape(ball(78, 20, 14, yellow) + rect(8, 74, 60, 14, 6, '#d8c3a0'), 3) + g(8, 24, 0.55, passaro)
+const legendas = ['Faltava água', 'Fizemos um bebedouro', 'Obrigado por ver'],
+  sons = ['Canto bem alto', 'Barulho de trânsito', 'Canto baixinho']
+function present() {
+  if (!r) return sequence()
+  if (r === 1)
+    return assign(
+      ['Foto', 'Som de pássaro', 'Texto curto'],
+      ['Ouça quem veio beber', 'Dia de trocar a água', 'Como ficou o bebedouro'],
+      ['image', 'audio-lines', 'file-text'],
+    )
+  const cenas = [
+    ['Cena 1', passaro, s.custom || 'Crie o título.'],
+    ['Cena 2', calor, 'Faltava água.'],
+    ['Cena 3', bebedouro, legendas[s.picks[0]] ? legendas[s.picks[0]] + '.' : 'Escolha a legenda.'],
+  ]
+  return layout(
+    head('clapperboard', s.custom || 'Meu vídeo') +
+      '<div class="comic">' +
+      join(
+        cenas.map(
+          ([t, v, line], i) =>
+            '<div class="' +
+            (busy && s.phase && s.phase !== i + 1 ? 'pale' : '') +
+            '"><strong>' +
+            t +
+            '</strong>' +
+            pic(v) +
+            '<span>' +
+            line +
+            '</span></div>',
+        ),
+      ) +
+      '</div>' +
+      tool('compose', s.custom ? 'Editar meu título' : 'Criar meu título', 'pencil', 'author'),
+    'Edição',
+    pair(0, 'Legenda da cena 3', legendas) + pair(1, 'Som do vídeo', sons),
+  )
+}
+let audio
+/** Três assobios curtos, bem baixos. Sem áudio no aparelho, o vídeo segue só com as imagens. */
+function canto() {
+  try {
+    audio = audio || new AudioContext()
+    audio.resume()
+    ;[0, 0.22, 0.44].forEach((quando) => {
+      const o = audio.createOscillator(),
+        v = audio.createGain(),
+        t = audio.currentTime + quando
+      o.frequency.setValueAtTime(2100, t)
+      o.frequency.exponentialRampToValueAtTime(3300, t + 0.12)
+      v.gain.setValueAtTime(0.001, t)
+      v.gain.exponentialRampToValueAtTime(0.05, t + 0.03)
+      v.gain.exponentialRampToValueAtTime(0.001, t + 0.16)
+      o.connect(v)
+      v.connect(audio.destination)
+      o.start(t)
+      o.stop(t + 0.18)
+    })
+  } catch {}
+}
+async function assistir(replay) {
+  const [a, b] = s.picks
+  if (a !== 1) return fail(msg.video[0], 'p0')
+  if (b !== 2) return fail(msg.video[1][b], 'p1')
+  const token = ++gen
+  busy = true
+  error = -1
+  s.phase = 0
+  feedback(msg.assista, '', false)
+  for (let i = 1; i <= 3; i++) {
+    s.phase = i
+    render()
+    canto()
+    await new Promise((res) => setTimeout(res, 1100))
+    if (token !== gen) return
+  }
+  s.phase = 0
+  busy = false
+  if (replay) return feedback(row()[3], 'yes', false)
+  win()
+}
+function visits() {
+  return r === 2
+    ? assign(
+        ['Procurar ficou mais rápido', 'Fotos feitas do alto', 'Cadastro de livros'],
+        ['Só na plantação', 'Só na biblioteca', 'Nos dois trabalhos'],
+        ['search', 'camera', 'library'],
+      )
+    : documents()
 }
 function challenge() {
   return [
@@ -1955,29 +2263,129 @@ function challenge() {
     views,
     reception,
     team,
-    mapCode,
+    !r ? contar : mapCode,
     documents,
     r === 2 ? comics : documents,
     tools,
     visitor,
     audit,
+    present,
+    documents,
+    visits,
   ][id]()
 }
+/** As perguntas da rodada. Achar Arte na grade abre a segunda, sobre o caminho. */
+const ask = () => (id === 1 && r === 2 && s.achou ? [fala.feita(row()[1]), msg.path] : [row()[1]])
+const dica = () => (id === 1 && r === 2 ? (s.achou ? msg.pathTip : msg.gridTip) : row()[2])
 const animated = () =>
-  id === 0 || id === 2 || ((id === 1 || id === 4) && r === 1) || (id === 3 && r === 2)
+  id === 0 ||
+  id === 2 ||
+  ((id === 1 || id === 4) && r === 1) ||
+  (id === 3 && r === 2) ||
+  (id === 10 && r !== 1)
 function actionText() {
   return id === 4 && !r
     ? 'Guardar'
     : id === 4 && r === 1
       ? 'Enviar'
-      : animated()
-        ? 'Testar'
-        : id === 9 && r === 2
-          ? 'Liberar guia'
-          : 'Conferir'
+      : id === 10 && r === 2
+        ? 'Assistir'
+        : animated()
+          ? 'Testar'
+          : id === 9 && r === 2
+            ? 'Liberar guia'
+            : 'Conferir'
 }
 function actionIcon() {
   return id === 4 && !r ? 'save' : id === 4 && r === 1 ? 'send' : animated() ? 'play' : 'check'
+}
+/** O que ainda falta fazer antes de conferir, com o nome da coisa. */
+function falta() {
+  const vazia = (...textos) => textos[s.picks.findIndex((v, i) => v < 0 && textos[i])]
+  switch (id) {
+    case 0:
+      return r === 1
+        ? 'Falta escolher o que o robô faz no fim da fileira.'
+        : 'Falta escolher até onde colocar as peças.'
+    case 1:
+      if (!r) return ['Falta preencher o campo:', vazia('Número', 'Nome', 'Aberta?')]
+      if (r === 1) return 'Falta colocar uma banca na lista.'
+      return !s.achou ? 'Falta tocar na casa de Arte na grade.' : 'Falta escolher a parada da rede.'
+    case 2:
+      if (!r) return 'Falta colocar um passo da recepção.'
+      return r === 1
+        ? vazia(
+            'Falta escolher quem a regra verifica.',
+            'Falta escolher para onde vai quem tem ingresso.',
+          )
+        : vazia('Falta escolher quem pode entrar.', 'Falta prever quem entra.')
+    case 3:
+      if (!r)
+        return ['Falta escolher a tarefa da equipe:', vazia('Montagem', 'Revisão', 'Comunicação')]
+      return r === 1
+        ? vazia('Falta escolher o que fazer antes de testar.', 'Falta escolher quando avisar.')
+        : 'Falta colocar um passo do plano.'
+    case 4:
+      return [
+        'Falta acender uma luz.',
+        'Falta colocar uma seta.',
+        'Falta tocar na próxima casa do mapa.',
+      ][r]
+    case 5:
+      return r === 2
+        ? vazia('Falta escolher o dia.', 'Falta escolher o que sabemos dos brindes.')
+        : 'Falta escolher a fonte.'
+    case 6:
+      if (!r) return 'Falta escolher a primeira cena.'
+      return r === 1
+        ? vazia('Falta escolher um ganho.', 'Falta escolher um cuidado.')
+        : vazia('Falta escolher quem muda com a tecnologia.', 'Falta escolher ou criar um título.')
+    case 7:
+      if (r === 2)
+        return ['Falta escolher a tarefa para:', vazia('Editor de texto', 'Planilha', 'Vídeo')]
+      return r ? 'Falta escolher por que usar a cópia.' : 'Falta escolher um dos mapas.'
+    case 8:
+      return r === 1
+        ? vazia('Falta escolher o horário.', 'Falta escolher a fonte.')
+        : vazia(
+            'Falta escolher a entrada.',
+            'Falta escolher o horário da oficina.',
+            'Falta escolher o visual do guia.',
+          )
+    case 9:
+      if (!r) return 'Falta escolher a obra.'
+      return vazia(
+        'Falta escolher a imagem.',
+        r === 1 ? 'Falta escolher o motivo da troca.' : 'Falta escolher o crédito.',
+        'Falta escolher o público.',
+      )
+    case 10:
+      if (!r) return 'Falta colocar um quadro na ordem.'
+      if (r === 1)
+        return [
+          'Falta escolher o que vai no quadro:',
+          vazia('Ouça quem veio beber', 'Dia de trocar a água', 'Como ficou o bebedouro'),
+        ]
+      return vazia('Falta escolher a legenda.', 'Falta escolher o som.') || 'Falta criar o título.'
+    case 11:
+      return vazia(
+        ...[
+          ['Falta escolher a hora.', 'Falta dizer por que confia.'],
+          ['Falta achar a frase.', 'Falta decidir o que fazer com a frase.'],
+          ['Falta escolher o total.', 'Falta dizer como você sabe.'],
+        ][r],
+      )
+    case 12:
+      return r === 2
+        ? [
+            'Falta escolher a mudança para:',
+            vazia('Só na plantação', 'Só na biblioteca', 'Nos dois trabalhos'),
+          ]
+        : vazia(
+            'Falta escolher o que ficou mais fácil.',
+            'Falta escolher o que foi preciso aprender.',
+          )
+  }
 }
 function ready() {
   const [a, b, c] = s.picks,
@@ -1985,12 +2393,14 @@ function ready() {
     two = one && b >= 0,
     three = two && c >= 0
   if (id === 0) return !r || one
-  if (id === 1) return [three, s.list.length === 3, one && s.focus >= 0][r]
+  if (id === 1) return [three, s.list.length === 3, s.achou ? one : s.focus >= 0][r]
   if (id === 2) return !r ? s.list.length === 3 : two
   if (id === 3) return [three, two, s.list.length === 3][r]
-  if (id === 4) return !r ? s.bits !== '100000000' : s.list.length === 4
+  if (id === 4) return !r ? s.bits.includes('1') : s.list.length === 4
   if (id === 6 && r === 2) return one && (two || !!s.custom)
-  if (id === 7) return one
+  if (id === 7) return r === 2 ? three : one
+  if (id === 10) return [s.list.length === 4, three, two && !!s.custom][r]
+  if (id > 10) return id === 12 && r === 2 ? three : two
   if ((id === 8 && r === 2) || (id === 9 && r === 2)) return three
   return (id === 5 && r === 2) ||
     (id === 6 && r > 0) ||
@@ -2023,6 +2433,7 @@ function move(k, a, b) {
       s.focus = a
       break
     case 'field':
+      if (s.focus < 0) return tell(fichas[id][2], 'info')
       s.picks = s.picks.map((n) => (n === s.focus ? -1 : n))
       s.picks[a] = s.focus
       s.focus = -1
@@ -2036,7 +2447,7 @@ function move(k, a, b) {
     case 'cell':
       if (id === 1) s.focus = a
       else if (a === s.list.at(-1)) s.list.pop()
-      else if (a === routes[1][s.list.length + 1]) s.list.push(a)
+      else if (a === route[s.list.length + 1]) s.list.push(a)
       else {
         tell(msg.lost, 'oops')
         error = a
@@ -2079,21 +2490,27 @@ function check() {
     const x = answers.findIndex((v, i) => v !== s.picks[i])
     return x < 0 ? win() : fail(Array.isArray(hints) ? hints[x] : hints, 'p' + x)
   }
-  if (sources[id]?.[r] && s.seen.length < 2) return fail(msg.read)
+  if (s.seen.length < (sources[id]?.[r]?.length ?? 0)) return feedback(msg.read, 'info')
   switch (id) {
     case 1:
       if (!r) return expect([2, 1, 0], msg.record)
       if (s.focus !== 3) return fail(msg.matrix, s.focus)
-      return expect([0], msg.graph)
+      if (!s.achou) {
+        s.achou = true
+        error = -1
+        feedback(msg.found, 'yes', false)
+        if (data.auto) speak(msg.found, msg.path)
+        return
+      }
+      return expect([0], a === 2 ? msg.direto : msg.graph)
     case 3:
       if (!r) return expect([1, 2, 0], msg.team)
       if (a !== 1) return fail(msg.before, 'p0')
       if (!s.sound) return fail(msg.testSound, 'sound')
-      return expect([1, 1], [msg.before, msg.after])
+      return expect([1, 1], [msg.before, b === 2 ? msg.tarde : msg.after])
     case 4:
       if (!r) {
-        const x = [...s.bits].findIndex((v, i) => (v === '1') !== routes[0].includes(i))
-        if (x >= 0) return fail(msg.bits, x)
+        if (soma() !== 10) return fail(msg.bits[soma()], 'luz')
       }
       return win()
     case 5:
@@ -2102,14 +2519,16 @@ function check() {
       if (r === 2) return win()
       return !r ? expect([0], msg.past) : expect([1, 0], msg.shift)
     case 7:
-      if (r && s.net) return fail(msg.net)
-      if (r === 2) {
+      if (r === 2) return expect([2, 0, 1], msg.ferramenta)
+      if (r) {
+        if (s.net) return feedback(msg.net, 'info')
         if (!s.current) return fail(msg.old)
-        if (s.tests[1] !== 2) return fail(msg.testSaved)
+        if (s.tests[0] !== 0) return feedback(msg.testBoth, 'info')
+        if (s.tests[1] !== 2) return feedback(msg.testSaved, 'info')
         return expect([0], msg.why)
       }
-      if (s.tests.includes(-1)) return fail(msg.testBoth)
-      return expect([r], r ? msg.offline : msg.live)
+      if (s.tests.includes(-1)) return feedback(msg.testBoth, 'info')
+      return expect([0], msg.live)
     case 8:
       if (r !== 2) return r ? expect([0, 1], msg.time) : expect([1], msg.ramp)
       if (a !== 1) return fail(msg.guideEntry, 'p0')
@@ -2121,14 +2540,37 @@ function check() {
         : r === 1
           ? expect([1, 0], msg.image)
           : expect([1, 0, 1], [msg.guidePicture, msg.guideCredit, msg.guidePublic])
+    case 10:
+      return expect([1, 2, 0], msg.quadro)
+    case 11: {
+      const [erro, porque] = msg.ajuda[r]
+      return expect(
+        [
+          [1, 1],
+          [2, 0],
+          [0, 2],
+        ][r],
+        [r === 1 ? erro : erro[a], porque],
+      )
+    }
+    case 12:
+      return expect(
+        [
+          [1, 2],
+          [0, 1],
+          [1, 2, 0],
+        ][r],
+        msg.visita[r],
+      )
   }
 }
 async function simulate(replay = false) {
+  if (id === 10 && r === 2) return assistir(replay)
   const token = ++gen
   busy = true
   s.phase = 0
   error = -1
-  feedback(msg.run, '', false)
+  feedback(msg.veja[id] ?? msg.run, '', false)
   const [a, b] = s.picks
   let reason = null,
     mark = -1,
@@ -2152,23 +2594,23 @@ async function simulate(replay = false) {
       }
     }
   } else if (id === 2 && r) {
-    count = r === 1 && a === 1 ? 1 : 3
+    count = r === 1 && a ? 1 : 3
     if (count === 1) {
       reason = msg.loop
       mark = 'p0'
     } else if ((r === 1 && b !== 1) || (r === 2 && a !== 1)) {
-      reason = r === 1 ? msg.tryGate : msg.gate
+      reason = r === 1 ? (b === 2 ? msg.esperar : msg.tryGate) : msg.gate
       mark = r === 1 ? 'p1' : 'p0'
     } else if (r === 2 && b !== 0) {
       reason = msg.guess
       mark = 'p1'
     }
   } else {
-    const expected = id === 4 ? message : orders[id - 1][1]
+    const expected = id === 4 ? message : ordem()[1]
     const n = s.list.findIndex((v, i) => v !== expected[i])
     count = n < 0 ? expected.length : n
     if (n >= 0) {
-      reason = id === 4 ? msg.route : msg.order
+      reason = id === 4 ? msg.route : msg.ordem[id][n][s.list[n]]
       mark = id === 4 ? 'a' + n : n
     }
   }

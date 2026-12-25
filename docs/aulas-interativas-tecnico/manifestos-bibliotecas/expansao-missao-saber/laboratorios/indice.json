@@ -143,8 +143,8 @@
     },
     {
       "path": "bibliotecas/missao-saber-laboratorios-inventor-02.json",
-      "bytes": 614293,
-      "sha256": "f7effe68917d91a011805e85723fc28966c55992b2e28ce7a9ca8d1974c482ec",
+      "bytes": 613456,
+      "sha256": "a1d28020141f8d1bfeeaeac57e2ca4092252ba5bb7188f0dd5ab312f2517781d",
       "activityKeys": [
         "laboratorio.l12.listar-sem-repetir",
         "laboratorio.l12.casos-e-complementar",
@@ -241,8 +241,8 @@
     },
     {
       "path": "bibliotecas/missao-saber-laboratorios-arquiteto-02.json",
-      "bytes": 983388,
-      "sha256": "a9ac98a422796e1d4170d1467441c331464109c0a3a3f9355e84b56179dd975b",
+      "bytes": 983460,
+      "sha256": "35790496047932e96ec8a85e24f2a659f3f5e44cc7c8999d423ab9cf26118a75",
       "activityKeys": [
         "laboratorio.l12.senhas-e-restricoes",
         "laboratorio.l12.filas-com-bloco",
@@ -368,8 +368,8 @@
     },
     {
       "path": "bibliotecas/missao-saber-laboratorios-visionario-02.json",
-      "bytes": 985476,
-      "sha256": "b1b853d4991ae8f2ba7722e569d2893e56d171363774d2b63b3195e105963e48",
+      "bytes": 983045,
+      "sha256": "269a278e7d0f914d08939ce8df5cc533de025e13fdbc9bede031f1991d715d64",
       "activityKeys": [
         "laboratorio.l11.vertice-e-extremos",
         "laboratorio.l11.relacoes-e-funcoes",

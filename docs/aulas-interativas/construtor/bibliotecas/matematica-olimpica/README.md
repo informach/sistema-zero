@@ -26,7 +26,7 @@ O campo `caso` começa em zero. O campo `etapa` começa em um e aponta para a pr
 
 Os cinco manifestos de importação mantêm os vínculos e as revisões compartilhadas. O mapa funciona sobre o catálogo publicado. Os textos editoriais da edição 2 seguem o fluxo de prévia e publicação do Admin. O recibo histórico permanece inalterado.
 
-A plataforma confere as respostas fechadas e as montagens. Nas explicações orais e experiências em casa, o registro é uma autoavaliação. Nos laboratórios, a estrela representa a investigação do mapa. **Continuar no laboratório** abre a tentativa para reflexão e transferência. A estrela não conclui essas etapas pelo estudante.
+A plataforma confere todas as respostas e montagens. As perguntas de “por quê” têm alternativas, e cada engano recebe o seu recado. Nos laboratórios, a estrela representa a investigação do mapa. **Continuar no laboratório** abre a tentativa para reflexão e transferência. A estrela não conclui essas etapas pelo estudante.
 
 Para validar os dois mapas, execute `bun test tests/construtor-matematica.test.ts tests/construtor-intermediario.test.ts` em `packages/community-kids`.
 
@@ -36,10 +36,12 @@ O [mapa do Avançado](mapa-avancado.json) distribui as 143 etapas de 77 atividad
 
 Cada entrada associa a chave de uma atividade dos três manifestos de importação à etapa da primeira variante, contada a partir de 1. O campo `caso` começa em zero. O Kids reconhece o catálogo completo pelos identificadores de atividade do recibo de publicação e pelos títulos. A revisão e a licença vêm da sessão da criança.
 
-As atividades de investigação em casa têm três etapas. **Continuar projeto** leva à etapa seguinte com a montagem anterior. O navegador guarda as montagens por criança e biblioteca. Nas 84 justificativas, a criança compara sua estratégia com um exemplo ou critério e pode voltar à montagem. A tentativa registra a autoavaliação e dados do que foi montado, sem atribuir uma nota automática à explicação oral.
+As atividades de investigação têm três etapas. O botão **Continuar** leva à etapa seguinte. O navegador guarda as montagens por criança e biblioteca. Em “Meu mapa de viagem” (jogo 13) e em “Uma semana em dados” (jogo 20), a criança monta o mapa ou o gráfico na tela e a plataforma confere. As 64 perguntas que pediam uma explicação oral agora têm resposta que a tela confere. Nenhuma estrela vem de autoavaliação.
 
 Os três laboratórios preservam a região da malha, o percurso ou a conclusão sobre os dados. **Continuar no laboratório** leva à reflexão e à transferência. A estrela do mapa registra a investigação e mantém essas etapas abertas.
 
 Os vínculos compartilhados e o recibo de staging permanecem inalterados. O mapa atende o catálogo já publicado. Os textos editoriais da edição 2 seguem o fluxo de prévia e publicação do Admin.
 
 Para conferir a cobertura, execute `bun test tests/construtor-avancado.test.ts` em `packages/community-kids`.
+
+A tela lê as perguntas do `mapa.js` de cada nível, e o servidor corrige pelo manifesto. Ao mudar um caso, mude os dois: `bun test tests/construtor-matematica-casos.test.ts` compara as perguntas, as alternativas e as respostas dos três níveis.

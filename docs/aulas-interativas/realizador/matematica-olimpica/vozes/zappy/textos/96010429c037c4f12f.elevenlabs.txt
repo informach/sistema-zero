@@ -1,0 +1,1 @@
+[engaging, conversational voice] Pegue um número de três algarismos com a centena maior que a unidade. Tire dele o mesmo número escrito de trás para a frente. Mostre que o resultado sempre se divide por 99.

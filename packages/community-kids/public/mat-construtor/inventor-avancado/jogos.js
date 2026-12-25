@@ -5,7 +5,6 @@ function tool() {
     v = S.v ?? 0,
     u = S.u ?? 0,
     pa = S.pa || []
-  tip = prompts[game]
   if (D.lab) return lab(i)
   if (D.kind === 'ordering') {
     const seq = S.seq || []
@@ -24,9 +23,15 @@ function tool() {
         '</div>',
     )
   }
+  if (D.fig) return figuras[D.fig.t](D.fig)
   if (i === 114) return workshop(j)
+  if (j === 8) return twoWays(i)
   if (i === 0 || i === 1) {
     if (i === 1 && j === 0) return fairList(a, b)
+    if (i === 1 && j === 9)
+      return codes(3, 2)
+        .replace('Entrada × oficina', 'Letra × número')
+        .replace('combinações', 'códigos')
     if (!j || j === 5 || j === 9) return codes(b || 3, a || 2, j === 5 ? 'ban' : '')
     if (j === 1 || j === 2) {
       const n = j === 1 ? ns.length : a
@@ -109,20 +114,23 @@ function tool() {
   if (i >= 4 && i <= 6)
     return boxes([b, a, a, a, b, a, a, b, 0, 4][j], [0, 4, 7].includes(j) ? a : 130, 0)
   if (i === 7) return matrix3(S.more ? 3 : 2, 2, 2, true)
-  if (i === 8) return boxes(S.n || 3, 15, 0) + step('n', 'Caixas', S.n || 3, 2, 8)
+  if (i === 8) return boxes(S.n || a || 3, 15, 0) + step('n', 'Caixas', S.n || a || 3, 2, 8)
   if (i === 9) return factors(S.v ?? 3)
   if (i === 13) return reflectGrid()
   if (i === 10) return shape(6) + flex(btn('Limpar malha', 'edit({pa:[]})'))
   if (i === 11 || i === 40) {
     const x = S.x ?? 100,
       y = i === 40 ? x * 1.2 : x * (v ? 0.9 : 0.8),
-      z = y * (i === 40 ? 0.8 : v ? 0.8 : 0.9)
+      z = y * (i === 40 ? 0.8 : v ? 0.8 : 0.9),
+      hide = x === 100 && (D.kind === 'numeric' || asking()) && !win
     return panel(
-      'Compare as bases',
+      'Cada mudança parte do preço de agora',
       info('Início', x, x * 1.2) +
         info('Primeira mudança', +y.toFixed(2), x * 1.2, blue) +
-        info('Segunda mudança', +z.toFixed(2), x * 1.2, teal),
-      field('x', 'Valor inicial', x, 1, 1000) +
+        (hide
+          ? readout('Segunda mudança', '?')
+          : info('Segunda mudança', +z.toFixed(2), x * 1.2, teal)),
+      field('x', 'Preço no início', x, 1, 1000) +
         (i === 11
           ? toggleRow('v', ['−20%, −10%', '−10%, −20%'], v) +
             readout('Com −30% de uma vez', fmt(0.7 * x))
@@ -133,7 +141,7 @@ function tool() {
     return panel(
       'Moeda equilibrada',
       big('Cara ou coroa?') + info('Caras previstas em 10', v, 10),
-      step('v', 'Previsão', v, 0, 10) + 'Guarde sua previsão. Os lançamentos vêm a seguir.',
+      step('v', 'Previsão', v, 0, 10) + 'Uma previsão não é uma certeza.',
     )
   if (i === 12) return coins() + (S.v != null ? readout('Previsão em dez lançamentos', v) : '')
   if (i <= 16) return logic(i, j, a, b)
@@ -221,7 +229,7 @@ function tool() {
       prod ? 'Um fator par e ímpares' : 'Some os ímpares',
       big((prod ? '2 × ' : '') + fs.join(prod ? ' × ' : ' + ')) +
         big('= ' + (prod ? fs.reduce((a, b) => a * b, 2) : sum(fs))),
-      step('v', 'Avançar pares', v, 0, 6),
+      step('v', 'Próximos ímpares', v, 0, 6),
     )
   }
   if (i === 22 && j === 9) return unequalChance()
@@ -230,10 +238,12 @@ function tool() {
   if (i <= 39) {
     const x = v ? a / 2 : a,
       y = v ? (a * 2) / 3 : a
+    // Na última retirada a barra encolhe, mas o número pedido fica com quem joga.
+    const left = (name, n, c) => readout(name, v === 2 && !win ? '?' : n) + bar(n, a, name, c)
     return panel(
       'O que sobra em cada caminho?',
-      info('A · metade, depois um terço', v === 2 ? (x * 2) / 3 : x, a, blue) +
-        info('B · um terço, depois metade', v === 2 ? y / 2 : y, a),
+      left('Debinha · metade, depois um terço', v === 2 ? (x * 2) / 3 : x, blue) +
+        left('Dedé · um terço, depois metade', v === 2 ? y / 2 : y),
       toggleRow('v', ['Início', '1ª retirada', '2ª retirada'], v),
     )
   }
@@ -243,7 +253,7 @@ function tool() {
       rect(v ? 6 : 3, v ? 4 : 2),
       toggleRow('v', ['Original', 'Dobro'], v),
     )
-  if (i <= 45) return dimensions(a)
+  if (i <= 45) return hideEdge(dimensions(a))
   if (i === 46)
     return panel(
       'Complete o retângulo',
@@ -282,10 +292,8 @@ function tool() {
   }
   if (i === 48)
     return panel(
-      'Três consecutivos',
-      big([v, v + 1, v + 2].join(' · ')) +
-        readout('Soma', 3 * v + 3) +
-        readout('Produto', v * (v + 1) * (v + 2)),
+      'Três números seguidos',
+      big([v, v + 1, v + 2].join(' · ')) + readout('Soma', 3 * v + 3),
       step('v', 'Primeiro', v, -9, 12),
     )
   if (i <= 52) {
@@ -304,15 +312,25 @@ function tool() {
   }
   if (i === 53) return shape(5, [], false, true)
   if (i <= 57) return boxes(b, b * a + 2, b)
-  if (i <= 61)
+  if (i <= 61) {
+    const k = v || 1
     return panel(
-      'Teste os dois sinais',
-      big('(' + v + ')² = ' + v * v) + readout('Alvo', a),
-      step('v', 'Valor de x', v, -9, 9) + flex(btn('Inverter sinal', 'edit({v:' + -v + '})')),
+      'Mude o lado do quadrado',
+      '<div class="tiling" style="--w:' +
+        k +
+        ';--h:' +
+        k +
+        '">' +
+        group(k * k, () => '<i></i>') +
+        '</div>' +
+        readout(k + ' × ' + k, k * k + ' de ' + a),
+      step('v', 'Lado', k, 1, 8),
     )
+  }
   if (i <= 65) return testRoot(a, b, c)
   return finalTools(i, ns, v, u, pa)
 }
+const hideEdge = (h) => h.replace(/perímetro (\d+)/, win ? 'contorno $1' : 'contorno ?')
 function domino15() {
   const ar = S.pa || []
   return panel(
@@ -348,81 +366,51 @@ function finalTools(i, ns, v, u, pa) {
       step('v', 'Posição', v, 0, 8) + 'Medidas aproximadas em graus.',
     )
   }
-  if (i === 67 || i === 102) {
-    const r = v ? 76 : 38,
-      h = i === 102 ? (v ? 48 : 96) : 0,
-      y = 95 - h / 2
+  if (i === 67) {
+    const r = v ? 76 : 38
     return panel(
-      i === 67 ? 'Mesmo centro, novo raio' : 'Compare base e altura',
+      'Dobre o diâmetro',
       svg(
-        (h
-          ? '<path d="M' +
-            (200 - r) +
-            ' ' +
-            y +
-            'v' +
-            h +
-            'a' +
-            r +
-            ' 21 0 0 0 ' +
-            2 * r +
-            ' 0v-' +
-            h +
-            '" fill="#dae9f6" stroke="' +
-            blue +
-            '" stroke-width="3"/>'
-          : '') +
-          '<ellipse cx="200" cy="' +
-          y +
-          '" rx="' +
+        '<circle cx="200" cy="95" r="' +
           r +
-          '" ry="' +
-          (h ? 21 : r) +
           '" fill="#b9e3ef" stroke="' +
           blue +
-          '" stroke-width="3"/>' +
-          line(200, y, 200 + r, y, pink, 4) +
-          txt(200 + r + 45, y + 5, 'r = ' + (v ? 4 : 2)) +
-          (h ? txt(87, 100, 'h = ' + (v ? 3 : 6)) : ''),
+          '" stroke-width="4"/>' +
+          line(200 - r, 95, 200 + r, 95, pink, 4) +
+          txt(200, 87, v ? 'diâmetro 4' : '') +
+          (v ? '' : txt(200, 158, 'diâmetro 2')),
       ),
-      toggleRow('v', ['Inicial', 'Transformado'], v) +
-        big(i === 67 ? 'C = 2πr   ·   A = πr²' : 'V = πr²h'),
+      toggleRow('v', ['Antes', 'Depois'], v) + big('volta = diâmetro × 3,14…'),
     )
   }
-  if (i === 68) {
-    const x = v / 2,
-      y = u / 2
+  if (i === 102)
     return panel(
-      'Localize o ponto médio',
+      v ? 'Depois · 4 por 2 por 1' : 'Antes · 2 por 2 por 2',
+      v ? blocks(4, 2, 1) : blocks(2, 2, 2),
+      toggleRow('v', ['Antes', 'Depois'], v),
+    )
+  if (i === 68) {
+    const X = (x) => 110 + 45 * x,
+      Y = (y) => 172 - 26 * y
+    return panel(
+      'Leve o ponto até o meio do caminho',
       svg(
-        line(100, 165, 300, 165) +
-          line(300, 165, 300, 15) +
-          line(300, 15, 100, 165) +
-          txt(80, 173, 'A') +
-          txt(320, 173, 'B') +
-          txt(320, 25, 'C') +
-          [
-            [0, 0],
-            [4, 0],
-            [4, 3],
-          ]
-            .map(([a, b]) => line(100 + 50 * x, 165 - 50 * y, 100 + 50 * a, 165 - 50 * b, blue, 2))
-            .join('') +
+        group(5, (k) => line(X(k), Y(0), X(k), Y(6), '#d3dfec', 1)) +
+          group(7, (k) => line(X(0), Y(k), X(4), Y(k), '#d3dfec', 1)) +
+          line(X(0), Y(0), X(4), Y(6), blue, 3) +
+          txt(X(0) - 40, Y(0) + 5, 'A (0, 0)') +
+          txt(X(4) + 42, Y(6) + 9, 'C (4, 6)') +
           '<circle cx="' +
-          (100 + 50 * x) +
+          X(v) +
           '" cy="' +
-          (165 - 50 * y) +
-          '" r="7" fill="' +
+          Y(u) +
+          '" r="8" fill="' +
           gold +
-          '"/>',
+          '" stroke="#172847" stroke-width="2"/>',
       ),
-      halfStep('v', 'x', v, 8) +
-        halfStep('u', 'y', u, 6) +
-        readout(
-          'M (' + fmt(x) + ', ' + fmt(y) + ')',
-          'MA · MB · MC = ' +
-            [Math.hypot(x, y), Math.hypot(x - 4, y), Math.hypot(x - 4, y - 3)].map(fmt).join(' · '),
-        ),
+      step('v', 'x', v, 0, 4) +
+        step('u', 'y', u, 0, 6) +
+        readout('Até A · ' + v + ' e ' + u, 'Até C · ' + (4 - v) + ' e ' + (6 - u)),
     )
   }
   if (i <= 72) return codeStudy(a)
@@ -435,7 +423,8 @@ function finalTools(i, ns, v, u, pa) {
         const t = (k % 6) + Math.floor(k / 6) + 2
         return choice('v', t, t).replace('class=""', t === x ? 'class="on"' : 'class=""')
       }),
-      readout('Soma ' + x, 6 - Math.abs(7 - x) + ' de 36') + 'Toque em outra soma para comparar.',
+      readout('Soma ' + x, (win ? 6 - Math.abs(7 - x) : '?') + ' de 36') +
+        'Toque em outra soma para comparar.',
     )
   }
   if (i === 77)
@@ -470,9 +459,9 @@ function finalTools(i, ns, v, u, pa) {
   if (i === 85) {
     const x = S.x ?? 175
     return panel(
-      'Veículos de sete lugares',
-      big(7 * x + ' lugares') + readout('Demanda', '1.234 passageiros'),
-      step('x', 'Veículos', x, 160, 190) + readout('Sem lugar', Math.max(0, 1234 - x * 7)),
+      'Vans de 7 lugares',
+      big(7 * x + ' lugares') + readout('Pessoas', '1.234'),
+      step('x', 'Vans', x, 160, 190) + readout('Sem lugar', Math.max(0, 1234 - x * 7)),
     )
   }
   if (i === 86) {
@@ -532,18 +521,21 @@ function finalTools(i, ns, v, u, pa) {
     )
   }
   if (i === 88) {
-    const x = S.x ?? 42,
-      y = S.y ?? 18,
+    const x = S.x ?? a,
+      y = S.y ?? b,
       r = x % y
     return panel(
-      'Acompanhe os restos',
-      big(x + ' = ' + Math.floor(x / y) + ' × ' + y + ' + ' + r) +
-        flex(
-          btn('Trocar o par', 'edit({x:' + y + ',y:' + r + '})', false, !r ? 'disabled' : '') +
-            btn('Recomeçar', 'edit({x:42,y:18})'),
+      'Corte sempre o maior quadrado',
+      readout('Sobrou uma folha de', x + ' por ' + y) +
+        big(
+          r || win
+            ? Math.floor(x / y) + ' de lado ' + y + ' · sobra ' + r + ' por ' + y
+            : Math.floor(x / y) + ' de lado ' + y + ' · não sobra nada',
         ),
-      flex(field('x', 'a', x, 1, 200) + field('y', 'b', y, 1, 200)) +
-        'Compare os divisores comuns dos dois pares.',
+      flex(
+        btn('Cortar o que sobrou', 'edit({x:' + y + ',y:' + r + '})', false, !r ? 'disabled' : '') +
+          btn('Recomeçar', 'edit({x:' + a + ',y:' + b + '})'),
+      ),
     )
   }
   if (i <= 92) {
@@ -576,12 +568,14 @@ function finalTools(i, ns, v, u, pa) {
     )
   }
   if (i <= 101) {
-    const k = S.k ?? a
+    const k = S.k ?? a,
+      // Longe do começo só aparece a figura que a pergunta deu.
+      known = (n) => win || n < 10 || n === a
     return panel(
-      'Investigue o período',
+      'Descubra de quantas em quantas posições a figura volta',
       series(range(6), (j) =>
         btn(
-          k + j + ' ' + ['★', '●', '■'][(k + j - 1) % 3],
+          k + j + ' ' + (known(k + j) ? ['★', '●', '■'][(k + j - 1) % 3] : '?'),
           "mark('pa'," + (k + j) + ')',
           pa.includes(k + j),
         ),
@@ -594,7 +588,7 @@ function finalTools(i, ns, v, u, pa) {
     return panel(
       'Reagrupe a sobra',
       big(u + v + ' × ' + a + ' + ' + (v ? 0 : a)) + flex(dots(v ? 0 : a)),
-      step('u', 'Quociente inicial', u, 0, 8) + toggleRow('v', ['Início', 'Formar outro grupo'], v),
+      step('u', 'Grupos prontos', u, 0, 8) + toggleRow('v', ['Início', 'Formar outro grupo'], v),
     )
   if (i === 111)
     return panel(
@@ -610,29 +604,65 @@ function finalTools(i, ns, v, u, pa) {
       series(['28 abr', '29 abr', '30 abr', '1 mai', '2 mai', '3 mai'], (x, k) =>
         btn(x, 'edit({v:' + k + '})', k <= v),
       ),
-      step('v', 'Dias passados', v, 0, 5) + big(v + 1 + ' datas'),
+      step('v', 'Dias passados', v, 0, 5) + big(v + 1 + (v ? ' datas' : ' data')),
     )
-  return dimensions()
+  return hideEdge(dimensions())
+}
+// Dois jeitos de resolver a mesma pergunta: o desenho deixa testar, sem dizer qual está certo.
+function twoWays(i) {
+  const v = S.v ?? 0,
+    pa = S.pa || [],
+    odds = S.odds || [1, 3, 5, 7, 9]
+  if (i === 1)
+    return codes(4, 3)
+      .replace('Entrada × oficina', 'Letra × número')
+      .replace('combinações', 'códigos')
+  if (i === 6)
+    return boxes(3, 9, 0)
+      .replace('Distribuição equilibrada · 3 caixas', 'Meias de cada cor')
+      .replaceAll('Fichas', 'Meias')
+      .replaceAll('uma camada', 'uma de cada cor')
+      .replace('Caixa mais cheia', 'Cor com mais meias')
+  if (i === 16)
+    return panel(
+      'Marque as filas que obedecem às duas pistas',
+      series(
+        [
+          'Debinha, Dedé, Zappy',
+          'Debinha, Zappy, Dedé',
+          'Dedé, Debinha, Zappy',
+          'Dedé, Zappy, Debinha',
+          'Zappy, Debinha, Dedé',
+          'Zappy, Dedé, Debinha',
+        ],
+        (x, k) => select('pa', k, x),
+      ),
+      readout('Filas marcadas', pa.length + ' de 6'),
+    )
+  if (i === 21)
+    return panel(
+      'Troque os ímpares',
+      series(odds, (n, k) =>
+        btn(
+          n,
+          'edit({odds:' + JSON.stringify(odds.map((x, m) => (m === k ? (x + 2) % 10 : x))) + '})',
+        ),
+      ) + big(odds.join(' + ') + ' = ' + sum(odds)),
+      'Toque num número para trocá-lo pelo próximo ímpar.',
+    )
+  if (i === 2)
+    return panel(
+      'Pinte partes iguais de 20',
+      strip(4) + readout('Cada parte', '20 ÷ 4'),
+      readout('Pintadas', pa.length + ' de 4'),
+    )
+  return probability(0, 3, 2).replaceAll('>Am<', '>Ve<')
 }
 function magic(k) {
   if (!S.order) S.order = [8, 1, 6, 3, 5, 7, 4, 9, 2]
   swap(k)
 }
 
-function clue() {
-  if (D.kind === 'ordering')
-    return 'Comece pelo que é preciso descobrir. Termine verificando se o resultado resolve o problema.'
-  const h2 = specificHint()
-  if (h2) return h2
-  if (D.lab) return clues[D.i - 25]
-
-  const h = D.hint
-  return h && !/Procure a relação que permanece|organize os casos|Releia o enunciado/i.test(h)
-    ? h
-    : tip && tip !== h && tip !== 'Compare a montagem com o que o problema pede.'
-      ? tip
-      : prompts[game]
-}
 function enrich() {
   const el = get('board')
   el.querySelectorAll('button').forEach((b) => {

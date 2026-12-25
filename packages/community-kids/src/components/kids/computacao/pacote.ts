@@ -3,9 +3,9 @@ import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate'
 // A simulação usa somente estes arquivos da missão. O diário nunca entra no ZIP.
 export function prepararMissao(mapa: string) {
   const files = [
-    ['rota.txt', '08/05', 'Iara', 'Destino · cratera Verde'],
-    ['mapa.svg', '11/05', 'Beto', 'Mapa da cratera Azul'],
-    ['rota.txt', '12/05', 'Iara', 'Destino · cratera Azul'],
+    ['rota.txt', '08/05', 'Debinha', 'Destino · cratera Verde'],
+    ['mapa.svg', '11/05', 'Dedé', 'Mapa da cratera Azul'],
+    ['rota.txt', '12/05', 'Debinha', 'Destino · cratera Azul'],
   ] as const
   const meta = files.slice(1).map(([nome, edicao, autoria]) => ({ nome, autoria, edicao }))
   const originais = {

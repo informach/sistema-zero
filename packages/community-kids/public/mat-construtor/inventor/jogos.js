@@ -11,7 +11,7 @@ function perimeter(a, b) {
     ],
     m = [b, a, b, a],
     s = S.pa || []
-  tip = 'Imagine que uma fita passa por toda a borda. Some cada lado uma única vez.'
+
   const art =
     '<svg viewBox="0 0 400 270" class="outlineFig"><rect x="' +
     x +
@@ -42,19 +42,25 @@ function perimeter(a, b) {
       ),
     big(
       s.length
-        ? s.map((k) => m[k]).join(' + ') + ' = ' + sum(s.map((k) => m[k])) + ' cm'
+        ? s.map((k) => m[k]).join(' + ') +
+            (s.length > 1 ? ' = ' + (s.length === 4 && !win ? '?' : sum(s.map((k) => m[k]))) : '') +
+            ' cm'
         : 'Marque os lados',
     ),
   )
 }
-function calendar(a, v) {
-  tip = 'Cada semana completa termina no mesmo dia da semana em que começou, sete dias depois.'
-  const days = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom']
+// Só as duas primeiras semanas aparecem: com a data pedida no desenho, bastaria ler a coluna.
+function calendar(v) {
+  const days = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'],
+    first = D.q.startsWith('Hoje é terça') ? 1 : 0,
+    last = 13 - first
+  v = Math.min(v, last)
   return panel(
-    'Partida na segunda · dia 0',
+    'As duas primeiras semanas · hoje é o dia 0',
     '<div class="cal">' +
       days.map((x) => '<b>' + x + '</b>').join('') +
-      range(a + 1)
+      '<span></span>'.repeat(first) +
+      range(last + 1)
         .map((k) =>
           btn(
             k,
@@ -67,15 +73,15 @@ function calendar(a, v) {
       '</div>',
     flex(
       btn('− 7 dias', 'edit({v:' + (v - 7) + '})', false, v < 7 ? 'disabled' : '') +
-        big(days[v % 7] + ' · ' + v) +
-        btn('+ 7 dias', 'edit({v:' + (v + 7) + '})', false, v + 7 > a ? 'disabled' : ''),
+        big(days[(first + v) % 7] + ' · dia ' + v) +
+        btn('+ 7 dias', 'edit({v:' + (v + 7) + '})', false, v + 7 > last ? 'disabled' : ''),
     ),
   )
 }
 function wheel() {
   const s = S.pa || [],
     p = (k) => [200 + 84 * Math.sin((k * Math.PI) / 4), 95 - 84 * Math.cos((k * Math.PI) / 4)]
-  tip = 'Os dois setores com estrela dão prêmio. Marque os demais e compare com os oito setores.'
+
   return panel(
     '★ Prêmio · marque os setores sem prêmio',
     svg(
@@ -116,7 +122,6 @@ function wheel() {
   )
 }
 function sticks(u) {
-  tip = 'O lado entre dois quadrados é usado pelas duas figuras. Conte esse palito só uma vez.'
   const x = 200 - u * 33
   return panel(
     'Observe os lados compartilhados',
@@ -137,7 +142,6 @@ function sticks(u) {
   )
 }
 function addition(a, b, v) {
-  tip = 'Comece pela direita. A cada dez unidades, passe uma dezena à próxima coluna.'
   const ar = [0, 1, 2, 3],
     c = (k) => Math.floor(((a % 10 ** k) + (b % 10 ** k)) / 10 ** k),
     d = (x, k) => Math.floor(x / 10 ** k) % 10
@@ -156,8 +160,8 @@ function addition(a, b, v) {
               '<br>' +
               d(b, k) +
               '<br>━<br>' +
-              (S.cols?.includes(k) ? d(a + b, k) : '?'),
-            'edit({v:' + k + ',cols:[...new Set([...(S.cols||[]),' + k + '])]})',
+              '?',
+            'edit({v:' + k + '})',
             v === k,
           ),
         )
@@ -167,14 +171,13 @@ function addition(a, b, v) {
   )
 }
 function compareBlocks() {
-  tip = 'Mude a profundidade e observe de frente. Depois, confira de cima.'
   const v = S.face || 0,
     u = S.u || 1
   return panel(
-    'Mesmo perfil, volumes diferentes?',
+    'Ponha outra fileira atrás',
     v === 0 ? blocks(3, u, 2) : grid(3, v === 1 ? 2 : u, () => '<span class="sq fill"></span>'),
     flex(
-      ['Perspectiva', 'Frente', 'Topo']
+      ['Inteira', 'De frente', 'De cima']
         .map((x, k) => btn(x, 'edit({face:' + k + '})', v === k))
         .join(''),
     ) + step('u', 'Fileiras', u, 1, 3),
@@ -197,7 +200,7 @@ const order = (i) => (i * 19 + Math.floor(i / 3) + 1) % 2
 function judge(j) {
   const ok = j === order(game),
     t = get('why')
-  t.textContent = ok ? 'Isso! ' + bridges[game][3] : 'Reveja sua hipótese. ' + games[game][4]
+  t.textContent = ok ? 'Isso! ' + bridges[game][3] : 'Ainda não. ' + bridges[game][4]
   t.className = ok ? 'yes' : 'revise'
   document.querySelectorAll('.bridge button').forEach((b, i) => {
     b.setAttribute('aria-pressed', i === j)
@@ -206,31 +209,6 @@ function judge(j) {
     book.notes[game].solved = true
     save()
   }
-}
-function wrong() {
-  if (!options.length && !Number.isFinite(number(ans)))
-    return 'Use um número ou uma fração com denominador diferente de zero.'
-  const specific = D.fb?.[options.indexOf(ans)]
-  if (specific) return specific
-  const n = number(ans),
-    [a, b] = D.q.match(/\d+/g)?.map(Number) || []
-  if (D.t === 'perimetro' && n === a * b)
-    return 'Você contou a área. Siga apenas a borda e some os quatro lados.'
-  if (D.t === 'area' && n === 2 * (a + b))
-    return 'Essa é a medida do contorno. Conte os quadradinhos dentro dele.'
-  if (D.t === 'probabilidade')
-    return 'O denominador representa todas as peças, inclusive as do tipo A.'
-  if (D.t === 'mdc' && n > 0 && a % n === 0 && b % n === 0)
-    return 'Esse divisor funciona para os dois. Existe um maior?'
-  if (D.t === 'divisao-euclidiana' && Number.isInteger(n))
-    return a - 7 * n < 0
-      ? 'O produto ultrapassa o dividendo. Teste um quociente menor.'
-      : 'Ainda cabem grupos de sete. Aumente o quociente.'
-  if (D.t === 'equacao' && Number.isFinite(n))
-    return 'Com esse valor, o lado esquerdo fica em ' + (3 * n + b) + '. Compare os dois pratos.'
-  if (D.i === 20)
-    return 'Considere só os lançamentos desta amostra. Conte os que têm a soma pedida.'
-  return D.hint || tip
 }
 function enhance() {
   const board = get('board')
@@ -254,23 +232,18 @@ function enhance() {
         .join('') +
       '</div>',
   )
-  if (D.kind === 'justification' && !win && !review)
+  if (openQ() && !asking() && !win && !review)
     get('answer').insertAdjacentHTML(
       'beforeend',
       '<button class="oral" onclick="ans=\'Expliquei em voz alta\';save();verify()">Expliquei em voz alta</button>',
     )
   const input = get('num')
   if (input) {
-    const frac =
-      D.t === 'probabilidade' ||
-      [7, 8, 9, 10, 19, 20].includes(D.i) ||
-      ([1, 2].includes(D.i) && D.j === 1)
-    input.placeholder = frac ? 'Ex. 1/2' : 'Digite sua resposta'
-    if (!frac && D.i !== 13) input.inputMode = 'decimal'
+    input.placeholder = 'Resposta'
   }
 }
 function equivalent(x, y) {
-  const raw = String(x).trim().replace(',', '.')
+  const raw = plain(x).replace(',', '.')
   if (!Number.isFinite(number(raw)) || raw.length > 40) return false
   if (raw.includes('/') && !raw.includes('.')) {
     const [a, b] = raw.split('/').map(BigInt)
@@ -291,7 +264,7 @@ function weighted(w, k = 'pa') {
           n,
           "mark('" + k + "'," + j + ')',
           S[k]?.includes(j),
-          'aria-label="Trecho ' + (j + 1) + ', peso ' + n + '" style="flex:' + n + '"',
+          'aria-label="Trecho ' + (j + 1) + ', tamanho ' + n + '" style="flex:' + n + '"',
         ),
       )
       .join('') +
@@ -311,15 +284,7 @@ function ribbon(whole, n, i, j, t, v) {
             : ''
   const inc = whole === 300 ? 25 : t === 'porcentagem' ? 5 : 1,
     m = S.pa?.length || 0
-  tip =
-    t === 'porcentagem'
-      ? '25% representa uma das quatro partes iguais. Teste um valor que, repetido quatro vezes, recompõe o total.'
-      : 'Ajuste o valor por parte até que as ' +
-        n +
-        ' partes juntas formem ' +
-        whole +
-        unit +
-        '. Depois marque as partes pedidas.'
+
   const diff = whole - v * n
   const bar =
     '<div class="measureLine"><span>' +
@@ -365,8 +330,6 @@ function ribbon(whole, n, i, j, t, v) {
   )
 }
 function simplify() {
-  tip =
-    'Cada coluna agrupa três partes de quinze. Quantas colunas completas você pode formar com seis partes?'
   const marked = S.pa || []
   return panel(
     'Marque 6 partes e compare',
@@ -387,11 +350,7 @@ function measures(j) {
     h = (w * a) / b,
     x = 200 - w / 2,
     y = 85 - h / 2
-  tip = [
-    'A largura fica em 7 m. Ajuste o comprimento até que a área seja 84 m².',
-    'A fita percorre quatro lados iguais. Multiplique a medida de um deles por quatro.',
-    'Some as duas áreas. Elas se encostam sem ocupar o mesmo espaço.',
-  ][j]
+
   if (j === 2)
     return panel(
       'Junte sem sobrepor',
@@ -430,9 +389,7 @@ function products(t, a, b) {
   const mul = t === 'multiplicar-decompor',
     v = S.test ?? (mul ? 2 : 150),
     r = a - b * v
-  tip = mul
-    ? 'Mantenha o primeiro fator e separe o segundo em dezena e unidades. Some os dois produtos.'
-    : 'Aumente ou diminua o quociente até sobrar de zero a seis unidades.'
+
   if (mul)
     return panel(
       'Separe o segundo fator',

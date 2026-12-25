@@ -10,6 +10,7 @@ import {
   type SharedLearningSessionView,
   SharedLearningSessionViewSchema,
 } from '@sistemazero/core/activity-attempts'
+import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import {
   cataloguePageQuery,
   useCataloguePage,
@@ -330,7 +331,7 @@ function CurrentPairsClient({
                       setChoice(null)
                     }}
                   >
-                    {item.title}
+                    {item.label ? `${item.title} (${item.label})` : item.title}
                   </Button>
                 ))}
                 {!libraries.page.items.length ? (
@@ -372,7 +373,7 @@ function CurrentPairsClient({
                           setChoice({ revisionId: activity.revisionId, variantId: variant.id })
                         }
                       />
-                      {activity.title} ({variant.title})
+                      {activityLearnerTitle(activity.title)} ({variant.title})
                     </label>
                   )),
                 )}
@@ -475,7 +476,7 @@ function PairHistory({
         <ul className="flex flex-col gap-3">
           {pairs.map((pair) => (
             <li key={pair.id} className="sz-flat flex flex-col gap-2 p-4">
-              <span className="font-semibold">{pair.activityTitle}</span>
+              <span className="font-semibold">{activityLearnerTitle(pair.activityTitle)}</span>
               <ul className="flex flex-col gap-1 text-[0.9rem]">
                 {pair.participants.map((participant) => (
                   <li key={participant.profileId} className="flex flex-wrap items-center gap-2">

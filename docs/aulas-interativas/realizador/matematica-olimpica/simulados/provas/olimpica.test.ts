@@ -50,6 +50,14 @@ const PROVAS: ReadonlyArray<readonly [ProvaDoRealizador, ProvaDoVisionario, stri
   [OLIMPICA_CANGURU_S, CANGURU_S, 'olimpica-canguru-s'],
 ]
 
+test('no Canguru S, a conta por faixas vem antes do logaritmo, e a amostra e a distância, antes', () => {
+  const lugar = (tema: string) => OLIMPICA_CANGURU_S.questoes.findIndex((q) => q.tema === tema) + 1
+  expect([lugar('Função por partes'), lugar('Logaritmo e ordem de grandeza')]).toEqual([10, 11])
+  expect([lugar('Gráficos e amostras'), lugar('Combinações')]).toEqual([17, 21])
+  expect([lugar('Distância no espaço'), lugar('Restos por 3 e por 5')]).toEqual([18, 22])
+  expect(new Set(OLIMPICA_CANGURU_S.questoes.map((q) => q.tema)).size).toBe(30)
+})
+
 test('as três provas olímpicas são as do Visionário na casca do Realizador', () => {
   for (const [realizador, visionario, arquivo] of PROVAS) {
     expect(realizador.arquivo).toBe(arquivo)
@@ -57,14 +65,22 @@ test('as três provas olímpicas são as do Visionário na casca do Realizador',
     expect(realizador.pausas).toEqual(visionario.pausas)
     expect(realizador.questoes).toHaveLength(visionario.questoes.length)
     realizador.questoes.forEach((questao, i) => {
-      const original = visionario.questoes[i]
+      const original = visionario.questoes.find((q) => q.tema === questao.tema)
       if (!original) throw new Error(`${arquivo}: questão ${i + 1} sem original`)
-      const { aula, onde, ...resto } = questao
-      const { aula: aulaDoVisionario, ...restoDoVisionario } = original
-      // Tudo igual ao Visionário (enunciado, figura com o mesmo desenho, itens), menos a aula e o onde.
-      expect(resto).toEqual(restoDoVisionario)
+      const { aula, onde, treino, ...resto } = questao
+      const { aula: aulaDoVisionario, treino: _, ...restoDoVisionario } = original
+      // Tudo igual ao Visionário (enunciado, figura com o mesmo desenho, itens), menos a aula, o onde
+      // e o jogo do “Treinar”, que é do mapa do Realizador. No Canguru, os pontos são do lugar.
+      const doLugar = visionario.questoes[i]
+      const pontos = doLugar && 'pontos' in doLugar ? { pontos: doLugar.pontos } : {}
+      expect(resto).toEqual({ ...restoDoVisionario, ...pontos })
       expect(questao.figura.desenho).toBe(original.figura.desenho)
       expect(aula).toBe(AULA_DO_REALIZADOR_PELA_DO_VISIONARIO[aulaDoVisionario] ?? -1)
+      expect([arquivo, i + 1, treino.caso.startsWith('mo.realizador.')]).toEqual([
+        arquivo,
+        i + 1,
+        true,
+      ])
       // O "Onde isso aparece": uma frase concreta, começando por "Ao", até 140 caracteres, sem travessão.
       expect([arquivo, i + 1, onde.startsWith('Ao ')]).toEqual([arquivo, i + 1, true])
       expect([arquivo, i + 1, onde.length <= 140]).toEqual([arquivo, i + 1, true])

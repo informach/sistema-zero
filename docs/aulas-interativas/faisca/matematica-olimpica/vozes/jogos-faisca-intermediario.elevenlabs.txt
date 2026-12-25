@@ -12,7 +12,7 @@
 
 [warm, playful voice] Cada filhote come duas minhocas. Quantas minhocas para os cinco filhotes?
 
-[warm, clear voice, reading options slowly] A, cinco. B, sete. C, oito. D, dez. E, doze.
+[warm, clear voice, reading options slowly] A, cinco. B, sete. C, dez.
 
 [warm, playful voice] Dê duas minhocas para cada filhote. Depois conte as minhocas nos ninhos.
 
@@ -22,10 +22,6 @@
 
 [gentle, encouraging voice] Com sete, ainda tem filhote com fome.
 
-[gentle, encouraging voice] Com oito, um filhote fica com fome.
-
-[gentle, encouraging voice] Com doze, sobram minhocas.
-
 [cheerful, celebrating voice] Isso! Dez minhocas: duas, quatro, seis, oito, dez.
 
 [warm, playful voice] Olhe as paradas. Quantas pessoas no fim da viagem? Escolha uma carta.
@@ -34,27 +30,23 @@
 
 [cheerful, celebrating voice] Isso! Tinha três. Entraram dois: cinco. Saiu um: ficaram quatro.
 
-[warm, playful voice] Na parada 1, entram três e saem três. Quantas pessoas no fim?
+[warm, playful voice] O ônibus da Debinha é o número cinco. Toque no ônibus dela.
 
-[gentle, encouraging voice] Na parada 1, entram três e saem três. Mudou alguma coisa?
+[gentle, encouraging voice] O número do ônibus fica na bolinha da frente. Não é quantas pessoas tem dentro.
 
-[cheerful, celebrating voice] Isso! Entraram três e saíram três: continuou quatro. Depois entrou um: cinco.
+[cheerful, celebrating voice] Isso! Aqui o cinco é o nome do ônibus. Não diz quantas pessoas tem dentro.
 
-[warm, playful voice] No fim da viagem há seis pessoas. Na última parada entraram duas e ninguém saiu. Quantas havia antes?
+[warm, playful voice] Agora há seis pessoas no ônibus. Duas acabaram de entrar. Quantas havia antes?
 
-[warm, clear voice, reading options slowly] A, dois. B, quatro. C, seis. D, oito. E, três.
+[warm, clear voice, reading options slowly] A, quatro. B, seis. C, oito.
 
 [warm, playful voice] Aperte Voltar o filme e veja as duas pessoas saírem. Quantas ficam?
 
 [gentle, encouraging voice] Volte o filme: tire do ônibus as duas que entraram.
 
-[gentle, encouraging voice] Dois são os que entraram. E quantas já estavam lá?
-
 [gentle, encouraging voice] Seis é o fim da viagem. E antes?
 
 [gentle, encouraging voice] Oito seria depois de entrar mais duas.
-
-[gentle, encouraging voice] Volte o filme: tire só as duas que entraram.
 
 [cheerful, celebrating voice] Isso! Eram quatro: quatro e mais duas dão seis.
 
@@ -70,21 +62,17 @@
 
 [cheerful, celebrating voice] Isso! Melancia e duas maçãs: três e mais duas, cinco.
 
-[warm, playful voice] Uma melancia pesa o mesmo que três maçãs. Duas melancias pesam o mesmo que quantas maçãs?
+[warm, playful voice] Uma melancia pesa como três maçãs. Quantas maçãs pesam como duas melancias?
 
-[warm, clear voice, reading options slowly] A, dois. B, três. C, cinco. D, seis. E, nove.
+[warm, clear voice, reading options slowly] A, três. B, cinco. C, seis.
 
 [warm, playful voice] Ponha maçãs no prato até a balança ficar reta.
 
 [gentle, encouraging voice] Cada melancia vale três maçãs. Conte de três em três.
 
-[gentle, encouraging voice] Dois é o número de melancias. Cada uma vale três maçãs.
-
 [gentle, encouraging voice] Três maçãs equilibram uma melancia só.
 
 [gentle, encouraging voice] Cinco ainda é leve. Conte de três em três.
-
-[gentle, encouraging voice] Nove seria para três melancias.
 
 [cheerful, celebrating voice] Isso! Seis maçãs: três e mais três.
 
@@ -102,17 +90,13 @@
 
 [warm, playful voice] O trem repete sol, lua, lua. Quantas luas há nos nove primeiros vagões?
 
-[warm, clear voice, reading options slowly] A, três. B, quatro. C, cinco. D, seis. E, nove.
+[warm, clear voice, reading options slowly] A, três. B, seis. C, nove.
 
 [warm, playful voice] Toque no túnel para abrir. Depois toque em cada lua para contar.
 
 [gentle, encouraging voice] Cada pedaço sol, lua, lua tem duas luas.
 
 [gentle, encouraging voice] Três são os sóis. E as luas?
-
-[gentle, encouraging voice] Quatro é pouco. Cada pedaço tem duas luas.
-
-[gentle, encouraging voice] Quase! Conte de novo, pedaço por pedaço.
 
 [gentle, encouraging voice] Nove são todos os vagões, com os sóis.
 
@@ -132,19 +116,15 @@
 
 [warm, playful voice] Dobro o papel ao meio e faço os furos assim. Quando abro, como fica?
 
-[warm, clear voice, reading options slowly] A, papel A. B, papel B. C, papel C. D, papel D. E, papel E.
+[warm, clear voice, reading options slowly] A, papel A. B, papel B. C, papel C.
 
 [warm, playful voice] Toque em Abrir o papel e olhe onde aparecem os furos.
 
 [gentle, encouraging voice] O furo perto da dobra fica perto da dobra dos dois lados.
 
-[gentle, encouraging voice] Ao abrir, o outro lado também foi furado!
-
 [gentle, encouraging voice] Esse foi copiado igual. No espelho fica virado.
 
-[gentle, encouraging voice] Os furos ficaram todos de um lado só.
-
-[gentle, encouraging voice] Olhe bem: a bolinha e o triângulo trocaram de lugar.
+[gentle, encouraging voice] Ao abrir, o outro lado também foi furado!
 
 [cheerful, celebrating voice] Isso! Cada furo aparece dos dois lados, como num espelho.
 
@@ -162,7 +142,7 @@
 
 [warm, playful voice] O Zappy segue estas setas: direita, direita, cima, cima, direita. Onde ele para?
 
-[warm, clear voice, reading options slowly] A, casa A. B, casa B. C, casa C. D, casa D. E, casa E.
+[warm, clear voice, reading options slowly] A, casa A. B, casa B. C, casa C.
 
 [warm, playful voice] As setas já estão prontas. Aperte Voar e veja onde o Zappy para.
 
@@ -172,11 +152,7 @@
 
 [gentle, encouraging voice] A seta para cima sobe, não desce.
 
-[gentle, encouraging voice] Conte de novo as setas para a direita: são três.
-
-[gentle, encouraging voice] São duas setas para cima, não uma.
-
-[cheerful, celebrating voice] Isso! Ele para na casa C.
+[cheerful, celebrating voice] Isso! Ele para na casa A.
 
 [warm, playful voice] Cubra o lugar tracejado. Nem todas as peças servem.
 
@@ -192,23 +168,19 @@
 
 [warm, playful voice] Qual peça completa o quadrado?
 
-[warm, clear voice, reading options slowly] A, peça rosa. B, peça azul. C, peça amarela. D, peça laranja. E, peça roxa.
+[warm, clear voice, reading options slowly] A, peça azul. B, peça laranja. C, peça rosa.
 
 [warm, playful voice] Arraste as peças até o buraco. Toque na peça para girar.
 
 [gentle, encouraging voice] Gire a peça na cabeça. Ela fica igual ao buraco?
 
-[gentle, encouraging voice] O T tem uma ponta no meio. O buraco não tem.
-
 [gentle, encouraging voice] Essa é a peça espelhada. Girar não deixa ela igual ao buraco.
 
-[gentle, encouraging voice] O zigue-zague não forma o L do buraco.
-
-[gentle, encouraging voice] Essa tem cinco quadradinhos. O buraco tem quatro.
+[gentle, encouraging voice] O T tem uma ponta no meio. O buraco não tem.
 
 [cheerful, celebrating voice] Isso! A peça laranja só precisava girar.
 
-[warm, playful voice] Cubra a fita de cima com blocos pequenos e a de baixo com grandes. Quantos grandes couberam?
+[warm, playful voice] Cubra as duas fitas com blocos.
 
 [gentle, encouraging voice] Ponha os blocos um depois do outro, sem buraco.
 
@@ -222,81 +194,69 @@
 
 [warm, playful voice] A formiga anda pelas linhas. Qual caminho é o mais comprido?
 
-[warm, clear voice, reading options slowly] A, caminho A. B, caminho B. C, caminho C. D, caminho D. E, caminho E.
+[warm, clear voice, reading options slowly] A, caminho A. B, caminho B. C, caminho C.
 
 [warm, playful voice] Toque em cada caminho. A formiga conta os pedacinhos.
 
 [gentle, encouraging voice] Conte os pedacinhos de cada caminho, um por um.
 
-[gentle, encouraging voice] O A tem cinco pedacinhos.
-
 [gentle, encouraging voice] O B é retinho e parece maior, mas tem seis pedacinhos.
 
-[gentle, encouraging voice] O D tem seis pedacinhos.
+[gentle, encouraging voice] O C tem seis pedacinhos.
 
-[gentle, encouraging voice] O E tem cinco pedacinhos.
-
-[cheerful, celebrating voice] Isso! O caminho C tem sete pedacinhos.
-
-[warm, playful voice] Hoje é segunda. A natação é daqui a dois dias. Toque no dia da natação.
-
-[gentle, encouraging voice] Ande com o Zappy duas vezes e veja onde ele para.
-
-[cheerful, celebrating voice] Isso! De segunda, dois dias depois: terça, quarta.
+[cheerful, celebrating voice] Isso! O caminho A tem sete pedacinhos.
 
 [warm, playful voice] Hoje é sexta. A festa é daqui a três dias. Toque no dia da festa.
 
-[gentle, encouraging voice] Depois do sábado vem o domingo. A roda continua!
+[gentle, encouraging voice] Ande com o Zappy três vezes e veja onde ele para. Depois do sábado vem o domingo.
 
 [cheerful, celebrating voice] Isso! Sábado, domingo, segunda. A semana dá a volta!
 
+[warm, playful voice] Hoje é dia cinco: ele está pintado no calendário. O passeio é daqui a três dias. Que dia vai ser?
+
+[gentle, encouraging voice] Comece no dia depois do cinco e ande três dias. Não conte o dia de hoje.
+
+[cheerful, celebrating voice] Isso! Seis, sete, oito: o passeio é no dia oito.
+
 [warm, playful voice] Ontem foi domingo. Que dia vai ser amanhã?
 
-[warm, clear voice, reading options slowly] A, domingo. B, segunda. C, terça. D, quarta. E, sábado.
+[warm, clear voice, reading options slowly] A, segunda. B, terça. C, quarta.
 
 [warm, playful voice] O Zappy está no domingo, que foi ontem. Ande e toque no dia de amanhã.
 
 [gentle, encouraging voice] Se ontem foi domingo, que dia é hoje?
 
-[gentle, encouraging voice] Domingo foi ontem!
-
 [gentle, encouraging voice] Segunda é hoje! E amanhã?
 
 [gentle, encouraging voice] Quarta é depois de amanhã.
-
-[gentle, encouraging voice] Sábado foi antes de ontem.
 
 [cheerful, celebrating voice] Isso! Ontem domingo, hoje segunda, amanhã terça.
 
 [warm, playful voice] Cada bicho mora numa casa. Ouça as pistas e leve cada um para a sua casa.
 
-[gentle, encouraging voice] Comece pela pista que diz certinho onde o bicho mora.
+[gentle, encouraging voice] Comece pelo gato. Depois siga a seta: ela mostra a direita.
 
-[cheerful, celebrating voice] Isso! O gato na amarela. O coelho não podia na verde: foi para a azul.
+[cheerful, celebrating voice] Isso! O gato na amarela. O coelho à direita dele, na verde. Sobrou a azul.
 
-[warm, playful voice] Agora as duas pistas dizem NÃO. Onde cada bicho pode morar?
+[warm, playful voice] Tem um presente na casinha. Ele não tem ponta. Em pé, ele fica parado, sem rolar. O que é?
 
-[gentle, encouraging voice] Nas pontas ficam a azul e a verde. Onde o cachorro pode morar?
+[gentle, encouraging voice] Tire primeiro o que tem ponta. Do que sobrou, qual fica em pé sem rolar?
 
-[cheerful, celebrating voice] Isso! O cachorro no meio. O gato não na verde: azul. Sobrou a verde para o coelho.
+[cheerful, celebrating voice] Isso! A lata não tem ponta e fica parada em pé. A forma dela se chama cilindro.
 
-[warm, playful voice] Ana é mais alta que Bia. Bia é mais alta que Caio. Quem é o mais baixo?
+[warm, playful voice] Debinha é mais alta que Dedé. Dedé é mais alto que Zappy. Quem é o mais baixo?
 
-[warm, clear voice, reading options slowly] A, Ana. B, Bia. C, Caio. D, Bia e Caio são iguais. E, não dá para saber.
+[warm, clear voice, reading options slowly] A, Debinha. B, Dedé. C, Zappy.
 
-[warm, playful voice] Ponha as três crianças em fila, da mais alta para a mais baixa. Use as pistas.
+[warm, playful voice] Ponha os três em fila, do mais alto para o mais baixo. Use as pistas.
 
 [gentle, encouraging voice] Quem é mais alta que todo mundo? Comece por ela.
 
-[gentle, encouraging voice] A Ana é a mais alta de todas!
+[gentle, encouraging voice] Debinha é a mais alta de todos!
 
-[gentle, encouraging voice] A Bia é mais alta que o Caio.
+[gentle, encouraging voice] Dedé ganha de alguém. Quem é mais baixo que ele?
 
-[gentle, encouraging voice] A pista diz que a Bia é MAIS alta que o Caio.
-
-[gentle, encouraging voice] Dá sim! Junte as duas pistas.
-
-[cheerful, celebrating voice] Isso! O Caio é o mais baixo. Ana passa a Bia, e a Bia passa o Caio.
+[cheerful, celebrating voice] Isso! Zappy é o mais baixo. Debinha é maior que Dedé, e Dedé é maior que Zappy.
 
 [warm, playful voice] Em qual saquinho é mais fácil tirar uma estrela? Toque nele.
 
@@ -304,15 +264,15 @@
 
 [cheerful, celebrating voice] Isso! No saquinho A tem mais estrelas: é mais fácil tirar estrela.
 
-[warm, playful voice] Arrume o saquinho para estrela e lua terem a MESMA chance. Toque para tirar ou pôr.
+[warm, playful voice] Deixe o mesmo tanto de estrelas e de luas no saquinho.
 
 [gentle, encouraging voice] Tire estrelas ou ponha luas até ficar o mesmo tanto.
 
 [cheerful, celebrating voice] Isso! Mesmo tanto de estrelas e de luas: mesma chance.
 
-[warm, playful voice] No saquinho há três luas e uma estrela. Sem olhar, quantas preciso tirar para ter CERTEZA de pegar a estrela?
+[warm, playful voice] Olhe o saquinho. Vou tirar sem olhar. Quantas peças tiro para a estrela sair com certeza?
 
-[warm, clear voice, reading options slowly] A, um. B, dois. C, três. D, quatro. E, cinco.
+[warm, clear voice, reading options slowly] A, um. B, três. C, quatro.
 
 [warm, playful voice] Tire sem olhar, uma de cada vez. E se der azar?
 
@@ -320,11 +280,7 @@
 
 [gentle, encouraging voice] Com uma só, pode sair lua!
 
-[gentle, encouraging voice] Com duas, podem sair duas luas.
-
 [gentle, encouraging voice] E se as três primeiras forem luas?
-
-[gentle, encouraging voice] Cinco não dá: só tem quatro coisas no saquinho.
 
 [cheerful, celebrating voice] Isso! Quatro. Mesmo com azar, as três luas saem e a quarta é a estrela.
 
@@ -340,9 +296,9 @@
 
 [cheerful, celebrating voice] Isso! Dois chapéus e três camisetas: seis fotos.
 
-[warm, playful voice] Cada sorvete tem um sabor e uma cobertura. Há três sabores e duas coberturas. Quantos sorvetes diferentes?
+[warm, playful voice] Escolha um sabor e uma cobertura. Quantos sorvetes diferentes dá para fazer?
 
-[warm, clear voice, reading options slowly] A, três. B, cinco. C, seis. D, oito. E, nove.
+[warm, clear voice, reading options slowly] A, três. B, cinco. C, seis.
 
 [warm, playful voice] Monte cada sorvete e tire uma foto. O álbum mostra quantos são.
 
@@ -352,17 +308,13 @@
 
 [gentle, encouraging voice] Três mais dois conta as coisas, não os sorvetes.
 
-[gentle, encouraging voice] Oito é demais: tem sorvete repetido.
-
-[gentle, encouraging voice] Nove é demais: só tem duas coberturas.
-
 [cheerful, celebrating voice] Isso! Seis: cada sabor com as duas coberturas.
 
-[warm, playful voice] Quantos cubinhos faltam para virar um cubão? Os buracos estão tracejados.
+[warm, playful voice] Aqui cabem dez cubinhos. Já tem seis. Quantos faltam para dez?
 
 [gentle, encouraging voice] Olhe os buracos tracejados. Ponha um cubinho em cada.
 
-[cheerful, celebrating voice] Isso! O cubão tem oito. Tinha seis: faltavam dois.
+[cheerful, celebrating voice] Isso! Seis e mais quatro são dez.
 
 [warm, playful voice] Agora um bloco comprido. Quantos faltam? Gire para ver atrás.
 
@@ -372,7 +324,7 @@
 
 [warm, playful voice] Quantos cubinhos faltam para esta construção virar o cubão?
 
-[warm, clear voice, reading options slowly] A, dois. B, três. C, quatro. D, cinco. E, sete.
+[warm, clear voice, reading options slowly] A, dois. B, três. C, cinco.
 
 [warm, playful voice] Gire e ponha um cubinho em cada buraco. Conte quantos você pôs.
 
@@ -380,10 +332,6 @@
 
 [gentle, encouraging voice] Olhe a camada de cima: tem mais buraco.
 
-[gentle, encouraging voice] Já tem um cubinho em cima, lá no fundo.
-
 [gentle, encouraging voice] Cinco é quantos já tem.
-
-[gentle, encouraging voice] Sete faltaria se tivesse só um.
 
 [cheerful, celebrating voice] Isso! O cubão tem oito. Já tinha cinco. Faltam três.

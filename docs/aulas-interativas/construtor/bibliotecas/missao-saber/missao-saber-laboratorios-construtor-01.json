@@ -8,7 +8,12 @@
     "slug": "missao-saber-laboratorios-construtor",
     "title": "Missão Saber · Laboratórios · Construtor",
     "description": "Investigações de matemática com dois casos, previsão, montagens, observação e explicação. Anos e faixas seguem os vínculos da fonte e precisam de revisão editorial antes de publicar.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Laboratório das Montagens",
+      "invitation": "Dê um palpite, monte de dois jeitos e compare.",
+      "label": "Matemática · laboratório"
+    }
   },
   "activities": [
     {

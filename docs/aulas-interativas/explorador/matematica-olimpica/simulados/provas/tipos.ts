@@ -1,3 +1,4 @@
+import type { NivelDeMatematica } from '../../../../../../packages/core/src/activity-games/jogos-de-matematica'
 import type {
   ACTIVITY_CHOICE_ARROWS,
   ACTIVITY_CHOICE_SHAPES,
@@ -26,8 +27,10 @@ export type ValorDoDesenho =
 export type QuestaoDaProva = Readonly<{
   /** O tema, em palavras do adulto (aparece no relatório). */
   tema: string
-  /** A aula do curso "Detetives dos números e das formas" (1–32): o jogo que a correção abre. */
+  /** A aula do curso "Detetives dos números e das formas" (1–32) em que o assunto é ensinado. */
   aula: number
+  /** O jogo do mapa que treina a mesma ideia (o "Treinar" da correção), com a rodada dela. */
+  treino: Readonly<{ nivel: NivelDeMatematica; jogo: number; rodada: 1 | 2 | 3 }>
   enunciado: string
   figura: Readonly<{
     desenho: string

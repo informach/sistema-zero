@@ -1,0 +1,305 @@
+{
+  "b7.3": {
+    "prompt": "Cubra o retângulo com as três peças. Se precisar, gire uma delas.",
+    "hints": ["Ponha a peça verde primeiro. Depois veja onde a roxa cabe."],
+    "config": {
+      "mechanic": "montagem",
+      "target": [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]],
+      "pieces": [
+        {
+          "id": "verde",
+          "cells": [[0, 0], [1, 0], [0, 1]],
+          "color": "verde"
+        },
+        {
+          "id": "roxa",
+          "cells": [[0, 0], [1, 0]],
+          "color": "roxo"
+        },
+        {
+          "id": "amarela",
+          "cells": [[0, 0]],
+          "color": "amarelo"
+        }
+      ]
+    },
+    "solution": {
+      "mechanic": "montagem",
+      "reference": [
+        {
+          "id": "verde",
+          "x": 0,
+          "y": 0,
+          "turns": 0
+        },
+        {
+          "id": "roxa",
+          "x": 2,
+          "y": 0,
+          "turns": 1
+        },
+        {
+          "id": "amarela",
+          "x": 1,
+          "y": 1,
+          "turns": 0
+        }
+      ],
+      "explanation": "Isso! As três peças cobriram o retângulo todo."
+    }
+  },
+  "b8.2": {
+    "prompt": "Encoste as duas na parede. Quantos blocos a laranja tem a mais?",
+    "hints": ["Conte os blocos que sobram na laranja."],
+    "config": {
+      "mechanic": "medir",
+      "snakes": [
+        {
+          "id": "verde",
+          "color": "verde",
+          "length": 4,
+          "offset": 1
+        },
+        {
+          "id": "laranja",
+          "color": "laranja",
+          "length": 6,
+          "offset": 2
+        }
+      ],
+      "asks": ["diferenca"],
+      "askBeforeAligning": false,
+      "options": [1, 2, 3]
+    },
+    "solution": {
+      "mechanic": "medir",
+      "bigger": "laranja",
+      "difference": 2,
+      "explanation": "Isso! Sobram dois blocos na laranja."
+    }
+  },
+  "b12.2": {
+    "prompt": "Agora faça rodinhas de três estrelas. Quantas estrelas vão sobrar?",
+    "hints": ["Toque em três estrelas para fazer uma rodinha. Depois faça outra."],
+    "config": {
+      "mechanic": "desenho",
+      "items": [
+        {
+          "id": "estrela-1",
+          "picture": "estrela",
+          "x": 120,
+          "y": 170
+        },
+        {
+          "id": "estrela-2",
+          "picture": "estrela",
+          "x": 250,
+          "y": 220
+        },
+        {
+          "id": "estrela-3",
+          "picture": "estrela",
+          "x": 140,
+          "y": 360
+        },
+        {
+          "id": "estrela-4",
+          "picture": "estrela",
+          "x": 470,
+          "y": 160
+        },
+        {
+          "id": "estrela-5",
+          "picture": "estrela",
+          "x": 640,
+          "y": 210
+        },
+        {
+          "id": "estrela-6",
+          "picture": "estrela",
+          "x": 520,
+          "y": 340
+        },
+        {
+          "id": "estrela-7",
+          "picture": "estrela",
+          "x": 840,
+          "y": 260
+        }
+      ],
+      "rule": {
+        "kind": "grupos",
+        "size": 3,
+        "askRemainder": true,
+        "options": [0, 1, 2]
+      }
+    },
+    "solution": {
+      "mechanic": "desenho",
+      "remainder": 1,
+      "explanation": "Isso! Duas rodinhas de três, e sobrou uma estrela."
+    }
+  },
+  "i2.2": {
+    "prompt": "Na parada 1, entram três e saem três. Quantas pessoas no fim?",
+    "hints": ["Na parada 1, entram três e saem três. Mudou alguma coisa?"],
+    "config": {
+      "mechanic": "barquinho",
+      "theme": "onibus",
+      "start": 4,
+      "stops": [
+        {
+          "in": 3,
+          "out": 3
+        },
+        {
+          "in": 1,
+          "out": 0
+        }
+      ],
+      "options": [4, 5, 7, 8]
+    },
+    "solution": {
+      "mechanic": "barquinho",
+      "answer": 5,
+      "explanation": "Isso! Entraram três e saíram três: continuou quatro. Depois entrou um: cinco."
+    }
+  },
+  "i10.1": {
+    "prompt": "Cada bicho mora numa casa. Ouça as pistas e leve cada um para a sua casa.",
+    "hints": ["Comece pela pista que diz certinho onde o bicho mora."],
+    "config": {
+      "mechanic": "casas",
+      "mode": "casas",
+      "items": ["gato", "cachorro", "coelho"],
+      "clues": [
+        {
+          "item": "gato",
+          "rule": "em",
+          "slot": 1
+        },
+        {
+          "item": "coelho",
+          "rule": "nao_em",
+          "slot": 2
+        }
+      ]
+    },
+    "solution": {
+      "mechanic": "casas",
+      "slots": [1, 2, 0],
+      "explanation": "Isso! O gato na amarela. O coelho não podia na verde: foi para a azul."
+    }
+  },
+  "i13.1": {
+    "prompt": "Quantos cubinhos faltam para virar um cubão? Os buracos estão tracejados.",
+    "hints": ["Olhe os buracos tracejados. Ponha um cubinho em cada."],
+    "config": {
+      "mechanic": "cubos3d",
+      "target": [2, 2, 2],
+      "cubes": [[0, 0, 0], [1, 0, 0], [0, 0, 1], [1, 0, 1], [0, 1, 1], [1, 1, 1]],
+      "options": [1, 2, 3]
+    },
+    "solution": {
+      "mechanic": "cubos3d",
+      "answer": 2,
+      "explanation": "Isso! O cubão tem oito. Tinha seis: faltavam dois."
+    }
+  },
+  "a9.2": {
+    "prompt": "O passeio é num dia vizinho do sábado: um dia antes ou um dia depois. Toque nos dois dias que podem ser.",
+    "hints": ["Ache o sábado. Olhe o dia antes dele e o dia depois dele."],
+    "config": {
+      "mechanic": "noites",
+      "days": [1, 2, 3, 4, 5, 6, 0, 1],
+      "ask": "vizinhos",
+      "today": 5
+    },
+    "solution": {
+      "mechanic": "noites",
+      "answer": 0,
+      "explanation": "Isso! Sexta vem um dia antes do sábado. Domingo vem um dia depois."
+    }
+  },
+  "f1.2": {
+    "prompt": "A vovó pediu duas maçãs e uma banana. Compre só o pedido e conte o que sobrou.",
+    "hints": [
+      "Olhe a lista da vovó: duas maçãs e uma banana. Depois conte as moedinhas que ficaram."
+    ],
+    "config": {
+      "mechanic": "mercado",
+      "coins": 5,
+      "goal": "pedido",
+      "order": ["maca", "banana", "maca"],
+      "items": [
+        {
+          "id": "maca",
+          "product": "maca",
+          "price": 1
+        },
+        {
+          "id": "banana",
+          "product": "banana",
+          "price": 1
+        }
+      ],
+      "ask": "sobra",
+      "options": [1, 2, 3],
+      "theme": "feira"
+    },
+    "solution": {
+      "mechanic": "mercado",
+      "whys": [
+        {
+          "value": 1,
+          "text": "Foram três frutas, três moedinhas. Das cinco, quantas ficaram?"
+        },
+        {
+          "value": 3,
+          "text": "Conte as frutas da sacola: foram três moedinhas para a barraca."
+        }
+      ],
+      "explanation": "Três frutas custam três moedinhas. Das cinco, sobram duas."
+    }
+  },
+  "f4.2": {
+    "prompt": "Agora você precisa de um suco e um pão. Onde comprar cada um?",
+    "hints": ["Compare cada coisa separado: o suco num lugar, o pão no outro."],
+    "config": {
+      "mechanic": "mercado",
+      "coins": 6,
+      "goal": "sobrar",
+      "order": ["suco", "pao"],
+      "items": [
+        {
+          "id": "suco-sol",
+          "product": "suco",
+          "price": 3,
+          "stall": "sol"
+        },
+        {
+          "id": "pao-sol",
+          "product": "pao",
+          "price": 2,
+          "stall": "sol"
+        },
+        {
+          "id": "suco-lua",
+          "product": "suco",
+          "price": 2,
+          "stall": "lua"
+        },
+        {
+          "id": "pao-lua",
+          "product": "pao",
+          "price": 3,
+          "stall": "lua"
+        }
+      ]
+    },
+    "solution": {
+      "mechanic": "mercado",
+      "explanation": "Suco na Lua (dois) e pão no Sol (dois): quatro moedinhas, sobram duas."
+    }
+  }
+}

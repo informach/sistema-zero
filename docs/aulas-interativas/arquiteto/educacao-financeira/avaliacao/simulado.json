@@ -8,17 +8,42 @@
   "durationMinutes": 100,
   "questions": [
     {
-      "prompt": "Uma compra em três parcelas sem juros foi aprovada no cartão. O que registrar no orçamento?",
+      "prompt": "O PIB de uma cidade cresceu 4% no ano. No mesmo ano, o rio que passa por ela ficou mais poluído. O que dá para concluir?",
       "options": [
-        "Uma parcela apenas quando sobra dinheiro.",
-        "O preço total como renda disponível.",
-        "O valor de cada parcela no mês de sua fatura.",
-        "Somente o limite restante do cartão.",
-        "Apenas o valor da primeira parcela."
+        "A poluição do rio fez o PIB crescer 4%.",
+        "O PIB está errado, porque o rio piorou.",
+        "A produção cresceu, mas o PIB não mede a saúde do rio.",
+        "A produção da cidade caiu por causa da poluição.",
+        "A vida de todas as famílias melhorou 4%."
       ],
-      "correctAnswer": "O valor de cada parcela no mês de sua fatura.",
-      "explanation": "A aprovação compromete também as próximas faturas, mesmo sem juros.",
+      "correctAnswer": "A produção cresceu, mas o PIB não mede a saúde do rio.",
+      "explanation": "PIB é a soma do que foi produzido num lugar, num período. Para saber do rio, é preciso outro dado, como a qualidade da água.",
       "responseType": "choice",
+      "tema": "O que o PIB mede",
+      "missao": 14,
+      "feedbackByChoice": {
+        "A vida de todas as famílias melhorou 4%.": "O PIB soma o que foi produzido. Ele não diz com quem o dinheiro ficou.",
+        "O PIB está errado, porque o rio piorou.": "O PIB pode subir com o rio poluído. Ele mede a produção, não a natureza.",
+        "A produção da cidade caiu por causa da poluição.": "O enunciado diz que o PIB cresceu. A produção subiu.",
+        "A poluição do rio fez o PIB crescer 4%.": "Os dois aconteceram no mesmo ano. Isso não prova que um causou o outro."
+      },
+      "config": {},
+      "solution": {
+        "errorKindByChoice": {
+          "A vida de todas as famílias melhorou 4%.": "relation",
+          "O PIB está errado, porque o rio piorou.": "relation",
+          "A produção da cidade caiu por causa da poluição.": "test",
+          "A poluição do rio fez o PIB crescer 4%.": "relation"
+        },
+        "alternatePath": {
+          "label": "pelo que cada número mede",
+          "text": "Os 4% falam da produção. A água do rio tem outra medida. Um número não responde pelo outro."
+        },
+        "variation": {
+          "prompt": "E se o PIB tivesse caído 4%?",
+          "answer": "Também não daria para saber do rio. O PIB diria só que a produção diminuiu."
+        }
+      },
       "key": "olitef-arquiteto-simulado-autoral-v3-q01",
       "family": "avaliacao-reservada-arquiteto-v3-1",
       "reservedForAssessment": true,
@@ -27,17 +52,36 @@
       "points": 3
     },
     {
-      "prompt": "O preço da cesta subiu 8% e o dinheiro guardado cresceu 5% líquidos no mesmo período. O que mudou em relação à cesta?",
-      "options": [
-        "O poder de compra permaneceu igual.",
-        "O poder de compra subiu 5%.",
-        "O saldo em reais diminuiu.",
-        "A cesta ficou mais barata em reais.",
-        "O dinheiro compra uma fração menor da cesta."
-      ],
-      "correctAnswer": "O dinheiro compra uma fração menor da cesta.",
-      "explanation": "O saldo cresceu, mas os preços da cesta avançaram mais.",
+      "prompt": "A equipe do torneio tem R$ 400. Dos R$ 130 previstos para materiais, metade foi paga hoje. Quanto há em caixa agora?",
+      "options": ["R$ 65", "R$ 270", "R$ 205", "R$ 465", "R$ 335"],
+      "correctAnswer": "R$ 335",
+      "explanation": "Metade de R$ 130 é R$ 65. Em caixa ficam 400 − 65 = R$ 335.",
       "responseType": "choice",
+      "tema": "O que já saiu do caixa",
+      "missao": 4,
+      "feedbackByChoice": {
+        "R$ 270": "Você tirou os R$ 130 inteiros. Só metade dos R$ 130 já saiu.",
+        "R$ 65": "R$ 65 é o que foi pago hoje. Falta tirar dos R$ 400.",
+        "R$ 465": "Você somou os R$ 65. Pagamento tira dinheiro do caixa.",
+        "R$ 205": "Você tirou os R$ 130 e mais a metade deles."
+      },
+      "config": {},
+      "solution": {
+        "errorKindByChoice": {
+          "R$ 270": "test",
+          "R$ 65": "question",
+          "R$ 465": "relation",
+          "R$ 205": "cases"
+        },
+        "alternatePath": {
+          "label": "pelo que falta pagar",
+          "text": "Depois de pagar tudo, restariam 400 − 130 = R$ 270. Como R$ 65 ainda não saíram, o caixa tem 270 + 65 = R$ 335."
+        },
+        "variation": {
+          "prompt": "E quando a outra metade for paga?",
+          "answer": "Ficam R$ 270: 335 − 65."
+        }
+      },
       "key": "olitef-arquiteto-simulado-autoral-v3-q02",
       "family": "avaliacao-reservada-arquiteto-v3-2",
       "reservedForAssessment": true,
@@ -46,11 +90,42 @@
       "points": 3
     },
     {
-      "prompt": "Na organização de um torneio. A equipe recebeu 400 reais. Dos 130 reais previstos para materiais, metade foi paga agora. Quanto ainda está em caixa antes dos próximos pagamentos?",
-      "options": ["R$ 465,00", "R$ 335,00", "R$ 270,00", "R$ 65,00", "R$ 400,00"],
-      "correctAnswer": "R$ 335,00",
-      "explanation": "O caixa só registra o que já saiu: R$ 400,00 menos R$ 65,00.",
+      "prompt": "O dinheiro guardado de Helena cresceu 5%, já sem os descontos. No mesmo período, a cesta de compras subiu 8%. O que mudou para ela?",
+      "options": [
+        "A cesta de compras ficou 3% mais barata.",
+        "O dinheiro compra uma parte menor da cesta.",
+        "O dinheiro compra 5% a mais da cesta.",
+        "O dinheiro compra a mesma cesta de antes.",
+        "O saldo em reais diminuiu 3%."
+      ],
+      "correctAnswer": "O dinheiro compra uma parte menor da cesta.",
+      "explanation": "De cada R$ 100, o saldo foi a R$ 105 e a cesta, a R$ 108. Faltam R$ 3 para comprar a mesma cesta.",
       "responseType": "choice",
+      "tema": "Poder de compra",
+      "missao": 12,
+      "feedbackByChoice": {
+        "O dinheiro compra 5% a mais da cesta.": "O saldo subiu 5%, mas a cesta subiu mais. Compare os dois.",
+        "O dinheiro compra a mesma cesta de antes.": "Só compraria a mesma cesta se o saldo e os preços subissem igual.",
+        "O saldo em reais diminuiu 3%.": "O saldo cresceu 5%. O que caiu foi o que ele compra.",
+        "A cesta de compras ficou 3% mais barata.": "A cesta subiu 8%. Quem ficou para trás foi o saldo."
+      },
+      "config": {},
+      "solution": {
+        "errorKindByChoice": {
+          "O dinheiro compra 5% a mais da cesta.": "test",
+          "O dinheiro compra a mesma cesta de antes.": "relation",
+          "O saldo em reais diminuiu 3%.": "relation",
+          "A cesta de compras ficou 3% mais barata.": "relation"
+        },
+        "alternatePath": {
+          "label": "por divisão",
+          "text": "1,05 ÷ 1,08 dá cerca de 0,97. O saldo compra perto de 97% da cesta de antes."
+        },
+        "variation": {
+          "prompt": "E se o saldo também tivesse crescido 8%?",
+          "answer": "Compraria a mesma cesta: 108 ÷ 108 = 1."
+        }
+      },
       "key": "olitef-arquiteto-simulado-autoral-v3-q03",
       "family": "avaliacao-reservada-arquiteto-v3-3",
       "reservedForAssessment": true,
@@ -59,11 +134,127 @@
       "points": 3
     },
     {
-      "prompt": "Na organização de um torneio. Um fornecedor pede 80 reais à vista. Outro cobra 4 parcelas de 22 reais, sem taxa além das parcelas. Quanto custa a oferta parcelada no total?",
-      "options": ["R$ 84,00", "R$ 88,00", "R$ 80,00", "R$ 82,00", "R$ 22,00"],
-      "correctAnswer": "R$ 88,00",
-      "explanation": "Multiplique cada parcela de R$ 22,00 por 4.",
+      "prompt": "Um gráfico de barras mostra o preço de um tênis: R$ 100 em maio e R$ 110 em junho. O eixo começa em R$ 95, e não em zero. De quantos por cento foi a alta?",
+      "options": ["110%", "10%", "200%", "15%", "9%"],
+      "correctAnswer": "10%",
+      "explanation": "O preço subiu 110 − 100 = R$ 10. Comparando com o preço de antes, 10 ÷ 100 = 10%. As barras enganam porque o eixo começa em R$ 95.",
       "responseType": "choice",
+      "tema": "Alta em porcentagem no gráfico",
+      "missao": 7,
+      "feedbackByChoice": {
+        "200%": "De R$ 95 a R$ 110 são 15, o triplo de 5. Essa é a altura das barras, e não a alta do preço.",
+        "9%": "R$ 10 são cerca de 9% de R$ 110. A base é o preço de antes, R$ 100.",
+        "15%": "R$ 15 é a distância de R$ 95 até R$ 110. A alta começa em R$ 100.",
+        "110%": "110% é o preço novo comparado com o antigo. A alta é o que passa de 100%."
+      },
+      "config": {},
+      "solution": {
+        "errorKindByChoice": {
+          "200%": "test",
+          "9%": "relation",
+          "15%": "question",
+          "110%": "question"
+        },
+        "alternatePath": {
+          "label": "pelo preço novo",
+          "text": "110 ÷ 100 = 1,10. O que passa de 1 é a alta: 10%."
+        },
+        "variation": {
+          "prompt": "E se o eixo começasse no zero?",
+          "answer": "A segunda barra seria só um pouco mais alta que a primeira: 10% a mais."
+        }
+      },
+      "figure": {
+        "kind": "illustration",
+        "title": "Preço do tênis",
+        "description": "Gráfico de duas barras. O eixo começa em R$ 95. Maio: R$ 100. Junho: R$ 110.",
+        "width": 560,
+        "height": 320,
+        "elements": [
+          {
+            "shape": "line",
+            "points": [[90, 270], [520, 270]],
+            "color": "ink",
+            "dashed": false
+          },
+          {
+            "shape": "line",
+            "points": [[90, 210], [520, 210]],
+            "color": "ink",
+            "dashed": false
+          },
+          {
+            "shape": "line",
+            "points": [[90, 150], [520, 150]],
+            "color": "ink",
+            "dashed": false
+          },
+          {
+            "shape": "line",
+            "points": [[90, 90], [520, 90]],
+            "color": "ink",
+            "dashed": false
+          },
+          {
+            "shape": "text",
+            "origin": [20, 276],
+            "text": "R$ 95",
+            "size": 18,
+            "color": "ink"
+          },
+          {
+            "shape": "text",
+            "origin": [20, 216],
+            "text": "R$ 100",
+            "size": 18,
+            "color": "ink"
+          },
+          {
+            "shape": "text",
+            "origin": [20, 156],
+            "text": "R$ 105",
+            "size": 18,
+            "color": "ink"
+          },
+          {
+            "shape": "text",
+            "origin": [20, 96],
+            "text": "R$ 110",
+            "size": 18,
+            "color": "ink"
+          },
+          {
+            "shape": "rect",
+            "origin": [150, 210],
+            "width": 110,
+            "height": 60,
+            "color": "teal",
+            "outline": true
+          },
+          {
+            "shape": "rect",
+            "origin": [350, 90],
+            "width": 110,
+            "height": 180,
+            "color": "teal",
+            "outline": true
+          },
+          {
+            "shape": "text",
+            "origin": [180, 300],
+            "text": "Maio",
+            "size": 20,
+            "color": "ink"
+          },
+          {
+            "shape": "text",
+            "origin": [378, 300],
+            "text": "Junho",
+            "size": 20,
+            "color": "ink"
+          }
+        ]
+      },
       "key": "olitef-arquiteto-simulado-autoral-v3-q04",
       "family": "avaliacao-reservada-arquiteto-v3-4",
       "reservedForAssessment": true,
@@ -72,11 +263,42 @@
       "points": 3
     },
     {
-      "prompt": "Na organização de um torneio. Uma cesta que custava 80 reais passou a custar 92 reais. Qual foi o aumento percentual dessa cesta?",
-      "options": ["15%", "14%", "30%", "20%", "7,5%"],
-      "correctAnswer": "15%",
-      "explanation": "A diferença é 12 reais. Compare a diferença com o preço inicial, de 80 reais.",
+      "prompt": "O Copom subiu a meta da Selic de 9% para 10% ao ano. O que tende a acontecer com o crédito?",
+      "options": [
+        "Os empréstimos novos ficam mais caros.",
+        "Os preços das lojas sobem 1%.",
+        "Todas as dívidas antigas passam a cobrar 10% ao ano.",
+        "Nada muda, porque a Selic só vale para o governo.",
+        "Os empréstimos novos ficam mais baratos."
+      ],
+      "correctAnswer": "Os empréstimos novos ficam mais caros.",
+      "explanation": "A Selic é a taxa básica de juros. Com ela mais alta, os bancos cobram mais para emprestar. As compras a prazo diminuem, e os preços sobem menos.",
       "responseType": "choice",
+      "tema": "A Selic e o crédito",
+      "missao": 13,
+      "feedbackByChoice": {
+        "Os empréstimos novos ficam mais baratos.": "A Selic é a base dos juros do país. Quando ela sobe, o crédito tende a subir junto.",
+        "Todas as dívidas antigas passam a cobrar 10% ao ano.": "A dívida antiga segue o contrato dela. A meta da Selic não troca a taxa combinada.",
+        "Os preços das lojas sobem 1%.": "A Selic sobe para segurar os preços. Ela não é somada às etiquetas.",
+        "Nada muda, porque a Selic só vale para o governo.": "Os bancos usam a Selic como referência para emprestar e para aplicar."
+      },
+      "config": {},
+      "solution": {
+        "errorKindByChoice": {
+          "Os empréstimos novos ficam mais baratos.": "relation",
+          "Todas as dívidas antigas passam a cobrar 10% ao ano.": "relation",
+          "Os preços das lojas sobem 1%.": "relation",
+          "Nada muda, porque a Selic só vale para o governo.": "relation"
+        },
+        "alternatePath": {
+          "label": "pelo caminho inverso",
+          "text": "Se a Selic caísse, pegar dinheiro emprestado custaria menos. Subindo, acontece o contrário."
+        },
+        "variation": {
+          "prompt": "E para quem tem dinheiro aplicado a 100% do CDI?",
+          "answer": "O rendimento tende a subir, porque o CDI anda perto da Selic."
+        }
+      },
       "key": "olitef-arquiteto-simulado-autoral-v3-q05",
       "family": "avaliacao-reservada-arquiteto-v3-5",
       "reservedForAssessment": true,
@@ -85,11 +307,36 @@
       "points": 3
     },
     {
-      "prompt": "Na organização de um torneio. Uma simulação aplica juros simples de 15% por período a 400 reais durante 4 períodos. Qual é só o total de juros?",
-      "options": ["R$ 240,00", "R$ 180,00", "R$ 640,00", "R$ 0,00", "R$ 60,00"],
-      "correctAnswer": "R$ 240,00",
-      "explanation": "Cada período rende R$ 60,00 sobre o capital inicial. Multiplique por 4.",
+      "prompt": "Uma dívida de R$ 400 cresce 15% ao mês, com juros compostos. De quanto ela fica depois de dois meses sem nenhum pagamento?",
+      "options": ["R$ 529", "R$ 430", "R$ 129", "R$ 460", "R$ 520"],
+      "correctAnswer": "R$ 529",
+      "explanation": "No primeiro mês, 15% de R$ 400 são R$ 60, e a dívida vai a R$ 460. No segundo, 15% de R$ 460 são R$ 69. A dívida chega a R$ 529.",
       "responseType": "choice",
+      "tema": "Juros sobre juros",
+      "missao": 10,
+      "feedbackByChoice": {
+        "R$ 520": "Isso é juro simples: R$ 60 por mês. No segundo mês, os 15% são sobre R$ 460.",
+        "R$ 460": "Essa é a dívida depois de um mês só.",
+        "R$ 129": "R$ 129 são só os juros. Falta somar os R$ 400.",
+        "R$ 430": "Você somou 15 com 15 e tratou como reais. São 15% da dívida de cada mês."
+      },
+      "config": {},
+      "solution": {
+        "errorKindByChoice": {
+          "R$ 520": "relation",
+          "R$ 460": "cases",
+          "R$ 129": "question",
+          "R$ 430": "test"
+        },
+        "alternatePath": {
+          "label": "na calculadora",
+          "text": "400 × 1,15 × 1,15 = 529."
+        },
+        "variation": {
+          "prompt": "E com juros simples?",
+          "answer": "Seriam R$ 60 por mês: 400 + 120 = R$ 520."
+        }
+      },
       "key": "olitef-arquiteto-simulado-autoral-v3-q06",
       "family": "avaliacao-reservada-arquiteto-v3-6",
       "reservedForAssessment": true,
@@ -98,11 +345,36 @@
       "points": 4
     },
     {
-      "prompt": "Na organização de um torneio. Num modelo sem taxas ou aportes, 400 reais rendem 15% de juros compostos por rodada. Qual é o saldo após duas rodadas?",
-      "options": ["R$ 400,00", "R$ 520,00", "R$ 460,00", "R$ 589,00", "R$ 529,00"],
-      "correctAnswer": "R$ 529,00",
-      "explanation": "Na primeira rodada, o saldo chega a R$ 460,00. Na segunda, aplique 15% sobre esse novo saldo.",
+      "prompt": "Um celular custa R$ 1.200 à vista ou 10 parcelas de R$ 132. Quantos por cento o parcelado custa a mais que à vista?",
+      "options": ["13,2%", "9%", "12%", "110%", "10%"],
+      "correctAnswer": "10%",
+      "explanation": "As parcelas somam 10 × 132 = R$ 1.320. São R$ 120 a mais. 120 ÷ 1.200 = 10%.",
       "responseType": "choice",
+      "tema": "Quanto custa parcelar",
+      "missao": 11,
+      "feedbackByChoice": {
+        "9%": "R$ 120 são cerca de 9% de R$ 1.320. A base é o preço à vista.",
+        "12%": "R$ 120 é a diferença em reais. Falta comparar com R$ 1.200.",
+        "13,2%": "R$ 132 é uma parcela. Falta somar as dez e comparar com o preço à vista.",
+        "110%": "110% é o total parcelado comparado com o preço à vista. A pergunta é o que passa de 100%."
+      },
+      "config": {},
+      "solution": {
+        "errorKindByChoice": {
+          "9%": "relation",
+          "12%": "test",
+          "13,2%": "relation",
+          "110%": "question"
+        },
+        "alternatePath": {
+          "label": "por parcela",
+          "text": "Sem acréscimo, cada parcela seria 1.200 ÷ 10 = R$ 120. Ela é R$ 12 maior, e 12 ÷ 120 = 10%."
+        },
+        "variation": {
+          "prompt": "E se cada parcela fosse de R$ 126?",
+          "answer": "O total seria R$ 1.260: R$ 60 a mais, ou 5%."
+        }
+      },
       "key": "olitef-arquiteto-simulado-autoral-v3-q07",
       "family": "avaliacao-reservada-arquiteto-v3-7",
       "reservedForAssessment": true,
@@ -111,11 +383,36 @@
       "points": 4
     },
     {
-      "prompt": "Na organização de um torneio. O preço de 80 reais sobe 12 reais e depois recebe 15% de desconto sobre o preço novo. Qual é o valor final, arredondado em centavos?",
-      "options": ["R$ 68,00", "R$ 80,00", "R$ 92,00", "R$ 78,20", "R$ 104,00"],
+      "prompt": "Um produto de R$ 80 subiu 15%. Depois, a loja deu 15% de desconto sobre o preço novo. Qual é o preço final?",
+      "options": ["R$ 92", "R$ 68", "R$ 80", "R$ 78,20", "R$ 104"],
       "correctAnswer": "R$ 78,20",
-      "explanation": "O desconto incide sobre R$ 92,00, que é o preço depois do aumento.",
+      "explanation": "15% de R$ 80 são R$ 12, e o preço vai a R$ 92. 15% de R$ 92 são R$ 13,80. 92 − 13,80 = R$ 78,20.",
       "responseType": "choice",
+      "tema": "Aumento seguido de desconto",
+      "missao": 8,
+      "feedbackByChoice": {
+        "R$ 68": "Você tirou 15% de R$ 80. O desconto vem depois do aumento.",
+        "R$ 80": "As duas mudanças não se anulam. O desconto é calculado sobre R$ 92, um valor maior.",
+        "R$ 92": "Esse é o preço depois do aumento. Faltou o desconto.",
+        "R$ 104": "Você somou R$ 12 duas vezes. O desconto diminui o preço."
+      },
+      "config": {},
+      "solution": {
+        "errorKindByChoice": {
+          "R$ 68": "test",
+          "R$ 80": "relation",
+          "R$ 92": "question",
+          "R$ 104": "relation"
+        },
+        "alternatePath": {
+          "label": "na calculadora",
+          "text": "80 × 1,15 × 0,85 = 78,20. Os dois passos juntos deixam 97,75% do preço."
+        },
+        "variation": {
+          "prompt": "E se o desconto viesse antes do aumento?",
+          "answer": "Também R$ 78,20: 80 × 0,85 × 1,15. A ordem não muda o final."
+        }
+      },
       "key": "olitef-arquiteto-simulado-autoral-v3-q08",
       "family": "avaliacao-reservada-arquiteto-v3-8",
       "reservedForAssessment": true,
@@ -124,11 +421,36 @@
       "points": 4
     },
     {
-      "prompt": "Na organização de um torneio. A equipe já separou 130 reais para uma meta de 400 reais. Vai guardar mais 80 reais por mês durante 4 meses. Qual será a diferença entre o total guardado e a meta? Responda com o valor positivo.",
-      "options": ["R$ 0,00", "R$ 80,00", "R$ 400,00", "R$ 130,00", "R$ 50,00"],
-      "correctAnswer": "R$ 50,00",
-      "explanation": "O total guardado será R$ 450,00. Compare com a meta de R$ 400,00.",
+      "prompt": "R$ 600 viraram R$ 672 em 4 meses, com juros simples. Qual foi a taxa ao mês?",
+      "options": ["12%", "18%", "2,7%", "28%", "3%"],
+      "correctAnswer": "3%",
+      "explanation": "Os juros foram 672 − 600 = R$ 72. Em 4 meses iguais, 72 ÷ 4 = R$ 18 por mês. 18 ÷ 600 = 3%.",
       "responseType": "choice",
+      "tema": "Descobrir a taxa dos juros simples",
+      "missao": 9,
+      "feedbackByChoice": {
+        "12%": "12% é o ganho dos quatro meses juntos. Falta dividir por 4.",
+        "18%": "R$ 18 são os juros de um mês, em reais. Falta comparar com R$ 600.",
+        "28%": "Você dividiu o saldo inteiro por 4. Só os juros se dividem pelos meses.",
+        "2,7%": "Você comparou R$ 18 com o saldo final. Nos juros simples, a base é R$ 600."
+      },
+      "config": {},
+      "solution": {
+        "errorKindByChoice": {
+          "12%": "question",
+          "18%": "test",
+          "28%": "relation",
+          "2,7%": "relation"
+        },
+        "alternatePath": {
+          "label": "pela taxa total",
+          "text": "72 ÷ 600 = 12% em 4 meses. 12 ÷ 4 = 3% ao mês."
+        },
+        "variation": {
+          "prompt": "E se levasse 6 meses para chegar aos mesmos R$ 672?",
+          "answer": "A taxa seria 12 ÷ 6 = 2% ao mês."
+        }
+      },
       "key": "olitef-arquiteto-simulado-autoral-v3-q09",
       "family": "avaliacao-reservada-arquiteto-v3-9",
       "reservedForAssessment": true,
@@ -137,11 +459,36 @@
       "points": 5
     },
     {
-      "prompt": "Na organização de um torneio. Um pagamento de 400 reais pode ser feito hoje com redução de 15%. Qual é o valor a pagar?",
-      "options": ["R$ 60,00", "R$ 280,00", "R$ 460,00", "R$ 340,00", "R$ 400,00"],
-      "correctAnswer": "R$ 340,00",
-      "explanation": "A redução é de R$ 60,00. Subtraia do preço original.",
+      "prompt": "O saldo de uma aplicação cresceu 21%. No mesmo período, os preços subiram 10%. De quanto foi o ganho real?",
+      "options": ["21%", "2,1%", "31%", "10%", "11%"],
+      "correctAnswer": "10%",
+      "explanation": "De cada R$ 100, o saldo vai a R$ 121 e a cesta, a R$ 110. 121 ÷ 110 = 1,10. O saldo compra 10% a mais.",
       "responseType": "choice",
+      "tema": "Ganho real",
+      "missao": 25,
+      "feedbackByChoice": {
+        "11%": "Subtrair dá só uma ideia aproximada. Compare 121 com 110, dividindo.",
+        "21%": "21% é o ganho em reais, antes de olhar os preços.",
+        "31%": "Você somou as duas altas. A alta dos preços tira parte do ganho.",
+        "2,1%": "Você dividiu 21 por 10. A divisão é de 121 por 110."
+      },
+      "config": {},
+      "solution": {
+        "errorKindByChoice": {
+          "11%": "relation",
+          "21%": "question",
+          "31%": "relation",
+          "2,1%": "relation"
+        },
+        "alternatePath": {
+          "label": "pela cesta",
+          "text": "Uma cesta de R$ 100 passou a custar R$ 110. Com R$ 121, dá para comprar 1,1 cesta. Antes, dava para 1."
+        },
+        "variation": {
+          "prompt": "E se os preços tivessem subido 21%?",
+          "answer": "O ganho real seria zero: 121 ÷ 121 = 1."
+        }
+      },
       "key": "olitef-arquiteto-simulado-autoral-v3-q10",
       "family": "avaliacao-reservada-arquiteto-v3-10",
       "reservedForAssessment": true,
@@ -150,17 +497,42 @@
       "points": 5
     },
     {
-      "prompt": "Um título paga 100% do CDI. Se o CDI cair e ficar mais baixo, o que ocorre com o rendimento bruto dos próximos dias, mantida a regra?",
+      "prompt": "Um CDB paga 100% do CDI. Se o CDI cair, o que ocorre com o rendimento dos próximos dias?",
       "options": [
-        "O prazo do título diminui.",
-        "O saldo acumulado volta ao valor inicial.",
-        "A taxa de rendimento acompanha a queda do CDI.",
-        "A taxa fica presa ao CDI do dia da compra.",
-        "O título passa a pagar 100% de lucro."
+        "Passa a ser pago em outra data.",
+        "Aumenta, para compensar a queda.",
+        "Diminui, acompanhando o CDI.",
+        "O que já rendeu é devolvido.",
+        "Continua igual até o vencimento."
       ],
-      "correctAnswer": "A taxa de rendimento acompanha a queda do CDI.",
-      "explanation": "O percentual contratado incide sobre uma referência que pode mudar ao longo do tempo.",
+      "correctAnswer": "Diminui, acompanhando o CDI.",
+      "explanation": "100% do CDI quer dizer render o mesmo que o CDI. É uma regra que acompanha a taxa do dia.",
       "responseType": "choice",
+      "tema": "Rendimento que segue o CDI",
+      "missao": 18,
+      "feedbackByChoice": {
+        "Continua igual até o vencimento.": "Isso vale para o prefixado. Aqui a taxa segue o CDI.",
+        "Aumenta, para compensar a queda.": "100% do CDI quer dizer igual ao CDI. Se ele cai, o rendimento cai junto.",
+        "O que já rendeu é devolvido.": "O que já rendeu fica na conta. A mudança vale para os próximos dias.",
+        "Passa a ser pago em outra data.": "A data do pagamento está no contrato. A queda do CDI muda a taxa, não a data."
+      },
+      "config": {},
+      "solution": {
+        "errorKindByChoice": {
+          "Continua igual até o vencimento.": "relation",
+          "Aumenta, para compensar a queda.": "relation",
+          "O que já rendeu é devolvido.": "relation",
+          "Passa a ser pago em outra data.": "question"
+        },
+        "alternatePath": {
+          "label": "com números",
+          "text": "Com CDI de 10% no ano, R$ 1.000 rendem R$ 100. Com CDI de 8%, rendem R$ 80."
+        },
+        "variation": {
+          "prompt": "E se fosse um CDB prefixado a 10% ao ano?",
+          "answer": "A taxa continuaria em 10% ao ano até o vencimento, mesmo com o CDI em queda."
+        }
+      },
       "key": "olitef-arquiteto-simulado-autoral-v3-q11",
       "family": "avaliacao-reservada-arquiteto-v3-11",
       "reservedForAssessment": true,
@@ -169,17 +541,42 @@
       "points": 3
     },
     {
-      "prompt": "Um resgate demora dois dias úteis depois do pedido. O dinheiro precisa chegar até sexta. Sem feriados, em que dia fazer o pedido no máximo, antes do horário de corte?",
+      "prompt": "O dinheiro de um resgate cai na conta dois dias úteis depois do pedido. Ele precisa chegar até sexta-feira. Sem feriados, qual é o último dia para pedir?",
       "options": [
         "Sexta-feira.",
         "Quarta-feira.",
         "Quinta-feira.",
-        "Segunda-feira depois do prazo.",
-        "Sábado."
+        "Segunda-feira da mesma semana.",
+        "Terça-feira."
       ],
       "correctAnswer": "Quarta-feira.",
       "explanation": "Com o pedido na quarta, quinta é o primeiro dia útil e sexta é o segundo.",
       "responseType": "choice",
+      "tema": "O dinheiro chega a tempo?",
+      "missao": 46,
+      "feedbackByChoice": {
+        "Quinta-feira.": "De quinta a sexta há só um dia útil. O dinheiro cairia na segunda.",
+        "Sexta-feira.": "Com o pedido na sexta, o dinheiro só cairia na terça seguinte.",
+        "Terça-feira.": "O dinheiro chegaria na quinta. Dá tempo, mas ainda é possível pedir um dia depois.",
+        "Segunda-feira da mesma semana.": "O dinheiro chegaria na quarta. A pergunta é o último dia possível."
+      },
+      "config": {},
+      "solution": {
+        "errorKindByChoice": {
+          "Quinta-feira.": "cases",
+          "Sexta-feira.": "test",
+          "Terça-feira.": "question",
+          "Segunda-feira da mesma semana.": "question"
+        },
+        "alternatePath": {
+          "label": "de trás para a frente",
+          "text": "Comece na sexta e volte dois dias úteis: quinta, depois quarta."
+        },
+        "variation": {
+          "prompt": "E se quinta fosse feriado?",
+          "answer": "O pedido teria de ser na terça. Quarta e sexta seriam os dois dias úteis."
+        }
+      },
       "key": "olitef-arquiteto-simulado-autoral-v3-q12",
       "family": "avaliacao-reservada-arquiteto-v3-12",
       "reservedForAssessment": true,
@@ -188,17 +585,42 @@
       "points": 3
     },
     {
-      "prompt": "Uma empresa oferece ações e debêntures comuns sem conversão. Em qual papel a pessoa se torna credora da empresa?",
+      "prompt": "Uma empresa vende ações e debêntures comuns. Quem se torna credor dela, isto é, empresta dinheiro e tem a receber de volta?",
       "options": [
-        "Na debênture.",
-        "Na ação.",
-        "No papel que for vendido primeiro.",
-        "Em ambos, porque foram emitidos pela empresa.",
-        "Em nenhum, porque só um banco pode ter credores."
+        "Quem compra a debênture.",
+        "Quem compra a ação.",
+        "Quem vende a ação para outra pessoa.",
+        "Quem compra qualquer um dos dois papéis.",
+        "A corretora que vende os papéis."
       ],
-      "correctAnswer": "Na debênture.",
-      "explanation": "A debênture representa dívida. A ação representa participação no capital.",
+      "correctAnswer": "Quem compra a debênture.",
+      "explanation": "Debênture é um empréstimo para a empresa, com juros e data para devolver. Ação é uma parte da empresa.",
       "responseType": "choice",
+      "tema": "Credor ou sócio",
+      "missao": 21,
+      "feedbackByChoice": {
+        "Quem compra a ação.": "Quem compra a ação vira sócio. Divide os resultados, sem uma dívida a receber.",
+        "Quem compra qualquer um dos dois papéis.": "Os dois são da mesma empresa, mas só a debênture é um empréstimo.",
+        "A corretora que vende os papéis.": "A corretora só faz a venda. Quem empresta é quem compra a debênture.",
+        "Quem vende a ação para outra pessoa.": "Quem vende a ação deixa de ser sócio. Não emprestou nada à empresa."
+      },
+      "config": {},
+      "solution": {
+        "errorKindByChoice": {
+          "Quem compra a ação.": "relation",
+          "Quem compra qualquer um dos dois papéis.": "relation",
+          "A corretora que vende os papéis.": "question",
+          "Quem vende a ação para outra pessoa.": "relation"
+        },
+        "alternatePath": {
+          "label": "pela promessa",
+          "text": "Pergunte se a empresa prometeu devolver o dinheiro. Na debênture, sim. Na ação, não."
+        },
+        "variation": {
+          "prompt": "E se a empresa tiver prejuízo no ano?",
+          "answer": "A dívida da debênture continua valendo. Já o sócio pode ficar sem dividendo."
+        }
+      },
       "key": "olitef-arquiteto-simulado-autoral-v3-q13",
       "family": "avaliacao-reservada-arquiteto-v3-13",
       "reservedForAssessment": true,
@@ -207,17 +629,42 @@
       "points": 3
     },
     {
-      "prompt": "Dois depósitos elegíveis à proteção do FGC estão no mesmo banco. Como conferir se o saldo de uma pessoa cabe no limite por instituição ou conglomerado?",
+      "prompt": "Helena tem dois CDBs, em dois bancos do mesmo grupo. Como conferir se eles cabem no limite do FGC, de R$ 250 mil por pessoa em cada grupo?",
       "options": [
-        "Separar os limites pela cor dos cartões.",
-        "Comparar só as taxas dos depósitos.",
-        "Aplicar um limite separado para cada depósito.",
-        "Contar apenas o depósito mais antigo.",
-        "Somar os créditos elegíveis dessa pessoa no banco e nas demais instituições do mesmo conglomerado."
+        "Somar os CDBs e as ações que ela tem no banco.",
+        "Comparar a soma com R$ 500 mil, porque são dois bancos.",
+        "Comparar cada CDB com R$ 250 mil.",
+        "Conferir só o CDB de maior valor.",
+        "Somar os dois CDBs e comparar com R$ 250 mil."
       ],
-      "correctAnswer": "Somar os créditos elegíveis dessa pessoa no banco e nas demais instituições do mesmo conglomerado.",
-      "explanation": "O limite por pessoa considera o conjunto de créditos elegíveis no conglomerado. Também existem outras condições de cobertura.",
+      "correctAnswer": "Somar os dois CDBs e comparar com R$ 250 mil.",
+      "explanation": "O FGC olha a pessoa e o grupo de bancos. Tudo o que é coberto ali entra na mesma soma, e o limite é R$ 250 mil.",
       "responseType": "choice",
+      "tema": "Limite do FGC no grupo",
+      "missao": 42,
+      "feedbackByChoice": {
+        "Comparar cada CDB com R$ 250 mil.": "O limite é do grupo, não de cada aplicação. Os dois se somam.",
+        "Conferir só o CDB de maior valor.": "Os dois CDBs contam para o mesmo limite.",
+        "Somar os CDBs e as ações que ela tem no banco.": "Ações não têm cobertura do FGC. Elas ficam fora da conta.",
+        "Comparar a soma com R$ 500 mil, porque são dois bancos.": "Os bancos são do mesmo grupo. O limite de R$ 250 mil é um só."
+      },
+      "config": {},
+      "solution": {
+        "errorKindByChoice": {
+          "Comparar cada CDB com R$ 250 mil.": "relation",
+          "Conferir só o CDB de maior valor.": "cases",
+          "Somar os CDBs e as ações que ela tem no banco.": "cases",
+          "Comparar a soma com R$ 500 mil, porque são dois bancos.": "relation"
+        },
+        "alternatePath": {
+          "label": "com números",
+          "text": "Se cada CDB tem R$ 150 mil, a soma é R$ 300 mil. R$ 50 mil ficam fora, mesmo com cada um abaixo do limite."
+        },
+        "variation": {
+          "prompt": "E se os bancos fossem de grupos diferentes?",
+          "answer": "Cada grupo teria o seu limite de R$ 250 mil."
+        }
+      },
       "key": "olitef-arquiteto-simulado-autoral-v3-q14",
       "family": "avaliacao-reservada-arquiteto-v3-14",
       "reservedForAssessment": true,
@@ -226,17 +673,42 @@
       "points": 4
     },
     {
-      "prompt": "Um título pode ser vendido antes do vencimento por preço variável. Qual é um risco dessa venda?",
+      "prompt": "Helena compara duas aplicações de R$ 1.000 pelo mesmo prazo. O CDB rende 10% e paga 20% de imposto sobre o ganho. A LCI rende 8,5% e não paga imposto. Qual deixa mais dinheiro?",
       "options": [
-        "Uma venda antecipada garante o valor previsto para o vencimento.",
-        "A venda muda quem emitiu o título.",
-        "Receber menos do que se esperava mesmo que o emissor continue pagando normalmente.",
-        "O prazo contratado deixa de existir para todos.",
-        "Toda queda de preço prova que o emissor deixou de pagar."
+        "As duas deixam o mesmo.",
+        "O CDB, com R$ 20 a mais.",
+        "A LCI, com R$ 5 a mais.",
+        "O CDB, com R$ 15 a mais.",
+        "A LCI, com R$ 205 a mais."
       ],
-      "correctAnswer": "Receber menos do que se esperava mesmo que o emissor continue pagando normalmente.",
-      "explanation": "O preço de mercado pode oscilar antes do vencimento, independentemente de inadimplência.",
+      "correctAnswer": "A LCI, com R$ 5 a mais.",
+      "explanation": "O CDB rende R$ 100 e paga R$ 20 de imposto: ficam R$ 80. A LCI rende R$ 85, sem imposto. A diferença é R$ 5.",
       "responseType": "choice",
+      "tema": "Aplicação com e sem imposto",
+      "missao": 35,
+      "feedbackByChoice": {
+        "O CDB, com R$ 15 a mais.": "Faltou o imposto. Dos R$ 100 que o CDB rende, R$ 20 vão para o imposto.",
+        "O CDB, com R$ 20 a mais.": "R$ 20 é o imposto do CDB, não a diferença entre os dois.",
+        "A LCI, com R$ 205 a mais.": "Você cobrou o imposto sobre os R$ 1.100. Ele vale só para o ganho de R$ 100.",
+        "As duas deixam o mesmo.": "O CDB deixa R$ 80 de ganho e a LCI, R$ 85."
+      },
+      "config": {},
+      "solution": {
+        "errorKindByChoice": {
+          "O CDB, com R$ 15 a mais.": "test",
+          "O CDB, com R$ 20 a mais.": "question",
+          "A LCI, com R$ 205 a mais.": "relation",
+          "As duas deixam o mesmo.": "test"
+        },
+        "alternatePath": {
+          "label": "por porcentagem",
+          "text": "10% menos um quinto de imposto dá 8%. A LCI rende 8,5%. A diferença é 0,5% de R$ 1.000, ou R$ 5."
+        },
+        "variation": {
+          "prompt": "E se o CDB rendesse 11%?",
+          "answer": "Depois do imposto, ficariam 8,8%. O CDB deixaria R$ 3 a mais que a LCI."
+        }
+      },
       "key": "olitef-arquiteto-simulado-autoral-v3-q15",
       "family": "avaliacao-reservada-arquiteto-v3-15",
       "reservedForAssessment": true,
@@ -245,17 +717,42 @@
       "points": 4
     },
     {
-      "prompt": "Uma pessoa sacou todo um depósito de poupança antes de completar o primeiro mês. O que acontece com o rendimento desse primeiro período?",
+      "prompt": "Júlio depositou na poupança em 5 de maio e sacou tudo em 2 de junho. O que ele recebe de rendimento por esse período?",
       "options": [
-        "Recebe uma taxa maior por sair antes.",
-        "Recebe o mês inteiro.",
-        "O depósito retirado antes do aniversário não recebe esse rendimento.",
-        "Recebe sempre metade do mês.",
-        "Recebe juros proporcionais a cada hora."
+        "Nada, porque sacar cedo tem multa.",
+        "Metade do rendimento do mês.",
+        "Nada, porque o depósito não completou o mês.",
+        "O rendimento dos 28 dias em que o dinheiro ficou lá.",
+        "O rendimento de um mês inteiro."
       ],
-      "correctAnswer": "O depósito retirado antes do aniversário não recebe esse rendimento.",
-      "explanation": "O crédito de rendimento da poupança depende de completar o período até o aniversário do depósito.",
+      "correctAnswer": "Nada, porque o depósito não completou o mês.",
+      "explanation": "O rendimento da poupança cai no aniversário do depósito. Aqui, seria em 5 de junho. O saque veio três dias antes.",
       "responseType": "choice",
+      "tema": "Aniversário da poupança",
+      "missao": 31,
+      "feedbackByChoice": {
+        "Metade do rendimento do mês.": "A poupança não paga por partes do mês.",
+        "O rendimento dos 28 dias em que o dinheiro ficou lá.": "A poupança não paga por dia. Ela paga quando o depósito completa o mês.",
+        "O rendimento de um mês inteiro.": "O mês só se completa em 5 de junho.",
+        "Nada, porque sacar cedo tem multa.": "A poupança não cobra multa. O que faltou foi completar o mês."
+      },
+      "config": {},
+      "solution": {
+        "errorKindByChoice": {
+          "Metade do rendimento do mês.": "relation",
+          "O rendimento dos 28 dias em que o dinheiro ficou lá.": "relation",
+          "O rendimento de um mês inteiro.": "test",
+          "Nada, porque sacar cedo tem multa.": "relation"
+        },
+        "alternatePath": {
+          "label": "na linha do tempo",
+          "text": "Depósito em 5 de maio, saque em 2 de junho, aniversário em 5 de junho. O saque vem antes do aniversário."
+        },
+        "variation": {
+          "prompt": "E se ele sacasse em 6 de junho?",
+          "answer": "Receberia o rendimento do mês, creditado no dia 5."
+        }
+      },
       "key": "olitef-arquiteto-simulado-autoral-v3-q16",
       "family": "avaliacao-reservada-arquiteto-v3-16",
       "reservedForAssessment": true,
@@ -264,17 +761,42 @@
       "points": 4
     },
     {
-      "prompt": "Uma pessoa precisa pagar matrícula em data próxima. Um Tesouro Educa+ só iniciará os pagamentos bem depois. O que deve conferir?",
+      "prompt": "Júlio quer receber uma quantia todo mês, de 2030 a 2034, para pagar uma faculdade. Qual título do Tesouro combina com isso?",
       "options": [
-        "Se haverá um pagamento ligado à nota do estudante.",
-        "Se o início e o calendário do fluxo atendem à despesa na data necessária.",
-        "Se a escola aceita o título como se fosse moeda.",
-        "Se todo título paga integralmente no primeiro dia.",
-        "Se o nome do título reserva uma vaga."
+        "O RendA+ que começa a pagar em 2030.",
+        "O Educa+ que começa a pagar em 2030.",
+        "O Tesouro Selic, porque rende todo dia.",
+        "O Prefixado que vence em 2034.",
+        "O Educa+ que começa a pagar em 2034."
       ],
-      "correctAnswer": "Se o início e o calendário do fluxo atendem à despesa na data necessária.",
-      "explanation": "O produto tem um fluxo programado. A necessidade de caixa deve ser comparada com esse calendário.",
+      "correctAnswer": "O Educa+ que começa a pagar em 2030.",
+      "explanation": "O Educa+ paga 60 parcelas mensais, que são 5 anos. Começando em 2030, ele vai até 2034, junto com a faculdade.",
       "responseType": "choice",
+      "tema": "Título que paga a faculdade",
+      "missao": 33,
+      "feedbackByChoice": {
+        "O Educa+ que começa a pagar em 2034.": "Ele pagaria de 2034 a 2038. A faculdade já estaria no fim.",
+        "O RendA+ que começa a pagar em 2030.": "O RendA+ divide o dinheiro em 20 anos. Só um quarto das parcelas chegaria durante a faculdade.",
+        "O Prefixado que vence em 2034.": "Ele paga tudo de uma vez, no fim. Faltaria dinheiro nos primeiros anos.",
+        "O Tesouro Selic, porque rende todo dia.": "Render todo dia não é pagar todo mês. O Tesouro Selic não tem parcelas mensais."
+      },
+      "config": {},
+      "solution": {
+        "errorKindByChoice": {
+          "O Educa+ que começa a pagar em 2034.": "test",
+          "O RendA+ que começa a pagar em 2030.": "relation",
+          "O Prefixado que vence em 2034.": "relation",
+          "O Tesouro Selic, porque rende todo dia.": "relation"
+        },
+        "alternatePath": {
+          "label": "pelas datas",
+          "text": "De 2030 a 2034 são 5 anos, ou 60 meses. Só o Educa+ paga em 60 parcelas."
+        },
+        "variation": {
+          "prompt": "E se o curso durasse só dois anos?",
+          "answer": "O Educa+ continuaria pagando por 5 anos. Nos três últimos, o dinheiro chegaria depois do curso."
+        }
+      },
       "key": "olitef-arquiteto-simulado-autoral-v3-q17",
       "family": "avaliacao-reservada-arquiteto-v3-17",
       "reservedForAssessment": true,
@@ -283,17 +805,36 @@
       "points": 5
     },
     {
-      "prompt": "Uma bolsa de estudos exige comprovar o pagamento da matrícula em janeiro. O único título disponível vence em março e não permite saída antecipada. Qual é o problema?",
-      "options": [
-        "O emissor certamente deixará de pagar.",
-        "O título paga a matrícula automaticamente.",
-        "O valor de março vale como pagamento em janeiro.",
-        "O vencimento ocorre depois da data em que o dinheiro é necessário.",
-        "Um prazo maior sempre reduz o valor investido."
-      ],
-      "correctAnswer": "O vencimento ocorre depois da data em que o dinheiro é necessário.",
-      "explanation": "Mesmo que o valor final seja suficiente, ele chega depois da matrícula.",
+      "prompt": "Um título paga R$ 1.100 daqui a um ano. Júlio pagou R$ 1.030 por ele. Depois, os títulos novos iguais passaram a render 10% ao ano. Por quanto o dele deve ser vendido hoje?",
+      "options": ["R$ 1.030", "R$ 1.133", "R$ 1.100", "R$ 1.000", "R$ 990"],
+      "correctAnswer": "R$ 1.000",
+      "explanation": "Quem compra hoje quer ganhar 10% até receber R$ 1.100. 1.100 ÷ 1,10 = R$ 1.000. Se vender agora, Júlio recebe R$ 30 a menos do que pagou.",
       "responseType": "choice",
+      "tema": "Vender o título antes do prazo",
+      "missao": 32,
+      "feedbackByChoice": {
+        "R$ 1.030": "O preço de venda acompanha a taxa dos títulos novos. Ele não fica parado no preço da compra.",
+        "R$ 990": "Você tirou 10% de R$ 1.100. Mas R$ 990 com mais 10% dá R$ 1.089, e não R$ 1.100.",
+        "R$ 1.133": "Você somou 10% ao preço da compra. O título paga R$ 1.100, qualquer que seja a taxa nova.",
+        "R$ 1.100": "Esse valor só é pago no vencimento, daqui a um ano."
+      },
+      "config": {},
+      "solution": {
+        "errorKindByChoice": {
+          "R$ 1.030": "relation",
+          "R$ 990": "relation",
+          "R$ 1.133": "relation",
+          "R$ 1.100": "question"
+        },
+        "alternatePath": {
+          "label": "conferindo de volta",
+          "text": "10% de R$ 1.000 são R$ 100. 1.000 + 100 = R$ 1.100, o valor do vencimento."
+        },
+        "variation": {
+          "prompt": "E se Júlio esperar até o vencimento?",
+          "answer": "Ele recebe os R$ 1.100 combinados. A queda do preço só pesa para quem vende antes."
+        }
+      },
       "key": "olitef-arquiteto-simulado-autoral-v3-q18",
       "family": "avaliacao-reservada-arquiteto-v3-18",
       "reservedForAssessment": true,
@@ -302,17 +843,42 @@
       "points": 5
     },
     {
-      "prompt": "Um ETF replica uma cesta de empresas de um único setor. Que risco ainda pode atingir muitas posições ao mesmo tempo?",
+      "prompt": "Um ETF, fundo que segue um índice, reúne ações de 20 empresas do mesmo setor. O que pode derrubar quase todas de uma vez?",
       "options": [
-        "A troca de cartão de quem comprou cotas.",
-        "A mudança de senha de um cotista.",
-        "A data de aniversário de uma conta de poupança.",
-        "Uma mudança de regra que eleve os custos de todo o setor.",
-        "Uma venda feita por uma única loja do bairro."
+        "A venda de algumas cotas do fundo.",
+        "A falência de uma só empresa.",
+        "A troca de corretora de quem investe.",
+        "Uma regra que encareça todo o setor.",
+        "A alta das ações de outro setor."
       ],
-      "correctAnswer": "Uma mudança de regra que eleve os custos de todo o setor.",
-      "explanation": "Ter várias empresas do mesmo setor mantém a exposição a fatores comuns a elas.",
+      "correctAnswer": "Uma regra que encareça todo o setor.",
+      "explanation": "Ter 20 empresas ajuda quando o problema é de uma. Quando o problema é do setor, as 20 sofrem juntas.",
       "responseType": "choice",
+      "tema": "Risco do mesmo setor",
+      "missao": 48,
+      "feedbackByChoice": {
+        "A falência de uma só empresa.": "Ela atinge uma parte do fundo. As outras 19 empresas continuam.",
+        "A alta das ações de outro setor.": "A alta em outro setor não derruba, por si só, as empresas deste.",
+        "A troca de corretora de quem investe.": "Isso muda só o lugar em que a pessoa guarda as cotas.",
+        "A venda de algumas cotas do fundo.": "Algumas cotas mudam de dono. As empresas continuam iguais."
+      },
+      "config": {},
+      "solution": {
+        "errorKindByChoice": {
+          "A falência de uma só empresa.": "cases",
+          "A alta das ações de outro setor.": "relation",
+          "A troca de corretora de quem investe.": "question",
+          "A venda de algumas cotas do fundo.": "cases"
+        },
+        "alternatePath": {
+          "label": "contando as atingidas",
+          "text": "Uma falência atinge 1 empresa em 20. Uma regra do setor atinge as 20."
+        },
+        "variation": {
+          "prompt": "E se o ETF tivesse empresas de vários setores?",
+          "answer": "A mesma regra atingiria só uma parte delas. Dividir assim se chama diversificar."
+        }
+      },
       "key": "olitef-arquiteto-simulado-autoral-v3-q19",
       "family": "avaliacao-reservada-arquiteto-v3-19",
       "reservedForAssessment": true,
@@ -321,17 +887,42 @@
       "points": 3
     },
     {
-      "prompt": "Um fundo imobiliário recebe aluguéis de um único prédio. Metade das salas fica vazia e os outros contratos continuam iguais. Qual efeito é possível?",
+      "prompt": "Helena comprou uma ação por R$ 20. Recebeu R$ 1 de dividendo e vendeu a ação por R$ 23. Sem custos, qual foi o resultado?",
       "options": [
-        "A receita de aluguéis cair e o valor distribuído diminuir.",
-        "Os cotistas virarem donos diretos de salas específicas.",
-        "O fundo passar a pagar juros fixos.",
-        "O preço da cota dobrar por contrato.",
-        "Os aluguéis das salas vazias ficarem garantidos pela bolsa."
+        "Ganho de R$ 4.",
+        "Ganho de R$ 1.",
+        "Ganho de R$ 24.",
+        "Ganho de R$ 2.",
+        "Ganho de R$ 3."
       ],
-      "correctAnswer": "A receita de aluguéis cair e o valor distribuído diminuir.",
-      "explanation": "Salas vazias podem reduzir a renda do fundo e afetar as distribuições aos cotistas.",
+      "correctAnswer": "Ganho de R$ 4.",
+      "explanation": "Entraram 23 + 1 = R$ 24. A compra custou R$ 20. O ganho é R$ 4.",
       "responseType": "choice",
+      "tema": "Resultado de uma ação",
+      "missao": 40,
+      "feedbackByChoice": {
+        "Ganho de R$ 3.": "Faltou o dividendo de R$ 1.",
+        "Ganho de R$ 2.": "Você tirou o dividendo. Ele é dinheiro que entrou.",
+        "Ganho de R$ 24.": "R$ 24 é tudo o que entrou. Falta tirar os R$ 20 da compra.",
+        "Ganho de R$ 1.": "R$ 1 é só o dividendo. Falta o ganho da venda."
+      },
+      "config": {},
+      "solution": {
+        "errorKindByChoice": {
+          "Ganho de R$ 3.": "cases",
+          "Ganho de R$ 2.": "relation",
+          "Ganho de R$ 24.": "question",
+          "Ganho de R$ 1.": "cases"
+        },
+        "alternatePath": {
+          "label": "por partes",
+          "text": "A venda deu 23 − 20 = R$ 3. Com o dividendo, 3 + 1 = R$ 4."
+        },
+        "variation": {
+          "prompt": "E se a venda fosse por R$ 18?",
+          "answer": "Entrariam 18 + 1 = R$ 19: perda de R$ 1."
+        }
+      },
       "key": "olitef-arquiteto-simulado-autoral-v3-q20",
       "family": "avaliacao-reservada-arquiteto-v3-20",
       "reservedForAssessment": true,

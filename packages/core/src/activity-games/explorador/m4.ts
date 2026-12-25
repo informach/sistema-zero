@@ -481,7 +481,7 @@ const bandejasConfig = z
   .strictObject({
     mechanic: z.literal('bandejas'),
     stage: xstage,
-    /** Quantos bolinhos há. */
+    /** Quantos biscoitos há. */
     total: xint(1, 60),
     /** Quantos em cada bandeja (R1) ou caixa. */
     size: xint(2, 9),
@@ -497,7 +497,7 @@ const bandejasConfig = z
 const bandejasPlay = z
   .strictObject({
     mechanic: z.literal('bandejas'),
-    /** Quantos bolinhos em cada bandeja ou caixa (as caixas novas entram no fim). */
+    /** Quantos biscoitos em cada bandeja ou caixa (as caixas novas entram no fim). */
     fill: z.array(xint(0, BANDEJA_LOTADA)).min(1).max(8).readonly(),
     answer: xint(0, 999).nullable(),
   })
@@ -531,7 +531,7 @@ const bandejas = defineExplorador(
       if (config.ask === 'todos') {
         if (config.stage !== 'objeto') return [['ask'], '“Quantos ao todo” é a pergunta do R1.']
         if (config.start !== config.max || config.total !== config.start * config.size)
-          return [['total'], 'No R1 os bolinhos enchem as bandejas certinho.']
+          return [['total'], 'No R1 os biscoitos enchem as bandejas certinho.']
       } else if (config.max < Math.ceil(config.total / config.size))
         return [['max'], 'Não há caixas para guardar todos.']
       if (!config.card && !config.options) return [['options'], 'Faltam as cartas.']
@@ -539,7 +539,7 @@ const bandejas = defineExplorador(
     },
     solutionIssue(config, solution) {
       if (solution.answer !== bandejasCerta(config))
-        return 'A resposta não confere com os bolinhos.'
+        return 'A resposta não confere com os biscoitos.'
       if (config.options && !config.options.includes(solution.answer))
         return 'A resposta precisa estar nas cartas.'
       return whysIssue(solution.whys, config.options, solution.answer)
@@ -558,7 +558,8 @@ const bandejas = defineExplorador(
         return 'Caixas demais ou de menos.'
       if (config.ask === 'caixas' && play.fill.some((n) => n > config.size))
         return 'A caixa não leva tantos.'
-      if (play.fill.reduce((sum, n) => sum + n, 0) > config.total) return 'Mais bolinhos do que há.'
+      if (play.fill.reduce((sum, n) => sum + n, 0) > config.total)
+        return 'Mais biscoitos do que há.'
       if (play.answer !== null && config.options && !config.options.includes(play.answer))
         return 'Essa carta não está na mesa.'
       return null
@@ -569,7 +570,7 @@ const bandejas = defineExplorador(
       const sobra = config.total - guardados
       const summary = `${play.fill.join(', ')}${play.answer === null ? '' : `; carta ${play.answer}`}.`
       if (config.ask === 'todos') {
-        if (sobra > 0) return xnotYet(`Ainda há ${sobra} bolinhos na mesa.`, summary, ['mesa'])
+        if (sobra > 0) return xnotYet(`Ainda há ${sobra} biscoitos na mesa.`, summary, ['mesa'])
         const ruins = play.fill.flatMap((n, index) => (n === config.size ? [] : [index]))
         if (ruins.length)
           return xnotYet(
@@ -581,7 +582,7 @@ const bandejas = defineExplorador(
       if (play.answer === null) {
         if (config.ask === 'caixas' && sobra > 0)
           return play.fill.some((n) => n < config.size)
-            ? xnotYet(`Ainda sobram ${sobra} bolinhos. Guarde todos.`, summary, ['pilha'])
+            ? xnotYet(`Ainda sobram ${sobra} biscoitos. Guarde todos.`, summary, ['pilha'])
             : xnotYet(
                 `As caixas estão cheias e ainda sobram ${sobra}. Pegue mais uma caixa.`,
                 summary,

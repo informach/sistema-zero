@@ -9,6 +9,11 @@ específicas e a identidade das famílias de problemas. Ele cria rascunhos edit�
 pedagógica e a publicação continuam usando o fluxo editorial do Sistema Zero; os hashes de revisão
 da origem não são usados como aprovação automática da adaptação.
 
+Em 24/12/2026 as 336 questões dos bancos reservados foram revistas neste repositório e deixaram de ser
+iguais às da fonte: os enunciados ganharam situação, cada alternativa errada diz o engano que leva a
+ela, as dicas mostram o próximo passo e os simulados têm cinco alternativas. Uma nova captura da
+fonte traria o texto antigo de volta; o cuidado está em `packages/core/src/missao-saber/README.md`.
+
 ## O que foi convertido
 
 | Conteúdo da fonte | Atividades | Itens originais |
@@ -119,7 +124,10 @@ com hashes de arquivo no índice. Uma nova captura exige checkout limpo da revis
 bun --no-env-file scripts/missao-saber/capture.ts --source=/caminho/do/informach-apps --check
 ```
 
-O modo sem `--check` regenera a captura. O script só carrega módulos autorais puros; não lê banco,
+Desde a revisão de 24/12/2026 dos bancos reservados, esse `--check` acusa diferença em
+`assessment-banks.json`, e isso é esperado: a versão certa dos bancos é a daqui.
+
+O modo sem `--check` regenera a captura e apagaria a revisão dos bancos. O script só carrega módulos autorais puros; não lê banco,
 sessões de estudantes, credenciais nem serviços da aplicação. O snapshot e o conversor não fazem
 parte do bundle do player.
 

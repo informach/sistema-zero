@@ -9,6 +9,7 @@ import {
   marks,
   sequences,
 } from '../../../../../packages/community-kids/public/computacao-visionario/basico/roteiro.json'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { diagnoseActivityDraft } from '../../../../../packages/core/src/activity-library/publication-readiness'
 import {
   ActivityManifestSchema,
@@ -70,9 +71,10 @@ const planos: Record<number, Record<string, string>> = {
     '7-2': '7 chegadas no T3 e 2 na fila final',
   },
   2: {
-    '1-1': 'T2, atendimento interrompido',
-    '0-1': 'T1, atendimento interrompido',
-    '1-0': 'T2, mudança nas chegadas',
+    '1-1': 'T2, ninguém foi atendido',
+    '0-1': 'T1, ninguém foi atendido',
+    '1-0': 'T2, chegou mais gente do que o previsto',
+    '1-2': 'T2, a equipe atendeu mais rápido',
   },
   3: {
     '1-2': 'Norte, mais de cinco minutos',
@@ -136,9 +138,9 @@ const planos: Record<number, Record<string, string>> = {
   21: { '0-1': 'Adiar redes e receber urgências', '0-0': 'Adiar tudo', '1-1': 'Receber tudo' },
   22: { '1-3': '20 e 40 min', '0-3': '10 e 40 min', '1-4': '20 e 50 min' },
   23: {
-    '0-1': 'Desligar e comparar horários de uso e descanso',
-    '1-1': 'Manter e comparar horários',
-    '0-0': 'Desligar e medir curtidas',
+    '0-1': 'O vídeo automático prolonga, e as curtidas levam à comparação',
+    '1-1': 'As curtidas prolongam e levam à comparação',
+    '0-0': 'O vídeo automático prolonga e leva à comparação',
   },
 }
 function interaction(i: number, j: number, row: string[]) {
@@ -191,6 +193,7 @@ const manifest = ActivityManifestSchema.parse({
     description:
       'Festival em Dados para 15 a 17 anos. Modele uma fila, teste programas, confronte fontes e produza um infográfico sobre o festival.',
     curriculumFramework: 'BNCC',
+    learner: libraryLearnerName(key),
   },
   activities: games.map((game, i) => {
     const [slug, primaryArea, goal] = temas[i]!

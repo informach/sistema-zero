@@ -21,10 +21,10 @@ import {
   NUNITO4,
   PALCO,
   Palco4,
-  Texto,
   TextoSvg,
 } from './i4-comum'
 import { em, useRetrato } from './m1-pecas'
+import { usePedidoDaVez } from './pedido-da-vez'
 import type { ExploradorGameProps } from './tipos'
 
 /**
@@ -378,10 +378,10 @@ function SacoGame({
         disabled={disabled}
         onClick={tirar}
         x={retrato ? 8 : 416}
-        y={retrato ? 452 : 454}
+        y={retrato ? 452 : 450}
         w={retrato ? 350 : 300}
-        h={retrato ? 80 : 68}
-        size={retrato ? 20 : 22}
+        h={80}
+        size={retrato ? 20 : 26}
       />
     </Palco4>
   )
@@ -525,10 +525,7 @@ function CaixasGame({
     }
     const next = caixas.map((v, i) => (i === k ? v + 1 : v))
     onPlay({ ...play, caixas: next })
-    if (total + 1 === espalha)
-      onSay(
-        `${EXTENSO[espalha]} bolas e nenhuma caixa com ${limite}. E a próxima bola? Com quantas bolas é certo uma caixa ficar com ${limite}?`,
-      )
+    if (total + 1 === espalha) onSay(`${EXTENSO[espalha]} bolas e nenhuma caixa com ${limite}.`)
   }
   function espalhar() {
     if (caixas.some((v) => v >= limite)) return
@@ -572,6 +569,9 @@ function CaixasGame({
       : { x: 36 + i * 216, y: 88, w: 196, h: 280, bw: 72, g: 12, ox: 20, oy: 50 }
   }
   const verCartas = !brinquedo && total >= espalha
+  usePedidoDaVez(
+    verCartas ? `E a próxima bola? Quantas bolas garantem uma caixa com ${limite}?` : null,
+  )
   const pill = (x: number, y: number, w: number, h: number, size: number) => (
     <span
       aria-live="polite"
@@ -592,37 +592,13 @@ function CaixasGame({
 
   return (
     <Palco4 medida={medida} largura={W} altura={retrato ? (brinquedo ? 536 : 436) : PALCO.largo.H}>
-      {brinquedo ? (
-        retrato ? (
-          <>
-            <Texto x={10} y={12} size={20}>
-              {`${caixas.length} caixas`}
-            </Texto>
-            {pill(224, 6, 134, 52, 22)}
-          </>
-        ) : (
-          <>
-            <Texto x={36} y={24} size={30}>
-              {`${caixas.length} caixas. Quantas bolas garantem uma caixa com ${limite}?`}
-            </Texto>
-            {pill(936, 18, 180, 60, 28)}
-          </>
-        )
-      ) : retrato ? (
-        <>
-          <Texto x={10} y={8} w={230} size={19}>
-            {`Ponha o máximo de bolas sem caixa com ${limite}.`}
-          </Texto>
-          {pill(250, 6, 108, 52, 22)}
-        </>
-      ) : (
-        <>
-          <Texto x={36} y={24} size={30}>
-            {`Ponha o máximo de bolas sem nenhuma caixa ficar com ${limite}.`}
-          </Texto>
-          {pill(36, 474, 180, 60, 28)}
-        </>
-      )}
+      {brinquedo
+        ? retrato
+          ? pill(224, 6, 134, 52, 22)
+          : pill(936, 18, 180, 60, 28)
+        : retrato
+          ? pill(250, 6, 108, 52, 22)
+          : pill(36, 474, 180, 60, 28)}
       {caixas.map((q, i) => {
         const bolas = q + (extra === i ? 1 : 0)
         return (
@@ -642,31 +618,21 @@ function CaixasGame({
         )
       })}
       {verCartas ? (
-        <>
-          <Texto
-            x={retrato ? 10 : 876}
-            y={retrato ? 280 : 88}
-            w={retrato ? 346 : 250}
-            size={retrato ? 20 : 26}
-          >
-            {`E a próxima bola? Quantas bolas garantem uma caixa com ${limite}?`}
-          </Texto>
-          <Cartas4
-            options={config.options ?? []}
-            escolha={play.resposta}
-            marks={marks}
-            disabled={disabled}
-            onPick={(resposta) => (onDecide ?? onPlay)({ ...play, resposta })}
-            x={retrato ? 8 : 876}
-            y={retrato ? 346 : 268}
-            w={retrato ? 80 : 114}
-            h={retrato ? 80 : 96}
-            size={retrato ? 40 : 48}
-            gap={retrato ? 10 : 16}
-            largura={retrato ? 350 : 250}
-            legenda="Cartas com números"
-          />
-        </>
+        <Cartas4
+          options={config.options ?? []}
+          escolha={play.resposta}
+          marks={marks}
+          disabled={disabled}
+          onPick={(resposta) => (onDecide ?? onPlay)({ ...play, resposta })}
+          x={retrato ? 8 : 876}
+          y={retrato ? 346 : 268}
+          w={retrato ? 80 : 114}
+          h={retrato ? 80 : 96}
+          size={retrato ? 40 : 48}
+          gap={retrato ? 10 : 16}
+          largura={retrato ? 350 : 250}
+          legenda="Cartas com números"
+        />
       ) : null}
       {brinquedo ? (
         <>
@@ -677,8 +643,8 @@ function CaixasGame({
             x={retrato ? 8 : 36}
             y={retrato ? 344 : 408}
             w={retrato ? 350 : 320}
-            h={retrato ? 84 : 68}
-            size={retrato ? 20 : 22}
+            h={retrato ? 84 : 80}
+            size={retrato ? 20 : 26}
           />
           <Botao4
             label="Mais uma bola"
@@ -688,8 +654,8 @@ function CaixasGame({
             x={retrato ? 8 : 376}
             y={retrato ? 442 : 408}
             w={retrato ? 350 : 300}
-            h={retrato ? 84 : 68}
-            size={retrato ? 20 : 22}
+            h={retrato ? 84 : 80}
+            size={retrato ? 20 : 26}
           />
         </>
       ) : null}
@@ -719,78 +685,29 @@ function CertezaFigura({ config }: Readonly<{ config: Config }>) {
       <rect x={x + 5} y={y + 5} width={w - 10} height="10" rx="5" fill="#c99a5a" />
     </g>
   )
-  const bola = (x: number, y: number, r: number, i: number) => {
-    const [fill, stroke] = COR[CORES_CAIXA[i % 4] ?? 'azul']
-    return (
-      <g key={`b${i}`}>
-        <circle cx={x} cy={y} r={r} fill={fill} stroke={stroke} strokeWidth={Math.max(2, r / 6)} />
-        <path
-          d={`M${x - r * 0.5} ${y - r * 0.2}q${r * 0.2} ${-r * 0.35} ${r * 0.6} ${-r * 0.4}`}
-          stroke="#fff"
-          strokeWidth={Math.max(2, r / 5)}
-          fill="none"
-          strokeLinecap="round"
-          opacity=".5"
-        />
-      </g>
-    )
-  }
   return (
     <div ref={medida}>
-      <FiguraI4 retrato={retrato} label={`${q} ${n} caixas vazias e um monte de bolas.`}>
+      <FiguraI4
+        retrato={retrato}
+        recorte={retrato ? [85, 236] : [34, 262]}
+        label={`${q} ${n} caixas vazias e um saco fechado com um ponto de interrogação.`}
+      >
         {retrato ? (
           <>
-            <TextoSvg x={171} y={28} size={17}>
-              {`Com ${n} caixas, quantas bolas garantem`}
-            </TextoSvg>
-            <TextoSvg x={171} y={50} size={17}>
-              que alguma caixa fique com
-            </TextoSvg>
-            <TextoSvg x={171} y={72} size={17}>
-              {`pelo menos ${limite}?`}
-            </TextoSvg>
             {Array.from({ length: n }, (_, i) => caixa(14 + i * 66, 104, 56, 46, i))}
-            <rect
-              x="40"
-              y="172"
-              width="262"
-              height="58"
-              rx="29"
-              fill="#fff"
-              stroke={I4.linha}
-              strokeWidth="3"
-              strokeDasharray="9 7"
-            />
-            {Array.from({ length: 18 }, (_, i) =>
-              bola(60 + (i % 9) * 28, 192 + Math.floor(i / 9) * 24, 11, i),
-            )}
+            <svg x="126" y="160" width="90" height="82" aria-hidden="true">
+              <Saco />
+            </svg>
           </>
         ) : (
           <>
-            <TextoSvg x={552} y={44} size={27}>
-              {q}
-            </TextoSvg>
             {Array.from({ length: n }, (_, i) => caixa(60 + i * 120, 96, 100, 80, i))}
             <TextoSvg x={340} y={218} size={26} baloo cor={I4.marrom}>
               {`${n} caixas`}
             </TextoSvg>
-            <rect
-              x="690"
-              y="80"
-              width="340"
-              height="140"
-              rx="40"
-              fill="#fff"
-              stroke={I4.linha}
-              strokeWidth="4"
-              strokeDasharray="12 10"
-            />
-            {Array.from({ length: 24 }, (_, i) =>
-              bola(720 + (i % 8) * 40, 108 + Math.floor(i / 8) * 38, 16, i),
-            )}
-            <TextoSvg x={860} y={248} size={24} baloo cor={I4.marrom}>
-              quantas bolas?
-            </TextoSvg>
+            <svg x="772" y="60" width="176" height="162" aria-hidden="true">
+              <Saco />
+            </svg>
           </>
         )}
       </FiguraI4>

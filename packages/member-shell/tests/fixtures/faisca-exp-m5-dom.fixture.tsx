@@ -7,7 +7,12 @@ import {
 import type { FaiscaCatalogRound } from '@sistemazero/core/activity-games/catalog'
 import { EXPLORADOR_M5_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador-m5'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
+import { rodadaAntiga } from '../../../core/tests/fixtures/explorador-rodadas-antigas'
 import { exploradorCardFigure } from '../../src/components/activity-library/games/explorador'
+import {
+  PedidoDaVez,
+  type PedidosDoJogo,
+} from '../../src/components/activity-library/games/explorador/pedido-da-vez'
 import { FaiscaGameFields } from '../../src/components/activity-library/games/faisca-game-fields'
 import type { FaiscaGameMode } from '../../src/components/activity-library/games/faisca-game-kit'
 
@@ -31,22 +36,29 @@ async function mount(item: FaiscaCatalogRound, mode: FaiscaGameMode = 'play') {
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)
+  // A pergunta da vez vai para o balão do Zappy; aqui ela fica guardada para conferir.
+  const pedidos: Record<keyof PedidosDoJogo, string | null> = { parte: null, porque: null }
+  const dizer = (qual: keyof PedidosDoJogo, pergunta: string | null) => {
+    pedidos[qual] = pergunta
+  }
   const render = () =>
     root.render(
-      <FaiscaGameFields
-        id="jogo"
-        config={item.config}
-        state={state}
-        disabled={disabled}
-        marks={marks}
-        mode={mode}
-        onChange={(next) => {
-          state = next
-          marks = new Set()
-          render()
-        }}
-        onSay={(text) => said.push(text)}
-      />,
+      <PedidoDaVez.Provider value={dizer}>
+        <FaiscaGameFields
+          id="jogo"
+          config={item.config}
+          state={state}
+          disabled={disabled}
+          marks={marks}
+          mode={mode}
+          onChange={(next) => {
+            state = next
+            marks = new Set()
+            render()
+          }}
+          onSay={(text) => said.push(text)}
+        />
+      </PedidoDaVez.Provider>,
     )
   await act(async () => render())
   const buttons = () => [...container.querySelectorAll<HTMLButtonElement>('button')]
@@ -76,7 +88,19 @@ async function mount(item: FaiscaCatalogRound, mode: FaiscaGameMode = 'play') {
   /** Nenhum número como bolinha (o Explorador lê algarismos). */
   const noDots = () =>
     expect(container.querySelectorAll('.rounded-full.bg-current')).toHaveLength(0)
-  return { container, buttons, tap, said, state: () => state, evaluate, mark, lock, close, noDots }
+  return {
+    pedido: () => pedidos.porque ?? pedidos.parte,
+    container,
+    buttons,
+    tap,
+    said,
+    state: () => state,
+    evaluate,
+    mark,
+    lock,
+    close,
+    noDots,
+  }
 }
 
 const enabled = (buttons: HTMLButtonElement[]) =>
@@ -97,9 +121,10 @@ function expectCard(item: FaiscaCatalogRound, right: number, wrong: number, why:
 // ── E17 · Semanas e relógios ─────────────────────────────────────────────────────────────
 
 test('E17 R1: o sapo pula do 3 ao 10 e a carta 7 passa; 8 contou a casa de partida', async () => {
-  const game = await mount(round(17, 0))
+  const item = rodadaAntiga('b17.1')
+  const game = await mount(item)
   game.noDots()
-  expect(exploradorCardFigure(round(17, 0).config)).toBeNull()
+  expect(exploradorCardFigure(item.config)).toBeNull()
   for (let i = 0; i < 6; i++) await game.tap('Pular um dia')
   // Tocar na casa seguinte também pula; tocar longe, o Zappy explica.
   await game.tap('Dia 10,')

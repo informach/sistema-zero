@@ -1,7 +1,6 @@
 import { randomUUID } from 'node:crypto'
-import { existsSync, readFileSync, statSync } from 'node:fs'
-import { createRequire } from 'node:module'
-import { dirname, extname, join, resolve, sep } from 'node:path'
+import { existsSync, statSync } from 'node:fs'
+import { extname, join, resolve, sep } from 'node:path'
 import { ActivityPlayerViewSchema } from '@sistemazero/core/activity-attempts'
 import type { ActivityInteractionDefinition } from '@sistemazero/core/activity-interactions'
 import { mergeActivityInteractionSupport } from '@sistemazero/core/activity-interactions'
@@ -20,7 +19,7 @@ import { type Atividade, type Biblioteca, carregarAcervo, uuid } from './acervo'
  */
 const kids = resolve(import.meta.dir, '../..')
 const porta = Number(process.argv[2] ?? 5311)
-const { bibliotecas, avisos } = carregarAcervo()
+let { bibliotecas, avisos } = carregarAcervo()
 for (const aviso of avisos) console.warn(aviso)
 const PERFIL = uuid('perfil')
 const FAMILIA = uuid('familia')
@@ -225,6 +224,9 @@ function interagir(t: Tentativa, command: Record<string, unknown> & { stepId: st
   t.atualizada = agora()
 }
 
+/** As formas que a criança alcança: a do educador fica com ele. */
+const paraCasa = (a: Atividade) =>
+  a.publicacao.variants.filter(({ audience }) => audience === 'home')
 const cartao = (t: Tentativa) => ({
   attemptId: t.id,
   activityId: t.atividade.activityId,
@@ -234,13 +236,24 @@ const cartao = (t: Tentativa) => ({
   sharedSessionId: null,
   updatedAt: t.atualizada,
 })
+/** O histórico de uma atividade, como o Members: a aberta e a última entrega de cada forma. */
+function historico(sessao: Map<string, Tentativa>, activityId: string) {
+  const daAtividade = [...sessao.values()].filter((t) => t.atividade.activityId === activityId)
+  const entregues = daAtividade
+    .filter((t) => t.estado === 'completed')
+    .sort((a, b) => b.atualizada.localeCompare(a.atualizada))
+  return [
+    ...daAtividade.filter((t) => t.estado !== 'completed').slice(-1),
+    ...entregues.filter((t, i) => entregues.findIndex((o) => o.variante === t.variante) === i),
+  ].map((t) => ({ ...cartao(t), variantId: t.variante }))
+}
 const item = (b: Biblioteca, a: Atividade, n: number) => ({
   activityId: a.activityId,
   revisionId: a.revisionId,
   number: n + 1,
   title: a.title,
   publishedAt: '2026-12-15T00:00:00.000Z',
-  variants: a.publicacao.variants.map((v) => ({ id: v.id, title: v.title })),
+  variants: paraCasa(a).map((v) => ({ id: v.id, title: v.title })),
   levels: null,
   ageBand: b.faixa,
   learningArea: b.nome.includes('/computacao/')
@@ -307,14 +320,17 @@ async function api(request: Request, url: URL, sessao: Map<string, Tentativa>) {
     for (const b of bibliotecas)
       for (const a of b.atividades)
         if (a.activityId === id && a.revisionId === acao) {
-          const v = a.publicacao.variants[0]
+          const formas = paraCasa(a)
+          const v =
+            formas.find((each) => each.id === url.searchParams.get('variantId')) ?? formas[0]
           return json({
             activityId: a.activityId,
             libraryId: b.libraryId,
             libraryAccess: daBiblioteca(b),
             revisionId: a.revisionId,
+            current: true,
             withdrawn: false,
-            variants: a.publicacao.variants.map((each) => ({ id: each.id, title: each.title })),
+            variants: formas.map((each) => ({ id: each.id, title: each.title })),
             content: v ? toLearnerActivityContent(a.publicacao, v.id) : null,
           })
         }
@@ -324,6 +340,7 @@ async function api(request: Request, url: URL, sessao: Map<string, Tentativa>) {
     if (request.method === 'GET') {
       const a = url.searchParams.get('activityId')
       const l = url.searchParams.get('libraryId')
+      if (a && url.searchParams.get('history')) return json(historico(sessao, a))
       return json(
         [...sessao.values()]
           .filter(
@@ -358,31 +375,41 @@ async function api(request: Request, url: URL, sessao: Map<string, Tentativa>) {
 }
 
 // ── Página, estilo e arquivos ──────────────────────────────────────────────────────────────
-const daqui = createRequire(join(kids, 'package.json'))
-const postcss = createRequire(daqui.resolve('@tailwindcss/postcss'))('postcss')
-const cssPath = join(kids, 'src/app/globals.css')
-const [fontes, css, pacote] = await Promise.all([
-  loadKidsBrowserFonts(),
-  postcss([daqui('@tailwindcss/postcss')({ base: kids })])
-    .process(readFileSync(cssPath, 'utf8'), { from: cssPath })
-    .then((r: { css: string }) => r.css),
-  Bun.build({
-    entrypoints: [join(import.meta.dir, 'pagina.tsx')],
-    target: 'browser',
-    minify: true,
-    // Sem dividir, o Estúdio e o Molda vêm juntos (81 MB) e cada rodada os lê de novo.
-    splitting: true,
-    define: { 'process.env': '{"NODE_ENV":"production"}' },
-    naming: { entry: 'pagina.[ext]', asset: '[name]-[hash].[ext]', chunk: '[name]-[hash].[ext]' },
-  }),
-])
-if (!pacote.success) {
-  for (const log of pacote.logs) console.error(log)
-  process.exit(1)
+const pastaDaPorta = resolve(kids, `../../.cache/bancada-bibliotecas/${porta}`)
+let pastaDoPacote = ''
+let css = ''
+let VERSAO = ''
+const gerado = (caminho: string, pasta = pastaDoPacote) => {
+  const arquivo = resolve(pasta, `.${caminho}`)
+  return arquivo.startsWith(pasta + sep) && existsSync(arquivo) && statSync(arquivo).isFile()
+    ? Bun.file(arquivo)
+    : null
 }
-const gerados = new Map<string, Blob>()
-for (const saida of pacote.outputs) gerados.set(saida.path.replace(/^\.?\//, '/'), saida)
-const cssDoPacote = await gerados.get('/pagina.css')?.text()
+let empacotando: Promise<boolean> | null = null
+/** Refaz a página e troca só no fim: quem está jogando não fica sem ela. Um pedido por vez. */
+const empacotarTelas = () => {
+  empacotando ??= (async () => {
+    // Duas pastas em rodízio: a que está no ar e a que está sendo feita.
+    const nova = join(pastaDaPorta, pastaDoPacote.endsWith('a') ? 'b' : 'a')
+    const processo = Bun.spawn(
+      [process.execPath, '--no-env-file', join(import.meta.dir, 'empacotar.ts'), nova],
+      { stdout: 'inherit', stderr: 'inherit' },
+    )
+    if ((await processo.exited) !== 0) return false
+    const partes = ['/estilo-do-app.css', '/pagina.css'].map(
+      (caminho) => gerado(caminho, nova)?.text() ?? '',
+    )
+    css = (await Promise.all(partes)).join('')
+    pastaDoPacote = nova
+    VERSAO = Date.now().toString(36)
+    return true
+  })().finally(() => {
+    empacotando = null
+  })
+  return empacotando
+}
+const [fontes, pronta] = await Promise.all([loadKidsBrowserFonts(), empacotarTelas()])
+if (!pronta) process.exit(1)
 const TIPOS: Record<string, string> = {
   '.js': 'text/javascript',
   '.css': 'text/css',
@@ -396,13 +423,13 @@ const TIPOS: Record<string, string> = {
   '.mp4': 'video/mp4',
   '.csv': 'text/csv',
 }
-const VERSAO = Date.now()
-const HTML = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="sz-session" content="${PERFIL}"><link rel="stylesheet" href="/estilo.css?v=${VERSAO}"><title>Bancada das bibliotecas</title></head><body><div id="root"></div><script type="module" src="/pagina.js?v=${VERSAO}"></script></body></html>`
+const pagina = () =>
+  `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="sz-session" content="${PERFIL}"><link rel="stylesheet" href="/estilo.css?v=${VERSAO}"><title>Bancada das bibliotecas</title></head><body><div id="root"></div><script type="module" src="/pagina.js?v=${VERSAO}"></script></body></html>`
 
 Bun.serve({
   port: porta,
   hostname: '127.0.0.1',
-  idleTimeout: 60,
+  idleTimeout: 240,
   async fetch(request) {
     const url = new URL(request.url)
     const chave = /sz_qa=([\w-]+)/.exec(request.headers.get('cookie') ?? '')?.[1] ?? 'comum'
@@ -413,6 +440,14 @@ Bun.serve({
     }
     try {
       if (url.pathname.startsWith('/api/bibliotecas')) return await api(request, url, sessao)
+      if (url.pathname === '/qa/recarregar') {
+        // Relê os manifestos do disco, depois de arrumar um texto. As tentativas abertas seguem na versão
+        // antiga. Com `?telas=1` refaz também a página (telas, tipos das etapas), em uns 30 segundos. O
+        // que o servidor confere (Core) pede outro servidor.
+        const telas = url.searchParams.has('telas') ? await empacotarTelas() : undefined
+        ;({ bibliotecas, avisos } = carregarAcervo())
+        return json({ bibliotecas: bibliotecas.length, avisos, telas })
+      }
       if (url.pathname === '/qa/bibliotecas')
         return json(
           bibliotecas.map((b) => ({
@@ -446,12 +481,12 @@ Bun.serve({
         })
       }
       if (url.pathname === '/estilo.css')
-        return new Response(fontes.css + css + (cssDoPacote ?? ''), {
+        return new Response(fontes.css + css, {
           headers: { 'content-type': 'text/css', ...GUARDA },
         })
-      const gerado = gerados.get(url.pathname)
-      if (gerado)
-        return new Response(gerado, {
+      const pronto = gerado(url.pathname)
+      if (pronto)
+        return new Response(pronto, {
           headers: {
             'content-type': TIPOS[extname(url.pathname)] ?? 'application/octet-stream',
             ...GUARDA,
@@ -476,13 +511,11 @@ Bun.serve({
           },
         })
       if (extname(url.pathname)) return new Response('', { status: 404 })
-      return new Response(HTML, { headers: { 'content-type': 'text/html' } })
+      return new Response(pagina(), { headers: { 'content-type': 'text/html' } })
     } catch (causa) {
       console.error(request.method, url.pathname, String(causa).slice(0, 600))
       return json({ error: { code: 'BANCADA', message: String(causa).slice(0, 300) } }, 500)
     }
   },
 })
-console.log(
-  `Bancada pronta: http://127.0.0.1:${porta} (${dirname(cssPath) ? bibliotecas.length : 0} bibliotecas)`,
-)
+console.log(`Bancada pronta: http://127.0.0.1:${porta} (${bibliotecas.length} bibliotecas)`)

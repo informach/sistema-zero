@@ -1,4 +1,7 @@
-import { ASSESSMENT_PLAN_DEFAULT } from '@sistemazero/core/activity-learning'
+import {
+  ASSESSMENT_PLAN_DEFAULT,
+  ASSESSMENT_PLAN_FINANCE_GOAL,
+} from '@sistemazero/core/activity-learning'
 import { ValidationError } from '@sistemazero/core/errors'
 import { and, eq, sql } from 'drizzle-orm'
 import { ActivityAssessmentPlanClosedError } from '../../../domain/activity-attempts/activity-assessment-plan.errors'
@@ -11,7 +14,7 @@ import { canonicalLearnerProfiles } from './canonical-learner-profile.schema'
 import type { Database } from './db'
 import { hasLearnerProfileErasureFence } from './learner-profile-erasure-state'
 import { withPrivateLearningStorage } from './private-learning-storage'
-import { realizadorAttempt } from './realizador-attempt'
+import { financeAttempt, realizadorAttempt } from './realizador-attempt'
 import { activityAssessmentPlans, activityAttempts } from './schema'
 
 const OPEN_STATES = ['created', 'in_progress', 'paused', 'ready_for_review']
@@ -71,6 +74,7 @@ export class DrizzleActivityAssessmentPlansRepository implements ActivityAssessm
             // A prova do Realizador (a família da revisão fixada): só ela aceita "sem meta" e a
             // escolha da calculadora.
             realizador: realizadorAttempt,
+            financas: financeAttempt,
           })
           .from(activityAttempts)
           .where(eq(activityAttempts.id, command.attemptId))
@@ -103,7 +107,12 @@ export class DrizzleActivityAssessmentPlansRepository implements ActivityAssessm
           goalMinutes:
             command.input.goalMinutes ??
             current?.goalMinutes ??
-            ASSESSMENT_PLAN_DEFAULT.goalMinutes,
+            // Quem ainda não escolheu: sem meta no Realizador, 25 em Educação financeira, 38 no resto.
+            (attempt.realizador
+              ? 0
+              : attempt.financas
+                ? ASSESSMENT_PLAN_FINANCE_GOAL
+                : ASSESSMENT_PLAN_DEFAULT.goalMinutes),
           // Gravar o nível mantém o `share_process` em sincronia (o processo é o nível "process").
           shareProcess:
             command.input.shareLevel !== undefined

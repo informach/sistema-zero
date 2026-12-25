@@ -106,7 +106,7 @@ test('a tentativa abre na abertura do simulado; Começar vai à questão 1 e Sai
   expect(screen.queryByRole('button', { name: 'Pausar' })).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: 'Começar' }))
   expect(await screen.findByText('Trecho 1 de 3 · Questão 1 de 15')).toBeTruthy()
-  fireEvent.click(screen.getByRole('button', { name: 'A: 542' }))
+  fireEvent.click(screen.getByRole('button', { name: 'C: 4' }))
   fireEvent.click(screen.getByRole('button', { name: 'Sair e continuar depois' }))
   await screen.findByText('Trecho 1 de 3 · Questão 1 de 15')
   for (let i = 0; i < 20 && !pushes.length; i++) await new Promise((ok) => setTimeout(ok, 5))

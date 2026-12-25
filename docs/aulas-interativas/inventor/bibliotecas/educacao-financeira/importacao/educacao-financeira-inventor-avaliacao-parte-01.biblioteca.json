@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-inventor-avaliacao",
     "title": "Educação financeira • Inventor • Revisão final",
     "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Simulado de Educação Financeira",
+      "invitation": "Mostre o que você já sabe e veja o que vale treinar de novo.",
+      "label": "Educação financeira · simulado"
+    }
   },
   "activities": [
     {
@@ -49,7 +54,7 @@
         "criteria": [
           {
             "key": "criterio-1",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "statement": "Troco com entrega",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -57,7 +62,7 @@
           },
           {
             "key": "criterio-2",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 2.",
+            "statement": "Desconto em porcentagem",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -65,7 +70,7 @@
           },
           {
             "key": "criterio-3",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 3.",
+            "statement": "O que já saiu do caixa",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -73,7 +78,7 @@
           },
           {
             "key": "criterio-4",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 4.",
+            "statement": "Aumento em porcentagem",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -81,7 +86,7 @@
           },
           {
             "key": "criterio-5",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 5.",
+            "statement": "Compra no cartão entra no orçamento",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -89,7 +94,7 @@
           },
           {
             "key": "criterio-6",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 6.",
+            "statement": "Juros simples",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -97,7 +102,7 @@
           },
           {
             "key": "criterio-7",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 7.",
+            "statement": "Meta com depósitos",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -105,7 +110,7 @@
           },
           {
             "key": "criterio-8",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 8.",
+            "statement": "Rendimento e inflação no mesmo período",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -113,7 +118,7 @@
           },
           {
             "key": "criterio-9",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 9.",
+            "statement": "Juros compostos",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -121,7 +126,7 @@
           },
           {
             "key": "criterio-10",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 10.",
+            "statement": "Quanto custa a mais a prazo",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -129,7 +134,7 @@
           },
           {
             "key": "criterio-11",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 11.",
+            "statement": "Quem deve a quem",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -137,7 +142,7 @@
           },
           {
             "key": "criterio-12",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 12.",
+            "statement": "Título que acompanha a inflação",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -145,7 +150,7 @@
           },
           {
             "key": "criterio-13",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 13.",
+            "statement": "Carência e vencimento",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -153,7 +158,7 @@
           },
           {
             "key": "criterio-14",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 14.",
+            "statement": "Risco de crédito",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -161,7 +166,7 @@
           },
           {
             "key": "criterio-15",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 15.",
+            "statement": "Taxa que muda",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -169,7 +174,7 @@
           },
           {
             "key": "criterio-16",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 16.",
+            "statement": "Debênture",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -177,7 +182,7 @@
           },
           {
             "key": "criterio-17",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 17.",
+            "statement": "Aniversário da poupança",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -185,7 +190,7 @@
           },
           {
             "key": "criterio-18",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 18.",
+            "statement": "Selic e parcela fixa",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -193,7 +198,7 @@
           },
           {
             "key": "criterio-19",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 19.",
+            "statement": "Ação e dividendo",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -201,7 +206,7 @@
           },
           {
             "key": "criterio-20",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 20.",
+            "statement": "Fundo imobiliário",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -299,30 +304,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma compra no crédito aparece para pagar na próxima fatura. Como registrá-la no orçamento?",
+                    "prompt": "Na feira da escola, um kit custa R$ 60 e a entrega custa R$ 6. A equipe tem R$ 76. Quanto sobra depois da compra?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Como se fosse renda nova."
+                          "label": "R$ 6"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Só quando o limite do cartão acabar."
+                          "label": "R$ 22"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Como compromisso com a data e o valor da fatura."
+                          "label": "R$ 10"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Só depois de pagar juros."
+                          "label": "R$ 16"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "No orçamento da loja, sem registrar o do comprador."
+                          "label": "R$ 66"
                         },
                         {
                           "id": "blank",
@@ -332,13 +337,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
+                      "explanation": "O kit com a entrega custa 60 + 6 = R$ 66. Sobram 76 − 66 = R$ 10.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
-                        "opcao-2": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
-                        "opcao-3": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
-                        "opcao-4": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
-                        "opcao-5": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
+                        "opcao-1": "R$ 6 é só o preço da entrega.",
+                        "opcao-2": "Você tirou o kit e somou a entrega. A entrega também é gasto.",
+                        "opcao-3": "O kit com a entrega custa 60 + 6 = R$ 66. Sobram 76 − 66 = R$ 10.",
+                        "opcao-4": "Você tirou só o kit. Faltou a entrega de R$ 6.",
+                        "opcao-5": "Esse é o total da compra. Falta tirar dos R$ 76.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -348,7 +353,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-1:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-1:peso-3:missao-26",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q01"
@@ -362,30 +367,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa compara seu rendimento com a inflação. Qual comparação faz sentido?",
+                    "prompt": "Uma conta de R$ 250 tem 10% de desconto para quem paga hoje. Quanto se paga hoje?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Comparar somente os nomes dos produtos."
+                          "label": "R$ 275"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Usar apenas o rendimento anunciado antes dos custos."
+                          "label": "R$ 240"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Usar o rendimento líquido e a inflação do mesmo período."
+                          "label": "R$ 225"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Comparar qualquer taxa anual com a inflação de um dia."
+                          "label": "R$ 25"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Somar a inflação ao saldo final como se fosse depósito."
+                          "label": "R$ 200"
                         },
                         {
                           "id": "blank",
@@ -395,13 +400,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
+                      "explanation": "10% de R$ 250 são R$ 25. Com o desconto, 250 − 25 = R$ 225.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
-                        "opcao-2": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
-                        "opcao-3": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
-                        "opcao-4": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
-                        "opcao-5": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
+                        "opcao-1": "Você somou os R$ 25. Desconto diminui o preço.",
+                        "opcao-2": "Você tirou R$ 10. Mas 10% de R$ 250 são R$ 25.",
+                        "opcao-3": "10% de R$ 250 são R$ 25. Com o desconto, 250 − 25 = R$ 225.",
+                        "opcao-4": "R$ 25 é o desconto. Falta tirar dos R$ 250.",
+                        "opcao-5": "Aqui saíram R$ 50, que são 20% de R$ 250.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -411,7 +416,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-2:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-2:peso-3:missao-08",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q02"
@@ -425,30 +430,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. A equipe recebeu 250 reais. Dos 90 reais previstos para materiais, metade foi paga agora. Quanto ainda está em caixa antes dos próximos pagamentos?",
+                    "prompt": "Na feira da escola, a equipe recebeu R$ 250. Os materiais custam R$ 90, e metade já foi paga. Quanto há no caixa agora?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 205,00"
+                          "label": "R$ 205"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 250,00"
+                          "label": "R$ 250"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 295,00"
+                          "label": "R$ 295"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 45,00"
+                          "label": "R$ 160"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 160,00"
+                          "label": "R$ 45"
                         },
                         {
                           "id": "blank",
@@ -458,13 +463,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "O caixa só registra o que já saiu: R$ 250,00 menos R$ 45,00.",
+                      "explanation": "Metade de R$ 90 são R$ 45. No caixa há 250 − 45 = R$ 205. A outra metade ainda vai sair.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O caixa só registra o que já saiu: R$ 250,00 menos R$ 45,00.",
-                        "opcao-2": "O caixa só registra o que já saiu: R$ 250,00 menos R$ 45,00.",
-                        "opcao-3": "O caixa só registra o que já saiu: R$ 250,00 menos R$ 45,00.",
-                        "opcao-4": "O caixa só registra o que já saiu: R$ 250,00 menos R$ 45,00.",
-                        "opcao-5": "O caixa só registra o que já saiu: R$ 250,00 menos R$ 45,00.",
+                        "opcao-1": "Metade de R$ 90 são R$ 45. No caixa há 250 − 45 = R$ 205. A outra metade ainda vai sair.",
+                        "opcao-2": "Esse era o dinheiro antes do pagamento. Metade dos materiais já foi paga.",
+                        "opcao-3": "Você somou os R$ 45. Pagamento tira dinheiro do caixa.",
+                        "opcao-4": "Você tirou os R$ 90 inteiros. Só metade já saiu do caixa.",
+                        "opcao-5": "R$ 45 é o que já foi pago. Falta tirar dos R$ 250.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -474,7 +479,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-3:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-3:peso-3:missao-04",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q03"
@@ -488,30 +493,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Um fornecedor pede 60 reais à vista. Outro cobra 3 parcelas de 22 reais, sem taxa além das parcelas. Quanto custa a oferta parcelada no total?",
+                    "prompt": "Uma cesta de frutas custava R$ 60 e passou a custar R$ 66. De quanto por cento foi o aumento?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 60,00"
+                          "label": "5%"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 66,00"
+                          "label": "10%"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 62,00"
+                          "label": "9%"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 22,00"
+                          "label": "6%"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 63,00"
+                          "label": "110%"
                         },
                         {
                           "id": "blank",
@@ -521,13 +526,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "Multiplique cada parcela de R$ 22,00 por 3.",
+                      "explanation": "O preço subiu 66 − 60 = R$ 6. Como 10% de R$ 60 são R$ 6, o aumento foi de 10%.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Multiplique cada parcela de R$ 22,00 por 3.",
-                        "opcao-2": "Multiplique cada parcela de R$ 22,00 por 3.",
-                        "opcao-3": "Multiplique cada parcela de R$ 22,00 por 3.",
-                        "opcao-4": "Multiplique cada parcela de R$ 22,00 por 3.",
-                        "opcao-5": "Multiplique cada parcela de R$ 22,00 por 3.",
+                        "opcao-1": "5% de R$ 60 são só R$ 3. O preço subiu R$ 6.",
+                        "opcao-2": "O preço subiu 66 − 60 = R$ 6. Como 10% de R$ 60 são R$ 6, o aumento foi de 10%.",
+                        "opcao-3": "Você comparou os R$ 6 com o preço novo. O aumento se compara com o preço antigo, de R$ 60.",
+                        "opcao-4": "O preço subiu R$ 6, não 6%. Compare esses R$ 6 com os R$ 60 de antes.",
+                        "opcao-5": "O preço novo é 110% do antigo. O aumento é só a parte que passou de 100%.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -537,7 +542,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-4:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-4:peso-3:missao-08",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q04"
@@ -551,30 +556,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Uma cesta que custava 60 reais passou a custar 66 reais. Qual foi o aumento percentual dessa cesta?",
+                    "prompt": "Em março, Júlio comprou um tênis no cartão de crédito. A fatura vence em abril. Quando essa compra entra no orçamento dele?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "15%"
+                          "label": "Nunca, porque quem paga é o banco."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "9%"
+                          "label": "Só quando o limite do cartão acabar."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "5%"
+                          "label": "Só no mês em que a fatura for paga."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "20%"
+                          "label": "Só se ele pagar a fatura com atraso."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "10%"
+                          "label": "Já em março, com o valor e a data da fatura."
                         },
                         {
                           "id": "blank",
@@ -584,13 +589,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "A diferença é 6 reais. Compare a diferença com o preço inicial, de 60 reais.",
+                      "explanation": "A compra foi feita em março, e a conta chega em abril. Anotar logo separa o dinheiro da fatura e evita gastar duas vezes o mesmo valor.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A diferença é 6 reais. Compare a diferença com o preço inicial, de 60 reais.",
-                        "opcao-2": "A diferença é 6 reais. Compare a diferença com o preço inicial, de 60 reais.",
-                        "opcao-3": "A diferença é 6 reais. Compare a diferença com o preço inicial, de 60 reais.",
-                        "opcao-4": "A diferença é 6 reais. Compare a diferença com o preço inicial, de 60 reais.",
-                        "opcao-5": "A diferença é 6 reais. Compare a diferença com o preço inicial, de 60 reais.",
+                        "opcao-1": "O banco paga a loja, e depois Júlio paga o banco, na fatura.",
+                        "opcao-2": "O limite é quanto o banco deixa gastar. Ele não é dinheiro de Júlio.",
+                        "opcao-3": "Se deixar para abril, Júlio pode gastar em março um dinheiro que já tem dono.",
+                        "opcao-4": "O atraso traz juros. Mas a compra conta mesmo com a fatura em dia.",
+                        "opcao-5": "A compra foi feita em março, e a conta chega em abril. Anotar logo separa o dinheiro da fatura e evita gastar duas vezes o mesmo valor.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -600,7 +605,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-5:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-5:peso-3:missao-04",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q05"
@@ -614,30 +619,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Uma simulação aplica juros simples de 10% por período a 250 reais durante 3 períodos. Qual é só o total de juros?",
+                    "prompt": "Helena aplicou R$ 250 a juros simples de 10% ao ano. Quanto ela ganha só de juros em 3 anos?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 0,00"
+                          "label": "R$ 30"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 25,00"
+                          "label": "R$ 25"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 50,00"
+                          "label": "R$ 325"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 325,00"
+                          "label": "R$ 82,75"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 75,00"
+                          "label": "R$ 75"
                         },
                         {
                           "id": "blank",
@@ -647,13 +652,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "Cada período rende R$ 25,00 sobre o capital inicial. Multiplique por 3.",
+                      "explanation": "10% de R$ 250 são R$ 25 por ano. Em 3 anos, são 3 × 25 = R$ 75.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Cada período rende R$ 25,00 sobre o capital inicial. Multiplique por 3.",
-                        "opcao-2": "Cada período rende R$ 25,00 sobre o capital inicial. Multiplique por 3.",
-                        "opcao-3": "Cada período rende R$ 25,00 sobre o capital inicial. Multiplique por 3.",
-                        "opcao-4": "Cada período rende R$ 25,00 sobre o capital inicial. Multiplique por 3.",
-                        "opcao-5": "Cada período rende R$ 25,00 sobre o capital inicial. Multiplique por 3.",
+                        "opcao-1": "Você fez 3 × 10. Mas 10% de R$ 250 são R$ 25 por ano, não R$ 10.",
+                        "opcao-2": "R$ 25 são os juros de um ano. São 3 anos.",
+                        "opcao-3": "Esse é o saldo no fim. A pergunta pede só os juros.",
+                        "opcao-4": "Essa é a conta dos juros compostos. Nos juros simples, os 10% são sempre sobre os R$ 250.",
+                        "opcao-5": "10% de R$ 250 são R$ 25 por ano. Em 3 anos, são 3 × 25 = R$ 75.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -663,7 +668,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-6:peso-4",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-6:peso-4:missao-09",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q06"
@@ -677,30 +682,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Num modelo sem taxas ou aportes, 250 reais rendem 10% de juros compostos por rodada. Qual é o saldo após duas rodadas?",
+                    "prompt": "A equipe quer juntar R$ 250 para a feira. Já tem R$ 90 e vai guardar R$ 60 por mês, durante 3 meses. No fim, quanto vai passar da meta?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 327,50"
+                          "label": "R$ 270"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 250,00"
+                          "label": "R$ 180"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 302,50"
+                          "label": "R$ 20"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 300,00"
+                          "label": "R$ 90"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 275,00"
+                          "label": "R$ 160"
                         },
                         {
                           "id": "blank",
@@ -710,13 +715,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "Na primeira rodada, o saldo chega a R$ 275,00. Na segunda, aplique 10% sobre esse novo saldo.",
+                      "explanation": "Os três depósitos somam 3 × 60 = R$ 180. Com os R$ 90 do começo, são R$ 270. Passa da meta em 270 − 250 = R$ 20.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Na primeira rodada, o saldo chega a R$ 275,00. Na segunda, aplique 10% sobre esse novo saldo.",
-                        "opcao-2": "Na primeira rodada, o saldo chega a R$ 275,00. Na segunda, aplique 10% sobre esse novo saldo.",
-                        "opcao-3": "Na primeira rodada, o saldo chega a R$ 275,00. Na segunda, aplique 10% sobre esse novo saldo.",
-                        "opcao-4": "Na primeira rodada, o saldo chega a R$ 275,00. Na segunda, aplique 10% sobre esse novo saldo.",
-                        "opcao-5": "Na primeira rodada, o saldo chega a R$ 275,00. Na segunda, aplique 10% sobre esse novo saldo.",
+                        "opcao-1": "Esse é o total guardado. A pergunta pede só o que passa dos R$ 250.",
+                        "opcao-2": "R$ 180 são os três depósitos. Faltou somar os R$ 90 que já havia.",
+                        "opcao-3": "Os três depósitos somam 3 × 60 = R$ 180. Com os R$ 90 do começo, são R$ 270. Passa da meta em 270 − 250 = R$ 20.",
+                        "opcao-4": "R$ 90 é o que a equipe já tinha no começo.",
+                        "opcao-5": "R$ 160 é o que falta no começo: 250 − 90.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -726,7 +731,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-7:peso-4",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-7:peso-4:missao-06",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q07"
@@ -740,30 +745,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. O kit custa 60 reais e a entrega custa mais 6. O orçamento é de 76 reais. Quanto sobra?",
+                    "prompt": "Em um ano, o dinheiro de Helena rendeu 6%, já sem o imposto. No mesmo ano, os preços subiram 8%. O que mudou para ela?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 6,00"
+                          "label": "Tem mais reais e compra mais."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 66,00"
+                          "label": "Tem os mesmos reais e compra menos."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 16,00"
+                          "label": "Tem menos reais e compra menos."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 10,00"
+                          "label": "Tem mais reais, mas compra menos."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 60,00"
+                          "label": "Tem menos reais, mas compra mais."
                         },
                         {
                           "id": "blank",
@@ -773,13 +778,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "Some kit e entrega: R$ 66,00. Depois tire esse valor do orçamento.",
+                      "explanation": "Quem tinha R$ 100 ficou com R$ 106. Mas o que custava R$ 100 passou a custar R$ 108. O dinheiro cresceu menos que os preços.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Some kit e entrega: R$ 66,00. Depois tire esse valor do orçamento.",
-                        "opcao-2": "Some kit e entrega: R$ 66,00. Depois tire esse valor do orçamento.",
-                        "opcao-3": "Some kit e entrega: R$ 66,00. Depois tire esse valor do orçamento.",
-                        "opcao-4": "Some kit e entrega: R$ 66,00. Depois tire esse valor do orçamento.",
-                        "opcao-5": "Some kit e entrega: R$ 66,00. Depois tire esse valor do orçamento.",
+                        "opcao-1": "Ela tem mais reais. Mas os preços subiram mais que o dinheiro dela.",
+                        "opcao-2": "Ela compra menos, sim. Mas o dinheiro rendeu 6% e não ficou igual.",
+                        "opcao-3": "O dinheiro rendeu 6%. Em reais, ela tem mais que antes.",
+                        "opcao-4": "Quem tinha R$ 100 ficou com R$ 106. Mas o que custava R$ 100 passou a custar R$ 108. O dinheiro cresceu menos que os preços.",
+                        "opcao-5": "É o contrário: os reais aumentaram, e os preços subiram ainda mais.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -789,7 +794,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-8:peso-4",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-8:peso-4:missao-12",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q08"
@@ -803,30 +808,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. A equipe já separou 90 reais para uma meta de 250 reais. Vai guardar mais 60 reais por mês durante 3 meses. Qual será a diferença entre o total guardado e a meta? Responda com o valor positivo.",
+                    "prompt": "Júlio aplicou R$ 250 a juros compostos de 10% ao ano. Qual é o saldo depois de 2 anos?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 250,00"
+                          "label": "R$ 300"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 60,00"
+                          "label": "R$ 270"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 0,00"
+                          "label": "R$ 52,50"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 20,00"
+                          "label": "R$ 302,50"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 90,00"
+                          "label": "R$ 275"
                         },
                         {
                           "id": "blank",
@@ -836,13 +841,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "O total guardado será R$ 270,00. Compare com a meta de R$ 250,00.",
+                      "explanation": "No primeiro ano, 250 + 25 = R$ 275. No segundo, 10% de R$ 275 são R$ 27,50. O saldo chega a R$ 302,50.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O total guardado será R$ 270,00. Compare com a meta de R$ 250,00.",
-                        "opcao-2": "O total guardado será R$ 270,00. Compare com a meta de R$ 250,00.",
-                        "opcao-3": "O total guardado será R$ 270,00. Compare com a meta de R$ 250,00.",
-                        "opcao-4": "O total guardado será R$ 270,00. Compare com a meta de R$ 250,00.",
-                        "opcao-5": "O total guardado será R$ 270,00. Compare com a meta de R$ 250,00.",
+                        "opcao-1": "Essa é a conta dos juros simples. No segundo ano, os 10% são sobre R$ 275.",
+                        "opcao-2": "Você somou R$ 10 por ano. A taxa é de 10%, e 10% de R$ 250 são R$ 25.",
+                        "opcao-3": "Esses são só os juros. O saldo inclui os R$ 250 aplicados.",
+                        "opcao-4": "No primeiro ano, 250 + 25 = R$ 275. No segundo, 10% de R$ 275 são R$ 27,50. O saldo chega a R$ 302,50.",
+                        "opcao-5": "Esse é o saldo depois de um ano. Falta o segundo.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -852,7 +857,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-9:peso-5",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-9:peso-5:missao-10",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q09"
@@ -866,30 +871,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Um pagamento de 250 reais pode ser feito hoje com redução de 10%. Qual é o valor a pagar?",
+                    "prompt": "À vista, um jogo custa R$ 200. A prazo, são R$ 50 de entrada e 3 parcelas de R$ 60. Quanto por cento a mais custa a prazo?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 225,00"
+                          "label": "15%"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 250,00"
+                          "label": "13%"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 25,00"
+                          "label": "25%"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 275,00"
+                          "label": "30%"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 200,00"
+                          "label": "115%"
                         },
                         {
                           "id": "blank",
@@ -899,13 +904,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "A redução é de R$ 25,00. Subtraia do preço original.",
+                      "explanation": "A prazo, são 50 + 3 × 60 = R$ 230, ou R$ 30 a mais. 10% de R$ 200 são R$ 20, e 5% são R$ 10. Juntos, 15%.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A redução é de R$ 25,00. Subtraia do preço original.",
-                        "opcao-2": "A redução é de R$ 25,00. Subtraia do preço original.",
-                        "opcao-3": "A redução é de R$ 25,00. Subtraia do preço original.",
-                        "opcao-4": "A redução é de R$ 25,00. Subtraia do preço original.",
-                        "opcao-5": "A redução é de R$ 25,00. Subtraia do preço original.",
+                        "opcao-1": "A prazo, são 50 + 3 × 60 = R$ 230, ou R$ 30 a mais. 10% de R$ 200 são R$ 20, e 5% são R$ 10. Juntos, 15%.",
+                        "opcao-2": "Você comparou os R$ 30 a mais com o total a prazo. A comparação é com o preço à vista.",
+                        "opcao-3": "R$ 50 são 25% de R$ 200. Mas R$ 50 é a entrada, não a diferença.",
+                        "opcao-4": "São R$ 30 a mais, não 30%. Compare os R$ 30 com os R$ 200 à vista.",
+                        "opcao-5": "O total a prazo é 115% do preço à vista. A pergunta pede só a parte a mais.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -915,7 +920,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-10:peso-5",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-10:peso-5:missao-11",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q10"
@@ -929,30 +934,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma aplicação promete pagar 90% de uma taxa que mudará no futuro. O que o contrato já permite saber?",
+                    "prompt": "O aplicativo do Banco Sol vende um CDB feito pelo Banco Lua. Quem tem de devolver o dinheiro a quem comprou?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Que a taxa nunca cairá."
+                          "label": "O governo federal."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Que o rendimento será de 90% do dinheiro aplicado."
+                          "label": "Os dois bancos, metade cada um."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Que não existe risco de crédito."
+                          "label": "A bolsa de valores."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O valor final exato em reais."
+                          "label": "O Banco Sol."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A regra de cálculo, que será aplicada à taxa do período."
+                          "label": "O Banco Lua."
                         },
                         {
                           "id": "blank",
@@ -962,13 +967,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "O percentual da referência é conhecido. O valor futuro da referência ainda pode mudar.",
+                      "explanation": "Quem faz o CDB pega o dinheiro emprestado e tem de devolver. Aqui, foi o Banco Lua.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O percentual da referência é conhecido. O valor futuro da referência ainda pode mudar.",
-                        "opcao-2": "O percentual da referência é conhecido. O valor futuro da referência ainda pode mudar.",
-                        "opcao-3": "O percentual da referência é conhecido. O valor futuro da referência ainda pode mudar.",
-                        "opcao-4": "O percentual da referência é conhecido. O valor futuro da referência ainda pode mudar.",
-                        "opcao-5": "O percentual da referência é conhecido. O valor futuro da referência ainda pode mudar.",
+                        "opcao-1": "O governo deve nos títulos do Tesouro. CDB é dívida de banco.",
+                        "opcao-2": "Vender não divide a dívida. Ela é toda de quem fez o CDB.",
+                        "opcao-3": "A bolsa é o lugar onde se compram e vendem ações. Ela não fez esse CDB.",
+                        "opcao-4": "O Banco Sol só vendeu, como uma loja. Quem pegou o dinheiro emprestado foi outro banco.",
+                        "opcao-5": "Quem faz o CDB pega o dinheiro emprestado e tem de devolver. Aqui, foi o Banco Lua.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -978,7 +983,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-11:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-11:peso-3:missao-20",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q11"
@@ -992,30 +997,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O pagamento vence em uma semana. Um título só pode ser vendido depois de um mês. Qual condição deve entrar na decisão?",
+                    "prompt": "Júlio quer um título público que acompanhe a alta dos preços e ainda pague uma taxa combinada. Qual combina com ele?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O vencimento da despesa muda quando se compra o título."
+                          "label": "Tesouro Prefixado"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O nome do emissor substitui a data de acesso."
+                          "label": "Uma LCI"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A existência de inflação elimina a diferença de prazo."
+                          "label": "Um CDB"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A taxa mais alta antecipa a data de venda."
+                          "label": "Tesouro Selic"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O dinheiro precisa estar disponível até a data de pagar a despesa."
+                          "label": "Tesouro IPCA+"
                         },
                         {
                           "id": "blank",
@@ -1025,13 +1030,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
+                      "explanation": "O IPCA mede a alta dos preços. O Tesouro IPCA+ paga essa alta e mais uma taxa combinada no começo.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
-                        "opcao-2": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
-                        "opcao-3": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
-                        "opcao-4": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
-                        "opcao-5": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
+                        "opcao-1": "No Prefixado, a taxa inteira é combinada no começo. Ela não acompanha os preços.",
+                        "opcao-2": "Quem compra uma LCI empresta a um banco. Ela não é título público.",
+                        "opcao-3": "Quem compra um CDB empresta a um banco. Ele não é título público.",
+                        "opcao-4": "O Tesouro Selic acompanha a taxa básica de juros, não os preços.",
+                        "opcao-5": "O IPCA mede a alta dos preços. O Tesouro IPCA+ paga essa alta e mais uma taxa combinada no começo.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1041,7 +1046,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-12:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-12:peso-3:missao-30",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q12"
@@ -1055,30 +1060,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O aplicativo do Banco Sol oferece um CDB emitido pelo Banco Lua. Quem assume a dívida com quem investiu?",
+                    "prompt": "Um investimento tem carência de 90 dias e vence em um ano. Depois da carência, dá para resgatar em qualquer dia. Quando é possível fazer o primeiro resgate?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O Banco Lua."
+                          "label": "Depois de completar 90 dias."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O governo federal."
+                          "label": "Depois de um ano e 90 dias."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Os dois em partes iguais."
+                          "label": "Depois de 30 dias."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A bolsa de valores."
+                          "label": "Só depois de um ano."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O Banco Sol."
+                          "label": "No dia da aplicação."
                         },
                         {
                           "id": "blank",
@@ -1088,13 +1093,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "O nome do emissor identifica quem tomou o empréstimo. A vitrine do aplicativo pode ser de outro banco.",
+                      "explanation": "Carência é o tempo em que o dinheiro fica preso. Passados os 90 dias, o resgate fica livre até o vencimento.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O nome do emissor identifica quem tomou o empréstimo. A vitrine do aplicativo pode ser de outro banco.",
-                        "opcao-2": "O nome do emissor identifica quem tomou o empréstimo. A vitrine do aplicativo pode ser de outro banco.",
-                        "opcao-3": "O nome do emissor identifica quem tomou o empréstimo. A vitrine do aplicativo pode ser de outro banco.",
-                        "opcao-4": "O nome do emissor identifica quem tomou o empréstimo. A vitrine do aplicativo pode ser de outro banco.",
-                        "opcao-5": "O nome do emissor identifica quem tomou o empréstimo. A vitrine do aplicativo pode ser de outro banco.",
+                        "opcao-1": "Carência é o tempo em que o dinheiro fica preso. Passados os 90 dias, o resgate fica livre até o vencimento.",
+                        "opcao-2": "Os dois prazos não se somam. A carência corre dentro do ano.",
+                        "opcao-3": "Com 30 dias, ainda faltam 60 para a carência acabar.",
+                        "opcao-4": "Um ano é o vencimento, o fim do contrato. Aqui o resgate pode vir antes.",
+                        "opcao-5": "Carência é tempo de espera. Nesse dia, ela está só começando.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1104,7 +1109,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-13:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-13:peso-3:missao-44",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q13"
@@ -1118,30 +1123,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma corretora oferece uma debênture de uma empresa. Quem é o devedor?",
+                    "prompt": "Uma empresa pegou dinheiro emprestado com Helena. No dia combinado, a empresa ficou sem dinheiro para pagar. Que risco apareceu?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O administrador do índice de ações."
+                          "label": "O risco de câmbio."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A empresa emissora da debênture."
+                          "label": "O risco de crédito."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A corretora em qualquer situação."
+                          "label": "O risco de liquidez."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Quem comprou o papel."
+                          "label": "O risco de mercado."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O Banco Central."
+                          "label": "O risco de inflação."
                         },
                         {
                           "id": "blank",
@@ -1151,13 +1156,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
+                      "explanation": "Risco de crédito é a chance de quem deve não pagar. Ele existe mesmo com a data e o valor combinados.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
-                        "opcao-2": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
-                        "opcao-3": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
-                        "opcao-4": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
-                        "opcao-5": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
+                        "opcao-1": "Câmbio é a troca de moedas, como real por dólar. Aqui não há outra moeda.",
+                        "opcao-2": "Risco de crédito é a chance de quem deve não pagar. Ele existe mesmo com a data e o valor combinados.",
+                        "opcao-3": "Liquidez é a facilidade de vender o investimento e pegar o dinheiro. Aqui, quem deve não pagou.",
+                        "opcao-4": "Esse é o risco de o preço mudar antes do fim do prazo. Aqui, o problema foi o pagamento.",
+                        "opcao-5": "Esse é o risco de o dinheiro voltar comprando menos. Aqui, ele nem voltou.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1167,7 +1172,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-14:peso-4",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-14:peso-4:missao-16",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q14"
@@ -1181,30 +1186,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma debênture é oferecida no aplicativo de um banco. Que conclusão sobre o FGC é correta?",
+                    "prompt": "Um CDB paga 90% do CDI, uma taxa que muda com o tempo. O que já se sabe no dia da aplicação?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A maior taxa garante cobertura maior."
+                          "label": "Que o dinheiro vai crescer 90%."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A venda pelo banco não torna a debênture elegível à garantia ordinária."
+                          "label": "A regra da conta, que é 90% do CDI."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A garantia cobre qualquer perda na revenda."
+                          "label": "Que ele vai render mais que a inflação."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Toda dívida de empresa é um depósito bancário."
+                          "label": "Que o CDI não vai cair."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Tudo que aparece no aplicativo recebe cobertura."
+                          "label": "O valor em reais no fim do prazo."
                         },
                         {
                           "id": "blank",
@@ -1214,13 +1219,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
+                      "explanation": "A regra já está combinada, mas o número depende do CDI. Se o CDI for de 10% no ano, por exemplo, o CDB rende 9%.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
-                        "opcao-2": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
-                        "opcao-3": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
-                        "opcao-4": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
-                        "opcao-5": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
+                        "opcao-1": "São 90% do CDI, não 90% do dinheiro. Com o CDI a 10%, o ganho é de 9%.",
+                        "opcao-2": "A regra já está combinada, mas o número depende do CDI. Se o CDI for de 10% no ano, por exemplo, o CDB rende 9%.",
+                        "opcao-3": "A inflação também muda. No começo, ninguém sabe qual das duas vai ser maior.",
+                        "opcao-4": "O CDI pode subir ou cair. O contrato não promete isso.",
+                        "opcao-5": "O CDI ainda vai mudar. Sem ele, não dá para saber o valor no fim.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1230,7 +1235,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-15:peso-4",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-15:peso-4:missao-17",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q15"
@@ -1244,30 +1249,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Houve retirada da poupança antes do aniversário do depósito. Que informação ajuda a entender o próximo crédito de rendimento?",
+                    "prompt": "O aplicativo de um banco vende uma debênture de uma fábrica. Quem deve o dinheiro? O FGC protege?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A regra de aniversário e o menor saldo do período."
+                          "label": "A fábrica deve, e o FGC não protege."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A marca do cartão da conta."
+                          "label": "A fábrica deve, e o FGC protege."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A data da próxima fatura do cartão."
+                          "label": "Ninguém deve, pois quem compra vira sócio."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O rendimento passado do Ibovespa."
+                          "label": "O banco deve, e o FGC protege."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O preço atual de uma ação."
+                          "label": "O banco deve, e o FGC não protege."
                         },
                         {
                           "id": "blank",
@@ -1277,13 +1282,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
+                      "explanation": "Debênture é um empréstimo a uma empresa. Aqui, quem deve é a fábrica. O FGC cobre produtos de banco, como CDB, LCI e poupança.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
-                        "opcao-2": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
-                        "opcao-3": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
-                        "opcao-4": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
-                        "opcao-5": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
+                        "opcao-1": "Debênture é um empréstimo a uma empresa. Aqui, quem deve é a fábrica. O FGC cobre produtos de banco, como CDB, LCI e poupança.",
+                        "opcao-2": "Quem deve é mesmo a fábrica. Mas a venda no aplicativo do banco não dá a proteção do FGC.",
+                        "opcao-3": "Vira sócio quem compra ação. Quem compra debênture empresta, e a fábrica tem de pagar.",
+                        "opcao-4": "O banco só vendeu. A dívida é da fábrica, e o FGC não protege debênture.",
+                        "opcao-5": "O FGC não protege mesmo. Mas quem pegou o dinheiro emprestado foi a fábrica.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1293,7 +1298,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-16:peso-4",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-16:peso-4:missao-21",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q16"
@@ -1307,30 +1312,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma empresa emitiu um título de dívida e ficou sem caixa para pagar na data combinada. Qual risco apareceu?",
+                    "prompt": "Helena depositou R$ 1.000 na poupança no dia 10. No dia 4 do mês seguinte, tirou R$ 400. No dia 10, o rendimento entra sobre qual valor?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O de receber tudo antes do prazo."
+                          "label": "R$ 400, o valor que saiu."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O de o índice de preços deixar de existir."
+                          "label": "R$ 0, pois houve um saque."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O de crédito, ligado à capacidade de pagar."
+                          "label": "R$ 600, o menor saldo do mês."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O de perder a senha do aplicativo."
+                          "label": "R$ 1.000, o maior saldo do mês."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O de o dinheiro mudar de moeda."
+                          "label": "R$ 800, a média dos dois saldos."
                         },
                         {
                           "id": "blank",
@@ -1340,13 +1345,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "Mesmo com data e valor combinados, o emissor pode atrasar ou deixar de pagar.",
+                      "explanation": "Só rende o dinheiro que ficou o mês todo. Depois do saque, restaram 1.000 − 400 = R$ 600.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Mesmo com data e valor combinados, o emissor pode atrasar ou deixar de pagar.",
-                        "opcao-2": "Mesmo com data e valor combinados, o emissor pode atrasar ou deixar de pagar.",
-                        "opcao-3": "Mesmo com data e valor combinados, o emissor pode atrasar ou deixar de pagar.",
-                        "opcao-4": "Mesmo com data e valor combinados, o emissor pode atrasar ou deixar de pagar.",
-                        "opcao-5": "Mesmo com data e valor combinados, o emissor pode atrasar ou deixar de pagar.",
+                        "opcao-1": "Esses R$ 400 já não estão na conta. Rende o que ficou.",
+                        "opcao-2": "O saque só tira o rendimento da parte que saiu. O resto ficou o mês inteiro.",
+                        "opcao-3": "Só rende o dinheiro que ficou o mês todo. Depois do saque, restaram 1.000 − 400 = R$ 600.",
+                        "opcao-4": "Os R$ 400 saíram antes do dia 10. Eles não completaram o mês.",
+                        "opcao-5": "A poupança não faz média. Ela usa o menor saldo do mês.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1356,7 +1361,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-17:peso-5",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-17:peso-5:missao-29",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q17"
@@ -1370,30 +1375,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um depósito tem carência de 90 dias e vencimento em um ano. O contrato permite resgate diário depois da carência. Quando é possível pedir o primeiro resgate?",
+                    "prompt": "O Copom baixou a meta da Selic. Júlio tem um empréstimo com parcela fixa de R$ 120. Quanto ele paga no mês seguinte?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Somente após um ano."
+                          "label": "Nada, até a próxima reunião do Copom."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A partir do segundo dia."
+                          "label": "Mais de R$ 120, para o banco não perder."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "No dia do depósito."
+                          "label": "Menos de R$ 120, pois a Selic caiu."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Depois de completar os 90 dias."
+                          "label": "R$ 120, como está no contrato."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Apenas depois de receber juros duas vezes."
+                          "label": "O valor que o Copom decidir."
                         },
                         {
                           "id": "blank",
@@ -1403,13 +1408,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "Carência é o tempo de espera para poder resgatar. O vencimento marca o fim do contrato.",
+                      "explanation": "O Copom decide a meta da Selic, que influencia os juros dos contratos novos. Na parcela fixa, vale o que foi combinado.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Carência é o tempo de espera para poder resgatar. O vencimento marca o fim do contrato.",
-                        "opcao-2": "Carência é o tempo de espera para poder resgatar. O vencimento marca o fim do contrato.",
-                        "opcao-3": "Carência é o tempo de espera para poder resgatar. O vencimento marca o fim do contrato.",
-                        "opcao-4": "Carência é o tempo de espera para poder resgatar. O vencimento marca o fim do contrato.",
-                        "opcao-5": "Carência é o tempo de espera para poder resgatar. O vencimento marca o fim do contrato.",
+                        "opcao-1": "A reunião do Copom não adia contas. A parcela vence no dia combinado.",
+                        "opcao-2": "O banco não pode mudar uma parcela fixa por causa da Selic.",
+                        "opcao-3": "A Selic mexe com os juros dos contratos novos. A parcela fixa já estava combinada.",
+                        "opcao-4": "O Copom decide a meta da Selic, que influencia os juros dos contratos novos. Na parcela fixa, vale o que foi combinado.",
+                        "opcao-5": "O Copom decide a meta da Selic. Ele não muda o contrato de cada pessoa.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1419,7 +1424,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-18:peso-5",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-18:peso-5:missao-13",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q18"
@@ -1433,30 +1438,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um ETF tem como objetivo acompanhar um índice de ações. O que esse objetivo significa?",
+                    "prompt": "Júlio comprou uma ação por R$ 40, recebeu R$ 3 de dividendo e vendeu a ação por R$ 38. Sem custos, qual foi o resultado?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O fundo garante que sempre haverá ganho."
+                          "label": "Ganhou R$ 3."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O fundo procura reproduzir o desempenho de uma referência segundo sua estratégia."
+                          "label": "Ganhou R$ 1."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O índice se torna devedor de quem investe."
+                          "label": "Ganhou R$ 41."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Todos os ETFs contêm uma única ação."
+                          "label": "Perdeu R$ 5."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A compra vira um depósito bancário com a mesma proteção."
+                          "label": "Perdeu R$ 2."
                         },
                         {
                           "id": "blank",
@@ -1466,13 +1471,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "O índice orienta a estratégia. O valor da cota e o resultado podem variar.",
+                      "explanation": "Entraram 38 + 3 = R$ 41. A ação custou R$ 40. O ganho foi de 41 − 40 = R$ 1.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O índice orienta a estratégia. O valor da cota e o resultado podem variar.",
-                        "opcao-2": "O índice orienta a estratégia. O valor da cota e o resultado podem variar.",
-                        "opcao-3": "O índice orienta a estratégia. O valor da cota e o resultado podem variar.",
-                        "opcao-4": "O índice orienta a estratégia. O valor da cota e o resultado podem variar.",
-                        "opcao-5": "O índice orienta a estratégia. O valor da cota e o resultado podem variar.",
+                        "opcao-1": "R$ 3 é só o dividendo. A venda foi por R$ 2 a menos que a compra.",
+                        "opcao-2": "Entraram 38 + 3 = R$ 41. A ação custou R$ 40. O ganho foi de 41 − 40 = R$ 1.",
+                        "opcao-3": "R$ 41 é tudo o que entrou. Falta tirar os R$ 40 da compra.",
+                        "opcao-4": "Você tirou o dividendo. Dividendo é dinheiro que entra.",
+                        "opcao-5": "Você comparou só os preços, 40 e 38. Faltou o dividendo de R$ 3.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1482,7 +1487,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-19:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-19:peso-3:missao-23",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q19"
@@ -1496,30 +1501,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa diz que comprar uma cota de FII equivale a receber um aluguel fixo garantido. O que precisa corrigir?",
+                    "prompt": "Helena comprou uma cota de um FII, um fundo que investe em imóveis. Dedé pensa que ela vai receber um aluguel fixo e garantido. O que está errado nessa ideia?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Todo fundo é obrigado a distribuir exatamente o mesmo valor a cada mês."
+                          "label": "O preço da cota só muda se um prédio for vendido."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A cota dá direito a morar em qualquer imóvel do fundo."
+                          "label": "Quem garante o dinheiro da cota é o FGC."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Todo FII garante o capital pelo FGC."
+                          "label": "O pagamento só muda uma vez por ano."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Os resultados e o preço da cota podem variar, conforme o fundo e seus ativos."
+                          "label": "O pagamento e o preço da cota podem mudar."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O preço da cota só muda quando um prédio é vendido."
+                          "label": "Nada, pois todo FII paga sempre o mesmo valor."
                         },
                         {
                           "id": "blank",
@@ -1529,13 +1534,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",
+                      "explanation": "O fundo divide o que recebe de aluguel. Se um imóvel fica vazio, entra menos. E o preço da cota sobe e desce na bolsa.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",
-                        "opcao-2": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",
-                        "opcao-3": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",
-                        "opcao-4": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",
-                        "opcao-5": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",
+                        "opcao-1": "A cota é negociada na bolsa. O preço pode mudar todo dia.",
+                        "opcao-2": "O FGC cobre produtos de banco, como o CDB. Cota de fundo não entra.",
+                        "opcao-3": "Ele pode mudar de um mês para o outro, conforme o que o fundo recebe.",
+                        "opcao-4": "O fundo divide o que recebe de aluguel. Se um imóvel fica vazio, entra menos. E o preço da cota sobe e desce na bolsa.",
+                        "opcao-5": "Se uma sala fica vazia, entra menos aluguel. O pagamento pode diminuir.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1545,7 +1550,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-20:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-20:peso-3:missao-36",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q20"
@@ -1583,30 +1588,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma compra no crédito aparece para pagar na próxima fatura. Como registrá-la no orçamento?",
+                    "prompt": "Na feira da escola, um kit custa R$ 60 e a entrega custa R$ 6. A equipe tem R$ 76. Quanto sobra depois da compra?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Como se fosse renda nova."
+                          "label": "R$ 6"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Só quando o limite do cartão acabar."
+                          "label": "R$ 22"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Como compromisso com a data e o valor da fatura."
+                          "label": "R$ 10"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Só depois de pagar juros."
+                          "label": "R$ 16"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "No orçamento da loja, sem registrar o do comprador."
+                          "label": "R$ 66"
                         },
                         {
                           "id": "blank",
@@ -1616,13 +1621,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
+                      "explanation": "O kit com a entrega custa 60 + 6 = R$ 66. Sobram 76 − 66 = R$ 10.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
-                        "opcao-2": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
-                        "opcao-3": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
-                        "opcao-4": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
-                        "opcao-5": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
+                        "opcao-1": "R$ 6 é só o preço da entrega.",
+                        "opcao-2": "Você tirou o kit e somou a entrega. A entrega também é gasto.",
+                        "opcao-3": "O kit com a entrega custa 60 + 6 = R$ 66. Sobram 76 − 66 = R$ 10.",
+                        "opcao-4": "Você tirou só o kit. Faltou a entrega de R$ 6.",
+                        "opcao-5": "Esse é o total da compra. Falta tirar dos R$ 76.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1632,7 +1637,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-1:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-1:peso-3:missao-26",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q01"
@@ -1646,30 +1651,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa compara seu rendimento com a inflação. Qual comparação faz sentido?",
+                    "prompt": "Uma conta de R$ 250 tem 10% de desconto para quem paga hoje. Quanto se paga hoje?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Comparar somente os nomes dos produtos."
+                          "label": "R$ 275"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Usar apenas o rendimento anunciado antes dos custos."
+                          "label": "R$ 240"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Usar o rendimento líquido e a inflação do mesmo período."
+                          "label": "R$ 225"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Comparar qualquer taxa anual com a inflação de um dia."
+                          "label": "R$ 25"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Somar a inflação ao saldo final como se fosse depósito."
+                          "label": "R$ 200"
                         },
                         {
                           "id": "blank",
@@ -1679,13 +1684,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
+                      "explanation": "10% de R$ 250 são R$ 25. Com o desconto, 250 − 25 = R$ 225.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
-                        "opcao-2": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
-                        "opcao-3": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
-                        "opcao-4": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
-                        "opcao-5": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
+                        "opcao-1": "Você somou os R$ 25. Desconto diminui o preço.",
+                        "opcao-2": "Você tirou R$ 10. Mas 10% de R$ 250 são R$ 25.",
+                        "opcao-3": "10% de R$ 250 são R$ 25. Com o desconto, 250 − 25 = R$ 225.",
+                        "opcao-4": "R$ 25 é o desconto. Falta tirar dos R$ 250.",
+                        "opcao-5": "Aqui saíram R$ 50, que são 20% de R$ 250.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1695,7 +1700,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-2:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-2:peso-3:missao-08",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q02"
@@ -1709,30 +1714,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. A equipe recebeu 250 reais. Dos 90 reais previstos para materiais, metade foi paga agora. Quanto ainda está em caixa antes dos próximos pagamentos?",
+                    "prompt": "Na feira da escola, a equipe recebeu R$ 250. Os materiais custam R$ 90, e metade já foi paga. Quanto há no caixa agora?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 205,00"
+                          "label": "R$ 205"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 250,00"
+                          "label": "R$ 250"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 295,00"
+                          "label": "R$ 295"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 45,00"
+                          "label": "R$ 160"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 160,00"
+                          "label": "R$ 45"
                         },
                         {
                           "id": "blank",
@@ -1742,13 +1747,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "O caixa só registra o que já saiu: R$ 250,00 menos R$ 45,00.",
+                      "explanation": "Metade de R$ 90 são R$ 45. No caixa há 250 − 45 = R$ 205. A outra metade ainda vai sair.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O caixa só registra o que já saiu: R$ 250,00 menos R$ 45,00.",
-                        "opcao-2": "O caixa só registra o que já saiu: R$ 250,00 menos R$ 45,00.",
-                        "opcao-3": "O caixa só registra o que já saiu: R$ 250,00 menos R$ 45,00.",
-                        "opcao-4": "O caixa só registra o que já saiu: R$ 250,00 menos R$ 45,00.",
-                        "opcao-5": "O caixa só registra o que já saiu: R$ 250,00 menos R$ 45,00.",
+                        "opcao-1": "Metade de R$ 90 são R$ 45. No caixa há 250 − 45 = R$ 205. A outra metade ainda vai sair.",
+                        "opcao-2": "Esse era o dinheiro antes do pagamento. Metade dos materiais já foi paga.",
+                        "opcao-3": "Você somou os R$ 45. Pagamento tira dinheiro do caixa.",
+                        "opcao-4": "Você tirou os R$ 90 inteiros. Só metade já saiu do caixa.",
+                        "opcao-5": "R$ 45 é o que já foi pago. Falta tirar dos R$ 250.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1758,7 +1763,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-3:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-3:peso-3:missao-04",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q03"
@@ -1772,30 +1777,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Um fornecedor pede 60 reais à vista. Outro cobra 3 parcelas de 22 reais, sem taxa além das parcelas. Quanto custa a oferta parcelada no total?",
+                    "prompt": "Uma cesta de frutas custava R$ 60 e passou a custar R$ 66. De quanto por cento foi o aumento?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 60,00"
+                          "label": "5%"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 66,00"
+                          "label": "10%"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 62,00"
+                          "label": "9%"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 22,00"
+                          "label": "6%"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 63,00"
+                          "label": "110%"
                         },
                         {
                           "id": "blank",
@@ -1805,13 +1810,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "Multiplique cada parcela de R$ 22,00 por 3.",
+                      "explanation": "O preço subiu 66 − 60 = R$ 6. Como 10% de R$ 60 são R$ 6, o aumento foi de 10%.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Multiplique cada parcela de R$ 22,00 por 3.",
-                        "opcao-2": "Multiplique cada parcela de R$ 22,00 por 3.",
-                        "opcao-3": "Multiplique cada parcela de R$ 22,00 por 3.",
-                        "opcao-4": "Multiplique cada parcela de R$ 22,00 por 3.",
-                        "opcao-5": "Multiplique cada parcela de R$ 22,00 por 3.",
+                        "opcao-1": "5% de R$ 60 são só R$ 3. O preço subiu R$ 6.",
+                        "opcao-2": "O preço subiu 66 − 60 = R$ 6. Como 10% de R$ 60 são R$ 6, o aumento foi de 10%.",
+                        "opcao-3": "Você comparou os R$ 6 com o preço novo. O aumento se compara com o preço antigo, de R$ 60.",
+                        "opcao-4": "O preço subiu R$ 6, não 6%. Compare esses R$ 6 com os R$ 60 de antes.",
+                        "opcao-5": "O preço novo é 110% do antigo. O aumento é só a parte que passou de 100%.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1821,7 +1826,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-4:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-4:peso-3:missao-08",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q04"
@@ -1835,30 +1840,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Uma cesta que custava 60 reais passou a custar 66 reais. Qual foi o aumento percentual dessa cesta?",
+                    "prompt": "Em março, Júlio comprou um tênis no cartão de crédito. A fatura vence em abril. Quando essa compra entra no orçamento dele?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "15%"
+                          "label": "Nunca, porque quem paga é o banco."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "9%"
+                          "label": "Só quando o limite do cartão acabar."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "5%"
+                          "label": "Só no mês em que a fatura for paga."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "20%"
+                          "label": "Só se ele pagar a fatura com atraso."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "10%"
+                          "label": "Já em março, com o valor e a data da fatura."
                         },
                         {
                           "id": "blank",
@@ -1868,13 +1873,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "A diferença é 6 reais. Compare a diferença com o preço inicial, de 60 reais.",
+                      "explanation": "A compra foi feita em março, e a conta chega em abril. Anotar logo separa o dinheiro da fatura e evita gastar duas vezes o mesmo valor.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A diferença é 6 reais. Compare a diferença com o preço inicial, de 60 reais.",
-                        "opcao-2": "A diferença é 6 reais. Compare a diferença com o preço inicial, de 60 reais.",
-                        "opcao-3": "A diferença é 6 reais. Compare a diferença com o preço inicial, de 60 reais.",
-                        "opcao-4": "A diferença é 6 reais. Compare a diferença com o preço inicial, de 60 reais.",
-                        "opcao-5": "A diferença é 6 reais. Compare a diferença com o preço inicial, de 60 reais.",
+                        "opcao-1": "O banco paga a loja, e depois Júlio paga o banco, na fatura.",
+                        "opcao-2": "O limite é quanto o banco deixa gastar. Ele não é dinheiro de Júlio.",
+                        "opcao-3": "Se deixar para abril, Júlio pode gastar em março um dinheiro que já tem dono.",
+                        "opcao-4": "O atraso traz juros. Mas a compra conta mesmo com a fatura em dia.",
+                        "opcao-5": "A compra foi feita em março, e a conta chega em abril. Anotar logo separa o dinheiro da fatura e evita gastar duas vezes o mesmo valor.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1884,7 +1889,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-5:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-5:peso-3:missao-04",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q05"
@@ -1898,30 +1903,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Uma simulação aplica juros simples de 10% por período a 250 reais durante 3 períodos. Qual é só o total de juros?",
+                    "prompt": "Helena aplicou R$ 250 a juros simples de 10% ao ano. Quanto ela ganha só de juros em 3 anos?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 0,00"
+                          "label": "R$ 30"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 25,00"
+                          "label": "R$ 25"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 50,00"
+                          "label": "R$ 325"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 325,00"
+                          "label": "R$ 82,75"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 75,00"
+                          "label": "R$ 75"
                         },
                         {
                           "id": "blank",
@@ -1931,13 +1936,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "Cada período rende R$ 25,00 sobre o capital inicial. Multiplique por 3.",
+                      "explanation": "10% de R$ 250 são R$ 25 por ano. Em 3 anos, são 3 × 25 = R$ 75.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Cada período rende R$ 25,00 sobre o capital inicial. Multiplique por 3.",
-                        "opcao-2": "Cada período rende R$ 25,00 sobre o capital inicial. Multiplique por 3.",
-                        "opcao-3": "Cada período rende R$ 25,00 sobre o capital inicial. Multiplique por 3.",
-                        "opcao-4": "Cada período rende R$ 25,00 sobre o capital inicial. Multiplique por 3.",
-                        "opcao-5": "Cada período rende R$ 25,00 sobre o capital inicial. Multiplique por 3.",
+                        "opcao-1": "Você fez 3 × 10. Mas 10% de R$ 250 são R$ 25 por ano, não R$ 10.",
+                        "opcao-2": "R$ 25 são os juros de um ano. São 3 anos.",
+                        "opcao-3": "Esse é o saldo no fim. A pergunta pede só os juros.",
+                        "opcao-4": "Essa é a conta dos juros compostos. Nos juros simples, os 10% são sempre sobre os R$ 250.",
+                        "opcao-5": "10% de R$ 250 são R$ 25 por ano. Em 3 anos, são 3 × 25 = R$ 75.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1947,7 +1952,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-6:peso-4",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-6:peso-4:missao-09",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q06"
@@ -1961,30 +1966,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Num modelo sem taxas ou aportes, 250 reais rendem 10% de juros compostos por rodada. Qual é o saldo após duas rodadas?",
+                    "prompt": "A equipe quer juntar R$ 250 para a feira. Já tem R$ 90 e vai guardar R$ 60 por mês, durante 3 meses. No fim, quanto vai passar da meta?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 327,50"
+                          "label": "R$ 270"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 250,00"
+                          "label": "R$ 180"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 302,50"
+                          "label": "R$ 20"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 300,00"
+                          "label": "R$ 90"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 275,00"
+                          "label": "R$ 160"
                         },
                         {
                           "id": "blank",
@@ -1994,13 +1999,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "Na primeira rodada, o saldo chega a R$ 275,00. Na segunda, aplique 10% sobre esse novo saldo.",
+                      "explanation": "Os três depósitos somam 3 × 60 = R$ 180. Com os R$ 90 do começo, são R$ 270. Passa da meta em 270 − 250 = R$ 20.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Na primeira rodada, o saldo chega a R$ 275,00. Na segunda, aplique 10% sobre esse novo saldo.",
-                        "opcao-2": "Na primeira rodada, o saldo chega a R$ 275,00. Na segunda, aplique 10% sobre esse novo saldo.",
-                        "opcao-3": "Na primeira rodada, o saldo chega a R$ 275,00. Na segunda, aplique 10% sobre esse novo saldo.",
-                        "opcao-4": "Na primeira rodada, o saldo chega a R$ 275,00. Na segunda, aplique 10% sobre esse novo saldo.",
-                        "opcao-5": "Na primeira rodada, o saldo chega a R$ 275,00. Na segunda, aplique 10% sobre esse novo saldo.",
+                        "opcao-1": "Esse é o total guardado. A pergunta pede só o que passa dos R$ 250.",
+                        "opcao-2": "R$ 180 são os três depósitos. Faltou somar os R$ 90 que já havia.",
+                        "opcao-3": "Os três depósitos somam 3 × 60 = R$ 180. Com os R$ 90 do começo, são R$ 270. Passa da meta em 270 − 250 = R$ 20.",
+                        "opcao-4": "R$ 90 é o que a equipe já tinha no começo.",
+                        "opcao-5": "R$ 160 é o que falta no começo: 250 − 90.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2010,7 +2015,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-7:peso-4",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-7:peso-4:missao-06",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q07"
@@ -2024,30 +2029,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. O kit custa 60 reais e a entrega custa mais 6. O orçamento é de 76 reais. Quanto sobra?",
+                    "prompt": "Em um ano, o dinheiro de Helena rendeu 6%, já sem o imposto. No mesmo ano, os preços subiram 8%. O que mudou para ela?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 6,00"
+                          "label": "Tem mais reais e compra mais."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 66,00"
+                          "label": "Tem os mesmos reais e compra menos."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 16,00"
+                          "label": "Tem menos reais e compra menos."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 10,00"
+                          "label": "Tem mais reais, mas compra menos."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 60,00"
+                          "label": "Tem menos reais, mas compra mais."
                         },
                         {
                           "id": "blank",
@@ -2057,13 +2062,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "Some kit e entrega: R$ 66,00. Depois tire esse valor do orçamento.",
+                      "explanation": "Quem tinha R$ 100 ficou com R$ 106. Mas o que custava R$ 100 passou a custar R$ 108. O dinheiro cresceu menos que os preços.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Some kit e entrega: R$ 66,00. Depois tire esse valor do orçamento.",
-                        "opcao-2": "Some kit e entrega: R$ 66,00. Depois tire esse valor do orçamento.",
-                        "opcao-3": "Some kit e entrega: R$ 66,00. Depois tire esse valor do orçamento.",
-                        "opcao-4": "Some kit e entrega: R$ 66,00. Depois tire esse valor do orçamento.",
-                        "opcao-5": "Some kit e entrega: R$ 66,00. Depois tire esse valor do orçamento.",
+                        "opcao-1": "Ela tem mais reais. Mas os preços subiram mais que o dinheiro dela.",
+                        "opcao-2": "Ela compra menos, sim. Mas o dinheiro rendeu 6% e não ficou igual.",
+                        "opcao-3": "O dinheiro rendeu 6%. Em reais, ela tem mais que antes.",
+                        "opcao-4": "Quem tinha R$ 100 ficou com R$ 106. Mas o que custava R$ 100 passou a custar R$ 108. O dinheiro cresceu menos que os preços.",
+                        "opcao-5": "É o contrário: os reais aumentaram, e os preços subiram ainda mais.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2073,7 +2078,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-8:peso-4",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-8:peso-4:missao-12",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q08"
@@ -2087,30 +2092,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. A equipe já separou 90 reais para uma meta de 250 reais. Vai guardar mais 60 reais por mês durante 3 meses. Qual será a diferença entre o total guardado e a meta? Responda com o valor positivo.",
+                    "prompt": "Júlio aplicou R$ 250 a juros compostos de 10% ao ano. Qual é o saldo depois de 2 anos?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 250,00"
+                          "label": "R$ 300"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 60,00"
+                          "label": "R$ 270"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 0,00"
+                          "label": "R$ 52,50"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 20,00"
+                          "label": "R$ 302,50"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 90,00"
+                          "label": "R$ 275"
                         },
                         {
                           "id": "blank",
@@ -2120,13 +2125,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "O total guardado será R$ 270,00. Compare com a meta de R$ 250,00.",
+                      "explanation": "No primeiro ano, 250 + 25 = R$ 275. No segundo, 10% de R$ 275 são R$ 27,50. O saldo chega a R$ 302,50.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O total guardado será R$ 270,00. Compare com a meta de R$ 250,00.",
-                        "opcao-2": "O total guardado será R$ 270,00. Compare com a meta de R$ 250,00.",
-                        "opcao-3": "O total guardado será R$ 270,00. Compare com a meta de R$ 250,00.",
-                        "opcao-4": "O total guardado será R$ 270,00. Compare com a meta de R$ 250,00.",
-                        "opcao-5": "O total guardado será R$ 270,00. Compare com a meta de R$ 250,00.",
+                        "opcao-1": "Essa é a conta dos juros simples. No segundo ano, os 10% são sobre R$ 275.",
+                        "opcao-2": "Você somou R$ 10 por ano. A taxa é de 10%, e 10% de R$ 250 são R$ 25.",
+                        "opcao-3": "Esses são só os juros. O saldo inclui os R$ 250 aplicados.",
+                        "opcao-4": "No primeiro ano, 250 + 25 = R$ 275. No segundo, 10% de R$ 275 são R$ 27,50. O saldo chega a R$ 302,50.",
+                        "opcao-5": "Esse é o saldo depois de um ano. Falta o segundo.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2136,7 +2141,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-9:peso-5",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-9:peso-5:missao-10",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q09"
@@ -2150,30 +2155,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Um pagamento de 250 reais pode ser feito hoje com redução de 10%. Qual é o valor a pagar?",
+                    "prompt": "À vista, um jogo custa R$ 200. A prazo, são R$ 50 de entrada e 3 parcelas de R$ 60. Quanto por cento a mais custa a prazo?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 225,00"
+                          "label": "15%"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 250,00"
+                          "label": "13%"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 25,00"
+                          "label": "25%"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 275,00"
+                          "label": "30%"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 200,00"
+                          "label": "115%"
                         },
                         {
                           "id": "blank",
@@ -2183,13 +2188,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "A redução é de R$ 25,00. Subtraia do preço original.",
+                      "explanation": "A prazo, são 50 + 3 × 60 = R$ 230, ou R$ 30 a mais. 10% de R$ 200 são R$ 20, e 5% são R$ 10. Juntos, 15%.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A redução é de R$ 25,00. Subtraia do preço original.",
-                        "opcao-2": "A redução é de R$ 25,00. Subtraia do preço original.",
-                        "opcao-3": "A redução é de R$ 25,00. Subtraia do preço original.",
-                        "opcao-4": "A redução é de R$ 25,00. Subtraia do preço original.",
-                        "opcao-5": "A redução é de R$ 25,00. Subtraia do preço original.",
+                        "opcao-1": "A prazo, são 50 + 3 × 60 = R$ 230, ou R$ 30 a mais. 10% de R$ 200 são R$ 20, e 5% são R$ 10. Juntos, 15%.",
+                        "opcao-2": "Você comparou os R$ 30 a mais com o total a prazo. A comparação é com o preço à vista.",
+                        "opcao-3": "R$ 50 são 25% de R$ 200. Mas R$ 50 é a entrada, não a diferença.",
+                        "opcao-4": "São R$ 30 a mais, não 30%. Compare os R$ 30 com os R$ 200 à vista.",
+                        "opcao-5": "O total a prazo é 115% do preço à vista. A pergunta pede só a parte a mais.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2199,7 +2204,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-10:peso-5",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-10:peso-5:missao-11",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q10"
@@ -2213,30 +2218,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma aplicação promete pagar 90% de uma taxa que mudará no futuro. O que o contrato já permite saber?",
+                    "prompt": "O aplicativo do Banco Sol vende um CDB feito pelo Banco Lua. Quem tem de devolver o dinheiro a quem comprou?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Que a taxa nunca cairá."
+                          "label": "O governo federal."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Que o rendimento será de 90% do dinheiro aplicado."
+                          "label": "Os dois bancos, metade cada um."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Que não existe risco de crédito."
+                          "label": "A bolsa de valores."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O valor final exato em reais."
+                          "label": "O Banco Sol."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A regra de cálculo, que será aplicada à taxa do período."
+                          "label": "O Banco Lua."
                         },
                         {
                           "id": "blank",
@@ -2246,13 +2251,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "O percentual da referência é conhecido. O valor futuro da referência ainda pode mudar.",
+                      "explanation": "Quem faz o CDB pega o dinheiro emprestado e tem de devolver. Aqui, foi o Banco Lua.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O percentual da referência é conhecido. O valor futuro da referência ainda pode mudar.",
-                        "opcao-2": "O percentual da referência é conhecido. O valor futuro da referência ainda pode mudar.",
-                        "opcao-3": "O percentual da referência é conhecido. O valor futuro da referência ainda pode mudar.",
-                        "opcao-4": "O percentual da referência é conhecido. O valor futuro da referência ainda pode mudar.",
-                        "opcao-5": "O percentual da referência é conhecido. O valor futuro da referência ainda pode mudar.",
+                        "opcao-1": "O governo deve nos títulos do Tesouro. CDB é dívida de banco.",
+                        "opcao-2": "Vender não divide a dívida. Ela é toda de quem fez o CDB.",
+                        "opcao-3": "A bolsa é o lugar onde se compram e vendem ações. Ela não fez esse CDB.",
+                        "opcao-4": "O Banco Sol só vendeu, como uma loja. Quem pegou o dinheiro emprestado foi outro banco.",
+                        "opcao-5": "Quem faz o CDB pega o dinheiro emprestado e tem de devolver. Aqui, foi o Banco Lua.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2262,7 +2267,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-11:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-11:peso-3:missao-20",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q11"
@@ -2276,30 +2281,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O pagamento vence em uma semana. Um título só pode ser vendido depois de um mês. Qual condição deve entrar na decisão?",
+                    "prompt": "Júlio quer um título público que acompanhe a alta dos preços e ainda pague uma taxa combinada. Qual combina com ele?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O vencimento da despesa muda quando se compra o título."
+                          "label": "Tesouro Prefixado"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O nome do emissor substitui a data de acesso."
+                          "label": "Uma LCI"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A existência de inflação elimina a diferença de prazo."
+                          "label": "Um CDB"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A taxa mais alta antecipa a data de venda."
+                          "label": "Tesouro Selic"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O dinheiro precisa estar disponível até a data de pagar a despesa."
+                          "label": "Tesouro IPCA+"
                         },
                         {
                           "id": "blank",
@@ -2309,13 +2314,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
+                      "explanation": "O IPCA mede a alta dos preços. O Tesouro IPCA+ paga essa alta e mais uma taxa combinada no começo.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
-                        "opcao-2": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
-                        "opcao-3": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
-                        "opcao-4": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
-                        "opcao-5": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
+                        "opcao-1": "No Prefixado, a taxa inteira é combinada no começo. Ela não acompanha os preços.",
+                        "opcao-2": "Quem compra uma LCI empresta a um banco. Ela não é título público.",
+                        "opcao-3": "Quem compra um CDB empresta a um banco. Ele não é título público.",
+                        "opcao-4": "O Tesouro Selic acompanha a taxa básica de juros, não os preços.",
+                        "opcao-5": "O IPCA mede a alta dos preços. O Tesouro IPCA+ paga essa alta e mais uma taxa combinada no começo.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2325,7 +2330,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-12:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-12:peso-3:missao-30",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q12"
@@ -2339,30 +2344,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O aplicativo do Banco Sol oferece um CDB emitido pelo Banco Lua. Quem assume a dívida com quem investiu?",
+                    "prompt": "Um investimento tem carência de 90 dias e vence em um ano. Depois da carência, dá para resgatar em qualquer dia. Quando é possível fazer o primeiro resgate?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O Banco Lua."
+                          "label": "Depois de completar 90 dias."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O governo federal."
+                          "label": "Depois de um ano e 90 dias."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Os dois em partes iguais."
+                          "label": "Depois de 30 dias."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A bolsa de valores."
+                          "label": "Só depois de um ano."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O Banco Sol."
+                          "label": "No dia da aplicação."
                         },
                         {
                           "id": "blank",
@@ -2372,13 +2377,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "O nome do emissor identifica quem tomou o empréstimo. A vitrine do aplicativo pode ser de outro banco.",
+                      "explanation": "Carência é o tempo em que o dinheiro fica preso. Passados os 90 dias, o resgate fica livre até o vencimento.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O nome do emissor identifica quem tomou o empréstimo. A vitrine do aplicativo pode ser de outro banco.",
-                        "opcao-2": "O nome do emissor identifica quem tomou o empréstimo. A vitrine do aplicativo pode ser de outro banco.",
-                        "opcao-3": "O nome do emissor identifica quem tomou o empréstimo. A vitrine do aplicativo pode ser de outro banco.",
-                        "opcao-4": "O nome do emissor identifica quem tomou o empréstimo. A vitrine do aplicativo pode ser de outro banco.",
-                        "opcao-5": "O nome do emissor identifica quem tomou o empréstimo. A vitrine do aplicativo pode ser de outro banco.",
+                        "opcao-1": "Carência é o tempo em que o dinheiro fica preso. Passados os 90 dias, o resgate fica livre até o vencimento.",
+                        "opcao-2": "Os dois prazos não se somam. A carência corre dentro do ano.",
+                        "opcao-3": "Com 30 dias, ainda faltam 60 para a carência acabar.",
+                        "opcao-4": "Um ano é o vencimento, o fim do contrato. Aqui o resgate pode vir antes.",
+                        "opcao-5": "Carência é tempo de espera. Nesse dia, ela está só começando.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2388,7 +2393,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-13:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-13:peso-3:missao-44",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q13"
@@ -2402,30 +2407,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma corretora oferece uma debênture de uma empresa. Quem é o devedor?",
+                    "prompt": "Uma empresa pegou dinheiro emprestado com Helena. No dia combinado, a empresa ficou sem dinheiro para pagar. Que risco apareceu?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O administrador do índice de ações."
+                          "label": "O risco de câmbio."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A empresa emissora da debênture."
+                          "label": "O risco de crédito."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A corretora em qualquer situação."
+                          "label": "O risco de liquidez."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Quem comprou o papel."
+                          "label": "O risco de mercado."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O Banco Central."
+                          "label": "O risco de inflação."
                         },
                         {
                           "id": "blank",
@@ -2435,13 +2440,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
+                      "explanation": "Risco de crédito é a chance de quem deve não pagar. Ele existe mesmo com a data e o valor combinados.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
-                        "opcao-2": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
-                        "opcao-3": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
-                        "opcao-4": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
-                        "opcao-5": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
+                        "opcao-1": "Câmbio é a troca de moedas, como real por dólar. Aqui não há outra moeda.",
+                        "opcao-2": "Risco de crédito é a chance de quem deve não pagar. Ele existe mesmo com a data e o valor combinados.",
+                        "opcao-3": "Liquidez é a facilidade de vender o investimento e pegar o dinheiro. Aqui, quem deve não pagou.",
+                        "opcao-4": "Esse é o risco de o preço mudar antes do fim do prazo. Aqui, o problema foi o pagamento.",
+                        "opcao-5": "Esse é o risco de o dinheiro voltar comprando menos. Aqui, ele nem voltou.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2451,7 +2456,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-14:peso-4",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-14:peso-4:missao-16",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q14"
@@ -2465,30 +2470,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma debênture é oferecida no aplicativo de um banco. Que conclusão sobre o FGC é correta?",
+                    "prompt": "Um CDB paga 90% do CDI, uma taxa que muda com o tempo. O que já se sabe no dia da aplicação?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A maior taxa garante cobertura maior."
+                          "label": "Que o dinheiro vai crescer 90%."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A venda pelo banco não torna a debênture elegível à garantia ordinária."
+                          "label": "A regra da conta, que é 90% do CDI."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A garantia cobre qualquer perda na revenda."
+                          "label": "Que ele vai render mais que a inflação."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Toda dívida de empresa é um depósito bancário."
+                          "label": "Que o CDI não vai cair."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Tudo que aparece no aplicativo recebe cobertura."
+                          "label": "O valor em reais no fim do prazo."
                         },
                         {
                           "id": "blank",
@@ -2498,13 +2503,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
+                      "explanation": "A regra já está combinada, mas o número depende do CDI. Se o CDI for de 10% no ano, por exemplo, o CDB rende 9%.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
-                        "opcao-2": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
-                        "opcao-3": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
-                        "opcao-4": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
-                        "opcao-5": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
+                        "opcao-1": "São 90% do CDI, não 90% do dinheiro. Com o CDI a 10%, o ganho é de 9%.",
+                        "opcao-2": "A regra já está combinada, mas o número depende do CDI. Se o CDI for de 10% no ano, por exemplo, o CDB rende 9%.",
+                        "opcao-3": "A inflação também muda. No começo, ninguém sabe qual das duas vai ser maior.",
+                        "opcao-4": "O CDI pode subir ou cair. O contrato não promete isso.",
+                        "opcao-5": "O CDI ainda vai mudar. Sem ele, não dá para saber o valor no fim.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2514,7 +2519,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-15:peso-4",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-15:peso-4:missao-17",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q15"
@@ -2528,30 +2533,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Houve retirada da poupança antes do aniversário do depósito. Que informação ajuda a entender o próximo crédito de rendimento?",
+                    "prompt": "O aplicativo de um banco vende uma debênture de uma fábrica. Quem deve o dinheiro? O FGC protege?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A regra de aniversário e o menor saldo do período."
+                          "label": "A fábrica deve, e o FGC não protege."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A marca do cartão da conta."
+                          "label": "A fábrica deve, e o FGC protege."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A data da próxima fatura do cartão."
+                          "label": "Ninguém deve, pois quem compra vira sócio."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O rendimento passado do Ibovespa."
+                          "label": "O banco deve, e o FGC protege."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O preço atual de uma ação."
+                          "label": "O banco deve, e o FGC não protege."
                         },
                         {
                           "id": "blank",
@@ -2561,13 +2566,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
+                      "explanation": "Debênture é um empréstimo a uma empresa. Aqui, quem deve é a fábrica. O FGC cobre produtos de banco, como CDB, LCI e poupança.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
-                        "opcao-2": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
-                        "opcao-3": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
-                        "opcao-4": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
-                        "opcao-5": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
+                        "opcao-1": "Debênture é um empréstimo a uma empresa. Aqui, quem deve é a fábrica. O FGC cobre produtos de banco, como CDB, LCI e poupança.",
+                        "opcao-2": "Quem deve é mesmo a fábrica. Mas a venda no aplicativo do banco não dá a proteção do FGC.",
+                        "opcao-3": "Vira sócio quem compra ação. Quem compra debênture empresta, e a fábrica tem de pagar.",
+                        "opcao-4": "O banco só vendeu. A dívida é da fábrica, e o FGC não protege debênture.",
+                        "opcao-5": "O FGC não protege mesmo. Mas quem pegou o dinheiro emprestado foi a fábrica.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2577,7 +2582,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-16:peso-4",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-16:peso-4:missao-21",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q16"
@@ -2591,30 +2596,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma empresa emitiu um título de dívida e ficou sem caixa para pagar na data combinada. Qual risco apareceu?",
+                    "prompt": "Helena depositou R$ 1.000 na poupança no dia 10. No dia 4 do mês seguinte, tirou R$ 400. No dia 10, o rendimento entra sobre qual valor?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O de receber tudo antes do prazo."
+                          "label": "R$ 400, o valor que saiu."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O de o índice de preços deixar de existir."
+                          "label": "R$ 0, pois houve um saque."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O de crédito, ligado à capacidade de pagar."
+                          "label": "R$ 600, o menor saldo do mês."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O de perder a senha do aplicativo."
+                          "label": "R$ 1.000, o maior saldo do mês."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O de o dinheiro mudar de moeda."
+                          "label": "R$ 800, a média dos dois saldos."
                         },
                         {
                           "id": "blank",
@@ -2624,13 +2629,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "Mesmo com data e valor combinados, o emissor pode atrasar ou deixar de pagar.",
+                      "explanation": "Só rende o dinheiro que ficou o mês todo. Depois do saque, restaram 1.000 − 400 = R$ 600.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Mesmo com data e valor combinados, o emissor pode atrasar ou deixar de pagar.",
-                        "opcao-2": "Mesmo com data e valor combinados, o emissor pode atrasar ou deixar de pagar.",
-                        "opcao-3": "Mesmo com data e valor combinados, o emissor pode atrasar ou deixar de pagar.",
-                        "opcao-4": "Mesmo com data e valor combinados, o emissor pode atrasar ou deixar de pagar.",
-                        "opcao-5": "Mesmo com data e valor combinados, o emissor pode atrasar ou deixar de pagar.",
+                        "opcao-1": "Esses R$ 400 já não estão na conta. Rende o que ficou.",
+                        "opcao-2": "O saque só tira o rendimento da parte que saiu. O resto ficou o mês inteiro.",
+                        "opcao-3": "Só rende o dinheiro que ficou o mês todo. Depois do saque, restaram 1.000 − 400 = R$ 600.",
+                        "opcao-4": "Os R$ 400 saíram antes do dia 10. Eles não completaram o mês.",
+                        "opcao-5": "A poupança não faz média. Ela usa o menor saldo do mês.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2640,7 +2645,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-17:peso-5",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-17:peso-5:missao-29",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q17"
@@ -2654,30 +2659,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um depósito tem carência de 90 dias e vencimento em um ano. O contrato permite resgate diário depois da carência. Quando é possível pedir o primeiro resgate?",
+                    "prompt": "O Copom baixou a meta da Selic. Júlio tem um empréstimo com parcela fixa de R$ 120. Quanto ele paga no mês seguinte?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Somente após um ano."
+                          "label": "Nada, até a próxima reunião do Copom."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A partir do segundo dia."
+                          "label": "Mais de R$ 120, para o banco não perder."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "No dia do depósito."
+                          "label": "Menos de R$ 120, pois a Selic caiu."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Depois de completar os 90 dias."
+                          "label": "R$ 120, como está no contrato."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Apenas depois de receber juros duas vezes."
+                          "label": "O valor que o Copom decidir."
                         },
                         {
                           "id": "blank",
@@ -2687,13 +2692,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "Carência é o tempo de espera para poder resgatar. O vencimento marca o fim do contrato.",
+                      "explanation": "O Copom decide a meta da Selic, que influencia os juros dos contratos novos. Na parcela fixa, vale o que foi combinado.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Carência é o tempo de espera para poder resgatar. O vencimento marca o fim do contrato.",
-                        "opcao-2": "Carência é o tempo de espera para poder resgatar. O vencimento marca o fim do contrato.",
-                        "opcao-3": "Carência é o tempo de espera para poder resgatar. O vencimento marca o fim do contrato.",
-                        "opcao-4": "Carência é o tempo de espera para poder resgatar. O vencimento marca o fim do contrato.",
-                        "opcao-5": "Carência é o tempo de espera para poder resgatar. O vencimento marca o fim do contrato.",
+                        "opcao-1": "A reunião do Copom não adia contas. A parcela vence no dia combinado.",
+                        "opcao-2": "O banco não pode mudar uma parcela fixa por causa da Selic.",
+                        "opcao-3": "A Selic mexe com os juros dos contratos novos. A parcela fixa já estava combinada.",
+                        "opcao-4": "O Copom decide a meta da Selic, que influencia os juros dos contratos novos. Na parcela fixa, vale o que foi combinado.",
+                        "opcao-5": "O Copom decide a meta da Selic. Ele não muda o contrato de cada pessoa.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2703,7 +2708,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-18:peso-5",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-18:peso-5:missao-13",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q18"
@@ -2717,30 +2722,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um ETF tem como objetivo acompanhar um índice de ações. O que esse objetivo significa?",
+                    "prompt": "Júlio comprou uma ação por R$ 40, recebeu R$ 3 de dividendo e vendeu a ação por R$ 38. Sem custos, qual foi o resultado?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O fundo garante que sempre haverá ganho."
+                          "label": "Ganhou R$ 3."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O fundo procura reproduzir o desempenho de uma referência segundo sua estratégia."
+                          "label": "Ganhou R$ 1."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O índice se torna devedor de quem investe."
+                          "label": "Ganhou R$ 41."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Todos os ETFs contêm uma única ação."
+                          "label": "Perdeu R$ 5."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A compra vira um depósito bancário com a mesma proteção."
+                          "label": "Perdeu R$ 2."
                         },
                         {
                           "id": "blank",
@@ -2750,13 +2755,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "O índice orienta a estratégia. O valor da cota e o resultado podem variar.",
+                      "explanation": "Entraram 38 + 3 = R$ 41. A ação custou R$ 40. O ganho foi de 41 − 40 = R$ 1.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O índice orienta a estratégia. O valor da cota e o resultado podem variar.",
-                        "opcao-2": "O índice orienta a estratégia. O valor da cota e o resultado podem variar.",
-                        "opcao-3": "O índice orienta a estratégia. O valor da cota e o resultado podem variar.",
-                        "opcao-4": "O índice orienta a estratégia. O valor da cota e o resultado podem variar.",
-                        "opcao-5": "O índice orienta a estratégia. O valor da cota e o resultado podem variar.",
+                        "opcao-1": "R$ 3 é só o dividendo. A venda foi por R$ 2 a menos que a compra.",
+                        "opcao-2": "Entraram 38 + 3 = R$ 41. A ação custou R$ 40. O ganho foi de 41 − 40 = R$ 1.",
+                        "opcao-3": "R$ 41 é tudo o que entrou. Falta tirar os R$ 40 da compra.",
+                        "opcao-4": "Você tirou o dividendo. Dividendo é dinheiro que entra.",
+                        "opcao-5": "Você comparou só os preços, 40 e 38. Faltou o dividendo de R$ 3.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2766,7 +2771,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-19:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-19:peso-3:missao-23",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q19"
@@ -2780,30 +2785,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa diz que comprar uma cota de FII equivale a receber um aluguel fixo garantido. O que precisa corrigir?",
+                    "prompt": "Helena comprou uma cota de um FII, um fundo que investe em imóveis. Dedé pensa que ela vai receber um aluguel fixo e garantido. O que está errado nessa ideia?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Todo fundo é obrigado a distribuir exatamente o mesmo valor a cada mês."
+                          "label": "O preço da cota só muda se um prédio for vendido."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A cota dá direito a morar em qualquer imóvel do fundo."
+                          "label": "Quem garante o dinheiro da cota é o FGC."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Todo FII garante o capital pelo FGC."
+                          "label": "O pagamento só muda uma vez por ano."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Os resultados e o preço da cota podem variar, conforme o fundo e seus ativos."
+                          "label": "O pagamento e o preço da cota podem mudar."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O preço da cota só muda quando um prédio é vendido."
+                          "label": "Nada, pois todo FII paga sempre o mesmo valor."
                         },
                         {
                           "id": "blank",
@@ -2813,13 +2818,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",
+                      "explanation": "O fundo divide o que recebe de aluguel. Se um imóvel fica vazio, entra menos. E o preço da cota sobe e desce na bolsa.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",
-                        "opcao-2": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",
-                        "opcao-3": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",
-                        "opcao-4": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",
-                        "opcao-5": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",
+                        "opcao-1": "A cota é negociada na bolsa. O preço pode mudar todo dia.",
+                        "opcao-2": "O FGC cobre produtos de banco, como o CDB. Cota de fundo não entra.",
+                        "opcao-3": "Ele pode mudar de um mês para o outro, conforme o que o fundo recebe.",
+                        "opcao-4": "O fundo divide o que recebe de aluguel. Se um imóvel fica vazio, entra menos. E o preço da cota sobe e desce na bolsa.",
+                        "opcao-5": "Se uma sala fica vazia, entra menos aluguel. O pagamento pode diminuir.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2829,7 +2834,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-20:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-20:peso-3:missao-36",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-inventor-simulado-autoral-v3-q20"

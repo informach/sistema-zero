@@ -315,7 +315,15 @@ const festival =
       rect(2, 84, 96, 10, 5, '#dd5b7b'),
     3.5,
   ) + g(26, 40, 0.5, starArt)
-const landmarks = [bellArt, robot('wave') + g(55, 51, 0.54, bellArt), bird(), lens, photo, festival]
+const landmarks = [
+  bellArt,
+  robot('wave') + g(55, 51, 0.54, bellArt),
+  bird(),
+  lens,
+  photo,
+  festival,
+  computer + g(24, 14, 0.52, bird(true)),
+]
 function ferris(x, y, s) {
   return g(
     x,
@@ -396,7 +404,7 @@ function village(m) {
     lake +
     '" fill="none" stroke="#b6f4ff" stroke-dasharray="15 30 48 65" stroke-width="4"/>'
   const trail = m
-    ? 'M-10 128Q140 198 291 144C450 119 391 388 314 424S203 391 100 402C-10 428 -17 672 127 647S323 609 426 709'
+    ? 'M-10 128Q140 168 291 128C450 100 391 290 300 312S180 300 100 312C-10 330 -10 480 100 496S220 480 300 496C420 520 400 670 291 680S120 690 -10 760'
     : 'M-18 201Q162 138 268 180T590 172T935 162C1205 142 1171 464 936 405S715 452 554 421S338 402 206 419T-20 472'
   v +=
     line(trail, '#e8b568', 39) +
@@ -471,7 +479,10 @@ let phrases = [],
   osc
 const data = { stars: [...initial.stars], drafts: {}, last: initial.last, ...initial.parque }
 const fruitKeys = ['apple', 'grape', 'banana'],
-  lightKeys = ['pinklight', 'bluelight', 'sunlight'],
+  // As missões que a criança divide em passos, na ordem certa.
+  missao = ['turn', 'go', 'ring', 'home'],
+  paradas = ['toflag', 'bluelight', 'tostar', 'pinklight'],
+  tarefas = ['path', 'lights', 'song', 'snack', 'reading'],
   fileKeys = ['sound', 'picture', 'text']
 function newState(i, j) {
   return {
@@ -479,14 +490,16 @@ function newState(i, j) {
     ticks: 0,
     bells: 0,
     step: '',
-    direction: '',
-    target: '',
-    when: '',
+    direction: (i === 5 && j === 2) || (i === 1 && !j) ? 'left' : '',
+    target: i === 5 && j ? 'star' : '',
+    when: i === 5 && j === 2 ? 'before' : '',
     order: [],
     verb: '',
     passed: false,
-    fruit: j === 2 ? data.fruit : '',
+    fruit: j === 2 && i !== 6 ? data.fruit : '',
     light: j ? data.light : '',
+    partes: [],
+    som: 'songlast',
     files: [],
     file: '',
     stage: 0,
@@ -510,19 +523,20 @@ function restore(i, d) {
     'target',
     'when',
     'fruit',
-    'light',
     'file',
     'animal',
     'topic',
     'choice',
     'aud',
+    'som',
   ])
     if (typeof d[k] === 'string' && Object.hasOwn(words, d[k])) s[k] = d[k]
   for (const k of ['passed', 'found', 'opened', 'covered'])
     if (typeof d[k] === 'boolean') s[k] = d[k]
   for (const [k, keys] of [
     ['files', fileKeys],
-    ['order', ['go', 'ring']],
+    ['order', i === 5 ? paradas : missao],
+    ['partes', tarefas],
   ])
     if (Array.isArray(d[k])) s[k] = [...new Set(d[k].filter((x) => keys.includes(x)))]
   s.stage = d.stage === 1 ? 1 : 0
@@ -665,16 +679,16 @@ function chirp() {
   } catch {}
 }
 function listen() {
-  if (phrases.length || !recording.paused) {
+  if (phrases.length) {
     stopVoice()
     return
   }
   if (modal.open && modal.dataset.kind === 'won')
-    return speak(missions[id][0], missions[id][1], ...(total() === 18 ? [done] : []))
+    return speak(missions[id][0], missions[id][1], ...(total() === games.length * 3 ? [done] : []))
   if (view === 'map') return speak(say, ...games.map((g) => g.title))
-  if (state.won) return speak(say, r === 2 ? words.end : words.next)
+  if (state.won) return speak(...fala.ler(ask(), say, r === 2 ? words.end : words.next))
   const opts = Array.from(root.querySelectorAll('[data-voice]')).map((x) => x.dataset.voice)
-  speak(...new Set([row()[0], guide(), say, ...opts.filter(Boolean), ready() ? instruction() : '']))
+  speak(...fala.ler(row()[0], ask(), guide(), say, opts, instruction()))
 }
 function map() {
   stop()
@@ -690,10 +704,16 @@ function map() {
     back() +
     '<div class="brand">' +
     art(computer) +
-    '<div><h1>Parque das Descobertas</h1><small>Computação · Explorador · Avançado</small></div></div><div class="space"></div><div class="meter">' +
+    '<div><h1>' +
+    roteiro.title +
+    '</h1><small>' +
+    roteiro.label +
+    '</small></div></div><div class="space"></div><div class="meter">' +
     star(true) +
     total() +
-    ' <small>/ 18</small></div>' +
+    ' <small>/ ' +
+    games.length * 3 +
+    '</small></div>' +
     btn('adult', 'Para o adulto', icon('users') + '<span>Para o adulto</span>', 'btn adult') +
     sound() +
     '</header><section class="atlas" aria-label="Mapa do parque">' +
@@ -709,15 +729,15 @@ function map() {
           '<li class="' +
           (here ? 'here' : paused ? 'paused' : s === 3 ? 'complete' : '') +
           '" style="--x:' +
-          [18.5, 50, 81.5, 81.5, 50, 18.5][i] +
+          [13, 37.7, 62.3, 87, 81.5, 50, 18.5][i] +
           '%;--y:' +
-          (i < 3 ? 29 : 73) +
+          (i < 4 ? 29 : 73) +
           '%;--mx:' +
-          [26, 74, 74, 26, 26, 74][i] +
+          [26, 74, 74, 26, 26, 74, 74][i] +
           '%;--my:' +
-          [20, 20, 50, 50, 80, 80][i] +
+          [15, 15, 38, 38, 61, 61, 84][i] +
           '%;--hue:' +
-          ['#ad185a', '#2564c8', '#7841bd', '#137c81', '#146c43', '#a4470a'][i] +
+          ['#ad185a', '#2564c8', '#7841bd', '#137c81', '#146c43', '#a4470a', '#ad185a'][i] +
           '">' +
           btn(
             'open:' + i,
@@ -768,7 +788,9 @@ function info(kind) {
         game().title +
         ' · ' +
         total() +
-        ' de 18 estrelas</p><div class="reward">' +
+        ' de ' +
+        games.length * 3 +
+        ' estrelas</p><div class="reward">' +
         art(prize()) +
         '<strong>' +
         missions[id][0] +
@@ -779,7 +801,11 @@ function info(kind) {
         btn('close', 'Mapa', icon('map') + 'Mapa', 'btn') +
         cta('open:' + (n < 0 ? id : n), n < 0 ? 'Jogar de novo' : 'Próxima missão') +
         '</div>'
-      : '<h2>Para o adulto</h2><p>Computação · Explorador · Avançado<br>7 e 8 anos · 6 missões · 18 rodadas</p>' +
+      : '<h2>Para o adulto</h2><p>Computação · Explorador · Avançado<br>7 e 8 anos · ' +
+        games.length +
+        ' missões · ' +
+        games.length * 3 +
+        ' rodadas</p>' +
         (initial.narracao
           ? '<label class="auto"><input id="voicePref" type="checkbox" ' +
             (auto ? 'checked' : '') +
@@ -810,7 +836,7 @@ function info(kind) {
               '</p></details>',
           )
           .join('') +
-        '<p>O avançado trabalha cinco habilidades. O acervo é local. A pesquisa em dois navegadores acontece dentro da página. O mapa da BNCC distingue o básico, o intermediário e o avançado.</p><p>' +
+        '<p>O avançado trabalha cinco habilidades e retoma uma do intermediário. O acervo é local. A pesquisa em dois navegadores acontece dentro da página. O mapa da BNCC distingue o básico, o intermediário e o avançado.</p><p>' +
         (stored
           ? 'As estrelas ficam na conta. As jogadas em andamento ficam neste navegador.'
           : 'As estrelas ficam na conta. O navegador não permitiu guardar os rascunhos.') +
@@ -862,10 +888,54 @@ function instruction() {
 }
 function hint() {
   if (id === 4 && state.stage) return msg.forwardHint
-  if (id === 2 && r === 2 && state.stage) return state.file === 'text' ? msg.wordHint : msg.needText
+  if (id === 6 && state.stage) return msg.sugeriuDica
+  if (id === 2 && r === 2 && state.stage) return state.file === 'text' ? msg.wordHint : msg.textHint
   if (id === 3 && r === 2 && state.stage)
     return state.opened && targetPage() ? msg.compare : msg.sourceHint
   return row()[2]
+}
+/** As perguntas da rodada: a segunda aparece junto da primeira. */
+function ask() {
+  const s = state,
+    q = row()[1]
+  if (id === 1 && r > 0 && s.passed) return [q, msg.turn]
+  if (id === 2 && r === 2 && s.stage) return [fala.feita(q), msg.edit]
+  if (id === 3 && s.stage) return [q, s.opened && targetPage() ? msg.compare : msg.againSearch]
+  if (id === 4 && s.stage) return [fala.feita(q), msg.forward]
+  if (id === 6 && s.stage) return [fala.feita(q), msg.sugeriu]
+  return [q]
+}
+/** O que falta fazer antes de testar ou conferir. */
+function falta() {
+  const s = state
+  if (id === 0)
+    return r === 2 ? 'Falta escolher a primeira ação.' : 'Falta escolher onde o robô para.'
+  if (id === 1) {
+    if (!r) return s.order.length ? msg.second : 'Falta escolher o primeiro passo.'
+    return s.direction ? 'Falta escolher quando o sino toca.' : 'Falta escolher uma seta.'
+  }
+  if (id === 2) {
+    if (r === 1 && !s.fruit) return 'Falta escolher a fruta.'
+    if (r === 1) return s.files.length === 2 ? msg.one : msg.save
+    return s.stage && s.file ? 'Falta escolher a nova palavra.' : 'Falta abrir um arquivo.'
+  }
+  if (id === 3) {
+    if (s.opened) return targetPage() ? 'Falta marcar a resposta da página.' : msg.badSearch
+    if (s.found) return 'Falta abrir a página que a busca encontrou.'
+    if (!s.animal) return 'Falta escolher a ave.'
+    if (!s.topic) return 'Falta escolher o assunto.'
+    return 'Falta tocar em Buscar.'
+  }
+  if (id === 4)
+    return s.stage ? 'Falta escolher o que ainda aparece.' : 'Falta escolher quem pode ver a foto.'
+  if (id === 6) {
+    if (s.stage) return 'Falta marcar se a figura serve.'
+    if (r === 1) return 'Falta escolher uma figura.'
+    if (!s.animal) return r ? 'Falta escolher a ave.' : 'Falta responder sobre a ave.'
+    return r ? 'Falta escolher a fruta.' : 'Falta responder sobre a fruta.'
+  }
+  if (r) return 'Falta marcar uma parte do show.'
+  return s.order.length ? msg.second : 'Falta escolher o primeiro passo.'
 }
 function program() {
   return id === 0 || id === 1 || id === 5
@@ -875,7 +945,7 @@ function guide() {
   if (id === 1 && r > 0 && s.direction)
     return s.passed ? (s.when ? msg.readyPair : msg.turn) : msg.pair
   if (id === 2 && r === 2 && s.stage && s.file === 'text') return s.verb ? msg.changed : msg.change
-  if (id === 2 && r === 2 && !s.stage && s.file === 'picture') return msg.colorHint
+  if (id === 2 && r !== 1 && !s.stage && s.file) return msg.verifyChoice
   if (id === 2 && r === 1 && s.files.length === 3) return msg.readyFiles
   if (id === 3 && s.choice) return msg.verifyChoice
   if (id === 3 && s.stage && s.opened && targetPage()) return msg.compare
@@ -884,14 +954,14 @@ function guide() {
     if (s.covered) return s.aud === 'family' ? msg.verifyChoice : msg.hidden
     if (s.aud) return msg.coverFirst
   }
-  if (id === 5 && ready()) return msg.readyShow
+  if (id === 5 && r < 2 && ready()) return msg.readyShow
+  if (id === 6) return ready() ? msg.verifyChoice : s.stage ? msg.sugeriu : row()[1]
   if (id === 2 && r === 2 && s.stage) return msg.edit
   if (id === 2 && r === 1 && s.fruit && s.files.length < 3)
     return s.files.length === 2 ? msg.one : msg.save
   if (id === 3 && s.opened) return targetPage() ? msg.choose : msg.badSearch
   if (id === 3 && s.found) return msg.read
   if (id === 3 && r === 2 && s.stage) return msg.againSearch
-  if (id === 5 && !r && s.light) return msg.palette
   return row()[1]
 }
 function start(d) {
@@ -900,14 +970,14 @@ function start(d) {
   say = guide()
   tone = ''
   render()
-  if (auto) speak(row()[0], say)
+  if (auto) speak(...fala.ler(row()[0], ask(), say))
   if (keyboard) root.querySelector('.stage h2')?.focus({ preventScroll: true })
 }
 function render() {
   const { won } = state,
-    ok = ready(),
     plan = program()
-  root.className = 'play g' + id + ' r' + r + (busy ? ' running' : '')
+  // O ajudante usa as peças e as medidas da história do tucano.
+  root.className = 'play g' + (id === 6 ? 2 : id) + ' r' + r + (busy ? ' running' : '')
   const focus = document.activeElement?.dataset?.go
 
   const replay =
@@ -924,7 +994,7 @@ function render() {
     ? cta('retry', saving ? 'Guardando…' : 'Tentar de novo', 'rotate-ccw', saving)
     : won
       ? cta('next', r === 2 ? words.end : words.next, 'arrow-right', busy)
-      : cta('check', instruction(), plan ? 'play' : 'check', busy || !ok)
+      : cta('check', instruction(), plan ? 'play' : 'check', busy)
   root.innerHTML =
     '<header>' +
     back() +
@@ -934,11 +1004,20 @@ function render() {
     stars(r + (won ? 1 : 0), !won) +
     '<div class="heading"><h1>' +
     game().title +
-    '</h1><small>Computação · Explorador · Avançado</small></div><div class="space"></div>' +
+    '</h1><small>' +
+    roteiro.title +
+    '</small></div><div class="space"></div>' +
     btn(
       'hint',
       'Dica',
       icon('lightbulb') + '<span>Dica</span>',
+      'btn hint',
+      won || busy || pending ? 'disabled' : '',
+    ) +
+    btn(
+      'exemplo',
+      'Ver exemplo',
+      icon('play') + '<span>Ver exemplo</span>',
       'btn hint',
       won || busy || pending ? 'disabled' : '',
     ) +
@@ -951,8 +1030,8 @@ function render() {
     tone +
     '">' +
     zappy(won ? 'celebrating' : tone ? 'thinking' : 'speaking') +
-    '<p role="status">' +
-    say +
+    '<p>' +
+    fala.balao(ask(), say, tone) +
     '</p><div class="space"></div>' +
     '<div class="actions">' +
     replay +
@@ -984,8 +1063,9 @@ function feedback(t, kind = 'tip', speakIt = true) {
   say = t
   tone = kind
   render()
-  if (speakIt && auto) speak(t)
+  if (speakIt && auto) speak(...[].concat(t))
 }
+const exemplo = () => game().exemplos[r]
 // O manifesto registra a escolha autoral primeiro nas ordens livres.
 // A fruta e a luz serão recuperadas pelo identificador da etapa.
 function answer(game, round, s) {
@@ -1006,8 +1086,15 @@ function answer(game, round, s) {
       if (round === 1) return [s.covered ? 'crop' : 'restore', s.aud].join('-')
       return [s.covered ? 'cover' : 'uncover', s.aud, s.choice].join('-')
     case 5:
-      if (!round) return [...prefer(s.light, ['pinklight', 'bluelight', 'sunlight']), s.target]
-      return [round === 2 ? s.direction : 'right', s.target, s.when].join('-')
+      if (!round) return s.order
+      if (round === 1)
+        return ['path', 'lights', 'song', 'snack', 'reading']
+          .filter((k) => s.partes.includes(k))
+          .join('-')
+      return [s.target, s.when, s.som].join('-')
+    case 6:
+      if (!round) return [s.animal, s.topic].join('-')
+      return round === 1 ? s.choice : [s.animal, s.fruit, s.choice].join('-')
     default:
       throw Error('Missão desconhecida')
   }
@@ -1063,7 +1150,8 @@ port.onmessage = ({ data: reply }) => {
 function result(err = '') {
   busy = false
   if (err) {
-    feedback(err, 'oops')
+    const etapa = id + '.' + r + '.' + (state.stage || state.passed)
+    feedback(fala.engano(etapa, err, hint(), exemplo()), 'oops')
     if (keyboard)
       (
         root.querySelector('.stage .opt:not(:disabled)') ||
@@ -1089,7 +1177,6 @@ function award(saved) {
     data.verb = ''
   }
   if (id === 2 && r === 2) data.verb = saved?.verb || state.verb
-  if (id === 5 && r === 0) data.light = saved?.light || state.light
   data.stars[id] = Math.max(data.stars[id], r + 1)
   delete data.drafts[id]
   save()
@@ -1181,8 +1268,14 @@ function handle(command) {
     draft()
     return feedback(hint())
   }
+  if (cmd === 'exemplo') {
+    state.helped = true
+    draft()
+    return feedback(exemplo())
+  }
   if (cmd === 'check') {
     if (ready()) check()
+    else feedback(falta(), '')
     return
   }
   if (cmd === 'reset') {
@@ -1216,7 +1309,17 @@ function note(freq, whistle = false) {
     o.stop(t + 0.4)
   } catch {}
 }
+// As figuras do ajudante: a ave e a fruta que ele desenhou.
+const sugestoes = {
+    figa: ['toucan', 'banana'],
+    figb: ['toucan', 'apple'],
+    figc: ['macaw', 'apple'],
+  },
+  figura = ([ave, fruta]) => bird(ave === 'macaw') + g(52, 54, 0.48, fruits[fruta])
 const glyphs = {
+  figa: figura(sugestoes.figa),
+  figb: figura(sugestoes.figb),
+  figc: figura(sugestoes.figc),
   drawing: bird(),
   address: shape(
     rect(6, 20, 88, 62, 10, '#ffeeb9') + line('M22 38H74M22 52H56M22 66H70', '#905332', 6),
@@ -1238,18 +1341,38 @@ const glyphs = {
   macaw: bird(true),
   ...fruits,
   go: robot('wave'),
+  home: flagArt,
+  toflag: flagArt,
+  tostar: starArt,
+  path: starArt,
+  snack: fruits.apple,
   ring: bellArt,
   fruit: fruits.apple,
   tree: g(47, 96, 1.2, roundTree(0, 0, 1)),
   sand: path('M1 77Q32 18 61 63Q81 53 99 77Z', '#eeb859', navy, 3),
 }
 const marks = {
+  avesim: 'check',
+  avenao: 'x',
+  frutasim: 'check',
+  frutanao: 'x',
+  serve: 'check',
+  outraave: 'x',
+  outrafruta: 'x',
   two: 'footprints',
   look: 'eye',
+  turn: 'arrow-right-left',
+  lights: 'lightbulb',
+  song: 'audio-lines',
+  reading: 'book-open',
+  songlast: 'flag',
+  songeach: 'repeat-2',
   walk: 'footprints',
   left: 'arrow-left',
   right: 'arrow-right',
   last: 'flag',
+  before: 'arrow-left',
+  road: 'arrow-right',
   each: 'repeat-2',
   pass: 'users',
   back: 'arrow-right-left',
@@ -1271,7 +1394,7 @@ const marks = {
   fish: 'fish',
   more: 'rotate-ccw',
 }
-const colors = { pinklight: '#ef4b8a', bluelight: '#258ce8', sunlight: '#ffc12d' }
+const colors = { pinklight: '#ef4b8a', bluelight: '#258ce8' }
 const fig = (k) =>
   glyphs[k]
     ? art(glyphs[k])
@@ -1295,8 +1418,8 @@ const title = (t, reset = false) =>
   (reset ? btn('reset', words.reset, icon('rotate-ccw'), 'btn reset') : '') +
   '</div>'
 const block = (t, body) => '<div class="block">' + (t ? '<b>' + t + '</b>' : '') + body + '</div>'
-const startPos = () => (id === 0 && r === 2 ? 2 : r === 2 ? 4 : 0)
-const dest = () => (id === 0 ? [2, 4, 2][r] : id === 1 ? [3, 4, 1][r] : [3, 4, 0][r])
+const startPos = () => (id === 0 && r === 2 ? 2 : r === 2 ? 4 : id === 1 && !r ? 1 : 0)
+const dest = () => (id === 0 ? [2, 4, 2][r] : id === 1 ? [4, 4, 1][r] : [3, 4, 0][r])
 const flagPos = () => (r === 2 ? 3 : 1)
 function meadow(night = false) {
   const sky = night ? '#384786' : '#ace5ff',
@@ -1383,6 +1506,32 @@ function field() {
     '</div></section>'
   )
 }
+/** O plano em quatro passos: os lugares em cima e os cartões embaixo. */
+function passos(nome, chaves) {
+  const s = state
+  return (
+    title(nome, true) +
+    '<div class="slots">' +
+    loop(
+      4,
+      (i) =>
+        '<div class="slotNew"' +
+        (s.order[i] ? ' role="img" aria-label="' + (i + 1) + ', ' + words[s.order[i]] + '"' : '') +
+        '>' +
+        (s.order[i] ? fig(s.order[i]) : '<b>' + (i + 1) + '</b>') +
+        '</div>',
+    ) +
+    '</div>' +
+    [chaves.slice(0, 2), chaves.slice(2)]
+      .map(
+        (fila) =>
+          '<div class="opts inline">' +
+          fila.map((k) => pick(k, s.order.includes(k))).join('') +
+          '</div>',
+      )
+      .join('')
+  )
+}
 function plans() {
   let s = state,
     out = ''
@@ -1391,25 +1540,16 @@ function plans() {
       title('Meu plano', true) +
       (r === 2
         ? block('1 · Antes de andar', options(['walk', 'look'], s.step))
-        : block('1 · Andar até…', options(r ? ['two', 'bell'] : ['bell', 'flag'], s.target))) +
+        : block(
+            '1 · Andar até…',
+            options(r ? ['two', 'bell'] : ['bell', 'flag', 'road'], s.target),
+          )) +
       '<div class="fixed">' +
       (r === 2 ? icon('repeat-2') + 'Até o sino ' + icon('arrow-right') : '') +
       fig('ring') +
       'Tocar uma vez</div>'
   if (id === 1) {
-    if (!r)
-      out =
-        title('Meu plano', true) +
-        '<div class="slots">' +
-        loop(
-          2,
-          (i) =>
-            '<div class="slotNew">' +
-            (s.order[i] ? fig(s.order[i]) + words[s.order[i]] : '<b>' + (i + 1) + '</b>') +
-            '</div>',
-        ).replace('</div><div', '</div>' + icon('arrow-right') + '<div') +
-        '</div>' +
-        options(['ring', 'go'])
+    if (!r) out = passos('Meu plano', ['ring', 'home', 'go', 'turn'])
     else
       out =
         title(s.passed ? '2 · Programe o som' : '1 · Escolha o caminho', true) +
@@ -1424,25 +1564,33 @@ function plans() {
               'btn reset swapDir',
             ) +
             '</div>' +
-            block('Quando tocar?', options(['each', 'last'], s.when))
+            block('Quando tocar?', options(['each', 'last', 'before'], s.when))
           : block('Andar até o sino', options(['left', 'right'], s.direction)) +
             '<div class="fixed nextRole">' +
             icon('users') +
             ' Depois, escolha o som</div>')
   }
-  if (id === 5)
+  if (id === 5 && !r) out = passos('Meu show', ['tostar', 'pinklight', 'bluelight', 'toflag'])
+  if (id === 5 && r === 1)
+    out =
+      title('Partes do show', true) +
+      [
+        ['snack', 'lights'],
+        ['path', 'reading', 'song'],
+      ]
+        .map(
+          (fila) =>
+            '<div class="opts">' +
+            fila.map((k) => pick(k, s.partes.includes(k))).join('') +
+            '</div>',
+        )
+        .join('')
+  if (id === 5 && r === 2)
     out =
       title('Meu show', true) +
-      (!r
-        ? block('Cor das luzes', options(lightKeys, s.light, 'paints'))
-        : r === 2
-          ? block('Direção', options(['left', 'right'], s.direction, 'inline'))
-          : '') +
-      block(
-        'Andar até…',
-        options(r === 1 ? ['two', 'star'] : ['star', 'flag'], s.target, r === 2 ? 'inline' : ''),
-      ) +
-      (r ? block('Acender', options(['last', 'each'], s.when, 'inline')) : '')
+      block('Caminho: andar até…', options(['star', 'flag'], s.target, 'inline')) +
+      block('Luz: acender…', options(['before', 'last'], s.when, 'inline')) +
+      block('Som: tocar a música…', options(['songeach', 'songlast'], s.som, 'inline'))
   return field() + '<section class="work">' + out + '</section>'
 }
 const extension = { sound: 'MP3', picture: 'PNG', text: 'TXT' }
@@ -1495,7 +1643,11 @@ function story() {
               : '<span>' + stories[fruit || 'apple'] + '</span>'
             : '') +
           '</div>'
-        : drawing
+        : r === 2 && !s.stage && !file
+          ? '<div class="paper">' +
+            icon('file-text') +
+            '<strong>Escolha um arquivo para abrir</strong></div>'
+          : drawing
   return (
     '<section class="fileview">' +
     content +
@@ -1550,12 +1702,7 @@ function story() {
                     '</small>' +
                     (r === 1 && s.files.includes(k) ? '<i>' + icon('check') + '</i>' : ''),
                   'btn opt ' + (k === file ? 'on ' : '') + k,
-                  'data-voice="' +
-                    words[k] +
-                    '" aria-pressed="' +
-                    (file === k) +
-                    '" ' +
-                    (!fruit ? 'disabled' : ''),
+                  'data-voice="' + words[k] + '" aria-pressed="' + (file === k) + '"',
                 ),
               )
               .join('') +
@@ -1701,7 +1848,7 @@ function search() {
           words.find,
           icon('search') + words.find,
           'btn sunny',
-          'data-voice="Buscar" ' + (a && k ? '' : 'disabled'),
+          'data-voice="Buscar"',
         )
       : !both && (s.found || a)
         ? pick('more', false, 'againSearch')
@@ -1740,13 +1887,13 @@ function album() {
         family: [bia, parentPic],
       }[s.aud] || []
   const pic =
-    '<div class="snap" role="img" aria-label="Foto da Bia com um desenho de tucano' +
+    '<div class="snap" role="img" aria-label="Foto da Debinha com um desenho de tucano' +
     (r === 1 && !s.covered
-      ? ' e o Leo'
+      ? ' e o Dedé'
       : r === 2
         ? s.covered
           ? ', placa coberta'
-          : ', placa com o endereço da Bia'
+          : ', placa com o endereço da Debinha'
         : '') +
     '">' +
     meadow() +
@@ -1784,8 +1931,8 @@ function album() {
       ? who.map((pic) => (pic === 'unknown' ? '<i>+?</i>' : art(pic))).join('')
       : '<span>Escolha o público</span>') +
     '</div></section><section class="work">' +
-    title('Álbum da Bia', true) +
-    (r === 1 ? '<div class="quote">Leo pediu “Não mostre minha foto.”</div>' : '') +
+    title('Álbum da Debinha', true) +
+    (r === 1 ? '<div class="quote">Dedé pediu “Não mostre minha foto.”</div>' : '') +
     (r
       ? pick(
           r === 1 ? (s.covered ? 'restore' : 'crop') : s.covered ? 'uncover' : 'cover',
@@ -1800,20 +1947,84 @@ function album() {
     '</section>'
   )
 }
+/** O pedido fica do lado das respostas, e a figura do ajudante, no quadro grande. */
+function ajudante() {
+  const s = state,
+    pedido = [
+      ['toucan', 'banana'],
+      ['toucan', 'apple'],
+      ['macaw', 'grape'],
+    ][r],
+    vista = r === 1 ? sugestoes[s.choice] : r ? ['macaw', 'apple'] : ['macaw', 'banana'],
+    escreve = r === 2 && !s.stage
+  const quadro = escreve
+    ? '<div class="paper">' +
+      icon('book-open') +
+      '<strong data-voice="' +
+      stories.pedido +
+      '">' +
+      stories.pedido +
+      '</strong></div>'
+    : '<div class="drawing" role="img" aria-label="' +
+      (vista ? words[vista[0]] + ' com ' + words[vista[1]] : 'Nenhuma figura escolhida') +
+      '">' +
+      meadow() +
+      (vista
+        ? art(bird(vista[0] === 'macaw'), 'storybird') + art(fruits[vista[1]], 'treat')
+        : '<b>?</b>') +
+      '</div>'
+  const ficha =
+    '<div class="fixed" role="img" aria-label="Pedido: ' +
+    pedido.map((k) => words[k]).join(' com ') +
+    '">' +
+    pedido.map((k) => fig(k) + '<strong>' + words[k] + '</strong>').join('') +
+    '</div>'
+  return (
+    '<section class="fileview">' +
+    quadro +
+    '<div class="notice">' +
+    (escreve
+      ? 'A história'
+      : r === 1
+        ? s.choice
+          ? words[s.choice]
+          : 'Toque em uma figura'
+        : 'Figura do ajudante') +
+    '</div></section><section class="work">' +
+    title(escreve ? 'Seu pedido' : 'Pedido', true) +
+    (escreve
+      ? block('Qual ave?', options(['toucan', 'macaw'], s.animal, 'inline')) +
+        block('Qual fruta?', options(fruitKeys, s.fruit))
+      : ficha +
+        (r === 1
+          ? block('Qual figura serve?', options(Object.keys(sugestoes), s.choice))
+          : r
+            ? block('A figura serve?', options(['serve', 'outraave', 'outrafruta'], s.choice))
+            : block('A ave é um tucano?', options(['avesim', 'avenao'], s.animal, 'inline')) +
+              block(
+                'A fruta é uma banana?',
+                options(['frutasim', 'frutanao'], s.topic, 'inline'),
+              ))) +
+    '</section>'
+  )
+}
 function challenge() {
-  return [plans, plans, story, search, album, plans][id]()
+  return [plans, plans, story, search, album, plans, ajudante][id]()
 }
 function ready() {
   const s = state
   if (id === 0) return !!(r === 2 ? s.step : s.target)
-  if (id === 1) return r ? !!(s.direction && (!s.passed || s.when)) : s.order.length === 2
+  if (id === 1) return r ? !!(s.direction && (!s.passed || s.when)) : s.order.length === 4
   if (id === 2)
     return r === 1 ? s.files.length === 3 : s.stage && s.file === 'text' ? !!s.verb : !!s.file
   if (id === 3) return s.opened && targetPage() && !!s.choice
   if (id === 4) return s.stage ? !!s.choice : !!s.aud
-  return !!(s.light && s.target && (!r || s.when) && (r !== 2 || s.direction))
+  if (id === 6) return r === 1 || s.stage ? !!s.choice : !!(s.animal && (r ? s.fruit : s.topic))
+  return r === 2 || (r ? s.partes.length > 0 : s.order.length === 4)
 }
 function clearRun() {
+  // Na missão das quatro partes o robô começa de costas para o sino.
+  if (id === 1 && !r) state.direction = 'left'
   Object.assign(state, { pos: null, ticks: 0, bells: 0 })
 }
 function clearLookup() {
@@ -1823,22 +2034,25 @@ function move(cmd, k) {
   const s = state
   if (cmd === 'hear') return playStory(s.fruit || 'apple')
   if (cmd !== 'pick') return
+  if (k === 'find' && !(s.animal && s.topic)) return feedback(falta(), '')
+  if (id === 2 && r === 1 && !s.fruit && !fruitKeys.includes(k)) return feedback(falta(), '')
   let talk = words[k],
     extra = ''
   clearRun()
   if (program()) {
-    if (lightKeys.includes(k)) s.light = k
+    if (k === 'songlast' || k === 'songeach') s.som = k
+    if (id === 5 && r === 1) s.partes = tarefas.filter((t) => s.partes.includes(t) !== (t === k))
     if (['left', 'right'].includes(k)) {
       s.direction = k
       if (id === 1) extra = msg.pair
     }
-    if (['last', 'each'].includes(k)) s.when = k
-    if (['bell', 'star', 'flag', 'two'].includes(k)) s.target = k
+    if (['last', 'each', 'before'].includes(k)) s.when = k
+    if (['bell', 'star', 'flag', 'two', 'road'].includes(k)) s.target = k
     if (['look', 'walk'].includes(k)) s.step = k
-    if (['go', 'ring'].includes(k)) {
+    if (!r && (id === 1 || id === 5)) {
       s.order = s.order.filter((v) => v !== k)
       s.order.push(k)
-      if (s.order.length === 1) extra = msg.second
+      if (s.order.length < 4) extra = msg.second
     }
 
     if (k === 'back') {
@@ -1886,6 +2100,12 @@ function move(cmd, k) {
       s.covered = k === 'crop' || k === 'cover'
     else s.aud = k
   }
+  if (id === 6) {
+    if (['toucan', 'macaw', 'avesim', 'avenao'].includes(k)) s.animal = k
+    else if (['frutasim', 'frutanao'].includes(k)) s.topic = k
+    else if (fruitKeys.includes(k)) s.fruit = k
+    else s.choice = k
+  }
   draft()
   tone = ''
   say = extra || guide()
@@ -1904,6 +2124,128 @@ function move(cmd, k) {
           : ''),
     )
 }
+/** Mostra no palco o plano que a criança montou, passo a passo, até o primeiro engano. */
+async function ensaio(replay) {
+  const s = state,
+    token = seq,
+    wait = (n) => new Promise((ok) => setTimeout(ok, n * (slow ? 1.7 : 1)))
+  let erro = ''
+  busy = true
+  tone = ''
+  say = msg.now
+  clearRun()
+  s.pos = startPos()
+  render()
+  await wait(420)
+  if (token !== seq) return
+  const tocar = async (som) => {
+    s.bells++
+    note(som)
+    render()
+    await wait(560)
+    return token === seq
+  }
+  const andar = async (fim, aCadaPasso) => {
+    while (s.pos !== fim) {
+      s.pos += Math.sign(fim - s.pos)
+      s.ticks++
+      note(aCadaPasso ? 620 : 304 + s.pos * 38)
+      render()
+      await wait(400)
+      if (token !== seq) return false
+    }
+    return true
+  }
+  if (id === 1) {
+    // Primeiro engano: o passo que veio antes da hora.
+    const fora = s.order.findIndex((k, i) => k !== missao[i])
+    const certos = fora < 0 ? 4 : fora
+    const k = s.order[certos]
+    if (certos > 0) {
+      s.direction = 'right'
+      render()
+      await wait(480)
+      if (token !== seq) return
+    }
+    if (certos > 1 && !(await andar(dest()))) return
+    if (certos > 2 && !(await tocar(880))) return
+    if (certos > 3 && !(await andar(startPos()))) return
+    if (k === 'go' && !(await andar(0))) return
+    if (k === 'ring' && !(await tocar(880))) return
+    if (k === 'home' && certos === 2 && !(await andar(startPos()))) return
+    erro = !k
+      ? ''
+      : k === 'go'
+        ? msg.costas
+        : k === 'ring'
+          ? msg.order
+          : certos === 2
+            ? msg.semtocar
+            : msg.cedo
+  } else if (!r) {
+    let onde = '',
+      acesas = 0
+    for (const k of s.order) {
+      if (k === 'toflag' || k === 'tostar') {
+        if (onde && !acesas) erro = msg.duas
+        if (!(await andar(k === 'toflag' ? flagPos() : dest()))) return
+        if (!onde && k === 'tostar') erro = msg.pulou
+        onde = k
+      } else {
+        s.light = k
+        if (!(await tocar(k === 'bluelight' ? 620 : 880))) return
+        acesas++
+        erro ||= !onde
+          ? msg.luzantes
+          : acesas === 2 && onde === 'toflag'
+            ? msg.luzantes
+            : (k === 'bluelight') !== (onde === 'toflag')
+              ? msg.trocou
+              : ''
+      }
+      if (erro) break
+    }
+  } else {
+    const tem = (k) => r === 2 || s.partes.includes(k)
+    s.light = 'pinklight'
+    if (r === 2 && s.when === 'before' && !(await tocar(520))) return
+    if (
+      tem('path') &&
+      !(await andar(s.target === 'flag' ? flagPos() : dest(), s.som === 'songeach'))
+    )
+      return
+    if (tem('lights') && s.when !== 'before' && !(await tocar(520))) return
+    if (tem('song') && s.som === 'songlast')
+      for (const som of [523, 659, 784]) {
+        note(som)
+        await wait(240)
+        if (token !== seq) return
+      }
+    erro =
+      r === 1
+        ? !tem('path')
+          ? msg.semcaminho
+          : !tem('lights')
+            ? msg.semluz
+            : !tem('song')
+              ? msg.semsom
+              : tem('snack')
+                ? msg.lanche
+                : tem('reading')
+                  ? msg.livro
+                  : ''
+        : s.target === 'flag'
+          ? msg.caminho
+          : s.som === 'songeach'
+            ? msg.som
+            : s.when === 'before'
+              ? msg.before
+              : ''
+  }
+  busy = false
+  if (replay) return feedback(row()[3], 'yes', false)
+  result(erro)
+}
 async function check(replay = false) {
   const s = state,
     token = seq,
@@ -1916,7 +2258,7 @@ async function check(replay = false) {
       s.stage = 1
       s.file = ''
       draft()
-      return feedback(msg.edit)
+      return feedback(msg.edit, 'yes')
     }
     return result(s.file === 'text' ? '' : msg.needText)
   }
@@ -1927,7 +2269,7 @@ async function check(replay = false) {
       clearLookup()
       s.stage = 1
       draft()
-      return feedback(msg.againSearch)
+      return feedback(msg.againSearch, 'yes')
     }
     return result()
   }
@@ -1937,7 +2279,7 @@ async function check(replay = false) {
       s.stage = 1
       s.choice = ''
       draft()
-      return feedback(msg.forward)
+      return feedback(msg.forward, 'yes')
     }
     if (r && !s.covered) return result(r === 1 ? msg.leo : msg.address)
     return result(
@@ -1950,6 +2292,22 @@ async function check(replay = false) {
             : msg.who,
     )
   }
+  if (id === 6) {
+    if (!r)
+      return result(
+        s.animal === 'avesim' ? msg.pedidoAve : s.topic === 'frutanao' ? msg.pedidoFruta : '',
+      )
+    if (r === 1) return result({ figa: msg.figuraFruta, figb: '', figc: msg.figuraAve }[s.choice])
+    if (s.stage)
+      return result({ serve: msg.sugeriuServe, outraave: msg.sugeriuAve, outrafruta: '' }[s.choice])
+    if (s.animal !== 'macaw') return result(msg.historiaAve)
+    if (s.fruit !== 'grape') return result(msg.historiaFruta)
+    s.stage = 1
+    s.choice = ''
+    draft()
+    return feedback(msg.sugeriu, 'yes')
+  }
+  if (id === 5 || (id === 1 && !r)) return ensaio(replay)
   const route = routing()
   busy = true
   tone = ''
@@ -1959,12 +2317,12 @@ async function check(replay = false) {
   render()
   await wait(420)
   if (token !== seq) return
-  const first = id === 1 && !r && s.order[0] === 'ring'
   const direction = s.direction === 'left' ? -1 : 1
   let goal = s.target === 'flag' ? flagPos() : s.target === 'two' ? 2 : dest()
-  if (s.step === 'walk') goal = 4
+  if (s.step === 'walk' || s.target === 'road') goal = 4
   const wrongSide = direction * (goal - s.pos) < 0
-  if (first) {
+  const before = !route && s.when === 'before'
+  if (before) {
     s.bells++
     note(875)
     render()
@@ -1986,11 +2344,11 @@ async function check(replay = false) {
     busy = false
     s.passed = true
     draft()
-    feedback(msg.turn)
+    feedback(msg.turn, 'yes')
     if (keyboard) root.querySelector('.opts .opt')?.focus({ preventScroll: true })
     return
   }
-  if (!wrongSide && !first && s.when !== 'each' && s.step !== 'walk') {
+  if (!wrongSide && !before && s.when !== 'each' && s.step !== 'walk') {
     s.bells = 1
     note(880)
     render()
@@ -2002,11 +2360,19 @@ async function check(replay = false) {
     feedback(row()[3], 'yes', false)
     return
   }
-  if (first) return result(msg.order)
   if (wrongSide) return result(msg.other)
   if (!stop)
-    return result(s.step === 'walk' ? msg.early : s.target === 'two' ? msg.short : msg.wrong)
-  if (s.bells !== 1) return result(id === 5 ? msg.light : msg.too)
+    return result(
+      s.step === 'walk'
+        ? msg.early
+        : s.target === 'two'
+          ? msg.short
+          : s.target === 'road'
+            ? msg.past
+            : msg.wrong,
+    )
+  if (before) return result(msg.beforeRing)
+  if (s.bells !== 1) return result(msg.too)
   result()
 }
 map()

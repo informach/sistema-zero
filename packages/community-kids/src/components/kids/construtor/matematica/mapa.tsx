@@ -1,12 +1,14 @@
 'use client'
 import type { ActivityCataloguePage } from '@sistemazero/core/activity-attempts'
 import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
+import { Voltar } from '@sistemazero/member-shell/components/kids'
 import { useNarracaoZappy } from '@sistemazero/member-shell/components/use-narracao-zappy'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { enderecoDaTentativa } from '@/components/kids/explorador/volta-ao-mapa'
 import { MapaNaoAbriu } from '@/components/kids/moldura/nao-abriu'
-import { activityAttemptHref } from '@/lib/activity-return'
-import { gameDocument, levelNames, mathBand } from './tela'
+import { gameDocument, mathBand, mathLibraryName } from './tela'
 import { connect, constructorLevel } from './tentativas'
 
 export function ConstructorMap({
@@ -16,14 +18,21 @@ export function ConstructorMap({
   voltar,
   extra,
   jogo = null,
+  naTrilha = false,
+  origin,
 }: {
   library: string
   subject: string
   items: ActivityCataloguePage['items']
+  /** Para onde se volta: a trilha ou as bibliotecas. */
   voltar: string
   extra?: ReactNode
-  /** Abrir direto neste jogo do Básico do Construtor, do Inventor, do Arquiteto, do Visionário ou do Realizador (1–25), vindo do "Treinar" do simulado. */
+  /** Abrir direto neste jogo do mapa, vindo do "Treinar" do simulado. */
   jogo?: number | null
+  /** O mapa aberto por dentro de uma trilha tem o botão de voltar para ela. */
+  naTrilha?: boolean
+  /** De onde o mapa abriu (`mapa-<trilha>`): o laboratório volta para ele. */
+  origin?: string
 }) {
   const level = constructorLevel(items)
   const band = mathBand(level)
@@ -33,6 +42,7 @@ export function ConstructorMap({
   const frame = useRef<HTMLIFrameElement>(null)
   const [failure, fail] = useState(false)
   const [pronto, setPronto] = useState(false)
+  const [jogando, setJogando] = useState(false)
   const [retry, reload] = useState(0)
   useEffect(() => {
     const controller = new AbortController()
@@ -69,6 +79,10 @@ export function ConstructorMap({
         if (data.type === 'narrate') {
           if (narracao && typeof data.text === 'string' && data.text.length <= 2000)
             falar([data.text])
+          return
+        }
+        if (data.type === 'tela') {
+          setJogando(data.jogo === true)
           return
         }
         if (data.type === 'stopNarration') {
@@ -109,7 +123,7 @@ export function ConstructorMap({
         }
         if (data.type === 'lab') {
           const id = labs.get(data.id)
-          if (id) router.push(activityAttemptHref(id, undefined))
+          if (id) router.push(enderecoDaTentativa(id, origin))
           return
         }
         if (
@@ -145,17 +159,7 @@ export function ConstructorMap({
             narracao,
             completed: session.completed,
             labs: [...labs.keys()],
-            // Só os mapas do Básico do Construtor, do Inventor, do Arquiteto, do Visionário e do
-            // Realizador sabem abrir um jogo pelo número (o `jogos.js` da raiz, o de `inventor/`, o
-            // de `arquiteto-basico/`, o de `visionario-basico/` e o de `realizador-basico/`).
-            ...(jogo !== null &&
-            (level === 'basico' ||
-              level === 'inventor' ||
-              level === 'arquiteto-basico' ||
-              level === 'visionario-basico' ||
-              level === 'realizador-basico')
-              ? { jogo }
-              : {}),
+            ...(jogo !== null ? { jogo } : {}),
           },
           '*',
           [channel.port2],
@@ -169,12 +173,13 @@ export function ConstructorMap({
     return () => {
       controller.abort()
       setPronto(false)
+      setJogando(false)
       parar()
       host.onload = null
       channel.port1.close()
       channel.port2.close()
     }
-  }, [items, library, subject, retry, router, level, band, falar, parar, narracao, jogo])
+  }, [items, library, subject, retry, router, level, band, falar, parar, narracao, jogo, origin])
   if (failure)
     return (
       <MapaNaoAbriu
@@ -187,15 +192,20 @@ export function ConstructorMap({
     )
   return (
     <>
-      <div className="relative overflow-hidden">
+      <div className="relative flex h-[calc(100dvh-9.5rem)] flex-col overflow-hidden md:h-dvh">
+        {naTrilha && pronto && !jogando ? (
+          <div className="px-4 py-2">
+            <Voltar como={Link} href={voltar} rotulo="Voltar para a trilha" prefetch={false} />
+          </div>
+        ) : null}
         {pronto ? null : <EsperaDaFaixa ferramenta="mapa" />}
         {/* Só invisível enquanto carrega: escondido, o quadro teria largura zero e o mapa mediria
             errado (a mesma regra do mapa de Computação). */}
         <iframe
           ref={frame}
           sandbox="allow-scripts"
-          title={`Matemática · ${band} · ${levelNames[level]}`}
-          className={`w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh ${pronto ? 'block' : 'invisible absolute inset-0'}`}
+          title={mathLibraryName(level).title}
+          className={`w-full border-0 ${pronto ? 'block min-h-0 flex-1' : 'invisible absolute inset-0 h-full'}`}
         />
       </div>
       {extra}

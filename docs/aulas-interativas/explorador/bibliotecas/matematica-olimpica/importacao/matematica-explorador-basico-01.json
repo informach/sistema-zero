@@ -8,7 +8,12 @@
     "slug": "matematica-explorador-basico",
     "title": "Matemática · Explorador · Básico",
     "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "A Floresta dos Números",
+      "invitation": "Abra a loja de figurinhas, guie o robô e descubra os pesos escondidos.",
+      "label": "Matemática · 1 de 3"
+    }
   },
   "activities": [
     {
@@ -1244,7 +1249,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 12,
-            "prerequisites": ["Missão anterior: contar-e-comparar-1."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -1707,7 +1712,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 12,
-            "prerequisites": ["Missão anterior: contar-e-comparar-1."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -2342,7 +2347,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 12,
-            "prerequisites": ["Missão anterior: formas-e-posicoes-1."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -2814,7 +2819,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 12,
-            "prerequisites": ["Missão anterior: formas-e-posicoes-1."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -4456,7 +4461,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 12,
-            "prerequisites": ["Missão anterior: sequencias-iniciais-1."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -4919,7 +4924,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 12,
-            "prerequisites": ["Missão anterior: sequencias-iniciais-1."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -9463,7 +9468,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 01",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -9722,7 +9727,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -9759,7 +9764,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 02",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -10048,7 +10053,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -10085,7 +10090,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 03",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -10329,7 +10334,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -10366,7 +10371,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 04",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -10640,7 +10645,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -10677,7 +10682,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 05",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -10793,7 +10798,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -10830,7 +10835,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 06",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -10946,7 +10951,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -10983,7 +10988,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 07",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -11099,7 +11104,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -11136,7 +11141,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 08",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -11252,7 +11257,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -11289,7 +11294,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 09",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -11405,7 +11410,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -11442,7 +11447,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 10",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -11558,7 +11563,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -11595,7 +11600,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 11",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -11711,7 +11716,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -11748,7 +11753,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 12",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -11864,7 +11869,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -11901,7 +11906,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 13",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "description": "Filas e posições: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -12017,7 +12022,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -12054,7 +12059,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 14",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "description": "Filas e posições: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -12170,7 +12175,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -12207,7 +12212,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 15",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "description": "Filas e posições: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -12323,7 +12328,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -12360,7 +12365,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 16",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "description": "Filas e posições: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -12476,7 +12481,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -12513,7 +12518,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 17",
-        "description": "Resolver, conferir e explicar uma relação de relogio.",
+        "description": "Relógio e horas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -12629,7 +12634,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Relogio",
+              "topic": "Relógio e horas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -12666,7 +12671,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 18",
-        "description": "Resolver, conferir e explicar uma relação de relogio.",
+        "description": "Relógio e horas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -12782,7 +12787,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Relogio",
+              "topic": "Relógio e horas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -12819,7 +12824,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 19",
-        "description": "Resolver, conferir e explicar uma relação de relogio.",
+        "description": "Relógio e horas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -12935,7 +12940,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Relogio",
+              "topic": "Relógio e horas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"

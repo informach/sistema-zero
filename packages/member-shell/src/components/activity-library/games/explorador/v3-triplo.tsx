@@ -1,14 +1,16 @@
 'use client'
 
 import type { FaiscaGameConfigOf } from '@sistemazero/core/activity-games'
+import { exploradorPrimeiroAPlaca } from '@sistemazero/core/activity-games/explorador/base'
 import {
   EXPLORADOR_TRIPLO_MAX,
   exploradorTriploCaso,
   exploradorTriploPotes,
 } from '@sistemazero/core/activity-games/explorador/v3'
-import { type ReactNode, useEffect, useRef } from 'react'
+import type { ReactNode } from 'react'
 import { cn } from '../../../../lib/cn'
 import { em, I3_TEXTO, I3Botao, I3Cartas, I3Figura, I3Texto, useRetrato } from './i3-pecas'
+import { usePedidoDaVez } from './pedido-da-vez'
 import { PlacaConferir } from './placa-conferir'
 import type { ExploradorGameProps } from './tipos'
 import { V3_COR, V3Camada, V3Palco, V3Rotulo } from './v3-pecas'
@@ -24,7 +26,6 @@ import { V3_COR, V3Camada, V3Palco, V3Rotulo } from './v3-pecas'
 
 type Config = FaiscaGameConfigOf<'triplo'>
 
-const PRIMEIRO = 'Primeiro diga: vale sempre ou não vale?'
 const PISCA = 'fg-m3-pisca'
 
 /** A figurinha (o cartão com a estrela). */
@@ -176,14 +177,10 @@ export function TriploGame({
   const toy = mode === 'toy' || config.stage === 'brinquedo'
   const decidir = onDecide ?? onPlay
   const P = config.passa
-  const agora = useRef(play)
-  agora.current = play
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  useEffect(
-    () => () => {
-      if (timer.current) clearTimeout(timer.current)
-    },
-    [],
+  usePedidoDaVez(
+    config.stage === 'objeto' && !toy && play.veredito !== null
+      ? `Procure um caso que não dá. Mude o pote da Debinha e passe ${P}.`
+      : null,
   )
 
   if (config.stage === 'desenho')
@@ -198,20 +195,13 @@ export function TriploGame({
         onPlay={onPlay}
         decidir={decidir}
         onSay={onSay}
-        pergunta={() => {
-          if (timer.current) clearTimeout(timer.current)
-          timer.current = setTimeout(() => {
-            if (agora.current.debinha === null)
-              onSay(`Se passar ${P} deixa iguais, quantas a Debinha tinha?`)
-          }, 3200)
-        }}
       />
     )
 
   // ── Objeto e brinquedo: os potes ──
   const placaAberta = !toy && play.veredito === null && Boolean(config.placa)
   const livre = () => {
-    if (placaAberta) onSay(PRIMEIRO)
+    if (placaAberta) onSay(exploradorPrimeiroAPlaca(config.placa))
     return !placaAberta
   }
   const mudar = (d: number) => {
@@ -335,15 +325,15 @@ export function TriploGame({
     : {
         rot: { y: 16, s: 44, fs: 26 },
         nrow: 314,
-        nh: 72,
+        nh: 78,
         nfs: 52,
-        menos: { x: 46, w: 72 },
-        mais: { x: 254, w: 72 },
-        num: { x: 118, w: 136 },
+        menos: { x: 42, w: 80 },
+        mais: { x: 250, w: 80 },
+        num: { x: 122, w: 128 },
         sinal: { x: 326, y: 158, s: 60 },
-        leg: { x: 386, y: 390, w: 280, fs: 18 },
-        pass: { x: 716, y: 74, w: 410, h: 84, fs: 32 },
-        desf: { x: 716, y: 178, w: 410, h: 68, fs: 24 },
+        leg: { x: 386, y: 398, w: 280, fs: 20 },
+        pass: { x: 716, y: 62, w: 410, h: 84, fs: 32 },
+        desf: { x: 716, y: 164, w: 410, h: 80, fs: 26 },
         ach: { x: 716, y: 266, w: 410, h: 170 },
         placa: { x: 24, y: 444, w: 1104 },
       }
@@ -494,7 +484,7 @@ export function TriploGame({
         cor="#46536e"
         style={{ ...em(L.leg.x, L.leg.y, L.leg.w), textAlign: 'center' }}
       >
-        sempre o triplo
+        {play.passou ? 'antes era o triplo' : 'começa com o triplo'}
       </I3Texto>
       <I3Botao
         label={`Passar ${P}`}
@@ -536,7 +526,6 @@ function Barras({
   onPlay,
   decidir,
   onSay,
-  pergunta,
 }: Readonly<{
   config: Config
   play: ExploradorGameProps<'triplo'>['play']
@@ -547,7 +536,6 @@ function Barras({
   onPlay: ExploradorGameProps<'triplo'>['onPlay']
   decidir: ExploradorGameProps<'triplo'>['onPlay']
   onSay: (text: string) => void
-  pergunta: () => void
 }>) {
   const P = config.passa
   const passou = play.barra !== null
@@ -571,12 +559,11 @@ function Barras({
     }
     onPlay({ ...play, barra: k })
     onSay('Ficaram 2 e 2! Passar uma barra deixa iguais. Então o que passou é do tamanho da barra.')
-    pergunta()
   }
   const escolherA = (n: number) => {
     if (n === P) {
       onPlay({ ...play, debinha: n, dede: null })
-      onSay(`A barra vale ${P}! E o Dedé, quantas tinha?`)
+      onSay(`A barra vale ${P}!`)
       return
     }
     decidir({ ...play, debinha: n, dede: null })
@@ -639,6 +626,7 @@ function Barras({
       : etapa === 2
         ? 'E o Dedé, quantas tinha?'
         : ''
+  usePedidoDaVez(perg || null)
   const conta = (texto: string, x: number, y: number, w?: number) => (
     <I3Texto
       nunito
@@ -685,15 +673,6 @@ function Barras({
           {conta(passou ? '2 barras' : '3 barras', 878, 170)}
         </>
       )}
-      {perg ? (
-        <I3Texto
-          nunito
-          tamanho={emPe ? 18 : 24}
-          style={emPe ? { ...em(8, 336, 350), textAlign: 'center' } : em(236, 266, 880)}
-        >
-          {perg}
-        </I3Texto>
-      ) : null}
       {cartas ? (
         <div style={{ ...(emPe ? em(8, 388) : em(236, 308)), zIndex: 30 }}>
           <I3Cartas
@@ -764,24 +743,8 @@ export function figuraTriplo(config: Config): ReactNode {
         {t}
       </text>
     )
-    const linhas = cel
-      ? [
-          'Um pote tem o triplo do outro.',
-          `Passando ${P} do maior para o menor,`,
-          'eles ficam iguais.',
-          'Quantas havia no maior?',
-        ]
-      : [
-          `Um pote tem o triplo do outro. Passando ${P} do maior para o menor,`,
-          'eles ficam iguais. Quantas havia no maior?',
-        ]
     return (
       <>
-        {linhas.map((l, i) =>
-          cel
-            ? texto(l, 171, 22 + i * 20, 16, 'middle', i === 3 ? '#3a1a9e' : '#0f1a33')
-            : texto(l, 552, 38 + i * 36, 26, 'middle', i === 1 ? '#3a1a9e' : '#0f1a33'),
-        )}
         {texto('menor', x0 - 12, Math.round(y1 + bh / 2 + fsl * 0.36), fsl, 'end', '#3a1a9e')}
         {texto('maior', x0 - 12, Math.round(y2 + bh / 2 + fsl * 0.36), fsl, 'end', '#3a1a9e')}
         {barra(x1, y1)}
@@ -836,6 +799,7 @@ export function figuraTriplo(config: Config): ReactNode {
   }
   return (
     <I3Figura
+      topo={[87, 86]}
       label={`Um pote tem o triplo do outro. Passando ${P} do maior para o menor, eles ficam iguais. Quantas havia no maior? O menor é uma barra; o maior, três barras iguais; uma barra do maior passa para o menor com o número ${P}.`}
       largo={desenho(false)}
       retrato={desenho(true)}

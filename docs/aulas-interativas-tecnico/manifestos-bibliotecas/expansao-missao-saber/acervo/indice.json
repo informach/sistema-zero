@@ -140,35 +140,35 @@
       "reserved": true,
       "libraryKey": "missao-saber-avaliacoes-explorador",
       "activities": 2,
-      "canonicalSha256": "793ee86872bface66aa87359db1e168588e397345f42115eecde4a456f9a80b0"
+      "canonicalSha256": "c313987ede16ec2aebd792a6927538e1c3c91e6bcad77a7e5ed912fe7302225c"
     },
     {
       "path": "avaliacoes-reservadas/missao-saber-avaliacoes-construtor-01.json",
       "reserved": true,
       "libraryKey": "missao-saber-avaliacoes-construtor",
       "activities": 4,
-      "canonicalSha256": "021a21e8d19f3e82d2229c7b5255d8a492fe696990a4eefc4d4a947ffc1a2771"
+      "canonicalSha256": "7ec094c82cb84e90c056531de55c9b520ae50745fb57b91809fba7dffd61debb"
     },
     {
       "path": "avaliacoes-reservadas/missao-saber-avaliacoes-inventor-01.json",
       "reserved": true,
       "libraryKey": "missao-saber-avaliacoes-inventor",
       "activities": 6,
-      "canonicalSha256": "52aa4ef56bf24a327ef7fd5333202fc14eb16afc1d47eb28d5b18802a65391dd"
+      "canonicalSha256": "93d328e99f236bdb156cc42b03387e490c3ef754c89000e8538033281aecfb1a"
     },
     {
       "path": "avaliacoes-reservadas/missao-saber-avaliacoes-arquiteto-01.json",
       "reserved": true,
       "libraryKey": "missao-saber-avaliacoes-arquiteto",
       "activities": 8,
-      "canonicalSha256": "7d357ba97d4638b28144e1d4953594728604dd83c28eece04f168c08117a5e14"
+      "canonicalSha256": "297d2da214f8cf18dc6b957f50ccbcee65b7ef294188e168e637578440909aea"
     },
     {
       "path": "avaliacoes-reservadas/missao-saber-avaliacoes-visionario-01.json",
       "reserved": true,
       "libraryKey": "missao-saber-avaliacoes-visionario",
       "activities": 8,
-      "canonicalSha256": "e2d0cae41090bab203729750465ab2f95b11bde68d1b2f51bc0c82af558e6516"
+      "canonicalSha256": "17a4cd3a41d4ae06c096aabe46ab12de924f5551cb9ef813ab1370e8ad77587c"
     }
   ],
   "activities": [
@@ -9040,7 +9040,7 @@
       "sourceKind": "assessment-bank",
       "key": "bank.diagnostic.olitef-n1",
       "sourceNamespace": "informach.missao-saber.acervo",
-      "contentVersion": 303,
+      "contentVersion": 403,
       "band": "inventor",
       "reserved": true,
       "skillKeys": ["fracoes", "porcentagem", "precos", "orcamento", "probabilidade"],
@@ -9065,7 +9065,7 @@
       "sourceKind": "assessment-bank",
       "key": "bank.exam.olitef-n1",
       "sourceNamespace": "informach.missao-saber.acervo",
-      "contentVersion": 403,
+      "contentVersion": 503,
       "band": "inventor",
       "reserved": true,
       "skillKeys": ["fracoes", "porcentagem", "precos", "orcamento", "probabilidade"],
@@ -9090,7 +9090,7 @@
       "sourceKind": "assessment-bank",
       "key": "bank.diagnostic.canguru-e",
       "sourceNamespace": "informach.missao-saber.acervo",
-      "contentVersion": 203,
+      "contentVersion": 303,
       "band": "inventor",
       "reserved": true,
       "skillKeys": ["fracoes", "medidas", "simetria", "padroes", "contagem", "logica"],
@@ -9115,7 +9115,7 @@
       "sourceKind": "assessment-bank",
       "key": "bank.exam.canguru-e",
       "sourceNamespace": "informach.missao-saber.acervo",
-      "contentVersion": 303,
+      "contentVersion": 403,
       "band": "inventor",
       "reserved": true,
       "skillKeys": ["fracoes", "medidas", "simetria", "padroes", "contagem", "logica"],
@@ -9140,7 +9140,7 @@
       "sourceKind": "assessment-bank",
       "key": "bank.diagnostic.canguru-b",
       "sourceNamespace": "informach.missao-saber.acervo",
-      "contentVersion": 203,
+      "contentVersion": 303,
       "band": "arquiteto",
       "reserved": true,
       "skillKeys": [
@@ -9173,7 +9173,7 @@
       "sourceKind": "assessment-bank",
       "key": "bank.exam.canguru-b",
       "sourceNamespace": "informach.missao-saber.acervo",
-      "contentVersion": 303,
+      "contentVersion": 403,
       "band": "arquiteto",
       "reserved": true,
       "skillKeys": [
@@ -9206,7 +9206,7 @@
       "sourceKind": "assessment-bank",
       "key": "bank.diagnostic.obmep-n1",
       "sourceNamespace": "informach.missao-saber.acervo",
-      "contentVersion": 303,
+      "contentVersion": 403,
       "band": "inventor",
       "reserved": true,
       "skillKeys": ["fracoes", "paridade", "padroes", "contagem", "gavetas", "medidas", "logica"],
@@ -9231,7 +9231,7 @@
       "sourceKind": "assessment-bank",
       "key": "bank.exam.obmep-n1",
       "sourceNamespace": "informach.missao-saber.acervo",
-      "contentVersion": 403,
+      "contentVersion": 503,
       "band": "inventor",
       "reserved": true,
       "skillKeys": ["fracoes", "paridade", "padroes", "contagem", "gavetas", "medidas", "logica"],
@@ -9256,7 +9256,7 @@
       "sourceKind": "assessment-bank",
       "key": "bank.diagnostic.obmep-n2",
       "sourceNamespace": "informach.missao-saber.acervo",
-      "contentVersion": 203,
+      "contentVersion": 303,
       "band": "arquiteto",
       "reserved": true,
       "skillKeys": [
@@ -9289,7 +9289,7 @@
       "sourceKind": "assessment-bank",
       "key": "bank.exam.obmep-n2",
       "sourceNamespace": "informach.missao-saber.acervo",
-      "contentVersion": 303,
+      "contentVersion": 403,
       "band": "arquiteto",
       "reserved": true,
       "skillKeys": [
@@ -9322,7 +9322,7 @@
       "sourceKind": "assessment-bank",
       "key": "bank.diagnostic.canguru-c",
       "sourceNamespace": "informach.missao-saber.acervo",
-      "contentVersion": 203,
+      "contentVersion": 303,
       "band": "arquiteto",
       "reserved": true,
       "skillKeys": [
@@ -9354,7 +9354,7 @@
       "sourceKind": "assessment-bank",
       "key": "bank.exam.canguru-c",
       "sourceNamespace": "informach.missao-saber.acervo",
-      "contentVersion": 303,
+      "contentVersion": 403,
       "band": "arquiteto",
       "reserved": true,
       "skillKeys": [
@@ -9386,7 +9386,7 @@
       "sourceKind": "assessment-bank",
       "key": "bank.diagnostic.olitef-n2",
       "sourceNamespace": "informach.missao-saber.acervo",
-      "contentVersion": 203,
+      "contentVersion": 303,
       "band": "arquiteto",
       "reserved": true,
       "skillKeys": [
@@ -9418,7 +9418,7 @@
       "sourceKind": "assessment-bank",
       "key": "bank.exam.olitef-n2",
       "sourceNamespace": "informach.missao-saber.acervo",
-      "contentVersion": 303,
+      "contentVersion": 403,
       "band": "arquiteto",
       "reserved": true,
       "skillKeys": [
@@ -9450,7 +9450,7 @@
       "sourceKind": "assessment-bank",
       "key": "bank.diagnostic.canguru-p",
       "sourceNamespace": "informach.missao-saber.acervo",
-      "contentVersion": 203,
+      "contentVersion": 303,
       "band": "construtor",
       "reserved": true,
       "skillKeys": [
@@ -9483,7 +9483,7 @@
       "sourceKind": "assessment-bank",
       "key": "bank.exam.canguru-p",
       "sourceNamespace": "informach.missao-saber.acervo",
-      "contentVersion": 303,
+      "contentVersion": 403,
       "band": "construtor",
       "reserved": true,
       "skillKeys": [
@@ -9516,7 +9516,7 @@
       "sourceKind": "assessment-bank",
       "key": "bank.diagnostic.mirim-2",
       "sourceNamespace": "informach.missao-saber.acervo",
-      "contentVersion": 203,
+      "contentVersion": 303,
       "band": "construtor",
       "reserved": true,
       "skillKeys": [
@@ -9548,7 +9548,7 @@
       "sourceKind": "assessment-bank",
       "key": "bank.exam.mirim-2",
       "sourceNamespace": "informach.missao-saber.acervo",
-      "contentVersion": 303,
+      "contentVersion": 403,
       "band": "construtor",
       "reserved": true,
       "skillKeys": [
@@ -9580,7 +9580,7 @@
       "sourceKind": "assessment-bank",
       "key": "bank.diagnostic.obmep-n3",
       "sourceNamespace": "informach.missao-saber.acervo",
-      "contentVersion": 203,
+      "contentVersion": 303,
       "band": "visionario",
       "reserved": true,
       "skillKeys": [
@@ -9613,7 +9613,7 @@
       "sourceKind": "assessment-bank",
       "key": "bank.exam.obmep-n3",
       "sourceNamespace": "informach.missao-saber.acervo",
-      "contentVersion": 303,
+      "contentVersion": 403,
       "band": "visionario",
       "reserved": true,
       "skillKeys": [
@@ -9646,7 +9646,7 @@
       "sourceKind": "assessment-bank",
       "key": "bank.diagnostic.canguru-j",
       "sourceNamespace": "informach.missao-saber.acervo",
-      "contentVersion": 203,
+      "contentVersion": 303,
       "band": "visionario",
       "reserved": true,
       "skillKeys": [
@@ -9679,7 +9679,7 @@
       "sourceKind": "assessment-bank",
       "key": "bank.exam.canguru-j",
       "sourceNamespace": "informach.missao-saber.acervo",
-      "contentVersion": 303,
+      "contentVersion": 403,
       "band": "visionario",
       "reserved": true,
       "skillKeys": [
@@ -9712,7 +9712,7 @@
       "sourceKind": "assessment-bank",
       "key": "bank.diagnostic.canguru-s",
       "sourceNamespace": "informach.missao-saber.acervo",
-      "contentVersion": 303,
+      "contentVersion": 403,
       "band": "visionario",
       "reserved": true,
       "skillKeys": [
@@ -9744,7 +9744,7 @@
       "sourceKind": "assessment-bank",
       "key": "bank.exam.canguru-s",
       "sourceNamespace": "informach.missao-saber.acervo",
-      "contentVersion": 403,
+      "contentVersion": 503,
       "band": "visionario",
       "reserved": true,
       "skillKeys": [
@@ -9776,7 +9776,7 @@
       "sourceKind": "assessment-bank",
       "key": "bank.diagnostic.olitef-n3",
       "sourceNamespace": "informach.missao-saber.acervo",
-      "contentVersion": 203,
+      "contentVersion": 303,
       "band": "visionario",
       "reserved": true,
       "skillKeys": [
@@ -9807,7 +9807,7 @@
       "sourceKind": "assessment-bank",
       "key": "bank.exam.olitef-n3",
       "sourceNamespace": "informach.missao-saber.acervo",
-      "contentVersion": 303,
+      "contentVersion": 403,
       "band": "visionario",
       "reserved": true,
       "skillKeys": [
@@ -9838,7 +9838,7 @@
       "sourceKind": "assessment-bank",
       "key": "bank.diagnostic.mirim-1",
       "sourceNamespace": "informach.missao-saber.acervo",
-      "contentVersion": 203,
+      "contentVersion": 303,
       "band": "explorador",
       "reserved": true,
       "skillKeys": [
@@ -9869,7 +9869,7 @@
       "sourceKind": "assessment-bank",
       "key": "bank.exam.mirim-1",
       "sourceNamespace": "informach.missao-saber.acervo",
-      "contentVersion": 303,
+      "contentVersion": 403,
       "band": "explorador",
       "reserved": true,
       "skillKeys": [

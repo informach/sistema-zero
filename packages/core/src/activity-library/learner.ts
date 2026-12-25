@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { TrainingGameSchema, trainingGameOf } from '../activity-games/jogos-de-matematica'
 import {
   type ActivityAlternatePath,
   ActivityAlternatePathSchema,
@@ -192,6 +193,10 @@ export const ActivityAssessmentReviewSchema = z
         explanation: z.string().trim().min(1).max(4_000),
         skillKey: z.string().trim().min(1).max(120).nullable(),
         assessmentWeight: z.union([z.literal(3), z.literal(4), z.literal(5)]).optional(),
+        /** Educação financeira: a missão do Básico da faixa que treina esta questão. */
+        trainingMission: z.number().int().min(1).max(48).optional(),
+        /** Matemática: o nível e o jogo do mapa da faixa que treinam esta questão. */
+        trainingGame: TrainingGameSchema.optional(),
         /** A questão explicada (justificativa): um jeito de resolver e a rubrica do adulto. */
         sampleResponse: z.string().trim().min(1).max(4_000).optional(),
         rubric: z.array(z.string().trim().min(1).max(1_600)).min(1).max(6).readonly().optional(),
@@ -247,6 +252,8 @@ export function toActivityAssessmentReview(
       if (item.workspace.kind !== 'interactive') return []
       const interaction = item.workspace.interaction
       const skillKey = item.learning?.skillKey ?? null
+      const trainingGame = trainingGameOf(item.learning?.problemFamilyKey)
+      const treino = trainingGame ? { trainingGame } : {}
       const extras = (solution: {
         alternatePath?: ActivityAlternatePath
         variation?: ActivityVariation
@@ -264,21 +271,29 @@ export function toActivityAssessmentReview(
       })
       if (interaction.kind === 'choice') {
         const family = item.learning?.problemFamilyKey ?? ''
-        const weight = Number(
-          /^simulado-[a-z]+:educacao-financeira:[^:]+:peso-([345])$/.exec(family)?.[1],
-        )
+        const financas =
+          /^simulado-[a-z]+:educacao-financeira:[^:]+:peso-([345])(?::missao-(\d{1,2}))?$/.exec(
+            family,
+          )
+        const weight = Number(financas?.[1])
+        const mission = Number(financas?.[2])
         return [
           {
             stepId: item.id,
             ...(weight === 3 || weight === 4 || weight === 5 ? { assessmentWeight: weight } : {}),
+            ...(mission >= 1 && mission <= 48 ? { trainingMission: mission } : {}),
+            ...treino,
             answerId: interaction.solution.answerId,
             explanation: interaction.solution.explanation,
             skillKey,
+            // O porquê de cada alternativa: vai com o tipo de engano (Matemática) e no simulado de
+            // Computação, que não separa os enganos por tipo.
+            ...(interaction.solution.errorKindByChoiceId ||
+            /^simulado-[a-z]+:computacao:/.test(family)
+              ? { feedbackByChoiceId: interaction.solution.feedbackByChoiceId }
+              : {}),
             ...(interaction.solution.errorKindByChoiceId
-              ? {
-                  feedbackByChoiceId: interaction.solution.feedbackByChoiceId,
-                  errorKindByChoiceId: interaction.solution.errorKindByChoiceId,
-                }
+              ? { errorKindByChoiceId: interaction.solution.errorKindByChoiceId }
               : {}),
             ...extras(interaction.solution),
           },
@@ -296,6 +311,7 @@ export function toActivityAssessmentReview(
             answerText: unit ? `${value} ${unit}` : value,
             explanation: interaction.solution.explanation,
             skillKey,
+            ...treino,
             ...(interaction.solution.misreads.some((misread) => misread.kind)
               ? { misreads: interaction.solution.misreads }
               : {}),
@@ -310,6 +326,7 @@ export function toActivityAssessmentReview(
             answerId: null,
             explanation: interaction.solution.explanation,
             skillKey,
+            ...treino,
             ...(interaction.solution.sampleResponse
               ? { sampleResponse: interaction.solution.sampleResponse }
               : {}),

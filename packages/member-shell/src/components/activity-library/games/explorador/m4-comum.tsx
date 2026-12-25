@@ -170,32 +170,24 @@ export function CartasM4({
   )
 }
 
-/** A figura do cartão A–E: o desenho do protótipo (1104 × 262), largura toda. */
+/**
+ * A figura do cartão A–E: o desenho do protótipo (1104 × 262), largura toda. A pergunta fica só no
+ * balão do Zappy: o desenho começa em `topo`, sem a faixa em que ela ficava.
+ */
 export function FiguraM4({
   label,
-  pergunta,
+  topo,
   children,
-}: Readonly<{ label: string; pergunta: string; children: ReactNode }>) {
+}: Readonly<{ label: string; topo: number; children: ReactNode }>) {
   return (
     <svg
       role="img"
       aria-label={label}
-      viewBox="0 0 1104 262"
+      viewBox={`0 ${topo} 1104 ${262 - topo}`}
       className="block h-auto w-full"
       style={{ maxHeight: 262 }}
     >
-      <rect x="0" y="0" width="1104" height="262" rx="22" fill={M4.fundo} />
-      <text
-        x="552"
-        y="44"
-        textAnchor="middle"
-        style={{ fontFamily: "var(--font-nunito, 'Nunito'), sans-serif" }}
-        fontWeight="900"
-        fontSize="27"
-        fill={M4.tinta}
-      >
-        {pergunta}
-      </text>
+      <rect x="0" y={topo} width="1104" height={262 - topo} rx="22" fill={M4.fundo} />
       {children}
     </svg>
   )

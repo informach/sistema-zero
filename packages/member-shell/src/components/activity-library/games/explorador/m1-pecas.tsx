@@ -129,6 +129,7 @@ export function Quadro({
           boxShadow: borda ? `inset 0 0 0 3px ${COR.azulLinha}` : undefined,
           transform: escala < 1 ? `scale(${escala})` : undefined,
           transformOrigin: 'top left',
+          ['--fg-quadro' as string]: escala,
         }}
       >
         <FaiscaEscala.Provider value={palco * escala}>{children}</FaiscaEscala.Provider>

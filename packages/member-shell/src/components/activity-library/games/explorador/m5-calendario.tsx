@@ -228,12 +228,7 @@ function Calendario({
               </button>
             )}
           </div>
-          <p
-            className="@max-[56rem]/m5:hidden"
-            style={{ ...M5_TEXTO, fontSize: 30, color: M5_COR.tinta, margin: 0 }}
-          >
-            {config.question}
-          </p>
+
           {comCartas && config.options ? (
             <fieldset
               className="flex flex-wrap gap-[18px] @max-[56rem]/m5:flex-nowrap @max-[56rem]/m5:gap-3"
@@ -395,10 +390,6 @@ function Relogio({
         <circle cx="230" cy="230" r="13" fill={M5_COR.tinta} />
       </svg>
       <div className="flex w-[500px] max-w-full flex-col gap-8">
-        <p className="m-0 flex flex-col gap-1.5" style={{ ...M5_TEXTO, fontSize: 32 }}>
-          <span style={{ color: M5_COR.tinta }}>{config.question}</span>
-          {config.ask ? <span style={{ color: M5_COR.ilha }}>{config.ask}</span> : null}
-        </p>
         <div
           role="status"
           aria-label={`Passaram ${play.minutes} minutos`}
@@ -481,18 +472,7 @@ export function calendarioCartao(config: Config) {
   const hoje = diaDaSemana(mes.firstWeekday, mes.today)
   const pergunta = `Hoje é ${comFeira(hoje)}. Que dia será daqui a ${mes.jumps} dias?`
   return (
-    <QuadroM5 label={`A semana de domingo a sábado. ${pergunta}`}>
-      <text
-        x="552"
-        y="46"
-        textAnchor="middle"
-        fontWeight="900"
-        fontSize="30"
-        fill={M5_COR.tinta}
-        style={{ fontFamily: M5_NUNITO }}
-      >
-        {pergunta}
-      </text>
+    <QuadroM5 topo={61} label={`A semana de domingo a sábado. ${pergunta}`}>
       {M5_DIAS.map((dia, i) => (
         <g key={dia.curto} transform={`translate(${62 + i * 142} 86)`}>
           <rect

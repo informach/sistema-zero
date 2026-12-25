@@ -20,6 +20,11 @@ import {
   ActivityInteractionDefinitionSchema,
   toLearnerActivityInteraction,
 } from '../src/activity-interactions'
+import {
+  mecanicasDaParada,
+  passosDasRodadas,
+  rodadaAntiga,
+} from './fixtures/explorador-rodadas-antigas'
 
 const at = (number: number, index: number): FaiscaCatalogRound => {
   const item = EXPLORADOR_I2_ACTIVITIES.find((entry) => entry.number === number)?.rounds[index]
@@ -63,13 +68,8 @@ describe('catálogo do Explorador Intermediário, acampamento 2', () => {
       expect(activity.skill).toBe(stop?.skill ?? '')
       expect(activity.home).toBe(stop?.home ?? '')
       expect(activity.island as number).toBe(2)
-      expect(activity.rounds.map((item) => item.config.mechanic)).toEqual(
-        Array(3).fill(stop?.mechanic),
-      )
-      const stages = activity.rounds.map((item) =>
-        'stage' in item.config ? item.config.stage : null,
-      )
-      expect(stages).toEqual(['objeto', 'desenho', 'brinquedo'])
+      expect(mecanicasDaParada(activity.rounds, stop?.mechanic)).toBe(true)
+      expect(passosDasRodadas(activity.rounds)).toEqual(['objeto', 'desenho', 'brinquedo'])
       expect(activity.rounds[2].config.card).toBeDefined()
       expect(activity.rounds[0].config.card).toBeUndefined()
       expect(activity.rounds[1].config.card).toBeUndefined()
@@ -85,7 +85,7 @@ describe('catálogo do Explorador Intermediário, acampamento 2', () => {
         const start = createFaiscaGameState(config)
         expect(parseFaiscaGameState(config, start)).toEqual(start)
         expect(isFaiscaGameAnswered(config, start)).toBe(false)
-        expect(item.hints).toHaveLength(1)
+        expect([1, 2, 3]).toContain(item.hints.length)
         // A pergunta do cartão do I06 é a do protótipo (25 palavras); as outras, até 22.
         expect(item.prompt.split(/\s+/).length).toBeLessThanOrEqual(25)
         const definition = ActivityInteractionDefinitionSchema.parse({
@@ -138,15 +138,31 @@ describe('catálogo do Explorador Intermediário, acampamento 2', () => {
     }
   })
 
-  test('nenhuma rodada tem o botão Conferir: confere no toque que decide', () => {
+  test('só o quadro do dinheiro tem o botão Conferir: o resto confere no toque que decide', () => {
     for (const activity of EXPLORADOR_I2_ACTIVITIES)
-      for (const item of activity.rounds) expect(faiscaGameHasCheckButton(item.config)).toBe(false)
+      for (const item of activity.rounds)
+        expect(faiscaGameHasCheckButton(item.config)).toBe(item.config.mechanic === 'aula_exp_ano')
   })
 })
 
 describe('I05 A fita do metro e o troco', () => {
-  test('R1 (2 etapas): as duas fitas no metro e o que falta até o 100', () => {
+  test('R1 (2 etapas): paga 7 reais e 50 centavos de qualquer jeito; 2 moedas de 50 formam 1 real', () => {
     const item = at(5, 0)
+    for (const valores of [
+      [1, 1, 0, 1, 0],
+      [0, 3, 1, 0, 2],
+      [1, 0, 2, 0, 2],
+    ])
+      expect(check(item, { valores, resposta: 0 })).toMatchObject({ result: 'passed' })
+    expect(check(item, { valores: [1, 1, 1, 0, 0] })).toMatchObject({
+      result: 'not_yet',
+      feedback: 'Passou de 7 reais e 50 centavos. Tire uma peça e tente outra.',
+    })
+    expect(check(item, { valores: [1, 1, 0, 1, 0], resposta: 1 }).feedback).toContain('25 centavos')
+  })
+
+  test('as duas fitas no metro e o que falta até o 100', () => {
+    const item = rodadaAntiga('i5.1')
     expect(valid(item, { postas: [0], answer: 17 })).toBe(false)
     expect(check(item, { postas: [0, 1], answer: 17 })).toMatchObject({
       result: 'passed',
@@ -170,14 +186,14 @@ describe('I05 A fita do metro e o troco', () => {
     expect(decides(item, { postas: [0] }, { postas: [0, 1] })).toBe(false)
   })
 
-  test('R2 (conferir): “Está certo” devolve o porquê; o troco certo é contado na reta', () => {
+  test('R2 (conferir): “Está certo” pede para mostrar; o troco certo é contado na reta', () => {
     const item = at(5, 1)
     expect(decides(item, {}, { veredito: 'certo' })).toBe(true)
     expect(check(item, { veredito: 'certo' })).toEqual({
       result: 'not_yet',
-      feedback: 'Conte do 37 até o 50 com as moedas.',
+      feedback: 'Isso! Agora mostre: conte do 37 até o 50 com as moedas.',
       summary: 'Disse que está certo.',
-      marks: ['reta'],
+      marks: ['placa-certa'],
     })
     // “Não está” só libera as moedas.
     expect(decides(item, {}, { veredito: 'errado' })).toBe(false)
@@ -190,7 +206,7 @@ describe('I05 A fita do metro e o troco', () => {
     ).toBe(true)
     expect(check(item, { veredito: 'errado', moedas: [2, 1, 10] })).toMatchObject({
       result: 'passed',
-      feedback: 'Três até o 40, dez até o 50: o troco é 13 reais, não 23.',
+      feedback: 'Três até o 40, dez até o 50: o troco é 13 reais. O Dedé acertou!',
     })
     // Dois jeitos de montar o troco valem.
     expect(check(item, { veredito: 'certo', moedas: [1, 2, 5, 5] })).toMatchObject({

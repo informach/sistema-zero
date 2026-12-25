@@ -1916,7 +1916,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.diagnostic.canguru-b",
-      "contentVersion": 203,
+      "contentVersion": 303,
       "title": "Diagnóstico · Conectar ideias",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-avaliacoes-arquiteto",
@@ -2240,7 +2240,7 @@
         "Banco autoral reservado: as marcações não transformam estes itens em questões oficiais de olimpíadas nem autorizam sua exposição em treino.",
         "Alguns rótulos de habilidade da fonte abrangem mais que o item: trechos de fita são às vezes multiplicação de naturais; códigos foram escolhidos pela ação efetivamente pedida."
       ],
-      "reviewedContentSha256": "72ebd2ba13ececd51d0affa8fd5211de384d640b907fdca15eee1648c1f52af8",
+      "reviewedContentSha256": "51524551492e9e42fb52ab870712b3be4b23050b885d665d52431c3fabb1eced",
       "questionReviews": [
         {
           "stepKey": "bank.diagnostic.canguru-b-1",
@@ -2331,7 +2331,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.diagnostic.canguru-c",
-      "contentVersion": 203,
+      "contentVersion": 303,
       "title": "Diagnóstico · Descobrir a relação",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-avaliacoes-arquiteto",
@@ -2585,7 +2585,7 @@
         "Banco autoral reservado: as marcações não transformam estes itens em questões oficiais de olimpíadas nem autorizam sua exposição em treino.",
         "Na questão de meias, a garantia mínima usa o caso mais desfavorável e pressupõe a disponibilidade das cores mencionadas; não confundir com probabilidade."
       ],
-      "reviewedContentSha256": "0117b88be8937b0d2539a0670e0107b67f0d43bf4a757be6ea3f99968a8310b3",
+      "reviewedContentSha256": "c7fa56797257015e34916001f385f0588bad637409b0eb4e167122e0532af419",
       "questionReviews": [
         {
           "stepKey": "bank.diagnostic.canguru-c-1",
@@ -2676,7 +2676,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.diagnostic.canguru-e",
-      "contentVersion": 203,
+      "contentVersion": 303,
       "title": "Diagnóstico · Olhar de explorador",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-avaliacoes-inventor",
@@ -2966,7 +2966,7 @@
         "Banco autoral reservado: as marcações não transformam estes itens em questões oficiais de olimpíadas nem autorizam sua exposição em treino.",
         "Alguns rótulos de habilidade da fonte abrangem mais que o item: trechos de fita são às vezes multiplicação de naturais; códigos foram escolhidos pela ação efetivamente pedida."
       ],
-      "reviewedContentSha256": "7934622327c65a3fa2bb409515fa9fd2d72f6ef1d9cdfa57a2dcf00c549b62d9",
+      "reviewedContentSha256": "0b3f0de6f8e49874ee6d9ef11895ff410dbca44ddd8a3281b08ef4ec1c6e3a8e",
       "questionReviews": [
         {
           "stepKey": "bank.diagnostic.canguru-e-1",
@@ -3057,7 +3057,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.diagnostic.canguru-j",
-      "contentVersion": 203,
+      "contentVersion": 303,
       "title": "Diagnóstico · Relacionar e comparar",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-avaliacoes-visionario",
@@ -3355,7 +3355,7 @@
         "Banco autoral reservado: as marcações não transformam estes itens em questões oficiais de olimpíadas nem autorizam sua exposição em treino.",
         "O item rotulado indução fornece a fórmula e pede substituição; não registra uma demonstração por indução."
       ],
-      "reviewedContentSha256": "71f3c09bb62fdb267817a144416b9f6b94180989a7c1f30d2196f24ca2e7b345",
+      "reviewedContentSha256": "7ba712f96b22c709adcb7f90de09e9203ba2bd84318050b66bc1cc711300964e",
       "questionReviews": [
         {
           "stepKey": "bank.diagnostic.canguru-j-1",
@@ -3446,7 +3446,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.diagnostic.canguru-p",
-      "contentVersion": 203,
+      "contentVersion": 303,
       "title": "Diagnóstico · Descobrir brincando",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-avaliacoes-construtor",
@@ -3754,7 +3754,7 @@
       "contentNotes": [
         "Banco autoral reservado: as marcações não transformam estes itens em questões oficiais de olimpíadas nem autorizam sua exposição em treino."
       ],
-      "reviewedContentSha256": "e3daca12c5c76860a9977b666dc5b5790d5da9e7340f4cd4ceab481c1dbda3f6",
+      "reviewedContentSha256": "80f23b95d0295c9be0d01b2f72cc12a59c957152e7d1ea8f9dc50211a9750aba",
       "questionReviews": [
         {
           "stepKey": "bank.diagnostic.canguru-p-1",
@@ -3845,7 +3845,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.diagnostic.canguru-s",
-      "contentVersion": 303,
+      "contentVersion": 403,
       "title": "Diagnóstico · Integrar e explicar",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-avaliacoes-visionario",
@@ -4095,7 +4095,7 @@
         "Banco autoral reservado: as marcações não transformam estes itens em questões oficiais de olimpíadas nem autorizam sua exposição em treino.",
         "A base pentagonal, dez vértices e sete faces do item 3 não bastam para caracterizar um prisma. A aplicação de Euler é válida para o poliedro convexo descrito; a classificação não acrescenta uma hipótese ausente."
       ],
-      "reviewedContentSha256": "eaa4149ae679f898f8750fea8a37d3e57a43404f77637e9e3cec5ae02feb8ec6",
+      "reviewedContentSha256": "b44c4dffc34b0d5000300a91065ed2782c3c2cd420bf6337a872a36a1ace5249",
       "questionReviews": [
         {
           "stepKey": "bank.diagnostic.canguru-s-1",
@@ -4186,7 +4186,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.diagnostic.mirim-1",
-      "contentVersion": 203,
+      "contentVersion": 303,
       "title": "Diagnóstico · Contar e explicar",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-avaliacoes-explorador",
@@ -4247,7 +4247,7 @@
             "to": "intermediate"
           },
           "status": "reviewed",
-          "rationale": "Item 3: Determinar o termo ausente na sequência sob a regra aditiva simples sugerida pelos exemplos. Item 8: Determinar quantos blocos completos de um colar cabem no total e associar uma conta dourada a cada bloco.",
+          "rationale": "Item 3: Determinar o termo ausente na sequência sob a regra aditiva de pulos iguais declarada no enunciado. Item 8: Determinar quantos blocos completos de um colar cabem no total e associar uma conta dourada a cada bloco.",
           "objective": "Resolver as questões deste recorte de sequências iniciais, registrando a resposta e observando a devolutiva após encerrar o banco.",
           "prerequisites": [
             "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
@@ -4388,7 +4388,7 @@
         },
         {
           "code": "EF02MA11",
-          "evidence": "Determinar o termo ausente na sequência sob a regra aditiva simples sugerida pelos exemplos.",
+          "evidence": "Determinar o termo ausente na sequência sob a regra aditiva de pulos iguais declarada no enunciado.",
           "stepKeys": ["bank.diagnostic.mirim-1-3"],
           "document": "bncc",
           "printedPage": 283,
@@ -4448,9 +4448,9 @@
       "bnccNote": "Vínculos parciais por questão, sem equivaler ao domínio integral da habilidade. As referências curriculares podem anteceder ou ultrapassar o ano de referência do banco; não determinam a dificuldade. Questões sem código direto permanecem identificadas em questionReviews.",
       "contentNotes": [
         "Banco autoral reservado: as marcações não transformam estes itens em questões oficiais de olimpíadas nem autorizam sua exposição em treino.",
-        "O item 3 apresenta uma sequência finita sem declarar sua regra; a resposta de referência adota incremento constante. Explicitar essa regra numa revisão de conteúdo evitará tratar uma continuação como matematicamente única."
+        "O item 3 declara no enunciado que os pulos da sequência são todos do mesmo tamanho; com essa regra, o termo ausente é único."
       ],
-      "reviewedContentSha256": "80e52cbe8366bb97e50c398604db6c4aba800c746df56cf4ee424d6c884a9742",
+      "reviewedContentSha256": "d1943afd6ffb6324d1e9c76954e563f5b241e830ce864363229fbbd102bcec7d",
       "questionReviews": [
         {
           "stepKey": "bank.diagnostic.mirim-1-1",
@@ -4471,7 +4471,7 @@
           "topic": "Sequências iniciais",
           "difficulty": "basic",
           "bnccCodes": ["EF02MA11"],
-          "rationale": "Determinar o termo ausente na sequência sob a regra aditiva simples sugerida pelos exemplos."
+          "rationale": "Determinar o termo ausente na sequência sob a regra aditiva de pulos iguais declarada no enunciado."
         },
         {
           "stepKey": "bank.diagnostic.mirim-1-4",
@@ -4541,7 +4541,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.diagnostic.mirim-2",
-      "contentVersion": 203,
+      "contentVersion": 303,
       "title": "Diagnóstico · Pensar com desenho",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-avaliacoes-construtor",
@@ -4860,7 +4860,7 @@
       "contentNotes": [
         "Banco autoral reservado: as marcações não transformam estes itens em questões oficiais de olimpíadas nem autorizam sua exposição em treino."
       ],
-      "reviewedContentSha256": "74c81602cfdadb68cadd74d9c3ca5fef9b2ec154cd592e4afd3718e31a9fbbad",
+      "reviewedContentSha256": "5c215393e0155fec0721e038c8bfeb2fb17a460e65cb7c432afb2a06c27edbbc",
       "questionReviews": [
         {
           "stepKey": "bank.diagnostic.mirim-2-1",
@@ -4951,7 +4951,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.diagnostic.obmep-n1",
-      "contentVersion": 303,
+      "contentVersion": 403,
       "title": "Diagnóstico · Pensar além da conta",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-avaliacoes-inventor",
@@ -5230,7 +5230,7 @@
         "Banco autoral reservado: as marcações não transformam estes itens em questões oficiais de olimpíadas nem autorizam sua exposição em treino.",
         "Alguns rótulos de habilidade da fonte abrangem mais que o item: trechos de fita são às vezes multiplicação de naturais; códigos foram escolhidos pela ação efetivamente pedida."
       ],
-      "reviewedContentSha256": "a81a38b0dbb4f9af33ed037f59b2c904ea4de8c77feda39221c46ed67c40e5cd",
+      "reviewedContentSha256": "d886dcd78425f433a773ca62efb9974ab896ba174913a1e1d228e25efd438715",
       "questionReviews": [
         {
           "stepKey": "bank.diagnostic.obmep-n1-1",
@@ -5321,7 +5321,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.diagnostic.obmep-n2",
-      "contentVersion": 203,
+      "contentVersion": 303,
       "title": "Diagnóstico · Provar e generalizar",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-avaliacoes-arquiteto",
@@ -5604,7 +5604,7 @@
       "contentNotes": [
         "Banco autoral reservado: as marcações não transformam estes itens em questões oficiais de olimpíadas nem autorizam sua exposição em treino."
       ],
-      "reviewedContentSha256": "df7c652341080065eb7b9424eab8753b1650cd2e97de804eb44952fb006975fe",
+      "reviewedContentSha256": "76b669822f482b6606b523ecde96e85047a23aeb59593838264663c44924c9f4",
       "questionReviews": [
         {
           "stepKey": "bank.diagnostic.obmep-n2-1",
@@ -5695,7 +5695,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.diagnostic.obmep-n3",
-      "contentVersion": 203,
+      "contentVersion": 303,
       "title": "Diagnóstico · Estruturas e demonstrações",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-avaliacoes-visionario",
@@ -5992,7 +5992,7 @@
       "contentNotes": [
         "Banco autoral reservado: as marcações não transformam estes itens em questões oficiais de olimpíadas nem autorizam sua exposição em treino."
       ],
-      "reviewedContentSha256": "a8c59109b2a359541ab06683804821c1eab58bf0f7ffb99d0743fc3b2ef3e771",
+      "reviewedContentSha256": "76058795858787111ce5c08ef5f8f277e7dcd2fdc799f3c0eacc932576e285ae",
       "questionReviews": [
         {
           "stepKey": "bank.diagnostic.obmep-n3-1",
@@ -6083,7 +6083,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.diagnostic.olitef-n1",
-      "contentVersion": 303,
+      "contentVersion": 403,
       "title": "Diagnóstico · Dinheiro com propósito",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-avaliacoes-inventor",
@@ -6286,7 +6286,7 @@
         "Banco autoral reservado: as marcações não transformam estes itens em questões oficiais de olimpíadas nem autorizam sua exposição em treino.",
         "Alguns rótulos de habilidade da fonte abrangem mais que o item: trechos de fita são às vezes multiplicação de naturais; códigos foram escolhidos pela ação efetivamente pedida."
       ],
-      "reviewedContentSha256": "156f003bffb11b945cd76559c52a1291e92fbbfbd4bde97b2903665d5bdc42f2",
+      "reviewedContentSha256": "acb6184741ce35da8d30514c9cbabead740efe9245e14a624fdf5a09d5d979b3",
       "questionReviews": [
         {
           "stepKey": "bank.diagnostic.olitef-n1-1",
@@ -6377,7 +6377,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.diagnostic.olitef-n2",
-      "contentVersion": 203,
+      "contentVersion": 303,
       "title": "Diagnóstico · Dinheiro no tempo",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-avaliacoes-arquiteto",
@@ -6655,7 +6655,7 @@
       "contentNotes": [
         "Banco autoral reservado: as marcações não transformam estes itens em questões oficiais de olimpíadas nem autorizam sua exposição em treino."
       ],
-      "reviewedContentSha256": "4d9c6ed706f972e8e293c30afe2a2c8cc1c3189e609eba558b66e503ac20c8c8",
+      "reviewedContentSha256": "54561aaa5cbb82266a89aa0a5e1776d0d47648a3d253e0f7230f1d04422481e0",
       "questionReviews": [
         {
           "stepKey": "bank.diagnostic.olitef-n2-1",
@@ -6746,7 +6746,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.diagnostic.olitef-n3",
-      "contentVersion": 203,
+      "contentVersion": 303,
       "title": "Diagnóstico · Analisar com premissas",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-avaliacoes-visionario",
@@ -6962,7 +6962,7 @@
       "contentNotes": [
         "Banco autoral reservado: as marcações não transformam estes itens em questões oficiais de olimpíadas nem autorizam sua exposição em treino."
       ],
-      "reviewedContentSha256": "ad3c6539630fe92365e19cb30a2615beccd074e2e2ff3ba0d807474078451df4",
+      "reviewedContentSha256": "1ae090183cfa9e449db94f565de1bb29a53d4ae80ce4c14195ab205adbdc46fc",
       "questionReviews": [
         {
           "stepKey": "bank.diagnostic.olitef-n3-1",
@@ -7053,7 +7053,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.exam.canguru-b",
-      "contentVersion": 303,
+      "contentVersion": 403,
       "title": "Avaliação formativa · Conectar ideias",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-avaliacoes-arquiteto",
@@ -7377,7 +7377,7 @@
         "Banco autoral reservado: as marcações não transformam estes itens em questões oficiais de olimpíadas nem autorizam sua exposição em treino.",
         "Alguns rótulos de habilidade da fonte abrangem mais que o item: trechos de fita são às vezes multiplicação de naturais; códigos foram escolhidos pela ação efetivamente pedida."
       ],
-      "reviewedContentSha256": "ac68255ca9cbf8584217d430a203297c22d0413f6e4ba9956be508154bdefaa7",
+      "reviewedContentSha256": "6d3e04f589257fb50a19bf24a5855bd24725c3381cdca03556f3e21505413980",
       "questionReviews": [
         {
           "stepKey": "bank.exam.canguru-b-1",
@@ -7468,7 +7468,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.exam.canguru-c",
-      "contentVersion": 303,
+      "contentVersion": 403,
       "title": "Avaliação formativa · Descobrir a relação",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-avaliacoes-arquiteto",
@@ -7718,7 +7718,7 @@
         "Banco autoral reservado: as marcações não transformam estes itens em questões oficiais de olimpíadas nem autorizam sua exposição em treino.",
         "Na questão de meias, a garantia mínima usa o caso mais desfavorável e pressupõe a disponibilidade das cores mencionadas; não confundir com probabilidade."
       ],
-      "reviewedContentSha256": "758b708cd73d5e539fa851276d1ea67dfb073d73bd3c2a582997dec785a8b1ba",
+      "reviewedContentSha256": "0f683f5607a24e1d450bad1f9e0543722eb7bed15eec44536cd7c8885059fd7d",
       "questionReviews": [
         {
           "stepKey": "bank.exam.canguru-c-1",
@@ -7809,7 +7809,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.exam.canguru-e",
-      "contentVersion": 303,
+      "contentVersion": 403,
       "title": "Avaliação formativa · Olhar de explorador",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-avaliacoes-inventor",
@@ -8099,7 +8099,7 @@
         "Banco autoral reservado: as marcações não transformam estes itens em questões oficiais de olimpíadas nem autorizam sua exposição em treino.",
         "Alguns rótulos de habilidade da fonte abrangem mais que o item: trechos de fita são às vezes multiplicação de naturais; códigos foram escolhidos pela ação efetivamente pedida."
       ],
-      "reviewedContentSha256": "a49010b262c2e83de06194fe12aa24d7bc6cd3af1001a5f686ac1023afa600dc",
+      "reviewedContentSha256": "dee7d51739063df84021eb1225dbbd1b327cd778fe6a1da793ee4a03cb3b1d0b",
       "questionReviews": [
         {
           "stepKey": "bank.exam.canguru-e-1",
@@ -8190,7 +8190,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.exam.canguru-j",
-      "contentVersion": 303,
+      "contentVersion": 403,
       "title": "Avaliação formativa · Relacionar e comparar",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-avaliacoes-visionario",
@@ -8484,7 +8484,7 @@
         "Banco autoral reservado: as marcações não transformam estes itens em questões oficiais de olimpíadas nem autorizam sua exposição em treino.",
         "O item rotulado indução fornece a fórmula e pede substituição; não registra uma demonstração por indução."
       ],
-      "reviewedContentSha256": "04f9c0bbd2a0f2eb33b3fac080cac007eb6d5235ff1443caeb7a016495bf7f7d",
+      "reviewedContentSha256": "1c5db2a19e55f7a869b7ff109da4f10d0b907c61c63095a2b90fb358720b4afe",
       "questionReviews": [
         {
           "stepKey": "bank.exam.canguru-j-1",
@@ -8575,7 +8575,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.exam.canguru-p",
-      "contentVersion": 303,
+      "contentVersion": 403,
       "title": "Avaliação formativa · Descobrir brincando",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-avaliacoes-construtor",
@@ -8883,7 +8883,7 @@
       "contentNotes": [
         "Banco autoral reservado: as marcações não transformam estes itens em questões oficiais de olimpíadas nem autorizam sua exposição em treino."
       ],
-      "reviewedContentSha256": "f86fc6dc8c454d96ce1c57db3b74633d357860f1aebd52ff6afbe2b73ec5a16d",
+      "reviewedContentSha256": "07bfab1d868d36011bbd0830c044f73275b72c72be35455621c99ad0aaad3090",
       "questionReviews": [
         {
           "stepKey": "bank.exam.canguru-p-1",
@@ -8974,7 +8974,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.exam.canguru-s",
-      "contentVersion": 403,
+      "contentVersion": 503,
       "title": "Avaliação formativa · Integrar e explicar",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-avaliacoes-visionario",
@@ -9238,7 +9238,7 @@
       "contentNotes": [
         "Banco autoral reservado: as marcações não transformam estes itens em questões oficiais de olimpíadas nem autorizam sua exposição em treino."
       ],
-      "reviewedContentSha256": "4bda7140e16202ba5d56169764b4962ba1027f20538cd5564dc57a4771591b11",
+      "reviewedContentSha256": "a2e832cd4cd7ffdcfaee9f73d328af6578b1f444a256802f175cbe139a92df97",
       "questionReviews": [
         {
           "stepKey": "bank.exam.canguru-s-1",
@@ -9329,7 +9329,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.exam.mirim-1",
-      "contentVersion": 303,
+      "contentVersion": 403,
       "title": "Avaliação formativa · Contar e explicar",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-avaliacoes-explorador",
@@ -9390,7 +9390,7 @@
             "to": "intermediate"
           },
           "status": "reviewed",
-          "rationale": "Item 3: Determinar o termo ausente na sequência sob a regra aditiva simples sugerida pelos exemplos. Item 8: Determinar quantos blocos completos de um colar cabem no total e associar uma conta dourada a cada bloco.",
+          "rationale": "Item 3: Determinar o termo ausente na sequência sob a regra aditiva de pulos iguais declarada no enunciado. Item 8: Determinar quantos blocos completos de um colar cabem no total e associar uma conta dourada a cada bloco.",
           "objective": "Resolver as questões deste recorte de sequências iniciais, registrando a resposta e observando a devolutiva após encerrar o banco.",
           "prerequisites": [
             "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
@@ -9527,7 +9527,7 @@
         },
         {
           "code": "EF02MA11",
-          "evidence": "Determinar o termo ausente na sequência sob a regra aditiva simples sugerida pelos exemplos.",
+          "evidence": "Determinar o termo ausente na sequência sob a regra aditiva de pulos iguais declarada no enunciado.",
           "stepKeys": ["bank.exam.mirim-1-3"],
           "document": "bncc",
           "printedPage": 283,
@@ -9583,9 +9583,9 @@
       "bnccNote": "Vínculos parciais por questão, sem equivaler ao domínio integral da habilidade. As referências curriculares podem anteceder ou ultrapassar o ano de referência do banco; não determinam a dificuldade. Questões sem código direto permanecem identificadas em questionReviews.",
       "contentNotes": [
         "Banco autoral reservado: as marcações não transformam estes itens em questões oficiais de olimpíadas nem autorizam sua exposição em treino.",
-        "O item 3 apresenta uma sequência finita sem declarar sua regra; a resposta de referência adota incremento constante. Explicitar essa regra numa revisão de conteúdo evitará tratar uma continuação como matematicamente única."
+        "O item 3 declara no enunciado que os pulos da sequência são todos do mesmo tamanho; com essa regra, o termo ausente é único."
       ],
-      "reviewedContentSha256": "a75ec5f1c6fa7d2a6616988c39b3c556e5be8c00831ad91d74c6553842cf70b0",
+      "reviewedContentSha256": "a6cdd3c16a268d85d7c25af0919b765f051bb31e591e7c24aace4b5b174e39fa",
       "questionReviews": [
         {
           "stepKey": "bank.exam.mirim-1-1",
@@ -9606,7 +9606,7 @@
           "topic": "Sequências iniciais",
           "difficulty": "basic",
           "bnccCodes": ["EF02MA11"],
-          "rationale": "Determinar o termo ausente na sequência sob a regra aditiva simples sugerida pelos exemplos."
+          "rationale": "Determinar o termo ausente na sequência sob a regra aditiva de pulos iguais declarada no enunciado."
         },
         {
           "stepKey": "bank.exam.mirim-1-4",
@@ -9676,7 +9676,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.exam.mirim-2",
-      "contentVersion": 303,
+      "contentVersion": 403,
       "title": "Avaliação formativa · Pensar com desenho",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-avaliacoes-construtor",
@@ -9995,7 +9995,7 @@
       "contentNotes": [
         "Banco autoral reservado: as marcações não transformam estes itens em questões oficiais de olimpíadas nem autorizam sua exposição em treino."
       ],
-      "reviewedContentSha256": "9bc94ad2aa4bb3bcdba74cd4fef575d43058451707d31828b8c9b7682a63a2cd",
+      "reviewedContentSha256": "a2103e596538f5ba382687035894291ff7494433e59041ac3ec4df4d533d6738",
       "questionReviews": [
         {
           "stepKey": "bank.exam.mirim-2-1",
@@ -10086,7 +10086,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.exam.obmep-n1",
-      "contentVersion": 403,
+      "contentVersion": 503,
       "title": "Avaliação formativa · Pensar além da conta",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-avaliacoes-inventor",
@@ -10365,7 +10365,7 @@
         "Banco autoral reservado: as marcações não transformam estes itens em questões oficiais de olimpíadas nem autorizam sua exposição em treino.",
         "Alguns rótulos de habilidade da fonte abrangem mais que o item: trechos de fita são às vezes multiplicação de naturais; códigos foram escolhidos pela ação efetivamente pedida."
       ],
-      "reviewedContentSha256": "42d3d0767a21e33d830df38396a6f487127f8b374e06943ad9fa000169475377",
+      "reviewedContentSha256": "f10fe9294495d816ef49fdab4c2c662ac7127655947de2ce943b335fec0bb0f6",
       "questionReviews": [
         {
           "stepKey": "bank.exam.obmep-n1-1",
@@ -10456,7 +10456,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.exam.obmep-n2",
-      "contentVersion": 303,
+      "contentVersion": 403,
       "title": "Avaliação formativa · Provar e generalizar",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-avaliacoes-arquiteto",
@@ -10739,7 +10739,7 @@
       "contentNotes": [
         "Banco autoral reservado: as marcações não transformam estes itens em questões oficiais de olimpíadas nem autorizam sua exposição em treino."
       ],
-      "reviewedContentSha256": "d8a4c0b8fc85e5d64becb59bdaf64dc9f1e54403a4186d9e878e12f6ea4ca40b",
+      "reviewedContentSha256": "4a3cf4091f681517839c52846f2dd5f447e186c47144489fd9736e4f7849605a",
       "questionReviews": [
         {
           "stepKey": "bank.exam.obmep-n2-1",
@@ -10830,7 +10830,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.exam.obmep-n3",
-      "contentVersion": 303,
+      "contentVersion": 403,
       "title": "Avaliação formativa · Estruturas e demonstrações",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-avaliacoes-visionario",
@@ -11123,7 +11123,7 @@
       "contentNotes": [
         "Banco autoral reservado: as marcações não transformam estes itens em questões oficiais de olimpíadas nem autorizam sua exposição em treino."
       ],
-      "reviewedContentSha256": "4660473119ad3d5e024a6978601c2bda361249097e319d0289f0f35c765e8b86",
+      "reviewedContentSha256": "e614432eab4945550342fcea2961b3046b9ef5afbaf6637d43fcaa3225c719e7",
       "questionReviews": [
         {
           "stepKey": "bank.exam.obmep-n3-1",
@@ -11214,7 +11214,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.exam.olitef-n1",
-      "contentVersion": 403,
+      "contentVersion": 503,
       "title": "Avaliação formativa · Dinheiro com propósito",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-avaliacoes-inventor",
@@ -11417,7 +11417,7 @@
         "Banco autoral reservado: as marcações não transformam estes itens em questões oficiais de olimpíadas nem autorizam sua exposição em treino.",
         "Alguns rótulos de habilidade da fonte abrangem mais que o item: trechos de fita são às vezes multiplicação de naturais; códigos foram escolhidos pela ação efetivamente pedida."
       ],
-      "reviewedContentSha256": "7df5ef6c2160d3748dc73697bd1e688b2666b356445582c9c2f3d17cf9860466",
+      "reviewedContentSha256": "71a5b31cdee26fb847cb6594136f24e1d76d8e7058a801eed79abff910b50730",
       "questionReviews": [
         {
           "stepKey": "bank.exam.olitef-n1-1",
@@ -11508,7 +11508,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.exam.olitef-n2",
-      "contentVersion": 303,
+      "contentVersion": 403,
       "title": "Avaliação formativa · Dinheiro no tempo",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-avaliacoes-arquiteto",
@@ -11782,7 +11782,7 @@
       "contentNotes": [
         "Banco autoral reservado: as marcações não transformam estes itens em questões oficiais de olimpíadas nem autorizam sua exposição em treino."
       ],
-      "reviewedContentSha256": "9b5c8387873df0e7e9e3b8c67aa9efe7644d9a5a7d2b673fcccb2a6ba18e0f30",
+      "reviewedContentSha256": "ae505092ba89d2acf788a9560d36f9bb5f0fff2501adeb3f97e55fef4f020c6c",
       "questionReviews": [
         {
           "stepKey": "bank.exam.olitef-n2-1",
@@ -11873,7 +11873,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.exam.olitef-n3",
-      "contentVersion": 303,
+      "contentVersion": 403,
       "title": "Avaliação formativa · Analisar com premissas",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-avaliacoes-visionario",
@@ -12089,7 +12089,7 @@
       "contentNotes": [
         "Banco autoral reservado: as marcações não transformam estes itens em questões oficiais de olimpíadas nem autorizam sua exposição em treino."
       ],
-      "reviewedContentSha256": "d5ea97e6e3e7541c035a3b9550883bd1d245954a544583bcfae9eed528d0e107",
+      "reviewedContentSha256": "d6e63d583fe0f9c86bd27154eec563c1e12fbf9003d489a01898f8b53d73adce",
       "questionReviews": [
         {
           "stepKey": "bank.exam.olitef-n3-1",
@@ -65932,7 +65932,7 @@
           },
           "status": "reviewed",
           "rationale": "Coordena caminhos alternativos e alteração do espaço amostral com ou sem reposição, evitando duplicações.",
-          "objective": "Investigar a situação proposta: Qual é a probabilidade de exatamente uma R em duas retiradas? Una os caminhos R–A e A–R sem esquecer a regra de reposição.",
+          "objective": "Investigar a situação proposta: Em duas retiradas, qual é a probabilidade de sair exatamente uma vermelha? Ela pode vir primeiro ou por último.",
           "prerequisites": [
             "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
           ],
@@ -65981,7 +65981,7 @@
       ],
       "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "248715b324443dd959bb151f7abb767d4c2a84549bd9c5052e2356479a387eb5"
+      "reviewedContentSha256": "af01a9a26bfb90b2dfbbb1f599a08d3fa62990a50008099377f4b3cb87b8d0ab"
     },
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -66088,7 +66088,7 @@
           },
           "status": "reviewed",
           "rationale": "Compara proporções em urnas com totais diferentes, distinguindo quantidade favorável de chance.",
-          "objective": "Investigar a situação proposta: Mude as quantidades das duas cores e compare a razão R/total. Qual é a chance de uma R na urna atual?",
+          "objective": "Investigar a situação proposta: Mude as quantidades e compare as vermelhas com o total. Na urna que está na tela, qual é a chance de sair uma vermelha?",
           "prerequisites": [
             "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
           ],
@@ -66122,13 +66122,13 @@
       ],
       "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "3ca5ee26eca35d5a60326942a27c808cd46d5d9a3c98069fa53a0a0d80f3f67d"
+      "reviewedContentSha256": "15ee6b846f4a421e6c38042848c2e9a9e3a5493fcbbb03b6379230747c774273"
     },
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l13.condicional-arvore-tabela",
       "contentVersion": 3,
-      "title": "Sabemos que a primeira foi A",
+      "title": "Sabemos que a primeira foi azul",
       "libraryNamespace": "informach.missao-saber.laboratorios",
       "libraryKey": "missao-saber-laboratorios-visionario",
       "file": "laboratorios/bibliotecas/missao-saber-laboratorios-visionario-02.json",
@@ -66151,7 +66151,7 @@
           },
           "status": "reviewed",
           "rationale": "Atualiza o espaço de possibilidades diante da informação sobre a primeira retirada.",
-          "objective": "Investigar a situação proposta: A primeira ficha foi A. Qual é a probabilidade de a segunda ser R? O denominador agora considera somente os caminhos que começam com A.",
+          "objective": "Investigar a situação proposta: A primeira ficha foi azul. Qual é a probabilidade de a segunda ser vermelha?",
           "prerequisites": [
             "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
           ],
@@ -66200,7 +66200,7 @@
       ],
       "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "437b4c3100832d0e097498fa010c0f61f82cf5e5f5726dc6e73a259d1b311ce9"
+      "reviewedContentSha256": "b17218d071fbf4559f0e18a9227815ac57a9dd90213e5ee0ac1560e70814fefd"
     },
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -66229,7 +66229,7 @@
           },
           "status": "reviewed",
           "rationale": "Relaciona contagem ordenada e não ordenada ao mesmo evento e preserva o espaço amostral de retiradas sem reposição.",
-          "objective": "Investigar a situação proposta: Sem reposição, duas fichas são escolhidas. Qual é a chance de ambas serem R? Compare os pares ordenados com as duplas sem ordem.",
+          "objective": "Investigar a situação proposta: Duas fichas saem, e nenhuma volta para a urna. Qual é a chance de as duas serem vermelhas?",
           "prerequisites": [
             "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
           ],
@@ -66278,7 +66278,7 @@
       ],
       "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "75b502d70c6e531fe921b1fd7962de06f2faf57a0d7a6dae0a6aa7fe6678f790"
+      "reviewedContentSha256": "144bffb4b729571795012ad2c0851156955a09f065f3b21e59c0e4b98d4a7a2b"
     },
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -66448,7 +66448,7 @@
           },
           "status": "reviewed",
           "rationale": "Coordena dois resultados sucessivos e distingue probabilidade de cada par físico da probabilidade de uma categoria de cores.",
-          "objective": "Investigar a situação proposta: Retire duas fichas. Qual é a probabilidade de sair exatamente uma R? Observe que resultados de cores podem ter probabilidades diferentes.",
+          "objective": "Investigar a situação proposta: Retire duas fichas. Qual é a probabilidade de sair exatamente uma vermelha?",
           "prerequisites": [
             "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
           ],
@@ -66497,7 +66497,7 @@
       ],
       "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "4db2e9b14f280e3e2a2fbdd6f062676f8a1457e140be8d1a7df003d5a5437580"
+      "reviewedContentSha256": "dcdd60c82d9675380fb871431ed41894277d6ad0273e23c6f7cbee41bd1b6fff"
     },
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -66589,7 +66589,7 @@
           },
           "status": "reviewed",
           "rationale": "A equiprobabilidade das fichas é explícita; conta favoráveis e total para formar a razão.",
-          "objective": "Investigar a situação proposta: Uma ficha é retirada ao acaso. Todas as fichas físicas têm a mesma chance. Qual é a probabilidade de sair uma ficha R?",
+          "objective": "Investigar a situação proposta: Uma ficha sai da urna ao acaso, e todas têm a mesma chance. Qual é a probabilidade de sair uma vermelha?",
           "prerequisites": [
             "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
           ],
@@ -66623,7 +66623,7 @@
       ],
       "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "a35bbcbdf46a99ca8f5b0452feff7c989b539e86767ad2494176bfa48b258b6a"
+      "reviewedContentSha256": "1a5f00370db6a28c966682089b3d65e6d83586f22bbe147ce222691f97a0ee74"
     },
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -66652,7 +66652,7 @@
           },
           "status": "reviewed",
           "rationale": "Compara um modelo teórico a resultados simulados sem confundir variação da amostra com mudança da chance.",
-          "objective": "Investigar a situação proposta: Simule várias retiradas e compare a frequência observada com o modelo. Informe a probabilidade teórica de R; a amostra não precisa coincidir com ela.",
+          "objective": "Investigar a situação proposta: Simule várias retiradas e compare com a conta. Pela conta, qual é a probabilidade de sair uma vermelha?",
           "prerequisites": [
             "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
           ],
@@ -66701,7 +66701,7 @@
       ],
       "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "c87a51d184295c40723c7fb6c4dcd960b10045fdbe8f3f08d0a32c352b86dd32"
+      "reviewedContentSha256": "50daf10890530481b547fa9f40a62f4acbe1a36cdc7c248136e536b9c1c16b0f"
     },
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -66856,7 +66856,7 @@
           },
           "status": "reviewed",
           "rationale": "Coordena a primeira e a segunda retirada e compara a mudança do denominador com ou sem reposição.",
-          "objective": "Investigar a situação proposta: Qual é a probabilidade de duas R seguidas? Compare retirar com reposição e sem reposição. As fichas são distinguidas por número.",
+          "objective": "Investigar a situação proposta: Qual é a probabilidade de saírem duas vermelhas seguidas? Compare devolver e não devolver a primeira ficha.",
           "prerequisites": [
             "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
           ],
@@ -66890,7 +66890,7 @@
       ],
       "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "0f4e020003ca81dc506ec9778e08e86994cfafac42f8cab148193004e3baa21e"
+      "reviewedContentSha256": "7e2f33f89a3c3f67c16069df54badac2dffb66a21f861e16ad24744077b8f89f"
     },
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -66919,7 +66919,7 @@
           },
           "status": "reviewed",
           "rationale": "Compara estratégias por união e complementar, corrige interseções e verifica quando a independência pode ser usada.",
-          "objective": "Investigar a situação proposta: Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.",
+          "objective": "Investigar a situação proposta: Em duas retiradas, qual é a probabilidade de sair pelo menos uma vermelha?",
           "prerequisites": [
             "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
           ],
@@ -66968,7 +66968,7 @@
       ],
       "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "da857d0cfafd82a89eed0ad371b14abfe5837eee278fa556bc4e24c6ddc51991"
+      "reviewedContentSha256": "ec71d0c7d82af63824778b4b0dcaa70d460bb4b85ab08b764fd06979e15260fc"
     },
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -66997,7 +66997,7 @@
           },
           "status": "reviewed",
           "rationale": "Coordena prêmio, custo certo e chance de ganhar e interpreta média sem prometer resultado de uma rodada.",
-          "objective": "Investigar a situação proposta: Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.",
+          "objective": "Investigar a situação proposta: Cada rodada retira duas fichas. O prêmio só sai se as duas forem vermelhas, e a entrada é paga sempre. Em média, quanto se ganha ou se perde por rodada, em reais?",
           "prerequisites": [
             "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
           ],
@@ -67046,7 +67046,7 @@
       ],
       "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "4f127f51e7680aa20a97168fae17195ade088f20d048369cfd856e30900ffe78"
+      "reviewedContentSha256": "ffa00b8478eca316377a950f8396b48a1c6f94f748cf717b6c56b24274af28d1"
     },
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -67654,7 +67654,7 @@
           },
           "status": "reviewed",
           "rationale": "Coordena exclusões e correspondência de um para um para deduzir uma associação que respeite todas as pistas.",
-          "objective": "Investigar a situação proposta: Cada pessoa tem exatamente um animal diferente. Ana não tem o gato. Bruno tem o peixe. Monte a associação e conclua quem tem o gato.",
+          "objective": "Investigar a situação proposta: Cada pessoa tem exatamente um animal diferente. Helena não tem o gato. Júlio tem o peixe. Monte a associação e conclua quem tem o gato.",
           "prerequisites": [
             "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
           ],
@@ -67688,7 +67688,7 @@
       ],
       "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "fb21ca666ba97ed24401f2f955c2ce4b9c78bed21041fce4dbdc4ca4ef2374fc"
+      "reviewedContentSha256": "2b5fec1a59746ee3858c9cf6fd77150bec375afe059fb8e0514c0cce44149c51"
     },
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -67717,7 +67717,7 @@
           },
           "status": "reviewed",
           "rationale": "Analisa consistência entre valores de verdade e enunciados que se referem aos próprios falantes.",
-          "objective": "Investigar a situação proposta: Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
+          "objective": "Investigar a situação proposta: Helena diz “eu sempre minto”; Júlio diz “Helena fala a verdade”. P afirma que Helena fala a verdade e Q que Júlio fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
           "prerequisites": [
             "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
           ],
@@ -67751,7 +67751,7 @@
       ],
       "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "ccdba6b2720a50f3efbd18ce9cdf888c82d4568411458b611f1b46013a6c6d9b"
+      "reviewedContentSha256": "b8221816d18a43e5cfdcf82711a6c7a97f0cb26c4e8c3da38406ad1563c64637"
     },
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -69016,7 +69016,7 @@
           },
           "status": "reviewed",
           "rationale": "Compara todas as configurações compatíveis com uma pista e distingue uma afirmação possível de uma necessária.",
-          "objective": "Investigar a situação proposta: Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?",
+          "objective": "Investigar a situação proposta: Siga as pistas da tela. O Panda ficar no meio é necessário, só possível ou impossível?",
           "prerequisites": [
             "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
           ],
@@ -69050,7 +69050,7 @@
       ],
       "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "7e00879f7fa0c96ea6c7fe6cc5dcdf4c2f4b3ef3c9da274c8cd6fe6be0c9abcd"
+      "reviewedContentSha256": "e1d1a8b787a5dc2e811c617913655b267034b7a836353d44125fdc6b66b95246"
     },
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -70039,7 +70039,7 @@
       ],
       "bnccNote": "O código de Computação registra as operações sobre sentenças e valores lógicos mobilizadas. Quantificação, implicação e validade formal aprofundam esse recorte; a marcação não afirma que toda essa lógica esteja explicitada no código.",
       "contentNotes": [],
-      "reviewedContentSha256": "0c457b82319790288868cbc33f981ada80f71b2da4dab2b34fe5352a44452724"
+      "reviewedContentSha256": "dd63e837e31b6efc7a312407469783a3218909f3432ea696dab6a0b2d4647ae6"
     },
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -70102,7 +70102,7 @@
       ],
       "bnccNote": "O código de Computação registra as operações sobre sentenças e valores lógicos mobilizadas. Quantificação, implicação e validade formal aprofundam esse recorte; a marcação não afirma que toda essa lógica esteja explicitada no código.",
       "contentNotes": [],
-      "reviewedContentSha256": "99510b046fc37cefa93ada9f5054a02ddb1884c86b78e3c66e97a40dc63d49a8"
+      "reviewedContentSha256": "22414e8e6446d36a2008464fd4ec903561aca25e5635519c9ee0850ad870fd28"
     },
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -70476,7 +70476,7 @@
           },
           "status": "reviewed",
           "rationale": "Relaciona a veracidade dos falantes aos conteúdos negados ou conjuntos de suas falas e testa consistência simultânea.",
-          "objective": "Investigar a situação proposta: Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?",
+          "objective": "Investigar a situação proposta: Helena diz: “Júlio mente”. Júlio diz: “Helena e eu mentimos”. P indica que Helena fala a verdade e Q indica que Júlio fala a verdade. A atribuição selecionada é coerente com as duas falas?",
           "prerequisites": [
             "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
           ],
@@ -70510,7 +70510,7 @@
       ],
       "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "8e25af2c30928d2db20d384d1903a6235fb5d6568add8c6663cca5905a3c0820"
+      "reviewedContentSha256": "59f6bb0550e7d65fbfd3847880c1e19163ee2114837eeec51b8e803f87fe647a"
     },
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",

@@ -10,7 +10,7 @@
         [
           "Quem pode seguir?",
           "Só caixas leves e fechadas seguem. Toque nas que passam. As demais vão para revisão.",
-          "As duas estão fechadas. Compare o peso de cada uma.",
+          "Olhe as duas coisas da regra: o peso e a tampa. Qual caixa falha em uma delas?",
           "Só a leve seguiu. A pesada foi para revisão."
         ],
         [
@@ -22,9 +22,14 @@
         [
           "Uma fila surpresa",
           "Toque na única caixa que deve passar. Programe o sensor para aceitar só caixas leves e fechadas.",
-          "Aberta é o que o sensor detecta. Inverta esse sinal e combine as duas condições.",
+          "O sensor avisa quando a tampa está aberta. Que palavra troca isso pelo contrário? E qual palavra pede as duas coisas?",
           "A previsão bateu! Só a caixa A passou. Imagine outra ordem e preveja a saída."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: só passam frutas maduras e pequenas. A pera madura e grande não passa, porque não é pequena. A uva madura e pequena passa.",
+        "Exemplo: para ir ao brinquedo é preciso ter 8 anos E a altura certa. Com OU, entraria quem só tem a altura. A regra olha cada criança da fila.",
+        "Exemplo: o sensor avisa quando a luz está acesa, e queremos a apagada. Com o NÃO na frente, “NÃO acesa” quer dizer apagada."
       ]
     },
     {
@@ -35,7 +40,7 @@
         [
           "Entrada da oficina",
           "A oficina exige ingresso e pulseira. Monte a regra e toque em todas as fichas que passam.",
-          "A porta com E exige os dois símbolos na mesma ficha.",
+          "A oficina pede os dois. Qual palavra, E ou OU, não deixa passar quem tem só um?",
           "Só a ficha com os dois símbolos passa pela porta E."
         ],
         [
@@ -50,12 +55,17 @@
           "Aplique NÃO a vencida. A ficha precisa ser válida e ter pelo menos um símbolo.",
           "Você combinou OU, E e NÃO. Até uma ficha com os dois símbolos pode estar vencida."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: para lanchar é preciso ter prato E copo. Quem tem só o prato espera. Quem tem os dois passa.",
+        "Exemplo: para pintar basta lápis OU caneta. Quem tem só o lápis pode. Quem tem os dois também pode. Quem não tem nada espera.",
+        "Exemplo: vale lápis OU caneta, e a folha NÃO pode estar rasgada. Com lápis e folha rasgada, fica de fora. Com caneta e folha inteira, entra."
       ]
     },
     {
       "title": "Pontes do bairro",
       "bncc": "EF05CO02",
-      "adult": "Cada lugar vira um ponto e cada ponte liga dois pontos nos dois sentidos. Convide a criança a representar outro bairro com barbante.",
+      "adult": "Cada lugar vira um ponto e cada ponte liga dois pontos nos dois sentidos. Convide a criança a retirar uma ponte e a contar os caminhos que sobram.",
       "rounds": [
         [
           "Construa a rede",
@@ -75,6 +85,11 @@
           "Você pode voltar à escola pelo mesmo caminho. Procure uma ponte que chegue a D.",
           "A escola continua ligada à biblioteca e ao parque. A feira ficou isolada."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: para criar uma ponte de A até D, toque em A e depois em D. Se ela não estiver na lista, toque nos dois de novo para tirar.",
+        "Exemplo: para ir do Parque até a Biblioteca passando pela Escola, toque em C, depois em A e depois em B. Cada toque precisa de uma ponte.",
+        "Exemplo: se só restasse a ponte entre a Escola e o Parque, daria para visitar o Parque e mais nada. Siga as pontes que sobraram, uma por vez."
       ]
     },
     {
@@ -91,7 +106,7 @@
         [
           "Mude antes de enviar",
           "Abra o arquivo, pinte o quadrado do meio mudando um sinal e envie a nova versão.",
-          "Procure o segundo número da segunda linha. Envie depois de trocar o zero por um.",
+          "Em que linha fica o quadrado do meio? E qual é o lugar dele nessa linha?",
           "Você alterou um único sinal e enviou o desenho novo. A primeira versão continua guardada."
         ],
         [
@@ -100,31 +115,41 @@
           "Pinte apenas os lugares com um. Compare o centro com a versão antiga.",
           "Os mesmos sinais e a mesma legenda reconstruíram o desenho que foi enviado."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: a linha 0 1 0 pinta só o quadrado do meio. A linha 1 1 0 pinta os dois primeiros e deixa o último em branco.",
+        "Exemplo: para apagar o canto de cima, à esquerda, troque o primeiro número de 1 para 0. Os outros oito ficam iguais.",
+        "Exemplo: se a primeira linha fosse 0 1 1, você deixaria o primeiro quadrado vazio e pintaria os outros dois."
       ]
     },
     {
       "title": "Paleta em números",
       "bncc": "EF04CO05",
-      "adult": "A criança pinta o ícone, testa uma mistura de luz e ajusta um canal para obter outra cor. O painel usa três intensidades por canal entre as 256 possíveis. Peça outra combinação e teste em um editor de imagens.",
+      "adult": "A criança troca letras por números com uma tabela, testa uma mistura de luz e ajusta um canal para obter outra cor. A tabela de verdade se chama ASCII e tem um número para cada letra. O painel usa três intensidades por canal entre as 256 possíveis.",
       "rounds": [
         [
-          "Leia os bits",
-          "Cada bit vale 0 ou 1. Desenhe o ícone pintando os lugares com 1.",
-          "Leia a primeira linha, depois a segunda e a terceira. Zero deixa o quadrado vazio.",
-          "O ícone apareceu. Cada quadrado da imagem é um pixel."
+          "Letras em números",
+          "No computador, cada letra tem um número. Use a tabela e escreva CABA em números.",
+          "Qual é a primeira letra da palavra? Procure essa letra na tabela e leia o número ao lado.",
+          "CABA virou 67, 65, 66, 65. O computador guarda qualquer palavra assim, letra por letra."
         ],
         [
           "Acenda um pixel",
-          "Selecione o pixel na linha 1, coluna 2. Misture as luzes vermelha e verde para criar amarelo.",
-          "Em RGB, o máximo é 255. Use o máximo de vermelho e verde e deixe o azul em zero.",
+          "Cada quadrado da imagem é um pixel. Escolha o da linha 1, coluna 2, e misture as luzes vermelha e verde para criar amarelo.",
+          "Zero é luz apagada e 255 é luz no máximo. O amarelo usa duas luzes bem fortes. Qual fica apagada?",
           "Amarelo é vermelho e verde no máximo, com azul em zero. Só o pixel escolhido mudou."
         ],
         [
           "Misture uma nova cor",
           "Pinte o centro de laranja. Comece com a mistura amarela e ajuste só um dos três canais.",
-          "Mantenha o vermelho no máximo. Use o nível do meio para o verde e deixe o azul desligado.",
+          "O laranja é um amarelo com menos de uma das luzes. Baixe só um nível e compare.",
           "Menos verde e o mesmo vermelho deram laranja. Só o centro mudou."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: a palavra DADO começa com D, que é 68. Depois vem A, que é 65. Eu troco uma letra de cada vez, sem mudar a ordem.",
+        "Exemplo: o rosa forte usa vermelho 255, verde 0 e azul 255. São duas luzes no máximo e uma apagada.",
+        "Exemplo: no branco, as três luzes estão em 255. Baixe só o azul para 128 e a cor vira amarelo-claro. Muda um número, muda a cor."
       ]
     },
     {
@@ -135,21 +160,26 @@
         [
           "Pergunte só o necessário",
           "Queremos contar votos por oficina. Escolha o que perguntar e como convidar a turma.",
-          "É possível contar votos sem identificar colegas. Cada pessoa pode escolher participar.",
+          "Para somar os votos, faz falta saber quem votou? E se alguém não quiser responder?",
           "Basta perguntar a oficina preferida de quem quiser participar."
         ],
         [
           "Com quem compartilhar?",
           "A equipe vai receber os votos para fazer a contagem. Escolha a pasta e quem recebe o acesso.",
-          "Evite links públicos e restrinja o acesso a quem faz a contagem.",
+          "Quem precisa ver os votos para contar? E onde a pasta fica fechada para os outros?",
           "A equipe recebeu acesso limitado à pasta protegida."
         ],
         [
           "Depois da contagem",
           "Monte o aviso do resultado. Mostre só os totais e decida quando apagar as respostas individuais.",
-          "Compartilhe a soma dos votos. Depois de conferir, a equipe já pode excluir as respostas.",
+          "A turma quer saber o total ou o voto de cada um? E até quando a lista ainda serve para conferir?",
           "A turma viu os totais. As respostas individuais foram descartadas após a conferência."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: para contar a fruta preferida da turma, pergunte só a fruta. O endereço não ajuda a contar. E ninguém é obrigado a responder.",
+        "Exemplo: a lista de remédios da excursão fica numa gaveta com chave. Só a professora responsável recebe a chave.",
+        "Exemplo: “Maçã 9, uva 5” conta o resultado sem dizer quem votou. Depois de somar e conferir, as fichas já podem ir embora."
       ]
     },
     {
@@ -161,20 +191,25 @@
           "Uma imagem para recortar",
           "O mural vai recortar uma imagem e exibi-la em público. Escolha uma obra permitida e aplique o recorte.",
           "Leia a permissão de cada artista. Procure quem permite recortar e mostrar na feira.",
-          "A flor de Bia permite recorte e exibição com crédito."
+          "A flor da Debinha permite recorte e exibição com crédito."
         ],
         [
           "Trilha sonora",
           "O mural também vai tocar um som em público. Escolha uma faixa autorizada e teste o som.",
           "Uso em casa é diferente de apresentação pública. Confira a condição do autor.",
-          "A batida de Caio pode tocar na feira com crédito."
+          "A batida do Dedé pode tocar na feira com crédito."
         ],
         [
           "Assine o mural",
           "Use as fichas das duas obras. Complete o nome de cada autor para publicar o mural com os créditos.",
-          "Bia criou a flor. Caio fez a batida. O crédito da imagem também avisa que houve recorte.",
+          "Cada ficha tem o nome da obra e de quem fez. Ache a flor e leia o nome ao lado.",
           "O mural tem a origem, os autores, as permissões e o aviso do recorte. Você pode baixar a ficha."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: quero colorir e vender um desenho. A etiqueta diz “pode colorir, não pode vender”. Ele não serve, porque falta uma das permissões.",
+        "Exemplo: uma música tem a etiqueta “só na escola”. Na praça ela não pode tocar, porque a praça é outro lugar.",
+        "Exemplo: na ficha “Barco · Júlio”, Barco é a obra e Júlio é quem fez. O crédito do barco leva o nome Júlio."
       ]
     },
     {
@@ -184,22 +219,27 @@
       "rounds": [
         [
           "Duas casas para o arquivo",
-          "Salve o cartaz neste computador. Depois envie uma cópia ao servidor remoto.",
-          "Primeiro salve no computador. Com a rede ligada, copie o arquivo para o servidor.",
+          "O computador pode quebrar. Deixe o cartaz guardado em dois lugares.",
+          "Dá para copiar um cartaz que ainda não foi salvo? Comece pelo lugar mais perto.",
           "Agora existem duas cópias da versão um em lugares diferentes."
         ],
         [
           "Sem internet",
           "Desligue a rede. Abra a cópia que continua acessível e acrescente uma estrela ao cartaz.",
-          "Sem rede, o arquivo do computador continua disponível. A cópia remota não é apagada.",
+          "Qual das duas cópias está dentro deste computador? Ela precisa da rede para abrir?",
           "Você editou a cópia local sem internet. A versão do servidor ficou como estava."
         ],
         [
           "Confira as versões",
           "Reconecte a rede. Compare as versões e copie a mais nova para o lugar que ficou com a antiga.",
-          "A versão dois tem a estrela. Envie do computador para o servidor.",
+          "Veja o número da versão nos dois cartões. A cópia sai do mais novo.",
           "As duas cópias mostram a versão dois. Só reconectar não atualizou o cartaz."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: quem tira uma foto importante guarda no celular e copia para outro lugar. Se um deles quebrar, a outra cópia continua lá.",
+        "Exemplo: sem internet, o vídeo que está no site não abre. O vídeo que você já baixou no tablet abre.",
+        "Exemplo: o tablet tem a versão 5 e o site tem a versão 4. A cópia sai do tablet e vai para o site. No fim, os dois ficam com a versão 5."
       ]
     },
     {
@@ -210,21 +250,26 @@
         [
           "Por onde vai o pedido?",
           "Monte o caminho de um pedido. Comece pelo aplicativo que desenha o cartaz.",
-          "O aplicativo faz o pedido. O sistema operacional organiza o uso da impressora.",
+          "Quem cria o cartaz? E quem recebe os pedidos de todos os programas antes da impressora?",
           "O pedido passou pelo sistema operacional antes de chegar à impressora."
         ],
         [
           "Dois pedidos, uma máquina",
           "O app de desenho pediu o cartaz primeiro. Depois o de texto pediu o convite. Organize a fila.",
-          "Coloque o cartaz antes do convite. A impressora atende um trabalho por vez.",
+          "Quem pediu primeiro? Releia o recado do Zappy.",
           "O sistema operacional guardou o segundo pedido enquanto o primeiro era impresso."
         ],
         [
           "O papel acabou",
           "O convite ainda está na fila. Reponha o papel e use o sistema para retomar o pedido sem duplicá-lo.",
-          "O trabalho já está guardado na fila. Depois de repor o papel, use Retomar.",
+          "O convite ainda está na fila? Então ele precisa ser pedido outra vez?",
           "O sistema retomou o convite pendente. O aplicativo não precisou enviar outra cópia."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: numa lanchonete, a pessoa pede, o garçom organiza os pedidos e a cozinha prepara. O pedido passa por cada um, na ordem.",
+        "Exemplo: Debinha pediu às 8 horas e Dedé pediu às 9. Debinha fica na frente da fila, mesmo que o pedido do Dedé seja menor.",
+        "Exemplo: a fila do suco parou porque acabou o copo. Reponha os copos e continue o pedido que já estava lá. Pedir de novo daria dois sucos."
       ]
     },
     {
@@ -235,13 +280,13 @@
         [
           "Pedidos da cabine",
           "Ligue cada aplicativo ao recurso que ele pede ao sistema. Toque no aplicativo e depois no recurso.",
-          "A foto vem da câmera. A voz vem do microfone.",
+          "O Gravador guarda imagem ou voz? Procure a peça que capta isso.",
           "O sistema ajuda cada aplicativo a usar o equipamento adequado."
         ],
         [
           "A câmera está ocupada",
           "O app Foto está usando a câmera. O app Vídeo também pediu. Faça o sistema organizar a troca.",
-          "Guarde o novo pedido, espere o primeiro liberar a câmera e só então dê a vez ao Vídeo.",
+          "A câmera atende um aplicativo por vez. O que falta o Foto fazer?",
           "O sistema controlou o uso da câmera. O segundo aplicativo esperou o primeiro terminar."
         ],
         [
@@ -250,11 +295,46 @@
           "Quem desenha a moldura? Quem decide se outro programa pode usar a câmera?",
           "O aplicativo faz a criação. O sistema operacional coordena os programas e os equipamentos."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: o aplicativo Mapa pede a localização. Toque em Mapa e depois em Localização. Cada aplicativo pede o que ele usa.",
+        "Exemplo: Dedé usa o lápis azul e Debinha também quer. Debinha espera, Dedé devolve e só então Debinha usa.",
+        "Exemplo: numa agenda, escrever o recado é trabalho do aplicativo. Decidir qual programa pode usar a bateria é trabalho do sistema."
+      ]
+    },
+    {
+      "title": "Bordado do robô",
+      "bncc": "EF04CO03",
+      "adult": "Peça à criança que siga o programa com o dedo no pano, uma ordem de cada vez. Qual repetição termina primeiro?",
+      "rounds": [
+        [
+          "Quantos pontos?",
+          "O robô vai bordar uma fita com este programa. Quantos pontos ele faz ao todo?",
+          "Conte os pontos de uma volta da repetição de fora. Depois veja quantas voltas ela dá.",
+          "A fita saiu com 8 pontos. São 4 em cada volta, e a repetição de fora dá 2 voltas."
+        ],
+        [
+          "Monte a fileira",
+          "O pano pede 3 fileiras iguais. Que ordens ficam dentro da repetição de 2 e que ordens ficam fora?",
+          "Olhe uma fileira do pedido. O que aparece duas vezes seguidas? E o que vem uma vez só?",
+          "As 3 fileiras saíram com 9 pontos. Só a bolinha ficou na repetição de 2."
+        ],
+        [
+          "Conserte a escada",
+          "Era para sair 3 fileiras de 4 pontos, mas virou uma escada. Mude uma ordem de lugar e teste.",
+          "Siga o programa com o dedo. Depois do primeiro ponto, o robô já desce. Em que momento da fileira ele deveria descer?",
+          "Os 12 pontos ficaram em 3 fileiras. O robô só desce quando a fileira acaba."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: repetir 5 vezes: 2 palmas e 1 pulo. Cada volta tem 3 movimentos. Em 5 voltas são 15.",
+        "Exemplo: em 2 pratos vão 3 morangos e 1 folha. O morango fica dentro da repetição de 3. A folha fica fora dela, porque vai uma em cada prato.",
+        "Exemplo: para escrever 2 linhas de 5 letras, você escreve as 5 letras e só então pula a linha. Quem pula depois de cada letra faz a palavra cair."
       ]
     }
   ],
   "groups": ["Regras e caminhos", "Crie o mural", "Máquinas em equipe"],
-  "lanes": [[0, 1, 2], [3, 4, 5, 6], [7, 8, 9]],
+  "lanes": [[0, 1, 2], [3, 4, 5, 6], [7, 8, 9, 10]],
   "marks": [
     "package-check",
     "ticket",
@@ -265,7 +345,8 @@
     "badge-check",
     "cloud",
     "printer",
-    "cpu"
+    "cpu",
+    "repeat-2"
   ],
   "evidence": [
     [
@@ -289,7 +370,7 @@
       "Decodifica a versão recebida. No desafio opcional, cria um desenho e o reconstrói pelo código."
     ],
     [
-      "Decodifica uma imagem binária.",
+      "Transforma uma palavra em números com a tabela de letras.",
       "Seleciona um pixel por coordenadas e mistura luzes.",
       "Produz uma cor pelo código RGB."
     ],
@@ -317,6 +398,11 @@
       "Relaciona aplicativo e dispositivo.",
       "Organiza a transferência de uso.",
       "Diferencia criação e gestão do equipamento."
+    ],
+    [
+      "Prevê o total de pontos de uma repetição dentro de outra.",
+      "Separa o que se repete na fileira do que acontece uma vez em cada fileira.",
+      "Encontra a ordem que ficou na repetição errada e corrige o programa."
     ]
   ],
   "asks": [
@@ -329,7 +415,8 @@
     "Dar o crédito seria suficiente para recortar uma obra que proíbe mudanças?",
     "Se o computador quebrar, onde procurar o cartaz? E se faltar internet?",
     "Por que dois aplicativos precisam de ajuda para usar a mesma impressora?",
-    "Num celular, quem pede a câmera e quem controla a permissão para usá-la?"
+    "Num celular, quem pede a câmera e quem controla a permissão para usá-la?",
+    "Se cada fileira tivesse 5 pontos, que número do programa mudaria?"
   ],
   "msg": {
     "guess": "Compare sua previsão com o que passou. A caixa escolhida precisa ser leve e estar fechada.",
@@ -349,10 +436,18 @@
     "pairAgain": "Confira os quadrados marcados. Compare cada um deles com o sinal na mesma posição.",
     "pairWin": "As duas imagens ficaram iguais. Você usou a mesma regra para enviar e receber o desenho.",
     "intro": "Escolha uma atividade para preparar a feira.",
-    "end": "Você ganhou as trinta estrelas da oficina!",
+    "end": "Você ganhou todas as estrelas da oficina!",
     "resume": "Continue a oficina de onde parou.",
     "one": "O programa parou na primeira caixa. Faça o teste para cada caixa da fila.",
     "or": "Com OU, a caixa C passou porque está fechada. Como exigir que ela também seja leve?",
+    "orOnly": "A caixa A está certa. Mas a regra com OU também deixou passar a caixa marcada. Que palavra exige as duas coisas ao mesmo tempo?",
+    "orToo": "A regra com OU deixou passar a caixa marcada, que não pode seguir. Que palavra exige as duas coisas ao mesmo tempo?",
+    "gateAsk": "Escolha E ou OU para ver o que a porta aceita.",
+    "gateAnd": "E · Só passa quem tem os dois.",
+    "gateOr": "OU · Passa quem tem um ou os dois.",
+    "noTicket": "Sem ingresso e sem pulseira",
+    "cardOk": "Ficha em dia",
+    "cardLate": "Ficha vencida",
     "rule": "Compare a caixa marcada com a regra. Para seguir, ela precisa ser leve e estar fechada.",
     "not": "O sensor está procurando a tampa aberta. Inverta o sinal para detectar a fechada.",
     "route": "As saídas estão trocadas. Quando a regra for verdadeira, mande a caixa seguir.",
@@ -379,7 +474,18 @@
     "save": "Guarde o cartaz no computador antes de enviar.",
     "offline": "Para testar a falha, desligue a rede antes de abrir a cópia.",
     "newest": "A versão mais nova está no computador. Copiar no sentido contrário apagaria a estrela.",
-    "first": "O passo marcado ficou fora de ordem. Toque nele para retirar e monte a sequência de novo.",
+    "first": [
+      [
+        "",
+        "O sistema operacional organiza pedidos, mas nenhum aplicativo pediu ainda.",
+        "A impressora veio primeiro, mas nenhum aplicativo pediu o cartaz ainda."
+      ],
+      [
+        "",
+        "",
+        "O pedido foi direto para a impressora. Falta quem organiza a fila de todos os programas."
+      ]
+    ],
     "print": "A fila ainda espera papel. Reponha as folhas e retome o pedido que já está nela.",
     "os": "Confira a ligação marcada. Quem faz o pedido e quem gerencia o aparelho?",
     "busy": "Primeiro, o Vídeo espera. O app Foto precisa liberar a câmera antes de o Vídeo usá-la.",
@@ -388,6 +494,42 @@
     "edited": "A estrela foi salva no computador. O servidor ainda está sem conexão.",
     "next": "Agora selecione o destino.",
     "send": "A cópia chegou ao outro lado.",
-    "try": "Ajuste o plano e teste novamente."
+    "try": "Ajuste o plano e teste novamente.",
+    "faltaLetra": "Falta colocar um número embaixo de cada letra.",
+    "letra": {
+      "BA": "Olhe o lugar marcado. O número 66 é da letra B, e ali a palavra tem A.",
+      "CA": "Olhe o lugar marcado. O número 67 é da letra C, e ali a palavra tem A.",
+      "DA": "Olhe o lugar marcado. O número 68 é da letra D, e ali a palavra tem A.",
+      "AB": "Olhe o lugar marcado. O número 65 é da letra A, e ali a palavra tem B.",
+      "CB": "Olhe o lugar marcado. O número 67 é da letra C, e ali a palavra tem B.",
+      "DB": "Olhe o lugar marcado. O número 68 é da letra D, e ali a palavra tem B.",
+      "AC": "Olhe o lugar marcado. O número 65 é da letra A, e ali a palavra tem C.",
+      "BC": "Olhe o lugar marcado. O número 66 é da letra B, e ali a palavra tem C.",
+      "DC": "Olhe o lugar marcado. O número 68 é da letra D, e ali a palavra tem C."
+    },
+    "bordado": [
+      [
+        "Seis são só as cruzes. A flor também é um ponto.",
+        "Com sete, a flor saiu uma vez só. Veja em qual repetição ela está.",
+        "",
+        "Com doze, cada cruz ganhou uma flor. Veja se a flor está dentro da repetição de 3."
+      ],
+      [
+        "A bolinha saiu uma vez só em cada fileira. Compare com o pedido.",
+        "O triângulo saiu junto com cada bolinha. Compare com o fim da fileira no pedido.",
+        "O robô mudou de fileira cedo demais. Conte quantos pontos cabem em cada uma."
+      ],
+      [
+        "Sobrou um ponto só em cada volta de fora. Cada fileira do pedido tem quatro.",
+        "O robô desceu depois de cada ponto. Compare com o pedido.",
+        "O robô voltou ao começo depois de cada ponto e bordou um por cima do outro."
+      ]
+    ],
+    "bordadoFalta": [
+      "Falta escolher quantos pontos saem.",
+      "Falta dar um lugar para a bolinha.",
+      "Falta dar um lugar para o triângulo.",
+      "Falta dar um lugar para a nova fileira."
+    ]
   }
 }

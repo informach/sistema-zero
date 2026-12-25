@@ -1,0 +1,1 @@
+[engaging, conversational voice] O preço de x cópias, em reais, é f(x) é igual a 3x. Quanto custam 5 cópias, ou seja, quanto vale f(5)?

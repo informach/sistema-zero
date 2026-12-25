@@ -8,7 +8,12 @@
     "slug": "matematica-faisca-basico",
     "title": "Matemática · Faísca · Básico",
     "description": "13 jogos para 5 e 6 anos, com três rodadas cada: contar, padrões, formas, caminhos, medidas, tempo, pistas e chance. Lógica, raciocínio e resolver problemas, com a voz do Zappy e sem precisar ler.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "A Ilha dos Bichinhos",
+      "invitation": "Passarinhos, sapos e cobrinhas esperam por você. Vamos brincar?",
+      "label": "Matemática · 1 de 3"
+    }
   },
   "activities": [
     {
@@ -603,7 +608,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Passe maçãs de um prato para o outro até a balança ficar reta.",
+                    "prompt": "Agora tem mais maçãs! Deixe a balança reta de novo.",
                     "hints": ["Passe uma de cada vez e olhe a balança."],
                     "kind": "faisca_game",
                     "config": {
@@ -794,7 +799,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Que conta vem agora? Toque nas contas de baixo.",
-                    "hints": ["Diga em voz alta: amarela, azul, amarela, azul… E agora?"],
+                    "hints": ["Diga em voz alta: sol, lua, sol, lua… E agora?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "colar",
@@ -815,7 +820,7 @@
                     "solution": {
                       "mechanic": "colar",
                       "block": ["amarelo", "azul"],
-                      "explanation": "Isso! Amarela, azul, amarela, azul…"
+                      "explanation": "Isso! Sol, lua, sol, lua…"
                     }
                   }
                 },
@@ -838,7 +843,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Complete o colar. Depois corte onde o pedaço que se repete termina.",
-                    "hints": ["Repita junto: amarela, azul, azul. Amarela, azul, azul…"],
+                    "hints": ["Repita junto: sol, lua, lua. Sol, lua, lua…"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "colar",
@@ -860,7 +865,7 @@
                       "mechanic": "colar",
                       "block": ["amarelo", "azul", "azul"],
                       "cutAfter": 3,
-                      "explanation": "Isso! O pedaço tem três contas: amarela, azul, azul."
+                      "explanation": "Isso! O pedaço tem três contas: sol, lua, lua."
                     }
                   }
                 },
@@ -905,7 +910,7 @@
                     "solution": {
                       "mechanic": "colar",
                       "block": ["amarelo", "azul", "rosa"],
-                      "explanation": "Isso! Embaixo da folha estavam a azul e a rosa."
+                      "explanation": "Isso! Embaixo da folha estavam a lua e a estrela."
                     }
                   }
                 },
@@ -1091,8 +1096,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Outra peça! Quantas vezes precisa girar?",
-                    "hints": ["Gire duas vezes e compare com o buraco."],
+                    "prompt": "Gire a peça até ela caber no buraco. Conte os giros com o Zappy!",
+                    "hints": ["Gire uma vez e olhe. Ainda não? Gire de novo."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "encaixe",
@@ -1108,7 +1113,7 @@
                     "solution": {
                       "mechanic": "encaixe",
                       "hole": "buraco",
-                      "explanation": "Encaixou! Duas voltas e a peça ficou de cabeça para baixo."
+                      "explanation": "Isso! Foram dois giros. A peça ficou de cabeça para baixo."
                     }
                   }
                 },
@@ -1544,7 +1549,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "A criança escolhe uma peça, toca numa casa do quadro e gira quando precisa (também pode arrastar ou usar as setas do teclado). Rodadas: 2 dominós num quadrado 2×2, L e quadradinho, e L, dominó que precisa girar e quadradinho num retângulo 3×2.",
+          "A criança escolhe uma peça, toca numa casa do quadro e gira quando precisa (também pode arrastar ou usar as setas do teclado). Rodadas, sempre com duas peças: 2 dominós num quadrado 2×2; L e quadradinho no mesmo quadrado; e um quadrado 3×3, em que a peça de 3 casas precisa girar para entrar no buraco da outra.",
           "Objetivo olímpico: “qual peça completa a figura”, frequente no Canguru Pré-Ecolier.",
           "Observe os giros antes do primeiro encaixe e o tipo de erro que a conferência marca: buraco, peça em cima de peça ou pedaço para fora."
         ],
@@ -1690,27 +1695,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Três peças! Uma precisa girar. Toque nela.",
-                    "hints": ["A peça roxa fica em pé. Toque nela para girar."],
+                    "prompt": "Agora o quadrado é grande. Cubra com as duas peças. Se precisar, gire uma delas.",
+                    "hints": [
+                      "Ponha a peça verde primeiro. Olhe o buraco que sobra. Gire a roxa até ficar igual a ele."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "montagem",
-                      "target": [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]],
+                      "target": [
+                        [0, 0],
+                        [1, 0],
+                        [2, 0],
+                        [0, 1],
+                        [1, 1],
+                        [2, 1],
+                        [0, 2],
+                        [1, 2],
+                        [2, 2]
+                      ],
                       "pieces": [
                         {
                           "id": "verde",
-                          "cells": [[0, 0], [1, 0], [0, 1]],
+                          "cells": [[0, 0], [1, 0], [2, 0], [0, 1], [2, 1], [0, 2]],
                           "color": "verde"
                         },
                         {
                           "id": "roxa",
-                          "cells": [[0, 0], [1, 0]],
+                          "cells": [[1, 0], [0, 1], [1, 1]],
                           "color": "roxo"
-                        },
-                        {
-                          "id": "amarela",
-                          "cells": [[0, 0]],
-                          "color": "amarelo"
                         }
                       ]
                     },
@@ -1725,18 +1737,12 @@
                         },
                         {
                           "id": "roxa",
-                          "x": 2,
-                          "y": 0,
-                          "turns": 1
-                        },
-                        {
-                          "id": "amarela",
                           "x": 1,
                           "y": 1,
-                          "turns": 0
+                          "turns": 1
                         }
                       ],
-                      "explanation": "Isso! A peça roxa girou e ficou em pé."
+                      "explanation": "Isso! Duas peças formaram um quadrado grande."
                     }
                   }
                 },
@@ -1851,7 +1857,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "Botões levam cada cobrinha até a parede; com as duas encostadas, os blocos aparecem numerados. Rodadas: qual é maior, quantos blocos a mais, e a pegadinha da cobrinha que “vai mais longe” mas é menor.",
+          "Botões levam cada cobrinha até a parede; com as duas encostadas, os blocos aparecem numerados. Rodadas: qual cobrinha é maior; onde cabe mais água, contando copos (a jarra enche 4 e o balde enche 6); e a pegadinha da cobrinha que “vai mais longe” mas é menor, com quantos blocos a mais.",
           "Objetivo olímpico: comparar medidas a partir da mesma origem e diferença como “blocos que sobram”, base da subtração por comparação (OBMEP Mirim, Canguru nível P).",
           "Observe se a criança escolhe a maior antes ou depois de alinhar, e o que diz quando o alinhamento contraria o que parecia."
         ],
@@ -1884,7 +1890,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Encoste as duas cobrinhas na parede. Qual é a maior?",
-                    "hints": ["Arraste as cobrinhas até encostar na parede."],
+                    "hints": ["Leve as duas cobrinhas até a parede. Toque nas setas."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "medir",
@@ -1930,34 +1936,73 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Encoste as duas na parede. Quantos blocos a laranja tem a mais?",
-                    "hints": ["Conte os blocos que sobram na laranja."],
+                    "prompt": "A jarra cheia enche quatro copos. O balde cheio enche seis copos. Onde cabe mais água?",
+                    "hints": ["Conte os copos da jarra. Depois conte os copos do balde."],
                     "kind": "faisca_game",
                     "config": {
-                      "mechanic": "medir",
-                      "snakes": [
+                      "mechanic": "pergunta",
+                      "cena": {
+                        "quadros": [
+                          {
+                            "tipo": "medida",
+                            "vasilha": "jarra",
+                            "copos": 4
+                          },
+                          {
+                            "tipo": "medida",
+                            "vasilha": "balde",
+                            "copos": 6
+                          }
+                        ]
+                      },
+                      "cartas": [
                         {
-                          "id": "verde",
-                          "color": "verde",
-                          "length": 4,
-                          "offset": 1
+                          "fala": "Na jarra.",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "jarra"
+                              }
+                            ]
+                          }
                         },
                         {
-                          "id": "laranja",
-                          "color": "laranja",
-                          "length": 6,
-                          "offset": 2
+                          "fala": "No balde.",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "balde"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "fala": "Nos dois cabe igual.",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "jarra"
+                              },
+                              {
+                                "figura": "balde"
+                              }
+                            ]
+                          }
                         }
-                      ],
-                      "asks": ["diferenca"],
-                      "askBeforeAligning": false,
-                      "options": [1, 2, 3]
+                      ]
                     },
                     "solution": {
-                      "mechanic": "medir",
-                      "bigger": "laranja",
-                      "difference": 2,
-                      "explanation": "Isso! Sobram dois blocos na laranja."
+                      "mechanic": "pergunta",
+                      "certa": 1,
+                      "porques": [
+                        "A jarra é alta, mas enche só quatro copos.",
+                        "",
+                        "Um enche quatro copos e o outro enche seis. Não é igual."
+                      ],
+                      "explanation": "Isso! O balde enche seis copos, a jarra enche quatro. No balde cabe mais."
                     }
                   }
                 },
@@ -2121,7 +2166,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "A criança toca numa figura e depois numa casinha (ou arrasta) e pode trocar de lugar à vontade; a conferência marca só as que estão fora. Rodadas: a plantinha, o dia do Zappy e a borboleta com um intruso (o pintinho).",
+          "A criança toca numa figura e depois numa casinha (ou arrasta) e pode trocar de lugar à vontade; a conferência marca só as que estão fora. Rodadas: o dia do Zappy (manhã, meio-dia, tarde e noite); a borboleta com um intruso (o pintinho); e o relógio que mostra três horas, com os ponteiros trocados como armadilha.",
           "Objetivo olímpico: separar o que é relevante do que distrai, habilidade cobrada desde o nível mais baixo das olimpíadas.",
           "Observe se a criança conta a história em voz alta para ordenar e se deixa o intruso de fora sem precisar de dica."
         ],
@@ -2153,58 +2198,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Conte a história da plantinha. O que acontece primeiro?",
-                    "hints": ["O que vem primeiro: a sementinha ou a flor?"],
-                    "kind": "faisca_game",
-                    "config": {
-                      "mechanic": "sequencia",
-                      "cards": [
-                        {
-                          "id": "flor",
-                          "picture": "flor"
-                        },
-                        {
-                          "id": "semente",
-                          "picture": "semente"
-                        },
-                        {
-                          "id": "planta",
-                          "picture": "planta"
-                        },
-                        {
-                          "id": "broto",
-                          "picture": "broto"
-                        }
-                      ],
-                      "slots": 4
-                    },
-                    "solution": {
-                      "mechanic": "sequencia",
-                      "order": ["semente", "broto", "planta", "flor"],
-                      "explanation": "Isso! Semente, broto, planta e flor."
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "f-tempo",
-                  "problemFamilyKey": "mo:jogo:o-que-vem-primeiro",
-                  "purpose": "independent-practice",
-                  "domain": "common",
-                  "sourceItemId": "mo.faisca.jogo.basic.09:1"
-                },
-                "criterionKeys": ["rodada-1"],
-                "assets": []
-              },
-              {
-                "key": "rodada-2",
-                "title": "Rodada 2",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Arrume o dia do Zappy: do amanhecer até a noite.",
-                    "hints": ["Quando o sol aparece? E quando chega a lua?"],
+                    "prompt": "Arrume o dia do Zappy, do amanhecer até a noite. Toque na figura que vem primeiro. Depois toque na casinha 1.",
+                    "hints": [
+                      "O dia começa quando o sol nasce. O Zappy está tomando café. Ache essa figura."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "sequencia",
@@ -2240,21 +2237,21 @@
                   "problemFamilyKey": "mo:jogo:o-que-vem-primeiro",
                   "purpose": "independent-practice",
                   "domain": "common",
-                  "sourceItemId": "mo.faisca.jogo.basic.09:2"
+                  "sourceItemId": "mo.faisca.jogo.basic.09:1"
                 },
-                "criterionKeys": ["rodada-2"],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
-                "key": "rodada-3",
-                "title": "Rodada 3",
+                "key": "rodada-2",
+                "title": "Rodada 2",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Conte a história da borboleta. Cuidado: uma figura não é dessa história!",
-                    "hints": ["A borboleta nasce de um ovinho na folha. E o pintinho?"],
+                    "prompt": "Conte a história da borboleta. Ela começa num ovinho bem pequeno, na folha. Uma figura não é dessa história!",
+                    "hints": ["Do ovinho na folha sai uma lagarta. Que figura vem depois dela?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "sequencia",
@@ -2273,7 +2270,7 @@
                         },
                         {
                           "id": "ovos",
-                          "picture": "ovos"
+                          "picture": "ovinhos"
                         },
                         {
                           "id": "lagarta",
@@ -2286,6 +2283,78 @@
                       "mechanic": "sequencia",
                       "order": ["ovos", "lagarta", "casulo", "borboleta"],
                       "explanation": "Isso! Ovinhos, lagarta, casulo e borboleta. O pintinho é de outra história."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-tempo",
+                  "problemFamilyKey": "mo:jogo:o-que-vem-primeiro",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.09:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "São três horas: hora do lanche. O ponteiro pequeno mostra a hora. Qual relógio mostra três horas?",
+                    "hints": [
+                      "Ache o número três no relógio. O ponteiro pequeno e rosa aponta para ele."
+                    ],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "pergunta",
+                      "cena": {
+                        "quadros": [
+                          {
+                            "tipo": "numero",
+                            "valor": 3
+                          }
+                        ]
+                      },
+                      "cartas": [
+                        {
+                          "fala": "O ponteiro pequeno está no doze.",
+                          "desenho": {
+                            "tipo": "relogio",
+                            "hora": 12,
+                            "minuto": 15
+                          }
+                        },
+                        {
+                          "fala": "O ponteiro pequeno está no nove.",
+                          "desenho": {
+                            "tipo": "relogio",
+                            "hora": 9,
+                            "minuto": 0
+                          }
+                        },
+                        {
+                          "fala": "O ponteiro pequeno está no três.",
+                          "desenho": {
+                            "tipo": "relogio",
+                            "hora": 3,
+                            "minuto": 0
+                          }
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "pergunta",
+                      "certa": 2,
+                      "porques": [
+                        "Nesse, quem está no três é o ponteiro grande. Olhe o pequeno.",
+                        "Nesse, o ponteiro pequeno está no nove: são nove horas.",
+                        ""
+                      ],
+                      "explanation": "Isso! O ponteiro pequeno está no três e o grande no doze: três horas."
                     }
                   }
                 },
@@ -2903,7 +2972,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Arrume o saquinho para ter certeza de que vai sair estrela. Toque para tirar ou pôr de volta.",
+                    "prompt": "Deixe o saquinho de um jeito que só saia estrela.",
                     "hints": ["Toque nas luas para tirar do saquinho."],
                     "kind": "faisca_game",
                     "config": {
@@ -3031,8 +3100,8 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "A criança explica desenhando: rodinhas em volta das figuras ou linhas ligando os pares (também pode tocar nas figuras e no botão de rodinha). O jogo lê o desenho: quantas figuras em cada rodinha e quais bichinhos foram ligados.",
-          "Objetivo olímpico: divisão com resto e correspondência um a um, base de muitas questões de Canguru; na terceira rodada os peixinhos estão espalhados para parecer que são mais.",
+          "A criança explica desenhando: rodinhas em volta das figuras ou linhas ligando os pares (também pode tocar nas figuras e no botão de rodinha). O jogo lê o desenho: quantas figuras em cada rodinha e quais bichinhos foram ligados. A rodada 2 é a leitura de um gráfico de votos (gato 4, cachorro 3, coelho 5).",
+          "Objetivo olímpico: grupos iguais, leitura de gráfico e correspondência um a um, base de muitas questões de Canguru; na terceira rodada os peixinhos estão espalhados para parecer que são mais.",
           "Observe se a criança faz as rodinhas do tamanho pedido e se confia no pareamento mais do que na impressão do espaço ocupado."
         ],
         "variants": [
@@ -3063,8 +3132,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Faça rodinhas em volta das maçãs: cada rodinha com 2 maçãs.",
-                    "hints": ["Faça uma roda em volta de 2 maçãs. Depois mais 2..."],
+                    "prompt": "Toque em duas maçãs para fazer uma rodinha. Se quiser, desenhe com o dedo.",
+                    "hints": ["Escolha duas maçãs. Depois mais duas, até acabar."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "desenho",
@@ -3136,66 +3205,79 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agora faça rodinhas de 3 estrelas. Quantas vão sobrar?",
-                    "hints": ["Faça rodas em volta de 3 estrelas."],
+                    "prompt": "Os amigos votaram no bicho preferido. Cada carinha é um voto. Qual bicho teve mais votos?",
+                    "hints": [
+                      "Olhe a coluna mais alta. Se quiser, conte as carinhas de cada bicho."
+                    ],
                     "kind": "faisca_game",
                     "config": {
-                      "mechanic": "desenho",
-                      "items": [
+                      "mechanic": "pergunta",
+                      "cena": {
+                        "quadros": [
+                          {
+                            "tipo": "grafico",
+                            "colunas": [
+                              {
+                                "figura": "gato",
+                                "quantas": 4
+                              },
+                              {
+                                "figura": "cachorro",
+                                "quantas": 3
+                              },
+                              {
+                                "figura": "coelho",
+                                "quantas": 5
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "cartas": [
                         {
-                          "id": "estrela-1",
-                          "picture": "estrela",
-                          "x": 120,
-                          "y": 170
+                          "fala": "O gato.",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "gato"
+                              }
+                            ]
+                          }
                         },
                         {
-                          "id": "estrela-2",
-                          "picture": "estrela",
-                          "x": 250,
-                          "y": 220
+                          "fala": "O cachorro.",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "cachorro"
+                              }
+                            ]
+                          }
                         },
                         {
-                          "id": "estrela-3",
-                          "picture": "estrela",
-                          "x": 140,
-                          "y": 360
-                        },
-                        {
-                          "id": "estrela-4",
-                          "picture": "estrela",
-                          "x": 470,
-                          "y": 160
-                        },
-                        {
-                          "id": "estrela-5",
-                          "picture": "estrela",
-                          "x": 640,
-                          "y": 210
-                        },
-                        {
-                          "id": "estrela-6",
-                          "picture": "estrela",
-                          "x": 520,
-                          "y": 340
-                        },
-                        {
-                          "id": "estrela-7",
-                          "picture": "estrela",
-                          "x": 840,
-                          "y": 260
+                          "fala": "O coelho.",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "coelho"
+                              }
+                            ]
+                          }
                         }
-                      ],
-                      "rule": {
-                        "kind": "grupos",
-                        "size": 3,
-                        "askRemainder": true,
-                        "options": [0, 1, 2]
-                      }
+                      ]
                     },
                     "solution": {
-                      "mechanic": "desenho",
-                      "remainder": 1,
-                      "explanation": "Isso! Duas rodinhas de três, e sobrou uma estrela."
+                      "mechanic": "pergunta",
+                      "certa": 2,
+                      "porques": [
+                        "O gato teve quatro votos. Tem uma coluna mais alta.",
+                        "O cachorro teve três votos. É a coluna mais baixa.",
+                        ""
+                      ],
+                      "explanation": "Isso! O coelho teve cinco votos. A coluna dele é a mais alta."
                     }
                   }
                 },
@@ -3217,8 +3299,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Tem mais gatinhos ou mais peixinhos? Ligue cada gatinho a um peixinho com uma linha.",
-                    "hints": ["Risque uma linha de um gatinho até um peixinho."],
+                    "prompt": "Tem mais gatinhos ou mais peixinhos? Ligue cada gatinho a um peixinho.",
+                    "hints": ["Toque em um gatinho e depois em um peixinho."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "desenho",
@@ -3402,7 +3484,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "Cubos em 3D leve (CSS, sem biblioteca). A torre só gira quando a criança arrasta ou toca nos botões; Separar afasta e numera os cubinhos para a contagem um a um. Rodadas: torre de 4, escada de 6 e cubo 2×2×2 com um faltando atrás.",
+          "Cubos em 3D leve (CSS, sem biblioteca). A torre só gira quando a criança arrasta ou toca nos botões; Separar afasta e numera os cubinhos para a contagem um a um. Rodadas: torre de 4; a barra de dez com três soltos (13, contra 31 e 4); e cubo 2×2×2 com um faltando atrás.",
           "Objetivo olímpico: contagem de blocos escondidos, muito comum no Canguru.",
           "Observe se a criança conta só o que vê ou procura os cubinhos de baixo e de trás antes de responder."
         ],
@@ -3467,18 +3549,56 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma escada! Quantos cubinhos foram usados?",
-                    "hints": ["Tem cubinhos embaixo dos degraus! Gire ou separe."],
+                    "prompt": "Uma barra tem dez cubinhos. Quantos cubinhos tem aqui ao todo?",
+                    "hints": ["A barra já tem dez. Conte os soltos a partir dela: onze, doze…"],
                     "kind": "faisca_game",
                     "config": {
-                      "mechanic": "cubos3d",
-                      "cubes": [[0, 0, 0], [1, 0, 0], [2, 0, 0], [1, 1, 0], [2, 1, 0], [2, 2, 0]],
-                      "options": [3, 5, 6]
+                      "mechanic": "pergunta",
+                      "cena": {
+                        "quadros": [
+                          {
+                            "tipo": "dezena",
+                            "barras": 1,
+                            "soltos": 3
+                          }
+                        ]
+                      },
+                      "cartas": [
+                        {
+                          "fala": "Quatro.",
+                          "desenho": {
+                            "tipo": "numero",
+                            "valor": 4,
+                            "so": true
+                          }
+                        },
+                        {
+                          "fala": "Treze.",
+                          "desenho": {
+                            "tipo": "numero",
+                            "valor": 13,
+                            "so": true
+                          }
+                        },
+                        {
+                          "fala": "Trinta e um.",
+                          "desenho": {
+                            "tipo": "numero",
+                            "valor": 31,
+                            "so": true
+                          }
+                        }
+                      ]
                     },
                     "solution": {
-                      "mechanic": "cubos3d",
-                      "answer": 6,
-                      "explanation": "Isso! Três, mais dois, mais um: seis cubinhos."
+                      "mechanic": "pergunta",
+                      "certa": 1,
+                      "porques": [
+                        "Você contou a barra como um. Ela tem dez cubinhos!",
+                        "",
+                        "Trinta e um tem três barras de dez. Aqui só tem uma."
+                      ],
+                      "explanation": "Isso! Dez da barra e mais três soltos: treze cubinhos."
                     }
                   }
                 },

@@ -1,0 +1,1 @@
+[engaging, conversational voice] Uma função cumpre f(x mais y) é igual a f(x) vezes f(y), e f(1) é igual a 2. Quanto vale f(5)?

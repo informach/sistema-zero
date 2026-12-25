@@ -234,7 +234,7 @@ try {
           throw new Error('O vagão ficou pequeno demais para o toque')
       }
       if (viewport.width === 360 && name.endsWith('-r3')) {
-        const testar = page.getByRole('button', { name: 'Testar no brinquedo' })
+        const testar = page.getByRole('button', { name: /^Testar/ })
         // Um instantâneo não revela a oscilação entre a escala do jogo e o mínimo do tema.
         const estavel = await testar.evaluate(async (button) => {
           const initial = button.getBoundingClientRect()
@@ -367,7 +367,7 @@ try {
     await phone.goto(`${base}/?jogo=${activity.number}&nivel=${nivel}&rodada=3`, {
       waitUntil: 'networkidle',
     })
-    await phone.getByRole('button', { name: 'Testar no brinquedo' }).click()
+    await phone.getByRole('button', { name: /^Testar/ }).click()
     await phone.getByRole('button', { name: 'Voltar ao cartão' }).click()
     const wrong = card.answer === 0 ? 1 : 0
     const option = (index: number) => phone.locator(`[data-fg-option="${index}"]`)

@@ -1,0 +1,1 @@
+[engaging, conversational voice] Procure todos os pares de números inteiros que, multiplicados, dão 12. Calcule o perímetro de cada par antes de decidir.

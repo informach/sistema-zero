@@ -8,6 +8,7 @@ import {
 import { inventorCatalogue as catalogue } from '../src/activity-games/catalog-inventor'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
 import { inventorGames, inventorTitle } from '../src/activity-games/inventor-financas'
+import { PARTE_CERTA } from '../src/activity-games/planejamento'
 import {
   ActivityInteractionDefinitionSchema,
   toLearnerActivityInteraction,
@@ -107,7 +108,7 @@ test('Inventor · Básico · 138 rodadas, alternativas válidas e revisão da ju
               ...start,
               play: { ...play, reason, proving: reason >= 0 },
             })
-          expect(submit(-1).marks).toEqual(['justificar'])
+          expect(submit(-1).marks).toEqual(['justificar', PARTE_CERTA])
           expect(submit((solution.reason + 1) % 3).marks).toEqual(['justificativa'])
         } else
           expect(() =>

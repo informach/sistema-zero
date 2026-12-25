@@ -4,11 +4,11 @@
 
 [cheerful, celebrating voice] Quatro moedinhas, quatro frutas: uma moedinha para cada fruta.
 
-[warm, playful voice] A vovó pediu duas maçãs e uma banana. Compre só o pedido e conte o que sobrou.
+[warm, playful voice] Esta nota vale dois reais. Ela vale quantas moedas de um real?
 
-[gentle, encouraging voice] Olhe a lista da vovó: duas maçãs e uma banana. Depois conte as moedinhas que ficaram.
+[gentle, encouraging voice] Cada moeda vale um real. Junte moedas até dar dois reais.
 
-[cheerful, celebrating voice] Três frutas custam três moedinhas. Das cinco, sobram duas.
+[cheerful, celebrating voice] Isso! Uma nota de dois reais vale duas moedas de um real.
 
 [warm, playful voice] Agora a lista é maior: pão, suco e duas maçãs. Cuidado com o pirulito! Depois conte o que sobrou.
 
@@ -16,7 +16,7 @@
 
 [cheerful, celebrating voice] Pão, suco e duas maçãs: quatro moedinhas. Das seis, sobram duas.
 
-[warm, playful voice] Escolha duas coisas diferentes para o piquenique que dá para pagar com cinco moedinhas.
+[warm, playful voice] Escolha duas coisas diferentes. Elas juntas podem custar até cinco moedinhas.
 
 [gentle, encouraging voice] Some as bolinhas dos dois preços. Precisa dar cinco ou menos.
 
@@ -40,13 +40,13 @@
 
 [cheerful, celebrating voice] Na chuva, capa, guarda-chuva e bota deixam você seco.
 
-[warm, playful voice] Hora do lanche! Cabem duas coisas. O que mata a fome?
+[warm, playful voice] Hora do lanche! Escolha duas coisas para comer ou beber. Doce fica para outra hora.
 
-[gentle, encouraging voice] Pense no que a gente come e bebe no lanche.
+[gentle, encouraging voice] Uma coisa é para brincar ou para lanchar? Leve só o que é do lanche.
 
-[cheerful, celebrating voice] Suco, maçã ou pão: duas coisas que alimentam no lanche.
+[cheerful, celebrating voice] Isso! Suco, maçã e pão são do lanche. Você levou dois deles.
 
-[warm, playful voice] Agora tem preço! Três moedinhas e lugar para duas coisas do lanche.
+[warm, playful voice] Você tem três moedinhas. Compre duas coisas para o lanche. Doce fica para outra hora.
 
 [gentle, encouraging voice] Escolha comida que cabe nas três moedinhas.
 
@@ -58,11 +58,11 @@
 
 [cheerful, celebrating voice] Na barraca da Lua o suco custa duas moedinhas: sobram três.
 
-[warm, playful voice] Agora você precisa de um suco e um pão. Onde comprar cada um?
+[warm, playful voice] A mesma bola custa vinte e um, doze ou dezenove reais. Qual é o menor preço?
 
-[gentle, encouraging voice] Compare cada coisa separado: o suco num lugar, o pão no outro.
+[gentle, encouraging voice] Olhe primeiro as barras de dez. Se empatar, olhe os soltos.
 
-[cheerful, celebrating voice] Suco na Lua (dois) e pão no Sol (dois): quatro moedinhas, sobram duas.
+[cheerful, celebrating voice] Isso! Doze é o menor preço: uma barra de dez e só dois soltos.
 
 [warm, playful voice] Maçã, suco e pão, gastando o mínimo. Depois conte o que sobrou.
 
@@ -76,7 +76,7 @@
 
 [cheerful, celebrating voice] Dois, quatro, seis: guardando três dias, dá para comprar a bola.
 
-[warm, playful voice] O carrinho custa três. Chega uma moedinha por dia, e o sorvete fica no caminho.
+[warm, playful voice] Junte três moedinhas para comprar o carrinho. Cuidado com o sorvete!
 
 [gentle, encouraging voice] Uma moedinha por dia: em quantos dias o cofrinho chega a três?
 
@@ -88,37 +88,37 @@
 
 [cheerful, celebrating voice] Dois, quatro, seis, oito: seis ainda não paga sete, então são quatro dias.
 
-[warm, playful voice] Hoje dá para o pirulito. Esperando um dia, dá para a pipa. Qual você escolhe?
+[warm, playful voice] Você quer a pipa. Ela custa quatro. Hoje é melhor comprar o pirulito ou guardar?
 
-[gentle, encouraging voice] A pipa custa quatro. Se guardar hoje, amanhã chegam mais duas.
+[gentle, encouraging voice] Hoje você tem duas moedinhas. Amanhã chegam mais duas. Dá para a pipa se você guardar?
 
-[cheerful, celebrating voice] Esperando um dia, as duas de hoje e as duas de amanhã compram a pipa.
+[cheerful, celebrating voice] Isso! Duas de hoje e duas de amanhã: quatro moedinhas. A pipa é sua!
 
-[warm, playful voice] Amanhã vai chover. O guarda-chuva custa três. E o sorvete de hoje?
+[warm, playful voice] Amanhã vai chover. Junte três moedinhas para o guarda-chuva.
 
-[gentle, encouraging voice] Pense no amanhã: com chuva, o que você vai precisar?
+[gentle, encouraging voice] Hoje você tem duas moedinhas. Amanhã chega mais uma. Guarde as de hoje.
 
-[cheerful, celebrating voice] Guardando o sorvete de hoje, amanhã dá para o guarda-chuva da chuva.
+[cheerful, celebrating voice] Isso! Duas de hoje e uma de amanhã: três moedinhas. Você não vai se molhar!
 
-[warm, playful voice] Três dias até a festa! O bolo custa quatro. Cuidado: no caminho tem pirulito e sorvete.
+[warm, playful voice] Junte quatro moedinhas para o bolo da festa.
 
-[gentle, encouraging voice] Uma, mais uma, mais duas. Se gastar no caminho, o bolo chega?
+[gentle, encouraging voice] Guarde um dia de cada vez. Conte as moedinhas do cofrinho.
 
 [cheerful, celebrating voice] Guardando tudo: uma, mais uma, mais duas. No terceiro dia, quatro moedinhas pagam o bolo.
 
-[warm, playful voice] Cinco moedinhas e três potes. O suco pede duas e a pipa também. E o resto?
+[warm, playful voice] Ponha duas no pote do lanche e duas no pote do brincar. O que sobrar vai para o cofrinho.
 
 [gentle, encouraging voice] Encha primeiro o lanche e o brincar. O que sobrar vai para o cofrinho.
 
 [cheerful, celebrating voice] Duas no lanche, duas no brincar e uma guardada no cofrinho.
 
-[warm, playful voice] Seis moedinhas. O pão pede duas e o pirulito uma. Guarde o resto!
+[warm, playful voice] Agora são seis. Ponha duas no pote do lanche e uma no pote do brincar. O que sobrar vai para o cofrinho.
 
 [gentle, encouraging voice] Depois do lanche e do brincar, conte as que sobraram para o cofrinho.
 
 [cheerful, celebrating voice] Duas no lanche, uma no brincar e três guardadas no cofrinho.
 
-[warm, playful voice] Quatro moedinhas. A maçã pede duas e a pipa três: não dá para as duas hoje!
+[warm, playful voice] Você tem quatro moedinhas. Primeiro pague a maçã, que custa duas. Guarde o resto.
 
 [gentle, encouraging voice] O lanche vem primeiro. O que sobra pode ir para a pipa ou para o cofrinho.
 

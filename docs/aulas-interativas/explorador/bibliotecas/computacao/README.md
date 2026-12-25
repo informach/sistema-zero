@@ -30,7 +30,7 @@ Na **Estação dos Comandos**, a criança escolhe uma missão no mapa. Cada estr
 
 ## Avançado
 
-O **Parque das Descobertas** reúne seis missões para crianças de 7 e 8 anos. A criança pode escolher uma missão no mapa. As três rodadas avançam em sequência e cada estrela depende da confirmação da tentativa.
+O **Parque das Descobertas** reúne sete missões para crianças de 7 e 8 anos. A criança pode escolher uma missão no mapa. As três rodadas avançam em sequência e cada estrela depende da confirmação da tentativa.
 
 | Missão | O que observar | BNCC |
 | --- | --- | --- |
@@ -40,10 +40,11 @@ O **Parque das Descobertas** reúne seis missões para crianças de 7 e 8 anos. 
 | Busca no acervo | Pesquisa em dois navegadores simulados, um com busca por palavras e outro com guia por assunto, e compara as duas fontes na mesma tela para localizar o ninho. A prática em dois navegadores reais é uma extensão opcional acompanhada. | EF03CO07 |
 | Antes de compartilhar | Respeita a recusa do colega, escolhe quem recebe a foto e prevê o que um repasse ainda revelaria. | EF03CO09 |
 | O show das luzes | Combina direção e condição de parada para acender as luzes uma vez na estrela. | EF03CO02 e EF03CO03 |
+| O ajudante sugeriu | Compara a figura do ajudante com o pedido, responde sim ou não sobre cada parte e diz se ela serve. As figuras já estão prontas no jogo, e a criança faz tudo sozinha. | EF03CO01 |
 
 ### Cobertura da faixa
 
-Os três níveis trabalham as 15 habilidades principais da faixa, cinco em cada nível. A introdução a EF02CO02 na Vila é retomada na Estação com repetição contada. O Parque explora repetição com condição. A [conferência da BNCC](../../../../../packages/community-kids/public/computacao-explorador/bncc.html) em **Para o adulto** distingue os manifestos das propostas ainda em planejamento.
+Os três níveis trabalham as 15 habilidades principais da faixa, cinco em cada nível. A introdução a EF02CO02 na Vila é retomada na Estação com repetição contada. O Parque explora repetição com condição e retoma EF03CO01 em “O ajudante sugeriu”. A [conferência da BNCC](../../../../../packages/community-kids/public/computacao-explorador/bncc.html) em **Para o adulto** distingue os manifestos das propostas ainda em planejamento.
 
 A busca do jogo usa um acervo local. Para observar a EF03CO07, abra **Para o adulto → Praticar em dois navegadores com a criança**. Acompanhe a busca da mesma informação em dois navegadores e duas ferramentas reais autorizadas. As quatro marcações da prática são temporárias. As estrelas da missão registram somente as ações no acervo do jogo.
 
@@ -51,10 +52,10 @@ A busca do jogo usa um acervo local. Para observar a EF03CO07, abra **Para o adu
 
 ### Parque das Descobertas
 
-1. Importe [avancado.json](./avancado.json) pela chave `computacao-explorador-avancado`. Confira as seis atividades com a variante **Explorar o parque**. O [mapa](./mapa-avancado.json) documenta as rodadas e suas evidências.
+1. Importe [avancado.json](./avancado.json) pela chave `computacao-explorador-avancado`. Confira as sete atividades com a variante **Explorar o parque**. O [mapa](./mapa-avancado.json) documenta as rodadas e suas evidências.
 2. Revise e publique as atividades e a biblioteca. Vincule a biblioteca completa ao nível avançado da trilha de Computação do Explorador. Publique a trilha e confira o acesso com o perfil da faixa.
 3. No tucano, escolha uma fruta e guarde os três formatos. Retome em outra sessão e mude uma palavra. Confira o texto alterado, a imagem e o som original em **Para o adulto → A história do tucano**. Na tela, a frase original usa a narração do Zappy e a política de voz do Kids. Com a narração desativada, a frase aparece por escrito. Os três arquivos disponíveis para baixar são exemplos fixos e não capturam voz ou imagem da criança.
-4. No show, retome após a primeira rodada e confira a cor escolhida. No desafio do sino, confirme que testar só o caminho não concede uma estrela. Confira a repetição de um envio interrompido, as 18 estrelas ao reabrir o mapa e o retorno à trilha.
+4. No show, retome após a primeira rodada e confira a cor escolhida. No desafio do sino, confirme que testar só o caminho não concede uma estrela. Confira a repetição de um envio interrompido, as 21 estrelas ao reabrir o mapa e o retorno à trilha.
 
 ### Estação dos Comandos
 

@@ -1,11 +1,13 @@
 'use client'
 
 import type { FaiscaGameConfigOf } from '@sistemazero/core/activity-games'
+import { exploradorPrimeiroAPlaca } from '@sistemazero/core/activity-games/explorador/base'
 import { exploradorMetadeArea } from '@sistemazero/core/activity-games/explorador/v3'
 import type { CSSProperties, ReactNode } from 'react'
 import { cn } from '../../../../lib/cn'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import { em, I3_TEXTO, I3Botao, I3Cartas, I3Figura, I3Texto, useRetrato } from './i3-pecas'
+import { usePedidoDaVez } from './pedido-da-vez'
 import { PlacaConferir } from './placa-conferir'
 import type { ExploradorGameProps } from './tipos'
 import { V3_COR, V3Camada, V3Palco, V3Porque } from './v3-pecas'
@@ -21,7 +23,6 @@ import { V3_COR, V3Camada, V3Palco, V3Porque } from './v3-pecas'
 
 type Config = FaiscaGameConfigOf<'metade'>
 
-const PRIMEIRO = 'Primeiro diga: vale sempre ou não vale?'
 const PISCA = 'fg-m3-pisca'
 const PAPEL = '#fffbea'
 
@@ -154,7 +155,7 @@ export function MetadeGame({
       return
     }
     onPlay({ ...play, virou: [true, false] })
-    onSay('Encaixou certinho! Quantos quadradinhos de área tem um triângulo?')
+    onSay('Encaixou certinho!')
   }
   const cortar = () => {
     if (config.stage === 'objeto') {
@@ -167,7 +168,7 @@ export function MetadeGame({
       return
     }
     if (placaAberta) {
-      onSay(PRIMEIRO)
+      onSay(exploradorPrimeiroAPlaca(config.placa))
       return
     }
     if (play.cortou) {
@@ -188,7 +189,7 @@ export function MetadeGame({
   // ── Desenho e brinquedo: cortar na linha da ponta e virar os pedaços ──
   const virarPeca = (k: 0 | 1 | -1) => {
     if (placaAberta) {
-      onSay(PRIMEIRO)
+      onSay(exploradorPrimeiroAPlaca(config.placa))
       return
     }
     if (!play.cortou || k === -1) {
@@ -208,7 +209,7 @@ export function MetadeGame({
     }
     if (config.stage === 'brinquedo')
       onSay(`Metade de ${todo}: ${area}!${toy ? ' Volte ao cartão e escolha.' : ''}`)
-    else onSay('Os dois encaixaram! Qual é a área do triângulo torto?')
+    else onSay('Os dois encaixaram!')
   }
   const responder = (veredito: 'certo' | 'errado') => {
     if (veredito === 'certo') decidir({ ...play, veredito })
@@ -507,9 +508,16 @@ export function MetadeGame({
       perg = 'Qual é a área do triângulo torto?'
       cartas = config.cartas
     }
-    if (config.stage === 'brinquedo')
-      perg = 'Corte na linha da ponta e vire os dois pedaços de fora.'
   }
+
+  // A pergunta das cartas fica no balão.
+  usePedidoDaVez(
+    cartas
+      ? perg
+      : config.stage === 'desenho' && !placaAberta
+        ? 'Mostre: corte na linha da ponta e vire os pedaços de fora.'
+        : null,
+  )
 
   const traco = (
     <svg
@@ -555,19 +563,6 @@ export function MetadeGame({
           {acao.txt}
         </I3Botao>
       ) : null}
-      {perg ? (
-        <I3Texto
-          nunito
-          tamanho={L.perg.fs}
-          style={{
-            ...em(L.perg.x, L.perg.y, L.perg.w),
-            lineHeight: 1.25,
-            ...(emPe ? { textAlign: 'center' as const } : {}),
-          }}
-        >
-          {perg}
-        </I3Texto>
-      ) : null}
       {cartas ? (
         <div style={{ ...em(L.cartas.x, L.cartas.y), zIndex: 30 }}>
           <I3Cartas
@@ -609,22 +604,11 @@ export function figuraMetade(config: Config): ReactNode {
   const { base: nx, altura: ny } = config
   const todo = nx * ny
   const desenho = (cel: boolean) => {
-    const [cl, ox, oy] = cel ? ([28, 101, 100] as const) : ([40, 790, 52] as const)
+    const [cl, oy] = cel ? ([28, 100] as const) : ([40, 52] as const)
     const w = nx * cl
+    const ox = ((cel ? 342 : 1104) - w) / 2
     const hh = ny * cl
     const a = (config.ponta ?? 1) * cl
-    const linhas = cel
-      ? [
-          `Um retângulo tem ${todo} quadradinhos.`,
-          'Um triângulo tem a mesma base',
-          'e a mesma altura. Quantos',
-          'quadradinhos de área tem o triângulo?',
-        ]
-      : [
-          `Um retângulo tem ${todo} quadradinhos. Um triângulo tem`,
-          'a mesma base e a mesma altura.',
-          'Quantos quadradinhos de área tem o triângulo?',
-        ]
     const ticks: ReactNode[] = []
     for (let i = 1; i < nx; i++)
       ticks.push(
@@ -646,22 +630,6 @@ export function figuraMetade(config: Config): ReactNode {
       )
     return (
       <>
-        {linhas.map((l, i) => (
-          <text
-            key={l}
-            x={cel ? 171 : 40}
-            y={cel ? 20 + i * 19 : 82 + i * 44}
-            textAnchor={cel ? 'middle' : 'start'}
-            style={{
-              fontFamily: 'var(--font-nunito, Nunito), sans-serif',
-              fontWeight: 900,
-              fontSize: cel ? 15 : 24,
-              fill: i === linhas.length - 1 ? '#3a1a9e' : '#0f1a33',
-            }}
-          >
-            {l}
-          </text>
-        ))}
         <rect x={ox} y={oy} width={w} height={hh} fill={PAPEL} stroke="#0f1a33" strokeWidth="3" />
         {ticks}
         <path
@@ -676,6 +644,7 @@ export function figuraMetade(config: Config): ReactNode {
   }
   return (
     <I3Figura
+      topo={[11, 76]}
       label={`Um retângulo tem ${todo} quadradinhos. Um triângulo tem a mesma base e a mesma altura. Quantos quadradinhos de área tem o triângulo? Desenho: o retângulo de ${nx} por ${ny} com um triângulo torto dentro, de base embaixo e ponta em cima.`}
       largo={desenho(false)}
       retrato={desenho(true)}

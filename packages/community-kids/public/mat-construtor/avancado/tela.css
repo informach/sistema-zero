@@ -1,7 +1,30 @@
 #speech {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 8px;
+  row-gap: 3px;
+  align-items: center;
   max-height: 23dvh;
   overflow: auto;
   scrollbar-width: thin;
+}
+#normal,
+#reply {
+  grid-column: 1;
+}
+#hint,
+#feedback {
+  color: #8f4600;
+  font:
+    800 clamp(15px, 1.2vw, 19px) / 1.26 Nunito,
+    sans-serif;
+}
+#feedback.good {
+  color: #067046;
+}
+#readagain {
+  grid-column: 2;
+  grid-row: 1 / 3;
 }
 #board {
   gap: 13px;

@@ -36,6 +36,18 @@ const PERMITIDOS: readonly { arquivo: string; trecho: string; motivo: string }[]
     trecho: 'Assistente de IA',
     motivo: 'transparência no atendimento: o autor da resposta automática, ao lado da equipe',
   },
+  // Aqui a IA é o ASSUNTO da atividade (BNCC EM13CO10, Ensino Médio), não o nome de um recurso.
+  {
+    arquivo: 'community-kids/src/components/kids/computacao/catalogo.ts',
+    trecho: 'Onde a IA falha',
+    motivo: 'título de atividade do Visionário que ensina os limites da inteligência artificial',
+  },
+  {
+    arquivo:
+      'member-shell/src/components/activity-library/explorador-simulado/treino-computacao.tsx',
+    trecho: 'Onde a IA falha',
+    motivo: 'o mesmo título, no botão que leva da correção do simulado à atividade',
+  },
 ]
 
 function achadosEm(raiz: string): { fontes: number; achados: string[] } {

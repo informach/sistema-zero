@@ -13,21 +13,19 @@ import architect from './arquiteto-basico.json'
 import architectIntermediate from './arquiteto-intermediario.json'
 import advanced from './avancado.json'
 import basic from './casos.json'
-import {
-  isConstructorBasicLibrary,
-  isConstructorBasicTitle,
-  TOTAL_TITULOS_BASICOS,
-} from './catalogo-basico'
 import intermediate from './intermediario.json'
 import inventor from './inventor.json'
 import inventorAdvanced from './inventor-avancado.json'
 import inventorIntermediate from './inventor-intermediario.json'
+import { catalogues, constructorLevel } from './niveis'
 import realizadorAdvanced from './realizador-avancado.json'
 import realizador from './realizador-basico.json'
 import realizadorIntermediate from './realizador-intermediario.json'
 import visionaryAdvanced from './visionario-avancado.json'
 import visionary from './visionario-basico.json'
 import visionaryIntermediate from './visionario-intermediario.json'
+
+export { constructorLevel, isConstructorLibrary, possibleConstructorLibrary } from './niveis'
 
 type Item = ActivityCataloguePage['items'][number]
 type View = ActivityPlayerView
@@ -42,22 +40,6 @@ type Answer = {
 }
 const active = new Set(['created', 'in_progress', 'paused', 'ready_for_review'])
 const api = createActivityPlayerApi('/api/bibliotecas')
-const catalogues = {
-  'realizador-basico': realizador,
-  'realizador-intermediario': realizadorIntermediate,
-  'realizador-avancado': realizadorAdvanced,
-  'visionario-basico': visionary,
-  'visionario-intermediario': visionaryIntermediate,
-  'visionario-avancado': visionaryAdvanced,
-  'arquiteto-avancado': architectAdvanced,
-  'arquiteto-basico': architect,
-  'arquiteto-intermediario': architectIntermediate,
-  'inventor-avancado': inventorAdvanced,
-  'inventor-intermediario': inventorIntermediate,
-  inventor,
-  intermediario: intermediate,
-  avancado: advanced,
-}
 function transferCatalogue(cases: typeof basic) {
   for (const catalogue of [
     architect,
@@ -76,44 +58,9 @@ function transferCatalogue(cases: typeof basic) {
     if (cases === catalogue) return catalogue
   }
 }
-// A ordem de registro também define a ordem de reconhecimento. Indexe cada acervo uma vez.
-const levels = (Object.keys(catalogues) as (keyof typeof catalogues)[]).map((level) => ({
-  level,
-  index: new Map(catalogues[level].map((c) => [c.id, c.atividade] as const)),
-}))
-export function constructorLevel(items: readonly Item[]) {
-  for (const { level, index } of levels) {
-    if (
-      items.length === index.size &&
-      new Set(items.map((item) => item.activityId)).size === index.size &&
-      items.every((item) => index.get(item.activityId) === item.title)
-    )
-      return level
-  }
-  return 'basico'
-}
-export function isConstructorLibrary(items: readonly Item[]) {
-  return constructorLevel(items) !== 'basico' || isConstructorBasicLibrary(items)
-}
-export function possibleConstructorLibrary(items: readonly Item[]) {
-  return (
-    (!!items.length &&
-      levels.some(
-        ({ index }) =>
-          items.length < index.size &&
-          items.every((item) => index.get(item.activityId) === item.title),
-      )) ||
-    (!!items.length &&
-      items.length < TOTAL_TITULOS_BASICOS &&
-      items.every((i) => isConstructorBasicTitle(i.title)) &&
-      items.some(
-        (i) => i.ageBand === 'construtor' || i.title === 'Contar sem esquecer e sem repetir',
-      ))
-  )
-}
 function stepOf(view: View, n: number, cases = basic) {
   const c = cases[n]
-  if (!c || view.activityTitle !== c.atividade) throw Error()
+  if (!c || view.attempt.activityId !== c.id) throw Error()
   const step = view.content.steps[c.etapa]
   if (step?.workspace.kind !== 'interactive' || step.workspace.interaction.kind !== c.tipo)
     throw Error()
@@ -321,9 +268,8 @@ export function answerState(view: View, input: Answer, cases = basic): State {
 }
 export async function connect(library: string, items: readonly Item[], signal: AbortSignal) {
   const level = constructorLevel(items)
-  const indexed = level === 'basico' ? null : catalogues[level]
-  const cases = indexed ?? basic
-  const keys = indexed ? indexed.map((c) => c.id) : basic.map((c) => c.atividade)
+  const cases: typeof basic = level === 'basico' ? basic : catalogues[level]
+  const keys = cases.map((c) => c.id)
   const [access, history] = await Promise.all([
     fetch(`/api/bibliotecas/acesso/${library}`, { cache: 'no-store', signal }),
     fetch(`/api/bibliotecas/tentativas?libraryId=${encodeURIComponent(library)}`, {
@@ -335,28 +281,24 @@ export async function connect(library: string, items: readonly Item[], signal: A
   const license = LearnerLibraryAccessSchema.parse(await access.json())
   if (license.libraryId !== library) throw Error()
   const cards = ActivityAttemptCardSchema.array().parse(await history.json())
-  const catalog = new Map(items.map((i) => [indexed ? i.activityId : i.title, i]))
+  const catalog = new Map(items.map((i) => [i.activityId, i]))
   const views = new Map<string, View>()
   const opened = new Map<string, string>()
   const completed = new Set<number>()
   for (const card of cards.sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))) {
-    if (
-      card.libraryId !== library ||
-      card.sharedSessionId ||
-      catalog.get(indexed ? card.activityId : card.activityTitle)?.activityId !== card.activityId
-    )
+    if (card.libraryId !== library || card.sharedSessionId || !catalog.has(card.activityId))
       continue
     if (active.has(card.state) && !opened.has(card.activityId))
       opened.set(card.activityId, card.attemptId)
     if (card.state === 'completed')
       cases.forEach((_, n) => {
-        if (keys[n] === (indexed ? card.activityId : card.activityTitle)) completed.add(n)
+        if (keys[n] === card.activityId) completed.add(n)
       })
   }
   // Somente as atividades com várias etapas podem render estrelas parciais.
   await Promise.all(
-    [...new Set(keys.filter((_, n) => cases[n]?.etapa))].map(async (title) => {
-      const item = catalog.get(title)
+    [...new Set(keys.filter((_, n) => cases[n]?.etapa))].map(async (activityId) => {
+      const item = catalog.get(activityId)
       if (!item) return
       const attempt = opened.get(item.activityId)
       if (!attempt) return
@@ -364,7 +306,7 @@ export async function connect(library: string, items: readonly Item[], signal: A
       if (view.attempt.revisionId !== item.revisionId) return
       views.set(item.activityId, view)
       cases.forEach((_, n) => {
-        if (keys[n] !== title) return
+        if (keys[n] !== activityId) return
         const result = stepOf(view, n, cases).prior?.result
         if (result === 'passed' || result === 'recorded') completed.add(n)
       })
@@ -396,7 +338,15 @@ export async function connect(library: string, items: readonly Item[], signal: A
       attempt = String(body.attempt.id)
       opened.set(item.activityId, attempt)
     }
-    const view = await api.get(attempt)
+    let view = await api.get(attempt)
+    // A atividade ganhou uma edição nova com esta partida aberta. O servidor só começa outra pelo
+    // "Recomeçar", que abre na edição de agora; sem isso a criança ficaria presa num aviso de erro.
+    if (view.attempt.revisionId !== item.revisionId && !view.attempt.sharedSessionId) {
+      const restartId = starts.get(attempt) ?? crypto.randomUUID()
+      starts.set(attempt, restartId)
+      view = await api.restart(attempt, view.attempt.version, restartId)
+      opened.set(item.activityId, view.attempt.id)
+    }
     if (
       view.attempt.libraryId !== library ||
       view.attempt.revisionId !== item.revisionId ||
@@ -498,10 +448,16 @@ export async function connect(library: string, items: readonly Item[], signal: A
         !state.order.every(
           (v, j) =>
             v === old[j] ||
-            (((cases === intermediate && [58, 102].includes(input.id)) ||
-              (cases === inventorIntermediate && input.id === 296)) &&
+            (((cases === intermediate && [58, 78, 102, 219, 255].includes(input.id)) ||
+              (cases === advanced && [18, 73].includes(input.id)) ||
+              (cases === inventorIntermediate && [254, 296, 306, 397].includes(input.id))) &&
               j < 2 &&
               old.slice(0, 2).includes(v)) ||
+            // As duas contas do meio não dependem uma da outra.
+            (cases === inventorAdvanced &&
+              input.id === 259 &&
+              (j === 1 || j === 2) &&
+              old.slice(1, 3).includes(v)) ||
             // No jogo Pares inevitáveis, verificação e resolução dependem
             // da representação, mas não uma da outra.
             (cases === inventorAdvanced && input.id === 50 && j >= 2 && old.slice(2).includes(v)),

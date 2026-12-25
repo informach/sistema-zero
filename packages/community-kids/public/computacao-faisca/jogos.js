@@ -313,7 +313,7 @@ function illustrate(k) {
       a = tinyPhoto()
       break
     case 'adult':
-      a = friend(40, 47, 0.58, 1) + friend(74, 67, 0.35)
+      a = friend(40, 47, 0.58, 2) + friend(74, 67, 0.35)
       break
     case 'stop':
       a =
@@ -492,7 +492,7 @@ function map() {
       return `<li class="spot ${here ? 'here' : ''}" style="--x:${pos[i][0] / 12}%;--y:${pos[i][1] / 6}%;--mx:${(i % 2 === 0 ? 103 : 257) / 3.6}%;--my:${(126 + Math.floor(i / 2) * 224) / 7.1}%;--col:${themes[a.c][0]};--dk:${themes[a.c][1]}">${btn('open:' + i, 'Parada ' + (i + 1) + ': ' + a.t + ', ' + n + ' de 3 estrelas', `<span class="circle">${icon(a.icon)}${here ? zappy('happy') : ''}<b>${i + 1}</b></span>${stars(n)}<span class="spotName">${a.t}</span>`, 'node', here ? 'aria-current="step"' : '')}</li>`
     })
     .join('')
-  root.innerHTML = `<header>${back()}<h1 class="subject"><i>${logo()}</i>Computação</h1><div class="badge">Faísca <span>•</span> Básico</div><div class="space"></div><div class="btn score" aria-label="${total()} de 18 estrelas">${star(true)} ${total()} <small>/ 18</small></div>${sound()}</header>
+  root.innerHTML = `<header>${back()}<h1 class="subject"><i>${logo()}</i>${roteiro.title}</h1><div class="badge">${roteiro.label}</div><div class="space"></div><div class="btn score" aria-label="${total()} de 18 estrelas">${star(true)} ${total()} <small>/ 18</small></div>${sound()}</header>
  <div class="worldbody"><section class="ocean" aria-label="Mapa da biblioteca de Computação">${seaArt(false).replace('class="art"', 'class="art wide"')}${seaArt(true).replace('class="art"', 'class="art narrow"')}
  <div class="invitation">${next < 0 ? zappy('celebrating') : ''}${btn('open:' + target, next < 0 ? 'Jogar de novo' : 'Ir para ' + games[target].t, '<span><small>' + (next < 0 ? 'Todas as estrelas!' : data.stars[target] || data.drafts[target] ? 'Continuar' : total() ? 'Próxima parada' : 'Vamos brincar?') + '</small>' + (next < 0 ? 'Jogar de novo' : games[target].t) + '</span>' + icon('arrow-right'), 'islandPlay')}</div>
  <ol>${buttons}</ol>${names.map((t, i) => `<span class="floatName" style="--c:${themes[i][0]};--j:${i}">${t}</span>`).join('')}
@@ -592,15 +592,92 @@ function start(resume = false) {
   say = instruction()
   render()
   window.scrollTo(0, 0)
-  if (auto) narrate()
+  if (auto) narrate(false)
 }
-function narrate() {
-  const [kind, , , , items, goal, fixed] = row()
-  if (!state.correct && kind === 'choice') return speak(fixed, say, ...items.map((t) => label[t]))
-  if (!state.correct && kind === 'sort')
-    return speak(say, label[goal[state.done][0]], ...items.map((t) => label[t]))
-  speak(say)
+/** A pergunta, as alternativas e o recado. Ao abrir, só os jogos de decidir leem as alternativas. */
+function narrate(tudo = true) {
+  const [kind, , , , , goal, fixed] = row()
+  if (state.correct) return speak(...fala.ler(ask(), say))
+  speak(
+    ...fala.ler(
+      kind === 'choice' && fixed,
+      ask(),
+      kind === 'sort' && label[goal[state.done][0]],
+      (tudo || kind === 'choice' || kind === 'sort') && alternativas(),
+      say,
+    ),
+  )
 }
+/** As perguntas da rodada: a do lugar vazio aparece junto da primeira. */
+function ask() {
+  const q = row()[1]
+  if (row()[0] !== 'probe' || !state.probe) return [q]
+  if (state.correct) return [fala.feita(q)]
+  return [fala.feita(q), state.battery ? prompts.half : prompts.probe]
+}
+/** O próximo passo, sem dar a resposta. */
+function tip() {
+  const s = state,
+    [kind, , pista, , items, goal] = row()
+  if (kind === 'probe') return s.probe && !s.battery ? cues.empty : cues.tap
+  if (kind === 'plan') {
+    if (s.wrong >= 0 && s.filled.includes('battery') && s.filled.includes('light')) return cues.need
+    if (s.wrong >= 0)
+      return s.filled[0] === 'press' && s.filled[1] === (r === 1 ? 'battery' : 'light')
+        ? cues.order
+        : cues.extra
+    if (s.filled.every(Boolean)) return cues.ready
+    return s.filled.some(Boolean) ? pista : cues.first
+  }
+  if (kind === 'table' && s.filled.length) return cues.another
+  if (kind === 'sort') return cues[items[goal[s.done][1]]]
+  return kind === 'switch' ? cues.lever : pista
+}
+// "Veja como joga" de cada parada.
+const pecaDaDemo = (k) =>
+  k === 'press'
+    ? '<div class="push">' + pic(k) + 'Apertar</div>'
+    : '<div class="piece">' + pic(k) + '<span>' + label[k] + '</span></div>'
+const brinquedos = (...ks) =>
+  '<div class="toys">' + ks.map(([k, on]) => pic(k, on)).join('') + '</div>'
+const demos = [
+  {
+    pecas: ['press'],
+    cenas: [() => sea(false), () => sea(true)],
+    passos: [[0, 'Toque no botão e veja o que acontece no farol!', 1]],
+  },
+  {
+    pecas: ['glass', 'cake'],
+    cenas: [() => dining([]), () => dining(['glass']), () => dining(['glass', 'cake'])],
+    passos: [
+      [0, 'Toque em uma peça. Ela vai para a mesa!', 1],
+      [1, 'Depois, toque na próxima.', 2],
+    ],
+  },
+  {
+    pecas: ['play', 'table'],
+    cenas: [() => brinquedos(['cake'], ['lamp', true]), () => brinquedos(['lamp', true])],
+    passos: [[1, 'Olhe a peça e toque na caixa dela.', 1]],
+  },
+  {
+    pecas: ['lamp'],
+    cenas: [() => brinquedos(['lamp', false]), () => brinquedos(['lamp', true])],
+    passos: [
+      [0, 'Toque no aparelho. Ele liga!', 1],
+      [0, 'Toque de novo. Ele desliga!', 0],
+    ],
+  },
+  {
+    pecas: ['book', 'ball'],
+    cenas: [() => chat('Vamos jogar bola?', null, false)],
+    passos: [[1, 'Ouça o recado e toque no que você escolher.', 0]],
+  },
+  {
+    pecas: ['lamp'],
+    cenas: [() => partyScene(false, false), () => partyScene(true, false)],
+    passos: [[0, 'Toque no aparelho e veja a festa mudar!', 1]],
+  },
+]
 function instruction() {
   const kind = row()[0]
   if (kind === 'probe' && state.probe) return state.battery ? prompts.half : prompts.probe
@@ -652,7 +729,7 @@ function device(k, on, idx) {
     pic(k, on) +
       (k === 'book' ? '<span>Livro</span>' : `<span class="onoff">${icon('power')}${word}</span>`),
     'piece device ' + (on ? 'on' : ''),
-    k === 'book' ? '' : `aria-pressed="${!!on}"`,
+    `data-voice="${label[k]}"` + (k === 'book' ? '' : ` aria-pressed="${!!on}"`),
   )
 }
 function stageContent() {
@@ -702,9 +779,9 @@ function render() {
     button = kind === 'plan' || kind === 'switch'
   const right = state.correct
   root.innerHTML = `${topBar(r + (right ? 1 : 0))}
- <div class="prompt">${btn('repeat', right ? 'Ouvir o resultado' : 'Ouvir a pergunta de novo', zappy(right ? 'celebrating' : tone === 'error' ? 'thinking' : 'speaking'), 'mascot')}<div class="bubble ${tone}" role="status" aria-live="polite">${say}</div></div>
+ <div class="prompt">${btn('repeat', right ? 'Ouvir o resultado' : 'Ouvir a pergunta de novo', zappy(right ? 'celebrating' : tone === 'error' ? 'thinking' : 'speaking'), 'mascot')}${balao()}</div>
  <section aria-label="Rodada ${r + 1} de 3" class="panel playground ${right ? 'win' : ''}"><div class="inner" ${busy || right ? 'inert' : ''}>${stageContent()}</div>${right ? '<div class="earned">' + star(true) + '</div>' : ''}</section>
- <footer class="actions">${right ? btn('next', r === 2 ? 'Ver as estrelas' : 'Próxima rodada', (r === 2 ? 'Ver as estrelas' : 'Próxima rodada') + icon('arrow-right'), 'btn primary big') : btn('hint', 'Dica', icon('lightbulb') + '<span>Dica</span>', 'btn sunny') + btn('restart', 'Recomeçar', icon('rotate-ccw') + '<span>Recomeçar</span>', 'btn rose') + (button ? btn('check', 'Conferir', icon('check') + 'Conferir', 'btn primary big', kind === 'plan' && !state.filled.every(Boolean) ? 'disabled' : '') : '')}</footer>`
+ <footer class="actions">${right ? btn('next', r === 2 ? 'Ver as estrelas' : 'Próxima rodada', (r === 2 ? 'Ver as estrelas' : 'Próxima rodada') + icon('arrow-right'), 'btn primary big') : btn('hint', 'Dica', icon('lightbulb') + '<span>Dica</span>', 'btn sunny') + btn('restart', 'Recomeçar', icon('rotate-ccw') + '<span>Recomeçar</span>', 'btn rose') + (button ? btn('check', 'Conferir', icon('check') + 'Conferir', 'btn primary big') : '')}</footer>`
   if (tone === 'tip' || tone === 'error') {
     const target =
       kind === 'probe'
@@ -712,7 +789,7 @@ function render() {
           ? '.missing'
           : '.push'
         : kind === 'plan'
-          ? say === cues.order
+          ? [cues.early, cues.order].some((c) => [].concat(say).includes(c))
             ? '.swap'
             : '.slot.fix,.slot:not(.has)'
           : kind === 'sort'
@@ -815,27 +892,6 @@ function dining(places) {
       }).join(''),
   )}${places.map((k) => `<div class="food f${k}">${pic(k)}</div>`).join('')}</div>`
 }
-function friend(x, y, s, n = 0) {
-  const hair = n ? '#512f31' : '#363057',
-    skin = n ? '#9b5836' : '#ffba7f'
-  return g(
-    x,
-    y,
-    s,
-    ball(-38, -36, 23, hair) +
-      ball(39, -36, 23, hair) +
-      ball(0, -18, 59, hair) +
-      path('M-56 77Q-55 25 0 24Q55 25 56 77Z', n ? '#ffc132' : '#8466ec') +
-      ball(0, -8, 50, skin) +
-      el(-23, -48, 32, 19, hair) +
-      el(19, -51, 34, 24, hair) +
-      ball(-19, -10, 5, ink) +
-      ball(19, -10, 5, ink) +
-      line('M-9 7Q0 16 9 7', ink, 4) +
-      el(-30, 2, 8, 4, '#f57868') +
-      el(30, 2, 8, 4, '#f57868'),
-  )
-}
 function chat(txt, goal, ok) {
   const ask = id === 4 && r === 0
   return `<div class="chat"><div class="msg">${ask ? icon('shield-question') : frame(friend(50, 52, 0.56, 1))}<b>${txt}</b></div>
@@ -876,7 +932,12 @@ async function check() {
     const index = row()[6].findIndex((v, i) => v !== s.values[i])
     if (index === -1) success()
     else fail({ tv: cues.tv, lamp: cues.light, radio: cues.music }[items[index]])
-  } else if (kind === 'plan' && s.filled.every(Boolean)) {
+  } else if (kind === 'plan' && !s.filled.every(Boolean)) {
+    tell(
+      s.filled.some(Boolean) ? 'Falta uma figura no plano.' : 'Faltam duas figuras no plano.',
+      '',
+    )
+  } else if (kind === 'plan') {
     const guard = ++seq
     busy = true
     s.battery = r === 2
@@ -888,7 +949,7 @@ async function check() {
       if (k === 'press') s.lit = !!(s.battery && s.light)
       else if (s[k]) {
         s.wrong = index
-        fail(s.filled.includes('light') ? cues.need : cues.extra)
+        fail(s.filled.includes('light') ? cues.noPress : cues.twice)
         return
       } else s[k] = true
       tell(prompts.show, '', false)
@@ -896,10 +957,10 @@ async function check() {
       if (guard !== seq) return
       if (k === 'press' && !s.lit) {
         s.wrong = 0
-        if (s.filled[1] === (r === 2 ? 'light' : 'battery')) fail(cues.order)
+        if (s.filled[1] === (r === 2 ? 'light' : 'battery')) fail(cues.early)
         else {
           s.wrong = 1
-          fail(cues.extra)
+          fail(cues.twice)
         }
         return
       }
@@ -918,7 +979,7 @@ function handle(action) {
       return
     }
     auto = true
-    if (view === 'intro') speak(game().t, say)
+    if (view === 'intro') demonstrar([game().t, say], 'Vamos!')
     else if (view === 'map') speak(say, ...games.map((g) => g.t))
     else if (view === 'game') narrate()
     else speak(say)
@@ -927,12 +988,7 @@ function handle(action) {
   if (cmd === 'repeat' && pending) return speak(say)
   if (cmd === 'repeat') {
     auto = true
-    if (state.correct) return speak(row()[3])
-    if (busy) return
-    say = instruction()
-    tone = ''
-    render()
-    narrate()
+    if (!busy) narrate()
     return
   }
   stopVoice()
@@ -957,6 +1013,7 @@ function handle(action) {
     r = 0
     return start()
   }
+  if (cmd === 'demo' && view === 'intro') return demonstrar([], 'Vamos!')
   if (cmd === 'play' || cmd === 'restart') {
     music(false)
     return start(cmd === 'play')
@@ -973,25 +1030,7 @@ function handle(action) {
     [kind, , , , items, goal, fixed] = row()
   if (cmd === 'hint') {
     s.helped = true
-    let m = row()[2]
-    if (kind === 'probe') m = s.battery ? prompts.half : s.probe ? cues.empty : row()[1]
-    if (kind === 'plan')
-      m =
-        s.wrong >= 0 && s.filled.includes('battery') && s.filled.includes('light')
-          ? cues.need
-          : s.wrong >= 0
-            ? s.filled[0] === 'press' && s.filled[1] === (r === 1 ? 'battery' : 'light')
-              ? cues.order
-              : cues.extra
-            : s.filled.every(Boolean)
-              ? cues.ready
-              : s.filled.some(Boolean)
-                ? m
-                : cues.first
-    if (kind === 'table' && s.filled.length) m = cues.another
-    if (kind === 'sort') m = cues[items[goal[s.done][1]]]
-    if (kind === 'switch') m = cues.lever
-    return tell(m, 'tip')
+    return tell(tip(), 'tip')
   }
   if (cmd === 'check') return check()
   if (cmd === 'press' && kind === 'probe') {
@@ -1035,7 +1074,7 @@ function handle(action) {
     const [, dest] = goal[s.done]
     if (dest !== i) {
       s.bad = i
-      fail(cues[items[dest]])
+      fail(prompts.box[items[i]])
       return
     }
     s.bad = -1

@@ -156,7 +156,7 @@ test('medir: encher as fitas com blocos e comparar medidas de blocos diferentes'
   ).toMatchObject({ result: 'not_yet' })
 })
 
-test('cartões 6, 7 e 8: a figura parada não mexe e traz as letras de A a E', async () => {
+test('cartões 6, 7 e 8: a figura parada não mexe e traz as letras de A a C', async () => {
   for (const number of [6, 7, 8])
     await mount(round(number, 2), 'still', async ({ container }) => {
       const enabled = [...container.querySelectorAll<HTMLButtonElement>('button')].filter(
@@ -165,7 +165,7 @@ test('cartões 6, 7 e 8: a figura parada não mexe e traz as letras de A a E', a
       expect(enabled).toHaveLength(0)
       const all = labels(container)
       if (number === 6) {
-        for (const letter of ['A', 'B', 'C', 'D', 'E']) expect(all).toContain(`casa ${letter}`)
+        for (const letter of ['A', 'B', 'C']) expect(all).toContain(`casa ${letter}`)
         expect(all).toContain('Passo 5: Para a direita')
         expect(container.textContent).not.toContain('Voar')
       }
@@ -174,7 +174,7 @@ test('cartões 6, 7 e 8: a figura parada não mexe e traz as letras de A a E', a
         expect(container.querySelector('[aria-label="Peças para pôr"]')).toBeNull()
       }
       if (number === 8)
-        for (const letter of ['A', 'B', 'C', 'D', 'E']) expect(all).toContain(`Caminho ${letter}`)
+        for (const letter of ['A', 'B', 'C']) expect(all).toContain(`Caminho ${letter}`)
     })
 })
 
@@ -183,20 +183,20 @@ test('brinquedos dos cartões: voar, encaixar e contar os pedacinhos', async () 
     expect(labels(container).some((label) => label.startsWith('Para cima'))).toBe(false)
     await tap('Voar')
     await wait(3600)
-    expect(labels(container)).toContain('Zappy, na casa C')
+    expect(labels(container)).toContain('Zappy, na casa A')
   })
   await mount(round(7, 2), 'toy', async ({ container, tap }) => {
-    expect(container.querySelectorAll('[aria-label^="Peça "]')).toHaveLength(5)
+    expect(container.querySelectorAll('[aria-label^="Peça "]')).toHaveLength(3)
     await tap('Peça d')
     for (let i = 0; i < 3; i++) await tap('Girar a peça escolhida')
     await tap('Casa 4, 2')
     expect(labels(container)).toContain('Quadro: a peça encaixou')
   })
   await mount(round(8, 2), 'toy', async ({ container, tap, wait }) => {
-    await tap('Caminho C')
+    await tap('Caminho A')
     await wait(3200)
     const panel = [...container.querySelectorAll('button')].find((button) =>
-      (button.getAttribute('aria-label') ?? '').startsWith('Caminho C'),
+      (button.getAttribute('aria-label') ?? '').startsWith('Caminho A'),
     )
     expect(panel?.querySelectorAll('[data-fg-lit]')).toHaveLength(7)
     expect(panel?.textContent).toContain('7')

@@ -74,7 +74,7 @@
     "Toque na banca para vender a pipa.",
     "O dinheiro entrou na carteira. Veja como desfazer a venda.",
     "A pipa voltou. Venda de novo.",
-    "O que falta para Lia ficar com a bola?"
+    "O que falta para Debinha ficar com a bola?"
   ],
   "inspect": [
     "Abra a primeira pista.",
@@ -128,9 +128,9 @@
     "Confira qual regra vale nesta rodada."
   ],
   "ledger": [
-    "Marque um recibo.",
-    "Acrescente outro movimento.",
-    "Retire o primeiro recibo.",
+    "Marque um valor.",
+    "Acrescente outro valor.",
+    "Retire o primeiro valor.",
     "Veja como a conta mudou."
   ],
   "fraction": [

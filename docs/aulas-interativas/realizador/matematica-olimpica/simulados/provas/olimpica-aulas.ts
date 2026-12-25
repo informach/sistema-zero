@@ -1,10 +1,11 @@
+import type { TreinoDaQuestao } from '../../../../../../packages/core/src/activity-games/jogos-de-matematica'
 import type { ProvaDoVisionario } from '../../../../visionario/matematica-olimpica/simulados/provas/tipos'
 import type { ProvaDoRealizador } from './tipos'
 
 /**
  * As provas olímpicas do Realizador são as v2 do Visionário (OBMEP 3 1ª e 2ª fase, Canguru S) sem
- * mudar as questões: muda a casca (o id da prova, a aula do curso do Realizador e o "Onde isso
- * aparece" de cada questão). As figuras são as mesmas, com os mesmos ids de desenho.
+ * mudar as questões: muda a casca (o id da prova, a aula do curso do Realizador, o jogo do “Treinar”
+ * e o "Onde isso aparece" de cada questão). As figuras são as mesmas, com os mesmos ids de desenho.
  *
  * A aula do Visionário (1–42) → a aula do Realizador (1–68) de mesmo tema: o curso do Realizador
  * repete as 42 aulas do Visionário com o mesmo título (conferido pelos manifestos no teste) e
@@ -63,32 +64,35 @@ export function aulaDoRealizadorPelaDoVisionario(aula: number): number {
   return doRealizador
 }
 
-/** O "Onde isso aparece" de uma questão, com o tema dela para conferir a ordem. */
-export type OndeDaQuestao = readonly [tema: string, onde: string]
+/** O "Onde isso aparece" de uma questão e o jogo do Realizador que treina a conta, com o tema dela. */
+export type OndeDaQuestao = readonly [tema: string, onde: string, treino: TreinoDaQuestao]
 
 /**
  * A prova do Visionário na casca do Realizador: mesmo título, mesmas pausas e mesmas questões, com a
- * aula do Realizador e o `onde` de cada questão. `onde` vem na ordem das questões, cada um com o tema
- * da questão: se o Visionário mudar a ordem ou o tema, a prova não sai.
+ * aula do Realizador, o `onde` e o `treino` de cada questão. `onde` diz a ordem das questões, pelo
+ * tema, que não se repete na prova. No Canguru, os pontos são do lugar na prova (as 10 primeiras
+ * valem 3), não da questão. Se o Visionário mudar um tema, a prova não sai.
  */
 export function naCascaDoRealizador(
   prova: ProvaDoVisionario,
   arquivo: string,
   onde: readonly OndeDaQuestao[],
 ): ProvaDoRealizador {
-  if (onde.length !== prova.questoes.length)
-    throw new Error(`${arquivo}: ${onde.length} "onde" para ${prova.questoes.length} questões`)
+  const temas = new Set(onde.map(([tema]) => tema))
+  if (onde.length !== prova.questoes.length || temas.size !== onde.length)
+    throw new Error(`${arquivo}: ${temas.size} temas para ${prova.questoes.length} questões`)
   return {
     arquivo,
     titulo: prova.titulo,
     pausas: prova.pausas,
-    questoes: prova.questoes.map((questao, i) => {
-      const [tema, texto] = onde[i] ?? ['', '']
-      if (tema !== questao.tema)
-        throw new Error(
-          `${arquivo}, questão ${i + 1}: o "onde" é de "${tema}", não de "${questao.tema}"`,
-        )
-      return { ...questao, aula: aulaDoRealizadorPelaDoVisionario(questao.aula), onde: texto }
+    questoes: onde.map(([tema, texto, treino], i) => {
+      const questao = prova.questoes.find((q) => q.tema === tema)
+      if (!questao) throw new Error(`${arquivo}, questão ${i + 1}: o Visionário não tem "${tema}"`)
+      const casca = { aula: aulaDoRealizadorPelaDoVisionario(questao.aula), onde: texto, treino }
+      if (questao.tipo === 'itens') return { ...questao, ...casca }
+      const doLugar = prova.questoes[i]
+      const pontos = doLugar && doLugar.tipo !== 'itens' ? doLugar.pontos : undefined
+      return { ...questao, ...casca, ...(pontos ? { pontos } : {}) }
     }),
   }
 }

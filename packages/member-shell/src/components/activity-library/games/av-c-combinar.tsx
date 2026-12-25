@@ -545,8 +545,6 @@ export function FotosGameC({
           round={round}
           onSay={onSay}
           disabled={disabled || mode === 'still'}
-          mostre="Mostre! Monte uma foto que falta e toque em Foto."
-          entaoMostre="Então vamos ver! Arrumei o álbum por quem está na frente. Tem buraco?"
         />
       </div>
       <Bloco largura={1104} altura={512} estreito={{ largura: 600, altura: 940 }}>

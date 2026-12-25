@@ -81,27 +81,6 @@ function seaArt(phone) {
   return svg('0 0 1200 600', s, 'art')
 }
 const frame = (body, cl = '') => svg('0 0 100 100', body, cl)
-function friend(x, y, s, n = 0) {
-  const hair = n ? '#512f31' : '#363057',
-    skin = n ? '#9b5836' : '#ffba7f'
-  return g(
-    x,
-    y,
-    s,
-    ball(-38, -36, 23, hair) +
-      ball(39, -36, 23, hair) +
-      ball(0, -18, 59, hair) +
-      path('M-56 77Q-55 25 0 24Q55 25 56 77Z', n ? '#ffc132' : '#8466ec') +
-      ball(0, -8, 50, skin) +
-      el(-23, -48, 32, 19, hair) +
-      el(19, -51, 34, 24, hair) +
-      ball(-19, -10, 5, ink) +
-      ball(19, -10, 5, ink) +
-      line('M-9 7Q0 16 9 7', ink, 4) +
-      el(-30, 2, 8, 4, '#f57868') +
-      el(30, 2, 8, 4, '#f57868'),
-  )
-}
 const violet = '#7542db',
   sky = '#97ddff',
   orange = '#ff8845'
@@ -321,7 +300,7 @@ function house(ok, lamp) {
     rect(170, 130, 144, 170, 12, '#f8924c') +
     rect(178, 139, 128, 161, 7, ok ? '#4a3681' : '#ac562a') +
     (ok
-      ? friend(241, 227, 0.9, 1) + rect(178, 294, 129, 11, 1, '#ffe6a3')
+      ? inteira(278, 298, 146, 1)
       : rect(187, 148, 110, 152, 5, '#ca6f36') +
         rect(197, 158, 90, 61, 6, '#9fdffa') +
         ball(275, 245, 9, yellow)) +
@@ -340,9 +319,9 @@ function room(support, height, walk) {
       rect(216, 292, 49, 24, 11, red) +
       rect(335, 292, 49, 24, 11, red) +
       friend(299, 149, 1.25, 1) +
-      line('M255 203L190 152L169 94M343 203L408 152L429 94', '#9b5836', 22) +
-      ball(169, 93, 15, '#9b5836') +
-      ball(429, 93, 15, '#9b5836') +
+      line('M255 203L190 152L169 94M343 203L408 152L429 94', '#edb38b', 22) +
+      ball(169, 93, 15, '#edb38b') +
+      ball(429, 93, 15, '#edb38b') +
       g(136, 216, 0.75, symbol('ball')) +
       g(448, 175, 0.88, symbol('kite'))
     )
@@ -364,7 +343,7 @@ function room(support, height, walk) {
     line('M209 188H289V253', '#2660c1', 35) +
     rect(272, 247, 59, 25, 11, red) +
     friend(210, 113, 1.04, 1) +
-    line('M240 156L283 176L342 172', '#9b5836', 19) +
+    line('M240 156L283 176L342 172', '#edb38b', 19) +
     rect(354, 187, 17, 128, 5, '#ab6551') +
     rect(519, 187, 17, 128, 5, '#ab6551') +
     rect(334, 175, 222, 20, 6, orange) +
@@ -439,8 +418,8 @@ function farArt() {
     beacon(482, 162, 0.64) +
     bush(528, 269, 1.8) +
     friend(159, 235, 1.12, 1) +
-    line('M188 262L253 231L213 172', '#9b5836', 17) +
-    line('M179 177L218 177', '#9b5836', 16)
+    line('M188 262L253 231L213 172', '#edb38b', 17) +
+    line('M179 177L218 177', '#edb38b', 16)
   )
 }
 function ringing() {
@@ -514,7 +493,7 @@ function map() {
       return `<li class="spot ${here ? 'here' : ''}" style="--x:${pos[i][0] / 12}%;--y:${pos[i][1] / 6}%;--mx:${(i % 2 === 0 ? 103 : 257) / 3.6}%;--my:${(126 + Math.floor(i / 2) * 224) / 7.1}%;--col:${themes[a.c][0]};--dk:${themes[a.c][1]}">${btn('open:' + i, 'Parada ' + (i + 1) + ': ' + a.t + ', ' + n + ' de 3 estrelas', `<span class="circle">${icon(a.icon)}${here ? zappy('happy') : ''}<b>${i + 1}</b></span>${stars(n)}<span class="spotName">${a.t}</span>`, 'node', here ? 'aria-current="step"' : '')}</li>`
     })
     .join('')
-  root.innerHTML = `<header>${back()}<h1 class="subject"><i>${logo()}</i>Computação</h1><div class="badge">Faísca <span>•</span> Intermediário</div><div class="space"></div><div class="btn score" aria-label="${total()} de 18 estrelas">${star(true)} ${total()} <small>/ 18</small></div>${sound()}</header>
+  root.innerHTML = `<header>${back()}<h1 class="subject"><i>${logo()}</i>${roteiro.title}</h1><div class="badge">${roteiro.label}</div><div class="space"></div><div class="btn score" aria-label="${total()} de 18 estrelas">${star(true)} ${total()} <small>/ 18</small></div>${sound()}</header>
  <div class="worldbody"><section class="ocean" aria-label="Mapa da biblioteca de Computação">${seaArt(false).replace('class="art"', 'class="art wide"')}${seaArt(true).replace('class="art"', 'class="art narrow" preserveAspectRatio="none"')}
  <div class="invitation">${next < 0 ? zappy('celebrating') : ''}${btn('open:' + target, next < 0 ? 'Jogar de novo' : 'Ir para ' + games[target].t, '<span><small>' + (next < 0 ? 'Todas as estrelas!' : data.stars[target] || data.drafts[target] ? 'Continuar' : total() ? 'Próxima parada' : 'Vamos brincar?') + '</small>' + (next < 0 ? 'Jogar de novo' : games[target].t) + '</span>' + icon('arrow-right'), 'islandPlay')}</div>
  <ol>${buttons}</ol>${names.map((t, i) => `<span class="floatName" style="--c:${themes[i][0]};--j:${i}">${t}</span>`).join('')}
@@ -606,7 +585,7 @@ function start(resume = false) {
   say = instruction()
   render()
   window.scrollTo(0, 0)
-  if (auto) narrate()
+  if (auto) narrate(false)
 }
 const invite = () => (data.invite === 'cake' ? 'cake' : 'ball')
 const party = () => invite() === 'cake'
@@ -638,17 +617,121 @@ function instruction() {
   if (s.picks.some(Boolean)) return t === 'lights' ? cues.nextSun : cues.nextFoot
   return row()[1]
 }
-function narrate() {
-  if (state.correct || tone) return speak(say)
-  const t = kind()
-  if (t === 'send' && !state.picks.some(Boolean)) return speak(say, cues.listenCard)
-  if (t === 'save' && !state.card) return speak(say, label.cake, label.ball)
-  if (t === 'swap' && !state.change) return speak(say, label.bell, label.drum)
-  if (t === 'rest' && !state.rest) return speak(say, label.video, label.rest)
-  if (t === 'rest' && !state.pause) return speak(say, cues.far, cues.stretch)
-  if (t === 'feet') return speak(say, label.ball, label.step)
-  speak(say)
+/** As perguntas da rodada: a segunda aparece junto da primeira. */
+function ask() {
+  const t = kind(),
+    s = state,
+    q = row()[1]
+  if (t === 'send') return [party() ? cues.sendCake : cues.sendBall]
+  const depois =
+    t === 'save' && s.card
+      ? s.card === 'ball'
+        ? cues.saveBall
+        : cues.saveCake
+      : t === 'swap' && s.change
+        ? s.change === 'drum'
+          ? cues.drumPredict
+          : cues.predict
+        : t === 'rest' && s.rest
+          ? cues.breakAsk
+          : t === 'read' && s.opened
+            ? cues.read
+            : ''
+  return depois ? [fala.feita(q), depois] : [q]
 }
+/** A pergunta, as alternativas e o recado. Ao abrir, só os jogos de decidir leem as alternativas. */
+function narrate(tudo = true) {
+  if (state.correct) return speak(...fala.ler(ask(), say))
+  const t = kind(),
+    ler =
+      tudo ||
+      (t === 'save' && !state.card) ||
+      (t === 'swap' && !state.change) ||
+      (t === 'rest' && !state.pause) ||
+      t === 'feet'
+  speak(...fala.ler(ask(), t === 'send' && cues.listenCard, ler && alternativas(), say))
+}
+/** O que falta antes de conferir ou enviar. */
+function falta() {
+  const t = kind(),
+    n = state.picks.filter(Boolean).length
+  if (t === 'swap') {
+    if (!state.change) return 'Falta escolher o sino ou o tambor.'
+    return state.marked.length ? 'Falta marcar mais um lugar.' : 'Falta marcar dois lugares.'
+  }
+  if (t === 'pair') return 'Falta escolher um par.'
+  if (t === 'lights') return n ? 'Falta uma luz.' : 'Faltam duas luzes.'
+  return n ? 'Falta um som.' : 'Faltam dois sons.'
+}
+// "Veja como joga" de cada parada.
+const pecaDaDemo = (k) => '<div class="pickable">' + tile(k) + '<span>' + label[k] + '</span></div>'
+const fila = (fundo, ...ks) =>
+  canvas(
+    fundo +
+      ks
+        .map((k, j) =>
+          g(
+            79 + 114 * j,
+            145,
+            1,
+            rect(0, 3, 99, 104, 18, '#c7bdfa') +
+              rect(0, 0, 99, 98, 18, white) +
+              (k ? symbol(k) : ''),
+          ),
+        )
+        .join(''),
+  )
+const demos = [
+  {
+    pecas: ['bell', 'drum'],
+    cenas: [
+      () => fila(stageBg(), '', ''),
+      () => fila(stageBg(), 'drum', ''),
+      () => fila(stageBg(), 'drum', 'bell'),
+    ],
+    passos: [
+      [1, 'Toque em um som. Ele entra na batida!', 1],
+      [0, 'Depois, toque no próximo.', 2],
+    ],
+  },
+  {
+    pecas: ['ball', 'cake'],
+    cenas: [
+      () => fila(lightsArt(true, -1), 'ball', 'cake', 'ball', ''),
+      () => fila(lightsArt(true, -1), 'ball', 'cake', 'ball', 'cake'),
+    ],
+    passos: [[1, 'Olhe a fila e toque no que vem depois!', 1]],
+  },
+  {
+    pecas: ['lamp'],
+    cenas: [() => canvas(house(false, false)), () => canvas(house(false, true))],
+    passos: [[0, 'Toque na figura e veja o que ela faz!', 1]],
+  },
+  {
+    pecas: ['bell'],
+    cenas: [
+      () => canvas(stageBg() + g(220, 105, 1.65, symbol('bell'))),
+      () =>
+        canvas(
+          stageBg() +
+            g(220, 105, 1.65, symbol('bell')) +
+            musicNote(167, 230, 1.4, yellow) +
+            musicNote(420, 208, 1.15, '#80faca'),
+        ),
+    ],
+    passos: [[0, 'Toque na figura. O aparelho faz o som!', 1]],
+  },
+  {
+    pecas: ['down'],
+    cenas: [() => canvas(room(true, 66, false)), () => canvas(room(true, 109, false))],
+    passos: [[0, 'Toque na figura e veja o que muda!', 1]],
+  },
+  {
+    pecas: ['kite'],
+    cenas: [() => canvas(picnic(true, null, false)), () => canvas(picnic(true, 'kite', false))],
+    passos: [[0, 'Toque no desenho. Ele vai para a caixa!', 1]],
+  },
+]
 function canRun() {
   return kind() === 'swap'
     ? !!state.change && state.marked.length === 2
@@ -868,7 +951,7 @@ function stageContent() {
     const base = wrap(
       house(ok, s.lamp) + (busy ? ringing() : ''),
       ok
-        ? 'Bia abriu a porta.'
+        ? 'Debinha abriu a porta.'
         : s.lamp
           ? 'A luz acendeu. A porta continua fechada.'
           : 'A porta está fechada.',
@@ -888,12 +971,12 @@ function stageContent() {
     const view = wrap(
       garden + (t === 'desk' && !s.correct ? eyeLine() : ''),
       s.pause
-        ? 'Bia no jardim.'
+        ? 'Debinha no jardim.'
         : t === 'feet' && !ok
-          ? 'Bia está com os pés no ar.'
+          ? 'Debinha está com os pés no ar.'
           : t === 'desk' && !ok
-            ? 'Bia está com a tela baixa.'
-            : 'Bia com apoio nos pés e a tela na altura do olhar.',
+            ? 'Debinha está com a tela baixa.'
+            : 'Debinha com apoio nos pés e a tela na altura do olhar.',
     )
     const tools =
       t === 'feet'
@@ -980,9 +1063,9 @@ function render() {
     button = isPlan() || sending
   const right = state.correct
   root.innerHTML = `${topBar(r + (right ? 1 : 0))}
- <div class="prompt">${btn('repeat', right ? 'Ouvir o resultado' : 'Ouvir a pergunta de novo', zappy(right ? 'celebrating' : tone === 'error' ? 'thinking' : 'speaking'), 'mascot')}<div class="bubble ${tone}" role="status" aria-live="polite">${say}</div></div>
+ <div class="prompt">${btn('repeat', right ? 'Ouvir o resultado' : 'Ouvir a pergunta de novo', zappy(right ? 'celebrating' : tone === 'error' ? 'thinking' : 'speaking'), 'mascot')}${balao()}</div>
  <section aria-label="Rodada ${r + 1} de 3" class="panel playground ${right ? 'win' : ''}"><div class="inner" ${busy || right ? 'inert' : ''}>${stageContent()}</div>${right ? '<div class="earned">' + star(true) + '</div>' : ''}</section>
- <footer class="actions">${right ? btn('next', r === 2 ? 'Ver as estrelas' : 'Próxima rodada', (r === 2 ? 'Ver as estrelas' : 'Próxima rodada') + icon('arrow-right'), 'btn primary big') : btn('hint', 'Dica', icon('lightbulb') + '<span>Dica</span>', 'btn sunny') + btn('restart', 'Recomeçar', icon('rotate-ccw') + '<span>Recomeçar</span>', 'btn rose') + (button ? btn('check', sending ? cues.send : 'Conferir', sending ? icon('send') + cues.send : icon('check') + 'Conferir', 'btn primary big', !canRun() ? 'disabled' : '') : '')}</footer>`
+ <footer class="actions">${right ? btn('next', r === 2 ? 'Ver as estrelas' : 'Próxima rodada', (r === 2 ? 'Ver as estrelas' : 'Próxima rodada') + icon('arrow-right'), 'btn primary big') : btn('hint', 'Dica', icon('lightbulb') + '<span>Dica</span>', 'btn sunny') + btn('restart', 'Recomeçar', icon('rotate-ccw') + '<span>Recomeçar</span>', 'btn rose') + (button ? btn('check', sending ? cues.send : 'Conferir', sending ? icon('send') + cues.send : icon('check') + 'Conferir', 'btn primary big') : '')}</footer>`
   if (tone === 'tip' || tone === 'error') {
     const target =
       kind === 'send'
@@ -1136,7 +1219,7 @@ function tip() {
   const s = state,
     t = kind()
   if (t === 'swap' && s.change) return cues.predictTip
-  if (t === 'rest' && s.rest) return s.pause ? instruction() : cues.breakAsk
+  if (t === 'rest' && s.rest) return s.pause ? instruction() : cues.pauseTip
   if (t === 'read' && s.opened) return party() ? cues.hintCake : cues.hintBall
   if (t === 'save' && s.card) return cues.keep
   if (t === 'send') return party() ? cues.forCake : cues.forBall
@@ -1260,7 +1343,7 @@ function handle(action) {
       return
     }
     auto = true
-    if (view === 'intro') speak(game().t, say)
+    if (view === 'intro') demonstrar([game().t, say], 'Vamos!')
     else if (view === 'map') speak(say, ...games.map((g) => g.t))
     else if (view === 'game') narrate()
     else speak(say)
@@ -1269,12 +1352,7 @@ function handle(action) {
   if (cmd === 'repeat' && pending) return speak(say)
   if (cmd === 'repeat') {
     auto = true
-    if (state.correct) return speak(resultLine())
-    if (busy) return
-    say = instruction()
-    tone = ''
-    render()
-    narrate()
+    if (!busy) narrate()
     return
   }
   stopVoice()
@@ -1298,6 +1376,7 @@ function handle(action) {
     r = 0
     return start()
   }
+  if (cmd === 'demo' && view === 'intro') return demonstrar([], 'Vamos!')
   if (cmd === 'play' || cmd === 'restart') {
     return start(cmd === 'play')
   }
@@ -1321,7 +1400,10 @@ function handle(action) {
   if (cmd === 'model') return playLoop(true)
   if (cmd === 'sample') return signalNotes(k)
   if (cmd === 'monitor') return tell(cues.screen, 'tip')
-  if (cmd === 'check' && canRun()) return t === 'send' ? signalNotes() : playLoop()
+  if (cmd === 'check') {
+    if (!canRun()) return tell(falta())
+    return t === 'send' ? signalNotes() : playLoop()
+  }
   if (cmd === 'returned' && s.pause) return success()
   if (cmd === 'pause') {
     s.pause = k

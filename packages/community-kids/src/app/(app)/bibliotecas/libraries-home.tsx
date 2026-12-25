@@ -13,6 +13,7 @@ import {
   type SharedLearningSessionCursor,
   SharedLearningSessionListSchema,
 } from '@sistemazero/core/activity-attempts'
+import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import {
   cataloguePageQuery,
   useCataloguePage,
@@ -197,6 +198,7 @@ export function LibrariesHome({ subjectKey }: { subjectKey: string }) {
                   href={`/bibliotecas/${library.libraryId}`}
                   className="kids-carta flex min-h-11 flex-col gap-1 p-4"
                 >
+                  {library.label ? <span className="text-sm">{library.label}</span> : null}
                   <span className="font-semibold">{library.title}</span>
                   {library.description ? (
                     <span className="text-sm">{library.description}</span>
@@ -254,7 +256,9 @@ export function LibrariesHome({ subjectKey }: { subjectKey: string }) {
                   href={`/bibliotecas/tentativa/${attempt.attemptId}`}
                   className="kids-carta flex min-h-11 flex-col gap-1 p-4"
                 >
-                  <span className="font-semibold">{attempt.activityTitle}</span>
+                  <span className="font-semibold">
+                    {activityLearnerTitle(attempt.activityTitle)}
+                  </span>
                   <span className="text-sm">
                     {attempt.state === 'paused' ? 'Em pausa' : 'Em construção'}
                   </span>
@@ -304,7 +308,7 @@ function PairInvitations({
       <ul className="grid gap-3 sm:grid-cols-2">
         {pairs.page?.items.map((pair) => (
           <li key={pair.id} className="kids-carta flex flex-col gap-2 p-4">
-            <span className="font-semibold">{pair.activityTitle}</span>
+            <span className="font-semibold">{activityLearnerTitle(pair.activityTitle)}</span>
             <span className="text-sm">
               Cada um tem a sua parte. Quem estiver mexendo no projeto fica registrado.
             </span>

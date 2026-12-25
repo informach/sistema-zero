@@ -81,11 +81,14 @@ export function BarraDeMotivo({
   disabled,
   onMotivo,
   onVoltar,
+  motivos = MOTIVOS_DE_PULAR,
 }: Readonly<{
   retrato: boolean
   disabled?: boolean
   onMotivo: (motivo: ActivitySkipReason) => void
   onVoltar: () => void
+  /** Os motivos da prova (`motivosDaProva`). */
+  motivos?: typeof MOTIVOS_DE_PULAR
 }>) {
   return (
     <div
@@ -104,7 +107,7 @@ export function BarraDeMotivo({
       }}
     >
       <b style={{ fontSize: retrato ? 14 : 16 }}>Por que vai pular?</b>
-      {MOTIVOS_DE_PULAR.map(([id, nome]) => (
+      {motivos.map(([id, nome]) => (
         <button
           key={id}
           type="button"
@@ -197,11 +200,14 @@ export function SeletorDeNivel({
   nivel,
   aviso,
   onNivel,
+  computacao = false,
 }: Readonly<{
   retrato: boolean
   nivel: AssessmentShareLevel | null
   aviso: string | null
   onNivel: ((nivel: AssessmentShareLevel) => void) | null
+  /** A prova de Computação: a frase sem as estimativas. */
+  computacao?: boolean
 }>) {
   const vale = nivelQueVale(nivel)
   return (
@@ -236,7 +242,7 @@ export function SeletorDeNivel({
         data-privacidade=""
         style={{ fontSize: retrato ? 12 : 13, fontWeight: 700, color: C.cinza, lineHeight: 1.35 }}
       >
-        {textoDoNivel(vale)}
+        {textoDoNivel(vale, computacao)}
       </span>
       {aviso ? (
         <span role="alert" style={{ fontSize: 14, fontWeight: 800, color: C.vermelhoEscuro }}>

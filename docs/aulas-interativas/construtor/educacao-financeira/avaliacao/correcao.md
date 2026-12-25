@@ -4,90 +4,90 @@ Faixa Construtor. Use depois da tentativa.
 
 ## Questão 1 • C
 
-Pagar a compra necessária e adiar a outra.
+Comprar o material e guardar R$ 12 para a capinha.
 
-Usar o mesmo saldo duas vezes cria uma despesa sem dinheiro para pagá-la.
+Os dois juntos custam 28 + 19 = R$ 47 e não cabem em R$ 40. Comprando o material, sobram 40 − 28 = R$ 12 para a capinha.
 
 ## Questão 2 • C
 
-A entrada registrada no extrato da sua conta.
+O Pix no extrato da conta de Helena.
 
-Confira o crédito no seu próprio banco. Uma imagem pode representar um agendamento, outro pagamento ou um comprovante inválido.
+O extrato mostra tudo o que entrou e saiu da conta. Se o Pix não está lá, o dinheiro não chegou.
 
 ## Questão 3 • B
 
-R$ 51,00
+R$ 4
 
-Some a entrada ao saldo inicial e tire o gasto. De 69 reais, restam 51.
+Os avulsos custam 4 × 9 = R$ 36. O kit com a entrega custa 30 + 2 = R$ 32. A diferença é 36 − 32 = R$ 4.
 
 ## Questão 4 • D
 
-R$ 4,00
+Compra 2 cadernos a menos.
 
-Os avulsos custam 36 reais. Com a entrega, o kit custa 32 reais. A diferença é de 4 reais.
+Hoje, 60 ÷ 6 = 10 cadernos. Antes eram 12. Quando os preços sobem, o mesmo dinheiro compra menos coisas.
 
 ## Questão 5 • B
 
-R$ 21,00
+R$ 21
 
-O preço baixou para 29 reais. Tirando 29 de 50, o troco é de 21 reais.
+Com o desconto, o jogo custa 36 − 7 = R$ 29. O troco é 50 − 29 = R$ 21.
 
 ## Questão 6 • E
 
-Chamar um adulto de confiança e manter a senha em segredo.
+R$ 5
 
-Quem conhece a senha pode agir em seu nome. Um adulto pode orientar sem precisar que você conte a senha ao colega.
+As parcelas somam 4 × 20 = R$ 80. Com a entrada, são 80 + 15 = R$ 95. A diferença é 95 − 90 = R$ 5.
 
 ## Questão 7 • A
 
-5 semanas
+R$ 7
 
-Faltam 36 reais. Os quatro depósitos de 9 acontecem nas semanas 1, 3, 4 e 5.
+Sem o dinheiro da tinta, restam 56 − 18 = R$ 38. Depois da madeira, 38 − 31 = R$ 7.
 
 ## Questão 8 • A
 
-R$ 7,00
+R$ 30
 
-Restam 38 reais para a madeira e a entrega. Depois dos 31 da madeira, sobram 7 reais.
+10% de R$ 200 são R$ 20. Então 5%, que é a metade, são R$ 10. Nos juros simples, o valor é igual todo mês: 3 × 10 = R$ 30.
 
 ## Questão 9 • B
 
-No título público federal.
+No título do Tesouro.
 
-O governo federal emite o título público federal. O banco emite o CDB.
+Quem compra um título do Tesouro empresta ao governo federal. Quem compra um CDB empresta ao banco.
 
 ## Questão 10 • D
 
-Esse dinheiro fica disponível tarde demais.
+Não pagar nada e contar para a família.
 
-A turma precisa pagar antes do dia permitido para a retirada.
+Ganho alto demais, pressa e segredo são sinais de golpe. Investimento de verdade não promete dobrar o dinheiro em um dia.
 
 ## Questão 11 • A
 
-A primeira, com duas moedas a mais.
+Não recebeu, pois faltou chegar ao dia 5.
 
-Duas moedas em quatro rodadas dão oito. A primeira entrega dez, duas a mais.
+O rendimento da poupança entra no dia do aniversário do depósito. Aqui, é o dia 5. Helena tirou o dinheiro três dias antes.
 
 ## Questão 12 • E
 
-Mostrar o anúncio a um adulto de confiança antes de fazer qualquer pagamento.
+Só no A.
 
-Pressa, segredo e promessa de ganho fácil são sinais de alerta.
+No A, os 8% já estão combinados: ele é prefixado. O B depende do CDI, e o C depende do IPCA. Os dois mudam com o tempo.
 
 ## Questão 13 • D
 
-Três moedas.
+R$ 50 mil
 
-A proteção cobre cinco das oito moedas. Ainda faltam três.
+Os dois CDBs são do mesmo banco e se somam: 200 + 100 = R$ 300 mil. O FGC protege R$ 250 mil. Ficam de fora 300 − 250 = R$ 50 mil.
 
 ## Questão 14 • E
 
-Pode cair se as pessoas esperarem vendas menores.
+Pode cair, pois a loja deve vender menos.
 
-Uma ação representa uma parte da empresa e seu preço pode subir ou cair.
+Quem compra ação vira sócio, dono de uma pequena parte. Se a loja vai mal, menos gente quer a ação, e o preço pode cair.
 
 ## Questão 15 • C
 
-Outras ações da cesta podem ter subido o bastante.
+Outras ações do grupo subiram o bastante.
 
-O índice reúne os resultados de várias ações. Uma delas pode ir na direção oposta ao conjunto.
+O Ibovespa junta o resultado de muitas ações. Se as que subiram pesam mais que a que caiu, ele sobe.

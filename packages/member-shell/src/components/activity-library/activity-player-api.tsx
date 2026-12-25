@@ -1,4 +1,5 @@
 import {
+  ActivityAttemptCardSchema,
   type ActivityMeasurement,
   type ActivityPlayerView,
   ActivityPlayerViewSchema,
@@ -8,7 +9,7 @@ import {
   type GuardianActivityDemo,
   GuardianActivityDemoSchema,
 } from '@sistemazero/core/activity-guidance'
-
+import { z } from 'zod'
 import { sessionFetch as fetch } from '../../lib/session-fetch'
 
 /** Falha que a tela mostra como veio do BFF (mensagem já em português). */
@@ -52,6 +53,13 @@ async function request<T>(url: string, init: RequestInit, parse: (body: unknown)
 }
 
 const view = (body: unknown) => ActivityPlayerViewSchema.parse(body)
+/** Da ficha, só o que diz se a atividade tem outra forma e se ela pode começar agora. */
+const FormasDaFichaSchema = z.object({
+  current: z.boolean(),
+  withdrawn: z.boolean(),
+  variants: z.array(z.object({ id: z.string() })),
+  libraryAccess: z.object({ libraryLicenseId: z.string() }).nullable(),
+})
 const operationId = () => crypto.randomUUID()
 
 export type SavedProject = Readonly<{ revision: number; sha256: string; text: string }>
@@ -135,6 +143,26 @@ export function createActivityPlayerApi(base: string) {
     request(url, { method: 'POST', body: JSON.stringify(body) }, view)
   return {
     get: (attemptId: string) => request(attempt(attemptId), { method: 'GET' }, view),
+    /** As formas da atividade nesta edição. */
+    sheet: (activityId: string, revisionId: string) =>
+      request(`${base}/fichas/${activityId}/${revisionId}`, { method: 'GET' }, (body) =>
+        FormasDaFichaSchema.parse(body),
+      ),
+    /** A tentativa aberta e a última entrega de cada forma, da mais nova para a mais antiga. */
+    history: (activityId: string) =>
+      request(
+        `${base}/tentativas?activityId=${activityId}&history=true`,
+        { method: 'GET' },
+        (body) => ActivityAttemptCardSchema.array().parse(body),
+      ),
+    /** Começa a forma pedida. O servidor recusa se houver outra tentativa aberta da atividade. */
+    start: (input: Readonly<{ revisionId: string; variantId: string; libraryLicenseId: string }>) =>
+      post(`${base}/tentativas`, {
+        operationId: operationId(),
+        revisionId: input.revisionId,
+        variantId: input.variantId,
+        origin: { kind: 'family_library', libraryLicenseId: input.libraryLicenseId },
+      }),
     pause: (attemptId: string, expectedVersion: number) =>
       post(`${attempt(attemptId)}/pause`, { operationId: operationId(), expectedVersion }),
     resume: (attemptId: string, expectedVersion: number) =>

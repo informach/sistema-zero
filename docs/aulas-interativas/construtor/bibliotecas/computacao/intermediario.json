@@ -8,7 +8,12 @@
     "slug": "computacao-construtor-intermediario",
     "title": "Computação • Construtor • Intermediário",
     "description": "Oficina da Feira para 9 e 10 anos. Programe uma esteira, trace caminhos, transmita desenhos e organize o uso dos equipamentos.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Oficina da Feira",
+      "invitation": "Programe a esteira, abra as portas e transmita um desenho por sinais.",
+      "label": "Computação · 2 de 3"
+    }
   },
   "activities": [
     {
@@ -108,7 +113,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Quem pode seguir? Só caixas leves e fechadas seguem. Toque nas que passam. As demais vão para revisão.",
-                    "hints": ["As duas estão fechadas. Compare o peso de cada uma."],
+                    "hints": [
+                      "Olhe as duas coisas da regra: o peso e a tampa. Qual caixa falha em uma delas?"
+                    ],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -129,8 +136,8 @@
                     "solution": {
                       "answerId": "box-a",
                       "feedbackByChoiceId": {
-                        "box-c": "As duas estão fechadas. Compare o peso de cada uma.",
-                        "box-ac": "As duas estão fechadas. Compare o peso de cada uma."
+                        "box-c": "Olhe as duas coisas da regra: o peso e a tampa. Qual caixa falha em uma delas?",
+                        "box-ac": "Olhe as duas coisas da regra: o peso e a tampa. Qual caixa falha em uma delas?"
                       },
                       "explanation": "Só a leve seguiu. A pesada foi para revisão."
                     }
@@ -196,7 +203,7 @@
                     "version": 1,
                     "prompt": "Uma fila surpresa Toque na única caixa que deve passar. Programe o sensor para aceitar só caixas leves e fechadas.",
                     "hints": [
-                      "Aberta é o que o sensor detecta. Inverta esse sinal e combine as duas condições."
+                      "O sensor avisa quando a tampa está aberta. Que palavra troca isso pelo contrário? E qual palavra pede as duas coisas?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -218,8 +225,8 @@
                     "solution": {
                       "answerId": "sensor-01-0",
                       "feedbackByChoiceId": {
-                        "sensor-00-1": "Aberta é o que o sensor detecta. Inverta esse sinal e combine as duas condições.",
-                        "sensor-11-0": "Aberta é o que o sensor detecta. Inverta esse sinal e combine as duas condições."
+                        "sensor-00-1": "O sensor avisa quando a tampa está aberta. Que palavra troca isso pelo contrário? E qual palavra pede as duas coisas?",
+                        "sensor-11-0": "O sensor avisa quando a tampa está aberta. Que palavra troca isso pelo contrário? E qual palavra pede as duas coisas?"
                       },
                       "explanation": "A previsão bateu! Só a caixa A passou. Imagine outra ordem e preveja a saída."
                     }
@@ -356,7 +363,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Entrada da oficina A oficina exige ingresso e pulseira. Monte a regra e toque em todas as fichas que passam.",
-                    "hints": ["A porta com E exige os dois símbolos na mesma ficha."],
+                    "hints": [
+                      "A oficina pede os dois. Qual palavra, E ou OU, não deixa passar quem tem só um?"
+                    ],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -377,8 +386,8 @@
                     "solution": {
                       "answerId": "gate-0-a",
                       "feedbackByChoiceId": {
-                        "gate-1-abc": "A porta com E exige os dois símbolos na mesma ficha.",
-                        "gate-0-b": "A porta com E exige os dois símbolos na mesma ficha."
+                        "gate-1-abc": "A oficina pede os dois. Qual palavra, E ou OU, não deixa passar quem tem só um?",
+                        "gate-0-b": "A oficina pede os dois. Qual palavra, E ou OU, não deixa passar quem tem só um?"
                       },
                       "explanation": "Só a ficha com os dois símbolos passa pela porta E."
                     }
@@ -560,12 +569,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Cada lugar vira um ponto e cada ponte liga dois pontos nos dois sentidos. Convide a criança a representar outro bairro com barbante.",
+          "Cada lugar vira um ponto e cada ponte liga dois pontos nos dois sentidos. Convide a criança a retirar uma ponte e a contar os caminhos que sobram.",
           "Qual ponte você reconstruiria para chegar à feira? Existe outra opção?"
         ],
         "professionalGuidance": [
           "Construir um grafo, remover duas ligações e verificar caminhos e destinos acessíveis.",
-          "Cada lugar vira um ponto e cada ponte liga dois pontos nos dois sentidos. Convide a criança a representar outro bairro com barbante.",
+          "Cada lugar vira um ponto e cada ponte liga dois pontos nos dois sentidos. Convide a criança a retirar uma ponte e a contar os caminhos que sobram.",
           "Qual ponte você reconstruiria para chegar à feira? Existe outra opção?"
         ],
         "variants": [
@@ -733,7 +742,7 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Cada lugar vira um ponto e cada ponte liga dois pontos nos dois sentidos. Convide a criança a representar outro bairro com barbante.",
+              "rationale": "Cada lugar vira um ponto e cada ponte liga dois pontos nos dois sentidos. Convide a criança a retirar uma ponte e a contar os caminhos que sobram.",
               "objective": "Construir um grafo, remover duas ligações e verificar caminhos e destinos acessíveis.",
               "prerequisites": [
                 "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
@@ -880,7 +889,7 @@
                     "version": 1,
                     "prompt": "Mude antes de enviar Abra o arquivo, pinte o quadrado do meio mudando um sinal e envie a nova versão.",
                     "hints": [
-                      "Procure o segundo número da segunda linha. Envie depois de trocar o zero por um."
+                      "Em que linha fica o quadrado do meio? E qual é o lugar dele nessa linha?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -902,8 +911,8 @@
                     "solution": {
                       "answerId": "bits-101010101",
                       "feedbackByChoiceId": {
-                        "bits-101000101": "Procure o segundo número da segunda linha. Envie depois de trocar o zero por um.",
-                        "bits-111010111": "Procure o segundo número da segunda linha. Envie depois de trocar o zero por um."
+                        "bits-101000101": "Em que linha fica o quadrado do meio? E qual é o lugar dele nessa linha?",
+                        "bits-111010111": "Em que linha fica o quadrado do meio? E qual é o lugar dele nessa linha?"
                       },
                       "explanation": "Você alterou um único sinal e enviou o desenho novo. A primeira versão continua guardada."
                     }
@@ -1008,7 +1017,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Decodifica uma imagem binária.",
+            "statement": "Transforma uma palavra em números com a tabela de letras.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1040,17 +1049,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Cada bit vale 0 ou 1. Desenhe o ícone pintando os lugares com 1.",
+        "startingInstructions": "No computador, cada letra tem um número. Use a tabela e escreva CABA em números.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "A criança pinta o ícone, testa uma mistura de luz e ajusta um canal para obter outra cor. O painel usa três intensidades por canal entre as 256 possíveis. Peça outra combinação e teste em um editor de imagens.",
+          "A criança troca letras por números com uma tabela, testa uma mistura de luz e ajusta um canal para obter outra cor. A tabela de verdade se chama ASCII e tem um número para cada letra. O painel usa três intensidades por canal entre as 256 possíveis.",
           "O que acontece com o desenho quando muda só um canal de um pixel?"
         ],
         "professionalGuidance": [
           "Representar pixels com bits e misturar três canais de cor por coordenadas.",
-          "A criança pinta o ícone, testa uma mistura de luz e ajusta um canal para obter outra cor. O painel usa três intensidades por canal entre as 256 possíveis. Peça outra combinação e teste em um editor de imagens.",
+          "A criança troca letras por números com uma tabela, testa uma mistura de luz e ajusta um canal para obter outra cor. A tabela de verdade se chama ASCII e tem um número para cada letra. O painel usa três intensidades por canal entre as 256 possíveis.",
           "O que acontece com o desenho quando muda só um canal de um pixel?"
         ],
         "variants": [
@@ -1075,40 +1084,40 @@
             "steps": [
               {
                 "key": "rodada-1",
-                "title": "Leia os bits",
+                "title": "Letras em números",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Leia os bits Cada bit vale 0 ou 1. Desenhe o ícone pintando os lugares com 1.",
+                    "prompt": "Letras em números No computador, cada letra tem um número. Use a tabela e escreva CABA em números.",
                     "hints": [
-                      "Leia a primeira linha, depois a segunda e a terceira. Zero deixa o quadrado vazio."
+                      "Qual é a primeira letra da palavra? Procure essa letra na tabela e leia o número ao lado."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "bits-010111010",
-                          "label": "Cruz de cinco pixels"
+                          "id": "letras-67-66-65-65",
+                          "label": "67, 66, 65, 65"
                         },
                         {
-                          "id": "bits-101010101",
-                          "label": "Quatro cantos e centro"
+                          "id": "letras-67-65-66-65",
+                          "label": "67, 65, 66, 65"
                         },
                         {
-                          "id": "bits-010101010",
-                          "label": "Cruz sem o centro"
+                          "id": "letras-65-66-67-68",
+                          "label": "65, 66, 67, 68"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "bits-010111010",
+                      "answerId": "letras-67-65-66-65",
                       "feedbackByChoiceId": {
-                        "bits-101010101": "Leia a primeira linha, depois a segunda e a terceira. Zero deixa o quadrado vazio.",
-                        "bits-010101010": "Leia a primeira linha, depois a segunda e a terceira. Zero deixa o quadrado vazio."
+                        "letras-67-66-65-65": "Qual é a primeira letra da palavra? Procure essa letra na tabela e leia o número ao lado.",
+                        "letras-65-66-67-68": "Qual é a primeira letra da palavra? Procure essa letra na tabela e leia o número ao lado."
                       },
-                      "explanation": "O ícone apareceu. Cada quadrado da imagem é um pixel."
+                      "explanation": "CABA virou 67, 65, 66, 65. O computador guarda qualquer palavra assim, letra por letra."
                     }
                   }
                 },
@@ -1123,9 +1132,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Acenda um pixel Selecione o pixel na linha 1, coluna 2. Misture as luzes vermelha e verde para criar amarelo.",
+                    "prompt": "Acenda um pixel Cada quadrado da imagem é um pixel. Escolha o da linha 1, coluna 2, e misture as luzes vermelha e verde para criar amarelo.",
                     "hints": [
-                      "Em RGB, o máximo é 255. Use o máximo de vermelho e verde e deixe o azul em zero."
+                      "Zero é luz apagada e 255 é luz no máximo. O amarelo usa duas luzes bem fortes. Qual fica apagada?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -1147,8 +1156,8 @@
                     "solution": {
                       "answerId": "pixel-1-255-255-0",
                       "feedbackByChoiceId": {
-                        "pixel-3-255-255-0": "Em RGB, o máximo é 255. Use o máximo de vermelho e verde e deixe o azul em zero.",
-                        "pixel-1-255-0-0": "Em RGB, o máximo é 255. Use o máximo de vermelho e verde e deixe o azul em zero."
+                        "pixel-3-255-255-0": "Zero é luz apagada e 255 é luz no máximo. O amarelo usa duas luzes bem fortes. Qual fica apagada?",
+                        "pixel-1-255-0-0": "Zero é luz apagada e 255 é luz no máximo. O amarelo usa duas luzes bem fortes. Qual fica apagada?"
                       },
                       "explanation": "Amarelo é vermelho e verde no máximo, com azul em zero. Só o pixel escolhido mudou."
                     }
@@ -1167,7 +1176,7 @@
                     "version": 1,
                     "prompt": "Misture uma nova cor Pinte o centro de laranja. Comece com a mistura amarela e ajuste só um dos três canais.",
                     "hints": [
-                      "Mantenha o vermelho no máximo. Use o nível do meio para o verde e deixe o azul desligado."
+                      "O laranja é um amarelo com menos de uma das luzes. Baixe só um nível e compare."
                     ],
                     "kind": "choice",
                     "config": {
@@ -1189,8 +1198,8 @@
                     "solution": {
                       "answerId": "pixel-4-255-128-0",
                       "feedbackByChoiceId": {
-                        "pixel-4-255-255-0": "Mantenha o vermelho no máximo. Use o nível do meio para o verde e deixe o azul desligado.",
-                        "pixel-1-255-128-0": "Mantenha o vermelho no máximo. Use o nível do meio para o verde e deixe o azul desligado."
+                        "pixel-4-255-255-0": "O laranja é um amarelo com menos de uma das luzes. Baixe só um nível e compare.",
+                        "pixel-1-255-128-0": "O laranja é um amarelo com menos de uma das luzes. Baixe só um nível e compare."
                       },
                       "explanation": "Menos verde e o mesmo vermelho deram laranja. Só o centro mudou."
                     }
@@ -1223,7 +1232,7 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "A criança pinta o ícone, testa uma mistura de luz e ajusta um canal para obter outra cor. O painel usa três intensidades por canal entre as 256 possíveis. Peça outra combinação e teste em um editor de imagens.",
+              "rationale": "A criança troca letras por números com uma tabela, testa uma mistura de luz e ajusta um canal para obter outra cor. A tabela de verdade se chama ASCII e tem um número para cada letra. O painel usa três intensidades por canal entre as 256 possíveis.",
               "objective": "Representar pixels com bits e misturar três canais de cor por coordenadas.",
               "prerequisites": [
                 "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
@@ -1328,7 +1337,7 @@
                     "version": 1,
                     "prompt": "Pergunte só o necessário Queremos contar votos por oficina. Escolha o que perguntar e como convidar a turma.",
                     "hints": [
-                      "É possível contar votos sem identificar colegas. Cada pessoa pode escolher participar."
+                      "Para somar os votos, faz falta saber quem votou? E se alguém não quiser responder?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -1350,8 +1359,8 @@
                     "solution": {
                       "answerId": "plan-10",
                       "feedbackByChoiceId": {
-                        "plan-00": "É possível contar votos sem identificar colegas. Cada pessoa pode escolher participar.",
-                        "plan-11": "É possível contar votos sem identificar colegas. Cada pessoa pode escolher participar."
+                        "plan-00": "Para somar os votos, faz falta saber quem votou? E se alguém não quiser responder?",
+                        "plan-11": "Para somar os votos, faz falta saber quem votou? E se alguém não quiser responder?"
                       },
                       "explanation": "Basta perguntar a oficina preferida de quem quiser participar."
                     }
@@ -1369,7 +1378,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Com quem compartilhar? A equipe vai receber os votos para fazer a contagem. Escolha a pasta e quem recebe o acesso.",
-                    "hints": ["Evite links públicos e restrinja o acesso a quem faz a contagem."],
+                    "hints": [
+                      "Quem precisa ver os votos para contar? E onde a pasta fica fechada para os outros?"
+                    ],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -1390,8 +1401,8 @@
                     "solution": {
                       "answerId": "plan-01",
                       "feedbackByChoiceId": {
-                        "plan-11": "Evite links públicos e restrinja o acesso a quem faz a contagem.",
-                        "plan-00": "Evite links públicos e restrinja o acesso a quem faz a contagem."
+                        "plan-11": "Quem precisa ver os votos para contar? E onde a pasta fica fechada para os outros?",
+                        "plan-00": "Quem precisa ver os votos para contar? E onde a pasta fica fechada para os outros?"
                       },
                       "explanation": "A equipe recebeu acesso limitado à pasta protegida."
                     }
@@ -1410,7 +1421,7 @@
                     "version": 1,
                     "prompt": "Depois da contagem Monte o aviso do resultado. Mostre só os totais e decida quando apagar as respostas individuais.",
                     "hints": [
-                      "Compartilhe a soma dos votos. Depois de conferir, a equipe já pode excluir as respostas."
+                      "A turma quer saber o total ou o voto de cada um? E até quando a lista ainda serve para conferir?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -1432,8 +1443,8 @@
                     "solution": {
                       "answerId": "plan-01",
                       "feedbackByChoiceId": {
-                        "plan-00": "Compartilhe a soma dos votos. Depois de conferir, a equipe já pode excluir as respostas.",
-                        "plan-11": "Compartilhe a soma dos votos. Depois de conferir, a equipe já pode excluir as respostas."
+                        "plan-00": "A turma quer saber o total ou o voto de cada um? E até quando a lista ainda serve para conferir?",
+                        "plan-11": "A turma quer saber o total ou o voto de cada um? E até quando a lista ainda serve para conferir?"
                       },
                       "explanation": "A turma viu os totais. As respostas individuais foram descartadas após a conferência."
                     }
@@ -1578,11 +1589,11 @@
                       "choices": [
                         {
                           "id": "work-1",
-                          "label": "Maçã de Lia"
+                          "label": "Maçã da Helena"
                         },
                         {
                           "id": "work-0",
-                          "label": "Flor de Bia"
+                          "label": "Flor da Debinha"
                         }
                       ]
                     },
@@ -1591,7 +1602,7 @@
                       "feedbackByChoiceId": {
                         "work-1": "Leia a permissão de cada artista. Procure quem permite recortar e mostrar na feira."
                       },
-                      "explanation": "A flor de Bia permite recorte e exibição com crédito."
+                      "explanation": "A flor da Debinha permite recorte e exibição com crédito."
                     }
                   }
                 },
@@ -1615,11 +1626,11 @@
                       "choices": [
                         {
                           "id": "work-3",
-                          "label": "Batida de Caio"
+                          "label": "Batida do Dedé"
                         },
                         {
                           "id": "work-2",
-                          "label": "Sinos de Davi"
+                          "label": "Sinos do Júlio"
                         }
                       ]
                     },
@@ -1628,7 +1639,7 @@
                       "feedbackByChoiceId": {
                         "work-2": "Uso em casa é diferente de apresentação pública. Confira a condição do autor."
                       },
-                      "explanation": "A batida de Caio pode tocar na feira com crédito."
+                      "explanation": "A batida do Dedé pode tocar na feira com crédito."
                     }
                   }
                 },
@@ -1645,30 +1656,30 @@
                     "version": 1,
                     "prompt": "Assine o mural Use as fichas das duas obras. Complete o nome de cada autor para publicar o mural com os créditos.",
                     "hints": [
-                      "Bia criou a flor. Caio fez a batida. O crédito da imagem também avisa que houve recorte."
+                      "Cada ficha tem o nome da obra e de quem fez. Ache a flor e leia o nome ao lado."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "credit-00",
-                          "label": "Lia e Caio"
+                          "label": "Helena e Dedé"
                         },
                         {
                           "id": "credit-11",
-                          "label": "Bia e Davi"
+                          "label": "Debinha e Júlio"
                         },
                         {
                           "id": "credit-10",
-                          "label": "Bia e Caio"
+                          "label": "Debinha e Dedé"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "credit-10",
                       "feedbackByChoiceId": {
-                        "credit-00": "Bia criou a flor. Caio fez a batida. O crédito da imagem também avisa que houve recorte.",
-                        "credit-11": "Bia criou a flor. Caio fez a batida. O crédito da imagem também avisa que houve recorte."
+                        "credit-00": "Cada ficha tem o nome da obra e de quem fez. Ache a flor e leia o nome ao lado.",
+                        "credit-11": "Cada ficha tem o nome da obra e de quem fez. Ache a flor e leia o nome ao lado."
                       },
                       "explanation": "O mural tem a origem, os autores, as permissões e o aviso do recorte. Você pode baixar a ficha."
                     }
@@ -1763,7 +1774,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Salve o cartaz neste computador. Depois envie uma cópia ao servidor remoto.",
+        "startingInstructions": "O computador pode quebrar. Deixe o cartaz guardado em dois lugares.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1804,9 +1815,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas casas para o arquivo Salve o cartaz neste computador. Depois envie uma cópia ao servidor remoto.",
+                    "prompt": "Duas casas para o arquivo O computador pode quebrar. Deixe o cartaz guardado em dois lugares.",
                     "hints": [
-                      "Primeiro salve no computador. Com a rede ligada, copie o arquivo para o servidor."
+                      "Dá para copiar um cartaz que ainda não foi salvo? Comece pelo lugar mais perto."
                     ],
                     "kind": "choice",
                     "config": {
@@ -1824,7 +1835,7 @@
                     "solution": {
                       "answerId": "online-1-1",
                       "feedbackByChoiceId": {
-                        "online-1-0": "Primeiro salve no computador. Com a rede ligada, copie o arquivo para o servidor."
+                        "online-1-0": "Dá para copiar um cartaz que ainda não foi salvo? Comece pelo lugar mais perto."
                       },
                       "explanation": "Agora existem duas cópias da versão um em lugares diferentes."
                     }
@@ -1843,7 +1854,7 @@
                     "version": 1,
                     "prompt": "Sem internet Desligue a rede. Abra a cópia que continua acessível e acrescente uma estrela ao cartaz.",
                     "hints": [
-                      "Sem rede, o arquivo do computador continua disponível. A cópia remota não é apagada."
+                      "Qual das duas cópias está dentro deste computador? Ela precisa da rede para abrir?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -1865,8 +1876,8 @@
                     "solution": {
                       "answerId": "offline-2-1",
                       "feedbackByChoiceId": {
-                        "offline-1-2": "Sem rede, o arquivo do computador continua disponível. A cópia remota não é apagada.",
-                        "offline-1-1": "Sem rede, o arquivo do computador continua disponível. A cópia remota não é apagada."
+                        "offline-1-2": "Qual das duas cópias está dentro deste computador? Ela precisa da rede para abrir?",
+                        "offline-1-1": "Qual das duas cópias está dentro deste computador? Ela precisa da rede para abrir?"
                       },
                       "explanation": "Você editou a cópia local sem internet. A versão do servidor ficou como estava."
                     }
@@ -1884,7 +1895,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Confira as versões Reconecte a rede. Compare as versões e copie a mais nova para o lugar que ficou com a antiga.",
-                    "hints": ["A versão dois tem a estrela. Envie do computador para o servidor."],
+                    "hints": [
+                      "Veja o número da versão nos dois cartões. A cópia sai do mais novo."
+                    ],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -1905,8 +1918,8 @@
                     "solution": {
                       "answerId": "online-2-2",
                       "feedbackByChoiceId": {
-                        "online-1-1": "A versão dois tem a estrela. Envie do computador para o servidor.",
-                        "online-2-1": "A versão dois tem a estrela. Envie do computador para o servidor."
+                        "online-1-1": "Veja o número da versão nos dois cartões. A cópia sai do mais novo.",
+                        "online-2-1": "Veja o número da versão nos dois cartões. A cópia sai do mais novo."
                       },
                       "explanation": "As duas cópias mostram a versão dois. Só reconectar não atualizou o cartaz."
                     }
@@ -2044,7 +2057,7 @@
                     "version": 1,
                     "prompt": "Por onde vai o pedido? Monte o caminho de um pedido. Comece pelo aplicativo que desenha o cartaz.",
                     "hints": [
-                      "O aplicativo faz o pedido. O sistema operacional organiza o uso da impressora."
+                      "Quem cria o cartaz? E quem recebe os pedidos de todos os programas antes da impressora?"
                     ],
                     "kind": "ordering",
                     "config": {
@@ -2082,9 +2095,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Dois pedidos, uma máquina O app de desenho pediu o cartaz primeiro. Depois o de texto pediu o convite. Organize a fila.",
-                    "hints": [
-                      "Coloque o cartaz antes do convite. A impressora atende um trabalho por vez."
-                    ],
+                    "hints": ["Quem pediu primeiro? Releia o recado do Zappy."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
@@ -2118,7 +2129,7 @@
                     "version": 1,
                     "prompt": "O papel acabou O convite ainda está na fila. Reponha o papel e use o sistema para retomar o pedido sem duplicá-lo.",
                     "hints": [
-                      "O trabalho já está guardado na fila. Depois de repor o papel, use Retomar."
+                      "O convite ainda está na fila? Então ele precisa ser pedido outra vez?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -2144,9 +2155,9 @@
                     "solution": {
                       "answerId": "resume",
                       "feedbackByChoiceId": {
-                        "empty": "O trabalho já está guardado na fila. Depois de repor o papel, use Retomar.",
-                        "duplicate": "O trabalho já está guardado na fila. Depois de repor o papel, use Retomar.",
-                        "paused": "O trabalho já está guardado na fila. Depois de repor o papel, use Retomar."
+                        "empty": "O convite ainda está na fila? Então ele precisa ser pedido outra vez?",
+                        "duplicate": "O convite ainda está na fila? Então ele precisa ser pedido outra vez?",
+                        "paused": "O convite ainda está na fila? Então ele precisa ser pedido outra vez?"
                       },
                       "explanation": "O sistema retomou o convite pendente. O aplicativo não precisou enviar outra cópia."
                     }
@@ -2283,7 +2294,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Pedidos da cabine Ligue cada aplicativo ao recurso que ele pede ao sistema. Toque no aplicativo e depois no recurso.",
-                    "hints": ["A foto vem da câmera. A voz vem do microfone."],
+                    "hints": ["O Gravador guarda imagem ou voz? Procure a peça que capta isso."],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -2304,8 +2315,8 @@
                     "solution": {
                       "answerId": "match-10",
                       "feedbackByChoiceId": {
-                        "match-00": "A foto vem da câmera. A voz vem do microfone.",
-                        "match-01": "A foto vem da câmera. A voz vem do microfone."
+                        "match-00": "O Gravador guarda imagem ou voz? Procure a peça que capta isso.",
+                        "match-01": "O Gravador guarda imagem ou voz? Procure a peça que capta isso."
                       },
                       "explanation": "O sistema ajuda cada aplicativo a usar o equipamento adequado."
                     }
@@ -2323,9 +2334,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A câmera está ocupada O app Foto está usando a câmera. O app Vídeo também pediu. Faça o sistema organizar a troca.",
-                    "hints": [
-                      "Guarde o novo pedido, espere o primeiro liberar a câmera e só então dê a vez ao Vídeo."
-                    ],
+                    "hints": ["A câmera atende um aplicativo por vez. O que falta o Foto fazer?"],
                     "kind": "ordering",
                     "config": {
                       "steps": [
@@ -2421,6 +2430,256 @@
               "status": "reviewed",
               "rationale": "Síntese sobre o sistema operacional. Compare a cabine com o celular. Mostre onde consultar permissões sem conceder acesso real a aplicativos.",
               "objective": "Explicar como o sistema operacional coordena o uso dos recursos pelos aplicativos.",
+              "prerequisites": [
+                "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-construtor-intermediario-bordado",
+      "contentVersion": 1,
+      "content": {
+        "title": "Bordado do robô",
+        "description": "Prever, montar e consertar um programa com uma repetição dentro de outra.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Prever, montar e consertar um programa com uma repetição dentro de outra.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Prevê o total de pontos de uma repetição dentro de outra.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Separa o que se repete na fileira do que acontece uma vez em cada fileira.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Encontra a ordem que ficou na repetição errada e corrige o programa.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "O robô vai bordar uma fita com este programa. Quantos pontos ele faz ao todo?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça à criança que siga o programa com o dedo no pano, uma ordem de cada vez. Qual repetição termina primeiro?",
+          "Se cada fileira tivesse 5 pontos, que número do programa mudaria?"
+        ],
+        "professionalGuidance": [
+          "Prever, montar e consertar um programa com uma repetição dentro de outra.",
+          "Peça à criança que siga o programa com o dedo no pano, uma ordem de cada vez. Qual repetição termina primeiro?",
+          "Se cada fileira tivesse 5 pontos, que número do programa mudaria?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a oficina",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Quantos pontos?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos pontos? O robô vai bordar uma fita com este programa. Quantos pontos ele faz ao todo?",
+                    "hints": [
+                      "Conte os pontos de uma volta da repetição de fora. Depois veja quantas voltas ela dá."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "pontos-6",
+                          "label": "6 pontos"
+                        },
+                        {
+                          "id": "pontos-7",
+                          "label": "7 pontos"
+                        },
+                        {
+                          "id": "pontos-8",
+                          "label": "8 pontos"
+                        },
+                        {
+                          "id": "pontos-12",
+                          "label": "12 pontos"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "pontos-8",
+                      "feedbackByChoiceId": {
+                        "pontos-6": "Conte os pontos de uma volta da repetição de fora. Depois veja quantas voltas ela dá.",
+                        "pontos-7": "Conte os pontos de uma volta da repetição de fora. Depois veja quantas voltas ela dá.",
+                        "pontos-12": "Conte os pontos de uma volta da repetição de fora. Depois veja quantas voltas ela dá."
+                      },
+                      "explanation": "A fita saiu com 8 pontos. São 4 em cada volta, e a repetição de fora dá 2 voltas."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Monte a fileira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Monte a fileira O pano pede 3 fileiras iguais. Que ordens ficam dentro da repetição de 2 e que ordens ficam fora?",
+                    "hints": [
+                      "Olhe uma fileira do pedido. O que aparece duas vezes seguidas? E o que vem uma vez só?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "bordado-001",
+                          "label": "A bolinha e o triângulo dentro"
+                        },
+                        {
+                          "id": "bordado-011",
+                          "label": "Só a bolinha dentro"
+                        },
+                        {
+                          "id": "bordado-010",
+                          "label": "A bolinha e a nova fileira dentro"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "bordado-011",
+                      "feedbackByChoiceId": {
+                        "bordado-001": "Olhe uma fileira do pedido. O que aparece duas vezes seguidas? E o que vem uma vez só?",
+                        "bordado-010": "Olhe uma fileira do pedido. O que aparece duas vezes seguidas? E o que vem uma vez só?"
+                      },
+                      "explanation": "As 3 fileiras saíram com 9 pontos. Só a bolinha ficou na repetição de 2."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Conserte a escada",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Conserte a escada Era para sair 3 fileiras de 4 pontos, mas virou uma escada. Mude uma ordem de lugar e teste.",
+                    "hints": [
+                      "Siga o programa com o dedo. Depois do primeiro ponto, o robô já desce. Em que momento da fileira ele deveria descer?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "bordado-001",
+                          "label": "O ponto e a descida dentro"
+                        },
+                        {
+                          "id": "bordado-010",
+                          "label": "O ponto e a volta ao começo dentro"
+                        },
+                        {
+                          "id": "bordado-011",
+                          "label": "Só o ponto dentro"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "bordado-011",
+                      "feedbackByChoiceId": {
+                        "bordado-001": "Siga o programa com o dedo. Depois do primeiro ponto, o robô já desce. Em que momento da fileira ele deveria descer?",
+                        "bordado-010": "Siga o programa com o dedo. Depois do primeiro ponto, o robô já desce. Em que momento da fileira ele deveria descer?"
+                      },
+                      "explanation": "Os 12 pontos ficaram em 3 fileiras. O robô só desce quando a fileira acaba."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 3,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Peça à criança que siga o programa com o dedo no pano, uma ordem de cada vez. Qual repetição termina primeiro?",
+              "objective": "Prever, montar e consertar um programa com uma repetição dentro de outra.",
               "prerequisites": [
                 "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
               ],

@@ -27,7 +27,7 @@ test('o relatório do Arquiteto guarda o processo até a criança mostrar (naveg
     ])
     const output = `${stdout}${stderr}`.slice(-16_000)
     expect(code, output).toBe(0)
-    expect(output).toMatch(/\b2 pass\b/)
+    expect(output).toMatch(/\b3 pass\b/)
     expect(output).toMatch(/\b0 fail\b/)
   } finally {
     clearTimeout(deadline)

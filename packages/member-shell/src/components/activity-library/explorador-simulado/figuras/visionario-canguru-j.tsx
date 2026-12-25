@@ -79,13 +79,8 @@ function Seta({
   )
 }
 
-/** Uma pessoa simples: cabeça e tronco, com o nome embaixo (opcional). */
-function Pessoa({
-  x,
-  y,
-  cor = AZUL,
-  nome,
-}: Readonly<{ x: number; y: number; cor?: string; nome?: string }>) {
+/** Uma pessoa simples: cabeça e tronco. Nunca com nome: quem é da família tem rosto próprio. */
+function Pessoa({ x, y, cor = AZUL }: Readonly<{ x: number; y: number; cor?: string }>) {
   return (
     <>
       <circle cx={x} cy={y} r={18} fill="#fcd9b6" stroke={TINTA} strokeWidth={3} />
@@ -96,13 +91,41 @@ function Pessoa({
         strokeWidth={3}
         strokeLinejoin="round"
       />
-      {nome ? (
-        <Txt x={x} y={y + 88} size={20}>
-          {nome}
-        </Txt>
-      ) : null}
     </>
   )
+}
+
+/** A placa com o nome de quem fala. Sem boneco: a figura também vai ao relatório e ao Admin. */
+function Placa({ x, y, cor, nome }: Readonly<{ x: number; y: number; cor: string; nome: string }>) {
+  return (
+    <>
+      <rect
+        x={x - 62}
+        y={y}
+        width={124}
+        height={50}
+        rx={16}
+        fill="#fff"
+        stroke={cor}
+        strokeWidth={5}
+      />
+      <Txt x={x} y={y + 33} size={22}>
+        {nome}
+      </Txt>
+    </>
+  )
+}
+
+/** A fala em uma ou duas linhas, quebrada no espaço mais perto do meio. */
+function linhasDaFala(fala: string): string[] {
+  if (fala.length <= 11) return [fala]
+  const meio = fala.length / 2
+  const corte = [...fala].reduce(
+    (melhor, letra, i) =>
+      letra === ' ' && (melhor < 0 || Math.abs(i - meio) < Math.abs(melhor - meio)) ? i : melhor,
+    -1,
+  )
+  return corte < 0 ? [fala] : [fala.slice(0, corte), fala.slice(corte + 1)]
 }
 
 /** Q1: a ciclista, o velocímetro e o relógio de 1 minuto. */
@@ -313,7 +336,7 @@ function Patinete({ v }: Readonly<{ v: Valores }>) {
   )
 }
 
-/** Q5: o prêmio em barras: Bia, Ana (o dobro) e Caio (uma parte e mais um pedaço). */
+/** Q5: o prêmio em barras: uma parte, o dobro dela e uma parte mais um pedaço. */
 function Premio({ v }: Readonly<{ v: Valores }>) {
   const [bia = '', ana = '', caio = ''] = lista<string>(v, 'nomes', [])
   const u = 90
@@ -1052,7 +1075,7 @@ function Colonia({ v }: Readonly<{ v: Valores }>) {
   )
 }
 
-/** Q20: as oito pessoas em roda, Ana e Beto separados, e os três lugares da comissão. */
+/** Q20: as oito pessoas em roda, as duas brigadas separadas, e os três lugares da comissão. */
 function Comissao({ v }: Readonly<{ v: Valores }>) {
   const nomes = lista<string>(v, 'nomes', []).slice(0, 8)
   const tamanho = entre(num(v, 'tamanho', 3), 1, 4)
@@ -1179,36 +1202,36 @@ function Naipes({ v }: Readonly<{ v: Valores }>) {
   )
 }
 
-/** Q22: Lia e o balão com a frase, e a pergunta do contraexemplo. */
+/** Q22: o balão com a frase, a placa com o nome de quem fala e a pergunta do contraexemplo. */
 function Frase({ v }: Readonly<{ v: Valores }>) {
   const linhas = lista<string>(v, 'linhas', []).slice(0, 3)
   return (
     <>
-      <Pessoa x={58} y={104} cor={ROXO} nome={txt(v, 'nome', '')} />
       <rect
-        x={114}
-        y={28}
-        width={386}
-        height={150}
+        x={20}
+        y={20}
+        width={480}
+        height={126}
         rx={20}
         fill="#fff"
         stroke={TINTA}
         strokeWidth={3}
       />
       <path
-        d="M115 98 L92 116 L115 124"
+        d="M80 145 L92 170 L104 145"
         fill="#fff"
         stroke={TINTA}
         strokeWidth={3}
         strokeLinejoin="round"
       />
-      <path d="M116 101 V121" stroke="#fff" strokeWidth={5} />
+      <path d="M82 145 H102" stroke="#fff" strokeWidth={5} />
       {numerados(linhas).map(([l, k]) => (
-        <Txt key={`l${k}`} x={136} y={90 + k * 40} size={22} anchor="start">
+        <Txt key={`l${k}`} x={44} y={74 + k * 42} size={24} anchor="start">
           {l}
         </Txt>
       ))}
-      <Pergunta x={140} y={220} w={320} h={50} texto={txt(v, 'pergunta', '')} size={21} />
+      <Placa x={92} y={180} cor={ROXO} nome={txt(v, 'nome', '')} />
+      <Pergunta x={190} y={180} w={300} h={50} texto={txt(v, 'pergunta', '')} size={21} />
     </>
   )
 }
@@ -1253,7 +1276,7 @@ function Infografico({ v }: Readonly<{ v: Valores }>) {
       <Txt x={p(90 + la / 2)} y={base + 28} size={18} fill={CINZA}>
         vendas
       </Txt>
-      <Pergunta x={40} y={26} w={190} h={50} texto="área: + ? %" size={22} />
+      <Pergunta x={40} y={26} w={190} h={50} texto={txt(v, 'pergunta', 'área: + ? %')} size={22} />
     </>
   )
 }
@@ -1379,7 +1402,7 @@ function Velas({ v }: Readonly<{ v: Valores }>) {
   )
 }
 
-/** Q26: as três pessoas, cada uma com a sua fala, e a regra. */
+/** Q26: as três falas, cada balão com a placa do nome embaixo, e a pergunta. */
 function Falas({ v }: Readonly<{ v: Valores }>) {
   const nomes = lista<string>(v, 'nomes', []).slice(0, 3)
   const falas = lista<string>(v, 'falas', [])
@@ -1388,30 +1411,33 @@ function Falas({ v }: Readonly<{ v: Valores }>) {
     <>
       {numerados(nomes).map(([nome, k]) => {
         const x = 90 + k * 170
+        const partes = linhasDaFala(falas[k] ?? '')
         return (
           <g key={`f${k}`}>
             <rect
               x={x - 78}
-              y={24}
+              y={20}
               width={156}
-              height={56}
+              height={90}
               rx={16}
               fill="#fff"
               stroke={TINTA}
               strokeWidth={3}
             />
             <path
-              d={`M${x - 10} 79 L${x} 96 L${x + 10} 79`}
+              d={`M${x - 12} 109 L${x} 134 L${x + 12} 109`}
               fill="#fff"
               stroke={TINTA}
               strokeWidth={3}
               strokeLinejoin="round"
             />
-            <path d={`M${x - 8} 79 H${x + 8}`} stroke="#fff" strokeWidth={4} />
-            <Txt x={x} y={59} size={19}>
-              {`“${falas[k] ?? ''}”`}
-            </Txt>
-            <Pessoa x={x} y={124} cor={cores[k] ?? AZUL} nome={nome} />
+            <path d={`M${x - 10} 109 H${x + 10}`} stroke="#fff" strokeWidth={4} />
+            {numerados(partes).map(([parte, i]) => (
+              <Txt key={`p${i}`} x={x} y={(partes.length === 1 ? 72 : 58) + i * 30} size={21}>
+                {`${i === 0 ? '“' : ''}${parte}${i === partes.length - 1 ? '”' : ''}`}
+              </Txt>
+            ))}
+            <Placa x={x} y={146} cor={cores[k] ?? AZUL} nome={nome} />
           </g>
         )
       })}

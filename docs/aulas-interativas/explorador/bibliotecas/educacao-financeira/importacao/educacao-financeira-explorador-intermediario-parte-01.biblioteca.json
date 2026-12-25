@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-explorador-intermediario",
     "title": "Educação financeira • Explorador • Intermediário",
     "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "As Lojas da Praça",
+      "invitation": "Frete, parcelas e ofertas escondidas: descubra qual loja faz o melhor negócio.",
+      "label": "Educação financeira · 2 de 3"
+    }
   },
   "activities": [
     {

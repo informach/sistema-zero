@@ -29,6 +29,7 @@ import {
   type AnoFigura,
   card,
   cardSolution,
+  cartaoIssue,
   EXPLORADOR_ARROWS,
   EXPLORADOR_BOOT_DIRECTIONS,
   EXPLORADOR_SHAPES,
@@ -89,6 +90,7 @@ import {
   jogadaDoPlano,
   movimentoInvalido,
   movimentoVazio,
+  parteProntaNoPlano,
   prontoNoPlano,
   regraDoPlano,
 } from './planejamento'
@@ -182,6 +184,7 @@ export const FAISCA_PICTURES = [
   'tarde',
   'noite',
   'ovos',
+  'ovinhos',
   'lagarta',
   'casulo',
   'borboleta',
@@ -203,7 +206,14 @@ export const FAISCA_WEEK_DAYS = [
   'sábado',
 ] as const
 export const FAISCA_TRAIL_COLORS = ['azul', 'laranja', 'verde', 'rosa', 'roxo'] as const
-export const FAISCA_HOUSE_RULES = ['em', 'nao_em', 'pontas', 'nao_pontas', 'antes'] as const
+export const FAISCA_HOUSE_RULES = [
+  'em',
+  'nao_em',
+  'pontas',
+  'nao_pontas',
+  'direita',
+  'antes',
+] as const
 export const FAISCA_WAYPOINTS = ['maca', 'flor'] as const
 export const FAISCA_COMBO_ITEMS = [
   'cartola',
@@ -615,7 +625,7 @@ const cubos3d = z
   .strictObject({
     mechanic: z.literal('cubos3d'),
     cubes: z
-      .array(z.tuple([int(0, 3), int(0, 3), int(0, 3)]).readonly())
+      .array(z.tuple([int(0, 4), int(0, 3), int(0, 3)]).readonly())
       .min(1)
       .max(12)
       .refine(unique)
@@ -626,7 +636,7 @@ const cubos3d = z
     view: z.literal('cima').optional(),
     /** Caixa a completar (largura, altura, fundo): a pergunta vira “quantos faltam?”. */
     target: z
-      .tuple([int(1, 3), int(1, 3), int(1, 3)])
+      .tuple([int(1, 5), int(1, 3), int(1, 3)])
       .readonly()
       .optional(),
     card: card.optional(),
@@ -668,7 +678,7 @@ const houseClue = z
     rule: z.enum(FAISCA_HOUSE_RULES),
     /** Casa (0 a 2, da esquerda) para `em` e `nao_em`. */
     slot: int(0, 2).optional(),
-    /** Para `antes`: `item` vem antes de `other` (na fila, é mais alto). */
+    /** Para `antes` (na fila, `item` é mais alto) e `direita` (nas casas, à direita de `other`). */
     other: z.enum(FAISCA_HOUSE_ITEMS).optional(),
   })
   .readonly()
@@ -826,6 +836,10 @@ const moldes = z
   .readonly()
 
 function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[], string] | null {
+  const quantas = config.card
+    ? cartaoIssue(config.card.options.length, !isExploradorGame(config))
+    : null
+  if (quantas) return [['card', 'options'], quantas]
   if (isExploradorGame(config)) return exploradorLogica(config).configIssue?.(config) ?? null
   const cardIssue = config.card ? faiscaCardOptionsIssue(config) : null
   if (cardIssue) return [['card', 'options'], cardIssue]
@@ -1140,8 +1154,9 @@ function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[],
       const wantsSlot = clueItem.rule === 'em' || clueItem.rule === 'nao_em'
       if (wantsSlot !== (clueItem.slot !== undefined))
         return [['clues'], 'Só as pistas “mora em” e “não mora em” dizem a casa.']
-      if ((clueItem.rule === 'antes') !== (clueItem.other !== undefined))
-        return [['clues'], 'A pista de altura compara duas crianças.']
+      const wantsOther = clueItem.rule === 'antes' || clueItem.rule === 'direita'
+      if (wantsOther !== (clueItem.other !== undefined))
+        return [['clues'], 'A pista de altura e a de direita falam de dois.']
       if (
         clueItem.other &&
         (clueItem.other === clueItem.item || !config.items.includes(clueItem.other))
@@ -1149,7 +1164,9 @@ function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[],
         return [['clues'], 'Compare duas crianças diferentes da fila.']
       if (
         config.mode === 'cadeiras' &&
-        (clueItem.rule === 'pontas' || clueItem.rule === 'nao_pontas')
+        (clueItem.rule === 'pontas' ||
+          clueItem.rule === 'nao_pontas' ||
+          clueItem.rule === 'direita')
       )
         return [['clues'], 'Nas cadeiras, as pistas dizem onde cada um senta.']
       if ((config.mode === 'fila') !== (clueItem.rule === 'antes'))
@@ -1800,7 +1817,7 @@ export const FaiscaGamePlaySchema = z.discriminatedUnion('mechanic', [
       answer,
       /** Cubinhos que a criança pôs nos buracos da caixa. */
       added: z
-        .array(z.tuple([int(0, 3), int(0, 3), int(0, 3)]).readonly())
+        .array(z.tuple([int(0, 4), int(0, 3), int(0, 3)]).readonly())
         .max(27)
         .refine(unique)
         .readonly()
@@ -2357,6 +2374,10 @@ export function faiscaHouseClueHolds(
       return slot !== 1
     case 'nao_pontas':
       return slot === 1
+    case 'direita': {
+      const other = clueItem.other ? where(clueItem.other) : null
+      return other === null ? null : slot > other
+    }
     case 'antes': {
       const other = clueItem.other ? where(clueItem.other) : null
       return other === null ? null : slot < other
@@ -2496,7 +2517,7 @@ function faiscaCardExpected(config: FaiscaGameConfig, solution: FaiscaGameSoluti
       }
       return config.melons
         ? numberAt(config.melons.count * config.melons.weight + config.left)
-        : null
+        : numberAt(Math.abs(config.left - config.right) / 2)
     case 'colar': {
       if (!config.train?.countOf || solution.mechanic !== 'colar') return null
       const block = solution.block
@@ -2618,6 +2639,8 @@ export function faiscaGameSolutionIssue(
     const expected = faiscaCardExpected(config, solution)
     if (expected !== null && expected !== solution.card.answer)
       return 'A alternativa certa do cartão não corresponde ao brinquedo.'
+    if (solution.card.reasons.length !== config.card.options.length)
+      return 'O cartão precisa de um recado para cada alternativa.'
     if (solution.card.reasons.some((reason, index) => index !== solution.card?.answer && !reason))
       return 'Explique por que cada alternativa errada não serve.'
   }
@@ -3098,6 +3121,8 @@ export function parseFaiscaGameState(
   }
   if (play.mechanic !== config.mechanic) fail('A resposta pertence a outro jogo.')
   if (!config.card && (state.choice != null || state.tested)) fail('Este jogo não tem cartão.')
+  if (config.card && (state.choice ?? 0) >= config.card.options.length)
+    fail('Este cartão não tem essa alternativa.')
   if (state.verdict != null && !faiscaGameClaim(config)) fail('Este jogo não tem placa do Zappy.')
   if (state.found?.length) {
     if (!faiscaGameUsesFound(config)) fail('Este jogo não guarda jeitos.')
@@ -3513,7 +3538,8 @@ export function isFaiscaGameAnswered(config: FaiscaGameConfig, raw: unknown): bo
     case 'fin_construtor':
       return config.mechanic === 'fin_construtor' && constructorBoard(config, play).ready
     case 'vila':
-      return config.mechanic === 'vila' && vilaBoard(config, play).ready
+      // Na rodada 3 a resposta é conferida antes da pista que explica.
+      return config.mechanic === 'vila' && vilaBoard(config, play).decided
     case 'decisoes':
       return (
         config.mechanic === 'decisoes' &&
@@ -3521,12 +3547,7 @@ export function isFaiscaGameAnswered(config: FaiscaGameConfig, raw: unknown): bo
         decisaoValida(cenaDecisao(config), play, config.round)
       )
     case 'planejamento':
-      return (
-        config.mechanic === 'planejamento' &&
-        config.steps.every((step, i) => {
-          const move = play.moves[i]
-          return move && prontoNoPlano(step, move)
-        })
-      )
+      // Cada parte é conferida no “Continuar”: vale até a parte aberta, sem esperar as seguintes.
+      return config.mechanic === 'planejamento' && parteProntaNoPlano(config.steps, play)
   }
 }
