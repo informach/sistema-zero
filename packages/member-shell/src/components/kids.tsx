@@ -50,6 +50,7 @@ export {
   Filtro,
   Foto,
   type Ganho,
+  type Icone,
   Ganhos,
   Grade,
   Guardado,
