@@ -12,8 +12,10 @@ const RESUMO = { geral: 'Revisão de teste', criterio: 'Conferido' }
 function admin(publicado: Record<string, string | null>, conteudo: Record<string, string>) {
   const pedidos: Array<{ caminho: string; metodo: string; corpo: any }> = []
   const vigente = new Map(Object.entries(publicado))
-  let versaoDaBiblioteca = 1
+  const versoes = new Map<string, number>()
+  const donaDe = new Map<string, string>()
   const previas = new Map<string, { sha: string; biblioteca: number; id: string }>()
+  const versao = (atividade: string) => versoes.get(donaDe.get(atividade) ?? 'b') ?? 1
   const chamar = async (caminho: string, metodo = 'GET', corpo?: any) => {
     pedidos.push({ caminho, metodo, corpo })
     const [, tipo, id, acao] = caminho.split('/')
@@ -28,7 +30,9 @@ function admin(publicado: Record<string, string | null>, conteudo: Record<string
         items: corpo.manifest.activities.map((key: string) => ({ key, status: 'update' })),
       }
     if (caminho === '/manifests/apply') {
-      versaoDaBiblioteca++
+      const biblioteca = corpo.manifest.library?.slug ?? 'b'
+      versoes.set(biblioteca, (versoes.get(biblioteca) ?? 1) + 1)
+      for (const key of corpo.manifest.activities) donaDe.set(key, biblioteca)
       return {
         libraryId: 'b',
         items: corpo.manifest.activities.map((key: string) => ({
@@ -40,7 +44,7 @@ function admin(publicado: Record<string, string | null>, conteudo: Record<string
     }
     if (tipo === 'drafts' && !acao) return { id, version: 4 }
     if (tipo === 'drafts' && acao === 'previews') {
-      const p = { id: `p-${id}`, sha: conteudo[id!]!, biblioteca: versaoDaBiblioteca }
+      const p = { id: `p-${id}`, sha: conteudo[id!]!, biblioteca: versao(id!) }
       previas.set(p.id, p)
       return { id: p.id, ready: id !== 'pendente', contentSha256: p.sha, issues: [{ code: 'X' }] }
     }
@@ -52,8 +56,7 @@ function admin(publicado: Record<string, string | null>, conteudo: Record<string
       return { content: { variants: [{ id: 'v1' }, { id: 'v2' }], criteria: [{ id: 'c1' }] } }
     if (tipo === 'previews') return { id: `rev-${id}` }
     if (acao === 'publish') {
-      if (previas.get(corpo.previewId)!.biblioteca !== versaoDaBiblioteca)
-        throw Error('PREVIEW_STALE')
+      if (previas.get(corpo.previewId)!.biblioteca !== versao(id!)) throw Error('PREVIEW_STALE')
       const atual = vigente.get(id!) ? `r-${id}` : null
       if (corpo.expectedCurrentRevisionId !== atual) throw Error('VERSION_CONFLICT')
       vigente.set(id!, corpo.contentSha256)
@@ -155,4 +158,21 @@ test('segura as publicações no ritmo do gateway, sem atrasar as leituras', asy
   const antes = relogio
   await chamar(`/drafts/${id}`)
   expect(relogio).toBe(antes)
+})
+
+test('publica uma biblioteca enquanto importa a próxima, e só depois de todas as partes dela', async () => {
+  const a = admin({}, { um: '1', dois: '2', tres: '3' })
+  const parte = (slug: string, key: string) => ({ library: { slug }, activities: [key] })
+  const fim = await publicarTudo({
+    // As partes de "faisca" chegam separadas na lista; a prévia da primeira venceria.
+    manifestos: [parte('faisca', 'um'), parte('rio', 'tres'), parte('faisca', 'dois')],
+    resumo: RESUMO,
+    chamar: a.chamar,
+    conta: undefined,
+  })
+  expect(fim).toMatchObject({ fase: 'fim', partes: 3, itens: 3, publicada: 3, falhas: [] })
+  expect(fim.bibliotecas).toEqual({
+    faisca: { itens: 2, publicada: 2, igual: 0, falhas: 0 },
+    rio: { itens: 1, publicada: 1, igual: 0, falhas: 0 },
+  })
 })
