@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { renderToStaticMarkup } from 'react-dom/server'
 import {
   type LessonPlayerContextValue,
@@ -26,22 +27,22 @@ const player: LessonPlayerContextValue = {
   initialPositionSeconds: null,
 }
 
-const render = (items: MaterialItem[], title?: string, required = false) =>
-  renderToStaticMarkup(
-    <LessonPlayerProvider
-      value={
-        required
-          ? { ...player, materialRequiredItems: [{ blockId: 'block', itemIds: ['i1'] }] }
-          : player
-      }
-    >
-      <MaterialsBlockView
-        blockId="block"
-        blockRevision={'b'.repeat(32)}
-        content={{ kind: 'materials', title, items } as MaterialsBlock}
-      />
-    </LessonPlayerProvider>,
-  )
+const emTela = (items: MaterialItem[], title?: string, required = false) => (
+  <LessonPlayerProvider
+    value={
+      required
+        ? { ...player, materialRequiredItems: [{ blockId: 'block', itemIds: ['i1'] }] }
+        : player
+    }
+  >
+    <MaterialsBlockView
+      blockId="block"
+      blockRevision={'b'.repeat(32)}
+      content={{ kind: 'materials', title, items } as MaterialsBlock}
+    />
+  </LessonPlayerProvider>
+)
+const render = (...args: Parameters<typeof emTela>) => renderToStaticMarkup(emTela(...args))
 
 const arquivo: MaterialItem = {
   id: 'i1',
@@ -76,6 +77,14 @@ describe('o bloco de materiais complementares', () => {
     expect(html).toContain('Baixar dino.pinta.json, obrigatório para avançar')
     expect(html).toContain('Baixar extra.json')
     expect(html).not.toContain('Baixar extra.json, obrigatório')
+  })
+
+  test('no Kids, o arquivo que falta diz o que fazer', () => {
+    const html = renderToStaticMarkup(
+      <PecasDoKids>{emTela([arquivo], undefined, true)}</PecasDoKids>,
+    )
+    expect(html).toContain('>Baixe para seguir</span>')
+    expect(html).not.toContain('Obrigatório')
   })
 
   test('a ordem desenhada é a ordem que a autora montou', () => {

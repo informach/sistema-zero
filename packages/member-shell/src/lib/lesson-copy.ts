@@ -234,6 +234,9 @@ export interface LessonCopy {
     cadernoIndisponivel: string
     vincularPdf: string
     baixaNaAula: string
+    /** O arquivo que a pessoa precisa baixar: no Kids, a frase diz o que fazer. */
+    obrigatorio: string
+    baixeParaSeguir: string
   }
   certificado: {
     locked: string
@@ -559,6 +562,8 @@ export const COMMON_LESSON_COPY: LessonCopy = {
     vincularPdf:
       'Vincule um PDF a este bloco de materiais para mostrar o Passo a passo do projeto aqui.',
     baixaNaAula: 'baixa na aula',
+    obrigatorio: 'Obrigatório para avançar',
+    baixeParaSeguir: 'Baixe para seguir',
   },
   certificado: {
     locked: 'Conclua as aulas de antes e seu certificado aparece aqui!',
