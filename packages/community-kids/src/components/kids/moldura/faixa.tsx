@@ -1,6 +1,7 @@
 'use client'
 
 import { type AgeBand, isAgeBand } from '@sistemazero/core/age-bands'
+import { desde } from '@sistemazero/member-shell/components/kids'
 import { createContext, type ReactNode, useContext, useSyncExternalStore } from 'react'
 import { type BandVisual, bandVisual } from '@/lib/band-visual'
 import { usePlatformBand } from '../platform-supports'
@@ -37,6 +38,12 @@ export function useFaixa(): AgeBand | null {
   const daRaiz = useSyncExternalStore(assinarRaiz, faixaDaRaiz, () => null)
   if (daAula !== undefined) return daAula
   return daPlataforma ?? (isAgeBand(daRaiz) ? daRaiz : null)
+}
+
+/** Do Arquiteto em diante: janelas menores, festa em cartão, sem o Zappy ao lado de cada frase. */
+export function useJovem(): boolean {
+  const faixa = useFaixa()
+  return faixa !== null && desde(faixa, 'arquiteto')
 }
 
 /** As faixas que ainda têm telas `fx-*` próprias; sai com a última delas. */

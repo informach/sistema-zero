@@ -3,16 +3,7 @@
 import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { useModalA11y } from '@sistemazero/ui/use-modal-a11y'
-import {
-  ArrowLeft,
-  Check,
-  Gamepad2,
-  HandHeart,
-  type LucideIcon,
-  Undo2,
-  UserRound,
-  X,
-} from 'lucide-react'
+import { ArrowLeft, Gamepad2, type LucideIcon, UserRound, X } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { AvatarWithAura } from '@/components/kids/avatar-with-aura'
@@ -20,7 +11,7 @@ import type { FaiscaParte } from '@/components/kids/faisca/faisca-parts'
 import { KidsMascot, type MascotExpression } from '@/components/kids/mascot'
 import { type AuthorItem, authorText } from '@/components/kids/space-author'
 import { cn } from '@/lib/cn'
-import { Ladrilho, LinhaDoTopo, OuvirRedondo, tom } from './pagina'
+import { Ladrilho, LinhaDoTopo, OuvirRedondo } from './pagina'
 
 /**
  * As peças do Mural, do Clube e dos Recados do Explorador (7 e 8 anos, proposta de 24/12/2026): a

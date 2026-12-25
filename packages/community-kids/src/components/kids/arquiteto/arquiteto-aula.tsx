@@ -15,6 +15,7 @@ import { tierInfo } from '@/lib/league-info'
 import type { GamificationDelta } from '@/lib/types'
 import { XP_SOURCE_VALUES } from '@/lib/xp-sources'
 import { KidsMascot } from '../mascot'
+import { type DepoisDaAula, useFestasDepoisDaAula } from '../moldura/festas-depois-da-aula'
 import { VerMeuJogo } from '../ver-meu-jogo'
 
 /**
@@ -97,9 +98,12 @@ export function ArquitetoAulaConcluida({
   jogo = null,
   proximaHref,
   cursoHref,
+  depois = null,
   onFechar,
 }: {
   aula: string
+  /** Na última aula, a festa do curso vem antes do próximo lugar. */
+  depois?: DepoisDaAula | null
   /** O jogo feito na aula, para o "Ver meu jogo". */
   jogo?: LessonGame | null
   curso: string
@@ -137,6 +141,7 @@ export function ArquitetoAulaConcluida({
     }
   }, [mostrarLiga, sessionEnded, capture])
   const xp = ganhos?.xpAwarded ?? 0
+  const { seguir, festas } = useFestasDepoisDaAula(depois, onFechar)
   return (
     <div
       ref={dialog}
@@ -217,16 +222,17 @@ export function ArquitetoAulaConcluida({
         <div className="flex flex-wrap justify-center gap-3">
           {jogo ? <VerMeuJogo jogo={jogo} className="aq-botao aq-botao--branco" /> : null}
           {proximaHref ? (
-            <Link href={proximaHref} className="aq-botao aq-botao--verde" onClick={onFechar}>
+            <Link href={proximaHref} className="aq-botao aq-botao--verde" onClick={seguir}>
               <Play className="size-5" fill="currentColor" aria-hidden />
               Próxima aula
             </Link>
           ) : null}
-          <Link href={cursoHref} className="aq-botao aq-botao--branco" onClick={onFechar}>
+          <Link href={cursoHref} className="aq-botao aq-botao--branco" onClick={seguir}>
             Voltar ao curso
           </Link>
         </div>
       </div>
+      {festas}
     </div>
   )
 }

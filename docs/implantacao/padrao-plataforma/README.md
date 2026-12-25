@@ -19,8 +19,8 @@ Aprovado pela Helena em 24/12/2026: visual das sete faixas, lista do que muda de
 
 | Lote | O que entra | Situação |
 |---|---|---|
-| 1 | Régua das sete faixas, peças de base, Ouvir único, página de amostra e trava | pronto na branch `qa/padrao-plataforma-20261224`, em conferência no CI |
-| 2 | Moldura: menu, barra do celular, cabeçalho, janelas, Apoios, avisos, esperas, festas | a fazer |
+| 1 | Régua das sete faixas, peças de base, Ouvir único, página de amostra e trava | pronto na branch `qa/padrao-plataforma-20261224` |
+| 2 | Moldura: menu, barra do celular, cabeçalho, janelas, Apoios, avisos, esperas, festas | menu, conta, Apoios, janelas, avisos, festas, baú e ajuda da aula prontos; faltam as esperas e o cabeçalho |
 | 3 | Mural da Faísca e baú fora do limite | a fazer |
 | 4 | Início, Aprender, trilha, curso e aula | a fazer |
 | 5 | Bibliotecas: mapas, jogos, simulados | espera o aviso da sessão dos conteúdos |
@@ -30,7 +30,7 @@ Aprovado pela Helena em 24/12/2026: visual das sete faixas, lista do que muda de
 
 ## O que já se sabe de cada lote
 
-- **2.** As janelas do menu (Esquecer este aparelho, não deu para sair), Apoios, novidades, baú fechado e outra pessoa entrou existem hoje só no desenho do Explorador (`JanelaDoExplorador`). Nas pranchas (`gen/t12-avisos.mjs`) elas valem para as sete faixas, com a peça `Janela`. A cópia da member-shell (`cosmetics/explorador/pecas.tsx`) sai no lote 7.
+- **2.** A cópia da janela na member-shell (`cosmetics/explorador/pecas.tsx`) sai no lote 7. A `AjudaDaAula` ainda precisa chegar à sala das Oficinas (lote 7) e ao tablet da escola (`school-lesson-player.tsx`, lote 4).
 - **3.** Servidor: `hub/src/application/access/access-resolution.service.ts` (a Faísca só lê) e a frase pronta obrigatória em `thread.service.ts`; baú em `members/src/domain/gamification/coins.ts` e no repositório de gamificação.
 - **4.** Duas funções se perderam no app e voltam aqui: o baú animado do ediSVG (`ChestAnimation`, hoje só no `trail-chest.tsx`, que nenhuma página usa) e o "Acesso até tal dia" do curso com prazo (`CourseAccessExpiry`, hoje só no `course-card.tsx`, também sem uso). Só depois disso os dois arquivos antigos e o `continue-hero.tsx` saem.
 - **5.** Outra sessão está corrigindo os conteúdos dos jogos em `member-shell/src/components/activity-library`, `public/mat-construtor` e `public/computacao-*`. O design só entra ali depois do aviso dela, com o commit na staging. Combinado com ela: a pergunta fica fixa no balão do Zappy; a dica e o retorno entram embaixo, no mesmo balão; e o botão da ação não fica desligado: tocado antes da hora, diz o que falta. Estes arquivos ficam fora da trava até lá.

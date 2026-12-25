@@ -1,32 +1,9 @@
-'use client'
-
-import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import Link from 'next/link'
-import { PaginaNaoExisteDoExplorador } from '@/components/kids/explorador/estados'
-import { KidsRecado } from '@/components/kids/kids-recado'
-import { KidsMascot } from '@/components/kids/mascot'
-import { useFaixa } from '@/components/kids/moldura/faixa'
+import { PaginaNaoExiste } from '@/components/kids/moldura/estados-do-app'
 
 /**
  * O que não existe DENTRO da área da criança (um curso, um jogo ou um recado que saiu do ar): o menu
- * continua ao lado. O Explorador tem a tela dele (24/12/2026); as outras faixas, a frase de sempre.
+ * continua ao lado.
  */
-export default function PaginaNaoExiste() {
-  if (useFaixa() === 'explorador') return <PaginaNaoExisteDoExplorador />
-  return (
-    <KidsRecado
-      art={<KidsMascot expression="thinking" className="size-28" />}
-      title="Esta página não existe"
-      actions={
-        <>
-          <Link href="/" className="sz-btn-gradient min-h-14 px-8 text-lg">
-            Ir para o Início
-          </Link>
-          <ZappyOuvirButton textos={['Esta página não existe. Toque em Ir para o Início.']} />
-        </>
-      }
-    >
-      <p>O endereço pode estar errado ou a página mudou de lugar.</p>
-    </KidsRecado>
-  )
+export default function NotFound() {
+  return <PaginaNaoExiste />
 }

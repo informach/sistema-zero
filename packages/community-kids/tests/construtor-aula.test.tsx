@@ -13,6 +13,7 @@ import {
   ExploradorAulaConcluida,
   ExploradorAulaTopo,
 } from '../src/components/kids/explorador/explorador-aula'
+import { ComRota } from './support/rota'
 
 const originalFetch = globalThis.fetch
 beforeEach(() => window.localStorage.clear())
@@ -284,6 +285,7 @@ test('o fim da aula do Construtor: casos testados, sequência e o que aprendeu',
       }
       onFechar={() => {}}
     />,
+    { wrapper: ComRota },
   )
   expect(view.getByText('4 de 4')).toBeTruthy()
   expect(view.getByText('10 dias')).toBeTruthy()

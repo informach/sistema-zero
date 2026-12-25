@@ -1,10 +1,9 @@
 import type { UsageStatus } from '@sistemazero/core/usage-time'
 import { mainTrack, nextItem } from '@/lib/band-tracks'
-import { bandVisual } from '@/lib/band-visual'
 import { bandTracksReadonly, getUsageTodayReadonly } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import type { getSession } from '@/server/session'
-import type { OndeContinua } from './explorador/tempo'
+import type { OndeContinua } from './moldura/tempo'
 import { UsageGuard } from './usage-guard'
 
 type Session = NonNullable<Awaited<ReturnType<typeof getSession>>>
@@ -18,7 +17,7 @@ const NEUTRAL: UsageStatus = {
   counted: false,
 }
 
-/** A etapa de agora da trilha, para a tela do fim do dia (Explorador). Sem resposta, sem o cartão. */
+/** A etapa de agora da trilha, para a tela do fim do dia. Sem resposta, sem o cartão. */
 async function ondeContinua(): Promise<OndeContinua | null> {
   const trilhas = await bandTracksReadonly().catch(() => null)
   const trilha = trilhas ? mainTrack(trilhas) : null
@@ -48,12 +47,17 @@ export async function UsageChrome({ session }: { session: Session }) {
     getKidsPlatformContext(),
   ])
   const initial = res?.status === 200 && res.body ? res.body : NEUTRAL
-  // As trilhas só são lidas para quem tem limite de tempo: é a única tela que as usa aqui.
-  const explorador =
-    bandVisual(platform.presentationBand) === 'explorador'
-      ? { continua: initial.limitMinutes === null ? null : await ondeContinua() }
-      : null
+  const faixa = platform.presentationBand
+  // As trilhas só são lidas para quem tem limite de tempo: é a única tela que as usa aqui. A Faísca
+  // não mostra de onde continua.
+  const continua = initial.limitMinutes === null || faixa === 'faisca' ? null : await ondeContinua()
   return (
-    <UsageGuard key={session.id} profileId={session.id} initial={initial} explorador={explorador} />
+    <UsageGuard
+      key={session.id}
+      profileId={session.id}
+      initial={initial}
+      faixa={faixa}
+      continua={continua}
+    />
   )
 }

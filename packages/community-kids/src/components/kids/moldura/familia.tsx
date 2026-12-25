@@ -12,10 +12,18 @@ const COM_IDADE = [
   'premio',
   'rosto-dede',
   'rosto-debinha',
+  'corpo-dede',
+  'corpo-debinha',
 ] as const
 const SEM_IDADE = ['julio', 'recado', 'rosto-helena', 'rosto-julio'] as const
 
 export type ArteDaFamilia = (typeof COM_IDADE)[number] | (typeof SEM_IDADE)[number]
+
+/** O corpo inteiro de quando são crianças, dividido com os jogos das bibliotecas. */
+const DE_CRIANCA: Partial<Record<ArteDaFamilia, string>> = {
+  'corpo-dede': '/ilustra/dede-flat.webp',
+  'corpo-debinha': '/ilustra/debinha-flat.webp',
+}
 
 /**
  * O endereço da arte na idade certa: crianças até o Construtor, 11 anos no Inventor, 13 no
@@ -23,8 +31,8 @@ export type ArteDaFamilia = (typeof COM_IDADE)[number] | (typeof SEM_IDADE)[numb
  */
 export function arteDaFamilia(arte: ArteDaFamilia, faixa: AgeBand | null): string {
   const cresce = (COM_IDADE as readonly string[]).includes(arte)
-  const idade = cresce && faixa && desde(faixa, 'inventor') ? `-${faixa}` : ''
-  return `/ilustra/cenas/${arte}${idade}.webp`
+  if (cresce && faixa && desde(faixa, 'inventor')) return `/ilustra/cenas/${arte}-${faixa}.webp`
+  return DE_CRIANCA[arte] ?? `/ilustra/cenas/${arte}.webp`
 }
 
 /** Helena, Júlio, Dedé e Debinha no desenho flat 2D dos cursos. A Vivi não aparece no Kids. */

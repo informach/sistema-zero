@@ -108,11 +108,11 @@ describe('o Criar', () => {
     expect(screen.getByText('Algumas criações não vieram agora.')).toBeTruthy()
   })
 
-  test('"⋯" abre, e o caminho da galeria é onde se cuida dela', () => {
+  test('"⋯" continua, e o caminho da galeria é onde se cuida dela', () => {
     criar({ criacoes: [criacao(1, 'pinta', 'Gato'), criacao(2, 'molda', 'casa-da-praia')] })
     fireEvent.click(screen.getByRole('button', { name: 'Opções de Casa da praia' }))
     const janela = within(screen.getByRole('dialog'))
-    expect(janela.getByRole('link', { name: 'Abrir' }).getAttribute('href')).toBe('/abrir/2')
+    expect(janela.getByRole('link', { name: 'Continuar' }).getAttribute('href')).toBe('/abrir/2')
     expect(janela.getByRole('link', { name: 'Ver no Molda' }).getAttribute('href')).toBe('/molda')
   })
 
@@ -124,13 +124,17 @@ describe('o Criar', () => {
 })
 
 describe('as portas das ferramentas', () => {
-  test('fora do acesso: mostrar para um adulto, sem a oferta; as outras faixas não mudam', () => {
+  test('fora do acesso: mostrar para um adulto, sem a oferta; o Arquiteto vai direto', () => {
     const { container } = naFaixa('explorador', <KidsLockedMolda opensAt="construtor" />)
     expect(screen.getByRole('heading', { name: 'O Molda ainda não abre para você.' })).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Mostrar para um adulto' })).toBeTruthy()
     expect(container.querySelector('a[target="_blank"]')).toBeNull()
     cleanup()
-    const outra = naFaixa('construtor', <KidsLockedMolda opensAt="construtor" />)
+    // O Construtor também mostra a um adulto antes de ver a assinatura.
+    const construtor = naFaixa('construtor', <KidsLockedMolda opensAt="construtor" />)
+    expect(construtor.container.querySelector('a[target="_blank"]') === null).toBe(true)
+    cleanup()
+    const outra = naFaixa('arquiteto', <KidsLockedMolda opensAt="construtor" />)
     expect(outra.container.querySelector('a[target="_blank"]') !== null).toBe(true)
   })
 

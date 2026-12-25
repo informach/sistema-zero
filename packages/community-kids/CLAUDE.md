@@ -332,9 +332,9 @@ Inventor que dividiam arquivo com ele (`explorador-home.tsx`, `explorador-curso.
 deles, com `faixa` obrigatória.
 
 - **Peças** em `components/kids/explorador/pagina.tsx` (`ExploradorTopo`, `ExploradorHeroi`,
-  `ExploradorSecao`, `ExploradorRecado`, `Ladrilho`, `OuvirRedondo`, `VoltarPara`) e `janela.tsx`
-  (`JanelaDoExplorador`, sobre `<dialog>`, e `EscolhasComFigura`). Página nova usa essas peças, com UM
-  botão amarelo, e o Ouvir só lê frase da plataforma. Os `Dialog` comuns ganham o desenho pelo CSS
+  `ExploradorSecao`, `ExploradorRecado`, `Ladrilho`, `OuvirRedondo`, `VoltarPara`), até a tela passar
+  para as peças do design system. Janela e escolha já são as de lá (`Janela`, `Escolhas`). UM botão
+  amarelo por tela, e o Ouvir só lê frase da plataforma. Os `Dialog` comuns ganham o desenho pelo CSS
   (`app/explorador-aula.css`, `[data-band="explorador"] .sz-modal`).
 - **Início** (`explorador-inicio.tsx`): herói com as partes da aula de agora
   (`server/partes-da-aula.ts`), "Seu dia" em três cartões, criações e uma novidade. Com as missões do
@@ -641,7 +641,7 @@ comemoração de posto) são histórico: essas telas saíram. Hoje:
   mostra a divisão da liga (`avatar-with-aura.tsx`, `lib/league-info.ts`).
 - **Criar:** a capa de cada ferramenta e o que chega na próxima faixa (`lib/next-band-tools.ts`).
 - **Comemorações:** trilha completa, item feito como desafio e faixa nova
-  (`components/kids/track-celebrations.tsx`, regras em `lib/track-celebrations.ts`; o que já foi
+  (`components/kids/moldura/festas.tsx`, regras em `lib/track-celebrations.ts`; o que já foi
   visto fica no `localStorage` por perfil, `seenStorageKey`). Substituem a subida de nível.
 - **Remix:** o remix travado diz a faixa em que o código chega (`lib/remix-lock.ts`).
 - **Tablet da escola:** a aba Ranking (`app/escola/(tablet)/ranking`) aparece só quando a turma
@@ -2260,7 +2260,7 @@ Pedagógicas, seção 6 ("Mesmos nomes nas duas comunidades"), e o desenho da un
 - **"Aventura" e "fase" não nomeiam curso nem aula.** Aventura pode descrever a história ou o tema
   de um curso; fase, só um nível de verdade dentro de um jogo. **"Mundo" e "unidade" não nomeiam o
   módulo.** Desde 23/10/2026 a trilha do curso mostra **Módulo N** na faixa de cada grupo
-  (`course-trail.tsx`), o baú diz "Você terminou o Módulo N" (`chest-reward.tsx`) e o "Baú do
+  (`course-trail.tsx`), o baú diz "Você terminou o Módulo N" (`trail-chest.tsx`) e o "Baú do
   Módulo" está em `trail-chest.tsx`, `lesson-celebration.tsx`, `missions-panel.tsx` e
   `xp-sources.ts` (era "Mundo"). Na fala de aula e no Como fazer, também é módulo. "Explorador(a) de Mundos" e "Arquiteto(a) de Mundos" são nomes de posto, não de módulo,
   e ficam.
@@ -3133,7 +3133,7 @@ criança tem a UNIÃO dos que **concluiu E publicou no Mural**. O nível segue d
   nível e ferramenta chegam no MESMO refresh (o curso que fecha um degrau faz as duas), e dois
   watchers independentes abririam dois overlays sem saber um do outro — em cima da `MuralCelebration`
   viraria fila de TRÊS. A decisão da usuária foi FUNDIR: subiu de nível → `LevelUpCelebration` com o
-  ganho embutido (prop `tools`); só ganhou gaveta → `tools-celebration.tsx` (o caso comum, 7 de cada 8
+  ganho embutido (prop `tools`); só ganhou gaveta → `FestaDaFerramenta` (`moldura/festas.tsx`, o caso comum, 7 de cada 8
   cursos). Detecção PURA em `lib/tools-gain.ts` (`diffDrawerSnapshots`/`toolsGainHeadline`), comemorando
   gaveta NOVA **e** gaveta que CRESCEU (sem a 2ª, curso que só aprofunda passaria em silêncio).
   ⚠️ Duas chaves de localStorage por PERFIL — `sz:kids:level:<id>` (a de sempre) e `sz:kids:tools:<id>`
@@ -5188,29 +5188,41 @@ mudam. `perfil/{conquistas,dias,do-meu-jeito}` e `criar/acervo` só existem no E
 - Prova: `node tests/explorador-espaco-browser.mjs [--fotos] [--so=quarto,liga]`. As peças 3D viram
   cubos ali; o desenho real se confere na staging.
 
-## Entrada, festas, tempo de uso e estados (24/12/2026)
+## Entrada, festas, avisos, baú e ajuda (25/12/2026)
 
 **A entrada vale para todas as faixas** (ainda não se sabe quem é): `components/kids/entrada/`
 (`PortaDoKids`, `CasasDoCodigo`, `TecladoDoNumero`, `AjudaParaEntrar`). `MolduraDaEntrada` põe a porta
 em `/login/aluno` e `/ajuda/entrar`; o resto do `(auth)` segue no `AuthSplitShell`. O campo do código e
 o do número são inputs de verdade, transparentes, por cima das casas. Número recusado e excesso de
-tentativas param a tela (`pinRefused`); erro de conexão nunca marca o campo.
+tentativas param a tela (`pinRefused`); erro de conexão nunca marca o campo. Prova:
+`node tests/entrada-browser.mjs [--fotos]`.
 
-**Só no Explorador:**
-- `explorador/momentos.tsx`: as festas. `CelebrationWatcher` (prop `explorador`) escolhe entre elas e as
-  das outras faixas; a festa da faixa nova olha a faixa que CHEGOU. No aniversário, os parabéns vêm
-  antes. Fechar nunca perde o prêmio, que já está na conta.
-- Fim da aula: o "Continuar" passa pelas conquistas novas e, quando o curso chega a 100% agora e sem
-  publicação pendente, pela festa do curso (`DepoisDaAula` em `explorador-aula.tsx`); só então navega.
-- `explorador/tempo.tsx`: o aviso no canto e "O tempo de hoje acabou." com a etapa de amanhã. O
-  "Tchau" só vai para `/perfis`: não encerra a sessão, porque a aula ainda pode estar guardando.
-- `explorador/estados.tsx` e `esqueleto.tsx`: a página chegando, "Está demorando", a que não abriu (com o
-  nome da parte, `nomeDaParte`), a que não existe, a versão nova (`ehPaginaAntiga`), sem internet e a
-  troca de criança (`DocumentSessionBoundary janela`). Parte nova do menu pede uma linha em `PARTES`.
-- `(app)/not-found.tsx` mantém o menu ao lado em TODAS as faixas; o `not-found.tsx` da raiz fica para os
-  endereços fora dele.
+**Todo o resto é uma peça só para as sete faixas**, em `components/kids/moldura/`. A faixa vem de
+`useFaixa()` (a da aula vence a da plataforma) e o tamanho, da régua; `useJovem()` é do Arquiteto em
+diante. Texto que muda de faixa fica dentro da peça, nunca numa cópia dela.
+
+- `festas.tsx`: faixa nova, aniversário, trilha, desafio, ferramenta, curso e conquista (`Festa` do
+  design system). O `CelebrationWatcher` escolhe qual abre. Fechar nunca perde o prêmio, que já está na
+  conta. O que a criança ganhou sai de `ganhosDoPremio`.
+- `festas-depois-da-aula.tsx`: o "Continuar" do fim da aula passa pelas conquistas novas e, quando o
+  curso chega a 100% agora e sem publicação pendente, pela festa do curso; só então navega.
+- `janelas-do-bau.tsx`: fechado (com o que falta), pronto (Faísca), abrindo, aberto e não abriu. O
+  pedido ao servidor é do `useAbrirBau` (`band-tracks/`), o mesmo na trilha e no curso. O servidor paga
+  cada baú uma vez: tentar de novo é seguro.
+- `ajuda-da-aula.tsx`: figuras na Faísca, quatro respostas no Explorador, a pergunta escrita do
+  Construtor em diante. O envio é o do `LessonHelpFormView` do member-shell (`renderHelpForm`).
+- `tempo.tsx` (com `usage-guard.tsx`): o aviso e "O tempo de hoje acabou". O botão só vai para
+  `/perfis`: não encerra a sessão, porque a aula ainda pode estar guardando.
+- `estados-do-app.tsx`: a página que não abriu (com o nome da parte), a que não existe, a versão nova
+  (`ehPaginaAntiga`) e sem internet. Parte nova do menu pede uma linha em `PARTES`.
+- `janelas-da-sessao.tsx`: entrar de novo (401) e outro perfil na aba (409). O motivo vem no
+  `sz:session-changed` do member-shell.
+- `novidades.tsx`: o que mudou desde a última visita.
+- `(app)/not-found.tsx` mantém o menu ao lado; o `not-found.tsx` da raiz fica para os endereços fora
+  dele. O esqueleto da página chegando ainda é só do Explorador (`explorador/esqueleto.tsx`).
 - O Ouvir daqui só lê frase da plataforma, nunca nome de criança.
-- Prova: `node tests/explorador-momentos-browser.mjs [--fotos]`.
+- Prova: `node tests/avisos-browser.mjs` (sete faixas, três larguras, fotos em
+  `.cache/fase1-familias/avisos`). Só algumas: `FAIXA=faisca TELA=curso,bau-aberto`.
 
 ## Mural, Clube e Recados do Explorador (24/12/2026)
 

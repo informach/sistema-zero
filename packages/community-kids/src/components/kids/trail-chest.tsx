@@ -1,18 +1,14 @@
 'use client'
 
-import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
-
 import type { ModuleChestView } from '@sistemazero/member-shell/lib/types'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { toast } from 'sonner'
 import { cn } from '@/lib/cn'
+import { useAbrirBau } from './band-tracks/use-abrir-bau'
 import { ChestAnimation } from './chest-animation'
 import { ChestClosedFallback, ChestIcon } from './chest-icon'
-import { ChestReward } from './chest-reward'
+import { BauAberto, BauAbrindo, BauNaoAbriu, type PremioDoBau } from './moldura/janelas-do-bau'
 import { useReducedMotion } from './room/use-reduced-motion'
-
-type ChestClaim = { xpAwarded?: number; coinsAwarded?: number }
 
 /**
  * O baú do fim da unidade, agora CLICÁVEL.
@@ -41,11 +37,11 @@ export function TrailChest({
 }) {
   const router = useRouter()
   const reducedMotion = useReducedMotion()
-  const [estado, setEstado] = useState<'parado' | 'solicitando' | 'abrindo'>('parado')
-  const [premio, setPremio] = useState<{ xp: number; coins: number } | null>(null)
+  const [abrindo, setAbrindo] = useState(false)
+  const [premio, setPremio] = useState<PremioDoBau | null>(null)
   const [abertoAgora, setAbertoAgora] = useState(false)
   const [animationReady, setAnimationReady] = useState(false)
-  const pendingClaim = useRef<ChestClaim | null>(null)
+  const pendingClaim = useRef<PremioDoBau | null>(null)
   // O botão de acionar o baú some ao abrir. Este contêiner sobrevive à troca de
   // estado e recebe o foco de volta quando a criança fecha o prêmio.
   const raiz = useRef<HTMLDivElement>(null)
@@ -53,28 +49,41 @@ export function TrailChest({
 
   /** Conclusão idempotente, compartilhada pelo player e pela imagem de reserva. */
   const concluirAbertura = useCallback(() => {
-    const body = pendingClaim.current
-    if (!body) return
+    const recebido = pendingClaim.current
+    if (!recebido) return
     pendingClaim.current = null
-    setEstado('parado')
+    setAbrindo(false)
     setAbertoAgora(true)
     setAnimationReady(false)
-    // `xpAwarded: 0` = outra aba já abriu este baú. Fica aberto, sem festa: a
-    // criança não ganhou nada AGORA e a festa mentiria.
-    if ((body.xpAwarded ?? 0) > 0 || (body.coinsAwarded ?? 0) > 0) {
-      setPremio({ xp: body.xpAwarded ?? 0, coins: body.coinsAwarded ?? 0 })
-    }
+    // Zero = outra aba já abriu este baú. Fica aberto, sem festa: a criança não ganhou nada AGORA e
+    // a festa mentiria.
+    if (recebido.xp > 0 || recebido.coins > 0) setPremio(recebido)
     // O XP muda foguinho, nível e ranking no topo: re-sincroniza sem F5.
     router.refresh()
   }, [router])
 
+  const bau = useAbrirBau(
+    `/api/members/courses/${encodeURIComponent(courseSlug)}/units/${encodeURIComponent(moduleId)}/chest/claim`,
+    (recebido) => {
+      pendingClaim.current = recebido
+      // Movimento reduzido não é tela quebrada esperando animationend que nunca virá. O sucesso
+      // visual é o próprio primeiro quadro aberto do SVG.
+      if (reducedMotion) concluirAbertura()
+      // A arte pré-carregada abre pela máquina dela; se ela não chegou a tempo, o SVG existente
+      // anima e avisa no `animationend`, sem chute de milissegundos.
+      else setAbrindo(true)
+    },
+  )
+  const pedindo = bau.estado === 'pedindo' || bau.estado === 'demorando'
+  const parado = !pedindo && !abrindo
+
   useEffect(() => {
-    if (estado === 'abrindo' && reducedMotion) concluirAbertura()
-  }, [estado, reducedMotion, concluirAbertura])
+    if (abrindo && reducedMotion) concluirAbertura()
+  }, [abrindo, reducedMotion, concluirAbertura])
 
   const animationFailed = useCallback(() => {
     setAnimationReady(false)
-    // Se o claim já foi confirmado, `estado === 'abrindo'` faz o SVG assumir a
+    // Se o claim já foi confirmado, `abrindo` faz o SVG assumir a
     // transição e concluir no próprio animationend. A falha não pula a reação.
   }, [])
 
@@ -83,48 +92,10 @@ export function TrailChest({
     raiz.current?.focus()
   }
 
-  async function abrir() {
-    if (estado !== 'parado' || aberto) return
-    setEstado('solicitando')
-    try {
-      const res = await fetch(
-        `/api/members/courses/${encodeURIComponent(courseSlug)}/units/${encodeURIComponent(moduleId)}/chest/claim`,
-        { method: 'POST' },
-      )
-      if (!res.ok) {
-        toast.error('Não consegui abrir o baú agora. Tente de novo!')
-        setEstado('parado')
-        return
-      }
-      const body = (await res.json().catch(() => null)) as ChestClaim | null
-      if (body === null) {
-        // 200 com corpo ilegível: não dá para dizer que ela ganhou nada, e abrir o
-        // baú em silêncio seria mentira. Volta ao estado clicável com recado.
-        toast.error('Não consegui abrir o baú agora. Tente de novo!')
-        setEstado('parado')
-        return
-      }
-      pendingClaim.current = body
-      // Movimento reduzido não é tela quebrada esperando animationend que nunca
-      // virá. O sucesso visual é o próprio primeiro quadro aberto do SVG.
-      if (reducedMotion) {
-        concluirAbertura()
-        return
-      }
-      // A arte pré-carregada abre pela máquina dela; se ele não chegou a tempo, o SVG
-      // existente anima e avisa no `animationend`, sem chute de milissegundos.
-      setEstado('abrindo')
-    } catch {
-      toast.error('Não consegui abrir o baú agora. Tente de novo!')
-      setEstado('parado')
-    }
-  }
-
   const posicao = {
     left: `calc(50% + ${offset} * var(--trail-step))`,
   }
   const legenda = aberto ? 'Baú aberto!' : chest?.unlocked ? 'Abrir baú' : 'Baú do módulo'
-  const abrindo = estado === 'abrindo'
   const svgAbrindo = abrindo && !animationReady
   const bloqueado = !chest?.unlocked && !aberto
   const podeAbrir = Boolean(chest?.unlocked) && !aberto
@@ -161,8 +132,8 @@ export function TrailChest({
         {podeAbrir ? (
           <button
             type="button"
-            onClick={() => void abrir()}
-            disabled={estado !== 'parado'}
+            onClick={() => void bau.abrir()}
+            disabled={!parado}
             aria-label={`Abrir o baú do Módulo ${unitNumber} e ganhar ${chest?.xp ?? 0} XP`}
             className="kids-chest-hit-area absolute top-0 left-1/2 z-10 size-(--trail-node) -translate-x-1/2 cursor-pointer rounded-full border-0 bg-transparent p-0 disabled:cursor-wait"
           />
@@ -184,7 +155,7 @@ export function TrailChest({
             className={cn(
               'kids-chest-artwork',
               animationReady && 'opacity-0',
-              estado === 'parado' && !animationReady && 'kid-float',
+              parado && !animationReady && 'kid-float',
             )}
           >
             {aberto ? (
@@ -213,12 +184,17 @@ export function TrailChest({
         </span>
       </div>
       {premio ? (
-        <ChestReward
-          unitNumber={unitNumber}
-          xp={premio.xp}
-          coins={premio.coins}
-          onClose={devolverFoco}
+        <BauAberto
+          premio={premio}
+          de="modulo"
+          nome={`Módulo ${unitNumber}`}
+          terminou={`Você terminou o Módulo ${unitNumber}.`}
+          onFechar={devolverFoco}
         />
+      ) : bau.estado === 'demorando' ? (
+        <BauAbrindo />
+      ) : bau.estado === 'falhou' ? (
+        <BauNaoAbriu onTentar={() => void bau.abrir()} onFechar={bau.esquecerFalha} />
       ) : null}
     </>
   )

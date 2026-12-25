@@ -29,6 +29,8 @@ export interface PropsDaJanela {
   alerta?: boolean
   /** Enquanto grava, a janela não fecha. */
   presa?: boolean
+  /** Um caminho só, sem o X: a versão nova, outra pessoa entrou, o prêmio que se confirma. */
+  semX?: boolean
   className?: string
   children?: ReactNode
 }
@@ -51,6 +53,7 @@ export function Janela({
   aEsquerda = largura !== 'comum',
   alerta = false,
   presa = false,
+  semX = false,
   className,
   children,
 }: PropsDaJanela) {
@@ -72,7 +75,7 @@ export function Janela({
       }}
       className={clsx('kz-janela', largura !== 'comum' && `kz-janela--${largura}`, className)}
     >
-      <Fechar className="kz-janela__fechar" onClick={fechar} disabled={presa} />
+      {semX ? null : <Fechar className="kz-janela__fechar" onClick={fechar} disabled={presa} />}
       <div
         role={alerta ? 'alert' : undefined}
         className="kz-janela__miolo"

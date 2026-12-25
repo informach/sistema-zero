@@ -11,7 +11,6 @@ import { SearchParamsContext } from 'next/dist/shared/lib/hooks-client-context.s
 import type { ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import CursoIndisponivel from '../../src/app/(app)/cursos/[slug]/not-found'
-import { AjudaDaAula } from '../../src/components/kids/explorador/ajuda-da-aula'
 import {
   CursoDoExplorador,
   JogoNoMural,
@@ -332,30 +331,7 @@ const cursoAberto = {
 const semCursos = new Map<string, string>()
 const LOOK = { kind: 'faixa', visual: 'explorador' } as const
 
-const ajuda = {
-  text: '',
-  setText() {},
-  markSpoken() {},
-  send() {},
-  close() {},
-  sending: false,
-  failed: false,
-  result: null,
-  part: 2,
-  parts: 3,
-  voice: false,
-  viewerId: VIEWER,
-  context: 'O placar sobe e desce',
-}
-
 const TELAS: Record<string, () => ReactNode> = {
-  ajuda: () => <AjudaDaAula form={ajuda} curso="Guarda-estrelas" />,
-  'ajuda-enviada': () => (
-    <AjudaDaAula
-      form={{ ...ajuda, result: { pending: false, href: '/recados/1' } }}
-      curso="Guarda-estrelas"
-    />
-  ),
   trancada: () => (
     <AulaTrancadaDoExplorador
       courseHref="/cursos/x"

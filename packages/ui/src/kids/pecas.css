@@ -841,11 +841,20 @@
     padding-inline: calc(var(--fx-toque) + 4px);
     text-wrap: balance;
   }
+  /* Com a figura em cima, o X já não está na linha do título. */
+  .kz-janela__miolo > * + .kz-janela__titulo {
+    padding-inline: 0;
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-janela__figura[data-zappy]
+    + .kz-janela__titulo {
+    padding-inline: calc(var(--fx-toque) + 4px);
+  }
   .kz-janela__miolo[data-alinhado="esquerda"] .kz-janela__titulo {
     padding-inline: 0 calc(var(--fx-toque) + 8px);
   }
   .kz-janela__frase {
-    max-width: 44ch;
+    max-width: 56ch;
     margin: 0;
     color: var(--sz-ink-muted);
     text-wrap: balance;
@@ -867,6 +876,10 @@
   :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
     .kz-janela__figura[data-zappy] {
     display: none;
+  }
+  /* O selo que diz o que é a janela, antes da figura e do título. */
+  .kz-janela__antes {
+    order: -1;
   }
   @media (width < 40rem) {
     .kz-janela {
@@ -909,6 +922,18 @@
   .kz-recado .kz-acoes {
     justify-content: flex-start;
     margin-top: 0.3em;
+  }
+  .kz-recado--pagina {
+    min-height: min(60dvh, 25rem);
+  }
+  .kz-recado--pagina .kz-figura {
+    --kz-vezes: 3;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--kz-cor) 15%, #fff);
+  }
+  .kz-recado--pagina .kz-figura > * {
+    width: 70%;
+    height: 70%;
   }
   [data-band="faisca"] .kz-recado {
     flex-direction: column;
@@ -1292,8 +1317,9 @@
     text-align: center;
   }
   .kz-festa__miolo > p {
-    max-width: 40ch;
+    max-width: 44ch;
     margin: 0;
+    text-wrap: balance;
   }
   .kz-festa .kz-figura {
     --kz-vezes: 2.2;
@@ -1351,6 +1377,139 @@
     .kz-festa
     .kz-titulo {
     font-size: var(--fx-titulo);
+  }
+
+  /* Aberta por cima da tela. */
+  .kz-festa-aberta {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    border: 0;
+    background: none;
+    color: inherit;
+  }
+  .kz-festa-aberta::backdrop {
+    background: none;
+  }
+  .kz-festa__fechar {
+    position: absolute;
+    top: calc(var(--fx-vao) * 1);
+    right: calc(var(--fx-vao) * 1);
+    z-index: 1;
+  }
+  @media (width < 40rem) {
+    .kz-festa {
+      padding: 5.75rem 1.125rem 2rem;
+    }
+    .kz-festa .kz-acoes {
+      width: 100%;
+      flex-direction: column;
+    }
+    .kz-festa .kz-acoes > .kz-botao {
+      width: 100%;
+    }
+  }
+
+  /* ── O que ganhou ── */
+  .kz-ganhos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-ganhos > li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    min-height: var(--fx-ouvir);
+    padding: 0 1.1em;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--sz-ink);
+    font-weight: 900;
+    font-size: var(--fx-letra);
+    line-height: 1.15;
+  }
+  .kz-janela .kz-ganhos > li,
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"]) .kz-ganhos > li {
+    background: var(--sz-ground-alt);
+  }
+  /* Na pílula o ícone vai solto, na cor da letra; no quadro, no ladrilho. */
+  .kz-ganhos .kz-ladrilho {
+    --kz-lado: 1.35em;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+  }
+  .kz-ganhos .kz-ladrilho > svg {
+    width: 100%;
+    height: 100%;
+  }
+  .kz-ganhos__figura {
+    display: grid;
+    flex: none;
+    width: 1.5em;
+    height: 1.5em;
+  }
+  .kz-ganhos__figura > * {
+    width: 100%;
+    height: 100%;
+  }
+  .kz-ganhos__figura + .kz-ladrilho,
+  .kz-ganhos .kz-apoio {
+    display: none;
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-ganhos--quadros {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: calc(var(--fx-vao) * 0.6);
+    width: 100%;
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-ganhos--quadros
+    > li {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3em;
+    padding: calc(var(--fx-vao) * 0.6) 8px;
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+    font-size: var(--fx-cartao);
+    text-align: center;
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-ganhos--quadros
+    .kz-ladrilho {
+    --kz-lado: var(--fx-ladrilho);
+    display: grid;
+    background: var(--kz-cor);
+    color: var(--kz-tinta);
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-ganhos--quadros
+    .kz-ladrilho
+    > svg {
+    width: 56%;
+    height: 56%;
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-ganhos--quadros
+    .kz-ganhos__figura {
+    display: none;
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-ganhos--quadros
+    .kz-apoio {
+    display: block;
   }
 
   /* ── Chamar um adulto ── */

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
 import type { LearnerTrackView } from '@sistemazero/core/band-tracks'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 
 /** Marco B (B5): as unidades da trilha e o baú no fim de cada uma. */
 // ⚠️ Espalhe o módulo inteiro e NÃO restaure no fim (bun:test não isola mocks por arquivo).
@@ -16,13 +16,16 @@ mock.module('next/navigation', () => ({
   }),
 }))
 
-const { TrackChest, TrackChestList, chestLabels, chestPrizeLine } = await import(
+const { TrackChest, TrackChestList } = await import(
   '../src/components/kids/band-tracks/track-chest'
 )
+const { FaixaDaAula } = await import('../src/components/kids/moldura/faixa')
 const { FaiscaTrilha, ladoDaEtapa, paradasDoCaminho } = await import(
   '../src/components/kids/faisca/faisca-trilha'
 )
 const { unitStartingAt } = await import('../src/lib/band-tracks')
+const { chestLabels, chestPrizeLine, faltaNaUnidade, frasesDoQueFalta, tituloDoQueFalta } =
+  await import('../src/lib/track-chest')
 
 const TRACK = '2f0edb77-053e-4ec2-9f9e-eb9d74a286a3'
 const originalFetch = globalThis.fetch
@@ -58,19 +61,19 @@ const ultima = { ...unidade, unitId: U2, unitTitle: 'Regras de jogo', last: true
 describe('os baús das unidades da trilha', () => {
   test('as palavras de cada estado; o da última também é o da unidade; no Realizador, "Recompensa"', () => {
     expect(chestPrizeLine({ xp: 80, coins: 15 })).toBe('+80 XP e 15 moedas')
-    expect(chestLabels(unidade, { state: 'fechado', xp: 80, coins: 15 }, false)).toEqual({
+    expect(chestLabels({ state: 'fechado', xp: 80, coins: 15 }, false)).toEqual({
       title: 'Baú da unidade',
       line: 'Abre quando a unidade terminar',
     })
-    expect(chestLabels(ultima, { state: 'fechado', xp: 60, coins: 35 }, false)).toEqual({
+    expect(chestLabels({ state: 'fechado', xp: 60, coins: 35 }, false)).toEqual({
       title: 'Baú da unidade',
       line: 'Abre quando a unidade terminar',
     })
-    expect(chestLabels(unidade, { state: 'aberto', xp: 60, coins: 12 }, false)).toEqual({
+    expect(chestLabels({ state: 'aberto', xp: 60, coins: 12 }, false)).toEqual({
       title: 'Baú aberto',
       line: '+60 XP e 12 moedas',
     })
-    expect(chestLabels(unidade, { state: 'pronto', xp: 120, coins: 24 }, true).title).toBe(
+    expect(chestLabels({ state: 'pronto', xp: 120, coins: 24 }, true).title).toBe(
       'Recompensa da unidade',
     )
   })
@@ -84,21 +87,21 @@ describe('os baús das unidades da trilha', () => {
     expect(document.querySelector('[data-chest-state="aberto"]') !== null).toBe(true)
   })
 
-  test('o da última unidade no Realizador: "Trilha concluída", sóbrio', async () => {
+  test('o da última unidade no Realizador: "Trilha concluída", com o que a recompensa inclui', async () => {
     resposta = { xpAwarded: 100, coinsAwarded: 55 }
-    render(<TrackChest target={ultima} chest={{ state: 'pronto', xp: 100, coins: 55 }} sober />)
-    fireEvent.click(screen.getByRole('button', { name: /Abrir/ }))
-    await waitFor(() => expect(screen.getByRole('dialog')).toBeTruthy())
-    expect(screen.getByRole('dialog').getAttribute('aria-label')).toBe('Trilha concluída')
-    expect(screen.getByText('+100')).toBeTruthy()
+    render(
+      <FaixaDaAula band="realizador">
+        <TrackChest target={ultima} chest={{ state: 'pronto', xp: 100, coins: 55 }} />
+      </FaixaDaAula>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: /^Abrir: Recompensa da unidade/ }))
+    expect(await screen.findByRole('dialog', { name: 'Trilha concluída' })).toBeTruthy()
+    expect(screen.getByText('+100 XP')).toBeTruthy()
+    expect(screen.getByText(/Inclui as recompensas dos módulos/)).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Continuar a trilha' })).toBeTruthy()
   })
 
-  test('fechado não tem botão; outra aba já abriu: sem festa', async () => {
-    const { unmount } = render(
-      <TrackChest target={unidade} chest={{ state: 'fechado', xp: 80, coins: 15 }} />,
-    )
-    expect(screen.queryByRole('button') === null).toBe(true)
-    unmount()
+  test('outra aba já abriu: o baú fica aberto, sem festa', async () => {
     resposta = { xpAwarded: 0, coinsAwarded: 0 }
     render(<TrackChest target={unidade} chest={{ state: 'pronto', xp: 80, coins: 15 }} />)
     fireEvent.click(screen.getByRole('button', { name: /Abrir/ }))
@@ -108,7 +111,67 @@ describe('os baús das unidades da trilha', () => {
     expect(screen.queryByRole('dialog') === null).toBe(true)
   })
 
-  test('Faísca: o baú que não abre deixa o recado parado e "Tentar de novo" abre', async () => {
+  const curso = (n: number, done: boolean) => ({
+    kind: 'course' as const,
+    id: `c${n}`,
+    slug: `curso-${n}`,
+    title: `Curso ${n}`,
+    subtitle: null,
+    coverImageUrl: null,
+    ageBand: 'construtor' as const,
+    done,
+    lessons: { done: 0, total: 2 },
+    activity: null,
+  })
+
+  test('o que falta: a conta, o próximo e as palavras', () => {
+    const track = { id: 't', items: [curso(1, true), curso(2, false), curso(3, false)] }
+    const falta = faltaNaUnidade(track, { start: 0, count: 3 })
+    if (!falta) throw new Error('faltava alguma coisa na unidade')
+    expect(falta).toMatchObject({ quantos: 2, soCursos: true, proximo: { titulo: 'Curso 2' } })
+    expect(frasesDoQueFalta(falta)).toEqual(['Faltam 2 cursos.', 'O próximo é “Curso 2”.'])
+    expect(tituloDoQueFalta({ ...falta, quantos: 1 })).toBe('Falta 1 curso para abrir')
+    expect(faltaNaUnidade(track, { start: 0, count: 1 })).toBeNull()
+    expect(frasesDoQueFalta({ quantos: 1, soCursos: false, proximo: null })).toEqual([
+      'Falta 1 etapa.',
+    ])
+  })
+
+  test.each([
+    ['faisca', 'Falta 1 curso para abrir'],
+    ['explorador', 'O baú abre quando a unidade terminar'],
+    ['visionario', 'O baú abre quando a unidade terminar'],
+    ['realizador', 'A recompensa chega ao concluir a unidade'],
+  ] as const)('fechado em %s: o toque conta o que falta e leva até lá', (faixa, titulo) => {
+    const falta = faltaNaUnidade(
+      { id: TRACK, items: [curso(1, true), curso(2, false)] },
+      { start: 0, count: 2 },
+    )
+    render(
+      <FaixaDaAula band={faixa}>
+        <TrackChest
+          target={unidade}
+          chest={{ state: 'fechado', xp: 80, coins: 15 }}
+          falta={falta}
+        />
+      </FaixaDaAula>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Ver o que falta' }))
+    const janela = within(screen.getByRole('dialog', { name: titulo }))
+    expect(janela.getByRole('list', { name: '1 de 2 feitas' })).toBeTruthy()
+    expect(janela.queryByText(/O próximo é “Curso 2”/) === null).toBe(faixa === 'faisca')
+    expect(janela.getByRole('link', { name: 'Continuar o curso' }).getAttribute('href')).toContain(
+      '/cursos/curso-2',
+    )
+    expect(pedidos).toEqual([])
+  })
+
+  test('sem saber o que falta, o baú fechado não vira botão', () => {
+    render(<TrackChest target={unidade} chest={{ state: 'fechado', xp: 80, coins: 15 }} />)
+    expect(screen.queryByRole('button') === null).toBe(true)
+  })
+
+  test('na Faísca a janela pergunta antes; o que não abriu tenta de novo ou chama um adulto', async () => {
     let falhas = 1
     globalThis.fetch = (async (input: RequestInfo | URL) => {
       pedidos.push(String(input))
@@ -118,16 +181,32 @@ describe('os baús das unidades da trilha', () => {
       }
       return Response.json(resposta)
     }) as unknown as typeof fetch
-    render(<TrackChest target={unidade} chest={{ state: 'pronto', xp: 80, coins: 15 }} faisca />)
-    fireEvent.click(screen.getByRole('button', { name: /Abrir/ }))
-    await screen.findByText('O baú não abriu')
-    const recado = document.querySelector('[data-bau-nao-abriu]')
-    expect(recado?.getAttribute('role')).toBe('alert')
-    expect(screen.getByText('O prêmio continua lá dentro.')).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
-    await waitFor(() => expect(screen.getByRole('dialog')).toBeTruthy())
+    render(
+      <FaixaDaAula band="faisca">
+        <TrackChest target={unidade} chest={{ state: 'pronto', xp: 80, coins: 15 }} />
+      </FaixaDaAula>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: /^Abrir/ }))
+    expect(screen.getByRole('dialog', { name: 'O baú é seu!' })).toBeTruthy()
+    expect(pedidos).toEqual([])
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir o baú' }))
+    const falhou = within(await screen.findByRole('dialog', { name: 'O baú não abriu' }))
+    expect(falhou.getByText('O prêmio continua lá dentro.')).toBeTruthy()
+    expect(falhou.getByRole('button', { name: 'Chamar um adulto' })).toBeTruthy()
+    fireEvent.click(falhou.getByRole('button', { name: 'Tentar de novo' }))
+    expect(await screen.findByRole('dialog', { name: 'Olha o que tinha aqui!' })).toBeTruthy()
     expect(pedidos).toHaveLength(2)
-    expect(document.querySelector('[data-bau-nao-abriu]') === null).toBe(true)
+  })
+
+  test('só mostra "Abrindo o baú" quando a resposta demora', async () => {
+    const espera = Promise.withResolvers<Response>()
+    globalThis.fetch = (() => espera.promise) as unknown as typeof fetch
+    render(<TrackChest target={unidade} chest={{ state: 'pronto', xp: 80, coins: 15 }} />)
+    fireEvent.click(screen.getByRole('button', { name: /Abrir/ }))
+    expect(screen.queryByRole('dialog') === null).toBe(true)
+    expect(await screen.findByRole('dialog', { name: 'Abrindo o baú' })).toBeTruthy()
+    espera.resolve(Response.json(resposta))
+    expect(await screen.findByRole('dialog', { name: 'Baú aberto!' })).toBeTruthy()
   })
 
   test('o caminho por unidade: o título, as etapas e o baú no fim de cada uma', async () => {

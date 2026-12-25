@@ -88,12 +88,17 @@ export function Festa({
   figura,
   ouvir,
   ...resto
-}: SemVoz<ComponentProps<typeof FestaBase>, 'figura'> & {
+}: SemVoz<ComponentProps<typeof FestaBase>, 'figura' | 'figuraEhZappy'> & {
   pose?: ZappyExpression
   figura?: ReactNode
 }) {
   return (
-    <FestaBase {...resto} figura={figura ?? <Zappy pose={pose} />} ouvir={<Voz frases={ouvir} />} />
+    <FestaBase
+      {...resto}
+      figura={figura ?? <Zappy pose={pose} />}
+      figuraEhZappy={!figura}
+      ouvir={<Voz frases={ouvir} />}
+    />
   )
 }
 

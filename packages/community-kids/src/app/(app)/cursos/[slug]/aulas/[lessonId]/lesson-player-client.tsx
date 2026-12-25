@@ -47,7 +47,6 @@ import {
   chaveDaPrevisao,
 } from '@/components/kids/construtor/construtor-aula'
 import type { RatingViewer } from '@/components/kids/course-rating-flow'
-import { AjudaDaAula } from '@/components/kids/explorador/ajuda-da-aula'
 import {
   ExploradorAulaConcluida,
   ExploradorAulaTopo,
@@ -74,7 +73,9 @@ import { LessonActionEvidence } from '@/components/kids/lesson-action-evidence'
 import { LessonCelebration } from '@/components/kids/lesson-celebration'
 import { useLessonCompletionRefresh } from '@/components/kids/lesson-completion-refresh'
 import { KidsMascotAnimated, prefetchZappyAnimation } from '@/components/kids/mascot-animated'
+import { AjudaDaAula } from '@/components/kids/moldura/ajuda-da-aula'
 import { FaixaDaAula } from '@/components/kids/moldura/faixa'
+import type { DepoisDaAula } from '@/components/kids/moldura/festas-depois-da-aula'
 import { useRegistrosDaAula } from '@/components/kids/texto-da-crianca'
 import { apiGet, apiSend } from '@/lib/api'
 import { bandTheme, bandVisual, jeitoDeProjeto, jeitoPequeno } from '@/lib/band-visual'
@@ -407,15 +408,14 @@ function ResumedLessonPlayer({
       shareWalls: SHARE_WALLS,
       // P1-14: a ajuda da criança passa pelo roteamento.
       helpRouting: true,
-      // O Explorador pede ajuda pelo botão amarelo do alto, numa janela com respostas de tocar.
-      ...(explorador
-        ? {
-            helpOpener,
-            renderHelpForm: (form: LessonHelpFormView) => (
-              <AjudaDaAula form={form} curso={course.title} />
-            ),
-          }
-        : {}),
+      renderHelpForm: (form: LessonHelpFormView) => (
+        <AjudaDaAula
+          form={form}
+          temBlocos={lesson.blocks.some((bloco) => bloco.kind === 'studio')}
+        />
+      ),
+      // No Explorador quem abre a ajuda é o botão amarelo do alto.
+      ...(explorador ? { helpOpener } : {}),
       initialPositionSeconds: lesson.positionSeconds,
       learningProgress: learning.progress,
       onLearningProgress: learning.onProgress,
@@ -535,6 +535,33 @@ function ResumedLessonPlayer({
     completed: lesson.completed,
     nextLessonLocked,
   })
+
+  // O que vem entre o "Continuar" e o próximo lugar. A Faísca tem o fim de aula dela.
+  const depois: DepoisDaAula | null = celebration
+    ? {
+        // Só as que têm apresentação; a de dias seguidos some quando os pais a esconderam. Do
+        // Inventor em diante as conquistas novas ficam no perfil, sem janela.
+        conquistas:
+          explorador || visual === 'construtor'
+            ? (celebration.gamification?.badgesUnlocked ?? [])
+                .map((badge) => badge.slug)
+                .filter(
+                  (slug) => badgeInfo(slug) !== null && !(streakHidden && isStreakBadge(slug)),
+                )
+            : [],
+        curso:
+          celebration.progressAfter.percent === 100 &&
+          celebration.progress.percent < 100 &&
+          !celebration.publicationPending
+            ? {
+                titulo: course.title,
+                entrega: course.deliverable ?? null,
+                capa: course.coverImageUrl,
+                certificado: course.hasCertificate === true,
+              }
+            : null,
+      }
+    : null
 
   return (
     <LessonPlayerProvider value={playerContext}>
@@ -719,6 +746,7 @@ function ResumedLessonPlayer({
 
         {celebration && arquiteto ? (
           <ArquitetoAulaConcluida
+            depois={depois}
             aula={lesson.title}
             curso={course.title}
             ganhos={celebration.gamification}
@@ -739,30 +767,7 @@ function ResumedLessonPlayer({
         ) : celebration && (explorador || construtor) ? (
           <ExploradorAulaConcluida
             ouvir={explorador}
-            depois={
-              explorador
-                ? {
-                    // Só as que têm apresentação; a de dias seguidos some quando os pais a esconderam.
-                    conquistas: (celebration.gamification?.badgesUnlocked ?? [])
-                      .map((badge) => badge.slug)
-                      .filter(
-                        (slug) =>
-                          badgeInfo(slug) !== null && !(streakHidden && isStreakBadge(slug)),
-                      ),
-                    curso:
-                      celebration.progressAfter.percent === 100 &&
-                      celebration.progress.percent < 100 &&
-                      !celebration.publicationPending
-                        ? {
-                            titulo: course.title,
-                            entrega: course.deliverable ?? null,
-                            capa: course.coverImageUrl,
-                            certificado: course.hasCertificate === true,
-                          }
-                        : null,
-                  }
-                : null
-            }
+            depois={depois}
             ganhos={celebration.gamification}
             jogo={celebration.jogo}
             casos={construtor && ultimaCumprida ? casosQueBatem(ultimaCumprida) : null}

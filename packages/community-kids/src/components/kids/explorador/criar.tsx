@@ -1,6 +1,7 @@
 'use client'
 
 import type { CreativeToolId } from '@sistemazero/core/journey'
+import { Botao, Janela } from '@sistemazero/member-shell/components/kids'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { quandoMexeu } from '@sistemazero/ui/creator-gallery-band-explorador'
 import { nomeDaSugestao } from '@sistemazero/ui/creator-gallery-band-nomes'
@@ -28,7 +29,6 @@ import { corDa, type FaiscaParte } from '../faisca/faisca-parts'
 import { KidsMascot } from '../mascot'
 import { ChamarAdulto } from '../moldura/chamar-adulto'
 import { ToolArt } from '../tool-art'
-import { JanelaDoExplorador } from './janela'
 import { ExploradorSecao, ExploradorTopo, Ladrilho, OuvirRedondo } from './pagina'
 
 /**
@@ -271,44 +271,33 @@ function EscolhaFechada({ id, estado }: EscolhaDoCriar) {
 /** "⋯" de uma criação: abrir, ouvir o nome e o caminho da galeria, onde se cuida dela. */
 function OpcoesDaCriacao({ criacao, onClose }: { criacao: HomeCreation; onClose: () => void }) {
   const tool = criacao.tool ?? 'estudio-completo'
-  const { onde, href, parte } = EXPLORADOR_ESCOLHA[tool]
+  const { onde, href } = EXPLORADOR_ESCOLHA[tool]
   const nome = nomeDaCriacao(criacao)
   const dica = `Para mudar o nome, copiar ou tirar, abra a galeria ${onde}.`
   return (
-    <JanelaDoExplorador
+    <Janela
       titulo={nome}
-      texto={dica}
+      frase={dica}
       ouvir={[dica]}
-      arte={
-        <span className="block h-24 w-32 overflow-hidden rounded-2xl">
+      figura={
+        <span className="block aspect-[4/3] w-44 overflow-hidden rounded-2xl">
           <Figura criacao={criacao} />
         </span>
       }
-      onClose={onClose}
+      onFechar={onClose}
       acoes={
         <>
-          <Link
-            href={criacao.href}
-            prefetch={false}
-            className="fx-botao fx-botao--ex flex-1 justify-center"
-            style={corDa(parte)}
-          >
-            <Play className="size-6" fill="currentColor" aria-hidden />
-            Abrir
-          </Link>
-          <Link
-            href={href}
-            prefetch={false}
-            className="fx-botao fx-botao--ex fx-botao--branco flex-1 justify-center"
-          >
-            <FolderOpen className="size-6" strokeWidth={2.4} aria-hidden />
+          <Botao como={Link} papel="seguir" href={criacao.href} prefetch={false}>
+            Continuar
+          </Botao>
+          <Botao como={Link} papel="outro" icone={FolderOpen} href={href} prefetch={false}>
             Ver {onde}
-          </Link>
+          </Botao>
         </>
       }
     >
       <ZappyOuvirButton textos={[nome]} textoLivre rotulo="Ouvir o nome" />
-    </JanelaDoExplorador>
+    </Janela>
   )
 }
 

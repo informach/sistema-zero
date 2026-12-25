@@ -2,6 +2,7 @@
 
 import type { SectionProgressView } from '@sistemazero/core/learning'
 import type { LessonLearnerNote } from '@sistemazero/core/learning/lesson-learner-notes'
+import { type CorDeFuncao, Escolhas } from '@sistemazero/member-shell/components/kids'
 import type {
   LessonGame,
   ProjectCheckOutcome,
@@ -31,13 +32,12 @@ import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { cn } from '@/lib/cn'
 import type { GamificationDelta } from '@/lib/types'
 import { DesenhoNoFim } from '../desenho-da-crianca'
-import { corDa, type FaiscaParte } from '../faisca/faisca-parts'
+import { corDa } from '../faisca/faisca-parts'
 import { KidsMascot } from '../mascot'
+import { type DepoisDaAula, useFestasDepoisDaAula } from '../moldura/festas-depois-da-aula'
 import { RecadoDoTexto, TEXTO_DA_CRIANCA_MAX, useTextoDaCrianca } from '../texto-da-crianca'
 import { ConviteVerMeuJogo, FaltaMostrarNoMural } from '../ver-meu-jogo'
 import type { ParteDaAula } from './explorador-parts'
-import { EscolhasComFigura } from './janela'
-import { ConquistaDoExplorador, CursoFeitoDoExplorador } from './momentos'
 
 /**
  * A barra de cima da aula do Explorador (proposta visual de 11/12/2026, pranchas P5 a P7): o X que
@@ -291,13 +291,20 @@ function Ladrilho({
  * As frases prontas do "Conte o que você mudou" (prancha P7): curtas, para 7–8 anos, e servem a
  * qualquer aula. Desde 24/12/2026 cada uma tem uma figura.
  */
-const FRASES: readonly { id: string; texto: string; icone: LucideIcon; cor: FaiscaParte }[] = [
-  { id: 'Troquei um bloco', texto: 'Troquei um bloco', icone: Blocks, cor: 'criar' },
-  { id: 'Mudei o número', texto: 'Mudei o número', icone: Hand, cor: 'inicio' },
-  { id: 'Aconteceu outra coisa', texto: 'Aconteceu outra coisa', icone: Eye, cor: 'aprender' },
-  { id: 'Errei e descobri', texto: 'Errei e descobri', icone: Lightbulb, cor: 'ajuda' },
-]
-export const FRASES_DO_EXPLORADOR = FRASES.map((frase) => frase.texto)
+export const FRASES_DO_EXPLORADOR = [
+  'Troquei um bloco',
+  'Mudei o número',
+  'Aconteceu outra coisa',
+  'Errei e descobri',
+] as const
+const FIGURAS: Readonly<
+  Record<(typeof FRASES_DO_EXPLORADOR)[number], { icone: LucideIcon; cor: CorDeFuncao }>
+> = {
+  'Troquei um bloco': { icone: Blocks, cor: 'roxo' },
+  'Mudei o número': { icone: Hand, cor: 'azul' },
+  'Aconteceu outra coisa': { icone: Eye, cor: 'verde' },
+  'Errei e descobri': { icone: Lightbulb, cor: 'amarelo' },
+}
 
 /**
  * O "Conte o que você mudou" do fim da aula do Explorador (pranchas P7 e AulaFim): a reflexão da
@@ -340,9 +347,13 @@ export function ExploradorConte({
         </label>
         <ZappyOuvirButton compacto textos={['Conte o que você mudou.', ...FRASES_DO_EXPLORADOR]} />
       </div>
-      <EscolhasComFigura
+      <Escolhas<string>
         rotulo="Escolha uma frase"
-        opcoes={FRASES}
+        opcoes={FRASES_DO_EXPLORADOR.map((frase) => ({
+          id: frase,
+          texto: frase,
+          figura: FIGURAS[frase],
+        }))}
         escolhidas={[contado.texto]}
         onEscolher={contado.mudar}
       />
@@ -398,46 +409,6 @@ export function ExploradorConte({
   )
 }
 
-export interface DepoisDaAula {
-  /** Os slugs das conquistas que a aula destravou. */
-  conquistas: readonly string[]
-  /** A última aula do curso. */
-  curso: {
-    titulo: string
-    entrega: string | null
-    capa: string | null
-    certificado: boolean
-  } | null
-}
-
-/** Uma de cada vez: as conquistas, a festa do curso e, no fim, o destino do "Continuar". */
-function FestasDepoisDaAula({
-  depois: { conquistas, curso },
-  destino,
-  onFechar,
-}: {
-  depois: DepoisDaAula
-  destino: string
-  onFechar: () => void
-}) {
-  const router = useRouter()
-  const [vez, setVez] = useState(0)
-  const conquista = conquistas[vez]
-  if (conquista)
-    return (
-      <ConquistaDoExplorador
-        key={conquista}
-        slug={conquista}
-        onClose={() => {
-          if (vez + 1 < conquistas.length || curso) return setVez(vez + 1)
-          router.push(destino)
-          onFechar()
-        }}
-      />
-    )
-  return curso ? <CursoFeitoDoExplorador {...curso} onClose={onFechar} /> : null
-}
-
 /**
  * O fim da aula do Explorador (proposta visual de 11/12/2026, prancha P7): o Zappy comemorando, os
  * três ladrilhos (XP, moedas e previsões certas) e o "Conte o que você mudou" (`conte`), antes do
@@ -486,8 +457,7 @@ export function ExploradorAulaConcluida({
   onFechar: () => void
 }) {
   const titulo = useRef<HTMLHeadingElement>(null)
-  const [seguindo, setSeguindo] = useState(false)
-  const temDepois = depois !== null && (depois.conquistas.length > 0 || depois.curso !== null)
+  const { seguir, festas } = useFestasDepoisDaAula(depois, onFechar)
   useEffect(() => {
     titulo.current?.focus()
   }, [])
@@ -587,22 +557,12 @@ export function ExploradorAulaConcluida({
           prefetch={false}
           className={cn('fx-botao fx-botao--g fx-botao--ex')}
           style={corDa('aprender')}
-          onClick={(event) => {
-            if (!temDepois) return onFechar()
-            event.preventDefault()
-            setSeguindo(true)
-          }}
+          onClick={seguir}
         >
           Continuar
         </Link>
       </footer>
-      {seguindo && depois ? (
-        <FestasDepoisDaAula
-          depois={depois}
-          destino={proximaHref ?? cursoHref}
-          onFechar={onFechar}
-        />
-      ) : null}
+      {festas}
     </div>
   )
 }

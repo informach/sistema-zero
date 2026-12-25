@@ -141,8 +141,6 @@ await runKidsComponentBrowser(
     )
     // As que já abrem com a tela.
     for (const [tela, esperado] of [
-      ['ajuda', 'Meu jogo não faz o que eu quero'],
-      ['ajuda-enviada', 'Seu pedido foi!'],
       ['novidades', 'O caminho ganhou unidades'],
       ['versoes', 'Usar este'],
     ])
@@ -155,13 +153,6 @@ await runKidsComponentBrowser(
         assert.ok(sobra <= 0, `${tela}/${largura}: a janela passa ${sobra}px`)
         await foto(`janela-${tela}-${largura}`, false)
       }
-    // O pedido só sai com uma resposta tocada ou escrita.
-    await page.goto(`${origin}/?tela=ajuda`)
-    const pedir = page.getByRole('button', { name: 'Pedir ajuda' })
-    assert.equal(await pedir.isDisabled(), true)
-    await page.getByRole('button', { name: 'Não entendi' }).click()
-    assert.equal(await pedir.isDisabled(), false)
-
     // A avaliação inteira: estrela com palavra, respostas de tocar e o agradecimento.
     await abrir('avaliar', 1440)
     await page.getByRole('radio', { name: /Muito legal/ }).click()

@@ -137,7 +137,7 @@ export function TrackExplorer({
         </button>
       ) : null}
       {/* Marco B (B5): as unidades e o baú de cada uma (no Realizador, sóbrios: "Recompensa"). */}
-      <TrackChestList track={track} sober={band === 'realizador'} readOnly={readOnly} />
+      <TrackChestList track={track} readOnly={readOnly} />
       {track.total > 0 && track.done >= track.total ? (
         <p className="rounded-2xl bg-(--band-menta) p-4 font-bold">
           Percurso concluído. Reveja suas escolhas ou escolha outra experiência em Aprender.

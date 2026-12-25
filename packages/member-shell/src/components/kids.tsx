@@ -29,6 +29,8 @@ export {
   FaixaDeResposta,
   Fechar,
   Figura,
+  type Ganho,
+  Ganhos,
   Guardado,
   Interruptor,
   ItemDoMenu,

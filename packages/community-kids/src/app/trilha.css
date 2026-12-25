@@ -43,6 +43,16 @@
 .trilha-selo.mini img {
   max-height: 2.95rem;
 }
+/* Na janela do baú, um selo por etapa: todos do mesmo tamanho, também o de agora. */
+.trilha-selo.janela {
+  width: var(--kz-bau-selo, 4rem);
+  height: var(--kz-bau-selo, 4rem);
+  box-shadow: 0 5px var(--selo-degrau);
+}
+.trilha-selo.janela > [data-anel-atual] {
+  inset: -7px -7px -12px;
+  border-width: 3px;
+}
 .trilha-selo.jogando.normal > img {
   max-height: 6.7rem;
 }
@@ -371,7 +381,7 @@
   inset: -7px -7px -12px;
   border-width: 3px;
 }
-.trilha-selo.mapa .trilha-bolinha {
+.trilha-selo:is(.mapa, .janela) .trilha-bolinha {
   transform: scale(0.7);
   transform-origin: bottom right;
 }

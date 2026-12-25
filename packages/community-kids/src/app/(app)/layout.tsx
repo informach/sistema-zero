@@ -186,10 +186,9 @@ function mayCelebrate(gamification: GamificationMeView | null, now: number): boo
 
 async function CelebrationChrome({ session }: { session: Session }) {
   if (!session.activeProfile) return null
-  const [gam, studioRes, platform] = await Promise.all([
+  const [gam, studioRes] = await Promise.all([
     getGamificationReadonly({ withRanking: true }),
     checkStudioAccessReadonly().catch(() => null),
-    getKidsPlatformContext(),
   ])
   const gamification = gam.status === 200 ? (gam.body ?? null) : null
   // As trilhas e as faixas (os nomes nas festas) só quando há o que festejar nos últimos dias: a
@@ -216,7 +215,6 @@ async function CelebrationChrome({ session }: { session: Session }) {
       view={view}
       catalog={catalog}
       rankingShown={rankingShownFor(gamification)}
-      explorador={bandVisual(platform.presentationBand) === 'explorador'}
     />
   )
 }
@@ -252,7 +250,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         {session.kids ? (
           <>
             <meta name="sz-session" content={session.kids.sessionId} />
-            <SessionBoundary kind="student" />
+            <SessionBoundary />
           </>
         ) : null}
         {/* O tema Kids desativa translate em links com menos movimento. O atalho fica

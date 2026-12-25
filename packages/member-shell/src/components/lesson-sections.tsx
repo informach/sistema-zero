@@ -1427,7 +1427,7 @@ function LessonSectionsContent({
   // não oferece o pedido: a resposta não teria onde aparecer.
   const offersHelp = !preview && !controlled && player?.helpRequests !== false
   const helpButton =
-    offersHelp && !appHelpForm ? (
+    offersHelp && !(appHelpForm && helpOpener) ? (
       <Button
         variant="ghost"
         className="sz-lesson-nav-help"

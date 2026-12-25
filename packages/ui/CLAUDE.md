@@ -14,6 +14,13 @@ O design system "Sistema Zero Kids" (fonte: `docs/propostas/padrao-plataforma-20
   placa, parada e convite.
 - **De onde a tela importa:** `@sistemazero/member-shell/components/kids`, que já traz o Zappy
   animado e a voz dele. O `@sistemazero/ui/kids` puro fica para os pacotes das ferramentas.
+  `Janela`, `Festa` e `Recado` de lá pedem `ouvir` (as frases fixas, ou `null` quando não há o que
+  ler): assim nenhuma tela esquece a voz.
+- **Página do servidor** (sem `'use client'`) não passa função nem ícone solto para uma peça: o React
+  recusa em produção e os testes não pegam. A parte com ícone ou clique vira um componente do cliente.
+- **Janela, festa ou recado?** `Janela` pergunta ou responde por cima da tela; `Festa` comemora o que é
+  raro, em tela cheia, e vira cartão do Arquiteto em diante (os prêmios vão em `Ganhos`); `Recado` ocupa
+  o lugar do que faltou, e com `daPagina` é a página inteira.
 - **A cor do botão vem do papel** (`seguir` amarelo, `terminar` verde, `denovo` e `projeto` azul,
   `adulto` marinho, `tirar` vermelho, `outro` branco). A tela não passa cor, letra nem altura:
   `className` só posiciona.

@@ -1,6 +1,7 @@
 import { afterEach, expect, test } from 'bun:test'
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
 import { ArquitetoAulaConcluida } from '../src/components/kids/arquiteto/arquiteto-aula'
+import { ComRota } from './support/rota'
 
 const originalFetch = globalThis.fetch
 const fetchDouble = (reply: () => Promise<Response>): typeof fetch =>
@@ -33,6 +34,7 @@ test('Escape fecha a celebração pelo comando real do componente', () => {
         closed++
       }}
     />,
+    { wrapper: ComRota },
   )
   fireEvent.keyDown(document, { key: 'Escape' })
   expect(closed).toBe(1)
@@ -42,7 +44,7 @@ test('esconder o ranking retira também a posição já recebida na celebração
   globalThis.fetch = fetchDouble(async () =>
     Response.json({ league: { tier: 'ouro', position: 4 } }),
   )
-  const ui = render(<ArquitetoAulaConcluida {...props} />)
+  const ui = render(<ArquitetoAulaConcluida {...props} />, { wrapper: ComRota })
   await ui.findByText('na liga')
   ui.rerender(<ArquitetoAulaConcluida {...props} mostrarLiga={false} />)
   expect(ui.queryByText('na liga') === null).toBe(true)
@@ -56,7 +58,7 @@ test('trocar de sessão retira a posição e invalida uma resposta ainda em trâ
         respond = resolve
       }),
   )
-  const ui = render(<ArquitetoAulaConcluida {...props} />)
+  const ui = render(<ArquitetoAulaConcluida {...props} />, { wrapper: ComRota })
   await act(async () => {
     window.dispatchEvent(new Event('sz:session-changed'))
     respond(Response.json({ league: { tier: 'ouro', position: 4 } }))

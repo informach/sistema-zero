@@ -57,7 +57,7 @@ export function TrailSeal({
 }: {
   item: LearnerTrackItemView
   current: boolean
-  size?: 'normal' | 'compacto' | 'mini' | 'mapa'
+  size?: 'normal' | 'compacto' | 'mini' | 'mapa' | 'janela'
 }) {
   const path = size === 'normal' || size === 'compacto'
   return (

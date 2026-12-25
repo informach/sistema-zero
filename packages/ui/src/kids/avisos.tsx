@@ -1,6 +1,6 @@
 import { clsx } from 'clsx'
 import { Check, RotateCcw } from 'lucide-react'
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Figura } from './fala'
 import { Desenho } from './icone'
 import { Ladrilho } from './ladrilho'
@@ -18,7 +18,8 @@ export function Recado({
   ouvir,
   acoes,
   falha = false,
-  nivel: Titulo = 'h2',
+  daPagina,
+  nivel: Titulo = daPagina ? 'h1' : 'h2',
   className,
 }: {
   titulo: ReactNode
@@ -30,11 +31,17 @@ export function Recado({
   acoes?: ReactNode
   /** Anuncia na hora. O vazio não interrompe. */
   falha?: boolean
+  /** Ocupa a página inteira: a figura ganha um círculo na cor do lugar. */
+  daPagina?: CorDeFuncao
   nivel?: 'h1' | 'h2' | 'h3'
   className?: string
 }) {
   return (
-    <section role={falha ? 'alert' : undefined} className={clsx('kz-carta kz-recado', className)}>
+    <section
+      role={falha ? 'alert' : undefined}
+      className={clsx('kz-carta kz-recado', daPagina && 'kz-recado--pagina', className)}
+      style={daPagina && tinta(daPagina)}
+    >
       {figura ? <Figura>{figura}</Figura> : null}
       <div className="kz-recado__texto">
         <div className="kz-linha">
@@ -154,67 +161,5 @@ export function FaixaDeResposta({
       {ouvir}
       {acao}
     </div>
-  )
-}
-
-/** O papel picado fica dos lados, no alto e no pé: nunca atrás do texto. */
-const PAPEIS = Array.from({ length: 90 }, (_, i) => ({
-  y: ((i * 137) % 860) / 8.6,
-  estilo: {
-    left: `${((i * 191) % 1400) / 14.4}%`,
-    top: `${((i * 137) % 860) / 8.8}%`,
-    rotate: `${(i * 31) % 180}deg`,
-    '--kz-lado': `${10 + (i % 3) * 5}px`,
-  } as CSSProperties,
-})).filter(({ estilo, y }) => {
-  const x = Number.parseFloat(String(estilo.left))
-  return x < 22 || x > 76 || y < 7 || y > 94
-})
-
-/**
- * Comemora o que é raro, em tela cheia: curso completo, trilha completa, faixa nova, ferramenta
- * nova, aniversário. Do Arquiteto em diante, um cartão com o resumo do que a pessoa fez.
- */
-export function Festa({
-  titulo,
-  children,
-  figura,
-  ouvir,
-  resumo,
-  acoes,
-  cor = 'verde',
-  className,
-}: {
-  titulo: ReactNode
-  children?: ReactNode
-  figura: ReactNode
-  ouvir?: ReactNode
-  /** O que ganhou ou o que fez. */
-  resumo?: ReactNode
-  acoes: ReactNode
-  cor?: CorDeFuncao
-  className?: string
-}) {
-  return (
-    <section className={clsx('kz-festa', className)} style={tinta(cor)}>
-      {PAPEIS.map((papel) => (
-        <i
-          key={`${papel.estilo.left} ${papel.estilo.top}`}
-          aria-hidden
-          className="kz-festa__papel"
-          style={papel.estilo}
-        />
-      ))}
-      <div className="kz-festa__miolo">
-        <Figura>{figura}</Figura>
-        <div className="kz-linha">
-          <h1 className="kz-titulo">{titulo}</h1>
-          {ouvir}
-        </div>
-        {children ? <p>{children}</p> : null}
-        {resumo}
-        <div className="kz-acoes">{acoes}</div>
-      </div>
-    </section>
   )
 }

@@ -1,5 +1,6 @@
 'use client'
 
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import {
   USAGE_HEARTBEAT_MS,
@@ -8,14 +9,8 @@ import {
 } from '@sistemazero/core/usage-time'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { toast } from 'sonner'
-import { cn } from '@/lib/cn'
-import {
-  type OndeContinua,
-  TempoAcabouDoExplorador,
-  TempoAvisoDoExplorador,
-} from './explorador/tempo'
-import { KidsMascot } from './mascot'
+import { FaixaDaAula } from './moldura/faixa'
+import { type OndeContinua, TempoAcabando, TempoAcabou } from './moldura/tempo'
 
 /** Com a tela fechada, confere a cada minuto se o dia virou (a pausa não conta tempo). */
 const BLOCKED_RECHECK_MS = 60_000
@@ -58,21 +53,20 @@ function newTabId(): string {
  * pais chegou. Avisa uma vez por dia quando faltam poucos minutos (se os pais pediram) e, quando o
  * tempo acaba, abre por cima de tudo "O tempo de hoje acabou" até o dia seguinte. A tela de baixo
  * fica montada: os editores salvam sozinhos e o que estava sendo salvo termina de salvar.
- *
- * No Explorador (24/12/2026), o aviso é um cartão que fica até o "Certo", e a tela do fim diz de
- * onde a criança continua amanhã.
  */
 export function UsageGuard({
   initial,
   profileId,
-  explorador = null,
+  faixa = null,
+  continua = null,
 }: {
   initial: UsageStatus
   profileId: string
-  /** A criança do Explorador, com a etapa em que ela está (`continua: null` quando não deu para ler). */
-  explorador?: { continua: OndeContinua | null } | null
+  /** Vem do servidor: esta tela também abre fora da moldura (a página de um jogo do Mural). */
+  faixa?: AgeBand | null
+  /** De onde continua amanhã; `null` quando não deu para ler. */
+  continua?: OndeContinua | null
 }) {
-  const noExplorador = explorador !== null
   const [aviso, setAviso] = useState<number | null>(null)
   const [blocked, setBlocked] = useState(initial.blocked)
   const blockedRef = useRef(initial.blocked)
@@ -95,19 +89,9 @@ export function UsageGuard({
       } catch {
         // Sem armazenamento (aba privada): avisa mesmo assim, no máximo uma vez por batimento.
       }
-      const minutes = Math.max(1, Math.ceil(remainingSeconds / 60))
-      if (noExplorador) {
-        setAviso(minutes)
-        return
-      }
-      toast(
-        minutes === 1
-          ? 'Falta 1 minuto para o tempo de hoje acabar.'
-          : `Faltam ${minutes} minutos para o tempo de hoje acabar.`,
-        { description: 'Seu trabalho fica guardado.', duration: 15_000 },
-      )
+      setAviso(Math.max(1, Math.ceil(remainingSeconds / 60)))
     },
-    [profileId, noExplorador],
+    [profileId],
   )
 
   // Uma pausa ou retomada pode chegar antes da resposta do batimento anterior.
@@ -257,48 +241,32 @@ export function UsageGuard({
 
   if (!blocked)
     return aviso === null ? null : (
-      <TempoAvisoDoExplorador minutos={aviso} onCerto={() => setAviso(null)} />
+      <FaixaDaAula band={faixa}>
+        <div data-band={faixa ?? undefined}>
+          <TempoAcabando minutos={aviso} onCerto={() => setAviso(null)} />
+        </div>
+      </FaixaDaAula>
     )
   return (
-    <dialog
-      ref={dialogRef}
-      role="alertdialog"
-      aria-modal="true"
-      aria-labelledby="tempo-de-hoje-acabou"
-      aria-describedby="tempo-de-hoje-acabou-texto"
-      // Esc não fecha: o tempo de hoje acabou de verdade.
-      onCancel={(event) => event.preventDefault()}
-      className={cn(
-        'fixed inset-0 z-[95] m-0 hidden h-full max-h-none w-full max-w-none place-items-center overflow-y-auto p-6 backdrop:bg-transparent open:grid',
-        explorador ? 'bg-[#121a30]' : 'bg-background/95',
-      )}
-    >
-      {explorador ? (
-        <TempoAcabouDoExplorador
+    <FaixaDaAula band={faixa}>
+      <dialog
+        ref={dialogRef}
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="tempo-de-hoje-acabou"
+        aria-describedby="tempo-de-hoje-acabou-texto"
+        // Esc não fecha: o tempo de hoje acabou de verdade.
+        onCancel={(event) => event.preventDefault()}
+        data-band={faixa ?? undefined}
+        className="kz-boa-noite"
+      >
+        <TempoAcabou
           tituloId="tempo-de-hoje-acabou"
           textoId="tempo-de-hoje-acabou-texto"
           tituloRef={headingRef}
-          continua={explorador.continua}
+          continua={continua}
         />
-      ) : (
-        <div className="kids-carta max-w-md p-7 text-center">
-          <KidsMascot expression="sleeping" className="mx-auto size-28" />
-          <h2
-            id="tempo-de-hoje-acabou"
-            ref={headingRef}
-            tabIndex={-1}
-            className="sz-display mt-4 text-2xl outline-none"
-          >
-            O tempo de hoje acabou
-          </h2>
-          <p
-            id="tempo-de-hoje-acabou-texto"
-            className="mt-2 font-medium text-[0.9375rem] text-muted-foreground"
-          >
-            Seu trabalho ficou guardado. Amanhã você continua de onde parou.
-          </p>
-        </div>
-      )}
-    </dialog>
+      </dialog>
+    </FaixaDaAula>
   )
 }

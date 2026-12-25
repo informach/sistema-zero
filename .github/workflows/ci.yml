@@ -1359,7 +1359,8 @@ jobs:
           node packages/community-kids/tests/explorador-criar-browser.mjs
           node packages/community-kids/tests/explorador-convivio-browser.mjs
           node packages/community-kids/tests/explorador-espaco-browser.mjs
-          node packages/community-kids/tests/explorador-momentos-browser.mjs
+          node packages/community-kids/tests/avisos-browser.mjs
+          node packages/community-kids/tests/entrada-browser.mjs
 
       - name: Preservar matriz visual da plataforma Kids
         if: always()
@@ -1376,7 +1377,8 @@ jobs:
             .cache/fase1-familias/explorador-criar/
             .cache/fase1-familias/explorador-convivio/
             .cache/fase1-familias/explorador-espaco/
-            .cache/fase1-familias/explorador-momentos/
+            .cache/fase1-familias/avisos/
+            .cache/fase1-familias/entrada/
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 7

@@ -1,5 +1,4 @@
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
-import { readFileSync } from 'node:fs'
 import type { ModuleChestView } from '@sistemazero/member-shell/lib/types'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { readStylesheet } from '../../ui/scripts/read-stylesheet.mjs'
@@ -219,7 +218,10 @@ describe('baú da trilha', () => {
     expect(screen.queryByRole('dialog')).toBeNull()
   })
 
-  test('falha de rede devolve o baú ao estado clicável', async () => {
+  test('falha de rede diz que o prêmio continua lá, e "Tentar de novo" abre', async () => {
+    // Com menos movimento o prêmio aparece sem esperar o baú abrir.
+    movimentoReduzido(true)
+    const comRede = globalThis.fetch
     globalThis.fetch = (async () => {
       throw new TypeError('sem rede')
     }) as unknown as typeof fetch
@@ -227,8 +229,11 @@ describe('baú da trilha', () => {
     await act(async () => {
       fireEvent.click(screen.getByRole('button'))
     })
-    await waitFor(() => expect(screen.getByRole('button').hasAttribute('disabled')).toBe(false))
-    expect(screen.queryByRole('dialog')).toBeNull()
+    const janela = await screen.findByRole('dialog', { name: 'O baú não abriu agora' })
+    expect(janela.textContent).toContain('O prêmio continua lá dentro.')
+    globalThis.fetch = comRede
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
+    expect(await screen.findByRole('dialog', { name: 'Baú aberto!' })).toBeTruthy()
   })
 
   test('já resgatado nasce aberto e sem botão', () => {
