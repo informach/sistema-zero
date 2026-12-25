@@ -147,6 +147,8 @@ export interface LessonPlayerContextValue {
    * aluno; kids = rótulo do perfil ("Perfil <id8>", sem PII do responsável).
    */
   viewerWatermark: string | null
+  /** O nome e a capa do curso e de quem estuda, para o certificado e o quiz do Kids. */
+  doCurso?: { titulo: string; capa: string | null; aluno: string | null }
   /**
    * Id da sessão (no kids = PERFIL ativo; no adulto = conta). Isola o rascunho LOCAL do Estúdio
    * por perfil — irmãos no mesmo navegador não misturam o trabalho. `null` fora do player.

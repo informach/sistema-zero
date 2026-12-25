@@ -2,6 +2,7 @@ import { afterEach, describe, expect, test } from 'bun:test'
 import { AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
 import { LessonPlayerProvider } from '@sistemazero/member-shell/components/lesson-player-context'
 import { comentarioDaAvaliacao } from '@sistemazero/member-shell/components/lesson-ui/avaliar-curso'
+import { CourseRatingFlow } from '@sistemazero/member-shell/components/lesson-ui/course-rating-flow'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { ListaDeAulas } from '../src/components/kids/aula/lista'
 import { FaixaDaAula } from '../src/components/kids/moldura/faixa'
@@ -187,6 +188,21 @@ describe('avaliar o curso', () => {
       expect(link.value).toBe('https://exemplo.test/corre-dino')
       cleanup()
     }
+  })
+
+  test('fora do Kids continua a janela da casa', async () => {
+    render(
+      <CourseRatingFlow
+        courseSlug="corre-dino"
+        initialRating={null}
+        shareUrl={null}
+        viewer={{ name: null, age: null, avatarUrl: null }}
+      />,
+      { wrapper: ComRota },
+    )
+    tocar('Avalie este curso')
+    expect(await screen.findByRole('radiogroup')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: '5 estrelas' }) === null).toBe(true)
   })
 
   test('se não guardou, a janela diz o motivo e continua no mesmo passo', async () => {

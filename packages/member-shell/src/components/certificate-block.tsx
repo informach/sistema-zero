@@ -1,5 +1,6 @@
 'use client'
 
+import { usePecasDoKids } from '@sistemazero/ui/kids'
 import { Award, Download, Loader2, Lock } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 import { apiGet } from '../lib/api'
@@ -7,6 +8,7 @@ import { CertificateDownloadError, downloadCertificateFile } from '../lib/certif
 import { CertificateStateSchema } from '../lib/certificate-state'
 import { useLearningRequestInstance } from '../lib/learning-request-instance'
 import type { CertificateBlock, CertificateStateView } from '../lib/types'
+import { CertificadoDoKids, type SituacaoDoCertificado } from './certificado-do-kids'
 import { EsperaDaFaixa } from './estados/estados-da-faixa'
 import { useLessonCopy } from './lesson-copy-context'
 import { useLessonPlayer } from './lesson-player-context'
@@ -34,6 +36,8 @@ function CertificateBlockForTarget({
   const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [semNome, setSemNome] = useState(false)
+  const noKids = usePecasDoKids()
   const [sessionChanged, setSessionChanged] = useState(false)
 
   const path = lessonId
@@ -88,12 +92,14 @@ function CertificateBlockForTarget({
           : path,
         saved = await downloadCertificateFile(downloadPath, issued ? 'GET' : 'POST', isCurrent)
       if (!saved || !isCurrent()) return
+      setSemNome(false)
       // O estado vem do servidor, inclusive referência/série: um PDF recebido não inventa estes fatos.
       await load(isCurrent)
       if (isCurrent() && !issued) player?.refreshAfterLearning?.()
     } catch (error) {
       if (!isCurrent()) return
       const code = error instanceof CertificateDownloadError ? error.code : null
+      setSemNome(code === 'PROFILE_IDENTITY_REQUIRED')
       setError(
         code === 'CERTIFICATE_REVOKED'
           ? 'Este certificado foi revogado e não está mais disponível.'
@@ -109,6 +115,44 @@ function CertificateBlockForTarget({
       if (isCurrent()) setBusy(false)
     }
   }, [path, state, busy, capture, load, copy.notEligible, player])
+
+  const relerEstado = () => {
+    const isCurrent = capture()
+    load(isCurrent)
+      .then(() => {
+        if (isCurrent()) setError(null)
+      })
+      .catch(() => {})
+  }
+
+  if (noKids && (!player || !loading)) {
+    const situacao: SituacaoDoCertificado =
+      !player || state?.viewMode === 'content_preview'
+        ? 'previa'
+        : !state
+          ? 'falhou'
+          : state.revoked
+            ? 'cancelado'
+            : semNome
+              ? 'sem-nome'
+              : state.issued || state.eligible
+                ? 'pronto'
+                : 'trancado'
+    return (
+      <div aria-live="polite">
+        <CertificadoDoKids
+          situacao={situacao}
+          titulo={content.title?.trim() || undefined}
+          numero={state?.viewMode === 'study' ? state.serial : null}
+          falha={error}
+          baixando={busy}
+          parado={sessionChanged}
+          onBaixar={download}
+          onDeNovo={situacao === 'falhou' ? relerEstado : download}
+        />
+      </div>
+    )
+  }
 
   const title = content.title?.trim() || 'Certificado de Conclusão'
   if (!player || state?.viewMode === 'content_preview')
@@ -138,14 +182,7 @@ function CertificateBlockForTarget({
           type="button"
           className="ml-2 font-bold underline"
           disabled={sessionChanged}
-          onClick={() => {
-            const isCurrent = capture()
-            load(isCurrent)
-              .then(() => {
-                if (isCurrent()) setError(null)
-              })
-              .catch(() => {})
-          }}
+          onClick={relerEstado}
         >
           Tentar novamente
         </button>

@@ -51,6 +51,7 @@ import {
   type SplitBlock,
 } from '../lib/lesson-split'
 import { LIVE_FOLLOW_SECTION_EVENT } from '../lib/live/journey'
+import { contaPorAcertos, pendenciasEmAcertos } from '../lib/meta-do-quiz'
 import { sessionFetch as fetch } from '../lib/session-fetch'
 import type { LessonBlockView, LessonDetailView, MaterialsBlock } from '../lib/types'
 import {
@@ -1454,6 +1455,20 @@ function LessonSectionsContent({
   const secaoAtualPronta = secaoAtual?.status === 'completed'
   const esperaAProfessoraAgora =
     controlled !== null && index < sections.length - 1 && locked(sections[index + 1]?.id ?? '')
+  const pendencias = liveVideoPendingItems({
+    items: secaoAtual?.pendingItems ?? [],
+    videos: lesson.blocks.filter(
+      (b) => b.kind === 'video' && section.completion?.blockIds.includes(b.id) === true,
+    ),
+    learningProgress: player?.learningProgress ?? lesson.learningProgress,
+    localWatched,
+  })
+  const falta = contaPorAcertos(player?.creatorBand)
+    ? pendenciasEmAcertos(
+        pendencias,
+        lesson.blocks.filter((b) => section.blockIds.includes(b.id)),
+      )
+    : pendencias
   // Aula CONCLUÍDA: toda seção está fechada e o botão já diz "Aula concluída"; a faixa verde em
   // cada parte seria ruído (review do lote 2, B3).
   // Esperando a professora abrir a próxima parte, o "Pode seguir!" contradiria o botão travado:
@@ -1461,14 +1476,7 @@ function LessonSectionsContent({
   const statusDaSecao =
     lesson.completed || (esperaAProfessoraAgora && secaoAtualPronta) ? null : (
       <LessonSectionStatus
-        items={liveVideoPendingItems({
-          items: secaoAtual?.pendingItems ?? [],
-          videos: lesson.blocks.filter(
-            (b) => b.kind === 'video' && section.completion?.blockIds.includes(b.id) === true,
-          ),
-          learningProgress: player?.learningProgress ?? lesson.learningProgress,
-          localWatched,
-        })}
+        items={falta}
         completed={secaoAtual?.status === 'completed'}
         fallback={index === sections.length - 1 ? completionMessage : undefined}
         preview={preview}

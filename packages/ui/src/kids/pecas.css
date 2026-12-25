@@ -438,6 +438,149 @@
     fill: var(--kz-estrela);
   }
 
+  /* ── O quiz da aula ── */
+  .kz-quiz-com-capa {
+    display: grid;
+    align-items: center;
+    gap: var(--fx-vao);
+    padding: calc(var(--fx-vao) * 0.8);
+  }
+  .kz-quiz-com-capa > .kz-recado {
+    flex-direction: column;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    text-align: center;
+  }
+  .kz-quiz-com-capa .kz-recado__texto {
+    align-items: center;
+  }
+  .kz-quiz-com-capa :is(.kz-acoes, .kz-linha) {
+    justify-content: center;
+  }
+  @media (width >= 64rem) {
+    .kz-quiz-com-capa {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .kz-quiz-contagem {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em 0.8em;
+  }
+  .kz-quiz-contagem > ol {
+    display: flex;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-quiz-contagem li {
+    width: clamp(1.25rem, 6vw, 2.75rem);
+    height: 8px;
+    border-radius: 99px;
+    background: var(--sz-card-step);
+  }
+  .kz-quiz-contagem li[data-estado="feito"] {
+    background: var(--kz-progresso);
+  }
+  .kz-quiz-contagem li[data-estado="agora"] {
+    background: var(--kz-azul);
+  }
+  .kz-quiz-alto {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.8);
+    padding: calc(var(--fx-vao) * 0.7);
+    font-size: var(--fx-texto);
+  }
+  .kz-quiz-alto__fim {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    margin-inline-start: auto;
+  }
+  .kz-quiz-revisao {
+    display: grid;
+    gap: calc(var(--fx-vao) * 0.6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-quiz-revisao > li {
+    display: flex;
+    align-items: flex-start;
+    gap: calc(var(--fx-vao) * 0.6);
+    padding: calc(var(--fx-vao) * 0.6) calc(var(--fx-vao) * 0.75);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .kz-quiz-revisao img {
+    max-height: 8rem;
+    border-radius: var(--fx-raio);
+  }
+  .kz-quiz-porque {
+    padding: 0.5em 0.8em;
+    border-radius: var(--fx-raio);
+    background: var(--kz-quase-suave);
+    color: var(--kz-quase-texto);
+  }
+  .kz-quiz-porque[data-certa] {
+    background: var(--kz-certo-suave);
+    color: var(--kz-certo-texto);
+  }
+  .kz-quiz-porque > .lesson-prose {
+    color: inherit;
+    font-size: inherit;
+  }
+  @media (width < 40rem) {
+    .kz-quiz-alto {
+      flex-direction: column;
+      text-align: center;
+    }
+    .kz-quiz-alto__fim {
+      justify-content: center;
+      margin-inline: 0;
+    }
+  }
+
+  /* ── O certificado pequeno, na aula ── */
+  .kz-certificado-pequeno {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35em;
+    width: min(35rem, 100%);
+    padding: calc(var(--fx-vao) * 0.9);
+    border: 10px solid var(--kz-amarelo);
+    border-radius: var(--fx-raio-carta);
+    background: var(--sz-card);
+    color: var(--sz-ink);
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .kz-certificado-pequeno > * {
+    max-width: 100%;
+  }
+  .kz-certificado-pequeno > svg {
+    width: calc(var(--fx-ladrilho) * 1.3);
+    height: calc(var(--fx-ladrilho) * 1.3);
+    color: var(--kz-amarelo-degrau);
+  }
+  .kz-certificado-pequeno > .kz-nome {
+    color: var(--sz-action);
+  }
+  .kz-certificado-pequeno--apagado {
+    width: min(20rem, 100%);
+    filter: grayscale(1);
+    opacity: 0.6;
+  }
+
   /* ── Cartão, porta e escolha ── */
   .kz-carta {
     min-width: 0;
@@ -634,6 +777,25 @@
   .kz-escolha__letra {
     width: 1.2em;
     flex: none;
+  }
+  /* As respostas do quiz: a letra num quadrado, que fica azul na escolhida. */
+  .kz-escolha--resposta {
+    min-height: calc(var(--fx-toque) * 1.15);
+    font-weight: 800;
+  }
+  .kz-letra {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--fx-ladrilho);
+    height: var(--fx-ladrilho);
+    border-radius: calc(var(--fx-raio) * 0.7);
+    background: var(--sz-ground-alt);
+    font-weight: 900;
+  }
+  [aria-checked="true"] > .kz-letra {
+    background: var(--kz-azul);
+    color: #fff;
   }
   /* O recado que ainda não foi lido tem o mesmo contorno do que foi escolhido. */
   .kz-carta[data-novo="true"],

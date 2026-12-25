@@ -83,7 +83,7 @@ function CourseRatingForTarget({
   courseCover = null,
 }: Props) {
   const router = useRouter()
-  const noKids = usePecasDoKids() !== null
+  const noKids = usePecasDoKids()
   const [hasRated, setHasRated] = useState(initialRating != null)
   const [open, setOpen] = useState(false)
   const [step, setStep] = useState<Step>(1)

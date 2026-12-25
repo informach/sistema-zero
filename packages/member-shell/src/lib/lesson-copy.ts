@@ -294,8 +294,11 @@ export function fraseDoServidor(erro: unknown): string | undefined {
 function itemPendente(item: SectionPendingItem): string {
   switch (item.kind) {
     case 'QUIZ_GATE_NOT_PASSED': {
+      // Até o Construtor a meta chega em respostas certas (`pendenciasEmAcertos`).
+      const acertar = /^acertar \d+$/.exec(item.text)?.[0]
       const meta = /(\d+)\s*%/.exec(item.text)?.[1]
-      return meta ? `Passe no quiz (meta: ${meta}% de acertos)` : 'Passe no quiz'
+      const alvo = acertar ?? (meta && `${meta}% de acertos`)
+      return alvo ? `Passe no quiz (meta: ${alvo})` : 'Passe no quiz'
     }
     case 'STUDIO_GATE_NOT_SUBMITTED':
       return 'Envie o seu projeto'

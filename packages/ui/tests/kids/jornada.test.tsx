@@ -5,6 +5,7 @@ import {
   BarraDePartes,
   Bolinhas,
   Cartaz,
+  Diploma,
   Escolhas,
   Feitos,
   Ganhos,
@@ -115,4 +116,14 @@ test('a nota em estrelas acende até a escolhida, e cada quadrado diz a palavra 
   expect(nota).toContain('aria-label="2 estrelas: Legal"')
   expect(nota).toContain('aria-label="5 estrelas"')
   expect(nota.match(/aria-pressed="true"/g)).toHaveLength(1)
+})
+
+test('o certificado pequeno conta só o que já se sabe', () => {
+  const pronto = html(<Diploma nome="Debinha" curso="Corre, Dino!" numero="SZ-1" />)
+  for (const texto of ['Debinha', 'concluiu o curso', 'Corre, Dino!', 'Nº SZ-1'])
+    expect(pronto).toContain(texto)
+  const apagado = html(<Diploma apagado curso="Corre, Dino!" />)
+  expect(apagado).toContain('kz-certificado-pequeno--apagado')
+  expect(apagado).not.toContain('concluiu o curso')
+  expect(apagado).not.toContain('Nº')
 })
