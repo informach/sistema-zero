@@ -120,7 +120,7 @@ createRoot(raiz).render(
           <main
             data-sz-pagina
             data-tela={tela}
-            className={`min-h-dvh bg-background ${tela === 'agenda' ? 'lg:pl-[17.5rem]' : ''}`}
+            className={`min-h-dvh bg-background ${tela === 'agenda' ? 'lg:pl-(--fx-menu)' : ''}`}
           >
             <EstadosDaFaixaKids>{montar()}</EstadosDaFaixaKids>
           </main>

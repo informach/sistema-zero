@@ -527,7 +527,7 @@ createRoot(root).render(
     <AppRouterContext.Provider value={router}>
       <PlatformSupports band={faixa} viewerId={EU} readOnly={false}>
         {/* O lugar do menu lateral no computador, para a página ter a largura do app. */}
-        <main data-sz-pagina data-tela={tela} className="min-h-dvh bg-background lg:pl-[17.5rem]">
+        <main data-sz-pagina data-tela={tela} className="min-h-dvh bg-background lg:pl-(--fx-menu)">
           {montar()}
         </main>
       </PlatformSupports>
