@@ -5,6 +5,7 @@ import {
   type ActivityCataloguePage,
   ActivityCataloguePageSchema,
 } from '@sistemazero/core/activity-attempts'
+import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import {
   cataloguePageQuery,
   useCataloguePage,
@@ -224,7 +225,7 @@ function Lista({
                   classifications={item.pedagogicalClassifications}
                   ageBand={item.ageBand}
                 />
-                <span className="font-semibold">{item.title}</span>
+                <span className="font-semibold">{activityLearnerTitle(item.title)}</span>
                 <span className="text-sm">Ver a atividade</span>
               </Link>
             </li>

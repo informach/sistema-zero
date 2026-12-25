@@ -6,6 +6,7 @@ import {
   GuardianActivitySuggestionListSchema,
   GuardianActivitySuggestionSchema,
 } from '@sistemazero/core/activity-guidance'
+import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import {
   cataloguePageQuery,
   useCataloguePage,
@@ -145,7 +146,9 @@ function ListaDeSugestoes({
               className="flex flex-wrap items-center justify-between gap-3 border-border border-t py-3 first:border-t-0"
             >
               <div className="flex min-w-0 flex-1 basis-56 flex-col gap-0.5">
-                <b className="[overflow-wrap:anywhere]">{sugestao.activityTitle}</b>
+                <b className="[overflow-wrap:anywhere]">
+                  {activityLearnerTitle(sugestao.activityTitle)}
+                </b>
                 <span className="text-[0.85rem] text-muted-foreground">
                   {autoriaDaSugestao(sugestao)} em {suggestionDayLabel(sugestao.suggestedAt)} ·{' '}
                   {suggestionProgressLabel(sugestao.progress)}

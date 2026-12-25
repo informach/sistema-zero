@@ -13,6 +13,7 @@ import {
   GuardianActivitySuggestionSchema,
 } from '@sistemazero/core/activity-guidance'
 import { activityLevelsReference } from '@sistemazero/core/activity-library'
+import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import { type AgeBand, nextAgeBand } from '@sistemazero/core/age-bands'
 import { ParentDashboardSchema } from '@sistemazero/core/family-identity/parent-dashboard'
 import {
@@ -303,7 +304,7 @@ function ViewerLibrariesClient({
             >
               <div className="flex min-w-0 flex-1 basis-[12rem] flex-col">
                 <span className="font-bold [overflow-wrap:anywhere]">
-                  {suggestion.activityTitle}
+                  {activityLearnerTitle(suggestion.activityTitle)}
                 </span>
                 <span className="text-[0.85rem] text-muted-foreground">
                   {suggestionProgressLabel(suggestion.progress)} ·{' '}
@@ -544,7 +545,7 @@ function ViewerLibrariesClient({
                             onClick={() => setFichaDe(on ? FICHA_FECHADA : activity.activityId)}
                             className="-my-2 inline-block min-h-11 py-2 text-left font-extrabold [overflow-wrap:anywhere] hover:text-(--link)"
                           >
-                            {activity.title}
+                            {activityLearnerTitle(activity.title)}
                           </button>
                           {etiqueta || challenge ? (
                             <span className="mt-1 flex flex-wrap gap-1.5">
@@ -709,7 +710,7 @@ function Ficha({
           Fechar
         </button>
       </div>
-      <h2 className="sz-h2 [overflow-wrap:anywhere]">{activity.title}</h2>
+      <h2 className="sz-h2 [overflow-wrap:anywhere]">{activityLearnerTitle(activity.title)}</h2>
       <dl className="m-0 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3.5 gap-y-1.5 text-[0.9rem]">
         {activity.levels ? (
           <>

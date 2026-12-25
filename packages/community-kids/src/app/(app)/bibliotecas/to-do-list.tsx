@@ -6,6 +6,7 @@ import {
   type LearnerActivitySuggestion,
   LearnerActivitySuggestionListSchema,
 } from '@sistemazero/core/activity-guidance'
+import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import {
   cataloguePageQuery,
   useCataloguePage,
@@ -132,7 +133,9 @@ function SubjectToDoList({ subjectKey }: { subjectKey: string }) {
                 href={suggestionHref(suggestion)}
                 className="kids-carta flex min-h-11 flex-col gap-1 p-4"
               >
-                <span className="font-semibold">{suggestion.activityTitle}</span>
+                <span className="font-semibold">
+                  {activityLearnerTitle(suggestion.activityTitle)}
+                </span>
                 <span className="text-sm">
                   Sugestão da sua família · {suggestionStatus(suggestion.attempt?.state ?? null)}
                 </span>

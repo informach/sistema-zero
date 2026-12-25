@@ -347,7 +347,7 @@ def generate():
                 for a in [a for a in data['activities'] if a['difficultyWithinBand']==tier]:
                     q=dict(responseType='justification',prompt=a['prompt'],correctAnswer=a['expectedAnswer'],explanation=a['explanation'],rubric=a['rubric'])
                     entries.append(entry(a['key'],a['title'],a['objective'],band,tier,[(a['key'],interaction(q,'mediacao',band))]))
-                slug='educacao-financeira-'+band+'-'+tier;files=library(folder,slug,'Educação financeira • '+('Pais' if band.endswith('responsaveis') else 'Educadores')+' • '+tier,entries);catalog['libraries'].append(dict(profile=band,tier=tier,slug=slug,activities=len(entries),files=files))
+                slug='educacao-financeira-'+band+'-'+tier;files=library(folder,slug,'Educação financeira • '+('Famílias' if band.endswith('responsaveis') else 'Educadores')+' • '+{'basico':'Básico','intermediario':'Intermediário','avancado':'Avançado'}[tier],entries);catalog['libraries'].append(dict(profile=band,tier=tier,slug=slug,activities=len(entries),files=files))
         assessment = folder/'avaliacao'/('desafio-final.json' if band=='faisca' else 'simulado.json')
         if assessment.exists():
             manifest = final_activity(read(assessment))

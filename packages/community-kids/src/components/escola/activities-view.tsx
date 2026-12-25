@@ -1,4 +1,5 @@
 import type { ActivityAttemptCard, LearnerLibraryCard } from '@sistemazero/core/activity-attempts'
+import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import type { SchoolStudentActivityView } from '@sistemazero/core/institutions'
 import { Sparkles } from 'lucide-react'
 import Link from 'next/link'
@@ -235,7 +236,7 @@ export function ActivitiesView({
                     prefetch={false}
                     className={`${CARD} min-h-11`}
                   >
-                    <span className="font-bold">{attempt.activityTitle}</span>
+                    <span className="font-bold">{activityLearnerTitle(attempt.activityTitle)}</span>
                     <span className="text-muted-foreground text-sm">
                       {attempt.state === 'paused' ? 'Em pausa' : 'Em construção'}
                     </span>

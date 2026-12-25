@@ -270,10 +270,10 @@ for (const falha of [false, true]) {
       ),
     ).toEqual(cursor)
     if (!falha)
-      expect((await screen.findByRole('link', { name: 'Avançado' })).getAttribute('href')).toBe(
+      expect((await screen.findByRole('link', { name: 'Mistérios' })).getAttribute('href')).toBe(
         `/bibliotecas/${AVANCADO}`,
       )
-    expect(await screen.findByRole('link', { name: 'Intermediário' })).toBeTruthy()
+    expect(await screen.findByRole('link', { name: 'Surpresas' })).toBeTruthy()
     expect(screen.getByRole('status', { name: '3 estrelas' })).toBeTruthy()
   })
 }
@@ -341,14 +341,14 @@ test('a biblioteca dos jogos vira o mapa: trilha de 13 paradas, estrelas, nível
   expect(agora.getAttribute('href')).toBe(
     `/bibliotecas/atividade/${id(3)}?revisao=${PLAYER_IDS.revision}&biblioteca=${PLAYER_IDS.library}`,
   )
-  // A barra: voltar, Matemática, o nível (Básico marcado) e o Ouvir com a fala do Zappy.
-  expect(screen.getByRole('heading', { level: 1, name: 'Matemática' })).toBeTruthy()
+  // A barra: voltar, o nome da ilha, o seletor (Bichinhos marcado) e o Ouvir com a fala do Zappy.
+  expect(screen.getByRole('heading', { level: 1, name: 'A Ilha dos Bichinhos' })).toBeTruthy()
   expect(screen.getByRole('link', { name: 'Voltar às bibliotecas' }).getAttribute('href')).toBe(
     '/bibliotecas',
   )
   const nivel = screen.getByRole('navigation', { name: 'Nível' })
-  expect(within(nivel).getByRole('link', { current: 'page' }).textContent).toBe('Básico')
-  expect(within(nivel).getByRole('link', { name: 'Intermediário' }).getAttribute('href')).toBe(
+  expect(within(nivel).getByRole('link', { current: 'page' }).textContent).toBe('Bichinhos')
+  expect(within(nivel).getByRole('link', { name: 'Surpresas' }).getAttribute('href')).toBe(
     `/bibliotecas/${INTERMEDIARIO}`,
   )
   expect(screen.getByText('Toque numa parada para brincar. Eu estou na 3!')).toBeTruthy()
@@ -476,9 +476,11 @@ test('a biblioteca do Intermediário vira o mapa nas cores das ilhas (azul, verd
     within(screen.getByRole('navigation', { name: 'Nível' })).getByRole('link', {
       current: 'page',
     }).textContent,
-  ).toBe('Intermediário')
+  ).toBe('Surpresas')
   expect(
-    screen.getByText('Nível Intermediário! Agora cada jogo junta duas ideias. Eu estou na 2!'),
+    screen.getByText(
+      'Esta é a Ilha das Surpresas! Agora cada jogo junta duas ideias. Eu estou na 2!',
+    ),
   ).toBeTruthy()
 })
 
@@ -515,7 +517,7 @@ test('a biblioteca do Avançado vira o mapa lilás, com as 13 paradas e a fala d
   render(<LibraryActivities subjectKey="child" libraryId={AVANCADO} />)
   await screen.findByRole('list', { name: 'Paradas da trilha' })
   await waitFor(() => expect(screen.getByRole('status', { name: '3 estrelas' })).toBeTruthy())
-  const mapa = screen.getByRole('region', { name: 'Mapa da biblioteca · Avançado' })
+  const mapa = screen.getByRole('region', { name: 'Mapa · A Ilha dos Mistérios' })
   expect(mapa.getAttribute('style')).toMatch(/#e3dcfa|rgb\(227, 220, 250\)/i)
   expect(paradas()).toHaveLength(13)
   expect(
@@ -531,10 +533,10 @@ test('a biblioteca do Avançado vira o mapa lilás, com as 13 paradas e a fala d
     within(screen.getByRole('navigation', { name: 'Nível' })).getByRole('link', {
       current: 'page',
     }).textContent,
-  ).toBe('Avançado')
+  ).toBe('Mistérios')
   expect(
     screen.getByText(
-      'Nível Avançado! Aqui você inventa, acha todos e descobre quando eu erro. Eu estou na 2!',
+      'Esta é a Ilha dos Mistérios! Aqui você inventa, acha todos e descobre quando eu erro. Eu estou na 2!',
     ),
   ).toBeTruthy()
 })
@@ -575,7 +577,7 @@ test('a biblioteca do Explorador vira o mapa da expedição: 32 paradas, 8 acamp
   await waitFor(() =>
     expect(screen.getByRole('status', { name: `0 de ${total} estrelas` })).toBeTruthy(),
   )
-  expect(screen.getByRole('region', { name: 'Mapa da expedição · Básico' })).toBeTruthy()
+  expect(screen.getByRole('region', { name: 'Mapa · A Floresta dos Números' })).toBeTruthy()
   expect(paradas()).toHaveLength(EXPLORADOR_BASICO_STOPS.length)
   const [primeira] = EXPLORADOR_BASICO_STOPS
   expect(paradas()[0]).toBe(`Parada 1: ${primeira?.title}, a próxima, 0 de 3 estrelas`)
@@ -600,8 +602,8 @@ test('a biblioteca do Explorador vira o mapa da expedição: 32 paradas, 8 acamp
   expect(
     container.querySelector('img[src="/ilustra/dede-flat.webp"]')?.getAttribute('alt') ?? null,
   ).toBe('')
-  expect(screen.getByRole('heading', { level: 1, name: 'Expedição dos Números' })).toBeTruthy()
-  expect(screen.getByText('Matemática · Explorador · Básico')).toBeTruthy()
+  expect(screen.getByRole('heading', { level: 1, name: 'A Floresta dos Números' })).toBeTruthy()
+  expect(screen.getByText('Expedição dos Números · 1 de 3')).toBeTruthy()
   // O Começar abre a parada de agora, a mesma do link dela no mapa.
   const comecar = screen.getByRole('link', { name: `Começar: ${primeira?.title}` })
   expect(comecar.getAttribute('href')).toBe(
@@ -661,7 +663,7 @@ test('a biblioteca da Educação financeira vira o mapa amarelo: 4 ilhas, 9 para
   render(<LibraryActivities subjectKey="child" libraryId={FINANCAS} />)
   await screen.findByRole('list', { name: 'Paradas da trilha' })
   await waitFor(() => expect(screen.getByRole('status', { name: '3 estrelas' })).toBeTruthy())
-  const mapa = screen.getByRole('region', { name: 'Mapa da biblioteca · Básico' })
+  const mapa = screen.getByRole('region', { name: 'Mapa · O Mercadinho da Vila' })
   expect(mapa.getAttribute('style')).toMatch(/#fff0b8|rgb\(255, 240, 184\)/i)
   expect(paradas()).toHaveLength(9)
   expect(screen.getByRole('link', { name: /^Parada 1: Troca-troca, feita/ })).toBeTruthy()
@@ -675,8 +677,8 @@ test('a biblioteca da Educação financeira vira o mapa amarelo: 4 ilhas, 9 para
   expect(cor(1)).toContain('#1b5cf3')
   expect(cor(7)).toContain('#b45309')
   expect(cor(9)).toContain('#0f1a33')
-  // A barra diz a matéria e não mostra os níveis da Matemática.
-  expect(screen.getByRole('heading', { level: 1, name: 'Educação financeira' })).toBeTruthy()
+  // A barra diz o nome da biblioteca e não mostra os níveis da Matemática.
+  expect(screen.getByRole('heading', { level: 1, name: 'O Mercadinho da Vila' })).toBeTruthy()
   expect(screen.queryByRole('navigation', { name: 'Nível' })).toBeNull()
   expect(
     screen.getByText('Toque numa parada para brincar com as moedinhas. Eu estou na 2!'),
@@ -743,7 +745,7 @@ test('Financeira avançada agrupa os 16 jogos em pares e preserva cada revisão 
   )
   render(<LibraryActivities subjectKey="child" libraryId={libraryId} />)
   const lista = await screen.findByRole('list', { name: 'Paradas da trilha' })
-  expect(screen.getByText(/Nível avançado/)).toBeTruthy()
+  expect(screen.getByRole('heading', { name: /O Cofrinho dos Planos/ })).toBeTruthy()
   const stops = within(lista).getAllByRole('button')
   expect(stops).toHaveLength(9)
   for (const [i, stop] of stops.entries()) {

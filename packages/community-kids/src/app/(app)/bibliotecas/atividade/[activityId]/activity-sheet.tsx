@@ -6,6 +6,7 @@ import {
   type LearnerLibraryAccessSchema,
 } from '@sistemazero/core/activity-attempts'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
+import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import {
   proximaProva,
   rotuloDaProxima,
@@ -446,7 +447,7 @@ export function ActivitySheet(props: {
           classifications={content.pedagogicalClassifications}
           ageBand={content.ageBand}
         />
-        <h2 className="text-2xl font-semibold">{content.title}</h2>
+        <h2 className="text-2xl font-semibold">{activityLearnerTitle(content.title)}</h2>
         {sheet.withdrawn && faisca ? (
           <FaiscaVazio frase={FAISCA_ATIVIDADE_MUDOU} adulto />
         ) : sheet.withdrawn ? (
