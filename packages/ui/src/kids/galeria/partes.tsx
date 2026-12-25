@@ -34,18 +34,31 @@ export function JanelaDoZappy({
   titulo,
   frase,
   jeito = 'thinking',
+  foto,
   ...resto
 }: Omit<PropsDaJanela, 'titulo' | 'frase' | 'figura' | 'figuraEhZappy' | 'ouvir'> & {
   titulo: string
   frase: string
   jeito?: JeitoDoZappy
+  /** A criação que ficou pronta: ela aparece grande, com o Zappy ao lado. */
+  foto?: ReactNode
 }) {
   return (
     <Janela
       {...resto}
       titulo={titulo}
       frase={frase}
-      figura={<ZappyDaCasa jeito={jeito} />}
+      figuraEhZappy={!foto}
+      figura={
+        foto ? (
+          <span className="kz-janela__pronta">
+            <span className="kz-janela__foto">{foto}</span>
+            <ZappyDaCasa jeito={jeito} />
+          </span>
+        ) : (
+          <ZappyDaCasa jeito={jeito} />
+        )
+      }
       ouvir={<Dizer frases={[titulo, frase]} />}
     />
   )

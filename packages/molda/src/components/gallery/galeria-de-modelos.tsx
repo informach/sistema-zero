@@ -6,7 +6,6 @@ import {
   desde,
   EsperaCurta,
   Fechar,
-  Janela,
   Lembrete,
   Linha,
   Lista,
@@ -20,6 +19,7 @@ import {
   Dizer,
   Galeria,
   type ItemDaGaleria,
+  JanelaDoZappy,
 } from '@sistemazero/ui/kids/galeria'
 import { Blocks, Copy, Download, Gift, Mountain, Palette, Plus, Upload } from 'lucide-react'
 import { type JSX, lazy, type ReactNode, Suspense, useEffect, useMemo, useState } from 'react'
@@ -430,19 +430,11 @@ export function GaleriaDeModelos({
           </Suspense>
         ) : null)}
       {noJogo ? (
-        <Janela
-          titulo="Ele já está esperando no Estúdio"
-          frase="No jogo da mesa 3D, toque no + de Personagens e escolha Molda."
-          figura={<span className="kz-janela__foto">{noJogo.figura}</span>}
-          figuraEhZappy={false}
-          ouvir={
-            <Dizer
-              frases={[
-                'Ele já está esperando no Estúdio.',
-                'No jogo da mesa 3D, toque no mais de Personagens e escolha Molda.',
-              ]}
-            />
-          }
+        <JanelaDoZappy
+          titulo="Pronto! Ele já está no Estúdio"
+          frase="No jogo da mesa 3D, toque em “Pôr” e depois em “Trazer do Molda”."
+          jeito="celebrating"
+          foto={noJogo.figura}
           onFechar={() => setNoJogo(null)}
           acoes={(fechar) => (
             <>

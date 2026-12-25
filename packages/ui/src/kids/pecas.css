@@ -1992,6 +1992,7 @@
   /* ── A arte de uma criação ── */
   .kz-foto {
     display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     place-items: center;
     overflow: hidden;
     width: 100%;
@@ -2085,7 +2086,7 @@
   /* ── Começar uma criação: o bloco grande com a arte ── */
   .kz-comeco {
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-columns: minmax(min-content, 1.1fr) minmax(0, 0.9fr);
     overflow: hidden;
     width: 100%;
     min-width: 0;
@@ -4059,6 +4060,22 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  .kz-janela__pronta {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.8);
+    max-width: 100%;
+  }
+  .kz-janela__pronta > .kz-janela__foto {
+    flex: 0 1 18rem;
+    border: 5px solid var(--kz-amarelo);
+  }
+  .kz-janela__pronta > :last-child {
+    flex: none;
+    width: 4rem;
+    height: auto;
   }
   .kz-opcoes-da-criacao {
     display: grid;
