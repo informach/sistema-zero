@@ -5,13 +5,13 @@ import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 /**
  * O Início, o Aprender, a trilha, o curso e a aula das sete faixas no Chromium: cada tela aparece, as
  * imagens existem, nada passa da largura, os botões têm 44 px e há no máximo um botão amarelo.
- * `--fotos` guarda tudo em `.cache/fase1-familias/jornada/`; `--so=inicio` roda só uma tela e
- * `--faixa=faisca` só uma faixa.
+ * `--fotos` guarda tudo em `.cache/fase1-familias/jornada/`; `--so=inicio,curso` roda só essas
+ * telas e `--faixa=faisca` só essa faixa.
  */
 const fotos = process.argv.includes('--fotos')
 const valor = (nome) => process.argv.find((a) => a.startsWith(`--${nome}=`))?.split('=')[1]
-const so = valor('so')
-const soFaixa = valor('faixa')
+const so = valor('so')?.split(',')
+const soFaixa = valor('faixa')?.split(',')
 const LARGURAS = (valor('larguras') ?? '1440,768,390').split(',').map(Number)
 const FAIXAS = [
   'faisca',
@@ -27,8 +27,11 @@ const COM_DESAFIO = FAIXAS.slice(0, -1)
 const JOVENS = FAIXAS.slice(4)
 /**
  * [tela, cena, nome da foto, faixas (todas, sem dizer), o que mais]. `vista`: a trilha em lista ou em
- * caminho; `abrir`: o começo do nome do que se toca antes de conferir.
+ * caminho; `abrir`: o começo do nome do que se toca antes de conferir, e que abre uma janela;
+ * `tocar`: os botões e as respostas a tocar em ordem.
  */
+const RESPONDER = ['Começar', /some/, 'Próxima pergunta', /Som/, 'Próxima pergunta', /Nunca/]
+const DA_AULA = ['aula', 'quiz', 'certificado', 'lista', 'retomada']
 const ROTEIROS = [
   ['inicio', 'cheia', 'Inicio'],
   ['inicio', 'primeira', 'InicioPrimeira'],
@@ -71,6 +74,17 @@ const ROTEIROS = [
   ['aula', 'falta', 'ProjetoFalta'],
   ['aula', 'fim', 'AulaFim'],
   ['aula', 'mural', 'AulaFimMural'],
+  ['retomada', 'cheia', 'EsperaAula'],
+  ['retomada', 'falhou', 'EsperaAulaNao'],
+  ['lista', 'cheia', 'AulaLista'],
+  ['lista', 'cheia', 'Avaliar', null, { tocar: ['Avalie este curso'] }],
+  ['quiz', 'comeco', 'Quiz'],
+  ['quiz', 'comeco', 'QuizPergunta', null, { tocar: RESPONDER.slice(0, 4) }],
+  ['quiz', 'quase', 'QuizQuase', null, { tocar: [...RESPONDER, 'Responder'] }],
+  ['quiz', 'passou', 'QuizFim', null, { tocar: [...RESPONDER, 'Responder'] }],
+  ['quiz', 'pausa', 'QuizEspera'],
+  ['certificado', 'pronto', 'AulaCertificado'],
+  ['certificado', 'fechado', 'AulaCertificadoNao'],
 ]
 
 await runKidsComponentBrowser(
@@ -84,8 +98,8 @@ await runKidsComponentBrowser(
     const falhas = []
     page.setDefaultTimeout(8000)
     for (const faixa of FAIXAS)
-      for (const [tela, cena, nome, quais, { vista, abrir } = {}] of ROTEIROS) {
-        if ((so && tela !== so) || (soFaixa && faixa !== soFaixa)) continue
+      for (const [tela, cena, nome, quais, { vista, abrir, tocar = [] } = {}] of ROTEIROS) {
+        if ((so && !so.includes(tela)) || (soFaixa && !soFaixa.includes(faixa))) continue
         if (quais && !quais.includes(faixa)) continue
         for (const largura of LARGURAS) {
           try {
@@ -95,7 +109,13 @@ await runKidsComponentBrowser(
             )
             // A aula não tem título de página: o nome dela está no alto, ao lado do X.
             await page
-              .locator(tela === 'aula' ? '.kz-aula-alto' : '[data-tela] h1')
+              .locator(
+                tela === 'aula'
+                  ? '.kz-aula-alto'
+                  : DA_AULA.includes(tela)
+                    ? '[data-tela] .kz-botao, [data-tela] .kz-recado'
+                    : '[data-tela] h1',
+              )
               .first()
               .waitFor()
             await page.waitForTimeout(250)
@@ -104,6 +124,12 @@ await runKidsComponentBrowser(
               await page.locator('[role="dialog"], dialog[open]').first().waitFor()
               await page.waitForTimeout(250)
             }
+            for (const nome of tocar)
+              await page
+                .getByRole(typeof nome === 'string' ? 'button' : 'radio', { name: nome })
+                .first()
+                .click()
+            if (tocar.length) await page.waitForTimeout(400)
             // A faixa do caminho passa pelo meio de cada selo e de cada baú.
             const fora = await page.evaluate(() =>
               [...document.querySelectorAll('.kz-caminho')].flatMap((caminho) => {
@@ -174,7 +200,7 @@ await runKidsComponentBrowser(
             assert.ok(medida.amarelos <= 1, `${medida.amarelos} botões amarelos`)
             assert.equal(
               medida.titulos,
-              tela === 'aula' ? 0 : 1,
+              DA_AULA.includes(tela) ? 0 : 1,
               `${medida.titulos} títulos de página`,
             )
           } catch (error) {
@@ -189,7 +215,7 @@ await runKidsComponentBrowser(
             await page.screenshot({
               path: join(artifacts, `${faixa}-${nome}-${largura}.png`),
               // Na aula o pé e a resposta ficam presos à janela, como a criança vê.
-              fullPage: tela !== 'aula',
+              fullPage: !['aula', 'lista', 'retomada'].includes(tela),
             })
         }
       }

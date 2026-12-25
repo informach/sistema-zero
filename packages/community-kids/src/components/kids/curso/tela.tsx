@@ -144,7 +144,7 @@ function SemAulas({ faixa, voltar }: Pick<DadosDoCurso, 'faixa' | 'voltar'>) {
       pose="sleeping"
       ouvir={[`${titulo}.`, frase]}
       acoes={
-        <Botao papel="seguir" icone={Route} como={Link} href={voltar.href} prefetch={false}>
+        <Botao papel="seguir" grande icone={Route} como={Link} href={voltar.href} prefetch={false}>
           {palavraDaVolta(faixa, voltar)}
         </Botao>
       }

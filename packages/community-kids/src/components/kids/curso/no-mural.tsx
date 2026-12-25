@@ -47,7 +47,7 @@ export function FaltaMostrar({
         figura={desde(faixa, 'arquiteto') ? undefined : <Familia arte="premio" faixa={faixa} />}
         ouvir={[`${titulo}.`, frase, espera ?? '']}
         acoes={
-          <Botao papel="seguir" icone={Image} como={Link} href={href} prefetch={false}>
+          <Botao papel="seguir" grande icone={Image} como={Link} href={href} prefetch={false}>
             {acao}
           </Botao>
         }

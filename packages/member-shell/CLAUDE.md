@@ -817,7 +817,13 @@ e `capa`. Toda espera tem `aria-busy="true"`: é por ele que o robô de gravaç�
 Aula do Explorador (24/12/2026): o app pode desenhar o "Preciso de ajuda" pelo `renderHelpForm` do
 player (`LessonHelpFormView`; o envio continua no `LessonSections`, que recebe o texto em `send`) e
 abrir de fora pelo `helpOpener`; sem ele, tudo como antes. `LessonSectionStatus` com `ouvir` mostra só
-o que falta. A avaliação do curso (`avaliar-curso-explorador.tsx`) grava passo a passo pela mesma rota.
+o que falta.
+
+No Kids (`usePecasDoKids()`), o quiz, o certificado, a avaliação do curso e o balão do Zappy usam as peças
+do design system nas sete faixas: `lesson-ui/quiz-do-kids.tsx`, `certificado-do-kids.tsx`,
+`lesson-ui/avaliar-curso.tsx` e o ramo do Kids em `dialogue-block.tsx`. A lógica continua no `quiz.tsx`, no
+`certificate-block.tsx` e no `course-rating-flow.tsx`, e fora do Kids o desenho é o da casa. Até o
+Construtor a meta do quiz aparece em respostas certas (`lib/meta-do-quiz.ts`), também no pé da aula.
 
 ### Criar dentro da aula (25/12/2026)
 

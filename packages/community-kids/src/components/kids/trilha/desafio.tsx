@@ -234,6 +234,7 @@ function FicaGuardado({ itens }: { itens: readonly LearnerChallengeItemView[] })
       {item ? (
         <Botao
           papel="seguir"
+          grande
           como={Link}
           href={itemHref(item, FROM_CHALLENGES) ?? '/trilhas'}
           prefetch={false}

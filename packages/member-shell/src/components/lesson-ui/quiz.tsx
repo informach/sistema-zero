@@ -464,7 +464,9 @@ function LessonQuizSession({ blockId, blockRevision, content, quizState }: Props
         }
       >
         {/* Enunciado em markdown (negrito/títulos/listas/imagens); sz-display dá a fonte da marca. */}
-        <div className="lesson-prose sz-display text-lg md:text-xl">{promptNode}</div>
+        <div className={cn('lesson-prose', !noKids && 'sz-display text-lg md:text-xl')}>
+          {promptNode}
+        </div>
       </DialogueBlockView>
 
       <div

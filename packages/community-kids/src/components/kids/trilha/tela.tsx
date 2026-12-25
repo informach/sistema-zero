@@ -168,7 +168,7 @@ function TrilhaVazia({ faixa }: { faixa: AgeBand }) {
       ouvir={[`${titulo}.`, frase]}
       acoes={
         <>
-          <Botao papel="seguir" icone={Route} como={Link} href="/trilhas" prefetch={false}>
+          <Botao papel="seguir" grande icone={Route} como={Link} href="/trilhas" prefetch={false}>
             Ver as trilhas
           </Botao>
           {faisca ? <ChamarAdulto /> : null}

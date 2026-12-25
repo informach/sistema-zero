@@ -70,6 +70,7 @@ export function AulaTrancada({
         acoes={
           <Botao
             papel="seguir"
+            grande
             icone={Play}
             como={Link}
             href={direto?.href ?? curso.href}

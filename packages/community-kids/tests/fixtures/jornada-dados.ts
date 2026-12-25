@@ -511,7 +511,7 @@ function curso(quantas: readonly number[], feitas: number): StudyCourseDetailVie
     title: 'O cofre da horta',
     subtitle: 'Guarde um pouco por vez e descubra o que dá para comprar para a horta da escola.',
     description: null,
-    coverImageUrl: arte('t-gato'),
+    coverImageUrl: arte('c-gatopraia'),
     access: { accessType: 'one_time', expiresAt: null },
     progress: {
       totalLessons: total,

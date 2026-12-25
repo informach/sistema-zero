@@ -171,6 +171,7 @@ function AbrirEtapa({
           <Botao
             como={Link}
             papel="seguir"
+            grande
             cheio
             icone={iconeDaAcao(tipo, item)}
             href={href}
@@ -180,10 +181,10 @@ function AbrirEtapa({
           </Botao>
         ) : (
           <>
-            <Botao papel="seguir" icone={Route} onClick={fechar}>
+            <Botao papel="seguir" grande icone={Route} onClick={fechar}>
               Ver outra etapa
             </Botao>
-            <ChamarAdulto />
+            <ChamarAdulto grande />
           </>
         )
       }

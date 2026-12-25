@@ -1,19 +1,23 @@
 import { AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
+import { CertificateBlockView } from '@sistemazero/member-shell/components/certificate-block'
 import { Botao } from '@sistemazero/member-shell/components/kids'
 import type { LessonGame } from '@sistemazero/member-shell/components/lesson-player-context'
 import { LessonPlayerProvider } from '@sistemazero/member-shell/components/lesson-player-context'
 import { LessonSections } from '@sistemazero/member-shell/components/lesson-sections'
+import { LessonQuiz } from '@sistemazero/member-shell/components/lesson-ui/quiz'
 import type { ReactNode } from 'react'
 import { AltoDaAula } from '../../src/components/kids/aula/alto'
 import { Conte } from '../../src/components/kids/aula/conte'
 import { FimDaAula } from '../../src/components/kids/aula/fim'
+import { ListaDeAulas } from '../../src/components/kids/aula/lista'
 import { RespostaDoProjeto } from '../../src/components/kids/aula/resposta'
 import { KidsLessonBlocks } from '../../src/components/kids/kids-lesson-blocks'
 import { KidsLessonCopy } from '../../src/components/kids/kids-lesson-copy'
+import { RetomarKids } from '../../src/components/kids/moldura/esperas'
 import { FaixaDaAula } from '../../src/components/kids/moldura/faixa'
 import { estadosDasPartes, partesFeitas } from '../../src/lib/andamento-da-aula'
-import type { LessonDetailView } from '../../src/lib/types'
-import { EU } from './jornada-dados'
+import type { CourseDetailView, LessonDetailView, QuizBlock } from '../../src/lib/types'
+import { arte, EU } from './jornada-dados'
 
 /** O alto, o pé, a resposta e o fim da aula, com os blocos de verdade e as leituras de mentira. */
 
@@ -73,9 +77,9 @@ const lesson = {
           {
             id: 'q1',
             prompt: 'O que acontece quando o robô encosta na estrela?',
-            options: [
-              { id: 'a', text: 'A estrela some e o placar sobe' },
-              { id: 'b', text: 'O robô volta para o começo' },
+            choices: [
+              { id: 'a', label: 'A estrela some e o placar sobe' },
+              { id: 'b', label: 'O robô volta para o começo' },
             ],
           },
         ],
@@ -102,6 +106,166 @@ const verificacao = (certa: boolean) => ({
 const jogo = {
   project: { id: 'p', name: 'Guarda-estrelas', kind: 'classic', installedExtensions: [], ir: null },
 } as unknown as LessonGame
+
+const pergunta = (id: string, prompt: string, certa: string, outra: string, terceira: string) => ({
+  id,
+  prompt,
+  choices: [certa, outra, terceira].map((label, i) => ({ id: `${id}${i}`, label })),
+})
+const quiz = {
+  kind: 'quiz',
+  passingScore: 60,
+  questions: [
+    pergunta(
+      'a',
+      'O que acontece quando o robô encosta na estrela?',
+      'A estrela some e o placar sobe',
+      'O robô volta para o começo',
+      'Nada acontece',
+    ),
+    pergunta('b', 'Que bloco faz o robô andar?', 'O bloco Andar', 'O bloco Som', 'O bloco Placar'),
+    pergunta('c', 'Quando o jogo termina?', 'Com 3 estrelas', 'Com 1 estrela', 'Nunca'),
+  ],
+} as unknown as QuizBlock
+
+/** Só o que a prova precisa: a correção do quiz, o certificado e a nota do curso. */
+export function servidorDaAula(cena: string): void {
+  globalThis.fetch = Object.assign(
+    async (alvo: RequestInfo | URL) => {
+      const rota = String(alvo)
+      if (rota.includes('quiz'))
+        return Response.json({
+          score: cena === 'passou' ? 67 : 33,
+          passed: cena === 'passou',
+          passingScore: 60,
+          retryAvailableAt: null,
+          attemptsCount: 1,
+          gamification: {
+            xpAwarded: 10,
+            totalXp: 650,
+            streak: { current: 6, best: 9, extended: true },
+            badgesUnlocked: [{ slug: 'first-quiz' }],
+          },
+          questions: ['a', 'b', 'c'].map((questionId, i) => ({
+            questionId,
+            correct: i < (cena === 'passou' ? 2 : 1),
+            correctChoiceIds: [`${questionId}0`],
+            explanation:
+              'A estrela **some** quando o robô encosta nela, e o placar ganha um ponto.',
+          })),
+        })
+      if (rota.includes('certificate'))
+        return Response.json({
+          viewMode: 'study',
+          certificateId: cena === 'pronto' ? '11111111-1111-4111-8111-111111111111' : null,
+          eligible: cena === 'pronto',
+          issued: cena === 'pronto',
+          revoked: false,
+          serial: cena === 'pronto' ? 'SZ-2026-0042' : null,
+          issuedAt: cena === 'pronto' ? '2026-12-02T12:00:00.123Z' : null,
+          revokedAt: null,
+        })
+      return Response.json({ ok: true })
+    },
+    { preconnect() {} },
+  )
+}
+
+const aulasDoCurso = [
+  ['O robô anda', { completed: true, locked: false }],
+  [NOME, { completed: false, locked: false }],
+  ['Encostou, ganhou', { completed: false, locked: true }],
+  ['O placar que sobe e desce de verdade', { completed: false, locked: true }],
+] as const
+
+/** Um pedaço da aula: `quiz`, `certificado`, `lista` (com o "Avalie este curso") ou `retomada`. */
+export function PedacoDaAula({
+  faixa,
+  tela,
+  cena,
+}: {
+  faixa: AgeBand
+  tela: string
+  cena: string
+}): ReactNode {
+  const pausa = cena === 'pausa'
+  return (
+    <FaixaDaAula band={faixa}>
+      <KidsLessonCopy>
+        <LessonPlayerProvider
+          value={{
+            lessonId: lesson.id,
+            courseSlug: lesson.courseSlug,
+            viewerId: EU,
+            viewerWatermark: null,
+            initialPositionSeconds: null,
+            creatorBand: faixa,
+            creatorZappyVoice: true,
+            doCurso: { titulo: curso.titulo, capa: arte('c-estrelas'), aluno: 'Debinha' },
+          }}
+        >
+          {tela === 'quiz' ? (
+            <LessonQuiz
+              blockId="quiz"
+              content={quiz}
+              quizState={
+                pausa
+                  ? {
+                      passed: false,
+                      lastScore: 33,
+                      attemptsCount: 2,
+                      retryAvailableAt: new Date(Date.now() + 72_000).toISOString(),
+                    }
+                  : null
+              }
+            />
+          ) : tela === 'retomada' ? (
+            <RetomarKids
+              estado={cena === 'falhou' ? 'falhou' : 'lendo'}
+              aula={NOME}
+              conteudos={['video', 'studio', 'quiz']}
+              voltar={curso.href}
+              tentarDeNovo={() => {}}
+            />
+          ) : tela === 'certificado' ? (
+            <CertificateBlockView blockId="fim" content={{ kind: 'certificate' }} />
+          ) : (
+            <div className="h-[calc(100dvh-8rem)] w-[min(26rem,100%)] overflow-y-auto">
+              <ListaDeAulas
+                curso={
+                  {
+                    title: curso.titulo,
+                    slug: 'guarda-estrelas',
+                    coverImageUrl: arte('c-estrelas'),
+                    progress: { percent: 25 },
+                    myRating: null,
+                    ratingState: 'known',
+                    modules: [
+                      {
+                        id: 'm1',
+                        title: 'O robô e as estrelas',
+                        lessons: aulasDoCurso.map(([title, estado], i) => ({
+                          id: `aula-${i + 1}`,
+                          title,
+                          ...estado,
+                        })),
+                      },
+                    ],
+                  } as unknown as CourseDetailView
+                }
+                cursoHref={curso.href}
+                aulaId="aula-2"
+                link="https://exemplo.test/guarda-estrelas"
+                quem={{ name: 'Debinha', age: 8, avatarUrl: null }}
+                onFechar={() => {}}
+              />
+            </div>
+          )}
+        </LessonPlayerProvider>
+      </KidsLessonCopy>
+    </FaixaDaAula>
+  )
+}
 
 function Fim({ cena }: { cena: string }) {
   const mural = cena === 'mural'

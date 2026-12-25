@@ -60,11 +60,18 @@ export function EsperandoOMural({
         ouvir={[`${titulo}.`, frase]}
         acoes={
           <>
-            <Botao papel="seguir" icone={Route} como={Link} href={voltar.href} prefetch={false}>
+            <Botao
+              papel="seguir"
+              grande
+              icone={Route}
+              como={Link}
+              href={voltar.href}
+              prefetch={false}
+            >
               {palavraDaVolta(faixa, voltar)}
             </Botao>
             {mural ? (
-              <Botao papel="outro" icone={Eye} como={Link} href={mural} prefetch={false}>
+              <Botao papel="outro" grande icone={Eye} como={Link} href={mural} prefetch={false}>
                 Abrir o Mural
               </Botao>
             ) : null}

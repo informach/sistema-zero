@@ -1,5 +1,4 @@
 import { AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
-import { PecasDoKids } from '@sistemazero/ui/kids'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { SearchParamsContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import type { ReactNode } from 'react'
@@ -20,10 +19,11 @@ import { ParaFazer } from '../../src/components/kids/para-fazer/tela'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { Desafio } from '../../src/components/kids/trilha/desafio'
 import { Trilha } from '../../src/components/kids/trilha/tela'
+import { Providers } from '../../src/components/providers'
 import { bandName, nomeCurtoDaTrilha } from '../../src/lib/band-tracks'
 import { desafioDaTrilha, rotuloDaTrilha } from '../../src/lib/trilha'
 import type { ChallengeMeView, GamificationMeView } from '../../src/lib/types'
-import { Aula } from './jornada-aula'
+import { Aula, PedacoDaAula, servidorDaAula } from './jornada-aula'
 import {
   type CenaDoInicio,
   dadosDoAprender,
@@ -146,6 +146,10 @@ const TELAS: Record<string, () => ReactNode> = {
     <CursoNaoAbre voltar={{ href: '/trilhas', label: 'Voltar para Aprender' }} />
   ),
   aula: () => <Aula faixa={faixa} cena={cena} />,
+  quiz: () => <PedacoDaAula faixa={faixa} tela={tela} cena={cena} />,
+  certificado: () => <PedacoDaAula faixa={faixa} tela={tela} cena={cena} />,
+  lista: () => <PedacoDaAula faixa={faixa} tela={tela} cena={cena} />,
+  retomada: () => <PedacoDaAula faixa={faixa} tela={tela} cena={cena} />,
   'aula-trancada': () => (
     <AulaTrancada
       curso={{ href: '/cursos/guarda-estrelas', titulo: 'Guarda-estrelas', capa: null }}
@@ -169,16 +173,18 @@ const root = document.getElementById('root')
 if (!root) throw Error('Missing visual qualification root')
 const montar = TELAS[tela]
 if (!montar) throw Error(`Tela desconhecida: ${tela}`)
+const naAula = ['aula', 'quiz', 'certificado', 'lista', 'retomada'].includes(tela)
+if (naAula) servidorDaAula(cena)
 // A faixa na raiz, como o menu faz no app: o CSS comum das faixas depende dela.
 document.documentElement.dataset.szFaixaPlataforma = faixa
 
 createRoot(root).render(
-  <PecasDoKids>
+  <Providers>
     <AppRouterContext.Provider value={router}>
       <SearchParamsContext.Provider value={new URLSearchParams()}>
         <PlatformSupports band={faixa} viewerId={EU} readOnly={false}>
           {/* O lugar do menu lateral no computador, para a página ter a largura do app. */}
-          {tela === 'aula' ? (
+          {naAula ? (
             // A aula abre com o menu recolhido, no lugar que o `MainContainer` dá a ela.
             <main
               data-sz-pagina
@@ -201,5 +207,5 @@ createRoot(root).render(
         </PlatformSupports>
       </SearchParamsContext.Provider>
     </AppRouterContext.Provider>
-  </PecasDoKids>,
+  </Providers>,
 )

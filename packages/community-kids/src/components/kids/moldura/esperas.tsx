@@ -8,14 +8,18 @@ import {
   type MomentoDaEspera,
 } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import {
+  BarraDePartes,
   Botao,
+  desde,
   Espera,
   EsperaCurta,
   Fechar,
+  Progresso,
   Recado,
 } from '@sistemazero/member-shell/components/kids'
 import {
   ArrowLeft,
+  ArrowRight,
   Blocks,
   BookOpen,
   Box,
@@ -189,28 +193,56 @@ const DESENHO_DA_PARTE: Readonly<Record<string, LucideIcon>> = {
 /** Enquanto não se sabe as partes da aula. */
 const UMA_AULA = ['video', 'studio', 'conheca', 'quiz', 'fim']
 
-function Retomada({ aula, voltar, children }: Partial<RetomarAulaProps> & { children: ReactNode }) {
+/**
+ * O alto da aula no lugar dele, já com a saída. As partes aparecem todas por fazer: em qual a pessoa
+ * parou é o que está sendo lido.
+ */
+function Retomada({
+  aula,
+  voltar,
+  partes = 0,
+  children,
+}: Pick<Partial<RetomarAulaProps>, 'aula' | 'voltar'> & {
+  partes?: number
+  children: ReactNode
+}) {
+  const faixa = useFaixa()
   return (
     <div className="kz-retomada">
-      <div className="kz-linha">
+      <div className="kz-aula-alto">
         {voltar ? (
           <Fechar como={Link} href={voltar} rotulo="Sair da aula" prefetch={false} />
         ) : null}
-        {aula ? <p className="kz-secao m-0 min-w-0 truncate">{aula}</p> : null}
+        {aula && faixa && desde(faixa, 'construtor') ? (
+          <div className="kz-aula-alto__nome">
+            <b className="kz-nome">{aula}</b>
+          </div>
+        ) : null}
+        <span className="contents" aria-hidden>
+          {partes > 1 && faixa !== 'faisca' ? (
+            <BarraDePartes estados={Array.from({ length: partes }, () => 'depois')} />
+          ) : (
+            <Progresso feito={0} total={100} rotulo="Quanto da aula você já fez" />
+          )}
+        </span>
       </div>
       {children}
+      {/* O pé da aula, parado enquanto ela não chega. */}
+      <div className="sz-lesson-sections" aria-hidden>
+        <div className="sz-lesson-nav sz-lesson-nav-immersive">
+          <div className="mx-auto flex w-full max-w-7xl justify-end">
+            <Botao papel="terminar" icone={ArrowRight} iconeNoFim disabled>
+              Próxima parte
+            </Botao>
+          </div>
+        </div>
+      </div>
     </div>
   )
 }
 
 /** A aula lendo de onde a pessoa parou: as partes dela acendem uma por uma embaixo do Zappy. */
-export function RetomarKids({
-  estado,
-  aula,
-  conteudos = UMA_AULA,
-  voltar,
-  tentarDeNovo,
-}: RetomarAulaProps) {
+export function RetomarKids({ estado, aula, conteudos, voltar, tentarDeNovo }: RetomarAulaProps) {
   const faixa = useFaixa()
   const jovem = useJovem()
   const crianca = useCrianca()
@@ -244,10 +276,12 @@ export function RetomarKids({
       ? null
       : 'Seu progresso está guardado na sua conta.'
   return (
-    <Retomada aula={aula} voltar={voltar}>
+    <Retomada aula={aula} voltar={voltar} partes={conteudos?.length}>
       <Espera
         cor="verde"
-        partes={conteudos.slice(0, 8).map((conteudo) => DESENHO_DA_PARTE[conteudo] ?? Star)}
+        partes={(conteudos ?? UMA_AULA)
+          .slice(0, 8)
+          .map((conteudo) => DESENHO_DA_PARTE[conteudo] ?? Star)}
         jaVista={jaVista}
         titulo={titulo}
         ouvir={texto ? [`${titulo}.`, texto] : [titulo]}

@@ -213,7 +213,7 @@ export function ResultadoDoQuiz({
           ) : espera ? (
             <Relogio espera={espera} />
           ) : (
-            <Botao papel="denovo" icone={RotateCcw} grande onClick={onDeNovo}>
+            <Botao papel="denovo" grande onClick={onDeNovo}>
               Tentar de novo
             </Botao>
           )}

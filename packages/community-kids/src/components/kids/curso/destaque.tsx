@@ -55,7 +55,9 @@ export function DestaqueDoCurso({
       sobre={sobre}
       ouvir={crianca && sobre ? [sobre, titulo] : null}
       placas={
-        <Selo icone={lugar ? areaDaTrilha(areaSlug).icone : BookOpen}>{lugar ?? 'Curso'}</Selo>
+        <Selo {...(lugar ? areaDaTrilha(areaSlug) : { icone: BookOpen, cor: 'azul' })}>
+          {lugar ?? 'Curso'}
+        </Selo>
       }
       titulo={titulo}
       arte={capaDoCurso(course.coverImageUrl)}

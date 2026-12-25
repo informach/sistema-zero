@@ -3,6 +3,7 @@ import { Check, Monitor, RefreshCw, Star, X } from 'lucide-react'
 import type { CSSProperties, ReactNode } from 'react'
 import { Botao } from './botao'
 import { Desenho } from './icone'
+import { Ladrilho } from './ladrilho'
 import type { CorDeFuncao } from './regua'
 import { type Icone, tinta } from './tipos'
 
@@ -16,17 +17,30 @@ export type TipoDoSelo = 'feito' | 'agora' | 'novo' | 'premio' | 'lembrete' | 'p
 export function Selo({
   tipo = 'neutro',
   icone,
+  cor,
   className,
   children,
 }: {
   tipo?: TipoDoSelo
   icone?: Icone
+  /** A plaquinha da matéria: o desenho vai num ladrilho desta cor. */
+  cor?: CorDeFuncao
   className?: string
   children: ReactNode
 }) {
   return (
-    <span className={clsx('kz-selo', tipo !== 'neutro' && `kz-selo--${tipo}`, className)}>
-      {icone ? <Desenho icone={icone} traco={3} /> : null}
+    <span
+      className={clsx(
+        'kz-selo',
+        cor ? 'kz-selo--materia' : tipo !== 'neutro' && `kz-selo--${tipo}`,
+        className,
+      )}
+    >
+      {!icone ? null : cor ? (
+        <Ladrilho icone={icone} cor={cor} />
+      ) : (
+        <Desenho icone={icone} traco={3} />
+      )}
       {children}
     </span>
   )

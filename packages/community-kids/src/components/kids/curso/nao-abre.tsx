@@ -30,6 +30,7 @@ export function CursoNaoAbre({
   const saida = (papel: 'seguir' | 'outro') => (
     <Botao
       papel={papel}
+      grande
       icone={faixa === 'faisca' ? Route : ArrowLeft}
       como={Link}
       href={voltar.href}
@@ -49,7 +50,7 @@ export function CursoNaoAbre({
         acoes={
           crianca ? (
             <>
-              <ChamarAdulto />
+              <ChamarAdulto grande />
               {saida('outro')}
             </>
           ) : (
@@ -58,6 +59,7 @@ export function CursoNaoAbre({
               {jovem ? (
                 <Botao
                   papel="outro"
+                  grande
                   icone={CircleHelp}
                   como={Link}
                   href="/como-fazer"
@@ -66,7 +68,7 @@ export function CursoNaoAbre({
                   Como fazer
                 </Botao>
               ) : (
-                <ChamarAdulto />
+                <ChamarAdulto grande />
               )}
             </>
           )

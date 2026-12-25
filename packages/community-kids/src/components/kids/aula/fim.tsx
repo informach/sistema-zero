@@ -276,6 +276,7 @@ function FaltaPublicar({ href, onSeguir }: { href: string; onSeguir: () => void 
       <b className="kz-nome">{frase}</b>
       <Botao
         papel="seguir"
+        grande
         icone={ImageIcon}
         como={Link}
         href={href}
