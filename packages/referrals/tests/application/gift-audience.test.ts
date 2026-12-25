@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { beforeEach, describe, expect, setSystemTime, test } from 'bun:test'
 import type { CampaignInput } from '@sistemazero/core/referrals'
 import { AmbassadorAdminService } from '../../src/application/ambassadors/ambassador-admin.service'
 import { ensureAmbassadorShareCode } from '../../src/application/ambassadors/ambassador-codes'
@@ -76,8 +76,14 @@ describe('presente adulto: resgate', () => {
   const adultInput = { code: 'marta-ad45', name: 'Ana Souza', email: 'ana@example.com' }
 
   test('conta nova: oferta adulta, e-mail adulto com link do app adulto', async () => {
-    const result = await service.execute(adultInput)
-    expect(result).toMatchObject({ kind: 'completed', muralAccess: 'trial' })
+    // Sete dias depois do resgate, o e-mail já deve informar o ano seguinte em Brasília.
+    setSystemTime(new Date('2026-12-25T03:30:00Z'))
+    try {
+      const result = await service.execute(adultInput)
+      expect(result).toMatchObject({ kind: 'completed', muralAccess: 'trial' })
+    } finally {
+      setSystemTime()
+    }
     const r = repo.redemptions[0]!
     expect(r.audience).toBe('adult')
     expect(r.courseSlug).toBe('cade-todo-mundo-adulto')
@@ -99,7 +105,7 @@ describe('presente adulto: resgate', () => {
     const email = gateway.callsOf('sendEmail')[0]!.input as SendEmailInput
     expect(email.templateKey).toBe('referrals-scholarship-welcome-adult')
     expect(email.variables).toMatchObject({ nome: 'Ana', indicador: 'Marta' })
-    expect(email.variables.validade).toContain('2026')
+    expect(email.variables.validade).toBe('1 de janeiro de 2027 às 00:30')
     expect(email.variables.mural).toContain('Mural adulto')
     expect(email.variables.link).toBe(`${COMMUNITY}/redefinir-senha?token=tok-abc`)
   })
