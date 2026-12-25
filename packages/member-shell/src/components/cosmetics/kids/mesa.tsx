@@ -54,7 +54,8 @@ export function MesaDoKids({
   estado: EstadoDaMesa
   /** O botão de quando não guardou. */
   onTentar: () => void
-  saldo: number
+  /** `null`: o número ainda não veio. */
+  saldo: number | null
   semLimite: boolean
   desfazer: UmPasso
   /** Só no quarto, do Construtor em diante. */
@@ -62,7 +63,7 @@ export function MesaDoKids({
   saindo: boolean
   onPronto: () => void
 } & Omit<ComponentProps<typeof MesaDeMontar>, 'barra' | 'titulo' | 'moedas' | 'guardado'>) {
-  const moedas = <Moedas quantas={saldo} semLimite={semLimite} />
+  const moedas = saldo === null ? null : <Moedas quantas={saldo} semLimite={semLimite} />
   const guardado =
     estado === 'prova' ? (
       <span role="status">
@@ -161,6 +162,7 @@ export function MesaFechada({
 export function JanelaDaCompra({
   faixa,
   pergunta,
+  nome,
   custa,
   figura,
   preco,
@@ -174,6 +176,8 @@ export function JanelaDaCompra({
   faixa: AgeBand
   /** "Quer esta blusa?" */
   pergunta: string
+  /** O nome da peça, embaixo da pergunta, quando ela não o diz. */
+  nome?: string
   /** "A blusa custa": o começo da conta de quando faltam moedas. */
   custa: string
   figura: ReactNode
@@ -216,6 +220,7 @@ export function JanelaDaCompra({
   return (
     <Janela
       titulo={pergunta}
+      frase={nome}
       figura={figura}
       ouvir={[pergunta, 'Você troca moedas por essa peça.']}
       onFechar={onFechar}
@@ -246,17 +251,20 @@ export function JanelaDaCompra({
 export function JanelaNaoGuardou({
   faixa,
   titulo,
+  motivo,
   onTentar,
   onFechar,
 }: {
   faixa: AgeBand
   /** "Ainda não guardei o quarto". */
   titulo: string
+  /** Quando dá para a pessoa resolver ali: "Uma peça não cabe onde está. Mude o lugar dela." */
+  motivo?: string
   onTentar: () => void
   onFechar: () => void
 }) {
   const chamarAdulto = useChamarAdulto()
-  const frase = 'Ele continua assim nesta tela. Tente de novo antes de sair.'
+  const frase = motivo ?? 'Ele continua assim nesta tela. Tente de novo antes de sair.'
   return (
     <Janela
       semX

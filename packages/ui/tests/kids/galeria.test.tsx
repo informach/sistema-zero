@@ -2,17 +2,13 @@ import { describe, expect, test } from 'bun:test'
 import { AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
 import { Gamepad2 } from 'lucide-react'
 import { renderToStaticMarkup as html } from 'react-dom/server'
-import { EscolhaCurta, Escolhas, EscolhasPorNivel, QualPasso } from '../../src/kids'
+import { EscolhaCurta, Escolhas } from '../../src/kids'
 import {
   ASSUNTO,
   type FerramentaDeCriar,
   frasesDaGaleria,
   Galeria,
   type ItemDaGaleria,
-  JanelaCheia,
-  JanelaDePasso,
-  JanelaNaoCriou,
-  PacoteSendoFeito,
   type PropsDaGaleria,
   regrasDaGaleria,
 } from '../../src/kids/galeria'
@@ -141,31 +137,6 @@ describe('A galeria nas sete faixas', () => {
 })
 
 describe('Palavras e regras', () => {
-  test('muitas criações: 60 de cada vez do Construtor em diante, seis até o Explorador', () => {
-    const itens = Array.from({ length: 61 }, (_, i) => item(`m${i}`, `Modelo ${i}`))
-    for (const [faixa, cabem] of [
-      ['explorador', 6],
-      ['construtor', 60],
-      ['realizador', 60],
-    ] as const) {
-      const tela = galeria(faixa, { itens })
-      expect([faixa, quantas(tela, 'Abrir Modelo ')]).toEqual([faixa, cabem])
-      expect(tela).toContain('Ver mais')
-    }
-    expect(galeria('realizador')).not.toContain('Ver mais')
-  })
-
-  test('o que não abriu tira o recado da primeira vez, mas deixa começar', () => {
-    for (const faixa of ['explorador', 'realizador'] as const) {
-      const props = { itens: [], naoAbriram: <p>Estas continuam guardadas</p> }
-      const tela = galeria(faixa, props)
-      expect(tela).toContain('Estas continuam guardadas')
-      const semNada = galeria(faixa, { itens: [] })
-      expect(quantas(tela, 'kz-recado--pagina') <= quantas(semNada, 'kz-recado--pagina')).toBe(true)
-      expect(quantas(tela, 'kz-balao')).toBe(0)
-    }
-  })
-
   test('a ideia é feminina em todas as frases', () => {
     const pensa = frasesDaGaleria('pensa')
     expect([pensa.titulo, pensa.sumiu, pensa.tirou]).toEqual([
@@ -224,63 +195,5 @@ describe('As escolhas das janelas de criar', () => {
     // Sem resposta, o Tab entra na primeira que dá para escolher.
     expect(quantas(tela, 'tabindex="0"')).toBe(1)
     expect(tela).toMatch(/tabindex="0"[^>]*>Python/)
-  })
-
-  test('os níveis dos modelos prontos: um grupo por nível, com uma escolhida só', () => {
-    const opcao = (id: string) => ({ id, texto: id })
-    const tela = html(
-      <EscolhasPorNivel
-        niveis={[
-          { nome: 'Primeiras formas', opcoes: [opcao('Carro'), opcao('Árvore')] },
-          { nome: 'Cores', opcoes: [opcao('Casa')] },
-        ]}
-        escolhida="Casa"
-        onEscolher={nada}
-      />,
-    )
-    expect(quantas(tela, '<h3')).toBe(2)
-    expect(quantas(tela, 'aria-pressed="true"')).toBe(1)
-    expect(quantas(tela, 'aria-label="Primeiras formas"')).toBe(1)
-  })
-
-  test('em que passo a pessoa está', () => {
-    const tela = html(<QualPasso atual={2} total={3} />)
-    expect(tela.replaceAll('<!-- -->', '')).toContain('Passo 2 de 3')
-    expect(quantas(tela, 'data-feito="true"')).toBe(2)
-  })
-
-  test('uma pergunta por vez: o principal primeiro, e Voltar só quando há passo anterior', () => {
-    const passo = (aoVoltar?: () => void) =>
-      html(
-        <JanelaDePasso
-          titulo="Que tamanho?"
-          passo={[2, 3]}
-          dica="A Média é um bom começo."
-          aoContinuar={nada}
-          aoVoltar={aoVoltar}
-          onFechar={nada}
-        >
-          <i />
-        </JanelaDePasso>,
-      )
-    expect(passo()).not.toContain('Voltar')
-    const tela = passo(nada)
-    expect(tela.indexOf('Continuar') < tela.indexOf('Voltar')).toBe(true)
-    expect(tela).toContain('A Média é um bom começo.')
-  })
-
-  test('não criou, não cabe e o pacote sendo feito dizem o próximo passo', () => {
-    const naoCriou = html(
-      <JanelaNaoCriou ferramenta="molda" guardouONome aoTentar={nada} onFechar={nada} />,
-    )
-    expect(naoCriou).toContain('Não deu para criar o modelo agora')
-    expect(naoCriou).toContain('O nome que você escolheu ficou guardado.')
-    expect(naoCriou).toContain('Tentar de novo')
-    expect(
-      html(<JanelaCheia ferramenta="pinta" faixa="explorador" aoEscolher={nada} onFechar={nada} />),
-    ).toContain('Seu espaço está cheio')
-    const pacote = html(<PacoteSendoFeito feito={2} total={8} cor="teal" onParar={nada} />)
-    expect(pacote).toContain('role="progressbar"')
-    expect(pacote).toContain('Parar')
   })
 })

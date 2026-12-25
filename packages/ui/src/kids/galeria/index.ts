@@ -11,19 +11,11 @@ export {
   type OrdemDaGaleria,
   regrasDaGaleria,
 } from './assunto'
-export { JanelaCheia, JanelaDePasso, JanelaNaoCriou } from './criar'
 export { EsperaCheia } from './espera-cheia'
 export { AltoDaGaleria, EsperaDaGaleria, Galeria, type PropsDaGaleria } from './galeria'
 export { JanelaDoNome } from './janela-do-nome'
-export {
-  type AltoDaPlataforma,
-  Dizer,
-  GuardadoDaPlataforma,
-  JanelaDoZappy,
-  PacoteSendoFeito,
-} from './partes'
+export { type AltoDaPlataforma, Dizer, GuardadoDaPlataforma, JanelaDoZappy } from './partes'
 export type {
-  AvisoDaGaleria,
   CaixaDaGaleria,
   ComecoDaGaleria,
   FiltroDaGaleria,

@@ -8,6 +8,7 @@ import {
   Moedas,
   PecaDaLoja,
   Prateleira,
+  Setas,
 } from '../../src/kids/loja'
 
 /** As peças de quem escolhe roupa e móvel. */
@@ -18,6 +19,15 @@ describe('Moedas', () => {
     expect(html(<Moedas quantas={120} />)).toContain('aria-label="120 moedas"')
     expect(html(<Moedas quantas={1} />)).toContain('aria-label="1 moeda"')
     expect(html(<Moedas quantas={0} semLimite />)).toContain('aria-label="Moedas sem limite"')
+  })
+})
+
+describe('Setas', () => {
+  test('cada seta diz para onde a peça anda', () => {
+    const setas = html(<Setas rotulo="Mudar de lugar" onMover={nada} />)
+    expect(setas).toContain('aria-label="Mudar de lugar"')
+    for (const nome of ['Para trás', 'Para a esquerda', 'Para a direita', 'Para a frente'])
+      expect(setas).toContain(`aria-label="${nome}"`)
   })
 })
 

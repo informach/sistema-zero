@@ -19,7 +19,8 @@ export const pedido = {
 
 export const botao = (p, name) => p.getByRole('button', { name, exact: true })
 export const tocar = (nome) => (p) => botao(p, nome).first().click()
-export const esperar = (texto) => (p) => p.getByText(texto).first().waitFor()
+export const esperar = (texto) => (p) =>
+  p.getByText(texto).filter({ visible: true }).first().waitFor()
 export const depois =
   (...passos) =>
   async (p) => {

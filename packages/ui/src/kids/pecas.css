@@ -903,33 +903,11 @@
     .kz-escolhas--foto {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-    .kz-escolhas--foto[data-colunas="1"] {
-      grid-template-columns: minmax(0, 1fr);
-    }
     .kz-escolhas--foto[data-colunas="2"] {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .kz-escolhas--foto[data-colunas="4"] {
       grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-
-  /* Os grupos com ordem, lado a lado quando cabe. */
-  .kz-niveis {
-    display: grid;
-    align-items: start;
-    gap: calc(var(--fx-vao) * 0.7);
-    width: 100%;
-    text-align: start;
-  }
-  .kz-niveis > section {
-    display: grid;
-    gap: 0.6em;
-    min-width: 0;
-  }
-  @media (width >= 40rem) {
-    .kz-niveis {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
@@ -1077,25 +1055,6 @@
   .kz-passos__bola > svg {
     width: 50%;
     height: 50%;
-  }
-  .kz-qual-passo {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .kz-qual-passo > span {
-    display: flex;
-    gap: 0.375rem;
-  }
-  .kz-qual-passo i {
-    width: 2.125rem;
-    height: 0.4375rem;
-    border-radius: 999px;
-    background: var(--sz-ground-alt);
-  }
-  .kz-qual-passo i[data-feito] {
-    background: var(--kz-azul);
   }
   .kz-passos > [aria-current] > .kz-passos__bola {
     background: var(--sz-action);
@@ -3714,14 +3673,6 @@
     flex-wrap: wrap;
     padding: 0.5rem;
   }
-  .kz-pe-da-tela > .kz-pacote {
-    width: min(38.75rem, 100%);
-    height: auto;
-    padding: calc(var(--fx-vao) * 0.55) calc(var(--fx-vao) * 0.7);
-  }
-  .kz-pacote .kz-progresso {
-    margin-top: 0.4em;
-  }
   .kz-pe-da-tela .kz-falha {
     flex: 1 1 14rem;
     width: auto;
@@ -4258,8 +4209,9 @@
     padding: 0.6em 0.3em;
     font-size: var(--fx-apoio);
   }
-  .kz-peca:disabled {
-    opacity: 0.6;
+  /* Só a figura apaga: o que falta para ter a peça continua fácil de ler. */
+  .kz-peca:disabled > .kz-peca__figura {
+    opacity: 0.55;
   }
   .kz-peca__figura {
     display: grid;
@@ -4271,6 +4223,13 @@
     max-width: 100%;
     max-height: calc(var(--fx-ladrilho) * 1.75);
     object-fit: contain;
+  }
+  /* Uma cor ou um clima no lugar da figura. */
+  .kz-peca__cor {
+    width: 78%;
+    height: calc(var(--fx-toque) * 1.1);
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1px rgb(15 26 51 / 0.12);
   }
   .kz-peca__figura > svg {
     width: calc(var(--fx-ladrilho) * 1.15);
@@ -4385,7 +4344,8 @@
   }
   .kz-montar__palco {
     position: sticky;
-    top: 0;
+    /* O respiro da mesa conta na posição de quem gruda. */
+    top: -0.875rem;
     z-index: 1;
     display: flex;
     flex: none;
@@ -4396,7 +4356,10 @@
     padding: 0.875rem;
     border-radius: var(--fx-raio-carta);
     background: var(--kz-chao);
-    box-shadow: 0 var(--fx-relevo) 0 color-mix(in oklab, var(--kz-chao) 80%, var(--sz-ink));
+    /* A segunda sombra tampa o que passa por trás dos cantos redondos. */
+    box-shadow:
+      0 var(--fx-relevo) 0 color-mix(in oklab, var(--kz-chao) 80%, var(--sz-ink)),
+      0 0 0 0.875rem var(--sz-ground);
   }
   .kz-montar__cena {
     position: absolute;
@@ -4416,6 +4379,15 @@
   }
   .kz-montar__em-baixo {
     margin-block-start: auto;
+  }
+  /* Os botões em volta do quarto: no celular só o desenho. */
+  .kz-montar__ferramentas {
+    display: contents;
+  }
+  .kz-montar__em-cima > .kz-lembrete {
+    max-width: 32rem;
+    background: var(--sz-card);
+    box-shadow: 0 var(--fx-relevo) 0 var(--sz-card-step);
   }
   .kz-montar__painel {
     display: flex;
@@ -4465,25 +4437,55 @@
       0 0 0 100vmax rgb(15 26 51 / 0.5);
     content: "";
   }
+  /* As setas que andam com a peça, em cruz. */
+  .kz-setas {
+    display: grid;
+    grid-template-areas: ". tras ." "esquerda meio direita" ". frente .";
+    gap: calc(var(--fx-vao) * 0.35);
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .kz-setas > svg {
+    grid-area: meio;
+    place-self: center;
+    width: var(--fx-icone);
+    height: var(--fx-icone);
+    color: var(--sz-ink-muted);
+  }
   .kz-janela__peca {
     width: calc(var(--fx-toque) * 2.4);
     height: calc(var(--fx-toque) * 2.4);
     object-fit: contain;
   }
-  /* Os rostos da pergunta "Quais roupas você quer ver?". */
+  /* Os rostos da pergunta "Quais roupas você quer ver?": um por opção, com a palavra embaixo. */
+  .kz-escolhas:has(.kz-rostos) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .kz-escolhas .kz-escolha:has(.kz-rostos) {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--fx-vao) * 0.6) 0.4em;
+    text-align: center;
+  }
   .kz-rostos {
+    --kz-rosto: min(calc(var(--fx-toque) * 1.65), 13.5vw);
     display: flex;
     flex: none;
   }
   .kz-rostos > img {
-    width: calc(var(--fx-toque) * 1.65);
-    height: calc(var(--fx-toque) * 1.65);
+    flex: none;
+    width: var(--kz-rosto);
+    max-width: none;
+    height: var(--kz-rosto);
     border-radius: 50%;
     background: color-mix(in oklab, var(--sz-action) 28%, #fff);
     object-fit: cover;
   }
   .kz-rostos > img + img {
-    margin-inline-start: calc(var(--fx-toque) * -0.6);
+    margin-inline-start: calc(var(--kz-rosto) * -0.4);
     box-shadow: 0 0 0 5px var(--sz-card);
   }
   .kz-preco {
@@ -4510,7 +4512,9 @@
   }
   /* No celular o nome desce para o miolo, e o último botão da barra volta a ter a palavra. */
   @container kz-montar (width < 40rem) {
-    .kz-montar .kz-editor :is(.kz-editor__nome, .kz-editor__comeco > .kz-ouvir, .kz-moedas) {
+    .kz-montar:not([data-fechada])
+      .kz-editor
+      :is(.kz-editor__nome, .kz-editor__comeco > .kz-ouvir, .kz-moedas) {
       display: none;
     }
     .kz-montar .kz-editor__fim > .kz-botao:last-child {
@@ -4518,6 +4522,16 @@
       gap: calc(var(--fx-icone) * 0.42);
       padding: 0.35em 1.1em;
       font-size: var(--fx-letra);
+    }
+    .kz-montar__ferramentas > .kz-botao {
+      width: var(--fx-toque);
+      padding: 0;
+      gap: 0;
+      font-size: 0;
+    }
+    /* Embaixo do personagem sobra pouca tela: os botões do fim só ficam presos com uma peça na prova. */
+    .kz-montar__pe:not([data-preso]) {
+      position: static;
     }
   }
   /* Lado a lado: só a prateleira rola, e os botões do pé ficam à vista. */
@@ -4530,8 +4544,10 @@
     }
     .kz-montar__palco {
       position: relative;
+      top: auto;
       height: auto;
       padding: 1.125rem;
+      box-shadow: 0 var(--fx-relevo) 0 color-mix(in oklab, var(--kz-chao) 80%, var(--sz-ink));
     }
     .kz-montar__painel {
       overflow-y: auto;

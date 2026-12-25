@@ -202,6 +202,7 @@ export function TelaDoPersonagem({
           />
         )
       }
+      pePreso={Boolean(pending) && !naFoto}
       pe={
         naFoto ? (
           <>

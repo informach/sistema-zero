@@ -5,7 +5,6 @@ import { Check } from 'lucide-react'
 import type { KeyboardEvent, ReactNode } from 'react'
 import { Desenho } from './icone'
 import { Ladrilho } from './ladrilho'
-import { Numero } from './passos'
 import type { CorDeFuncao } from './regua'
 import type { Icone } from './tipos'
 
@@ -55,7 +54,7 @@ export function Escolhas<T extends string>({
   /** Perguntas de preferência: as opções na mesma linha, com a marca do escolhido. */
   ladoALado?: boolean
   /** Com `foto`, quantas por linha quando cabe. */
-  colunas?: 1 | 2 | 3 | 4
+  colunas?: 2 | 3 | 4
   className?: string
 }) {
   const comFigura = opcoes.some((o) => o.figura)
@@ -119,37 +118,6 @@ export function Escolhas<T extends string>({
         )
       })}
     </fieldset>
-  )
-}
-
-/** As opções separadas em grupos que têm ordem, um ao lado do outro: os níveis dos modelos prontos. */
-export function EscolhasPorNivel<T extends string>({
-  niveis,
-  escolhida,
-  onEscolher,
-}: {
-  niveis: readonly { nome: string; opcoes: readonly OpcaoDaEscolha<T>[] }[]
-  escolhida: T
-  onEscolher: (id: T) => void
-}) {
-  return (
-    <div className="kz-niveis">
-      {niveis.map(({ nome, opcoes }, i) => (
-        <section key={nome}>
-          <h3 className="kz-linha kz-nome">
-            <Numero numero={i + 1} suave />
-            {nome}
-          </h3>
-          <Escolhas
-            rotulo={nome}
-            opcoes={opcoes}
-            escolhidas={[escolhida]}
-            onEscolher={onEscolher}
-            colunas={1}
-          />
-        </section>
-      ))}
-    </div>
   )
 }
 

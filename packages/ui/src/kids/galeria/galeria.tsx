@@ -6,7 +6,6 @@ import {
   Archive,
   Check,
   ChevronDown,
-  CircleHelp,
   Download,
   Flag,
   Layers,
@@ -16,7 +15,7 @@ import {
   X,
 } from 'lucide-react'
 import { type MouseEvent, type ReactNode, useEffect, useId, useRef } from 'react'
-import { AvisoCurto, AvisoDeFalha, Espera, Lembrete, Recado } from '../avisos'
+import { AvisoCurto, AvisoDeFalha, Espera, Recado } from '../avisos'
 import { Placa } from '../biblioteca'
 import { Botao } from '../botao'
 import { CartaoDeCriacao, Grade } from '../cartao'
@@ -83,8 +82,6 @@ export interface PropsDaGaleria extends DadosDaGaleria {
   arquivos?: ReactNode
   /** Avisos próprios da ferramenta, logo abaixo do alto. */
   avisos?: ReactNode
-  /** Criações guardadas que a ferramenta não abriu. Com elas, a lista sem nada não é a primeira vez. */
-  naoAbriram?: ReactNode
   /** Ao lado da ordem: "Abrir cópia de um quadro". */
   aoLado?: ReactNode
   /** Antes do fecho: os outros caminhos do Explorador, as dúvidas abertas do Pensa. */
@@ -93,8 +90,6 @@ export interface PropsDaGaleria extends DadosDaGaleria {
   outroCaminho?: ReactNode
   /** Outra tela no lugar da galeria (os passos de criar). */
   pagina?: ReactNode
-  /** Presa no pé da tela enquanto trabalha: o pacote que está sendo preparado. */
-  pe?: ReactNode
   /** O endereço pedia uma criação que não está mais aqui. */
   sumiu?: { aoEsquecer: () => void } | null
 }
@@ -205,12 +200,10 @@ export function Galeria(props: PropsDaGaleria) {
     baixarVarias,
     arquivos,
     avisos,
-    naoAbriram,
     aoLado,
     fim,
     outroCaminho,
     pagina,
-    pe,
     sumiu = null,
     filtros = [],
   } = props
@@ -238,7 +231,7 @@ export function Galeria(props: PropsDaGaleria) {
   const moldura = (miolo: ReactNode) => (
     <div className="kz-galeria" data-ferramenta={ferramenta} data-band={faixa}>
       {miolo}
-      {pe ? <div className="kz-pe-da-tela">{pe}</div> : <PeDaGaleria g={g} />}
+      <PeDaGaleria g={g} />
     </div>
   )
 
@@ -265,7 +258,7 @@ export function Galeria(props: PropsDaGaleria) {
     />
   )
 
-  if (sumiu && !jovem)
+  if (sumiu)
     return moldura(
       <>
         {cabecalho([frases.sumiu])}
@@ -299,36 +292,6 @@ export function Galeria(props: PropsDaGaleria) {
         </Recado>
       </>,
     )
-
-  // Do Construtor em diante a galeria já está ali: basta o aviso em cima dela.
-  const avisosDoAlto = (
-    <>
-      {sumiu ? (
-        <Lembrete
-          icone={CircleHelp}
-          ouvir={<Dizer frases={[`${frases.sumiu}.`, frases.escolhaOutro]} />}
-          acoes={
-            caixa.existe ? (
-              <Botao
-                papel="outro"
-                icone={Archive}
-                onClick={() => {
-                  sumiu.aoEsquecer()
-                  caixa.ver(true)
-                }}
-              >
-                Olhar na caixa
-              </Botao>
-            ) : undefined
-          }
-        >
-          {frases.sumiu}. {frases.escolhaOutro}
-        </Lembrete>
-      ) : null}
-      {avisos}
-      {naoAbriram}
-    </>
-  )
 
   // A leitura que falhou sem nada para mostrar não é "a primeira vez".
   if (!visiveis || (falhou && !itens?.length)) {
@@ -403,16 +366,14 @@ export function Galeria(props: PropsDaGaleria) {
       const fala = assunto.primeira[faixa === 'faisca' ? 'faisca' : 'explorador']
       return moldura(
         <>
-          {cabecalho([!naoAbriram && fala, ...comecos.map((c) => c.nome)])}
-          {avisosDoAlto}
-          {naoAbriram ? null : (
-            <Balao
-              quem={<ZappyDaCasa jeito="happy" />}
-              ouvir={<Dizer frases={[fala]} rotulo="Ouvir o Zappy" />}
-            >
-              {fala}
-            </Balao>
-          )}
+          {cabecalho([fala, ...comecos.map((c) => c.nome)])}
+          {avisos}
+          <Balao
+            quem={<ZappyDaCasa jeito="happy" />}
+            ouvir={<Dizer frases={[fala]} rotulo="Ouvir o Zappy" />}
+          >
+            {fala}
+          </Balao>
           {osComecos}
           {fim}
           <AtalhoDaCaixa g={g} ferramenta={ferramenta} />
@@ -423,39 +384,32 @@ export function Galeria(props: PropsDaGaleria) {
       assunto.vazia.arquiteto) as readonly [string, string]
     return moldura(
       <>
-        {cabecalho(naoAbriram ? [] : [titulo, frase], Boolean(naoAbriram))}
-        {avisosDoAlto}
+        {cabecalho([titulo, frase])}
+        {avisos}
         {abertura}
-        {naoAbriram ? null : (
-          <Recado
-            daPagina
-            titulo={titulo}
-            figura={<ZappyDaCasa jeito="happy" />}
-            ouvir={<Dizer frases={[titulo, frase]} rotulo="Ouvir o recado" />}
-            acoes={
-              abertura && !aoLado ? undefined : (
-                <>
-                  {abertura ? null : comecar('seguir', true)}
-                  {aoLado}
-                </>
-              )
-            }
-          >
-            {frase}
-          </Recado>
-        )}
+        <Recado
+          daPagina
+          titulo={titulo}
+          figura={<ZappyDaCasa jeito="happy" />}
+          ouvir={<Dizer frases={[titulo, frase]} rotulo="Ouvir o recado" />}
+          acoes={
+            abertura && !aoLado ? undefined : (
+              <>
+                {abertura ? null : comecar('seguir', true)}
+                {aoLado}
+              </>
+            )
+          }
+        >
+          {frase}
+        </Recado>
         {fim}
         {fecho}
       </>,
     )
   }
 
-  const cabem = jovem
-    ? regras.porVez * g.levas
-    : g.levas > 1 || procurar.procurando
-      ? lista.length
-      : regras.porVez
-  const mostradas = lista.length > cabem ? lista.slice(0, cabem) : lista
+  const mostradas = g.todas || procurar.procurando ? lista : lista.slice(0, regras.primeiras)
   const nada = procurar.procurando && lista.length === 0
   // No Estúdio a conta fica sempre à vista; nas outras, só procurando. Só o que muda é anunciado.
   const conta =
@@ -500,24 +454,16 @@ export function Galeria(props: PropsDaGaleria) {
     <CriacoesEmCartoes {...daLista} comecar={cartaoDeComecar} />
   )
 
-  const verMais =
-    mostradas.length < lista.length ? (
-      <Botao papel="outro" icone={ChevronDown} className="kz-no-meio" onClick={g.verMais}>
-        Ver mais
-      </Botao>
-    ) : null
-
   return (
     <>
       {moldura(
         jovem ? (
           <>
             {cabecalho([frases.todos], true)}
-            {avisosDoAlto}
+            {avisos}
             {procurar.procurando || g.marcadas ? null : abertura}
             {g.marcadas ? null : barra}
             {criacoes}
-            {verMais}
             {conta ? (
               <p role={procurar.procurando ? 'status' : undefined} className="kz-apoio">
                 {conta}
@@ -548,7 +494,7 @@ export function Galeria(props: PropsDaGaleria) {
               ...comecos.map((c) => c.nome),
               frases.todos,
             ])}
-            {avisosDoAlto}
+            {avisos}
             {procurar.aparece ? barra : null}
             {procurar.procurando ? null : (
               <>
@@ -621,7 +567,16 @@ export function Galeria(props: PropsDaGaleria) {
                 </div>
               )}
               {criacoes}
-              {verMais}
+              {mostradas.length < lista.length ? (
+                <Botao
+                  papel="outro"
+                  icone={ChevronDown}
+                  className="kz-no-meio"
+                  onClick={g.verTodas}
+                >
+                  Ver mais
+                </Botao>
+              ) : null}
             </section>
             {fim}
             <AtalhoDaCaixa g={g} ferramenta={ferramenta} />

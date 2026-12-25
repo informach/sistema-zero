@@ -27,6 +27,7 @@ import { QuemEuSou, QuemEuSouNaFaisca } from '../../src/components/kids/espaco/q
 import { type Placar, RankingELiga } from '../../src/components/kids/espaco/ranking'
 import { KidsBand } from '../../src/components/kids/kids-band'
 import { AltoDaPagina } from '../../src/components/kids/moldura/alto-da-pagina'
+import { EstadosDaFaixaKids } from '../../src/components/kids/moldura/estados-da-faixa-kids'
 import { voltarPara } from '../../src/components/kids/nav'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { CONQUISTAS } from '../../src/lib/conquistas'
@@ -101,8 +102,8 @@ window.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   }
   if (url.pathname === '/api/members/avatar' && cena === 'nao-guardou')
     return Response.json({}, { status: 503 })
-  // O que a pessoa muda aqui não vai a lugar nenhum.
-  if (url.pathname.startsWith('/api/')) return Response.json({ ok: true })
+  // Os modelos 3D quem responde é a prova (`pecas-3d.mjs`). O que a pessoa muda não vai a lugar nenhum.
+  if (/^\/api\/(?!avatar3d|morada3d)/.test(url.pathname)) return Response.json({ ok: true })
   return fetchDaPagina(input, init)
 }) as typeof window.fetch
 
@@ -377,7 +378,7 @@ createRoot(raiz).render(
       <PlatformSupports band={faixa} viewerId={EU} readOnly={false}>
         {/* O lugar do menu lateral no computador, para a página ter a largura do app. */}
         <main data-sz-pagina data-tela={tela} className="min-h-dvh bg-background lg:pl-[17.5rem]">
-          {montar()}
+          <EstadosDaFaixaKids>{montar()}</EstadosDaFaixaKids>
         </main>
       </PlatformSupports>
     </AppRouterContext.Provider>

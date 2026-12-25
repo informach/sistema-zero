@@ -68,15 +68,6 @@ export interface FiltroDaGaleria {
   opcoes: readonly { id: string; nome: string; mostra?: (id: string) => boolean }[]
 }
 
-/** O aviso no pé da galeria. O que falhou fica até a pessoa fechar. */
-export interface AvisoDaGaleria {
-  texto: string
-  /** O que o Ouvir lê: sem o nome da criação. */
-  fala: string
-  falha?: boolean
-  acao?: { nome: string; aoTocar: () => void }
-}
-
 export interface CaixaDaGaleria {
   marcas: readonly MarcaTirada[]
   itens: readonly ItemDaGaleria[]
@@ -100,8 +91,6 @@ export interface DadosDaGaleria {
    */
   caixa?: CaixaDaGaleria | null
   filtros?: readonly FiltroDaGaleria[]
-  /** O que a ferramenta acabou de fazer, no mesmo aviso do pé: cada objeto novo aparece uma vez. */
-  aviso?: AvisoDaGaleria | null
   /** A ordem que a pessoa deixou da última vez, quando a ferramenta guarda. */
   ordem?: { atual: OrdemDaGaleria; aoMudar: (ordem: OrdemDaGaleria) => void }
 }

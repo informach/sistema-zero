@@ -500,6 +500,7 @@ describe('pecas.css', () => {
       '--kz-no-tablet',
       '--kz-chao',
       '--kz-painel',
+      '--kz-rosto',
     ]
     const faltam = [...usadas].filter(
       (nome) => nome && !daPeca.includes(nome) && !regua.includes(`${nome}:`),

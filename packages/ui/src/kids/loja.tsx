@@ -1,8 +1,9 @@
 import { clsx } from 'clsx'
-import { Check } from 'lucide-react'
+import { Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Move } from 'lucide-react'
 import type { ComponentPropsWithoutRef, CSSProperties, ReactNode } from 'react'
 import { Desenho } from './icone'
 import { Ladrilho } from './ladrilho'
+import { BotaoDeDesenho } from './quadrado'
 import type { Icone } from './tipos'
 
 /** As peças de quem escolhe roupa e móvel: `Meu personagem` e `Meu quarto`. */
@@ -188,6 +189,38 @@ export function Amostras<T extends string>({
   )
 }
 
+const SETAS = [
+  { para: 'tras', rotulo: 'Para trás', icone: ChevronUp },
+  { para: 'esquerda', rotulo: 'Para a esquerda', icone: ChevronLeft },
+  { para: 'direita', rotulo: 'Para a direita', icone: ChevronRight },
+  { para: 'frente', rotulo: 'Para a frente', icone: ChevronDown },
+] as const
+
+/** Anda com uma peça sem arrastar: quatro setas em cruz, um passo por toque. */
+export function Setas({
+  rotulo,
+  onMover,
+}: {
+  /** "Mudar de lugar". */
+  rotulo: string
+  onMover: (para: (typeof SETAS)[number]['para']) => void
+}) {
+  return (
+    <fieldset aria-label={rotulo} className="kz-setas">
+      {SETAS.map(({ para, rotulo: nome, icone }) => (
+        <BotaoDeDesenho
+          key={para}
+          rotulo={nome}
+          icone={icone}
+          style={{ gridArea: para }}
+          onClick={() => onMover(para)}
+        />
+      ))}
+      <Desenho icone={Move} />
+    </fieldset>
+  )
+}
+
 /**
  * A tela de montar, com a barra das ferramentas em cima: o que está sendo montado à esquerda e as
  * escolhas à direita. No tablet em pé e no celular as escolhas ficam embaixo, e o que está sendo
@@ -208,6 +241,7 @@ export function MesaDeMontar({
   painel,
   rotuloDoPainel,
   pe,
+  pePreso = false,
   children,
   className,
   ...resto
@@ -225,12 +259,17 @@ export function MesaDeMontar({
   cena: ReactNode
   /** Por cima da cena, no alto: as paredes, a dica. */
   emCima?: ReactNode
-  /** Por cima da cena, embaixo: girar, chegar perto, o aviso curto. */
+  /**
+   * Por cima da cena, embaixo: o aviso curto, girar, chegar perto. Dentro de um
+   * `kz-montar__ferramentas`, os botões ficam só com o desenho no celular.
+   */
   emBaixo?: ReactNode
   painel: ReactNode
   rotuloDoPainel: string
-  /** Os botões do fim do painel, sempre à vista. */
+  /** Os botões do fim do painel. No tablet e no computador ficam sempre à vista. */
   pe?: ReactNode
+  /** À vista também no celular: a pergunta da peça que a pessoa experimenta. */
+  pePreso?: boolean
   /** As janelas. */
   children?: ReactNode
   className?: string
@@ -258,7 +297,11 @@ export function MesaDeMontar({
         </section>
         <section aria-label={rotuloDoPainel} className="kz-carta kz-montar__painel">
           {painel}
-          {pe ? <div className="kz-montar__pe">{pe}</div> : null}
+          {pe ? (
+            <div className="kz-montar__pe" data-preso={pePreso || undefined}>
+              {pe}
+            </div>
+          ) : null}
         </section>
       </div>
       {children}
