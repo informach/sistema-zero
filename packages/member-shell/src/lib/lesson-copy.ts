@@ -547,8 +547,9 @@ export const COMMON_LESSON_COPY: LessonCopy = {
       `Crie no ${ferramenta}, guarde na sua conta e volte para atualizar a galeria.`,
     maisItens: 'Mostrar mais criações',
     enviar: (quantos) => `Enviar${quantos ? ` (${quantos})` : ''}`,
-    recado: 'Recado (opcional)',
-    erro: 'Não foi possível carregar suas criações. Tente novamente.',
+    // O componente completa com "(opcional)".
+    recado: 'Recado',
+    erro: 'Não foi possível carregar suas criações. Tente de novo.',
     abrirNoPinta: GALERIA_ABRA_NO_PINTA,
   },
   material: {
