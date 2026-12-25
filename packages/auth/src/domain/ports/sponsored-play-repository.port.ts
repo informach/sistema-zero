@@ -69,3 +69,15 @@ export interface SponsoredPlayRepository {
     now: Date
   }): Promise<SponsoredGuestSessionRecord | null>
 }
+
+/**
+ * MP-15 (Passo 2): apagar DE VEZ o convidado que o responsável apagou. O `remove` só marca o
+ * apagamento (a vaga volta e a sessão cai na hora); a purga tira a linha, os códigos e as sessões
+ * depois que o Multiplayer confirmou a exclusão dele lá.
+ */
+export interface SponsoredGuestPurgeRepository {
+  /** Os convidados apagados que ainda têm linha, os mais antigos primeiro. */
+  deletedGuests(limit: number): Promise<{ id: string; deletedAt: Date }[]>
+  /** Tira de vez só os convidados que estão apagados (o vivo nunca). Devolve quantos saíram. */
+  erase(guestIds: readonly string[]): Promise<number>
+}

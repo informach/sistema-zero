@@ -279,6 +279,55 @@ dbTest(
 )
 
 dbTest(
+  'MP-15 (Passo 2): o convidado apagado sai de vez: o lugar, o pedido e a lápide, sem tocar a conta de quem o criou',
+  async () => {
+    const f = await setup()
+    const sponsor = randomUUID()
+    const guest = randomUUID()
+    const sqlc = f.rig.db.sql
+    // A sala aberta de outra família, com o convidado sentado pela sessão de convidado.
+    const room = roomFixture({ status: 'lobby' })
+    await f.rig.db.insertRoom(room)
+    await sqlc`insert into multiplayer.room_seats(room_id,slot,seat_epoch) values (${room.id},2,1)`
+    await sqlc`insert into multiplayer.room_participants(room_id,profile_id,slot,seat_epoch,reserved_seat_epoch,status,joined_at,session_kind,session_id,session_account_id) values (${room.id},${guest},2,1,1,'connected',now(),'guest',${randomUUID()},${sponsor})`
+    const request = randomUUID()
+    await sqlc`insert into multiplayer.admission_requests(id,room_id,profile_id,status,expires_at) values (${request},${room.id},${guest},'pending',now()+interval '1 hour')`
+    const receipt = await f.purges.purge({
+      accountId: null,
+      profileIds: [guest],
+      source: 'guest_removal',
+    })
+    expect(receipt.subjects).toBe(1)
+    expect(receipt.seatsRemoved).toBe(1)
+    const [seat] = await sqlc<{ status: string }[]>`
+      select status from multiplayer.room_participants where room_id=${room.id} and profile_id=${guest}`
+    expect(seat?.status ?? 'apagado').not.toBe('connected')
+    const [row] = await f.rig.db.orm
+      .select({ scope: subjectPurges.scope, source: subjectPurges.source })
+      .from(subjectPurges)
+      .where(eq(subjectPurges.subjectId, guest))
+    expect(row).toEqual({ scope: 'profile', source: 'guest_removal' })
+    // A conta de quem criou o convidado não foi cercada: segue abrindo salas.
+    expect(
+      await f.rig.db.orm
+        .select({ id: subjectPurges.subjectId })
+        .from(subjectPurges)
+        .where(eq(subjectPurges.subjectId, sponsor)),
+    ).toEqual([])
+    await f.rig.db.insertRoom(
+      roomFixture({ authorAccountId: sponsor, authorProfileId: sponsor, audience: 'adult' }),
+    )
+    // O convidado nunca volta: o pedido atrasado é recusado no banco.
+    expect(
+      await sqlRejection(
+        sqlc`insert into multiplayer.admission_requests(id,room_id,profile_id,status,expires_at) values (${randomUUID()},${room.id},${guest},'pending',now()+interval '1 hour')`,
+      ),
+    ).toEqual({ code: '23514', constraint: 'subject_purged' })
+  },
+  60_000,
+)
+
+dbTest(
   'excluir o adulto não apaga a criança da família por confusão de conta e perfil',
   async () => {
     const f = await setup()
