@@ -260,6 +260,8 @@ export function desde(faixa: AgeBand, primeira: AgeBand): boolean {
 }
 
 /** O degrau da escadinha: dá o valor da faixa mais próxima que ficou para trás. */
+export function passo<T>(faixa: AgeBand, valores: Partial<Record<AgeBand, T>> & { faisca: T }): T
+export function passo<T>(faixa: AgeBand, valores: Partial<Record<AgeBand, T>>): T | undefined
 export function passo<T>(faixa: AgeBand, valores: Partial<Record<AgeBand, T>>): T | undefined {
   let valor: T | undefined
   for (const cada of FAIXAS) {
