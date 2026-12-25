@@ -1896,6 +1896,7 @@ function LessonSectionsContent({
                     kids={kids}
                     mascot={player?.videoGateMascot}
                     audioUrl={player?.videoGateAudioUrl}
+                    comConta={!semPorcentagem}
                     sectionId={section.id}
                     onWatch={watchVideo}
                   >
