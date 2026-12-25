@@ -4703,6 +4703,9 @@
     }
   }
   @container kz-ferramenta (width < 40rem) {
+    .mld-fx-stage {
+      flex: none;
+    }
     .mld-fx-stage__canvas,
     .mld-fx-stage__duas {
       flex: none;
@@ -4858,12 +4861,81 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: calc(var(--fx-relevo) + 0.3rem) 0.6875rem;
 }
-[data-molda-theme] .mld-original .mld-workshop-rail .mld-kicker {
-  padding-inline: 0;
-  color: var(--sz-ink-muted);
+[data-molda-theme] .mld-original .mld-kicker.mld-kicker {
+  color: var(--sz-ink);
   font-size: max(0.875rem, var(--fx-apoio));
+  font-variant-caps: normal;
+  font-weight: 900;
   letter-spacing: 0;
   text-transform: none;
+}
+[data-molda-theme] .mld-original .mld-workshop-rail .mld-kicker.mld-kicker {
+  padding-inline: 0;
+  color: var(--sz-ink-muted);
+}
+/* As vistas do pé, os comandos do alto do palco e os da lista de peças: o botão branco com degrau
+   das outras telas (os que abrem dentro de um menu ficam como item do menu). */
+[data-molda-theme]
+  .mld-original
+  :is(
+    .mld-original__pe .sz-tool-pill,
+    .mld-original__linha button.min-h-11,
+    .mld-stage-context > button,
+    .mld-stage-context > * > button,
+    .mld-hierarchy-tools .mld-chip-btn,
+    .mld-hierarchy-tools .mld-tree-action
+  ):not(.mld-drop *) {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: calc(var(--fx-raio) * 0.9);
+  background: var(--sz-card);
+  box-shadow: var(--kz-papel);
+  color: var(--sz-ink);
+  font-weight: 900;
+}
+[data-molda-theme]
+  .mld-original
+  :is(
+    .mld-original__pe .sz-tool-pill,
+    .mld-stage-context button,
+    .mld-hierarchy-tools .mld-tree-action
+  )[aria-pressed="true"]:not(.mld-drop *) {
+  background: var(--kz-acao-suave);
+  box-shadow: var(--kz-marcado);
+}
+[data-molda-theme] .mld-original .mld-original__pe {
+  gap: 0.75rem;
+}
+[data-molda-theme] .mld-original .mld-hierarchy-tools {
+  gap: 0.75rem;
+  padding: 3px;
+}
+/* Cada peça da lista é uma linha com fundo e botões do tamanho do dedo. */
+[data-molda-theme] .mld-original .mld-hierarchy {
+  --mld-hierarchy-row-height: 2.75rem;
+}
+[data-molda-theme] .mld-original .mld-hierarchy-row {
+  margin-bottom: 0.375rem;
+  border-radius: calc(var(--fx-raio) * 0.8);
+  background: var(--sz-ground);
+}
+[data-molda-theme] .mld-original .mld-dismiss-hint {
+  position: relative;
+}
+[data-molda-theme] .mld-original .mld-dismiss-hint::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2.75rem;
+  height: 2.75rem;
+  content: "";
+  translate: -50% -50%;
+}
+@media (width >= 1101px) {
+  [data-molda-theme] .mld-original .mld-inspector-pieces {
+    max-height: 46%;
+  }
 }
 [data-molda-theme] .mld-original .kz-ladrilho:has(> .mld-tile-dot) {
   position: relative;

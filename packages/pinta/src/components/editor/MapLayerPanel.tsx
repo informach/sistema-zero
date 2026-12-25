@@ -122,7 +122,7 @@ export function MapLayerPanel({
               className="flex flex-col gap-1"
               style={{ marginInlineStart: layerAncestors(tilemap, layer).length * 8 }}
             >
-              <div className="flex items-center gap-1">
+              <div className="flex flex-wrap items-center justify-end gap-1">
                 <button
                   type="button"
                   aria-pressed={active}
@@ -131,7 +131,7 @@ export function MapLayerPanel({
                   // A linha de camada da tela-modelo: a escolhida com a borda azul, as outras lisas.
                   // `flex-wrap`: no painel estreito o selo (frente, objetos) desce para a linha de
                   // baixo em vez de espremer o nome ("Decoração" virava "I", 26/10/2026).
-                  className={`flex min-h-11 min-w-0 flex-1 flex-wrap content-center items-center gap-x-1 overflow-hidden rounded-xl border-2 px-3 py-1 text-left text-sm font-bold transition ${
+                  className={`flex min-h-11 min-w-24 flex-1 flex-wrap content-center items-center gap-x-1 overflow-hidden rounded-xl border-2 px-3 py-1 text-left text-sm font-bold transition ${
                     active ? 'border-pin-accent' : 'border-transparent hover:bg-pin-bg'
                   }`}
                 >

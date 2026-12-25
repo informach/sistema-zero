@@ -3780,12 +3780,15 @@
 [data-pinta-theme] .pin-original :is(.pin-work, .pin-stage) {
   background: var(--sz-ground);
 }
+[data-band="explorador"] [data-pinta-theme] .pin-original {
+  --pin-original-coluna: 6rem;
+}
 [data-pinta-theme] .pin-original .pin-col {
   --kz-lado: var(--fx-ladrilho);
   background: var(--sz-card);
 }
 [data-pinta-theme] .pin-original .pin-col--start .grid {
-  grid-template-columns: repeat(2, 5rem);
+  grid-template-columns: repeat(2, var(--pin-original-coluna, 5.5rem));
   justify-items: stretch;
   gap: calc(var(--fx-relevo) + 0.3rem) 0.6875rem;
 }
@@ -3809,7 +3812,7 @@
   .pin-col--start
   > [role="toolbar"][aria-orientation="vertical"]:has(> .kz-instrumento) {
   display: grid;
-  grid-template-columns: repeat(2, 5rem);
+  grid-template-columns: repeat(2, var(--pin-original-coluna, 5.5rem));
   grid-auto-rows: max-content;
   align-content: start;
   align-items: stretch;
@@ -3817,6 +3820,14 @@
 }
 [data-pinta-theme] .pin-original [role="toolbar"] > .pin-tool-divider {
   grid-column: 1 / -1;
+}
+[data-pinta-theme] .pin-original .pin-section-title.pin-section-title {
+  color: var(--sz-ink);
+  font-size: max(0.875rem, var(--fx-apoio));
+  font-variant-caps: normal;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: none;
 }
 [data-pinta-theme] .pin-original__folha {
   display: flex;

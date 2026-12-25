@@ -6335,6 +6335,11 @@
     cursor: pointer;
     touch-action: manipulation;
   }
+  /* No fim da coluna dos instrumentos (a Grade, o Espelho): a palavra cabe ao lado do desenho. */
+  .kz-instrumentos .kz-ajuste {
+    gap: 0.3125rem;
+    padding-inline: 0.25rem;
+  }
   .kz-ajuste > svg {
     flex: none;
     width: 1.35em;
@@ -6411,11 +6416,15 @@
   /* Muitos instrumentos numa janela que não é alta: dois a dois, para nenhum ficar escondido. */
   @media (height < 54rem) {
     @container kz-ferramenta (width >= 40rem) {
-      .kz-instrumentos[data-colunas="1"]:has(> :nth-child(9)) {
+      .kz-instrumentos[data-colunas="1"]:has(
+          > :nth-child(9),
+          > :nth-child(8):not(.kz-instrumento)
+        ) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        width: 11.5rem;
+        width: 12.75rem;
       }
-      .kz-instrumentos[data-colunas="1"]:has(> :nth-child(9)) > :not(.kz-instrumento) {
+      .kz-instrumentos[data-colunas="1"]:has(> :nth-child(9), > :nth-child(8):not(.kz-instrumento))
+        > :not(.kz-instrumento) {
         grid-column: 1 / -1;
       }
     }
