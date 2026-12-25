@@ -350,8 +350,9 @@ describe.skipIf(!enabled)('6.6 (MP-24): várias réplicas, roteamento e drenagem
     try {
       const host = new Player()
       const room = await host.create(gateway, publicationId)
-      expect((await status(b)).rooms).toContain(room.roomId)
+      // A sala abre no Colyseus do nó B (o `connect` cai no HTTP, que vai a B).
       const joined = await host.join(gateway, room.roomId, room.generation)
+      expect((await status(b)).rooms).toContain(room.roomId)
       expect(joined.claims.node).toBe(await bindingOf(b))
       expect(host.closedWith).toBeNull()
       // Nenhum socket passou pelo balanceador: o túnel foi direto ao IP que o dono anunciou.
