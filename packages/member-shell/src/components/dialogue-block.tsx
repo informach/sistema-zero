@@ -9,7 +9,7 @@ import { registerLessonMedia, requestLessonMediaFocus } from '../lib/lesson-medi
 import { EVENTO_DO_SOM, sonsLigados } from '../lib/scene-sons'
 import type { DialogueBlock } from '../lib/types'
 import { useNarracaoZappy } from './use-narracao-zappy'
-import { useZappyFala, ZappyFalaProvider } from './zappy-fala-context'
+import { useFalaNaCena, useZappyFala, ZappyFalaProvider } from './zappy-fala-context'
 
 /** A fala de um balão que não vem diretamente do conteúdo `dialogue` da aula. */
 export interface DialogueSpeech {
@@ -72,6 +72,7 @@ export function DialogueBlockView({
   falarSozinho?: boolean
 }) {
   const pecasDoKids = usePecasDoKids()
+  const falaNaCena = useFalaNaCena()
   const voz = useNarracaoZappy()
   /**
    * A cena já é dona da fala quando usa este balão para vestir sua instrução. Nesse caso o estado
@@ -207,8 +208,7 @@ export function DialogueBlockView({
     </>
   )
   const aoTocar = () => (falando ? parar() : tocar())
-  // Dentro de uma cena, o balão é da moldura dela (`scene-discovery-moldura.css`).
-  if (pecasDoKids && !falaDaCena)
+  if (pecasDoKids && !falaNaCena)
     return (
       <div className="kz-balao kz-balao--largo">
         {/* O tamanho é o da régua da faixa, e não o que quem chama deu ao mascote. */}

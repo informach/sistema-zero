@@ -25,6 +25,13 @@ type QuestaoComGabarito = Record<string, unknown> & {
 }
 const pedido = new URLSearchParams(location.search)
 const doExplorador = pedido.get('explorador')
+// A Nave é um curso do Construtor. A previsão do Cadê fica sem faixa, como nasceu.
+const faixa = doExplorador
+  ? 'explorador'
+  : pedido.get('flow') === 'prediction'
+    ? undefined
+    : 'construtor'
+if (faixa) document.documentElement.dataset.band = faixa
 type Manifesto = { courseSlug: string; blocks: { content?: { kind?: string } }[] }
 const manifesto: Manifesto = doExplorador
   ? await (await fetch(`/manifesto/explorador/criacao-de-jogos/${doExplorador}`)).json()
@@ -81,16 +88,13 @@ const lesson = {
 function Fixture() {
   const learning = useLessonLearning(lesson, 'crianca')
   return (
-    <main
-      className="kids-aula mx-auto max-w-[1400px] p-4"
-      data-sz-faixa={doExplorador ? 'explorador' : undefined}
-    >
+    <main className="kids-aula mx-auto max-w-[1400px] p-4" data-sz-faixa={faixa}>
       <LessonPlayerProvider
         value={{
           lessonId: lesson.id,
           courseSlug: lesson.courseSlug,
           viewerId: 'crianca',
-          creatorBand: doExplorador ? 'explorador' : undefined,
+          creatorBand: faixa,
           viewerWatermark: null,
           initialPositionSeconds: null,
           showActivityRequirement: false,

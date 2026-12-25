@@ -4,6 +4,7 @@ import { type ReactNode, type RefObject, useLayoutEffect, useRef } from 'react'
 import { cn } from '../lib/cn'
 import { encaixeDoMundo } from '../lib/scene-encaixe'
 import { LarguraDisponivelDaCena, useLarguraMedida } from './scene-canvas'
+import { FalaNaCenaProvider } from './zappy-fala-context'
 
 /**
  * O CONSOLE: a experiência inteira numa peça só.
@@ -69,7 +70,11 @@ export function SceneConsole({
  * endereço ensina. Pôr o balão sobre o desenho exigiria cada palco reservar essa faixa, nas 45.
  */
 export function ConsoleFala({ children }: { children: ReactNode }) {
-  return <div className="sz-scene-console-fala">{children}</div>
+  return (
+    <FalaNaCenaProvider value={true}>
+      <div className="sz-scene-console-fala">{children}</div>
+    </FalaNaCenaProvider>
+  )
 }
 
 /**
