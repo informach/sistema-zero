@@ -32,6 +32,15 @@ async function barraNoLugar(page) {
   assert.ok(sobra <= 1, `a barra da chamada cobre ${Math.round(sobra)}px do pé da aula`)
   assert.deepEqual(juntos, [], 'nomes encavalados na barra da chamada')
 }
+/** Aberto, o painel termina em cima da barra: os controles da chamada continuam à mão. */
+async function painelNoLugar(page) {
+  await page.waitForTimeout(400)
+  const sobra = await page.evaluate(() => {
+    const caixa = (seletor) => document.querySelector(seletor).getBoundingClientRect()
+    return caixa('.kz-painel').bottom - caixa('[data-live-controls] nav').top
+  })
+  assert.ok(sobra <= 1, `o painel cobre ${Math.round(sobra)}px da barra da chamada`)
+}
 const entrar = depois(tocar('Entrar na oficina'), esperar('Pedir ajuda'), barraNoLugar)
 const ROTEIRO = [
   ['agenda', 'cheia', 'Oficinas', esperar('Vamos fazer um robô')],
@@ -47,9 +56,14 @@ const ROTEIRO = [
     'sala',
     'aberta',
     'OficinaConversa',
-    depois(entrar, tocar(/^Conversa da turma/), esperar('O meu robô já anda!')),
+    depois(entrar, tocar(/^Conversa da turma/), esperar('O meu robô já anda!'), painelNoLugar),
   ],
-  ['sala', 'aberta', 'OficinaMateriais', depois(entrar, tocar('Materiais'), esperar('Baixar'))],
+  [
+    'sala',
+    'aberta',
+    'OficinaMateriais',
+    depois(entrar, tocar('Materiais'), esperar('Baixar'), painelNoLugar),
+  ],
   [
     'sala',
     'caiu',
@@ -60,6 +74,15 @@ const ROTEIRO = [
   ['sala', 'gravacao', 'OficinaGravacao', esperar('As partes')],
   ['sala', 'cancelada', 'OficinaCancelada', esperar('Este encontro foi cancelado')],
   ['sala', 'venceu', 'OficinaVenceu', esperar('O prazo deste encontro terminou')],
+  ['projeto', 'criando', 'ProjetoCriando', esperar('Guardar')],
+  ['projeto', 'copias', 'ProjetoCopias', (p) => p.getByText(/Cópias guardadas/).click()],
+  ['projeto', 'pedido', 'ProjetoPedido', esperar('Helena quer ajudar no seu projeto')],
+  ['projeto', 'ajuda', 'ProjetoAjuda', esperar('Parar ajuda')],
+  ['projeto', 'outro', 'ProjetoOutroLugar', esperar('Continuar aqui')],
+  ['projeto', 'prazo', 'ProjetoPrazo', esperar('Baixar uma cópia')],
+  ['projeto', 'falhou', 'ProjetoFalhou', esperar('Tentar de novo')],
+  ['projeto', 'caiu', 'ProjetoCaiu', esperar('Usar a versão da conta')],
+  ['projeto', 'nao', 'ProjetoNao', esperar('Seu projeto não abriu agora')],
 ]
 
 await runKidsComponentBrowser(

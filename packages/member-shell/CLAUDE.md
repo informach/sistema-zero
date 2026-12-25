@@ -7109,6 +7109,9 @@ adulta. Tela nova do Kids nunca leva `adult ?`; ela entra pelo desenho dela.
   - Tela nova da sala entra na interface `TelasDaSala`: as duas comunidades são obrigadas a respondê-la.
   - No Kids, antes de entrar há a tela de preparar; entrar não depende do teste do computador.
   - A aula guarda a chave dela quando a gravação passa para cima: não remonte o player.
+  - O projeto da criança (`live-workspace.tsx`) segue a mesma ideia: `usePecasDoKids()` mais quem cria
+    levam a `live/kids/projeto.tsx`; quem conduz e a Família ficam com a barra da casa. Aviso novo para
+    quem cria entra nos dois. A moldura do bloco é a `AcoesDaAtividade` da aula gravada.
 - `useOwnCertificates` entrega os certificados; cada app desenha os seus.
 
 ## Convivência e sessão no Explorador (24/12/2026)
