@@ -377,9 +377,9 @@ Plano "Pinta e Molda do Visionário", seção 5.
   `PintaBlock.brief?` em `lib/types.ts` (o Molda já tem pelo tipo do core). Só a tela do Visionário
   mostra a Proposta; as outras faixas ignoram a prop.
 - **Host:** `useFaiscaToolHost` ganhou `visionario` (`band === 'visionario' && VISIONARIO_FORMATO.grava`,
-  faixa pelo nome exato), no `telaPropria` (tela cheia e "Como fazer") e devolvido. Devolve também
+  faixa pelo nome exato), no `telaPropria` (tela cheia) e devolvido. Devolve também
   `askGuidance` (`{href: '/recados', label: 'Pedir orientação à equipe'}`, só com o Visionário
-  ligado); `useHostChrome({askGuidance})` monta o mesmo dado do `askHelp` e o põe no chrome só
+  ligado), que o `useAjudaAoLado` repassa; `useHostChrome({askGuidance})` monta o mesmo dado do `askHelp` e o põe no chrome só
   quando existe (`HostChrome.askGuidance?`). Só o `pinta-client` passa (o painel Apoios do Pinta;
   `PintaHostChrome.askGuidance?` do pacote). ⚠️ O `/recados` é do Kids: outro host que ligar o
   Visionário precisa da rota dele.
@@ -439,7 +439,7 @@ trabalho do Inventor/Arquiteto) mandava 2 para um item em 3/4/5 e ficava presa n
   (`creator/zappy-platform-listen.tsx`, o `ZappyOuvirButton`) só com
   `LessonPlayerContextValue.creatorZappyVoice`, que só os players do Kids ligam (curso, escola e
   oficina ao vivo). Família e Escola não passam. Nunca texto da criança.
-- Hosts: `useFaiscaToolHost` liga tela cheia e "Como fazer" do `arquiteto` com
+- Hosts: `useFaiscaToolHost` liga a tela cheia do `arquiteto` com
   `ARQUITETO_FORMATO.grava` (faixa pelo nome exato). O host do Inventor vale para Inventor E
   Arquiteto: `inventorVoiceInput` (este pacote) e `inventorHostExtras`
   (`community-kids/src/server/inventor-host.ts`: apelido nas duas faixas; a fala com o interruptor
@@ -901,23 +901,33 @@ autorizações (`upstreamError`: 404 "Estas autorizações não estão disponív
 
 ## Pinta e Molda com tela própria: Faísca e Explorador (16–17/12/2026)
 
-- `components/creator/faisca-tool-host.ts`: `useFaiscaToolHost(band, editorOpen)` dá o "Me ajuda"
-  da barra (`askHelp`, rótulo de `kidsPlatformPresentation`) e a tela cheia
+- `components/creator/faisca-tool-host.ts`: `useFaiscaToolHost(band, editorOpen)` dá a tela cheia
   (`html[data-faisca-tela-cheia]`, regra no `faisca.css` do Kids) com o editor aberto. Vale para
   `faisca` e `explorador` (comparação explícita da faixa; a galeria segue com o menu).
   `quietGuardianInbox` é a caixa dos arquivos do responsável (aba "Criações" do Família), para
   todas as faixas.
-- `useFaiscaEditorHost` conserva o endereço geral e abre as dicas da própria ferramenta sobre o
-  editor livre do Faísca pelo `onNavigate`. A central do adulto abre em outra aba. Assim o pedido
-  de ajuda preserva seleção, histórico e criação. As outras faixas seguem com a navegação habitual.
+- **A ajuda ao lado do trabalho** (`creator/ajuda-ao-lado.tsx`, 25/12/2026, item 1.A de
+  `mudancas/t9-editores.md`): `useAjudaAoLado('estudio' | 'pinta' | 'molda' | 'pensa', faixa,
+  editorAberto, viewerId)` devolve o `askHelp` do `hostChrome` (nas sete faixas do Kids; fora dele,
+  `null`), o `askGuidance` e o `ajuda`, que vai no `<ComAjudaAoLado>` em volta da ferramenta. O botão
+  da barra chama `askHelp.onNavigate`; na galeria não há `onNavigate` e o botão segue sendo o link
+  para `/como-fazer`. Faísca: janela com três figuras. Do Explorador em diante: coluna embaixo da
+  barra, no `<LugarDoPainel />` (`@sistemazero/ui/kids`) que a ferramenta põe no fim da linha do
+  trabalho; sem ele, fica presa à direita da tela. Pedir ajuda nunca desmonta o editor.
+  Os três passos ficam no próprio arquivo, com o nome que o botão tem naquela faixa: mudou o rótulo
+  no editor, muda lá. As outras ajudas são os tutoriais publicados de "Como fazer" com o `toolRef` da
+  ferramenta, lidos só ao abrir (`routes/como-fazer.ts`, `/api/ajuda/assuntos` e
+  `/api/ajuda/assuntos/[slug]` no Kids); se a lista não vier, os passos continuam. "Chamar um adulto"
+  vem do Kids pelo `chamarAdulto` do `PecasDoKids`. Testes: `tests/como-fazer-routes.test.ts` e, no
+  community-kids, `tests/ajuda-ao-lado.test.tsx` e a prova `tests/ajuda-ao-lado-browser.mjs`.
 - As telas em si moram no `pinta` e no `molda` (seções "Faísca" e "Explorador" dos CLAUDE.md de lá).
-- Construtor (17/12/2026): o `useFaiscaToolHost` liga a tela cheia e o "Como fazer" só com
+- Construtor (17/12/2026): o `useFaiscaToolHost` liga a tela cheia só com
   `CONSTRUTOR_FORMATO.grava` (`@sistemazero/core/creations/named-versions`, o passo B do rollout do
   formato novo); no passo A o Construtor segue no editor comum, com o menu.
   `pinta-client` e `molda-client` passam `planParts` (as partes que a missão do Pensa pediu à
   ferramenta: `assetSlots` dos tipos dela) para o Plano da tela do Construtor.
 - Inventor (17/12/2026, plano "Pinta e Molda do Inventor"): o `useFaiscaToolHost` devolve
-  `inventor` e liga a tela cheia e o "Como fazer" só com `INVENTOR_FORMATO.grava`. Os dois clients
+  `inventor` e liga a tela cheia só com `INVENTOR_FORMATO.grava`. Os dois clients
   passam ao adapter `renderVoiceInput` (`components/creator/inventor-host.tsx`: o `VoiceInputButton`
   de sempre com a caixa vazia, cada fala vai a `onTexto`; só no Kids com a prop `voiceInputEnabled`)
   e `authorNickname`; o Molda também `pintaSketches` (`lib/inventor-pinta-sketches.ts`: a galeria do

@@ -6,7 +6,7 @@ test('o host chrome vazio não pede o "Me ajuda"', () => {
   expect(EMPTY_HOST_CHROME.askHelp).toBeNull()
 })
 
-test('a tela da Faísca e do Explorador nas ferramentas: tela cheia e "Me ajuda" (navegador isolado)', async () => {
+test('a tela cheia das faixas com tela própria (navegador isolado)', async () => {
   const child = Bun.spawn(
     [
       process.execPath,
@@ -31,7 +31,7 @@ test('a tela da Faísca e do Explorador nas ferramentas: tela cheia e "Me ajuda"
     ])
     const output = `${stdout}${stderr}`.slice(-16_000)
     expect(code, output).toBe(0)
-    expect(output).toMatch(/\b9 pass\b/)
+    expect(output).toMatch(/\b7 pass\b/)
     expect(output).toMatch(/\b0 fail\b/)
   } finally {
     clearTimeout(deadline)

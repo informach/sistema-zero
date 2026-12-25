@@ -27,11 +27,15 @@ import {
   ItemDoMenu,
   Janela,
   Linha,
+  LugarDoPainel,
+  LugaresDoPainel,
   Nota,
   Numero,
   Ouvir,
+  PainelDaPlataforma,
   Parada,
   Partes,
+  PassoAPasso,
   Passos,
   Porta,
   Progresso,
@@ -236,6 +240,7 @@ describe('Escolhas e abas', () => {
 
   test('o número de um passo é só desenho: quem conta é a lista', () => {
     expect(html(<Numero numero={2} />)).toContain('aria-hidden="true">2<')
+    expect(html(<Numero numero={2} suave />)).toContain('kz-passos__bola--suave')
   })
 
   test('só a aba aberta entra no Tab', () => {
@@ -517,5 +522,48 @@ describe('as variações do Início', () => {
     expect(porta).toContain('kz-porta--mao')
     expect(porta.match(/<a /g)).toHaveLength(1)
     expect(porta).toContain('Aprender')
+  })
+
+  test('a porta cheia tem a cor nas sete faixas e guarda o desenho do assunto ao lado da mão', () => {
+    const porta = (comMao: boolean) =>
+      html(
+        <Porta
+          href="/como-fazer/colecao/estudio"
+          nome="Estúdio"
+          icone={Lightbulb}
+          cor="azul"
+          cheia
+          comMao={comMao}
+        />,
+      )
+    expect(porta(false)).toContain('kz-porta--cheia')
+    expect(porta(false).match(/lucide-lightbulb/g)).toHaveLength(1)
+    expect(porta(true)).toContain('kz-porta__arte')
+    expect(porta(true)).toContain('lucide-pointer')
+  })
+
+  test('o passo a passo mostra o botão, o número e a frase de cada passo, em ordem', () => {
+    const lista = html(
+      <PassoAPasso
+        passos={[
+          { icone: Lightbulb, cor: 'amarelo', texto: 'Toque em Dica.' },
+          { icone: Lightbulb, cor: 'azul', texto: 'Leia a frase.' },
+        ]}
+      />,
+    )
+    expect(lista.startsWith('<ol')).toBe(true)
+    expect(lista.match(/<li/g)).toHaveLength(2)
+    expect(lista.indexOf('Toque em Dica.')).toBeLessThan(lista.indexOf('Leia a frase.'))
+  })
+
+  test('sem lugar marcado pela ferramenta, o painel da plataforma fica preso no lado da tela', () => {
+    const tela = html(
+      <LugaresDoPainel>
+        <LugarDoPainel />
+        <PainelDaPlataforma>Me ajuda</PainelDaPlataforma>
+      </LugaresDoPainel>,
+    )
+    expect(tela).toContain('kz-lugar-do-painel--preso')
+    expect(html(<PainelDaPlataforma>Me ajuda</PainelDaPlataforma>)).toContain('--preso')
   })
 })

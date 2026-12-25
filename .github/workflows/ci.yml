@@ -1358,6 +1358,7 @@ jobs:
           node packages/community-kids/tests/explorador-inicio-browser.mjs
           node packages/community-kids/tests/explorador-bibliotecas-browser.mjs
           node packages/community-kids/tests/criar-browser.mjs
+          node packages/community-kids/tests/ajuda-ao-lado-browser.mjs
           node packages/community-kids/tests/explorador-criar-browser.mjs
           node packages/community-kids/tests/convivio-browser.mjs
           node packages/community-kids/tests/explorador-espaco-browser.mjs
@@ -1372,6 +1373,7 @@ jobs:
           path: |
             .cache/fase1-familias/moldura/
             .cache/fase1-familias/alto/
+            .cache/fase1-familias/ajuda-ao-lado/
             .cache/fase1-familias/kids-platform/
             .cache/fase1-familias/faisca-visual/
             .cache/fase1-familias/esperas/
