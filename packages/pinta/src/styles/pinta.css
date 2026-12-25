@@ -3792,6 +3792,15 @@
 [data-pinta-theme] .pin-original .pin-col--start .grid > :last-child:nth-child(odd) {
   grid-column: auto;
 }
+/* As três grossuras e as duas cores numa linha só: a altura fica para os instrumentos. */
+[data-pinta-theme] .pin-original .pin-col--start .grid:not(:has(> .kz-instrumento)) {
+  grid-template-columns: repeat(3, auto);
+  justify-content: center;
+  align-items: center;
+}
+[data-pinta-theme] .pin-original .pin-col--start .grid > .col-span-2 {
+  grid-column: auto;
+}
 [data-pinta-theme] .pin-original [role="toolbar"] > .kz-instrumento {
   min-width: 5rem;
 }
