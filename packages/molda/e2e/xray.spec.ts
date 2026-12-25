@@ -53,7 +53,7 @@ test('Raio-X deixa ver através das peças e desligar devolve o mesmo quadro', a
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
   })
-  await page.getByRole('button', { name: 'Modelo Raio', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir Raio', exact: true }).click()
   const canvas = page.locator(`canvas[aria-label="${COPY.scene.viewport}"]`)
   await expect(canvas).toBeVisible()
   const xray = page.getByRole('button', { name: COPY.scene.xray, exact: true })
@@ -88,7 +88,7 @@ test('no celular o Raio-X fica em Mais ajustes do palco, sem empurrar a barra', 
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
   })
-  await page.getByRole('button', { name: 'Modelo Raio celular', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir Raio celular', exact: true }).click()
   const settings = page.locator('summary').filter({ hasText: 'Mais ajustes do palco' })
   await expect(settings).toBeVisible()
   const stage = (await page.locator('.mld-stage-viewport').boundingBox())!

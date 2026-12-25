@@ -28,7 +28,7 @@ export default async function SalaConvitePage() {
       {child ? (
         <>
           <meta name="sz-session" content={child.sessionId} />
-          <SessionBoundary kind="student" />
+          <SessionBoundary />
         </>
       ) : null}
       <ConviteDaSala convidado={guest} />

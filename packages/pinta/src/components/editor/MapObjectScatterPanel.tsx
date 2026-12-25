@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { type JSX, useId } from 'react'
 import { COPY } from '../../core/copy'
 import type { TilemapObject } from '../../core/project'
@@ -81,24 +82,16 @@ export function MapObjectScatterPanel({
           })
         }
       />
-      <label className="mt-2 flex min-h-11 items-center gap-2 text-xs">
-        <input
-          type="checkbox"
-          className="size-5 accent-pin-accent"
-          checked={settings.rotate}
-          onChange={(e) => update({ rotate: e.target.checked })}
-        />
+      <Caixinha
+        className="mt-2"
+        checked={settings.rotate}
+        onChange={(e) => update({ rotate: e.target.checked })}
+      >
         {COPY.scene.scatterRotate}
-      </label>
-      <label className="flex min-h-11 items-center gap-2 text-xs">
-        <input
-          type="checkbox"
-          className="size-5 accent-pin-accent"
-          checked={settings.mirror}
-          onChange={(e) => update({ mirror: e.target.checked })}
-        />
+      </Caixinha>
+      <Caixinha checked={settings.mirror} onChange={(e) => update({ mirror: e.target.checked })}>
         {COPY.scene.scatterMirror}
-      </label>
+      </Caixinha>
       <p className="mt-2 text-xs text-pin-muted">{COPY.scene.scatterHelp}</p>
       <p role="status" className="mt-2 text-xs text-pin-muted">
         {message}

@@ -57,12 +57,10 @@ test('o Construtor só tem tela cheia com o formato novo ligado (passo B)', () =
     CONSTRUTOR_FORMATO.grava = true
     const ligado = montar('construtor', true)
     expect(marcado()).toBe(true)
-    expect(ligado.vistos.at(-1)?.askHelp).toEqual({ href: '/como-fazer', label: 'Como fazer' })
     ligado.desmontar()
     CONSTRUTOR_FORMATO.grava = false
     const desligado = montar('construtor', true)
     expect(marcado()).toBe(false)
-    expect(desligado.vistos.at(-1)?.askHelp).toBeNull()
     desligado.desmontar()
   } finally {
     CONSTRUTOR_FORMATO.grava = antes
@@ -76,7 +74,6 @@ test('o Inventor só tem tela cheia e "Como fazer" com o formato dele ligado (pa
     const ligado = montar('inventor', true)
     expect(marcado()).toBe(true)
     expect(ligado.vistos.at(-1)?.inventor).toBe(true)
-    expect(ligado.vistos.at(-1)?.askHelp).toEqual({ href: '/como-fazer', label: 'Como fazer' })
     ligado.trocar('inventor', false)
     expect(marcado()).toBe(false)
     ligado.desmontar()
@@ -84,7 +81,6 @@ test('o Inventor só tem tela cheia e "Como fazer" com o formato dele ligado (pa
     const desligado = montar('inventor', true)
     expect(marcado()).toBe(false)
     expect(desligado.vistos.at(-1)?.inventor).toBe(false)
-    expect(desligado.vistos.at(-1)?.askHelp).toBeNull()
     desligado.desmontar()
   } finally {
     INVENTOR_FORMATO.grava = antes
@@ -98,7 +94,6 @@ test('o Arquiteto só tem tela cheia e "Como fazer" com o formato dele ligado (p
     const ligado = montar('arquiteto', true)
     expect(marcado()).toBe(true)
     expect(ligado.vistos.at(-1)?.arquiteto).toBe(true)
-    expect(ligado.vistos.at(-1)?.askHelp?.href).toBe('/como-fazer')
     ligado.trocar('arquiteto', false)
     expect(marcado()).toBe(false)
     ligado.desmontar()
@@ -106,7 +101,6 @@ test('o Arquiteto só tem tela cheia e "Como fazer" com o formato dele ligado (p
     const desligado = montar('arquiteto', true)
     expect(marcado()).toBe(false)
     expect(desligado.vistos.at(-1)?.arquiteto).toBe(false)
-    expect(desligado.vistos.at(-1)?.askHelp).toBeNull()
     desligado.desmontar()
   } finally {
     ARQUITETO_FORMATO.grava = antes
@@ -120,7 +114,6 @@ test('o Visionário: tela cheia, "Como fazer" e "Pedir orientação à equipe" s
     const ligado = montar('visionario', true)
     expect(marcado()).toBe(true)
     expect(ligado.vistos.at(-1)?.visionario).toBe(true)
-    expect(ligado.vistos.at(-1)?.askHelp?.href).toBe('/como-fazer')
     expect(ligado.vistos.at(-1)?.askGuidance).toEqual({
       href: '/recados',
       label: 'Pedir orientação à equipe',
@@ -134,7 +127,6 @@ test('o Visionário: tela cheia, "Como fazer" e "Pedir orientação à equipe" s
     const desligado = montar('visionario', true)
     expect(marcado()).toBe(false)
     expect(desligado.vistos.at(-1)?.visionario).toBe(false)
-    expect(desligado.vistos.at(-1)?.askHelp).toBeNull()
     expect(desligado.vistos.at(-1)?.askGuidance).toBeNull()
     desligado.desmontar()
     // As outras faixas nunca pedem orientação pela barra.
@@ -160,66 +152,4 @@ test('a galeria e as outras faixas seguem com o menu', () => {
   const semFaixa = montar(null, true)
   expect(marcado()).toBe(false)
   semFaixa.desmontar()
-})
-
-test('o "Me ajuda" existe na Faísca e no Explorador e leva à ajuda do Kids', () => {
-  const faisca = montar('faisca', false)
-  expect(faisca.vistos.at(-1)?.askHelp).toEqual({ href: '/como-fazer', label: 'Me ajuda' })
-  const primeiro = faisca.vistos.at(-1)?.askHelp
-  faisca.trocar('faisca', true)
-  expect(faisca.vistos.at(-1)?.askHelp === primeiro).toBe(true)
-  faisca.desmontar()
-  const explorador = montar('explorador', true)
-  expect(explorador.vistos.at(-1)?.askHelp).toEqual({ href: '/como-fazer', label: 'Me ajuda' })
-  explorador.desmontar()
-  const realizador = montar('realizador', true)
-  expect(realizador.vistos.at(-1)?.askHelp).toBeNull()
-  realizador.desmontar()
-})
-
-test('a ajuda da Faísca fica sobre a criação e fecha sem tirar o editor', async () => {
-  const { useFaiscaEditorHost } = await import('../../src/components/creator/faisca-editor-help')
-  function Oficina({ tool, band }: { tool: 'pinta' | 'molda'; band: AgeBand }) {
-    const { askHelp, helpDialog } = useFaiscaEditorHost(tool, band, true)
-    const open = askHelp && 'onNavigate' in askHelp ? askHelp.onNavigate : null
-    return (
-      <>
-        <button
-          type="button"
-          disabled={typeof open !== 'function'}
-          onClick={() => {
-            if (typeof open === 'function') open()
-          }}
-        >
-          {askHelp?.label}
-        </button>
-        {helpDialog}
-      </>
-    )
-  }
-  const container = document.createElement('div')
-  document.body.append(container)
-  const root = createRoot(container)
-  const dialog = () => container.querySelector('[role="dialog"]')
-  try {
-    for (const tool of ['pinta', 'molda'] as const) {
-      act(() => root.render(<Oficina tool={tool} band="faisca" />))
-      const button = container.querySelector('button')
-      act(() => button?.click())
-      expect(dialog()?.textContent).toContain(tool === 'pinta' ? 'Levar' : 'Subir')
-      expect(dialog()?.querySelector('a')?.getAttribute('href')).toBe('/como-fazer')
-      expect(dialog()?.querySelector('a')?.target).toBe('_blank')
-      const back = Array.from(container.querySelectorAll('button')).find((b) =>
-        b.textContent?.startsWith('Voltar'),
-      )
-      act(() => back?.click())
-      expect(dialog() === null).toBe(true)
-      expect(container.querySelector('button') === button).toBe(true)
-    }
-    act(() => root.render(<Oficina tool="molda" band="explorador" />))
-    expect(container.querySelector('button')?.disabled).toBe(true)
-  } finally {
-    act(() => root.unmount())
-    container.remove()
-  }
 })

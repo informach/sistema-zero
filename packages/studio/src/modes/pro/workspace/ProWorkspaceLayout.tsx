@@ -1,3 +1,4 @@
+import { AbasDaTela } from '@sistemazero/ui/kids'
 import {
   type JSX,
   type ReactNode,
@@ -17,10 +18,12 @@ import {
 import { useShallow } from 'zustand/react/shallow'
 import { cn, IconCode, IconFolder, IconMessageSquare, IconPlay, IconWindow } from '#ui'
 import { type ProLayoutTier, proLayoutTier } from '../../../components/layout/layoutBreakpoints'
+import { BotaoDeRodar } from '../../../components/layout/topbar/RodarEParar'
 import { proRunLabelKey, useProRun, useProRunApi } from '../../../state/proRun'
 import { useT } from '../../../studio/i18n'
 import { useStudioLayout } from '../../../studio/layoutContext'
 import { useStudioTutor } from '../../../studio/tutor'
+import { useTelaDoKids } from '../../../studio/useTelaDoKids'
 import type { ProWorkspacePanel, ProWorkspacePreferences } from './model'
 import { ProRail } from './ProRail'
 import { ProStage, type ProStageSubject } from './ProStage'
@@ -30,8 +33,9 @@ type PhoneTab = 'files' | 'code' | 'game' | 'output'
 /**
  * O layout do workspace Pro (redesenho de 11/2026) nos três tamanhos do PRÓPRIO Studio
  * (`proLayoutTier`): no LARGO, trilho + painel lateral fixo + [código | palco] + gaveta; no
- * TABLET, o painel lateral vira uma gaveta por cima do código; no CELULAR, abas no rodapé
- * (Arquivos · Código · Jogo · Saída) e o Rodar flutuando na aba Código.
+ * TABLET, o painel lateral vira uma gaveta por cima do código; no CELULAR, as partes (Arquivos ·
+ * Código · Jogo · Saída) viram botões, em cima no Kids (`AbasDaTela`) e no rodapé fora dele, e o
+ * Rodar flutua na parte Código.
  *
  * ⚠️ Regra 12 do CLAUDE.md: trocar de tamanho NÃO remonta Monaco nem a prévia. Trilho, painel
  * lateral, o grupo de painéis, a gaveta e a barra de abas são renderizados SEMPRE e só
@@ -67,6 +71,7 @@ export function ProWorkspaceLayout({
   const { width } = useStudioLayout()
   const tier: ProLayoutTier = proLayoutTier(width)
   const phone = tier === 'phone'
+  const kids = useTelaDoKids()
   const { open: tutorOpen, setOpen: setTutorOpen } = useStudioTutor()
   const [phoneTab, setPhoneTab] = useState<PhoneTab>('code')
   // O painel lateral nasce aberto só no largo: no tablet ele é uma gaveta (fechada até a criança
@@ -195,11 +200,28 @@ export function ProWorkspaceLayout({
   const bodyHidden = phone && phoneTab === 'output'
   const resizerVisible = !phone && (sizes[0] ?? 0) > 0 && (sizes[1] ?? 0) > 0
   const stageHidden = (sizes[1] ?? 0) === 0 || (!phone && tutorOpen)
+  const partes = phone ? (
+    <PhoneTabBar
+      tab={phoneTab}
+      hasPreview={hasPreview}
+      subject={subject}
+      onSelect={(next) => {
+        setPhoneTab(next)
+        setTutorOpen(false)
+        // A aba Saída é a gaveta inteira: se ela estava fechada, abre nos Problemas.
+        if (next === 'output')
+          change((previous) =>
+            previous.bottom === 'closed' ? { ...previous, bottom: 'problems' } : previous,
+          )
+      }}
+    />
+  ) : null
   return (
     <div
       data-sz-pro-tier={tier}
       className="sz-pro-root relative flex h-full min-h-0 flex-col bg-sz-bg"
     >
+      {kids ? partes : null}
       <div hidden={bodyHidden} className="relative flex min-h-0 flex-1">
         {/* O trilho fica ACIMA do fundo escuro da gaveta: trocar de vista é um toque só. */}
         <div className={phone ? 'hidden' : 'relative z-30 flex'}>
@@ -309,22 +331,7 @@ export function ProWorkspaceLayout({
       >
         {dock}
       </div>
-      {phone ? (
-        <PhoneTabBar
-          tab={phoneTab}
-          hasPreview={hasPreview}
-          subject={subject}
-          onSelect={(next) => {
-            setPhoneTab(next)
-            setTutorOpen(false)
-            // A aba Saída é a gaveta inteira: se ela estava fechada, abre nos Problemas.
-            if (next === 'output')
-              change((previous) =>
-                previous.bottom === 'closed' ? { ...previous, bottom: 'problems' } : previous,
-              )
-          }}
-        />
-      ) : null}
+      {kids ? null : partes}
     </div>
   )
 }
@@ -343,6 +350,7 @@ function PhoneRunFab(): JSX.Element {
       canRun: Boolean(s.actions && s.state?.canRun),
     })),
   )
+  if (useTelaDoKids()) return <BotaoDeRodar className="sz-jogo__rodar" />
   return (
     <button
       type="button"
@@ -390,6 +398,27 @@ function PhoneTabBar({
       : []),
     { id: 'output', label: t('pro.phone.output'), Icon: IconMessageSquare },
   ]
+  const kids = useTelaDoKids()
+  if (kids)
+    return (
+      <AbasDaTela
+        rotulo={t('pro.phone.parts')}
+        abas={tabs.map(({ id, label }) => ({
+          id,
+          nome:
+            id === 'game' && dot ? (
+              <>
+                {label}
+                <span aria-hidden="true" className="sz-pro-ponto" style={{ background: dot }} />
+              </>
+            ) : (
+              label
+            ),
+        }))}
+        aberta={tab}
+        onAbrir={onSelect}
+      />
+    )
   return (
     // Botões de alternar (aria-pressed), e não abas: as partes da tela não são painéis de uma
     // lista de abas (código, jogo e saída moram em lugares diferentes do layout).

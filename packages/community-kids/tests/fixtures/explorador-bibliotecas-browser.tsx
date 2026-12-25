@@ -1,5 +1,6 @@
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
 import type { ActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { createRoot } from 'react-dom/client'
 import { LibraryActivities } from '../../src/app/(app)/bibliotecas/[libraryId]/library-activities'
@@ -78,21 +79,23 @@ if (!root) throw Error('Missing visual qualification root')
 document.documentElement.dataset.szFaixaPlataforma = 'explorador'
 
 createRoot(root).render(
-  <AppRouterContext.Provider value={router}>
-    <PlatformSupports band="explorador" viewerId="11111111-1111-4111-8111-111111111111" readOnly>
-      <div className="kids-shell-row flex min-h-dvh">
-        <nav aria-label="Menu" className="w-[265px] shrink-0 bg-[#0f1a33] max-md:hidden" />
-        <div className="flex min-w-0 flex-1 flex-col">
-          <div data-barra-do-celular className="h-14 bg-[#0f1a33] md:hidden" />
-          <main
-            id="main-content"
-            data-sz-pagina
-            className="flex flex-1 flex-col bg-background pb-24 md:pb-0"
-          >
-            {conteudo}
-          </main>
+  <PecasDoKids>
+    <AppRouterContext.Provider value={router}>
+      <PlatformSupports band="explorador" viewerId="11111111-1111-4111-8111-111111111111" readOnly>
+        <div className="kids-shell-row flex min-h-dvh">
+          <nav aria-label="Menu" className="w-[265px] shrink-0 bg-[#0f1a33] max-md:hidden" />
+          <div className="flex min-w-0 flex-1 flex-col">
+            <div data-barra-do-celular className="h-14 bg-[#0f1a33] md:hidden" />
+            <main
+              id="main-content"
+              data-sz-pagina
+              className="flex flex-1 flex-col bg-background pb-24 md:pb-0"
+            >
+              {conteudo}
+            </main>
+          </div>
         </div>
-      </div>
-    </PlatformSupports>
-  </AppRouterContext.Provider>,
+      </PlatformSupports>
+    </AppRouterContext.Provider>
+  </PecasDoKids>,
 )

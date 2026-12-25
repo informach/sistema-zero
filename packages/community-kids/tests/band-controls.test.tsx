@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { Dias, Escolha, LinhaInterruptor } from '@sistemazero/ui/band-controls'
+import { Escolha, LinhaInterruptor } from '@sistemazero/ui/band-controls'
 import { fireEvent, render } from '@testing-library/react'
 import { Hand } from 'lucide-react'
 import { useState } from 'react'
@@ -93,35 +93,4 @@ test('mais de 4 opções: a lista abre por baixo, anda pelas setas, escolhe com 
   fireEvent.keyDown(view.getByRole('listbox'), { key: 'Escape' })
   expect(view.container.querySelector('output')?.textContent).toBe('verde')
   expect(botao.getAttribute('aria-expanded')).toBe('false')
-})
-
-function DiasComEstado() {
-  const [periodo, setPeriodo] = useState<{ inicio: string | null; fim: string | null }>({
-    inicio: null,
-    fim: null,
-  })
-  return (
-    <Dias
-      rotulo="Próximos 14 dias"
-      hoje={new Date(2027, 2, 11)}
-      periodo={periodo}
-      onMudar={setPeriodo}
-    />
-  )
-}
-
-test('os Dias marcam o começo e o fim com dois toques', () => {
-  const view = render(<DiasComEstado />)
-  fireEvent.click(view.getByRole('button', { name: 'sábado, 13 de março' }))
-  fireEvent.click(view.getByRole('button', { name: 'terça-feira, 16 de março' }))
-  const marcados = view
-    .getAllByRole('button')
-    .filter((dia) => dia.getAttribute('aria-pressed') === 'true')
-    .map((dia) => dia.getAttribute('aria-label'))
-  expect(marcados).toEqual([
-    'sábado, 13 de março',
-    'domingo, 14 de março',
-    'segunda-feira, 15 de março',
-    'terça-feira, 16 de março',
-  ])
 })

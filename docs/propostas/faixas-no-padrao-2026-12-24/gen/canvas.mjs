@@ -21,7 +21,7 @@ const JUNTO = { explorador: { id: 'sugestao', nome: '7c. Estúdio do Explorador,
   ['Pôr personagens e cenários no jogo', 'EdPor EdTrazer EdTrazerCenario EdTrazerVazio'],
   ['Missão, versões e Mais opções', 'EdEstudioMissao EdEstudioVersoes EdEstudioMais'],
   ['Quando algo não vai bem', 'EdNaoGuardou EdTravou'],
-  ['No tablet e no celular', 'EstudioT EdEstudioC'],
+  ['No tablet e no celular', 'EstudioT EdEstudioEstreito EdEstudioEstreitoJogo EdEstudioC'],
 ] } }
 const paginasDe = (f) => {
   const j = JUNTO[f]; if (!j) return PAGINAS

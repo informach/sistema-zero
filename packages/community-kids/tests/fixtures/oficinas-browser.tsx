@@ -1,0 +1,131 @@
+import '../e2e/fixtures/edisvg-process.js'
+import { isAgeBand } from '@sistemazero/core/age-bands'
+import { FocusModeProvider } from '@sistemazero/member-shell/components/creator/focus-mode'
+import { PecasDoKids } from '@sistemazero/ui/kids'
+import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
+import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
+import type { ReactNode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { LiveRoomClient } from '../../src/app/(app)/oficinas/aulas/[id]/live-room-client'
+import { KidsBand } from '../../src/components/kids/kids-band'
+import { EstadosDaFaixaKids } from '../../src/components/kids/moldura/estados-da-faixa-kids'
+import { Oficinas } from '../../src/components/kids/oficinas/oficinas'
+import { PlatformSupports } from '../../src/components/kids/platform-supports'
+import { agenda, DIA, encontro } from './oficinas-de-mentira'
+import { AULA, type CenaDaSala, CRIANCA, sala } from './sala-de-mentira'
+
+/**
+ * As oficinas nas sete faixas, sozinhas: `?faixa=<faixa>&tela=<agenda|sala>&cena=<cheia|…>`. As telas
+ * são as do app; os encontros, a sala e o BFF são de mentira. Na sala, a cena `caiu` abre a chamada e
+ * depois deixa de responder.
+ */
+const params = new URLSearchParams(location.search)
+const tela = params.get('tela') ?? 'agenda'
+const cena = params.get('cena') ?? 'cheia'
+const pedida = params.get('faixa')
+const faixa = isAgeBand(pedida) ? pedida : 'explorador'
+
+const AGENDA = [
+  encontro('aberto', -5 * 60_000, { title: 'Vamos fazer um robô', occurrenceState: 'live' }),
+  encontro('missao-2', 3 * DIA, { title: 'O robô ganha uma missão' }),
+  encontro('som', 5 * DIA, { title: 'Som e luz no jogo', occurrenceState: 'cancelled' }),
+  encontro('camadas', -7 * DIA, {
+    title: 'Um cenário em camadas',
+    occurrenceState: 'ended',
+    recordingPublished: true,
+  }),
+  encontro('regra', -DIA, { title: 'Primeira regra do jogo', occurrenceState: 'ended' }),
+]
+
+const cenaDaSala = (cena === 'caiu' ? 'aberta' : cena) as CenaDaSala
+let aparelho: string | undefined
+let entrouEm = 0
+
+const fetchDaPagina = window.fetch.bind(window)
+window.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+  const url = new URL(input instanceof Request ? input.url : String(input), location.href)
+  if (url.pathname === '/api/live/catalog')
+    return cena === 'falha'
+      ? Response.json({}, { status: 503 })
+      : Response.json(
+          agenda(...(cena === 'vazia' ? [] : cena === 'marcada' ? AGENDA.slice(1) : AGENDA)),
+        )
+  if (url.pathname.startsWith('/api/live/courses/')) return Response.json(AULA)
+  if (/^\/api\/live\/sessions\/[^/]+$/.test(url.pathname))
+    return cena === 'caiu' && entrouEm && Date.now() - entrouEm > 1500
+      ? Response.json({ error: { message: 'A conexão caiu.' } }, { status: 503 })
+      : Response.json(sala(cenaDaSala, aparelho))
+  if (url.pathname.endsWith('/join')) {
+    aparelho = JSON.parse(String(init?.body)).deviceId
+    entrouEm = Date.now()
+  }
+  if (url.pathname.endsWith('/recording'))
+    return Response.json({
+      url: '/gravacao.mp4',
+      version: 1,
+      expiresAt: new Date(Date.now() + DIA),
+    })
+  if (url.pathname.startsWith('/api/')) return Response.json({ ok: true })
+  return fetchDaPagina(input, init)
+}) as typeof window.fetch
+
+const TELAS: Record<string, () => ReactNode> = {
+  agenda: () => (
+    <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
+      <Oficinas viewerId={CRIANCA} />
+    </KidsBand>
+  ),
+  sala: () => (
+    <FocusModeProvider viewerId={CRIANCA}>
+      <div className="kids-aula px-4 pt-6 pb-40 md:px-8 md:pt-8 md:pb-32">
+        <LiveRoomClient
+          sessionId="missao"
+          initialRoom={sala(cenaDaSala)}
+          initialLesson={AULA}
+          viewerId={CRIANCA}
+          viewerWatermark={null}
+          lessonDraftsEnabled={false}
+          helpRequests
+          voiceInput={false}
+          faixa={faixa}
+        />
+      </div>
+    </FocusModeProvider>
+  ),
+}
+const montar = TELAS[tela]
+if (!montar) throw Error(`Tela desconhecida: ${tela}`)
+
+const router = {
+  bfcacheId: 'oficinas-qa',
+  back() {},
+  forward() {},
+  refresh() {},
+  hmrRefresh() {},
+  push() {},
+  replace() {},
+  prefetch() {},
+}
+const raiz = document.getElementById('root')
+if (!raiz) throw Error('Falta a raiz da prova das Oficinas.')
+// A faixa na raiz, como o menu faz no app: o CSS comum das faixas depende dela.
+document.documentElement.dataset.szFaixaPlataforma = faixa
+
+createRoot(raiz).render(
+  <PecasDoKids>
+    <AppRouterContext.Provider value={router}>
+      <PathnameContext.Provider value={tela === 'sala' ? '/oficinas/aulas/missao' : '/oficinas'}>
+        <PlatformSupports band={faixa} viewerId={CRIANCA} readOnly={false}>
+          {/* Na agenda, o lugar do menu lateral no computador; a sala é uma tela sem menu. */}
+          <main
+            data-sz-pagina
+            data-tela={tela}
+            className={`min-h-dvh bg-background ${tela === 'agenda' ? 'lg:pl-(--fx-menu)' : ''}`}
+          >
+            <EstadosDaFaixaKids>{montar()}</EstadosDaFaixaKids>
+          </main>
+        </PlatformSupports>
+      </PathnameContext.Provider>
+    </AppRouterContext.Provider>
+  </PecasDoKids>,
+)

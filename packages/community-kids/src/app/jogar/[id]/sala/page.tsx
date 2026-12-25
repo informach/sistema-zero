@@ -36,7 +36,7 @@ export default async function SalaDoJogoPage({ params }: { params: Promise<{ id:
   return (
     <>
       <meta name="sz-session" content={session.kids.sessionId} />
-      <SessionBoundary kind="student" />
+      <SessionBoundary />
       <SalaDoJogoPublicado playId={playId} />
       <Suspense fallback={null}>
         <UsageChrome session={session} />

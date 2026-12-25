@@ -275,7 +275,7 @@ export function SceneWorkshopBar({
             <p className="p-2 text-sm">
               {state === 'pose' ? SCENE_SHELL_COPY.posePendingSave : status}
             </p>
-            {host?.status && <HostCloudStatus status={host.status} variant="bar" />}
+            {host?.status && <HostCloudStatus status={host.status} />}
             {saveNow}
           </div>
         </details>
@@ -286,7 +286,7 @@ export function SceneWorkshopBar({
         {saveErrorLive}
         {/* Na barra, a nuvem só aparece quando pede atenção; em repouso ela mora no menu. */}
         {(host?.status?.tone === 'warn' || host?.status?.tone === 'danger') && (
-          <HostCloudStatus status={host.status} variant="bar" />
+          <HostCloudStatus status={host.status} />
         )}
         {undoButton}
         {redoButton}

@@ -9,7 +9,7 @@ Mostra um jogo, um desenho, um modelo ou um plano, com a arte em primeiro lugar.
 
 ## Como é
 
-- **Partes:** Foto, nome, quando foi mexido, mais opções. No Mural: quem fez, Jogar e coração.
+- **Partes:** Foto, nome, quando foi mexido, mais opções. No Mural: o rosto e o nome de quem fez, Jogar e o coração, que fica azul depois do toque.
 - **Texto:** "hoje", "ontem", "há 3 dias". Depois de uma semana, "6 de agosto".
 - **Para todos usarem:** As opções dizem "Mais opções de" e o nome da criação.
 
@@ -27,5 +27,5 @@ Mostra um jogo, um desenho, um modelo ou um plano, com a arte em primeiro lugar.
 
 ## No código
 
-- **Parte de:** `creator-gallery-band-explorador-galeria.tsx`
+- **Peça:** `CartaoDeCriacao`, em `packages/ui/src/kids/cartao.tsx`. Nas galerias, `CriacoesEmCartoes`, em `packages/ui/src/kids/galeria/cartoes.tsx`
 - **Substitui:** ProjectCard, os dois AssetCard, a linha do Pensa e o cartão do Mural

@@ -1,17 +1,8 @@
-import { ageInFullYears } from '@sistemazero/core/age-bands'
-import { muralExigePedido } from '@sistemazero/core/mural/pedidos'
-import { pilotoMural } from '@sistemazero/core/mural/triagem'
-import { saoPauloDayKey } from '@sistemazero/core/time'
-import { creationSourceFromServer } from '@sistemazero/member-shell/lib/canonical-creations-cloud'
-import { MuralFechado } from '@/components/kids/explorador/convivio-fechado'
-import { abrirDoEndereco } from '@/components/kids/explorador/convivio-tipos'
-import { KidsLockedMural } from '@/components/kids/kids-locked-mural'
+import { MuralFechado } from '@/components/kids/convivio/fechado'
+import { abrirDoEndereco } from '@/components/kids/convivio/tipos'
 import { KidsSpaceViewClient } from '@/components/kids/kids-space-view-client'
-import { MuralMostrarFaixas } from '@/components/kids/mural-mostrar-faixas'
-import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { convivioDoMural } from '@/server/convivio'
-import { checkCreativeToolsAccessReadonly, getChallengeReadonly } from '@/server/members'
-import { criacoesParaMostrar, pedidosDoMural } from '@/server/mural-pedidos'
+import { getChallengeReadonly } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { loadRemixTier } from '@/server/remix-tier'
 import { getSession } from '@/server/session'
@@ -19,91 +10,48 @@ import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 
+const EQUIPE = new Set(['superadmin', 'admin', 'staff'])
+
 /**
- * Mural dos Criadores — vitrine de projetos (servidor `mural-dos-criadores`, modo wall).
- * Mesma régua do Clube: o ACESSO é o **"Quem vê"** do servidor no hub (admin). Sem acesso,
- * o hub devolve BLOQUEADO (teaser) e mostramos `KidsLockedMural`. O Mural é independente
- * do Clube (produto próprio, dado de bônus no desafio do 1º jogo).
+ * O Mural dos Criadores (servidor `mural-dos-criadores` do hub, no modo parede), nas sete faixas.
+ * Quem entra é decidido pelo "Quem vê" do servidor no admin: sem acesso, o hub devolve o espaço
+ * fechado e aparece `MuralFechado`. É um produto separado do Clube.
  */
 export default async function MuralPage({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>
 }) {
-  // Posse do Estúdio Completo + RANK do aluno → "Fazer a minha versão" (remix) nos
-  // cards (`loadRemixTier`). O tema do DESAFIO do mês alimenta a prateleira do topo — visível a
-  // quem vê o Mural (participar é que exige Clube+Estúdio; ver não).
-  const [session, challengeRes, remixTier, platform, mine] = await Promise.all([
+  const [session, challenge, remixTier, { presentationBand: faixa }, endereco] = await Promise.all([
     getSession(),
-    getChallengeReadonly().catch(() => null),
+    // O tema do mês é visível a quem vê o Mural; participar é que exige o Clube e o Estúdio.
+    getChallengeReadonly()
+      .then((res) => (res.status === 200 ? (res.body?.challenge ?? null) : null))
+      .catch(() => null),
     loadRemixTier(),
     getKidsPlatformContext(),
-    shell.auth.getMyProfileReadonly().catch(() => null),
+    searchParams,
   ])
-  // "Minha turma / Toda a faixa" (Arquiteto): só com uma turma da oficina ao vivo.
-  const turma =
-    bandTheme(platform.presentationBand) === 'arquiteto'
-      ? await shell.members
-          .getMyClassReadonly()
-          .then((r) => r.status === 200 && Boolean(r.body?.classroom))
-          .catch(() => false)
-      : false
-  const faixa = bandVisual(platform.presentationBand)
-  // O Explorador já recebe as próprias criações na leitura de convívio.
-  const convivio =
-    faixa === 'explorador'
-      ? await convivioDoMural(session, abrirDoEndereco(await searchParams))
-      : null
-  const profile = mine?.status === 200 ? mine.body?.profile : null
-  const nascimento = profile?.id === session?.id ? profile?.birthDate : null
-  const hoje = saoPauloDayKey()
-  const idade = ageInFullYears(nascimento ?? '', hoje)
-  const direto = pilotoMural(process.env)
-  const mostrar = direto
-    ? idade !== null && idade >= 0 && idade <= 17
-    : muralExigePedido(nascimento, hoje)
-  const [criacoes, pedidos, ferramentas] =
-    !convivio && session?.kids?.kind === 'student' && !session.act && mostrar
-      ? await Promise.all([
-          criacoesParaMostrar(),
-          direto ? [] : pedidosDoMural(),
-          direto ? checkCreativeToolsAccessReadonly().catch(() => null) : null,
-        ])
-      : [null, null]
-  const challenge =
-    challengeRes?.status === 200 && challengeRes.body
-      ? {
-          key: challengeRes.body.challenge.key,
-          title: challengeRes.body.challenge.title,
-          emoji: challengeRes.body.challenge.emoji,
-        }
-      : null
+  const [convivio, turma] = await Promise.all([
+    convivioDoMural(session, faixa, abrirDoEndereco(endereco)),
+    // "Minha turma", no Arquiteto: só para quem está numa turma da oficina ao vivo.
+    faixa === 'arquiteto' &&
+      shell.members
+        .getMyClassReadonly()
+        .then((res) => res.status === 200 && Boolean(res.body?.classroom))
+        .catch(() => false),
+  ])
   return (
     <KidsSpaceViewClient
       slug="mural-dos-criadores"
       viewerId={session?.id ?? ''}
-      isStaff={Boolean(
-        session && !session.kids && ['superadmin', 'admin', 'staff'].includes(session.role ?? ''),
-      )}
+      isStaff={Boolean(session && !session.kids && EQUIPE.has(session.role ?? ''))}
       mode="wall"
-      lockedView={faixa === 'explorador' ? <MuralFechado /> : <KidsLockedMural />}
-      unavailableTitle="Mural dos Criadores"
+      lockedView={<MuralFechado />}
       remixTier={remixTier}
-      challenge={challenge}
+      challenge={challenge && { key: challenge.key, title: challenge.title }}
       turma={turma}
-      construtor={jeitoDeProjeto(faixa)}
-      faixa={faixa}
       convivio={convivio}
-      mostrarNoMural={
-        criacoes ? (
-          <MuralMostrarFaixas
-            viewerId={session?.id}
-            fonte={creationSourceFromServer(ferramentas?.body?.creationSource)}
-            criacoes={criacoes}
-            pedidosIniciais={pedidos}
-          />
-        ) : null
-      }
     />
   )
 }

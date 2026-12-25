@@ -19,5 +19,5 @@ Diminui aos poucos: 118, 100, 84, 72, 60, 56 e 52. Aparece nas sete faixas.
 
 ## No código
 
-- **Parte de:** ZappyAnimated
+- **Peça:** `ZappyDaCasa`, em `packages/ui/src/kids/contexto.tsx`, com o `jeito` dele em cada momento
 - **Substitui:** As imagens soltas do Zappy e o "Z" desenhado em alguns jogos

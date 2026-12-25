@@ -1,3 +1,4 @@
+import { CodeXml } from 'lucide-react'
 import type * as Monaco from 'monaco-editor'
 import type { ComponentType, JSX, ReactNode } from 'react'
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -459,7 +460,14 @@ export function ProWorkspace({
       )}
       <div className="flex min-h-0 flex-1">
         <div className="min-h-0 min-w-0 flex-1">
-          <Suspense fallback={<EditorSkeleton message="Carregando editor de código…" />}>
+          <Suspense
+            fallback={
+              <EditorSkeleton
+                message="Carregando editor de código…"
+                kids={{ titulo: 'Abrindo o código', icone: CodeXml }}
+              />
+            }
+          >
             <Editor
               key={projectId}
               files={filesArray}

@@ -38,8 +38,8 @@ import {
 } from '@/components/kids/faisca/faisca-jogos'
 import { ehSimuladoDoInventor } from '@/components/kids/inventor/simulado'
 import { SimuladoDoInventorNaTentativa } from '@/components/kids/inventor/simulado-tela'
-import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { KidsBand } from '@/components/kids/kids-band'
+import { AtividadeNaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { usePlatformBand } from '@/components/kids/platform-supports'
 import { ehSimuladoDoRealizador } from '@/components/kids/realizador/simulado'
 import { SimuladoDoRealizadorNaTentativa } from '@/components/kids/realizador/simulado-tela'
@@ -68,17 +68,13 @@ export function AttemptPlayer({
   const comoConferiu = bandTheme(band) === 'arquiteto' ? { viewerId } : undefined
   const api = useMemo(() => createActivityPlayerApi('/api/bibliotecas'), [])
   const [view, setView] = useState<ActivityPlayerView | null>(null)
-  const [failure, setFailure] = useState<string | null>(null)
+  const [failure, setFailure] = useState<{ motivo: string | null } | null>(null)
   const load = useCallback(async () => {
     setFailure(null)
     try {
       setView(await api.get(attemptId))
     } catch (error) {
-      setFailure(
-        error instanceof ActivityRequestError
-          ? error.message
-          : 'Não deu para abrir a atividade agora.',
-      )
+      setFailure({ motivo: error instanceof ActivityRequestError ? error.message : null })
     }
   }, [api, attemptId])
   useEffect(() => {
@@ -98,10 +94,10 @@ export function AttemptPlayer({
           />
         ) : null}
         {failure ? (
-          <KidsAccessUnavailable
-            title={failure}
-            onRetry={load}
-            faiscaTitulo="A atividade não abriu"
+          <AtividadeNaoAbriu
+            motivo={failure.motivo}
+            volta={courseBack}
+            tentarDeNovo={() => void load()}
           />
         ) : (
           <EsperaDaFaixa ferramenta="atividade" />

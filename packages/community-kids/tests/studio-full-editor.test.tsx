@@ -1,4 +1,4 @@
-import { afterAll, expect, mock, test } from 'bun:test'
+import { expect, mock, test } from 'bun:test'
 import type { StudioTier } from '@sistemazero/member-shell/lib/studio-tier'
 import type {
   StudioMoldaLibraryAdapter,
@@ -8,8 +8,8 @@ import type {
 } from '@sistemazero/studio'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { useState } from 'react'
+import { fingirNavegacao } from './support/rota'
 
-const actualNavigation = await import('next/navigation')
 const router = {
   back: mock(() => {}),
   forward: mock(() => {}),
@@ -19,18 +19,13 @@ const router = {
   prefetch: mock(async () => {}),
 }
 
-mock.module('next/navigation', () => ({
-  ...actualNavigation,
+await fingirNavegacao({
   usePathname: () => '/estudio',
   useRouter: () => router,
-}))
+})
 
 const { StudioFullEditor } = await import('../src/components/kids/studio-full-editor')
 const { FocusModeProvider, useFocusMode } = await import('../src/components/kids/focus-mode')
-
-afterAll(() => {
-  mock.module('next/navigation', () => actualNavigation)
-})
 
 type EditorProps = Parameters<typeof StudioFullEditor>[0]
 

@@ -21,7 +21,7 @@ import {
   type StudioPintaLibraryAdapter,
   StudioPintaLibraryProvider,
 } from '../../studio/pinta-library'
-import { nomeFalado } from './CenaTrazer'
+import { nomeFalado } from './useArrumacao'
 
 /**
  * A gaveta "Trazer do Pinta / do Molda" (canvas de 16/12/2026), montada pelo painel de arrumação de
@@ -153,7 +153,7 @@ describe('a gaveta Trazer do Pinta e do Molda (Cena Viva, 16/12/2026)', () => {
     // Sobe por cima do palco, não dentro do painel de arrumação.
     expect(gaveta.closest('.sz-pro-stage') !== null).toBe(true)
     expect(gaveta.closest('[data-sz-cena-arrumacao]') === null).toBe(true)
-    expect(document.querySelector('.sz-cena-gaveta--faisca') !== null).toBe(true)
+    expect(document.querySelector('.sz-cena-gaveta') !== null).toBe(true)
     // Sem texto para ler: o cartão só tem a figura (o nome é só para o leitor de tela).
     const dragao = await screen.findByRole('button', { name: 'dragao verde' })
     expect(dragao.textContent).toBe('')
@@ -231,7 +231,7 @@ describe('a gaveta Trazer do Pinta e do Molda (Cena Viva, 16/12/2026)', () => {
     })
     await openCharacters()
     const gato = await screen.findByRole('button', { name: 'No jogo: gato laranja' })
-    expect(gato.querySelector('.sz-cena-gaveta__selo') !== null).toBe(true)
+    expect(gato.textContent).toContain('No jogo')
     fireEvent.click(gato)
     await waitFor(() =>
       expect(stores.ui.getState().cenaArrumacao).toEqual([
@@ -246,9 +246,9 @@ describe('a gaveta Trazer do Pinta e do Molda (Cena Viva, 16/12/2026)', () => {
     const stores = stage({ jeito: 'explorador', pinta: pinta.adapter })
     await openCharacters()
     await screen.findByRole('dialog', { name: 'Trazer do Pinta' })
-    expect(document.querySelector('.sz-cena-gaveta--explorador') !== null).toBe(true)
-    const personagens = screen.getByRole('button', { name: 'Personagens' })
-    expect(personagens.getAttribute('aria-pressed')).toBe('true')
+    expect(document.querySelector('.sz-trazer-jogo') !== null).toBe(true)
+    const personagens = screen.getByRole('tab', { name: 'Personagens' })
+    expect(personagens.getAttribute('aria-selected')).toBe('true')
     const dragao = await screen.findByRole('button', { name: 'Trazer: dragao verde' })
     expect(dragao.textContent?.includes('dragao verde')).toBe(true)
     fireEvent.click(dragao)
@@ -256,7 +256,7 @@ describe('a gaveta Trazer do Pinta e do Molda (Cena Viva, 16/12/2026)', () => {
     expect(stores.ui.getState().cenaArrumacao.length).toBe(1)
     expect(screen.getByRole('dialog', { name: 'Trazer do Pinta' })).toBeTruthy()
     // O filtro Cenários mostra os fundos, com "Usar como cenário".
-    fireEvent.click(screen.getByRole('button', { name: 'Cenários' }))
+    fireEvent.click(screen.getByRole('tab', { name: 'Cenários' }))
     expect(
       await screen.findByRole('button', { name: 'Usar como cenário: por do sol' }),
     ).toBeTruthy()

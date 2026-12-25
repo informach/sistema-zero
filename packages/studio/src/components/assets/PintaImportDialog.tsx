@@ -1,7 +1,7 @@
 import type { PintaImageRecipe } from '@sistemazero/core/studio/pinta-image'
 import { type JSX, lazy, Suspense, useState } from 'react'
 import type { ProjectAsset } from '#core'
-import { Button, Modal } from '#ui'
+import { Abrindo, AvisoDaArea, Button, Modal, NotaDaJanela } from '#ui'
 import { personalIdOf } from '../../asset-library/personalSync'
 import { normalizeSearchText } from '../../core/searchText'
 import { useStudioConfig } from '../../studio/config'
@@ -13,6 +13,14 @@ import {
   FaiscaImportFailure,
 } from './FaiscaImportFailure'
 import { usePintaImporter } from './importers/usePintaImporter'
+import {
+  CartaoDaGaleria,
+  EstadoDaGaleria,
+  ProcurarNaGaleria,
+  textosDaGaleria,
+} from './pecasDaGaleria'
+import { GradeDosMateriais } from './tabs/common'
+import type { TrazerTipo } from './trazer/trazerModel'
 
 const PintaImageSelection = lazy(() => import('./PintaImageSelection'))
 
@@ -63,12 +71,11 @@ const KIND_LABEL_KEY: Record<StudioPintaDrawingSummary['role'], string> = {
   tilemap: 'pintaImport.kind.tilemap',
 }
 
-/** Emoji do tipo — fallback visual quando o desenho não tem miniatura. */
-const KIND_EMOJI: Record<StudioPintaDrawingSummary['role'], string> = {
-  sprite: '🧍',
-  background: '🖼️',
-  tileset: '🧩',
-  tilemap: '🗺️',
+const TIPO_DO_DESENHO: Record<StudioPintaDrawingSummary['role'], TrazerTipo> = {
+  sprite: 'personagem',
+  background: 'cenario',
+  tileset: 'pecas',
+  tilemap: 'mapa',
 }
 
 export function PintaImportDialog({
@@ -136,37 +143,25 @@ export function PintaImportDialog({
       onClose={close}
       title={t(cenario ? 'pintaImport.titleCenario' : 'pintaImport.title')}
       className="w-[680px] max-w-[92vw]"
-      footer={
-        <Button variant="ghost" size="sm" onClick={close}>
-          {t('pintaImport.close')}
-        </Button>
-      }
+      closeLabel={t('pintaImport.close')}
     >
       <div className="flex flex-col gap-3">
         <p className="text-sm text-sz-fg-soft">
           {t(cenario ? 'pintaImport.subtitleCenario' : 'pintaImport.subtitle')}
         </p>
 
-        <input
-          type="search"
-          name="pinta-drawing-search"
-          autoComplete="off"
-          value={query}
-          onChange={(e) => setQuery(e.currentTarget.value)}
-          aria-label={t('pintaImport.search.label')}
-          placeholder={t('pintaImport.search.placeholder')}
-          className="h-9 min-w-0 rounded-md border border-sz-border bg-sz-bg px-3 text-sm font-normal text-sz-fg outline-none focus:border-sz-accent"
+        <ProcurarNaGaleria
+          nome="pinta-drawing-search"
+          rotulo={t('pintaImport.search.label')}
+          dica={t('pintaImport.search.placeholder')}
+          busca={query}
+          onBusca={setQuery}
         />
 
         {error && faisca ? (
           <FaiscaImportFailure titulo={FAISCA_DESENHO_NAO_ENTROU} tecnico={error} onBack={close} />
         ) : error ? (
-          <p
-            role="alert"
-            className="rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-400"
-          >
-            {error}
-          </p>
+          <NotaDaJanela tom="falha">{error}</NotaDaJanela>
         ) : null}
         {python &&
         !adapter?.previewImage &&
@@ -177,7 +172,7 @@ export function PintaImportDialog({
           </p>
         ) : null}
         {python && selectedDrawing && adapter ? (
-          <Suspense fallback={<p role="status">{t('pintaImport.image.preparing')}</p>}>
+          <Suspense fallback={<Abrindo>{t('pintaImport.image.preparing')}</Abrindo>}>
             <PintaImageSelection
               key={`${selectedDrawing.id}:${initialTarget?.id ?? ''}`}
               drawing={selectedDrawing}
@@ -191,18 +186,12 @@ export function PintaImportDialog({
           </Suspense>
         ) : null}
         {python && selectedDrawingId && !selectedDrawing && load.phase === 'ready' ? (
-          <div role="alert">
-            <p>{t('pintaImport.image.selectionMissing')}</p>
-            <Button variant="ghost" size="sm" onClick={backToGallery}>
-              {t('pintaImport.image.back')}
-            </Button>
-          </div>
-        ) : null}
-
-        {load.phase === 'loading' ? (
-          <p role="status" className="text-sm text-sz-fg-soft">
-            {t('pintaImport.loading')}
-          </p>
+          <AvisoDaArea
+            urgente
+            acoes={[{ nome: t('pintaImport.image.back'), onClick: backToGallery }]}
+          >
+            {t('pintaImport.image.selectionMissing')}
+          </AvisoDaArea>
         ) : null}
 
         {load.phase === 'error' && faisca ? (
@@ -211,149 +200,113 @@ export function PintaImportDialog({
             onRetry={reload}
             onBack={close}
           />
-        ) : load.phase === 'error' ? (
-          <div role="alert" className="flex flex-wrap items-center gap-2">
-            <p className="text-sm text-sz-fg-soft">{t('pintaImport.loadError')}</p>
-            <Button variant="subtle" size="sm" onClick={() => reload()}>
-              {t('pintaImport.retry')}
-            </Button>
-          </div>
-        ) : null}
-
-        {load.phase === 'ready' && load.drawings.length === 0 ? (
-          <p className="text-sm text-sz-fg-soft">{t('pintaImport.empty')}</p>
-        ) : null}
-
-        {load.phase === 'ready' && load.drawings.length > 0 && visible.length === 0 ? (
-          <p className="text-sm text-sz-fg-soft">{t('pintaImport.noResults')}</p>
-        ) : null}
+        ) : (
+          <EstadoDaGaleria
+            fase={load.phase}
+            quantos={load.phase === 'ready' ? load.drawings.length : 0}
+            visiveis={visible.length}
+            textos={textosDaGaleria(t, 'pintaImport')}
+            onRetry={() => reload()}
+          />
+        )}
 
         {visible.length > 0 && !(python && selectedDrawingId) ? (
-          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          <GradeDosMateriais>
             {visible.map((drawing) => {
               const added = inProject.has(drawing.id)
               return (
-                <li
+                <CartaoDaGaleria
                   key={drawing.id}
-                  className="flex flex-col gap-2 rounded-md border border-sz-border bg-sz-panel-soft p-2"
+                  nome={drawing.name}
+                  miniatura={drawing.thumbDataUrl}
+                  pixelado={drawing.style === 'pixel'}
+                  tipo={TIPO_DO_DESENHO[drawing.role]}
+                  detalhes={[
+                    t(KIND_LABEL_KEY[drawing.role]),
+                    drawing.projectName &&
+                      t('pintaImport.gameBadge', { name: drawing.projectName }),
+                  ]}
+                  noProjeto={
+                    added &&
+                    !cenario &&
+                    !(python && !drawing.regionalWorld) &&
+                    t('pintaImport.inProject')
+                  }
                 >
-                  <div className="flex items-center gap-2">
-                    {drawing.thumbDataUrl ? (
-                      <img
-                        src={drawing.thumbDataUrl}
-                        alt=""
-                        width={48}
-                        height={48}
-                        loading="lazy"
-                        className="h-12 w-12 shrink-0 rounded bg-sz-bg object-contain"
-                        style={
-                          drawing.style === 'pixel' ? { imageRendering: 'pixelated' } : undefined
-                        }
-                      />
-                    ) : (
-                      <span
-                        aria-hidden="true"
-                        className="flex h-12 w-12 shrink-0 items-center justify-center rounded bg-sz-bg text-2xl"
-                      >
-                        {KIND_EMOJI[drawing.role]}
-                      </span>
-                    )}
-                    <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                      <span className="truncate font-mono text-xs text-sz-fg" title={drawing.name}>
-                        {drawing.name}
-                      </span>
-                      <span className="text-[10px] text-sz-fg-soft">
-                        {t(KIND_LABEL_KEY[drawing.role])}
-                      </span>
-                      {drawing.projectName ? (
-                        <span
-                          className="truncate text-[10px] text-sz-fg-soft"
-                          title={drawing.projectName}
-                        >
-                          {t('pintaImport.gameBadge', { name: drawing.projectName })}
-                        </span>
-                      ) : null}
-                    </div>
-                  </div>
-                  <div className="flex min-h-8 items-center justify-end gap-2">
-                    {/* An existing drawing is never added twice. Regional maps can
+                  {/* An existing drawing is never added twice. Regional maps can
                         explicitly refresh their captured PNG, including on a new device. */}
-                    {cenario ? (
-                      <Button
-                        variant="primary"
-                        size="sm"
-                        disabled={busyId !== null}
-                        onClick={() => void handleAdd(drawing)}
-                      >
-                        {busyId === drawing.id
-                          ? t('pintaImport.adding')
-                          : t('pintaImport.useAsScene')}
-                      </Button>
-                    ) : python && !drawing.regionalWorld ? (
-                      <Button
-                        variant="primary"
-                        size="sm"
-                        disabled={busyId !== null || !adapter?.previewImage}
-                        onClick={() => {
-                          owner.preview?.abort()
-                          setSelectedDrawingId(drawing.id)
-                          setError(null)
-                        }}
-                      >
-                        {t(added ? 'pintaImport.image.chooseAnother' : 'pintaImport.image.choose')}
-                      </Button>
-                    ) : added ? (
-                      <>
-                        <span className="inline-flex items-center text-xs font-semibold text-emerald-500">
-                          {t('pintaImport.inProject')}
-                        </span>
-                        {assets.some(
-                          (asset) => personalIdOf(asset) === drawing.id && !!asset.regional,
-                        ) ? (
-                          <Button
-                            variant="subtle"
-                            size="sm"
-                            disabled={busyId !== null}
-                            onClick={() => void handleAdd(drawing)}
-                          >
-                            {busyId === drawing.id
-                              ? t('pintaImport.adding')
-                              : t('pintaImport.refreshMap')}
-                          </Button>
-                        ) : null}
-                        {drawing.style === 'vector' &&
-                        assets.some(
-                          (asset) =>
-                            personalIdOf(asset) === drawing.id &&
-                            !asset.dataUrl.startsWith('data:image/svg+xml'),
-                        ) ? (
-                          <Button
-                            variant="subtle"
-                            size="sm"
-                            disabled={busyId !== null}
-                            onClick={() => void handleAdd(drawing)}
-                          >
-                            {busyId === drawing.id
-                              ? t('pintaImport.adding')
-                              : t('pintaImport.refreshVector')}
-                          </Button>
-                        ) : null}
-                      </>
-                    ) : (
-                      <Button
-                        variant="primary"
-                        size="sm"
-                        disabled={busyId !== null}
-                        onClick={() => void handleAdd(drawing)}
-                      >
-                        {busyId === drawing.id ? t('pintaImport.adding') : t('pintaImport.add')}
-                      </Button>
-                    )}
-                  </div>
-                </li>
+                  {cenario ? (
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      disabled={busyId !== null}
+                      onClick={() => void handleAdd(drawing)}
+                    >
+                      {busyId === drawing.id
+                        ? t('pintaImport.adding')
+                        : t('pintaImport.useAsScene')}
+                    </Button>
+                  ) : python && !drawing.regionalWorld ? (
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      disabled={busyId !== null || !adapter?.previewImage}
+                      onClick={() => {
+                        owner.preview?.abort()
+                        setSelectedDrawingId(drawing.id)
+                        setError(null)
+                      }}
+                    >
+                      {t(added ? 'pintaImport.image.chooseAnother' : 'pintaImport.image.choose')}
+                    </Button>
+                  ) : added ? (
+                    <>
+                      {assets.some(
+                        (asset) => personalIdOf(asset) === drawing.id && !!asset.regional,
+                      ) ? (
+                        <Button
+                          variant="subtle"
+                          size="sm"
+                          disabled={busyId !== null}
+                          onClick={() => void handleAdd(drawing)}
+                        >
+                          {busyId === drawing.id
+                            ? t('pintaImport.adding')
+                            : t('pintaImport.refreshMap')}
+                        </Button>
+                      ) : null}
+                      {drawing.style === 'vector' &&
+                      assets.some(
+                        (asset) =>
+                          personalIdOf(asset) === drawing.id &&
+                          !asset.dataUrl.startsWith('data:image/svg+xml'),
+                      ) ? (
+                        <Button
+                          variant="subtle"
+                          size="sm"
+                          disabled={busyId !== null}
+                          onClick={() => void handleAdd(drawing)}
+                        >
+                          {busyId === drawing.id
+                            ? t('pintaImport.adding')
+                            : t('pintaImport.refreshVector')}
+                        </Button>
+                      ) : null}
+                    </>
+                  ) : (
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      disabled={busyId !== null}
+                      onClick={() => void handleAdd(drawing)}
+                    >
+                      {busyId === drawing.id ? t('pintaImport.adding') : t('pintaImport.add')}
+                    </Button>
+                  )}
+                </CartaoDaGaleria>
               )
             })}
-          </ul>
+          </GradeDosMateriais>
         ) : null}
       </div>
     </Modal>

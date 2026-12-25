@@ -97,7 +97,7 @@ export function libraryActivityStates(
   )
 }
 
-export type ItemAction = 'Revisar' | 'Fazer de novo' | 'Continuar' | 'Começar'
+export type ItemAction = 'Rever' | 'Fazer de novo' | 'Continuar' | 'Começar'
 
 const aulas = (n: number) => (n === 1 ? '1 aula' : `${n} aulas`)
 
@@ -106,7 +106,7 @@ export function itemStatus(item: LearnerTrackItemView): { line: string; action: 
   if (item.kind === 'library') {
     const library = item.library ?? { done: 0, total: 0 }
     const line = `Biblioteca · ${bandTrackLibraryProgress(library.done, library.total)}`
-    if (item.done) return { line, action: 'Revisar' }
+    if (item.done) return { line, action: 'Rever' }
     return { line, action: library.done > 0 ? 'Continuar' : 'Começar' }
   }
   if (item.kind === 'activity')
@@ -115,7 +115,7 @@ export function itemStatus(item: LearnerTrackItemView): { line: string; action: 
       : { line: 'Atividade', action: 'Começar' }
   const lessons = item.lessons ?? { done: 0, total: 0 }
   if (item.done)
-    return { line: `Curso · ${aulas(lessons.total)} · você completou`, action: 'Revisar' }
+    return { line: `Curso · ${aulas(lessons.total)} · você completou`, action: 'Rever' }
   if (lessons.done > 0)
     return { line: `Curso · ${lessons.done} de ${lessons.total} aulas`, action: 'Continuar' }
   return { line: `Curso · ${aulas(lessons.total)}`, action: 'Começar' }

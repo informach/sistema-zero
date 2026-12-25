@@ -1,0 +1,1451 @@
+/*
+ * A tela do Estúdio com as peças do design system (`@sistemazero/ui/kids`), do Explorador ao
+ * Realizador (`studio/useTelaDoKids.ts`). Aqui fica só o que é do Estúdio: a disposição do lado do
+ * jogo, os botões da mesa, a gaveta de baixo e, no Explorador, os cartões de personagem e de cenário.
+ * Cores e medidas saem da régua da faixa (`--fx-*`, `--kz-*`) e da paleta (`--sz-*`); o host importa
+ * `kids/regua.css` e `kids/pecas.css`.
+ *
+ * O palco do Explorador (Rodar, Parar, Começo, estrelas e a cena) é desenhado dentro da prévia:
+ * `official-extensions/cena-viva/palcoExplorador.ts`.
+ */
+@layer components {
+  .sz-jogo {
+    --sz-jogo-margem: calc(var(--fx-vao) * 0.6);
+    --sz-jogo-vao: 12px;
+    /* A linha dos botões do palco da Cena Viva. */
+    --sz-jogo-barra: 100px;
+    --sz-jogo-figura: 3.625rem;
+    /* A folga do documento do palco, para o contorno e o degrau dos botões (`palcoExplorador.ts`). */
+    --sz-jogo-folga: 6px;
+    container: sz-jogo / size;
+    background: var(--sz-card);
+    color: var(--sz-ink);
+    font-family: var(--font-family-sans);
+  }
+  .sz-jogo[data-palco="explorador"] {
+    --sz-jogo-margem: 26px;
+    --sz-jogo-vao: 10px;
+    --sz-jogo-barra: 76px;
+  }
+  /* O aviso por cima do jogo ocupa o quadro da cena, sem a folga do documento. */
+  .sz-jogo__aviso {
+    margin-inline: var(--sz-jogo-folga);
+    background: var(--sz-card);
+  }
+  .sz-jogo > * {
+    margin-inline: var(--sz-jogo-margem);
+  }
+  .sz-jogo > * + * {
+    margin-top: var(--sz-jogo-vao);
+  }
+  .sz-jogo__linha {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .sz-jogo > .sz-jogo__linha {
+    margin-top: 10px;
+  }
+  /* Na Faísca o palco é escuro e vai até as bordas; o alto dele é o mesmo das outras faixas. */
+  .sz-jogo-escuro {
+    container: sz-jogo / size;
+    background: #1b2547;
+    font-family: var(--font-family-sans);
+  }
+  .sz-jogo-escuro > .sz-jogo__linha {
+    padding: 8px 12px 11px;
+    background: var(--sz-card);
+    color: var(--sz-ink);
+  }
+  .sz-jogo__linha .kz-selo {
+    white-space: nowrap;
+  }
+  .sz-jogo__acoes {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    margin-inline-start: auto;
+  }
+  /* Os botões daqui têm a altura do Ouvir, que está ao lado. */
+  .sz-jogo__curto.kz-painel-botao {
+    height: var(--fx-ouvir);
+    min-width: 0;
+    border-radius: calc(var(--fx-raio) - 2px);
+    font-size: calc(var(--fx-letra) * 0.9);
+  }
+  .sz-jogo__curto.kz-painel-botao > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sz-jogo__tirar.kz-painel-botao {
+    flex: 0 1 auto;
+    border-radius: 999px;
+    color: var(--kz-vermelho-degrau);
+  }
+
+  /* ── O quadro do jogo ── */
+  .sz-jogo > .sz-jogo__quadro {
+    overflow: hidden;
+    margin-bottom: var(--sz-jogo-margem);
+    border-radius: var(--fx-raio);
+    background: color-mix(in oklab, var(--sz-ground) 70%, var(--sz-card));
+  }
+  .sz-jogo__quadro > .sz-jogo__aviso {
+    margin-inline: 0;
+  }
+  .sz-jogo__play.kz-quadrado {
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 50%;
+    color: var(--sz-action);
+  }
+  .sz-jogo__play > svg {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  /* O Zappy da espera sai quando falta altura: os passos ficam. */
+  .sz-jogo__zappy {
+    display: block;
+    width: 6rem;
+    height: 6rem;
+    margin-inline: auto;
+  }
+  @container kz-no-palco (height < 24rem) {
+    .sz-jogo__zappy {
+      display: none;
+    }
+  }
+  /* No celular, Rodar e Parar embaixo do jogo, de fora a fora. */
+  .sz-jogo > .sz-jogo__pe {
+    flex: none;
+    margin-top: 0;
+    padding-bottom: calc(var(--sz-jogo-margem) + var(--fx-relevo));
+  }
+
+  /* ── Rodar e Parar ── */
+  .sz-rodar {
+    display: flex;
+    gap: calc(var(--fx-vao) * 0.4);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .sz-rodar > .kz-botao {
+    white-space: nowrap;
+  }
+  .sz-jogo__pe > .sz-rodar > .kz-botao {
+    flex: 1 1 auto;
+  }
+
+  /* ── Blocos e Ponte, na barra ── */
+  .sz-modos.kz-abas {
+    gap: 3px;
+    margin: 0;
+    padding: 4px;
+    border: 0;
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+    box-shadow: none;
+  }
+  .sz-modos.kz-abas > button {
+    min-height: 2.75rem;
+    padding-inline: 0.5em;
+    border-radius: calc(var(--fx-raio) - 3px);
+  }
+  .sz-modos.kz-abas > button:is([aria-pressed="true"]) {
+    box-shadow: none;
+  }
+  [data-sz-kids] .sz-modos.kz-abas > button > svg {
+    display: block;
+  }
+  /* No Realizador, com lugar na barra, o Zappy e os Apoios levam a palavra ao lado do desenho. */
+  @container kz-editor (width >= 84rem) {
+    [data-band="realizador"] .kz-editor .kz-painel-botao.kz-painel-botao--em-pe,
+    [data-band="realizador"] .kz-editor .kz-ouvir.kz-ouvir--apoios {
+      flex-direction: row;
+      gap: 0.45em;
+      width: auto;
+      padding: 0 0.8em;
+      font-size: calc(var(--fx-letra) * 0.92);
+    }
+    [data-band="realizador"]
+      .kz-editor
+      :is(.kz-painel-botao--em-pe, .kz-ouvir--apoios).kz-ouvir--apoios
+      > svg,
+    [data-band="realizador"] .kz-editor .kz-painel-botao--em-pe.kz-painel-botao--em-pe > svg {
+      width: var(--fx-icone);
+      height: var(--fx-icone);
+    }
+  }
+  /* A arrumação da tela no Estúdio de código: três desenhos, sem palavra. */
+  .sz-arrumar.kz-abas > button {
+    width: 2.5rem;
+    min-height: 2.25rem;
+    padding: 0;
+  }
+  .sz-arrumar.kz-abas > button > svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  /* ── A lista de conferência (Construtor e Inventor) e as partes do projeto (Inventor) ── */
+  .sz-conferir {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 8px;
+    font-weight: 900;
+    font-size: calc(var(--fx-letra) * 0.92);
+    line-height: 1.2;
+  }
+  .sz-conferir__casos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px 8px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .sz-conferir__alto {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0;
+  }
+  .sz-conferir__alto > span {
+    color: var(--sz-ink-muted);
+  }
+  .sz-conferir__caso {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 2.75rem;
+    padding: 0 11px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--sz-ground);
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .sz-conferir__caso:has(:checked) {
+    background: var(--kz-acao-suave);
+  }
+  .sz-conferir__caso > input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--sz-action);
+  }
+  .sz-conferir__caso:is(:focus-visible, :has(:focus-visible)) {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: 3px;
+  }
+  .sz-conferir .kz-painel-botao,
+  .sz-conferir .kz-quadrado {
+    height: 2.75rem;
+    min-width: 2.75rem;
+    padding: 0 0.7em;
+  }
+  .sz-conferir__partes {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sz-conferir__partes > li,
+  .sz-conferir__nova {
+    display: flex;
+    gap: 8px;
+    min-width: 0;
+  }
+  .sz-conferir__partes > li > .sz-conferir__caso {
+    flex: 1;
+    min-width: 0;
+    gap: 0.3em;
+  }
+  .sz-conferir__caso > span {
+    min-width: 0;
+  }
+  .sz-conferir__partes .sz-conferir__caso > span {
+    color: var(--sz-ink-muted);
+  }
+  .sz-conferir__nova > .kz-campo__caixa {
+    flex: 1;
+    min-width: 0;
+    min-height: 2.75rem;
+    border-radius: 12px;
+    font-size: 1rem;
+  }
+  .sz-conferir__teste {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 7px 8px 9px 12px;
+    border-radius: 12px;
+    background: #eee8fd;
+    color: #4b2a9a;
+  }
+  .sz-conferir__teste > span {
+    flex: 1;
+  }
+
+  /* ── A gaveta de baixo ── */
+  .sz-gaveta__alto {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 14px calc(4px + var(--fx-relevo));
+  }
+  .sz-gaveta__alto > [role="tablist"] {
+    gap: 4px;
+  }
+  .sz-gaveta__aba {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 7px;
+    min-height: 2.875rem;
+    padding: 0 13px;
+    border: 0;
+    background: none;
+    color: var(--sz-ink);
+    font: inherit;
+    font-weight: 900;
+    font-size: calc(var(--fx-letra) * 0.92);
+    line-height: 1.1;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .sz-gaveta__aba[aria-selected="true"] {
+    box-shadow: inset 0 -4px 0 var(--sz-action);
+    color: var(--sz-action);
+  }
+  .sz-gaveta__aba:focus-visible {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: -3px;
+  }
+  .sz-gaveta__abrir.kz-painel-botao {
+    flex: none;
+    height: 2.75rem;
+    background: var(--sz-card);
+    color: inherit;
+  }
+  .sz-gaveta__abrir.kz-painel-botao[aria-expanded="true"] {
+    box-shadow:
+      0 0 0 var(--fx-contorno) var(--sz-line),
+      0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+  }
+
+  /* ── Pôr no Mural: a capa de um lado e as palavras do outro ── */
+  .sz-publicar,
+  .sz-publicar__parte,
+  .sz-publicar__capa,
+  .sz-publicar__origem {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.6);
+    min-width: 0;
+  }
+  .sz-publicar {
+    gap: calc(var(--fx-vao) * 0.8);
+    font-size: var(--fx-texto);
+  }
+  .sz-publicar__parte > div > .kz-botao {
+    justify-self: start;
+  }
+  .sz-publicar__origem {
+    gap: 0.35em;
+    font-weight: 800;
+  }
+  .sz-publicar__dois,
+  .sz-publicar__sobre {
+    display: grid;
+    gap: calc(var(--fx-vao) * 0.8);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .sz-publicar__capa > img,
+  .sz-publicar__sem-capa {
+    width: 100%;
+    margin: 0;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+    object-fit: cover;
+  }
+  .sz-publicar__sem-capa {
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    color: var(--sz-ink-muted);
+    text-align: center;
+  }
+  .sz-publicar__foto {
+    width: min(18rem, 100%);
+    aspect-ratio: 16 / 10;
+    border-radius: var(--fx-raio);
+    object-fit: cover;
+  }
+  @media (width >= 48rem) {
+    .sz-publicar__dois {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 4fr);
+    }
+    .sz-publicar__dois[data-sz-share-construtor] {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 3fr);
+    }
+    .sz-publicar__sobre {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sz-publicar__sobre > legend {
+      margin-bottom: calc(var(--fx-vao) * 0.4);
+    }
+  }
+
+  /* ── O Estúdio, ou uma parte dele, abrindo ou que não abriu ── */
+  .sz-tela-do-estudio {
+    display: grid;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    padding: var(--fx-vao);
+    background: var(--sz-ground);
+    color: var(--sz-ink);
+  }
+  .sz-tela-do-estudio > * {
+    max-width: 100%;
+    margin: auto;
+  }
+
+  /* ── Um problema, na gaveta de baixo ── */
+  .sz-problema {
+    display: flex;
+    gap: 0.9em;
+    align-items: flex-start;
+    padding: 0.9em 1em;
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+    color: var(--sz-ink);
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+  .sz-problema__sinal {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.75rem;
+    background: var(--sz-card);
+    color: var(--sz-ink-muted);
+  }
+  .sz-problema[data-tom="falha"] .sz-problema__sinal {
+    background: color-mix(in oklab, var(--kz-vermelho) 15%, #fff);
+    color: var(--kz-vermelho-degrau);
+  }
+  .sz-problema[data-tom="aviso"] .sz-problema__sinal {
+    background: var(--kz-quase-suave);
+    color: var(--kz-quase-texto);
+  }
+  .sz-problema__texto {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.15em;
+    min-width: 0;
+  }
+  .sz-problema__texto > b {
+    font-weight: 900;
+  }
+  .sz-problema__texto > p {
+    margin: 0;
+    font-weight: 800;
+  }
+  .sz-problema__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6em 0.5em;
+    margin-top: 0.6em;
+  }
+  /* O recado curto de uma área: em cima dos blocos, no lugar do jogo. */
+  .sz-aviso-da-area {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.7);
+    padding: calc(var(--fx-vao) * 0.7);
+    color: var(--sz-ink);
+  }
+  .sz-problema__disse {
+    min-width: 0;
+    font-weight: 800;
+    font-size: 0.875rem;
+  }
+  .sz-problema__disse[open] {
+    flex-basis: 100%;
+  }
+  .sz-problema__disse > summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.75em;
+    border-radius: 0.75rem;
+    color: var(--sz-ink-muted);
+    cursor: pointer;
+  }
+  .sz-problema__disse > summary::before {
+    width: 0.45em;
+    height: 0.45em;
+    margin-inline-end: 0.75em;
+    border: solid currentColor;
+    border-width: 2.5px 2.5px 0 0;
+    transform: rotate(45deg);
+    content: "";
+  }
+  .sz-problema__disse[open] > summary::before {
+    transform: rotate(135deg);
+  }
+  .sz-problema__disse > summary:focus-visible {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: 2px;
+  }
+
+  /* ── Materiais do jogo ── */
+  [data-sz-kids] .sz-materiais__conta.sz-materiais__conta {
+    color: var(--sz-ink-muted);
+    font-weight: 800;
+    font-size: var(--fx-apoio);
+  }
+  .sz-materiais__parte {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.5);
+  }
+  .sz-materiais__grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: calc(var(--fx-vao) * 0.6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sz-material {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6em;
+    min-width: 0;
+    padding: 0.6em;
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+    font-weight: 800;
+    font-size: var(--fx-apoio);
+  }
+  .sz-material > img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border-radius: calc(var(--fx-raio) * 0.7);
+    background: var(--sz-card);
+    object-fit: contain;
+  }
+  .sz-material__sem-foto {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    border-radius: calc(var(--fx-raio) * 0.7);
+    background: var(--sz-card);
+  }
+  .sz-material__miolo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    min-width: 0;
+  }
+  [data-sz-kids] .sz-material__acoes.sz-material__acoes {
+    gap: 0.6em 0.4em;
+  }
+  /* O que tem palavra ocupa a linha; os que são só desenho ficam juntos embaixo. */
+  .sz-material__acoes > .kz-painel-botao {
+    flex: 1 1 100%;
+    order: -1;
+    height: auto;
+    min-height: 2.75rem;
+    padding-block: 0.4em;
+    font-size: 0.875rem;
+    text-align: start;
+  }
+  .sz-material__acoes > :has(> .kz-selo) {
+    order: -2;
+  }
+  .sz-material .kz-campo__caixa {
+    min-height: 2.75rem;
+    padding-inline: 0.7em;
+    font-weight: 900;
+  }
+  .sz-material [data-papel="tirar"] {
+    color: var(--kz-vermelho);
+  }
+  .sz-material--linha {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  [data-sz-kids] .sz-material-pronto.sz-material-pronto {
+    min-height: 2.75rem;
+    border: 0;
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+    color: var(--sz-ink);
+    font-weight: 800;
+  }
+  [data-sz-kids] .sz-material-pronto.sz-material-pronto > span {
+    color: inherit;
+    font-size: 0.8125rem;
+  }
+  .sz-material-pronto:focus-visible {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: 2px;
+  }
+
+  /* ── "O que o texto quer dizer", embaixo do código (Inventor) ── */
+  .sz-vocabulario {
+    flex: none;
+    max-height: 50%;
+    overflow-y: auto;
+    padding: 8px 14px;
+    border-top: 2px solid var(--sz-line);
+    background: var(--sz-card);
+    color: var(--sz-ink);
+    font-weight: 700;
+    font-size: calc(var(--fx-letra) * 0.84);
+    line-height: 1.35;
+  }
+  .sz-vocabulario > summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 2.75rem;
+    border-radius: 12px;
+    font-weight: 900;
+    list-style: none;
+    cursor: pointer;
+  }
+  .sz-vocabulario > summary::-webkit-details-marker {
+    display: none;
+  }
+  .sz-vocabulario > summary > svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+  .sz-vocabulario[open] > summary > svg {
+    transform: rotate(90deg);
+  }
+  .sz-vocabulario > summary:focus-visible {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: -3px;
+  }
+  .sz-vocabulario > dl {
+    display: grid;
+    grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+    gap: 10px 16px;
+    margin: 0 0 10px;
+  }
+  .sz-vocabulario dt {
+    color: var(--sz-action);
+    font-weight: 700;
+    font-family: var(--font-family-mono, monospace);
+  }
+  .sz-vocabulario dd {
+    margin: 0;
+  }
+  .sz-vocabulario > p {
+    margin: 0 0 6px;
+    color: var(--sz-ink-muted);
+  }
+
+  /* ── O painel do Zappy ── */
+  .sz-zappy {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+    padding: 12px calc(var(--fx-vao) * 0.8) 16px;
+    background: var(--sz-card);
+    box-shadow: -2px 0 0 var(--sz-line);
+    color: var(--sz-ink);
+    font-weight: 700;
+    font-size: calc(var(--fx-letra) * 0.92);
+    line-height: 1.4;
+  }
+  .sz-lugar-do-painel .sz-zappy {
+    width: var(--sz-lado-do-jogo, 27rem);
+  }
+  .sz-zappy p {
+    margin: 0;
+  }
+  .sz-zappy__alto {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 10px;
+  }
+  .sz-zappy__rosto {
+    flex: none;
+    width: 4rem;
+    height: 4rem;
+  }
+  .sz-zappy__rosto > * {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .sz-zappy__titulo {
+    margin: 0;
+    font-family: var(--font-display, inherit);
+    font-weight: 800;
+    font-size: calc(var(--fx-secao) * 0.9);
+    line-height: 1.15;
+  }
+  .sz-zappy__pequeno,
+  .sz-zappy__linha {
+    font-size: calc(var(--fx-letra) * 0.84);
+    line-height: 1.35;
+  }
+  .sz-zappy__alto .sz-zappy__pequeno,
+  .sz-zappy__linha {
+    color: var(--sz-ink-muted);
+  }
+  .sz-zappy__linha {
+    padding: 8px 0;
+    border-top: 2px solid var(--sz-line);
+  }
+  .sz-zappy__conta {
+    color: var(--sz-ink);
+    font-weight: 900;
+  }
+  .sz-zappy__conta--pouca {
+    color: var(--kz-quase-texto);
+  }
+  .sz-zappy__conversa {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 14px;
+    overflow-y: auto;
+    min-height: 0;
+    /* A sombra e o contorno das falas e dos botões cabem dentro da rolagem. */
+    margin-inline: -6px;
+    padding: 14px 6px;
+    border-top: 2px solid var(--sz-line);
+  }
+  .sz-zappy__fala {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: flex-start;
+    gap: 10px;
+    max-width: 96%;
+    padding: 12px 14px;
+    border-radius: 18px 18px 18px 4px;
+    background: var(--sz-ground);
+  }
+  .sz-zappy__fala--minha {
+    align-self: flex-end;
+    max-width: 84%;
+    padding: 10px 14px;
+    border-radius: 18px 18px 4px;
+    background: var(--sz-action);
+    color: #fff;
+    font-weight: 800;
+  }
+  .sz-zappy__fala--limite {
+    background: var(--kz-quase-suave);
+    color: var(--kz-quase-texto);
+  }
+  .sz-zappy__botoes,
+  .sz-zappy__ideias {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(8px + var(--fx-contorno)) 8px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .sz-zappy__ideias {
+    padding-bottom: 10px;
+  }
+  .sz-zappy :is(.sz-zappy__botoes, .sz-zappy__ideias) .kz-painel-botao {
+    height: auto;
+    min-height: 2.75rem;
+    padding-block: 0.35em;
+    text-align: start;
+  }
+  .sz-zappy__bloco {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 3rem;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--sz-card);
+    box-shadow: inset 0 0 0 2px var(--sz-action);
+    color: var(--sz-action);
+    font: inherit;
+    font-weight: 900;
+    line-height: 1.25;
+    text-align: start;
+    cursor: pointer;
+  }
+  .sz-zappy__bloco > .sz-zappy__pequeno {
+    font-weight: 700;
+  }
+  .sz-zappy__bloco:focus-visible {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: 3px;
+  }
+  /* O roxo é a marca do Zappy nos blocos que vieram dele. */
+  .sz-zappy__confira {
+    padding: 10px 14px;
+    border: 2px dashed #7c4fd6;
+    border-radius: 14px;
+    background: #f3eefe;
+    font-size: calc(var(--fx-letra) * 0.84);
+    line-height: 1.4;
+  }
+  .sz-zappy__confira ol {
+    margin: 4px 0;
+    padding-inline-start: 20px;
+    list-style: decimal;
+  }
+  .sz-zappy__erro {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--kz-quase-suave);
+    color: var(--kz-quase-texto);
+  }
+  /* O campo e "Perguntar" na mesma linha; o que mais houver (a voz, a espera) vem embaixo. */
+  .sz-zappy__pergunta {
+    display: grid;
+    flex: none;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 0 12px;
+  }
+  .sz-zappy__pergunta[hidden] {
+    display: none;
+  }
+  .sz-zappy__pergunta > *,
+  .sz-zappy__envio > * {
+    grid-column: 1 / -1;
+  }
+  .sz-zappy__pergunta > .sz-zappy__campo {
+    grid-row: 4;
+    grid-column: 1;
+  }
+  .sz-zappy__rotulo {
+    display: block;
+    margin-bottom: 0.45em;
+    font-weight: 900;
+  }
+  .sz-zappy__campo {
+    field-sizing: content;
+    max-height: 9rem;
+    padding-block: 0.7em;
+    resize: none;
+  }
+  .sz-zappy__envio {
+    display: contents;
+  }
+  .sz-zappy__envio > :not(.kz-botao, :empty) {
+    margin-top: 10px;
+  }
+  .sz-zappy__envio > .kz-botao {
+    grid-row: 4;
+    grid-column: 2;
+  }
+
+  /* ── "Uma mudança, um teste" ── */
+  .sz-jogo__lembrete {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 10px;
+    padding: 3px 5px 3px 14px;
+    border-radius: 16px;
+    background: var(--kz-quase-suave);
+  }
+  .sz-jogo__lembrete[data-mudancas="0"] {
+    background: var(--sz-ground);
+  }
+  .sz-jogo__lembrete > p {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-weight: 900;
+    font-size: 1.125rem;
+    line-height: 1.25;
+  }
+
+  /* ── O palco: a largura toda, na proporção da cena, com a linha dos botões em cima ── */
+  .sz-jogo > .sz-cena-palco {
+    margin-inline: calc(var(--sz-jogo-margem) - var(--sz-jogo-folga));
+    --sz-jogo-inteiro: calc(
+      (100cqw - 2 * var(--sz-jogo-margem)) *
+      600 / 1180 +
+      var(--sz-jogo-barra)
+    );
+    height: var(--sz-jogo-inteiro);
+  }
+  /* Com pouca altura (a aula na tela toda), a cena diminui até os personagens e os cenários caberem
+     sem rolar: 426px é o que há em cima e embaixo dela. Em "Jogo maior" quem manda é a cena. */
+  .sz-jogo:not([data-maior]) > .sz-cena-palco {
+    height: clamp(min(var(--sz-jogo-inteiro), 280px), 100cqh - 426px, var(--sz-jogo-inteiro));
+  }
+
+  /* Tela deitada e baixa, com o jogo numa parte só dele: quem entra e os cenários vão para o lado, e
+     o palco fica com a altura toda. */
+  @container sz-jogo (width >= 43rem) and (height < 35rem) {
+    :is(.sz-jogo:not([data-maior]), .sz-jogo-escuro) {
+      & > :not(.sz-cena-arrumacao-slot):has(~ .sz-cena-arrumacao-slot) {
+        margin-inline-end: 42cqw;
+      }
+      & > .sz-cena-palco {
+        flex: 1 1 0;
+        height: auto;
+      }
+      & > .sz-cena-arrumacao-slot {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-end: 0;
+        width: 42cqw;
+        margin: 0;
+        padding: 10px var(--sz-jogo-margem, 0) 12px;
+      }
+    }
+    /* Quatro por linha: o nome cabe inteiro. */
+    .sz-jogo__parte > .sz-jogo__grade {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .sz-jogo__cartao {
+      font-size: 0.9375rem;
+    }
+    .sz-jogo__nome {
+      margin-inline: -5px;
+    }
+    .sz-jogo__quem {
+      display: none;
+    }
+  }
+
+  /* ── Personagens e Cenários ── */
+  .sz-jogo > .sz-cena-arrumacao-slot {
+    --sz-jogo-beira: 3px;
+    margin-inline: calc(var(--sz-jogo-margem) - var(--sz-jogo-beira));
+    margin-top: calc(var(--sz-jogo-vao) - var(--sz-jogo-folga));
+    padding: 0 var(--sz-jogo-beira) 12px;
+    background: none;
+    color: inherit;
+  }
+  .sz-jogo__arrumacao.sz-cena-arrumacao {
+    gap: var(--sz-jogo-vao);
+    padding: 0;
+  }
+  .sz-jogo__parte {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sz-jogo__titulo {
+    margin: 0;
+    font-family: var(--fx-familia, var(--font-family-display));
+    font-weight: 800;
+    font-size: 1.25rem;
+    line-height: 1.1;
+  }
+  .sz-jogo__grade {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 7.5rem));
+    gap: 10px;
+  }
+  .sz-jogo__cartao {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    padding: 5px;
+    border: 0;
+    border-radius: 16px;
+    background: var(--sz-ground);
+    color: var(--sz-ink);
+    font: inherit;
+    font-weight: 900;
+    font-size: 1.0625rem;
+    line-height: 1.2;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .sz-jogo__cartao:is([aria-pressed="true"], [aria-expanded="true"]) {
+    background: var(--kz-acao-suave);
+    box-shadow: 0 0 0 3px var(--sz-action);
+  }
+  .sz-jogo__cartao:disabled {
+    cursor: default;
+  }
+  .sz-jogo__cartao:disabled:not([aria-pressed]) {
+    color: var(--sz-ink-muted);
+  }
+  .sz-jogo__cartao:focus-visible,
+  .sz-jogo__trazer:focus-visible {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: 3px;
+  }
+  .sz-jogo__figura {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    height: var(--sz-jogo-figura);
+    padding: 3px;
+    border-radius: 12px;
+    background: #fff;
+  }
+  .sz-jogo__figura > img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+  }
+  .sz-jogo__figura[data-cheia] {
+    padding: 0;
+  }
+  .sz-jogo__figura[data-cheia] > img {
+    object-fit: cover;
+  }
+  .sz-jogo__figura > svg {
+    width: 30px;
+    height: 30px;
+  }
+  .sz-jogo__nome {
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ── A bandeja de quem pode entrar ── */
+  .sz-jogo__bandeja {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    min-width: 0;
+    margin: 0;
+    padding: 2px 8px 8px;
+    border: 2px dashed #8494ad;
+    border-radius: 18px;
+  }
+  .sz-jogo__bandeja > legend {
+    margin-inline-start: 6px;
+    padding-inline: 8px;
+    font-weight: 900;
+    font-size: 1.125rem;
+  }
+  .sz-jogo__bandeja > .sz-jogo__cartao {
+    padding: 4px 2px 5px;
+    border-radius: 14px;
+    font-size: 1rem;
+  }
+  .sz-jogo__bandeja .sz-jogo__figura {
+    height: 2.625rem;
+    padding: 0;
+    background: none;
+  }
+  .sz-jogo__bandeja .sz-jogo__figura[data-cheia] {
+    margin-inline: 3px;
+  }
+  .sz-jogo__trazer {
+    display: flex;
+    grid-column: span 3;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: var(--fx-toque);
+    padding: 4px 10px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--kz-acao-suave);
+    box-shadow: inset 0 0 0 2px var(--sz-action);
+    color: var(--sz-action);
+    font: inherit;
+    font-weight: 900;
+    font-size: 1.125rem;
+    line-height: 1.15;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .sz-jogo__trazer > svg {
+    flex: none;
+    width: 28px;
+    height: 28px;
+  }
+  .sz-jogo__pergunta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    margin: 0;
+    padding: 10px 14px 16px;
+    border: 0;
+    border-radius: 16px;
+    background: var(--kz-quase-suave);
+  }
+  .sz-jogo__pergunta > p {
+    flex: 1 1 12rem;
+    margin: 0;
+    font-weight: 900;
+    font-size: 1.125rem;
+    line-height: 1.25;
+  }
+
+  /* ── A gaveta "Trazer do Pinta" (ou do Molda): sobe por cima do lado do jogo ── */
+  .sz-jogo > .sz-trazer-jogo {
+    margin: 0;
+  }
+  .sz-trazer-jogo {
+    position: absolute;
+    inset: 66px 0 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: var(--sz-ink);
+  }
+  .sz-trazer-jogo__veu {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    background: rgb(10 16 36 / 0.55);
+  }
+  .sz-trazer-jogo__painel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 100%;
+    min-height: 0;
+    padding: 16px 24px 20px;
+    border-radius: 30px 30px 0 0;
+    background: var(--sz-ground);
+    outline: none;
+  }
+  .sz-trazer-jogo__painel > * {
+    flex: none;
+  }
+  .sz-trazer-jogo__painel > .kz-abas {
+    align-self: flex-start;
+    max-width: 100%;
+  }
+  .sz-trazer-jogo__painel > .sz-trazer-jogo__grade {
+    flex: 0 1 auto;
+  }
+  .sz-trazer-jogo__grade {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    min-height: 0;
+    /* A folga guarda o contorno e o degrau dos cartões dentro da rolagem. */
+    margin: -3px;
+    padding: 3px 3px 8px;
+    overflow-y: auto;
+    list-style: none;
+  }
+  .sz-trazer-jogo__cartao,
+  .sz-trazer-jogo__novo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    border: 0;
+    border-radius: 20px;
+    background: var(--sz-card);
+    color: var(--sz-ink);
+    font: inherit;
+    font-weight: 900;
+    font-size: 1.125rem;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .sz-trazer-jogo__cartao {
+    box-shadow: 0 5px 0 var(--sz-card-step);
+  }
+  .sz-trazer-jogo__cartao[data-no-jogo] {
+    box-shadow:
+      0 0 0 3px var(--kz-verde),
+      0 5px 0 3px var(--sz-card-step);
+  }
+  .sz-trazer-jogo__cartao:focus-visible,
+  .sz-trazer-jogo__novo:focus-visible {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: 3px;
+  }
+  .sz-trazer-jogo__cartao:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+  .sz-trazer-jogo__novo {
+    justify-content: center;
+    min-height: 9rem;
+    border: 3px dashed var(--sz-action);
+    color: var(--sz-action);
+  }
+  .sz-trazer-jogo__novo > svg {
+    width: 44px;
+    height: 44px;
+  }
+  .sz-trazer-jogo__figura {
+    display: grid;
+    place-items: center;
+    width: 90%;
+    height: 7rem;
+    overflow: hidden;
+    font-size: 2.5rem;
+  }
+  .sz-trazer-jogo__figura > img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+  }
+  .sz-trazer-jogo__figura[data-cheia] {
+    width: 100%;
+    border-radius: 14px;
+  }
+  .sz-trazer-jogo__figura[data-cheia] > img {
+    object-fit: cover;
+  }
+  /* O nome é da criança e pode ser comprido: até duas linhas. */
+  .sz-trazer-jogo__nome {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow-wrap: anywhere;
+  }
+  .sz-trazer-jogo__acao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 2.625rem;
+    margin-top: auto;
+    padding: 4px 8px;
+    border-radius: 12px;
+    background: var(--kz-acao-suave);
+    color: var(--sz-action);
+  }
+  .sz-trazer-jogo__acao > svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+  }
+  .sz-trazer-jogo__cartao[data-no-jogo] .sz-trazer-jogo__acao {
+    background: var(--kz-verde-suave);
+    color: var(--kz-verde-degrau);
+  }
+  .sz-trazer-jogo__vazio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding-block: 12px;
+    text-align: center;
+  }
+  .sz-trazer-jogo__vazio > .sz-trazer-jogo__novo {
+    width: 15rem;
+    max-width: 100%;
+    height: auto;
+  }
+  .sz-trazer-jogo__vazio > p {
+    margin: 0;
+  }
+  .sz-trazer-jogo__status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-weight: 900;
+    font-size: 1.0625rem;
+    line-height: 1.25;
+  }
+  .sz-trazer-jogo__status::before {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: var(--kz-verde);
+    content: "";
+  }
+
+  /* ── O Rodar por cima dos blocos, no celular ── */
+  .sz-jogo__rodar.kz-botao {
+    position: absolute;
+    right: 1rem;
+    bottom: calc(1rem + var(--fx-relevo));
+    z-index: 5;
+  }
+  [data-sz-overlay-tab="messages"] > .sz-jogo__rodar {
+    bottom: 4.5rem;
+  }
+
+  /* ── Tablet deitado, e o celular ── */
+  @container sz-jogo (width < 600px) {
+    .sz-jogo[data-palco="explorador"] > * {
+      --sz-jogo-margem: 18px;
+      --sz-jogo-vao: 8px;
+      --sz-jogo-figura: 2.875rem;
+    }
+    .sz-jogo__grade {
+      gap: 8px;
+    }
+    .sz-jogo__so-desenho.kz-painel-botao {
+      width: var(--fx-ouvir);
+      padding: 0;
+    }
+    .sz-jogo__so-desenho.kz-painel-botao > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+  /* Os botões da mesa dos blocos: por cima deles e por baixo da gaveta aberta (20 no Blockly). */
+  .sz-mesa {
+    container: sz-mesa / size;
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+  }
+  .sz-mesa__botoes {
+    position: absolute;
+    right: 24px;
+    bottom: 26px;
+    display: grid;
+    gap: 9px;
+  }
+  .sz-mesa__botoes > .kz-quadrado {
+    pointer-events: auto;
+  }
+  .sz-mesa__botoes > [data-aberta] {
+    background: var(--kz-vermelho);
+    box-shadow: 0 var(--fx-relevo) 0 var(--kz-vermelho-degrau);
+    color: #fff;
+  }
+  /* A dica do Zappy, ao lado dos botões da mesa. */
+  .sz-mesa__dica {
+    position: absolute;
+    right: 7rem;
+    bottom: 26px;
+    pointer-events: auto;
+  }
+  /* A mesa anda com o dedo ou com a roda, e "Achar os blocos" volta para eles. */
+  [data-sz-kids] :is(.blocklyTrash, .blocklyMainWorkspaceScrollbar) {
+    display: none;
+  }
+  /* No espaço estreito, por cima do Rodar que flutua no canto. Sem altura para os quatro, dois a dois. */
+  @container sz-mesa (width < 640px) {
+    .sz-mesa__botoes {
+      right: 14px;
+      bottom: 92px;
+    }
+    .sz-mesa__dica {
+      bottom: 92px;
+    }
+  }
+  /* No celular a paleta fica em cima e toma parte da altura. */
+  @container sz-mesa (height < 400px) or ((width < 480px) and (height < 560px)) {
+    .sz-mesa__botoes {
+      grid-template-columns: repeat(2, auto);
+    }
+    .sz-mesa__dica {
+      right: 9rem;
+    }
+  }
+  /* "Mais opções" e a ajuda, no lugar do jogo. As gavetas dos blocos vão até 70. */
+  .sz-lugar-do-painel {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 80;
+    display: flex;
+    max-width: 100%;
+    font-family: var(--font-family-sans);
+  }
+  .sz-lugar-do-painel .kz-painel {
+    width: var(--sz-lado-do-jogo, 27rem);
+  }
+  /* "Deite o tablet": por cima das gavetas do Blockly (70), por baixo dos painéis da barra (80). */
+  .sz-deite {
+    position: absolute;
+    inset: 0;
+    z-index: 75;
+    display: grid;
+    overflow: auto;
+    padding: var(--fx-vao);
+    background: rgb(15 26 51 / 0.66);
+  }
+  .sz-deite > .kz-recado {
+    width: min(41.25rem, 100%);
+    margin: auto;
+  }
+  .sz-deite .kz-ladrilho {
+    --kz-lado: 6rem;
+  }
+  @container sz-jogo (width < 440px) {
+    .sz-trazer-jogo__painel {
+      padding-inline: 16px;
+    }
+    .sz-trazer-jogo__grade {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sz-jogo__cartao {
+      font-size: 0.9375rem;
+    }
+    .sz-jogo__nome {
+      margin-inline: -5px;
+    }
+    /* Só "Tirar": o nome de quem sai está no cartão escolhido e no rótulo do botão. */
+    .sz-jogo__quem {
+      display: none;
+    }
+    .sz-jogo__bandeja {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}

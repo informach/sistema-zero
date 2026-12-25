@@ -1,0 +1,1010 @@
+/* Meu espaço nas sete faixas: só o que as peças do design system não resolvem. */
+@layer components {
+  /* ── Quem eu sou: o personagem, o nome e o quarto ── */
+  .kz-eu {
+    display: grid;
+    overflow: hidden;
+  }
+  .kz-eu > * {
+    min-width: 0;
+  }
+  .kz-eu__personagem {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    min-height: 13.5rem;
+    background: #ffd9a6;
+  }
+  /* No celular o rosto é um círculo, para o nome e os botões ficarem perto do alto. */
+  .kz-eu__personagem > img {
+    width: 12rem;
+    height: 12rem;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .kz-eu__personagem > span {
+    width: 9rem;
+    height: 9rem;
+    box-shadow: 0 0 0 6px #fff;
+  }
+  .kz-eu__nome {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.55);
+    padding: calc(var(--fx-vao) * 1.1);
+  }
+  .kz-eu .kz-titulo {
+    margin: 0;
+    font-size: calc(var(--fx-titulo) * 1.15);
+    overflow-wrap: anywhere;
+  }
+  .kz-eu .kz-acoes {
+    justify-content: flex-start;
+    margin: 0;
+  }
+  .kz-eu__quarto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.5);
+    padding: calc(var(--fx-vao) * 0.6);
+    background: #dbe6f7;
+  }
+  .kz-eu__quarto > img {
+    width: 100%;
+    max-width: 15rem;
+    height: auto;
+  }
+  .kz-carta--cor .kz-selo--lembrete {
+    background: #fff;
+    color: var(--sz-ink);
+  }
+  .kz-carta--cor .kz-selo:not([class*="kz-selo--"]) {
+    background: var(--kz-degrau);
+    color: #fff;
+  }
+  @media (width < 40rem) {
+    .kz-eu__nome > .kz-acoes:last-child,
+    .kz-eu__nome > .kz-acoes:last-child > .kz-botao {
+      width: 100%;
+    }
+  }
+  @media (width >= 40rem) {
+    .kz-eu {
+      grid-template-columns: 15.625rem minmax(0, 1fr);
+    }
+    .kz-eu__personagem {
+      position: relative;
+      min-height: 21rem;
+    }
+    .kz-eu__personagem > img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 0;
+    }
+    .kz-eu__quarto {
+      flex-direction: row;
+      grid-column: 1 / -1;
+      gap: calc(var(--fx-vao) * 1.2);
+    }
+    /* Um embaixo do outro, cada botão na sua medida. */
+    .kz-eu.kz-carta--cor .kz-eu__nome > .kz-acoes:last-child {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+  @media (width >= 64rem) {
+    .kz-eu {
+      grid-template-columns: 14rem minmax(0, 1fr) 19rem;
+    }
+    .kz-eu__personagem {
+      min-height: 17rem;
+    }
+    .kz-eu__nome {
+      padding-inline: calc(var(--fx-vao) * 0.9);
+    }
+    .kz-eu__quarto {
+      flex-direction: column;
+      grid-column: auto;
+      gap: calc(var(--fx-vao) * 0.5);
+    }
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"]) {
+    .kz-eu__personagem {
+      min-height: 14rem;
+      background: var(--kz-laranja);
+    }
+    @media (width >= 40rem) {
+      .kz-eu__personagem {
+        min-height: 16.5rem;
+      }
+    }
+    @media (width >= 64rem) {
+      .kz-eu {
+        grid-template-columns: 12.5rem minmax(0, 1fr) 18.75rem;
+      }
+      .kz-eu__quarto > img {
+        max-width: 13rem;
+      }
+    }
+  }
+
+  /* ── Quem eu sou na Faísca ── */
+  .kz-eu-faisca {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.8);
+  }
+  .kz-eu-faisca__alto {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.9);
+  }
+  .kz-eu-faisca__alto > span {
+    width: 11.875rem;
+    height: 11.875rem;
+    box-shadow:
+      0 0 0 6px #fff,
+      0 var(--fx-relevo) 0 6px var(--kz-degrau);
+  }
+  .kz-eu-faisca__alto > div {
+    display: flex;
+    flex: 1 1 16rem;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.5);
+    min-width: 0;
+  }
+  .kz-eu-faisca .kz-titulo {
+    margin: 0;
+    font-size: clamp(2.75rem, 6vw, 4.5rem);
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+  }
+  .kz-eu-faisca .kz-acoes {
+    justify-content: flex-start;
+    margin: 0;
+  }
+  .kz-eu-faisca .kz-selo,
+  .kz-eu-faisca__conta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    min-height: calc(var(--fx-toque) * 0.75);
+    padding: 0.3em 1.1em;
+    border-radius: 999px;
+    font-weight: 900;
+    font-size: var(--fx-letra);
+  }
+  .kz-eu-faisca__conta {
+    background: var(--kz-degrau);
+    color: #fff;
+  }
+  .kz-eu-faisca__conta > svg {
+    width: 1.3em;
+    height: 1.3em;
+    color: var(--kz-amarelo);
+  }
+  .kz-eu-faisca__botoes {
+    display: grid;
+    gap: calc(var(--fx-vao) * 0.5);
+  }
+  @media (width >= 40rem) {
+    .kz-eu-faisca__botoes {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* ── Meu percurso e Minhas faixas: um cartão, um número por coluna ── */
+  .kz-numeros-grandes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+    gap: calc(var(--fx-vao) * 0.6);
+    margin: 0;
+    padding: calc(var(--fx-vao) * 0.7);
+    list-style: none;
+  }
+  .kz-numeros-grandes > li {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.5);
+    min-width: 0;
+  }
+  .kz-numeros-grandes > li > .kz-ladrilho {
+    --kz-lado: calc(var(--fx-ladrilho) * 1.2);
+  }
+  .kz-numeros-grandes > li > span:last-child {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  @media (40rem <= width < 64rem) {
+    ul.kz-numeros-grandes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* A trilha completa, na bola com as iniciais. */
+  .kz-iniciais {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: calc(var(--fx-ladrilho) * 1.4);
+    height: calc(var(--fx-ladrilho) * 1.4);
+    border-radius: 50%;
+    background: var(--kz-verde);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--fx-letra);
+  }
+
+  /* ── Na Faísca, cada parte num cartão ── */
+  .kz-parte-no-cartao {
+    padding: calc(var(--fx-vao) * 0.9);
+  }
+  .kz-medalhas,
+  .kz-adesivos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.5rem), 1fr));
+    gap: calc(var(--fx-vao) * 0.7) calc(var(--fx-vao) * 0.4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-medalhas > li,
+  .kz-adesivos > li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.5);
+    min-width: 0;
+    font-weight: 900;
+    font-size: var(--fx-apoio);
+    line-height: 1.3;
+    text-align: center;
+  }
+  .kz-medalhas > li > span {
+    display: grid;
+    place-items: center;
+    width: 8rem;
+    max-width: 100%;
+    aspect-ratio: 1;
+    border: 0.625rem solid color-mix(in oklab, var(--kz-cor) 72%, #fff);
+    border-radius: 50%;
+    background: var(--kz-cor);
+    box-shadow: 0 var(--fx-relevo) 0 var(--sz-card-step);
+    color: var(--kz-tinta);
+  }
+  .kz-medalhas > li > span > svg {
+    width: 52%;
+    height: 52%;
+  }
+  .kz-adesivos > li > :is(img, span) {
+    display: grid;
+    place-items: center;
+    width: 8.5rem;
+    max-width: 100%;
+    aspect-ratio: 1;
+    border: 0.4375rem solid #fff;
+    border-radius: 50%;
+    background: var(--kz-cor, var(--sz-ground-alt));
+    box-shadow:
+      0 0 0 2px var(--sz-line),
+      0 calc(var(--fx-relevo) + 2px) 0 2px var(--sz-card-step);
+    color: #fff;
+    object-fit: cover;
+    transform: rotate(-4deg);
+  }
+  .kz-adesivos > li:nth-child(even) > :is(img, span) {
+    transform: rotate(4deg);
+  }
+  .kz-adesivos > li > span > svg {
+    width: 45%;
+    height: 45%;
+    fill: currentColor;
+  }
+  .kz-medalhas > [data-falta] > span,
+  .kz-adesivos > [data-falta] > span {
+    border: 4px dashed #b3c0d4;
+    background: var(--sz-ground);
+    box-shadow: none;
+    color: #aebbd0;
+    transform: none;
+  }
+
+  /* ── Minhas ferramentas: as gavetas de blocos ── */
+  .kz-ferramentas {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.6);
+  }
+  .kz-ferramentas ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-ferramentas__alto {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.6);
+  }
+  .kz-ferramentas__alto > div {
+    flex: 1 1 14rem;
+    min-width: 0;
+  }
+  .kz-ferramentas__alto :is(h2, p) {
+    margin: 0;
+  }
+  .kz-ferramentas > ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .kz-ferramentas .kz-recolhivel__dentro > ul,
+  .kz-ferramentas ul.kz-ferramentas__gavetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .kz-ferramentas ul.kz-ferramentas__gavetas {
+    margin-top: calc(var(--fx-vao) * 0.4);
+  }
+  .kz-ferramentas .kz-recolhivel__dentro li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.4em 0.5em 0.4em 0.9em;
+    border-radius: 999px;
+    background: var(--sz-card);
+    font-weight: 900;
+  }
+
+  /* ── Dias seguidos ── */
+  .kz-fogo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.8) calc(var(--fx-vao) * 1.3);
+    padding: calc(var(--fx-vao) * 1.1);
+    border-radius: var(--fx-raio-carta);
+    background: var(--kz-quase-suave);
+    box-shadow: 0 var(--fx-relevo) 0 color-mix(in oklab, var(--kz-amarelo-degrau) 45%, #fff);
+  }
+  .kz-fogo > .kz-linha {
+    gap: calc(var(--fx-vao) * 0.7);
+  }
+  .kz-fogo > .kz-linha > .kz-ladrilho {
+    --kz-lado: calc(var(--fx-ladrilho) * 2.2);
+  }
+  .kz-fogo > div:last-child {
+    display: flex;
+    flex: 1 1 min(20rem, 100%);
+    flex-direction: column;
+    gap: 0.8em;
+    min-width: 0;
+  }
+  .kz-fogo :is(h2, p) {
+    margin: 0;
+  }
+  .kz-dias-parte {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(var(--fx-vao) * 0.5);
+  }
+  .kz-dias-parte > * {
+    max-width: 100%;
+  }
+  .kz-dias-parte > p {
+    margin: 0;
+  }
+  .kz-dias-parte > :is(.kz-linha, .kz-dias, .kz-quantos) {
+    width: 100%;
+  }
+  .kz-dias-parte > .kz-linha > .kz-ladrilho {
+    --kz-lado: calc(var(--fx-ladrilho) * 1.2);
+  }
+  .kz-quantos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  @media (width >= 30rem) {
+    .kz-quantos {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+  .kz-quantos > .kz-escolha {
+    justify-content: center;
+    padding-inline: 0;
+    font-weight: 900;
+    font-size: var(--fx-letra);
+  }
+
+  /* ── Férias ligadas ── */
+  .kz-ferias {
+    display: grid;
+    overflow: hidden;
+  }
+  .kz-ferias > .kz-familia {
+    width: 100%;
+    height: 100%;
+    min-height: 11rem;
+    max-width: none;
+    max-height: 26rem;
+    border-radius: 0;
+    object-fit: cover;
+  }
+  .kz-ferias > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.6);
+    padding: calc(var(--fx-vao) * 1.3);
+  }
+  .kz-ferias p {
+    margin: 0;
+  }
+  .kz-ferias .kz-acoes {
+    justify-content: flex-start;
+  }
+  @media (width >= 56rem) {
+    .kz-ferias {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .kz-ferias > .kz-familia {
+      min-height: 19rem;
+    }
+    :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"]) .kz-ferias {
+      grid-template-columns: 0.8fr 1fr;
+    }
+  }
+
+  /* ── Do meu jeito ── */
+  .kz-jeito,
+  .kz-jeito > div {
+    display: grid;
+    align-content: start;
+    gap: calc(var(--fx-vao) * 0.8);
+    min-width: 0;
+  }
+  @media (width >= 56rem) {
+    .kz-jeito {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .kz-jeito__bloco {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.5);
+  }
+  .kz-jeito__bloco > p {
+    margin: 0;
+  }
+  .kz-jeito__sub .kz-secao {
+    font-size: var(--fx-letra);
+  }
+  /* Os interruptores dentro do cartão são linhas dele, e não outros cartões. */
+  .kz-chaves > li > .kz-item {
+    padding-inline: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .kz-chaves--lado {
+    display: grid;
+    gap: calc(var(--fx-vao) * 0.5);
+  }
+  .kz-chaves--lado > li > .kz-item {
+    padding-inline: calc(var(--fx-vao) * 0.6);
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+  }
+  @media (width >= 40rem) {
+    .kz-chaves--lado {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* ── Meu diário: o que eu achava e o que aconteceu, lado a lado ── */
+  .kz-teste {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.4);
+  }
+  .kz-teste__alto {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.5);
+  }
+  .kz-teste__alto > .kz-ladrilho {
+    --kz-lado: calc(var(--fx-ladrilho) * 1.2);
+  }
+  .kz-teste__alto > span:nth-child(2) {
+    display: flex;
+    flex: 1 1 12rem;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .kz-teste dl {
+    display: grid;
+    gap: calc(var(--fx-vao) * 0.4);
+    margin: 0;
+  }
+  @media (width >= 40rem) {
+    .kz-teste dl {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .kz-teste dl > div {
+    padding: 0.7em 0.9em;
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+  }
+  .kz-teste dl > div:last-child {
+    background: var(--kz-acao-suave);
+  }
+  .kz-teste dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  /* ── Certificados: a moldura amarela e o diploma aberto ── */
+  .kz-certificado,
+  .kz-grade > .kz-certificado {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.5);
+    padding: calc(var(--fx-vao) * 0.5);
+  }
+  .kz-certificado__moldura {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35em;
+    padding: calc(var(--fx-vao) * 0.6);
+    border-radius: calc(var(--fx-raio-carta) * 0.7);
+    background: #fffdf5;
+    box-shadow: inset 0 0 0 6px var(--kz-amarelo);
+    text-align: center;
+  }
+  .kz-certificado__moldura > * {
+    max-width: 100%;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .kz-certificado__moldura > img,
+  .kz-certificado__sem-capa {
+    width: 100%;
+    aspect-ratio: 5 / 3;
+    border-radius: calc(var(--fx-raio) * 0.8);
+    object-fit: cover;
+  }
+  .kz-certificado__sem-capa {
+    display: grid;
+    place-items: center;
+    background: var(--kz-quase-suave);
+    color: var(--kz-quase-texto);
+  }
+  .kz-certificado__sem-capa > svg {
+    width: 4rem;
+    height: 4rem;
+  }
+  .kz-certificado__moldura > p > span,
+  .kz-diploma__pe span {
+    display: block;
+  }
+  .kz-certificado__marca,
+  .kz-certificado__parado {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+    margin: 0;
+    font-weight: 900;
+    font-size: var(--fx-apoio);
+  }
+  .kz-certificado__marca {
+    margin-top: 0.3em;
+    color: var(--kz-azul-degrau);
+  }
+  .kz-certificado__parado {
+    min-height: var(--fx-toque);
+    color: var(--sz-ink-muted);
+  }
+  :is(.kz-certificado__marca, .kz-certificado__parado) > svg {
+    flex: none;
+    width: 1.4em;
+    height: 1.4em;
+  }
+  .kz-certificado__botoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+    gap: calc(var(--fx-vao) * 0.35);
+  }
+  .kz-certificado__botoes > .kz-botao {
+    padding-inline: 0.7em;
+  }
+  .kz-grade > .kz-certificado-vago {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    min-height: 12rem;
+    padding: calc(var(--fx-vao) * 0.8);
+    border: 2px dashed var(--kz-estrela-vazia);
+    border-radius: var(--fx-raio-carta);
+    background: var(--sz-ground);
+    color: var(--sz-ink-muted);
+    text-align: center;
+  }
+  .kz-certificado-vago > svg {
+    width: calc(var(--fx-ladrilho) * 1.4);
+    height: calc(var(--fx-ladrilho) * 1.4);
+  }
+  .kz-certificado-proximo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.6);
+    padding: calc(var(--fx-vao) * 0.6);
+  }
+  .kz-certificado-proximo > img:not(.kz-familia) {
+    width: 9.375rem;
+    aspect-ratio: 5 / 3;
+    border-radius: calc(var(--fx-raio) * 0.8);
+    object-fit: cover;
+  }
+  .kz-certificado-proximo > .kz-familia {
+    width: auto;
+    height: 9.375rem;
+  }
+  .kz-certificado-proximo > :is(div, h2) {
+    flex: 1 1 12.5rem;
+    min-width: 0;
+  }
+  .kz-certificado-proximo :is(h2, p) {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  @media (width < 40rem) {
+    .kz-certificado-proximo > .kz-botao {
+      width: 100%;
+    }
+  }
+  /* Na Faísca não há capa: a medalha grande e o nome bastam. */
+  [data-band="faisca"] .kz-certificado__moldura {
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.4);
+    aspect-ratio: 4 / 3;
+    background: var(--sz-card);
+    box-shadow: inset 0 0 0 8px var(--kz-amarelo);
+  }
+  [data-band="faisca"] .kz-certificado__moldura > svg {
+    width: 3.875rem;
+    height: 3.875rem;
+    color: var(--kz-azul);
+  }
+  .kz-diploma {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6em;
+    padding: clamp(1.75rem, 5vw, 2.75rem) clamp(1.5rem, 5vw, 2.5rem);
+    border-radius: calc(var(--fx-raio-carta) * 0.7);
+    background: #fffdf5;
+    box-shadow:
+      inset 0 0 0 10px var(--kz-amarelo),
+      inset 0 0 0 14px var(--sz-card),
+      inset 0 0 0 16px var(--kz-amarelo-degrau);
+    text-align: center;
+  }
+  .kz-diploma p {
+    max-width: 100%;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .kz-janela .kz-diploma ~ .kz-acoes {
+    justify-content: center;
+  }
+  .kz-diploma__logo {
+    width: 11.875rem;
+    height: auto;
+  }
+  .kz-diploma__nome {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.25rem, 6vw, 3.25rem);
+    line-height: 1.1;
+  }
+  .kz-diploma__pe {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    margin-top: 0.8em;
+    text-align: start;
+  }
+  .kz-diploma__zappy {
+    flex: none;
+    width: 5.75rem;
+    height: 5.75rem;
+  }
+  /* ── Ranking e liga ── */
+  [data-liga] {
+    --kz-cor: #5b6785;
+  }
+  [data-liga="bronze"] {
+    --kz-cor: #9a5a26;
+  }
+  [data-liga="ouro"] {
+    --kz-cor: #8f5e00;
+  }
+  [data-liga="platina"] {
+    --kz-cor: #1f7482;
+  }
+  [data-liga="diamante"] {
+    --kz-cor: #4a63d6;
+  }
+  .kz-liga {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.8);
+    padding: calc(var(--fx-vao) * 0.9);
+    border-radius: var(--fx-raio-carta);
+    background: var(--kz-cor);
+    box-shadow: 0 calc(var(--fx-relevo) + 1px) 0 color-mix(in oklab, var(--kz-cor) 72%, #000);
+    color: #fff;
+  }
+  .kz-liga > .kz-ladrilho {
+    --kz-lado: calc(var(--fx-ladrilho) * 1.9);
+    background: #fff;
+    color: var(--sz-ink);
+  }
+  .kz-liga > div {
+    flex: 1 1 13.75rem;
+    min-width: 0;
+  }
+  .kz-liga :is(h2, p) {
+    margin: 0;
+  }
+  .kz-liga p:first-child {
+    font-weight: 900;
+  }
+  .kz-ligas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: calc(var(--fx-vao) * 0.5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-ligas > li {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+    min-width: 0;
+    padding: 0.5em;
+    border-radius: calc(var(--fx-raio) + 2px);
+  }
+  .kz-ligas > li > .kz-ladrilho {
+    --kz-cor: inherit;
+    --kz-lado: min(2.5rem, var(--fx-ladrilho));
+  }
+  .kz-ligas > li > b {
+    font-weight: 900;
+  }
+  .kz-ligas > li[aria-current],
+  .kz-lugar[data-eu] {
+    background: var(--kz-acao-suave);
+    box-shadow:
+      inset 0 0 0 3px var(--sz-action),
+      0 var(--fx-relevo) 0 var(--sz-action-step);
+  }
+  .kz-placar {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.6);
+    padding: calc(var(--fx-vao) * 0.6);
+  }
+  .kz-placar > ol {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-placar > :is(.kz-acoes, p) {
+    margin: 0;
+  }
+  .kz-lugar {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.6);
+    min-height: var(--fx-toque);
+    padding: calc(var(--fx-vao) * 0.25) calc(var(--fx-vao) * 0.6);
+    border-radius: var(--fx-raio);
+  }
+  .kz-lugar > .kz-nome {
+    flex: none;
+    min-width: 2.1em;
+    font-variant-numeric: tabular-nums;
+  }
+  .kz-lugar__seta {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.375rem;
+  }
+  .kz-lugar__seta > svg {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+  .kz-lugar__seta[data-seta="sobe"],
+  .kz-risco[data-risco="sobe"] {
+    color: var(--kz-verde-degrau);
+  }
+  .kz-lugar__seta[data-seta="desce"],
+  .kz-risco[data-risco="desce"] {
+    color: var(--kz-laranja-degrau);
+  }
+  .kz-lugar__nome {
+    flex: 1;
+    min-width: 0;
+    font-weight: 900;
+    overflow-wrap: anywhere;
+  }
+  .kz-lugar__nome > a,
+  .kz-podio a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  :is(.kz-lugar__nome, .kz-podio) a:hover {
+    text-decoration: underline;
+  }
+  .kz-lugar__xp {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.3em;
+    color: var(--kz-azul-degrau);
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+  }
+  .kz-lugar__xp > svg {
+    width: 1.15em;
+    height: 1.15em;
+  }
+  .kz-lugar-pulo {
+    display: grid;
+    place-items: center;
+    color: var(--sz-ink-muted);
+  }
+  .kz-risco {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.1em calc(var(--fx-vao) * 0.6);
+    font-weight: 900;
+    font-size: var(--fx-apoio);
+  }
+  .kz-risco > svg {
+    flex: none;
+    width: 1.2em;
+    height: 1.2em;
+  }
+  .kz-risco::after {
+    flex: 1;
+    height: 3px;
+    border-radius: 99px;
+    background: currentColor;
+    content: "";
+    opacity: 0.5;
+  }
+  .kz-podio {
+    overflow: hidden;
+    padding: calc(var(--fx-vao) * 0.8) calc(var(--fx-vao) * 0.8) 0;
+  }
+  .kz-podio > ol {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0.875rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-podio li {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35em;
+    min-width: 0;
+    max-width: 13.75rem;
+    text-align: center;
+  }
+  /* O segundo à esquerda, o primeiro no meio e o terceiro à direita. */
+  .kz-podio li:first-child {
+    order: 2;
+  }
+  .kz-podio li:nth-child(2) {
+    order: 1;
+  }
+  .kz-podio li:nth-child(3) {
+    order: 3;
+  }
+  .kz-podio .kz-nome {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .kz-podio__degrau {
+    --altura: 5rem;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: calc(var(--altura) * 0.85);
+    margin-top: 0.3em;
+    border-radius: 1.125rem 1.125rem 0 0;
+    background: #e6a86c;
+    color: var(--sz-ink);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--fx-secao);
+  }
+  .kz-podio li[data-lugar="1"] > .kz-podio__degrau {
+    --altura: 10rem;
+    background: var(--kz-amarelo);
+  }
+  .kz-podio li[data-lugar="2"] > .kz-podio__degrau {
+    --altura: 6.875rem;
+    background: #cbd5e6;
+  }
+  :is([data-band="faisca"], [data-band="explorador"]) .kz-podio__degrau {
+    height: var(--altura);
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-podio__degrau {
+    height: calc(var(--altura) * 0.7);
+  }
+  .kz-fontes {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.6);
+  }
+  .kz-fontes :is(h2, p) {
+    margin: 0;
+  }
+  .kz-fontes > ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: calc(var(--fx-vao) * 0.6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-fontes > ul > li {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.5);
+    padding: calc(var(--fx-vao) * 0.6);
+  }
+  .kz-fontes > ul b {
+    flex: none;
+    color: var(--kz-azul-degrau);
+  }
+}

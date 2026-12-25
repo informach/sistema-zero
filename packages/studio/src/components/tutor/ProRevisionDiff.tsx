@@ -154,7 +154,8 @@ export default function ProRevisionDiff(props: DiffProps) {
         onClose={() => setExpanded(false)}
         title={`Ver mudanças${props.path ? ` · ${props.path}` : ''}`}
         className="max-w-[min(1400px,96vw)]"
-        footer={<Button onClick={() => setExpanded(false)}>Voltar à revisão</Button>}
+        closeLabel="Voltar à revisão"
+        kids={{ largura: 'inteira' }}
       >
         {expanded && (
           <>

@@ -1,3 +1,5 @@
+import { BotaoDePainel, usePecasDoKids } from '@sistemazero/ui/kids'
+import { BookOpen, Plus, Trash2 } from 'lucide-react'
 import type { JSX } from 'react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
@@ -13,7 +15,7 @@ import {
 } from '#extensions'
 import { generateProjectFiles } from '#generators'
 import { OFFICIAL_CATALOG } from '#official-extensions'
-import { Badge, Button, Modal } from '#ui'
+import { Badge, Button, ConfirmDialog, cn, Modal, NotaDaJanela, semEmoji } from '#ui'
 import { javaScriptProject } from '../../core/editableProject'
 import {
   CORE_EXAMPLE_SUMMARIES,
@@ -39,6 +41,7 @@ import { useT } from '../../studio/i18n'
 import { useStudioMultiplayerChild, useStudioMultiplayerLab } from '../../studio/multiplayer-lab'
 import { unavailableJavaScriptStarterBlocks } from '../../studio/starter-blocks'
 import { renderLessonMarkdown } from '../layout/lessonMarkdown'
+import { CartaoDoConjunto } from './CartaoDoConjunto'
 
 export interface ExtensionsPanelProps {
   open: boolean
@@ -49,6 +52,7 @@ const EMPTY_INSTALLED_EXTENSIONS: InstalledExtension[] = []
 
 export function JavaScriptExtensionsPanel({ open, onClose }: ExtensionsPanelProps): JSX.Element {
   const t = useT()
+  const kids = usePecasDoKids()
   const { hasProject, projectId, installedExtensions } = useProjectStore(
     useShallow((s) => ({
       hasProject: Boolean(s.project),
@@ -342,20 +346,18 @@ export function JavaScriptExtensionsPanel({ open, onClose }: ExtensionsPanelProp
         onClose={onClose}
         title={t('panel.extensions')}
         className="w-[640px] max-w-[90vw]"
-        footer={
-          <Button variant="ghost" size="sm" onClick={onClose}>
-            Fechar
-          </Button>
-        }
+        closeLabel="Fechar"
       >
-        <p className="mb-3 text-xs italic text-sz-fg-mute">{t('extensions.officialOnly')}</p>
-        {exampleRefusal ? (
-          <p role="alert" className="mb-3 text-sm text-sz-error">
-            {exampleRefusal}
-          </p>
-        ) : null}
+        <p className={kids ? 'kz-apoio' : 'mb-3 text-xs italic text-sz-fg-mute'}>
+          {t('extensions.officialOnly')}
+        </p>
+        {exampleRefusal ? <NotaDaJanela tom="falha">{exampleRefusal}</NotaDaJanela> : null}
         {showExamples && examplesStatus === 'loading' && (
-          <p role="status" aria-live="polite" className="mb-3 text-xs text-sz-fg-soft">
+          <p
+            role="status"
+            aria-live="polite"
+            className={kids ? 'kz-apoio' : 'mb-3 text-xs text-sz-fg-soft'}
+          >
             {t('extensions.examplesLoading')}
           </p>
         )}
@@ -374,7 +376,7 @@ export function JavaScriptExtensionsPanel({ open, onClose }: ExtensionsPanelProp
             </Button>
           </div>
         )}
-        <ul className="space-y-3">
+        <ul className={kids ? 'sz-conjuntos' : 'space-y-3'}>
           {candidates
             .filter((ext) => visibleIds.has(ext.manifest.id))
             .map((ext) => {
@@ -383,70 +385,75 @@ export function JavaScriptExtensionsPanel({ open, onClose }: ExtensionsPanelProp
               const conflictName = OFFICIAL_CATALOG.find((item) => item.manifest.id === conflictId)
                 ?.manifest.name
               const docsOpen = docsOpenId === ext.manifest.id
+              const temManual = ext.manifest.docs.trim().length > 0 || Boolean(ext.documentation)
               const loadedDocs = docsByExtension[ext.manifest.id]
               const docsError = docsErrors[ext.manifest.id] === true
               const docsLoading =
                 Boolean(ext.documentation) && loadedDocs === undefined && !docsError
               const docsToRender = loadedDocs ?? ext.manifest.docs
               return (
-                <li
+                <CartaoDoConjunto
                   key={ext.manifest.id}
-                  className="rounded-md border border-sz-border bg-sz-panel-soft p-3"
+                  nome={ext.manifest.name}
+                  versao={ext.manifest.version}
+                  noJogo={installed && t('extensions.installed')}
+                  frase={ext.manifest.description}
+                  acao={
+                    installed ? (
+                      <Button
+                        variant="danger"
+                        size="sm"
+                        icone={Trash2}
+                        onClick={() => handleRemoveClick(ext.manifest.id)}
+                      >
+                        {t('extensions.remove')}
+                      </Button>
+                    ) : (
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        icone={Plus}
+                        disabled={Boolean(conflictId)}
+                        title={
+                          conflictName
+                            ? `Remova ${conflictName} antes de instalar ${ext.manifest.name}.`
+                            : undefined
+                        }
+                        onClick={() => handleInstall(ext)}
+                      >
+                        {t('extensions.install')}
+                      </Button>
+                    )
+                  }
                 >
-                  {/* Linha única: identidade à esquerda, ação à direita (card enxuto). */}
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex min-w-0 flex-1 items-center gap-2">
-                      <strong className="truncate text-sm text-sz-fg">{ext.manifest.name}</strong>
-                      <span className="shrink-0 text-xs text-sz-fg-mute">
-                        v{ext.manifest.version}
-                      </span>
-                      {installed && <Badge tone="success">{t('extensions.installed')}</Badge>}
-                    </div>
-                    <div className="shrink-0">
-                      {installed ? (
-                        <Button
-                          variant="danger"
-                          size="sm"
-                          onClick={() => handleRemoveClick(ext.manifest.id)}
-                        >
-                          {t('extensions.remove')}
-                        </Button>
-                      ) : (
-                        <Button
-                          variant="primary"
-                          size="sm"
-                          disabled={Boolean(conflictId)}
-                          title={
-                            conflictName
-                              ? `Remova ${conflictName} antes de instalar ${ext.manifest.name}.`
-                              : undefined
-                          }
-                          onClick={() => handleInstall(ext)}
-                        >
-                          {t('extensions.install')}
-                        </Button>
-                      )}
-                    </div>
-                  </div>
                   {!installed && conflictName && (
-                    <p className="mt-2 text-xs text-sz-warning">
+                    <NotaDaJanela tom="atencao">
                       Para instalar {ext.manifest.name}, remova {conflictName}: as duas extensões
                       controlam a mesma tela.
-                    </p>
+                    </NotaDaJanela>
                   )}
-                  <p className="mt-1 line-clamp-2 text-xs text-sz-fg-soft">
-                    {ext.manifest.description}
-                  </p>
                   <div className="mt-1.5 flex flex-wrap items-center gap-1">
-                    <span className="text-[10px] uppercase tracking-wide text-sz-fg-mute">
-                      {t('extensions.permissions')}:
-                    </span>
-                    {ext.manifest.permissions.map((p) => (
-                      <Badge key={p} tone="accent">
-                        {p}
-                      </Badge>
-                    ))}
-                    {(ext.manifest.docs.trim().length > 0 || ext.documentation) && (
+                    {kids ? null : (
+                      <>
+                        <span className="text-[10px] uppercase tracking-wide text-sz-fg-mute">
+                          {t('extensions.permissions')}:
+                        </span>
+                        {ext.manifest.permissions.map((p) => (
+                          <Badge key={p} tone="accent">
+                            {p}
+                          </Badge>
+                        ))}
+                      </>
+                    )}
+                    {!temManual ? null : kids ? (
+                      <BotaoDePainel
+                        icone={BookOpen}
+                        aria-expanded={docsOpen}
+                        onClick={() => setDocsOpenId(docsOpen ? null : ext.manifest.id)}
+                      >
+                        {semEmoji(t(docsOpen ? 'extensions.docsHide' : 'extensions.docsShow'))}
+                      </BotaoDePainel>
+                    ) : (
                       <button
                         type="button"
                         aria-expanded={docsOpen}
@@ -458,7 +465,19 @@ export function JavaScriptExtensionsPanel({ open, onClose }: ExtensionsPanelProp
                     )}
                   </div>
                   {docsOpen && (
-                    <div className="mt-2 flex max-h-[40vh] flex-col gap-2 overflow-y-auto rounded border border-sz-border bg-sz-panel p-3 text-xs text-sz-fg-soft">
+                    <div
+                      className={
+                        kids
+                          ? 'sz-conjunto__manual'
+                          : 'mt-2 flex max-h-[40vh] flex-col gap-2 overflow-y-auto rounded border border-sz-border bg-sz-panel p-3 text-xs text-sz-fg-soft'
+                      }
+                    >
+                      {kids ? (
+                        <p className="kz-apoio">
+                          {t('extensions.permissions')}: {ext.manifest.permissions.join(', ')}.
+                          Versão {ext.manifest.version}.
+                        </p>
+                      ) : null}
                       <div
                         // biome-ignore lint/security/noDangerouslySetInnerHtml: HTML saneado por renderLessonMarkdown (escape-first + subconjunto seguro)
                         dangerouslySetInnerHTML={{ __html: renderLessonMarkdown(docsToRender) }}
@@ -492,7 +511,7 @@ export function JavaScriptExtensionsPanel({ open, onClose }: ExtensionsPanelProp
                     </div>
                   )}
                   {showExamples && (examplesByExtension[ext.manifest.id]?.length ?? 0) > 0 && (
-                    <div className="mt-2 flex flex-wrap items-center gap-1 border-t border-sz-border pt-2">
+                    <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-sz-border pt-2">
                       <span className="text-[10px] uppercase tracking-wide text-sz-fg-mute">
                         {t('extensions.loadExample')}:
                       </span>
@@ -508,7 +527,7 @@ export function JavaScriptExtensionsPanel({ open, onClose }: ExtensionsPanelProp
                       ))}
                     </div>
                   )}
-                </li>
+                </CartaoDoConjunto>
               )
             })}
         </ul>
@@ -524,57 +543,48 @@ export function JavaScriptExtensionsPanel({ open, onClose }: ExtensionsPanelProp
         ) : null}
 
         {showExamples && CORE_EXAMPLE_SUMMARIES.length > 0 && (
-          <div className="mt-5">
-            <p className="text-xs font-semibold uppercase text-sz-fg-mute">
+          <div className={kids ? 'mt-8' : 'mt-5'}>
+            <p className={kids ? 'kz-nome' : 'text-xs font-semibold uppercase text-sz-fg-mute'}>
               Exemplos clássicos (sem extensão)
             </p>
-            <ul className="mt-2 space-y-2">
+            <ul className={cn('mt-2', kids ? 'sz-conjuntos' : 'space-y-2')}>
               {CORE_EXAMPLE_SUMMARIES.map((example) => (
-                <li
+                <CartaoDoConjunto
                   key={example.name}
-                  className="flex items-center justify-between gap-3 rounded-md border border-sz-border bg-sz-panel-soft p-3"
-                >
-                  <div className="min-w-0 flex-1">
-                    <strong className="text-sm text-sz-fg">{example.name}</strong>
-                    <p className="mt-1 text-xs text-sz-fg-soft">{example.description}</p>
-                  </div>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    disabled={coreExampleLoading !== null}
-                    onClick={() => void handleLoadCoreExample(example)}
-                  >
-                    {coreExampleLoading === example.name ? 'Carregando…' : 'Abrir'}
-                  </Button>
-                </li>
+                  nome={example.name}
+                  frase={example.description}
+                  acao={
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      disabled={coreExampleLoading !== null}
+                      onClick={() => void handleLoadCoreExample(example)}
+                    >
+                      {coreExampleLoading === example.name ? 'Carregando…' : 'Abrir'}
+                    </Button>
+                  }
+                />
               ))}
             </ul>
             {coreExampleError && (
-              <p role="alert" className="mt-2 text-xs text-sz-error">
+              <NotaDaJanela tom="falha">
                 Não foi possível carregar o exemplo clássico. Tente novamente.
-              </p>
+              </NotaDaJanela>
             )}
           </div>
         )}
       </Modal>
 
-      <Modal
+      <ConfirmDialog
         open={pendingRemoval !== null}
-        onClose={() => setPendingRemoval(null)}
         title={t('extensions.confirmRemove')}
-        footer={
-          <>
-            <Button variant="ghost" size="sm" onClick={() => setPendingRemoval(null)}>
-              {t('extensions.cancel')}
-            </Button>
-            <Button variant="danger" size="sm" onClick={confirmRemove}>
-              {t('extensions.remove')}
-            </Button>
-          </>
-        }
+        confirmLabel={t('extensions.remove')}
+        onConfirm={confirmRemove}
+        onCancel={() => setPendingRemoval(null)}
+        danger
       >
         {pendingRemoval && t('extensions.removeWarning', { count: pendingRemoval.count })}
-      </Modal>
+      </ConfirmDialog>
     </>
   )
 }

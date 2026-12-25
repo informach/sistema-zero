@@ -65,6 +65,9 @@ export async function runKidsComponentBrowser(options, verify) {
         temp,
         '--entry-naming',
         'fixture.[ext]',
+        // `emPartes`: o que a tela só carrega depois (o Estúdio, por exemplo) sai do arquivo que toda
+        // página lê. Na jornada, cada uma das ~900 telas relia 118 MB.
+        ...(options.emPartes ? ['--splitting', '--chunk-naming', 'parte-[hash].[ext]'] : []),
       ],
       { cwd: kidsRoot, stdio: 'pipe' },
     )
@@ -78,7 +81,10 @@ export async function runKidsComponentBrowser(options, verify) {
         '.woff2': 'font/woff2',
         '.svg': 'image/svg+xml',
         '.png': 'image/png',
-      }
+        '.js': 'text/javascript',
+      },
+      // O nome da parte muda com o conteúdo: o navegador lê uma vez e reaproveita.
+      guardar = options.emPartes ? { 'cache-control': 'max-age=3600' } : {}
     server = createServer(async (request, response) => {
       const url = new URL(request.url, 'http://local')
       requests.push(request.url)
@@ -103,11 +109,11 @@ export async function runKidsComponentBrowser(options, verify) {
       try {
         if (url.pathname.startsWith('/api/')) return await options.api(request, url, send)
         if (url.pathname === '/fixture.js') {
-          response.writeHead(200, { 'content-type': 'text/javascript' })
+          response.writeHead(200, { 'content-type': 'text/javascript', ...guardar })
           return response.end(js)
         }
         if (url.pathname === '/style.css') {
-          response.writeHead(200, { 'content-type': 'text/css' })
+          response.writeHead(200, { 'content-type': 'text/css', ...guardar })
           return response.end(fonts.css + css + bundledCss)
         }
         // O que o CSS do pacote referencia (as fontes de ícones do Monaco, por exemplo).
@@ -120,7 +126,7 @@ export async function runKidsComponentBrowser(options, verify) {
           existsSync(bundled) &&
           statSync(bundled).isFile()
         ) {
-          response.writeHead(200, { 'content-type': bundledMime })
+          response.writeHead(200, { 'content-type': bundledMime, ...guardar })
           return response.end(readFileSync(bundled))
         }
         if (fonts.assets.has(url.pathname)) {
@@ -171,16 +177,23 @@ export async function runKidsComponentBrowser(options, verify) {
     await new Promise((done) => server.listen(0, '127.0.0.1', done))
     const origin = `http://127.0.0.1:${server.address().port}`
     browser = await chromium.launch({ headless: true })
-    const context = await browser.newContext({
-      viewport: { width: 1024, height: 1000 },
-      permissions: ['clipboard-read', 'clipboard-write'],
-      reducedMotion: 'reduce',
-    })
-    page = await context.newPage()
-    page.setDefaultTimeout(15000)
-    page.on('pageerror', (cause) => errors.push(cause))
+    // Cada página nova tem as preferências só dela: a prova que abre várias ao mesmo tempo não as mistura.
+    const novaPagina = async () => {
+      const context = await browser.newContext({
+        viewport: { width: 1024, height: 1000 },
+        permissions: ['clipboard-read', 'clipboard-write'],
+        reducedMotion: 'reduce',
+      })
+      // Do contexto: a prova que abre outras páginas também mostra os erros delas.
+      context.on('weberror', (erro) => errors.push(erro.error()))
+      const nova = await context.newPage()
+      nova.setDefaultTimeout(15000)
+      return nova
+    }
+    page = await novaPagina()
     await verify({
       page,
+      novaPagina,
       origin,
       artifacts,
       requests,
@@ -204,6 +217,8 @@ export async function runKidsComponentBrowser(options, verify) {
     console.error(
       [
         `[${options.artifacts}] a prova falhou: ${String(cause?.message ?? cause).split('\n')[0]}`,
+        // As provas que juntam as falhas numa lista (deepEqual com []) mostram a lista inteira.
+        ...(Array.isArray(cause?.actual) ? cause.actual.map((falha) => `  ${String(falha)}`) : []),
         `[${options.artifacts}] texto visível (até 2 KB):`,
         visible.length > 2048 ? `${visible.slice(0, 2048)}…` : visible,
         `[${options.artifacts}] pedidos ao BFF falso sem resposta de rota (${unanswered.length}):`,

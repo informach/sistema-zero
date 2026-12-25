@@ -7,7 +7,7 @@ import {
   materializeActivityManifestContent,
   parseActivityManifestJson,
 } from '@sistemazero/core/activity-manifests'
-import { act, cleanup, fireEvent, render } from '@testing-library/react'
+import { act, cleanup, fireEvent } from '@testing-library/react'
 import { forwardRef, type ReactNode } from 'react'
 import { tentativaDoSimulado } from '../../../member-shell/tests/support/simulado-falso'
 import { PLAYER_IDS } from './activity-player-view'
@@ -17,6 +17,7 @@ import { PLAYER_IDS } from './activity-player-view'
 const pushes: string[] = []
 mock.module('next/navigation', () => ({
   useRouter: () => ({ push: (url: string) => pushes.push(url), refresh() {} }),
+  usePathname: () => '/bibliotecas',
 }))
 mock.module('next/link', () => ({
   default: ({ href, children }: { href: string; children: ReactNode }) => (
@@ -33,6 +34,7 @@ mock.module('@sistemazero/studio/player', () => ({
 mock.module('@sistemazero/studio/project-validation', () => ({
   sanitizeProjectForHost: (project: unknown) => project,
 }))
+const { renderNaFaixa } = await import('../support/plataforma')
 const { AttemptPlayer } = await import(
   '../../src/app/(app)/bibliotecas/tentativa/[attemptId]/attempt-player'
 )
@@ -40,7 +42,14 @@ const { ActivitySheet } = await import(
   '../../src/app/(app)/bibliotecas/atividade/[activityId]/activity-sheet'
 )
 
-const FAIXAS = ['explorador', 'construtor', 'inventor', 'arquiteto', 'visionario', 'realizador']
+const FAIXAS = [
+  'explorador',
+  'construtor',
+  'inventor',
+  'arquiteto',
+  'visionario',
+  'realizador',
+] as const
 const NOVA = '7c000000-0000-4000-8000-000000000003'
 const ANTIGA = '7a000000-0000-4000-8000-000000000001'
 const PRIMEIRA = { id: '7c000000-0000-4000-8000-000000000001', title: 'Simulado de teste' }
@@ -127,8 +136,8 @@ function rede(
   )
   return comecos
 }
-const ficha = () =>
-  render(
+const ficha = (faixa: (typeof FAIXAS)[number]) =>
+  renderNaFaixa(faixa)(
     <ActivitySheet
       subjectKey="child"
       activityId={PLAYER_IDS.activity}
@@ -161,13 +170,13 @@ for (const faixa of FAIXAS)
     ] as const) {
       // Sem entrega: só o Começar.
       rede(prova, formas, [])
-      ficha()
+      ficha(faixa)
       await esperarBotao('Começar')
       expect(botao(nome) === null).toBe(true)
       cleanup()
 
       const daFicha = rede(prova, formas, [feita(PRIMEIRA.id)])
-      ficha()
+      ficha(faixa)
       await esperarBotao('Ver o resultado')
       expect(botao(outro) === null).toBe(true)
       fireEvent.click(await esperarBotao(nome))
@@ -176,7 +185,7 @@ for (const faixa of FAIXAS)
       cleanup()
 
       const doResultado = rede(prova, formas, [feita(PRIMEIRA.id)])
-      render(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
+      renderNaFaixa(faixa)(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
       await esperarBotao('Ver a correção')
       fireEvent.click(await esperarBotao(nome))
       await abriuANova()
@@ -190,7 +199,7 @@ for (const faixa of FAIXAS)
       [PRIMEIRA, SEGUNDA],
       [{ attemptId: PLAYER_IDS.attempt, state: 'paused', variantId: SEGUNDA.id }],
     )
-    ficha()
+    ficha(faixa)
     await esperarBotao('Continuar')
     // O simulado do Explorador tem uma forma só e um nome curto fixo.
     if (faixa !== 'explorador')

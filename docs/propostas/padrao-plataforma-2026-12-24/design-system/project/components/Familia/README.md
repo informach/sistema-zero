@@ -27,5 +27,5 @@ Helena, Júlio, Dedé e Debinha aparecem em flat 2D. Dedé e Debinha crescem com
 
 ## No código
 
-- **Parte de:** `public/ilustra` (hoje só a versão criança) e as artes da proposta
+- **Peça:** `Familia` e `FamiliaNaFaixa`, em `packages/community-kids/src/components/kids/moldura`
 - **Substitui:** Bia, Lia, Téo e as outras crianças desenhadas dentro dos jogos

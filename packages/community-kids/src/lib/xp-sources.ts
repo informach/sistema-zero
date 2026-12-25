@@ -1,6 +1,5 @@
 /**
- * Quanto vale cada coisa no placar: os cartões do fim da página do Ranking (prancha GK-Ranking da
- * proposta de gamificação de 06/12/2026).
+ * Quanto vale cada coisa no placar: os cartões do fim do ranking do mês, do Construtor em diante.
  *
  * ⚠️ Os NÚMEROS são do servidor (`members/src/domain/gamification/gamification.ts`, `XP_VALUES`, e
  * `track-rewards.ts`, `TRACK_REWARDS`), e o `tests/xp-conformance.test.ts` trava os dois juntos. O
@@ -40,7 +39,7 @@ export function xpSources({ canPublish }: { canPublish: boolean }): XpSource[] {
             value: String(v.publicar),
             // O servidor dá o XP do jogo publicado uma vez por dia: republicar no mesmo dia
             // não soma de novo.
-            label: 'Publicar um jogo no Mural. Vale uma vez por dia.',
+            label: 'Publicar um jogo no Mural, uma vez por dia',
           },
         ]
       : []),

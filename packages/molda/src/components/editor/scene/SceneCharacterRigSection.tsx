@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { useMemo, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import {
@@ -80,16 +81,13 @@ export function SceneCharacterRigSection({
                 {copy.replaces(replaced)}
               </p>
             )}
-            <label className="flex min-h-11 items-center gap-2 text-sm">
-              <input
-                type="checkbox"
-                name="molda-character-mirror"
-                className="size-5 accent-mld-accent"
-                checked={mirror}
-                onChange={(event) => setMirror(event.target.checked)}
-              />
+            <Caixinha
+              name="molda-character-mirror"
+              checked={mirror}
+              onChange={(event) => setMirror(event.target.checked)}
+            >
               {copy.mirror}
-            </label>
+            </Caixinha>
             <Button size="compact" variant="primary" className="w-full" onClick={begin}>
               <PersonStanding aria-hidden="true" className="size-4" />
               {copy.start}

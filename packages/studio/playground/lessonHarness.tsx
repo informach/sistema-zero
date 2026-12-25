@@ -1,3 +1,4 @@
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import type { JSX } from 'react'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import type { EditableStudioProject as Project } from '../src/core/editableProject'
@@ -269,7 +270,7 @@ export function LessonHarness(): JSX.Element {
   )
   if (estado.fase === 'carregando') return carregando
   const { content } = estado.bloco
-  return (
+  const editor = (
     <Suspense fallback={carregando}>
       <div className="h-full" data-aula-bloco={estado.bloco.key}>
         <StudioDaAula
@@ -299,4 +300,6 @@ export function LessonHarness(): JSX.Element {
       </div>
     </Suspense>
   )
+  // Com `&faixa=`, as peças do design system, como o community-kids liga.
+  return PLAYGROUND_PEDAGOGICAL_BAND ? <PecasDoKids>{editor}</PecasDoKids> : editor
 }

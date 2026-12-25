@@ -116,7 +116,6 @@ export const FAISCA_SCENE_COPY = {
     /** Na Faísca a galeria se chama "Meus modelos" (19/12/2026). */
     galleryFaisca: 'Meus modelos',
   },
-  inbox: 'Chegou uma criação do seu responsável.',
 } as const
 
 /**

@@ -27,5 +27,5 @@ Lê a tela com a voz do Zappy.
 
 ## No código
 
-- **Parte de:** `zappy-ouvir-button.tsx` com `.fx-ouvir`
+- **Peça:** `Ouvir`, em `packages/ui/src/kids/ouvir.tsx`. Nas telas com a voz da casa, use as peças de `kids-com-voz.tsx`, na member-shell
 - **Substitui:** As quatro cópias das galerias, `#audio`, `.listen` e o botão cru das três últimas faixas

@@ -9,6 +9,7 @@ import { LessonVideo } from '@sistemazero/member-shell/components/lesson-video'
 import { KIDS_LESSON_COPY } from '@sistemazero/member-shell/lib/lesson-copy-kids'
 import type { LessonDetailView, VideoBlock } from '@sistemazero/member-shell/lib/types'
 import videoGateVoice from '@sistemazero/member-shell/lib/zappy-video-gate-voice.json'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { createRoot } from 'react-dom/client'
 import manifesto from '../../../../docs/aulas-interativas/arquivados/cade-todo-mundo/cade-todo-mundo-aula-1.manifesto.json'
 import { KidsMascotAnimated } from '../../src/components/kids/mascot-animated'
@@ -101,7 +102,9 @@ const root = document.getElementById('root')
 if (!root) throw new Error('Raiz ausente')
 // O vocabulário da criança, como o `KidsLessonCopy` em volta da área logada do app.
 createRoot(root).render(
-  <LessonCopyProvider value={KIDS_LESSON_COPY}>
-    <Fixture />
-  </LessonCopyProvider>,
+  <PecasDoKids>
+    <LessonCopyProvider value={KIDS_LESSON_COPY}>
+      <Fixture />
+    </LessonCopyProvider>
+  </PecasDoKids>,
 )

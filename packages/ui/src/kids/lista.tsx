@@ -1,0 +1,113 @@
+import { clsx } from 'clsx'
+import { ChevronRight } from 'lucide-react'
+import { type ComponentPropsWithoutRef, type ElementType, type ReactNode, useId } from 'react'
+import { Desenho } from './icone'
+import { Ladrilho } from './ladrilho'
+import type { CorDeFuncao } from './regua'
+import { etiqueta, type Icone } from './tipos'
+
+type TextoDaLinha = {
+  /** O quadrado colorido do assunto. */
+  icone?: Icone
+  cor?: CorDeFuncao
+  /** No lugar do quadrado: uma foto, um rosto, a capa. */
+  figura?: ReactNode
+  nome: ReactNode
+  frase?: ReactNode
+}
+
+function Texto({ icone, cor = 'azul', figura, nome, frase, id }: TextoDaLinha & { id?: string }) {
+  return (
+    <>
+      {figura ?? (icone ? <Ladrilho icone={icone} cor={cor} /> : null)}
+      <span className="kz-item__texto">
+        <b className="kz-nome" id={id}>
+          {nome}
+        </b>
+        {frase ? (
+          <span className="kz-apoio" id={id && `${id}-frase`}>
+            {frase}
+          </span>
+        ) : null}
+      </span>
+    </>
+  )
+}
+
+/** Poucas coisas do mesmo assunto, uma embaixo da outra. */
+export function Lista({
+  juntas = false,
+  className,
+  children,
+}: {
+  juntas?: boolean
+  className?: string
+  children: ReactNode
+}) {
+  return <ul className={clsx('kz-lista', juntas && 'kz-lista--juntas', className)}>{children}</ul>
+}
+
+/** Uma linha da `Lista`: só conta, ou leva a um lugar quando recebe `como` (link ou botão). */
+export function Linha<C extends ElementType = 'div'>({
+  como,
+  icone,
+  cor,
+  figura,
+  nome,
+  frase,
+  lado,
+  className,
+  ...resto
+}: TextoDaLinha & {
+  como?: C
+  /** No fim da linha: a contagem, um selo. Quem leva a um lugar ganha a seta. */
+  lado?: ReactNode
+  className?: string
+} & Omit<ComponentPropsWithoutRef<C>, keyof TextoDaLinha | 'como' | 'lado' | 'className'>) {
+  const Etiqueta = etiqueta(como, 'div')
+  return (
+    <li>
+      <Etiqueta
+        {...(como === 'button' ? { type: 'button' } : {})}
+        {...resto}
+        className={clsx('kz-carta kz-item', className)}
+      >
+        <Texto icone={icone} cor={cor} figura={figura} nome={nome} frase={frase} />
+        {lado}
+        {como ? <Desenho icone={ChevronRight} traco={3} /> : null}
+      </Etiqueta>
+    </li>
+  )
+}
+
+/** Liga ou desliga uma preferência na hora. A linha inteira é o botão. */
+export function Interruptor({
+  ligado,
+  onMudar,
+  desligado = false,
+  ...texto
+}: TextoDaLinha & {
+  ligado: boolean
+  onMudar: (ligado: boolean) => void
+  desligado?: boolean
+}) {
+  // O leitor de tela diz o nome e, à parte, a frase.
+  const id = useId()
+  return (
+    <li>
+      <button
+        type="button"
+        role="switch"
+        aria-labelledby={id}
+        aria-describedby={texto.frase ? `${id}-frase` : undefined}
+        aria-checked={ligado}
+        disabled={desligado}
+        onClick={() => onMudar(!ligado)}
+        className="kz-carta kz-item"
+      >
+        <Texto {...texto} id={id} />
+        <span className="kz-chave" aria-hidden />
+      </button>
+    </li>
+  )
+}

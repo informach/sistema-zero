@@ -59,7 +59,7 @@ mock.module('idb-keyval', () => ({
   },
 }))
 
-const { t, createEmptyProject } = await import('#core')
+const { createEmptyProject } = await import('#core')
 const { ProjectList } = await import('../ProjectList')
 const { persistProject, writeProjectThumb } = await import('../../state/persistence')
 
@@ -77,10 +77,10 @@ function log(label: string, ms: number, extra: Record<string, unknown> = {}): vo
 }
 
 const cardButtons = (container: HTMLElement) =>
-  container.querySelectorAll<HTMLButtonElement>('button[aria-label^="Abrir projeto "]')
+  container.querySelectorAll<HTMLButtonElement>('button[aria-label^="Abrir Jogo "]')
 
 describe('lista com centenas de projetos (medição)', () => {
-  it(`${PROJECTS} projetos com capa: abre inteira e a busca acha um deles`, async () => {
+  it(`${PROJECTS} projetos com capa: abre a primeira leva, mostra todos e a busca acha um deles`, async () => {
     const seedStart = performance.now()
     for (let i = 0; i < PROJECTS; i += 1) {
       const id = `01J0000000000000000000${String(i).padStart(4, '0')}`.slice(-26)
@@ -98,17 +98,23 @@ describe('lista com centenas de projetos (medição)', () => {
     const { container } = render(<ProjectList onOpenProject={() => {}} theme="light" />)
     await waitFor(
       () => {
-        expect(cardButtons(container).length).toBe(PROJECTS)
+        expect(cardButtons(container).length).toBeGreaterThan(0)
       },
       { timeout: 60_000, interval: 50 },
     )
-    log('abrir a lista até todos os cards', performance.now() - renderStart, {
-      cards: PROJECTS,
-      ...stats,
-    })
+    const daPrimeiraVez = cardButtons(container).length
+    log('abrir a lista', performance.now() - renderStart, { cards: daPrimeiraVez, ...stats })
+    expect(daPrimeiraVez).toBeLessThan(PROJECTS)
+
+    const moreStart = performance.now()
+    for (let vez = daPrimeiraVez; vez < PROJECTS; vez = cardButtons(container).length)
+      fireEvent.click(screen.getByRole('button', { name: 'Ver mais' }))
+    log('"Ver mais" até todos os cards', performance.now() - moreStart, { cards: PROJECTS })
+    expect(cardButtons(container).length).toBe(PROJECTS)
+    expect(screen.queryByRole('button', { name: 'Ver mais' }) === null).toBe(true)
 
     const searchStart = performance.now()
-    fireEvent.change(screen.getByLabelText(t('projects.search')), {
+    fireEvent.change(screen.getByRole('searchbox'), {
       target: { value: 'Jogo 477' },
     })
     await waitFor(

@@ -1,7 +1,10 @@
 import type { StudioProArtifact } from '@sistemazero/core/studio/pro-artifact'
+import { usePecasDoKids } from '@sistemazero/ui/kids'
+import { Gamepad2 } from 'lucide-react'
 import { forwardRef, lazy, Suspense } from 'react'
 import type { EditableStudioProject, PythonProjectDocument } from '../../core/editableProject'
 import type { StudioRuntimeEnvironment } from '../../runtime/environment'
+import { EsperaDoEstudio } from '../layout/TelasDoEstudio'
 import type { StudioProjectPlayerProps as JavaScriptPlayerProps } from './JavaScriptProjectPlayer'
 
 export type { StudioPlayerOriginAdapter, StudioPlayerOriginRequest } from './playerOriginAdapter'
@@ -51,10 +54,18 @@ export interface StudioProjectPlayerProps
   ): Promise<unknown>
 }
 
+function JogoAbrindo() {
+  return usePecasDoKids() ? (
+    <EsperaDoEstudio jaVista titulo="Abrindo o jogo" icone={Gamepad2} />
+  ) : (
+    <p role="status">Carregando o jogo…</p>
+  )
+}
+
 /** Dispatch before loading either execution chain. */
 export const StudioProjectPlayer = forwardRef<HTMLIFrameElement, StudioProjectPlayerProps>(
   function StudioProjectPlayer(props, ref) {
-    const fallback = <p role="status">Carregando o jogo…</p>
+    const fallback = <JogoAbrindo />
     if (props.project.programmingLanguage === 'python') {
       return (
         <Suspense fallback={fallback}>

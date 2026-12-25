@@ -15,11 +15,10 @@ import type { PensaMascotPose } from '../core/types'
 import { usePensaUi } from './context'
 import { BulbIcon, SparkleIcon } from './icons'
 
-export function PensaMark({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
-  const icon = size === 'lg' ? 30 : size === 'md' ? 22 : 18
+export function PensaMark() {
   return (
-    <span aria-hidden="true" className={`pz-mark pz-mark--${size}`}>
-      <BulbIcon size={icon} />
+    <span aria-hidden="true" className="pz-mark">
+      <BulbIcon size={22} />
     </span>
   )
 }

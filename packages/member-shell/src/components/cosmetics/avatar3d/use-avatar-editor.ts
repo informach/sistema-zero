@@ -28,6 +28,7 @@ import {
   avatarTab,
   avatarUnownedWorn,
   isAvatarItemOwned,
+  isAvatarItemWorn,
   visibleAvatarKinds,
 } from '../../../lib/avatar-pack'
 import type { AvatarStateView } from '../../../lib/types'
@@ -60,6 +61,9 @@ export interface RuleNotice {
 export const AUTOSAVE_DELAY_MS = 1000
 /** Quanto a foto de frente espera depois de gravado (o boneco termina de trocar as peças). */
 export const FOTO_DEPOIS_MS = 600
+
+/** Quantas trocas o Desfazer guarda. */
+const PASSOS_DO_DESFAZER = 30
 
 /** As peças em texto, na ordem dos encaixes (para comparar avatares). */
 const chave = (slots: AvatarSlots) =>
@@ -145,6 +149,12 @@ export function useAvatarEditor({
   const [photoBusy, setPhotoBusy] = useState(false)
   const [pending, setPending] = useState<{ item: AvatarShopItem; undo: AvatarSlots } | null>(null)
   const [notice, setNotice] = useState<RuleNotice | null>(null)
+  /** O que o Desfazer da barra traz de volta, do mais antigo para o mais novo. */
+  const [antes, setAntes] = useState<
+    readonly { slots: AvatarSlots; pending: { item: AvatarShopItem; undo: AvatarSlots } | null }[]
+  >([])
+  const guardarOPasso = () =>
+    setAntes((passos) => [...passos.slice(1 - PASSOS_DO_DESFAZER), { slots, pending }])
   const savedSomething = useRef(false)
   /** As peças da última foto de frente (`null` = não há foto). */
   const fotografado = useRef<string | null>(null)
@@ -212,6 +222,14 @@ export function useAvatarEditor({
     () => (kind ? avatarShopItems(C, tab, kind, filter ?? 'all', wearable, slots, community) : []),
     [tab, kind, filter, wearable, slots, community],
   )
+  /** Todos os tipos da parte de uma vez: a Faísca não escolhe tipo. O "Nenhum" vem uma vez só. */
+  const allItems = useMemo(() => {
+    const vistos = new Set<string>()
+    return kinds
+      .flatMap((k) => avatarShopItems(C, tab, k, filter ?? 'all', wearable, slots, community))
+      .filter(({ id }) => !vistos.has(id) && vistos.add(id))
+  }, [tab, kinds, filter, wearable, slots, community])
+  const isWorn = (item: AvatarShopItem) => isAvatarItemWorn(C, item, tab, slots)
   const unowned = useMemo(() => avatarUnownedWorn(C, slots, wearable), [slots, wearable])
   // O que se grava: o avatar da tela, ou, com uma peça paga só de prévia, o avatar da tela sem
   // ela (`avatarWithoutPreview`: as mudanças de antes E de depois da prévia não se perdem; a peça
@@ -256,15 +274,16 @@ export function useAvatarEditor({
       if (item.tier !== 'festa') void buy(item)
       return
     }
-    const antes = slots
-    const depois = applyAvatarItem(C, antes, item, inTab)
-    if (same(antes, depois)) return
-    const saiu = avatarRemovedBy(C, antes, depois, inTab)
-    setNotice(saiu.length > 0 ? { chosen: item.label, removed: saiu, undo: antes } : null)
+    const agora = slots
+    const depois = applyAvatarItem(C, agora, item, inTab)
+    if (same(agora, depois)) return
+    guardarOPasso()
+    const saiu = avatarRemovedBy(C, agora, depois, inTab)
+    setNotice(saiu.length > 0 ? { chosen: item.label, removed: saiu, undo: agora } : null)
     setSlots(depois)
     setSaveError(false)
     setPending((p) => {
-      if (!item.owned) return { item, undo: p?.undo ?? antes }
+      if (!item.owned) return { item, undo: p?.undo ?? agora }
       // A prévia de outra peça paga continua de pé enquanto ela estiver no avatar.
       return p && avatarUnownedWorn(C, depois, wearable).includes(p.item.id) ? p : null
     })
@@ -293,6 +312,7 @@ export function useAvatarEditor({
   /** "Deixar para depois": desfaz a prévia da peça paga. */
   function cancelBuy() {
     if (!pending) return
+    guardarOPasso()
     setSlots(pending.undo)
     setPending(null)
     setNotice(null)
@@ -303,6 +323,18 @@ export function useAvatarEditor({
     setSlots(notice.undo)
     setNotice(null)
     setPending(null)
+  }
+
+  /** O Desfazer da barra: volta uma troca, seja ela de peça, de fantasia ou o sorteio. */
+  function desfazer() {
+    const passo = antes.at(-1)
+    if (!passo || busy) return
+    setAntes((passos) => passos.slice(0, -1))
+    setSlots(passo.slots)
+    // A peça que estava só experimentada pode ter sido comprada depois.
+    setPending(passo.pending && !owned.has(passo.pending.item.id) ? passo.pending : null)
+    setNotice(null)
+    setSaveError(false)
   }
 
   async function buy(item: AvatarShopItem) {
@@ -338,6 +370,7 @@ export function useAvatarEditor({
       owned,
       community,
     })
+    guardarOPasso()
     setPending(null)
     setNotice(null)
     setSaveError(false)
@@ -540,6 +573,8 @@ export function useAvatarEditor({
     kind,
     chooseKind,
     items,
+    allItems,
+    isWorn,
     busy,
     status,
     pending: pending?.item ?? null,
@@ -554,6 +589,8 @@ export function useAvatarEditor({
     chooseById,
     cancelBuy,
     undoNotice,
+    desfazer,
+    podeDesfazer: antes.length > 0 && !busy,
     dismissNotice: () => setNotice(null),
     randomize,
     chooseFilter,

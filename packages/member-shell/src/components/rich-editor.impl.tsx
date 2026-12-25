@@ -1,6 +1,7 @@
 'use client'
 
 import { Button } from '@sistemazero/ui/button'
+import { usePecasDoKids } from '@sistemazero/ui/kids'
 import { EditorContent, type Editor as TiptapEditor, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import {
@@ -35,15 +36,19 @@ export default function RichEditorImpl({
   value,
   onChange,
   ariaLabel,
+  placeholder,
   compact = false,
 }: {
   value: string
   onChange: (markdown: string) => void
   /** Nome persistente do campo para tecnologias assistivas. */
   ariaLabel: string
+  /** O que aparece enquanto o campo está vazio. */
+  placeholder?: string
   /** Altura mínima menor (campo de comentário). */
   compact?: boolean
 }) {
+  const doKids = usePecasDoKids()
   const editor = useEditor({
     extensions: [
       StarterKit.configure({
@@ -63,7 +68,8 @@ export default function RichEditorImpl({
         'aria-label': ariaLabel,
         'aria-multiline': 'true',
         class: cn(
-          'lesson-prose px-3 py-2 text-sm focus:outline-none',
+          'lesson-prose px-3 py-2 focus:outline-none',
+          doKids ? 'kz-fala px-4 py-3' : 'text-sm',
           compact ? 'min-h-16' : 'min-h-28',
         ),
       },
@@ -82,14 +88,33 @@ export default function RichEditorImpl({
   if (!editor) return null
 
   return (
-    <div className="rounded-xl border-2 border-border bg-background focus-within:border-primary">
-      <Toolbar editor={editor} />
-      <EditorContent editor={editor} />
+    <div
+      className={
+        doKids
+          ? 'overflow-hidden rounded-(--fx-raio) bg-(--sz-card) shadow-[inset_0_0_0_max(var(--fx-contorno),1.5px)_var(--sz-field)] focus-within:outline-3 focus-within:outline-(--sz-ink) focus-within:outline-offset-2'
+          : 'rounded-xl border-2 border-border bg-background focus-within:border-primary'
+      }
+    >
+      <Toolbar editor={editor} doKids={doKids} />
+      <div className="relative">
+        {placeholder && editor.isEmpty ? (
+          <span
+            aria-hidden
+            className={cn(
+              'pointer-events-none absolute top-0 left-0',
+              doKids ? 'kz-apoio px-4 py-3' : 'px-3 py-2 text-muted-foreground text-sm',
+            )}
+          >
+            {placeholder}
+          </span>
+        ) : null}
+        <EditorContent editor={editor} />
+      </div>
     </div>
   )
 }
 
-function Toolbar({ editor }: { editor: TiptapEditor }) {
+function Toolbar({ editor, doKids }: { editor: TiptapEditor; doKids: boolean }) {
   function setLink() {
     const previous = editor.getAttributes('link').href as string | undefined
     const url = window.prompt('URL do link (https://…)', previous ?? '')
@@ -169,7 +194,7 @@ function Toolbar({ editor }: { editor: TiptapEditor }) {
           title={item.label}
           aria-label={item.label}
           aria-pressed={item.active}
-          className={cn('size-7', item.active && 'bg-muted text-foreground')}
+          className={cn(doKids ? 'size-11' : 'size-7', item.active && 'bg-muted text-foreground')}
           onClick={item.onClick}
         >
           {item.icon}

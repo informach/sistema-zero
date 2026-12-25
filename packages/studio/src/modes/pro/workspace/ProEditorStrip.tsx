@@ -1,10 +1,14 @@
+import { Desenho } from '@sistemazero/ui/kids'
+import { AppWindow, Ellipsis, Sparkles, X } from 'lucide-react'
 import type * as Monaco from 'monaco-editor'
 import type { JSX, RefObject } from 'react'
-import { cn, IconFile, IconMore, IconWand, IconWindow, Menu, type MenuSection } from '#ui'
+import { cn, IconMore, IconWand, IconWindow, Menu, type MenuSection } from '#ui'
+import { LadrilhoDoArquivo } from '../../../components/code/LadrilhoDoArquivo'
 import { proFileBaseName, proFileKind } from '../../../components/code/proFileKinds'
 import type { MonacoHeaderContext } from '../../../monaco/MonacoTabs'
 import { useSettingsStore } from '../../../state/settingsStore'
 import { useT } from '../../../studio/i18n'
+import { useTelaDoKids } from '../../../studio/useTelaDoKids'
 import type { ProStageSubject } from './ProStage'
 
 /** O que a faixa pede ao `ProCodeTools` (as janelas moram lá; a faixa só abre). */
@@ -57,6 +61,7 @@ export function ProEditorStrip({
   onHistory?: () => void
 }): JSX.Element {
   const t = useT()
+  const kids = useTelaDoKids()
   const fontSize = useSettingsStore((s) => (s.codeFontSizeChosen ? s.codeFontSize : 16))
   const setFontSize = useSettingsStore((s) => s.setCodeFontSize)
   const fontSections: MenuSection[] = [
@@ -157,8 +162,10 @@ export function ProEditorStrip({
       ],
     },
   ]
+  const botao = (soDesenho: boolean) =>
+    kids ? 'sz-code-btn' : cn('sz-pro-btn sz-pro-btn--sm', soDesenho && 'sz-pro-btn--icon')
   return (
-    <div className="sz-pro-strip">
+    <div className={kids ? 'sz-code-head flex' : 'sz-pro-strip'}>
       {/* Botões, e não uma lista de abas: o × de fechar mora ao lado de cada aba, e uma
           `tablist` só pode ter abas dentro. A aba de agora leva `aria-current`; o nome acessível
           é o CAMINHO (src/main.ts e src/converted/main.ts não podem soar iguais). */}
@@ -171,69 +178,78 @@ export function ProEditorStrip({
           const kind = proFileKind(file.name, { entrypoint })
           const temporary = ctx.temporaryFile === file.name
           return (
-            <div key={file.name} className="group flex flex-none items-center">
+            <div
+              key={file.name}
+              data-aberta={active || undefined}
+              className={cn('group flex flex-none items-center', kids && 'sz-code-tab')}
+            >
               <button
                 type="button"
                 aria-current={active ? 'true' : undefined}
                 aria-label={file.name}
                 title={file.name}
-                className={cn('sz-pro-edtab', temporary && 'sz-pro-edtab--temporary')}
+                className={cn(!kids && 'sz-pro-edtab', temporary && 'sz-pro-edtab--temporary')}
                 onClick={() => ctx.setActive(file.name)}
                 onDoubleClick={() => ctx.pinFile(file.name)}
               >
-                <span
-                  aria-hidden="true"
-                  className={cn('sz-pro-tile sz-pro-tile--sm', `sz-pro-tile--${kind.tone}`)}
-                >
-                  {kind.short || <IconFile />}
-                </span>
+                {kids ? null : <LadrilhoDoArquivo menor kind={kind} />}
                 <span className="sz-pro-edtab__name">{proFileBaseName(file.name)}</span>
               </button>
               {ctx.canClose(file.name) ? (
                 <button
                   type="button"
                   aria-label={t('pro.tabs.close', { name: file.name })}
-                  className={cn('sz-pro-edtab__close', !active && 'sz-pro-edtab__close--quiet')}
+                  className={
+                    kids
+                      ? 'sz-code-tab__close'
+                      : cn('sz-pro-edtab__close', !active && 'sz-pro-edtab__close--quiet')
+                  }
                   onClick={() => ctx.closeFile(file.name)}
                 >
-                  ×
+                  {kids ? <Desenho icone={X} /> : '×'}
                 </button>
               ) : null}
             </div>
           )
         })}
       </nav>
-      <div className="flex flex-none items-center gap-1">
+      <div className={cn('flex flex-none items-center', kids ? 'sz-code-head__fim' : 'gap-1')}>
         {layout === 'code' ? (
           <button
             type="button"
-            className={cn('sz-pro-btn sz-pro-btn--sm', ctx.compact && 'sz-pro-btn--icon')}
+            className={botao(ctx.compact)}
             aria-label={t(`pro.showStage.${subject}`)}
             title={ctx.compact ? t(`pro.showStage.${subject}`) : undefined}
             onClick={onShowStage}
           >
-            <IconWindow />
+            {kids ? <Desenho icone={AppWindow} /> : <IconWindow />}
             {!ctx.compact ? <span>{t(`pro.showStage.${subject}`)}</span> : null}
           </button>
         ) : null}
         <button
           type="button"
-          className={cn('sz-pro-btn sz-pro-btn--sm', ctx.compact && 'sz-pro-btn--icon')}
+          className={botao(ctx.compact)}
           disabled={ctx.formatBusy || !ctx.canFormat}
           aria-busy={ctx.formatBusy}
           aria-label={t('pro.organizeCode')}
           title={`${t('pro.organizeCode')} (Shift+Alt+F)`}
           onClick={ctx.format}
         >
-          <IconWand />
+          {kids ? <Desenho icone={Sparkles} /> : <IconWand />}
           {!ctx.compact ? <span>{t('pro.organizeCode')}</span> : null}
         </button>
         <Menu
           trigger={<span className="sz-pro-aa">Aa</span>}
           label={t('pro.fontSize')}
+          triggerClassName={kids ? 'sz-code-btn' : undefined}
           sections={fontSections}
         />
-        <Menu trigger={<IconMore size={18} />} label={t('pro.more')} sections={moreSections} />
+        <Menu
+          trigger={kids ? <Desenho icone={Ellipsis} /> : <IconMore size={18} />}
+          label={t('pro.more')}
+          triggerClassName={kids ? 'sz-code-btn' : undefined}
+          sections={moreSections}
+        />
       </div>
     </div>
   )

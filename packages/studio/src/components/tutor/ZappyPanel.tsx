@@ -1,7 +1,10 @@
 import { resolveAiCredits } from '@sistemazero/core/ai-credits'
+import { Botao, Fechar, usePecasDoKids } from '@sistemazero/ui/kids'
+import { Send, ThumbsDown, ThumbsUp } from 'lucide-react'
 import type { FormEvent, JSX } from 'react'
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
-import { cn, IconSparkles } from '#ui'
+import { createPortal } from 'react-dom'
+import { Abrindo, cn } from '#ui'
 import { isPythonProject } from '../../core/editableProject'
 import { ProAssistanceSummaryTooLarge } from '../../core/proAssistance'
 import { useDiagnosticsStore } from '../../state/diagnosticsStore'
@@ -34,6 +37,7 @@ import { studioTutorContextHint, studioTutorModeViolation } from '../../studio/t
 import { ProAssistancePanel } from './ProAssistancePanel'
 import type { ProBuilderDraft } from './ProBuilderPanel'
 import { ProLearningRecipes } from './ProLearningRecipes'
+import { BotaoDoZappy, RostoDoZappy, useCaraDoZappy } from './pecasDoZappy'
 import { useTutorCredits } from './useTutorCredits'
 import { ZappyCredits } from './ZappyCredits'
 
@@ -112,7 +116,14 @@ function responseMessage(
   }
 }
 
-export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.Element | null {
+export function ZappyPanel({
+  embedded = false,
+  lugar = null,
+}: {
+  embedded?: boolean
+  /** No Kids ele abre no lugar do jogo, como "Mais opções". */
+  lugar?: HTMLElement | null
+}): JSX.Element | null {
   const {
     config,
     open,
@@ -684,6 +695,10 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
   }
 
   const titleId = 'sz-zappy-title'
+  const kids = usePecasDoKids()
+  const cara = useCaraDoZappy()
+  // No Pro o painel é uma coluna do próprio Estúdio; no clássico ele abre no lugar do jogo.
+  const noLugarDoJogo = kids && !embedded && lugar !== null
   if (!config || !project || (!open && project.kind !== 'pro')) return null
   const panelAttributes =
     project.kind === 'pro' && !isNarrow
@@ -700,10 +715,17 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
       // No largo o painel começa logo abaixo da barra do editor, que mede 68px (4.25rem) desde a
       // tela-modelo de 11/09/2026; no estreito a barra tem 52px e o painel desce 16px além dela.
       className={cn(
-        'z-[75] flex flex-col border-sz-border bg-sz-panel text-sz-fg motion-reduce:transition-none',
+        kids && 'sz-zappy',
+        noLugarDoJogo
+          ? ''
+          : 'z-[75] flex flex-col border-sz-border bg-sz-panel text-sz-fg motion-reduce:transition-none',
         !open && '!hidden',
-        embedded && !isNarrow ? 'relative h-full w-full min-h-0' : 'absolute shadow-2xl',
-        embedded && !isNarrow
+        noLugarDoJogo
+          ? ''
+          : embedded && !isNarrow
+            ? 'relative h-full w-full min-h-0'
+            : 'absolute shadow-2xl',
+        noLugarDoJogo || (embedded && !isNarrow)
           ? ''
           : embedded && isNarrow
             ? 'inset-2 rounded-2xl border'
@@ -712,15 +734,13 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
               : 'bottom-0 right-0 top-[4.25rem] w-[min(26rem,42%)] border-l',
       )}
     >
-      <header className="flex items-center gap-3 border-b border-sz-border px-4 py-3">
-        <span className="grid h-10 w-10 place-items-center rounded-2xl bg-sz-accent/15 text-sz-accent">
-          <IconSparkles size={22} />
-        </span>
+      <header className={cara('alto')}>
+        <RostoDoZappy />
         <div className="min-w-0 flex-1">
-          <h2 id={titleId} className="font-bold text-base">
+          <h2 id={titleId} className={cara('titulo')}>
             {project.kind === 'pro' ? 'Zappy Pro' : 'Zappy'}
           </h2>
-          <p className="truncate text-sz-fg-mute text-xs">
+          <p className={cara('lema')}>
             {project.kind === 'pro' && building
               ? 'Construir, testar e revisar juntos'
               : 'Uma dúvida por vez, sem mexer no projeto'}
@@ -728,41 +748,42 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
         </div>
         {confirmingDelete ? (
           <div className="flex items-center gap-1">
-            <button
-              type="button"
+            <BotaoDoZappy
               onClick={() => void deleteHistory()}
               disabled={busy}
               className="rounded-lg bg-sz-error/15 px-2 py-1 font-semibold text-sz-error text-xs hover:bg-sz-error/25 disabled:opacity-40"
             >
-              Confirmar exclusão
-            </button>
-            <button
-              type="button"
+              {kids ? 'Apagar tudo' : 'Confirmar exclusão'}
+            </BotaoDoZappy>
+            <BotaoDoZappy
               onClick={() => setConfirmingDelete(false)}
               disabled={busy}
               className="rounded-lg px-2 py-1 text-sz-fg-mute text-xs hover:bg-sz-bg disabled:opacity-40"
             >
-              Cancelar
-            </button>
+              {kids ? 'Agora não' : 'Cancelar'}
+            </BotaoDoZappy>
           </div>
         ) : (
-          <button
-            type="button"
+          <BotaoDoZappy
             onClick={() => setConfirmingDelete(true)}
             disabled={busy || messages.length === 0}
             className="rounded-lg px-2 py-1 text-sz-fg-mute text-xs hover:bg-sz-bg disabled:opacity-40"
           >
             Apagar
+          </BotaoDoZappy>
+        )}
+        {kids ? (
+          <Fechar rotulo="Fechar Zappy" onClick={() => setOpen(false)} />
+        ) : (
+          <button
+            type="button"
+            aria-label="Fechar Zappy"
+            onClick={() => setOpen(false)}
+            className="grid h-9 w-9 place-items-center rounded-xl text-xl text-sz-fg-soft hover:bg-sz-bg"
+          >
+            ×
           </button>
         )}
-        <button
-          type="button"
-          aria-label="Fechar Zappy"
-          onClick={() => setOpen(false)}
-          className="grid h-9 w-9 place-items-center rounded-xl text-xl text-sz-fg-soft hover:bg-sz-bg"
-        >
-          ×
-        </button>
       </header>
 
       {config?.audience !== 'adult' ? (
@@ -770,9 +791,7 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
         // "IA", dizendo que quem responde não é gente. O aviso completo, com "inteligência
         // artificial", é dos pais (`ai-credits-card.tsx` do Kids); no adulto, o painel de
         // créditos de Meu perfil.
-        <p className="border-sz-border border-b px-4 py-1.5 text-xs text-sz-fg-mute">
-          {ZAPPY_KIDS_DISCLOSURE}
-        </p>
+        <p className={cara('aviso')}>{ZAPPY_KIDS_DISCLOSURE}</p>
       ) : null}
 
       {/* ⚠️ O botão "Perguntar" NÃO é desabilitado quando o saldo zera: o servidor
@@ -783,8 +802,7 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
       {project.kind === 'pro' && (
         <fieldset className="flex gap-2 border-b border-sz-border p-2">
           <legend className="sr-only">Ações do Zappy</legend>
-          <button
-            type="button"
+          <BotaoDoZappy
             aria-pressed={!building && intent === 'explain'}
             onClick={() => {
               setBuilding(false)
@@ -793,9 +811,8 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
             className="rounded-lg px-3 py-2 text-sm hover:bg-sz-bg"
           >
             Conversar
-          </button>
-          <button
-            type="button"
+          </BotaoDoZappy>
+          <BotaoDoZappy
             aria-pressed={!building && intent === 'investigate'}
             onClick={() => {
               setBuilding(false)
@@ -804,21 +821,20 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
             className="rounded-lg px-3 py-2 text-sm hover:bg-sz-bg"
           >
             Investigar
-          </button>
+          </BotaoDoZappy>
           {config.adapter.builder && (
-            <button
-              type="button"
+            <BotaoDoZappy
               aria-pressed={building}
               onClick={() => prepareChange()}
               className="rounded-lg px-3 py-2 text-sm hover:bg-sz-bg"
             >
               Construir
-            </button>
+            </BotaoDoZappy>
           )}
         </fieldset>
       )}
 
-      <div aria-live="polite" className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4">
+      <div aria-live="polite" className={cara('conversa')}>
         {project.kind === 'pro' && (
           <>
             <ProAssistancePanel key={project.id} projectId={project.id} />
@@ -837,36 +853,32 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
             />
           </>
         )}
-        {loading ? (
-          <p className="text-center text-sz-fg-mute text-sm">Carregando conversa…</p>
-        ) : null}
+        {loading ? <Abrindo>Carregando conversa…</Abrindo> : null}
         {!loading && messages.length === 0 ? (
-          <div className="rounded-2xl bg-sz-bg p-4 text-sm leading-relaxed">
+          <div className={cara('ola')}>
             <p>Oi! {studioTutorContextHint(project.kind === 'pro' ? 'pro' : 'classic')}</p>
-            <div className="mt-3 flex flex-wrap gap-1.5">
+            <div className={cara('botoes')}>
               {starterQuestions.map((starter) => (
-                <button
+                <BotaoDoZappy
                   key={starter}
-                  type="button"
                   onClick={() => pickSuggestion(starter)}
                   className="rounded-full border border-sz-accent/40 bg-sz-accent/10 px-2.5 py-1.5 font-semibold text-sz-accent text-xs hover:bg-sz-accent/20"
                 >
                   {starter}
-                </button>
+                </BotaoDoZappy>
               ))}
             </div>
           </div>
         ) : null}
         {!loading && nextHistoryCursor ? (
           <div className="text-center">
-            <button
-              type="button"
+            <BotaoDoZappy
               onClick={() => void loadEarlierHistory()}
               disabled={loadingEarlier}
               className="rounded-lg border border-sz-border px-3 py-1.5 text-sz-fg-soft text-xs hover:border-sz-accent hover:text-sz-accent disabled:opacity-40"
             >
               {loadingEarlier ? 'Carregando…' : 'Carregar mensagens anteriores'}
-            </button>
+            </BotaoDoZappy>
           </div>
         ) : null}
         {project.kind === 'pro' && messages.length > 0 && (
@@ -918,21 +930,14 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
             return (
               <article
                 key={message.id}
-                className={cn(
-                  'max-w-[92%] rounded-2xl px-3.5 py-3 text-sm leading-relaxed',
-                  message.role === 'user'
-                    ? 'ml-auto bg-sz-accent text-sz-bg'
-                    : isQuota
-                      ? 'mr-auto border border-sz-warn/40 bg-sz-warn/10 text-sz-fg'
-                      : 'mr-auto border border-sz-border bg-sz-bg text-sz-fg',
-                )}
+                className={cara(message.role === 'user' ? 'minha' : isQuota ? 'limite' : 'dele')}
               >
                 <p className="whitespace-pre-wrap">{message.text}</p>
                 {message.role === 'assistant' && project
                   ? config?.renderListen?.(project.id, message.id)
                   : null}
                 {!isQuota && project.kind === 'pro' && message.response?.fileReferences?.length ? (
-                  <div className="mt-3 flex flex-wrap gap-1.5">
+                  <div className={cara('botoes')}>
                     {message.response.sourceRevision !== undefined &&
                     message.response.sourceRevision !== project.updatedAt ? (
                       <p className="w-full text-xs text-sz-fg-mute">
@@ -940,9 +945,8 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
                       </p>
                     ) : null}
                     {message.response.fileReferences.map((reference) => (
-                      <button
+                      <BotaoDoZappy
                         key={`${reference.path}:${reference.startLine}:${reference.endLine}`}
-                        type="button"
                         disabled={project.tree?.[reference.path]?.kind !== 'file'}
                         onClick={() => proNavigate.current?.(reference)}
                         className="rounded-lg border border-sz-accent/40 bg-sz-accent/10 px-2.5 py-1 text-xs text-sz-accent hover:bg-sz-accent/20 disabled:opacity-40"
@@ -953,12 +957,12 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
                         reference.endLine !== reference.startLine
                           ? `–${reference.endLine}`
                           : ''}
-                      </button>
+                      </BotaoDoZappy>
                     ))}
                   </div>
                 ) : null}
                 {!isQuota && project.kind !== 'pro' && message.response?.blockReferences?.length ? (
-                  <div className="mt-3 flex flex-wrap gap-1.5">
+                  <div className={cara('botoes')}>
                     {message.response.blockReferences.map((reference) => {
                       // O caminho da paleta é a verdade; o par categoria/subcategoria
                       // fica só como compat de resposta antiga do histórico.
@@ -972,11 +976,11 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
                           key={`${reference.blockType}:${reference.blockId ?? 'catalog'}`}
                           type="button"
                           onClick={() => goToBlock(reference)}
-                          className="flex flex-col items-start rounded-lg border border-sz-accent/40 bg-sz-accent/10 px-2.5 py-1 text-left text-sz-accent hover:bg-sz-accent/20"
+                          className={cara('bloco')}
                           title={`${trail} · ${reference.area}`}
                         >
-                          <span className="font-semibold text-xs">{reference.name}</span>
-                          <span className="text-[0.6875rem] text-sz-accent/70">{trail}</span>
+                          <span className={cara('blocoNome')}>{reference.name}</span>
+                          <span className={cara('blocoOnde')}>{trail}</span>
                         </button>
                       )
                     })}
@@ -986,33 +990,30 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
                 !isQuota &&
                 project.kind !== 'pro' &&
                 message.response?.blockReferences?.length ? (
-                  <div
-                    className="mt-3 rounded-xl border-2 border-dashed border-[#8b5cf6] bg-[#8b5cf6]/10 px-3 py-2 text-xs text-sz-fg"
-                    data-sz-zappy-confira=""
-                  >
-                    <p className="m-0 font-bold">
+                  <div className={cara('confira')} data-sz-zappy-confira="">
+                    <p className={cara('confiraTitulo')}>
                       {inventor
                         ? 'Antes de usar, teste nos casos que você já conhece'
                         : 'Antes de usar, confira'}
                     </p>
                     {inventor ? (
-                      <ol className="m-0 mt-1 list-decimal pl-4">
+                      <ol className={cara('confiraLista')}>
                         <li>Rode o começo, um caso que dava certo e o caso que falhava.</li>
                         <li>Mude uma coisa de cada vez e anote no diário o que aconteceu.</li>
                         <li>Se usar, conte no Mural que a ideia veio do Zappy.</li>
                       </ol>
                     ) : (
-                      <ol className="m-0 mt-1 list-decimal pl-4">
+                      <ol className={cara('confiraLista')}>
                         <li>Rode o jogo e veja se acontece o que você pediu.</li>
                         <li>Mude uma coisa de cada vez e rode de novo.</li>
                       </ol>
                     )}
-                    <p className="m-0 mt-1 text-sz-fg-soft">
+                    <p className={cara('confiraNota')}>
                       {inventor
                         ? 'Pergunte o porquê de qualquer parte. O Zappy pode errar: teste sempre.'
                         : 'O Zappy pode errar: teste sempre.'}
                     </p>
-                    <p className="m-0 mt-1 text-sz-fg-soft">
+                    <p className={cara('confiraNota')}>
                       O bloco que você pegar daqui fica com a marca roxa do Zappy. Testou e
                       funcionou? Clique com o botão direito no bloco e escolha "Tirar a marca do
                       Zappy".
@@ -1021,56 +1022,54 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
                 ) : null}
                 {config?.openLesson &&
                 message.response?.lessonReferences?.some((reference) => reference.courseSlug) ? (
-                  <div className="mt-3 flex flex-wrap gap-1.5">
+                  <div className={cara('botoes')}>
                     {message.response.lessonReferences.map((reference) =>
                       reference.courseSlug ? (
-                        <button
+                        <BotaoDoZappy
                           key={`${reference.courseId}:${reference.lessonId}`}
-                          type="button"
                           onClick={() => config.openLesson?.(reference)}
                           className="rounded-full border border-sz-border bg-sz-surface px-2.5 py-1 font-semibold text-sz-fg-soft text-xs hover:border-sz-accent hover:text-sz-accent"
                           title="Abrir a fase em nova aba"
                         >
                           Fase: {reference.title} ↗
-                        </button>
+                        </BotaoDoZappy>
                       ) : null,
                     )}
                   </div>
                 ) : null}
                 {config?.openHelp && message.response?.helpReferences?.length ? (
-                  <div className="mt-3 flex flex-wrap gap-1.5">
+                  <div className={cara('botoes')}>
                     {message.response.helpReferences.map((reference) => (
-                      <button
+                      <BotaoDoZappy
                         key={reference.slug}
-                        type="button"
                         onClick={() => config.openHelp?.(reference)}
                         className="rounded-full border border-sz-border bg-sz-surface px-2.5 py-1 font-semibold text-sz-fg-soft text-xs hover:border-sz-accent hover:text-sz-accent"
                         title="Abrir o passo a passo em nova aba"
                       >
                         Passo a passo: {reference.title} ↗
-                      </button>
+                      </BotaoDoZappy>
                     ))}
                   </div>
                 ) : null}
                 {message.role === 'assistant' && message.response && !isQuota ? (
-                  <div className="mt-2 flex gap-1 text-sz-fg-mute text-xs">
+                  <div className={cara('ajudou')}>
                     <span>Isso ajudou?</span>
-                    <button
-                      type="button"
-                      aria-label="A resposta ajudou"
+                    <BotaoDoZappy
+                      icone={ThumbsUp}
+                      aria-label={kids ? 'Sim, a resposta ajudou' : 'A resposta ajudou'}
                       onClick={() => void sendFeedback(message.response?.id ?? message.id, true)}
                       className="hover:text-sz-success"
                     >
-                      👍
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="A resposta não ajudou"
+                      {kids ? 'Sim' : '👍'}
+                    </BotaoDoZappy>
+                    <BotaoDoZappy
+                      icone={ThumbsDown}
+                      aria-label={kids ? 'Não, a resposta não ajudou' : 'A resposta não ajudou'}
                       onClick={() => void sendFeedback(message.response?.id ?? message.id, false)}
                       className="hover:text-sz-error"
                     >
-                      👎
-                    </button>
+                      {kids ? 'Não' : '👎'}
+                    </BotaoDoZappy>
                   </div>
                 ) : null}
                 {message.role === 'assistant' &&
@@ -1078,8 +1077,7 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
                   project.kind === 'pro' &&
                   config.adapter.builder &&
                   !incompatible && (
-                    <button
-                      type="button"
+                    <BotaoDoZappy
                       className="mt-3 rounded-lg border border-sz-border px-3 py-2 text-xs"
                       onClick={() => {
                         const references = message.response?.fileReferences
@@ -1109,17 +1107,15 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
                       }}
                     >
                       Preparar alteração a partir desta resposta
-                    </button>
+                    </BotaoDoZappy>
                   )}
               </article>
             )
           })}
-        {busy ? <p className="text-sz-fg-mute text-sm">Zappy está pensando…</p> : null}
-        {error ? (
-          <p className="rounded-xl bg-sz-error/10 p-3 text-sz-error text-sm">{error}</p>
-        ) : null}
+        {busy ? <Abrindo>Zappy está pensando…</Abrindo> : null}
+        {error ? <p className={cara('erro')}>{error}</p> : null}
         {project.kind === 'pro' && builderOpened && config.adapter.builder && (
-          <Suspense fallback={<p role="status">Preparando o construtor…</p>}>
+          <Suspense fallback={<Abrindo>Preparando o construtor…</Abrindo>}>
             <ProBuilderPanel
               key={project.id}
               adapter={config.adapter.builder}
@@ -1140,17 +1136,16 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
       </div>
 
       {!building && followUpSuggestions.length > 0 ? (
-        <fieldset className="m-0 flex flex-wrap gap-1.5 border-0 border-sz-border border-t p-0 px-3 pt-2">
+        <fieldset className={cara('ideias')}>
           <legend className="sr-only">Sugestões do Zappy</legend>
           {followUpSuggestions.map((suggestion) => (
-            <button
+            <BotaoDoZappy
               key={suggestion}
-              type="button"
               onClick={() => pickSuggestion(suggestion)}
               className="rounded-full border border-sz-accent/40 bg-sz-accent/10 px-2.5 py-1.5 font-semibold text-sz-accent text-xs hover:bg-sz-accent/20"
             >
               {suggestion}
-            </button>
+            </BotaoDoZappy>
           ))}
         </fieldset>
       ) : null}
@@ -1158,10 +1153,10 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
       <form
         hidden={building}
         onSubmit={(event) => void handleAsk(event)}
-        className="border-t border-sz-border p-3"
+        className={cara('pergunta')}
       >
-        <label htmlFor="sz-zappy-question" className="sr-only">
-          Sua dúvida para o Zappy
+        <label htmlFor="sz-zappy-question" className={cara('rotulo')}>
+          Sua dúvida<span className="sr-only"> para o Zappy</span>
         </label>
         {pendingAttemptRef.current && !busy && (
           <div className="mb-2 text-xs">
@@ -1170,8 +1165,7 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
               contexto original, incluindo o código e as notas enviados naquela tentativa.
             </p>
             {project.kind === 'pro' && (
-              <button
-                type="button"
+              <BotaoDoZappy
                 className="mt-1 rounded-lg border border-sz-border px-2 py-1"
                 onClick={() => {
                   pendingAttemptRef.current = null
@@ -1181,7 +1175,7 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
                 }}
               >
                 Usar código e notas atuais em um novo pedido
-              </button>
+              </BotaoDoZappy>
             )}
           </div>
         )}
@@ -1191,7 +1185,7 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
           name="zappy-question"
           autoComplete="off"
           value={question}
-          rows={3}
+          rows={kids ? 1 : 3}
           onChange={(event) => {
             const next = event.target.value
             if (pendingAttemptRef.current?.question !== next.trim()) {
@@ -1210,9 +1204,9 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
               ? 'O que deveria acontecer e o que aconteceu?'
               : 'Qual é a sua dúvida?'
           }
-          className="w-full resize-none rounded-xl border border-sz-border bg-sz-bg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-sz-accent/60"
+          className={cara('campo')}
         />
-        <div className="mt-2 flex items-center justify-between gap-3">
+        <div className={cara('envio')}>
           {config?.renderVoiceInput?.({
             value: question,
             onChange: (value) => {
@@ -1223,21 +1217,27 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
             textareaId: 'sz-zappy-question',
             disabled: busy || loading,
           })}
-          <span className="text-sz-fg-mute text-xs">
+          <span className={cara('recado')}>
             {cooldownSeconds > 0
               ? `Respira… ${cooldownSeconds}s`
               : (credits?.studioSource !== 'openrouter' &&
                   creditsMeter.state === 'exhausted' &&
                   creditsMeter.renews) ||
-                'Enter envia · Shift+Enter pula linha'}
+                (kids ? null : 'Enter envia · Shift+Enter pula linha')}
           </span>
-          <button
-            type="submit"
-            disabled={!canAsk}
-            className="rounded-xl bg-sz-accent px-4 py-2 font-bold text-sz-bg text-sm disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            Perguntar
-          </button>
+          {kids ? (
+            <Botao papel="projeto" icone={Send} type="submit" disabled={!canAsk}>
+              Perguntar
+            </Botao>
+          ) : (
+            <button
+              type="submit"
+              disabled={!canAsk}
+              className="rounded-xl bg-sz-accent px-4 py-2 font-bold text-sz-bg text-sm disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              Perguntar
+            </button>
+          )}
         </div>
         {question.length > MAX_QUESTION_CHARS ? (
           <p role="alert" className="mt-2 text-sm">
@@ -1248,6 +1248,7 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
     </aside>
   )
 
+  if (noLugarDoJogo) return createPortal(body, lugar)
   return (
     <>
       <button

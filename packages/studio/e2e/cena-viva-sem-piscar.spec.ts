@@ -3,11 +3,14 @@ import { expect, type Page, test } from '@playwright/test'
 // 24/12/2026: a cada mudança no palco a prévia recarregava e piscava em branco.
 const PREVIA = 'iframe[title="Pré-visualização"]'
 
+const personagens = (page: Page) =>
+  page.getByRole('region', { name: 'Personagens', exact: true }).locator('button[aria-pressed]')
+
 async function abrir(page: Page, aula: string) {
   await page.setViewportSize({ width: 1024, height: 768 })
   await page.goto(`/aula?aula=${aula}&faixa=explorador`)
   await page.getByRole('treeitem', { name: 'Quando', exact: true }).waitFor()
-  await expect(page.locator('.sz-cena-thumb').first()).toBeVisible()
+  await expect(personagens(page).first()).toBeVisible()
   // O motor da mesa 3D é módulo: chega depois do documento.
   await expect
     .poll(() =>
@@ -52,9 +55,8 @@ for (const aula of ['guarda-estrelas/aula-1', 'o-foguete-na-mesa-3d/aula-1'])
     test.setTimeout(60_000)
     await abrir(page, aula)
     const antes = await cena(page)
-    const tirado = page.locator('.sz-cena-thumb').nth(1)
-    await tirado.click()
-    await page.locator('.sz-cena-card button').last().click()
+    await personagens(page).nth(1).click()
+    await page.getByRole('button', { name: /^Tirar .* da cena$/ }).click()
     await expect.poll(async () => (await cena(page)).elenco.length).toBe(antes.elenco.length - 1)
     // Passa da espera da prévia: nenhuma recarga atrasada.
     await page.waitForTimeout(1500)

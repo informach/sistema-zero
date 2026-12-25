@@ -1,13 +1,10 @@
 'use client'
 
-import type { AgeBand } from '@sistemazero/core/age-bands'
-import type { UploadedAttachment } from '@sistemazero/member-shell/components/attachment-uploader'
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
-import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
-import { KidsSpaceSkeleton } from '@/components/kids/kids-space-skeleton'
+import { PaginaNaoVeio } from '@/components/kids/moldura/nao-abriu'
+import { PaginaChegando } from '@/components/kids/moldura/pagina-chegando'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
-import type { BandVisual } from '@/lib/band-visual'
 import { type RemixLock, type RemixTier, remixLockOf } from '@/lib/remix-lock'
 import type {
   HubChannelView,
@@ -17,16 +14,10 @@ import type {
   HubSpaceView,
   HubThreadView,
 } from '@/lib/types'
-import { EspacoDoExplorador } from './explorador/convivio-espaco'
-import { EspacoNaoVeio } from './explorador/convivio-fechado'
-import type { ConvivioComum, ConvivioExplorador } from './explorador/convivio-tipos'
-import { KidsLockedSpace } from './kids-locked-space'
-import { KidsSpaceContent, type KidsSpaceContentProps } from './kids-space-content'
-import { ComunidadeDaFaixa } from './kids-space-detail'
-import { KidsSpaceReadError } from './kids-space-read-error'
-import { AuthorBadge, type AuthorItem, displayAuthor } from './space-author'
+import { Espaco } from './convivio/espaco'
+import type { ConvivioComum, ConvivioDoMural, EstadoDoEspaco } from './convivio/tipos'
+import { useCrianca, useFaixa } from './moldura/faixa'
 import { pickInitialChannel } from './space-channel'
-import { postingError } from './space-posting-error'
 import { useKidsSpaceReport } from './use-kids-space-report'
 import { useKidsStudioRemix } from './use-kids-studio-remix'
 import { useSpaceReactions } from './use-space-reactions'
@@ -52,15 +43,11 @@ export function KidsSpaceViewClient({
   mode = 'forum',
   isStaff = false,
   lockedView,
-  unavailableTitle,
   remixTier = null,
   challenge = null,
   turma = false,
   parentOffView,
-  construtor = false,
-  faixa = null,
-  convivio = null,
-  mostrarNoMural = null,
+  convivio,
 }: {
   slug: string
   viewerId: string
@@ -68,57 +55,27 @@ export function KidsSpaceViewClient({
   /** Viewer é da EQUIPE (superadmin/admin/staff) → pode escrever nos canais `staff_only`. */
   isStaff?: boolean
   /**
-   * Capacidade de remix do viewer (posse do Estúdio Completo + rank com Estúdio
-   * livre) → o card do Mural ganha "Fazer a minha versão" (remix: importa o
-   * snapshot público como projeto novo no /estudio). `null` = sem remix (produto
-   * vendido à parte / Faísca / rank indisponível): o botão nem renderiza. Jogo que
-   * usa ferramentas ALÉM do degrau → selo "nível X" no card + recado gentil no
-   * clique (a checagem autoritativa roda sobre o snapshot baixado).
+   * O que a pessoa pode copiar para o Estúdio dela ("Fazer a minha versão"). `null` = sem o Estúdio:
+   * o botão nem aparece. Quando o jogo usa o que ela ainda não tem, o botão fica com o cadeado (a
+   * checagem de verdade roda sobre o jogo baixado).
    */
   remixTier?: RemixTier | null
-  /**
-   * DESAFIO do mês: no Mural (wall), os posts com `challengeKey` do mês corrente
-   * ganham uma PRATELEIRA no topo da grade. Visível a quem vê o Mural (ver não
-   * exige posse; participar sim — o gate é no publish).
-   */
-  challenge?: { key: string; title: string; emoji: string } | null
+  /** O tema do mês: os jogos dele ganham uma parte própria no alto do Mural. */
+  challenge?: { key: string; title: string } | null
   turma?: boolean // Arquiteto com turma da oficina: o Mural começa em "Minha turma".
   /**
-   * Tela de "sem acesso" customizada (ex.: `KidsLockedClube`/`KidsLockedMural`),
-   * mostrada quando o servidor vem BLOQUEADO (teaser do hub). Ausente → recado
-   * genérico `KidsLockedSpace`. O ACESSO é decidido SÓ pelo "Quem vê" do hub —
-   * isto é só a apresentação do bloqueio.
+   * A tela de "sem acesso" (`MuralFechado`, `ClubeFechado`), quando o servidor vem BLOQUEADO (teaser
+   * do hub). O ACESSO é decidido SÓ pelo "Quem vê" do hub: isto é só a apresentação.
    */
-  lockedView?: ReactNode
-  /**
-   * Título da tela "não consegui verificar o acesso agora" (falha transitória do
-   * hub/members). A tela é montada AQUI (client) com um retry REAL — re-roda o
-   * fetch — porque a decisão "indisponível" é estado deste componente e um
-   * `router.refresh()` não re-dispararia a carga. Ausente → recado genérico.
-   */
-  unavailableTitle?: string
-  /**
-   * A tela quando os pais desligaram o espaço (o Clube, lote 17: `lockReason: 'parent'`). Vence
-   * o `lockedView` (que tem compra): o fechamento é uma escolha da família.
-   */
+  lockedView: ReactNode
+  /** A tela do Clube desligado pela família (`lockReason: 'parent'`). Vence o `lockedView`. */
   parentOffView?: ReactNode
-  /** A faixa Construtor: as abas da Comunidade, as reações no cartão e os começos de comentário. */
-  construtor?: boolean
-  /** A faixa da proposta visual: o espaço no desenho `fx-*` (redesenho por faixa). */
-  faixa?: BandVisual | null
-  /**
-   * O Mural e o Clube próprios do Explorador (24/12/2026), com o que a página leu no servidor. A
-   * equipe segue na tela de sempre. `null` = as telas das outras faixas.
-   */
-  convivio?: ConvivioComum | ConvivioExplorador | null
-  /**
-   * O "Mostrar uma criação" das outras faixas quando a idade pede o sim de um adulto (24/12/2026).
-   * `null` = o publicar de sempre. O Explorador tem o dele no `convivio`.
-   */
-  mostrarNoMural?: ReactNode
+  /** O que a página leu no servidor para o Mural ou para o Clube. */
+  convivio: ConvivioComum | ConvivioDoMural
 }) {
   const isWall = mode === 'wall'
-  const proprio = faixa === 'explorador' && !isStaff ? convivio : null
+  const faixa = useFaixa()
+  const crianca = useCrianca()
   const [space, setSpace] = useState<HubSpaceView | null>(null)
   const [channels, setChannels] = useState<HubChannelView[]>([])
   const [channel, setChannel] = useState<HubChannelView | null>(null)
@@ -136,35 +93,25 @@ export function KidsSpaceViewClient({
   const [forbidden, setForbidden] = useState(false)
   // Bump p/ re-rodar a carga do espaço (retry da tela de indisponível).
   const [reloadNonce, setReloadNonce] = useState(0)
-  const [busy, setBusy] = useState(false)
 
-  const [showNew, setShowNew] = useState(false)
-  const [newTitle, setNewTitle] = useState('')
-  const [targetAgeBand, setTargetAgeBand] = useState<AgeBand | ''>('')
-  const [newBody, setNewBody] = useState('')
-  const [newAttachments, setNewAttachments] = useState<UploadedAttachment[]>([])
-  // "Mostrar meu jogo no Clube": os jogos da própria criança (do Mural) p/ anexar à
-  // conversa + o playId escolhido. Buscados sob demanda (só quando abre o picker).
+  // Os jogos de quem lê que estão no Mural, para ir junto numa conversa: só quando a tela pede.
   const [myGames, setMyGames] = useState<HubMyThreadView[] | null>(null)
-  const [newPlayId, setNewPlayId] = useState<string | null>(null)
-  const [replyBody, setReplyBody] = useState('')
-  const [replyAttachments, setReplyAttachments] = useState<UploadedAttachment[]>([])
 
-  const filters = useMuralFilters(turma, proprio ? 'recent' : 'activity')
+  const filters = useMuralFilters(turma, crianca ? 'recent' : 'activity')
   const { sort, origin } = filters
   // A lista de tópicos: cada recarga (canal, filtro) é uma VEZ nova (ver `useThreadPages`).
   const audienceChanged = useCallback(() => {
     setThread(null)
     setComments([])
     setChallengeThreads([])
-    setShowNew(false)
     setMyGames(null)
     setChannel(null)
     setSpace(null)
     setLoading(true)
     setReloadNonce((value) => value + 1)
   }, [])
-  const primeiroComentario = construtor && isWall // o cartão do Construtor traz o 1º comentário
+  // O cartão do Construtor e do Inventor traz o primeiro comentário.
+  const primeiroComentario = isWall && (faixa === 'construtor' || faixa === 'inventor')
   const threadPages = useThreadPages(
     channel?.id ?? null,
     sort,
@@ -184,26 +131,15 @@ export function KidsSpaceViewClient({
   const [commentsHasMore, setCommentsHasMore] = useState(false)
   const [loadingMoreComments, setLoadingMoreComments] = useState(false)
 
-  const { onReport, report: reportProps } = useKidsSpaceReport(proprio !== null)
+  const { onReport, report } = useKidsSpaceReport()
 
   const commentRequestRef = useRef(0)
 
-  // Limpa a conversa junto da escolha do canal. Um efeito passivo pode rodar
-  // depois que o botão já recebeu um clique e fechar o formulário recém-aberto.
+  // Limpa a conversa junto da escolha do canal: um efeito passivo pode rodar depois do clique.
   const selectChannel = useCallback((next: HubChannelView | null) => {
     setThread(null)
-    setShowNew(false)
     setChannel(next)
   }, [])
-
-  // Rosto+aura+nome (clicável no post aberto) — o que aquece o Clube. Usado na
-  // assinatura do tópico e em cada resposta.
-  const authorLabel = useCallback(
-    (item: AuthorItem): ReactNode => (
-      <AuthorBadge item={item} viewerId={viewerId} nameNode={displayAuthor(item, viewerId)} />
-    ),
-    [viewerId],
-  )
 
   const canRemix =
     remixTier !== null &&
@@ -425,67 +361,6 @@ export function KidsSpaceViewClient({
     }
   }
 
-  async function createThread() {
-    if (isStaff && !targetAgeBand) {
-      toast.error('Escolha a faixa da publicação.')
-      return
-    }
-    if (!channel || !newTitle.trim() || !newBody.trim()) {
-      toast.error('Escreva um título e uma mensagem. ✏️')
-      return
-    }
-    setBusy(true)
-    try {
-      const created = await apiSend<HubThreadView>(
-        `/api/hub/channels/${enc(channel.id)}/threads`,
-        'POST',
-        {
-          title: newTitle.trim(),
-          ...(isStaff && targetAgeBand ? { targetAgeBand } : {}),
-          body: newBody.trim(),
-          // "Mostrar meu jogo no Clube": referência opcional a um jogo do Mural.
-          playId: newPlayId,
-          attachmentIds: newAttachments.map((a) => a.id),
-        },
-      )
-      toast.success(
-        created.pending
-          ? 'Enviado! A equipe vai dar uma olhada antes de aparecer. ✅'
-          : 'Conversa criada! 🎉',
-      )
-      setNewTitle('')
-      setNewBody('')
-      setNewAttachments([])
-      setNewPlayId(null)
-      setShowNew(false)
-      await loadThreads(channel.id)
-    } catch (err) {
-      toast.error(postingError(err as ApiError))
-    } finally {
-      setBusy(false)
-    }
-  }
-
-  async function sendReply() {
-    if (!thread || !replyBody.trim()) return
-    setBusy(true)
-    try {
-      const created = await apiSend<HubCommentView>(
-        `/api/hub/threads/${enc(thread.id)}/comments`,
-        'POST',
-        { body: replyBody.trim(), attachmentIds: replyAttachments.map((a) => a.id) },
-      )
-      setReplyBody('')
-      setReplyAttachments([])
-      if (created.pending) toast.success('Enviado! A equipe vai dar uma olhada. ✅')
-      await loadComments(thread.id)
-    } catch (err) {
-      toast.error(postingError(err as ApiError))
-    } finally {
-      setBusy(false)
-    }
-  }
-
   const react = useSpaceReactions({
     thread,
     listed: useMemo(() => [...threads, ...challengeThreads], [threads, challengeThreads]),
@@ -496,38 +371,24 @@ export function KidsSpaceViewClient({
     setComments,
   })
 
-  if (loading) return <KidsSpaceSkeleton isWall={isWall} />
-  if (unavailable) {
-    if (proprio) return <EspacoNaoVeio lugar={isWall ? 'mural' : 'clube'} onTentar={retryLoad} />
-    return unavailableTitle ? (
-      <KidsAccessUnavailable title={unavailableTitle} onRetry={retryLoad} />
-    ) : (
-      <KidsSpaceReadError visual={faixa} onRetry={retryLoad} />
-    )
-  }
-  // Sem acesso (403 sem teaser) OU teaser do hub (`locked`): a MESMA tela gentil "ainda
-  // não liberado". `lockedView` é a tela específica do servidor (Clube/Mural); o
-  // `KidsLockedSpace` (genérico) só serve quando há `space` (caso teaser). Vem ANTES do
-  // "não encontrado" porque no 403 o `space` é null.
-  // Desligado pelos pais (o Clube, lote 17): a tela neutra, nunca o teaser com compra.
+  if (loading) return <PaginaChegando />
+  const naoVeio = (
+    <PaginaNaoVeio
+      titulo={`O ${isWall ? 'Mural' : 'Clube'} não veio agora`}
+      frase="Seus jogos continuam guardados."
+      saida="jogos"
+      tentarDeNovo={retryLoad}
+    />
+  )
+  if (unavailable) return naoVeio
+  // Desligado pela família (o Clube): vence o "ainda não abre", que fala em ver com um adulto.
   if (space?.lockReason === 'parent' && parentOffView) return <>{parentOffView}</>
-  if (forbidden || space?.locked) {
-    return (
-      <>
-        {lockedView ??
-          (space ? (
-            <KidsLockedSpace space={space} />
-          ) : (
-            <p className="px-4 py-8 text-center text-muted-foreground">Ainda não liberado.</p>
-          ))}
-      </>
-    )
-  }
-  if (!space && proprio)
-    return <EspacoNaoVeio lugar={isWall ? 'mural' : 'clube'} onTentar={retryLoad} />
-  if (!space) return <p className="px-4 py-8 text-muted-foreground">Espaço não encontrado.</p>
+  // Sem acesso (403 sem teaser) ou teaser do hub (`locked`): a mesma tela. Vem antes do "não veio"
+  // porque no 403 o `space` é null.
+  if (forbidden || space?.locked) return <>{lockedView}</>
+  if (!space) return naoVeio
 
-  const contentProps: KidsSpaceContentProps = {
+  const estado: EstadoDoEspaco = {
     context: {
       isWall,
       isStaff,
@@ -535,24 +396,17 @@ export function KidsSpaceViewClient({
       viewerId,
       spaceChannelIds,
       onOpenThreadById: openThreadById,
-      mostrarNoMural,
     },
     navigation: { channels, channel, onSelectChannel: selectChannel },
     discussion: {
       thread,
       comments,
-      replyBody,
-      onReplyBodyChange: setReplyBody,
-      replyAttachments,
-      onReplyAttachmentsChange: setReplyAttachments,
       commentsHasMore,
       loadingMoreComments,
       onLoadMoreComments: loadMoreComments,
       onBackFromThread: () => setThread(null),
-      onSendReply: sendReply,
       onReact: space.canInteract ? react : null,
       onReport,
-      authorLabel,
       onRemix: canRemix ? handleRemix : null,
       remixLockFor,
       canReply: Boolean(
@@ -563,24 +417,7 @@ export function KidsSpaceViewClient({
             channels.find((item) => item.id === thread.channelId)?.postingPolicy !== 'staff_only'),
       ),
     },
-    composer: {
-      ...(isStaff ? { curation: { band: targetAgeBand, onChange: setTargetAgeBand } } : {}),
-      canComposeInChannel,
-      showNew,
-      onToggleNew: () => setShowNew((visible) => !visible),
-      onCancelNew: () => setShowNew(false),
-      newTitle,
-      onNewTitleChange: setNewTitle,
-      newBody,
-      onNewBodyChange: setNewBody,
-      newAttachments,
-      onNewAttachmentsChange: setNewAttachments,
-      myGames,
-      newPlayId,
-      onLoadMyGames: loadMyGames,
-      onNewPlayIdChange: setNewPlayId,
-      onCreateThread: createThread,
-    },
+    composer: { canComposeInChannel, myGames, onLoadMyGames: loadMyGames },
     feed: {
       state: feedState,
       onRetry: () => {
@@ -596,23 +433,8 @@ export function KidsSpaceViewClient({
       loadingMoreThreads: threadPages.loadingMore,
       onLoadMoreThreads: threadPages.loadMore,
     },
-    report: reportProps,
-    busy,
+    report,
   }
 
-  if (proprio)
-    return (
-      <EspacoDoExplorador
-        conteudo={contentProps}
-        convivio={proprio}
-        onRecarregar={() => contentProps.feed.onRetry?.()}
-        onRecarregarRespostas={loadComments}
-      />
-    )
-
-  return (
-    <ComunidadeDaFaixa faixa={faixa} construtor={construtor}>
-      <KidsSpaceContent {...contentProps} />
-    </ComunidadeDaFaixa>
-  )
+  return <Espaco estado={estado} convivio={convivio} onRecarregarRespostas={loadComments} />
 }

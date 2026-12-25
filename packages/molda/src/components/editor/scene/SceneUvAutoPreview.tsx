@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { useEffect, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import type { SceneMeshGeometry } from '../../../scene/document'
@@ -77,19 +78,16 @@ export function SceneUvAutoPreview({
       </p>
       {method === 'connected' && (
         <>
-          <label className="flex min-h-11 items-center gap-2 text-sm">
-            <input
-              name="uvPreserveCuts"
-              type="checkbox"
-              checked={preserveCuts}
-              className="size-5 accent-mld-accent"
-              onChange={(event) => {
-                preview.cancel()
-                setPreserveCuts(event.target.checked)
-              }}
-            />
+          <Caixinha
+            name="uvPreserveCuts"
+            checked={preserveCuts}
+            onChange={(event) => {
+              preview.cancel()
+              setPreserveCuts(event.target.checked)
+            }}
+          >
             {copy.uvPreserveCuts}
-          </label>
+          </Caixinha>
           <p className="text-xs text-mld-muted">{copy.uvPreserveCutsHint}</p>
           <p role="status" className="text-xs text-mld-muted">
             {copy.uvCutCount(customCuts.length)}

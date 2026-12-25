@@ -21,7 +21,7 @@ import {
  * 12/12/2026): o `Interruptor` no lugar da caixa de marcar, a `Escolha` no lugar da lista de
  * escolha e do rádio, e os `Dias` no lugar da data nativa. Um desenho para cada faixa, nas medidas
  * dos tokens que o host põe no <html> (`--fx-int-w`, `--fx-toque`, `--fx-raio`, `--fx-relevo`; ver
- * `community-kids/src/app/faixa-tokens.css`). Sem host com faixa, valem as medidas do meio da
+ * `ui/src/kids/regua.css`). Onde a régua não é carregada (o Família), valem as medidas do meio da
  * escala. O desenho mora em `src/styles/band-controls.css` (importada pelo `tool-chrome.css`).
  *
  * `faixa` só escolhe o que muda de ESTRUTURA: o "Ligado/Desligado" escrito (Faísca e Explorador),
@@ -406,135 +406,6 @@ export function ListaDaEscolha<V extends string>({
           </div>
         ))}
       </div>
-    </div>
-  )
-}
-
-// ── Dias ─────────────────────────────────────────────────────────────────────────
-
-const SEMANA_CURTA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'] as const
-const SEMANA_LONGA = [
-  'domingo',
-  'segunda-feira',
-  'terça-feira',
-  'quarta-feira',
-  'quinta-feira',
-  'sexta-feira',
-  'sábado',
-] as const
-const MESES = [
-  'janeiro',
-  'fevereiro',
-  'março',
-  'abril',
-  'maio',
-  'junho',
-  'julho',
-  'agosto',
-  'setembro',
-  'outubro',
-  'novembro',
-  'dezembro',
-] as const
-
-/** A data local em `AAAA-MM-DD` (o formato da data nativa que os `Dias` substituem). */
-export function diaIso(data: Date): string {
-  const mes = String(data.getMonth() + 1).padStart(2, '0')
-  const dia = String(data.getDate()).padStart(2, '0')
-  return `${data.getFullYear()}-${mes}-${dia}`
-}
-
-function deIso(iso: string): Date {
-  const [ano, mes, dia] = iso.split('-').map(Number)
-  return new Date(ano ?? 1970, (mes ?? 1) - 1, dia ?? 1)
-}
-
-/** "sábado, 13 de março": o nome falado de cada pastilha. */
-export function diaPorExtenso(iso: string): string {
-  const data = deIso(iso)
-  return `${SEMANA_LONGA[data.getDay()]}, ${data.getDate()} de ${MESES[data.getMonth()]}`
-}
-
-/** Os próximos `quantos` dias a partir de `hoje`, em `AAAA-MM-DD`. */
-export function proximosDias(hoje: Date, quantos: number): string[] {
-  const base = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate())
-  return Array.from({ length: quantos }, (_, i) =>
-    diaIso(new Date(base.getFullYear(), base.getMonth(), base.getDate() + i)),
-  )
-}
-
-export interface PeriodoDosDias {
-  inicio: string | null
-  fim: string | null
-}
-
-/**
- * O próximo período depois de um toque: sem começo (ou com o período fechado), o toque marca o
- * começo; com o começo marcado, marca o fim (antes do começo, os dois trocam de lugar).
- */
-export function tocarDia(periodo: PeriodoDosDias, dia: string): PeriodoDosDias {
-  if (!periodo.inicio || periodo.fim) return { inicio: dia, fim: null }
-  return dia < periodo.inicio
-    ? { inicio: dia, fim: periodo.inicio }
-    : { inicio: periodo.inicio, fim: dia }
-}
-
-/**
- * A fila dos próximos dias em pastilhas ("Proteja sua sequência"): tocar no primeiro e no último
- * dia. As pontas ficam na cor de ação; o meio, no tom claro dela. Cada pastilha é um botão com o
- * dia por extenso como nome e `aria-pressed` quando está no período.
- */
-export function Dias({
-  rotulo,
-  periodo,
-  onMudar,
-  hoje,
-  quantos = 14,
-  desligado = false,
-  faixa,
-  className,
-}: {
-  rotulo: string
-  periodo: PeriodoDosDias
-  onMudar: (periodo: PeriodoDosDias) => void
-  /** O primeiro dia da fila (quem chama passa a data de hoje; nos testes, uma fixa). */
-  hoje: Date
-  quantos?: number
-  desligado?: boolean
-  faixa?: FaixaDosControles
-  className?: string
-}) {
-  const dias = proximosDias(hoje, quantos)
-  const fim = periodo.fim ?? periodo.inicio
-  return (
-    <div
-      role="group"
-      aria-label={rotulo}
-      className={cn('sz-dias', className)}
-      data-faixa={faixa ?? undefined}
-    >
-      {dias.map((dia) => {
-        const data = deIso(dia)
-        const ponta = dia === periodo.inicio || dia === periodo.fim
-        const meio = !ponta && !!periodo.inicio && !!fim && dia > periodo.inicio && dia < fim
-        return (
-          <button
-            key={dia}
-            type="button"
-            className="sz-dia"
-            data-dia={dia}
-            data-ponta={ponta ? 'true' : undefined}
-            data-meio={meio ? 'true' : undefined}
-            aria-pressed={ponta || meio}
-            aria-label={diaPorExtenso(dia)}
-            disabled={desligado}
-            onClick={() => onMudar(tocarDia(periodo, dia))}
-          >
-            <small aria-hidden>{SEMANA_CURTA[data.getDay()]}</small>
-            <b aria-hidden>{data.getDate()}</b>
-          </button>
-        )
-      })}
     </div>
   )
 }

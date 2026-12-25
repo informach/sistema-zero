@@ -7,7 +7,6 @@ import {
   INVENTOR_FORMATO,
   VISIONARIO_FORMATO,
 } from '@sistemazero/core/creations/named-versions'
-import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
 import type { GuardianCreationTool } from '@sistemazero/core/parent-controls/guardian-creations'
 import { useEffect, useMemo } from 'react'
 import { createGuardianInbox, type GuardianInbox } from '../../lib/guardian-creation-inbox'
@@ -28,9 +27,9 @@ export function quietGuardianInbox(tool: GuardianCreationTool, viewerId: string)
 /**
  * O que o host do Kids dá às ferramentas da Faísca, do Explorador e do Construtor (propostas "Pinta
  * e Molda para a Faísca", 16/12/2026, "para o Explorador", "para o Construtor", "do Inventor" e
- * "Arquiteto no Pinta e no Molda", 17/12/2026; "do Visionário", 18/12/2026): o "Me ajuda" da
- * barra e a tela cheia enquanto o editor está aberto. Essas faixas têm tela própria no Pinta e no
- * Molda.
+ * "Arquiteto no Pinta e no Molda", 17/12/2026; "do Visionário", 18/12/2026): a tela cheia enquanto
+ * o editor está aberto. Essas faixas têm tela própria no Pinta e no Molda. A ajuda da barra é do
+ * `ajuda-ao-lado.tsx`.
  *
  * A tela cheia é a MESMA marca da tela de jogo da Faísca (`html[data-faisca-tela-cheia]`, regra em
  * `community-kids/src/app/faisca.css`): o menu lateral, a barra de cima e a de abas do celular saem.
@@ -58,16 +57,11 @@ export function useFaiscaToolHost(band: AgeBand | null | undefined, editorOpen: 
     raiz.setAttribute('data-faisca-tela-cheia', '')
     return () => raiz.removeAttribute('data-faisca-tela-cheia')
   }, [telaPropria, editorOpen])
-  const helpLabel = kidsPlatformPresentation(telaPropria ? (band ?? null) : null).helpLabel
-  const askHelp = useMemo(
-    () => (telaPropria ? { href: '/como-fazer', label: helpLabel } : null),
-    [telaPropria, helpLabel],
-  )
   // "Pedir orientação à equipe" do painel Apoios do Visionário no Pinta (18/12/2026): leva aos
   // Recados do Kids, onde a equipe responde. Só com a tela da faixa do Visionário.
   const askGuidance = useMemo(
     () => (visionario ? { href: '/recados', label: 'Pedir orientação à equipe' } : null),
     [visionario],
   )
-  return { faisca, explorador, construtor, inventor, arquiteto, visionario, askHelp, askGuidance }
+  return { faisca, explorador, construtor, inventor, arquiteto, visionario, askGuidance }
 }

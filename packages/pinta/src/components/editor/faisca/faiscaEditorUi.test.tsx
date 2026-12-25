@@ -19,7 +19,6 @@ import {
   type PintaAsset,
 } from '../../../core/project'
 import type { PintaHostAdapter, PintaHostChrome } from '../../../core/types'
-import { galleryToPintaJson } from '../../../export/projectJson'
 import { PintaLesson } from '../../../lesson/PintaLesson'
 import { createMemoryPersistence } from '../../../state/memoryPersistence'
 import { clearIdbMock } from '../../../testing/idbMock'
@@ -165,7 +164,7 @@ describe('a barra da Faísca', () => {
     await abrir()
     fireEvent.click(screen.getByRole('button', { name: COPY.faisca.back }))
     await waitFor(() =>
-      expect(screen.queryByRole('button', { name: 'Desenhar' }) !== null).toBe(true),
+      expect(screen.queryByRole('button', { name: /^Desenhar/ }) !== null).toBe(true),
     )
   })
 })
@@ -306,7 +305,7 @@ describe('formas, peças e o Mexer', () => {
     expect(desfazer().disabled).toBe(false)
     expect(svg.querySelectorAll('line')).toHaveLength(1)
     fireEvent.click(screen.getByRole('button', { name: COPY.faisca.back }))
-    await screen.findByRole('button', { name: 'Desenhar' })
+    await screen.findByRole('button', { name: /^Desenhar/ })
     const [salvo] = await persistence.listAllAssets()
     expect(salvo?.kind === 'vector-background' && salvo.shapes).toEqual([
       expect.objectContaining({
@@ -638,7 +637,7 @@ describe('o Pronto!', () => {
       within(screen.getByRole('dialog')).getByRole('button', { name: COPY.faisca.meusDesenhos }),
     )
     await waitFor(() =>
-      expect(screen.queryByRole('button', { name: 'Desenhar' }) !== null).toBe(true),
+      expect(screen.queryByRole('button', { name: /^Desenhar/ }) !== null).toBe(true),
     )
   })
 })
@@ -688,7 +687,7 @@ describe('o que fica de fora do editor da Faísca', () => {
   })
 })
 
-describe('a galeria da Faísca', () => {
+describe('o desenho que nasce na galeria da Faísca', () => {
   async function galeria(adapter: Partial<PintaHostAdapter> = {}, assets: PintaAsset[] = []) {
     const persistence = createMemoryPersistence(assets)
     render(
@@ -698,39 +697,18 @@ describe('a galeria da Faísca', () => {
       />,
     )
     await waitFor(() =>
-      expect(screen.queryByRole('button', { name: 'Desenhar' }) !== null).toBe(true),
+      expect(screen.queryByRole('button', { name: /^Desenhar/ }) !== null).toBe(true),
     )
     return persistence
   }
 
-  test('sem Trazer foto, Trazer de volta, Trazer mapa, Baixar tudo e Selecionar', async () => {
-    await galeria({}, [desenho()])
-    await waitFor(() =>
-      // A galeria da Faísca (19/12/2026): o ladrilho tem o nome como a criança lê.
-      expect(screen.queryByRole('button', { name: 'meu gato' }) !== null).toBe(true),
-    )
-    for (const nome of [
-      COPY.gallery.importImage,
-      COPY.gallery.restore,
-      COPY.scene.trazerMapa,
-      COPY.gallery.downloadAll,
-      COPY.gallery.select,
-    ])
-      expect(screen.queryByRole('button', { name: nome }) === null).toBe(true)
-    expect(screen.queryByRole('button', { name: COPY.gallery.startFromTemplate }) !== null).toBe(
-      true,
-    )
-  })
-
-  test('"Começar de um modelo" só mostra os modelos vetoriais', async () => {
-    await galeria()
-    fireEvent.click(screen.getByRole('button', { name: COPY.gallery.startFromTemplate }))
+  /** "Desenhar", o que vai ser e "Começar". */
+  async function comecar(oque: RegExp) {
+    fireEvent.click(screen.getByRole('button', { name: /^Desenhar/ }))
     const janela = within(await screen.findByRole('dialog'))
-    expect(janela.queryByText(COPY.templates.items['ceu-com-sol'].title) !== null).toBe(true)
-    expect(janela.queryByText(COPY.templates.items.fantasminha.title) !== null).toBe(true)
-    expect(janela.queryByText(COPY.templates.items.heroi.title) === null).toBe(true)
-    expect(janela.queryByText(COPY.templates.items.nave.title) === null).toBe(true)
-  })
+    fireEvent.click(janela.getByRole('button', { name: oque }))
+    fireEvent.click(janela.getByRole('button', { name: 'Começar' }))
+  }
 
   test.each([
     { size: { width: 320, height: 240 }, width: 413, height: 210 },
@@ -742,8 +720,7 @@ describe('a galeria da Faísca', () => {
     height,
   }) => {
     const persistence = await galeria({ newDrawingSize: size })
-    fireEvent.click(screen.getByRole('button', { name: 'Desenhar' }))
-    fireEvent.click(screen.getByRole('button', { name: COPY.faisca.drawScene }))
+    await comecar(/^Cenário/)
     await waitFor(() =>
       expect(screen.queryByRole('navigation', { name: COPY.faisca.tools }) !== null).toBe(true),
     )
@@ -755,9 +732,7 @@ describe('a galeria da Faísca', () => {
 
   test('o Desenhar pergunta antes; Personagem cria um personagem de 128 x 128', async () => {
     const persistence = await galeria({ newDrawingSize: { width: 960, height: 540 } })
-    fireEvent.click(screen.getByRole('button', { name: 'Desenhar' }))
-    expect(screen.getByRole('dialog', { name: COPY.faisca.drawWhat }) !== null).toBe(true)
-    fireEvent.click(screen.getByRole('button', { name: COPY.faisca.drawCharacter }))
+    await comecar(/^Personagem/)
     await waitFor(() =>
       expect(screen.queryByRole('navigation', { name: COPY.faisca.tools }) !== null).toBe(true),
     )
@@ -770,20 +745,9 @@ describe('a galeria da Faísca', () => {
     expect(palco().querySelector('[data-pin-cena-viva-grade]')).toBeNull()
   })
 
-  test('fechar a pergunta não cria nada', async () => {
-    const persistence = await galeria({})
-    fireEvent.click(screen.getByRole('button', { name: 'Desenhar' }))
-    fireEvent.keyDown(document, { key: 'Escape' })
-    await waitFor(() =>
-      expect(screen.queryByRole('dialog', { name: COPY.faisca.drawWhat }) === null).toBe(true),
-    )
-    expect((await persistence.listAllAssets()).length).toBe(0)
-  })
-
   test('um tamanho inválido abre a folha padrão com seis colunas e quatro linhas só no editor', async () => {
     const persistence = await galeria({ newDrawingSize: { width: 5, height: 99999 } })
-    fireEvent.click(screen.getByRole('button', { name: 'Desenhar' }))
-    fireEvent.click(screen.getByRole('button', { name: COPY.faisca.drawScene }))
+    await comecar(/^Cenário/)
     await waitFor(() =>
       expect(screen.queryByRole('navigation', { name: COPY.faisca.tools }) !== null).toBe(true),
     )
@@ -800,7 +764,7 @@ describe('a galeria da Faísca', () => {
     fireEvent.click(instrumento('Formas'))
     fireEvent.click(screen.getByRole('button', { name: 'Bola' }))
     fireEvent.click(screen.getByRole('button', { name: COPY.faisca.back }))
-    await screen.findByRole('button', { name: 'Desenhar' })
+    await screen.findByRole('button', { name: /^Desenhar/ })
 
     const [salvo] = await persistence.listAllAssets()
     expect(salvo?.kind).toBe('vector-background')
@@ -812,64 +776,5 @@ describe('a galeria da Faísca', () => {
     const imagem = decodeURIComponent(resultado.asset.dataUrl)
     expect(imagem).toContain('<ellipse')
     expect(imagem).not.toContain('stroke-dasharray')
-  })
-})
-
-describe('os desenhos que o responsável manda', () => {
-  function caixa(arquivos: Array<{ id: string; name: string; file: Blob }>) {
-    const confirmados: string[] = []
-    return {
-      confirmados,
-      inbox: {
-        list: async () => arquivos,
-        ack: async (id: string) => {
-          confirmados.push(id)
-        },
-      },
-    }
-  }
-
-  test('entram pelo caminho do Trazer de volta, são confirmados e um aviso só aparece', async () => {
-    const enviado = createVectorBackgroundAsset({ name: 'casa-do-vovo', width: 480, height: 360 })
-    const json = galleryToPintaJson([enviado])
-    const { inbox, confirmados } = caixa([
-      {
-        id: 'drop-1',
-        name: 'casa.pinta.json',
-        file: new Blob([json], { type: 'application/json' }),
-      },
-    ])
-    const persistence = createMemoryPersistence([] as PintaAsset[])
-    // Em qualquer faixa: aqui sem apresentação nenhuma.
-    render(<PintaApp persistence={persistence} adapter={{ guardianInbox: inbox }} />)
-    await waitFor(() => expect(confirmados).toEqual(['drop-1']))
-    await waitFor(() => expect(screen.queryByText(COPY.faisca.inboxOne) !== null).toBe(true))
-    const nomes = (await persistence.listAllAssets()).map((a) => a.name)
-    expect(nomes).toEqual(['casa-do-vovo'])
-  })
-
-  test('arquivo que não entra não é confirmado e não mostra aviso', async () => {
-    const { inbox, confirmados } = caixa([
-      {
-        id: 'drop-ruim',
-        name: 'x.pinta.json',
-        file: new Blob(['não é json'], { type: 'application/json' }),
-      },
-    ])
-    const persistence = createMemoryPersistence([] as PintaAsset[])
-    const avisos: unknown[] = []
-    const warn = console.warn
-    console.warn = (...args: unknown[]) => {
-      avisos.push(args)
-    }
-    try {
-      render(<PintaApp persistence={persistence} adapter={{ guardianInbox: inbox }} />)
-      await waitFor(() => expect(avisos.length > 0).toBe(true))
-    } finally {
-      console.warn = warn
-    }
-    expect(confirmados).toEqual([])
-    expect(screen.queryByText(COPY.faisca.inboxOne) === null).toBe(true)
-    expect((await persistence.listAllAssets()).length).toBe(0)
   })
 })

@@ -873,6 +873,30 @@ describe('Gamificação — Zappy Coins (carteira)', () => {
     expect(await gamification.getBalance(USER, 'kids')).toBe(DAILY_COIN_CAP + 20)
   })
 
+  test('o baú entra inteiro com o limite do dia cheio, e o limite continua cheio', async () => {
+    const { gamification } = buildApp()
+    const award = (
+      sourceType: 'lesson_complete' | 'unit_complete' | 'track_chest',
+      coins: number,
+    ) =>
+      gamification.award({
+        userId: USER,
+        accountId: USER,
+        audience: 'kids',
+        events: [{ sourceType, sourceId: randomUUID(), amount: 10, coins }],
+        today: '2026-06-02',
+        now: new Date('2026-06-02T12:00:00.000Z'),
+        privileged: false,
+      })
+    expect((await award('track_chest', 60)).coinsAwarded).toBe(60)
+    // O baú não gastou o limite: as outras moedas do dia ainda cabem inteiras.
+    expect((await award('lesson_complete', DAILY_COIN_CAP)).coinsAwarded).toBe(DAILY_COIN_CAP)
+    const bau = await award('unit_complete', 15)
+    expect(bau).toMatchObject({ coinsAwarded: 15, coinsCapped: false })
+    expect((await award('lesson_complete', 5)).coinsAwarded).toBe(0)
+    expect(await gamification.getBalance(USER, 'kids')).toBe(DAILY_COIN_CAP + 75)
+  })
+
   test('marco de streak concede bônus de moeda EXEMPTO do teto', async () => {
     const { gamification } = buildApp()
     const awardDay = (day: string) =>

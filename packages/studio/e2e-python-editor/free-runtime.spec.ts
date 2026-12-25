@@ -16,7 +16,7 @@ for (const kind of ['classic', 'pro'] as const) {
     await page.goto('/')
     await page.waitForFunction(() => !!globalThis.studioFreeProbe)
     await page.evaluate(() => studioFreeProbe.create())
-    await page.getByRole('button', { name: '+ Novo projeto' }).click()
+    await page.getByRole('button', { name: 'Novo projeto' }).first().click()
     // Com as duas linguagens, "Criar um jogo novo" abre sem nenhuma escolhida (11/2026).
     await expect(page.getByRole('radio', { name: /^JavaScript/ })).not.toBeChecked()
     await page.getByRole('radio', { name: /^Python/ }).click()
@@ -129,11 +129,11 @@ test('a transient free discovery failure can recover without closing or clearing
   await page.waitForFunction(() => !!globalThis.studioFreeProbe)
   await page.evaluate(() => studioFreeProbe.create(true))
   await expect(page.getByRole('alert')).toContainText('consultar')
-  await page.getByRole('button', { name: '+ Novo projeto' }).click()
+  await page.getByRole('button', { name: 'Novo projeto' }).first().click()
   await page.getByRole('textbox').fill('Meu nome preservado')
   await page
     .getByRole('dialog')
-    .getByRole('button', { name: 'Tentar novamente', exact: true })
+    .getByRole('button', { name: 'Tentar de novo', exact: true })
     .click()
   await expect(page.getByRole('radio', { name: /^Python/ })).toBeVisible()
   await expect(page.getByRole('textbox')).toHaveValue('Meu nome preservado')

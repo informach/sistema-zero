@@ -2,6 +2,8 @@
 @import "tailwindcss";
 @import "../../../ui/src/styles/theme-kids.css";
 @import "../../../ui/src/styles/tool-chrome.css";
+@import "../../../ui/src/kids/regua.css";
+@import "../../../ui/src/kids/pecas.css";
 @import "../../src/styles/studio.css";
 @source "../../src";
 @source "../../../admin/src/components/studio";

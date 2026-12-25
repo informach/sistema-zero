@@ -1,6 +1,7 @@
-import { afterAll, afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
 import type { SchoolStudentActivityView } from '@sistemazero/core/institutions'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { fingirNavegacao } from './support/rota'
 
 /**
  * Lote K (K3 e K4): a atividade da escola no tablet (abrir guarda a versão vista, "Chamar a
@@ -8,15 +9,9 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
  * rascunho entra na conferência do "Sair"). C2: a aula em si mora no player comum
  * (`school-lesson-player.test.tsx`). Compara textos e booleanos.
  */
-// O dublê espalha o módulo de verdade e é devolvido no fim (não vaza para outro arquivo).
-const realNavigation = await import('next/navigation')
-mock.module('next/navigation', () => ({
-  ...realNavigation,
+await fingirNavegacao({
   usePathname: () => '/escola/atividades/x',
   useRouter: () => ({ refresh() {}, push() {}, replace() {}, prefetch() {} }),
-}))
-afterAll(() => {
-  mock.module('next/navigation', () => realNavigation)
 })
 const { SchoolActivityView } = await import('../src/components/escola/school-activity-view')
 const { SchoolMessagesView } = await import('../src/components/escola/school-messages-view')

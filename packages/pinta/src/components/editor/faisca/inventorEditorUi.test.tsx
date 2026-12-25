@@ -699,21 +699,6 @@ describe('os painéis', () => {
   })
 })
 
-describe('a galeria do Inventor', () => {
-  test('o "Trazer foto" fica e, no Inventor, pede de onde veio a foto', async () => {
-    render(
-      <PintaApp
-        persistence={createMemoryPersistence([robo()])}
-        adapter={{ presentation: INVENTOR }}
-      />,
-    )
-    await waitFor(() =>
-      expect(screen.queryByRole('button', { name: COPY.gallery.importImage }) !== null).toBe(true),
-    )
-    expect(screen.queryByRole('button', { name: COPY.gallery.restore }) !== null).toBe(true)
-  })
-})
-
 test('a dica com nome de camada mostra o nome só na tela e o Zappy orienta a tarefa', async () => {
   const falas: string[] = []
   await abrir(robo(), {

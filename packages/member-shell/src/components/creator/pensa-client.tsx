@@ -33,11 +33,11 @@ import {
 import { notePensaRestoreFromView, sendPensaWithSourcePause } from '../../lib/pensa-restore-pending'
 import { pintaHiddenDrawings } from '../../lib/pinta-hidden-drawings'
 import { createStudioGameMarks, PENSA_IDEA_MARKS_API } from '../../lib/studio-game-marks'
-import { NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { ZAPPY_SRC } from '../lesson-ui/mascot'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { ExploradorHostDaFerramenta } from './explorador-host'
 import { useFocusMode } from './focus-mode'
+import { FerramentaNaoAbriu } from './nao-abriu'
 import { useCreatorPresentationState } from './use-creator-presentation-state'
 import { useHostChrome } from './use-host-chrome'
 import { useStudioCreationLibraries } from './use-studio-creation-libraries'
@@ -338,11 +338,7 @@ export function PensaClient({
   return (
     <div className={EMBEDDED_APP_FRAME}>
       {loadError ? (
-        <NaoAbriuDaFaixa
-          ferramenta="pensa"
-          tentarDeNovo={() => void load()}
-          padrao={<PensaLoadError kids={audience === 'kids'} onRetry={() => void load()} />}
-        />
+        <FerramentaNaoAbriu ferramenta="pensa" tentarDeNovo={() => void load()} />
       ) : module ? (
         <CreatorPresentationProvider value={presentation}>
           <CreatorPresentationActionsProvider value={presentationControls ?? null}>
@@ -385,43 +381,6 @@ export function PensaClient({
       ) : (
         <EmbeddedAppLoadingBody label="Carregando o Pensa…" ferramenta="pensa" />
       )}
-    </div>
-  )
-}
-
-/**
- * O Pensa não carregou (Canvas "Estados": "O Pensa não abriu agora"). Os jogos ficam no
- * servidor, então a frase diz que nada se perdeu e oferece tentar de novo. Sem atalho para o
- * Estúdio: aqui não dá para confirmar que a conta tem o Estúdio.
- * O Zappy pensando só aparece no Kids.
- */
-function PensaLoadError({ kids, onRetry }: { kids: boolean; onRetry(): void }) {
-  return (
-    <div className="grid flex-1 place-items-center p-4">
-      <section
-        role="alert"
-        aria-labelledby="pensa-load-error"
-        className="flex w-full max-w-lg flex-col items-center gap-3 rounded-3xl bg-card p-7 text-center"
-      >
-        {kids ? (
-          <img src={ZAPPY_SRC.thinking} alt="" width={96} height={96} className="size-24" />
-        ) : null}
-        <h2 id="pensa-load-error" className="font-extrabold text-2xl">
-          O Pensa não abriu agora
-        </h2>
-        <p className="text-[0.9375rem] text-muted-foreground">
-          Nada do que você fez no Pensa se perde. Tente de novo daqui a pouco.
-        </p>
-        <div className="mt-1 flex flex-wrap justify-center gap-3">
-          <button
-            type="button"
-            onClick={onRetry}
-            className="min-h-11 rounded-full bg-primary px-5 font-extrabold text-primary-foreground"
-          >
-            Tentar de novo
-          </button>
-        </div>
-      </section>
     </div>
   )
 }

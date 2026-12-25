@@ -97,7 +97,7 @@ describe('área da criança: o relógio e o limite', () => {
       <UsageGuard initial={{ ...STATUS, remainingSeconds: 0, blocked: true }} profileId={PERFIL} />,
     )
     expect(screen.getByRole('alertdialog', { name: 'O tempo de hoje acabou' })).toBeTruthy()
-    expect(document.body.textContent).toContain('Seu trabalho ficou guardado')
+    expect(document.body.textContent).toContain('Seu trabalho está guardado')
   })
 
   test('o batimento que diz que acabou fecha a área, e o dia seguinte abre de novo', async () => {

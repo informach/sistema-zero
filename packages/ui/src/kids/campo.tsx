@@ -1,0 +1,64 @@
+import { clsx } from 'clsx'
+import { type ComponentPropsWithRef, type ReactNode, useId } from 'react'
+
+type Base = {
+  /** A pergunta, em cima da caixa. */
+  rotulo: ReactNode
+  /** Frase de ajuda embaixo. */
+  ajuda?: ReactNode
+  /** O que fazer para dar certo: "Escreva um nome com até 40 letras." */
+  erro?: ReactNode
+  /** Ao lado da caixa: o Falar da Faísca e do Explorador. */
+  lado?: ReactNode
+  className?: string
+}
+
+/** Recebe um nome, uma busca ou um recado. */
+export function Campo({
+  rotulo,
+  ajuda,
+  erro,
+  lado,
+  className,
+  ...resto
+}: Base &
+  (
+    | ({ linhas: number } & Omit<ComponentPropsWithRef<'textarea'>, keyof Base | 'rows'>)
+    | ({ linhas?: undefined } & Omit<ComponentPropsWithRef<'input'>, keyof Base>)
+  )) {
+  const id = useId()
+  const nota = erro || ajuda ? `${id}-nota` : undefined
+  const comuns = {
+    id: resto.id ?? id,
+    'aria-invalid': erro ? true : undefined,
+    'aria-describedby': nota,
+    className: 'kz-campo__caixa',
+  }
+  return (
+    <div className={clsx('kz-campo', className)}>
+      <label htmlFor={comuns.id}>{rotulo}</label>
+      <span className="kz-linha">
+        {resto.linhas === undefined ? (
+          <input {...(resto as ComponentPropsWithRef<'input'>)} {...comuns} />
+        ) : (
+          (() => {
+            const { linhas, ...area } = resto
+            return (
+              <textarea
+                {...(area as ComponentPropsWithRef<'textarea'>)}
+                rows={linhas}
+                {...comuns}
+              />
+            )
+          })()
+        )}
+        {lado}
+      </span>
+      {nota ? (
+        <span id={nota} className="kz-campo__ajuda" data-erro={erro ? '' : undefined}>
+          {erro || ajuda}
+        </span>
+      ) : null}
+    </div>
+  )
+}

@@ -64,7 +64,11 @@ export function NewIdea({
       <ScreenHeader
         titleAs="strong"
         title={title ?? 'Nova ideia de jogo'}
-        back={{ label: 'Voltar aos meus jogos', onClick: onBack, disabled: composer.voiceBusy }}
+        back={{
+          label: 'Voltar para Meus planos de jogos',
+          onClick: onBack,
+          disabled: composer.voiceBusy,
+        }}
         actions={<CreditsChip />}
       />
       <div className="pz-column pz-column--900">

@@ -39,7 +39,7 @@ describe('o que o menu oferece', () => {
   })
 
   it('Meu espaço e Comunidade não dependem de posse', () => {
-    expect(rotulos('/perfil', [])).toEqual(['Meu perfil', 'Meu avatar', 'Meu quarto'])
+    expect(rotulos('/perfil', [])).toEqual(['Meu perfil', 'Meu personagem', 'Meu quarto'])
     expect(rotulos('/comunidade', [])).toEqual([
       'Nossa turma',
       'Mural dos Criadores',
@@ -56,26 +56,28 @@ describe('o que o menu oferece', () => {
 describe('qual grupo fica aberto', () => {
   it('por padrão, o da página em que a criança está', () => {
     // É o que devolve o atalho: no Estúdio, o Pinta fica a UM clique.
-    expect(openGroupFor('/estudio', null)).toBe('/criar')
-    expect(openGroupFor('/pinta', null)).toBe('/criar')
-    expect(openGroupFor('/quarto', null)).toBe('/perfil')
-    expect(openGroupFor('/mural-dos-criadores', null)).toBe('/comunidade')
+    expect(openGroupFor('/estudio')).toBe('/criar')
+    expect(openGroupFor('/pinta')).toBe('/criar')
+    expect(openGroupFor('/quarto')).toBe('/perfil')
+    expect(openGroupFor('/mural-dos-criadores')).toBe('/comunidade')
   })
 
   it('a escolha da criança vence enquanto ela não navega', () => {
     expect(openGroupFor('/estudio', '/perfil')).toBe('/perfil')
+    // `null` = ela fechou o grupo da página, e ele continua fechado.
+    expect(openGroupFor('/estudio', null)).toBeNull()
   })
 
   it('fora de qualquer seção, nenhum grupo abre', () => {
     // Os Recados voltam para a Comunidade pela setinha, mas não acendem o menu — e
     // também não devem abrir o grupo dela.
-    expect(openGroupFor('/recados', null)).toBeNull()
+    expect(openGroupFor('/recados')).toBeNull()
   })
 
   it('em Trilhas e no Início não há grupo a abrir', () => {
-    expect(openGroupFor('/', null)).toBe('/')
-    expect(openGroupFor('/trilhas', null)).toBe('/trilhas')
+    expect(openGroupFor('/')).toBe('/')
+    expect(openGroupFor('/trilhas')).toBe('/trilhas')
     // A página do curso acende Trilhas.
-    expect(openGroupFor('/cursos/um-curso', null)).toBe('/trilhas')
+    expect(openGroupFor('/cursos/um-curso')).toBe('/trilhas')
   })
 })

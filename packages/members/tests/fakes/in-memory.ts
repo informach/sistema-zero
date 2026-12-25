@@ -67,6 +67,7 @@ import {
 import type { BadgeSlug } from '../../src/domain/gamification/badges'
 import {
   applyDailyCap,
+  contaNoTeto,
   DAILY_COIN_CAP,
   streakMilestoneCoins,
 } from '../../src/domain/gamification/coins'
@@ -2559,6 +2560,7 @@ const COIN_TYPE_FOR_XP: Partial<Record<XpEventInput['sourceType'], string>> = {
   pensa_stage_complete: 'pensa_stage_complete',
   pensa_cycle_complete: 'pensa_cycle_complete',
   studio_publish_day: 'studio_publish_day',
+  track_chest: 'track_chest',
 }
 
 /**
@@ -2920,6 +2922,7 @@ export class InMemoryGamificationRepository implements GamificationRepository {
               (event) =>
                 event.userId === input.userId &&
                 event.audience === input.audience &&
+                contaNoTeto(event.sourceType) &&
                 Object.values(COIN_TYPE_FOR_XP).some((type) => type === event.sourceType) &&
                 localDateSaoPaulo(event.createdAt) === input.today,
             )
@@ -2927,18 +2930,9 @@ export class InMemoryGamificationRepository implements GamificationRepository {
         : wallet.earnedDate === input.today
           ? wallet.earnedToday
           : 0
-      const cap = applyDailyCap(
-        routine.map((c) => c.amount),
-        earnedTodayBase,
-        DAILY_COIN_CAP,
-      )
+      const cap = applyDailyCap(routine, earnedTodayBase, DAILY_COIN_CAP)
       coinsCapped = cap.capped
-      const grants: { sourceType: string; sourceId: string; amount: number }[] = []
-      routine.forEach((c, i) => {
-        const give = cap.granted[i] ?? 0
-        if (give > 0) grants.push({ ...c, amount: give })
-      })
-      grants.push(...milestones)
+      const grants = [...cap.grants, ...milestones]
       let running = profile?.coinBalance ?? 0
       for (const g of grants) {
         const dup = this.coinEvents.some(
@@ -2964,7 +2958,7 @@ export class InMemoryGamificationRepository implements GamificationRepository {
       coinBalance = (profile?.coinBalance ?? 0) + coinsAwarded
       const newLifetime = wallet.lifetime + coinsAwarded
       this.wallets.set(key, {
-        earnedToday: historicalWallet ? wallet.earnedToday : earnedTodayBase + cap.totalGranted,
+        earnedToday: historicalWallet ? wallet.earnedToday : earnedTodayBase + cap.counted,
         earnedDate: historicalWallet ? wallet.earnedDate : input.today,
         lifetime: newLifetime,
       })
@@ -3579,8 +3573,11 @@ export class InMemoryGamificationRepository implements GamificationRepository {
 
     const wallet = this.wallets.get(key) ?? { earnedToday: 0, earnedDate: null, lifetime: 0 }
     const earnedTodayBase = wallet.earnedDate === input.today ? wallet.earnedToday : 0
-    const cap = applyDailyCap([input.rewardCoins], earnedTodayBase, DAILY_COIN_CAP)
-    const coinsAwarded = cap.totalGranted
+    const coinsAwarded = applyDailyCap(
+      [{ sourceType: 'mission_reward', amount: input.rewardCoins }],
+      earnedTodayBase,
+      DAILY_COIN_CAP,
+    ).counted
     const coinBalance = balance + coinsAwarded
     const newLifetime = wallet.lifetime + coinsAwarded
     if (coinsAwarded > 0) {

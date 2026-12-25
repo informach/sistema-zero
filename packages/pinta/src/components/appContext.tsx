@@ -55,7 +55,8 @@ export interface PintaAppContextValue {
    */
   paletteLibrary: PaletteLibraryStore
   /** Abre o editor do asset (a tela troca por estado). */
-  openAsset(id: string): void
+  /** A promessa termina quando o editor abriu ou o aviso de que não deu apareceu. */
+  openAsset(id: string): void | Promise<void>
   openInitialAsset?(id: string): void
   applyDrawingToPlan?: ((signal: AbortSignal) => Promise<void>) | undefined
   /** Volta para a galeria. */
@@ -74,7 +75,7 @@ export interface PintaAppContextValue {
    * vez — voltar à galeria não reabre o editor.
    */
   takeInitialAssetId(): string | null
-  /** O endereço pedia um desenho que não está mais aqui (só a galeria do Explorador mostra). */
+  /** O endereço pedia um desenho que não está mais aqui (a galeria conta). */
   missingDrawing?: boolean
   forgetMissingDrawing?(): void
   /** Presente = modo AULA (um desenho só, sem galeria atrás). Ver `PintaLessonChrome`. */

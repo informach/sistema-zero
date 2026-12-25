@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { type JSX, useCallback, useEffect, useId, useRef } from 'react'
 import { COPY } from '../../core/copy'
 import {
@@ -349,17 +350,15 @@ function MapLayerDetails({
         </div>
       ) : null}
       {features.layerCollision && isTileLayer(layer) ? (
-        <label className="flex min-h-11 items-center gap-2 text-sm">
-          <input
-            type="checkbox"
-            checked={layer.collision === true}
-            onChange={() => {
-              if (!commit((m) => toggleMapLayerCollision(m, layer.id)))
-                showToast(COPY.layers.lockedWarning)
-            }}
-          />
+        <Caixinha
+          checked={layer.collision === true}
+          onChange={() => {
+            if (!commit((m) => toggleMapLayerCollision(m, layer.id)))
+              showToast(COPY.layers.lockedWarning)
+          }}
+        >
           {COPY.tiles.layerCollision}
-        </label>
+        </Caixinha>
       ) : null}
       {features.layerAdvanced ? (
         <>

@@ -7382,7 +7382,8 @@ estender o streak). Atividade ANTERIOR às migrations não tem marco retroativo
 - **Zappy Coins** (moeda, migration `0018`): enum `coin_source_type` + ledger `coin_events`
   (UNIQUE user+audience+source) + carteira em `gamification_profiles` (`coin_balance`,
   `coins_earned_today`/`coins_earned_date`, `lifetime_coins_earned`). Faucets ganham moeda
-  junto com o XP (aula/quiz/baú/studio) **com TETO DIÁRIO** (`DAILY_COIN_CAP` = 100, dia civil
+  junto com o XP (aula/quiz/studio) **com TETO DIÁRIO**, menos o baú do curso e o da trilha, que
+  entram inteiros e não gastam o teto (`contaNoTeto`, 25/12/2026) (`DAILY_COIN_CAP` = 100, dia civil
   SP; `applyDailyCap` em `domain/gamification/coins.ts`); **marcos de streak** dão bônus
   one-time EXEMPTO do teto (7→20, 30→50, 60→80, 180→150, 365→300, `sourceId streak:<dias>`).
   Gastos via `spendCoins` (`spend_cosmetic`/`spend_room`/`spend_streak_freeze`) com

@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { useId, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import type { ScenePathSettings } from '../../../scene/pathCommands'
@@ -86,27 +87,21 @@ export function ScenePathForm({
           />
         </label>
       ))}
-      <label className="flex min-h-11 items-center gap-2 text-sm">
-        <input
-          name="pathClosed"
-          type="checkbox"
-          checked={closed}
-          onChange={(event) => setClosed(event.target.checked)}
-          className="size-5 accent-mld-accent"
-        />
+      <Caixinha
+        name="pathClosed"
+        checked={closed}
+        onChange={(event) => setClosed(event.target.checked)}
+      >
         {COPY.scene.pathClosed}
-      </label>
-      <label className="flex min-h-11 items-center gap-2 text-sm">
-        <input
-          name="pathEndCaps"
-          type="checkbox"
-          checked={!closed && endCaps}
-          disabled={closed}
-          onChange={(event) => setEndCaps(event.target.checked)}
-          className="size-5 accent-mld-accent"
-        />
+      </Caixinha>
+      <Caixinha
+        name="pathEndCaps"
+        checked={!closed && endCaps}
+        disabled={closed}
+        onChange={(event) => setEndCaps(event.target.checked)}
+      >
         {COPY.scene.pathCaps}
-      </label>
+      </Caixinha>
       {valid && (
         <p aria-live="polite" className="text-xs text-mld-muted">
           {COPY.scene.curveDetailCost(pathTriangleCount(points, next))}

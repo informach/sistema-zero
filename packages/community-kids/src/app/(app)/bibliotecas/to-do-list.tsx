@@ -11,22 +11,21 @@ import {
   cataloguePageQuery,
   useCataloguePage,
 } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
+import { EsqueletoDeLinhas } from '@sistemazero/member-shell/components/estados/esqueletos-de-lista'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Button } from '@sistemazero/ui/button'
 import { ListTodo } from 'lucide-react'
 import Link from 'next/link'
 import { useCallback, useEffect, useState } from 'react'
 import {
-  FAISCA_ATIVIDADES_ABRINDO,
   FAISCA_ATIVIDADES_NAO_VIERAM,
   FAISCA_PARA_FAZER_VAZIO,
   FAISCA_PARA_FAZER_VAZIO_DETALHE,
-  FaiscaCarregandoPedaco,
   FaiscaPedacoNaoVeio,
   FaiscaVazio,
   FaiscaVerMais,
 } from '@/components/kids/faisca/faisca-estados'
-import { useFaixaDosEstados } from '@/components/kids/faixa/estados-da-faixa-kids'
+import { useFaixaVisual } from '@/components/kids/moldura/faixa'
 
 /** Para onde a sugestão leva: a tentativa aberta, ou a ficha da revisão vigente para começar. */
 export function suggestionHref(suggestion: LearnerActivitySuggestion): string {
@@ -65,7 +64,7 @@ export function ToDoList({ subjectKey }: { subjectKey: string }) {
 }
 const suggestionKey = (item: LearnerActivitySuggestion) => item.suggestionId
 function SubjectToDoList({ subjectKey }: { subjectKey: string }) {
-  const faisca = useFaixaDosEstados() === 'faisca'
+  const faisca = useFaixaVisual() === 'faisca'
   const [sessionChanged, setSessionChanged] = useState(false)
   const load = useCallback(async (cursor: ActivitySuggestionCursor | null, signal: AbortSignal) => {
     const response = await fetch(`/api/bibliotecas/para-fazer?${cataloguePageQuery(cursor)}`, {
@@ -100,8 +99,8 @@ function SubjectToDoList({ subjectKey }: { subjectKey: string }) {
       </h2>
       {sessionChanged ? (
         <p role="status">Abra esta página novamente para conferir as sugestões da sessão atual.</p>
-      ) : faisca && !catalog.page && !catalog.error ? (
-        <FaiscaCarregandoPedaco frase={FAISCA_ATIVIDADES_ABRINDO} />
+      ) : !catalog.page && !catalog.error ? (
+        <EsqueletoDeLinhas frase="Buscando o que é para fazer" quantas={2} />
       ) : faisca && !catalog.page ? (
         <FaiscaPedacoNaoVeio
           titulo={FAISCA_ATIVIDADES_NAO_VIERAM}
@@ -110,11 +109,7 @@ function SubjectToDoList({ subjectKey }: { subjectKey: string }) {
         />
       ) : faisca && catalog.page?.items.length === 0 && !catalog.page.hasMore ? (
         <FaiscaVazio frase={FAISCA_PARA_FAZER_VAZIO} detalhe={FAISCA_PARA_FAZER_VAZIO_DETALHE} />
-      ) : faisca && catalog.page?.items.length === 0 ? null : !catalog.page && !catalog.error ? (
-        <p role="status" aria-busy="true" className="text-sm">
-          Conferindo o que sugeriram para você...
-        </p>
-      ) : !catalog.page && catalog.error ? (
+      ) : faisca && catalog.page?.items.length === 0 ? null : !catalog.page && catalog.error ? (
         <p role="status" className="text-sm">
           Não deu para ver as sugestões agora. Tente de novo mais tarde.
         </p>

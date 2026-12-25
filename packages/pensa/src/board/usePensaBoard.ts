@@ -12,6 +12,9 @@ import {
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { PensaApiError, type PensaTransport } from '../core/types'
 
+/** Voltou do quadro e a lista não veio de novo: a que está na tela continua valendo. */
+export const LISTA_PARADA = 'Não foi possível atualizar a lista.'
+
 /** One mounted identity, one serialized save. Failed attempts retain their exact request ID. */
 export function usePensaBoard(
   transport: PensaTransport,
@@ -42,9 +45,9 @@ export function usePensaBoard(
   const [busy, setBusy] = useState(false),
     [loading, setLoading] = useState(true),
     [error, setError] = useState<string | null>(null)
-  // O endereço pedia um quadro que não existe mais (só a galeria do Explorador mostra).
   /** A lista já veio pelo menos uma vez. */
   const [listed, setListed] = useState(false)
+  /** O endereço pedia um quadro que não existe mais. */
   const [missing, setMissing] = useState(false)
   const [conflict, setConflict] = useState<PensaBoardView | null>(null)
   const pending = useRef<{ id: string; input: PensaBoardSave; covered?: boolean } | null>(null),
@@ -207,8 +210,8 @@ export function usePensaBoard(
     setRedo([])
   }
   /**
-   * Uma ideia nova que só abre depois de guardada (a galeria do Explorador mostra a espera e o
-   * que fazer quando não deu). `false` = não foi criada, e nada mudou na tela.
+   * Uma ideia nova que só abre depois de guardada (a galeria mostra a espera e o que fazer quando
+   * não deu). `false` = não foi criada, e nada mudou na tela.
    */
   async function createSaved(document: PensaBoardDocument): Promise<boolean> {
     if (singleBoard || readOnly || dirty || lock.current) return false
@@ -244,7 +247,7 @@ export function usePensaBoard(
     setUndo([])
     setRedo([])
     setError(null)
-    void refresh().catch(() => setError('Não foi possível atualizar a lista.'))
+    void refresh().catch(() => setError(LISTA_PARADA))
   }
   function travel(direction: 'undo' | 'redo') {
     if (!board || readOnly || lock.current || pending.current || conflict) return

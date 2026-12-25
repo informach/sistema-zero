@@ -41,6 +41,7 @@ import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import { useLessonPlayer } from '../lesson-player-context'
 import { EXPANDED_EXIT_ATTR, EXPANDED_EXIT_EDITOR, LessonVideoToggle } from '../lesson-video-float'
 import { SectionProjectCheck } from '../studio/section-project-check'
+import { DeNovo } from './de-novo'
 import { LiveAssistanceCursor } from './live-assistance-cursor'
 import { useLiveProRuntime } from './use-live-pro-runtime'
 import { useLiveStudioRuntime } from './use-live-studio-runtime'
@@ -1285,9 +1286,7 @@ function WorkspaceEditor({
           className="flex flex-wrap items-center gap-2 rounded-xl border p-3 text-sm"
         >
           <span>{pythonRuntime.error}</span>
-          <Button variant="outline" onClick={pythonRuntime.retry}>
-            Tentar novamente
-          </Button>
+          <DeNovo onClick={pythonRuntime.retry} />
         </div>
       ) : null}
       <div className="flex flex-wrap items-center gap-2 rounded-2xl border bg-card p-2.5">

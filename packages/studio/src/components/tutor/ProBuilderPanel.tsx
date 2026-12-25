@@ -12,6 +12,7 @@ import { studioProBuildEnvelopeIssue } from '@sistemazero/core/studio/pro-runtim
 import { prepareStudioPythonProExecution } from '@sistemazero/core/studio/python-pro-execution'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { lazy, Suspense, useEffect, useId, useRef, useState } from 'react'
+import { Abrindo } from '#ui'
 import {
   boundedProAssistanceSummary,
   digestProAssistance,
@@ -1009,7 +1010,7 @@ export default function ProBuilderPanel({
                     {showDiff ? 'Fechar diferenças destacadas' : 'Destacar diferenças'}
                   </button>
                   {showDiff && (
-                    <Suspense fallback={<p role="status">Carregando comparação…</p>}>
+                    <Suspense fallback={<Abrindo>Carregando comparação…</Abrindo>}>
                       <RevisionDiff
                         path={selected.path}
                         before={job.beforeFiles[selected.path] ?? ''}

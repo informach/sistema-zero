@@ -122,6 +122,7 @@
     "./character-face": "./src/character-face/index.ts",
     "./cena-art": "./src/cena-art/index.ts",
     "./cena-art/defaults": "./src/cena-art/defaults.ts",
+    "./cena-art/drawers": "./src/cena-art/drawers.ts",
     "./cena-art/icons": "./src/cena-art/icons.ts",
     "./live": "./src/live/index.ts",
     ".": "./src/index.ts",

@@ -115,7 +115,7 @@ export function ProfilesNotIncluded() {
         title="Nenhum perfil liberado ainda"
         actions={
           // O CTA é a ação principal e o rótulo é longo: fica sozinho em largura total (padrão
-          // do `KidsLockedProduct`). Dividir a linha com os secundários espremia a pílula.
+          // das telas de recado). Dividir a linha com os secundários espremia a pílula.
           <div className="flex w-full flex-col items-stretch gap-3">
             <a
               href={comunidadeContinuarUrl('perfis-nao-incluidos')}

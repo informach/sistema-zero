@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import {
@@ -149,29 +150,24 @@ export function SceneSkinWeightEditor({
           {joints.map((joint) => {
             const checked = rows.some((row) => row.jointId === joint.id)
             return (
-              <label
+              <Caixinha
                 key={joint.id}
-                className="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm"
+                name="weight-joints"
+                value={joint.id}
+                checked={checked}
+                disabled={!checked && rows.length >= SCENE_SKIN_LIMITS.influences}
+                onChange={() =>
+                  change(
+                    checked
+                      ? rows.filter((row) => row.jointId !== joint.id)
+                      : rows.length < SCENE_SKIN_LIMITS.influences
+                        ? [...rows, sceneSkinWeightDraftRow(joint.id, rows.length ? 0 : 1)]
+                        : rows,
+                  )
+                }
               >
-                <input
-                  type="checkbox"
-                  name="weight-joints"
-                  value={joint.id}
-                  checked={checked}
-                  disabled={!checked && rows.length >= SCENE_SKIN_LIMITS.influences}
-                  onChange={() =>
-                    change(
-                      checked
-                        ? rows.filter((row) => row.jointId !== joint.id)
-                        : rows.length < SCENE_SKIN_LIMITS.influences
-                          ? [...rows, sceneSkinWeightDraftRow(joint.id, rows.length ? 0 : 1)]
-                          : rows,
-                    )
-                  }
-                  className="size-5 shrink-0 accent-mld-accent"
-                />
                 <span className="break-words">{joint.name}</span>
-              </label>
+              </Caixinha>
             )
           })}
         </div>
@@ -237,21 +233,18 @@ export function SceneSkinWeightEditor({
           </h4>
           <p className="text-sm">{copy.impact(vertexIds.length)}</p>
           {original.mixed && (
-            <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
-              <input
-                name="accept-mixed-weights"
-                type="checkbox"
-                checked={review.accepted}
-                className="size-5 shrink-0 accent-mld-accent"
-                onChange={(event) => {
-                  if (pending.current !== review) return
-                  const next = { ...review, accepted: event.target.checked }
-                  pending.current = next
-                  setReview(next)
-                }}
-              />
+            <Caixinha
+              name="accept-mixed-weights"
+              checked={review.accepted}
+              onChange={(event) => {
+                if (pending.current !== review) return
+                const next = { ...review, accepted: event.target.checked }
+                pending.current = next
+                setReview(next)
+              }}
+            >
               {copy.acceptMixed}
-            </label>
+            </Caixinha>
           )}
           <p className="text-xs text-mld-muted">{copy.undo}</p>
           <Button

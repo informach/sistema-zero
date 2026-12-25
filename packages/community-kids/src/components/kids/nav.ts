@@ -2,6 +2,7 @@ import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { MyWallsView } from '@sistemazero/core/institutions'
 import type { CreativeToolId } from '@sistemazero/core/journey'
 import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
+import type { CorDeFuncao } from '@sistemazero/ui/kids'
 import {
   Blocks,
   Box,
@@ -10,6 +11,8 @@ import {
   CircleHelp,
   CircleUserRound,
   Home,
+  Image,
+  Layers,
   Lightbulb,
   ListChecks,
   LogOut,
@@ -29,6 +32,8 @@ export interface NavChild {
   href: string
   label: string
   icon: LucideIcon
+  /** A cor do quadrado na gaveta do celular. Sem ela, a cor da parte. */
+  cor?: CorDeFuncao
   /**
    * Ferramenta de criação que este link abre. O menu só a oferece quando a criança
    * PODE abrir (posse + capacidades da política), pela mesma régua da página de destino
@@ -42,6 +47,8 @@ export interface NavItem {
   label: string
   mobileLabel?: string
   icon: LucideIcon
+  /** A cor do quadrado, a mesma da parte em toda a plataforma. */
+  cor?: CorDeFuncao
   /**
    * Os destinos da parte. Com filhos, o item do menu ABRE a lista em vez de navegar
    * (a página-hub vira o primeiro filho) — foi o pedido das crianças, que faziam
@@ -54,101 +61,85 @@ export interface NavItem {
    * acender "Comunidade" junto deixaria duas coisas azuis ao mesmo tempo.
    */
   inner?: string[]
-  /** O texto da setinha que volta para esta parte, em 2ª pessoa. */
-  backLabel: string
-  desktopOnly?: boolean
+  /** O texto do Voltar, quando ele não é o de `voltarPara` (o menu do tablet da escola). */
+  backLabel?: string
 }
 
 /** Stable destinations across desktop and mobile, regardless of earned tools. */
 export const NAV_ITEMS: NavItem[] = [
-  { href: '/', label: 'Início', icon: Home, backLabel: 'Voltar ao início' },
+  { href: '/', label: 'Início', icon: Home, cor: 'azul' },
   // Aprender reúne as trilhas, seus cursos e as atividades. O endereço das trilhas é preservado.
-  { href: '/trilhas', label: 'Aprender', icon: Route, backLabel: 'Voltar para Aprender' },
+  {
+    href: '/trilhas',
+    label: 'Aprender',
+    icon: Route,
+    cor: 'verde',
+  },
   // As Oficinas ao vivo vêm logo depois de Cursos (a regra da frente das Oficinas).
   {
     href: '/oficinas',
     label: 'Oficinas',
     icon: CalendarDays,
-    backLabel: 'Voltar às oficinas',
-    desktopOnly: true,
+    cor: 'teal',
   },
   {
     href: '/arquipelago',
     label: 'Arquipélago',
     mobileLabel: 'Jogo',
     icon: TreePalm,
-    backLabel: 'Voltar ao Arquipélago',
+    cor: 'teal',
   },
   {
     href: '/criar',
     label: 'Criar',
     icon: Sparkles,
+    cor: 'roxo',
     children: [
-      { href: '/criar', label: 'Minhas criações', icon: Sparkles },
+      { href: '/criar', label: 'Minhas criações', icon: Layers, cor: 'azul' },
       { href: '/estudio', label: 'Estúdio', icon: Blocks, tool: 'estudio-completo' },
       { href: '/pinta', label: 'Pinta', icon: Palette, tool: 'pinta' },
       { href: '/pensa', label: 'Pensa', icon: Lightbulb, tool: 'pensa' },
       { href: '/molda', label: 'Molda', icon: Box, tool: 'molda' },
     ],
-    backLabel: 'Voltar para Criar',
   },
   {
     href: '/comunidade',
     label: 'Comunidade',
-    icon: MessagesSquare,
+    icon: Users,
+    cor: 'rosa',
     children: [
       { href: '/comunidade', label: 'Nossa turma', icon: Users },
-      { href: '/mural-dos-criadores', label: 'Mural dos Criadores', icon: Sparkles },
+      { href: '/mural-dos-criadores', label: 'Mural dos Criadores', icon: Image },
       { href: '/clube-dos-criadores', label: 'Clube dos Criadores', icon: MessagesSquare },
     ],
     // O perfil de OUTRA criança (`/crianca/<id>`) chega do Mural, do Clube e do Ranking.
     // Os Recados ficam fora dos filhos de propósito: já têm o sino no rodapé do menu.
     inner: ['/recados', '/crianca'],
-    backLabel: 'Voltar à Comunidade',
   },
-  // Trilhas por faixa (U1, prancha GK-Ranking): o Ranking virou item do menu, entre Comunidade e Meu
-  // espaço. Some quando o ranking está desligado para a criança (`visibleNavItems`).
-  { href: '/ranking', label: 'Ranking', icon: ChartColumn, backLabel: 'Voltar ao ranking' },
+  // Fora do menu: chega-se por Meu espaço. Está aqui pela setinha de voltar.
+  {
+    href: '/ranking',
+    label: 'Ranking',
+    icon: ChartColumn,
+    cor: 'amarelo',
+  },
   {
     href: '/perfil',
     label: 'Meu espaço',
     icon: CircleUserRound,
+    cor: 'laranja',
     children: [
       { href: '/perfil', label: 'Meu perfil', icon: UserRound },
-      { href: '/meu-avatar', label: 'Meu avatar', icon: CircleUserRound },
+      { href: '/meu-avatar', label: 'Meu personagem', icon: Sparkles },
       { href: '/quarto', label: 'Meu quarto', icon: Home },
     ],
-    backLabel: 'Voltar ao Meu espaço',
   },
 ]
-
-export const MOBILE_NAV_ITEMS = NAV_ITEMS.filter((item) => !item.desktopOnly)
-
-/**
- * As entradas que dependem de quem está na sessão: o serviço do jogo decide o Arquipélago, e o
- * Ranking some quando o ranking está desligado para a criança (a escolha dos pais, o padrão da
- * faixa ou fora do acesso da conta; ver `rankingShownFor`).
- */
-export function visibleNavItems(
-  items: NavItem[],
-  {
-    arquipelagoLiberado,
-    rankingShown,
-    walls,
-  }: { arquipelagoLiberado: boolean; rankingShown: boolean; walls?: NavWalls | null },
-): NavItem[] {
-  return items.filter(
-    (item) =>
-      (item.href !== '/arquipelago' || arquipelagoLiberado) &&
-      (item.href !== '/ranking' || rankingShown) &&
-      (item.href !== CREATORS_WALL_HREF || !walls?.hideCreators),
-  )
-}
 
 /**
  * O "Como fazer" (a biblioteca de ajuda, 26/09/2026) fica FORA de `NAV_ITEMS` de propósito:
  * decisão da dona, ele não é uma sexta seção nem uma sexta aba. Mora no rodapé do menu do
- * computador e como ícone na barra de cima do celular (`HelpShortcut`). Está aqui, ao lado
+ * computador e como quadrado na barra de cima do celular (`AtalhoDaAjuda`). Está aqui, ao lado
  * do mapa, porque a setinha de voltar das páginas dele (`backToSection`) deriva deste
  * registro, e não de uma lista à parte.
  */
@@ -156,7 +147,7 @@ export const HELP_NAV: NavItem = {
   href: '/como-fazer',
   label: 'Como fazer',
   icon: CircleHelp,
-  backLabel: 'Voltar ao Como fazer',
+  cor: 'amarelo',
 }
 
 /**
@@ -235,11 +226,32 @@ export function navSectionOf(pathname: string): NavItem | null {
 }
 
 /**
- * Qual grupo fica aberto: o que a criança escolheu, ou (o normal) o da PÁGINA em que ela
- * está. É o que faz o Pinta ficar a um clique de quem está no Estúdio.
+ * Qual grupo fica aberto: o que a criança escolheu nesta página (`null`, se ela fechou o grupo), ou
+ * o da PÁGINA em que ela está. É o que faz o Pinta ficar a um clique de quem está no Estúdio.
  */
-export function openGroupFor(pathname: string, escolhido: string | null): string | null {
-  return escolhido ?? navSectionOf(pathname)?.href ?? null
+export function openGroupFor(pathname: string, escolhido?: string | null): string | null {
+  return escolhido === undefined ? (navSectionOf(pathname)?.href ?? null) : escolhido
+}
+
+/** Os lugares para onde um Voltar leva, com o nome que vem depois de "Voltar para". */
+const NA_VOLTA: Readonly<Record<string, string>> = {
+  '/': 'o Início',
+  '/trilhas': 'Aprender',
+  '/oficinas': 'Oficinas',
+  '/arquipelago': 'o Arquipélago',
+  '/criar': 'Criar',
+  '/comunidade': 'Comunidade',
+  [CREATORS_WALL_HREF]: 'o Mural',
+  '/clube-dos-criadores': 'o Clube',
+  '/ranking': 'Ranking e liga',
+  '/perfil': 'Meu espaço',
+  '/recados': 'Recados',
+  '/como-fazer': 'Como fazer',
+}
+
+/** O Voltar de uma página: o endereço e a frase, igual em toda a plataforma. */
+export function voltarPara(href: string, nome = NA_VOLTA[href]): { href: string; label: string } {
+  return { href, label: nome ? `Voltar para ${nome}` : 'Voltar' }
 }
 
 /**
@@ -257,7 +269,7 @@ export function backToSection(pathname: string): { href: string; label: string }
     const inside =
       isNavActive(pathname, item.href, navMatch(item)) ||
       (item.inner ?? []).some((prefix) => underPrefix(pathname, prefix))
-    if (inside) return { href: item.href, label: item.backLabel }
+    if (inside) return voltarPara(item.href)
   }
   return null
 }
@@ -340,8 +352,11 @@ export function schoolTabletNavActive(pathname: string, href: string): boolean {
   )
 }
 
-/** Menu por apresentação; a autorização do destino continua sendo conferida no serviço. */
-export function platformNavItems(band: AgeBand | null): NavItem[] {
+/**
+ * O menu da faixa: os mesmos lugares no menu do lado, na barra e na gaveta do celular. A autorização
+ * do destino continua sendo conferida no serviço.
+ */
+export function platformNavItems(band: AgeBand | null, walls: NavWalls | null = null): NavItem[] {
   const presentation = kidsPlatformPresentation(band)
   const order = [
     '/',
@@ -354,14 +369,29 @@ export function platformNavItems(band: AgeBand | null): NavItem[] {
   return order.flatMap<NavItem>((href) => {
     const item = NAV_ITEMS.find((entry) => entry.href === href)
     if (!item) return []
-    if (href === '/comunidade' && band === 'explorador')
-      return [{ ...item, href: '/mural-dos-criadores', label: 'Mural', children: undefined }]
-    return [
-      {
-        ...item,
-        desktopOnly: false,
-        children: presentation.directNavigation ? undefined : item.children,
-      },
-    ]
+    if (href === '/comunidade' && presentation.directNavigation)
+      return walls?.hideCreators
+        ? []
+        : [
+            {
+              ...item,
+              href: CREATORS_WALL_HREF,
+              label: presentation.communityLabel,
+              icon: Image,
+              children: undefined,
+            },
+          ]
+    return [{ ...item, children: presentation.directNavigation ? undefined : item.children }]
+  })
+}
+
+/** A barra do celular não tem espaço para as Oficinas: elas entram no grupo da Comunidade. */
+export function barraNavItems(items: NavItem[]): NavItem[] {
+  const oficinas = items.find((item) => item.href === '/oficinas')
+  return items.flatMap((item) => {
+    if (item === oficinas) return []
+    if (!oficinas || item.href !== '/comunidade') return [item]
+    const { href, label, icon, cor } = oficinas
+    return [{ ...item, children: [...(item.children ?? []), { href, label, icon, cor }] }]
   })
 }

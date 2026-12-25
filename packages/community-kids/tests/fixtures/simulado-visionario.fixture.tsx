@@ -1,5 +1,5 @@
 import { afterEach, expect, mock, test } from 'bun:test'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, screen } from '@testing-library/react'
 import { forwardRef, type ReactNode } from 'react'
 import {
   simuladoDoVisionarioDeTeste,
@@ -12,6 +12,7 @@ import { PLAYER_IDS } from './activity-player-view'
 // plano pela rota do BFF: o plano do dia e o que o adulto vê) e a ficha mostra os cartões.
 const pushes: string[] = []
 mock.module('next/navigation', () => ({
+  usePathname: () => '/bibliotecas',
   useRouter: () => ({ push: (url: string) => pushes.push(url), refresh() {} }),
 }))
 mock.module('next/link', () => ({
@@ -40,6 +41,8 @@ mock.module('@sistemazero/studio/player', () => ({
 mock.module('@sistemazero/studio/project-validation', () => ({
   sanitizeProjectForHost: (project: unknown) => project,
 }))
+const { renderNaFaixa } = await import('../support/plataforma')
+const render = renderNaFaixa('visionario')
 const { AttemptPlayer } = await import(
   '../../src/app/(app)/bibliotecas/tentativa/[attemptId]/attempt-player'
 )

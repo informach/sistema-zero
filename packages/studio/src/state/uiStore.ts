@@ -123,6 +123,10 @@ interface UIStore {
   cenaRodadas: number
   /** As Versões do Explorador abertas (a barra de cima abre; o lembrete do palco também). */
   versoesAbertas: boolean
+  /** O painel "Mais opções" da barra do design system está aberto, no lugar do jogo. */
+  maisOpcoes: boolean
+  /** A janela de Compartilhar aberta: pela barra ou, na aula, depois de enviar o projeto. */
+  compartilhando: boolean
   /**
    * Alguém de fora pediu para trazer arte de uma biblioteca (o + do palco da Cena Viva: o Pinta
    * no palco 2D, o Molda no 3D): a janela dos materiais abre o diálogo dela e limpa o pedido.
@@ -185,6 +189,8 @@ export function createUIStore(): StoreApi<UIStore> {
     cenaStageEditorOpen: false,
     cenaRodadas: 0,
     versoesAbertas: false,
+    maisOpcoes: false,
+    compartilhando: false,
     libraryImportPending: null,
     speechRecorder: null,
     consoleVisibilityOverride: null,

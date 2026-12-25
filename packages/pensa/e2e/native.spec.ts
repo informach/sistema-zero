@@ -49,7 +49,7 @@ test('API e PostgreSQL preservam aceite, execução, conclusão e reabertura pel
   expect(blocked.status()).toBe(409)
   await page.getByRole('button', { name: 'Continuar no Estúdio', exact: true }).click()
   await expect(
-    page.getByRole('complementary', { name: 'Missão do Pensa', exact: true }),
+    page.getByRole('complementary', { name: 'Missão do plano', exact: true }),
   ).toBeVisible()
   await page
     .getByRole('button', { name: 'Guardar jogo com a extensão recomendada', exact: true })

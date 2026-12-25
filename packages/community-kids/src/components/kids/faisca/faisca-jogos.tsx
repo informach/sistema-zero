@@ -17,7 +17,6 @@ import {
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 import { libraryItemsPageQuery } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import {
-  FAISCA_OUVIR_BARRA,
   FaiscaAdultDrawer,
   FaiscaGameBar,
   type FaiscaGameChrome,
@@ -857,7 +856,7 @@ export function FaiscaJogoFim({
               {proxima.feitas} de {proxima.total}
             </span>
           ) : null}
-          <ZappyOuvirButton textos={[fala]} className={FAISCA_OUVIR_BARRA} />
+          <ZappyOuvirButton textos={[fala]} />
         </div>
         <div
           className="mt-2 flex items-end gap-2 sm:gap-4"

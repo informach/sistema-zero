@@ -123,11 +123,12 @@ test('Desenhar começa uma obra vazia sem exigir nome, tema ou escolha técnica 
     />,
   )
   await waitFor(() =>
-    expect(screen.queryByRole('button', { name: 'Desenhar' }) !== null).toBe(true),
+    expect(screen.queryByRole('button', { name: /^Desenhar/ }) !== null).toBe(true),
   )
-  fireEvent.click(screen.getByRole('button', { name: 'Desenhar' }))
+  fireEvent.click(screen.getByRole('button', { name: /^Desenhar/ }))
   // A pergunta da Faísca (17/12/2026): personagem ou cenário, com figura e palavra.
-  fireEvent.click(screen.getByRole('button', { name: COPY.faisca.drawScene }))
+  fireEvent.click(await screen.findByRole('button', { name: /^Cenário/ }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Começar' }))
   // O desenho vetorial da Faísca abre no editor da faixa (o trilho "Instrumentos").
   await waitFor(() =>
     expect(screen.queryByRole('navigation', { name: COPY.faisca.tools }) !== null).toBe(true),

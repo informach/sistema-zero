@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 
 // O carregamento nativo antecipava as 48 peças mesmo dentro da bandeja com
 // rolagem. Observe o recorte visível, mantendo o espaço e o nome de cada peça.
-export function RoomShopThumbnail({ src, className }: { src: string; className: string }) {
+export function RoomShopThumbnail({ src, className }: { src: string; className?: string }) {
   const ref = useRef<HTMLImageElement>(null)
   const [visible, setVisible] = useState(false)
   useEffect(() => {

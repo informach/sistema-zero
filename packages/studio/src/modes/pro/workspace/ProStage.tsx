@@ -1,3 +1,5 @@
+import { BotaoDeDesenho, Desenho, type Icone } from '@sistemazero/ui/kids'
+import { AppWindow, CodeXml, Columns2, RefreshCw } from 'lucide-react'
 import { type JSX, type ReactNode, useRef } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import {
@@ -11,10 +13,15 @@ import {
   IconWindow,
 } from '#ui'
 import type { ProLayoutTier } from '../../../components/layout/layoutBreakpoints'
+import { RodarEParar } from '../../../components/layout/topbar/RodarEParar'
+import { CabecalhoDoJogo } from '../../../components/preview/CabecalhoDoJogo'
 import { STAGE_PILL as PILL } from '../../../components/preview/stagePill'
+import { useLadoDoJogo } from '../../../components/preview/useLadoDoJogo'
+import { useFullscreen } from '../../../hooks/useFullscreen'
 import { useMeasuredWidth } from '../../../hooks/useMeasuredWidth'
 import { proRunLabelKey, useProRun, useProRunApi } from '../../../state/proRun'
 import { useT } from '../../../studio/i18n'
+import { useTelaDoKids } from '../../../studio/useTelaDoKids'
 import type { ProWorkspacePreferences } from './model'
 
 export type ProStageSubject = 'game' | 'program'
@@ -63,12 +70,54 @@ export function ProStage({
   const width = useMeasuredWidth(card)
   const compact = tier !== 'wide' || (width > 0 && width < 640)
   const stageOnly = subject === 'game' ? 'pro.layout.game' : 'pro.layout.program'
-  const segment: { id: Layout; key: string; Icon: typeof IconColumns }[] = [
-    { id: 'split', key: 'pro.layout.split', Icon: IconColumns },
-    { id: 'code', key: 'pro.layout.code', Icon: IconCode },
-    { id: 'game', key: stageOnly, Icon: IconWindow },
+  const segment: { id: Layout; key: string; Icon: typeof IconColumns; icone: Icone }[] = [
+    { id: 'split', key: 'pro.layout.split', Icon: IconColumns, icone: Columns2 },
+    { id: 'code', key: 'pro.layout.code', Icon: IconCode, icone: CodeXml },
+    { id: 'game', key: stageOnly, Icon: IconWindow, icone: AppWindow },
   ]
   const pill = phase ? PILL[phase] : null
+  const kids = useTelaDoKids()
+  const tela = useFullscreen(card)
+  const alternarTela = () => void tela.toggle().catch(() => undefined)
+  const { coberto } = useLadoDoJogo(card, width, kids)
+  const atualizar = () => api.getState().actions?.reload?.()
+  if (kids)
+    return (
+      <div
+        ref={card}
+        inert={coberto || undefined}
+        className="sz-pro-stage sz-jogo flex h-full min-h-0 flex-col"
+      >
+        <CabecalhoDoJogo subject={subject} mudou={stale} cheia={tela.active} onCheia={alternarTela}>
+          {phone ? null : (
+            <fieldset className="sz-modos kz-abas sz-arrumar">
+              <legend className="sr-only">{t('pro.layout.label')}</legend>
+              {segment.map(({ id, key, icone }) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={layout === id}
+                  aria-label={t(key)}
+                  title={t(key)}
+                  onClick={() => onArrange(id)}
+                >
+                  <Desenho icone={icone} />
+                </button>
+              ))}
+            </fieldset>
+          )}
+          {canReload ? (
+            <BotaoDeDesenho menor icone={RefreshCw} rotulo={t('run.reload')} onClick={atualizar} />
+          ) : null}
+        </CabecalhoDoJogo>
+        <div className="sz-jogo__quadro relative min-h-0 flex-1">{children}</div>
+        {phone ? (
+          <div className="sz-jogo__pe">
+            <RodarEParar alvo={liveTargets} />
+          </div>
+        ) : null}
+      </div>
+    )
   return (
     <div ref={card} className="sz-pro-stage flex h-full min-h-0 flex-col bg-sz-bg">
       <header className="sz-pro-stage__head">
@@ -109,7 +158,7 @@ export function ProStage({
             className="sz-pro-btn sz-pro-btn--sm sz-pro-btn--icon"
             aria-label={t('run.reload')}
             title={t('run.reload')}
-            onClick={() => api.getState().actions?.reload?.()}
+            onClick={atualizar}
           >
             <IconRefresh />
           </button>
@@ -119,7 +168,7 @@ export function ProStage({
           className="sz-pro-btn sz-pro-btn--sm sz-pro-btn--icon"
           aria-label={t('run.fullscreen')}
           title={t('run.fullscreen')}
-          onClick={() => void card.current?.requestFullscreen?.().catch(() => undefined)}
+          onClick={alternarTela}
         >
           <IconMaximize />
         </button>

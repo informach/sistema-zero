@@ -8,6 +8,7 @@
  * cada tecla criaria uma entrada de desfazer por letra. Esc devolve o valor de
  * antes. Tipo do valor e "sim ou não" gravam na hora.
  */
+import { Caixinha } from '@sistemazero/ui/kids'
 import type { JSX, KeyboardEvent } from 'react'
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { COPY } from '../../core/copy'
@@ -162,15 +163,12 @@ function ObjectDetails({
           )}
         </LabeledField>
         {detailed || object.collision ? (
-          <label className="flex min-h-11 items-center gap-2 text-sm text-pin-text">
-            <input
-              type="checkbox"
-              className="size-5 accent-pin-accent"
-              checked={object.collision === true}
-              onChange={(event) => onUpdate({ collision: event.target.checked ? true : undefined })}
-            />
+          <Caixinha
+            checked={object.collision === true}
+            onChange={(event) => onUpdate({ collision: event.target.checked ? true : undefined })}
+          >
             {COPY.tiles.objectCollision}
-          </label>
+          </Caixinha>
         ) : null}
         {detailed ? (
           <>
@@ -280,15 +278,13 @@ function ObjectDetails({
         {object.art || object.setId ? (
           <div className="flex gap-2">
             {(['flipX', 'flipY'] as const).map((key, i) => (
-              <label key={key} className="flex min-h-11 items-center gap-2 text-xs">
-                <input
-                  type="checkbox"
-                  className="size-5"
-                  checked={object[key] === true}
-                  onChange={(e) => onUpdate({ [key]: e.target.checked ? true : undefined })}
-                />
+              <Caixinha
+                key={key}
+                checked={object[key] === true}
+                onChange={(e) => onUpdate({ [key]: e.target.checked ? true : undefined })}
+              >
                 {i ? COPY.scene.virarParaCima : COPY.scene.virarDeLado}
-              </label>
+              </Caixinha>
             ))}
           </div>
         ) : null}
@@ -413,16 +409,14 @@ export function PropertyRow({
           ))}
         </select>
         {kind === 'boolean' ? (
-          <label className="flex min-h-11 flex-1 items-center gap-2 text-sm font-bold">
-            <input
-              type="checkbox"
-              aria-label={`${COPY.tiles.propertyValue}: ${propertyKey}`}
-              className="size-5"
-              checked={value === true}
-              onChange={(event) => onChange(event.target.checked)}
-            />
+          <Caixinha
+            className="flex-1"
+            aria-label={`${COPY.tiles.propertyValue}: ${propertyKey}`}
+            checked={value === true}
+            onChange={(event) => onChange(event.target.checked)}
+          >
             {COPY.tiles.propertyYes}
-          </label>
+          </Caixinha>
         ) : (
           <CommitInput
             aria-label={`${COPY.tiles.propertyValue}: ${propertyKey}`}

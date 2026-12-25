@@ -304,7 +304,7 @@ function StudioProEditorSession({
         </p>
         <div className="flex gap-2">
           <Button variant="outline" size="sm" onClick={() => setLoadAttempt((value) => value + 1)}>
-            Tentar novamente
+            Tentar de novo
           </Button>
           <Button variant="ghost" size="sm" onClick={onExit}>
             Voltar

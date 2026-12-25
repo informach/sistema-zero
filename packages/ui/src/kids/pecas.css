@@ -1,0 +1,6922 @@
+/*
+ * AS PEÇAS DA PLATAFORMA KIDS (design system "Sistema Zero Kids", aprovado em 24/12/2026).
+ *
+ * Uma peça para cada função, com o nome da ficha do design system. A mesma peça serve às sete
+ * faixas: quem muda o tamanho é a régua (`regua.css`, `--fx-*`, lida do `data-band`). Aqui não
+ * entra medida de faixa nem cor escrita à mão: só a régua, a paleta (`--sz-*`) e as cores com
+ * função (`--kz-*`). O que a ficha diz que muda de forma por faixa está em `[data-band]`, no fim
+ * de cada peça.
+ *
+ * Tudo em `@layer components`: a utilitária de quem chama só posiciona a peça na tela.
+ */
+@layer components {
+  /* ── Letra ── */
+  .kz-titulo,
+  .kz-secao,
+  .kz-nome {
+    margin: 0;
+    font-family: var(--font-display, "Baloo 2", "Trebuchet MS", sans-serif);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    overflow-wrap: break-word;
+  }
+  .kz-titulo {
+    font-size: var(--fx-titulo);
+  }
+  .kz-secao {
+    font-size: var(--fx-secao);
+  }
+  .kz-nome {
+    font-size: var(--fx-cartao);
+  }
+  .kz-texto {
+    margin: 0;
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    line-height: 1.35;
+  }
+  .kz-apoio {
+    margin: 0;
+    color: var(--sz-ink-muted);
+    font-weight: 800;
+    font-size: var(--fx-apoio);
+    line-height: 1.35;
+  }
+  .kz-linha {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-icone) * 0.6);
+  }
+  .kz-solto {
+    margin-inline-start: auto;
+  }
+  @media (width < 40rem) {
+    .kz-linha:has(> .kz-secao ~ .kz-solto) {
+      flex-wrap: wrap;
+    }
+  }
+  .kz-so-leitor {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* ── A folha branca: o mesmo contorno e o mesmo degrau em tudo o que é branco ── */
+  .kz-carta,
+  .kz-botao.kz-botao--branco,
+  .kz-quadrado,
+  .kz-ouvir,
+  .kz-balao__caixa,
+  .kz-abas {
+    background: var(--sz-card);
+    box-shadow:
+      0 0 0 var(--fx-contorno) var(--sz-line),
+      0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+  }
+
+  /* ── Botão ── */
+  .kz-botao {
+    --kz-cor: var(--sz-card);
+    --kz-degrau: var(--sz-card-step);
+    --kz-tinta: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--fx-icone) * 0.42);
+    min-width: 0;
+    max-width: 100%;
+    min-height: var(--fx-toque);
+    padding: 0.35em calc(var(--fx-toque) * 0.4);
+    border: 0;
+    border-radius: var(--fx-raio);
+    background: var(--kz-cor);
+    box-shadow: 0 var(--fx-relevo) 0 var(--kz-degrau);
+    color: var(--kz-tinta);
+    font-family: inherit;
+    font-weight: 900;
+    font-size: var(--fx-letra);
+    line-height: 1.1;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      translate 0.1s ease,
+      box-shadow 0.1s ease,
+      filter 0.1s ease;
+  }
+  .kz-botao .kz-contagem {
+    margin-inline-start: 0.35em;
+    vertical-align: middle;
+  }
+  .kz-botao > svg {
+    width: var(--fx-icone);
+    height: var(--fx-icone);
+    flex: none;
+  }
+  .kz-botao--seguir {
+    --kz-cor: var(--kz-amarelo);
+    --kz-degrau: var(--kz-amarelo-degrau);
+    --kz-tinta: var(--sz-ink);
+  }
+  .kz-botao--terminar {
+    --kz-cor: var(--kz-verde);
+    --kz-degrau: var(--kz-verde-degrau);
+  }
+  .kz-botao--denovo,
+  .kz-botao--projeto {
+    --kz-cor: var(--sz-action);
+    --kz-degrau: var(--sz-action-step);
+  }
+  .kz-botao--adulto {
+    --kz-cor: var(--kz-noite);
+    --kz-degrau: var(--kz-noite-degrau);
+  }
+  .kz-botao--tirar {
+    --kz-cor: var(--kz-vermelho);
+    --kz-degrau: var(--kz-vermelho-degrau);
+  }
+  .kz-botao--branco {
+    --kz-tinta: var(--sz-action);
+  }
+  .kz-botao--grande {
+    min-height: var(--fx-toque-g);
+    padding-inline: calc(var(--fx-toque-g) * 0.45);
+    border-radius: calc(var(--fx-raio) + 3px);
+    font-size: var(--fx-letra-g);
+  }
+  .kz-botao--cheio {
+    width: 100%;
+  }
+  .kz-botao--figura {
+    --kz-tinta: var(--sz-ink);
+    padding-inline-start: calc(var(--fx-toque) * 0.18);
+  }
+  @media (hover: hover) {
+    .kz-botao:hover,
+    .kz-quadrado:hover,
+    .kz-ouvir:hover {
+      filter: brightness(1.04);
+    }
+  }
+  .kz-botao.kz-botao:active,
+  .kz-quadrado:active,
+  .kz-ouvir:active {
+    translate: 0 max(var(--fx-relevo), 1px);
+    box-shadow: 0 0 0 var(--fx-contorno) var(--kz-degrau, var(--sz-line));
+  }
+  .kz-botao.kz-botao:is(:disabled, [aria-disabled="true"]) {
+    background: var(--sz-ground-alt);
+    box-shadow: none;
+    color: var(--sz-ink-muted);
+    cursor: default;
+    filter: none;
+    translate: none;
+  }
+  .kz-botao[aria-busy="true"] {
+    cursor: progress;
+  }
+  /* O que fica marcado depois do toque: o "Gostei!" do Mural. */
+  .kz-botao.kz-botao[aria-pressed="true"] {
+    background: var(--kz-acao-suave);
+    box-shadow:
+      0 0 0 calc(var(--fx-contorno) + 2px) var(--sz-action),
+      0 var(--fx-relevo) 0 calc(var(--fx-contorno) + 2px) var(--sz-action-step);
+  }
+  .kz-botao[aria-pressed="true"] > svg {
+    fill: currentColor;
+  }
+  .kz-painel-botao.kz-painel-botao[aria-pressed="true"] {
+    background: var(--kz-acao-suave);
+    box-shadow: inset 0 0 0 3px var(--sz-action);
+    color: var(--sz-action);
+  }
+  :is(
+    .kz-botao,
+    .kz-quadrado,
+    .kz-ouvir,
+    .kz-abas button,
+    .kz-escolha,
+    .kz-porta,
+    .kz-criacao__foto,
+    .kz-parada,
+    .kz-convite,
+    .kz-editor__nome,
+    button.kz-item,
+    a.kz-item
+  ):focus-visible {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: 4px;
+  }
+
+  /* ── Voltar, Fechar e as ações só com desenho ── */
+  .kz-quadrado {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--fx-toque);
+    height: var(--fx-toque);
+    padding: 0;
+    border: 0;
+    border-radius: var(--fx-raio);
+    color: var(--sz-ink);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .kz-quadrado > svg {
+    width: calc(var(--fx-toque) * 0.46);
+    height: calc(var(--fx-toque) * 0.46);
+  }
+  .kz-quadrado:disabled {
+    background: var(--sz-ground-alt);
+    box-shadow: none;
+    color: var(--sz-ink-muted);
+    cursor: default;
+    translate: none;
+  }
+  .kz-quadrado--menor {
+    width: var(--fx-ouvir);
+    height: var(--fx-ouvir);
+  }
+
+  /* ── Ouvir ── */
+  .kz-ouvir {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45em;
+    min-width: var(--fx-ouvir);
+    min-height: var(--fx-ouvir);
+    padding: 0 calc(var(--fx-ouvir) * 0.36);
+    border: 0;
+    border-radius: 999px;
+    color: var(--sz-action);
+    font-family: inherit;
+    font-weight: 900;
+    font-size: calc(var(--fx-letra) * 0.92);
+    line-height: 1.1;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .kz-ouvir > svg {
+    width: var(--fx-icone);
+    height: var(--fx-icone);
+    flex: none;
+  }
+  .kz-ouvir--redondo {
+    width: var(--fx-ouvir);
+    height: var(--fx-ouvir);
+    padding: 0;
+  }
+  .kz-ouvir--apoios {
+    color: var(--sz-ink);
+  }
+  /* Em tela estreita os botões do alto ficam só com o desenho: o Ouvir do título, depois os Apoios.
+     Na faixa da resposta, o Ouvir fica ao lado da frase em vez de descer sozinho. */
+  @media (width < 50rem) {
+    h1.kz-titulo + .kz-ouvir {
+      width: var(--fx-ouvir);
+      padding: 0;
+    }
+    h1.kz-titulo + .kz-ouvir > .kz-ouvir__palavra {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+  @media (width < 40rem) {
+    .kz-resposta > .kz-ouvir,
+    .kz-ouvir--apoios {
+      width: var(--fx-ouvir);
+      padding: 0;
+    }
+    .kz-resposta > .kz-ouvir > .kz-ouvir__palavra,
+    .kz-ouvir--apoios > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  /* ── Ladrilho: o quadradinho colorido com desenho ── */
+  .kz-ladrilho {
+    --kz-cor: var(--sz-action);
+    --kz-tinta: #fff;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--kz-lado, var(--fx-ladrilho));
+    height: var(--kz-lado, var(--fx-ladrilho));
+    border-radius: calc(var(--kz-lado, var(--fx-ladrilho)) * 0.3);
+    background: var(--kz-cor);
+    box-shadow: inset 0 calc(var(--fx-relevo) * -0.8) 0 rgb(0 0 0 / 0.18);
+    color: var(--kz-tinta);
+  }
+  .kz-ladrilho > svg {
+    width: 56%;
+    height: 56%;
+  }
+  /* Sozinho, no lugar da figura de uma janela. */
+  .kz-ladrilho--grande {
+    --kz-lado: calc(var(--fx-ladrilho) * 2);
+  }
+  .kz-botao .kz-ladrilho {
+    --kz-lado: calc(var(--fx-toque) * 0.64);
+  }
+  .kz-botao--grande .kz-ladrilho {
+    --kz-lado: calc(var(--fx-toque-g) * 0.62);
+  }
+  /* Numa linha apertada do celular: o desenho em cima, maior que a palavra embaixo. */
+  .kz-botao__curta {
+    display: none;
+  }
+  @media (width < 40rem) {
+    .kz-botao--em-pe-no-celular {
+      position: relative;
+      flex: none;
+      flex-direction: column;
+      gap: 2px;
+      min-width: var(--fx-toque);
+      padding: 4px 6px;
+      font-size: max(0.875rem, calc(var(--fx-letra) * 0.7));
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .kz-botao--em-pe-no-celular > :is(svg, .kz-ladrilho) {
+      --kz-lado: calc(var(--fx-toque) * 0.46);
+      width: calc(var(--fx-toque) * 0.46);
+      height: calc(var(--fx-toque) * 0.46);
+    }
+    .kz-botao__curta {
+      display: block;
+    }
+    .kz-botao__inteira {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  /* ── Selo, guardado e estrelas ── */
+  .kz-selo {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.4em;
+    max-width: 100%;
+    min-height: calc(var(--fx-ouvir) * 0.8);
+    padding: 0.25em 0.9em;
+    border-radius: 999px;
+    background: var(--sz-ground-alt);
+    color: var(--sz-ink-muted);
+    font-weight: 900;
+    font-size: var(--fx-apoio);
+    line-height: 1.1;
+  }
+  .kz-selo > svg {
+    width: 1.25em;
+    height: 1.25em;
+    flex: none;
+  }
+  .kz-selo--feito {
+    background: var(--kz-guardado-suave);
+    color: var(--kz-guardado-texto);
+  }
+  .kz-selo--agora {
+    background: var(--sz-action);
+    color: #fff;
+  }
+  .kz-selo--novo {
+    background: var(--kz-amarelo);
+    color: var(--sz-ink);
+  }
+  .kz-selo--premio {
+    background: var(--kz-quase-suave);
+    color: var(--kz-quase-texto);
+  }
+  .kz-selo--materia {
+    padding-inline-start: 0.35em;
+    background: var(--sz-ground);
+    color: var(--sz-ink);
+  }
+  .kz-selo--materia > .kz-ladrilho {
+    --kz-lado: 1.7em;
+  }
+  .kz-selo--lembrete {
+    background: var(--kz-acao-suave);
+    color: var(--sz-action-step);
+  }
+  .kz-selo--parou {
+    background: color-mix(in oklab, var(--kz-vermelho) 15%, #fff);
+    color: var(--kz-vermelho-degrau);
+  }
+  .kz-rotulo {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 0.45em;
+    padding: 0.45em 1em;
+    border-radius: 999px;
+    background: var(--kz-cor, var(--sz-ink-muted));
+    color: var(--kz-tinta, #fff);
+    font-weight: 900;
+    font-size: var(--fx-apoio);
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .kz-rotulo > svg {
+    width: 1.35em;
+    height: 1.35em;
+    flex: none;
+  }
+  .kz-estrelas {
+    display: inline-flex;
+    gap: 3px;
+  }
+  .kz-estrelas > svg {
+    width: var(--kz-estrela-lado, 1.6em);
+    height: var(--kz-estrela-lado, 1.6em);
+    fill: none;
+    color: var(--kz-estrela-vazia);
+  }
+  .kz-estrelas > svg[data-cheia] {
+    fill: var(--kz-estrela);
+    color: var(--kz-amarelo-degrau);
+  }
+  /* A nota: cinco quadrados iguais, que encolhem juntos no celular. */
+  .kz-nota-em-estrelas {
+    display: flex;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.4);
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .kz-nota-em-estrelas > .kz-quadrado {
+    flex: 0 1 var(--fx-toque-g);
+    width: auto;
+    height: auto;
+    aspect-ratio: 1;
+    color: var(--kz-estrela-vazia);
+  }
+  .kz-nota-em-estrelas > .kz-quadrado > svg {
+    width: 58%;
+    height: 58%;
+    stroke-width: 1.8;
+  }
+  .kz-nota-em-estrelas > [data-cheia] {
+    color: var(--kz-amarelo-degrau);
+  }
+  .kz-nota-em-estrelas > [data-cheia] > svg {
+    fill: var(--kz-estrela);
+  }
+
+  /* ── O quiz da aula ── */
+  .kz-quiz-com-capa {
+    display: grid;
+    align-items: center;
+    gap: var(--fx-vao);
+    padding: calc(var(--fx-vao) * 0.8);
+  }
+  .kz-quiz-com-capa > .kz-recado {
+    flex-direction: column;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    text-align: center;
+  }
+  .kz-quiz-com-capa .kz-recado__texto {
+    align-items: center;
+  }
+  .kz-quiz-com-capa :is(.kz-acoes, .kz-linha) {
+    justify-content: center;
+  }
+  @media (width >= 64rem) {
+    .kz-quiz-com-capa {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .kz-quiz-contagem {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em 0.8em;
+  }
+  .kz-quiz-contagem > ol {
+    display: flex;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-quiz-contagem li {
+    width: clamp(1.25rem, 6vw, 2.75rem);
+    height: 8px;
+    border-radius: 99px;
+    background: var(--sz-card-step);
+  }
+  .kz-quiz-contagem li[data-estado="feito"] {
+    background: var(--kz-progresso);
+  }
+  .kz-quiz-contagem li[data-estado="agora"] {
+    background: var(--kz-azul);
+  }
+  .kz-quiz-alto {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.8);
+    padding: calc(var(--fx-vao) * 0.7);
+    font-size: var(--fx-texto);
+  }
+  .kz-quiz-alto__fim {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    margin-inline-start: auto;
+  }
+  .kz-quiz-revisao {
+    display: grid;
+    gap: calc(var(--fx-vao) * 0.6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-quiz-revisao > li {
+    display: flex;
+    align-items: flex-start;
+    gap: calc(var(--fx-vao) * 0.6);
+    padding: calc(var(--fx-vao) * 0.6) calc(var(--fx-vao) * 0.75);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .kz-quiz-revisao img {
+    max-height: 8rem;
+    border-radius: var(--fx-raio);
+  }
+  .kz-quiz-porque {
+    padding: 0.5em 0.8em;
+    border-radius: var(--fx-raio);
+    background: var(--kz-quase-suave);
+    color: var(--kz-quase-texto);
+  }
+  .kz-quiz-porque[data-certa] {
+    background: var(--kz-certo-suave);
+    color: var(--kz-certo-texto);
+  }
+  /* O começo da explicação fica na mesma linha do "Por quê:". */
+  .kz-quiz-porque > b {
+    float: left;
+    margin-inline-end: 0.35em;
+  }
+  @media (width < 40rem) {
+    .kz-quiz-alto {
+      flex-direction: column;
+      text-align: center;
+    }
+    .kz-quiz-alto__fim {
+      justify-content: center;
+      margin-inline: 0;
+    }
+  }
+
+  /* ── O certificado pequeno, na aula ── */
+  .kz-certificado-pequeno {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35em;
+    width: min(35rem, 100%);
+    padding: calc(var(--fx-vao) * 0.9);
+    border: 10px solid var(--kz-amarelo);
+    border-radius: var(--fx-raio-carta);
+    background: var(--sz-card);
+    color: var(--sz-ink);
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .kz-certificado-pequeno > * {
+    max-width: 100%;
+  }
+  .kz-certificado-pequeno > svg {
+    width: calc(var(--fx-ladrilho) * 1.3);
+    height: calc(var(--fx-ladrilho) * 1.3);
+    color: var(--kz-amarelo-degrau);
+  }
+  .kz-certificado-pequeno > .kz-nome {
+    color: var(--sz-action);
+  }
+  .kz-certificado-pequeno--apagado {
+    width: min(20rem, 100%);
+    filter: grayscale(1);
+    opacity: 0.6;
+  }
+
+  /* ── Cartão, porta e escolha ── */
+  .kz-carta {
+    min-width: 0;
+    border-radius: var(--fx-raio-carta);
+    color: var(--sz-ink);
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    line-height: 1.35;
+  }
+  .kz-carta--cheia {
+    padding: calc(var(--fx-vao) * 0.8);
+  }
+  .kz-carta--cor {
+    background: var(--kz-cor);
+    box-shadow: 0 var(--fx-relevo) 0 var(--kz-degrau);
+    color: var(--kz-tinta);
+  }
+  .kz-carta--cor .kz-apoio {
+    color: inherit;
+  }
+  .kz-porta {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.6);
+    min-width: 0;
+    height: 100%;
+    padding: calc(var(--fx-vao) * 0.6);
+    text-decoration: none;
+  }
+  .kz-porta > svg {
+    width: var(--fx-icone);
+    height: var(--fx-icone);
+    flex: none;
+  }
+  .kz-porta .kz-ladrilho {
+    --kz-lado: max(2.125rem, calc(var(--fx-ladrilho) * 1.25));
+  }
+  .kz-porta__texto {
+    flex: 1;
+    min-width: 0;
+  }
+  .kz-porta__texto > * {
+    display: block;
+  }
+  .kz-porta .kz-porta__arte {
+    display: none;
+  }
+  /* Na Faísca a porta é um bloco de cor, com a arte grande e sem a seta. */
+  [data-band="faisca"] .kz-porta {
+    flex-direction: column;
+    justify-content: center;
+    background: var(--kz-cor);
+    box-shadow: 0 calc(var(--fx-relevo) + 3px) 0 var(--kz-degrau);
+    color: #fff;
+    text-align: center;
+  }
+  [data-band="faisca"] .kz-porta .kz-porta__texto {
+    flex: none;
+  }
+  [data-band="faisca"] .kz-porta .kz-porta__texto > .kz-nome {
+    font-size: var(--fx-secao);
+  }
+  [data-band="faisca"] .kz-porta :is(.kz-apoio, .kz-porta__seta) {
+    display: none;
+  }
+  [data-band="faisca"] .kz-porta .kz-porta__arte {
+    display: block;
+  }
+  [data-band="faisca"] .kz-porta .kz-porta__arte + .kz-ladrilho {
+    display: none;
+  }
+  [data-band="faisca"] .kz-porta .kz-ladrilho {
+    --kz-lado: 6rem;
+    background: #fff;
+    color: var(--sz-ink);
+  }
+  /* Escolher um assunto: o bloco na cor do lugar, com o desenho num quadrado branco. */
+  .kz-porta.kz-porta--cheia {
+    background: var(--kz-cor);
+    box-shadow: 0 calc(var(--fx-relevo) + 2px) 0 var(--kz-degrau);
+    color: var(--kz-tinta);
+  }
+  .kz-porta--cheia .kz-nome {
+    font-size: var(--fx-secao);
+  }
+  .kz-porta--cheia .kz-apoio {
+    color: inherit;
+  }
+  .kz-porta--cheia .kz-porta__seta {
+    display: none;
+  }
+  .kz-porta.kz-porta--cheia .kz-ladrilho {
+    --kz-lado: calc(var(--fx-ladrilho) * 1.75);
+    background: #fff;
+    box-shadow: none;
+    color: var(--kz-cor);
+  }
+  .kz-porta--cheia > .kz-porta__arte + .kz-ladrilho {
+    color: var(--sz-ink);
+  }
+  /* As três portas do Início: a arte em cima, o nome e a mão embaixo. Sem espaço, só o nome. */
+  [data-band="faisca"] .kz-porta--mao {
+    display: grid;
+    grid-template: "arte arte" 1fr "nome mao" auto / minmax(0, 1fr) auto;
+    gap: calc(var(--fx-vao) * 0.5);
+    min-height: 14.5rem;
+    text-align: start;
+  }
+  [data-band="faisca"] .kz-porta--mao .kz-porta__arte {
+    display: grid;
+    grid-area: arte;
+    place-items: center;
+  }
+  [data-band="faisca"] .kz-porta--mao .kz-porta__arte > .kz-ladrilho {
+    color: var(--kz-cor);
+  }
+  [data-band="faisca"] .kz-porta--mao .kz-porta__texto {
+    grid-area: nome;
+  }
+  [data-band="faisca"] .kz-porta--mao .kz-porta__texto > .kz-nome {
+    font-size: calc(var(--fx-secao) * 0.85);
+    overflow-wrap: normal;
+  }
+  [data-band="faisca"] .kz-porta--mao > .kz-porta__arte + .kz-ladrilho {
+    --kz-lado: var(--fx-ladrilho);
+    display: grid;
+    grid-area: mao;
+  }
+  @media (width < 64rem) {
+    [data-band="faisca"] .kz-porta--mao {
+      grid-template: "arte" 1fr "nome" auto / minmax(0, 1fr);
+      min-height: 11.5rem;
+      text-align: center;
+    }
+    [data-band="faisca"] .kz-porta--mao > .kz-porta__arte + .kz-ladrilho {
+      display: none;
+    }
+  }
+  @media (width < 40rem) {
+    [data-band="faisca"] .kz-porta--mao {
+      grid-template: "nome arte" auto / minmax(0, 1fr) auto;
+      min-height: 0;
+      padding-block: calc(var(--fx-vao) * 0.5);
+      text-align: start;
+    }
+  }
+
+  .kz-escolhas {
+    display: grid;
+    gap: calc(var(--fx-vao) * 0.45);
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .kz-escolhas--figura {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--fx-toque) * 3)), 1fr));
+    gap: calc(var(--fx-vao) * 0.6);
+  }
+  .kz-escolha {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-icone) * 0.6);
+    min-width: 0;
+    min-height: var(--fx-toque);
+    padding: 0.4em 0.9em;
+    border: 0;
+    border-radius: var(--fx-raio);
+    color: var(--sz-ink);
+    font-family: inherit;
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    line-height: 1.25;
+    text-align: start;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .kz-escolhas--figura .kz-escolha {
+    border-radius: var(--fx-raio-carta);
+    font-weight: 900;
+    font-size: var(--fx-letra);
+    line-height: normal;
+  }
+  .kz-escolha__texto {
+    display: grid;
+    gap: 0.15em;
+    min-width: 0;
+  }
+  .kz-escolha__texto > .kz-apoio {
+    font-weight: 700;
+  }
+  .kz-escolha-e-acao {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: calc(var(--fx-vao) * 0.4);
+    min-width: 0;
+  }
+  .kz-escolha__letra {
+    width: 1.2em;
+    flex: none;
+  }
+  /* As respostas do quiz: a letra num quadrado, que fica azul na escolhida. */
+  .kz-escolha--resposta {
+    min-height: calc(var(--fx-toque) * 1.15);
+    font-weight: 800;
+  }
+  .kz-letra {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--fx-ladrilho);
+    height: var(--fx-ladrilho);
+    border-radius: calc(var(--fx-raio) * 0.7);
+    background: var(--sz-ground-alt);
+    font-weight: 900;
+  }
+  [aria-checked="true"] > .kz-letra {
+    background: var(--kz-azul);
+    color: #fff;
+  }
+  /* O recado que ainda não foi lido tem o mesmo contorno do que foi escolhido. */
+  .kz-carta[data-novo="true"],
+  .kz-escolha:is([aria-pressed="true"], [aria-checked="true"], [data-escolhido="true"]) {
+    background: var(--kz-acao-suave);
+    box-shadow:
+      0 0 0 calc(var(--fx-contorno) + 2px) var(--sz-action),
+      0 var(--fx-relevo) 0 calc(var(--fx-contorno) + 2px) var(--sz-action-step);
+  }
+  .kz-escolha[data-resposta="certa"] {
+    background: var(--kz-certo-suave);
+    color: var(--kz-certo-texto);
+  }
+  .kz-escolha[data-resposta="quase"] {
+    background: var(--kz-quase-suave);
+    color: var(--kz-quase-texto);
+  }
+  .kz-escolha:disabled {
+    cursor: default;
+  }
+  /* Cartões grandes, com a figura em cima, até o Explorador. */
+  :is([data-band="faisca"], [data-band="explorador"]) .kz-escolhas--figura .kz-escolha {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.625rem;
+    padding: 1rem;
+    text-align: center;
+  }
+  :is([data-band="faisca"], [data-band="explorador"]) .kz-escolhas--figura .kz-ladrilho {
+    --kz-lado: calc(var(--fx-ladrilho) * 1.5);
+  }
+  :is([data-band="faisca"], [data-band="explorador"]) .kz-escolhas--linha .kz-escolha {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 0.7em;
+    padding: calc(var(--fx-vao) * 0.35) calc(var(--fx-vao) * 0.45);
+    text-align: start;
+  }
+  :is([data-band="faisca"], [data-band="explorador"]) .kz-escolhas--linha .kz-ladrilho {
+    --kz-lado: var(--fx-ladrilho);
+  }
+  .kz-escolhas--linha {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    width: 100%;
+  }
+  /* Uma preferência: as opções lado a lado, cada uma com a bolinha do escolhido. */
+  .kz-escolhas--lado {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: calc(var(--fx-vao) * 0.6);
+  }
+  .kz-escolhas--lado .kz-escolha {
+    align-items: flex-start;
+    gap: 0.7em;
+    padding: 0.8em 1em;
+  }
+  .kz-escolhas--lado .kz-escolha b {
+    display: block;
+    font-weight: 900;
+    font-size: var(--fx-letra);
+  }
+  .kz-escolha__marca {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.625rem;
+    height: 1.625rem;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 2px var(--sz-line);
+  }
+  .kz-escolha__marca > svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .kz-escolha[aria-pressed="true"] .kz-escolha__marca {
+    background: var(--sz-action);
+    box-shadow: none;
+    color: #fff;
+  }
+  /* Escolher uma criação: a arte grande, o nome e, na escolhida, o desenho de certo no canto. */
+  .kz-escolhas--foto {
+    gap: calc(var(--fx-vao) * 0.8);
+  }
+  .kz-escolhas--foto .kz-escolha {
+    position: relative;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6em;
+    padding: calc(var(--fx-vao) * 0.4);
+    border-radius: var(--fx-raio-carta);
+  }
+  .kz-escolhas--foto .kz-ladrilho {
+    position: absolute;
+    top: calc(var(--fx-vao) * 0.65);
+    inset-inline-end: calc(var(--fx-vao) * 0.65);
+  }
+  @media (width >= 40rem) {
+    .kz-escolhas--foto {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .kz-escolhas--foto[data-colunas="1"] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .kz-escolhas--foto[data-colunas="2"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .kz-escolhas--foto:is([data-colunas="4"], [data-colunas="5"]) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (width >= 60rem) {
+    .kz-escolhas--foto[data-colunas="5"] {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  /* Os grupos com ordem, lado a lado quando cabe. */
+  .kz-niveis {
+    display: grid;
+    align-items: start;
+    gap: calc(var(--fx-vao) * 0.7);
+    width: 100%;
+    text-align: start;
+  }
+  .kz-niveis > section {
+    display: grid;
+    gap: 0.6em;
+    min-width: 0;
+  }
+  @media (width >= 40rem) {
+    .kz-niveis {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* Uma foto só não precisa de coluna: ela fica ao lado do nome. */
+  .kz-escolhas--foto > .kz-escolha:only-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: 1em;
+  }
+  .kz-escolhas--foto > .kz-escolha:only-child > .kz-foto {
+    width: 20%;
+    min-width: 6rem;
+  }
+  .kz-escolhas--foto > .kz-escolha:only-child > .kz-escolha__texto {
+    flex: 1;
+    text-align: start;
+  }
+
+  /* ── A pergunta de uma janela de criar, com as opções embaixo ── */
+  .kz-pergunta {
+    display: grid;
+    gap: 0.5em;
+    justify-items: start;
+    min-width: 0;
+  }
+  .kz-pergunta > :is(.kz-escolhas, .kz-campo) {
+    width: 100%;
+  }
+  .kz-pergunta > .kz-abas {
+    flex-wrap: wrap;
+  }
+  .kz-pergunta .kz-abas button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  /* Um número que anda de pouco em pouco: o nome de um lado, a conta do outro. */
+  .kz-mais-e-menos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--fx-vao) * 0.6);
+    width: 100%;
+  }
+  .kz-mais-e-menos output {
+    min-width: 2.6em;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .kz-perguntas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--fx-vao) * 0.85) calc(var(--fx-vao) * 1.2);
+  }
+  /* Perguntas rápidas, uma por linha, com as respostas curtas ao lado. */
+  .kz-perguntas-rapidas {
+    display: grid;
+    gap: calc(var(--fx-vao) * 0.4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-perguntas-rapidas > li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.4) calc(var(--fx-vao) * 0.6);
+    padding: calc(var(--fx-vao) * 0.4) calc(var(--fx-vao) * 0.5);
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground-alt);
+    font-weight: 800;
+    font-size: var(--fx-texto);
+  }
+  .kz-perguntas-rapidas > li > span {
+    flex: 1 1 14em;
+    min-width: 0;
+  }
+  .kz-perguntas-rapidas fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--fx-vao) * 0.4);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  /* ── Os cartões lado a lado ── */
+  .kz-grade {
+    display: grid;
+    gap: calc(var(--fx-vao) * 0.8);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-grade > li {
+    display: grid;
+    min-width: 0;
+  }
+  @media (width >= 40rem) {
+    .kz-grade {
+      grid-template-columns: repeat(var(--kz-no-tablet), minmax(0, 1fr));
+    }
+  }
+  @media (width >= 64rem) {
+    .kz-grade {
+      grid-template-columns: repeat(var(--kz-colunas), minmax(0, 1fr));
+    }
+  }
+
+  /* ── Os passos de uma tarefa ── */
+  .kz-passos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-passos > li {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    color: var(--sz-ink-muted);
+    font-weight: 900;
+    font-size: var(--fx-texto);
+  }
+  .kz-passos > :is([aria-current], [data-feito]) {
+    color: var(--sz-ink);
+  }
+  .kz-passos__bola {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--fx-ladrilho);
+    height: var(--fx-ladrilho);
+    border-radius: 999px;
+    background: var(--sz-card);
+    box-shadow: inset 0 0 0 2px var(--sz-ink-muted);
+  }
+  /* Uma explicação com todos os passos à vista. */
+  .kz-explicacao > .kz-item {
+    background: var(--sz-ground);
+    font-weight: 900;
+    line-height: 1.25;
+  }
+  @media (min-width: 40rem) {
+    .kz-explicacao[data-lado-a-lado] {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      gap: calc(var(--fx-vao) * 0.5);
+    }
+    .kz-explicacao[data-lado-a-lado] > .kz-item {
+      display: grid;
+      grid-template-columns: auto auto;
+      place-content: start center;
+      gap: calc(var(--fx-vao) * 0.35) 0.35em;
+      text-align: center;
+    }
+    .kz-explicacao[data-lado-a-lado] > .kz-item > .kz-ladrilho {
+      grid-column: 1 / -1;
+      justify-self: center;
+    }
+  }
+  .kz-passos__bola--cheia {
+    background: var(--sz-action);
+    box-shadow: none;
+    color: #fff;
+  }
+  .kz-passos__bola--suave {
+    background: var(--kz-acao-suave);
+    box-shadow: none;
+    color: var(--sz-action);
+  }
+  .kz-passos__bola > svg {
+    width: 50%;
+    height: 50%;
+  }
+  .kz-qual-passo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .kz-qual-passo > span {
+    display: flex;
+    gap: 0.375rem;
+  }
+  .kz-qual-passo i {
+    width: 2.125rem;
+    height: 0.4375rem;
+    border-radius: 999px;
+    background: var(--sz-ground-alt);
+  }
+  .kz-qual-passo i[data-feito] {
+    background: var(--kz-azul);
+  }
+  .kz-passos > [aria-current] > .kz-passos__bola {
+    background: var(--sz-action);
+    box-shadow: none;
+    color: #fff;
+  }
+  .kz-passos > [data-feito] > .kz-passos__bola {
+    background: var(--kz-verde);
+    box-shadow: none;
+    color: #fff;
+  }
+  .kz-passos > li:not(:last-child)::after {
+    width: calc(var(--fx-vao) * 1.4);
+    height: 3px;
+    border-radius: 9px;
+    background: var(--sz-line);
+    content: "";
+  }
+  .kz-passos > [data-feito]::after {
+    background: var(--kz-verde);
+  }
+  .kz-passos--em-pe {
+    display: grid;
+    width: fit-content;
+    margin-inline: auto;
+    text-align: start;
+  }
+  .kz-passos.kz-passos--em-pe > li::after {
+    display: none;
+  }
+  /* No celular os passos quebram a linha: o traço ficaria apontando para o nada. */
+  @media (width < 40rem) {
+    .kz-passos > li::after {
+      display: none;
+    }
+  }
+
+  /* ── Destaque: o bloco do alto da página, com a arte ao lado ── */
+  .kz-destaque {
+    display: grid;
+    overflow: hidden;
+    border-radius: var(--fx-raio-carta);
+    background: var(--kz-cor);
+    box-shadow: 0 calc(var(--fx-relevo) + 2px) 0 var(--kz-degrau);
+    color: var(--kz-tinta);
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    line-height: 1.35;
+  }
+  .kz-destaque__texto {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.55);
+    min-width: 0;
+    padding: var(--fx-vao);
+  }
+  .kz-destaque__texto > p,
+  .kz-destaque__sobre > p {
+    margin: 0;
+  }
+  .kz-destaque__sobre > p {
+    min-width: 0;
+    font-weight: 900;
+  }
+  .kz-destaque .kz-destaque__figura {
+    box-sizing: border-box;
+    width: calc(var(--fx-zappy) * 0.9);
+    height: calc(var(--fx-zappy) * 0.9);
+    padding: calc(var(--fx-zappy) * 0.05);
+    border-radius: 999px;
+    background: #fff;
+  }
+  @media (width < 64rem) {
+    .kz-destaque .kz-destaque__figura {
+      width: calc(var(--fx-zappy) * 0.66);
+      height: calc(var(--fx-zappy) * 0.66);
+    }
+  }
+  .kz-destaque .kz-destaque__titulo {
+    font-size: calc(var(--fx-secao) * 1.25);
+  }
+  .kz-destaque__placas,
+  .kz-destaque__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.5);
+    max-width: 100%;
+  }
+  .kz-destaque__placas {
+    gap: calc(var(--fx-vao) * 0.3);
+  }
+  .kz-destaque .kz-selo:not([class*="kz-selo--"]) {
+    background: rgb(15 26 51 / 0.25);
+    color: inherit;
+  }
+  .kz-destaque .kz-apoio {
+    color: inherit;
+  }
+  .kz-destaque .kz-selo--materia {
+    background: var(--sz-card);
+  }
+  .kz-destaque__arte {
+    position: relative;
+    order: -1;
+    height: calc(var(--fx-espera) * 0.9);
+  }
+  .kz-destaque__arte > :is(img, .kz-foto) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    object-fit: cover;
+  }
+  @media (width < 40rem) {
+    .kz-destaque .kz-destaque__figura {
+      display: none;
+    }
+    [data-band="faisca"] .kz-destaque .kz-destaque__figura {
+      display: grid;
+    }
+    [data-band="faisca"] .kz-destaque__acoes,
+    [data-band="faisca"] .kz-destaque__acoes > .kz-botao {
+      width: 100%;
+    }
+  }
+  @media (width >= 40rem) {
+    .kz-destaque[data-com-arte] {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      min-height: var(--fx-espera);
+    }
+    .kz-destaque__texto {
+      padding: calc(var(--fx-vao) * 1.2);
+    }
+    .kz-destaque__arte {
+      order: 0;
+      height: auto;
+    }
+    .kz-destaque__arte:has(> img) {
+      container: kz-arte / size;
+    }
+  }
+  @media (40rem <= width < 64rem) {
+    .kz-destaque[data-com-arte]:has(> .kz-destaque__arte > img) {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    }
+  }
+  /* Onde a coluna fica mais alta que larga, a capa aparece inteira, como um quadro. */
+  @container kz-arte (aspect-ratio < 1.2) {
+    .kz-destaque .kz-destaque__arte > img {
+      right: calc(var(--fx-vao) * 1.2);
+      width: calc(100% - var(--fx-vao) * 1.2);
+      height: auto;
+      margin-block: auto;
+      border-radius: var(--fx-raio);
+      aspect-ratio: 16 / 9;
+    }
+  }
+  [data-band="faisca"] .kz-destaque__texto {
+    gap: calc(var(--fx-vao) * 0.8);
+  }
+  [data-band="faisca"] .kz-destaque__sobre > p {
+    font-family: var(--font-display, "Baloo 2", "Trebuchet MS", sans-serif);
+    font-size: calc(var(--fx-secao) * 0.8);
+    line-height: 1.1;
+  }
+  [data-band="faisca"] .kz-destaque .kz-destaque__titulo {
+    font-size: calc(var(--fx-secao) * 1.35);
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"]) .kz-destaque {
+    background: var(--sz-card);
+    box-shadow:
+      0 0 0 var(--fx-contorno) var(--sz-line),
+      0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+    color: var(--sz-ink);
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-destaque
+    :is(.kz-destaque__sobre > p, .kz-apoio) {
+    color: var(--sz-ink-muted);
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-destaque
+    .kz-destaque__figura {
+    display: none;
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-destaque
+    .kz-destaque__titulo {
+    font-size: calc(var(--fx-secao) * 1.15);
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-destaque
+    .kz-selo:not([class*="kz-selo--"]) {
+    background: var(--sz-ground-alt);
+    color: var(--sz-ink);
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-destaque
+    .kz-selo--materia {
+    background: var(--sz-ground);
+  }
+  @media (width >= 40rem) {
+    :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+      .kz-destaque[data-com-arte] {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.8fr);
+    }
+  }
+
+  /* ── Nota: uma informação curta com o quadradinho do assunto ── */
+  .kz-nota {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7em;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.7em 0.9em;
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+    color: var(--sz-ink);
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    line-height: 1.35;
+  }
+  .kz-nota__texto {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  .kz-nota__texto > p {
+    margin: 0;
+  }
+  .kz-nota--tingida {
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.6);
+    padding: calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.6);
+    border-radius: var(--fx-raio-carta);
+    background: color-mix(in oklab, var(--kz-cor) 16%, #fff);
+  }
+  .kz-destaque :is(.kz-nota, .kz-progresso) {
+    max-width: 32.5rem;
+  }
+  .kz-destaque .kz-nota {
+    background: var(--sz-card);
+  }
+  .kz-destaque .kz-nota .kz-apoio {
+    color: var(--sz-ink-muted);
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-destaque
+    .kz-nota {
+    background: var(--sz-ground);
+  }
+
+  /* ── Quanto já foi feito ── */
+  .kz-progresso {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    width: 100%;
+    min-width: 0;
+  }
+  .kz-progresso__trilho {
+    display: block;
+    flex: 1;
+    overflow: hidden;
+    min-width: 3rem;
+    height: calc(var(--fx-ladrilho) * 0.32);
+    border-radius: 999px;
+    background: var(--sz-ground-alt);
+  }
+  .kz-progresso__trilho > i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--kz-cor);
+  }
+  .kz-progresso__conta {
+    flex: none;
+  }
+  .kz-barra-partes {
+    display: grid;
+    flex: 1;
+    grid-auto-columns: minmax(0.5rem, 1fr);
+    grid-auto-flow: column;
+    gap: 0.5rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-barra-partes > li {
+    position: relative;
+    height: calc(var(--fx-ladrilho) * 0.45);
+    border-radius: 999px;
+    background: var(--sz-card);
+    box-shadow: inset 0 0 0 2px var(--sz-card-step);
+  }
+  .kz-barra-partes > li[data-estado="feito"] {
+    background: var(--kz-progresso);
+    box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.12);
+  }
+  .kz-barra-partes > li[data-estado="agora"] {
+    box-shadow: inset 0 0 0 4px var(--kz-progresso);
+  }
+  .kz-anel {
+    flex: none;
+    width: 3.5rem;
+    height: 3.5rem;
+    fill: none;
+    stroke: var(--sz-ground-alt);
+    stroke-width: 9;
+    stroke-linecap: round;
+  }
+  .kz-anel > circle + circle {
+    stroke: var(--kz-amarelo);
+  }
+
+  /* ── As partes da aula e as etapas da trilha, sobre o destaque ── */
+  .kz-partes {
+    display: grid;
+    gap: 0.5em;
+    width: 100%;
+  }
+  .kz-partes__agora {
+    margin: 0;
+  }
+  .kz-partes > ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--fx-vao) * 0.3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-partes li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+    min-width: 0;
+    font-weight: 900;
+    font-size: var(--fx-apoio);
+    line-height: 1.2;
+  }
+  .kz-partes__bola {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: calc(var(--fx-ladrilho) * 0.9);
+    height: calc(var(--fx-ladrilho) * 0.9);
+    border-radius: 999px;
+    background: rgb(15 26 51 / 0.25);
+    color: #fff;
+    font-weight: 900;
+    font-size: var(--fx-texto);
+  }
+  .kz-partes__bola > svg {
+    width: 58%;
+    height: 58%;
+  }
+  .kz-partes__bola[data-estado="feito"] {
+    background: var(--kz-amarelo);
+    color: var(--sz-ink);
+  }
+  .kz-partes__bola[data-estado="agora"] {
+    background: #fff;
+    color: var(--sz-ink);
+  }
+  @media (width >= 40rem) {
+    .kz-partes__agora {
+      display: none;
+    }
+    .kz-partes li {
+      padding: 0.25rem 0.9em 0.25rem 0.25rem;
+      border-radius: 999px;
+      background: rgb(255 255 255 / 0.15);
+    }
+  }
+  /* O nome some da tela, e não do leitor de tela. */
+  @media (width < 40rem) {
+    .kz-partes__nome {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+  /* No Explorador o nome vai embaixo do número; no tablet, ainda fica só o da parte de agora. */
+  [data-band="explorador"] .kz-partes li {
+    padding: 0;
+    background: none;
+  }
+  [data-band="explorador"] .kz-partes__bola[data-estado="agora"] {
+    box-shadow: 0 0 0 4px var(--kz-amarelo);
+  }
+  @media (width >= 64rem) {
+    [data-band="explorador"] .kz-partes > ol {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+      gap: 0.75rem;
+    }
+    [data-band="explorador"] .kz-partes li {
+      flex-direction: column;
+      gap: 0.5rem;
+      text-align: center;
+    }
+  }
+  @media (width < 64rem) {
+    [data-band="explorador"] .kz-partes__agora {
+      display: block;
+    }
+    [data-band="explorador"] .kz-partes__nome {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+  .kz-bolinhas {
+    --kz-lado: calc(var(--fx-ladrilho) * 0.88);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.4) calc(var(--fx-vao) * 0.7);
+  }
+  .kz-bolinhas > i {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--kz-lado);
+    height: var(--kz-lado);
+    border-radius: 999px;
+    background: rgb(15 26 51 / 0.25);
+    color: #fff;
+    font-weight: 900;
+    font-size: var(--fx-texto);
+    font-style: normal;
+  }
+  .kz-bolinhas > i > svg {
+    width: 52%;
+    height: 52%;
+  }
+  .kz-bolinhas > i[data-estado="feito"] {
+    background: var(--kz-amarelo);
+    box-shadow: 0 var(--fx-relevo) 0 var(--kz-amarelo-degrau);
+    color: var(--sz-ink);
+  }
+  .kz-bolinhas > i[data-estado="agora"] {
+    width: calc(var(--kz-lado) * 1.2);
+    height: calc(var(--kz-lado) * 1.2);
+    background: var(--sz-action);
+    box-shadow: 0 0 0 4px #fff;
+  }
+  .kz-bolinhas > i:not(:last-child)::after {
+    position: absolute;
+    inset-inline-start: calc(100% + var(--fx-vao) * 0.15);
+    width: calc(var(--fx-vao) * 0.4);
+    height: 4px;
+    border-radius: 9px;
+    background: rgb(255 255 255 / 0.5);
+    content: "";
+  }
+  .kz-bolinhas > i[data-estado="agora"]::after {
+    display: none;
+  }
+  .kz-bolinhas--menor {
+    --kz-lado: max(1rem, calc(var(--fx-ladrilho) * 0.35));
+    gap: calc(var(--kz-lado) * 0.4);
+  }
+  .kz-bolinhas--menor > i:is([data-estado="agora"], [data-estado="depois"]) {
+    width: var(--kz-lado);
+    height: var(--kz-lado);
+    background: rgb(255 255 255 / 0.35);
+    box-shadow: none;
+  }
+  .kz-bolinhas--menor > i[data-estado="feito"] {
+    box-shadow: none;
+  }
+  .kz-bolinhas--menor > i::after {
+    display: none;
+  }
+
+  /* ── A semana dos dias seguidos ── */
+  .kz-semana {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.375rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+    font-weight: 900;
+    font-size: var(--fx-apoio);
+  }
+  .kz-semana > li {
+    display: grid;
+    justify-items: center;
+    gap: 0.25rem;
+  }
+  .kz-semana > li > i {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 2.75rem;
+    aspect-ratio: 1;
+    border-radius: 999px;
+    background: var(--sz-ground-alt);
+  }
+  .kz-semana > li > i > svg {
+    width: 50%;
+    height: 50%;
+  }
+  .kz-semana > [data-hoje] > i {
+    box-shadow: inset 0 0 0 3px var(--kz-amarelo);
+  }
+  .kz-semana > [data-feito] > i {
+    background: var(--kz-amarelo);
+  }
+  .kz-semana--fogo {
+    width: 100%;
+    max-width: 35rem;
+  }
+  .kz-semana--fogo > li > i {
+    max-width: 3.625rem;
+    background: rgb(15 26 51 / 0.08);
+    color: var(--kz-cinza);
+  }
+  .kz-semana--fogo > [data-feito] > i {
+    background: var(--kz-amarelo);
+    color: var(--kz-laranja-degrau);
+  }
+
+  /* ── Duas semanas para marcar um período ── */
+  .kz-dias {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.375rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    text-align: center;
+  }
+  .kz-dias > span {
+    color: var(--sz-ink-muted);
+    font-weight: 900;
+    font-size: var(--fx-apoio);
+  }
+  .kz-dias > button {
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.75rem;
+    background: var(--sz-ground);
+    color: var(--sz-ink);
+    font-family: inherit;
+    font-weight: 900;
+    font-size: var(--fx-texto);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .kz-dias > button[aria-pressed="true"] {
+    background: var(--kz-laranja);
+    color: #fff;
+  }
+  .kz-dias > button:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+  .kz-dias > button:focus-visible {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: 2px;
+  }
+  @media (width < 40rem) {
+    .kz-dias {
+      gap: 0.375rem 1px;
+    }
+  }
+
+  /* ── As cores da plataforma: cada amostra pinta com a própria paleta ── */
+  .kz-cores {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.4);
+  }
+  @media (width >= 40rem) {
+    .kz-cores {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .kz-cor {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4em;
+    min-width: 0;
+    padding: 0.6em;
+    border-radius: calc(var(--fx-raio) + 2px);
+    background: var(--sz-card);
+    box-shadow:
+      0 0 0 var(--fx-contorno) var(--sz-line),
+      0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+    font-weight: 900;
+    font-size: var(--fx-apoio);
+    cursor: pointer;
+  }
+  .kz-cor__tinta {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: var(--fx-toque);
+    border-radius: calc(var(--fx-raio) * 0.8);
+    background: var(--sz-action);
+    box-shadow: inset 0 calc(var(--fx-relevo) * -1) 0 var(--sz-action-step);
+    color: #fff;
+  }
+  .kz-cor__tinta > svg {
+    width: calc(var(--fx-toque) * 0.5);
+    height: calc(var(--fx-toque) * 0.5);
+  }
+  .kz-cor:has(:checked) {
+    background: var(--kz-acao-suave);
+    box-shadow: 0 0 0 4px var(--sz-action);
+  }
+  .kz-cor:has(:focus-visible) {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: 5px;
+  }
+  .kz-cor:has(:disabled) {
+    opacity: 0.6;
+    cursor: default;
+  }
+  /* Na Faísca, só a bola da cor. */
+  .kz-cores[data-bolas] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--fx-vao) * 0.6);
+    padding: 7px;
+  }
+  .kz-cores[data-bolas] > .kz-cor {
+    padding: 0;
+    border-radius: 50%;
+    background: none;
+    box-shadow: none;
+  }
+  .kz-cores[data-bolas] .kz-cor__tinta {
+    width: calc(var(--fx-toque) * 1.2);
+    height: calc(var(--fx-toque) * 1.2);
+    border-radius: 50%;
+    box-shadow: 0 var(--fx-relevo) 0 var(--sz-card-step);
+  }
+  .kz-cores[data-bolas] > .kz-cor:has(:checked) .kz-cor__tinta {
+    box-shadow:
+      0 0 0 4px #fff,
+      0 0 0 8px var(--sz-ink);
+  }
+  .kz-cores[data-bolas] .kz-cor__nome {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  /* ── Conquista: o desenho grande; a que falta é tracejada ── */
+  .kz-conquista {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.25);
+    min-width: 0;
+    padding: calc(var(--fx-vao) * 0.7) calc(var(--fx-vao) * 0.5);
+    text-align: center;
+  }
+  .kz-conquista > .kz-ladrilho {
+    --kz-lado: calc(var(--fx-ladrilho) * 1.7);
+    margin-bottom: calc(var(--fx-vao) * 0.15);
+  }
+  .kz-conquista > :is(h3, p) {
+    margin: 0;
+  }
+  .kz-conquista--falta {
+    border: 2px dashed var(--kz-estrela-vazia);
+    border-radius: var(--fx-raio-carta);
+    background: rgb(255 255 255 / 0.45);
+  }
+  .kz-conquista--falta > .kz-ladrilho {
+    background: var(--sz-ground-alt);
+    box-shadow: none;
+    color: var(--sz-ink-muted);
+  }
+  /* Quanto falta: a barra em cima e a conta embaixo, sempre no pé do cartão. */
+  .kz-conquista > .kz-progresso {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    width: 100%;
+    margin-top: auto;
+    padding-top: calc(var(--fx-vao) * 0.2);
+  }
+  .kz-conquista .kz-progresso__trilho {
+    flex: none;
+  }
+
+  /* ── O caminho para a lista inteira ── */
+  .kz-ver {
+    flex: none;
+    white-space: nowrap;
+  }
+  .kz-ver:not(.kz-botao) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    width: fit-content;
+    min-height: 2.75rem;
+    border-radius: var(--fx-raio);
+    color: var(--sz-action);
+    font-weight: 900;
+    font-size: var(--fx-letra);
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  .kz-ver:focus-visible {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: 2px;
+  }
+  .kz-ver > svg {
+    width: calc(var(--fx-icone) * 0.9);
+    height: calc(var(--fx-icone) * 0.9);
+    flex: none;
+  }
+  /* No celular vira só a palavra, para caber ao lado do título. Até o Explorador continua botão. */
+  @media (width < 40rem) {
+    .kz-ver.kz-botao:not(:is([data-band="faisca"], [data-band="explorador"]) *) {
+      min-height: 2.75rem;
+      padding: 0;
+      background: none;
+      box-shadow: none;
+      font-size: var(--fx-texto);
+    }
+    .kz-ver.kz-botao:not(:is([data-band="faisca"], [data-band="explorador"]) *) > svg {
+      display: none;
+    }
+  }
+
+  /* ── O que abre e fecha no lugar ── */
+  .kz-recolhivel > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    width: fit-content;
+    min-height: 2.75rem;
+    border-radius: var(--fx-raio);
+    color: var(--sz-action);
+    font-weight: 900;
+    font-size: var(--fx-letra);
+    line-height: 1.2;
+    list-style: none;
+    cursor: pointer;
+  }
+  .kz-recolhivel > summary::-webkit-details-marker {
+    display: none;
+  }
+  .kz-recolhivel > summary:focus-visible {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: 2px;
+  }
+  .kz-recolhivel > summary > svg {
+    width: var(--fx-icone);
+    height: var(--fx-icone);
+    flex: none;
+  }
+  .kz-recolhivel[open] > summary > svg {
+    rotate: 180deg;
+  }
+  .kz-recolhivel--linha > summary {
+    width: auto;
+    gap: calc(var(--fx-vao) * 0.6);
+    padding: calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.6);
+    border-radius: var(--fx-raio-carta);
+    color: var(--sz-ink);
+  }
+  .kz-recolhivel--linha > summary > b {
+    flex: 1;
+    min-width: 0;
+  }
+  .kz-recolhivel__dentro > p {
+    margin: 0;
+  }
+  .kz-recolhivel--linha > .kz-recolhivel__dentro {
+    padding: 0 calc(var(--fx-vao) * 0.6) calc(var(--fx-vao) * 0.7);
+  }
+  .kz-recolhivel--conta {
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+  }
+  .kz-recolhivel--conta > summary {
+    flex-wrap: wrap;
+    min-height: var(--fx-toque);
+    padding-block: 0.3em;
+    gap: 0.2em calc(var(--fx-vao) * 0.5);
+  }
+  .kz-recolhivel--conta > summary > b {
+    font-size: var(--fx-texto);
+  }
+
+  /* ── Um curso, um pedido, uma ideia para começar ── */
+  .kz-cartaz {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.45);
+    height: 100%;
+    padding: calc(var(--fx-vao) * 0.4);
+  }
+  .kz-cartaz > .kz-foto {
+    aspect-ratio: 16 / 9;
+  }
+  .kz-cartaz__pe {
+    flex: 1;
+    align-items: flex-start;
+    padding: 0 0.3em 0.2em;
+  }
+  .kz-cartaz__texto {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4em;
+    min-width: 0;
+  }
+  /* O nome é o link, e a área dele é o cartão inteiro. O Ouvir fica por cima. */
+  .kz-cartaz__abre {
+    color: inherit;
+    text-decoration: none;
+  }
+  .kz-cartaz__abre::after {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--fx-raio-carta);
+    content: "";
+  }
+  .kz-cartaz__abre:focus-visible {
+    outline: none;
+  }
+  .kz-cartaz__abre:focus-visible::after {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: 4px;
+  }
+  .kz-cartaz .kz-ouvir {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── A arte de uma criação ── */
+  .kz-foto {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    overflow: hidden;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 4 / 3;
+    border-radius: calc(var(--fx-raio-carta) * 0.7);
+    background: var(--sz-ground-alt);
+    color: var(--sz-ink-muted);
+  }
+  .kz-foto > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .kz-foto > svg {
+    width: 26%;
+    height: auto;
+  }
+
+  /* ── Cartão de criação ── */
+  .kz-criacao {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.35);
+    padding: calc(var(--fx-vao) * 0.4);
+  }
+  .kz-criacao__foto {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--fx-raio-carta) * 0.7);
+    background: var(--sz-ground-alt);
+    cursor: pointer;
+  }
+  .kz-criacao__foto > .kz-foto {
+    height: 100%;
+    border-radius: 0;
+  }
+  .kz-criacao__foto > :is(img, svg, canvas) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .kz-criacao__tipo {
+    position: absolute;
+    top: 0.5rem;
+    inset-inline-start: 0.5rem;
+    padding: 0.3em 0.7em;
+    border-radius: 999px;
+    background: var(--kz-cor, var(--kz-noite));
+    color: #fff;
+    font-weight: 900;
+    font-size: max(0.875rem, calc(var(--fx-apoio) * 0.9));
+    line-height: 1.1;
+  }
+  .kz-criacao__pe {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-icone) * 0.4);
+    padding: 0 0.2em 0.2em;
+  }
+  .kz-criacao__texto {
+    flex: 1;
+    min-width: 0;
+  }
+  /* No cartão estreito, o botão desce em vez de partir o nome no meio da palavra. */
+  @media (width < 40rem) {
+    [data-band="faisca"] .kz-criacao__pe {
+      flex-wrap: wrap;
+    }
+    [data-band="faisca"] .kz-criacao__texto {
+      flex-basis: min-content;
+    }
+  }
+  .kz-criacao__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6em;
+    margin-top: auto;
+    padding: calc(var(--fx-vao) * 0.15) 0.3em calc(var(--fx-vao) * 0.35);
+  }
+
+  /* ── Começar uma criação: o bloco grande com a arte ── */
+  .kz-comeco {
+    display: grid;
+    grid-template-columns: minmax(min-content, 1.1fr) minmax(0, 0.9fr);
+    overflow: hidden;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    min-height: 11rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--fx-raio-carta);
+    background: var(--kz-cor);
+    box-shadow: 0 calc(var(--fx-relevo) + 1px) 0 var(--kz-degrau);
+    color: var(--kz-tinta);
+    font-family: inherit;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .kz-comeco:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+  .kz-comeco__pe {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.45em;
+    min-width: 0;
+    padding: calc(var(--fx-vao) * 0.75);
+  }
+  .kz-comeco__texto {
+    min-width: 0;
+  }
+  .kz-comeco__texto > * {
+    display: block;
+  }
+  .kz-comeco__texto > .kz-nome {
+    font-size: calc(var(--fx-cartao) * 1.15);
+  }
+  .kz-comeco__texto > .kz-apoio {
+    margin-top: 0.3em;
+    color: inherit;
+  }
+  .kz-comeco:not(.kz-comeco--claro) .kz-ladrilho {
+    background: #fff;
+    color: var(--sz-ink);
+  }
+  .kz-comeco__mao {
+    display: none;
+  }
+  .kz-comeco__arte {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    order: 1;
+    min-width: 0;
+    background: #fff;
+  }
+  .kz-comeco__arte > * {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    object-fit: cover;
+  }
+  /* O outro começo, em branco: as figuras em cima e o nome embaixo. */
+  .kz-comeco--claro {
+    display: flex;
+    flex-direction: column;
+    background: var(--sz-card);
+    box-shadow:
+      0 0 0 var(--fx-contorno) var(--sz-line),
+      0 calc(var(--fx-relevo) + 1px) 0 var(--fx-contorno) var(--sz-card-step);
+    color: var(--sz-ink);
+  }
+  .kz-comeco--claro .kz-comeco__arte {
+    display: flex;
+    flex: 1;
+    order: 0;
+    align-items: stretch;
+    gap: calc(var(--fx-vao) * 0.3);
+    padding: calc(var(--fx-vao) * 0.4) calc(var(--fx-vao) * 0.4) 0;
+    background: none;
+  }
+  .kz-comeco--claro .kz-comeco__arte > * {
+    position: static;
+    flex: 1 1 0;
+    width: 0;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border-radius: calc(var(--fx-raio) * 0.8);
+  }
+  .kz-comeco--claro .kz-comeco__pe {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: calc(var(--fx-vao) * 0.5);
+    padding: calc(var(--fx-vao) * 0.5);
+  }
+  .kz-comeco--claro .kz-apoio {
+    color: var(--sz-ink-muted);
+  }
+  @media (width < 48rem) {
+    .kz-comeco:not(.kz-comeco--claro) {
+      min-height: 8.5rem;
+    }
+  }
+  /* Na Faísca: a figura em cima, no meio, e a mãozinha no canto de baixo. */
+  [data-band="faisca"] .kz-comeco {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 13rem;
+  }
+  [data-band="faisca"] .kz-comeco .kz-comeco__icone {
+    display: none;
+  }
+  [data-band="faisca"] .kz-comeco .kz-comeco__mao {
+    display: grid;
+    align-self: end;
+  }
+  [data-band="faisca"] .kz-comeco .kz-comeco__pe {
+    flex: none;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    width: 100%;
+  }
+  [data-band="faisca"] .kz-comeco:not(.kz-comeco--claro) .kz-comeco__arte {
+    flex: none;
+    order: 0;
+    align-self: center;
+    width: 8.5rem;
+    max-width: 60%;
+    margin-top: calc(var(--fx-vao) * 0.7);
+    border-radius: var(--fx-raio);
+    aspect-ratio: 1;
+  }
+  [data-band="faisca"] .kz-comeco:not(.kz-comeco--claro) .kz-comeco__arte > * {
+    inset: 14%;
+    width: 72%;
+    height: 72%;
+    object-fit: contain;
+  }
+  @media (width < 40rem) {
+    [data-band="faisca"] .kz-comeco {
+      min-height: 0;
+    }
+    [data-band="faisca"] .kz-comeco:not(.kz-comeco--claro) .kz-comeco__arte {
+      width: 5rem;
+    }
+    [data-band="faisca"] .kz-comeco :is(.kz-comeco__mao, .kz-apoio) {
+      display: none;
+    }
+    [data-band="faisca"] .kz-comeco .kz-comeco__pe {
+      justify-content: center;
+      padding-inline: 0.4rem;
+      text-align: center;
+    }
+  }
+
+  /* ── Continuar, em linha: a foto, o nome e o botão ── */
+  .kz-continuar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.8);
+    padding: calc(var(--fx-vao) * 0.6);
+  }
+  .kz-continuar > .kz-foto {
+    flex: none;
+    width: 12.5rem;
+  }
+  .kz-continuar__texto {
+    flex: 1 1 10rem;
+    min-width: 0;
+  }
+  .kz-continuar__texto > p {
+    margin: 0.35em 0 0;
+  }
+  /* No bloco da cor, o texto fica com mais espaço do que a arte. */
+  @media (width >= 40rem) {
+    .kz-destaque.kz-continuar-na-cor {
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    }
+  }
+  @media (width < 64rem) {
+    .kz-continuar > .kz-foto {
+      width: 9.5rem;
+    }
+    .kz-continuar__texto {
+      flex-basis: 6rem;
+    }
+  }
+  @media (width < 40rem) {
+    .kz-continuar > .kz-foto {
+      width: 100%;
+    }
+    .kz-continuar__texto {
+      flex-basis: 8rem;
+    }
+    [data-band="faisca"] .kz-continuar > .kz-acoes,
+    [data-band="faisca"] .kz-continuar > .kz-acoes > .kz-botao {
+      width: 100%;
+    }
+  }
+
+  /* ── Tabela de criações: linhas no computador, cartões na tela estreita ── */
+  .kz-tabela {
+    --kz-colunas: 2;
+    display: block;
+    width: 100%;
+    border-spacing: 0;
+    background: none;
+    box-shadow: none;
+    text-align: start;
+  }
+  .kz-tabela thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .kz-tabela tbody {
+    display: grid;
+    gap: calc(var(--fx-vao) * 0.5);
+  }
+  .kz-tabela tbody + tbody {
+    margin-top: var(--fx-vao);
+  }
+  .kz-tabela :is(th, td) {
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+  }
+  .kz-tabela .kz-nome {
+    display: block;
+    font-size: var(--fx-letra);
+    line-height: 1.2;
+  }
+  .kz-tabela__grupo,
+  .kz-tabela__grupo > th {
+    display: block;
+    grid-column: 1 / -1;
+  }
+  .kz-tabela__grupo .kz-ladrilho {
+    --kz-lado: calc(var(--fx-ladrilho) * 0.8);
+  }
+  .kz-tabela__linha {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.4);
+    min-width: 0;
+    padding: calc(var(--fx-vao) * 0.45);
+    border-radius: var(--fx-raio-carta);
+    background: var(--sz-card);
+    box-shadow:
+      0 0 0 var(--fx-contorno) var(--sz-line),
+      0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+  }
+  .kz-tabela__linha > th {
+    flex: 1;
+    min-width: 0;
+  }
+  .kz-tabela__linha > td:not([data-fica], .kz-tabela__acoes) {
+    display: none;
+  }
+  .kz-tabela__criacao {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.5);
+    min-width: 0;
+  }
+  .kz-tabela__figura {
+    flex: none;
+    width: calc(var(--fx-toque) * 1.5);
+  }
+  .kz-tabela__figura > * {
+    display: block;
+    width: 100%;
+  }
+  .kz-tabela__figura > button {
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--fx-raio-carta) * 0.7);
+    background: none;
+    cursor: pointer;
+  }
+  .kz-tabela__detalhe {
+    display: block;
+    font-weight: 700;
+  }
+  .kz-tabela__figura .kz-foto {
+    border-radius: calc(var(--fx-raio) * 0.8);
+  }
+  .kz-tabela__texto {
+    min-width: 0;
+  }
+  .kz-tabela__resumo {
+    display: block;
+  }
+  .kz-tabela__acoes > span {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: calc(var(--fx-vao) * 0.3);
+  }
+  .kz-tabela__abrir > svg {
+    display: none;
+  }
+  @media (width < 64rem) {
+    /* A linha que leva a um lugar: o cartão inteiro é o toque, e a seta fica no fim. */
+    .kz-tabela[data-estreita="linha"] td[data-fica] {
+      flex-basis: 100%;
+      order: 1;
+      padding-inline-start: calc(var(--fx-toque) * 1.5 + var(--fx-vao) * 0.5);
+    }
+    .kz-tabela[data-estreita="linha"] .kz-tabela__abrir {
+      min-width: var(--fx-toque);
+      justify-content: flex-end;
+      padding: 0;
+      background: none;
+      box-shadow: none;
+      color: var(--sz-ink);
+    }
+    .kz-tabela[data-estreita="linha"] .kz-tabela__abrir > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .kz-tabela[data-estreita="linha"] .kz-tabela__abrir > svg {
+      display: block;
+    }
+    .kz-tabela[data-estreita="linha"] .kz-tabela__abrir::after {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--fx-raio-carta);
+      content: "";
+    }
+    .kz-tabela[data-estreita="linha"] td[data-fica] :is(a, button),
+    .kz-tabela[data-estreita="linha"] .kz-tabela__acoes :not(.kz-tabela__abrir):is(a, button) {
+      position: relative;
+      z-index: 1;
+    }
+    /* Com os botões da criação: a figura grande em cima e os botões embaixo. */
+    .kz-tabela[data-estreita="cartao"] .kz-tabela__linha {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .kz-tabela[data-estreita="cartao"] .kz-tabela__linha > th {
+      flex: none;
+    }
+    .kz-tabela[data-estreita="cartao"] .kz-tabela__criacao {
+      flex-wrap: wrap;
+    }
+    .kz-tabela[data-estreita="cartao"] .kz-tabela__figura {
+      width: 100%;
+    }
+    .kz-tabela[data-estreita="cartao"] .kz-tabela__figura .kz-foto {
+      border-radius: calc(var(--fx-raio-carta) * 0.7);
+    }
+    .kz-tabela[data-estreita="cartao"] .kz-tabela__acoes {
+      margin-top: auto;
+    }
+    .kz-tabela[data-estreita="cartao"] .kz-tabela__acoes > span {
+      flex-wrap: wrap;
+    }
+    .kz-tabela[data-estreita="cartao"] .kz-tabela__acoes .kz-botao {
+      flex: 1 1 auto;
+    }
+  }
+  @media (width >= 40rem) {
+    .kz-tabela[data-estreita="cartao"] tbody {
+      grid-template-columns: repeat(var(--kz-colunas), minmax(0, 1fr));
+    }
+  }
+  @media (width >= 64rem) {
+    .kz-tabela[data-estreita] {
+      display: table;
+      overflow: hidden;
+      background: var(--sz-card);
+      box-shadow:
+        0 0 0 var(--fx-contorno) var(--sz-line),
+        0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+      & thead {
+        position: static;
+        display: table-header-group;
+        clip-path: none;
+        color: var(--sz-ink-muted);
+        font-size: var(--fx-apoio);
+      }
+      & tbody {
+        display: table-row-group;
+      }
+      & :is(.kz-tabela__linha, .kz-tabela__grupo) {
+        display: table-row;
+        box-shadow: none;
+      }
+      & :is(.kz-tabela__linha, .kz-tabela__grupo) > :is(th, td) {
+        display: table-cell;
+        border-top: var(--fx-contorno) solid var(--sz-line);
+      }
+      & :is(th, td) {
+        padding: calc(var(--fx-vao) * 0.4) calc(var(--fx-vao) * 0.6);
+        vertical-align: middle;
+      }
+      & td {
+        font-size: var(--fx-apoio);
+      }
+      & .kz-tabela__grupo > th {
+        background: var(--sz-ground);
+      }
+      & .kz-tabela__criacao {
+        flex-wrap: nowrap;
+      }
+      & .kz-tabela__figura {
+        width: calc(var(--fx-toque) * 1.35);
+      }
+      & .kz-tabela__figura .kz-foto {
+        border-radius: calc(var(--fx-raio) * 0.7);
+      }
+      & .kz-tabela__resumo {
+        display: none;
+      }
+      & .kz-tabela__acoes {
+        width: 1%;
+        white-space: nowrap;
+      }
+      & .kz-tabela__acoes > span {
+        flex-wrap: nowrap;
+      }
+      & .kz-tabela__acoes .kz-botao {
+        min-height: max(2.75rem, var(--fx-ouvir));
+      }
+    }
+  }
+
+  /* ── Abas ── */
+  .kz-abas {
+    display: inline-flex;
+    max-width: 100%;
+    gap: 4px;
+    padding: 6px 6px calc(6px + var(--fx-relevo) * 0.6);
+    border-radius: calc(var(--fx-raio) + 6px);
+  }
+  .kz-abas button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+    min-width: 0;
+    min-height: max(2.75rem, calc(var(--fx-ouvir) - 4px));
+    padding: 0 1em;
+    border: 0;
+    border-radius: calc(var(--fx-raio) - 2px);
+    background: transparent;
+    color: var(--sz-ink);
+    font-family: inherit;
+    font-weight: 900;
+    font-size: calc(var(--fx-letra) * 0.92);
+    line-height: 1.1;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .kz-abas button > svg {
+    width: 1.15em;
+    height: 1.15em;
+    flex: none;
+  }
+  /* Quem ainda não lê acha a aba pelo desenho. */
+  [data-band="faisca"] .kz-abas button > svg {
+    width: 1.7em;
+    height: 1.7em;
+  }
+  .kz-abas button > img {
+    flex: none;
+    width: 1.75em;
+    height: 1.75em;
+    object-fit: contain;
+  }
+  .kz-abas button:has(> img) {
+    padding-inline: 0.5em 0.8em;
+  }
+  .kz-abas button:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"]) {
+    background: var(--sz-action);
+    box-shadow: 0 calc(var(--fx-relevo) * 0.6) 0 var(--sz-action-step);
+    color: #fff;
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-abas
+    button
+    > svg {
+    display: none;
+  }
+  @media (width < 40rem) {
+    .kz-abas {
+      display: flex;
+      flex-wrap: wrap;
+    }
+    .kz-abas button {
+      flex: 1 1 auto;
+      padding: 0 0.7em;
+    }
+  }
+
+  /* Tela menor: as partes da ferramenta dividem a largura toda, com o Ouvir no fim. */
+  .kz-abas-da-tela {
+    container: kz-abas-da-tela / inline-size;
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px 10px;
+    border-bottom: 2px solid var(--sz-line);
+    background: var(--sz-card);
+  }
+  .kz-abas-da-tela > .kz-abas {
+    display: grid;
+    flex: 1;
+    grid-auto-columns: minmax(auto, 1fr);
+    grid-auto-flow: column;
+    min-width: 0;
+    overflow-x: auto;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .kz-abas-da-tela > .kz-abas button {
+    min-width: max-content;
+    min-height: var(--fx-ouvir);
+    box-shadow: none;
+  }
+  /* Sem largura para as palavras lado a lado com o desenho, o desenho sobe: nenhuma parte sai da tela. */
+  @container kz-abas-da-tela (width < 26rem) {
+    .kz-abas-da-tela > .kz-abas button {
+      flex-direction: column;
+      gap: 0.1em;
+      padding: 0.35em 0.4em;
+      font-size: min(1em, 1.0625rem);
+      line-height: 1.15;
+    }
+  }
+  /* Do Arquiteto em diante basta a palavra. */
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-abas-da-tela
+    button
+    > svg {
+    display: none;
+  }
+
+  /* ── Filtro e procurar, no alto de uma lista ── */
+  .kz-filtro {
+    display: flex;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .kz-filtro__lista {
+    position: relative;
+    display: none;
+    padding: 0;
+  }
+  .kz-filtro--lista > .kz-filtro__lista {
+    display: inline-flex;
+  }
+  /* Com o desenho, as opções podem não caber no painel: descem de linha inteiras, sem apertar. */
+  :is([data-band="faisca"], [data-band="explorador"]) .kz-filtro > .kz-abas,
+  .kz-abas:has(> button > img) {
+    flex-wrap: wrap;
+  }
+  .kz-filtro__lista > select {
+    min-height: var(--fx-toque);
+    max-width: 100%;
+    padding: 0.35em calc(var(--fx-toque) * 0.4 + var(--fx-icone) * 1.4) 0.35em
+      calc(var(--fx-toque) * 0.4);
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-overflow: ellipsis;
+    appearance: none;
+    cursor: pointer;
+  }
+  .kz-filtro__lista > svg {
+    position: absolute;
+    inset-inline-end: calc(var(--fx-toque) * 0.35);
+    pointer-events: none;
+  }
+  .kz-procurar {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.4);
+    min-width: 0;
+  }
+  .kz-procurar__caixa {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+  .kz-procurar__caixa > svg {
+    position: absolute;
+    top: 50%;
+    inset-inline-start: 0.9375rem;
+    width: var(--fx-icone);
+    height: var(--fx-icone);
+    color: var(--sz-ink-muted);
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+  .kz-procurar__caixa > .kz-campo__caixa {
+    padding-inline-start: calc(var(--fx-icone) + 1.875rem);
+  }
+  /* Até o Explorador as opções continuam à vista: a lista do aparelho esconde e só tem palavras. */
+  @media (width < 48rem) {
+    .kz-filtro:not(:is([data-band="faisca"], [data-band="explorador"]) *) > .kz-abas {
+      display: none;
+    }
+    .kz-filtro:not(:is([data-band="faisca"], [data-band="explorador"]) *) > .kz-filtro__lista {
+      display: inline-flex;
+    }
+  }
+
+  /* ── Campo de escrever ── */
+  .kz-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45em;
+    color: var(--sz-ink);
+    font-weight: 900;
+    font-size: var(--fx-letra);
+  }
+  /* O botão ao lado da caixa não encolhe; no celular ele desce. */
+  .kz-campo > .kz-linha > .kz-botao {
+    flex: none;
+    white-space: nowrap;
+  }
+  @media (width < 40rem) {
+    .kz-campo > .kz-linha:has(> .kz-botao) {
+      flex-wrap: wrap;
+    }
+    .kz-campo > .kz-linha > .kz-botao {
+      flex: 1 1 100%;
+    }
+  }
+  .kz-campo__caixa {
+    width: 100%;
+    min-height: var(--fx-toque);
+    padding: 0 1em;
+    border: 0;
+    border-radius: var(--fx-raio);
+    background: var(--sz-card);
+    box-shadow: inset 0 0 0 max(var(--fx-contorno), 1.5px) var(--sz-field);
+    color: var(--sz-ink);
+    font-family: inherit;
+    font-weight: 800;
+    font-size: max(1rem, var(--fx-letra));
+  }
+  textarea.kz-campo__caixa {
+    padding-block: 0.7em;
+    line-height: 1.35;
+    resize: vertical;
+  }
+  .kz-campo__caixa::placeholder {
+    color: var(--sz-ink-muted);
+    opacity: 1;
+  }
+  .kz-campo__caixa:focus-visible {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: 2px;
+  }
+  .kz-campo__caixa[aria-invalid="true"] {
+    box-shadow: inset 0 0 0 max(var(--fx-contorno), 2px) var(--kz-laranja);
+  }
+  .kz-campo__ajuda {
+    color: var(--sz-ink-muted);
+    font-weight: 800;
+    font-size: var(--fx-apoio);
+  }
+  .kz-campo__ajuda[data-erro] {
+    color: var(--kz-laranja-degrau);
+  }
+
+  /* ── Caixinha de marcar ── */
+  .kz-caixinha {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6em;
+    min-height: 2.75rem;
+    padding-block: calc((2.75rem - 1.5rem) / 2);
+    border-radius: calc(var(--fx-raio) * 0.6);
+    color: var(--sz-ink);
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    line-height: 1.5rem;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .kz-caixinha > input {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0;
+    border: 0;
+    border-radius: 0.45rem;
+    background: var(--sz-card);
+    box-shadow: inset 0 0 0 max(var(--fx-contorno), 1.5px) var(--sz-field);
+    appearance: none;
+    cursor: inherit;
+  }
+  .kz-caixinha > input:checked {
+    background: var(--kz-verde);
+    box-shadow: none;
+  }
+  .kz-caixinha > input:checked::before {
+    display: block;
+    width: 0.4rem;
+    height: 0.8rem;
+    margin: 0.2rem auto 0;
+    border: solid #fff;
+    border-width: 0 0.2rem 0.2rem 0;
+    transform: rotate(45deg);
+    content: "";
+  }
+  .kz-caixinha > span {
+    min-width: 0;
+  }
+  .kz-caixinha > span > .kz-apoio {
+    display: block;
+    color: var(--sz-ink-muted);
+    line-height: 1.35;
+  }
+  .kz-caixinha:has(> input:focus-visible) {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: 2px;
+  }
+  .kz-caixinha > input:focus-visible {
+    outline: 0;
+  }
+  .kz-caixinha:has(> input:disabled) {
+    color: var(--sz-ink-muted);
+    cursor: not-allowed;
+  }
+  @media (forced-colors: active) {
+    .kz-caixinha > input {
+      appearance: auto;
+    }
+  }
+
+  /* ── Balão: o bico continua a caixa, com a mesma cor e a mesma linha ── */
+  .kz-balao {
+    display: flex;
+    align-items: center;
+    gap: 1.125rem;
+    min-width: 0;
+  }
+  .kz-balao__caixa {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    min-width: 0;
+    padding: 0.7em 0.8em 0.7em 1.1em;
+    border-radius: calc(var(--fx-raio) + 2px);
+    color: var(--sz-ink);
+    font-weight: 900;
+    font-size: calc(var(--fx-texto) * 1.1);
+    line-height: 1.28;
+  }
+  /* A dica, o certo e o quase entram embaixo da pergunta, dentro do mesmo balão. */
+  .kz-balao__texto {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.35em;
+    min-width: 0;
+  }
+  .kz-balao__texto > p {
+    margin: 0;
+    overflow-wrap: break-word;
+  }
+  .kz-balao__caixa[data-sem-bico]::before {
+    display: none;
+  }
+  .kz-balao__resposta {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+    font-size: var(--fx-texto);
+  }
+  .kz-balao__resposta > svg {
+    width: 1.25em;
+    height: 1.25em;
+    flex: none;
+  }
+  .kz-balao__caixa[data-resposta="certa"] {
+    background: var(--kz-certo-suave);
+  }
+  .kz-balao__caixa[data-resposta="certa"] .kz-balao__resposta {
+    color: var(--kz-certo-texto);
+  }
+  .kz-balao__caixa:is([data-resposta="quase"], [data-resposta="dica"]) {
+    background: var(--kz-quase-suave);
+  }
+  .kz-balao__caixa:is([data-resposta="quase"], [data-resposta="dica"]) .kz-balao__resposta {
+    color: var(--kz-quase-texto);
+  }
+  .kz-balao__caixa::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -11px;
+    width: 22px;
+    height: 22px;
+    margin-top: -11px;
+    background: inherit;
+    box-shadow: calc(var(--fx-contorno) * -1) var(--fx-contorno) 0 0 var(--sz-line);
+    transform: rotate(45deg);
+  }
+  .kz-balao--cima {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.875rem;
+  }
+  .kz-balao--cima .kz-balao__caixa::before {
+    top: -11px;
+    left: 36px;
+    margin-top: 0;
+    box-shadow: calc(var(--fx-contorno) * -1) calc(var(--fx-contorno) * -1) 0 0 var(--sz-line);
+  }
+  .kz-balao--largo {
+    width: 100%;
+  }
+  .kz-balao--largo .kz-balao__caixa {
+    flex: 1;
+  }
+  /* No celular o Zappy sobe e o balão fica com a largura toda. */
+  @media (width < 40rem) {
+    .kz-balao {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.875rem;
+      width: 100%;
+    }
+    .kz-balao .kz-balao__caixa::before {
+      top: -11px;
+      left: 36px;
+      margin-top: 0;
+      box-shadow: calc(var(--fx-contorno) * -1) calc(var(--fx-contorno) * -1) 0 0 var(--sz-line);
+    }
+  }
+  /* O lugar do Zappy (ou de alguém da família) ao lado da fala, no tamanho da faixa. */
+  .kz-figura {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: calc(var(--fx-zappy) * var(--kz-vezes, 1));
+    height: calc(var(--fx-zappy) * var(--kz-vezes, 1));
+  }
+  .kz-figura > * {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* ── Cabeçalho da página ── */
+  .kz-cabecalho {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    color: var(--sz-ink);
+  }
+  /* Falta espaço? Primeiro os botões do lado quebram a linha; só depois o título encolhe. */
+  .kz-cabecalho__centro {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  /* O Ouvir fica ao lado do título enquanto a palavra mais comprida couber; senão, desce. */
+  .kz-cabecalho__titulo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.5);
+    min-width: 0;
+  }
+  /* Um nome comprido sem espaço quebra em vez de empurrar a página para o lado. */
+  .kz-cabecalho__titulo > .kz-titulo {
+    flex: 1 1 min-content;
+    min-width: 0;
+    max-width: max-content;
+  }
+  .kz-cabecalho__lado {
+    display: flex;
+    flex: 0 99999 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1.125rem;
+  }
+  .kz-cabecalho__numeros,
+  .kz-cabecalho__apoios {
+    flex: none;
+  }
+  /* A frase ocupa a largura do título sem pedir mais espaço por ser comprida. */
+  .kz-cabecalho__frase {
+    width: 0;
+    min-width: 100%;
+    margin-top: 0.25rem;
+  }
+  /* No celular: Voltar, título e Apoios no alto; embaixo, na linha inteira, a frase e a ação. Os
+     números ficam no alto do app. */
+  @media (width < 40rem) {
+    .kz-cabecalho > .kz-linha {
+      flex-wrap: wrap;
+      row-gap: 0.5rem;
+    }
+    .kz-cabecalho__centro {
+      display: contents;
+    }
+    .kz-cabecalho__titulo {
+      flex: 1;
+    }
+    .kz-cabecalho__numeros {
+      display: none;
+    }
+    .kz-cabecalho__apoios {
+      margin-inline-start: auto;
+    }
+    .kz-cabecalho__frase,
+    .kz-cabecalho__lado {
+      order: 1;
+      flex-basis: 100%;
+      justify-content: flex-start;
+    }
+  }
+  /* No tablet, a ação da página ocupa o lugar dos números; com mais de uma, elas descem juntas. */
+  @media (width < 64rem) {
+    .kz-cabecalho:has(.kz-cabecalho__lado) .kz-cabecalho__numeros {
+      display: none;
+    }
+    .kz-cabecalho:has(.kz-cabecalho__lado > :nth-child(2)) {
+      & > .kz-linha {
+        flex-wrap: wrap;
+      }
+      & .kz-cabecalho__centro {
+        flex-basis: 0;
+      }
+      & .kz-cabecalho__lado {
+        order: 1;
+        flex-basis: 100%;
+        justify-content: flex-start;
+      }
+    }
+  }
+  /* No celular estreito o título não divide a linha com o Voltar. */
+  @media (width < 24rem) {
+    .kz-cabecalho__centro:not(:first-child) > .kz-cabecalho__titulo {
+      order: 1;
+      flex-basis: 100%;
+    }
+  }
+  :is([data-band="faisca"], [data-band="explorador"]) .kz-cabecalho__frase {
+    display: none;
+  }
+
+  /* ── Janela ── */
+  /* A janela fica por cima de tudo sem `z-index`. Este é para a barra que divide as colunas da aula:
+     ela ouve o toque na página inteira e só o devolve a quem declara estar acima dela. */
+  dialog:modal {
+    z-index: 1000;
+  }
+  .kz-janela {
+    width: min(var(--fx-janela), 100vw - 1.75rem);
+    max-width: none;
+    max-height: 92dvh;
+    margin: auto;
+    padding: calc(var(--fx-vao) * 1.3) calc(var(--fx-vao) * 1.4);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: var(--fx-raio-janela);
+    background: var(--sz-card);
+    box-shadow: 0 calc(var(--fx-relevo) * 1.5) 0 #26324c;
+    color: var(--sz-ink);
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    line-height: 1.35;
+  }
+  .kz-janela::backdrop {
+    background: rgb(15 26 51 / 0.66);
+  }
+  .kz-janela--larga {
+    width: min(var(--fx-janela-g), 100vw - 1.75rem);
+  }
+  .kz-janela--inteira {
+    width: min(var(--fx-janela-x), 100vw - 1.75rem);
+  }
+  .kz-janela--gaveta {
+    width: min(33.75rem, 100vw);
+    height: 100dvh;
+    max-height: none;
+    margin: 0 0 0 auto;
+    border-radius: var(--fx-raio-janela) 0 0 var(--fx-raio-janela);
+    box-shadow: none;
+  }
+  .kz-janela__miolo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.75);
+    text-align: center;
+  }
+  .kz-janela__miolo[data-alinhado="esquerda"] {
+    align-items: stretch;
+    text-align: start;
+  }
+  .kz-janela__fechar {
+    position: absolute;
+    top: calc(var(--fx-vao) * 0.6);
+    right: calc(var(--fx-vao) * 0.6);
+    z-index: 1;
+  }
+  .kz-janela__titulo > .kz-ladrilho {
+    --kz-lado: calc(var(--fx-ladrilho) * 1.25);
+  }
+  .kz-janela__titulo {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-icone) * 0.6);
+    padding-inline: calc(var(--fx-toque) + 4px);
+    text-wrap: balance;
+  }
+  /* Com a figura em cima, o X já não está na linha do título. */
+  .kz-janela__miolo > * + .kz-janela__titulo {
+    padding-inline: 0;
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-janela__figura[data-zappy]
+    + .kz-janela__titulo {
+    padding-inline: calc(var(--fx-toque) + 4px);
+  }
+  .kz-janela__miolo[data-alinhado="esquerda"] .kz-janela__titulo {
+    padding-inline: 0 calc(var(--fx-toque) + 8px);
+  }
+  .kz-janela__frase {
+    max-width: 56ch;
+    margin: 0;
+    color: var(--sz-ink-muted);
+    text-wrap: balance;
+  }
+  .kz-janela__miolo[data-alinhado="esquerda"] .kz-janela__frase {
+    max-width: 62ch;
+  }
+  .kz-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.5);
+  }
+  .kz-janela__miolo[data-alinhado="esquerda"] .kz-acoes {
+    justify-content: flex-end;
+  }
+  /* A figura do Zappy some da janela do Arquiteto em diante. */
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-janela__figura[data-zappy] {
+    display: none;
+  }
+  /* O selo que diz o que é a janela, antes da figura e do título. */
+  .kz-janela__antes {
+    order: -1;
+  }
+  @media (width < 40rem) {
+    .kz-janela {
+      padding-inline: calc(var(--fx-vao) * 0.9);
+    }
+    .kz-janela .kz-acoes {
+      width: 100%;
+      flex-direction: column;
+    }
+    .kz-janela .kz-acoes > .kz-botao {
+      width: 100%;
+    }
+  }
+
+  /* ── Recado de vazio, erro e fechado ── */
+  .kz-recado {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 1.2);
+    padding: calc(var(--fx-vao) * 1.4);
+  }
+  .kz-recado .kz-figura {
+    --kz-vezes: 1.5;
+  }
+  /* A cena larga deixa pelo menos metade da linha para o texto. */
+  .kz-recado > :not(.kz-figura, .kz-recado__texto) {
+    min-width: 0;
+    max-width: 50%;
+  }
+  .kz-recado__texto {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6em;
+    min-width: 0;
+    max-width: 40rem;
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    line-height: 1.35;
+  }
+  .kz-recado__texto > p {
+    margin: 0;
+    color: var(--sz-ink-muted);
+  }
+  .kz-recado .kz-acoes {
+    justify-content: flex-start;
+    margin-top: 0.3em;
+  }
+  .kz-recado--pagina {
+    min-height: min(60dvh, 25rem);
+  }
+  .kz-recado--com-cor .kz-figura {
+    --kz-vezes: 3;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--kz-cor) 15%, #fff);
+  }
+  .kz-recado--com-cor .kz-figura > * {
+    width: 70%;
+    height: 70%;
+  }
+  [data-band="faisca"] .kz-recado {
+    flex-direction: column;
+    text-align: center;
+  }
+  [data-band="faisca"] .kz-recado > :not(.kz-figura, .kz-recado__texto) {
+    max-width: 100%;
+  }
+  [data-band="faisca"] .kz-recado .kz-recado__texto {
+    align-items: center;
+  }
+  [data-band="faisca"] .kz-recado .kz-acoes {
+    justify-content: center;
+  }
+  @media (width < 40rem) {
+    .kz-recado {
+      flex-direction: column;
+      text-align: center;
+    }
+    .kz-recado > :not(.kz-figura, .kz-recado__texto) {
+      max-width: 100%;
+    }
+    .kz-recado .kz-recado__texto {
+      align-items: center;
+    }
+    .kz-recado .kz-acoes {
+      justify-content: center;
+    }
+  }
+  /* No tablet só o recado que é a página inteira empilha: o de dentro dela continua em linha. */
+  @media (width < 64rem) {
+    .kz-recado--pagina {
+      flex-direction: column;
+      text-align: center;
+    }
+    .kz-recado--pagina > :not(.kz-figura, .kz-recado__texto) {
+      max-width: 100%;
+    }
+    .kz-recado--pagina .kz-recado__texto {
+      align-items: center;
+    }
+    .kz-recado--pagina .kz-acoes {
+      justify-content: center;
+    }
+  }
+
+  /* ── No lugar do que ainda não abriu: uma espera ou um recado, no meio dele ── */
+  .kz-no-lugar {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    width: 100%;
+    min-height: min(100%, 24rem);
+    padding: var(--fx-vao);
+    overflow-y: auto;
+  }
+  .kz-no-lugar > .kz-carta {
+    width: 100%;
+    max-width: 62rem;
+  }
+  /* A aula retomando: sair e o nome dela em cima, e a espera na área toda. */
+  .kz-retomada {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--fx-vao);
+    width: 100%;
+    min-height: calc(100dvh - 12rem);
+  }
+  .kz-retomada > .kz-espera {
+    width: 100%;
+    max-width: 69rem;
+    margin-inline: auto;
+  }
+
+  /* ── Espera: só aparece depois de 0,4 s, para a espera curta não piscar ── */
+  .kz-espera {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.8);
+    padding: var(--fx-vao);
+    color: var(--sz-ink);
+    text-align: center;
+    animation: kz-aparece 0.2s ease-out 0.4s both;
+  }
+  .kz-espera[data-ja-vista] {
+    animation: none;
+  }
+  .kz-espera--dentro {
+    --fx-espera: 11.25rem;
+    padding: calc(var(--fx-vao) * 0.5);
+  }
+  .kz-espera__cena {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 1.4);
+    width: 100%;
+    max-width: 45rem;
+    height: var(--fx-espera);
+    padding-inline: calc(var(--fx-vao) * 0.6);
+    border-radius: calc(var(--fx-raio-carta) * 0.8);
+    background: color-mix(in oklab, var(--kz-cor, var(--sz-action)) 14%, #fff);
+  }
+  .kz-espera__cena .kz-figura {
+    --fx-zappy: calc(var(--fx-espera) * 0.62);
+  }
+  .kz-espera__cena .kz-ladrilho {
+    --kz-lado: calc(var(--fx-espera) * 0.37);
+  }
+  /* O desenho do que abre: a capa do jogo, os blocos, o pincel, os cubos. */
+  .kz-espera__figura {
+    flex: 0 1 auto;
+    min-width: 0;
+    height: calc(var(--fx-espera) * 0.58);
+  }
+  .kz-espera__figura > * {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: 100%;
+  }
+  .kz-espera__figura > img {
+    border: 0.375rem solid #fff;
+    border-radius: var(--fx-raio);
+    object-fit: cover;
+  }
+  /* A aula: o Zappy em cima e as partes dela, que acendem uma por uma. */
+  .kz-espera__cena--aula {
+    flex-direction: column;
+    gap: calc(var(--fx-espera) * 0.09);
+  }
+  .kz-espera__cena--aula .kz-figura {
+    --fx-zappy: calc(var(--fx-espera) * 0.4);
+  }
+  .kz-espera__partes {
+    --kz-lado: calc(var(--fx-espera) * 0.19);
+    display: flex;
+    justify-content: center;
+    gap: calc(var(--kz-lado) * 0.3);
+    width: 100%;
+  }
+  .kz-espera__partes > span {
+    display: grid;
+    flex: 0 1 var(--kz-lado);
+    place-items: center;
+    min-width: 0;
+    aspect-ratio: 1;
+    border-radius: 30%;
+    background: var(--kz-cor);
+    color: var(--kz-tinta);
+    animation: kz-acende 4.8s ease-in-out calc(var(--kz-vez) * 0.4s) infinite both;
+  }
+  .kz-espera__partes > span > svg {
+    width: 56%;
+    height: 56%;
+  }
+  .kz-espera__titulo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.5);
+  }
+  .kz-espera__titulo > h2 {
+    text-wrap: balance;
+  }
+  .kz-espera > p {
+    max-width: 46ch;
+    margin: 0;
+    color: var(--sz-ink-muted);
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    text-wrap: balance;
+  }
+  .kz-pontos {
+    display: inline-flex;
+    flex: none;
+    gap: 0.5625rem;
+  }
+  .kz-pontos > i {
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 999px;
+    background: var(--sz-action);
+    animation: kz-pula 1.2s ease-in-out infinite;
+  }
+  .kz-pontos > i:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .kz-pontos > i:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  .kz-espera__linha {
+    display: none;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--sz-ground-alt);
+  }
+  .kz-espera__linha::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 45%;
+    border-radius: 999px;
+    background: var(--sz-action);
+    animation: kz-corre 1.4s ease-in-out infinite;
+  }
+  @media (width < 40rem) {
+    .kz-espera__cena {
+      gap: calc(var(--fx-vao) * 0.8);
+    }
+    .kz-espera__titulo > .kz-pontos {
+      flex-basis: 100%;
+      justify-content: center;
+      order: 1;
+    }
+    .kz-espera > .kz-acoes {
+      flex-direction: column;
+      width: 100%;
+    }
+    .kz-espera > .kz-acoes > .kz-botao {
+      width: 100%;
+    }
+  }
+  /* Do Arquiteto em diante: a mesma cena num cartão menor, e uma linha que anda. */
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"]) .kz-espera {
+    flex: none;
+    gap: calc(var(--fx-vao) * 0.7);
+    width: min(28.75rem, 100%);
+    margin: auto;
+    padding: calc(var(--fx-vao) * 0.8) calc(var(--fx-vao) * 0.8) calc(var(--fx-vao) * 1.1);
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-espera[data-espera="demorando"] {
+    width: min(33.75rem, 100%);
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-espera__cena
+    .kz-ladrilho {
+    --kz-lado: calc(var(--fx-espera) * 0.45);
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-espera__figura {
+    height: calc(var(--fx-espera) * 0.66);
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-espera__partes {
+    --kz-lado: calc(var(--fx-espera) * 0.235);
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    :is(.kz-espera, .kz-andamento)
+    .kz-pontos {
+    display: none;
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-espera__linha {
+    display: block;
+  }
+  .kz-andamento {
+    display: grid;
+    place-items: center;
+    width: min(18rem, 100%);
+    min-height: 1.75rem;
+  }
+  .kz-espera-curta {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.5);
+    padding-block: 0.4em;
+    color: var(--sz-ink);
+    font-size: var(--fx-texto);
+    line-height: 1.3;
+    text-align: start;
+    animation: kz-aparece 0.2s ease-out 0.4s both;
+  }
+  .kz-espera-curta > .kz-pontos > i {
+    width: 0.625rem;
+    height: 0.625rem;
+    background: var(--kz-cor);
+  }
+
+  /* ── Aviso curto ── */
+  .kz-aviso {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--fx-icone) * 0.6);
+    max-width: 100%;
+    min-height: max(3.25rem, var(--fx-toque));
+    padding: 0.4em 1.1em 0.4em 1em;
+    border-radius: var(--fx-raio);
+    background: var(--kz-noite);
+    color: #fff;
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    line-height: 1.25;
+  }
+  .kz-aviso > svg {
+    width: var(--fx-icone);
+    height: var(--fx-icone);
+    flex: none;
+  }
+  .kz-aviso > button {
+    min-height: 2.75rem;
+    margin-inline-end: -0.6em;
+    padding: 0 0.9em;
+    border: 0;
+    border-radius: calc(var(--fx-raio) - 4px);
+    background: #fff;
+    color: var(--sz-action);
+    font-family: inherit;
+    font-weight: 900;
+    font-size: calc(var(--fx-letra) * 0.9);
+    cursor: pointer;
+  }
+
+  /* ── Uma ação que não deu certo ── */
+  .kz-falha {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-icone) * 0.5);
+    width: 100%;
+    margin: 0;
+    padding: 0.7em 1em;
+    border-radius: var(--fx-raio);
+    background: var(--kz-quase-suave);
+    color: var(--kz-quase-texto);
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    line-height: 1.35;
+    text-align: start;
+  }
+  .kz-falha > svg {
+    width: var(--fx-icone);
+    height: var(--fx-icone);
+    flex: none;
+  }
+
+  /* ── Faixa de resposta ── */
+  .kz-quase {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-icone) * 0.6);
+    margin: 0;
+    padding: 0.7em 1em;
+    border-radius: var(--fx-raio);
+    background: var(--kz-quase-suave);
+    color: var(--kz-quase-texto);
+  }
+  .kz-quase > svg {
+    flex: none;
+    width: var(--fx-icone);
+    height: var(--fx-icone);
+  }
+  .kz-resposta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-icone) * 0.6);
+    padding: calc(var(--fx-vao) * 0.45) calc(var(--fx-vao) * 0.7);
+    border-radius: calc(var(--fx-raio) + 2px);
+    background: var(--kz-quase-suave);
+    color: var(--kz-quase-texto);
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    line-height: 1.35;
+  }
+  .kz-resposta[data-resposta="certa"] {
+    background: var(--kz-certo-suave);
+    color: var(--kz-certo-texto);
+  }
+  .kz-resposta__bola {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--fx-toque);
+    height: var(--fx-toque);
+    border-radius: 999px;
+    background: #fff;
+  }
+  .kz-resposta__bola > svg {
+    width: var(--fx-icone);
+    height: var(--fx-icone);
+  }
+  .kz-resposta__texto {
+    flex: 1 1 8rem;
+    min-width: 0;
+  }
+  .kz-resposta__texto > * {
+    margin: 0;
+  }
+  :is([data-band="faisca"], [data-band="explorador"]) .kz-resposta__porque {
+    display: none;
+  }
+
+  /* ── Barra do mapa e do jogo ── */
+  .kz-barra {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.5);
+    padding: calc(var(--fx-vao) * 0.45) calc(var(--fx-vao) * 0.8);
+    background: var(--sz-card);
+    box-shadow: 0 2px 0 var(--sz-line);
+    color: var(--sz-ink);
+  }
+  .kz-placa {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    min-width: 0;
+    min-height: var(--fx-toque);
+    padding: 0.35em 1em;
+    border-radius: var(--fx-raio);
+    background: var(--kz-cor, var(--sz-action));
+    color: #fff;
+    line-height: 1.15;
+  }
+  .kz-placa .kz-ladrilho {
+    --kz-lado: calc(var(--fx-toque) * 0.72);
+    margin-inline-start: -0.55em;
+    background: #fff;
+    color: var(--sz-ink);
+  }
+  .kz-placa__texto {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .kz-placa__lugar {
+    font-weight: 800;
+    font-size: var(--fx-apoio);
+  }
+  [data-band="faisca"] .kz-placa__lugar {
+    display: none;
+  }
+  /* Na biblioteca, o desenho da placa só existe na Faísca e no Explorador. */
+  .kz-placa .kz-ladrilho {
+    display: none;
+  }
+  :is([data-band="faisca"], [data-band="explorador"], .kz-galeria) .kz-placa .kz-ladrilho {
+    display: grid;
+  }
+
+  /* ── Menu pequeno junto do "⋯" ── */
+  .kz-suspenso {
+    position: fixed;
+    width: max-content;
+    min-width: 15.625rem;
+    max-width: calc(100vw - 1rem);
+    margin: 0;
+    padding: 0.5rem;
+    border: 0;
+    border-radius: var(--fx-raio-carta);
+    background: var(--sz-card);
+    box-shadow:
+      0 0 0 var(--fx-contorno) var(--sz-line),
+      0 1.25rem 2.5rem -0.75rem rgb(15 26 51 / 0.35);
+    color: var(--sz-ink);
+  }
+  .kz-suspenso::backdrop {
+    background: none;
+  }
+  .kz-suspenso > ul {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-suspenso button {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.45);
+    width: 100%;
+    min-height: var(--fx-toque);
+    padding: 0 0.9em;
+    border: 0;
+    border-radius: var(--fx-raio);
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    text-align: start;
+    cursor: pointer;
+  }
+  .kz-suspenso button:is(:hover, :focus-visible) {
+    outline: 0;
+    background: var(--sz-ground);
+  }
+
+  /* ── Galeria das ferramentas ── */
+  .kz-galeria {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fx-vao);
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 82.5rem;
+    min-height: 100%;
+    margin-inline: auto;
+    padding: calc(var(--fx-vao) * 0.8) var(--fx-margem) calc(var(--fx-vao) * 2);
+    color: var(--sz-ink);
+    font-size: var(--fx-texto);
+  }
+  @media (width < 64rem) {
+    .kz-galeria {
+      padding-inline: 1.75rem;
+    }
+  }
+  @media (width < 40rem) {
+    .kz-galeria {
+      padding-inline: 1rem;
+    }
+  }
+  .kz-galeria > :is(p, .kz-apoio) {
+    margin: 0;
+  }
+  .kz-galeria__alto {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--fx-vao) * 0.5) var(--fx-vao);
+    outline: 0;
+  }
+  .kz-galeria__lado {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: calc(var(--fx-vao) * 0.45);
+  }
+  .kz-galeria__lado:empty,
+  [data-band="faisca"] .kz-galeria__guardado:not([data-pede]) {
+    display: none;
+  }
+  @media (width < 40rem) {
+    .kz-galeria__lado {
+      justify-content: flex-start;
+    }
+    .kz-galeria__guardado:not([data-pede]) {
+      display: none;
+    }
+  }
+  .kz-galeria__grupo {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.6);
+  }
+  .kz-galeria__grupo > .kz-linha > .kz-ladrilho {
+    --kz-lado: calc(var(--fx-ladrilho) * 0.9);
+  }
+  .kz-galeria__titulo {
+    flex-wrap: wrap;
+  }
+  .kz-galeria__procurar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.5);
+  }
+  .kz-galeria__procurar > .kz-procurar {
+    flex: 1 1 15rem;
+  }
+  .kz-galeria__procurar > .kz-botao {
+    margin-inline-start: auto;
+  }
+  @media (width < 48rem) {
+    .kz-galeria__procurar > .kz-procurar {
+      flex-basis: 100%;
+    }
+  }
+  .kz-galeria__selecao {
+    position: sticky;
+    bottom: 1rem;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.45);
+    margin-top: auto;
+    padding: calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.7);
+  }
+  .kz-galeria__selecao > .kz-nome {
+    flex: 1 1 12rem;
+  }
+  .kz-no-meio {
+    align-self: center;
+  }
+  .kz-comecos {
+    display: grid;
+    gap: calc(var(--fx-vao) * 0.8);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (width >= 40rem) {
+    .kz-comecos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .kz-comecos[data-quantos="3"] > :last-child {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (width >= 64rem) {
+    .kz-comecos[data-quantos="3"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .kz-comecos[data-quantos="3"] > :last-child {
+      grid-column: auto;
+    }
+  }
+  [data-band="faisca"] .kz-comecos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kz-comecar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    width: 100%;
+    min-height: 12.5rem;
+    padding: calc(var(--fx-vao) * 0.8);
+    border: 3px dashed color-mix(in oklab, var(--kz-cor) 55%, #fff);
+    border-radius: var(--fx-raio-carta);
+    background: color-mix(in oklab, var(--kz-cor) 10%, #fff);
+    color: var(--sz-ink);
+    font: inherit;
+    text-align: center;
+    cursor: pointer;
+  }
+  .kz-comecar > .kz-ladrilho {
+    --kz-lado: calc(var(--fx-ladrilho) * 1.4);
+  }
+  .kz-fecho {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.6);
+    padding: calc(var(--fx-vao) * 0.7);
+  }
+  .kz-fecho__linha {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.6);
+  }
+  .kz-fecho__linha + .kz-fecho__linha {
+    padding-top: calc(var(--fx-vao) * 0.6);
+    border-top: 2px solid var(--sz-line);
+  }
+  .kz-fecho__linha > .kz-ladrilho {
+    --kz-lado: calc(var(--fx-ladrilho) * 1.3);
+  }
+  .kz-fecho__linha > :nth-child(2) {
+    flex: 1 1 13.75rem;
+    min-width: 0;
+  }
+  .kz-fecho__linha :is(h2, p) {
+    margin: 0;
+  }
+  .kz-fecho__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--fx-vao) * 0.4);
+  }
+  .kz-fecho__acoes:empty {
+    display: none;
+  }
+  .kz-pe-da-tela {
+    position: sticky;
+    bottom: 1rem;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    align-self: center;
+    gap: 0.5rem;
+    max-width: 100%;
+    margin-top: auto;
+  }
+  .kz-pe-da-tela > .kz-carta {
+    flex-wrap: wrap;
+    padding: 0.5rem;
+  }
+  .kz-pe-da-tela > .kz-pacote {
+    width: min(38.75rem, 100%);
+    height: auto;
+    padding: calc(var(--fx-vao) * 0.55) calc(var(--fx-vao) * 0.7);
+  }
+  .kz-pacote .kz-progresso {
+    margin-top: 0.4em;
+  }
+  .kz-pe-da-tela .kz-falha {
+    flex: 1 1 14rem;
+    width: auto;
+  }
+  .kz-marca {
+    position: absolute;
+    top: 0.625rem;
+    inset-inline-start: 0.625rem;
+    display: grid;
+    width: 2.125rem;
+    height: 2.125rem;
+    place-items: center;
+    border-radius: 0.625rem;
+    background: #fff;
+    box-shadow: 0 0 0 2px var(--sz-ink-muted);
+    color: #fff;
+  }
+  .kz-marca[data-ligada] {
+    background: var(--kz-azul);
+    box-shadow: 0 0 0 2px #fff;
+  }
+  .kz-criacao:has(.kz-marca[data-ligada]) {
+    box-shadow: 0 0 0 4px var(--kz-azul);
+  }
+  .kz-tabela__foto {
+    position: relative;
+    display: block;
+    width: 100%;
+  }
+  .kz-tres-acoes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(4.5rem, 1fr));
+    gap: 0.5rem;
+    width: 100%;
+  }
+  .kz-tres-acoes > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+    min-height: max(2.75rem, calc(var(--fx-toque) - 6px));
+    padding: 0 0.4rem;
+    border: 0;
+    border-radius: calc(var(--fx-raio) * 0.8);
+    background: var(--sz-ground);
+    color: var(--sz-ink);
+    font: inherit;
+    font-weight: 800;
+    font-size: var(--fx-apoio);
+    cursor: pointer;
+  }
+  .kz-tres-acoes > button > svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex: none;
+  }
+  /* No cartão estreito, o desenho sobe para cima da palavra em vez de a terceira ação vazar. */
+  .kz-criacao__acoes:has(> .kz-tres-acoes) {
+    container: kz-acoes / inline-size;
+  }
+  @container kz-acoes (width < 15.5rem) {
+    .kz-tres-acoes {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.35rem;
+    }
+    .kz-tres-acoes > button {
+      flex-direction: column;
+      gap: 0.15em;
+      padding: 0.35rem 0;
+    }
+  }
+  .kz-cresce {
+    flex: 1 1 auto;
+  }
+  .kz-nome-no-lugar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .kz-nome-no-lugar > .kz-campo {
+    flex: 1 1 10rem;
+    gap: 0;
+  }
+  .kz-nome-novo {
+    display: grid;
+    gap: calc(var(--fx-vao) * 0.6);
+    width: 100%;
+    text-align: start;
+  }
+  .kz-nome-novo > .kz-acoes {
+    justify-content: center;
+  }
+  .kz-solte {
+    display: grid;
+    justify-items: center;
+    gap: calc(var(--fx-vao) * 0.5);
+    padding: var(--fx-vao);
+    border: 3px dashed var(--kz-estrela-vazia);
+    border-radius: var(--fx-raio-carta);
+    background: var(--sz-ground-alt);
+  }
+  /* O jogo rodando: numa janela, antes de escolher um pronto, ou na tela inteira. */
+  .kz-tela-do-jogo {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: var(--fx-raio-carta);
+    background: var(--sz-ink);
+  }
+  .kz-janela .kz-tela-do-jogo {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+  .kz-tela-do-jogo > :is(img, iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: cover;
+  }
+  .kz-jogar {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--sz-ground);
+    color: var(--sz-ink);
+  }
+  .kz-jogar__tudo {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.6);
+    height: 100%;
+    padding: calc(var(--fx-vao) * 0.6);
+    background: inherit;
+  }
+  .kz-jogar__alto {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.5);
+  }
+  .kz-jogar__alto > h2 {
+    flex: 1 1 10rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .kz-foto--da-linha {
+    flex: none;
+    width: calc(var(--fx-ladrilho) * 1.9);
+  }
+  .kz-foto--fechada {
+    filter: grayscale(0.8);
+    opacity: 0.6;
+  }
+  /* A foto que só se olha: na caixa "Tirei daqui". */
+  .kz-foto-parada {
+    cursor: default;
+  }
+  .kz-sugestoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--fx-vao) * 0.4);
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .kz-sugestoes > button {
+    flex: 1 1 auto;
+  }
+  .kz-sugestoes > button:not(.kz-botao) {
+    min-height: var(--fx-toque);
+    padding: 0.35em 0.9em;
+    border: 0;
+    border-radius: var(--fx-raio);
+    background: var(--sz-card);
+    box-shadow: 0 0 0 var(--fx-contorno) var(--sz-line);
+    color: var(--sz-ink);
+    font: inherit;
+    font-weight: 800;
+    font-size: var(--fx-letra);
+    cursor: pointer;
+  }
+  .kz-sugestoes > button[aria-pressed="true"] {
+    background: color-mix(in oklab, var(--sz-action) 12%, #fff);
+    box-shadow: 0 0 0 3px var(--sz-action);
+  }
+  .kz-janela__foto {
+    display: block;
+    overflow: hidden;
+    width: min(100%, 13rem);
+    aspect-ratio: 4 / 3;
+    border-radius: calc(var(--fx-raio-carta) * 0.7);
+    background: var(--sz-ground-alt);
+  }
+  :is(.kz-janela__foto, .kz-galeria .kz-foto) > :is(img, svg, canvas) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .kz-janela__pronta {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.8);
+    max-width: 100%;
+  }
+  .kz-janela__pronta > .kz-janela__foto {
+    flex: 0 1 18rem;
+    border: 5px solid var(--kz-amarelo);
+  }
+  .kz-janela__pronta > :last-child {
+    flex: none;
+    width: 4rem;
+    height: auto;
+  }
+  .kz-opcoes-da-criacao {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: calc(var(--fx-vao) * 0.5);
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-opcoes-da-criacao .kz-item {
+    width: 100%;
+    height: 100%;
+    text-align: start;
+  }
+  .kz-espera-cheia {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: grid;
+    padding: var(--fx-vao);
+    background: var(--sz-ground);
+  }
+
+  /* ── Barra das ferramentas: mede o próprio espaço, porque também abre dentro da aula ── */
+  .kz-editor {
+    container: kz-editor / inline-size;
+    position: relative;
+    z-index: 2;
+    flex: none;
+  }
+  .kz-barra-da-ferramenta {
+    flex: none;
+    min-width: 0;
+  }
+  .kz-editor .kz-barra {
+    gap: calc(var(--fx-vao) * 0.45);
+    padding: calc(var(--fx-vao) * 0.4) calc(var(--fx-vao) * 0.7);
+  }
+  .kz-editor__comeco,
+  .kz-editor__meio,
+  .kz-editor__fim,
+  .kz-editor__da-aula {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.4);
+    min-width: 0;
+  }
+  .kz-editor__comeco {
+    flex: 1 1 0;
+  }
+  /* O que põe o jogo para rodar fica junto do nome; o espaço que sobra vem depois dele. */
+  .kz-editor__comeco:has(+ .kz-editor__meio) {
+    flex: 0 1 auto;
+  }
+  .kz-editor__meio {
+    margin-inline-end: auto;
+  }
+  /* Com Rodar e Parar na barra, tudo fica um pouco mais junto para caber em uma linha. */
+  .kz-barra:has(> .kz-editor__meio) > .kz-editor__fim {
+    gap: calc(var(--fx-vao) * 0.25);
+  }
+  /* Faltou lugar: quem encolhe é o nome do projeto, nunca os botões. */
+  .kz-barra:has(> .kz-editor__meio) > :is(.kz-editor__meio, .kz-editor__fim) {
+    flex-shrink: 0;
+  }
+  .kz-barra:has(> .kz-editor__meio) .kz-botao {
+    padding-inline: 0.8em;
+  }
+  .kz-editor__comeco > *,
+  .kz-editor__meio > *,
+  .kz-editor__fim > *,
+  .kz-editor__da-aula > * {
+    flex: none;
+  }
+  .kz-editor__aviso {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.5);
+    padding: calc(var(--fx-vao) * 0.35) calc(var(--fx-vao) * 0.7);
+    background: var(--kz-quase-suave);
+    color: var(--sz-ink);
+    font-size: var(--fx-texto);
+    line-height: 1.35;
+  }
+  .kz-editor__aviso > svg {
+    flex: none;
+    width: var(--fx-icone);
+    height: var(--fx-icone);
+    color: var(--kz-quase-texto);
+  }
+  .kz-editor__aviso > p {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+  }
+  /* Sem largura para a frase, a ação desce inteira para a linha de baixo. */
+  @media (width < 40rem) {
+    .kz-editor__aviso {
+      flex-wrap: wrap;
+    }
+    .kz-editor__aviso > .kz-botao {
+      flex: 1 0 100%;
+    }
+  }
+  .kz-editor__aviso strong {
+    font-weight: 900;
+  }
+  .kz-editor__aviso[data-estado="falhou"] {
+    background: #ffe9e6;
+  }
+  .kz-editor__aviso[data-estado="falhou"] > svg {
+    color: #a32018;
+  }
+  .kz-editor__miniatura {
+    overflow: hidden;
+    width: var(--fx-toque);
+    height: var(--fx-toque);
+    padding: 3px;
+    border-radius: calc(var(--fx-raio) * 0.8);
+    background: var(--sz-card);
+    box-shadow: inset 0 0 0 2px var(--sz-line);
+  }
+  .kz-editor__miniatura > * {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+  }
+  .kz-editor__nome {
+    display: flex;
+    flex: 0 1 auto;
+    align-items: center;
+    gap: 0.35em;
+    min-width: 0;
+    min-height: var(--fx-ouvir);
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--fx-raio) * 0.6);
+    background: none;
+    color: var(--sz-ink);
+    font-family: var(--font-display, inherit);
+    font-weight: 800;
+    font-size: calc(var(--fx-secao) * 0.9);
+    line-height: 1.15;
+    text-align: start;
+  }
+  .kz-barra:has(> .kz-editor__meio) .kz-editor__nome {
+    font-size: calc(var(--fx-letra) * 1.18);
+  }
+  button.kz-editor__nome {
+    cursor: pointer;
+  }
+  .kz-editor__nome > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .kz-editor__nome > svg {
+    flex: none;
+    width: 0.72em;
+    height: 0.72em;
+    color: var(--sz-ink-muted);
+  }
+  .kz-campo__caixa.kz-editor__campo {
+    flex: 0 1 18em;
+    min-width: 6em;
+  }
+  /* O botão que abre um painel: a mesma folha branca dos quadrados, com a palavra. */
+  .kz-painel-botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45em;
+    width: auto;
+    min-width: var(--fx-toque);
+    padding: 0 0.8em;
+    font-family: inherit;
+    font-weight: 900;
+    font-size: calc(var(--fx-letra) * 0.92);
+    line-height: 1.1;
+  }
+  .kz-painel-botao > svg {
+    flex: none;
+    width: var(--fx-icone);
+    height: var(--fx-icone);
+  }
+  .kz-painel-botao--em-pe {
+    flex-direction: column;
+    gap: 2px;
+    padding: 3px 7px;
+    font-size: 0.8125rem;
+    line-height: 1;
+  }
+  .kz-painel-botao--em-pe > svg {
+    width: 1.3125rem;
+    height: 1.3125rem;
+  }
+  .kz-painel-botao[aria-expanded="true"] {
+    background: var(--kz-acao-suave);
+    box-shadow:
+      0 0 0 calc(var(--fx-contorno) + 1px) var(--sz-action),
+      0 var(--fx-relevo) 0 calc(var(--fx-contorno) + 1px) var(--sz-action-step);
+    color: var(--sz-action);
+  }
+  /* Os Apoios são só o desenho dentro das ferramentas; o nome fica para o leitor de tela. */
+  .kz-editor .kz-ouvir--apoios {
+    gap: 0;
+    width: var(--fx-toque);
+    height: var(--fx-toque);
+    padding: 0;
+    border-radius: var(--fx-raio);
+    font-size: 0;
+  }
+  .kz-editor .kz-ouvir--apoios > svg {
+    width: calc(var(--fx-toque) * 0.46);
+    height: calc(var(--fx-toque) * 0.46);
+  }
+  /*
+   * Tablet: saem o lápis (o nome continua tocável) e a palavra dos botões compridos, que fica no nome
+   * lido pelo leitor de tela. A palavra dos painéis desce para baixo do desenho.
+   */
+  @container kz-editor (width < 80rem) {
+    .kz-editor__nome > svg {
+      display: none;
+    }
+    .kz-editor__comeco > .kz-ouvir {
+      width: var(--fx-ouvir);
+      padding: 0;
+    }
+    .kz-editor__comeco > .kz-ouvir > .kz-ouvir__palavra {
+      display: none;
+    }
+    :where([data-band]:not([data-band="faisca"])) .kz-editor__fim > .kz-botao--figura,
+    :where([data-band]:not([data-band="faisca"])) .kz-editor__fim[data-curto] > .kz-botao {
+      width: var(--fx-toque);
+      padding: 0;
+      gap: 0;
+      font-size: 0;
+    }
+    :where([data-band]:not([data-band="faisca"]))
+      .kz-editor__fim
+      > .kz-botao--figura
+      > .kz-ladrilho {
+      background: none;
+      box-shadow: none;
+      color: var(--sz-ink);
+    }
+    .kz-painel-botao:not(.kz-painel-botao--em-pe) {
+      flex-direction: column;
+      gap: 2px;
+      padding: 3px 7px;
+      font-size: 0.8125rem;
+      line-height: 1;
+    }
+  }
+  /* Quem ainda não lê acha a ação pelo desenho com a palavra, que desce para baixo dele. */
+  @container kz-editor (width < 80rem) {
+    [data-band="explorador"] .kz-editor__fim > .kz-botao--figura,
+    [data-band="faisca"] .kz-editor__fim[data-curto] > .kz-botao--figura {
+      flex-direction: column;
+      gap: 2px;
+      width: auto;
+      min-width: var(--fx-toque);
+      padding: 3px 7px;
+      font-size: 0.8125rem;
+      line-height: 1;
+    }
+  }
+  @container kz-editor (width < 64rem) {
+    [data-band="faisca"] .kz-editor__fim > .kz-botao--figura {
+      flex-direction: column;
+      gap: 3px;
+      width: auto;
+      min-width: var(--fx-toque);
+      padding: 3px 7px;
+      font-size: 0.8125rem;
+      line-height: 1;
+    }
+  }
+  :is([data-band="faisca"], [data-band="explorador"])
+    .kz-editor__fim
+    > .kz-botao--figura
+    > .kz-ladrilho {
+    --kz-lado: calc(var(--fx-toque) * 0.48);
+  }
+  /* Com os botões da aula na barra, o Ouvir fica só com o desenho: o lugar é do nome e das ações. */
+  .kz-barra:has(> .kz-editor__da-aula) > .kz-editor__comeco > .kz-ouvir {
+    width: var(--fx-ouvir);
+    padding: 0;
+  }
+  .kz-barra:has(> .kz-editor__da-aula) > .kz-editor__comeco > .kz-ouvir > .kz-ouvir__palavra {
+    display: none;
+  }
+  /* Os botões da aula descem para uma linha só deles, com as palavras. */
+  @container kz-editor (width < 72rem) {
+    .kz-editor:has(.kz-editor__da-aula) .kz-barra,
+    .kz-barra:has(> .kz-editor__da-aula) {
+      flex-wrap: wrap;
+    }
+    .kz-editor__da-aula {
+      flex: 1 0 100%;
+      justify-content: flex-end;
+    }
+  }
+  /* Tela estreita: o nome é o último a encurtar. O guardado fica só com o desenho e a miniatura
+     sai, menos na Faísca, que acha o jogo por ela. */
+  @container kz-editor (width < 64rem) {
+    .kz-editor__guardado .kz-selo {
+      justify-content: center;
+      width: calc(var(--fx-ouvir) * 0.8);
+      padding: 0;
+      gap: 0;
+      font-size: 0;
+    }
+    .kz-editor__guardado .kz-selo > svg {
+      width: calc(var(--fx-apoio) * 1.4);
+      height: calc(var(--fx-apoio) * 1.4);
+    }
+    :where([data-band]:not([data-band="faisca"])) .kz-editor__miniatura {
+      display: none;
+    }
+    /* Na Faísca o último botão fica com a palavra enquanto ela couber. */
+    .kz-editor__fim[data-curto] > .kz-botao:not(.kz-botao--figura) {
+      width: var(--fx-toque);
+      padding: 0;
+      gap: 0;
+      font-size: 0;
+    }
+  }
+  /* Tablet em pé: a miniatura dá o lugar ao nome. */
+  @container kz-editor (width < 56rem) {
+    .kz-editor__miniatura {
+      display: none;
+    }
+  }
+  /* Celular: Voltar, o nome, Mais opções e o último botão. */
+  @container kz-editor (width < 40rem) {
+    .kz-editor .kz-barra,
+    .kz-editor :is(.kz-editor__comeco, .kz-editor__meio, .kz-editor__fim) {
+      gap: calc(var(--fx-vao) * 0.3);
+    }
+    .kz-editor .kz-barra {
+      padding-inline: calc(var(--fx-vao) * 0.45);
+    }
+    .kz-editor__guardado {
+      display: none;
+    }
+    .kz-editor__nome {
+      font-size: var(--fx-cartao);
+    }
+    .kz-editor__fim > .kz-botao {
+      width: var(--fx-toque);
+      padding: 0;
+      gap: 0;
+      font-size: 0;
+    }
+    .kz-editor__da-aula > .kz-botao {
+      flex: 1 1 0;
+      min-width: 0;
+      padding-inline: 0.5em;
+      font-size: 1.0625rem;
+      line-height: 1.1;
+    }
+  }
+
+  /* ── A loja: moedas, famílias, peças e amostras (Meu personagem e Meu quarto) ── */
+  .kz-moedas {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.35em;
+    font-weight: 900;
+    font-size: var(--fx-letra);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .kz-moedas > img {
+    width: 1.3em;
+    height: 1.3em;
+    object-fit: contain;
+  }
+  .kz-familias,
+  .kz-prateleira {
+    display: grid;
+    grid-template-columns: repeat(var(--kz-colunas), minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    border: 0;
+    list-style: none;
+  }
+  .kz-familias {
+    gap: calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.35);
+  }
+  /* Cada família abre uma tela: o desenho cresce e vem na cor dela. */
+  .kz-familias[data-grandes] > .kz-escolha {
+    gap: calc(var(--fx-vao) * 0.35);
+    padding-block: calc(var(--fx-vao) * 0.6);
+    font-size: var(--fx-letra);
+  }
+  .kz-familias[data-grandes] .kz-ladrilho {
+    --kz-lado: calc(var(--fx-ladrilho) * 1.5);
+  }
+  .kz-familias__figura {
+    display: grid;
+    place-items: center;
+    width: var(--fx-ladrilho);
+    height: var(--fx-ladrilho);
+  }
+  .kz-familias__figura > img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .kz-prateleira {
+    grid-auto-rows: max-content;
+    align-content: start;
+    gap: calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.4);
+  }
+  .kz-escolha.kz-em-pe {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3em;
+    padding: 0.55em 0.1em;
+    font-weight: 900;
+    font-size: max(0.875rem, calc(var(--fx-apoio) * 0.95));
+    text-align: center;
+  }
+  .kz-escolha.kz-peca {
+    position: relative;
+    justify-content: flex-start;
+    width: 100%;
+    height: 100%;
+    padding: 0.6em 0.3em;
+    font-size: var(--fx-apoio);
+  }
+  /* Só a figura apaga: o que falta para ter a peça continua fácil de ler. */
+  .kz-peca:disabled > .kz-peca__figura {
+    opacity: 0.55;
+  }
+  .kz-peca__figura {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: calc(var(--fx-ladrilho) * 1.75);
+  }
+  .kz-peca__figura > img {
+    max-width: 100%;
+    max-height: calc(var(--fx-ladrilho) * 1.75);
+    object-fit: contain;
+  }
+  /* Uma cor ou um clima no lugar da figura. */
+  .kz-peca__cor {
+    width: 78%;
+    height: calc(var(--fx-toque) * 1.1);
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1px rgb(15 26 51 / 0.12);
+  }
+  .kz-peca__figura > svg {
+    width: calc(var(--fx-ladrilho) * 1.15);
+    height: calc(var(--fx-ladrilho) * 1.15);
+  }
+  .kz-peca__nome {
+    display: -webkit-box;
+    overflow: hidden;
+    max-width: 100%;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow-wrap: break-word;
+  }
+  .kz-peca__estado {
+    margin-block-start: auto;
+    color: var(--sz-ink-muted);
+  }
+  .kz-peca__estado > .kz-moedas {
+    font-size: inherit;
+  }
+  .kz-amostras {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 6px;
+    border: 0;
+  }
+  .kz-amostra {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--fx-toque);
+    height: var(--fx-toque);
+    padding: 0;
+    border: 0;
+    border-radius: var(--fx-raio);
+    box-shadow: inset 0 0 0 2px rgb(15 26 51 / 0.14);
+    color: #fff;
+    cursor: pointer;
+  }
+  /* "Outra cor": o seletor do aparelho por baixo do botão inteiro. */
+  .kz-amostras__outra {
+    position: relative;
+  }
+  .kz-amostras__outra > input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .kz-amostras__outra:focus-within {
+    outline: 3px solid var(--sz-action);
+    outline-offset: 3px;
+  }
+  .kz-amostra[data-clara] {
+    color: var(--sz-ink);
+  }
+  .kz-amostra[aria-pressed="true"] {
+    box-shadow:
+      0 0 0 3px #fff,
+      0 0 0 6px var(--sz-ink);
+  }
+  .kz-amostra:focus-visible {
+    outline: 3px solid var(--sz-action);
+    outline-offset: 7px;
+  }
+  .kz-amostra > svg {
+    width: var(--fx-icone);
+    height: var(--fx-icone);
+  }
+
+  /* ── A mesa de montar: o que está sendo montado e, ao lado, as escolhas ── */
+  .kz-montar {
+    --kz-chao: color-mix(in oklab, var(--kz-rosa) 17%, #fff);
+    container: kz-montar / inline-size;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    background: var(--sz-ground);
+    color: var(--sz-ink);
+  }
+  .kz-montar[data-montando="quarto"] {
+    --kz-chao: color-mix(in oklab, var(--sz-action) 14%, #fff);
+  }
+  @media (width >= 48rem) {
+    .kz-montar {
+      position: relative;
+      inset: auto;
+      z-index: auto;
+      flex: 1 1 auto;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+    }
+    /* O quarto mora numa página de altura livre. */
+    .kz-montar[data-montando="quarto"] {
+      height: 100dvh;
+      min-height: 36rem;
+    }
+  }
+  .kz-montar__mesa {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.8);
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0.875rem;
+    scrollbar-width: thin;
+  }
+  .kz-montar__alto {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.35);
+  }
+  .kz-montar__alto > .kz-moedas {
+    margin-inline-start: auto;
+  }
+  .kz-montar__guardado {
+    flex-basis: 100%;
+  }
+  .kz-montar__palco {
+    position: sticky;
+    /* O respiro da mesa conta na posição de quem gruda. */
+    top: -0.875rem;
+    z-index: 1;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    height: clamp(15rem, 42dvh, 32rem);
+    padding: 0.875rem;
+    border-radius: var(--fx-raio-carta);
+    background: var(--kz-chao);
+    /* A segunda sombra tampa o que passa por trás dos cantos redondos. */
+    box-shadow:
+      0 var(--fx-relevo) 0 color-mix(in oklab, var(--kz-chao) 80%, var(--sz-ink)),
+      0 0 0 0.875rem var(--sz-ground);
+  }
+  .kz-montar__cena {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+  }
+  .kz-montar__em-cima,
+  .kz-montar__em-baixo {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    max-width: 100%;
+  }
+  .kz-montar__em-baixo {
+    margin-block-start: auto;
+  }
+  /* Os botões em volta do quarto: no celular só o desenho. */
+  .kz-montar__ferramentas {
+    display: contents;
+  }
+  .kz-montar__em-cima > .kz-lembrete {
+    max-width: 32rem;
+    background: var(--sz-card);
+    box-shadow: 0 var(--fx-relevo) 0 var(--sz-card-step);
+  }
+  .kz-montar__painel {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.6);
+    padding: calc(var(--fx-vao) * 0.7);
+  }
+  .kz-montar__painel > * {
+    flex: none;
+    min-width: 0;
+  }
+  /* O alto da peça escolhida: a linha não estica até encher o painel. */
+  .kz-montar__painel > .kz-item {
+    height: auto;
+    padding: 0;
+  }
+  /* A parte do painel que rola: as escolhas, uma embaixo da outra. */
+  .kz-rola {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.45);
+  }
+  .kz-rola > * {
+    flex: none;
+    min-width: 0;
+  }
+  .kz-rola > .kz-botao:not(.kz-botao--cheio) {
+    align-self: flex-start;
+  }
+  .kz-montar__pe {
+    position: sticky;
+    bottom: -0.875rem;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.4);
+    margin-block-start: auto;
+    padding-block: 0.5rem calc(var(--fx-relevo) + 0.5rem);
+    background: var(--sz-card);
+  }
+  /* Dois botões numa linha; o que vem depois deles ocupa a linha inteira. */
+  .kz-montar__pe > :is(.kz-dois, .kz-dois ~ *) {
+    grid-column: 1 / -1;
+  }
+  .kz-montar__meio {
+    display: grid;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    padding: var(--fx-margem);
+    place-content: center;
+  }
+  /* O círculo do que sai na foto redonda: o quadrado do meio do palco, como a foto é recortada. */
+  .kz-montar__foto {
+    position: absolute;
+    inset: 0;
+    container-type: size;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+  }
+  .kz-montar__foto::before {
+    width: calc(100cqmin - 1.75rem);
+    height: calc(100cqmin - 1.75rem);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 8px var(--kz-amarelo),
+      0 0 0 100vmax rgb(15 26 51 / 0.5);
+    content: "";
+  }
+  /* As setas que andam com a peça, em cruz. */
+  .kz-setas {
+    display: grid;
+    grid-template-areas: ". tras ." "esquerda meio direita" ". frente .";
+    gap: calc(var(--fx-vao) * 0.35);
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .kz-setas > svg {
+    grid-area: meio;
+    place-self: center;
+    width: var(--fx-icone);
+    height: var(--fx-icone);
+    color: var(--sz-ink-muted);
+  }
+  /* Dois botões do mesmo tamanho por linha. */
+  .kz-dois {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(var(--fx-vao) * 0.5);
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  /* A figura de uma peça ao lado do nome dela. */
+  .kz-item__peca {
+    flex: none;
+    width: var(--fx-toque);
+    height: var(--fx-toque);
+    object-fit: contain;
+  }
+  .kz-janela__retrato {
+    max-width: 26rem;
+  }
+  .kz-janela__peca {
+    width: calc(var(--fx-toque) * 2.4);
+    height: calc(var(--fx-toque) * 2.4);
+    object-fit: contain;
+  }
+  /* Os rostos da pergunta "Quais roupas você quer ver?": um por opção, com a palavra embaixo. */
+  .kz-escolhas:has(.kz-escolha__rostos) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .kz-escolhas .kz-escolha:has(.kz-escolha__rostos) {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--fx-vao) * 0.6) 0.4em;
+    text-align: center;
+  }
+  .kz-escolha__rostos {
+    --kz-rosto: min(calc(var(--fx-toque) * 1.65), 13.5vw);
+    display: flex;
+    flex: none;
+  }
+  .kz-escolha__rostos > img {
+    flex: none;
+    width: var(--kz-rosto);
+    max-width: none;
+    height: var(--kz-rosto);
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--sz-action) 28%, #fff);
+    object-fit: cover;
+  }
+  .kz-escolha__rostos > img + img {
+    margin-inline-start: calc(var(--kz-rosto) * -0.4);
+    box-shadow: 0 0 0 5px var(--sz-card);
+  }
+  .kz-preco {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3em;
+  }
+  .kz-preco > .kz-moedas {
+    font-size: 1em;
+  }
+  @container kz-montar (width >= 40rem) {
+    .kz-montar__alto {
+      display: none;
+    }
+    .kz-montar .kz-editor__guardado {
+      display: flex;
+      align-items: center;
+      gap: calc(var(--fx-vao) * 0.4);
+    }
+    .kz-montar__mesa {
+      padding: calc(var(--fx-vao) * 0.8) var(--fx-margem) var(--fx-margem);
+    }
+  }
+  /* No tablet em pé o Ouvir da barra dá o lugar ao nome inteiro; o do painel continua. */
+  @container kz-montar (width < 56rem) {
+    .kz-montar .kz-editor__guardado > .kz-ouvir,
+    .kz-montar .kz-editor__guardado:has(> .kz-ouvir:only-child) {
+      display: none;
+    }
+  }
+  /* A letra maior da Faísca e do Explorador: o nome desce para duas linhas em vez de ser cortado. */
+  @container kz-montar (width < 64rem) {
+    :is([data-band="faisca"], [data-band="explorador"]) .kz-montar .kz-editor__nome {
+      font-size: var(--fx-cartao);
+      line-height: 1.1;
+    }
+    :is([data-band="faisca"], [data-band="explorador"]) .kz-montar .kz-editor__nome > span {
+      white-space: normal;
+    }
+  }
+  /* Quando não guardou, o aviso vira botão: ele quebra em duas linhas e toma o lugar do nome. */
+  @container kz-montar (width < 56rem) {
+    .kz-montar .kz-editor__guardado > .kz-botao {
+      max-width: 13.5rem;
+      padding-inline: 0.9em;
+      font-size: var(--fx-apoio);
+      line-height: 1.15;
+      text-wrap: balance;
+      white-space: normal;
+    }
+    .kz-montar .kz-editor:has(.kz-editor__guardado > .kz-botao) .kz-editor__nome {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+  /* No celular o nome desce para o miolo, e o último botão da barra volta a ter a palavra. */
+  @container kz-montar (width < 40rem) {
+    .kz-montar:not([data-fechada]) .kz-editor :is(.kz-editor__nome, .kz-moedas) {
+      display: none;
+    }
+    .kz-montar .kz-editor__fim > .kz-botao:last-child {
+      width: auto;
+      gap: calc(var(--fx-icone) * 0.42);
+      padding: 0.35em 1.1em;
+      font-size: var(--fx-letra);
+    }
+    /* Os botões com palavra dividem uma linha só, para não cobrir o quarto. */
+    .kz-montar__em-baixo > .kz-botao {
+      flex: 1 1 0;
+      padding-inline: 0.5em;
+    }
+    .kz-montar__ferramentas > .kz-botao {
+      width: var(--fx-toque);
+      padding: 0;
+      gap: 0;
+      font-size: 0;
+    }
+    /* Embaixo do personagem sobra pouca tela: os botões do fim só ficam presos com uma peça na prova. */
+    .kz-montar__pe:not([data-preso]) {
+      position: static;
+    }
+  }
+  /* Lado a lado: só a prateleira rola, e os botões do pé ficam à vista. */
+  @container kz-montar (width >= 56rem) {
+    .kz-montar__mesa {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) min(var(--kz-painel), 48cqi);
+      grid-template-rows: minmax(0, 1fr);
+      overflow: hidden;
+    }
+    .kz-montar__palco {
+      position: relative;
+      top: auto;
+      height: auto;
+      padding: 1.125rem;
+      box-shadow: 0 var(--fx-relevo) 0 color-mix(in oklab, var(--kz-chao) 80%, var(--sz-ink));
+    }
+    .kz-montar__painel {
+      overflow-y: auto;
+      padding: calc(var(--fx-vao) * 0.8);
+      scrollbar-width: thin;
+    }
+    .kz-montar__painel > .kz-rola {
+      flex: 1 1 0;
+      min-height: 14rem;
+      overflow-y: auto;
+      /* O contorno e o degrau do escolhido cabem dentro da parte que rola. */
+      margin: -7px;
+      padding: 7px 7px calc(var(--fx-relevo) + 7px);
+      scrollbar-width: thin;
+    }
+    .kz-montar__pe {
+      bottom: calc(var(--fx-vao) * -0.8);
+    }
+  }
+  .kz-montar {
+    --kz-painel: 37.5rem;
+  }
+  .kz-montar[data-montando="quarto"] {
+    --kz-painel: 31.25rem;
+  }
+  :is([data-band="construtor"], [data-band="inventor"]) .kz-montar {
+    --kz-painel: 36.25rem;
+  }
+  :is([data-band="construtor"], [data-band="inventor"]) .kz-montar[data-montando="quarto"] {
+    --kz-painel: 30rem;
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"]) .kz-montar {
+    --kz-painel: 33.75rem;
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-montar[data-montando="quarto"] {
+    --kz-painel: 27.5rem;
+  }
+  /* No celular, quatro peças por linha viram três. */
+  @container kz-montar (width < 40rem) {
+    .kz-prateleira[data-colunas="4"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* ── O recado no lugar do jogo ── */
+  .kz-no-palco {
+    position: absolute;
+    inset: 0;
+    container: kz-no-palco / size;
+    display: grid;
+    overflow: auto;
+    padding: calc(var(--fx-vao) * 0.6);
+    border-radius: var(--fx-raio);
+    background: color-mix(in oklab, var(--sz-ground) 70%, var(--sz-card));
+    color: var(--sz-ink);
+    font-weight: 700;
+    font-size: var(--fx-texto);
+    line-height: 1.35;
+    text-align: center;
+  }
+  .kz-no-palco > div {
+    display: grid;
+    justify-items: center;
+    gap: calc(var(--fx-vao) * 0.45);
+    max-width: 100%;
+    margin: auto;
+  }
+  .kz-no-palco p {
+    max-width: 34ch;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .kz-no-palco__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.45);
+  }
+  /* O X do jogo que parou só aparece quando sobra altura: a frase e os botões vêm antes. */
+  .kz-no-palco__sinal {
+    display: grid;
+    place-items: center;
+    width: 3.625rem;
+    height: 3.625rem;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--kz-vermelho) 15%, #fff);
+    color: var(--kz-vermelho-degrau);
+    font-size: 1.5rem;
+  }
+  @container kz-no-palco (height < 19rem) {
+    .kz-no-palco__sinal {
+      display: none;
+    }
+  }
+
+  /* ── Lembrar de uma coisa, dentro da janela ou embaixo do trabalho ── */
+  .kz-lembrete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.45);
+    padding: 0.7em 0.9em;
+    border-radius: var(--fx-raio);
+    background: var(--kz-quase-suave);
+    color: var(--kz-quase-texto);
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    line-height: 1.35;
+  }
+  .kz-lembrete > p {
+    flex: 1 1 13rem;
+    min-width: 0;
+    margin: 0;
+  }
+  .kz-lembrete b {
+    font-weight: 900;
+  }
+  .kz-lembrete[data-tom="feito"] {
+    background: var(--kz-certo-suave);
+    color: var(--kz-certo-texto);
+  }
+  .kz-lembrete[data-tom="mudou"] {
+    background: var(--kz-acao-suave);
+    color: var(--sz-ink);
+  }
+
+  /* ── O que falta para seguir, no pé da aula ── */
+  .kz-falta {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.45);
+    min-width: 0;
+    color: var(--sz-ink);
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    line-height: 1.3;
+  }
+  .kz-falta[data-pronta] {
+    color: var(--kz-certo-texto);
+  }
+  .kz-falta > .kz-ouvir {
+    flex: none;
+  }
+  .kz-falta__passos {
+    display: flex;
+    flex: none;
+    align-items: flex-start;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 5px;
+    list-style: none;
+  }
+  .kz-falta__passos > li {
+    display: grid;
+    flex: none;
+    grid-template-columns: auto auto;
+    column-gap: 0.35rem;
+    align-items: center;
+    justify-items: center;
+  }
+  .kz-falta__figura {
+    position: relative;
+    display: block;
+  }
+  .kz-falta__passos > li[data-estado="agora"] .kz-ladrilho {
+    outline: 4px solid var(--kz-amarelo);
+    outline-offset: 1px;
+  }
+  .kz-falta__passos > li[data-estado="depois"] .kz-ladrilho {
+    background: var(--sz-ground-alt);
+    box-shadow: none;
+    color: var(--sz-ink-muted);
+  }
+  .kz-falta__certo {
+    position: absolute;
+    right: -0.35rem;
+    bottom: -0.3rem;
+    display: grid;
+    place-items: center;
+    width: 46%;
+    height: 46%;
+    border-radius: 999px;
+    background: var(--sz-card);
+    box-shadow: 0 0 0 2px var(--kz-verde);
+    color: var(--kz-certo-texto);
+  }
+  .kz-falta__certo > svg {
+    width: 68%;
+    height: 68%;
+  }
+  .kz-falta__nome {
+    grid-row: 2;
+    grid-column: 1;
+    margin-top: 0.2rem;
+    font-size: calc(var(--fx-apoio) * 0.9);
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .kz-falta__passos > li[data-estado="depois"] .kz-falta__nome {
+    color: var(--sz-ink-muted);
+  }
+  .kz-falta__trilho {
+    display: block;
+    overflow: hidden;
+    width: calc(var(--fx-ladrilho) * 0.6);
+    height: calc(var(--fx-ladrilho) * 0.24);
+    border-radius: 999px;
+    background: var(--sz-ground-alt);
+  }
+  .kz-falta__passos > li[data-enche] .kz-falta__trilho {
+    width: calc(var(--fx-ladrilho) * 1.9);
+  }
+  .kz-falta__passos > li[data-enche]:only-child .kz-falta__trilho {
+    width: calc(var(--fx-ladrilho) * 3.4);
+  }
+  .kz-falta__trilho > i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--kz-progresso);
+    transition: width 0.4s linear;
+  }
+  .kz-falta__texto {
+    flex: 0 1 auto;
+    /* Uma frase curta fica em duas linhas, no máximo. */
+    min-width: 9rem;
+  }
+  .kz-falta__texto > p {
+    display: inline;
+    margin: 0;
+  }
+  .kz-falta__texto > b {
+    margin-inline-start: 0.4em;
+  }
+  /* A palavra embaixo do desenho é da Faísca e do Explorador. Depois, quem diz é a frase ao lado. */
+  :is([data-band="faisca"], [data-band="explorador"]) .kz-falta[data-caminho] .kz-falta__texto,
+  :is(
+      [data-band="construtor"],
+      [data-band="inventor"],
+      [data-band="arquiteto"],
+      [data-band="visionario"],
+      [data-band="realizador"]
+    )
+    .kz-falta__nome {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-falta__passos {
+    --kz-lado: calc(var(--fx-ladrilho) * 0.85);
+  }
+  @media (width < 40rem) {
+    .kz-falta__passos {
+      --kz-lado: calc(var(--fx-ladrilho) * 0.8);
+      flex: 0 1 auto;
+      overflow-x: auto;
+      gap: 0.25rem;
+      min-width: 0;
+      padding-bottom: 0.5rem;
+      scrollbar-width: none;
+    }
+    .kz-falta__passos > li {
+      column-gap: 0.25rem;
+    }
+    .kz-falta__nome {
+      font-size: 0.875rem;
+    }
+    .kz-falta__trilho {
+      width: 0.625rem;
+    }
+    .kz-falta__passos > li[data-enche] .kz-falta__trilho {
+      width: calc(var(--fx-ladrilho) * 0.9);
+    }
+    :is(
+        [data-band="construtor"],
+        [data-band="inventor"],
+        [data-band="arquiteto"],
+        [data-band="visionario"],
+        [data-band="realizador"]
+      )
+      .kz-falta[data-caminho] {
+      flex-wrap: wrap;
+      gap: 0.25rem 0.75rem;
+    }
+  }
+
+  /* ── Objetivos do projeto, embaixo da ferramenta dentro da aula ── */
+  .kz-objetivos {
+    container: kz-objetivos / inline-size;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.35);
+    padding: calc(var(--fx-vao) * 0.5);
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+    color: var(--sz-ink);
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    line-height: 1.3;
+  }
+  .kz-objetivos__alto,
+  .kz-objetivos__fim {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.4);
+  }
+  .kz-objetivos__fim {
+    margin-inline-start: auto;
+  }
+  .kz-objetivos__abre {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .kz-objetivos__abre > svg {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .kz-objetivos .kz-apoio {
+    font-family: var(--font-sans, inherit);
+    letter-spacing: normal;
+  }
+  :is([data-band="faisca"], [data-band="explorador"]) .kz-objetivos .kz-objetivos__alto .kz-apoio {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  /* Uma parte por objetivo. Com figuras, cada parte já mostra o que o jogo precisa fazer. */
+  .kz-objetivos__barra {
+    display: flex;
+    flex: 0 1 16rem;
+    gap: 0.35rem;
+    min-width: 4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-objetivos__barra > li {
+    --kz-lado: calc(var(--fx-ladrilho) * 0.55);
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    height: calc(var(--fx-ladrilho) * 0.45);
+    border-radius: 999px;
+    background: var(--sz-card);
+    box-shadow: inset 0 0 0 2px var(--sz-card-step);
+    color: #fff;
+  }
+  .kz-objetivos__barra > li[data-estado="feito"] {
+    background: var(--kz-progresso);
+    box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.12);
+  }
+  .kz-objetivos__barra > li[data-estado="quase"] {
+    box-shadow: inset 0 0 0 3px var(--kz-amarelo);
+  }
+  .kz-objetivos__barra > li[data-antigo] {
+    opacity: 0.55;
+  }
+  .kz-objetivos__barra[data-figuras] {
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .kz-objetivos__barra[data-figuras] > li {
+    flex: none;
+    gap: 0.25rem;
+    height: auto;
+    padding: 0.3rem 0.45rem;
+    border-radius: var(--fx-raio);
+  }
+  .kz-objetivos__barra[data-figuras] > li[data-estado="feito"] {
+    background: var(--kz-certo-suave);
+    box-shadow: inset 0 0 0 3px var(--kz-verde);
+  }
+  .kz-objetivos__barra[data-figuras] > li[data-estado="quase"] {
+    background: var(--kz-quase-suave);
+  }
+  :is(.kz-objetivos__barra, .kz-objetivo__figuras) img {
+    flex: none;
+    width: var(--kz-lado);
+    height: var(--kz-lado);
+    object-fit: contain;
+  }
+  :is(.kz-objetivos__barra, .kz-objetivo__figuras) .kz-ladrilho > img {
+    width: 74%;
+    height: 74%;
+  }
+  .kz-objetivos__miolo {
+    display: grid;
+    gap: calc(var(--fx-vao) * 0.4);
+    max-height: 14rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  :is([data-band="faisca"], [data-band="explorador"])
+    .kz-objetivos:not(.kz-objetivos--cheia)
+    .kz-objetivos__miolo {
+    max-height: 21rem;
+  }
+  .kz-objetivos__miolo[hidden] {
+    display: none;
+  }
+  .kz-objetivos__retorno {
+    margin: 0;
+  }
+  .kz-objetivos__retorno:empty {
+    display: none;
+  }
+  .kz-objetivos__retorno[data-tone="ok"] {
+    color: var(--kz-certo-texto);
+  }
+  .kz-objetivos__retorno:is([data-tone="falta"], [data-tone="erro"]) {
+    color: var(--kz-quase-texto);
+  }
+  .kz-objetivos__lista {
+    display: grid;
+    gap: 0.4em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-objetivo {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    min-width: 0;
+  }
+  .kz-objetivo__figuras {
+    --kz-lado: max(1.75rem, calc(var(--fx-ladrilho) * 0.8));
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    align-items: center;
+    max-width: 55%;
+  }
+  /* O círculo do estado: vazio, a seta de "ainda não" ou o certo. */
+  .kz-objetivo__marca {
+    --kz-lado: calc(var(--fx-ladrilho) * 0.55);
+    flex: none;
+    width: var(--kz-lado);
+    height: var(--kz-lado);
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 3px var(--sz-card-step);
+  }
+  .kz-objetivo__marca.kz-ladrilho {
+    box-shadow: none;
+  }
+  .kz-objetivo__texto {
+    flex: 1;
+    min-width: 0;
+  }
+  .kz-objetivo__texto > span:not(.kz-so-leitor) {
+    display: block;
+    font-weight: 700;
+  }
+  .kz-objetivo[data-cartao] {
+    padding: 0.45em 0.6em;
+    border-radius: var(--fx-raio);
+    background: var(--sz-card);
+  }
+  .kz-objetivo[data-cartao][data-estado="quase"] {
+    background: var(--kz-quase-suave);
+    box-shadow: inset 0 0 0 3px var(--kz-amarelo);
+  }
+  .kz-objetivo[data-antigo] {
+    background: none;
+    box-shadow: inset 0 0 0 2px var(--sz-line);
+    color: var(--sz-ink-muted);
+  }
+  /* No espaço da aula: o título e o botão na mesma linha; a barra embaixo, inteira. */
+  @container kz-objetivos (34rem <= width < 58rem) {
+    .kz-objetivos:not(.kz-objetivos--cheia) .kz-objetivos__barra {
+      flex: 1 0 100%;
+      order: 1;
+    }
+    /* Na tela toda é uma linha só: sai a conta escrita, que a barra já mostra. */
+    .kz-objetivos--cheia .kz-objetivos__alto .kz-apoio {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+  /* Estreito: as figuras e o estado em cima; a frase e o Ouvir embaixo. */
+  @container kz-objetivos (width < 34rem) {
+    .kz-objetivo[data-figuras] {
+      flex-wrap: wrap;
+    }
+    .kz-objetivo[data-figuras] > .kz-objetivo__figuras {
+      flex: 1 0 65%;
+      max-width: none;
+    }
+    .kz-objetivo[data-figuras] > .kz-objetivo__texto {
+      flex: 1 1 60%;
+      order: 1;
+    }
+    .kz-objetivo[data-figuras] > .kz-ouvir {
+      order: 2;
+    }
+    .kz-objetivos__fim {
+      flex-wrap: nowrap;
+      width: 100%;
+    }
+    .kz-objetivos__fim > .kz-botao {
+      flex: 1;
+    }
+    .kz-objetivos__fim .kz-ouvir__palavra {
+      display: none;
+    }
+  }
+  /* A ferramenta na tela toda: a barra do pé, e a lista por cima do trabalho. */
+  .kz-objetivos-lugar {
+    position: relative;
+    z-index: 60;
+    flex: none;
+    order: 1;
+  }
+  .kz-objetivos--cheia {
+    padding: calc(var(--fx-vao) * 0.42) calc(var(--fx-vao) * 1.1);
+    border-radius: 0;
+    background: var(--sz-card);
+    box-shadow: 0 -2px 0 var(--sz-line);
+  }
+  @media (width >= 48rem) {
+    .kz-objetivos-lugar {
+      min-height: calc(var(--fx-toque) + var(--fx-vao) * 0.84);
+    }
+    .kz-objetivos--cheia {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+    }
+    /* Uma linha só: se apertar, quem quebra é o título, nunca os botões. */
+    .kz-objetivos--cheia > .kz-objetivos__alto,
+    .kz-objetivos--cheia .kz-objetivos__fim {
+      flex-wrap: nowrap;
+    }
+    .kz-objetivos--cheia > .kz-objetivos__alto > :is(.kz-ladrilho, button, .kz-objetivos__fim) {
+      flex: none;
+    }
+  }
+  /* No celular, duas linhas: o que falta e "Ver"; embaixo, Ouvir e "Verificar projeto". */
+  @media (width < 48rem) {
+    .kz-objetivos--cheia {
+      padding-inline: calc(var(--fx-vao) * 0.6);
+    }
+    .kz-objetivos--cheia > .kz-objetivos__alto {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      row-gap: 0;
+    }
+    .kz-objetivos--cheia > .kz-objetivos__alto > :is(.kz-ladrilho, button) {
+      grid-row: 1 / span 2;
+    }
+    .kz-objetivos--cheia > .kz-objetivos__alto > .kz-objetivos__barra {
+      grid-column: 2;
+      grid-row: 2;
+      margin-top: 0.35rem;
+    }
+    .kz-objetivos--cheia > .kz-objetivos__alto > .kz-apoio {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .kz-objetivos--cheia > .kz-objetivos__alto > button {
+      grid-column: 3;
+    }
+    .kz-objetivos--cheia .kz-objetivos__fim {
+      grid-column: 1 / -1;
+      flex-wrap: nowrap;
+      margin: calc(var(--fx-vao) * 0.4) 0 0;
+    }
+    .kz-objetivos--cheia .kz-objetivos__fim > .kz-botao {
+      flex: 1;
+    }
+  }
+  .kz-objetivos--cheia[data-aberta] {
+    border-radius: var(--fx-raio-janela) var(--fx-raio-janela) 0 0;
+    box-shadow:
+      0 -2px 0 var(--sz-line),
+      0 -14px 30px rgb(15 26 51 / 0.16);
+  }
+  .kz-objetivos--cheia .kz-objetivos__barra {
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+  /* Sem largura para as figuras, a barra fica só com o estado de cada objetivo. */
+  @container kz-objetivos (width < 74rem) {
+    .kz-objetivos--cheia .kz-objetivos__barra[data-figuras] > li > :not(.kz-objetivo__marca) {
+      display: none;
+    }
+  }
+  .kz-objetivos--cheia .kz-objetivos__alto > .kz-ladrilho {
+    --kz-lado: 2.75rem;
+  }
+  .kz-objetivos--cheia .kz-objetivos__miolo {
+    max-height: 40vh;
+  }
+  .kz-objetivos--cheia .kz-objetivo[data-cartao][data-estado="feito"] {
+    background: var(--kz-certo-suave);
+    color: var(--kz-certo-texto);
+  }
+  @media (width >= 48rem) {
+    .kz-objetivos--cheia .kz-objetivos__lista {
+      grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    }
+  }
+
+  /* ── Painel ao lado do trabalho, e as opções dele ── */
+  .kz-painel {
+    container: kz-painel / inline-size;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.62);
+    overflow-y: auto;
+    width: min(27rem, 100%);
+    min-height: 0;
+    padding: calc(var(--fx-vao) * 0.6) calc(var(--fx-vao) * 0.85) calc(var(--fx-vao) * 0.8);
+    outline: none;
+    background: var(--sz-card);
+    box-shadow: -2px 0 0 var(--sz-line);
+    color: var(--sz-ink);
+  }
+  .kz-painel--largo {
+    width: min(39.5rem, 100%);
+  }
+  .kz-painel__alto {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.4);
+  }
+  .kz-painel__alto > :last-child {
+    margin-inline-start: auto;
+  }
+  .kz-painel__pe {
+    margin-top: auto;
+  }
+  .kz-opcoes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4375rem;
+  }
+  .kz-opcoes__nome {
+    margin: 0;
+    color: var(--sz-ink-muted);
+    font-weight: 800;
+    font-size: calc(var(--fx-apoio) * 0.95);
+    line-height: 1.35;
+  }
+  .kz-opcoes__grade {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .kz-opcao {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: var(--fx-ouvir);
+    padding: 0.4375rem 0.875rem;
+    border: 0;
+    border-radius: calc(var(--fx-raio) - 2px);
+    background: var(--sz-ground);
+    color: var(--sz-ink);
+    font-family: inherit;
+    line-height: 1.25;
+    text-align: start;
+    cursor: pointer;
+  }
+  .kz-opcao--larga {
+    grid-column: 1 / -1;
+  }
+  /* No celular os Apoios moram entre as opções, com a palavra. */
+  .kz-opcoes__grade > .kz-ouvir--apoios {
+    justify-content: flex-start;
+    gap: 0.75rem;
+    width: auto;
+    padding: 0.4375rem 0.875rem;
+    border-radius: calc(var(--fx-raio) - 2px);
+    background: var(--sz-ground);
+    box-shadow: none;
+    color: var(--sz-ink);
+  }
+  .kz-opcoes__grade > .kz-ouvir--apoios > svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .kz-opcoes__grade > .kz-ouvir--apoios > span {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+  .kz-opcao > svg {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .kz-opcao__nome,
+  .kz-opcao__frase {
+    display: block;
+  }
+  .kz-opcao__nome {
+    font-weight: 900;
+    font-size: calc(var(--fx-letra) * 0.92);
+  }
+  .kz-opcao__frase {
+    color: var(--sz-ink-muted);
+    font-weight: 700;
+    font-size: calc(var(--fx-apoio) * 0.95);
+  }
+  .kz-opcao[aria-pressed="true"] {
+    background: var(--kz-acao-suave);
+    box-shadow: inset 0 0 0 2px var(--sz-action);
+  }
+  @media (hover: hover) {
+    .kz-opcao:hover:not(:disabled) {
+      box-shadow: inset 0 0 0 2px var(--sz-line);
+    }
+    .kz-opcao[aria-pressed="true"]:hover:not(:disabled) {
+      box-shadow: inset 0 0 0 2px var(--sz-action);
+    }
+  }
+  .kz-opcao:disabled {
+    color: var(--sz-ink-muted);
+    cursor: default;
+  }
+  @container kz-painel (width < 26rem) {
+    .kz-opcoes__grade {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* ── O lugar do painel que vem de fora da ferramenta (a ajuda) ── */
+  .kz-com-painel {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+  }
+  .kz-com-painel > :first-child {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+  .kz-lugar-do-painel {
+    display: contents;
+  }
+  .kz-lugar-do-painel--preso {
+    position: fixed;
+    inset: 0 0 0 auto;
+    z-index: 45;
+    display: flex;
+    max-width: 100vw;
+  }
+  .kz-lugar-do-painel > .kz-painel {
+    align-self: stretch;
+  }
+  /* No celular o painel sobe de baixo, e o trabalho continua à vista na metade de cima. */
+  @media (width < 40rem) {
+    .kz-lugar-do-painel > .kz-painel {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 45;
+      width: 100%;
+      max-height: 56dvh;
+      border-radius: var(--fx-raio-carta) var(--fx-raio-carta) 0 0;
+      box-shadow: 0 -2px 0 var(--sz-line);
+    }
+  }
+
+  /* O painel que acompanha o trabalho, fechado: uma linha no pé da ferramenta. */
+  .kz-resumo-do-painel {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.4);
+    padding: calc(var(--fx-vao) * 0.35) calc(var(--fx-vao) * 0.85);
+    background: var(--sz-card);
+    box-shadow: 0 -2px 0 var(--sz-line);
+    color: var(--sz-ink);
+  }
+  .kz-resumo-do-painel > div:last-child {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.6);
+  }
+  .kz-resumo-do-painel__texto {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.5);
+    min-width: 0;
+  }
+  .kz-resumo-do-painel__texto > .kz-nome {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .kz-resumo-do-painel__texto > :not(.kz-nome) {
+    flex: none;
+  }
+
+  /* A missão do plano. */
+  .kz-missao .kz-item {
+    background: var(--sz-ground);
+    box-shadow: none;
+  }
+  .kz-missao .kz-item > .kz-passos__bola,
+  .kz-missao .kz-item > .kz-ladrilho {
+    --kz-lado: 2rem;
+    width: 2rem;
+    height: 2rem;
+  }
+  .kz-missao .kz-item .kz-nome {
+    font-size: var(--fx-texto);
+  }
+  .kz-missao .kz-acoes {
+    justify-content: flex-start;
+  }
+  .kz-missao__nota,
+  .kz-missao__pe {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(var(--fx-vao) * 0.5);
+  }
+  .kz-missao__nota > .kz-campo {
+    width: 100%;
+  }
+  .kz-missao__recado:empty {
+    display: none;
+  }
+  .kz-missao__pronta {
+    margin: 0;
+    outline: none;
+    font-weight: 800;
+  }
+  .kz-missao__arte {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(var(--fx-vao) * 0.4);
+    padding: calc(var(--fx-vao) * 0.6);
+    border-radius: var(--fx-raio-carta);
+    background: var(--sz-ground);
+  }
+  .kz-missao__arte > .kz-campo {
+    width: 100%;
+  }
+
+  /* Os três passos da ajuda da Faísca, lado a lado na janela. */
+  .kz-ajuda-figura {
+    --kz-lado: calc(var(--fx-ladrilho) * 1.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.5);
+    padding: calc(var(--fx-vao) * 0.7);
+    text-align: center;
+  }
+
+  /* ── Parada do mapa e convite ── */
+  .kz-parada {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--sz-ink);
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .kz-parada__bola {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--fx-parada);
+    height: var(--fx-parada);
+    border-radius: 999px;
+    background: var(--kz-cor, var(--sz-action));
+    box-shadow:
+      0 var(--fx-relevo) 0 rgb(0 0 0 / 0.3),
+      0 0 0 4px #fff;
+    color: #fff;
+  }
+  .kz-parada__bola > svg {
+    width: 46%;
+    height: 46%;
+  }
+  .kz-parada[data-agora="true"] .kz-parada__bola {
+    box-shadow:
+      0 var(--fx-relevo) 0 rgb(0 0 0 / 0.3),
+      0 0 0 4px #fff,
+      0 0 0 8px var(--kz-amarelo);
+  }
+  .kz-parada__numero {
+    position: absolute;
+    top: -6px;
+    left: -6px;
+    min-width: 1.625rem;
+    height: 1.625rem;
+    padding: 0 0.3125rem;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--sz-ink);
+    font-weight: 900;
+    font-size: 0.9375rem;
+    line-height: 1.625rem;
+    text-align: center;
+  }
+  [data-band="faisca"] .kz-parada__numero {
+    display: none;
+  }
+  .kz-parada__nome,
+  .kz-parada__estrelas {
+    border-radius: 999px;
+    background: #fff;
+  }
+  .kz-parada__nome {
+    max-width: calc(var(--fx-parada) * 2.1);
+    margin-top: 0.5rem;
+    padding: 0.2em 0.75em;
+    border-radius: 1em;
+    font-weight: 900;
+    font-size: var(--fx-apoio);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  .kz-parada__estrelas {
+    --kz-estrela-lado: 1.0625rem;
+    padding: 2px 8px;
+    line-height: 0;
+  }
+  .kz-convite {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-icone) * 0.6);
+    min-height: var(--fx-parada);
+    padding: 0.5rem 0.625rem 0.5rem 1.125rem;
+    border: 0;
+    color: var(--sz-ink);
+    font-family: inherit;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .kz-convite .kz-ladrilho {
+    --kz-lado: calc(var(--fx-parada) * 0.6);
+  }
+  .kz-convite__texto {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  /* ── Festa ── */
+  .kz-festa {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    place-items: center;
+    min-height: 100%;
+    padding: 3rem 1.5rem;
+    background: var(--kz-cor, var(--kz-verde));
+    color: #fff;
+  }
+  .kz-festa__miolo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.8);
+    width: 100%;
+    max-width: 56rem;
+    font-weight: 800;
+    font-size: calc(var(--fx-texto) * 1.2);
+    line-height: 1.35;
+    text-align: center;
+  }
+  .kz-festa__miolo > p {
+    max-width: 44ch;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .kz-festa .kz-figura {
+    --kz-vezes: 2.2;
+  }
+  .kz-festa .kz-titulo {
+    font-size: calc(var(--fx-titulo) * 1.1);
+  }
+  .kz-festa__papel {
+    position: absolute;
+    width: var(--kz-lado);
+    height: var(--kz-lado);
+    border-radius: 4px;
+    background: var(--kz-amarelo);
+    opacity: 0.8;
+  }
+  .kz-festa__papel:nth-of-type(odd) {
+    border-radius: 999px;
+  }
+  .kz-festa__papel:nth-of-type(3n) {
+    background: #fff;
+  }
+  .kz-festa__papel:nth-of-type(4n) {
+    background: #6e9bff;
+  }
+  .kz-festa__papel:nth-of-type(5n) {
+    background: #ff9bc4;
+  }
+  /* Menos papel picado no Construtor e no Inventor; do Arquiteto em diante, cartão sem papel. */
+  :is([data-band="construtor"], [data-band="inventor"]) .kz-festa__papel:nth-of-type(2n) {
+    display: none;
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"]) .kz-festa {
+    background: rgb(15 26 51 / 0.66);
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-festa__papel {
+    display: none;
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-festa__miolo {
+    max-width: var(--fx-janela);
+    padding: calc(var(--fx-vao) * 1.3) calc(var(--fx-vao) * 1.4);
+    border-radius: var(--fx-raio-janela);
+    background: var(--sz-card);
+    box-shadow: 0 calc(var(--fx-relevo) * 1.5) 0 #26324c;
+    color: var(--sz-ink);
+    font-size: var(--fx-texto);
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-festa
+    .kz-figura {
+    --kz-vezes: 1.5;
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-festa
+    .kz-titulo {
+    font-size: var(--fx-titulo);
+  }
+
+  /* Aberta por cima da tela. */
+  .kz-festa-aberta {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    border: 0;
+    background: none;
+    color: inherit;
+  }
+  .kz-festa-aberta::backdrop {
+    background: none;
+  }
+
+  /* ── Tela cheia: o conteúdo rola e o pé fica ── */
+  .kz-cheia {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    outline: none;
+    background: var(--sz-ground);
+    color: var(--sz-ink);
+  }
+  .kz-cheia__miolo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.8);
+    width: min(100% - 2rem, 51.25rem);
+    margin: auto;
+    padding-block: calc(var(--fx-vao) * 0.9);
+  }
+  .kz-cheia__miolo.kz-carta {
+    width: min(100% - 2rem, 50rem);
+    padding: calc(var(--fx-vao) * 1.5);
+  }
+  .kz-cheia__pe {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.5);
+    padding: calc(var(--fx-vao) * 0.6) clamp(1rem, 4vw, 3.75rem);
+    background: var(--sz-card);
+    box-shadow: 0 -2px 0 var(--sz-line);
+  }
+  @media (width < 40rem) {
+    .kz-cheia__miolo.kz-carta {
+      padding: calc(var(--fx-vao) * 0.9);
+    }
+    .kz-cheia__pe {
+      flex-direction: column-reverse;
+      align-items: stretch;
+    }
+  }
+  .kz-festa__fechar {
+    position: absolute;
+    top: calc(var(--fx-vao) * 1);
+    right: calc(var(--fx-vao) * 1);
+    z-index: 1;
+  }
+  @media (width < 40rem) {
+    .kz-festa {
+      padding: 5.75rem 1.125rem 2rem;
+    }
+    .kz-festa .kz-acoes {
+      width: 100%;
+      flex-direction: column;
+    }
+    .kz-festa .kz-acoes > .kz-botao {
+      width: 100%;
+    }
+  }
+
+  /* ── O que ganhou ── */
+  .kz-ganhos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-ganhos > li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    min-height: var(--fx-ouvir);
+    padding: 0 1.1em;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--sz-ink);
+    font-weight: 900;
+    font-size: var(--fx-letra);
+    line-height: 1.15;
+  }
+  .kz-janela .kz-ganhos > li,
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"]) .kz-ganhos > li {
+    background: var(--sz-ground-alt);
+  }
+  /* Na pílula o ícone vai solto, na cor da letra; no quadro, no ladrilho. */
+  .kz-ganhos .kz-ladrilho {
+    --kz-lado: 1.35em;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+  }
+  .kz-ganhos .kz-ladrilho > svg {
+    width: 100%;
+    height: 100%;
+  }
+  .kz-ganhos__figura {
+    display: grid;
+    flex: none;
+    width: 1.5em;
+    height: 1.5em;
+  }
+  .kz-ganhos__figura > * {
+    width: 100%;
+    height: 100%;
+  }
+  .kz-ganhos__figura + .kz-ladrilho,
+  .kz-ganhos .kz-apoio {
+    display: none;
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-ganhos--quadros {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: calc(var(--fx-vao) * 0.6);
+    width: 100%;
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-ganhos--quadros
+    > li {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3em;
+    padding: calc(var(--fx-vao) * 0.6) 8px;
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+    font-size: var(--fx-cartao);
+    text-align: center;
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-ganhos--quadros
+    .kz-ladrilho {
+    --kz-lado: var(--fx-ladrilho);
+    display: grid;
+    background: var(--kz-cor);
+    color: var(--kz-tinta);
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-ganhos--quadros
+    .kz-ladrilho
+    > svg {
+    width: 56%;
+    height: 56%;
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-ganhos--quadros
+    .kz-ganhos__figura {
+    display: none;
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-ganhos--quadros
+    .kz-apoio {
+    display: block;
+  }
+
+  /* O placar: o desenho ao lado do número, com a linha de baixo. */
+  .kz-ganhos--fichas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--fx-cartao) * 9)), 1fr));
+    width: 100%;
+  }
+  .kz-ganhos.kz-ganhos--fichas > li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: center;
+    column-gap: 0.6em;
+    padding: 0.5em 0.8em;
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+    font-size: var(--fx-cartao);
+    text-align: start;
+  }
+  .kz-ganhos--fichas .kz-ladrilho {
+    --kz-lado: var(--fx-ladrilho);
+    grid-row: span 2;
+    align-self: center;
+    background: var(--kz-cor);
+    box-shadow: inset 0 calc(var(--fx-relevo) * -0.8) 0 rgb(0 0 0 / 0.18);
+    color: var(--kz-tinta);
+  }
+  .kz-ganhos--fichas .kz-ladrilho > svg {
+    width: 56%;
+    height: 56%;
+  }
+  .kz-ganhos--fichas .kz-apoio {
+    display: block;
+    font-weight: 800;
+    font-size: var(--fx-apoio);
+  }
+  /* No celular, dois por linha; com um a mais, o primeiro fica sozinho em cima. */
+  @media (width < 40rem) {
+    .kz-ganhos--fichas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .kz-ganhos--fichas > li:first-child:nth-last-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* ── O que você fez ── */
+  .kz-feitos {
+    overflow: hidden;
+    width: 100%;
+    border-radius: var(--fx-raio-carta);
+    background: var(--sz-card);
+    box-shadow:
+      0 0 0 3px var(--kz-amarelo),
+      0 calc(var(--fx-relevo) + 1px) 0 3px var(--kz-amarelo-degrau);
+    text-align: start;
+  }
+  .kz-feitos > :is(h2, h3) {
+    padding: 0.45em;
+    background: var(--kz-amarelo);
+    color: var(--sz-ink);
+    text-align: center;
+  }
+  .kz-feitos > ul {
+    display: grid;
+    gap: 0.55em;
+    margin: 0;
+    padding: calc(var(--fx-vao) * 0.6) calc(var(--fx-vao) * 0.9);
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    line-height: 1.35;
+    list-style: none;
+  }
+  .kz-feitos svg {
+    color: var(--kz-verde);
+  }
+
+  /* ── Chamar um adulto ── */
+  .kz-adulto {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: var(--fx-vao);
+    overflow: auto;
+    border: 0;
+    background: var(--kz-noite);
+    color: #fff;
+    font-weight: 800;
+    font-size: calc(var(--fx-texto) * 1.15);
+    line-height: 1.35;
+  }
+  .kz-adulto__miolo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 2.4);
+    min-height: 100%;
+  }
+  .kz-adulto__figura {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: min(25rem, 38vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fff;
+  }
+  .kz-adulto__figura > img {
+    width: auto;
+    height: 75%;
+  }
+  .kz-adulto__texto {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(var(--fx-vao) * 0.8);
+    max-width: 42.5rem;
+    text-wrap: balance;
+  }
+  .kz-adulto .kz-titulo {
+    font-size: calc(var(--fx-titulo) * 1.35);
+  }
+  .kz-adulto p {
+    margin: 0;
+  }
+  .kz-adulto .kz-acoes {
+    justify-content: flex-start;
+  }
+  @media (width < 48rem) {
+    .kz-adulto__miolo {
+      flex-direction: column;
+      gap: var(--fx-vao);
+    }
+    .kz-adulto__figura {
+      width: 11rem;
+    }
+    .kz-adulto__texto {
+      align-items: center;
+      text-align: center;
+    }
+    .kz-adulto .kz-acoes {
+      justify-content: center;
+    }
+  }
+
+  /* ── Menu: do lado, embaixo no celular, a gaveta do grupo e o da conta ── */
+  .kz-menu {
+    background: var(--sz-menu);
+    color: var(--sz-menu-text);
+    font-weight: 800;
+    font-size: var(--fx-texto);
+  }
+  .kz-menu__item {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: calc(var(--fx-ladrilho) * 0.32);
+    width: 100%;
+    min-height: var(--fx-toque);
+    padding: 0 10px;
+    border: 0;
+    border-radius: var(--fx-raio);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .kz-menu .kz-ladrilho {
+    --kz-cor: #3a4a75;
+    --kz-lado: max(30px, var(--fx-ladrilho));
+  }
+  .kz-menu__item > svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
+  .kz-menu__item[aria-current="page"] {
+    background: var(--sz-menu-2);
+    box-shadow: inset 0 0 0 calc(var(--fx-contorno) + 0.5px) var(--sz-action-light);
+    color: #fff;
+  }
+  .kz-menu__item:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+  @media (hover: hover) {
+    .kz-menu__item:not([aria-current="page"], :disabled):hover {
+      background: var(--sz-menu-glass);
+      color: #fff;
+    }
+  }
+  .kz-menu__item:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -3px;
+  }
+  .kz-menu__nome {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+  }
+  .kz-menu__nome > small {
+    display: block;
+    font-size: var(--fx-apoio);
+    opacity: 0.8;
+  }
+  /* A lista que cresce: rola sozinha quando não cabe na altura da tela. */
+  .kz-menu__lista {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.22);
+  }
+  .kz-menu__risco {
+    height: 2px;
+    margin: calc(var(--fx-vao) * 0.3) 4px;
+    border: 0;
+    background: #33415f;
+  }
+  .kz-menu__topo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: calc(var(--fx-vao) * 0.6);
+    color: #fff;
+  }
+  .kz-menu__topo > div {
+    flex: 1;
+    min-width: 0;
+    font-size: var(--fx-apoio);
+    line-height: 1.3;
+  }
+  .kz-menu__topo > div > p {
+    color: var(--sz-menu-text);
+  }
+  .kz-menu__item--pessoa {
+    min-height: calc(var(--fx-toque) + 8px);
+    margin-top: 6px;
+    background: var(--sz-menu-2);
+    color: #fff;
+  }
+  .kz-contagem {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    min-width: 1.75em;
+    height: 1.75em;
+    padding: 0 0.4em;
+    border-radius: 999px;
+    background: var(--sz-hot);
+    color: var(--sz-hot-fg);
+    font-weight: 900;
+    font-size: max(12px, calc(var(--fx-apoio) * 0.9));
+    line-height: 1;
+  }
+  .kz-menu__quadrado {
+    position: relative;
+    display: block;
+    flex: none;
+    border-radius: 14px;
+  }
+  .kz-menu__quadrado .kz-ladrilho {
+    --kz-lado: 44px;
+  }
+  .kz-menu__quadrado .kz-contagem {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    font-size: 0.75rem;
+  }
+  .kz-menu__quadrado:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+  .kz-menu--aberto {
+    position: fixed;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--fx-raio-janela);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-shadow:
+      0 0 0 2px #33415f,
+      0 calc(var(--fx-relevo) * 1.5) 0 2px #060b18;
+  }
+  .kz-menu--aberto::backdrop {
+    background: rgb(15 26 51 / 0.5);
+  }
+  .kz-menu__miolo {
+    padding: calc(var(--fx-vao) * 0.8);
+  }
+  .kz-menu--lado {
+    inset: auto auto 18px calc(var(--fx-menu) + 14px);
+    width: calc(var(--fx-menu) + 122px);
+    max-height: calc(100dvh - 36px);
+  }
+  .kz-menu--lado::backdrop {
+    background: transparent;
+  }
+  .kz-menu--alto {
+    inset: 72px 12px auto auto;
+    width: min(calc(var(--fx-menu) + 122px), 100vw - 24px);
+    max-height: calc(100dvh - 88px);
+  }
+  /* A gaveta sobe da barra, que continua à vista: o véu começa acima dela. */
+  .kz-menu--gaveta {
+    --kz-barra: var(--sz-lesson-tabs-height, 5.5rem);
+    inset: auto 0 var(--kz-barra) 0;
+    width: 100%;
+    max-height: calc(100dvh - var(--kz-barra) - 24px);
+    border-radius: var(--fx-raio-janela) var(--fx-raio-janela) 0 0;
+    box-shadow: 0 -2px 0 #33415f;
+  }
+  .kz-menu--gaveta::backdrop {
+    background: linear-gradient(
+      to top,
+      transparent var(--kz-barra, 5.5rem),
+      rgb(15 26 51 / 0.5) var(--kz-barra, 5.5rem)
+    );
+  }
+  .kz-menu--gaveta .kz-menu__miolo {
+    padding: 18px 16px 14px;
+  }
+  .kz-menu--gaveta .kz-menu__item .kz-ladrilho {
+    --kz-lado: 34px;
+  }
+  .kz-menu--gaveta .kz-menu__item > svg:first-child {
+    width: 34px;
+    height: 34px;
+  }
+  /* O grupo aberto: as páginas de dentro, alinhadas ao nome. */
+  .kz-menu__grupo > summary {
+    list-style: none;
+  }
+  .kz-menu__grupo > summary::-webkit-details-marker {
+    display: none;
+  }
+  .kz-menu__grupo[open] > summary {
+    color: #fff;
+  }
+  .kz-menu__grupo[open] > summary > svg {
+    rotate: 180deg;
+  }
+  .kz-menu__dentro {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 2px 0 0;
+    padding: 0 0 0 calc(var(--fx-ladrilho) * 0.5 + 10px);
+    list-style: none;
+  }
+  .kz-menu__dentro .kz-menu__item {
+    min-height: max(40px, calc(var(--fx-toque) - 8px));
+    font-size: var(--fx-apoio);
+  }
+  /* A barra do celular: o quadrado em cima do nome. */
+  .kz-menu--barra .kz-menu__item {
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: auto;
+    min-width: 44px;
+    padding: 8px 4px;
+    font-size: 0.8125rem;
+    letter-spacing: -0.01em;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .kz-menu--barra .kz-menu__nome {
+    flex: none;
+    max-width: 100%;
+  }
+  @media (width < 40rem) {
+    .kz-menu--barra .kz-ladrilho {
+      --kz-lado: clamp(28px, var(--fx-ladrilho), 44px);
+    }
+  }
+  /* No celular pequeno os cinco lugares cabem com o nome inteiro. */
+  @media (width < 22.5rem) {
+    .kz-menu--barra .kz-ladrilho {
+      --kz-lado: clamp(28px, var(--fx-ladrilho), 38px);
+    }
+    .kz-menu--barra .kz-menu__item {
+      padding-inline: 1px;
+      font-size: 0.75rem;
+    }
+  }
+  /* A barra da chamada tem sete lugares: no celular o nome de duas palavras ocupa duas linhas. */
+  @media (width < 40rem) {
+    .kz-menu--barra > .kz-menu__item:is(:nth-child(n + 6), :has(~ :nth-child(6))) {
+      justify-content: flex-start;
+      min-width: min-content;
+      padding-inline: 1px;
+      font-size: 0.75rem;
+      line-height: 1.15;
+      white-space: normal;
+    }
+  }
+  @media (width >= 40rem) {
+    .kz-menu--barra .kz-menu__item {
+      flex-basis: 0;
+      font-size: 1rem;
+    }
+  }
+
+  /* ── Lista, linha e liga e desliga ── */
+  .kz-lista {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.5);
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: start;
+  }
+  .kz-lista--juntas {
+    gap: calc(var(--fx-vao) * 0.4);
+  }
+  .kz-item {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.6);
+    width: 100%;
+    height: 100%;
+    min-height: var(--fx-toque);
+    padding: calc(var(--fx-vao) * 0.45) calc(var(--fx-vao) * 0.6);
+    border: 0;
+    border-radius: calc(var(--fx-raio) + 4px);
+    font-family: inherit;
+    text-align: start;
+    text-decoration: none;
+  }
+  .kz-item > svg {
+    flex: none;
+    width: var(--fx-icone);
+    height: var(--fx-icone);
+  }
+  :is(button, a).kz-item {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  button.kz-item:disabled {
+    background: var(--sz-ground-alt);
+    cursor: default;
+  }
+  .kz-item__texto {
+    flex: 1;
+    min-width: 0;
+  }
+  .kz-item__texto > * {
+    display: block;
+  }
+  /* No celular estreito, a palavra comprida fica inteira e a chave, ou o botão, desce. */
+  .kz-item:has(> :is(.kz-chave, .kz-botao)) {
+    flex-wrap: wrap;
+  }
+  .kz-item:has(> :is(.kz-chave, .kz-botao)) > .kz-item__texto {
+    flex-basis: min-content;
+  }
+  .kz-item > :is(.kz-chave, .kz-botao) {
+    margin-inline-start: auto;
+  }
+  .kz-chave {
+    position: relative;
+    flex: none;
+    width: max(4.4375rem, calc(var(--fx-toque) * 1.42));
+    height: max(2.5rem, calc(var(--fx-toque) * 0.8));
+    border-radius: 999px;
+    background: #6b7a96;
+    transition: background-color 0.15s;
+  }
+  .kz-chave::after {
+    position: absolute;
+    top: 5px;
+    bottom: 5px;
+    left: 5px;
+    aspect-ratio: 1;
+    border-radius: 999px;
+    background: #fff;
+    content: "";
+  }
+  [aria-checked="true"] > .kz-chave {
+    background: var(--kz-verde);
+  }
+  [aria-checked="true"] > .kz-chave::after {
+    right: 5px;
+    left: auto;
+  }
+}
+
+/*
+ * O Ouvir de cada faixa: com a palavra até o Explorador, só o desenho no Construtor e no Inventor,
+ * e do Arquiteto em diante só quando "Botão para ouvir" está ligado em Apoios. Nos jogos
+ * (`data-ouvir="sempre"`) ele fica nas sete faixas: a pergunta do jogo é sempre falada. Fora de
+ * camada para a utilitária de posição de quem chama não trazer o botão de volta.
+ */
+:is(
+    [data-band="construtor"],
+    [data-band="inventor"],
+    [data-band="arquiteto"],
+    [data-band="visionario"],
+    [data-band="realizador"]
+  )
+  .kz-ouvir__palavra {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+html:not([data-sz-ouvir="true"]):is(
+    [data-band="arquiteto"],
+    [data-band="visionario"],
+    [data-band="realizador"]
+  )
+  .kz-ouvir:not(.kz-ouvir--apoios, [data-ouvir="sempre"] *),
+html:not([data-sz-ouvir="true"])
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+  .kz-ouvir:not(.kz-ouvir--apoios, [data-ouvir="sempre"] *),
+html[data-sz-ouvir="false"] .kz-ouvir:not(.kz-ouvir--apoios) {
+  display: none;
+}
+
+@keyframes kz-aparece {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes kz-pula {
+  0%,
+  60%,
+  100% {
+    translate: 0 0;
+  }
+  30% {
+    translate: 0 -0.625rem;
+  }
+}
+@keyframes kz-corre {
+  from {
+    left: -45%;
+  }
+  to {
+    left: 100%;
+  }
+}
+/* Sem movimento, a parte fica acesa. */
+@keyframes kz-acende {
+  0%,
+  92%,
+  100% {
+    background: #fff;
+    color: var(--sz-ink-muted);
+  }
+  10%,
+  82% {
+    background: var(--kz-cor);
+    color: var(--kz-tinta);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.kz-botao, .kz-quadrado, .kz-ouvir) {
+    transition: none;
+  }
+  :is(.kz-pontos > i, .kz-espera__linha::after, .kz-espera__partes > span) {
+    animation: none;
+  }
+}
+[data-sz-reduced-motion="true"] :is(.kz-pontos > i, .kz-espera__linha, .kz-espera__partes > span) {
+  animation: none;
+}
+[data-sz-reduced-motion="true"] .kz-espera__linha::after {
+  animation: none;
+}

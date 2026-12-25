@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { evaluateSceneNodeFlags } from '../../../scene/evaluate'
 import {
   clearScenePivotAxis,
@@ -96,16 +97,14 @@ export function ScenePivotChoices({ workshop }: { workshop: Workshop }) {
         <details className="mld-disclosure">
           <summary>Ajuste fino</summary>
           <ScenePieceCoordinates workshop={workshop} onlyPivot />
-          <label className="flex min-h-11 items-center gap-2">
-            <input
-              name="pivotVertical"
-              type="checkbox"
-              disabled={disabled}
-              checked={workshop.pivotVertical}
-              onChange={(event) => workshop.setPivotVertical(event.target.checked)}
-            />
+          <Caixinha
+            name="pivotVertical"
+            disabled={disabled}
+            checked={workshop.pivotVertical}
+            onChange={(event) => workshop.setPivotVertical(event.target.checked)}
+          >
             Mover para cima e para baixo
-          </label>
+          </Caixinha>
         </details>
       )}
     </section>

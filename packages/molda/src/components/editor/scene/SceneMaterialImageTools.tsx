@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { COPY } from '../../../core/copy'
 import { patchSceneMaterial } from '../../../scene/appearanceCommands'
 import type { MoldaSceneDocument, SceneImage, SceneMaterial } from '../../../scene/document'
@@ -91,15 +92,9 @@ export function SceneMaterialImageTools({
               className={field}
             />
           </label>
-          <label className="flex min-h-11 items-center gap-2 text-sm">
-            <input
-              name="normalFlipY"
-              type="checkbox"
-              defaultChecked={material.normalFlipY ?? false}
-              className="size-5 accent-mld-accent"
-            />
+          <Caixinha name="normalFlipY" defaultChecked={material.normalFlipY ?? false}>
             {copy.materialNormalFlipY}
-          </label>
+          </Caixinha>
           <Button type="submit" className="w-full text-sm">
             {copy.materialNormalApply}
           </Button>

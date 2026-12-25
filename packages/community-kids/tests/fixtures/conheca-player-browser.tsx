@@ -7,6 +7,7 @@ import {
 import { LessonPlayerProvider } from '@sistemazero/member-shell/components/lesson-player-context'
 import { LessonSections } from '@sistemazero/member-shell/components/lesson-sections'
 import type { LessonDetailView } from '@sistemazero/member-shell/lib/types'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import { createRoot } from 'react-dom/client'
 import { KidsLessonCopy } from '../../src/components/kids/kids-lesson-copy'
@@ -69,38 +70,40 @@ const execution: LearningExecutionAdapter = {
 const root = document.getElementById('root')
 if (!root) throw new Error('Raiz da prova ausente.')
 createRoot(root).render(
-  <LessonPlayerProvider
-    value={{
-      lessonId: lesson.id,
-      courseSlug: lesson.courseSlug,
-      viewerId: '11111111-1111-4111-8111-111111111111',
-      viewerWatermark: null,
-      initialPositionSeconds: null,
-      creatorBand: band,
-    }}
-  >
-    <KidsLessonCopy>
-      <LearningExecutionProvider value={execution}>
-        <PathnameContext.Provider value="/cursos/curso/aulas/aula">
-          <MainContainer>
-            <LessonSections
-              lesson={lesson}
-              immersive
-              kids
-              renderBlocks={(blocks) =>
-                blocks.map((block) => (
-                  <ConhecaBlockView key={block.id} block={block} content={content} />
-                ))
-              }
-              completionAction={
-                <button type="button" disabled>
-                  Concluir aula
-                </button>
-              }
-            />
-          </MainContainer>
-        </PathnameContext.Provider>
-      </LearningExecutionProvider>
-    </KidsLessonCopy>
-  </LessonPlayerProvider>,
+  <PecasDoKids>
+    <LessonPlayerProvider
+      value={{
+        lessonId: lesson.id,
+        courseSlug: lesson.courseSlug,
+        viewerId: '11111111-1111-4111-8111-111111111111',
+        viewerWatermark: null,
+        initialPositionSeconds: null,
+        creatorBand: band,
+      }}
+    >
+      <KidsLessonCopy>
+        <LearningExecutionProvider value={execution}>
+          <PathnameContext.Provider value="/cursos/curso/aulas/aula">
+            <MainContainer>
+              <LessonSections
+                lesson={lesson}
+                immersive
+                kids
+                renderBlocks={(blocks) =>
+                  blocks.map((block) => (
+                    <ConhecaBlockView key={block.id} block={block} content={content} />
+                  ))
+                }
+                completionAction={
+                  <button type="button" disabled>
+                    Concluir aula
+                  </button>
+                }
+              />
+            </MainContainer>
+          </PathnameContext.Provider>
+        </LearningExecutionProvider>
+      </KidsLessonCopy>
+    </LessonPlayerProvider>
+  </PecasDoKids>,
 )

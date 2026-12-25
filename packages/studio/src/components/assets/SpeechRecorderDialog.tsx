@@ -1,3 +1,5 @@
+import { AvisoDeFalha, Botao, IconeParar, Ladrilho } from '@sistemazero/ui/kids'
+import { Check, Mic, RotateCcw, Volume2 } from 'lucide-react'
 import { type JSX, useEffect, useRef, useState } from 'react'
 import type { ProjectAsset } from '#core'
 import { Modal } from '#ui'
@@ -5,9 +7,8 @@ import { useProjectStore, useProjectStoreApi } from '../../state/projectStore'
 import { SPEECH_MAX_MS, useSpeechRecorder } from './useSpeechRecorder'
 
 /**
- * A janela do gravador das falas da Cena Viva (C5): botões grandes, só com figura (quem ainda não
- * lê entende pela figura; os rótulos servem ao leitor de tela e ao adulto). Gravar, parar, ouvir,
- * guardar ou gravar de novo. Guardar põe o som no projeto como `fala-<n>`, o nome que o bloco
+ * A janela do gravador das falas da Cena Viva (C5): os botões grandes do design system, com a figura
+ * que a criança que ainda não lê reconhece. Gravar, parar, ouvir, guardar ou gravar de novo. Guardar põe o som no projeto como `fala-<n>`, o nome que o bloco
  * "falar" lista com o microfone e o número, com a marca `capture: 'microphone'` (proteção do
  * menor, 07/12/2026: um projeto com fala gravada não fica público; `core/studio/recorded-voice`).
  */
@@ -22,27 +23,6 @@ export function nextRecordingName(assets: readonly ProjectAsset[]): string | nul
     if (match) highest = Math.max(highest, Number(match[1]))
   }
   return highest < MAX_RECORDINGS ? `fala-${highest + 1}` : null
-}
-
-const roundButton =
-  'flex h-20 w-20 items-center justify-center rounded-full border-0 text-white shadow-[0_5px_0_rgba(0,0,0,0.25)] disabled:opacity-50'
-
-function MicIcon(): JSX.Element {
-  return (
-    <svg
-      viewBox="0 0 48 48"
-      width="40"
-      height="40"
-      aria-hidden="true"
-      fill="none"
-      stroke="#fff"
-      strokeWidth="4"
-      strokeLinecap="round"
-    >
-      <rect x="18" y="6" width="12" height="22" rx="6" />
-      <path d="M12 22a12 12 0 0 0 24 0M24 34v8" />
-    </svg>
-  )
 }
 
 export interface SpeechRecorderDialogProps {
@@ -101,115 +81,73 @@ export function SpeechRecorderDialog({ onClose, onSaved }: SpeechRecorderDialogP
           : 'Não deu para gravar agora. Tente de novo.'
       : null
 
+  const pronta = state.phase === 'recorded'
   return (
-    <Modal open onClose={onClose} title="Gravar uma fala">
-      <div className="flex flex-col items-center gap-5 py-2">
-        {state.phase === 'recording' ? (
-          <div
-            className="h-3 w-56 overflow-hidden rounded-full bg-sz-border"
-            role="progressbar"
-            aria-label="Tempo da gravação"
-            aria-valuemin={0}
-            aria-valuemax={SPEECH_MAX_MS}
-            aria-valuenow={Math.min(elapsed, SPEECH_MAX_MS)}
-          >
-            <div
-              className="h-full bg-[#c93d78] transition-[width]"
-              style={{ width: `${Math.min(100, (elapsed / SPEECH_MAX_MS) * 100)}%` }}
-            />
-          </div>
-        ) : null}
-        <div className="flex items-center gap-5">
-          {state.phase === 'idle' || state.phase === 'asking' || state.phase === 'error' ? (
-            <button
-              type="button"
-              aria-label="Gravar"
-              className={`${roundButton} bg-[#c93d78]`}
-              disabled={state.phase === 'asking'}
-              onClick={() => {
-                setProblem(null)
-                start()
-              }}
-            >
-              <MicIcon />
-            </button>
-          ) : null}
+    <Modal
+      open
+      onClose={onClose}
+      title="Gravar uma fala"
+      footer={
+        <>
           {state.phase === 'recording' ? (
-            <button
-              type="button"
-              aria-label="Parar"
-              className={`${roundButton} animate-pulse bg-[#a3271f]`}
-              onClick={stop}
-            >
-              <svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true">
-                <rect x="10" y="10" width="28" height="28" rx="5" fill="#fff" />
-              </svg>
-            </button>
+            <Botao papel="tirar" grande icone={IconeParar} onClick={stop}>
+              Parar
+            </Botao>
           ) : null}
-          {state.phase === 'recorded' ? (
+          {pronta ? (
             <>
-              <button
-                type="button"
-                aria-label="Ouvir"
-                className={`${roundButton} bg-[#2f6fe0]`}
+              <Botao papel="terminar" grande icone={Check} onClick={save}>
+                Guardar
+              </Botao>
+              <Botao
+                papel="outro"
+                grande
+                icone={Volume2}
                 onClick={() => {
                   audioRef.current?.pause()
                   audioRef.current = new Audio(state.dataUrl)
                   void audioRef.current.play().catch(() => {})
                 }}
               >
-                <svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
-                  <path d="M16 10l24 14-24 14z" fill="#fff" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                aria-label="Guardar"
-                className={`${roundButton} bg-[#15935a]`}
-                onClick={save}
-              >
-                <svg
-                  viewBox="0 0 48 48"
-                  width="38"
-                  height="38"
-                  aria-hidden="true"
-                  fill="none"
-                  stroke="#fff"
-                  strokeWidth="5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M10 25l9 9 19-20" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                aria-label="Gravar de novo"
-                className={`${roundButton} bg-[#e0701a]`}
-                onClick={reset}
-              >
-                <svg
-                  viewBox="0 0 48 48"
-                  width="36"
-                  height="36"
-                  aria-hidden="true"
-                  fill="none"
-                  stroke="#fff"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                >
-                  <path d="M38 20a14 14 0 1 0 2 10" />
-                  <path d="M40 8v12H28" />
-                </svg>
-              </button>
+                Ouvir
+              </Botao>
+              <Botao papel="outro" grande icone={RotateCcw} onClick={reset}>
+                Gravar de novo
+              </Botao>
             </>
           ) : null}
-        </div>
-        {errorText || problem ? (
-          <p role="alert" className="max-w-xs text-center text-sm text-sz-fg-soft">
-            {problem ?? errorText}
-          </p>
+          {state.phase === 'recording' || pronta ? null : (
+            <Botao
+              papel="seguir"
+              grande
+              icone={Mic}
+              disabled={state.phase === 'asking'}
+              onClick={() => {
+                setProblem(null)
+                start()
+              }}
+            >
+              Gravar
+            </Botao>
+          )}
+        </>
+      }
+    >
+      <div className="sz-gravar-fala" data-gravando={state.phase === 'recording' || undefined}>
+        <Ladrilho icone={pronta ? Volume2 : Mic} cor="rosa" />
+        {state.phase === 'recording' ? (
+          <div
+            className="sz-gravar-fala__tempo"
+            role="progressbar"
+            aria-label="Tempo da gravação"
+            aria-valuemin={0}
+            aria-valuemax={SPEECH_MAX_MS}
+            aria-valuenow={Math.min(elapsed, SPEECH_MAX_MS)}
+          >
+            <span style={{ width: `${Math.min(100, (elapsed / SPEECH_MAX_MS) * 100)}%` }} />
+          </div>
         ) : null}
+        {errorText || problem ? <AvisoDeFalha>{problem ?? errorText}</AvisoDeFalha> : null}
       </div>
     </Modal>
   )

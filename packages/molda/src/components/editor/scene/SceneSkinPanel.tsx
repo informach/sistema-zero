@@ -1,4 +1,4 @@
-import { clsx } from 'clsx'
+import { Caixinha } from '@sistemazero/ui/kids'
 import { useCallback, useEffect, useId, useMemo, useRef } from 'react'
 import { useStore } from 'zustand'
 import { COPY } from '../../../core/copy'
@@ -109,27 +109,19 @@ export function SceneSkinPanel({
               {candidates.map((joint) => {
                 const checked = settings.jointIds.includes(joint.id)
                 return (
-                  <label
+                  <Caixinha
                     key={joint.id}
-                    className={clsx(
-                      'flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm',
-                      'hover:bg-mld-bg focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-mld-accent',
-                    )}
+                    name="skin-joints"
+                    value={joint.id}
+                    checked={checked}
+                    disabled={!checked && settings.jointIds.length >= SCENE_SKIN_LIMITS.joints}
+                    onChange={() => session.toggleJoint(joint.id)}
                   >
-                    <input
-                      type="checkbox"
-                      name="skin-joints"
-                      value={joint.id}
-                      checked={checked}
-                      disabled={!checked && settings.jointIds.length >= SCENE_SKIN_LIMITS.joints}
-                      onChange={() => session.toggleJoint(joint.id)}
-                      className="size-5 shrink-0 accent-mld-accent"
-                    />
                     <span className="min-w-0 break-words">
                       {joint.name}
                       <span className="block text-xs text-mld-muted">{copy[joint.kind]}</span>
                     </span>
-                  </label>
+                  </Caixinha>
                 )
               })}
             </div>

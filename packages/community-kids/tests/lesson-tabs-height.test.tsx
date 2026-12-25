@@ -1,16 +1,15 @@
-import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { useLessonTabsHeight } from '@sistemazero/member-shell/lib/use-lesson-tabs-height'
 import { render } from '@testing-library/react'
 import { useRef } from 'react'
 import { readStylesheet } from '../../ui/scripts/read-stylesheet.mjs'
+import { fingirNavegacao } from './support/rota'
 
-// A barra de abas lê a rota (`usePathname`): fora do roteador do Next ela vem `null`. A mesma receita
-// dos outros mocks de `next/navigation` do pacote (o módulo real espalhado, só a rota trocada).
-const nav = await import('next/navigation')
-mock.module('next/navigation', () => ({ ...nav, usePathname: () => '/cursos/x/aulas/y' }))
-const { MobileTabbar } = await import('../src/components/kids/mobile-nav')
+// A barra de abas lê a rota (`usePathname`): fora do roteador do Next ela vem `null`.
+await fingirNavegacao({ usePathname: () => '/cursos/x/aulas/y' })
+const { BarraDoCelular } = await import('../src/components/kids/moldura/menu-do-celular')
 
 /**
  * O rodapé fixo da aula (`.sz-lesson-nav-immersive`) fica com o `bottom` na altura da barra de abas
@@ -112,7 +111,7 @@ describe('a barra de abas do Kids', () => {
       } as DOMRect
     }
     try {
-      render(<MobileTabbar />)
+      render(<BarraDoCelular />)
       expect(document.documentElement.style.getPropertyValue(PROP)).toBe('66px')
     } finally {
       HTMLElement.prototype.getBoundingClientRect = original

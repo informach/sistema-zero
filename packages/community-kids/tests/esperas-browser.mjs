@@ -17,7 +17,15 @@ const FAIXAS = [
   'visionario',
   'realizador',
 ]
-const TELAS = ['retomar', 'retomar-falha', 'atividade', 'falha']
+const TELAS = [
+  'retomar',
+  'retomar-falha',
+  'chegando',
+  'chegando-dentro',
+  'atividade',
+  'falha',
+  'falha-ferramenta',
+]
 const MOMENTOS = [
   'mapa',
   'jogo',
@@ -45,21 +53,23 @@ await runKidsComponentBrowser(
     const abrir = async (band, tela, largura, extra = '') => {
       await page.setViewportSize({ width: largura, height: largura < 500 ? 844 : 900 })
       await page.goto(`${origin}/?band=${band}&tela=${tela}${extra}`)
-      await page.locator('[data-espera], [data-retomar]').first().waitFor()
+      await page.locator('[data-espera], [role="alert"]').first().waitFor()
       // A espera aparece depois de 0,4 s.
       await page.waitForTimeout(fotos ? 1900 : 700)
       const medida = await page.evaluate(() => ({
         sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         quebradas: [...document.images].filter((i) => i.complete && i.naturalWidth === 0).length,
-        visivel: getComputedStyle(document.querySelector('[data-espera], [data-retomar]')).opacity,
-        mexendo: document.querySelectorAll('animate, animateMotion, animateTransform').length,
+        visivel: getComputedStyle(document.querySelector('[data-espera], [role="alert"]')).opacity,
+        mexendo:
+          document.querySelectorAll('animate, animateMotion, animateTransform').length +
+          document.getAnimations().filter(({ playState }) => playState === 'running').length,
       }))
       assert.ok(medida.sobra <= 0, `${band}/${tela}/${largura}: passa ${medida.sobra}px da largura`)
       assert.equal(medida.quebradas, 0, `${band}/${tela}: imagem quebrada`)
       assert.equal(medida.visivel, '1', `${band}/${tela}: a espera não apareceu`)
       if (fotos)
         await page.screenshot({
-          path: join(artifacts, `${tela}-${band}-${largura}${extra ? '-parte' : ''}.png`),
+          path: join(artifacts, `${tela}-${band}-${largura}${extra.replace(/\W+/g, '-')}.png`),
         })
       return medida
     }
@@ -71,11 +81,15 @@ await runKidsComponentBrowser(
       for (const tela of TELAS) for (const largura of LARGURAS) await abrir(band, tela, largura)
     for (const tela of MOMENTOS)
       for (const largura of [1280, 390]) await abrir('explorador', tela, largura)
+    for (const tela of ['estudio', 'mapa', 'jogo'])
+      for (const largura of [1280, 390]) await abrir('arquiteto', tela, largura)
     for (const tela of ['estudio', 'pecas', 'livro'])
       await abrir('explorador', tela, 768, '&lugar=parte')
+    await abrir('construtor', 'jogo', 1280, '&capa')
+    await abrir('faisca', 'chegando-aula', 1280)
     // A demora: 8 segundos depois, a saída da faixa e a leitura continuando por trás.
     await abrir('explorador', 'retomar', 1280)
-    await page.locator('[data-retomar="demorando"]').waitFor({ timeout: 15_000 })
+    await page.locator('[data-espera="demorando"]').waitFor({ timeout: 15_000 })
     await page.getByRole('button', { name: 'Chamar um adulto' }).waitFor()
     if (fotos) await page.screenshot({ path: join(artifacts, 'demora-explorador-1280.png') })
     await abrir('inventor', 'atividade', 1280)

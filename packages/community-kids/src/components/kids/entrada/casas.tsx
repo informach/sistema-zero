@@ -3,7 +3,7 @@
 import { Undo2, Users } from 'lucide-react'
 import type { Ref } from 'react'
 import { cn } from '@/lib/cn'
-import { ChameUmAdulto } from '../faisca/chame-um-adulto'
+import { ChamarAdulto } from '../moldura/chamar-adulto'
 
 /** As letras do código, sem o hífen e os espaços. */
 export const letrasDoCodigo = (codigo: string) => codigo.replace(/[ -]/g, '')
@@ -140,7 +140,7 @@ export function TecladoDoNumero({
   return (
     <div role="group" aria-label="Números" className="grid grid-cols-3 gap-3 md:gap-3.5">
       {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(numero)}
-      <ChameUmAdulto
+      <ChamarAdulto
         gatilho={(abrir) => (
           <button type="button" aria-label="Chamar um adulto" onClick={abrir} className={TECLA}>
             <Users className="size-8" strokeWidth={2.5} aria-hidden />

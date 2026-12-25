@@ -20,7 +20,7 @@ async function openMeasurements(page: Page) {
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
   })
-  await page.getByRole('button', { name: `Modelo ${source.name}`, exact: true }).click()
+  await page.getByRole('button', { name: `Abrir ${source.name}`, exact: true }).click()
   await page.getByRole('button', { name: 'Escolher corpo', exact: true }).click()
   return page.getByRole('spinbutton', { name: 'Tamanho X', exact: true })
 }

@@ -2,7 +2,7 @@ import { afterEach, expect, mock, test } from 'bun:test'
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react'
 import { renderToString } from 'react-dom/server'
 import { AgeContinuationNotice } from '../src/components/kids/age-continuation-notice'
-import { PlatformPreferences } from '../src/components/kids/platform-preferences'
+import { DoMeuJeito } from '../src/components/kids/espaco/do-meu-jeito'
 import { PlatformSupports } from '../src/components/kids/platform-supports'
 import { useReducedMotion } from '../src/components/kids/room/use-reduced-motion'
 import { ownContinuationNoticeDue } from '../src/lib/continuation-notice'
@@ -57,15 +57,13 @@ test('salva escolha por perfil e não altera a preferência confirmada se houver
   )
   const view = render(
     <PlatformSupports viewerId="a" band="realizador" readOnly={false}>
-      <PlatformPreferences />
+      <DoMeuJeito viewerId="a" paleta={null} />
     </PlatformSupports>,
   )
   fireEvent.click(view.getByRole('switch', { name: 'Botões maiores' }))
-  await waitFor(() =>
-    expect(view.getByRole('status').textContent).toContain('preferência anterior'),
-  )
-  expect((view.getByRole('switch', { name: 'Botões maiores' }) as HTMLInputElement).checked).toBe(
-    false,
+  await waitFor(() => expect(view.queryByText(/Não guardou agora/) !== null).toBe(true))
+  expect(view.getByRole('switch', { name: 'Botões maiores' }).getAttribute('aria-checked')).toBe(
+    'false',
   )
   expect(document.documentElement.dataset.szLargeControls).toBe('false')
 })
@@ -81,13 +79,13 @@ test('somente leitura não altera preferências; participação não é autoriza
   ] as const) {
     const view = render(
       <PlatformSupports viewerId="a" band={band} readOnly>
-        <PlatformPreferences />
+        <DoMeuJeito viewerId="a" paleta={null} />
       </PlatformSupports>,
     )
     expect(view.queryByRole('checkbox', { name: /ranking/ })).toBeNull()
-    expect(view.getByRole('switch', { name: 'Botões maiores' }).closest('fieldset')?.disabled).toBe(
-      true,
-    )
+    expect(
+      (view.getByRole('switch', { name: 'Botões maiores' }) as HTMLButtonElement).disabled,
+    ).toBe(true)
     cleanup()
   }
 })

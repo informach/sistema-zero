@@ -1,0 +1,78 @@
+import assert from 'node:assert/strict'
+import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
+import { depois, esperar, percorrerTelas, tocar } from './fixtures/percorrer-telas.mjs'
+
+/**
+ * As oficinas ao vivo nas sete faixas no Chromium. Confere o de sempre
+ * (`fixtures/percorrer-telas.mjs`) e, com `--fotos`, guarda tudo em `.cache/fase1-familias/oficinas/`.
+ */
+const FAIXAS = [
+  'faisca',
+  'explorador',
+  'construtor',
+  'inventor',
+  'arquiteto',
+  'visionario',
+  'realizador',
+]
+/** A barra da chamada fica em cima do pé da aula, sem cobrir o "Próxima parte", e os nomes não se tocam. */
+async function barraNoLugar(page) {
+  await page.waitForTimeout(400)
+  const { sobra, juntos } = await page.evaluate(() => {
+    const caixa = (el) => el.getBoundingClientRect()
+    const barra = document.querySelector('[data-live-controls] nav')
+    const nomes = [...barra.querySelectorAll('.kz-menu__nome')]
+    return {
+      sobra: caixa(barra).bottom - caixa(document.querySelector('.sz-lesson-nav')).top,
+      juntos: nomes
+        .filter((nome, i) => i && caixa(nome).left < caixa(nomes[i - 1]).right)
+        .map((nome) => nome.textContent),
+    }
+  })
+  assert.ok(sobra <= 1, `a barra da chamada cobre ${Math.round(sobra)}px do pé da aula`)
+  assert.deepEqual(juntos, [], 'nomes encavalados na barra da chamada')
+}
+const entrar = depois(tocar('Entrar na oficina'), esperar('Pedir ajuda'), barraNoLugar)
+const ROTEIRO = [
+  ['agenda', 'cheia', 'Oficinas', esperar('Vamos fazer um robô')],
+  ['agenda', 'marcada', 'OficinasMarcada', esperar('O robô ganha uma missão')],
+  ['agenda', 'vazia', 'OficinasVazio', esperar(/oficina (aparece|por|vai aparecer)/)],
+  ['agenda', 'falha', 'OficinasNao', esperar('As oficinas não vieram agora')],
+  ['sala', 'marcada', 'OficinaMarcada', esperar('Para o dia chegar tranquilo')],
+  ['sala', 'presencial', 'OficinaPresencial', esperar('Encontro presencial')],
+  ['sala', 'recepcao', 'OficinaRecepcao', esperar('Entrar na oficina')],
+  ['sala', 'aberta', 'OficinaPreparar', esperar('Tudo pronto para entrar?')],
+  ['sala', 'aberta', 'OficinaAoVivo', entrar],
+  [
+    'sala',
+    'aberta',
+    'OficinaConversa',
+    depois(entrar, tocar(/^Conversa da turma/), esperar('O meu robô já anda!')),
+  ],
+  ['sala', 'aberta', 'OficinaMateriais', depois(entrar, tocar('Materiais'), esperar('Baixar'))],
+  [
+    'sala',
+    'caiu',
+    'OficinaReconectando',
+    depois(entrar, (p) => p.getByText('A internet oscilou').waitFor({ timeout: 20_000 })),
+  ],
+  ['sala', 'terminou', 'OficinaFim', esperar('O encontro terminou. Que criação!')],
+  ['sala', 'gravacao', 'OficinaGravacao', esperar('As partes')],
+  ['sala', 'cancelada', 'OficinaCancelada', esperar('Este encontro foi cancelado')],
+  ['sala', 'venceu', 'OficinaVenceu', esperar('O prazo deste encontro terminou')],
+]
+
+await runKidsComponentBrowser(
+  {
+    entry: 'tests/fixtures/oficinas-browser.tsx',
+    artifacts: 'oficinas',
+    sessionId: '33333333-3333-4333-8333-333333333333',
+    api: (_req, _url, send) => send({ error: { code: 'NOT_USED' } }, 404),
+  },
+  (navegador) =>
+    percorrerTelas(
+      navegador,
+      FAIXAS.flatMap((faixa) => ROTEIRO.map((roteiro) => [faixa, ...roteiro])),
+    ),
+)
+console.log('As oficinas conferidas no navegador.')

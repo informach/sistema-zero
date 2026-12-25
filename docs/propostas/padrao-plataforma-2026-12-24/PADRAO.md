@@ -61,6 +61,7 @@ Um padrão só para toda a plataforma, com sete tamanhos. A peça, a cor, a pala
 
 - Computador primeiro. No tablet deitado, o mesmo arranjo com menos margem. No tablet em pé e no celular, o menu vai para baixo.
 - No celular, os botões da janela ocupam a largura e a ação principal fica sempre à vista.
+- O que acontece com cada peça quando a tela encolhe, em cada faixa, está em "Telas menores".
 
 ## Do Guia de Perfis Pedagógicos ao desenho
 
@@ -301,6 +302,73 @@ Meu espaço leva a personagem, quarto, criações, certificados e ranking. Perso
 ### Arquipélago
 
 É um mundo 3D: abre com o menu recolhido e a alça. A espera, o Voltar e os avisos são os da plataforma.
+
+## Telas menores
+
+Quando a tela encolhe, a pessoa precisa achar as mesmas coisas. Vale em especial para quem ainda não lê: na Faísca e no Explorador
+nenhuma parte da tela pode virar só uma palavra pequena.
+
+### Os três tamanhos
+
+| Tamanho | Largura | Onde acontece |
+| --- | --- | --- |
+| Inteira | 1024 ou mais | Computador e tablet deitado |
+| Estreita | de 640 a 1023 | Tablet em pé, janela pequena no computador, ferramenta aberta dentro da aula |
+| Celular | menos de 640 | Celular |
+
+Nas ferramentas vale o espaço que elas têm, não o tamanho do aparelho. O Estúdio dentro de uma aula pode ficar estreito num
+computador grande.
+
+### Regras das sete faixas
+
+1. Nenhuma função some. O que não cabe entra em "Mais opções", com o mesmo desenho e a mesma palavra.
+2. O que ficava lado a lado vira partes, com a peça "Partes em tela menor": largura toda, desenho e palavra, a aberta em azul.
+3. Alvo de 44 ou mais. A ação principal fica à vista, sem rolar.
+4. Nada rola para o lado, a não ser uma fileira de desenhos (gavetas de blocos, tintas) que mostra que continua.
+5. Um botão que perde a palavra continua com o nome para o leitor de tela.
+6. O texto não encolhe abaixo dos mínimos de letra. O que diminui é o desenho de enfeite e o espaço.
+
+### O que muda por faixa
+
+| Faixa | Tela estreita e celular |
+| --- | --- |
+| Faísca | O desenho é maior que a letra e a palavra continua junto, embaixo dele quando falta espaço. O Ouvir fica na linha das partes e diz onde está cada coisa pelo desenho. No Estúdio com o tablet em pé, "Deite o tablet", com figura e voz, para os blocos e o jogo ficarem lado a lado. Filtros continuam à vista, com desenho. |
+| Explorador | Desenho e palavra juntos, com o Ouvir na linha das partes. Filtros continuam à vista, com desenho. O Estúdio funciona em pé e deitado. |
+| Construtor | Desenho e palavra nas partes, sem Ouvir nessa linha. O Ouvir do título fica só com o desenho. Os filtros viram uma lista que abre. |
+| Inventor | Igual ao Construtor. A Ponte troca blocos e código por partes. |
+| Arquiteto, Visionário e Realizador | Só a palavra nas partes, sem Ouvir nessa linha. |
+
+### O que cada peça faz
+
+| Peça | Estreita | Celular |
+| --- | --- | --- |
+| Menu | Vai para baixo, com desenho e nome | Igual |
+| Cabeçalho da página | A ação fica no lugar dos números. O Ouvir fica só com o desenho abaixo de 800 | Voltar, título e Ouvir numa linha; frase e ação embaixo; os números vão para a barra de cima; Apoios só com o desenho |
+| Janela | Igual | Ocupa a largura; os botões também, um embaixo do outro, com o principal primeiro |
+| Balão do Zappy | Igual | O Zappy sobe e o balão ocupa a largura |
+| Cartões | De três para duas colunas | Uma coluna; na Faísca as portas viram linhas com figura |
+| Tabela | Vira cartões | Igual |
+| Abas | Igual | Ocupam a largura e quebram em duas linhas se preciso |
+| Filtro | Até o Explorador, à vista; depois, lista que abre (abaixo de 768) | Igual |
+| Procurar | Ocupa a linha toda (abaixo de 768) | Igual |
+| Partes da aula | No Explorador fica escrito só o nome da parte de agora | O nome da parte de agora |
+| Barra das ferramentas | O nome do projeto é o último a encurtar: antes dele, Guardado fica só com o desenho e a miniatura sai (na Faísca ela fica). Versões, Apoios e ajuda entram em "Mais opções" (abaixo de 896) | Voltar, nome, "Mais opções" e o último botão |
+| Painel do editor | Abre por cima do trabalho, do lado direito | Sobe de baixo e deixa o trabalho à vista na metade de cima |
+| Espera, aviso e festa | Desenho em cima, texto embaixo | Igual, com o desenho menor |
+
+### Estúdio
+
+- **Inteira:** blocos de um lado e jogo do outro.
+- **Estreita e celular:** Blocos e Jogo viram partes. Do Construtor em diante entra Mensagens. O Rodar acompanha a parte dos blocos.
+- **Jogo com a tela deitada e baixa, na Faísca e no Explorador:** personagens e cenários vão para o lado, e o palco usa a altura toda. Em pé, eles ficam embaixo do palco.
+- **O Ouvir diz:** "No quebra-cabeça, você monta os blocos. No controle, você vê o jogo."
+- No celular as gavetas dos blocos ficam em cima, numa fileira, com o desenho e o nome.
+- **Estúdio de código, no celular:** Arquivos, Código, Jogo e Saída são as partes. Uma bolinha ao lado de Jogo mostra se ele está rodando.
+
+### Outras ferramentas
+
+- **Pensa, no celular:** Plano, Conversa e Carta do jogo.
+- **Molda, em tela estreita:** o painel da criação vira Peças, Pintura ou Movimentos, e Ajustar ou Pose.
 
 ## As palavras da tela
 
@@ -975,8 +1043,8 @@ Resolver uma rodada mexendo no palco e conferir a resposta.
 #### Regras
 
 - A instrução fica sempre no balão, no mesmo lugar.
-- O pé tem sempre a mesma ordem.
-- Dica, certo e quase falam no próprio balão. Nada cobre o palco.
+- O pé tem sempre a mesma ordem. O botão da ação nunca fica desligado: tocado antes da hora, ele diz o que falta.
+- A pergunta não sai do balão. A dica, o certo e o quase entram embaixo dela, no mesmo balão. Nada cobre o palco.
 - A cena ocupa a maior parte da tela, em flat 2D.
 - O menu continua à vista.
 - No tablet e no celular, o exemplo desce para o pé.
@@ -2123,7 +2191,7 @@ Só o tamanho, o canto e o degrau.
 
 ##### No código
 
-- **Parte de:** `explorador/pagina.tsx` (VoltarPara) com a receita de `.sz-apoios__fechar`
+- **Peça:** `Voltar`, em `packages/ui/src/kids/quadrado.tsx`. No Kids, o nome do lugar vem de `voltarPara`, em `nav.ts`
 - **Substitui:** Os 49 desenhos de voltar da plataforma, das bibliotecas e das ferramentas
 
 #### Fechar
@@ -2147,7 +2215,7 @@ Só o tamanho, o canto e o degrau, iguais aos do Voltar.
 
 ##### No código
 
-- **Parte de:** `.sz-apoios__fechar`
+- **Peça:** `Fechar`, em `packages/ui/src/kids/quadrado.tsx`
 - **Substitui:** Os 18 desenhos de fechar
 
 #### Cabeçalho da página
@@ -2161,7 +2229,7 @@ Diz onde a pessoa está, no mesmo lugar em todas as páginas.
 
 ##### Como é
 
-- **Partes:** Voltar (se houver), título, Ouvir; à direita, os números ou uma ação, e Apoios.
+- **Partes:** Voltar (se houver), título, Ouvir; à direita, os números ou uma ação, e Apoios. No tablet, a ação toma o lugar dos números. No celular, Ouvir e Apoios só com o desenho, a frase e a ação embaixo, e os números na barra de cima.
 - **Texto:** O título é o mesmo nome que está no menu ou na porta que levou até ali.
 - **Para todos usarem:** Um título principal por página.
 
@@ -2170,7 +2238,7 @@ Diz onde a pessoa está, no mesmo lugar em todas as páginas.
 | Faixa | O que muda |
 | --- | --- |
 | Faísca | Ouvir com a palavra. Sem frase embaixo. |
-| Explorador | Entram os números à direita (dias e moedas). |
+| Explorador | Entram os números à direita (dias, moedas e XP). |
 | Construtor | Ouvir vira só o desenho. Entra uma frase curta embaixo do título. |
 | Inventor | Igual ao Construtor. |
 | Arquiteto | O Ouvir sai da tela e volta com "Botão para ouvir" em Apoios. |
@@ -2179,7 +2247,7 @@ Diz onde a pessoa está, no mesmo lugar em todas as páginas.
 
 ##### No código
 
-- **Parte de:** `explorador/pagina.tsx` (LinhaDoTopo)
+- **Peça:** `Cabecalho`, em `packages/ui/src/kids/cabecalho.tsx`. Nas páginas do Kids, use o `AltoDaPagina` (`moldura/alto-da-pagina.tsx`), com o título e o Voltar do `lugares.ts`
 - **Substitui:** FaiscaCabecalho, ConstrutorTopo, KidsPageHeader, TopoConvivio, EspacoTopo, QuartoHeader e os títulos soltos
 
 #### Menu lateral
@@ -2211,7 +2279,7 @@ Leva a qualquer parte da plataforma e fica sempre à esquerda.
 
 ##### No código
 
-- **Parte de:** `app-sidebar.tsx` e `nav.ts`
+- **Peça:** `MenuLateral`, em `packages/community-kids/src/components/kids/moldura/menu-lateral.tsx`, com o `ItemDoMenu` de `packages/ui/src/kids/menu.tsx`. Os lugares de cada faixa vêm de `packages/core/src/kids-platform`
 - **Substitui:** `aq-menu-item` e `vi-icone` como peças separadas
 
 #### Barra do celular e do tablet em pé
@@ -2235,7 +2303,7 @@ Os itens da faixa e o tamanho. O fundo marinho e os quadrados coloridos são os 
 
 ##### No código
 
-- **Parte de:** `mobile-nav.tsx`
+- **Peça:** `BarraDoCelular` e `TopoDoCelular`, em `packages/community-kids/src/components/kids/moldura/menu-do-celular.tsx`
 - **Substitui:** As duas versões de hoje da barra de baixo
 
 #### Abas e filtros
@@ -2245,7 +2313,7 @@ Troca a lista que aparece, sem sair da página.
 ##### Quando usar
 
 - **Usar:** Com duas a quatro opções: Caminho e Lista, níveis da biblioteca, liga e mês, conversas.
-- **Não usar:** Para mudar de página (é um link) ou escolher uma resposta (é o cartão de escolha).
+- **Não usar:** Para mudar de página (é um link), escolher uma resposta (é o cartão de escolha) ou separar o trabalho de uma ferramenta em tela menor (são as Partes em tela menor).
 
 ##### Como é
 
@@ -2259,8 +2327,64 @@ Só o tamanho. Desenho junto da palavra até o Inventor.
 
 ##### No código
 
-- **Parte de:** `kids-tabs.tsx`
+- **Peça:** `Abas`, em `packages/ui/src/kids/escolha.tsx`; `Filtro`, em `packages/ui/src/kids/filtro.tsx`
 - **Substitui:** Os 8 desenhos de aba (TrailSwitch, ComunidadeAbas, `.cv-alterna`, `.xg-seg` e outros)
+
+#### Partes em tela menor
+
+O que no computador fica lado a lado vira partes da largura toda, uma de cada vez.
+
+##### Quando usar
+
+- **Usar:** Numa ferramenta aberta em tela estreita ou no celular: Blocos e Jogo, no Estúdio.
+- **Não usar:** Para trocar uma lista (são as Abas) ou quando as duas partes cabem lado a lado.
+
+##### Como é
+
+- **Partes:** Uma linha embaixo da barra, com as partes dividindo a largura. A aberta fica azul. Na Faísca e no Explorador, o Ouvir no fim da linha.
+- **Texto:** Uma palavra por parte. O Ouvir liga o desenho ao lugar: "No quebra-cabeça, você monta os blocos. No controle, você vê o jogo."
+- **Para todos usarem:** A aberta é anunciada, e cada parte aponta para o painel dela. As setas do teclado andam entre elas. A palavra nunca some.
+
+##### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Desenho maior que a letra, palavra e Ouvir. |
+| Explorador | Desenho, palavra e Ouvir. |
+| Construtor | Desenho e palavra. Entra Mensagens. |
+| Inventor | Desenho e palavra. |
+| Arquiteto | Só a palavra. |
+| Visionário | Só a palavra. |
+| Realizador | Só a palavra. |
+
+##### No código
+
+- **Peça:** `AbasDaTela`, em `packages/ui/src/kids/escolha.tsx`
+- **Substitui:** As abas pequenas do Estúdio em tela estreita, que só tinham a palavra
+
+#### Procurar e filtrar
+
+Acha uma criação no meio de muitas.
+
+##### Quando usar
+
+- **Usar:** No alto das galerias, quando há mais de 12 criações no Explorador e sempre do Construtor em diante.
+- **Não usar:** Na Faísca e no Pensa.
+
+##### Como é
+
+- **Partes:** A caixa com a lupa, o "Limpar" e as abas de tipo e de ordem.
+- **Texto:** "Procurar jogo". "Mais recentes", "Por nome".
+- **Para todos usarem:** A caixa tem nome falado. Esc limpa, e a seta para baixo pode levar ao primeiro resultado. No celular, as abas viram a lista do próprio aparelho.
+
+##### O que muda por faixa
+
+Só o tamanho.
+
+##### No código
+
+- **Peça:** `Procurar` e `Filtro`, em `packages/ui/src/kids/filtro.tsx`
+- **Substitui:** A busca e a ordem de cada galeria
 
 ### Botões
 
@@ -2285,7 +2409,7 @@ Só o tamanho, o canto e o degrau. "Chamar um adulto" existe na Faísca e no Exp
 
 ##### No código
 
-- **Parte de:** `.fx-botao` em `packages/ui/src/styles/faixa-faisca.css`
+- **Peça:** `Botao`, em `packages/ui/src/kids/botao.tsx`. A cor vem do `papel`: seguir, terminar, denovo, projeto, adulto, tirar e outro
 - **Substitui:** `--ex`, `--co`, `--in`, `aq-botao`, `sz-btn-gradient`, `.sz-tool-pill`, BotaoC, Botao3 e os botões próprios das bibliotecas
 
 #### Botões de apoio
@@ -2309,7 +2433,7 @@ Só o tamanho. Falar fica à vista até o Explorador e, depois, dentro do campo.
 
 ##### No código
 
-- **Parte de:** `GameStage` (`faisca-game-stage.tsx`)
+- **Peça:** `BotaoComFigura`, em `packages/ui/src/kids/botao.tsx`. As ações prontas (dica, recomeçar, desfazer, ajuda) já trazem o desenho e a palavra
 - **Substitui:** "Pista", "Reiniciar", lâmpadas sozinhas e os outros nomes da Dica
 
 #### Ouvir
@@ -2341,7 +2465,7 @@ Lê a tela com a voz do Zappy.
 
 ##### No código
 
-- **Parte de:** `zappy-ouvir-button.tsx` com `.fx-ouvir`
+- **Peça:** `Ouvir`, em `packages/ui/src/kids/ouvir.tsx`. Nas telas com a voz da casa, use as peças de `kids-com-voz.tsx`, na member-shell
 - **Substitui:** As quatro cópias das galerias, `#audio`, `.listen` e o botão cru das três últimas faixas
 
 #### Campo de escrever
@@ -2355,7 +2479,7 @@ Recebe um nome, uma busca ou um recado.
 
 ##### Como é
 
-- **Partes:** Pergunta em cima, caixa branca, ajuda ou erro embaixo.
+- **Partes:** Pergunta em cima, caixa branca, ajuda ou erro embaixo. O número que anda de pouco em pouco, como a largura de um desenho, usa `MaisEMenos`: o nome de um lado, e o menos, a conta e o mais do outro.
 - **Texto:** O erro diz o que fazer: "Escreva um nome com até 40 letras."
 - **Para todos usarem:** Letra de 16 no mínimo. O erro tem texto, e não só a cor.
 
@@ -2365,8 +2489,32 @@ Só o tamanho. O botão Falar fica ao lado na Faísca e no Explorador.
 
 ##### No código
 
-- **Parte de:** `help/help-search.tsx`
+- **Peça:** `Campo`, em `packages/ui/src/kids/campo.tsx`
 - **Substitui:** Os 15 campos de hoje
+
+#### Ver mais
+
+Leva para a lista inteira do que a parte mostra só um pouco.
+
+##### Quando usar
+
+- **Usar:** Ao lado do título de uma parte e no pé de um cartão.
+- **Não usar:** Como a ação principal da tela.
+
+##### Como é
+
+- **Partes:** Ao lado do título é o botão branco com a seta, que no celular vira um link. No pé do cartão é sempre link, com a seta depois do nome.
+- **Texto:** "Ver todas", "Ver tudo", "Ver a liga".
+- **Para todos usarem:** Quando a tela tem mais de um, o leitor de tela ouve também do que é a lista.
+
+##### O que muda por faixa
+
+Só o tamanho.
+
+##### No código
+
+- **Peça:** `VerMais`, em `packages/ui/src/kids/ver-mais.tsx`
+- **Substitui:** Os links "Ver tudo" de cada página
 
 #### Liga e desliga
 
@@ -2389,8 +2537,56 @@ Só o tamanho. É a única família de hoje que já é igual nas sete faixas.
 
 ##### No código
 
-- **Parte de:** `band-controls.tsx`
+- **Peça:** `Interruptor`, em `packages/ui/src/kids/lista.tsx`
 - **Substitui:** Nada: já está certo
+
+#### Caixinha de marcar
+
+Marca uma coisa que vale quando a pessoa confirma.
+
+##### Quando usar
+
+- **Usar:** Nos combinados do Mural e nas janelas que levam uma escolha junto, como "Com o código do jogo".
+- **Não usar:** Para ligar uma preferência na hora (é o Liga e desliga) nem para escolher uma entre várias (é o Cartão de escolha).
+
+##### Como é
+
+- **Partes:** O quadradinho, a frase e, quando precisa, uma explicação embaixo. Verde com o certo quando está marcada.
+- **Texto:** Uma frase inteira, que se entende sozinha: "Não coloquei meu nome nem minha escola".
+- **Para todos usarem:** A frase inteira também marca. O alvo tem 44 de altura.
+
+##### O que muda por faixa
+
+Só o tamanho.
+
+##### No código
+
+- **Peça:** `Caixinha`, em `packages/ui/src/kids/caixinha.tsx`
+- **Substitui:** As caixas de marcar do Mural, do Estúdio, do Pinta, do Molda e do Pensa
+
+#### Marcar dias
+
+Marca um período tocando no primeiro e no último dia.
+
+##### Quando usar
+
+- **Usar:** Em "Vou viajar", do Construtor em diante.
+- **Não usar:** Na Faísca e no Explorador, que escolhem a quantidade de dias num toque só.
+
+##### Como é
+
+- **Partes:** As próximas duas semanas, começando hoje, com a letra de cada dia em cima. Os dias da viagem ficam em laranja.
+- **Texto:** Embaixo, a conta escrita: "De 1 a 5 de janeiro: 5 dias."
+- **Para todos usarem:** Cada dia é um botão que diz a data por extenso e se está marcado.
+
+##### O que muda por faixa
+
+Só o tamanho. Aparece do Construtor em diante.
+
+##### No código
+
+- **Peça:** `Dias`, em `packages/ui/src/kids/dias.tsx`
+- **Substitui:** A fila de dias do `band-controls` e as duas datas do navegador
 
 ### Conteúdo
 
@@ -2400,12 +2596,12 @@ Junta tudo o que é de um assunto.
 
 ##### Quando usar
 
-- **Usar:** Para cada assunto da página.
-- **Não usar:** Cartão dentro de cartão.
+- **Usar:** Para cada assunto da página. Na cor do lugar, só para o destaque: o espaço de uma pessoa, a trilha de agora.
+- **Não usar:** Cartão dentro de cartão. Dois cartões coloridos na mesma tela.
 
 ##### Como é
 
-- **Partes:** Fundo branco, linha e degrau.
+- **Partes:** Fundo branco, linha e degrau. Na cor do lugar, texto branco e o degrau mais escuro.
 - **Texto:** Nome em até duas linhas, sem corte.
 - **Para todos usarem:** O cartão que abre é um link só, com o nome inteiro.
 
@@ -2415,7 +2611,7 @@ O canto e o degrau descem um pouco a cada faixa. Hoje o canto cai de 28 para 22 
 
 ##### No código
 
-- **Parte de:** `.kids-carta`
+- **Peça:** `Cartao`, em `packages/ui/src/kids/cartao.tsx`. A `Grade` arruma vários lado a lado
 - **Substitui:** `fx-carta`, `fx-carta-plana`, `kids-card`, `aq-carta`
 
 #### Cartão de criação
@@ -2429,7 +2625,7 @@ Mostra um jogo, um desenho, um modelo ou um plano, com a arte em primeiro lugar.
 
 ##### Como é
 
-- **Partes:** Foto, nome, quando foi mexido, mais opções. No Mural: quem fez, Jogar e coração.
+- **Partes:** Foto, nome, quando foi mexido, mais opções. No Mural: o rosto e o nome de quem fez, Jogar e o coração, que fica azul depois do toque.
 - **Texto:** "hoje", "ontem", "há 3 dias". Depois de uma semana, "6 de agosto".
 - **Para todos usarem:** As opções dizem "Mais opções de" e o nome da criação.
 
@@ -2447,8 +2643,128 @@ Mostra um jogo, um desenho, um modelo ou um plano, com a arte em primeiro lugar.
 
 ##### No código
 
-- **Parte de:** `creator-gallery-band-explorador-galeria.tsx`
+- **Peça:** `CartaoDeCriacao`, em `packages/ui/src/kids/cartao.tsx`. Nas galerias, `CriacoesEmCartoes`, em `packages/ui/src/kids/galeria/cartoes.tsx`
 - **Substitui:** ProjectCard, os dois AssetCard, a linha do Pensa e o cartão do Mural
+
+#### Tabela de criações
+
+Mostra muitas criações de uma vez, uma por linha, para comparar.
+
+##### Quando usar
+
+- **Usar:** Em Minhas criações e nas galerias do Construtor e do Inventor.
+- **Não usar:** Na Faísca e no Explorador, que escolhem pela arte.
+
+##### Como é
+
+- **Partes:** Foto, nome, o que interessa comparar e os botões no fim. Pode ter grupos, como "Do jogo O gato na praia".
+- **Texto:** Os títulos das colunas têm uma palavra: Tipo, Mudou, Situação.
+- **Para todos usarem:** É tabela de verdade, com título em cada coluna. O link diz "Abrir" e o nome da criação.
+
+##### O que muda por faixa
+
+[object Object] No tablet e no celular cada linha vira um cartão, com o resumo embaixo do nome.
+
+##### No código
+
+- **Peça:** `CriacoesEmTabela`, em `packages/ui/src/kids/galeria/cartoes.tsx`, com a `Tabela` de `packages/ui/src/kids/tabela.tsx`
+- **Substitui:** As tabelas do Pinta, do Molda, do Pensa e de Minhas criações
+
+#### Começar uma criação
+
+É o bloco grande que começa um jogo, um desenho, um modelo ou uma ideia.
+
+##### Quando usar
+
+- **Usar:** Em Criar e no alto das galerias, na Faísca e no Explorador.
+- **Não usar:** Do Construtor em diante: lá é o botão "Novo projeto".
+
+##### Como é
+
+- **Partes:** A arte do que vai acontecer, o nome pelo verbo e a mão. O segundo começo da tela vai em branco.
+- **Texto:** Desenhar, Montar, Criar um jogo, Começar do zero.
+- **Para todos usarem:** É um botão ou um link só. A arte não é lida.
+
+##### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | A figura em cima, no meio, e o nome embaixo. |
+| Explorador | Entra a frase curta. No celular, a arte vai para o lado. |
+| Construtor | Não aparece. |
+| Inventor | Não aparece. |
+| Arquiteto | Não aparece. |
+| Visionário | Não aparece. |
+| Realizador | Não aparece. |
+
+##### No código
+
+- **Peça:** `Comeco`, em `packages/ui/src/kids/comeco.tsx`
+- **Substitui:** FaiscaBloco e os cartões de começar de cada galeria
+
+#### Desenho da ferramenta
+
+É o desenho próprio do Estúdio, do Pinta, do Molda e do Pensa.
+
+##### Quando usar
+
+- **Usar:** Para entrar numa ferramenta: em Criar, no Início e no bloco de começar da galeria da Faísca.
+- **Não usar:** No menu, na barra e nos selos pequenos: lá é o ícone de linha.
+
+##### Como é
+
+- **Partes:** Só o desenho, com as cores próprias, sobre um fundo claro.
+- **Texto:** Nenhum. O nome da ferramenta fica ao lado.
+- **Para todos usarem:** Não é lido.
+
+##### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Também começa a criação na galeria. |
+| Explorador | Em Criar e no Início. |
+| Construtor | Igual ao Explorador. |
+| Inventor | Igual ao Explorador. |
+| Arquiteto | Igual ao Explorador. |
+| Visionário | Igual ao Explorador. |
+| Realizador | Igual ao Explorador. |
+
+##### No código
+
+- **Peça:** `FiguraDaFerramenta`, em `packages/ui/src/kids/figura-da-ferramenta.tsx`
+- **Substitui:** Os desenhos que moravam em `tool-art.tsx`
+
+#### Continuar a criação
+
+Leva de volta à última criação com um toque.
+
+##### Quando usar
+
+- **Usar:** No alto de Criar, nas sete faixas, e no alto das galerias da Faísca e do Explorador.
+- **Não usar:** Para um curso ou uma aula: é o Destaque da página.
+
+##### Como é
+
+- **Partes:** A foto, o nome, quando foi mexido e o botão amarelo.
+- **Texto:** "Você mexeu nele hoje."
+- **Para todos usarem:** O nome da criação dá título ao bloco.
+
+##### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Cartão branco com a foto e o Ouvir. |
+| Explorador | Bloco na cor da ferramenta, com a arte ao lado. |
+| Construtor | Igual ao Explorador. |
+| Inventor | Igual ao Explorador. |
+| Arquiteto | Cartão branco em uma linha. |
+| Visionário | Igual ao Arquiteto. |
+| Realizador | Igual ao Arquiteto. |
+
+##### No código
+
+- **Peça:** `ContinuarCriacao`, em `packages/ui/src/kids/comeco.tsx`
+- **Substitui:** FaiscaContinuar, o Continuar do Explorador e o do Arquiteto
 
 #### Porta
 
@@ -2461,7 +2777,7 @@ Mostra um jogo, um desenho, um modelo ou um plano, com a arte em primeiro lugar.
 
 ##### Como é
 
-- **Partes:** Arte ou quadrado da cor do lugar, nome e o número que interessa.
+- **Partes:** Arte ou quadrado da cor do lugar, nome e o número que interessa. No Início da Faísca, a arte vai em cima e a mão que convida a tocar fica ao lado do nome. Para escolher um assunto (Como fazer), `cheia` dá a cor do assunto nas sete faixas, com o desenho num quadrado branco e sem a seta.
 - **Texto:** O nome do lugar, igual ao do cabeçalho dele.
 - **Para todos usarem:** Um link só.
 
@@ -2479,8 +2795,176 @@ Mostra um jogo, um desenho, um modelo ou um plano, com a arte em primeiro lugar.
 
 ##### No código
 
-- **Parte de:** `explorador/espaco/pecas.tsx` (Porta)
+- **Peça:** `Porta`, em `packages/ui/src/kids/cartao.tsx`
 - **Substitui:** FaixaCartao, CantinhoLink, KidsFeatureCard
+
+#### Destaque da página
+
+Mostra de onde a pessoa parou e o próximo passo, com a arte ao lado.
+
+##### Quando usar
+
+- **Usar:** No alto do Início, de Aprender, do curso, de Criar e de cada galeria. É um por página, e o botão amarelo mora nele.
+- **Não usar:** Para um aviso (é a Nota) nem para um curso no meio de uma lista (é o Cartaz).
+
+##### Como é
+
+- **Partes:** A linha de cima, os selos, o nome, o andamento, os botões e a arte. No celular a arte fica em cima.
+- **Texto:** "Curso · aula 3 de 5". O nome é o do curso, da trilha ou da criação.
+- **Para todos usarem:** O nome dá título ao bloco, e a arte não é lida.
+
+##### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Bloco azul grande, com o Zappy e o Ouvir. O botão ocupa a linha no celular. |
+| Explorador | Bloco da cor do lugar, com o Zappy. |
+| Construtor | As partes ganham o nome ao lado. |
+| Inventor | Igual ao Construtor. |
+| Arquiteto | Cartão branco, com a barra no lugar das bolinhas. |
+| Visionário | Igual ao Arquiteto. |
+| Realizador | Igual ao Arquiteto. |
+
+##### No código
+
+- **Peça:** `Destaque`, em `packages/ui/src/kids/destaque.tsx`
+- **Substitui:** ExploradorHeroi, FaixaHeroi, o Heroi do Arquiteto e ContinueHero
+
+#### Nota
+
+Diz uma coisa curta que ajuda a continuar.
+
+##### Quando usar
+
+- **Usar:** Na próxima parte, na hipótese em aberto e no aviso de que a família acompanha.
+- **Não usar:** Para o que deu errado (é o aviso de falha) nem para o que leva a um lugar (é a linha).
+
+##### Como é
+
+- **Partes:** Quadradinho da cor do assunto e o texto. Solta na página, o fundo tem a cor do assunto, bem clara.
+- **Texto:** Uma ou duas frases.
+- **Para todos usarem:** É texto comum; não interrompe quem usa leitor de tela.
+
+##### O que muda por faixa
+
+Só o tamanho. Até o Explorador ganha o Ouvir.
+
+##### No código
+
+- **Peça:** `Nota`, em `packages/ui/src/kids/destaque.tsx`
+- **Substitui:** As caixas soltas de aviso do Início e do curso
+
+#### Cartaz de curso
+
+Mostra um curso, um pedido ou uma ideia, com a arte em cima.
+
+##### Quando usar
+
+- **Usar:** Nos últimos lançamentos, nas ideias para começar, em Para fazer e na lista de cursos.
+- **Não usar:** Para o que a pessoa criou: é o cartão de criação.
+
+##### Como é
+
+- **Partes:** Arte, selo, nome, uma frase, o andamento e o botão no pé. Nas aulas do curso, o número ou o visto vem antes do nome.
+- **Texto:** "3 de 14 aulas". O botão diz Começar agora, Continuar ou Rever o curso.
+- **Para todos usarem:** Quando o cartão inteiro abre, o link é o nome, e o Ouvir é outro botão.
+
+##### O que muda por faixa
+
+Só o tamanho. A Faísca mostra um por vez.
+
+##### No código
+
+- **Peça:** `Cartaz`, em `packages/ui/src/kids/cartaz.tsx`
+- **Substitui:** CourseCard, os cartões de lançamento e os de Para fazer
+
+#### Conquista
+
+Mostra o que a pessoa ganhou e como ganhar o que falta.
+
+##### Quando usar
+
+- **Usar:** Em Minhas conquistas, na grade de quatro por linha.
+- **Não usar:** Para uma notícia de agora: nesse caso é a festa ou a linha de "Acabou de ganhar".
+
+##### Como é
+
+- **Partes:** O desenho grande na cor do assunto, o nome e o que a pessoa fez. A que falta é tracejada, com o desenho apagado, e diz como ganhar. Do Construtor em diante entra a barra, quando dá para contar.
+- **Texto:** "Você terminou um curso." e "Termine um curso."
+- **Para todos usarem:** A que falta começa com "Para ganhar". A barra diz o que mede e o número.
+
+##### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Em Meu espaço, numa fileira de cinco, só com o nome. |
+| Explorador | Página própria, sem a barra. |
+| Construtor | Entra a barra de quanto falta. |
+| Inventor | Igual ao Construtor. |
+| Arquiteto | Menor. |
+| Visionário | Igual ao Arquiteto. |
+| Realizador | Igual ao Arquiteto, sem as conquistas de desafio, porque não há faixa seguinte. |
+
+##### No código
+
+- **Peça:** `Conquista`, em `packages/ui/src/kids/conquista.tsx`
+- **Substitui:** As medalhas do BadgeShowcase e as da tela do Explorador
+
+#### Peças para escolher
+
+Mostra as roupas e os móveis, por família, com o que já é da pessoa e o que custa moedas.
+
+##### Quando usar
+
+- **Usar:** Em Meu personagem e em Meu quarto.
+- **Não usar:** Para responder uma pergunta (é o cartão de escolha) nem para mostrar criações (é a galeria).
+
+##### Como é
+
+- **Partes:** As famílias (`Familias`): desenho em cima e palavra embaixo. A prateleira (`Prateleira`) com as peças (`PecaDaLoja`): figura, nome e "É seu", "Usando" ou o preço. As cores e os tecidos (`Amostras`) são quadrados, e a escolhida tem contorno e o desenho de certo. `Moedas` é a moeda com o número. As `Setas` andam com a peça sem arrastar, um passo por toque.
+- **Texto:** O nome da peça sem a palavra da família: "Azul", e não "Pele azul".
+- **Para todos usarem:** A peça sem nome à vista diz o nome e o preço para o leitor de tela.
+
+##### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Quatro famílias; as outras em "Mais partes". Peças sem nome, três por linha. No quarto cada família abre uma tela, e por isso vem com o desenho grande e na cor dela (`grandes`). |
+| Explorador | Cinco famílias no personagem e oito no quarto. |
+| Construtor | Entra o nome embaixo da peça, com quatro por linha no personagem e três no quarto. |
+| Inventor | Igual ao Construtor. |
+| Arquiteto | Igual ao Construtor, mais compacto. |
+| Visionário | Igual ao Arquiteto. |
+| Realizador | Igual ao Arquiteto. |
+
+##### No código
+
+- **Peça:** `Familias`, `Prateleira`, `PecaDaLoja` e `Amostras`, em `packages/ui/src/kids/loja.tsx`
+- **Substitui:** As abas e as grades de peças do personagem e do quarto, e os círculos de cor
+
+#### Abre no lugar
+
+Guarda o que ajuda sem precisar ficar à vista.
+
+##### Quando usar
+
+- **Usar:** Em Como aprender, em Explorar outros percursos e em Relembrar por onde continuar.
+- **Não usar:** Para esconder o que a pessoa precisa para continuar.
+
+##### Como é
+
+- **Partes:** O quadradinho, o nome e a seta para baixo. Dentro de um cartão, só o nome em azul e a seta. Numa lista dentro do cartão, `conta` diz quanto há em cada linha.
+- **Texto:** O nome diz o que há dentro.
+- **Para todos usarem:** Abre pelo teclado e diz se está aberto.
+
+##### O que muda por faixa
+
+Só o tamanho. Aparece do Construtor em diante.
+
+##### No código
+
+- **Peça:** `Recolhivel`, em `packages/ui/src/kids/recolhivel.tsx`
+- **Substitui:** Os <details> soltos das páginas
 
 #### Selos e números
 
@@ -2493,7 +2977,7 @@ Conta um estado em uma ou duas palavras.
 
 ##### Como é
 
-- **Partes:** Pílula com desenho e palavra. Moeda sempre com o número.
+- **Partes:** Pílula com desenho e palavra. Moeda sempre com o número. A plaquinha da matéria, no alto do curso, leva o desenho num quadradinho da cor dela.
 - **Texto:** Feita, Agora, Depois, Trancada. "Novo" sem letras maiúsculas.
 - **Para todos usarem:** Tem sempre desenho e palavra, nunca só a cor.
 
@@ -2503,7 +2987,7 @@ Só o tamanho.
 
 ##### No código
 
-- **Parte de:** `curso-do-explorador.tsx` e ZappyCoin
+- **Peça:** `Selo` e `Estrelas`, em `packages/ui/src/kids/selo.tsx`
 - **Substitui:** Os selos de curso, de aula e de galeria
 
 #### Cartão de escolha
@@ -2512,12 +2996,12 @@ Só o tamanho.
 
 ##### Quando usar
 
-- **Usar:** No quiz, no desafio final, no simulado, ao pedir ajuda e ao contar que algo incomodou.
+- **Usar:** No quiz, no desafio final, no simulado, ao pedir ajuda, ao contar que algo incomodou, ao escolher o jogo que vai para o Mural e ao criar um projeto.
 - **Não usar:** Para arrastar peças.
 
 ##### Como é
 
-- **Partes:** Figura ou letra e um texto curto. A escolhida ganha contorno azul e fundo claro.
+- **Partes:** Figura, letra ou a arte de uma criação, e um texto curto. Numa janela de criar, uma frase embaixo do nome e, se preciso, um botão da própria opção, como "Ver rodando". A pergunta de poucas palavras, como "Em que linguagem?", é a `EscolhaCurta`, com o desenho das abas. Opções em níveis, como os modelos prontos, usam `EscolhasPorNivel`: uma coluna por nível. A escolhida ganha contorno azul e fundo claro; com arte, ganha também o desenho de certo no canto. Poucas opções curtas ficam lado a lado, com a marca redonda.
 - **Texto:** Na Faísca, uma ou duas palavras e sempre uma figura.
 - **Para todos usarem:** O que mostra a escolha é o contorno. A certa e a que ainda falta têm também desenho e palavra.
 
@@ -2535,8 +3019,56 @@ Só o tamanho.
 
 ##### No código
 
-- **Parte de:** `faisca-card.tsx` e OpcoesComFigura
+- **Peça:** `Escolhas`, `EscolhasPorNivel`, `Pergunta` e `EscolhaCurta`, em `packages/ui/src/kids/escolha.tsx`
 - **Substitui:** Alternativas do formulário genérico, `.option` das bibliotecas, chips dos Recados
+
+#### Passos
+
+Mostra onde a pessoa está numa tarefa de poucos passos que troca de tela.
+
+##### Quando usar
+
+- **Usar:** Ao mostrar uma criação no Mural: Escolher, Combinar e Pedir.
+- **Não usar:** Na aula, que tem a barra dela, nem com mais de quatro passos.
+
+##### Como é
+
+- **Partes:** Uma bola com o número e o nome de cada passo. O que já foi feito fica verde com o desenho de certo. Numa explicação que está toda à vista, a peça `Numero` põe só a bola azul ao lado de cada passo; `suave` é a bola azul clara, para uma lista em que cada item abre uma explicação. Numa janela que faz uma pergunta por vez, `QualPasso` diz "Passo 2 de 3" com uma barrinha para cada um. Quando o próprio Estúdio está fazendo os passos (juntar os arquivos, montar o jogo), eles ficam um embaixo do outro, com `emPe`. A explicação com o desenho do botão de cada passo é o `PassoAPasso`: em lista, ou `ladoALado` na janela.
+- **Texto:** Uma palavra por passo, sempre um verbo.
+- **Para todos usarem:** O leitor de tela diz "Passo 2 de 3", qual é o de agora e quais já foram feitos.
+
+##### O que muda por faixa
+
+Só o tamanho.
+
+##### No código
+
+- **Peça:** `Passos`, `QualPasso` e `PassoAPasso`, em `packages/ui/src/kids/passos.tsx`
+- **Substitui:** Os três passos do Mural do Explorador
+
+#### Nota em estrelas
+
+Dá uma nota de uma a cinco, tocando na estrela.
+
+##### Quando usar
+
+- **Usar:** Só para avaliar um curso, do Explorador em diante.
+- **Não usar:** Na Faísca, que escolhe um rosto. Para mostrar quanto a pessoa acertou (são as Estrelas).
+
+##### Como é
+
+- **Partes:** Cinco quadrados iguais e, embaixo, a palavra da nota.
+- **Texto:** No Explorador, uma palavra por nota: "Muito legal!". Do Construtor em diante, "Toque nas estrelas para avaliar".
+- **Para todos usarem:** Cada quadrado diz a nota e a palavra dela. No celular, os cinco encolhem juntos, sem quebrar a linha.
+
+##### O que muda por faixa
+
+Só o tamanho.
+
+##### No código
+
+- **Peça:** `NotaEmEstrelas`, em `packages/ui/src/kids/nota-em-estrelas.tsx`
+- **Substitui:** As estrelas soltas da avaliação do curso
 
 ### Fala e personagens
 
@@ -2551,7 +3083,7 @@ Mostra uma fala curta do Zappy ou de alguém da família.
 
 ##### Como é
 
-- **Partes:** Personagem, caixa e bico. O bico continua a caixa: mesma cor, mesma linha.
+- **Partes:** Personagem, caixa e bico. O bico continua a caixa: mesma cor, mesma linha. Nos jogos, a pergunta fica na primeira linha e a dica ou o retorno entra embaixo dela.
 - **Texto:** Uma frase. Na Faísca, uma instrução por vez.
 - **Para todos usarem:** O bico é enfeite; o texto segue a ordem normal da tela.
 
@@ -2569,7 +3101,7 @@ Mostra uma fala curta do Zappy ou de alguém da família.
 
 ##### No código
 
-- **Parte de:** ZappyFala (`faisca-parts.tsx`) com o bico de `dialogue-block.tsx`
+- **Peça:** `Balao` e `Figura`, em `packages/ui/src/kids/fala.tsx`
 - **Substitui:** Os 17 desenhos de balão
 
 #### Zappy
@@ -2593,7 +3125,7 @@ Diminui aos poucos: 118, 100, 84, 72, 60, 56 e 52. Aparece nas sete faixas.
 
 ##### No código
 
-- **Parte de:** ZappyAnimated
+- **Peça:** `ZappyDaCasa`, em `packages/ui/src/kids/contexto.tsx`, com o `jeito` dele em cada momento
 - **Substitui:** As imagens soltas do Zappy e o "Z" desenhado em alguns jogos
 
 #### Família
@@ -2625,10 +3157,42 @@ Helena, Júlio, Dedé e Debinha aparecem em flat 2D. Dedé e Debinha crescem com
 
 ##### No código
 
-- **Parte de:** `public/ilustra` (hoje só a versão criança) e as artes da proposta
+- **Peça:** `Familia` e `FamiliaNaFaixa`, em `packages/community-kids/src/components/kids/moldura`
 - **Substitui:** Bia, Lia, Téo e as outras crianças desenhadas dentro dos jogos
 
 ### Avisos e janelas
+
+#### Menu suspenso
+
+Mostra as opções de uma criação, junto do botão que abriu.
+
+##### Quando usar
+
+- **Usar:** No "Mais opções" das galerias, do Construtor em diante.
+- **Não usar:** Até o Explorador: lá as opções abrem numa janela, com desenhos.
+
+##### Como é
+
+- **Partes:** De duas a seis linhas, cada uma com o desenho e o nome.
+- **Texto:** Mudar o nome, Fazer uma cópia, Baixar, Tirar daqui.
+- **Para todos usarem:** Fecha no Esc, com um toque fora e quando a página rola. O foco volta para o botão.
+
+##### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Não aparece. |
+| Explorador | Não aparece. |
+| Construtor | Linhas altas. |
+| Inventor | Igual ao Construtor. |
+| Arquiteto | Linhas mais baixas. |
+| Visionário | Igual ao Arquiteto. |
+| Realizador | Igual ao Arquiteto. |
+
+##### No código
+
+- **Peça:** `Suspenso`, em `packages/ui/src/kids/suspenso.tsx`
+- **Substitui:** Os menus de três pontos de cada galeria
 
 #### Janela
 
@@ -2642,7 +3206,7 @@ Pede uma decisão ou mostra algo curto sem sair da tela.
 ##### Como é
 
 - **Partes:** Figura, título, frase, Fechar e até dois botões. No celular os botões ocupam a largura.
-- **Texto:** São três larguras e só três: a comum, a larga (duas colunas, comparar ou escolher) e a inteira (materiais e galerias). A gaveta que abre do lado direito (caderno, calculadora, para o adulto) tem sempre 540. O botão principal vem primeiro e o de sair vem depois, sempre "Agora não". Apagar diz o que vai sumir e se dá para trazer de volta.
+- **Texto:** São três larguras e só três: a comum, a larga (duas colunas, comparar ou escolher) e a inteira (materiais e galerias). Enquanto algo está sendo enviado, a janela não fecha; se há algo escrito, o Fechar pergunta antes. A gaveta que abre do lado direito (caderno, calculadora, para o adulto) tem sempre 540. O botão principal vem primeiro e o de sair vem depois, sempre "Agora não". Apagar diz o que vai sumir e se dá para trazer de volta.
 - **Para todos usarem:** O foco fica dentro, Esc fecha e o foco volta para quem abriu.
 
 ##### O que muda por faixa
@@ -2659,7 +3223,7 @@ Pede uma decisão ou mostra algo curto sem sair da tela.
 
 ##### No código
 
-- **Parte de:** JanelaDoExplorador (`explorador/janela.tsx`), que passa para `packages/ui`
+- **Peça:** `Janela`, em `packages/ui/src/kids/janela.tsx`. Fica montada só enquanto está aberta
 - **Substitui:** As 8 famílias de janela do app e as 6 das ferramentas
 
 #### Recado de vazio, erro e fechado
@@ -2691,7 +3255,7 @@ Ocupa o lugar do que não apareceu e diz o próximo passo.
 
 ##### No código
 
-- **Parte de:** ExploradorRecado (`explorador/pagina.tsx`) e EstadoDaLista
+- **Peça:** `Recado`, em `packages/ui/src/kids/avisos.tsx`. Falha no Kids: `PaginaNaoVeio` e `NaoAbriu` (`moldura/nao-abriu.tsx`), com "Tentar de novo" e uma outra saída
 - **Substitui:** KidsRecado, KidsEmptyState, os `kids-locked-*`, FaiscaVazio, FaiscaNaoAbriu, HomeRetry e os textos soltos
 
 #### Espera
@@ -2715,7 +3279,7 @@ Cena com o Zappy até o Inventor. Do Arquiteto em diante, cartão com o Zappy me
 
 ##### No código
 
-- **Parte de:** `faixa/esperas.tsx`
+- **Peça:** `Espera` e `EsperaCurta`, em `packages/ui/src/kids/avisos.tsx`. No Kids, `moldura/esperas.tsx`; para a página inteira, `moldura/pagina-chegando.tsx`
 - **Substitui:** Todas as telas que só têm um texto e o esqueleto cinza
 
 #### Aviso curto
@@ -2739,8 +3303,80 @@ Só o tamanho.
 
 ##### No código
 
-- **Parte de:** Aviso das galerias do Explorador
+- **Peça:** `AvisoCurto`, em `packages/ui/src/kids/avisos.tsx`
 - **Substitui:** O Toaster de fábrica
+
+#### Aviso de falha
+
+Conta, ali mesmo, que uma ação não deu certo e que nada se perdeu.
+
+##### Quando usar
+
+- **Usar:** Dentro da janela ou do cartão, em cima do botão que tenta de novo: enviar, pedir, pôr no Mural.
+- **Não usar:** Quando a tela inteira não veio (use o Recado) ou para resposta errada (use a Faixa de resposta).
+
+##### Como é
+
+- **Partes:** Caixa amarela clara com a nuvem e a frase. O botão da janela vira "Tentar de novo".
+- **Texto:** "Não deu para enviar agora. O que você contou continua aqui."
+- **Para todos usarem:** É anunciado na hora. Muda a cor, o desenho e a palavra.
+
+##### O que muda por faixa
+
+Só o tamanho.
+
+##### No código
+
+- **Peça:** `AvisoDeFalha`, em `packages/ui/src/kids/avisos.tsx`
+- **Substitui:** `ErroDaPeca` (`explorador/convivio-pecas.tsx`) e as frases vermelhas soltas
+
+#### Lembrete
+
+Lembra uma coisa que ajuda, sem parar o trabalho.
+
+##### Quando usar
+
+- **Usar:** Dentro de uma janela ou embaixo do trabalho: a dica do Zappy no Estúdio, o que não vai junto no envio.
+- **Não usar:** Para falha (é o Aviso de falha) nem para o que obriga a parar (é a janela).
+
+##### Como é
+
+- **Partes:** Caixa amarela clara com a lâmpada, a frase e, se der para guardar, "Esconder".
+- **Texto:** Uma ou duas frases.
+- **Para todos usarem:** Não puxa o foco. Até o Explorador, com Ouvir.
+
+##### O que muda por faixa
+
+Só o tamanho.
+
+##### No código
+
+- **Peça:** `Lembrete`, em `packages/ui/src/kids/avisos.tsx`
+- **Substitui:** O cartão da dica do Zappy e as caixas amarelas soltas
+
+#### Recado no lugar do jogo
+
+Conta que o jogo parou, travou ou ainda não abriu, no quadro dele.
+
+##### Quando usar
+
+- **Usar:** No palco do Estúdio: "O jogo parece travado", "Opa, o jogo parou", preparando e não abriu.
+- **Não usar:** Por cima dos blocos, que continuam à vista e guardados.
+
+##### Como é
+
+- **Partes:** Um desenho ou o Zappy, o título, uma frase e os botões no meio do quadro. O desenho sai quando falta altura. O texto técnico fica embaixo, fechado.
+- **Texto:** O título diz o que aconteceu e a frase diz o que fazer: "O sinal vermelho mostra o bloco onde ele parou."
+- **Para todos usarem:** O que travou ou parou é anunciado na hora.
+
+##### O que muda por faixa
+
+O tamanho. Até o Explorador, com Ouvir; depois, a frase diz por onde começar a procurar.
+
+##### No código
+
+- **Peça:** `AvisoNoPalco`, em `packages/ui/src/kids/avisos.tsx`; no Estúdio, `AvisoDaPrevia` e `ProStageState`
+- **Substitui:** Os seis cartões da prévia do Estúdio
 
 #### Festa
 
@@ -2771,7 +3407,7 @@ Comemora o que é raro, em tela cheia.
 
 ##### No código
 
-- **Parte de:** FestaDoExplorador (`explorador/momentos.tsx`) e ArquitetoAulaConcluida
+- **Peça:** `Festa` e `Ganhos`, em `packages/ui/src/kids/festa.tsx`. As de cada momento estão em `moldura/festas.tsx`, no Kids
 - **Substitui:** track-celebrations, tools-celebration, mural-celebration e celebration
 
 #### Chamar um adulto
@@ -2795,10 +3431,74 @@ Faísca e Explorador: sempre à mão. Construtor e Inventor: só quando algo est
 
 ##### No código
 
-- **Parte de:** TelaDoAdulto (`explorador/convivio-pecas.tsx`)
+- **Peça:** `TelaDoAdulto`, em `packages/ui/src/kids/adulto.tsx`. No Kids, `ChamarAdulto` e `VerComAdulto`, na `moldura`
 - **Substitui:** chame-um-adulto e MostrarParaUmAdulto
 
+#### Tela cheia
+
+Cobre a página, com o conteúdo no meio e os botões presos no pé.
+
+##### Quando usar
+
+- **Usar:** No fim da aula.
+- **Não usar:** Para comemorar com um botão só (é a Festa) nem para perguntar (é a Janela).
+
+##### Como é
+
+- **Partes:** O conteúdo, que rola, e o pé, que fica à vista. O botão que leva adiante vem por último.
+- **Texto:** O título diz o que aconteceu: "Aula concluída!".
+- **Para todos usarem:** O foco entra nela e volta ao sair. O Esc fecha, menos quando há outra tela por cima. No celular, os botões ficam empilhados, com o principal em cima.
+
+##### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Conteúdo solto no fundo branco. |
+| Explorador | Conteúdo solto no fundo da página. |
+| Construtor | Igual ao Explorador. |
+| Inventor | Igual ao Explorador. |
+| Arquiteto | O conteúdo vai para um cartão. |
+| Visionário | Igual ao Arquiteto. |
+| Realizador | Igual ao Arquiteto. |
+
+##### No código
+
+- **Peça:** `TelaCheia`, em `packages/ui/src/kids/tela-cheia.tsx`
+- **Substitui:** Os fins de aula de cada faixa
+
 ### Aula e trilha
+
+#### Quanto já foi feito
+
+Mostra o caminho andado: em bolinhas, na barra, no anel do dia ou na semana.
+
+##### Quando usar
+
+- **Usar:** As partes da aula e as etapas em bolinhas até o Inventor; a barra do Arquiteto em diante. O anel é a meta do dia e a semana são os dias seguidos. Na página Dias seguidos, `fogo` troca o visto pelo foguinho.
+- **Não usar:** Sem o número escrito ao lado.
+
+##### Como é
+
+- **Partes:** Feita em amarelo com o visto, a de agora em branco ou azul, as outras apagadas. A barra é verde.
+- **Texto:** "2 de 4 partes", "Agora: Monte".
+- **Para todos usarem:** Diz o que mede e o número. A parte de agora é dita, e não só pintada.
+
+##### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Estrelas e bolinhas grandes. |
+| Explorador | Número com o nome embaixo. |
+| Construtor | Número com o nome ao lado. |
+| Inventor | Igual ao Construtor, e entra o anel da meta do dia. |
+| Arquiteto | Barra com a conta. |
+| Visionário | Igual ao Arquiteto. |
+| Realizador | Igual ao Arquiteto. |
+
+##### No código
+
+- **Peça:** `Progresso`, `Anel`, `BarraDePartes`, `Bolinhas` e `Semana`, em `packages/ui/src/kids/progresso.tsx`
+- **Substitui:** PartesNumeradas, KidsProgress, TrilhaBarra e as barras feitas à mão
 
 #### Alto da aula
 
@@ -2829,8 +3529,8 @@ Mostra a saída e quanto falta, igual em toda aula.
 
 ##### No código
 
-- **Parte de:** FaiscaAulaTopo, ExploradorAulaTopo e ArquitetoAulaTopo, que viram uma peça só
-- **Substitui:** KidsLessonProgress
+- **Peça:** `AltoDaAula`, em `packages/community-kids/src/components/kids/aula/alto.tsx`, com a `BarraDePartes`
+- **Substitui:** Os três altos por faixa e o KidsLessonProgress
 
 #### Pé da aula
 
@@ -2853,7 +3553,7 @@ Só o tamanho. O aviso do que falta vem com Ouvir até o Explorador e em uma lin
 
 ##### No código
 
-- **Parte de:** `lesson-sections.tsx` e `faixa-aula.css`
+- **Peça:** `packages/member-shell/src/components/lesson-section-nav.tsx`, com `packages/community-kids/src/app/aula.css`
 - **Substitui:** A Próxima azul do Arquiteto e o verde claro (#58a700), que não dá para ler bem
 
 #### Faixa de resposta
@@ -2885,8 +3585,136 @@ Diz se deu certo e qual é o próximo passo.
 
 ##### No código
 
-- **Parte de:** `faisca-aula.tsx` e `explorador-aula.tsx`
+- **Peça:** `FaixaDeResposta`, em `packages/ui/src/kids/avisos.tsx`. No projeto da aula, `aula/resposta.tsx`, no Kids
 - **Substitui:** As caixas de resposta de cada bloco
+
+#### Rótulo da atividade
+
+Diz, em uma palavra, o que a pessoa faz naquela parte da aula.
+
+##### Quando usar
+
+- **Usar:** Em cima de cada bloco da aula. No Estúdio, no Pinta e no Molda, divide a linha com os botões.
+- **Não usar:** Para um estado (é o Selo). Como botão.
+
+##### Como é
+
+- **Partes:** Pílula em maiúsculas, com desenho e verbo.
+- **Texto:** O verbo, nunca o nome do formato: "Assista", "Faça você", "Responda", "Crie".
+- **Para todos usarem:** A cor repete o que a palavra já diz.
+
+##### O que muda por faixa
+
+Só o tamanho.
+
+##### No código
+
+- **Peça:** `RotuloDaAtividade`, em `packages/ui/src/kids/selo.tsx`
+- **Substitui:** As pílulas de cada bloco
+
+#### Atividade "Crie"
+
+É a parte da aula em que a pessoa trabalha no Estúdio, no Pinta ou no Molda.
+
+##### Quando usar
+
+- **Usar:** Em toda parte "Crie", nas três ferramentas.
+- **Não usar:** Uma moldura diferente para cada ferramenta.
+
+##### Como é
+
+- **Partes:** O rótulo Crie, o selo de guardado, Recomeçar, Expandir e "Enviar meu projeto"; embaixo, a ferramenta e os objetivos. Na tela toda, os três botões vão para a barra da ferramenta. As perguntas (recomeçar, trazer outra versão, enviar) abrem na mesma janela. Depois do envio, "Seu jogo foi!" leva a "Continuar a aula" e, só onde a aula deixa, a "Compartilhar".
+- **Texto:** "Enviar meu projeto", "Verificar projeto", "Recomeçar". A segunda opção das perguntas é "Agora não".
+- **Para todos usarem:** O que aconteceu com o envio é anunciado e fica escrito embaixo da ferramenta.
+
+##### O que muda por faixa
+
+Só o tamanho. No Realizador a moldura é esta e a ferramenta é a original.
+
+##### No código
+
+- **Peça:** `packages/member-shell/src/components/atividade`
+- **Substitui:** As molduras e as janelas próprias do Estúdio, do Pinta e do Molda na aula
+
+#### Objetivos do projeto
+
+Diz o que o projeto precisa ter e confere cada item.
+
+##### Quando usar
+
+- **Usar:** Embaixo da ferramenta, na atividade "Crie" que pede uma conferência.
+- **Não usar:** Para o passo a passo, que fica na aula.
+
+##### Como é
+
+- **Partes:** O título com a conta ("1 de 2 cumpridos"), a lista que abre e fecha e "Verificar projeto". Depois de verificar, cada objetivo vira um cartão: verde quando passou, amarelo com a dica quando ainda falta. O extra diz "Não precisa para seguir. Vale XP!". Na tela toda, fica no pé e a lista sobe por cima do trabalho.
+- **Texto:** Cada objetivo diz o que tem que acontecer: "O robô chegou ao foguete."
+- **Para todos usarem:** O resultado é lido junto do objetivo, e não depende da cor.
+
+##### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | A conta fica embaixo do título, com Ouvir. |
+| Explorador | Igual à Faísca. |
+| Construtor | Entra "Passou" ou "Ainda não" escrito em cada objetivo. |
+| Inventor | Igual ao Construtor. |
+| Arquiteto | Igual ao Construtor. |
+| Visionário | Igual ao Construtor. |
+| Realizador | Igual ao Construtor. |
+
+##### No código
+
+- **Peça:** `ObjetivosDoProjeto`, em `packages/ui/src/kids/objetivos.tsx`
+- **Substitui:** O cartão de objetivos do Estúdio na aula e os selos do Explorador
+
+#### Certificado na aula
+
+Mostra o certificado do curso em tamanho pequeno, com a moldura dourada.
+
+##### Quando usar
+
+- **Usar:** No fim do curso, dentro da aula, do Explorador em diante.
+- **Não usar:** Na página de certificados, que tem o cartão com a capa e o certificado grande. Na Faísca, que vê a cena da família.
+
+##### Como é
+
+- **Partes:** Medalha, "Certificado de conclusão", nome, curso e número. Apagado, com o cadeado ao lado, quando ainda não abriu.
+- **Texto:** O número só aparece depois de baixar pela primeira vez.
+- **Para todos usarem:** Tudo é texto. O apagado vem com a frase que diz o que falta.
+
+##### O que muda por faixa
+
+Só o tamanho.
+
+##### No código
+
+- **Peça:** `Diploma`, em `packages/ui/src/kids/diploma.tsx`
+- **Substitui:** O cartão com ícone do certificado da aula
+
+#### O que você fez
+
+Lista o que a pessoa conseguiu, com um certo em cada linha.
+
+##### Quando usar
+
+- **Usar:** No fim da aula da Faísca e do Arquiteto em diante.
+- **Não usar:** Para o que falta fazer. Com a lista vazia, some.
+
+##### Como é
+
+- **Partes:** Título e uma linha por objetivo cumprido.
+- **Texto:** A frase do objetivo, como a pessoa leu no projeto.
+- **Para todos usarem:** É uma lista. O certo é enfeite.
+
+##### O que muda por faixa
+
+Só o tamanho.
+
+##### No código
+
+- **Peça:** `Feitos`, em `packages/ui/src/kids/feitos.tsx`. No fim da aula, `aula/fim.tsx`, no Kids
+- **Substitui:** As listas dos fins de aula de cada faixa
 
 #### Trilha
 
@@ -2909,7 +3737,7 @@ Só o tamanho: selo, distância entre as etapas e letra. A curva, as cores e a o
 
 ##### No código
 
-- **Parte de:** `faisca-trilha.tsx`, `band-tracks/trail-step.tsx`, `band-tracks/track-chest.tsx`, `trail-unit-body.tsx` e `trilha.css`
+- **Peça:** `Trilha`, em `packages/community-kids/src/components/kids/trilha/tela.tsx`, com o `Caminho` e o `Percurso`
 - **Substitui:** O zigue-zague do Arquiteto e a pilha de cartões do Visionário e do Realizador
 
 #### Alto da trilha
@@ -2933,7 +3761,7 @@ Estrelas na Faísca e barra do Explorador em diante, como já é hoje. O resto s
 
 ##### No código
 
-- **Parte de:** `FaiscaTrilha` e `TrailSwitch`
+- **Peça:** `AltoDaTrilha`, em `packages/community-kids/src/components/kids/trilha/alto.tsx`, com as `Abas` na troca
 - **Substitui:** O banner roxo do Inventor e os títulos soltos do Arquiteto em diante
 
 #### Selo da etapa
@@ -2957,7 +3785,7 @@ O tamanho. Os selos da Faísca já têm desenho próprio. As outras faixas ganha
 
 ##### No código
 
-- **Parte de:** `TrailSeal` e `TrailBadgeArt`; os desenhos ficam em `docs/aulas-interativas/faisca/selos`
+- **Peça:** `SeloDaEtapa`, em `packages/community-kids/src/components/kids/trilha/selo-da-etapa.tsx`. Os desenhos ficam em `docs/aulas-interativas/faisca/selos`
 - **Substitui:** 
 
 #### Baú da unidade
@@ -2966,7 +3794,7 @@ Guarda o prêmio e abre quando a unidade termina.
 
 ##### Quando usar
 
-- **Usar:** No fim de cada unidade da trilha e de cada módulo do curso.
+- **Usar:** No fim de cada unidade da trilha. O curso não tem baú: o prêmio dos módulos sai no da unidade.
 - **Não usar:** Para prêmio de missão ou de jogo.
 
 ##### Como é
@@ -2981,7 +3809,7 @@ O tamanho. A abertura é a animação do ediSVG nas sete faixas.
 
 ##### No código
 
-- **Parte de:** `track-chest.tsx`, `chest-icon.tsx` e as artes `chest` e `chestOpen` de `packages/edisvg`
+- **Peça:** `BauDaUnidade`, em `packages/community-kids/src/components/kids/trilha/bau.tsx`, com o `ArteDoBau`. As janelas estão em `moldura/janelas-do-bau.tsx`
 - **Substitui:** O baú antigo em Rive e a caixa cinza do Realizador
 
 ### Bibliotecas
@@ -3015,7 +3843,7 @@ O tamanho. A abertura é a animação do ediSVG nas sete faixas.
 
 ##### No código
 
-- **Parte de:** ExpedicaoMapaBarra e FaiscaGameBar, que viram uma peça só
+- **Peça:** `Barra` e `Placa`, em `packages/ui/src/kids/biblioteca.tsx`
 - **Substitui:** As barras das 8 famílias de biblioteca e a do simulado
 
 #### Paradas e convite do mapa
@@ -3047,7 +3875,7 @@ A parada abre um jogo; o convite no alto leva direto para a parada certa.
 
 ##### No código
 
-- **Parte de:** `public/computacao-faisca` (desenho) e `faisca-mapa.tsx` (código)
+- **Peça:** `Parada` e `Convite`, em `packages/ui/src/kids/biblioteca.tsx`
 - **Substitui:** Os 8 desenhos de mapa e a lista `library-step.tsx`
 
 #### Pé do jogo
@@ -3063,7 +3891,7 @@ Fica embaixo de todo jogo, com os mesmos três botões nos mesmos lugares.
 
 - **Partes:** Dica e Recomeçar à esquerda, Conferir à direita.
 - **Texto:** Dica, Recomeçar, Conferir. Depois do acerto, "Próxima rodada" e "Próxima parada".
-- **Para todos usarem:** Toda peça de arrastar também funciona tocando.
+- **Para todos usarem:** Toda peça de arrastar também funciona tocando. O botão da ação nunca fica desligado: tocado antes da hora, ele diz o que falta.
 
 ##### O que muda por faixa
 
@@ -3100,9 +3928,41 @@ A festa diminui aos poucos. Do Visionário em diante aparece o resumo do que foi
 
 ### Ferramentas
 
+#### Galeria de criações
+
+É a tela "Meus jogos", "Meus desenhos", "Meus modelos" e "Minhas ideias", uma só para as quatro ferramentas.
+
+##### Quando usar
+
+- **Usar:** Ao entrar no Estúdio, no Pinta, no Molda e no Pensa.
+- **Não usar:** Em Minhas criações, que junta as quatro, nem no Mural.
+
+##### Como é
+
+- **Partes:** O alto com Voltar, a placa e o Ouvir; continuar e começar, ou a abertura; procurar e filtrar; as criações; o que foi tirado, com volta por 30 dias. As janelas dela vêm juntas: uma pergunta por vez para começar, dar o nome, não deu para criar, espaço cheio e o pacote do "Baixar tudo", no pé da tela.
+- **Texto:** A ferramenta muda só a palavra, a cor e o desenho. "Tirar daqui" e "Trazer de volta" são iguais nas quatro.
+- **Para todos usarem:** Cada foto diz "Abrir" e o nome. O que acabou de acontecer é anunciado no pé da tela.
+
+##### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Continuar, dois começos e fotos grandes. Tirar tem Desfazer, sem a caixa. |
+| Explorador | Entram a data, a ordem e a caixa "Tirei daqui". |
+| Construtor | Entram a abertura na cor da ferramenta, os filtros e a tabela. |
+| Inventor | Entram os arquivos. |
+| Arquiteto | Cartões no lugar da tabela, e o botão de criar no alto. |
+| Visionário | Três cartões por linha, com o número de versões. |
+| Realizador | Começa por um cartão tracejado, como na ferramenta original. |
+
+##### No código
+
+- **Peça:** `Galeria`, em `packages/ui/src/kids/galeria`. O que aparece em cada faixa está em `regrasDaGaleria`, e as palavras de cada ferramenta em `ASSUNTO`. As janelas são `JanelaDePasso`, `JanelaDoNome`, `JanelaNaoCriou` e `JanelaCheia`; o pacote, `PacoteSendoFeito`
+- **Substitui:** As doze galerias de antes: a da Faísca, a do Explorador e a original, em cada ferramenta
+
 #### Barra das ferramentas
 
-É a mesma barra no Estúdio, no Pinta, no Molda e no Pensa, com cada coisa no seu lugar, da Faísca ao Visionário.
+É a mesma barra no Estúdio, no Pinta, no Molda e no Pensa, com cada coisa no seu lugar, nas sete faixas.
 
 ##### Quando usar
 
@@ -3111,7 +3971,7 @@ A festa diminui aos poucos. Do Visionário em diante aparece o resumo do que foi
 
 ##### Como é
 
-- **Partes:** Esquerda: Voltar, miniatura, nome, Guardado. Meio: comandos da ferramenta, como Carinhas. Direita: Apoios, ajuda, Desfazer e o último botão, que é Pronto! no Pinta, no Molda e no Pensa e Compartilhar no Estúdio.
+- **Partes:** Esquerda: Voltar, miniatura, nome, Guardado. Meio: comandos da ferramenta, como Carinhas. Direita: Apoios, ajuda, Desfazer e o último botão, que é Pronto! no Pinta, no Molda e no Pensa e Compartilhar no Estúdio. Dentro da aula, Recomeçar, Reduzir e "Enviar meu projeto" entram no lugar do último botão. O aviso que pede uma ação abre embaixo da barra, na largura dela. Sem espaço, primeiro somem as palavras dos botões; no tablet em pé, Versões, Apoios e a ajuda entram em "Mais opções"; no celular ficam Voltar, o nome, "Mais opções" e o último botão.
 - **Texto:** "Pronto!" termina no Pinta, no Molda e no Pensa. No Estúdio o último botão é "Compartilhar", que leva o jogo ao Mural.
 - **Para todos usarem:** A ordem é a mesma nas quatro, também para o teclado.
 
@@ -3120,17 +3980,121 @@ A festa diminui aos poucos. Do Visionário em diante aparece o resumo do que foi
 | Faixa | O que muda |
 | --- | --- |
 | Faísca | Poucos botões, com a palavra. |
-| Explorador | Entram Refazer e mudar o nome. |
+| Explorador | Entram Refazer e o lápis do nome, que no Estúdio já existem na Faísca. |
 | Construtor | Entram Plano, Versões e Conferir. |
 | Inventor | Entram Registro e arquivos. |
 | Arquiteto | Entra Decisões. O que não cabe vai para "Mais". |
 | Visionário | Entram Proposta e Entrega. |
-| Realizador | Não usa esta peça. As quatro ferramentas abrem na tela original, com a barra original delas. Função nova entra nela também. |
+| Realizador | A mesma barra, com tudo o que as ferramentas originais têm. Função nova entra nelas também. |
 
 ##### No código
 
-- **Parte de:** FaiscaSceneBar (`FaiscaSceneWorkshop.tsx`)
+- **Peça:** `BarraDoEditor`, com o `BotaoDePainel` e o `AvisoDaBarra`, em `packages/ui/src/kids/editor.tsx`. No Pinta, no Molda e no Pensa, `BarraDaFerramenta`; no Estúdio, `BarraDaFaixa`
 - **Substitui:** EditorTopbar do Pinta e do Molda, as barras do Pensa e do Cenários
+
+#### Ajuda ao lado do trabalho
+
+Mostra os três passos do que a pessoa está fazendo, sem tirar a pessoa do trabalho.
+
+##### Quando usar
+
+- **Usar:** No botão "Me ajuda" ou "Como fazer" da barra, no Estúdio, no Pinta, no Molda e no Pensa.
+- **Não usar:** Por cima do desenho, da mesa ou dos blocos. Para uma lição inteira, que mora em Como fazer.
+
+##### Como é
+
+- **Partes:** O nome, o Ouvir e o Fechar; três passos com o botão de cada um, o número e o que fazer; outras ajudas da mesma ferramenta, que abrem no mesmo painel; no pé, "Chamar um adulto" ou "Ver tudo em Como fazer".
+- **Texto:** Um verbo por passo, com o nome que o botão tem na tela: "Escolha o Balde."
+- **Para todos usarem:** Esc fecha e o foco volta para o botão da barra. O trabalho continua ativo ao lado.
+
+##### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | Uma janela com três figuras grandes, Ouvir e "Chamar um adulto". |
+| Explorador | Coluna à direita, com Ouvir e "Chamar um adulto". |
+| Construtor | Entra a busca. No pé, "Ver tudo em Como fazer". |
+| Inventor | Igual ao Construtor. |
+| Arquiteto | Igual ao Construtor. |
+| Visionário | Igual ao Construtor. |
+| Realizador | Igual ao Construtor, com os nomes das ferramentas originais. |
+
+##### No código
+
+- **Peça:** `useAjudaAoLado` e `ComAjudaAoLado`, em `packages/member-shell/src/components/creator/ajuda-ao-lado.tsx`, com o `PainelDoEditor`, o `PassoAPasso` e o `LugarDoPainel` de `packages/ui/src/kids`. A ferramenta marca o lugar com `<LugarDoPainel />` no fim da linha do trabalho
+- **Substitui:** A janela de dicas da Faísca e o link que saía da ferramenta
+
+#### Mais opções e painéis da ferramenta
+
+Guarda o que se usa de vez em quando, ao lado do trabalho.
+
+##### Quando usar
+
+- **Usar:** Em "Mais opções", na missão do plano e em "Minha ideia".
+- **Não usar:** Para uma decisão (é a janela) ou para o que se usa a toda hora (fica na barra).
+
+##### Como é
+
+- **Partes:** O nome, o Fechar e grupos com título: cada opção tem desenho, nome e, quando precisa, uma frase. Um painel de cada vez: abrir um fecha o outro. A missão fechada vira uma linha no pé, com "Ver a missão".
+- **Texto:** O nome diz o que acontece: "Baixar o projeto", "Mudar tema".
+- **Para todos usarem:** Esc fecha e o foco volta para o botão que abriu. O que o painel cobre fica parado.
+
+##### O que muda por faixa
+
+O tamanho e as opções que a faixa tem. No celular o painel ocupa a tela embaixo da barra.
+
+##### No código
+
+- **Peça:** `PainelDoEditor`, `Opcoes`, `Opcao`, `PainelComResumo` e o lugar deles (`LugaresDoPainel`, `LugarDoPainel`), em `packages/ui/src/kids`
+- **Substitui:** Os menus de três pontos das ferramentas e o painel da missão
+
+#### Botões da mesa de blocos
+
+Acham os blocos, aumentam, diminuem e jogam fora, no canto da mesa.
+
+##### Quando usar
+
+- **Usar:** No canto de baixo da mesa do Estúdio.
+- **Não usar:** Por cima dos blocos ou dentro da barra do alto.
+
+##### Como é
+
+- **Partes:** Quatro quadrados em fila: Achar os blocos, Aumentar, Diminuir e Lixeira. Com pouca altura, viram dois por dois. O bloco arrastado até a lixeira sai; tocar nela mostra os blocos jogados fora.
+- **Texto:** Só o desenho; o nome aparece para quem usa leitor de tela e no computador.
+- **Para todos usarem:** São botões de verdade: chegam pelo teclado e dizem o nome.
+
+##### O que muda por faixa
+
+Só o tamanho.
+
+##### No código
+
+- **Peça:** `BotoesDaMesa`, em `packages/studio/src/components/blocks/BotoesDaMesa.tsx`, com o `BotaoDeDesenho`
+- **Substitui:** O zoom e a lixeira desenhados pelo Blockly
+
+#### Tela de montar
+
+É a tela de Meu personagem e de Meu quarto: o que a pessoa monta de um lado e as escolhas do outro.
+
+##### Quando usar
+
+- **Usar:** No personagem e no quarto, com a `BarraDoEditor` em cima.
+- **Não usar:** Nas quatro ferramentas de criar, que têm a tela delas.
+
+##### Como é
+
+- **Partes:** A barra, o que está sendo montado, o painel com as famílias, a prateleira e, no pé, no máximo dois botões. Só a prateleira rola. No tablet em pé e no celular o painel fica embaixo, e o que está sendo montado continua à vista.
+- **Texto:** "Me surpreenda", "Tirar foto", "Quero por 30". Quando a pessoa só experimenta, a barra diz "Só experimentando".
+- **Para todos usarem:** O que está à vista e o painel são duas partes com nome.
+
+##### O que muda por faixa
+
+O tamanho, a largura do painel e o que a peça "Peças para escolher" mostra.
+
+##### No código
+
+- **Peça:** `MesaDeMontar`, em `packages/ui/src/kids/loja.tsx`; as duas telas usam `MesaDoKids`, em `packages/member-shell/src/components/cosmetics/kids/mesa.tsx`
+- **Substitui:** As duas telas do personagem e as duas do quarto
 
 #### Selo de guardado
 
@@ -3149,11 +4113,11 @@ Mostra se a criação está guardada.
 
 ##### O que muda por faixa
 
-Só o tamanho. No Realizador, dentro das ferramentas vale o aviso original.
+Só o tamanho. 
 
 ##### No código
 
-- **Parte de:** `.pin-faisca-selo`
+- **Peça:** `Guardado`, em `packages/ui/src/kids/selo.tsx`
 - **Substitui:** Os 9 desenhos e 4 textos de hoje
 
 ## Como levar ao app

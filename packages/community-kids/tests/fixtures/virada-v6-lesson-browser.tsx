@@ -1,3 +1,4 @@
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import '../e2e/fixtures/edisvg-process.js'
 import { FocusModeProvider } from '@sistemazero/member-shell/components/creator/focus-mode'
 import { createRoot } from 'react-dom/client'
@@ -24,22 +25,24 @@ const lesson =
 const node = document.getElementById('root')
 if (!node) throw Error('Raiz da prova ausente.')
 createRoot(node).render(
-  <LessonParityPreview>
-    <FocusModeProvider viewerId={PERFIL}>
-      <LessonCompletionRefreshProvider>
-        <main className="kids-aula w-full px-4 pt-6 pb-40 md:px-8 md:pt-8 md:pb-32">
-          <LessonPlayer
-            course={course}
-            lesson={lesson as typeof HOME_LESSON}
-            nextLessonHref={null}
-            viewerWatermark={null}
-            viewerId={PERFIL}
-            ratingViewer={{ name: 'Raio Azul', age: null, avatarUrl: null }}
-            shareUrl={null}
-            lessonDraftsEnabled
-          />
-        </main>
-      </LessonCompletionRefreshProvider>
-    </FocusModeProvider>
-  </LessonParityPreview>,
+  <PecasDoKids>
+    <LessonParityPreview>
+      <FocusModeProvider viewerId={PERFIL}>
+        <LessonCompletionRefreshProvider>
+          <main className="kids-aula w-full px-4 pt-6 pb-40 md:px-8 md:pt-8 md:pb-32">
+            <LessonPlayer
+              course={course}
+              lesson={lesson as typeof HOME_LESSON}
+              nextLessonHref={null}
+              viewerWatermark={null}
+              viewerId={PERFIL}
+              ratingViewer={{ name: 'Raio Azul', age: null, avatarUrl: null }}
+              shareUrl={null}
+              lessonDraftsEnabled
+            />
+          </main>
+        </LessonCompletionRefreshProvider>
+      </FocusModeProvider>
+    </LessonParityPreview>
+  </PecasDoKids>,
 )

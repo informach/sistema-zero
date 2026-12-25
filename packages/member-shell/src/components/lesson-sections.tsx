@@ -7,13 +7,14 @@ import {
   isLegacyMaterialLesson,
   type LearningBlockProgress,
   type LessonLearningProgress,
+  type LessonObjectiveView,
   legacyLessonSections,
   lessonCompletionRequirements,
+  lessonObjectiveView,
   mergeVideoCoverage,
-  type ProjectObjectiveView,
-  projectObjectiveView,
   publicInteractiveBlock,
   readVideoCoverage,
+  type SectionPendingItem,
   type SectionProgressView,
   type SectionProjectCheck,
   VIDEO_WATCH_THRESHOLD,
@@ -22,7 +23,8 @@ import {
 } from '@sistemazero/core/learning'
 import type { LiveSectionControl } from '@sistemazero/core/live'
 import { Button } from '@sistemazero/ui/button'
-import { ArrowLeft, ArrowRight, Check, ExternalLink, List, Lock, MessageCircle } from 'lucide-react'
+import { usePecasDoKids } from '@sistemazero/ui/kids'
+import { Check, ExternalLink, List, Lock } from 'lucide-react'
 import {
   createContext,
   type ReactNode,
@@ -50,6 +52,8 @@ import {
   type SplitBlock,
 } from '../lib/lesson-split'
 import { LIVE_FOLLOW_SECTION_EVENT } from '../lib/live/journey'
+import { contaPorAcertos, pendenciasEmAcertos } from '../lib/meta-do-quiz'
+import { passosDaParte } from '../lib/passos-da-parte'
 import { sessionFetch as fetch } from '../lib/session-fetch'
 import type { LessonBlockView, LessonDetailView, MaterialsBlock } from '../lib/types'
 import {
@@ -69,6 +73,7 @@ import {
   useLessonPlayer,
 } from './lesson-player-context'
 import { useLessonPreview } from './lesson-preview-context'
+import { BotaoAnterior, BotaoDeAjuda, BotaoProxima } from './lesson-section-nav'
 import { LessonSectionStatus, textoDoItem } from './lesson-section-status'
 import {
   LessonVideoFloatContext,
@@ -329,7 +334,7 @@ function BlockScope({
             className="min-h-11 underline"
             onClick={() => save(seconds.current)}
           >
-            Tentar novamente
+            Tentar de novo
           </button>
         </p>
       )}
@@ -570,17 +575,6 @@ function LessonSectionsContent({
     observer.observe(form)
     return () => observer.disconnect()
   }, [helpOpen, player?.creatorBand])
-  const helpOpener = player?.helpOpener
-  const helpByApp =
-    Boolean(player?.renderHelpForm) && !preview && !controlled && player?.helpRequests !== false
-  useEffect(() => {
-    if (!helpOpener || !helpByApp) return
-    const open = () => setHelpOpen(true)
-    helpOpener.current = open
-    return () => {
-      if (helpOpener.current === open) helpOpener.current = null
-    }
-  }, [helpOpener, helpByApp])
   const [help, setHelp] = useState('')
   const [helpStatus, setHelpStatus] = useState('')
   const [helpThreadId, setHelpThreadId] = useState<string | null>(null)
@@ -627,6 +621,7 @@ function LessonSectionsContent({
   const lastNavigation = useRef<{ sectionId: string; blockId?: string } | null>(null)
   // Só a troca que espera a conta trava os botões (e diz o que está guardando).
   const [navigating, setNavigating] = useState<'jogo' | 'trabalho' | null>(null)
+  const pecasDoKids = usePecasDoKids()
   // ⚠️ ANTES do return antecipado abaixo: hook chamado depois de um `return` roda
   // condicionalmente e desalinha a ordem dos hooks entre renders.
   const { container, width: contentWidth, handleWidth } = useLessonContentWidth(section?.id)
@@ -1406,38 +1401,28 @@ function LessonSectionsContent({
               )
           }}
         >
-          Tentar novamente
+          Tentar de novo
         </button>
       )}
     </p>
   ) : null
   const previousButton = (
-    <Button
-      variant="outline"
-      className="sz-lesson-nav-prev"
-      disabled={index === 0 || navigating !== null}
+    <BotaoAnterior
+      parado={index === 0 || navigating !== null}
       onClick={() => navigate(index - 1)}
-    >
-      <ArrowLeft className="size-4" />
-      Anterior
-    </Button>
+    />
   )
   // Na sala ao vivo o pedido de ajuda é o da barra da chamada (a professora vê na hora): dois
   // botões de ajuda na mesma tela confundiam. O app sem Recados (`helpRequests: false`, o Escola)
   // não oferece o pedido: a resposta não teria onde aparecer.
   const offersHelp = !preview && !controlled && player?.helpRequests !== false
-  const helpButton =
-    offersHelp && !appHelpForm ? (
-      <Button
-        variant="ghost"
-        className="sz-lesson-nav-help"
-        onClick={() => setHelpOpen((open) => !open)}
-        aria-expanded={helpOpen}
-      >
-        <MessageCircle className="size-4" />
-        Preciso de ajuda
-      </Button>
-    ) : null
+  const helpButton = offersHelp ? (
+    <BotaoDeAjuda
+      faixa={player?.creatorBand}
+      aberta={helpOpen}
+      onClick={() => setHelpOpen((open) => !open)}
+    />
+  ) : null
   /**
    * A faixa do rodapé: os itens tipados da parte ATUAL (`pendingItems`, do members), o estado
    * "pronto" quando ela fechou e, sem itens (aula legada, conta de equipe), a razão de o "Concluir
@@ -1460,57 +1445,69 @@ function LessonSectionsContent({
   const secaoAtualPronta = secaoAtual?.status === 'completed'
   const esperaAProfessoraAgora =
     controlled !== null && index < sections.length - 1 && locked(sections[index + 1]?.id ?? '')
+  const pendencias = liveVideoPendingItems({
+    items: secaoAtual?.pendingItems ?? [],
+    videos: lesson.blocks.filter(
+      (b) => b.kind === 'video' && section.completion?.blockIds.includes(b.id) === true,
+    ),
+    learningProgress: player?.learningProgress ?? lesson.learningProgress,
+    localWatched,
+  })
+  const semPorcentagem = contaPorAcertos(player?.creatorBand)
+  const naFaixa = <T extends SectionPendingItem>(itens: readonly T[]) =>
+    semPorcentagem
+      ? pendenciasEmAcertos(
+          itens,
+          lesson.blocks.filter((b) => section.blockIds.includes(b.id)),
+        )
+      : itens
   // Aula CONCLUÍDA: toda seção está fechada e o botão já diz "Aula concluída"; a faixa verde em
   // cada parte seria ruído (review do lote 2, B3).
   // Esperando a professora abrir a próxima parte, o "Pode seguir!" contradiria o botão travado:
   // quem explica é o "A professora abre já já" ao lado dele.
+  const primeirasFaixas = player?.creatorBand === 'faisca' || player?.creatorBand === 'explorador'
   const statusDaSecao =
     lesson.completed || (esperaAProfessoraAgora && secaoAtualPronta) ? null : (
       <LessonSectionStatus
-        items={liveVideoPendingItems({
-          items: secaoAtual?.pendingItems ?? [],
-          videos: lesson.blocks.filter(
-            (b) => b.kind === 'video' && section.completion?.blockIds.includes(b.id) === true,
-          ),
+        items={naFaixa(pendencias)}
+        passos={passosDaParte({
+          steps: naFaixa(secaoAtual?.steps ?? []),
+          blocks: lesson.blocks,
           learningProgress: player?.learningProgress ?? lesson.learningProgress,
           localWatched,
         })}
+        comConta={!semPorcentagem}
         completed={secaoAtual?.status === 'completed'}
         fallback={index === sections.length - 1 ? completionMessage : undefined}
         preview={preview}
         className={immersive ? 'mx-auto w-full max-w-7xl' : undefined}
-        ouvir={player?.creatorBand === 'explorador' && player.creatorZappyVoice === true}
+        ouvir={primeirasFaixas && player?.creatorZappyVoice === true}
         ultima={index === sections.length - 1}
       />
     )
+  // No Kids, o que falta divide a linha com os botões.
+  const statusNaLinha = immersive && pecasDoKids
   // A próxima parte ainda não foi aberta pela professora: o botão fica travado E diz por quê.
   const esperaAProfessora = esperaAProfessoraAgora
   const esperaId = `${lesson.id}-espera-professora`
   const nextButton = (
-    <Button
-      className="sz-lesson-nav-next"
-      disabled={
+    <BotaoProxima
+      rotulo={copy.secoes.proxima}
+      guardando={
+        navigating === null
+          ? null
+          : navigating === 'jogo'
+            ? copy.secoes.guardandoJogo
+            : copy.secoes.guardandoTrabalho
+      }
+      parado={
         index === sections.length - 1 ||
         navigating !== null ||
         locked(sections[index + 1]?.id ?? '')
       }
-      aria-busy={navigating !== null || undefined}
-      aria-describedby={esperaAProfessora ? esperaId : undefined}
+      descritoPor={esperaAProfessora ? esperaId : undefined}
       onClick={() => navigate(index + 1)}
-    >
-      {navigating ? (
-        navigating === 'jogo' ? (
-          copy.secoes.guardandoJogo
-        ) : (
-          copy.secoes.guardandoTrabalho
-        )
-      ) : (
-        <>
-          {copy.secoes.proxima}
-          <ArrowRight className="size-4" />
-        </>
-      )}
-    </Button>
+    />
   )
   const avisoDeEspera = esperaAProfessora ? (
     <span id={esperaId} className="sz-lesson-live-wait text-sm font-semibold text-muted-foreground">
@@ -1586,8 +1583,8 @@ function LessonSectionsContent({
                       // A prévia do Admin e as aulas sem estrutura trazem a regra inteira; a criança
                       // só recebe a vista (a do members já vem assim). Nunca a regra na tela.
                       objectives: section.completion.projectChecks.map(
-                        (check: ProjectObjectiveView | SectionProjectCheck) =>
-                          'rule' in check ? projectObjectiveView(check) : check,
+                        (check: LessonObjectiveView | SectionProjectCheck) =>
+                          'rule' in check ? lessonObjectiveView(check) : check,
                       ),
                       savedResults: state?.sections.find((progress) => progress.id === section.id)
                         ?.objectives,
@@ -1899,6 +1896,7 @@ function LessonSectionsContent({
                     kids={kids}
                     mascot={player?.videoGateMascot}
                     audioUrl={player?.videoGateAudioUrl}
+                    comConta={!semPorcentagem}
                     sectionId={section.id}
                     onWatch={watchVideo}
                   >
@@ -1964,14 +1962,23 @@ function LessonSectionsContent({
                     {navigationError}
                   </div>
                 ) : null}
-                {immersive && statusDaSecao}
+                {immersive && !statusNaLinha ? statusDaSecao : null}
                 {immersive ? (
                   <div className="sz-lesson-nav-inner mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3">
                       {previousButton}
-                      <span className="hidden max-w-64 truncate text-sm text-muted-foreground sm:block">
-                        {section.title}
-                      </span>
+                      {statusNaLinha && statusDaSecao ? (
+                        statusDaSecao
+                      ) : (
+                        <span
+                          className={cn(
+                            'hidden max-w-64 truncate sm:block',
+                            pecasDoKids ? 'kz-apoio' : 'text-sm text-muted-foreground',
+                          )}
+                        >
+                          {section.title}
+                        </span>
+                      )}
                     </div>
                     <div className="ml-auto flex items-center gap-2">
                       {avisoDeEspera}

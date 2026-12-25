@@ -457,9 +457,9 @@ describe('Cenários na mesma galeria do Molda', () => {
     expect(projeto.files).toEqual(antes)
     expect(projeto.assets?.filter((a) => a.kind === 'scene3d')).toHaveLength(1)
     expect(projeto.assets?.some((a) => a.libId?.startsWith('personal:'))).toBe(false)
-    expect(
-      (screen.getByRole('button', { name: '✓ no projeto' }) as HTMLButtonElement).disabled,
-    ).toBe(true)
+    // Já trazido: fica o selo, sem botão para trazer de novo.
+    expect(screen.queryByText('✓ no projeto') !== null).toBe(true)
+    expect(screen.queryByRole('button', { name: 'Adicionar ao projeto' })).toBeNull()
   })
   it('permissão ausente mantém a galeria antiga sem oferecer cenários', async () => {
     const { fonte } = await criarFonteDeCenarioDeEnsaio()

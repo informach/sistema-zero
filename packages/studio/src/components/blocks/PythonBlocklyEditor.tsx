@@ -1,6 +1,7 @@
 import * as Blockly from 'blockly/core'
 import * as PtBr from 'blockly/msg/pt-br'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { AvisoDaArea, Button } from '#ui'
 import { type OrganizerWorkspace, patchContextMenuWords } from '../../blockly/contextMenuWords'
 import { installCornerSpacer } from '../../blockly/cornerSpacer'
 import { blocklyPortalsInside } from '../../blockly/dialogPortals'
@@ -1343,35 +1344,31 @@ export function PythonBlocklyEditor(props: PythonBlocklyEditorProps) {
         onScratch={() => surface.current?.scratch()}
       />
       {view.message && (
-        <p
-          role={view.phase === 'error' || view.phase === 'syntax' ? 'alert' : 'status'}
-          className="m-0 px-3 py-2 text-sm"
+        <AvisoDaArea
+          urgente={view.phase === 'error' || view.phase === 'syntax'}
+          tentarDeNovo={
+            ['ready', 'error'].includes(view.phase) && !observer
+              ? () => {
+                  if (hydration === 'failed') {
+                    const project = store.getState().project
+                    if (project && project.id === projectId) persistence.hydrateAfterLoad(project)
+                  } else surface.current?.retry()
+                }
+              : undefined
+          }
         >
           {view.message}
-        </p>
+        </AvisoDaArea>
       )}
       {view.phase === 'recovery' && !observer && (
         <div className="flex flex-wrap gap-2 px-3 pb-2">
-          <button type="button" onClick={() => surface.current?.restore()}>
+          <Button size="sm" variant="primary" onClick={() => surface.current?.restore()}>
             Restaurar alterações dos blocos
-          </button>
-          <button type="button" onClick={() => surface.current?.discard()}>
+          </Button>
+          <Button size="sm" variant="ghost" onClick={() => surface.current?.discard()}>
             Descartar rascunho e abrir o código salvo
-          </button>
+          </Button>
         </div>
-      )}
-      {view.message && ['ready', 'error'].includes(view.phase) && !observer && (
-        <button
-          type="button"
-          onClick={() => {
-            if (hydration === 'failed') {
-              const project = store.getState().project
-              if (project && project.id === projectId) persistence.hydrateAfterLoad(project)
-            } else surface.current?.retry()
-          }}
-        >
-          Tentar novamente
-        </button>
       )}
       <section
         ref={container}

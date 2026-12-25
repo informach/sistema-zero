@@ -464,11 +464,7 @@ export function ExpedicaoMapaBarra({
         <Users className="size-7" strokeWidth={2.2} aria-hidden />
         <span className="max-[1359px]:hidden">Para o adulto</span>
       </button>
-      <ZappyOuvirButton
-        textos={[fala]}
-        rotulo="Ouvir"
-        className="min-h-14 shrink-0 gap-2 !rounded-[1.1rem] !border-0 !bg-[#ffc02e] px-5 font-black !text-[#0f1a33] text-lg shadow-[0_6px_0_#b98100] hover:!bg-[#ffcb52] max-lg:ml-auto sm:min-h-[4.25rem] sm:!rounded-[1.4rem] [&>svg]:size-6"
-      />
+      <ZappyOuvirButton textos={[fala]} rotulo="Ouvir" className="max-lg:ml-auto" />
       {niveis}
     </div>
   )

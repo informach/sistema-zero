@@ -1,10 +1,14 @@
 import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
+import { LessonCopyProvider } from '@sistemazero/member-shell/components/lesson-copy-context'
+import { LessonSectionStatus } from '@sistemazero/member-shell/components/lesson-section-status'
 import { useNarracaoZappy } from '@sistemazero/member-shell/components/use-narracao-zappy'
 import {
   resetVozDoZappyNaPlataformaForTests,
   VozDoZappyNaPlataforma,
 } from '@sistemazero/member-shell/components/voz-zappy-plataforma'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
+import { KIDS_LESSON_COPY } from '@sistemazero/member-shell/lib/lesson-copy-kids'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 
 /**
@@ -241,6 +245,27 @@ describe('o "Ouvir" da plataforma na voz do Zappy', () => {
       fetchMock.mockRestore()
     }
   })
+})
+
+test('o pé da aula fala também quando a parte está pronta', async () => {
+  const fetchMock = espiarRota()
+  responder = () => Response.json({ audios: [MP3(1)] })
+  try {
+    render(
+      <VozDoZappyNaPlataforma ativa>
+        <PecasDoKids>
+          <LessonCopyProvider value={KIDS_LESSON_COPY}>
+            <LessonSectionStatus items={[]} completed ouvir />
+          </LessonCopyProvider>
+        </PecasDoKids>
+      </VozDoZappyNaPlataforma>,
+    )
+    fireEvent.click(await screen.findByRole('button', { name: 'Ouvir o recado' }))
+    await waitFor(() => expect(audio.falas()).toEqual([MP3(1)]))
+    expect(JSON.stringify(pedidos)).toContain('Tudo pronto nesta parte. Pode seguir!')
+  } finally {
+    fetchMock.mockRestore()
+  }
 })
 
 test('contingência lê a fila inteira em português, e a próxima tentativa volta ao Zappy', async () => {

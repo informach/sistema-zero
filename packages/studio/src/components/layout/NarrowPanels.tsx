@@ -1,8 +1,12 @@
+import { Code, Gamepad2, MessageCircle, Puzzle } from 'lucide-react'
 import type { JSX, ReactNode } from 'react'
 import { useEffect, useState } from 'react'
 import { cn, IconFolder } from '#ui'
 import { type BottomTab, useUIStore } from '../../state/uiStore'
+import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
+import { useBarraDoKids } from '../../studio/useTelaDoKids'
+import { OuvirFrase } from '../OuvirFrase'
 import { renderBottomPanel, useVisibleBottomTabs } from './bottomTabs'
 import { type TabItem, Tabs } from './TabStrip'
 
@@ -11,6 +15,9 @@ import { type TabItem, Tabs } from './TabStrip'
 // erro de runtime dentro do loop só apareceria no Console depois de abrir a aba
 // Pré-visualização. Mantendo-o vivo, os erros chegam ao Console em tempo real.
 const KEEP_LIVE_PANEL_IDS: ReadonlySet<string> = new Set(['preview'])
+
+/** O que o Ouvir das abas diz: liga o desenho de cada uma ao que está lá, para quem ainda não lê. */
+const ONDE_FICA_CADA_PARTE = 'No quebra-cabeça, você monta os blocos. No controle, você vê o jogo.'
 
 export interface NarrowEditorPane {
   id: string
@@ -75,6 +82,8 @@ export function NarrowPanels({
   filesDrawer,
 }: NarrowPanelsProps): JSX.Element {
   const t = useT()
+  const doKids = useBarraDoKids()
+  const { explorador, faisca } = useStudioConfig()
   const setBottomTab = useUIStore((s) => s.setBottomTab)
   const visibleBottomTabs = useVisibleBottomTabs()
   const [drawerOpen, setDrawerOpen] = useState(false)
@@ -84,17 +93,36 @@ export function NarrowPanels({
   // A gaveta do clássico vira UMA aba "Mensagens" (com Mensagens do jogo e Problemas dentro),
   // no lugar das abas soltas do console.
   const bottomTabs: TabItem[] = dock
-    ? [{ id: 'messages', label: t('tab.messages') }]
+    ? [
+        {
+          id: 'messages',
+          label: t('tab.messages'),
+          desenho: MessageCircle,
+        },
+      ]
     : visibleBottomTabs
 
   const items: TabItem[] = [
-    ...editorPanes.map((p) => ({ id: p.id, label: p.label })),
-    ...(preview ? [{ id: 'preview', label: t('tab.preview') }] : []),
+    ...editorPanes.map((p) => ({
+      id: p.id,
+      label: p.label,
+      desenho: p.id === 'blocks' ? Puzzle : Code,
+    })),
+    ...(preview
+      ? [
+          {
+            id: 'preview',
+            label: t('tab.preview'),
+            desenho: Gamepad2,
+          },
+        ]
+      : []),
     ...bottomTabs,
   ]
 
   const [active, setActive] = useState(firstEditorId)
   const hasPreview = Boolean(preview)
+  const comOuvir = (faisca || explorador) && hasPreview && firstEditorId === 'blocks'
   useEffect(() => {
     if (previewRequest > 0 && hasPreview) {
       setActive('preview')
@@ -164,6 +192,7 @@ export function NarrowPanels({
         renderPanel={renderPanel}
         keepLiveIds={preview ? KEEP_LIVE_PANEL_IDS : undefined}
         ariaLabel="Painéis do editor"
+        daTela={doKids}
         size="md"
         className="bg-sz-bg"
         rightSlot={
@@ -184,6 +213,8 @@ export function NarrowPanels({
               <IconFolder size={16} />
               {t('tab.files')}
             </button>
+          ) : comOuvir ? (
+            <OuvirFrase texto={ONDE_FICA_CADA_PARTE} rotulo="Ouvir onde fica cada parte" />
           ) : undefined
         }
       />

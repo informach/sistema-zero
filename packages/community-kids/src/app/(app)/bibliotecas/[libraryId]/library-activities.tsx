@@ -12,7 +12,7 @@ import {
 } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { Button } from '@sistemazero/ui/button'
-import { Library, Puzzle } from 'lucide-react'
+import { Puzzle } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, useCallback, useEffect, useMemo } from 'react'
 import { ordemDosJogos } from '@/components/kids/computacao/catalogo'
@@ -30,17 +30,16 @@ import { origemDoMapa } from '@/components/kids/explorador/volta-ao-mapa'
 import {
   FAISCA_ATIVIDADES_ABRINDO,
   FAISCA_ATIVIDADES_NAO_VIERAM,
-  FaiscaNaoAbriu,
   FaiscaPedacoNaoVeio,
   FaiscaVazio,
   FaiscaVerMais,
 } from '@/components/kids/faisca/faisca-estados'
 import { FaiscaBibliotecaMapa } from '@/components/kids/faisca/faisca-mapa'
-import { useFaixaDosEstados } from '@/components/kids/faixa/estados-da-faixa-kids'
-import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsEmptyState } from '@/components/kids/kids-empty-state'
-import { KidsPageHeader } from '@/components/kids/kids-page-header'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { useFaixaVisual } from '@/components/kids/moldura/faixa'
+import { NaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-difficulty-badges'
 import { faiscaTrilhaDaBiblioteca } from '@/lib/faisca-biblioteca'
 
@@ -138,9 +137,10 @@ export function LibraryActivities({
         library={libraryId}
         subject={subjectKey}
         items={items}
+        voltar={voltar}
         extra={avaliacoes}
         jogo={jogo}
-        voltar={trilhaId ? { href: voltar, label: 'Voltar à trilha' } : undefined}
+        naTrilha={!!trilhaId}
         origin={origem}
       />
     )
@@ -176,12 +176,11 @@ export function LibraryActivities({
   return (
     <>
       <KidsBand tone="creme">
-        <KidsPageHeader
-          back={{ href: '/bibliotecas', label: 'Bibliotecas' }}
-          eyebrow="Bibliotecas"
-          eyebrowIcon={Library}
-          title="Atividades"
-          subtitle="Cada atividade tem construir, testar, jogar e contar como foi."
+        <AltoDaPagina
+          titulo="Atividades"
+          frase="Cada atividade tem construir, testar, jogar e contar como foi."
+          fala={['Atividades', 'Cada atividade tem construir, testar, jogar e contar como foi.']}
+          voltar={{ href: '/bibliotecas', label: 'Voltar para as bibliotecas' }}
         />
       </KidsBand>
       <KidsBand tone="ceu">
@@ -199,15 +198,15 @@ function Lista({
   catalog: ReturnType<typeof useCataloguePage<ActivityCataloguePage['items'][number]>>
   libraryId: string
 }) {
-  const faisca = useFaixaDosEstados() === 'faisca'
+  const faisca = useFaixaVisual() === 'faisca'
   if (catalog.error && !catalog.page)
-    return faisca ? (
-      <FaiscaNaoAbriu
-        titulo={FAISCA_ATIVIDADES_NAO_VIERAM}
+    return (
+      <NaoAbriu
+        titulo="A biblioteca não veio agora"
+        frase="Suas estrelas estão guardadas."
+        saida="aprender"
         tentarDeNovo={() => void catalog.reload()}
       />
-    ) : (
-      <KidsAccessUnavailable title={catalog.error} onRetry={catalog.reload} />
     )
   if (!catalog.page) return <EsperaDaFaixa ferramenta="mapa" frase={FAISCA_ATIVIDADES_ABRINDO} />
   return (

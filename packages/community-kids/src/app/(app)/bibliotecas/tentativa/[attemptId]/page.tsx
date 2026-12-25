@@ -30,14 +30,17 @@ export default async function TentativaPage({
     gamification?.status === 200 ? gamification.body : null,
   )
   // A banda e o voltar ficam no player: o jogo da Faísca abre em tela de jogo, na cor da ilha.
+  // No jogo o Ouvir fica nas sete faixas (`pecas.css`): a pergunta é sempre falada.
   return (
-    <AttemptPlayer
-      level={rodada && /^[123]$/.test(rodada) ? Number(rodada) - 1 : undefined}
-      key={attemptId}
-      attemptId={attemptId}
-      from={origin}
-      viewerId={session.id}
-      gravarFala={gravarFala}
-    />
+    <div className="contents" data-ouvir="sempre">
+      <AttemptPlayer
+        level={rodada && /^[123]$/.test(rodada) ? Number(rodada) - 1 : undefined}
+        key={attemptId}
+        attemptId={attemptId}
+        from={origin}
+        viewerId={session.id}
+        gravarFala={gravarFala}
+      />
+    </div>
   )
 }

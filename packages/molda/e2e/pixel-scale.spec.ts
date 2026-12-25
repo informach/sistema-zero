@@ -7,6 +7,7 @@ import { createSceneProject } from '../src/scene/createProject'
 import { ensureScenePaintSurface } from '../src/scene/paintSurface'
 import { sceneGeometryMesh } from '../src/scene/parametricGeometry'
 import { setScenePieceCoordinates } from '../src/scene/pieceCoordinates'
+import { criarModelo, criarModeloComNome } from './criar'
 import { openPainting, savedProject } from './paint-project'
 
 test.use({ hasTouch: false, viewport: { width: 1440, height: 1000 } })
@@ -15,19 +16,15 @@ test('initial painting settings explain pixels per unit, select 1 by default and
   page,
 }, info) => {
   await page.goto('/?nivel=god')
-  await page.getByRole('button', { name: 'Criar novo', exact: true }).click()
-  await page.getByText('Mais opções para começar', { exact: true }).click()
-  await page.getByRole('button', { name: 'Configurar modelo', exact: true }).click()
-  await expect(page.getByText('Detalhes da pintura', { exact: true })).toBeVisible()
-  await expect(page.getByRole('button', { name: /^1 pixel por unidade/ })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  )
-  await page.screenshot({ path: info.outputPath('painting-grid-settings.png') })
-  await page.getByRole('button', { name: /^4 pixels por unidade/ }).click()
-  await page.getByRole('button', { name: 'Continuar', exact: true }).click()
-  await page.getByLabel('Nome', { exact: true }).fill('grade-detalhada')
-  await page.getByRole('button', { name: 'Criar', exact: true }).click()
+  await criarModeloComNome(page, 'grade-detalhada', async () => {
+    await expect(page.getByText('Detalhes da pintura', { exact: true }).first()).toBeVisible()
+    await expect(page.getByRole('button', { name: /^1 pixel por unidade/ })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    await page.screenshot({ path: info.outputPath('painting-grid-settings.png') })
+    await page.getByRole('button', { name: /^4 pixels por unidade/ }).click()
+  })
   expect((await savedProject(page)).settings.texelsPerUnit).toBe(4)
 })
 
@@ -35,8 +32,7 @@ test('Create new in the gallery gives the starter cube two painting pixels acros
   page,
 }) => {
   await page.goto('/?nivel=god')
-  await page.getByRole('button', { name: 'Criar novo', exact: true }).click()
-  await page.getByRole('button', { name: 'Criar modelo', exact: true }).click()
+  await criarModelo(page)
   const fresh = await savedProject(page)
   expect(fresh.settings.texelsPerUnit).toBe(1)
   await page.getByRole('button', { name: paintCopy.tab, exact: true }).click()

@@ -198,7 +198,7 @@ describe('moldura do Família no céu e na textura', () => {
     )
     fireEvent.click(
       await screen.findByRole('button', {
-        name: COPY.a11y.assetCard('fim-de-tarde', COPY.kinds.sky.title),
+        name: 'Abrir fim-de-tarde',
       }),
     )
     const tool = await screen.findByRole('button', { name: 'Trocar de ferramenta. Agora: Molda' })
@@ -216,7 +216,7 @@ describe('moldura do Família no céu e na textura', () => {
     fireEvent.click(within(header).getByRole('button', { name: 'Meus modelos' }))
     expect(
       await screen.findByRole('button', {
-        name: COPY.a11y.assetCard('fim-de-tarde', COPY.kinds.sky.title),
+        name: 'Abrir fim-de-tarde',
       }),
     ).toBeTruthy()
   })

@@ -1,6 +1,7 @@
 import { afterAll, afterEach, describe, expect, it, mock, spyOn } from 'bun:test'
 import type { PensaHostAdapter, PensaHostChrome } from '@sistemazero/pensa'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { fingirNavegacao } from './support/rota'
 
 /**
  * O `pensa-client` embrulha o `<PensaApp>` no `PensaHostChromeProvider` do PRÓPRIO pacote
@@ -9,7 +10,6 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
  *
  * ⚠️ `mock.module` não é isolado por arquivo no bun: os mocks ESPALHAM o módulo real.
  */
-const actualNavigation = await import('next/navigation')
 const actualPensa = await import('@sistemazero/pensa')
 let pathname = '/pensa'
 let lastEntry: 'board' | 'planner' = 'planner'
@@ -55,11 +55,10 @@ function ObservedPensaApp({
   )
 }
 
-mock.module('next/navigation', () => ({
-  ...actualNavigation,
+await fingirNavegacao({
   usePathname: () => pathname,
   useRouter: () => router,
-}))
+})
 
 mock.module('@sistemazero/pensa', () => ({
   ...actualPensa,
@@ -70,7 +69,7 @@ mock.module('@sistemazero/pensa', () => ({
 }))
 
 const { PensaClient } = await import('../src/components/kids/pensa-client')
-const { FocusModeProvider } = await import('../src/components/kids/focus-mode')
+const { FocusModeProvider, useFocusMode } = await import('../src/components/kids/focus-mode')
 const { FocusModeToggle } = await import('../src/components/kids/focus-mode-toggle')
 
 function setViewportWidth(width: number): void {
@@ -95,14 +94,18 @@ afterEach(() => {
   localStorage.clear()
 })
 
+const Menu = () => <p data-testid="menu">{useFocusMode().navCollapsed ? 'recolhido' : 'aberto'}</p>
+const menu = () => screen.getByTestId('menu').textContent
+
 describe('pensa-client: o chrome do host chega ao Pensa', () => {
-  it('no desktop o Pensa não duplica a alça do shell (sem selo de nuvem)', async () => {
+  it('na galeria o menu da plataforma fica: nem o Pensa nem o shell desenham botão de menu', async () => {
     pathname = '/pensa'
     setViewportWidth(1280)
     render(
       <FocusModeProvider viewerId="perfil-1">
         <PensaClient />
         <FocusModeToggle target="nav" />
+        <Menu />
       </FocusModeProvider>,
     )
     await waitFor(() => {
@@ -110,7 +113,8 @@ describe('pensa-client: o chrome do host chega ao Pensa', () => {
     })
     expect(lastEntry).toBe('board')
     expect(lastChrome?.menu).toBeNull()
-    expect(screen.getAllByRole('button', { name: 'Mostrar menu' })).toHaveLength(1)
+    expect(menu()).toBe('aberto')
+    expect(screen.queryByRole('button', { name: /menu/i }) === null).toBe(true)
     // O Pensa persiste no servidor: o host manda `status: null` (o contrato do Pensa nem o lê).
     expect((lastChrome as { status?: unknown } | null)?.status ?? null).toBeNull()
   })
@@ -129,21 +133,23 @@ describe('pensa-client: o chrome do host chega ao Pensa', () => {
     expect(lastChrome?.menu).toBeNull()
   })
 
-  it('um plano aberto retira a alça e a lista a recebe de volta', async () => {
+  it('um plano aberto recolhe o menu e a lista o recebe de volta', async () => {
     pathname = '/pensa'
     setViewportWidth(1280)
     render(
       <FocusModeProvider viewerId="perfil-1">
         <PensaClient />
         <FocusModeToggle target="nav" />
+        <Menu />
       </FocusModeProvider>,
     )
     await screen.findByTestId('pensa-app')
-    expect(screen.getByRole('button', { name: 'Mostrar menu' })).toBeDefined()
+    expect(menu()).toBe('aberto')
     fireEvent.click(screen.getByRole('button', { name: 'Abrir plano de teste' }))
+    expect(menu()).toBe('recolhido')
     expect(screen.queryByRole('button', { name: /menu/i }) === null).toBe(true)
     fireEvent.click(screen.getByRole('button', { name: 'Voltar aos planos de teste' }))
-    expect(screen.getByRole('button', { name: 'Mostrar menu' })).toBeDefined()
+    expect(menu()).toBe('aberto')
   })
 })
 

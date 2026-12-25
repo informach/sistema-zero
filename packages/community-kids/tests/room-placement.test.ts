@@ -1,5 +1,9 @@
 import { describe, expect, test } from 'bun:test'
-import { freeFloorSpot, freeWallSpot, isFreeAt } from '../src/components/kids/room/placement'
+import {
+  freeFloorSpot,
+  freeWallSpot,
+  isFreeAt,
+} from '@sistemazero/member-shell/components/cosmetics/room/placement'
 
 describe('regras de posicionamento do quarto', () => {
   test('não sobrepõe móveis ao procurar a primeira vaga no chão', () => {

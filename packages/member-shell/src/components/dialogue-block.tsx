@@ -2,13 +2,14 @@
 
 import { filaDeVoz, roteiroDoZappy, type SceneVozes } from '@sistemazero/core/learning/scene'
 import { Button } from '@sistemazero/ui/button'
+import { Figura, Ouvir, usePecasDoKids } from '@sistemazero/ui/kids'
 import { Square, Volume2 } from 'lucide-react'
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { registerLessonMedia, requestLessonMediaFocus } from '../lib/lesson-media-focus'
 import { EVENTO_DO_SOM, sonsLigados } from '../lib/scene-sons'
 import type { DialogueBlock } from '../lib/types'
 import { useNarracaoZappy } from './use-narracao-zappy'
-import { useZappyFala, ZappyFalaProvider } from './zappy-fala-context'
+import { useFalaNaCena, useZappyFala, ZappyFalaProvider } from './zappy-fala-context'
 
 /** A fala de um balão que não vem diretamente do conteúdo `dialogue` da aula. */
 export interface DialogueSpeech {
@@ -70,6 +71,8 @@ export function DialogueBlockView({
    */
   falarSozinho?: boolean
 }) {
+  const pecasDoKids = usePecasDoKids()
+  const falaNaCena = useFalaNaCena()
   const voz = useNarracaoZappy()
   /**
    * A cena já é dona da fala quando usa este balão para vestir sua instrução. Nesse caso o estado
@@ -175,6 +178,56 @@ export function DialogueBlockView({
   ) : (
     <ZappyFalaProvider value={falaPropria}>{mascot}</ZappyFalaProvider>
   )
+  const gravada = (
+    <>
+      {!voz.hospedada && speech?.audioUrl ? (
+        <audio
+          ref={audio}
+          src={speech.audioUrl}
+          preload="metadata"
+          className="sr-only"
+          onPlay={() => setTocandoArquivo(true)}
+          onPause={() => setTocandoArquivo(false)}
+          onEnded={() => {
+            arquivoPedido.current = false
+            setTocandoArquivo(false)
+          }}
+          onError={cairParaFala}
+        >
+          <track
+            kind="captions"
+            srcLang="pt-BR"
+            label="Fala do Zappy"
+            src={`data:text/vtt;charset=utf-8,${encodeURIComponent(`WEBVTT\n\n00:00:00.000 --> 24:00:00.000\n${speech.captionsText ?? content.text}`)}`}
+          />
+        </audio>
+      ) : null}
+      {voz.indisponivel ? (
+        <span role="status">A voz do Zappy está indisponível. Tente ouvir de novo.</span>
+      ) : null}
+    </>
+  )
+  const aoTocar = () => (falando ? parar() : tocar())
+  if (pecasDoKids && !falaNaCena)
+    return (
+      <div className="kz-balao kz-balao--largo">
+        {/* O tamanho é o da régua da faixa, e não o que quem chama deu ao mascote. */}
+        {mascot ? <Figura className="[&>*]:size-full!">{mascote}</Figura> : null}
+        <div className="kz-balao__caixa" data-sem-bico={mascot ? undefined : ''}>
+          <div className="kz-balao__texto">
+            {children ?? <p className="whitespace-pre-line">{content.text}</p>}
+            {gravada}
+          </div>
+          {temFala ? (
+            <Ouvir
+              redondo
+              estado={voz.carregando ? 'carregando' : falando ? 'falando' : 'parado'}
+              onClick={aoTocar}
+            />
+          ) : null}
+        </div>
+      </div>
+    )
   return (
     <div className="sz-fala-linha flex items-end gap-3">
       {mascote}
@@ -193,31 +246,7 @@ export function DialogueBlockView({
             {content.text}
           </p>
         )}
-        {!voz.hospedada && speech?.audioUrl ? (
-          <audio
-            ref={audio}
-            src={speech.audioUrl}
-            preload="metadata"
-            className="sr-only"
-            onPlay={() => setTocandoArquivo(true)}
-            onPause={() => setTocandoArquivo(false)}
-            onEnded={() => {
-              arquivoPedido.current = false
-              setTocandoArquivo(false)
-            }}
-            onError={cairParaFala}
-          >
-            <track
-              kind="captions"
-              srcLang="pt-BR"
-              label="Fala do Zappy"
-              src={`data:text/vtt;charset=utf-8,${encodeURIComponent(`WEBVTT\n\n00:00:00.000 --> 24:00:00.000\n${speech.captionsText ?? content.text}`)}`}
-            />
-          </audio>
-        ) : null}
-        {voz.indisponivel ? (
-          <span role="status">A voz do Zappy está indisponível. Tente ouvir de novo.</span>
-        ) : null}
+        {gravada}
         {temFala ? (
           <Button
             variant="outline"
@@ -226,13 +255,7 @@ export function DialogueBlockView({
             // ficaria chapado — o único controle sem relevo dentro do balão. `min-h-11` é o alvo de
             // toque do público (o ui desenha 36px).
             className="mt-3 min-h-11 gap-2 rounded-full"
-            onClick={() => {
-              if (falando) {
-                parar()
-                return
-              }
-              tocar()
-            }}
+            onClick={aoTocar}
           >
             {falando ? <Square size={16} aria-hidden /> : <Volume2 size={16} aria-hidden />}
             {falando ? 'Parar' : 'Ouvir'}

@@ -41,7 +41,7 @@ test('minimapa existente navega por teclado e ponteiro sem alterar as células',
     return { id: map.id, layers: JSON.stringify(saved.layers) }
   }, namespace)
   await page.goto(`/?faixa=construtor&namespace=${namespace}`)
-  await page.getByRole('button', { name: 'Abrir navegar-mapa (Mapa)', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir navegar-mapa', exact: true }).click()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   const panels = page.getByText(COPY.scene.mapPanels, { exact: true })
@@ -94,9 +94,7 @@ test('minimapa existente navega por teclado e ponteiro sem alterar as células',
   expect(await minimap.getAttribute('aria-describedby')).toBeTruthy()
   await info.attach('minimapa', { body: await page.screenshot(), contentType: 'image/png' })
   await page.getByRole('button', { name: 'Voltar', exact: true }).click()
-  await expect(
-    page.getByRole('button', { name: 'Abrir navegar-mapa (Mapa)', exact: true }),
-  ).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Abrir navegar-mapa', exact: true })).toBeVisible()
   await openPintaAuthorityProof(page)
   const after = await page.evaluate(
     async ({ namespace, id }) => {

@@ -1,15 +1,14 @@
-import { afterEach, describe, expect, mock, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'bun:test'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { fingirNavegacao } from './support/rota'
 
 // MP-45: a página do convite (`/sala#<código>`). O código sai do endereço logo depois de lido e só
 // vai no CORPO do pedido; sem login, a página oferece entrar com a conta ou como convidado; cada
 // recusa tem a frase aprovada. Compara textos e booleanos.
 const pushes: string[] = []
-const previousNavigation = { ...(await import('next/navigation')) }
-mock.module('next/navigation', () => ({
-  ...previousNavigation,
+await fingirNavegacao({
   useRouter: () => ({ push: (href: string) => pushes.push(href) }),
-}))
+})
 const { ConviteDaSala } = await import('../src/components/kids/multiplayer/convite-da-sala')
 
 const CODE = 'K'.repeat(43)
