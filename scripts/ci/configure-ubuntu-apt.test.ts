@@ -173,6 +173,7 @@ test('every Ubuntu job prepares signed sources before its first apt or Playwrigh
     'studio-e2e-firefox',
     'studio-e2e-firefox-webgl',
     'multiplayer-online-browser',
+    'multiplayer-python-browser',
     'molda-cenarios-e2e',
   ])
   expect(workflow).not.toContain('sudo sed -i')

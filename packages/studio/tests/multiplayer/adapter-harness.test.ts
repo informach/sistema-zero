@@ -3,9 +3,10 @@ import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { parseRunnerArguments, RunnerUsageError } from '../../scripts/test-multiplayer-adapters'
-import { MODES, verifyAdapter } from './adapter-harness'
+import { bunEnvironment, MODES, verifyAdapter } from './adapter-harness'
 import type { AdapterCheck } from './contract'
 import { verifyFixtureAdapter } from './defective-adapters'
+import { runAdapterVerification } from './harness-core'
 
 const failedNames = (checks: readonly AdapterCheck[]) =>
   [...new Set(checks.filter((check) => !check.passed).map((check) => check.name))].sort()
@@ -42,6 +43,7 @@ describe('harness de adaptadores: caminho positivo com o Jogo 2D real', () => {
         'stale-reference',
         'concurrent-collect',
         'invalid-turn',
+        'action-values',
         'collision-authority',
         'reconnect',
         'pause',
@@ -106,7 +108,14 @@ describe('harness de adaptadores: os defeitos de fixture são pegos', () => {
 
 describe('harness de adaptadores: fronteiras', () => {
   test('motor sem adaptador e alvo sem harness reprovam sem rodar nada', async () => {
-    const missing = await verifyAdapter('python-turtle', 'cooperative', 'browser')
+    // Os dez motores têm adaptador oficial no harness (MP-33): sem adaptador, nada roda.
+    const missing = await runAdapterVerification({
+      engineId: 'game-2d',
+      mode: 'cooperative',
+      target: 'browser',
+      adapter: null,
+      environment: await bunEnvironment('game-2d'),
+    })
     expect(missing.passed).toBe(false)
     expect(failedNames(missing.checks)).toEqual(['adapter-registered'])
     expect(missing.stateHashes).toEqual({})
@@ -151,7 +160,8 @@ describe('harness de adaptadores: fronteiras', () => {
         encoding: 'utf8',
         windowsHide: true,
       })
-    const missing = run('--engine=python-turtle', '--mode=cooperative')
+    // O Python nativo é da MP-49: o alvo reprova sem rodar nada, e o runner sai com 1.
+    const missing = run('--engine=python-turtle', '--mode=cooperative', '--target=native-python')
     expect(missing.status).toBe(1)
     const report = JSON.parse(missing.stdout) as { passed: boolean; scope: string }
     expect(report).toMatchObject({ passed: false, scope: 'local' })

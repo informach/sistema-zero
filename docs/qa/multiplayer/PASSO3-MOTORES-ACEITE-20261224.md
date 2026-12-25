@@ -216,6 +216,16 @@ Nada de motor mudou nesta rodada. Os itens do passo 3 que dependem do servidor f
 passo 1 (fim do direito em T, retomada). O lint Python (MP-39 a 43, item "lint") entrou no CI pelo
 passo 1 (MP-22).
 
+## A parte Python (25/12/2026)
+
+As linhas Python da tabela abaixo (MP-30, 32, 33 e 39 a 43) foram tratadas em
+[PASSO3-PYTHON-20261224](PASSO3-PYTHON-20261224.md): a criança põe o Multiplayer no Python, os
+ensaios Python no CI (job `multiplayer-python-browser`), o pygame-ce nas quatro telas sem rede e sem
+vaga, a troca de motor sem vazar memória, o harness comum nos cinco motores Python, o
+`adapter-support.json` por SHA com o catálogo só do homologado, os valores `choice` e `entity-ref`, a
+resolução, o WebKit do Raylib e a perda do WebGL. Ficou a reconexão ONLINE nos motores Python: o ensaio
+novo achou um defeito no Turtle (detalhes e motivo no recibo).
+
 ## O que falta (passo 3)
 
 | MP | Item | Classe | Estimativa |
