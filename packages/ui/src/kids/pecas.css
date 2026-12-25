@@ -6843,8 +6843,22 @@
     line-height: 1.625rem;
     text-align: center;
   }
-  [data-band="faisca"] .kz-parada__numero {
-    display: none;
+  .kz-parada__falta {
+    position: absolute;
+    top: -6px;
+    right: -8px;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    background: var(--kz-amarelo);
+    box-shadow: 0 0 0 2px #fff;
+    color: var(--sz-ink);
+  }
+  .kz-parada__falta > svg {
+    width: 1rem;
+    height: 1rem;
   }
   .kz-parada__nome,
   .kz-parada__estrelas {
@@ -6854,17 +6868,233 @@
   .kz-parada__nome {
     max-width: calc(var(--fx-parada) * 2.1);
     margin-top: 0.5rem;
-    padding: 0.2em 0.75em;
+    padding: 3px 0.75rem;
     border-radius: 1em;
     font-weight: 900;
     font-size: var(--fx-apoio);
-    line-height: 1.2;
+    line-height: 1.25;
+    text-align: center;
     text-wrap: balance;
   }
   .kz-parada__estrelas {
     --kz-estrela-lado: 1.0625rem;
     padding: 2px 8px;
     line-height: 0;
+  }
+  /* As três rodadas com nome (Computação, do Inventor em diante). */
+  .kz-parada__rodadas {
+    --kz-estrela-lado: 1.0625rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 7px 12px 7px 9px;
+    border-radius: 0.875rem;
+    background: #fff;
+    font-weight: 700;
+    font-size: var(--fx-apoio);
+    line-height: 1.25;
+    text-align: start;
+    white-space: nowrap;
+  }
+  .kz-parada__rodadas > span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  /* Faísca: bola grande, o número à direita, as estrelas e o nome soltos em cima da ilha. */
+  [data-band="faisca"] .kz-parada__bola {
+    box-shadow:
+      0 calc(var(--fx-parada) * 0.09) 0 var(--kz-degrau, rgb(0 0 0 / 0.3)),
+      0 0 0 calc(var(--fx-parada) * 0.06) #fff;
+  }
+  [data-band="faisca"] .kz-parada__bola > svg {
+    width: 54%;
+    height: 54%;
+  }
+  [data-band="faisca"] .kz-parada[data-agora="true"] .kz-parada__bola {
+    box-shadow:
+      0 calc(var(--fx-parada) * 0.09) 0 var(--kz-degrau, rgb(0 0 0 / 0.3)),
+      0 0 0 calc(var(--fx-parada) * 0.06) #fff,
+      0 0 0 calc(var(--fx-parada) * 0.13) var(--kz-amarelo);
+  }
+  [data-band="faisca"] .kz-parada__numero {
+    top: calc(var(--fx-parada) * -0.1);
+    right: calc(var(--fx-parada) * -0.12);
+    left: auto;
+    display: grid;
+    place-items: center;
+    min-width: calc(var(--fx-parada) * 0.38);
+    height: calc(var(--fx-parada) * 0.38);
+    padding: 0;
+    box-shadow: 0 3px 0 rgb(15 26 51 / 0.24);
+    font-weight: 800;
+    font-size: calc(var(--fx-parada) * 0.23);
+    font-family: var(--font-display, "Baloo 2", sans-serif);
+    line-height: 1;
+  }
+  [data-band="faisca"] .kz-parada__estrelas {
+    --kz-estrela-lado: calc(var(--kz-letra-da-parada, var(--fx-cartao)) * 1.12);
+    order: 1;
+    margin-top: calc(var(--fx-parada) * 0.12);
+    padding: 0;
+    background: none;
+  }
+  [data-band="faisca"] .kz-parada__nome {
+    order: 2;
+    margin: 0;
+    padding: 0;
+    background: none;
+    font-weight: 800;
+    font-size: var(--kz-letra-da-parada, var(--fx-cartao));
+    font-family: var(--font-display, "Baloo 2", sans-serif);
+    line-height: 1.08;
+    text-shadow:
+      0 0 3px #fff,
+      0 0 3px #fff,
+      0 0 5px #fff,
+      0 0 6px #fff;
+  }
+  /* ── O mapa das bibliotecas ── */
+  /* O mar, na cor de cada matéria. */
+  .kz-mar {
+    background: linear-gradient(175deg, #ceeefd 0%, #aae3f6 55%, #92daef 100%);
+  }
+  .kz-mar[data-materia="financas"]:not([data-band="faisca"], [data-band="faisca"] *) {
+    background: linear-gradient(175deg, #d5f5ee 0%, #aee8dd 55%, #93dccf 100%);
+  }
+  .kz-mar[data-materia="computacao"]:not([data-band="faisca"], [data-band="faisca"] *) {
+    background: linear-gradient(175deg, #e0e6ff 0%, #c3d0fb 55%, #aebff6 100%);
+  }
+  .kz-mapa {
+    position: relative;
+  }
+  .kz-mapa__arte {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .kz-mapa__paradas {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-mapa__paradas > li {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .kz-mapa__paradas > li > * {
+    max-width: 100%;
+    pointer-events: auto;
+  }
+  .kz-mapa__paradas > li[data-apagada] {
+    opacity: 0.55;
+  }
+  .kz-mapa__paradas > .kz-mapa__fim {
+    transform: translateX(-50%);
+  }
+  .kz-mapa__placa {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    width: max-content;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--sz-ink);
+    font: inherit;
+    transform: translateY(-50%);
+  }
+  .kz-mapa__placa[data-no-meio] {
+    transform: translate(-50%, -50%);
+  }
+  .kz-mapa__placa--abre {
+    gap: 0.4rem;
+    min-height: 3.5rem;
+    cursor: pointer;
+  }
+  .kz-mapa__placa--abre > svg {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .kz-mapa__zappy {
+    position: absolute;
+    pointer-events: none;
+  }
+  .kz-placa-do-lugar {
+    display: block;
+    min-width: 0;
+    padding: 6px 14px 7px;
+    border-radius: calc(var(--fx-raio) * 0.8);
+    background: var(--kz-cor);
+    box-shadow:
+      0 0 0 3px #fff,
+      0 5px 0 3px rgb(15 26 51 / 0.16);
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+  }
+  .kz-placa-do-lugar > .kz-nome {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: inherit;
+    font-size: var(--fx-cartao);
+  }
+  .kz-placa-do-lugar[data-pequena] > .kz-nome {
+    font-size: max(1rem, calc(var(--fx-cartao) * 0.8));
+  }
+  .kz-placa-do-lugar > .kz-nome > svg {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+  .kz-placa-do-lugar > span {
+    display: block;
+    font-size: var(--fx-apoio);
+    line-height: 1.25;
+  }
+  .kz-placa-do-lugar > .kz-placa-do-lugar__barra {
+    display: none;
+    height: 7px;
+    margin: 5px 0 2px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.34);
+  }
+  :is([data-band="visionario"], [data-band="realizador"])
+    .kz-placa-do-lugar
+    > .kz-placa-do-lugar__barra {
+    display: block;
+  }
+  .kz-placa-do-lugar__barra > i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--kz-amarelo);
+  }
+  /* Na Faísca o nome das ilhas fica embaixo do mapa. */
+  .kz-mapa__legenda {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.625rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-mapa__legenda > li {
+    display: flex;
+    align-items: center;
+    min-height: 2.625rem;
+    padding: 0 1.1rem;
+    border-radius: 999px;
+    background: var(--kz-cor);
+    color: #fff;
+    font-weight: 900;
+    font-size: var(--fx-apoio);
   }
   .kz-convite {
     display: flex;

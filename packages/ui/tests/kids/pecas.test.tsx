@@ -580,6 +580,7 @@ describe('pecas.css', () => {
       '--kz-lado',
       '--kz-vezes',
       '--kz-estrela-lado',
+      '--kz-letra-da-parada',
       '--kz-barra',
       '--kz-vez',
       '--kz-colunas',
