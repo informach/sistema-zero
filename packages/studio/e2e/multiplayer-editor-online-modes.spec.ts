@@ -306,37 +306,68 @@ for (const [engineIndex, engine] of ENGINES.entries()) {
     // o mesmo aperto anda. O aperto começa com o personagem parado: quem ainda anda quando a vez
     // passa continua andando, porque a soltura fora da vez também é recusada (defeito do kernel
     // registrado em docs/qa/multiplayer/PASSO3-ONLINE-LOTE-B-20261225.md).
-    // A vez e a posição lidas juntas, no mesmo instante da tela.
-    const read = new Function(
-      `return { turn: window.mp.currentPlayer(), x: (${engine.heroX.toString()})() }`,
-    ) as () => { turn: number | null; x: number }
+    // A tela grava a vez e a posição a cada 50 ms, e o instante em que a seta foi apertada nela:
+    // a leitura fica na própria tela (o teste lê tudo de uma vez no fim), sem depender da demora
+    // de cada leitura no navegador.
+    const sampler = new Function(
+      'slot',
+      `const scope = window
+      scope.__amostras = []
+      scope.__apertou = null
+      addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight' && scope.__apertou === null) scope.__apertou = performance.now()
+      }, true)
+      const heroX = ${engine.heroX.toString()}
+      scope.__amostrador = setInterval(() => {
+        scope.__amostras.push({ t: performance.now(), turn: scope.mp.currentPlayer(), x: heroX() })
+      }, 50)`,
+    ) as (slot: number) => void
+    await online(a.page).locator('iframe[data-online-screen]').click()
+    await screenA.evaluate(sampler, slots[0])
     // O começo de uma vez da outra pessoa: a vez de quem abriu e, logo depois, a da outra.
     for (const slot of [slots[0], slots[1]])
-      await expect
-        .poll(() => currentPlayer(screenA), { timeout: 30_000, intervals: [30] })
-        .toBe(slot)
-    await online(a.page).locator('iframe[data-online-screen]').click()
+      await screenA.waitForFunction(
+        (expected) =>
+          (window as unknown as { mp: { currentPlayer(): number | null } }).mp.currentPlayer() ===
+          expected,
+        slot,
+        { timeout: 30_000, polling: 'raf' },
+      )
     await a.page.keyboard.down('ArrowRight')
-    const samples: { turn: number | null; x: number }[] = []
     try {
-      const until = Date.now() + 15_000
-      let ownSince: number | null = null
-      while (Date.now() < until) {
-        const sample = await screenA.evaluate(read)
-        samples.push(sample)
-        const turn = sample.turn
-        if (turn === slots[0]) ownSince ??= Date.now()
-        // Um segundo e meio da própria vez basta para ver o personagem andar.
-        if (ownSince !== null && Date.now() - ownSince > 1_500) break
-        await a.page.waitForTimeout(100)
-      }
+      // A vez volta para quem abriu e o aperto continua por um segundo e meio dela.
+      await screenA.waitForFunction(
+        (own) => {
+          const scope = window as unknown as {
+            __amostras: { t: number; turn: number | null }[]
+          }
+          const first = scope.__amostras.find((sample) => sample.turn === own)
+          const last = scope.__amostras.at(-1)
+          return Boolean(first && last && last.turn === own && last.t - first.t > 1_500)
+        },
+        slots[0],
+        { timeout: 30_000, polling: 500 },
+      )
     } finally {
       await a.page.keyboard.up('ArrowRight')
     }
-    const detail = JSON.stringify(samples)
+    const recorded = await screenA.evaluate(() => {
+      const scope = window as unknown as {
+        __amostras: { t: number; turn: number | null; x: number }[]
+        __apertou: number | null
+        __amostrador: ReturnType<typeof setInterval>
+      }
+      clearInterval(scope.__amostrador)
+      return { samples: scope.__amostras, pressed: scope.__apertou }
+    })
+    expect(recorded.pressed).not.toBeNull()
+    const pressed = recorded.pressed ?? 0
+    const samples = recorded.samples.filter((sample) => sample.t >= pressed)
+    const detail = JSON.stringify({ pressed, samples: samples.slice(0, 80) })
     const firstOwn = samples.findIndex((sample) => sample.turn === slots[0])
+    // Antes da própria vez: as amostras desde o aperto, todas na vez da outra pessoa, e o
+    // personagem no lugar.
     expect(firstOwn, detail).toBeGreaterThan(3)
-    // Antes da própria vez: todas as amostras na vez da outra pessoa, e o personagem no lugar.
     const waiting = samples.slice(0, firstOwn)
     expect(
       waiting.every((sample) => sample.turn === slots[1]),
