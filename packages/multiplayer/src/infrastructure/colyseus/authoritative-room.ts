@@ -1517,6 +1517,9 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       this.#stopLost?.()
       let released = false
       try {
+        // O checkpoint periódico em voo termina ANTES da soltura (com o `#ending`, nenhum outro
+        // nasce): depois dela, o registro dele seria recusado e o objeto ficaria órfão no R2.
+        await runtime.durability.settle()
         await this.#confirming
         // O estado "sem anfitrião" vai junto: a sala retomada lê o que o banco tem. Falha aqui não
         // impede soltar a posse (a retomada recomeça o prazo do zero, no pior caso).

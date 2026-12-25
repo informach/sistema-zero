@@ -20,7 +20,10 @@ export type RouteRefusal = {
   readonly reason: string
 }
 
-/** O socket vai para este processo (`self`) ou para o nó conferido no registro. */
+/**
+ * O socket vai ao nó conferido no registro (o IP privado do processo dono, também quando o dono é
+ * este processo) ou, só sem registro (uma réplica), a este processo (`self`).
+ */
 export type SocketRouteDecision =
   | { readonly ok: true; readonly route: 'self' | TrustedNodeRoute }
   | RouteRefusal
@@ -81,12 +84,18 @@ export class NodeRoutingService {
       room.leaseUntil <= this.deps.clock()
     )
       return refusal(503, 'SERVICE_UNAVAILABLE', 'room-moving')
-    if (input.binding === this.deps.self.binding()) {
-      return room.processId === this.deps.self.node
+    const ownBinding = input.binding === this.deps.self.binding()
+    if (ownBinding && room.processId !== this.deps.self.node)
+      return refusal(409, 'STALE_GENERATION', 'room-moved')
+    // Sem registro há uma réplica só: o upstream da borda é este processo.
+    if (!this.deps.registry)
+      return ownBinding
         ? { ok: true, route: 'self' }
-        : refusal(409, 'STALE_GENERATION', 'room-moved')
-    }
-    if (!this.deps.registry) return refusal(503, 'SERVICE_UNAVAILABLE', 'node-unknown')
+        : refusal(503, 'SERVICE_UNAVAILABLE', 'node-unknown')
+    // Com várias réplicas, `self` NÃO serve: a borda abriria o túnel pelo nome do serviço, que o
+    // Railway espalha entre as réplicas, e o socket cairia em outra (4503 na abertura). Na staging
+    // (25/12), depois do redeploy, nove sockets novos fecharam assim por até 41 s. O próprio dono
+    // responde com o endereço que anunciou no registro, como qualquer outro nó.
     let route: TrustedNodeRoute
     try {
       route = await this.deps.registry.resolve(input.binding)

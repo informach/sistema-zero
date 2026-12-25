@@ -105,27 +105,55 @@ function pngDaNave(): Uint8Array {
 }
 
 interface Processo {
+  /** De qual ensaio e qual papel (ex.: `python-pgzero · turn-based · computador 2`). */
+  rotulo: string
   filho: ChildProcess
   saida: string
   encerrado: boolean
+  /** Como terminou: o código de saída, ou o sinal que o matou (fora do Windows). */
+  codigo: number | null
+  sinal: NodeJS.Signals | null
   fim: Promise<number | null>
 }
 
-function iniciar(py: string, args: string[], cwd: string, env: Record<string, string>): Processo {
+/** Como o processo terminou, para a mensagem de erro (código, sinal, falha nativa do Windows). */
+function comoTerminou(processo: Processo): string {
+  if (processo.sinal) return `morto pelo sinal ${processo.sinal}`
+  const codigo = processo.codigo
+  if (codigo === null) return 'sem código de saída'
+  // Exceção nativa do Windows (ex.: 0xC0000005, acesso inválido à memória).
+  if (codigo >= 0xc0000000) return `código ${codigo} (0x${codigo.toString(16).toUpperCase()})`
+  return `código ${codigo}`
+}
+
+function iniciar(
+  rotulo: string,
+  py: string,
+  args: string[],
+  cwd: string,
+  env: Record<string, string>,
+): Processo {
   const filho = spawn(py, ['-X', 'utf8', ...args], {
     cwd,
-    env: { ...process.env, ...env, PYTHONUNBUFFERED: '1' },
+    // PYTHONFAULTHANDLER: uma falha nativa (biblioteca gráfica, wasmtime) escreve a pilha de cada
+    // thread antes de o processo morrer, em vez de sumir sem nenhuma linha.
+    env: { ...process.env, ...env, PYTHONUNBUFFERED: '1', PYTHONFAULTHANDLER: '1' },
     stdio: ['pipe', 'pipe', 'pipe'],
     // Um grupo próprio: encerrar leva junto o jogo que o jogar_em_rede.py abriu.
     detached: !windows,
   })
   const processo: Processo = {
+    rotulo,
     filho,
     saida: '',
     encerrado: false,
+    codigo: null,
+    sinal: null,
     // O relatório pode estar no último trecho de stdout quando o processo termina.
     fim: new Promise((ok) => {
-      filho.once('close', (codigo) => {
+      filho.once('close', (codigo, sinal) => {
+        processo.codigo = codigo
+        processo.sinal = sinal
         processo.encerrado = true
         ok(codigo)
       })
@@ -199,6 +227,134 @@ const visual: Record<string, string> = {
 const raylibSemJanela = process.argv.includes('--raylib-sem-janela')
 const semJanela: { motor: string; saida: string }[] = []
 
+/**
+ * Um ensaio (motor e modo), sempre numa função própria. No corpo do laço do módulo (código que
+ * roda uma vez), o JavaScriptCore do Bun 1.3.11 tratou as variáveis do bloco de cada volta como
+ * de um escopo só: a conferência de lotação de um ensaio leu o `clientes` (e até a função inteira)
+ * de um ensaio ANTERIOR, cujos computadores já tinham terminado a partida com código 0, e
+ * reprovou com "saiu antes do teste de lotação" (CI de 25/12/2026, com pid e rótulo de cada
+ * processo: o computador acusado era de outro ensaio). Numa função, cada chamada tem o seu
+ * escopo, e o JIT não pode supor um escopo único.
+ */
+async function ensaiar(motor: PythonMultiplayerEngineId, modo: Modo) {
+  const inicio = Date.now()
+  const pasta = join(trabalho, `${motor}-${modo}`)
+  console.log(`\n=== ${motor} · ${modo} ===`)
+  await montarEnsaio({ motor, modo, programa: programaDoEnsaio(motor, modo), destino: pasta })
+  if (motor === 'python-pgzero') {
+    mkdirSync(join(pasta, 'images'), { recursive: true })
+    writeFileSync(join(pasta, 'images', 'nave.png'), pngDaNave())
+  }
+  const py = ambiente(motor, pasta)
+  const env = motor === 'python-pgzero' || motor === 'python-pygame' ? visual : {}
+  const servidor = iniciar(
+    `${motor} · ${modo} · servidor`,
+    py,
+    ['servidor_da_sala.py', '--porta', '0', '--comecar-com', '4', '--anunciar'],
+    pasta,
+    env,
+  )
+  const clientes: Processo[] = []
+  try {
+    const endereco = await esperar(
+      () => /\{"sala": "([^"]+)"\}/.exec(servidor.saida)?.[1],
+      30_000,
+      `o endereço da sala\n${servidor.saida}`,
+    )
+    if (!/^(10\.|172\.(1[6-9]|2\d|3[01])\.|192\.168\.|127\.)/.test(endereco))
+      throw new Error(`A sala mostrou um endereço fora da rede de casa: ${endereco}`)
+    for (let i = 0; i < 4; i++)
+      clientes.push(
+        iniciar(
+          `${motor} · ${modo} · computador ${i + 1}`,
+          py,
+          ['jogar_em_rede.py', endereco],
+          pasta,
+          env,
+        ),
+      )
+    // No Windows a ordem em que o Python abre as janelas varia. Antes de tentar a quinta
+    // entrada, confira os quatro recibos desta partida, além do anúncio do servidor.
+    await esperar(
+      () => {
+        const vagas = clientes.map((cliente, indice) => {
+          if (cliente.encerrado)
+            throw new Error(
+              `O computador ${indice + 1} saiu antes do teste de lotação (${comoTerminou(cliente)}).\n` +
+                `Processo: ${cliente.rotulo}, pid ${cliente.filho.pid}; este ensaio: ${motor} · ${modo}, ` +
+                `computadores ${clientes.map((c) => c.filho.pid).join(', ')}.\n` +
+                `Saída dele:\n${cliente.saida}\nServidor (${servidor.rotulo}):\n${servidor.saida}`,
+            )
+          return /entrou na sala como jogador ([1-4])\./.exec(cliente.saida)?.[1]
+        })
+        return (
+          vagas.sort().join() === '1,2,3,4' &&
+          servidor.saida.includes('Rodada 1 começou com 4 jogadores')
+        )
+      },
+      60_000,
+      'as quatro vagas confirmadas pelos computadores e pelo servidor',
+    )
+    const quinto = iniciar(
+      `${motor} · ${modo} · quinto`,
+      py,
+      ['jogar_em_rede.py', endereco],
+      pasta,
+      env,
+    )
+    const codigoDoQuinto = await comPrazo(quinto, 30_000, 'o quinto computador')
+    if (codigoDoQuinto !== 2 || !quinto.saida.includes('A sala já tem quatro pessoas'))
+      throw new Error(`O quinto não recebeu a recusa clara (${codigoDoQuinto}):\n${quinto.saida}`)
+    const relatorios = []
+    for (const [indice, cliente] of clientes.entries()) {
+      const codigo = await comPrazo(cliente, 120_000, `o computador ${indice + 1}`)
+      const linha = /RELATORIO (\{.*\})/.exec(cliente.saida)?.[1]
+      if (codigo !== 0 || !linha)
+        throw new Error(`O computador ${indice + 1} terminou com ${codigo}:\n${cliente.saida}`)
+      const relatorio = JSON.parse(linha) as {
+        ok: boolean
+        vaga: number
+        comecou: number
+        movidos: number[]
+        vezes: number[]
+        contador: number | null
+      }
+      if (!relatorio.ok || relatorio.comecou !== 1 || relatorio.movidos.join() !== '1,2,3,4')
+        throw new Error(
+          `O computador ${indice + 1} não viu a partida inteira: ${linha}\n${cliente.saida}`,
+        )
+      if (modo === 'turn-based' && relatorio.vezes.join() !== '1,2,3,4')
+        throw new Error(`A vez não passou pelos quatro: ${linha}`)
+      relatorios.push(relatorio)
+    }
+    const vagas = relatorios.map((r) => r.vaga).sort()
+    if (vagas.join() !== '1,2,3,4') throw new Error(`Vagas repetidas: ${vagas.join()}`)
+    servidor.filho.stdin!.write('s\n')
+    const codigoDoServidor = await comPrazo(servidor, 20_000, 'o servidor')
+    if (codigoDoServidor !== 0)
+      throw new Error(`O servidor terminou com ${codigoDoServidor}:\n${servidor.saida}`)
+    resultados.push({
+      motor,
+      modo,
+      relatorios,
+      quinto: quinto.saida.trim().split('\n').at(-1) ?? '',
+      segundos: Math.round((Date.now() - inicio) / 1000),
+    })
+    console.log(`ok em ${Math.round((Date.now() - inicio) / 1000)} s`)
+  } catch (erro) {
+    for (const cliente of clientes) encerrar(cliente)
+    encerrar(servidor)
+    console.error(`Servidor:\n${servidor.saida}`)
+    for (const [indice, cliente] of clientes.entries())
+      console.error(
+        `Computador ${indice + 1} (${cliente.rotulo}, pid ${cliente.filho.pid}):\n${cliente.saida}`,
+      )
+    // Os outros ensaios continuam: o relatório mostra todos e o fim reprova.
+    console.error(erro)
+    falhas.push({ motor, modo, erro: String(erro).slice(0, 2000) })
+  }
+}
+
 for (const motor of motores) {
   if (raylibSemJanela && (motor === 'python-raylib-2d' || motor === 'python-raylib-3d')) {
     console.log(`\n=== ${motor} · sem janela ===`)
@@ -234,102 +390,7 @@ for (const motor of motores) {
     }
     continue
   }
-  for (const modo of modos) {
-    const inicio = Date.now()
-    const pasta = join(trabalho, `${motor}-${modo}`)
-    console.log(`\n=== ${motor} · ${modo} ===`)
-    await montarEnsaio({ motor, modo, programa: programaDoEnsaio(motor, modo), destino: pasta })
-    if (motor === 'python-pgzero') {
-      mkdirSync(join(pasta, 'images'), { recursive: true })
-      writeFileSync(join(pasta, 'images', 'nave.png'), pngDaNave())
-    }
-    const py = ambiente(motor, pasta)
-    const env = motor === 'python-pgzero' || motor === 'python-pygame' ? visual : {}
-    const servidor = iniciar(
-      py,
-      ['servidor_da_sala.py', '--porta', '0', '--comecar-com', '4', '--anunciar'],
-      pasta,
-      env,
-    )
-    const clientes: Processo[] = []
-    try {
-      const endereco = await esperar(
-        () => /\{"sala": "([^"]+)"\}/.exec(servidor.saida)?.[1],
-        30_000,
-        `o endereço da sala\n${servidor.saida}`,
-      )
-      if (!/^(10\.|172\.(1[6-9]|2\d|3[01])\.|192\.168\.|127\.)/.test(endereco))
-        throw new Error(`A sala mostrou um endereço fora da rede de casa: ${endereco}`)
-      for (let i = 0; i < 4; i++)
-        clientes.push(iniciar(py, ['jogar_em_rede.py', endereco], pasta, env))
-      // No Windows a ordem em que o Python abre as janelas varia. Antes de tentar a quinta
-      // entrada, confira os quatro recibos desta partida, além do anúncio do servidor.
-      await esperar(
-        () => {
-          const vagas = clientes.map((cliente) => {
-            if (cliente.encerrado)
-              throw new Error('Um dos quatro computadores saiu antes do teste de lotação.')
-            return /entrou na sala como jogador ([1-4])\./.exec(cliente.saida)?.[1]
-          })
-          return (
-            vagas.sort().join() === '1,2,3,4' &&
-            servidor.saida.includes('Rodada 1 começou com 4 jogadores')
-          )
-        },
-        60_000,
-        'as quatro vagas confirmadas pelos computadores e pelo servidor',
-      )
-      const quinto = iniciar(py, ['jogar_em_rede.py', endereco], pasta, env)
-      const codigoDoQuinto = await comPrazo(quinto, 30_000, 'o quinto computador')
-      if (codigoDoQuinto !== 2 || !quinto.saida.includes('A sala já tem quatro pessoas'))
-        throw new Error(`O quinto não recebeu a recusa clara (${codigoDoQuinto}):\n${quinto.saida}`)
-      const relatorios = []
-      for (const [indice, cliente] of clientes.entries()) {
-        const codigo = await comPrazo(cliente, 120_000, `o computador ${indice + 1}`)
-        const linha = /RELATORIO (\{.*\})/.exec(cliente.saida)?.[1]
-        if (codigo !== 0 || !linha)
-          throw new Error(`O computador ${indice + 1} terminou com ${codigo}:\n${cliente.saida}`)
-        const relatorio = JSON.parse(linha) as {
-          ok: boolean
-          vaga: number
-          comecou: number
-          movidos: number[]
-          vezes: number[]
-          contador: number | null
-        }
-        if (!relatorio.ok || relatorio.comecou !== 1 || relatorio.movidos.join() !== '1,2,3,4')
-          throw new Error(
-            `O computador ${indice + 1} não viu a partida inteira: ${linha}\n${cliente.saida}`,
-          )
-        if (modo === 'turn-based' && relatorio.vezes.join() !== '1,2,3,4')
-          throw new Error(`A vez não passou pelos quatro: ${linha}`)
-        relatorios.push(relatorio)
-      }
-      const vagas = relatorios.map((r) => r.vaga).sort()
-      if (vagas.join() !== '1,2,3,4') throw new Error(`Vagas repetidas: ${vagas.join()}`)
-      servidor.filho.stdin!.write('s\n')
-      const codigoDoServidor = await comPrazo(servidor, 20_000, 'o servidor')
-      if (codigoDoServidor !== 0)
-        throw new Error(`O servidor terminou com ${codigoDoServidor}:\n${servidor.saida}`)
-      resultados.push({
-        motor,
-        modo,
-        relatorios,
-        quinto: quinto.saida.trim().split('\n').at(-1) ?? '',
-        segundos: Math.round((Date.now() - inicio) / 1000),
-      })
-      console.log(`ok em ${Math.round((Date.now() - inicio) / 1000)} s`)
-    } catch (erro) {
-      for (const cliente of clientes) encerrar(cliente)
-      encerrar(servidor)
-      console.error(`Servidor:\n${servidor.saida}`)
-      for (const [indice, cliente] of clientes.entries())
-        console.error(`Computador ${indice + 1}:\n${cliente.saida}`)
-      // Os outros ensaios continuam: o relatório mostra todos e o fim reprova.
-      console.error(erro)
-      falhas.push({ motor, modo, erro: String(erro).slice(0, 2000) })
-    }
-  }
+  for (const modo of modos) await ensaiar(motor, modo)
 }
 
 const saida = argumento('relatorio')
