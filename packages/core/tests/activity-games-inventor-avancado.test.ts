@@ -8,6 +8,7 @@ import {
 import { inventorAdvancedCatalogue as catalogue } from '../src/activity-games/catalog-inventor'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
 import { inventorAdvancedGames, inventorTitle } from '../src/activity-games/inventor-financas'
+import { PARTE_CERTA } from '../src/activity-games/planejamento'
 import {
   ActivityInteractionDefinitionSchema,
   toLearnerActivityInteraction,
@@ -109,7 +110,7 @@ test('Inventor · Avançado · 138 rodadas, alternativas válidas e revisão da 
               ...start,
               play: { ...play, reason, proving: reason >= 0 },
             })
-          expect(submit(-1).marks).toEqual(['justificar'])
+          expect(submit(-1).marks).toEqual(['justificar', PARTE_CERTA])
           expect(submit((solution.reason + 1) % 3).marks).toEqual(['justificativa'])
         } else
           expect(() =>

@@ -234,6 +234,8 @@ export function mountFinance(element, host) {
     )
   }
   const investigating = host.tier === 'inventor-intermediario'
+  // Jogos do Inventor básico em que a estrela 2 muda um número do mesmo caso.
+  const MUDA_NUMERO = [1, 4, 6, 8, 9, 10, 42]
   const advancedInventor = host.tier === 'inventor-avancado'
   const research = investigating || advancedInventor
   const inventor = research || host.tier === 'inventor'
@@ -797,7 +799,7 @@ export function mountFinance(element, host) {
         c = '<div class="first">Pix de Lia para Leo · ' + cash(x) + '</div>'
         break
       case 'ledger':
-        h = `<div class="receipts">${v.arr.map(([val, name, img], i) => btn('flip:' + i, pic(img) + '<span>' + name + '<strong>' + (val < 0 ? '−' : '+') + ' R$ ' + Math.abs(val) + '</strong></span>' + (S[i] ? ico('CircleCheck') : ico('Plus')), bg(S[i]), pr(S[i]))).join('')}</div>`
+        h = `<div class="receipts">${v.arr.map(([val, name, img], i) => btn('flip:' + i, pic(img) + '<span>' + name + '<strong>' + (val < 0 ? '−' : '+') + ' R$ ' + Math.abs(val).toLocaleString('pt-BR') + '</strong></span>' + (S[i] ? ico('CircleCheck') : ico('Plus')), bg(S[i]), pr(S[i]))).join('')}</div>`
         break
       case 'shop':
         h = `<div class="duo">${v.offers.map(([u, p, f], i) => `<div class="boxy ${z === i ? 'chosen' : ''}"><strong>Loja ${i ? 'B' : 'A'}</strong>${tokens(u, v.fruit)}<b>${u} por R$ ${p}</b><small>${cash(p / u)} por unidade</small><small>Entrega · R$ ${f}</small>${steps(i, S[i], 'pacotes de ' + (i ? 'B' : 'A'), 0, 7, S[i] + ' pac.')}<b>${u * S[i]} un. · R$ ${v.cost(i, S[i])}</b>${set(2, i, z === i ? '✓ Minha loja' : 'Escolher ' + (i ? 'B' : 'A'))}</div>`).join('')}</div>`
@@ -845,12 +847,12 @@ export function mountFinance(element, host) {
       case 'result':
         h = `<div class="duo">${[v.low, v.high].map((p, i) => btn('see:' + (1 << i), pic(i ? 'plant' : 'graph') + '<strong>Final ' + (i ? 'B' : 'A') + '</strong><span>' + (x & (1 << i) ? 'Venda · ' + cash(p) : 'Ver preço') + '</span>', 'boxy ' + (x & (1 << i) ? 'chosen' : ''))).join('')}</div>${steps(1, y, 'resultado', -12, 12, y === 0 ? 'R$ 0' : (y > 0 ? 'Ganho ' : 'Perda ') + cash(Math.abs(y)))}`
         c =
-          '<div class="first">Distribuição · ' +
+          '<div class="first">Dividendo · ' +
           cash(v.div) +
           '<br>Custos · ' +
           cash(v.fee) +
           '</div>' +
-          (x === 3 ? '<small>Venda − compra + distribuição − custos</small>' : '')
+          (x === 3 ? '<small>Venda + dividendo − compra − custos</small>' : '')
         break
       case 'power':
         h = panel(
@@ -1009,8 +1011,8 @@ export function mountFinance(element, host) {
            .map((v, i) => btn('why:' + i, reais(v), bg(reason === i), pr(reason === i)))
            .join('')}</div>`
        : wonNow
-         ? `<h2>${Object.keys(book.done).length === games.length * 3 ? 'Mapa completo · ' + games.length * 3 + ' estrelas!' : count(n) === 3 ? 'Atividade completa!' : 'Você conseguiu!'}</h2>${segunda() && !advanced ? '<div>' + reais(m.success) + '</div>' : ''}<div>${reais(m.why || '')}</div>${prediction(true) || (m.evidence || ['link', 'trade', 'race'].includes(m.kind) || (r === 2 && m.kind !== 'pay') ? '' : extra)}${btn('map', ico('Map') + ' Voltar ao mapa', 'example')}`
-         : `<h2>${m.goal}</h2>${extra}${m.forecast && !record && !msg ? btn('words', ico('BookOpen') + (logbook().guess ? ' Rever previsão' : ' Fazer previsão'), 'example predict') : inventor && r === 1 && !record && !msg && !historyList.length && !logbook().text && !logbook().tests.length && S.join() === m.init.join() ? '<small class="predict">O que vai mudar? Se quiser, anote sua previsão no caderno.</small>' : ''}${record && (!inventor || (record !== snapshot() && !['ledger', 'pair', 'inspect'].includes(m.kind))) && m.kind !== 'review' && m.kind !== 'link' ? '<small class="previous">Última tentativa · ' + record + '</small>' : ''}`
+         ? `<h2>${Object.keys(book.done).length === games.length * 3 ? 'Mapa completo · ' + games.length * 3 + ' estrelas!' : count(n) === 3 ? 'Atividade completa!' : 'Você conseguiu!'}</h2>${segunda() && !inventor ? '<div>' + reais(m.success) + '</div>' : ''}<div>${reais(m.why || '')}</div>${prediction(true) || (m.evidence || ['link', 'trade', 'race'].includes(m.kind) || (r === 2 && m.kind !== 'pay') ? '' : extra)}${btn('map', ico('Map') + ' Voltar ao mapa', 'example')}`
+         : `<h2>${m.goal}</h2>${extra}${m.forecast && !record && !msg ? btn('words', ico('BookOpen') + (logbook().guess ? ' Rever previsão' : ' Fazer previsão'), 'example predict') : inventor && r === 1 && !record && !msg && !historyList.length && !logbook().text && !logbook().tests.length && S.join() === m.init.join() ? '<small class="predict">' + (host.tier !== 'inventor' || MUDA_NUMERO.includes(n) ? 'O que vai mudar? Se quiser, anote sua previsão no caderno.' : 'Qual é o seu palpite? Se quiser, anote no caderno.') + '</small>' : ''}${record && (!inventor || (record !== snapshot() && !['ledger', 'pair', 'inspect'].includes(m.kind))) && m.kind !== 'review' && m.kind !== 'link' ? '<small class="previous">Última tentativa · ' + record + '</small>' : ''}`
 }</div></div></article>
  <div class="bottom">${demo ? btn('endDemo', 'Minha vez ' + ico('ArrowRight'), 'primary', 'id="check"') : (intermediate ? btn('words', ico('BookOpen') + (inventor ? '<span class="labText">Caderno</span>' : ''), '', title(inventor ? 'Caderno de investigação' : 'Caderno de palavras') + ' id="notebook"') : '') + btn('hint', ico('Lightbulb'), '', title('Dica') + ' id="bulb"') + btn('restart', ico('RotateCcw'), '', title('Recomeçar') + ' id="retry"') + (!wonNow ? btn('undo', ico('Undo2'), '', title(isWhy ? 'Rever montagem' : 'Desfazer') + (historyList.length || isWhy ? '' : ' disabled')) : '') + btn(wonNow ? 'next' : 'check', wonNow ? nextLabel() + ' ' + ico('ArrowRight') : ico('Check') + ' Conferir', 'primary ' + (wonNow ? 'passed' : ''), 'id="check"')}</div>`
     if (m.kind === 'lab') {
@@ -1077,8 +1079,11 @@ export function mountFinance(element, host) {
     }
     if (!demo && !wonNow && investigating && [42, 43].includes(n)) {
       const place = $('play').querySelector('.side h2')
+      // Na segunda pergunta não há título ao lado: o botão fica junto do que a criança montou.
       const dest =
-        phase === 'work' && r !== 2 ? $('play').querySelector('.instrument .meterTitle') : place
+        phase === 'work' && r !== 2
+          ? $('play').querySelector('.instrument .meterTitle')
+          : place || $('work')
       dest.insertAdjacentHTML(
         dest === place ? 'afterend' : 'beforeend',
         btn('table', 'Mês a mês', 'example monthKey', title('Conferir valores mês a mês')),

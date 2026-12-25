@@ -303,7 +303,7 @@ export function readData(m, s) {
       ]
     case 'result':
       return [
-        'Distribuição de ' + M(v.div) + '. Custos de ' + M(v.fee) + '.',
+        'Dividendo de ' + M(v.div) + '. Custos de ' + M(v.fee) + '.',
         ...(s[0] & 1 ? ['Venda no final A por ' + M(v.low) + '.'] : []),
         ...(s[0] & 2 ? ['Venda no final B por ' + M(v.high) + '.'] : []),
       ]
@@ -590,7 +590,7 @@ export function intermediateBoard({
       break
 
     case 'ledger':
-      h = `<div class="receipts">${v.arr.map(([val, name, img], i) => btn('flip:' + i, pic(img) + '<span>' + name + '<strong>' + (val < 0 ? '−' : '+') + ' R$ ' + Math.abs(val) + '</strong></span>' + (S[i] ? ico('CircleCheck') : ico('Plus')), bg(S[i]), pr(S[i]))).join('')}</div>`
+      h = `<div class="receipts">${v.arr.map(([val, name, img], i) => btn('flip:' + i, pic(img) + '<span>' + name + '<strong>' + (val < 0 ? '−' : '+') + ' R$ ' + Math.abs(val).toLocaleString('pt-BR') + '</strong></span>' + (S[i] ? ico('CircleCheck') : ico('Plus')), bg(S[i]), pr(S[i]))).join('')}</div>`
       break
     case 'shop':
       h = `<div class="duo">${v.offers
@@ -645,12 +645,12 @@ export function intermediateBoard({
     case 'result':
       h = `<div class="duo">${[v.low, v.high].map((p, i) => btn('see:' + (1 << i), pic(i ? 'plant' : 'graph') + '<strong>Final ' + (i ? 'B' : 'A') + '</strong><span>' + (x & (1 << i) ? 'Venda · ' + cash(p) : 'Ver preço') + '</span>', 'boxy ' + (x & (1 << i) ? 'chosen' : ''))).join('')}</div>${steps(1, y, 'resultado', -12, 12, y === 0 ? 'R$ 0' : (y > 0 ? 'Ganho ' : 'Perda ') + cash(Math.abs(y)))}`
       c =
-        '<div class="first">Distribuição · ' +
+        '<div class="first">Dividendo · ' +
         cash(v.div) +
         '<br>Custos · ' +
         cash(v.fee) +
         '</div>' +
-        (x === 3 ? '<small>Venda − compra + distribuição − custos</small>' : '')
+        (x === 3 ? '<small>Venda + dividendo − compra − custos</small>' : '')
       break
   }
   if (m.kind === 'link' && phase !== 'work')

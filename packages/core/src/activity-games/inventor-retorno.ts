@@ -1,3 +1,4 @@
+import { reverFicha } from './construtor-retorno'
 import {
   type InventorConfig,
   type InventorPlay,
@@ -24,7 +25,8 @@ export function orientarInventor(c: InventorConfig, p: InventorPlay, s: Inventor
       return total(v) === 2
         ? 'Reveja a frase destacada. ' + h
         : 'Marque duas frases. Para remover uma, toque nela de novo.'
-    if (kind === 'link' && !v.includes(-1)) return 'Confira o bilhete ' + (i + 1) + '. ' + h
+    if (kind === 'link' && !v.includes(-1))
+      return reverFicha(i + 1, 'rows' in scene ? scene.rows?.[v[i] ?? -1] : undefined, h)
     if (kind === 'lab') {
       const second = c.round === 2
       switch (c.game) {
@@ -41,12 +43,12 @@ export function orientarInventor(c: InventorConfig, p: InventorPlay, s: Inventor
           return !x
             ? 'Ainda falta o kit.'
             : second && !y && x === 1
-              ? 'Releia o pedido: do que Lu precisa agora?'
+              ? 'Releia o pedido: do que Debinha precisa agora?'
               : second && x === 1
-                ? 'O pedido tem as peças, mas passou do dinheiro de Lu. Compare o preço de cada oferta.'
+                ? 'O pedido tem as peças, mas passou do dinheiro de Debinha. Compare o preço de cada oferta.'
                 : second
-                  ? 'Conte os estojos do pedido. Quantos Lu precisa?'
-                  : 'Releia o caso: Lu já tem alguma peça? Confira se o pedido paga por algo que ela não precisa.'
+                  ? 'Conte os estojos do pedido. De quantos Debinha precisa?'
+                  : 'Releia o caso: Debinha já tem alguma peça? Confira se o pedido paga por algo que ela não precisa.'
         case 5: {
           const need = c.round
           return x + 2 * y < need
@@ -170,7 +172,7 @@ export function orientarInventor(c: InventorConfig, p: InventorPlay, s: Inventor
         return x !== 3
           ? 'Falta abrir um preço.'
           : 'div' in scene.visual && y === b - (scene.visual.div ?? 0)
-            ? 'Você considerou só a venda. Inclua a distribuição.'
+            ? 'Você considerou só a venda. Inclua o dividendo.'
             : 'Compare o total recebido em A com o valor de compra.'
       case 'review':
         if (total(v) === 2) return 'Reveja a frase destacada. ' + h
@@ -201,8 +203,7 @@ export function orientarInventor(c: InventorConfig, p: InventorPlay, s: Inventor
       const empty = v.indexOf(-1)
       if (empty >= 0)
         return 'Falta o bilhete ' + (empty + 1) + '. Toque na ficha e depois no bilhete.'
-      const row = 'rows' in scene ? scene.rows?.[v[i] ?? -1] : undefined
-      return row ? 'Reveja o bilhete ' + (i + 1) + '. ' + row[1] + '. ' + row[2] + '.' : h
+      return reverFicha(i + 1, 'rows' in scene ? scene.rows?.[v[i] ?? -1] : undefined, h)
     }
     case 'review':
       return total(v) === 2
@@ -260,21 +261,27 @@ export function orientarInventor(c: InventorConfig, p: InventorPlay, s: Inventor
       const div = scene.visual.div ?? 0,
         fee = Number(scene.visual.fee ?? 0)
       if (div && (y === b - div || y === b - div + fee))
-        return 'Você somou o dinheiro que a ação distribuiu? Ele também entrou no bolso.'
+        return 'Você somou o dividendo? Ele também entrou no bolso.'
       if (fee && (y === b + fee || y === b - fee)) return 'Tire os custos uma vez só.'
       if (y === -b) return 'Confira o sinal. Com mais, a ação deu ganho. Com menos, deu perda.'
       return (
         (y < b ? 'O resultado é maior que esse. ' : 'O resultado é menor que esse. ') +
-        'Junte a venda e a distribuição. Depois tire a compra' +
+        'Junte a venda e o dividendo. Depois tire a compra' +
         (fee ? ' e os custos.' : '.')
       )
     }
     case 'rent':
-      return total(v.slice(0, 3)) === 2
-        ? 'Compare a renda atual com os R$ 30 iniciais.'
-        : 'Mantenha duas salas ocupadas e uma vazia.'
+      return total(v.slice(0, 3)) !== 2
+        ? 'Mantenha duas salas ocupadas e uma vazia.'
+        : (v[3] ?? -1) < 0
+          ? 'As salas estão certas. Falta marcar o que aconteceu com o aluguel.'
+          : 'Compare a renda atual com os R$ 30 iniciais.'
     case 'race':
-      return x < a ? 'Avance até o terceiro mês.' : 'Volte ao mês 2 e confira o saldo composto.'
+      return x < a
+        ? 'Avance até o terceiro mês.'
+        : y < 0
+          ? 'O mês está certo. Falta marcar a base dos juros compostos.'
+          : 'Volte ao mês 2 e confira o saldo composto.'
     case 'time':
       return c.round === 2 && x
         ? 'Confira o dia em que cada plano marcado libera e compare com a data de uso.'

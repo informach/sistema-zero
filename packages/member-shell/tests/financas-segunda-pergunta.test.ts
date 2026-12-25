@@ -1,7 +1,8 @@
 // A segunda pergunta das finanças do Arquiteto, do Visionário e do Realizador mostra o caso inteiro: o
 // enunciado, o que a pessoa decidiu e o resultado. Até 24/12/2026 o cartão trazia só a evidência, e em 13
 // rodadas a conta pedia números que já tinham saído da tela. Também confere o imposto do jogo 46 do avançado:
-// 20% do ganho em 6 e em 9 meses.
+// 20% do ganho em 6 e em 9 meses. Desde 25/12/2026, a pergunta mora no balão do alto, com a parte feita acima
+// dela, e o recado vem embaixo.
 import { afterAll, beforeAll, expect, test } from 'bun:test'
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
 import {
@@ -15,6 +16,18 @@ import {
   visionarioGames,
   visionarioIntermediateGames,
 } from '@sistemazero/core/activity-games/arquiteto-financas'
+import {
+  advancedCatalogue,
+  constructorCatalogue,
+  intermediateCatalogue,
+} from '@sistemazero/core/activity-games/catalog-construtor'
+import {
+  inventorAdvancedCatalogue,
+  inventorCatalogue,
+  inventorIntermediateCatalogue,
+} from '@sistemazero/core/activity-games/catalog-inventor'
+import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
+import { PARTE_CERTA } from '@sistemazero/core/activity-games/planejamento'
 import { escalaDoLaboratorioDoRealizador } from '@sistemazero/core/activity-games/realizador-laboratorios'
 import { escalaDoLaboratorio } from '@sistemazero/core/activity-games/visionario-laboratorios'
 import arquitetoAvancado from '../../core/src/activity-games/arquiteto-avancado-gabarito.json'
@@ -93,10 +106,15 @@ for (const [tier, jogos, gabarito] of FAIXAS)
       })
       const root = element.shadowRoot
       const mesa = liso(root?.querySelector('#work')?.textContent)
-      const lado = liso(root?.querySelector('.side')?.textContent)
+      const balao = liso(root?.querySelector('#speech')?.textContent)
+      const grupo = root?.querySelector('.side .choices')
       const id = `${g + 1}.2`
       if (!mesa.includes(liso(m.q))) falhas.push(`${id}: sem o enunciado`)
-      if (!lado.includes(liso(m.ask))) falhas.push(`${id}: sem a segunda pergunta`)
+      if (!balao.startsWith('✓ Você ')) falhas.push(`${id}: sem a parte feita`)
+      if (!balao.includes(liso(m.ask))) falhas.push(`${id}: sem a segunda pergunta no balão`)
+      if (liso(grupo?.getAttribute('aria-label')) !== liso(m.ask))
+        falhas.push(`${id}: as respostas estão sem o nome da pergunta`)
+      if (root?.querySelector('.side h2')) falhas.push(`${id}: a pergunta aparece duas vezes`)
       if (m.kind === 'pair') {
         const fichas = m.visual.cards as string[][]
         for (const [i, linha] of (m.visual.rows as string[]).entries()) {
@@ -138,3 +156,45 @@ test('Avançado 46 · o imposto é de 20% do ganho em 6 e em 9 meses, nas três 
       expect(tela).toContain('20% do ganho')
     }
 })
+
+for (const [nome, catalogo, rodada] of [
+  ['Construtor básico', constructorCatalogue, 3],
+  ['Construtor intermediário', intermediateCatalogue, 3],
+  ['Construtor avançado', advancedCatalogue, 3],
+  ['Inventor básico', inventorCatalogue, 3],
+  ['Inventor intermediário', inventorIntermediateCatalogue, 3],
+  ['Inventor avançado', inventorAdvancedCatalogue, 2],
+] as const)
+  test(`${nome} · acertar só a primeira pergunta não conta como erro da criança`, () => {
+    // O members não guarda como resposta entregue o envio com PARTE_CERTA. Errar a segunda pergunta conta.
+    const falhas: string[] = []
+    let conferidas = 0
+    for (const jogo of catalogo) {
+      const round = jogo.rounds[rodada - 1]
+      if (!round || round.solution.reason < 0) continue
+      const { config, solution } = round
+      conferidas++
+      for (const [i, values] of solution.accepted.entries()) {
+        // O jogo 1.3 do básico pede dois pagamentos diferentes: o primeiro já está feito.
+        const outro =
+          nome === 'Construtor básico' && jogo.number === 1
+            ? { first: solution.accepted[i ? 0 : 1] }
+            : {}
+        const enviar = (reason: number) =>
+          evaluateFaiscaGame(config, solution, {
+            kind: 'faisca_game',
+            play: { mechanic: config.mechanic, values, reason, proving: reason >= 0, ...outro },
+          } as never)
+        const primeira = enviar(-1)
+        const id = `${jogo.number}.${rodada}`
+        if (primeira.result !== 'not_yet' || !primeira.marks?.includes(PARTE_CERTA))
+          falhas.push(`${id}: a primeira certa ficou sem a marca`)
+        const errada = enviar((solution.reason + 1) % 3)
+        if (errada.result !== 'not_yet' || errada.marks?.includes(PARTE_CERTA))
+          falhas.push(`${id}: a segunda errada levou a marca`)
+        if (enviar(solution.reason).result !== 'passed') falhas.push(`${id}: a certa não passou`)
+      }
+    }
+    expect(falhas).toEqual([])
+    expect(conferidas).toBe(catalogo.length)
+  })

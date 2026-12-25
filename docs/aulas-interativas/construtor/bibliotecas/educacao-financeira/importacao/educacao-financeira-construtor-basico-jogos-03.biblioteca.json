@@ -392,7 +392,7 @@
                       "accepted": [[5]],
                       "reason": 0,
                       "explanation": "Lia enviou R$ 5. Juntos, os dois ainda têm R$ 22.",
-                      "lesson": "Saldo é o valor na conta. Pix é o meio de transferir."
+                      "lesson": "A conta guarda o dinheiro. O Pix transfere."
                     }
                   }
                 },
@@ -488,7 +488,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Prepare a mochila de acordo com o dia.",
+        "startingInstructions": "Vai chover no caminho da escola. O que não pode faltar na mochila?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -531,7 +531,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Prepare a mochila de acordo com o dia.",
+                    "prompt": "Vai chover no caminho da escola. O que não pode faltar na mochila?",
                     "hints": [
                       "O que é necessário muda com a situação. Primeiro resolva o que impede a atividade."
                     ],
@@ -541,8 +541,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "O que é necessário muda com a situação. Primeiro resolva o que impede a atividade.",
-                      "lesson": "Protege da chuva."
+                      "explanation": "Isso! Com chuva no caminho, o guarda-chuva vem primeiro.",
+                      "lesson": "O que é necessário muda com o dia."
                     }
                   }
                 },
@@ -564,7 +564,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Prepare a mochila de acordo com o dia.",
+                    "prompt": "Hoje tem jogo no recreio, e você cuida do placar. O que levar?",
                     "hints": [
                       "O que é necessário muda com a situação. Primeiro resolva o que impede a atividade."
                     ],
@@ -574,8 +574,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 1]],
                       "reason": -1,
-                      "explanation": "O que é necessário muda com a situação. Primeiro resolva o que impede a atividade.",
-                      "lesson": "É usada no jogo."
+                      "explanation": "Isso! A bola é para o jogo. O lápis é para anotar os pontos.",
+                      "lesson": "Hoje ninguém falou em chuva. O guarda-chuva pode esperar."
                     }
                   }
                 },
@@ -608,7 +608,7 @@
                       "accepted": [[1, 0, 0, 1], [1, 1, 0, 0]],
                       "reason": 2,
                       "explanation": "A fruta e o pão eram opções válidas. Com a fruta sobra R$ 1. Com o pão você usa os R$ 8.",
-                      "lesson": "A propaganda tenta influenciar. A prioridade depende do que você precisa resolver agora."
+                      "lesson": "O anúncio quer vender. Quem decide o que é urgente é você."
                     }
                   }
                 },
@@ -704,7 +704,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "O caixa começou zerado hoje. Registre só os movimentos de hoje.",
+        "startingInstructions": "O caixa começou o dia zerado. A turma vendeu sucos e comprou copos. Quanto há agora?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -747,7 +747,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O caixa começou zerado hoje. Registre só os movimentos de hoje.",
+                    "prompt": "O caixa começou o dia zerado. A turma vendeu sucos e comprou copos. Quanto há agora?",
                     "hints": [
                       "Venda é entrada. Compra é saída. Leia qual período e quais valores a pergunta pede."
                     ],
@@ -780,7 +780,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O caixa começou zerado hoje. Registre só os movimentos de hoje.",
+                    "prompt": "O caixa começou o dia zerado. Hoje a turma também comprou frutas. Quanto há agora?",
                     "hints": [
                       "Venda é entrada. Compra é saída. Leia qual período e quais valores a pergunta pede."
                     ],
@@ -813,7 +813,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O caixa começou zerado hoje. Registre só os movimentos de hoje.",
+                    "prompt": "O caixa começou o dia zerado. Um dos recibos é de ontem. Quanto o caixa fez só hoje?",
                     "hints": [
                       "Venda é entrada. Compra é saída. Leia qual período e quais valores a pergunta pede."
                     ],
@@ -824,7 +824,7 @@
                       "accepted": [[1, 1, 1, 0]],
                       "reason": 1,
                       "explanation": "O caixa terminou o dia com R$ 11.",
-                      "lesson": "Uma despesa a mais reduz o saldo do mesmo período."
+                      "lesson": "R$ 11 − R$ 2 = R$ 9. Um gasto a mais diminui o saldo."
                     }
                   }
                 },
@@ -1040,7 +1040,7 @@
                       "accepted": [[2, 3, 1]],
                       "reason": 0,
                       "explanation": "Na A, R$ 20. Na B, R$ 18. A economia é de R$ 2.",
-                      "lesson": "Divida o preço de cada pacote pelo número de sucos."
+                      "lesson": "6 ÷ 2 = 3 e 9 ÷ 3 = 3. Na loja A, a entrega aumentou o total."
                     }
                   }
                 },
@@ -1254,7 +1254,7 @@
                       "accepted": [[4]],
                       "reason": 2,
                       "explanation": "Na semana 4 já dá para comprar. Sobra R$ 3.",
-                      "lesson": "O dinheiro que você acrescenta é um aporte. Rendimento é o que a aplicação gera."
+                      "lesson": "O dinheiro que você põe é um aporte. Rendimento é o que a aplicação paga a mais."
                     }
                   }
                 },
@@ -1470,7 +1470,7 @@
                       "accepted": [[0, 0, 0, 1], [0, 0, 1, 0], [0, 1, 0, 0], [1, 0, 0, 0]],
                       "reason": 1,
                       "explanation": "R$ 4 de R$ 16 correspondem a 25%.",
-                      "lesson": "Dividir em quatro partes iguais ajuda a ver que 25 de cada 100 equivalem a 0,25."
+                      "lesson": "25 de cada 100 é o mesmo que 1 de cada 4."
                     }
                   }
                 },
@@ -1686,7 +1686,7 @@
                       "accepted": [[0, 1], [1, 0]],
                       "reason": 0,
                       "explanation": "R$ 30 + R$ 15 = R$ 45. A base mudou, então o preço não voltou a R$ 60.",
-                      "lesson": "O aumento foi de R$ 15. Antes, o desconto havia sido de R$ 30."
+                      "lesson": "Metade de R$ 60 é R$ 30. Metade de R$ 30 é R$ 15. A base mudou."
                     }
                   }
                 },
@@ -1902,7 +1902,7 @@
                       "accepted": [[2]],
                       "reason": 2,
                       "explanation": "Saldo de R$ 480 mais R$ 40 de juros. Agora há R$ 520.",
-                      "lesson": "Na regra simples, são três ganhos iguais. Capital mais juros formam o montante."
+                      "lesson": "3 × R$ 40 = R$ 120 de juros. Com os R$ 400 do começo, o total é R$ 520."
                     }
                   }
                 },
@@ -2118,7 +2118,7 @@
                       "accepted": [[1]],
                       "reason": 1,
                       "explanation": "Saldo de R$ 242 mais R$ 24,20 de juros. Agora há R$ 266,20.",
-                      "lesson": "Só o dinheiro que permanece na aplicação participa da nova base."
+                      "lesson": "Sem os R$ 20 da primeira rodada, a base da segunda seria R$ 200, e não R$ 220."
                     }
                   }
                 },
@@ -2328,7 +2328,7 @@
                       "accepted": [[5]],
                       "reason": 0,
                       "explanation": "O total parcelado é R$ 70. São R$ 6 a mais que à vista.",
-                      "lesson": "A parte que reduz a dívida é a amortização. Os juros são o custo de usar o dinheiro."
+                      "lesson": "Diminuir a dívida se chama amortizar. Os juros são o custo de usar o dinheiro emprestado."
                     }
                   }
                 },
@@ -2424,7 +2424,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Separe as notícias sobre preços.",
+        "startingInstructions": "O jornal falou dos preços do mês. Foi alta geral ou de um só produto?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2467,7 +2467,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Separe as notícias sobre preços.",
+                    "prompt": "O jornal falou dos preços do mês. Foi alta geral ou de um só produto?",
                     "hints": [
                       "Inflação é a alta geral dos preços ao longo do tempo. Um item sozinho não conta a história."
                     ],
@@ -2477,8 +2477,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "Inflação é a alta geral dos preços ao longo do tempo. Um item sozinho não conta a história.",
-                      "lesson": "Alta geral no período."
+                      "explanation": "Isso! Quando os preços em geral sobem, o nome é inflação.",
+                      "lesson": "Um produto caro, sozinho, ainda não é inflação."
                     }
                   }
                 },
@@ -2500,7 +2500,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Separe as notícias sobre preços.",
+                    "prompt": "Chegaram mais duas notícias sobre preços. Qual ficha explica cada uma?",
                     "hints": [
                       "Inflação é a alta geral dos preços ao longo do tempo. Um item sozinho não conta a história."
                     ],
@@ -2510,8 +2510,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 2]],
                       "reason": -1,
-                      "explanation": "Inflação é a alta geral dos preços ao longo do tempo. Um item sozinho não conta a história.",
-                      "lesson": "Só um produto subiu."
+                      "explanation": "Isso! Só a maçã subiu: é alta isolada. Os preços em geral caíram: é deflação.",
+                      "lesson": "Veja sempre se mudou um produto ou a cesta inteira."
                     }
                   }
                 },
@@ -2544,7 +2544,7 @@
                       "accepted": [[1, 1, 1, 1]],
                       "reason": 2,
                       "explanation": "O custo desta cesta passou de R$ 12 para R$ 15. A maçã ficou mais barata. Para medir a inflação, acompanhamos muitos preços.",
-                      "lesson": "Compare o dinheiro disponível com o custo da mesma cesta."
+                      "lesson": "Quando os preços sobem e a mesada não, o mesmo dinheiro compra menos."
                     }
                   }
                 },
@@ -2640,7 +2640,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Monte o painel de juros do jornal.",
+        "startingInstructions": "A meta dos juros mudou. Descubra quem decidiu.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2683,7 +2683,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Monte o painel de juros do jornal.",
+                    "prompt": "A meta dos juros mudou. Descubra quem decidiu.",
                     "hints": [
                       "O Copom faz parte do Banco Central. Ele decide a meta da Selic, a taxa básica de juros da economia."
                     ],
@@ -2693,8 +2693,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "O Copom faz parte do Banco Central. Ele decide a meta da Selic, a taxa básica de juros da economia.",
-                      "lesson": "Comitê que decide a meta."
+                      "explanation": "Isso! O Copom se reúne e decide a meta da Selic.",
+                      "lesson": "A Selic é a taxa. O Copom é o grupo que decide."
                     }
                   }
                 },
@@ -2716,7 +2716,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Monte o painel de juros do jornal.",
+                    "prompt": "Agora descubra onde o Copom trabalha e qual taxa ele muda.",
                     "hints": [
                       "O Copom faz parte do Banco Central. Ele decide a meta da Selic, a taxa básica de juros da economia."
                     ],
@@ -2726,8 +2726,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 1]],
                       "reason": -1,
-                      "explanation": "O Copom faz parte do Banco Central. Ele decide a meta da Selic, a taxa básica de juros da economia.",
-                      "lesson": "Instituição que abriga o comitê."
+                      "explanation": "Isso! O Copom fica no Banco Central e decide a meta da Selic.",
+                      "lesson": "A Selic é a taxa básica de juros do país."
                     }
                   }
                 },
@@ -2749,7 +2749,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Monte o painel de juros do jornal.",
+                    "prompt": "Agora são três pistas. Quem é quem na decisão dos juros?",
                     "hints": [
                       "O Copom faz parte do Banco Central. Ele decide a meta da Selic, a taxa básica de juros da economia."
                     ],
@@ -2759,8 +2759,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 0, 2]],
                       "reason": 1,
-                      "explanation": "O Copom faz parte do Banco Central. Ele decide a meta da Selic, a taxa básica de juros da economia.",
-                      "lesson": "A Selic orienta juros. O CDI é referência entre instituições e o IPCA mede preços."
+                      "explanation": "Isso! A Selic é a taxa, o Copom decide e o Banco Central abriga o Copom.",
+                      "lesson": "A Selic orienta os outros juros. Ela não muda tudo na mesma hora nem do mesmo jeito."
                     }
                   }
                 },
@@ -2856,7 +2856,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Organize as contas da cidade neste ano.",
+        "startingInstructions": "A vila fez a conta do que produziu neste ano. Em qual ficha fica o pão?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2899,7 +2899,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize as contas da cidade neste ano.",
+                    "prompt": "A vila fez a conta do que produziu neste ano. Em qual ficha fica o pão?",
                     "hints": [
                       "O PIB soma o valor dos bens e serviços finais produzidos no lugar e no período. Contar insumos de novo duplica valores."
                     ],
@@ -2909,8 +2909,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "O PIB soma o valor dos bens e serviços finais produzidos no lugar e no período. Contar insumos de novo duplica valores.",
-                      "lesson": "Bem ou serviço pronto para uso."
+                      "explanation": "Isso! O pão está pronto para a família. É produção final e entra no PIB.",
+                      "lesson": "O PIB soma o valor do que foi produzido e está pronto para uso."
                     }
                   }
                 },
@@ -2932,7 +2932,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize as contas da cidade neste ano.",
+                    "prompt": "A farinha e a bicicleta usada não entram de novo na conta. Por quê, em cada caso?",
                     "hints": [
                       "O PIB soma o valor dos bens e serviços finais produzidos no lugar e no período. Contar insumos de novo duplica valores."
                     ],
@@ -2942,8 +2942,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 2]],
                       "reason": -1,
-                      "explanation": "O PIB soma o valor dos bens e serviços finais produzidos no lugar e no período. Contar insumos de novo duplica valores.",
-                      "lesson": "Já entra no valor do produto final."
+                      "explanation": "Isso! O preço do pão já inclui a farinha. A bicicleta foi feita em outro ano.",
+                      "lesson": "Contar de novo faria o PIB parecer maior do que é."
                     }
                   }
                 },
@@ -2976,7 +2976,7 @@
                       "accepted": [[1, 0, 0, 1]],
                       "reason": 0,
                       "explanation": "R$ 12 de pão e R$ 15 de serviço formam R$ 27 de produção final.",
-                      "lesson": "O PIB mede produção. Para entender o bem-estar, precisamos de outros dados."
+                      "lesson": "O PIB mede a produção. Para saber da vida das famílias, precisamos de outros dados."
                     }
                   }
                 },
@@ -3126,7 +3126,7 @@
                       "accepted": [[2, 4]],
                       "reason": -1,
                       "explanation": "Você pagou o lanche e reservou o suficiente para o passeio.",
-                      "lesson": "Uma peça guardada deixa de estar livre para gastar."
+                      "lesson": "Moeda guardada não está mais livre para gastar."
                     }
                   }
                 },
@@ -3159,7 +3159,7 @@
                       "accepted": [[3, 5]],
                       "reason": -1,
                       "explanation": "Você pagou o lanche e reservou o suficiente para o passeio.",
-                      "lesson": "Uma peça guardada deixa de estar livre para gastar."
+                      "lesson": "Moeda guardada não está mais livre para gastar."
                     }
                   }
                 },
@@ -3192,7 +3192,7 @@
                       "accepted": [[4, 6], [4, 7], [4, 8]],
                       "reason": 2,
                       "explanation": "Você pagou o lanche e reservou o suficiente para o passeio.",
-                      "lesson": "Além do possível rendimento, confira o prazo e os riscos."
+                      "lesson": "Antes de olhar o ganho, veja o dia em que você vai precisar do dinheiro."
                     }
                   }
                 },
@@ -3288,7 +3288,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Encontre a pista que responde a cada dúvida.",
+        "startingInstructions": "A viagem é amanhã. Que pista mostra se o dinheiro chega a tempo?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3331,7 +3331,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Encontre a pista que responde a cada dúvida.",
+                    "prompt": "A viagem é amanhã. Que pista mostra se o dinheiro chega a tempo?",
                     "hints": [
                       "Liquidez é conseguir usar o dinheiro no prazo e nas condições necessárias. Um ganho possível também pode vir com risco."
                     ],
@@ -3341,8 +3341,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "Liquidez é conseguir usar o dinheiro no prazo e nas condições necessárias. Um ganho possível também pode vir com risco.",
-                      "lesson": "Quando e como retirar."
+                      "explanation": "Isso! Liquidez é conseguir usar o dinheiro quando você precisa.",
+                      "lesson": "Antes de guardar, veja em que dia o dinheiro volta."
                     }
                   }
                 },
@@ -3364,7 +3364,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Encontre a pista que responde a cada dúvida.",
+                    "prompt": "Quanto rendeu? E pode render menos? Ligue cada dúvida à pista certa.",
                     "hints": [
                       "Liquidez é conseguir usar o dinheiro no prazo e nas condições necessárias. Um ganho possível também pode vir com risco."
                     ],
@@ -3374,8 +3374,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 2]],
                       "reason": -1,
-                      "explanation": "Liquidez é conseguir usar o dinheiro no prazo e nas condições necessárias. Um ganho possível também pode vir com risco.",
-                      "lesson": "Ganho ou perda no período."
+                      "explanation": "Isso! Retorno é quanto rendeu. Risco é a chance de receber menos.",
+                      "lesson": "Quem olha só o ganho esquece de perguntar o que pode dar errado."
                     }
                   }
                 },
@@ -3408,7 +3408,7 @@
                       "accepted": [[3, 1]],
                       "reason": 1,
                       "explanation": "O plano Lua libera no dia 2. No Sol, o ganho possível é maior, mas o dinheiro chega depois da viagem.",
-                      "lesson": "Crédito envolve pagamento. Mercado envolve preço. Liquidez envolve acesso."
+                      "lesson": "Risco de crédito é a chance de quem deve não pagar. A data certa não tira esse risco."
                     }
                   }
                 },
@@ -3504,7 +3504,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Reconstrua o combinado de cada aplicação.",
+        "startingInstructions": "O cartão diz 6% ao ano até o vencimento. Que regra é essa?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3547,7 +3547,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Reconstrua o combinado de cada aplicação.",
+                    "prompt": "O cartão diz 6% ao ano até o vencimento. Que regra é essa?",
                     "hints": [
                       "Na renda fixa, a regra é acertada no início. Se ela segue um índice, o valor final ainda pode variar."
                     ],
@@ -3557,8 +3557,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "Na renda fixa, a regra é acertada no início. Se ela segue um índice, o valor final ainda pode variar.",
-                      "lesson": "Taxa definida desde o início."
+                      "explanation": "Isso! A taxa já está escrita: 6% ao ano. É prefixada.",
+                      "lesson": "“Pré” quer dizer antes. A taxa é conhecida antes."
                     }
                   }
                 },
@@ -3580,7 +3580,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Reconstrua o combinado de cada aplicação.",
+                    "prompt": "Agora são duas regras. Veja em cada uma o que já está fixo e o que ainda muda.",
                     "hints": [
                       "Na renda fixa, a regra é acertada no início. Se ela segue um índice, o valor final ainda pode variar."
                     ],
@@ -3590,8 +3590,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 1]],
                       "reason": -1,
-                      "explanation": "Na renda fixa, a regra é acertada no início. Se ela segue um índice, o valor final ainda pode variar.",
-                      "lesson": "Uma parte fixa e outra variável."
+                      "explanation": "Isso! Inflação mais taxa fixa é híbrida. Seguir o CDI é pós-fixada.",
+                      "lesson": "Na híbrida, uma parte muda e a outra fica parada."
                     }
                   }
                 },
@@ -3613,7 +3613,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Reconstrua o combinado de cada aplicação.",
+                    "prompt": "Três aplicações, três regras. Descubra qual é a de cada uma.",
                     "hints": [
                       "Na renda fixa, a regra é acertada no início. Se ela segue um índice, o valor final ainda pode variar."
                     ],
@@ -3623,8 +3623,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 0, 1]],
                       "reason": 0,
-                      "explanation": "Na renda fixa, a regra é acertada no início. Se ela segue um índice, o valor final ainda pode variar.",
-                      "lesson": "Conhecer a regra da renda fixa não elimina os riscos."
+                      "explanation": "Isso! IPCA mais 3% é híbrida. Taxa escrita é prefixada. Taxa que muda é pós-fixada.",
+                      "lesson": "Na renda fixa, a regra é conhecida desde o início. O valor final pode variar."
                     }
                   }
                 },
@@ -3720,7 +3720,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Encontre o termômetro certo para a pesquisa.",
+        "startingInstructions": "A pesquisa olhou a comida e o transporte das famílias. Que índice é esse?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3763,7 +3763,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Encontre o termômetro certo para a pesquisa.",
+                    "prompt": "A pesquisa olhou a comida e o transporte das famílias. Que índice é esse?",
                     "hints": [
                       "IPCA e IGP-M medem preços de formas diferentes. O CDI é uma referência de juros."
                     ],
@@ -3773,8 +3773,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "IPCA e IGP-M medem preços de formas diferentes. O CDI é uma referência de juros.",
-                      "lesson": "Preços no consumo das famílias."
+                      "explanation": "Isso! O IPCA acompanha os preços que as famílias pagam.",
+                      "lesson": "Ele é o índice oficial da inflação no Brasil."
                     }
                   }
                 },
@@ -3796,7 +3796,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Encontre o termômetro certo para a pesquisa.",
+                    "prompt": "Agora há uma pesquisa de obras e uma taxa entre bancos. Qual é a sigla de cada uma?",
                     "hints": [
                       "IPCA e IGP-M medem preços de formas diferentes. O CDI é uma referência de juros."
                     ],
@@ -3806,8 +3806,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 2]],
                       "reason": -1,
-                      "explanation": "IPCA e IGP-M medem preços de formas diferentes. O CDI é uma referência de juros.",
-                      "lesson": "Inclui produtor, consumidor e construção."
+                      "explanation": "Isso! O IGP-M olha atacado, lojas e obras. O CDI é a taxa entre os bancos.",
+                      "lesson": "IPCA e IGP-M medem preços. O CDI mede juros."
                     }
                   }
                 },
@@ -3936,7 +3936,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Separe a decisão, o produto e o objetivo.",
+        "startingInstructions": "Debinha separou parte do presente. Que nome tem essa ação?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3979,7 +3979,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Separe a decisão, o produto e o objetivo.",
+                    "prompt": "Debinha separou parte do presente. Que nome tem essa ação?",
                     "hints": [
                       "Poupar é guardar para outro momento. A caderneta de poupança é uma das opções para guardar dinheiro."
                     ],
@@ -3989,8 +3989,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "Poupar é guardar para outro momento. A caderneta de poupança é uma das opções para guardar dinheiro.",
-                      "lesson": "Ação de separar recursos."
+                      "explanation": "Isso! Poupar é separar uma parte para depois.",
+                      "lesson": "Dá para poupar no cofrinho ou em uma conta."
                     }
                   }
                 },
@@ -4012,7 +4012,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Separe a decisão, o produto e o objetivo.",
+                    "prompt": "Qual é o motivo de guardar? E qual é o jeito de guardar no banco?",
                     "hints": [
                       "Poupar é guardar para outro momento. A caderneta de poupança é uma das opções para guardar dinheiro."
                     ],
@@ -4022,8 +4022,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 1]],
                       "reason": -1,
-                      "explanation": "Poupar é guardar para outro momento. A caderneta de poupança é uma das opções para guardar dinheiro.",
-                      "lesson": "Para que guardar."
+                      "explanation": "Isso! A pipa é a meta. A caderneta de poupança é o produto do banco.",
+                      "lesson": "Poupar é o que você faz. Poupança é onde o dinheiro pode ficar."
                     }
                   }
                 },
@@ -4056,7 +4056,7 @@
                       "accepted": [[4, 6], [4, 7], [4, 8]],
                       "reason": 1,
                       "explanation": "Você poupou para uma meta. A caderneta de poupança é um produto que pode ser usado para guardar dinheiro.",
-                      "lesson": "Poupar é uma ação. Na caderneta, a regra depende da Selic e da TR, a Taxa Referencial."
+                      "lesson": "Na caderneta, o banco paga um rendimento. No cofrinho, ninguém paga."
                     }
                   }
                 },
@@ -4152,7 +4152,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Descubra quem deve devolver o dinheiro.",
+        "startingInstructions": "A família comprou um título federal. Quem deve devolver o dinheiro?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4195,7 +4195,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Descubra quem deve devolver o dinheiro.",
+                    "prompt": "A família comprou um título federal. Quem deve devolver o dinheiro?",
                     "hints": [
                       "Num título público federal, você empresta ao governo federal. O Tesouro Nacional assume a dívida."
                     ],
@@ -4205,8 +4205,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "Num título público federal, você empresta ao governo federal. O Tesouro Nacional assume a dívida.",
-                      "lesson": "Emite títulos públicos federais."
+                      "explanation": "Isso! O governo federal pegou emprestado. O Tesouro Nacional devolve.",
+                      "lesson": "Título público é um empréstimo para o governo."
                     }
                   }
                 },
@@ -4228,7 +4228,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Descubra quem deve devolver o dinheiro.",
+                    "prompt": "Um banco e uma fábrica pegaram dinheiro emprestado. Quem deve o quê?",
                     "hints": [
                       "Num título público federal, você empresta ao governo federal. O Tesouro Nacional assume a dívida."
                     ],
@@ -4238,8 +4238,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 2]],
                       "reason": -1,
-                      "explanation": "Num título público federal, você empresta ao governo federal. O Tesouro Nacional assume a dívida.",
-                      "lesson": "Pode emitir um CDB."
+                      "explanation": "Isso! O CDB é uma dívida do banco. A debênture é uma dívida da empresa.",
+                      "lesson": "Para saber quem paga, veja quem emitiu o título."
                     }
                   }
                 },
@@ -4261,7 +4261,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Descubra quem deve devolver o dinheiro.",
+                    "prompt": "Agora são três dívidas. Descubra quem tem de pagar cada uma.",
                     "hints": ["Para cada caso, procure quem emitiu a dívida."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 20, "round": 3 },
@@ -4269,8 +4269,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1, 2]],
                       "reason": 0,
-                      "explanation": "Num título público federal, você empresta ao governo federal. O Tesouro Nacional assume a dívida.",
-                      "lesson": "Confira quem emitiu o título e quando ele prevê pagamentos."
+                      "explanation": "Isso! O governo, o banco e a empresa: cada um paga o título que emitiu.",
+                      "lesson": "O banco só vendeu o título. Quem pegou emprestado foi o governo federal."
                     }
                   }
                 },
@@ -4366,7 +4366,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Siga o caminho do dinheiro de um CDB.",
+        "startingInstructions": "Helena comprou um CDB. Quem promete devolver o dinheiro com juros?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4409,7 +4409,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Siga o caminho do dinheiro de um CDB.",
+                    "prompt": "Helena comprou um CDB. Quem promete devolver o dinheiro com juros?",
                     "hints": [
                       "O CDB representa um empréstimo a um banco. Quem vende o título pode apenas aproximar as duas partes."
                     ],
@@ -4419,8 +4419,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "O CDB representa um empréstimo a um banco. Quem vende o título pode apenas aproximar as duas partes.",
-                      "lesson": "Recebe o empréstimo."
+                      "explanation": "Isso! O banco ficou com o dinheiro. Ele devolve com juros.",
+                      "lesson": "Quem compra um CDB empresta dinheiro para o banco."
                     }
                   }
                 },
@@ -4442,7 +4442,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Siga o caminho do dinheiro de um CDB.",
+                    "prompt": "Agora descubra o papel de Helena e o do aplicativo.",
                     "hints": [
                       "O CDB representa um empréstimo a um banco. Quem vende o título pode apenas aproximar as duas partes."
                     ],
@@ -4452,8 +4452,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 1]],
                       "reason": -1,
-                      "explanation": "O CDB representa um empréstimo a um banco. Quem vende o título pode apenas aproximar as duas partes.",
-                      "lesson": "Intermediária da compra neste caso."
+                      "explanation": "Isso! Helena emprestou o dinheiro. A corretora só aproximou os dois.",
+                      "lesson": "O aplicativo mostra a oferta, mas a dívida é do banco."
                     }
                   }
                 },
@@ -4475,7 +4475,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Siga o caminho do dinheiro de um CDB.",
+                    "prompt": "Três pistas do CDB de Helena. Quem ligou, quem emprestou e quem ficou com a dívida?",
                     "hints": [
                       "O CDB representa um empréstimo a um banco. Quem vende o título pode apenas aproximar as duas partes."
                     ],
@@ -4485,8 +4485,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 1, 0]],
                       "reason": 2,
-                      "explanation": "O CDB representa um empréstimo a um banco. Quem vende o título pode apenas aproximar as duas partes.",
-                      "lesson": "CDB é emitido por banco. RDC é depósito em cooperativa. Ação representa participação."
+                      "explanation": "Isso! A corretora liga, a investidora empresta e o banco emissor devolve.",
+                      "lesson": "Quem recebe o depósito é quem devolve. O recibo da cooperativa se chama RDC."
                     }
                   }
                 },
@@ -4582,7 +4582,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Investigue se existe proteção do FGC.",
+        "startingInstructions": "O FGC só protege algumas aplicações. O que esta dúvida ajuda a conferir?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4625,7 +4625,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Investigue se existe proteção do FGC.",
+                    "prompt": "O FGC só protege algumas aplicações. O que esta dúvida ajuda a conferir?",
                     "hints": [
                       "O Fundo Garantidor de Créditos cobre certos produtos de instituições associadas, dentro de limites e condições."
                     ],
@@ -4635,8 +4635,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "O Fundo Garantidor de Créditos cobre certos produtos de instituições associadas, dentro de limites e condições.",
-                      "lesson": "Qual é o tipo de aplicação?"
+                      "explanation": "Isso! Primeiro vem o tipo do produto. CDB pode ter FGC. Fundo de ações não tem.",
+                      "lesson": "FGC é o Fundo Garantidor de Créditos. Ele protege alguns depósitos, até um limite."
                     }
                   }
                 },
@@ -4658,7 +4658,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Investigue se existe proteção do FGC.",
+                    "prompt": "Agora há duas dúvidas sobre o FGC. O que cada uma ajuda a conferir?",
                     "hints": [
                       "O Fundo Garantidor de Créditos cobre certos produtos de instituições associadas, dentro de limites e condições."
                     ],
@@ -4668,8 +4668,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 2]],
                       "reason": -1,
-                      "explanation": "O Fundo Garantidor de Créditos cobre certos produtos de instituições associadas, dentro de limites e condições.",
-                      "lesson": "Quem emitiu?"
+                      "explanation": "Isso! Confira se o banco é associado e se o valor cabe no limite.",
+                      "lesson": "Produto, instituição e limite: as três pistas contam."
                     }
                   }
                 },
@@ -4700,7 +4700,7 @@
                       "accepted": [[0, 1, 1, 1]],
                       "reason": 1,
                       "explanation": "As três pistas permitem consultar as regras de cobertura. Ainda é preciso conferir os limites em vigor.",
-                      "lesson": "Verifique o produto, o emissor e o valor protegido."
+                      "lesson": "A proteção vale para certos produtos e até um limite."
                     }
                   }
                 },
@@ -4794,7 +4794,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Descubra o papel de cada pessoa na padaria.",
+        "startingInstructions": "Helena comprou uma ação da padaria. O que ela passou a ser?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4837,7 +4837,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Descubra o papel de cada pessoa na padaria.",
+                    "prompt": "Helena comprou uma ação da padaria. O que ela passou a ser?",
                     "hints": [
                       "Comprar uma ação é virar sócio de uma pequena parte da empresa. Emprestar dá direito a receber conforme o acordo."
                     ],
@@ -4847,8 +4847,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "Comprar uma ação é virar sócio de uma pequena parte da empresa. Emprestar dá direito a receber conforme o acordo.",
-                      "lesson": "Dono de uma parte."
+                      "explanation": "Isso! Quem tem uma ação é dono de uma parte da empresa.",
+                      "lesson": "Se a padaria vai bem ou mal, quem é sócio sente junto."
                     }
                   }
                 },
@@ -4870,7 +4870,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Descubra o papel de cada pessoa na padaria.",
+                    "prompt": "Dedé comprou pão. Júlio emprestou dinheiro para o forno. Qual é o papel de cada um?",
                     "hints": [
                       "Comprar uma ação é virar sócio de uma pequena parte da empresa. Emprestar dá direito a receber conforme o acordo."
                     ],
@@ -4880,8 +4880,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 1]],
                       "reason": -1,
-                      "explanation": "Comprar uma ação é virar sócio de uma pequena parte da empresa. Emprestar dá direito a receber conforme o acordo.",
-                      "lesson": "Paga por um produto."
+                      "explanation": "Isso! Dedé é cliente. Júlio emprestou, então é credor.",
+                      "lesson": "O credor recebe o combinado. O sócio divide o resultado."
                     }
                   }
                 },
@@ -4905,7 +4905,7 @@
                     "version": 1,
                     "prompt": "Uma ação da padaria custou R$ 30. Abra os dois finais e registre o menor resultado.",
                     "hints": [
-                      "O sócio participa da variação do preço. Some a distribuição à venda, desconte o custo e o preço pago."
+                      "Dividendo é a parte do lucro paga aos sócios. Some a venda e o dividendo. Depois, tire a compra e os custos."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 23, "round": 3 },
@@ -4913,8 +4913,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[3, 1]],
                       "reason": 0,
-                      "explanation": "Ganho de R$ 1. Ao comprar uma ação, você participa da empresa e assume risco.",
-                      "lesson": "O dividendo é uma distribuição ao sócio. Aqui ele só compensou parte da queda."
+                      "explanation": "Entraram R$ 28 da venda e R$ 4 de dividendo. Saíram R$ 30 da compra e R$ 1 de custo. Ganho de R$ 1.",
+                      "lesson": "O dividendo é a parte do lucro paga ao sócio. Aqui ele só compensou parte da queda."
                     }
                   }
                 },
@@ -5010,7 +5010,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Complete o guia da bolsa brasileira.",
+        "startingInstructions": "Helena quer comprar uma ação. Descubra onde as ações são negociadas.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5053,7 +5053,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Complete o guia da bolsa brasileira.",
+                    "prompt": "Helena quer comprar uma ação. Descubra onde as ações são negociadas.",
                     "hints": [
                       "A B3 organiza negociações. O Ibovespa é um índice que acompanha uma carteira de ações. Um fundo reúne recursos de investidores."
                     ],
@@ -5063,8 +5063,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "A B3 organiza negociações. O Ibovespa é um índice que acompanha uma carteira de ações. Um fundo reúne recursos de investidores.",
-                      "lesson": "Instituição que opera a bolsa."
+                      "explanation": "Isso! A B3 é a bolsa do Brasil.",
+                      "lesson": "É nela que as ações são compradas e vendidas."
                     }
                   }
                 },
@@ -5086,7 +5086,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Complete o guia da bolsa brasileira.",
+                    "prompt": "Qual ficha é um número do jornal? E qual é um grupo de pessoas investindo?",
                     "hints": [
                       "A B3 organiza negociações. O Ibovespa é um índice que acompanha uma carteira de ações. Um fundo reúne recursos de investidores."
                     ],
@@ -5096,8 +5096,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 2]],
                       "reason": -1,
-                      "explanation": "A B3 organiza negociações. O Ibovespa é um índice que acompanha uma carteira de ações. Um fundo reúne recursos de investidores.",
-                      "lesson": "Indicador de uma carteira de ações."
+                      "explanation": "Isso! O Ibovespa é um número que mede. O fundo é um grupo que investe.",
+                      "lesson": "Medir e investir são coisas diferentes."
                     }
                   }
                 },
@@ -5119,7 +5119,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Complete o guia da bolsa brasileira.",
+                    "prompt": "Uma ficha organiza, outra reúne dinheiro e outra só mede. Qual é qual?",
                     "hints": [
                       "A B3 organiza negociações. O Ibovespa é um índice que acompanha uma carteira de ações. Um fundo reúne recursos de investidores."
                     ],
@@ -5129,8 +5129,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 2, 1]],
                       "reason": 2,
-                      "explanation": "A B3 organiza negociações. O Ibovespa é um índice que acompanha uma carteira de ações. Um fundo reúne recursos de investidores.",
-                      "lesson": "A bolsa organiza negócios, o índice mede e o fundo reúne os investimentos."
+                      "explanation": "Isso! A B3 organiza, o fundo reúne o dinheiro e o Ibovespa mede.",
+                      "lesson": "O índice mede e o fundo investe. Quem compra uma cota entra no fundo."
                     }
                   }
                 },
@@ -5226,7 +5226,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Investigue o anúncio antes de comprar.",
+        "startingInstructions": "O livro custa R$ 12. Que custo a mais aparece no anúncio?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5269,7 +5269,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Investigue o anúncio antes de comprar.",
+                    "prompt": "O livro custa R$ 12. Que custo a mais aparece no anúncio?",
                     "hints": [
                       "Some entrega e cobranças repetidas. Pare diante da pressão e procure um adulto. Nunca compartilhe senhas."
                     ],
@@ -5279,8 +5279,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "Some entrega e cobranças repetidas. Pare diante da pressão e procure um adulto. Nunca compartilhe senhas.",
-                      "lesson": "Custo da entrega."
+                      "explanation": "Isso! Com o frete, o livro sai por R$ 16: R$ 12 mais R$ 4.",
+                      "lesson": "Some a entrega antes de comparar preços."
                     }
                   }
                 },
@@ -5302,7 +5302,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Investigue o anúncio antes de comprar.",
+                    "prompt": "Chegaram mais duas mensagens. Qual ficha combina com cada uma?",
                     "hints": [
                       "Some entrega e cobranças repetidas. Pare diante da pressão e procure um adulto. Nunca compartilhe senhas."
                     ],
@@ -5312,8 +5312,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 1]],
                       "reason": -1,
-                      "explanation": "Some entrega e cobranças repetidas. Pare diante da pressão e procure um adulto. Nunca compartilhe senhas.",
-                      "lesson": "Proteja os dados."
+                      "explanation": "Isso! Pedido de senha é sinal de golpe. A assinatura cobra R$ 3 todo mês.",
+                      "lesson": "Em um ano, R$ 3 por mês viram R$ 36."
                     }
                   }
                 },
@@ -5344,7 +5344,7 @@
                       "accepted": [[0, 1, 0, 1]],
                       "reason": 1,
                       "explanation": "Você interrompeu o pedido de dados e buscou ajuda. Preço baixo não é motivo para compartilhar uma senha.",
-                      "lesson": "Some a entrega e conte todas as cobranças. Nunca envie senha ou código por mensagem."
+                      "lesson": "Senha e código são chaves da conta. Não passe nenhum dos dois."
                     }
                   }
                 },
@@ -5560,7 +5560,7 @@
                       "accepted": [[1, 1, 1, 0]],
                       "reason": 0,
                       "explanation": "O caixa terminou o dia com R$ 15.",
-                      "lesson": "Verifique o período e o que a pergunta pediu antes de encerrar."
+                      "lesson": "Os gastos de hoje são R$ 12 de copos e R$ 8 de frutas. Juntos, R$ 20."
                     }
                   }
                 },
@@ -5656,7 +5656,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Encaminhe cada assunto à instituição certa.",
+        "startingInstructions": "Uma empresa vai vender ações ao público. Quem fiscaliza essa venda?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5699,9 +5699,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Encaminhe cada assunto à instituição certa.",
+                    "prompt": "Uma empresa vai vender ações ao público. Quem fiscaliza essa venda?",
                     "hints": [
-                      "A CVM supervisiona o mercado de valores mobiliários. O Banco Central supervisiona bancos. A bolsa organiza negociações."
+                      "A CVM fiscaliza o mercado de ações e de fundos. O Banco Central fiscaliza os bancos. A bolsa organiza as negociações."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 27, "round": 1 },
@@ -5709,8 +5709,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "A CVM supervisiona o mercado de valores mobiliários. O Banco Central supervisiona bancos. A bolsa organiza negociações.",
-                      "lesson": "Comissão de Valores Mobiliários."
+                      "explanation": "Isso! A CVM fiscaliza o mercado de ações.",
+                      "lesson": "CVM quer dizer Comissão de Valores Mobiliários."
                     }
                   }
                 },
@@ -5732,9 +5732,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Encaminhe cada assunto à instituição certa.",
+                    "prompt": "Uma dúvida é sobre a bolsa. A outra é sobre os bancos. Quem cuida de cada uma?",
                     "hints": [
-                      "A CVM supervisiona o mercado de valores mobiliários. O Banco Central supervisiona bancos. A bolsa organiza negociações."
+                      "A CVM fiscaliza o mercado de ações e de fundos. O Banco Central fiscaliza os bancos. A bolsa organiza as negociações."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 27, "round": 2 },
@@ -5742,8 +5742,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 1]],
                       "reason": -1,
-                      "explanation": "A CVM supervisiona o mercado de valores mobiliários. O Banco Central supervisiona bancos. A bolsa organiza negociações.",
-                      "lesson": "Opera a bolsa brasileira."
+                      "explanation": "Isso! As ações são negociadas na B3. Quem acompanha os bancos é o Banco Central.",
+                      "lesson": "Cada instituição cuida de um assunto."
                     }
                   }
                 },
@@ -5765,7 +5765,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Encaminhe cada assunto à instituição certa.",
+                    "prompt": "Três assuntos, três instituições. Quem cuida de cada um?",
                     "hints": [
                       "Para cada caso, leia qual é a atividade. Depois procure quem cuida dela."
                     ],
@@ -5775,8 +5775,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 1, 0]],
                       "reason": 2,
-                      "explanation": "A CVM supervisiona o mercado de valores mobiliários. O Banco Central supervisiona bancos. A bolsa organiza negociações.",
-                      "lesson": "A supervisão depende da atividade. A CVM acompanha o mercado de valores mobiliários."
+                      "explanation": "Isso! A B3 organiza a bolsa, o Banco Central cuida dos bancos e a CVM, dos fundos.",
+                      "lesson": "Quem fiscaliza depende do assunto. Venda de ações é com a CVM, mesmo dentro de um banco."
                     }
                   }
                 },
@@ -5870,7 +5870,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Decifre as referências sem decorar as letras.",
+        "startingInstructions": "A regra da aplicação cita a Taxa Referencial. Qual é a sigla?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5913,9 +5913,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Decifre as referências sem decorar as letras.",
+                    "prompt": "A regra da aplicação cita a Taxa Referencial. Qual é a sigla?",
                     "hints": [
-                      "Leia a função da referência. A TR é a Taxa Referencial, usada em regras como a da poupança."
+                      "CDI é a taxa entre os bancos. IPCA é a inflação das famílias. TR é a Taxa Referencial, usada na conta da poupança."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 28, "round": 1 },
@@ -5923,8 +5923,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "Leia a função da referência. A TR é a Taxa Referencial, usada em regras como a da poupança.",
-                      "lesson": "Taxa Referencial."
+                      "explanation": "Isso! TR é a Taxa Referencial. Ela entra na conta da poupança.",
+                      "lesson": "Cada sigla aponta para uma regra diferente."
                     }
                   }
                 },
@@ -5946,9 +5946,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Decifre as referências sem decorar as letras.",
+                    "prompt": "Uma regra olha os juros entre os bancos. A outra olha os preços. Qual é a sigla de cada uma?",
                     "hints": [
-                      "Leia a função da referência. A TR é a Taxa Referencial, usada em regras como a da poupança."
+                      "CDI é a taxa entre os bancos. IPCA é a inflação das famílias. TR é a Taxa Referencial, usada na conta da poupança."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 28, "round": 2 },
@@ -5956,8 +5956,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 2]],
                       "reason": -1,
-                      "explanation": "Leia a função da referência. A TR é a Taxa Referencial, usada em regras como a da poupança.",
-                      "lesson": "Referência de juros."
+                      "explanation": "Isso! O CDI é a taxa entre os bancos. O IPCA acompanha os preços.",
+                      "lesson": "Um mede juros. O outro mede a inflação."
                     }
                   }
                 },
@@ -5979,9 +5979,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Decifre as referências sem decorar as letras.",
+                    "prompt": "Agora são três regras. Que sigla cada uma acompanha?",
                     "hints": [
-                      "Leia a função da referência. A TR é a Taxa Referencial, usada em regras como a da poupança."
+                      "CDI é a taxa entre os bancos. IPCA é a inflação das famílias. TR é a Taxa Referencial, usada na conta da poupança."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 28, "round": 3 },
@@ -5989,8 +5989,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 2, 0]],
                       "reason": 1,
-                      "explanation": "Leia a função da referência. A TR é a Taxa Referencial, usada em regras como a da poupança.",
-                      "lesson": "Leia qual referência o contrato escolheu."
+                      "explanation": "Isso! O CDI fala de juros, o IPCA fala de preços e a TR entra na poupança.",
+                      "lesson": "Trocar a sigla muda a regra e muda quanto o dinheiro rende."
                     }
                   }
                 },
@@ -6084,7 +6084,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "O depósito faz aniversário no dia 12 de cada mês.",
+        "startingInstructions": "O depósito faz aniversário no dia 12 de cada mês. O dinheiro saiu no dia 10. O rendimento já tinha chegado?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6127,7 +6127,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O depósito faz aniversário no dia 12 de cada mês.",
+                    "prompt": "O depósito faz aniversário no dia 12 de cada mês. O dinheiro saiu no dia 10. O rendimento já tinha chegado?",
                     "hints": [
                       "Na poupança, retirar antes do aniversário pode deixar a parte retirada sem o rendimento daquele ciclo. Considere dias úteis."
                     ],
@@ -6137,8 +6137,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "Na poupança, retirar antes do aniversário pode deixar a parte retirada sem o rendimento daquele ciclo. Considere dias úteis.",
-                      "lesson": "O ciclo ainda está em curso."
+                      "explanation": "Isso! No dia 10 o mês ainda não tinha fechado. O rendimento chega no dia 12.",
+                      "lesson": "Quem retira antes pode ficar sem o rendimento daquele mês."
                     }
                   }
                 },
@@ -6160,7 +6160,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O depósito faz aniversário no dia 12 de cada mês.",
+                    "prompt": "O depósito faz aniversário no dia 12 de cada mês. O que os dias 12 e 15 mostram?",
                     "hints": [
                       "Na poupança, retirar antes do aniversário pode deixar a parte retirada sem o rendimento daquele ciclo. Considere dias úteis."
                     ],
@@ -6170,8 +6170,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 1]],
                       "reason": -1,
-                      "explanation": "Na poupança, retirar antes do aniversário pode deixar a parte retirada sem o rendimento daquele ciclo. Considere dias úteis.",
-                      "lesson": "Rendimento do ciclo já lançado."
+                      "explanation": "Isso! O dia 12 é o aniversário. No dia 15, o rendimento já está no extrato.",
+                      "lesson": "Aniversário é o dia em que o depósito completa mais um mês."
                     }
                   }
                 },
@@ -6202,7 +6202,7 @@
                       "accepted": [[12]],
                       "reason": 0,
                       "explanation": "No dia 12 o ciclo se completa. Retirar tudo no dia 11 teria deixado esse ciclo sem rendimento.",
-                      "lesson": "Acesso ao dinheiro e crédito de rendimento são coisas diferentes."
+                      "lesson": "Poder retirar é uma coisa. Já ter recebido o rendimento é outra."
                     }
                   }
                 },
@@ -6296,7 +6296,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Associe cada título à sua regra de rendimento.",
+        "startingInstructions": "Um título do Tesouro segue a Selic. Descubra qual é.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6339,7 +6339,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Associe cada título à sua regra de rendimento.",
+                    "prompt": "Um título do Tesouro segue a Selic. Descubra qual é.",
                     "hints": [
                       "Leia o combinado para o vencimento. Vender antes pode mudar o resultado."
                     ],
@@ -6349,8 +6349,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "Leia o combinado para o vencimento. Vender antes pode mudar o resultado.",
-                      "lesson": "Acompanha a taxa básica."
+                      "explanation": "Isso! O Tesouro Selic acompanha a taxa básica.",
+                      "lesson": "Se a Selic muda, o rendimento dele muda junto."
                     }
                   }
                 },
@@ -6372,7 +6372,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Associe cada título à sua regra de rendimento.",
+                    "prompt": "Um título combina 8% ao ano. O outro segue os preços. Qual é qual?",
                     "hints": [
                       "Leia o combinado para o vencimento. Vender antes pode mudar o resultado."
                     ],
@@ -6382,8 +6382,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 2]],
                       "reason": -1,
-                      "explanation": "Leia o combinado para o vencimento. Vender antes pode mudar o resultado.",
-                      "lesson": "Taxa anual definida."
+                      "explanation": "Isso! Taxa de 8% já conhecida é o Prefixado. Preços mais 4% é o IPCA+.",
+                      "lesson": "O sinal de mais lembra a taxa fixa que se soma à inflação."
                     }
                   }
                 },
@@ -6405,7 +6405,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Associe cada título à sua regra de rendimento.",
+                    "prompt": "Em qual título a taxa já é conhecida? E o que os outros dois seguem?",
                     "hints": [
                       "Leia o combinado de cada título. O que fica definido e o que pode variar?"
                     ],
@@ -6415,8 +6415,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 2, 1]],
                       "reason": 2,
-                      "explanation": "Leia o combinado para o vencimento. Vender antes pode mudar o resultado.",
-                      "lesson": "A regra para o vencimento e o preço de venda antes dele podem dar resultados diferentes."
+                      "explanation": "Isso! O Selic segue a taxa básica, o IPCA+ segue os preços e o Prefixado já tem a taxa.",
+                      "lesson": "No vencimento, vale a regra. Antes dele, vale o preço do dia."
                     }
                   }
                 },
@@ -6510,7 +6510,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Organize o calendário de pagamentos do Tesouro.",
+        "startingInstructions": "Uma pessoa quer uma renda para estudar por 60 meses. Qual título combina?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6553,7 +6553,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize o calendário de pagamentos do Tesouro.",
+                    "prompt": "Uma pessoa quer uma renda para estudar por 60 meses. Qual título combina?",
                     "hints": [
                       "A partir da data de conversão, Educa+ paga renda mensal por 5 anos e RendA+ por 20. Antes disso há uma fase de acumulação."
                     ],
@@ -6563,8 +6563,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "A partir da data de conversão, Educa+ paga renda mensal por 5 anos e RendA+ por 20. Antes disso há uma fase de acumulação.",
-                      "lesson": "5 anos de renda mensal."
+                      "explanation": "Isso! 60 meses são 5 anos. É o Educa+.",
+                      "lesson": "Cada ano tem 12 meses: 5 × 12 = 60."
                     }
                   }
                 },
@@ -6586,7 +6586,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize o calendário de pagamentos do Tesouro.",
+                    "prompt": "Um plano paga por 240 meses. O outro ainda nem começou a pagar. Qual ficha é de cada um?",
                     "hints": [
                       "A partir da data de conversão, Educa+ paga renda mensal por 5 anos e RendA+ por 20. Antes disso há uma fase de acumulação."
                     ],
@@ -6596,8 +6596,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 1]],
                       "reason": -1,
-                      "explanation": "A partir da data de conversão, Educa+ paga renda mensal por 5 anos e RendA+ por 20. Antes disso há uma fase de acumulação.",
-                      "lesson": "Antes de começar a renda."
+                      "explanation": "Isso! 240 meses são 20 anos: é o RendA+. Antes de pagar, o título só junta dinheiro.",
+                      "lesson": "Esse tempo de juntar se chama acumulação."
                     }
                   }
                 },
@@ -6630,7 +6630,7 @@
                       "accepted": [[5]],
                       "reason": 1,
                       "explanation": "Depois de 5 anos, termina o Educa+ e o RendA+ ainda paga por mais 15 anos.",
-                      "lesson": "São cinco anos no total, contados a partir do início dos pagamentos."
+                      "lesson": "São 5 anos de pagamentos. Passou 1 e faltam 4."
                     }
                   }
                 },
@@ -6724,7 +6724,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Descubra o que consultar antes de usar o dinheiro.",
+        "startingInstructions": "O dinheiro está no Tesouro Reserva. Que regra você consulta?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6767,7 +6767,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Descubra o que consultar antes de usar o dinheiro.",
+                    "prompt": "O dinheiro está no Tesouro Reserva. Que regra você consulta?",
                     "hints": [
                       "Resgatar é pedir o dinheiro de volta. Tesouro Reserva e Tesouro Selic podem ter horários e prazos diferentes."
                     ],
@@ -6777,8 +6777,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "Resgatar é pedir o dinheiro de volta. Tesouro Reserva e Tesouro Selic podem ter horários e prazos diferentes.",
-                      "lesson": "Condições próprias deste título."
+                      "explanation": "Isso! Para o Reserva, leia a regra do Reserva.",
+                      "lesson": "Resgatar é pedir o dinheiro de volta."
                     }
                   }
                 },
@@ -6800,7 +6800,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Descubra o que consultar antes de usar o dinheiro.",
+                    "prompt": "Agora há duas dúvidas. Que regra responde a cada uma?",
                     "hints": [
                       "Resgatar é pedir o dinheiro de volta. Tesouro Reserva e Tesouro Selic podem ter horários e prazos diferentes."
                     ],
@@ -6810,8 +6810,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 2]],
                       "reason": -1,
-                      "explanation": "Resgatar é pedir o dinheiro de volta. Tesouro Reserva e Tesouro Selic podem ter horários e prazos diferentes.",
-                      "lesson": "Condições do Tesouro Selic."
+                      "explanation": "Isso! Para o Selic, leia a regra do Selic. Para escolher, compare as duas na mesma data.",
+                      "lesson": "O horário de um título não vale para o outro."
                     }
                   }
                 },
@@ -6844,7 +6844,7 @@
                       "accepted": [[3, 0]],
                       "reason": 0,
                       "explanation": "A regra A serve no próprio dia 2. Em uma consulta real, confira os horários e prazos de cada título.",
-                      "lesson": "Confira cada título na data da consulta, inclusive o prazo para receber o dinheiro."
+                      "lesson": "Cada título tem o seu horário. Confira antes de contar com o dinheiro."
                     }
                   }
                 },
@@ -6938,7 +6938,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Siga a ligação das letras de crédito.",
+        "startingInstructions": "Este dinheiro ajuda a comprar casas. É LCI ou LCA?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6981,7 +6981,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Siga a ligação das letras de crédito.",
+                    "prompt": "Este dinheiro ajuda a comprar casas. É LCI ou LCA?",
                     "hints": [
                       "LCI e LCA são títulos emitidos por instituições financeiras. O setor ligado ao crédito é diferente."
                     ],
@@ -6991,8 +6991,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "LCI e LCA são títulos emitidos por instituições financeiras. O setor ligado ao crédito é diferente.",
-                      "lesson": "Crédito imobiliário."
+                      "explanation": "Isso! LCI é a letra ligada a imóveis.",
+                      "lesson": "O I de LCI vem de imobiliário."
                     }
                   }
                 },
@@ -7014,7 +7014,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Siga a ligação das letras de crédito.",
+                    "prompt": "Agora descubra quem emite as letras e qual delas ajuda o campo.",
                     "hints": [
                       "LCI e LCA são títulos emitidos por instituições financeiras. O setor ligado ao crédito é diferente."
                     ],
@@ -7024,8 +7024,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 1]],
                       "reason": -1,
-                      "explanation": "LCI e LCA são títulos emitidos por instituições financeiras. O setor ligado ao crédito é diferente.",
-                      "lesson": "Instituição financeira."
+                      "explanation": "Isso! Uma instituição financeira emite as letras. A LCA é ligada ao campo.",
+                      "lesson": "O A de LCA vem de agronegócio."
                     }
                   }
                 },
@@ -7047,7 +7047,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Siga a ligação das letras de crédito.",
+                    "prompt": "Quem paga, quem ajuda o campo e quem ajuda a construir casas? Ligue as três pistas.",
                     "hints": [
                       "LCI e LCA são títulos emitidos por instituições financeiras. O setor ligado ao crédito é diferente."
                     ],
@@ -7057,8 +7057,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 1, 0]],
                       "reason": 2,
-                      "explanation": "LCI e LCA são títulos emitidos por instituições financeiras. O setor ligado ao crédito é diferente.",
-                      "lesson": "A letra é emitida por uma instituição financeira. O setor indica a ligação do crédito."
+                      "explanation": "Isso! O emissor paga, a LCA ajuda o campo e a LCI ajuda a construir casas.",
+                      "lesson": "A letra é um empréstimo. A casa continua sendo de outra pessoa."
                     }
                   }
                 },
@@ -7152,7 +7152,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Separe os recibos e identifique a proteção.",
+        "startingInstructions": "O recibo veio da cooperativa. Qual é a sigla?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7195,9 +7195,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Separe os recibos e identifique a proteção.",
+                    "prompt": "O recibo veio da cooperativa. Qual é a sigla?",
                     "hints": [
-                      "Neste exemplo, o RDC é da cooperativa e o RDB é do banco. O FGCoop protege depósitos elegíveis em cooperativas associadas, com limites."
+                      "O RDC é da cooperativa e o RDB é do banco. O FGCoop protege os depósitos das cooperativas associadas, até um limite."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 34, "round": 1 },
@@ -7205,8 +7205,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "Neste exemplo, o RDC é da cooperativa e o RDB é do banco. O FGCoop protege depósitos elegíveis em cooperativas associadas, com limites.",
-                      "lesson": "Recibo de depósito cooperativo."
+                      "explanation": "Isso! RDC é o recibo de depósito cooperativo.",
+                      "lesson": "O C lembra a cooperativa."
                     }
                   }
                 },
@@ -7228,9 +7228,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Separe os recibos e identifique a proteção.",
+                    "prompt": "Agora há um recibo do banco e uma proteção da cooperativa. Qual é a sigla de cada um?",
                     "hints": [
-                      "Neste exemplo, o RDC é da cooperativa e o RDB é do banco. O FGCoop protege depósitos elegíveis em cooperativas associadas, com limites."
+                      "O RDC é da cooperativa e o RDB é do banco. O FGCoop protege os depósitos das cooperativas associadas, até um limite."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 34, "round": 2 },
@@ -7238,8 +7238,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 2]],
                       "reason": -1,
-                      "explanation": "Neste exemplo, o RDC é da cooperativa e o RDB é do banco. O FGCoop protege depósitos elegíveis em cooperativas associadas, com limites.",
-                      "lesson": "Aqui, depósito no banco."
+                      "explanation": "Isso! O RDB é do banco. O FGCoop protege os depósitos das cooperativas.",
+                      "lesson": "O B lembra o banco. O Coop lembra a cooperativa."
                     }
                   }
                 },
@@ -7261,7 +7261,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Separe os recibos e identifique a proteção.",
+                    "prompt": "Três pistas misturam banco e cooperativa. Qual ficha é de cada uma?",
                     "hints": [
                       "Neste exemplo, o RDC é da cooperativa e o RDB é do banco. Cada fundo garantidor tem regras próprias."
                     ],
@@ -7271,8 +7271,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 2, 0]],
                       "reason": 1,
-                      "explanation": "Neste exemplo, o RDC é da cooperativa e o RDB é do banco. O FGCoop protege depósitos elegíveis em cooperativas associadas, com limites.",
-                      "lesson": "FGCoop e FGC têm regras próprias. Identifique a instituição primeiro."
+                      "explanation": "Isso! O RDB é do banco, o RDC é da cooperativa e o FGCoop protege os depósitos dela.",
+                      "lesson": "O FGC é dos bancos. O FGCoop é das cooperativas. Os dois têm limite."
                     }
                   }
                 },
@@ -7366,7 +7366,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A mesma loja de investimentos vende produtos diferentes.",
+        "startingInstructions": "O aplicativo vende um CDB. Ele pode ter a proteção do FGC?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7409,7 +7409,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A mesma loja de investimentos vende produtos diferentes.",
+                    "prompt": "O aplicativo vende um CDB. Ele pode ter a proteção do FGC?",
                     "hints": [
                       "O aplicativo é só um canal. A proteção do FGC depende do produto, do emissor e dos limites."
                     ],
@@ -7419,8 +7419,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "O aplicativo é só um canal. A proteção do FGC depende do produto, do emissor e dos limites.",
-                      "lesson": "Produto elegível em banco associado."
+                      "explanation": "Isso! O CDB de banco associado pode ter a proteção, até o limite.",
+                      "lesson": "O aplicativo só mostra a oferta. Quem deve é o banco."
                     }
                   }
                 },
@@ -7442,7 +7442,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A mesma loja de investimentos vende produtos diferentes.",
+                    "prompt": "Agora veja uma ação e uma oferta sem detalhes. Elas têm a proteção do FGC?",
                     "hints": [
                       "O aplicativo é só um canal. A proteção do FGC depende do produto, do emissor e dos limites."
                     ],
@@ -7452,8 +7452,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 1]],
                       "reason": -1,
-                      "explanation": "O aplicativo é só um canal. A proteção do FGC depende do produto, do emissor e dos limites.",
-                      "lesson": "O canal sozinho não resolve."
+                      "explanation": "Isso! Ação não tem FGC. E o nome do aplicativo não basta para saber.",
+                      "lesson": "Procure o produto, quem emitiu e o valor."
                     }
                   }
                 },
@@ -7486,7 +7486,7 @@
                       "accepted": [[1, 0, 0, 1]],
                       "reason": 0,
                       "explanation": "O CDB e o RDB podem ser cobertos nessas condições. As cotas do fundo e as ações ficam fora.",
-                      "lesson": "O canal de venda não determina a cobertura."
+                      "lesson": "Quem define a proteção é o produto, e não a tela."
                     }
                   }
                 },
@@ -7580,7 +7580,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Encontre o fundo ligado a cada setor.",
+        "startingInstructions": "Este fundo tem prédios para alugar. É FII ou Fiagro?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7623,7 +7623,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Encontre o fundo ligado a cada setor.",
+                    "prompt": "Este fundo tem prédios para alugar. É FII ou Fiagro?",
                     "hints": [
                       "FII e Fiagro são fundos. Suas cotas podem variar de preço e o rendimento não é garantido."
                     ],
@@ -7633,8 +7633,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "FII e Fiagro são fundos. Suas cotas podem variar de preço e o rendimento não é garantido.",
-                      "lesson": "Fundo de investimento imobiliário."
+                      "explanation": "Isso! O fundo de imóveis é o FII.",
+                      "lesson": "O dinheiro do aluguel pode mudar de um mês para outro."
                     }
                   }
                 },
@@ -7656,7 +7656,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Encontre o fundo ligado a cada setor.",
+                    "prompt": "Este fundo é ligado à safra. E quem compra uma parte dele, como se chama?",
                     "hints": [
                       "FII e Fiagro são fundos. Suas cotas podem variar de preço e o rendimento não é garantido."
                     ],
@@ -7666,8 +7666,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 2]],
                       "reason": -1,
-                      "explanation": "FII e Fiagro são fundos. Suas cotas podem variar de preço e o rendimento não é garantido.",
-                      "lesson": "Fundo das cadeias do agronegócio."
+                      "explanation": "Isso! O fundo ligado à safra é o Fiagro. Quem compra uma cota é cotista.",
+                      "lesson": "Cota é uma parte do fundo."
                     }
                   }
                 },
@@ -7689,7 +7689,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Encontre o fundo ligado a cada setor.",
+                    "prompt": "Uma pista é da cidade, outra é do campo e outra é de quem participa. Qual ficha é de cada uma?",
                     "hints": [
                       "FII e Fiagro são fundos de setores diferentes. O cotista tem uma parte do fundo."
                     ],
@@ -7699,8 +7699,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 2, 1]],
                       "reason": 2,
-                      "explanation": "FII e Fiagro são fundos. Suas cotas podem variar de preço e o rendimento não é garantido.",
-                      "lesson": "Renda recebida e preço da cota podem seguir caminhos diferentes."
+                      "explanation": "Isso! O FII é dos imóveis, o Fiagro é do campo e o cotista tem uma parte do fundo.",
+                      "lesson": "O aluguel é uma coisa. O preço da cota é outra."
                     }
                   }
                 },
@@ -7794,7 +7794,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Abra as fichas da bolsa e siga o que elas representam.",
+        "startingInstructions": "Este fundo tenta acompanhar o Ibovespa. É ETF ou BDR?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7837,7 +7837,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as fichas da bolsa e siga o que elas representam.",
+                    "prompt": "Este fundo tenta acompanhar o Ibovespa. É ETF ou BDR?",
                     "hints": [
                       "O ETF busca acompanhar um índice. Um BDR é um certificado negociado no Brasil que representa um ativo do exterior."
                     ],
@@ -7847,8 +7847,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0]],
                       "reason": -1,
-                      "explanation": "O ETF busca acompanhar um índice. Um BDR é um certificado negociado no Brasil que representa um ativo do exterior.",
-                      "lesson": "Fundo que segue um índice."
+                      "explanation": "Isso! O ETF é um fundo que tenta acompanhar um índice.",
+                      "lesson": "O BDR é outra coisa: um certificado ligado a um ativo de fora do país."
                     }
                   }
                 },
@@ -7870,7 +7870,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as fichas da bolsa e siga o que elas representam.",
+                    "prompt": "Agora descubra o que o fundo segue e qual papel representa uma ação de fora.",
                     "hints": [
                       "O ETF busca acompanhar um índice. Um BDR é um certificado negociado no Brasil que representa um ativo do exterior."
                     ],
@@ -7880,8 +7880,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 1]],
                       "reason": -1,
-                      "explanation": "O ETF busca acompanhar um índice. Um BDR é um certificado negociado no Brasil que representa um ativo do exterior.",
-                      "lesson": "Medida de desempenho."
+                      "explanation": "Isso! O índice é a medida. O BDR representa aqui uma ação de fora.",
+                      "lesson": "Com o BDR, a negociação acontece no Brasil."
                     }
                   }
                 },
@@ -7903,9 +7903,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as fichas da bolsa e siga o que elas representam.",
+                    "prompt": "Um é fundo, outro é certificado e outro é só uma medida. Qual é qual?",
                     "hints": [
-                      "Para cada caso, separe o que é fundo, o que é certificado e o que é medida."
+                      "O certificado representa um ativo de fora. O fundo reúne dinheiro. A medida só acompanha."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 37, "round": 3 },
@@ -7913,8 +7913,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 0, 2]],
                       "reason": 1,
-                      "explanation": "O ETF busca acompanhar um índice. Um BDR é um certificado negociado no Brasil que representa um ativo do exterior.",
-                      "lesson": "Um BDR é um certificado que representa um ativo do exterior. Um ETF busca acompanhar um índice."
+                      "explanation": "Isso! O BDR é certificado, o ETF é fundo e o índice é medida.",
+                      "lesson": "O ETF acompanha o índice na subida e na descida."
                     }
                   }
                 },
@@ -8053,7 +8053,7 @@
                     "version": 1,
                     "prompt": "Uma ação custou R$ 20. Compare os dois finais. Registre o maior resultado em reais.",
                     "hints": [
-                      "Compare venda e compra. Depois, acrescente o que a empresa distribuiu aos sócios e retire os custos."
+                      "Comece pela venda. Some o dividendo, que é a parte do lucro paga aos sócios. Depois, tire a compra e os custos."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 38, "round": 1 },
@@ -8061,8 +8061,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[3, 2]],
                       "reason": -1,
-                      "explanation": "Ganho de R$ 2. Ao comprar uma ação, você participa da empresa e assume risco.",
-                      "lesson": "Preço, distribuição e custo entram no resultado."
+                      "explanation": "Vendeu por R$ 22 o que custou R$ 20. Ganho de R$ 2.",
+                      "lesson": "Preço, dividendo e custo entram no resultado."
                     }
                   }
                 },
@@ -8086,7 +8086,7 @@
                     "version": 1,
                     "prompt": "Uma ação custou R$ 30. Compare os dois finais. Registre o menor resultado em reais.",
                     "hints": [
-                      "Compare venda e compra. Depois, acrescente o que a empresa distribuiu aos sócios e retire os custos."
+                      "Comece pela venda. Some o dividendo, que é a parte do lucro paga aos sócios. Depois, tire a compra e os custos."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 38, "round": 2 },
@@ -8094,8 +8094,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[3, 1]],
                       "reason": -1,
-                      "explanation": "Ganho de R$ 1. Ao comprar uma ação, você participa da empresa e assume risco.",
-                      "lesson": "Preço, distribuição e custo entram no resultado."
+                      "explanation": "Entraram R$ 28 da venda e R$ 4 de dividendo. Saíram R$ 30 da compra e R$ 1 de custo. Ganho de R$ 1.",
+                      "lesson": "O preço caiu, mas o dividendo cobriu a queda e o custo."
                     }
                   }
                 },
@@ -8119,7 +8119,7 @@
                     "version": 1,
                     "prompt": "Uma ação custou R$ 40. Compare os dois finais. Registre o menor resultado em reais.",
                     "hints": [
-                      "Compare venda e compra. Depois, acrescente o que a empresa distribuiu aos sócios e retire os custos."
+                      "Comece pela venda. Some o dividendo, que é a parte do lucro paga aos sócios. Depois, tire a compra e os custos."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 38, "round": 3 },
@@ -8127,8 +8127,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[3, -1]],
                       "reason": 0,
-                      "explanation": "Perda de R$ 1. Ao comprar uma ação, você participa da empresa e assume risco.",
-                      "lesson": "Um custo maior diminui o resultado final."
+                      "explanation": "Entraram R$ 36 da venda e R$ 5 de dividendo. Saíram R$ 40 da compra e R$ 2 de custo. Perda de R$ 1.",
+                      "lesson": "Mais R$ 1 de custo leva a perda de R$ 1 para R$ 2."
                     }
                   }
                 },
@@ -8222,7 +8222,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Use 3 peças e guarde 2. Quantas ficam livres?",
+        "startingInstructions": "Das 8 moedas, use 3 e guarde 2. Veja quantas sobram livres.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -8265,7 +8265,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Use 3 peças e guarde 2. Quantas ficam livres?",
+                    "prompt": "Das 8 moedas, use 3 e guarde 2. Veja quantas sobram livres.",
                     "hints": [
                       "O que você usa e o que guarda saem do mesmo total. Use o botão de menos para devolver uma peça."
                     ],
@@ -8275,8 +8275,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[3, 2]],
                       "reason": -1,
-                      "explanation": "Ficaram 3 peças livres. Nenhuma foi usada duas vezes.",
-                      "lesson": "Uma peça guardada deixa de estar livre para gastar."
+                      "explanation": "Ficaram 3 moedas livres. Nenhuma foi usada duas vezes.",
+                      "lesson": "Moeda guardada não está mais livre para gastar."
                     }
                   }
                 },
@@ -8298,7 +8298,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Use 4 peças e guarde 2. Quantas ficam livres?",
+                    "prompt": "Das 10 moedas, use 4 e guarde 2. Veja quantas sobram livres.",
                     "hints": [
                       "O que você usa e o que guarda saem do mesmo total. Use o botão de menos para devolver uma peça."
                     ],
@@ -8308,8 +8308,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[4, 2]],
                       "reason": -1,
-                      "explanation": "Ficaram 4 peças livres. Nenhuma foi usada duas vezes.",
-                      "lesson": "Uma peça guardada deixa de estar livre para gastar."
+                      "explanation": "Ficaram 4 moedas livres. Nenhuma foi usada duas vezes.",
+                      "lesson": "Moeda guardada não está mais livre para gastar."
                     }
                   }
                 },
@@ -8331,7 +8331,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Use 5 peças e guarde 4. Quantas ficam livres?",
+                    "prompt": "Das 12 moedas, use 5 e guarde 4. Veja quantas sobram livres.",
                     "hints": [
                       "O que você usa e o que guarda saem do mesmo total. Use o botão de menos para devolver uma peça."
                     ],
@@ -8341,8 +8341,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[5, 4]],
                       "reason": 2,
-                      "explanation": "Ficaram 3 peças livres. Nenhuma foi usada duas vezes.",
-                      "lesson": "Cada peça tem um destino por vez."
+                      "explanation": "Ficaram 3 moedas livres. Nenhuma foi usada duas vezes.",
+                      "lesson": "Cada moeda tem um destino só."
                     }
                   }
                 },
@@ -8556,7 +8556,7 @@
                       "accepted": [[2]],
                       "reason": 1,
                       "explanation": "No fim da segunda rodada, a conta simples tem R$ 120 e a composta tem R$ 121.",
-                      "lesson": "Na regra composta, os juros anteriores também podem render."
+                      "lesson": "10% de R$ 110 são R$ 11. Por isso a conta composta passou a de juros simples."
                     }
                   }
                 },
@@ -8764,7 +8764,7 @@
                       "accepted": [[10]],
                       "reason": 0,
                       "explanation": "Agora cabem 10 livros. A mesma quantidade, com mais reais e preço maior.",
-                      "lesson": "Antes eram 10 livros de R$ 10. Agora são 10 de R$ 12."
+                      "lesson": "Antes eram 10 livros de R$ 10. Agora são 10 livros de R$ 12."
                     }
                   }
                 },
@@ -9192,7 +9192,7 @@
                       "accepted": [[1, 2, 0]],
                       "reason": 1,
                       "explanation": "Na A, R$ 18. Na B, R$ 24. A economia é de R$ 6.",
-                      "lesson": "O par de R$ 18 tem preço menor por livro, mas o gasto mínimo na A é R$ 18."
+                      "lesson": "Para levar um livro, a loja A ainda cobra o pacote de R$ 18. A loja B cobra R$ 11."
                     }
                   }
                 },
@@ -9333,7 +9333,7 @@
                     "version": 1,
                     "prompt": "Uma ação custou R$ 50. Compare os dois finais. Registre o maior resultado em reais.",
                     "hints": [
-                      "Compare venda e compra. Depois, acrescente o que a empresa distribuiu aos sócios e retire os custos."
+                      "Comece pela venda. Some o dividendo, que é a parte do lucro paga aos sócios. Depois, tire a compra e os custos."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 44, "round": 1 },
@@ -9341,7 +9341,7 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[3, 4]],
                       "reason": -1,
-                      "explanation": "Ganho de R$ 4. Ao comprar uma ação, você participa da empresa e assume risco.",
+                      "explanation": "Vendeu por R$ 54 o que custou R$ 50. Ganho de R$ 4.",
                       "lesson": "Ser sócio envolve risco. O preço pode cair ou subir."
                     }
                   }
@@ -9366,7 +9366,7 @@
                     "version": 1,
                     "prompt": "Uma ação custou R$ 60. Compare os dois finais. Registre o menor resultado em reais.",
                     "hints": [
-                      "Compare venda e compra. Depois, acrescente o que a empresa distribuiu aos sócios e retire os custos."
+                      "Comece pela venda. Some o dividendo, que é a parte do lucro paga aos sócios. Depois, tire a compra e os custos."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 44, "round": 2 },
@@ -9374,7 +9374,7 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[3, -5]],
                       "reason": -1,
-                      "explanation": "Perda de R$ 5. Ao comprar uma ação, você participa da empresa e assume risco.",
+                      "explanation": "Vendeu por R$ 55 o que custou R$ 60. Perda de R$ 5.",
                       "lesson": "Ser sócio envolve risco. O preço pode cair ou subir."
                     }
                   }
@@ -9399,7 +9399,7 @@
                     "version": 1,
                     "prompt": "Uma ação custou R$ 80. Compare os dois finais. Registre o menor resultado em reais.",
                     "hints": [
-                      "Compare venda e compra. Depois, acrescente o que a empresa distribuiu aos sócios e retire os custos."
+                      "Comece pela venda. Some o dividendo, que é a parte do lucro paga aos sócios. Depois, tire a compra e os custos."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_construtor", "game": 44, "round": 3 },
@@ -9407,7 +9407,7 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[3, -5]],
                       "reason": 0,
-                      "explanation": "Perda de R$ 5. Ao comprar uma ação, você participa da empresa e assume risco.",
+                      "explanation": "Entraram R$ 73 da venda e R$ 3 de dividendo. Saíram R$ 80 da compra e R$ 1 de custo. Perda de R$ 5.",
                       "lesson": "Quem empresta tem um acordo de pagamento, com risco de não receber. Quem compra uma ação participa do resultado."
                     }
                   }

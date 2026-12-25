@@ -1,7 +1,3 @@
-[warm, curious voice] Mudou uma condição. O que acontece agora?
-
-[warm, curious voice] Você conferiu o que mudou.
-
 [warm, curious voice] Para que existe dinheiro?
 
 [warm, curious voice] O dinheiro funciona como meio de troca e permite comparar preços em uma unidade comum.
@@ -140,7 +136,9 @@
 
 [warm, curious voice] O conserto custa R$ 30. Bia tem R$ 35.
 
-[warm, curious voice] Compare a sobra com o preço do extra, mesmo com a pressa do anúncio.
+[warm, curious voice] Quanto sobrou depois do conserto?
+
+[warm, curious voice] Ainda não. Quanto sobrou depois do conserto?
 
 [warm, curious voice] Para Iara, importa chegar ao treino.
 
@@ -252,6 +250,8 @@
 
 [warm, curious voice] Para achar o preço por caderno, que total de A você deve usar?
 
+[warm, curious voice] Ainda não. Para achar o preço por caderno, que total de A você deve usar?
+
 [warm, curious voice] Total de A. Produto + entrega
 
 [warm, curious voice] R$ 46
@@ -298,6 +298,8 @@
 
 [warm, curious voice] Parta do saldo da terceira semana e acrescente só o que entrou na quarta. Chegou à meta?
 
+[warm, curious voice] Ainda não. Parta do saldo da terceira semana e acrescente só o que entrou na quarta. Chegou à meta?
+
 [warm, curious voice] Falta agora. Meta − saldo
 
 [warm, curious voice] R$ 90
@@ -342,17 +344,19 @@
 
 [warm, curious voice] Com mais figurinhas, a metade cresce. Qual é a nova metade? Quanto você já separou?
 
+[warm, curious voice] Ainda não. Com mais figurinhas, a metade cresce. Qual é a nova metade? Quanto você já separou?
+
 [warm, curious voice] Clube A. 50% de 80
 
-[warm, curious voice] 20 un.
+[warm, curious voice] 20 figurinhas
 
-[warm, curious voice] 60 un.
+[warm, curious voice] 60 figurinhas
 
-[warm, curious voice] 40 un.
+[warm, curious voice] 40 figurinhas
 
 [warm, curious voice] Clube B. 50% de 120
 
-[warm, curious voice] 80 un.
+[warm, curious voice] 80 figurinhas
 
 [warm, curious voice] Desconto, aumento e nova base
 
@@ -379,6 +383,8 @@
 [warm, curious voice] A peça de R$ 200 foi a R$ 220. O desconto de 10% levou o preço a R$ 198.
 
 [warm, curious voice] O cupom entra no lugar do desconto. Ele é um valor fixo ou uma porcentagem?
+
+[warm, curious voice] Ainda não. O cupom entra no lugar do desconto. Ele é um valor fixo ou uma porcentagem?
 
 [warm, curious voice] Peça A. 110 menos 10% de 110
 
@@ -432,6 +438,8 @@
 
 [warm, curious voice] O regime e a taxa não mudaram. Como foi calculado cada ganho até aqui?
 
+[warm, curious voice] Ainda não. O regime e a taxa não mudaram. Como foi calculado cada ganho até aqui?
+
 [warm, curious voice] Juros totais. 2 × 10% de 200
 
 [warm, curious voice] R$ 40
@@ -455,6 +463,8 @@
 [warm, curious voice] A juros compostos, R$ 200 viraram R$ 242 em dois meses.
 
 [warm, curious voice] O regime não mudou. Qual saldo serve de base para o terceiro mês?
+
+[warm, curious voice] Ainda não. O regime não mudou. Qual saldo serve de base para o terceiro mês?
 
 [warm, curious voice] 2º ganho. 10% da nova base
 
@@ -488,6 +498,8 @@
 
 [warm, curious voice] A parcela tem duas partes. Qual delas diminui a dívida?
 
+[warm, curious voice] Ainda não. A parcela tem duas partes. Qual delas diminui a dívida?
+
 [warm, curious voice] Parcelado. 4 × 60
 
 [warm, curious voice] R$ 260
@@ -495,6 +507,10 @@
 [warm, curious voice] Custo a mais. Parcelado − à vista
 
 [warm, curious voice] R$ 60
+
+[warm, curious voice] Some as cinco parcelas. Depois tire os R$ 200.
+
+[warm, curious voice] Ainda não. Some as cinco parcelas. Depois tire os R$ 200.
 
 [warm, curious voice] O mesmo dinheiro compra a mesma coisa?
 
@@ -516,7 +532,7 @@
 
 [warm, curious voice] 0%
 
-[warm, curious voice] (Saldo ÷ cesta − 1) × 100
+[warm, curious voice] Divida o saldo pelo preço da cesta.
 
 [warm, curious voice] Saldo · R$ 110   •   Cesta · R$ 100
 
@@ -618,6 +634,8 @@
 
 [warm, curious voice] A cesta contém outros itens. O que sabemos sobre eles?
 
+[warm, curious voice] Ainda não. A cesta contém outros itens. O que sabemos sobre eles?
+
 [warm, curious voice] Novo saldo. 100 + 10%
 
 [warm, curious voice] Nova cesta. 100 + 5%
@@ -712,7 +730,9 @@
 
 [warm, curious voice] A caixa chegou a R$ 17, incluindo R$ 2 de juros.
 
-[warm, curious voice] Verifique quando e quanto será possível retirar.
+[warm, curious voice] Some de novo o início, o aporte e os novos juros.
+
+[warm, curious voice] Ainda não. Some de novo o início, o aporte e os novos juros.
 
 [warm, curious voice] Saldo. 10 + depósito
 
@@ -952,19 +972,9 @@
 
 [warm, curious voice] Contrato A. 100% de 8%
 
-[warm, curious voice] 8 %
-
-[warm, curious voice] 100 %
-
-[warm, curious voice] 0,8 %
+[warm, curious voice] 0,8%
 
 [warm, curious voice] Contrato B. 110% de 10%
-
-[warm, curious voice] 110 %
-
-[warm, curious voice] 10 %
-
-[warm, curious voice] 11 %
 
 [warm, curious voice] Poupar é uma ação; poupança é um produto
 
@@ -1218,13 +1228,13 @@
 
 [warm, curious voice] Trocar de aplicativo muda o produto ou quem o emitiu?
 
-[warm, curious voice] Leia o bilhete. É do banco associado e pode ser elegível ao FGC.
+[warm, curious voice] Leia o bilhete. É de um banco associado, e o FGC pode cobrir.
 
-[warm, curious voice] É do banco associado e pode ser elegível ao FGC.
+[warm, curious voice] É de um banco associado, e o FGC pode cobrir.
 
 [warm, curious voice] A pessoa recebe cotas, sem FGC.
 
-[warm, curious voice] É crédito corporativo fora da garantia ordinária.
+[warm, curious voice] É dívida de uma empresa, sem FGC.
 
 [warm, curious voice] Fundo. Carteira coletiva
 
@@ -1240,7 +1250,7 @@
 
 [warm, curious voice] Estar no mesmo aplicativo dá a mesma garantia a todos.
 
-[warm, curious voice] O CDB pode ter a cobertura ordinária.
+[warm, curious voice] O CDB pode ter a cobertura do FGC.
 
 [warm, curious voice] Fundo e debênture ficam fora dessa garantia.
 
@@ -1250,7 +1260,7 @@
 
 [warm, curious voice] Para ver o resultado, compare venda e compra, some o que recebeu e retire os custos pedidos.
 
-[warm, curious voice] Conte compra, venda e distribuição uma vez cada.
+[warm, curious voice] Conte a compra, a venda e o dividendo uma vez cada.
 
 [warm, curious voice] Abra o primeiro final.
 
@@ -1268,9 +1278,11 @@
 
 [warm, curious voice] Perda
 
-[warm, curious voice] A compra custou R$ 60 e houve distribuição de R$ 8. Em A, a venda por R$ 56 gerou ganho total de R$ 4.
+[warm, curious voice] A ação custou R$ 60 e pagou R$ 8 de dividendo. Em A, a venda por R$ 56 deu ganho de R$ 4.
 
 [warm, curious voice] Faça para B o mesmo caminho que deu o ganho de A.
+
+[warm, curious voice] Ainda não. Faça para B o mesmo caminho que deu o ganho de A.
 
 [warm, curious voice] Resultado A. 46 + 6 − 50
 
@@ -1350,7 +1362,9 @@
 
 [warm, curious voice] Com a assinatura, A sai por R$ 43 e B por R$ 39.
 
-[warm, curious voice] O código é uma chave pessoal. Uma foto também pode revelar a chave.
+[warm, curious voice] Refaça a conta de A com duas mensalidades.
+
+[warm, curious voice] Ainda não. Refaça a conta de A com duas mensalidades.
 
 [warm, curious voice] A soma de A chega a R$ 43.
 
@@ -1662,9 +1676,9 @@
 
 [warm, curious voice] O setor do crédito e a propriedade são relações diferentes.
 
-[warm, curious voice] Leia o bilhete. Título emitido pelo banco ligado a recebíveis imobiliários.
+[warm, curious voice] Leia o bilhete. Título do banco ligado a dinheiro que compradores de imóveis ainda vão pagar.
 
-[warm, curious voice] Título emitido pelo banco ligado a recebíveis imobiliários.
+[warm, curious voice] Título do banco ligado a dinheiro que compradores de imóveis ainda vão pagar.
 
 [warm, curious voice] Título ligado ao financiamento da produção rural.
 
@@ -1689,6 +1703,8 @@
 [warm, curious voice] Helena pode morar na casa por ter comprado a LCI.
 
 [warm, curious voice] Tire do CDB os 20% de imposto. Depois compare com a LCI.
+
+[warm, curious voice] Ainda não. Tire do CDB os 20% de imposto. Depois compare com a LCI.
 
 [warm, curious voice] RDC, RDB e mecanismos de proteção
 
@@ -1756,7 +1772,7 @@
 
 [warm, curious voice] O CDB pode estar sujeito à cobertura e aos limites.
 
-[warm, curious voice] A ação representa participação e fica fora da cobertura ordinária.
+[warm, curious voice] A ação é uma parte da empresa e fica fora do FGC.
 
 [warm, curious voice] FII e Fiagro
 
@@ -1844,19 +1860,21 @@
 
 [warm, curious voice] Preço, distribuição e resultado
 
-[warm, curious voice] O retorno de uma participação pode envolver variação de preço e distribuições, além de custos pertinentes.
+[warm, curious voice] O resultado de uma ação junta a mudança do preço e os dividendos. Depois saem os custos.
 
-[warm, curious voice] Se o preço cai R$ 7 e há distribuição de R$ 3, ainda faltam R$ 4 para recuperar o valor inicial.
+[warm, curious voice] Se o preço cai R$ 7 e entra um dividendo de R$ 3, ainda faltam R$ 4 para recuperar o valor inicial.
 
-[warm, curious voice] Uma queda na cotação pode ser compensada pelas distribuições.
+[warm, curious voice] O dividendo pode cobrir uma queda no preço.
 
-[warm, curious voice] A distribuição cobre a queda em A?
+[warm, curious voice] O dividendo cobre a queda em A?
 
-[warm, curious voice] A cota custou R$ 40. A distribuição foi de R$ 5. A venda A por R$ 37 gerou ganho total de R$ 2.
+[warm, curious voice] A ação custou R$ 40 e pagou R$ 5 de dividendo. A venda A, por R$ 37, deu ganho de R$ 2.
 
 [warm, curious voice] De A para B, o que mudou e o que ficou igual?
 
-[warm, curious voice] Recebido. Venda + distribuição
+[warm, curious voice] Ainda não. De A para B, o que mudou e o que ficou igual?
+
+[warm, curious voice] Recebido. Venda + dividendo
 
 [warm, curious voice] R$ 37
 
@@ -1865,6 +1883,10 @@
 [warm, curious voice] Resultado. Recebido − custo
 
 [warm, curious voice] R$ 3
+
+[warm, curious voice] Some a venda e o novo dividendo. Depois compare com R$ 40.
+
+[warm, curious voice] Ainda não. Some a venda e o novo dividendo. Depois compare com R$ 40.
 
 [warm, curious voice] Poupança: cenário, referência e período
 
@@ -1878,27 +1900,27 @@
 
 [warm, curious voice] Uma parte. 10% de 8%
 
-[warm, curious voice] 8 % a.a.
+[warm, curious voice] 8% ao ano
 
-[warm, curious voice] 0,08 % a.a.
+[warm, curious voice] 0,08% ao ano
 
-[warm, curious voice] 0,8 % a.a.
+[warm, curious voice] 0,8% ao ano
 
 [warm, curious voice] Sete partes. 70% de 8%
 
-[warm, curious voice] 5,6 % a.a.
+[warm, curious voice] 5,6% ao ano
 
-[warm, curious voice] 7 % a.a.
+[warm, curious voice] 7% ao ano
 
-[warm, curious voice] 56 % a.a.
+[warm, curious voice] 56% ao ano
 
 [warm, curious voice] FGC: somar créditos e considerar os limites
 
-[warm, curious voice] Na garantia ordinária do FGC, some créditos elegíveis por CPF ou CNPJ e por instituição ou conglomerado. Há um teto de R$ 250 mil por grupo.
+[warm, curious voice] O FGC soma o que cada pessoa tem em um grupo de bancos. Bancos do mesmo dono são um grupo. A proteção vai até R$ 250 mil por grupo.
 
-[warm, curious voice] O teto global é de R$ 1 milhão em garantias pagas na janela de quatro anos, conforme as regras aplicáveis.
+[warm, curious voice] Há também um limite de quatro anos. Nesse tempo, o FGC paga até R$ 1 milhão por pessoa.
 
-[warm, curious voice] Agregue os créditos do mesmo grupo antes de aplicar o limite.
+[warm, curious voice] Some tudo o que a pessoa tem no mesmo grupo de bancos. Depois compare com o limite.
 
 [warm, curious voice] CDB · Sol. Mais R$ 180.000.
 
@@ -1914,17 +1936,19 @@
 
 [warm, curious voice] R$ 0 mil
 
-[warm, curious voice] Mesmo conglomerado · R$ 250 mil de limite
+[warm, curious voice] Mesmo grupo de bancos · limite de R$ 250 mil
 
 [warm, curious voice] Total · R$ 180 mil
 
 [warm, curious voice] Excesso · R$ 0 mil
 
-[warm, curious voice] A soma ultrapassa o teto do grupo?
+[warm, curious voice] A soma passa do limite do grupo?
 
-[warm, curious voice] Dos R$ 270 mil do grupo, R$ 250 mil cabem no teto ordinário.
+[warm, curious voice] Dos R$ 270 mil do grupo, R$ 250 mil ficam protegidos.
 
-[warm, curious voice] O teto global vale para toda a janela de quatro anos. Quanto dele já foi usado?
+[warm, curious voice] O limite de R$ 1 milhão vale para os quatro anos. Quanto dele já foi usado?
+
+[warm, curious voice] Ainda não. O limite de R$ 1 milhão vale para os quatro anos. Quanto dele já foi usado?
 
 [warm, curious voice] R$ 10 mil
 
@@ -1992,7 +2016,11 @@
 
 [warm, curious voice] R$ 180 mil
 
-[warm, curious voice] Dentro do teto. Menor entre soma e teto
+[warm, curious voice] Dentro do limite. O que o FGC protege
+
+[warm, curious voice] Olhe um grupo de cada vez. Algum deles passa de R$ 250 mil?
+
+[warm, curious voice] Ainda não. Olhe um grupo de cada vez. Algum deles passa de R$ 250 mil?
 
 [warm, curious voice] O dinheiro tem um lugar
 
@@ -2025,6 +2053,8 @@
 [warm, curious voice] É preciso reservar R$ 125 por mês. O saldo inicial é R$ 200 e o prazo é de oito meses.
 
 [warm, curious voice] O dinheiro do aporte já tem destino. Quanto fica livre para gastar?
+
+[warm, curious voice] Ainda não. O dinheiro do aporte já tem destino. Quanto fica livre para gastar?
 
 [warm, curious voice] R$ 25
 
@@ -2208,6 +2238,8 @@
 
 [warm, curious voice] No mês seguinte, qual ganho será maior, o do simples ou o do composto? Por quê?
 
+[warm, curious voice] Ainda não. No mês seguinte, qual ganho será maior, o do simples ou o do composto? Por quê?
+
 [warm, curious voice] Simples. 6 ganhos de R$ 10
 
 [warm, curious voice] R$ 1.060
@@ -2220,9 +2252,9 @@
 
 [warm, curious voice] Dinheiro e preços em movimento
 
-[warm, curious voice] O ganho real mede a mudança no poder de compra. Compare o fator do saldo com o dos preços.
+[warm, curious voice] O ganho real mostra se o dinheiro compra mais do que antes. Divida o saldo pelo preço da cesta.
 
-[warm, curious voice] Com alta de 10% no saldo e de 5% nos preços, divida 1,10 por 1,05. Tire 1 e multiplique por 100. O ganho é de aproximadamente 4,76%.
+[warm, curious voice] Com R$ 110 e a cesta a R$ 105, você compra 1 cesta e mais um pedacinho: quase 5 centésimos de cesta. O ganho real é de cerca de 4,76%.
 
 [warm, curious voice] O ganho real compara quantas cestas o dinheiro compra. Como você mediu isso nas rodadas anteriores?
 
@@ -2282,6 +2314,8 @@
 
 [warm, curious voice] Imagine o mesmo crescimento nos dois lados da comparação.
 
+[warm, curious voice] Ainda não. Imagine o mesmo crescimento nos dois lados da comparação.
+
 [warm, curious voice] Dinheiro. 1% ao mês por 6 meses
 
 [warm, curious voice] R$ 106
@@ -2297,6 +2331,10 @@
 [warm, curious voice] R$ 103
 
 [warm, curious voice] R$ 100,50
+
+[warm, curious voice] Divida o dinheiro pelo preço da cesta. Quanto passou de 1 cesta inteira?
+
+[warm, curious voice] Ainda não. Divida o dinheiro pelo preço da cesta. Quanto passou de 1 cesta inteira?
 
 [warm, curious voice] O recurso chega a tempo?
 
@@ -2401,6 +2439,8 @@
 [warm, curious voice] A entrega 2.025 g úteis por R$ 40. A turma precisa de 1.600 g.
 
 [warm, curious voice] Confira primeiro a massa útil e depois o custo total de cada pedido.
+
+[warm, curious voice] Ainda não. Confira primeiro a massa útil e depois o custo total de cada pedido.
 
 [warm, curious voice] Massa útil. 3 × 675 g
 
@@ -2510,13 +2550,15 @@
 
 [warm, curious voice] Uma participação de R$ 1.000 foi vendida por R$ 900, com perda de 10%.
 
-[warm, curious voice] Compare o papel de quem empresta com o de quem é sócio.
+[warm, curious voice] Quanto são 5% de R$ 1.000? Tire esse valor do preço de compra.
+
+[warm, curious voice] Ainda não. Quanto são 5% de R$ 1.000? Tire esse valor do preço de compra.
 
 [warm, curious voice] Ganho. Venda − compra
 
 [warm, curious voice] Retorno. Ganho ÷ 1.000 × 100
 
-[warm, curious voice] 9,09 %
+[warm, curious voice] 9,09%
 
 [warm, curious voice] Exemplo com um bilhete de treino. Ele não faz parte do caso.
 
@@ -2540,13 +2582,11 @@
 
 [warm, curious voice] Escolha uma atividade no mapa. Cada uma tem três estrelas. Você pode começar por qualquer uma.
 
-[warm, curious voice] Dados conferidos. Qual conclusão combina com eles?
+[warm, curious voice] Falta escolher uma resposta.
 
-[warm, curious voice] Escolha uma explicação antes de conferir.
+[warm, curious voice] Essa resposta você já testou. Escolha outra.
 
-[warm, curious voice] Confira sua escolha com os dados do caso.
-
-[warm, curious voice] Você usou evidências para justificar sua decisão.
+[warm, curious voice] Sobrou uma resposta. Leia por que ela combina com o caso.
 
 [warm, curious voice] Lia quer a bola de Leo, que custa R$ 6. Leo não quer a pipa dela, mas a banca quer.
 
@@ -2556,23 +2596,29 @@
 
 [warm, curious voice] A banca comprou a pipa. Lia pagou a bola sem precisar trocar diretamente.
 
+[warm, curious voice] O dinheiro resolve quando um não quer o que o outro oferece.
+
 [warm, curious voice] Leo pede R$ 8 pela bola. Lia tem R$ 1 e uma pipa. Duas bancas oferecem preços diferentes.
 
 [warm, curious voice] Compare o que cada banca paga com o que falta para a bola.
 
 [warm, curious voice] R$ 7 da venda e R$ 1 da carteira pagaram os R$ 8.
 
+[warm, curious voice] A banca que paga R$ 6 deixaria faltar R$ 1.
+
 [warm, curious voice] Lia quer a bola de Leo. Leo prefere um livro. Bia quer a pipa de Lia e pode pagar por ela.
 
-[warm, curious voice] Selecione as duas evidências confiáveis para o relatório.
+[warm, curious voice] Marque as duas frases que o caso prova.
 
 [warm, curious voice] Relatório conferido.
 
-[warm, curious voice] Eles podem combinar a troca direta, sem dinheiro.
+[warm, curious voice] Quando cada um quer o que o outro tem, a troca direta basta.
 
 [warm, curious voice] E se Leo quiser a pipa e Lia aceitar a troca?
 
 [warm, curious voice] A moeda obriga Leo a trocar.
+
+[warm, curious voice] Eles podem combinar a troca direta, sem dinheiro.
 
 [warm, curious voice] Ainda precisam vender a pipa para Bia.
 
@@ -2580,9 +2626,11 @@
 
 [warm, curious voice] Arraste as fichas ou toque na ficha e no bilhete correspondente.
 
-[warm, curious voice] Banco. Instituição.
+[warm, curious voice] O bilhete fala do que sobrou, do jeito de pagar ou de quem guarda a conta?
 
-[warm, curious voice] Você relacionou os três registros ao caso.
+[warm, curious voice] Os R$ 15 são o saldo. O Pix levou o pagamento. O banco mantém a conta.
+
+[warm, curious voice] O Pix é um jeito de pagar. A conta é onde o dinheiro fica.
 
 [warm, curious voice] O clube quer pagar a oficina hoje e contratar proteção contra furto.
 
@@ -2592,9 +2640,11 @@
 
 [warm, curious voice] O clube pagou a oficina por Pix e contratou uma apólice para os equipamentos.
 
-[warm, curious voice] Só o pagamento foi devolvido. É preciso consultar a apólice.
+[warm, curious voice] Devolver o Pix só desfaz o pagamento. A apólice é outro contrato.
 
 [warm, curious voice] A oficina devolveu o Pix. Isso cancela o seguro separado?
+
+[warm, curious voice] Só o pagamento foi devolvido. É preciso consultar a apólice.
 
 [warm, curious voice] A devolução cancela todos os contratos do clube.
 
@@ -2608,9 +2658,9 @@
 
 [warm, curious voice] O reparo resolve o deslocamento e deixa R$ 5 livres.
 
-[warm, curious voice] R$ 30 + R$ 5 = R$ 35. Ainda vale decidir se o extra faz sentido.
+[warm, curious voice] R$ 35 − R$ 30 = R$ 5. Só o refletor cabe.
 
-[warm, curious voice] Um anúncio diz “Só hoje!”. Com o conserto, qual extra cabe no orçamento?
+[warm, curious voice] Bia ainda quer um extra. Com o conserto pago, qual cabe?
 
 [warm, curious voice] Capa de R$ 15
 
@@ -2620,13 +2670,15 @@
 
 [warm, curious voice] Iara só chega ao treino de bicicleta. Caio já tem uma em bom estado e quer outra de cor diferente.
 
-[warm, curious voice] O uso necessário muda a prioridade dele.
+[warm, curious voice] Sem outro jeito de ir à escola, a bicicleta passa a ser necessidade.
 
 [warm, curious voice] E se Caio perder o único transporte para a escola?
 
 [warm, curious voice] A prioridade depende apenas da cor.
 
 [warm, curious voice] A prioridade de Iara muda automaticamente.
+
+[warm, curious voice] O uso necessário muda a prioridade dele.
 
 [warm, curious voice] Monte o caixa de maio, partindo de zero. Os recibos misturam duas datas.
 
@@ -2636,19 +2688,27 @@
 
 [warm, curious voice] R$ 220 − R$ 110 + R$ 5 = R$ 115.
 
+[warm, curious voice] A entrega é de junho. Ela fica para o caixa do outro mês.
+
+[warm, curious voice] Agora as vendas e os gastos de maio foram outros. Monte o novo caixa, partindo de zero.
+
 [warm, curious voice] R$ 240 − R$ 120 + R$ 10 = R$ 130.
+
+[warm, curious voice] O extra é dinheiro que entrou. A entrega de junho fica fora.
 
 [warm, curious voice] A mostra recebeu R$ 220, pagou R$ 110 e recebeu mais R$ 5. Outro grupo recebeu R$ 240, pagou R$ 120 e recebeu R$ 10.
 
-[warm, curious voice] Resolva os dois quadros. Depois, confira a conclusão.
+[warm, curious voice] Escolha o resultado certo em cada quadro.
 
 [warm, curious voice] Dados conferidos.
 
-[warm, curious voice] R$ 110. A última parcela seria subtraída.
+[warm, curious voice] R$ 240 − R$ 120 − R$ 10 = R$ 110.
 
 [warm, curious voice] Se os últimos R$ 10 fossem uma despesa, quanto sobraria no segundo grupo?
 
 [warm, curious voice] R$ 140. Toda despesa aumenta o saldo.
+
+[warm, curious voice] R$ 110. A última parcela seria subtraída.
 
 [warm, curious voice] R$ 120. A despesa não conta.
 
@@ -2659,6 +2719,8 @@
 [warm, curious voice] Marque só o que entra no total de A, incluindo cobranças obrigatórias.
 
 [warm, curious voice] A custa R$ 2 a menos. A custa R$ 44 e B, R$ 46.
+
+[warm, curious voice] A entrega faz parte do preço de A. O cupom venceu e não vale.
 
 [warm, curious voice] Em A, a entrega é cobrada à parte. B custa R$ 52 com entrega. O cupom venceu.
 
@@ -2672,9 +2734,11 @@
 
 [warm, curious voice] A cobra R$ 35 e frete de R$ 9. Em B, o preço entregue é R$ 46.
 
-[warm, curious voice] B, por R$ 1.
+[warm, curious voice] A passa a R$ 47. B continua em R$ 46.
 
 [warm, curious voice] Se o frete de A aumentar R$ 3, quem cobra menos?
+
+[warm, curious voice] B, por R$ 1.
 
 [warm, curious voice] A, por R$ 2.
 
@@ -2687,6 +2751,8 @@
 [warm, curious voice] Pare assim que o saldo atingir a meta ou passar dela.
 
 [warm, curious voice] Quatro aportes de R$ 20 completam os R$ 100.
+
+[warm, curious voice] R$ 20 + 4 × R$ 20 = R$ 100.
 
 [warm, curious voice] Meta de R$ 110. Já há R$ 20 e entram R$ 25 por semana, sem juros.
 
@@ -2704,13 +2770,15 @@
 
 [warm, curious voice] A equipe tem R$ 20, quer R$ 110 e guarda R$ 25 por semana, sem juros.
 
-[warm, curious voice] R$ 30. Três aportes somam os R$ 90 que faltam.
+[warm, curious voice] 3 × R$ 30 = R$ 90. Com os R$ 20 já guardados, dá R$ 110.
 
 [warm, curious voice] Com só três semanas, qual é o menor valor semanal?
 
 [warm, curious voice] R$ 25. Três bastam.
 
 [warm, curious voice] R$ 37. É preciso juntar R$ 110 do zero.
+
+[warm, curious voice] R$ 30. Três aportes somam os R$ 90 que faltam.
 
 [warm, curious voice] Há 80 figurinhas. O clube quer separar metade para a exposição.
 
@@ -2719,6 +2787,8 @@
 [warm, curious voice] Metade é 50% do total.
 
 [warm, curious voice] Duas partes formam metade da coleção, ou 40 figurinhas.
+
+[warm, curious voice] Qualquer dupla de partes iguais forma a metade.
 
 [warm, curious voice] Há 120 figurinhas. O clube quer separar metade para a exposição.
 
@@ -2736,11 +2806,13 @@
 
 [warm, curious voice] Um clube tem 80 figurinhas e o outro tem 120. Ambos reservam metade para a exposição.
 
-[warm, curious voice] Em A será metade. Em B será um terço.
+[warm, curious voice] 40 é metade de 80. Em 120, o 40 cabe três vezes: é um terço.
 
 [warm, curious voice] Se A e B separarem 40 cada, as frações serão iguais?
 
 [warm, curious voice] Será um terço nos dois.
+
+[warm, curious voice] Em A será metade. Em B será um terço.
 
 [warm, curious voice] Será metade nos dois.
 
@@ -2764,9 +2836,11 @@
 
 [warm, curious voice] Dois preços, R$ 100 e R$ 200, sobem 10% e depois caem 10% sobre o valor atualizado.
 
-[warm, curious voice] O desconto foi calculado sobre uma base maior.
+[warm, curious voice] O aumento foi 10% de R$ 100. O desconto foi 10% de R$ 110.
 
 [warm, curious voice] Por que o preço final ficou menor?
+
+[warm, curious voice] O desconto foi calculado sobre uma base maior.
 
 [warm, curious voice] Percentuais iguais sempre se anulam.
 
@@ -2798,7 +2872,7 @@
 
 [warm, curious voice] Releia a regra do regime simples. Qual valor serve de base em cada período?
 
-[warm, curious voice] Entram mais R$ 20, calculados sobre R$ 200.
+[warm, curious voice] 10% de R$ 200 são R$ 20. A base não muda.
 
 [warm, curious voice] E no terceiro período, sem mudar a regra?
 
@@ -2806,11 +2880,15 @@
 
 [warm, curious voice] O ganho deixa de existir.
 
+[warm, curious voice] Entram mais R$ 20, calculados sobre R$ 200.
+
 [warm, curious voice] R$ 100 a juros compostos de 10% por mês, durante dois meses. Sem aportes.
 
 [warm, curious voice] Releia a regra do regime composto no caderno. Depois teste cada base.
 
 [warm, curious voice] Segundo ganho de R$ 11. Montante de R$ 121.
+
+[warm, curious voice] O primeiro ganho ficou na conta e também rendeu.
 
 [warm, curious voice] R$ 200 a juros compostos de 10% por mês, durante dois meses. Sem aportes.
 
@@ -2826,11 +2904,13 @@
 
 [warm, curious voice] Releia a regra do regime composto. Qual valor serve de base no segundo período?
 
-[warm, curious voice] O saldo final cairia para R$ 240, com dois ganhos de R$ 20.
+[warm, curious voice] Nos juros simples, o segundo ganho seria de R$ 20, e não de R$ 22.
 
 [warm, curious voice] Se fossem juros simples, o que mudaria?
 
 [warm, curious voice] O segundo ganho seria de R$ 42.
+
+[warm, curious voice] O saldo final cairia para R$ 240, com dois ganhos de R$ 20.
 
 [warm, curious voice] O saldo continuaria em R$ 242.
 
@@ -2842,23 +2922,27 @@
 
 [warm, curious voice] Parcelar custa R$ 20 a mais. A diferença é nominal.
 
+[warm, curious voice] 4 × R$ 50 = R$ 200. À vista eram R$ 180.
+
 [warm, curious voice] À vista, R$ 200. A prazo, quatro parcelas de R$ 60 sem entrada.
 
 [warm, curious voice] Parcelar custa R$ 40 a mais. A diferença é nominal.
 
-[warm, curious voice] Dos R$ 60 pagos, R$ 45 reduzem a dívida. Essa parte se chama amortização.
+[warm, curious voice] R$ 60 − R$ 15 = R$ 45. A parte que diminui a dívida se chama amortização.
 
-[warm, curious voice] Na primeira parcela, R$ 15 são juros e não há tarifas. Quanto reduz a dívida principal?
+[warm, curious voice] Na primeira parcela de R$ 60, R$ 15 são juros. Quanto dela diminui a dívida?
 
 [warm, curious voice] Um equipamento custa R$ 200 à vista ou quatro parcelas de R$ 60. Não há entrada.
 
-[warm, curious voice] É preciso considerar também quando cada parcela é paga.
+[warm, curious voice] 5 × R$ 60 = R$ 300. São R$ 100 a mais do que R$ 200.
 
-[warm, curious voice] Os R$ 40 informam a taxa mensal efetiva?
+[warm, curious voice] E se fossem cinco parcelas de R$ 60? Quanto a mais do que à vista?
 
-[warm, curious voice] Sim, a taxa é 40% ao mês.
+[warm, curious voice] R$ 100 a mais.
 
-[warm, curious voice] Sim, toda parcela custa 60% ao mês.
+[warm, curious voice] R$ 40 a mais, como antes.
+
+[warm, curious voice] R$ 60 a mais.
 
 [warm, curious voice] O saldo de R$ 100 cresceu 10%. A cesta antes custava R$ 100.
 
@@ -2868,23 +2952,27 @@
 
 [warm, curious voice] Ganho real · 4,76%. Veja quanto o saldo compra agora.
 
+[warm, curious voice] O saldo subiu mais do que a cesta. O dinheiro compra um pouco mais.
+
+[warm, curious voice] Agora descubra quando o ganho some. O saldo está em R$ 110, e a cesta custava R$ 100.
+
 [warm, curious voice] Encontre a alta em que a cesta consome o saldo inteiro.
 
 [warm, curious voice] Ganho real · 0%. Veja quanto o saldo compra agora.
 
-[warm, curious voice] Um único preço não determina um índice. Cada item tem um peso na cesta.
+[warm, curious voice] Um preço só não mede a inflação. Cada item tem um peso na cesta.
 
-[warm, curious voice] Se amanhã só soubermos que o pão subiu 10%, o que podemos concluir?
+[warm, curious voice] A cesta tem muitos produtos. Se só o pão subisse 10%, a cesta inteira subiria 10%?
 
-[warm, curious voice] A cesta ficou igual.
+[warm, curious voice] Não. A cesta ficaria igual.
 
-[warm, curious voice] Falta saber os outros preços e pesos.
+[warm, curious voice] Depende do peso do pão e dos outros preços.
 
-[warm, curious voice] A cesta toda subiu 10%.
+[warm, curious voice] Sim. A cesta toda subiria 10%.
 
 [warm, curious voice] Um saldo de R$ 100 cresce 10%. Uma cesta de R$ 100 sobe 5% no mesmo período.
 
-[warm, curious voice] O saldo compraria a mesma quantidade inicial.
+[warm, curious voice] Saldo e cesta iriam a R$ 110. O dinheiro compraria uma cesta, como antes.
 
 [warm, curious voice] E se a cesta também subisse 10%?
 
@@ -2892,23 +2980,29 @@
 
 [warm, curious voice] O saldo compraria metade da cesta.
 
+[warm, curious voice] O saldo compraria a mesma quantidade inicial.
+
 [warm, curious voice] A redação da escola precisa corrigir três legendas. Relacione cada termo à notícia.
 
-[warm, curious voice] Copom. Comitê do Banco Central.
+[warm, curious voice] Um é a taxa. Um mede preços. Um é o grupo que decide.
+
+[warm, curious voice] A Selic teve a meta elevada. O IPCA mostrou os preços. O Copom decidiu.
 
 [warm, curious voice] A meta Selic subiu. Qual manchete distingue os indicadores?
 
-[warm, curious voice] Abra os dois cartões e escolha a resposta sustentada pelos dados.
+[warm, curious voice] Abra os dois cartões e escolha o que combina com o caso.
 
-[warm, curious voice] Você encontrou a alternativa que combina com as pistas.
+[warm, curious voice] A meta mexe nos juros. Os preços, só o IPCA vai medir.
 
 [warm, curious voice] No cenário, o Copom elevou a meta da Selic para 10% ao ano. O IPCA do mês foi 0,4%.
 
-[warm, curious voice] Sim. Preços e juros são medidas diferentes.
+[warm, curious voice] A meta é uma decisão sobre juros. O IPCA mede os preços do mês.
 
 [warm, curious voice] O Copom manteve a meta. O IPCA do mês pode mudar?
 
 [warm, curious voice] Só se os dois indicadores tiverem o mesmo valor.
+
+[warm, curious voice] Sim. Preços e juros são medidas diferentes.
 
 [warm, curious voice] O IPCA precisa copiar a meta anual.
 
@@ -2920,19 +3014,25 @@
 
 [warm, curious voice] A produção final soma R$ 420.
 
-[warm, curious voice] Para saber quem recebeu, compare os grupos.
+[warm, curious voice] O preço do pão já inclui a farinha. Somar os dois contaria duas vezes.
 
 [warm, curious voice] A produção local cresceu 8% em reais. O relatório não mostra a distribuição nem os preços.
 
-[warm, curious voice] Marque as duas conclusões sustentadas pelo caso.
+[warm, curious voice] Marque as duas conclusões que o caso prova.
+
+[warm, curious voice] Para saber quem recebeu, compare os grupos.
 
 [warm, curious voice] Você separou os fatos da suposição.
 
+[warm, curious voice] Crescer em reais pode ser só preço. E o total não mostra quem recebeu.
+
 [warm, curious voice] A produção da vila aumentou. De dez famílias, três seguem com renda baixa.
 
-[warm, curious voice] A renda de cada grupo antes e depois.
+[warm, curious voice] Comparando os grupos, dá para ver quem passou a ganhar mais.
 
 [warm, curious voice] Qual dado ajudaria a saber quem se beneficiou?
+
+[warm, curious voice] A renda de cada grupo antes e depois.
 
 [warm, curious voice] Só a produção total de agora.
 
@@ -2946,23 +3046,21 @@
 
 [warm, curious voice] O depósito explica todo o crescimento.
 
+[warm, curious voice] Dinheiro que alguém coloca não é juros.
+
 [warm, curious voice] A caixa tinha R$ 10, recebeu R$ 5 da equipe e R$ 2 de juros.
 
 [warm, curious voice] De R$ 17, só R$ 2 vieram de juros.
 
-[warm, curious voice] O prazo da despesa exige acesso ao valor inteiro amanhã.
+[warm, curious voice] R$ 10 + R$ 5 + R$ 3 = R$ 18. Só R$ 3 seriam rendimento.
 
-[warm, curious voice] O grupo precisa dos R$ 17 amanhã. Qual escolha respeita esse prazo?
+[warm, curious voice] E se os juros fossem de R$ 3? Quanto haveria na caixa?
 
-[warm, curious voice] Usar um investimento que pode cair amanhã.
-
-[warm, curious voice] Manter o saldo disponível.
-
-[warm, curious voice] Bloquear por 30 dias a uma taxa maior.
+[warm, curious voice] R$ 17
 
 [warm, curious voice] Uma caixa começou com R$ 10. A equipe colocou mais R$ 5. Não há regra de rendimento.
 
-[warm, curious voice] O saldo passa a R$ 17. Só R$ 2 são rendimento.
+[warm, curious voice] R$ 10 + R$ 5 + R$ 2 = R$ 17.
 
 [warm, curious voice] Sem novo depósito, o extrato registra R$ 2 de juros. O que mudou?
 
@@ -2970,9 +3068,13 @@
 
 [warm, curious voice] O saldo passa a R$ 12.
 
+[warm, curious voice] O saldo passa a R$ 17. Só R$ 2 são rendimento.
+
 [warm, curious voice] A escola adiou uma compra. Associe cada obstáculo ao risco mais diretamente ligado a ele.
 
-[warm, curious voice] Mercado. Preço variável.
+[warm, curious voice] O problema foi a data, o preço da venda ou a falta de pagamento?
+
+[warm, curious voice] Chegar tarde é risco de liquidez. Não pagar é de crédito. Vender na baixa é de mercado.
 
 [warm, curious voice] O dinheiro é necessário no fim do dia 1. Cada plano libera no fim da data indicada.
 
@@ -2982,19 +3084,25 @@
 
 [warm, curious voice] B é o único plano que libera a tempo.
 
+[warm, curious voice] 90 dias passam do prazo. O plano B libera no próprio dia 1.
+
 [warm, curious voice] O grupo precisa pagar amanhã. O plano A libera hoje. B rende mais, mas só libera em 90 dias.
 
-[warm, curious voice] Ambos cabem no prazo. Ainda é preciso comparar riscos.
+[warm, curious voice] 100 dias passam dos 90. A data se resolve, mas o risco continua.
 
 [warm, curious voice] E se o pagamento passar para daqui a 100 dias?
 
 [warm, curious voice] A nova data elimina qualquer risco de perda.
 
+[warm, curious voice] Ambos cabem no prazo. Ainda é preciso comparar riscos.
+
 [warm, curious voice] B continua depois do prazo.
 
 [warm, curious voice] Uma simulação oferece três regras para o mesmo ano. Classifique o que fica definido hoje.
 
-[warm, curious voice] Prefixada. Taxa fixa.
+[warm, curious voice] A regra mostra só uma taxa, só um índice ou os dois juntos?
+
+[warm, curious voice] Os 8% já estão na compra. IPCA mais 3% junta duas partes. 100% do CDI segue uma taxa.
 
 [warm, curious voice] Duas ofertas duram um ano. Quem sabe o valor da taxa hoje?
 
@@ -3004,9 +3112,11 @@
 
 [warm, curious voice] Um contrato paga 100% de um índice. A taxa do índice será conhecida só no fim do período.
 
-[warm, curious voice] A taxa bruta é 6% no período.
+[warm, curious voice] 100% do índice é o índice inteiro. Se ele for 6%, a taxa é 6%.
 
 [warm, curious voice] Com o índice final em 6%, o que vale neste modelo?
+
+[warm, curious voice] A taxa bruta é 6% no período.
 
 [warm, curious voice] A taxa é 100%, seja qual for o índice.
 
@@ -3028,9 +3138,11 @@
 
 [warm, curious voice] A taxa calculada é 11% ao ano.
 
+[warm, curious voice] 8% e 10% são referências diferentes. 110% de 10% são 10% + 1% = 11%.
+
 [warm, curious voice] No primeiro modelo, a taxa de referência é 8%. No segundo é 10%. Considere um só período.
 
-[warm, curious voice] 9% no período.
+[warm, curious voice] 10% de 10% é 1%. Nove partes dessas são 9%.
 
 [warm, curious voice] Se B pagar 90% de uma referência de 10%, quanto rende no modelo?
 
@@ -3038,25 +3150,37 @@
 
 [warm, curious voice] 19% no período.
 
+[warm, curious voice] 9% no período.
+
 [warm, curious voice] Em um extrato da poupança, separe a ação de guardar, a retirada e o rendimento.
 
-[warm, curious voice] Depósito. Dinheiro colocado.
+[warm, curious voice] O dinheiro foi colocado, foi retirado ou foi um ganho pago pelo banco?
+
+[warm, curious voice] Os R$ 150 são depósito. Os R$ 40 são saque. Os juros são rendimento.
 
 [warm, curious voice] Há uma despesa amanhã e a poupança faz aniversário na outra semana. O que se sabe?
 
+[warm, curious voice] Dá para sacar amanhã. A parte sacada não completa o ciclo, que fecha na outra semana.
+
+[warm, curious voice] Na poupança, o rendimento entra no aniversário do depósito.
+
 [warm, curious voice] O depósito completaria o ciclo no dia 12. A pessoa sacou tudo no dia 10, antes do aniversário.
 
-[warm, curious voice] A parte mantida pode completar o ciclo.
+[warm, curious voice] Cada parte tem a própria conta. A que saiu antes não completa o ciclo.
 
 [warm, curious voice] E se parte do depósito ficar até o aniversário?
 
 [warm, curious voice] Nenhuma parte pode completar o ciclo.
 
+[warm, curious voice] A parte mantida pode completar o ciclo.
+
 [warm, curious voice] O valor retirado também volta a render.
 
 [warm, curious voice] O projeto quer renda para estudos. Diferencie quem emite, o período de guardar e a fase de receber.
 
-[warm, curious voice] Educa+. Renda para estudos.
+[warm, curious voice] Primeiro a equipe junta. Depois recebe. E quem tem de pagar o título?
+
+[warm, curious voice] Primeiro vem a acumulação. Depois, o Educa+ paga por cinco anos. Quem deve é o Tesouro.
 
 [warm, curious voice] O Educa+ paga por 5 anos. O RendA+ paga por 20 anos. São pagamentos mensais.
 
@@ -3066,11 +3190,15 @@
 
 [warm, curious voice] A fase de renda dura 60 meses.
 
+[warm, curious voice] 5 × 12 = 60 pagamentos.
+
 [warm, curious voice] O edital da simulação pede renda mensal por cinco anos após a acumulação. O Educa+ paga por 5 anos. O RendA+ paga por 20.
 
-[warm, curious voice] O RendA+ corresponde aos 20 anos pedidos.
+[warm, curious voice] 240 ÷ 12 = 20 anos.
 
 [warm, curious voice] E se a meta passar para 240 pagamentos mensais?
+
+[warm, curious voice] O RendA+ corresponde aos 20 anos pedidos.
 
 [warm, curious voice] O Educa+ passa a pagar por 20 anos.
 
@@ -3078,7 +3206,9 @@
 
 [warm, curious voice] Um fabricante quer ampliar a oficina. Separe as partes da emissão de dívida.
 
-[warm, curious voice] Debênture. Título da dívida.
+[warm, curious voice] Quem emprestou? Quem recebeu? E qual é o nome do documento?
+
+[warm, curious voice] A emissora recebe e fica devendo. A debênture é o documento. O credor tem a receber.
 
 [warm, curious voice] Uma empresa capta dinheiro de duas maneiras.
 
@@ -3086,7 +3216,7 @@
 
 [warm, curious voice] A empresa captou por debêntures comuns, sem conversão em ações. O contrato prevê devolução com juros.
 
-[warm, curious voice] O comprador se tornaria sócio e participaria dos resultados.
+[warm, curious voice] Ação é uma parte da empresa. Não há devolução combinada.
 
 [warm, curious voice] Se a captação fosse feita com novas ações, o que mudaria?
 
@@ -3094,37 +3224,47 @@
 
 [warm, curious voice] A empresa deixaria de correr riscos.
 
+[warm, curious voice] O comprador se tornaria sócio e participaria dos resultados.
+
 [warm, curious voice] Uma corretora oferece três instrumentos. Descubra qual depende de cada documento.
 
-[warm, curious voice] Fundo. Carteira coletiva.
+[warm, curious voice] O dinheiro virou depósito em banco, parte de um fundo ou empréstimo a uma empresa?
 
-[warm, curious voice] O aplicativo oferece um CDB elegível e uma cota de fundo. Qual informação é confiável?
+[warm, curious voice] O CDB pode ter FGC. O fundo e a debênture não têm.
+
+[warm, curious voice] O aplicativo oferece um CDB de um banco associado e uma cota de fundo. Qual informação é confiável?
 
 [warm, curious voice] Leia quem emite o produto e qual regra o abrange.
 
-[warm, curious voice] Uma corretora oferece CDB elegível de banco associado ao FGC, fundo e debênture. Os limites estão livres.
+[warm, curious voice] O FGC depende do banco e dos limites. A cota de fundo fica sem FGC.
 
-[warm, curious voice] É preciso conferir o mesmo emissor, o produto e os limites.
+[warm, curious voice] Uma corretora oferece um CDB de um banco associado ao FGC, um fundo e uma debênture.
 
-[warm, curious voice] Se o CDB mudar de aplicativo, sem mudar o emissor?
+[warm, curious voice] O banco que deve continua o mesmo. O limite também.
 
-[warm, curious voice] O fundo ganha a cobertura do CDB.
+[warm, curious voice] O CDB passou a ser vendido em outro aplicativo. O banco é o mesmo. O que conferir?
 
-[warm, curious voice] Surge um novo limite por aplicativo.
+[warm, curious voice] Se o fundo ganhou a cobertura do CDB.
 
-[warm, curious voice] Uma participação custou R$ 50. Houve uma distribuição de R$ 6, sem custos. Simule duas vendas possíveis.
+[warm, curious voice] O banco, o produto e os limites, como antes.
+
+[warm, curious voice] Nada. Cada aplicativo cria um novo limite.
+
+[warm, curious voice] Uma ação custou R$ 50 e pagou R$ 6 de dividendo, sem custos. Simule duas vendas possíveis.
 
 [warm, curious voice] Abra os dois finais. Ajuste o resultado bruto do final A.
 
-[warm, curious voice] Pense em tudo o que entrou com a participação e no que saiu na compra.
+[warm, curious voice] Pense em tudo o que entrou com a ação e no que saiu na compra.
 
 [warm, curious voice] R$ 46 + R$ 6 − R$ 50 = R$ 2.
 
-[warm, curious voice] Uma participação custou R$ 60. Houve uma distribuição de R$ 8, sem custos. Simule duas vendas possíveis.
+[warm, curious voice] O preço caiu R$ 4, e o dividendo trouxe R$ 6.
+
+[warm, curious voice] Agora a ação custou R$ 60 e pagou R$ 8 de dividendo, sem custos. Simule duas vendas possíveis.
 
 [warm, curious voice] R$ 56 + R$ 8 − R$ 60 = R$ 4.
 
-[warm, curious voice] A venda e a distribuição somam R$ 69. Descontando os R$ 60 iniciais, sobram R$ 9.
+[warm, curious voice] R$ 61 + R$ 8 = R$ 69. Tirando os R$ 60 da compra, sobram R$ 9.
 
 [warm, curious voice] No final B, a venda foi por R$ 61. Qual foi o ganho total, sem custos?
 
@@ -3132,11 +3272,13 @@
 
 [warm, curious voice] R$ 69
 
-[warm, curious voice] Duas compras custaram R$ 50 e R$ 60. As vendas renderam R$ 46 e R$ 56. Houve distribuições de R$ 6 e R$ 8.
+[warm, curious voice] Duas ações custaram R$ 50 e R$ 60. As vendas renderam R$ 46 e R$ 56. Os dividendos foram de R$ 6 e R$ 8.
 
-[warm, curious voice] Zero. Os custos consomem o ganho bruto.
+[warm, curious voice] O ganho era de R$ 4. Tirando R$ 4 de custos, fica R$ 0.
 
 [warm, curious voice] Se o segundo caso tiver R$ 4 de custos, qual será o resultado líquido?
+
+[warm, curious voice] Zero. Os custos consomem o ganho bruto.
 
 [warm, curious voice] Ganho de R$ 8.
 
@@ -3144,7 +3286,9 @@
 
 [warm, curious voice] Identifique o que a equipe pode consultar, onde negociar e o que comprar.
 
-[warm, curious voice] Bolsa. Ambiente de negociação.
+[warm, curious voice] Um é o lugar das ordens. Um é o número que mede. Um é o fundo que segue esse número.
+
+[warm, curious voice] O índice mede. O ETF busca seguir o índice. A bolsa recebe as ordens.
 
 [warm, curious voice] O clube quer investir seguindo um índice.
 
@@ -3156,7 +3300,7 @@
 
 [warm, curious voice] Leia cada frase e pense no que o ETF tenta acompanhar.
 
-[warm, curious voice] A cota pode cair ao acompanhar a carteira.
+[warm, curious voice] O fundo busca seguir o índice também na queda.
 
 [warm, curious voice] O índice caiu. O que pode acontecer com o ETF?
 
@@ -3164,31 +3308,37 @@
 
 [warm, curious voice] A cota vira um depósito bancário.
 
+[warm, curious voice] A cota pode cair ao acompanhar a carteira.
+
 [warm, curious voice] Compare A com B, que já inclui tudo por R$ 39. A exige uma mensalidade de R$ 6.
 
 [warm, curious voice] A custa R$ 8 a menos. A custa R$ 31 e B, R$ 39.
+
+[warm, curious voice] A etiqueta de R$ 20 virou R$ 31 com a entrega e a mensalidade.
 
 [warm, curious voice] Compare A com B, que já inclui tudo por R$ 39. A exige três mensalidades de R$ 6.
 
 [warm, curious voice] B custa R$ 4 a menos. A custa R$ 43 e B, R$ 39.
 
-[warm, curious voice] Um código pode autorizar o acesso à conta. Mantenha-o em segredo mesmo sob pressão.
+[warm, curious voice] R$ 20 + R$ 5 + R$ 12 = R$ 37. A loja A ficaria R$ 2 mais barata.
 
-[warm, curious voice] Uma mensagem promete desconto em B se você enviar um código de acesso agora. Como agir?
+[warm, curious voice] E se fossem só duas mensalidades de R$ 6? Qual loja custaria menos?
 
-[warm, curious voice] Parar e conferir com um adulto no canal oficial.
+[warm, curious voice] A loja A, por R$ 37.
 
-[warm, curious voice] Enviar o código antes que expire.
+[warm, curious voice] A loja B, por R$ 39.
 
-[warm, curious voice] Mandar uma foto do código.
+[warm, curious voice] As duas custariam o mesmo.
 
 [warm, curious voice] A cobra R$ 20, frete de R$ 5 e três mensalidades de R$ 6. B custa R$ 39 no total.
 
-[warm, curious voice] R$ 31. Agora A fica R$ 8 abaixo de B.
+[warm, curious voice] R$ 20 + R$ 5 + R$ 6 = R$ 31. B continua em R$ 39.
 
 [warm, curious voice] Se A cobrar só uma mensalidade, qual o novo total?
 
 [warm, curious voice] R$ 43. A duração não altera a soma.
+
+[warm, curious voice] R$ 31. Agora A fica R$ 8 abaixo de B.
 
 [warm, curious voice] R$ 25. A mensalidade desaparece.
 
@@ -3198,15 +3348,19 @@
 
 [warm, curious voice] Os juros somam R$ 17. O montante é R$ 117.
 
+[warm, curious voice] Os R$ 100 já eram da pessoa. Eles não são juros.
+
 [warm, curious voice] Uma aplicação de R$ 150 chegou a R$ 168 sem depósitos.
 
 [warm, curious voice] A pergunta decide qual valor informar.
 
 [warm, curious voice] Sem depósitos nem retiradas, um capital de R$ 150 virou R$ 168. O problema pede apenas os juros.
 
-[warm, curious voice] Se a pergunta pedisse o saldo final.
+[warm, curious voice] R$ 168 é tudo o que está na conta: o capital mais os juros.
 
 [warm, curious voice] Quando R$ 168 seria a resposta correta?
+
+[warm, curious voice] Se a pergunta pedisse o saldo final.
 
 [warm, curious voice] Se a pergunta pedisse os juros.
 
@@ -3214,7 +3368,9 @@
 
 [warm, curious voice] A rádio da escola recebeu três dúvidas. Ligue cada assunto ao supervisor mais adequado.
 
-[warm, curious voice] CVM. Valores mobiliários.
+[warm, curious voice] Cada órgão cuida de um assunto: bancos, seguros ou ações.
+
+[warm, curious voice] Bancos são com o Banco Central. Apólice de seguro, com a Susep. Ações, com a CVM.
 
 [warm, curious voice] Duas entidades oferecem previdência complementar.
 
@@ -3222,7 +3378,7 @@
 
 [warm, curious voice] Uma reportagem separa bancos, mercado de valores mobiliários, seguros privados e previdência complementar fechada.
 
-[warm, curious voice] Consulte a Susep. A Previc trata das entidades fechadas.
+[warm, curious voice] Previdência aberta é com a Susep. Fechada é com a Previc.
 
 [warm, curious voice] E se o plano de previdência for aberto?
 
@@ -3230,37 +3386,51 @@
 
 [warm, curious voice] O plano aberto passa a ser uma ação.
 
+[warm, curious voice] Consulte a Susep. A Previc trata das entidades fechadas.
+
 [warm, curious voice] O clube compara três fichas financeiras. Que índice ou taxa falta em cada uma?
 
-[warm, curious voice] TR. Taxa Referencial.
+[warm, curious voice] Procure a palavra que ajuda: DI, inflação ou poupança. Qual ficha fala disso?
+
+[warm, curious voice] A taxa DI é o CDI. A inflação é o IPCA. A poupança usa a TR.
 
 [warm, curious voice] Um contrato paga 95% do CDI. Neste modelo, só o IPCA mudou. Como ficou a referência do contrato?
 
+[warm, curious voice] O contrato continua em 95% do CDI. O IPCA mudou, mas não está nessa regra.
+
 [warm, curious voice] Um contrato usa 100% do CDI e o outro corrige pelo IPCA. Apenas o IPCA subiu neste exercício.
 
-[warm, curious voice] A referência do primeiro muda. A do segundo fica igual.
+[warm, curious voice] Cada contrato segue só a referência escrita nele.
 
 [warm, curious voice] E se só o CDI mudar?
 
 [warm, curious voice] O IPCA passa a medir juros.
 
+[warm, curious voice] A referência do primeiro muda. A do segundo fica igual.
+
 [warm, curious voice] As duas referências mudam obrigatoriamente.
 
 [warm, curious voice] Um depósito foi feito no dia 8. Associe os eventos à linha do tempo da poupança.
 
-[warm, curious voice] Início. Dia do depósito.
+[warm, curious voice] Ponha as datas em ordem: 8 de junho, 22 de junho e 8 de julho. O que acontece em cada uma?
+
+[warm, curious voice] Em 8 de junho, o depósito. Em 22 de junho, já dava para sacar. Em 8 de julho, o aniversário.
 
 [warm, curious voice] O aniversário é amanhã. Qual registro mostra dinheiro já creditado, em vez de uma previsão?
 
 [warm, curious voice] Abra os dois cartões. Qual deles registra algo que já aconteceu?
 
+[warm, curious voice] O lançamento mostra o que já entrou. A data de amanhã ainda é previsão.
+
 [warm, curious voice] Hoje é dia 7. A conta permite sacar e o próximo crédito do ciclo está previsto para o dia 8.
 
 [warm, curious voice] Procure o lançamento, a data e a descrição.
 
-[warm, curious voice] Um lançamento de rendimento no extrato.
+[warm, curious voice] O extrato registra o que já aconteceu. O botão só mostra o que dá para fazer.
 
 [warm, curious voice] O que comprova que o rendimento entrou no dia 8?
+
+[warm, curious voice] Um lançamento de rendimento no extrato.
 
 [warm, curious voice] O botão de saque continuar disponível.
 
@@ -3268,13 +3438,17 @@
 
 [warm, curious voice] A turma separou os contratos segundo as informações necessárias para calcular a remuneração.
 
-[warm, curious voice] Tesouro Selic. Segue juros.
+[warm, curious voice] O título segue a taxa básica, junta inflação e taxa ou já tem a taxa na compra?
+
+[warm, curious voice] O Tesouro Selic segue a taxa básica. O IPCA+ junta preços e taxa. O Prefixado já diz 9%.
 
 [warm, curious voice] Com a taxa de referência ainda variando, qual contrato já informa a taxa bruta nominal até o vencimento?
 
+[warm, curious voice] Os 9% já estão no contrato. Os 100% da DI dependem do que ainda vai acontecer.
+
 [warm, curious voice] Dois contratos de um ano, mantidos até o vencimento. A paga 8% fixos. B acompanha 100% do CDI do período.
 
-[warm, curious voice] A, por 1 ponto percentual.
+[warm, curious voice] 8% − 7% = 1 ponto percentual.
 
 [warm, curious voice] Com CDI de 7% no modelo, qual taxa foi maior?
 
@@ -3282,29 +3456,37 @@
 
 [warm, curious voice] As duas foram iguais.
 
+[warm, curious voice] A, por 1 ponto percentual.
+
 [warm, curious voice] Monte a legenda do calendário dos títulos com renda mensal.
 
-[warm, curious voice] Conversão. Começo da fase de renda.
+[warm, curious voice] Um ano tem 12 meses. Quantos anos são 60 pagamentos? E 240 pagamentos?
+
+[warm, curious voice] 60 ÷ 12 = 5 anos, do Educa+. 240 ÷ 12 = 20 anos, do RendA+. A conversão separa guardar de receber.
 
 [warm, curious voice] Monte toda a fase de renda do RendA+.
 
 [warm, curious voice] A fase de renda dura 240 meses.
 
-[warm, curious voice] Multiplique os anos de renda por 12 para obter o número de pagamentos mensais.
+[warm, curious voice] 20 × 12 = 240 pagamentos.
 
 [warm, curious voice] Os pagamentos começam juntos. Educa+ paga por 5 anos e RendA+ por 20 anos.
 
-[warm, curious voice] 180 meses, pois restam 15 anos.
+[warm, curious voice] 20 − 5 = 15 anos. 15 × 12 = 180 meses.
 
 [warm, curious voice] Depois de cinco anos completos, quantos meses restam no RendA+?
 
 [warm, curious voice] 15 meses, um por ano.
 
+[warm, curious voice] 180 meses, pois restam 15 anos.
+
 [warm, curious voice] 240 meses, pois a renda ainda vai começar.
 
 [warm, curious voice] Uma consulta ao Tesouro Reserva mostra avisos diferentes. Interprete cada etapa da simulação.
 
-[warm, curious voice] Disponível. Recurso liberado.
+[warm, curious voice] O bilhete fala de uma parada, de um pedido aceito ou de dinheiro já liberado?
+
+[warm, curious voice] A pausa suspende o envio. O pedido aceito é a ordem. Disponível é o dinheiro que já dá para usar.
 
 [warm, curious voice] Confira as regras de cada título. O prazo para pedir um resgate pode ser diferente do prazo para receber o dinheiro.
 
@@ -3334,11 +3516,15 @@
 
 [warm, curious voice] Duas letras de crédito e uma escritura apareceram no arquivo. Identifique a relação de cada uma.
 
-[warm, curious voice] LCA. Crédito do agro.
+[warm, curious voice] O título fala de imóveis ou do campo? E qual ficha mostra quem é o dono?
+
+[warm, curious voice] LCI é de imóveis. LCA é do campo. O registro mostra quem é o dono do imóvel.
 
 [warm, curious voice] LCI se liga ao setor imobiliário. LCA, ao agronegócio. As duas são títulos de instituições financeiras.
 
 [warm, curious voice] O clube comprou uma LCI. Que documento expressa sua posição?
+
+[warm, curious voice] O clube emprestou ao banco e tem a receber. A casa nunca foi do clube.
 
 [warm, curious voice] Helena comprou uma LCI emitida por um banco. Júlio comprou uma casa com escritura registrada.
 
@@ -3354,31 +3540,43 @@
 
 [warm, curious voice] Uma família compara dois recibos e quer localizar a garantia cooperativa.
 
-[warm, curious voice] FGCoop. Fundo garantidor.
+[warm, curious voice] Veja quem emitiu o recibo: um banco ou uma cooperativa. E qual ficha é um fundo?
+
+[warm, curious voice] O RDC é da cooperativa. O RDB é do banco. O FGCoop cobre o depósito cooperativo.
 
 [warm, curious voice] Uma pessoa tem um RDB do banco e um RDC da cooperativa. Qual plano de pesquisa faz sentido?
 
+[warm, curious voice] RDB é de banco: FGC. RDC é de cooperativa: FGCoop. O aplicativo não garante nada.
+
 [warm, curious voice] A cooperativa associada emitiu um RDC. O banco associado emitiu um RDB.
 
-[warm, curious voice] No FGCoop, verificando a instituição e as condições.
+[warm, curious voice] Cooperativa associada: FGCoop. O FGC é para o RDB do banco.
 
 [warm, curious voice] Onde investigar a garantia do RDC da cooperativa?
 
 [warm, curious voice] Na bolsa de valores, pela última cotação.
 
+[warm, curious voice] No FGCoop, verificando a instituição e as condições.
+
 [warm, curious voice] Sempre no FGC do banco do outro cartão.
 
 [warm, curious voice] No mesmo aplicativo, identifique as três perguntas que antecedem uma análise de cobertura.
 
-[warm, curious voice] Produto. Natureza do ativo.
+[warm, curious voice] A pergunta é sobre quem deve, sobre um valor ou sobre o tipo de aplicação?
+
+[warm, curious voice] Emissor é quem recebeu o depósito. Limite é quanto já há no grupo. Produto é o tipo de aplicação.
 
 [warm, curious voice] O CDB e a ação foram emitidos pelo mesmo banco. Qual frase é sustentada pelas regras?
 
-[warm, curious voice] Um banco associado ao FGC emitiu um CDB elegível e ações. Os dois aparecem no mesmo app.
+[warm, curious voice] O CDB pode ter FGC, dentro dos limites. A ação do mesmo banco não tem.
 
-[warm, curious voice] O acionista fica exposto à queda do preço.
+[warm, curious voice] Um banco associado ao FGC emitiu um CDB e ações. Os dois aparecem no mesmo aplicativo.
+
+[warm, curious voice] Quem tem ação é sócio. Ninguém devolve a diferença do preço.
 
 [warm, curious voice] Se o preço da ação cair, o que acontece?
+
+[warm, curious voice] Quem tem a ação perde com a queda do preço.
 
 [warm, curious voice] O FGC recompõe o preço automaticamente.
 
@@ -3386,25 +3584,31 @@
 
 [warm, curious voice] A feira de projetos recebeu documentos de dois fundos e de um investidor.
 
-[warm, curious voice] Fiagro. Cadeias do agro.
+[warm, curious voice] A carteira tem imóveis ou créditos do campo? E quem tem uma parte do fundo?
+
+[warm, curious voice] Galpões são do FII. Créditos do campo, do Fiagro. Quem tem cotas é o cotista.
 
 [warm, curious voice] Compare a composição descrita nas carteiras.
 
 [warm, curious voice] A política do fundo mostra a origem dos riscos.
 
-[warm, curious voice] A carteira A tem ativos imobiliários. B investe nas cadeias do agro. Ambas distribuíram R$ 2 por cota neste mês.
+[warm, curious voice] A carteira A tem ativos imobiliários. B investe nas cadeias do agro. As duas pagaram R$ 2 por cota neste mês.
 
-[warm, curious voice] Ler a política, a carteira e as condições de cada fundo.
+[warm, curious voice] O pagamento de um mês não mostra o que há dentro do fundo.
 
 [warm, curious voice] O que ajuda a comparar o risco daqui para frente?
 
-[warm, curious voice] Usar apenas a distribuição de um mês.
+[warm, curious voice] Usar apenas o pagamento de um mês.
 
 [warm, curious voice] Escolher a sigla mais curta.
 
+[warm, curious voice] Ler a política, a carteira e as condições de cada fundo.
+
 [warm, curious voice] Monte a legenda de uma carteira com dois fundos e um certificado.
 
-[warm, curious voice] ETF de títulos. Segue renda fixa.
+[warm, curious voice] Veja o que cada um segue: ações de empresas, títulos públicos ou um ativo de fora.
+
+[warm, curious voice] Um ETF segue ações. O outro segue títulos públicos. O BDR representa um ativo de fora.
 
 [warm, curious voice] Os dois ETFs seguem índices diferentes.
 
@@ -3412,19 +3616,23 @@
 
 [warm, curious voice] O ETF Azul acompanha títulos de renda fixa. O Verde segue um índice de ações.
 
-[warm, curious voice] Verde, pois segue o índice de ações.
+[warm, curious voice] O Azul segue títulos de renda fixa. A queda das ações não o puxa diretamente.
 
 [warm, curious voice] Se as ações do índice caírem, qual carteira as acompanha diretamente?
 
 [warm, curious voice] As duas precisam cair exatamente igual.
 
+[warm, curious voice] Verde, pois segue o índice de ações.
+
 [warm, curious voice] Azul, por ser de renda fixa.
 
-[warm, curious voice] Uma participação custou R$ 40. Houve uma distribuição de R$ 1, sem custos. Simule duas vendas possíveis.
+[warm, curious voice] Uma ação custou R$ 40 e pagou R$ 1 de dividendo, sem custos. Simule duas vendas possíveis.
 
-[warm, curious voice] A venda e a distribuição somaram R$ 38. A cota custou R$ 40, então houve perda de R$ 2.
+[warm, curious voice] A venda e o dividendo somaram R$ 38. A ação custou R$ 40, então houve perda de R$ 2.
 
-[warm, curious voice] Uma participação custou R$ 40. Houve uma distribuição de R$ 5, sem custos. Simule duas vendas possíveis.
+[warm, curious voice] O preço caiu R$ 3, e o dividendo só trouxe R$ 1.
+
+[warm, curious voice] Agora a ação de R$ 40 pagou R$ 5 de dividendo, sem custos. Simule duas vendas possíveis.
 
 [warm, curious voice] R$ 37 + R$ 5 − R$ 40 = R$ 2.
 
@@ -3434,11 +3642,13 @@
 
 [warm, curious voice] R$ 7
 
-[warm, curious voice] Uma cota custou R$ 40 e foi vendida por R$ 37. Durante a posse houve uma distribuição de R$ 5, sem custos.
+[warm, curious voice] Uma ação custou R$ 40 e foi vendida por R$ 37. Enquanto isso, pagou R$ 5 de dividendo, sem custos.
+
+[warm, curious voice] R$ 37 + R$ 1 = R$ 38. Faltam R$ 2 para os R$ 40.
+
+[warm, curious voice] E se o dividendo fosse só de R$ 1?
 
 [warm, curious voice] Haveria perda de R$ 2.
-
-[warm, curious voice] E se a distribuição fosse só R$ 1?
 
 [warm, curious voice] Haveria ganho de R$ 1.
 
@@ -3462,43 +3672,49 @@
 
 [warm, curious voice] A TR e a conversão para o mês ainda entram no cálculo do crédito na conta.
 
-[warm, curious voice] Na regra nova da poupança, simule meta Selic de 8% ao ano. Calcule 70% da meta antes da mensalização e da TR.
+[warm, curious voice] Na regra nova da poupança, a meta Selic é de 8% ao ano. Calcule 70% dela, sem passar para o mês e sem a TR.
 
-[warm, curious voice] Ainda é preciso mensalizar a referência e considerar a TR.
+[warm, curious voice] 5,6% é a conta de um ano inteiro. O crédito de um mês é bem menor.
 
-[warm, curious voice] Os 5,6% correspondem ao crédito mensal na conta?
+[warm, curious voice] A conta recebe esses 5,6% todo mês?
 
 [warm, curious voice] Sim. Essa taxa inteira entra todo mês.
 
 [warm, curious voice] Sim. A TR é sempre zero.
 
-[warm, curious voice] Some os créditos elegíveis de um CPF no grupo Sol. O banco Lua é de outro grupo.
+[warm, curious voice] Não. Falta passar para o mês e somar a TR.
+
+[warm, curious voice] Some o que uma pessoa tem no grupo de bancos Sol. O banco Lua é de outro grupo.
 
 [warm, curious voice] Marque só o grupo Sol. Valores em reais.
 
 [warm, curious voice] O total do grupo Sol chega a R$ 270 mil.
 
-[warm, curious voice] O mesmo CPF tem R$ 180 mil em CDB. Some R$ 90 mil em RDB do mesmo grupo. Ambos são elegíveis. Teto global livre.
+[warm, curious voice] O CDB do banco Lua entra na conta do outro grupo.
+
+[warm, curious voice] A mesma pessoa tem R$ 180 mil em CDB. Some R$ 90 mil em RDB do mesmo grupo de bancos. O FGC protege até R$ 250 mil por grupo.
 
 [warm, curious voice] Ajuste o RDB e veja a parte acima de R$ 250 mil.
 
-[warm, curious voice] Acrescente apenas o RDB indicado. O teto vale para os dois depósitos juntos.
+[warm, curious voice] Acrescente só o RDB indicado. O limite vale para os dois depósitos juntos.
 
-[warm, curious voice] Do total de R$ 270 mil, R$ 20 mil excedem o teto.
+[warm, curious voice] Do total de R$ 270 mil, R$ 20 mil ficam acima do limite.
 
-[warm, curious voice] O teto global ainda permite até R$ 100 mil, mesmo que o teto por grupo seja maior.
+[warm, curious voice] R$ 1 milhão − R$ 900 mil = R$ 100 mil, mesmo que o grupo tenha R$ 250 mil.
 
-[warm, curious voice] Se a pessoa já recebeu R$ 900 mil do FGC na mesma janela de quatro anos, quanto sobra do teto global de R$ 1 milhão?
+[warm, curious voice] O FGC também tem um limite de quatro anos: R$ 1 milhão por pessoa. Se ela já recebeu R$ 900 mil, quanto ainda pode receber?
 
-[warm, curious voice] CDB de R$ 180 mil e RDB de R$ 90 mil, mesmo CPF e grupo. Ambos elegíveis. Teto de R$ 250 mil e limite global livre.
+[warm, curious voice] Uma pessoa tem CDB de R$ 180 mil e RDB de R$ 90 mil no mesmo grupo de bancos. O limite é de R$ 250 mil por grupo.
 
-[warm, curious voice] Os R$ 270 mil podem caber nos dois limites separados.
+[warm, curious voice] São R$ 180 mil em um grupo e R$ 90 mil no outro. Os dois cabem no limite.
 
-[warm, curious voice] Se apenas o RDB vier de outro grupo elegível, com limites livres?
+[warm, curious voice] E se o RDB fosse de outro grupo de bancos? Quanto ficaria protegido?
 
-[warm, curious voice] A cobertura passa a ser ilimitada.
+[warm, curious voice] Um valor sem limite.
 
-[warm, curious voice] Continuam sobrando R$ 20 mil por causa do aplicativo.
+[warm, curious voice] Os R$ 270 mil.
+
+[warm, curious voice] R$ 250 mil, como antes.
 
 [warm, curious voice] O saldo de partida é R$ 200. A meta é R$ 1.200. Ainda não houve aportes.
 
@@ -3524,9 +3740,11 @@
 
 [warm, curious voice] A equipe quer R$ 1.200 em oito meses. Já tem R$ 200. Sem juros, todos os aportes são iguais.
 
-[warm, curious voice] R$ 166,67. Seis depósitos cobrem a meta.
+[warm, curious voice] R$ 1.000 ÷ 6 = 166,66… Com R$ 166,66 por mês, faltariam 4 centavos.
 
 [warm, curious voice] Com apenas seis meses, qual o mínimo mensal para não faltar?
+
+[warm, curious voice] R$ 166,67. Seis depósitos cobrem a meta.
 
 [warm, curious voice] R$ 166,66. A diferença sempre desaparece.
 
@@ -3541,6 +3759,8 @@
 [warm, curious voice] Diferença · R$ 0,10. O saldo composto é R$ 1.020,10.
 
 [warm, curious voice] No composto, cada saldo passa a ser a base do mês seguinte.
+
+[warm, curious voice] Agora avance mais tempo. São os mesmos R$ 1.000 a 1% ao mês, com juros simples e compostos.
 
 [warm, curious voice] Avance até o mês 6 e compare as duas séries.
 
@@ -3560,7 +3780,7 @@
 
 [warm, curious voice] Compare os dois regimes mês a mês. Em qual deles os juros entram na conta seguinte?
 
-[warm, curious voice] R$ 1.010, com os juros do primeiro mês.
+[warm, curious voice] Os R$ 10 do primeiro mês ficaram na conta e passaram a render.
 
 [warm, curious voice] Qual é a base do segundo mês no composto?
 
@@ -3568,13 +3788,17 @@
 
 [warm, curious voice] R$ 1.061,52, o saldo do sexto mês.
 
+[warm, curious voice] R$ 1.010, com os juros do primeiro mês.
+
 [warm, curious voice] O saldo rende 1% e a cesta sobe 0,5% ao mês. Ambos partem de R$ 100.
 
 [warm, curious voice] Compare quantas cestas o saldo compra no início e no mês pedido.
 
 [warm, curious voice] Ganho real · 1%. Compare os fatores antes de arredondar.
 
-[warm, curious voice] Divida os fatores acumulados sem arredondar. Tire 1 e converta em porcentagem.
+[warm, curious voice] R$ 102,01 ÷ R$ 101,00 dá cerca de 1,01: 1 cesta e mais 1 centésimo de cesta.
+
+[warm, curious voice] Agora olhe mais longe. O saldo rende 1% e a cesta sobe 0,5% ao mês, os dois a partir de R$ 100.
 
 [warm, curious voice] Ganho real · 3,02%. Compare os fatores antes de arredondar.
 
@@ -3584,27 +3808,37 @@
 
 [warm, curious voice] 6,15%
 
-[warm, curious voice] Durante seis meses o dinheiro rende 1% ao mês e os preços sobem 0,5% ao mês. Parta de R$ 100 em cada série.
+[warm, curious voice] Para ir além: durante seis meses, o dinheiro rende 1% ao mês e os preços sobem 0,5% ao mês. Parta de R$ 100 nos dois.
 
-[warm, curious voice] 3,02%. A razão dos fatores é cerca de 1,0302.
+[warm, curious voice] A cada mês, a conta usa o valor que já subiu. São seis meses.
 
-[warm, curious voice] Qual foi o ganho real aproximado nesses seis meses?
+[warm, curious voice] R$ 106,15 ÷ R$ 103,04 dá cerca de 1,0302: 1 cesta e mais 3 centésimos.
+
+[warm, curious voice] Quanto o dinheiro ganhou de verdade, descontando a alta dos preços?
 
 [warm, curious voice] 6,15%. O aumento dos preços não conta.
 
-[warm, curious voice] 3,11%. Basta subtrair as altas acumuladas.
+[warm, curious voice] 3,02%. O dinheiro compra cerca de 1,0302 cesta.
+
+[warm, curious voice] 3,11%. Basta subtrair as duas altas.
 
 [warm, curious voice] O dinheiro é necessário no fim do mês 4. Cada plano libera no fim da data indicada.
+
+[warm, curious voice] O mês 6 passa do prazo. O plano B libera no próprio mês 4.
 
 [warm, curious voice] O dinheiro é necessário no fim do mês 7. Cada plano libera no fim da data indicada.
 
 [warm, curious voice] A é o único plano que libera a tempo.
 
+[warm, curious voice] O plano B só libera no mês 8, depois do prazo.
+
 [warm, curious voice] O plano libera no fim do mês 6 e a conta vence no fim do mês 4. Não há outra fonte para pagar.
 
-[warm, curious voice] A data passa a caber. Ainda pode haver perda de valor.
+[warm, curious voice] O dinheiro sai no mês 6, antes do mês 7.
 
 [warm, curious voice] Se a conta vencer no fim do mês 7, o que muda?
+
+[warm, curious voice] A data passa a caber. Ainda pode haver perda de valor.
 
 [warm, curious voice] O risco desaparece porque a data cabe.
 
@@ -3617,6 +3851,8 @@
 [warm, curious voice] Cada pacote deixa 675 g para uso. Observe o que ainda falta para a meta.
 
 [warm, curious voice] 2 pacotes custam R$ 28 com frete.
+
+[warm, curious voice] 2 × 675 g = 1.350 g, exatamente o que a turma precisa.
 
 [warm, curious voice] A turma precisa de 1.600 g úteis. Cada pacote A custa R$ 12 e tem 750 g, com perda de 10%.
 
@@ -3634,13 +3870,15 @@
 
 [warm, curious voice] A turma precisa de 1.600 g. Cada pacote de 750 g perde 10%, custa R$ 12 e há R$ 4 de frete por pedido.
 
-[warm, curious voice] Dois pacotes. O total com frete cai para R$ 28.
+[warm, curious voice] 2 × 675 g = 1.350 g. E 2 × R$ 12 + R$ 4 = R$ 28.
 
 [warm, curious voice] Se a meta cair para 1.350 g, qual o menor pedido?
 
 [warm, curious voice] Três pacotes. O total continua em R$ 40.
 
 [warm, curious voice] Dois pacotes. O frete dobraria para R$ 8.
+
+[warm, curious voice] Dois pacotes. O total com frete cai para R$ 28.
 
 [warm, curious voice] Uma participação custou R$ 1.000. Mude a venda de R$ 50 em R$ 50. Sem custos nem dividendos.
 
@@ -3650,26 +3888,30 @@
 
 [warm, curious voice] Retorno · 10%. A compra é a referência.
 
+[warm, curious voice] R$ 100 de ganho sobre R$ 1.000 são 10%.
+
+[warm, curious voice] Agora procure uma perda. A participação custou os mesmos R$ 1.000, sem custos nem dividendos.
+
 [warm, curious voice] Produza uma perda de 10% do valor inicial.
 
 [warm, curious voice] Retorno · -10%. A compra é a referência.
 
-[warm, curious voice] O credor tem um direito de cobrança. O sócio participa dos resultados e assume o risco de queda.
+[warm, curious voice] 5% de R$ 1.000 são R$ 50. R$ 1.000 − R$ 50 = R$ 950.
 
-[warm, curious voice] Se o contrato fosse de empréstimo à empresa, o que mudaria?
+[warm, curious voice] E se a perda fosse de 5%? Por quanto a participação teria sido vendida?
 
-[warm, curious voice] Haveria direito a receber conforme o contrato.
+[warm, curious voice] R$ 995
 
-[warm, curious voice] Você seria sócio automaticamente.
-
-[warm, curious voice] Não existiria risco de atraso.
+[warm, curious voice] R$ 905
 
 [warm, curious voice] Uma participação custou R$ 1.000 e foi vendida por R$ 1.100, sem dividendos, tarifas ou impostos.
 
-[warm, curious voice] −10%, pois houve perda de R$ 100 sobre R$ 1.000.
+[warm, curious voice] R$ 100 de perda sobre R$ 1.000 são 10%. A base é o preço de compra.
 
 [warm, curious voice] Se a venda fosse por R$ 900, qual seria o retorno?
 
 [warm, curious voice] −11,11%, usando a venda como base.
+
+[warm, curious voice] −10%, pois houve perda de R$ 100 sobre R$ 1.000.
 
 [warm, curious voice] 10%, porque a diferença é 100.

@@ -47,7 +47,7 @@ function read(n, r, [x, y]) {
     case 5: {
       const need = 1 + r
       return [
-        M(35 * x + 69 * y) + ' · ' + (x + 2 * y) + ' un.',
+        M(35 * x + 69 * y) + ' · ' + (x + 2 * y) + (x + 2 * y === 1 ? ' unidade' : ' unidades'),
         x + 2 * y < need
           ? 'Pedido incompleto'
           : x +
@@ -111,7 +111,7 @@ function read(n, r, [x, y]) {
           M(100 + y) +
           ' = ' +
           ((100 + x) / (100 + y)).toFixed(4).replace('.', ',') +
-          ' cesta(s)',
+          ' cesta',
         100 + x,
         100 + y,
       ]
@@ -139,7 +139,7 @@ function read(n, r, [x, y]) {
         owed = global ? 250 : r ? 350 : 300
       if (global)
         return [
-          'Na janela · ' + mil(used + x),
+          'Em quatro anos · ' + mil(used + x),
           used + x <= 1000
             ? 'Espaço restante · ' + mil(1000 - used - x)
             : 'Excesso · ' + mil(used + x - 1000),

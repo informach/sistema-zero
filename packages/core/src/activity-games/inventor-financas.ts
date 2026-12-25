@@ -28,7 +28,7 @@ type InventorActivity = {
     example?: (string | number)[][]
     demoInit?: number[]
     lines?: string[]
-    rows?: (string | number[])[][]
+    rows?: string[][]
     facts?: string[]
     ask?: string
     proof?: string[]

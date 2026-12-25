@@ -80,11 +80,12 @@
         "bounds": [[0, 16]],
         "example": [["inc", 0, 1], ["inc", 0, 1], ["inc", 0, -1]],
         "visual": { "a": 16, "b": 6 },
-        "ask": "Quem mantém o registro do dinheiro de Lia?",
+        "cue": "O Pix leva o dinheiro de um lugar para outro. De que lugar ele saiu?",
+        "ask": "O Pix já terminou. Onde fica guardado o saldo de Lia?",
         "proof": [
-          "A instituição da conta. O Pix faz a transferência.",
-          "O Pix é a conta que guarda o saldo.",
-          "A loja que vendeu o celular."
+          "Na conta dela. O Pix só leva o dinheiro.",
+          "No Pix, que guarda o saldo.",
+          "Na loja que vendeu o celular."
         ]
       }
     ]
@@ -96,7 +97,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Prepare a mochila de acordo com o dia.",
+        "q": "Vai chover no caminho da escola. O que não pode faltar na mochila?",
         "h": "O que é necessário muda com a situação. Primeiro resolva o que impede a atividade.",
         "goal": "Escolha uma ficha e toque onde ela combina.",
         "init": [-1],
@@ -111,7 +112,7 @@
       },
       {
         "kind": "link",
-        "q": "Prepare a mochila de acordo com o dia.",
+        "q": "Hoje tem jogo no recreio, e você cuida do placar. O que levar?",
         "h": "O que é necessário muda com a situação. Primeiro resolva o que impede a atividade.",
         "goal": "Organize dois bilhetes. Use as pistas das fichas.",
         "init": [-1, -1],
@@ -141,11 +142,12 @@
             ["bread", "Pão", 3]
           ]
         },
-        "ask": "Um anúncio diz “Compre a bola já!”. É dia de chuva e só há dinheiro para proteger os livros. O que fazer?",
+        "cue": "O que estraga na chuva: a bola ou os livros?",
+        "ask": "E se aparecesse um anúncio “Compre a bola já!” e o dinheiro só desse para proteger os livros? O que fazer?",
         "proof": [
-          "O anúncio torna a bola mais urgente que os livros.",
-          "Ter vontade de comprar é sempre errado.",
-          "Priorizar a proteção e planejar a bola para outro dia."
+          "Comprar a bola. O anúncio disse que é urgente.",
+          "Desistir da bola para sempre.",
+          "Proteger os livros e deixar a bola para outro dia."
         ]
       }
     ]
@@ -157,7 +159,7 @@
     "rounds": [
       {
         "kind": "ledger",
-        "q": "O caixa começou zerado hoje. Registre só os movimentos de hoje.",
+        "q": "O caixa começou o dia zerado. A turma vendeu sucos e comprou copos. Quanto há agora?",
         "h": "Venda é entrada. Compra é saída. Leia qual período e quais valores a pergunta pede.",
         "goal": "Toque nos recibos para incluir ou retirar do cálculo.",
         "init": [0, 0],
@@ -167,7 +169,7 @@
       },
       {
         "kind": "ledger",
-        "q": "O caixa começou zerado hoje. Registre só os movimentos de hoje.",
+        "q": "O caixa começou o dia zerado. Hoje a turma também comprou frutas. Quanto há agora?",
         "h": "Venda é entrada. Compra é saída. Leia qual período e quais valores a pergunta pede.",
         "goal": "Toque nos recibos para incluir ou retirar do cálculo.",
         "init": [0, 0, 0],
@@ -179,7 +181,7 @@
       },
       {
         "kind": "ledger",
-        "q": "O caixa começou zerado hoje. Registre só os movimentos de hoje.",
+        "q": "O caixa começou o dia zerado. Um dos recibos é de ontem. Quanto o caixa fez só hoje?",
         "h": "Venda é entrada. Compra é saída. Leia qual período e quais valores a pergunta pede.",
         "goal": "Toque nos recibos para incluir ou retirar do cálculo.",
         "init": [0, 0, 0, 0],
@@ -193,12 +195,9 @@
             [5, "Venda de ontem", "clock"]
           ]
         },
-        "ask": "Faltou registrar R$ 2 de copos usados hoje. O que muda?",
-        "proof": [
-          "Nada muda, pois a venda foi maior.",
-          "O saldo de hoje diminui R$ 2.",
-          "O saldo de hoje aumenta R$ 2."
-        ]
+        "cue": "Copos são um gasto. O saldo sobe ou desce?",
+        "ask": "O saldo de hoje foi R$ 11. E se faltasse marcar mais R$ 2 de copos? Quanto ficaria?",
+        "proof": ["Continua R$ 11, pois a venda foi maior.", "Cai para R$ 9.", "Sobe para R$ 13."]
       }
     ]
   },
@@ -236,6 +235,7 @@
         "bounds": [[0, 7], [0, 7], [-1, 1]],
         "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
         "visual": { "need": 5, "offers": [[3, 9, 2], [2, 6, 0]], "fruit": "juice" },
+        "cue": "Divida o preço do pacote pelo número de sucos.",
         "ask": "Dois sucos custam R$ 6 e três custam R$ 9. Qual é o preço por suco?",
         "proof": [
           "R$ 3 nos dois pacotes.",
@@ -279,6 +279,7 @@
         "bounds": [[0, 8]],
         "example": [["inc", 0, 1], ["inc", 0, 1], ["inc", 0, -1]],
         "visual": { "a": 25, "b": 8, "d": 5 },
+        "cue": "De onde vieram os R$ 5: da aplicação ou de quem guardou?",
         "ask": "O cofrinho passou de R$ 8 para R$ 13 na semana em que você depositou R$ 5. Houve rendimento?",
         "proof": [
           "Sim. Toda entrada é rendimento.",
@@ -322,6 +323,7 @@
         "bounds": [[0, 1], [0, 1], [0, 1], [0, 1]],
         "example": [["flip", 0], ["flip", 1], ["flip", 0]],
         "visual": { "a": 16, "d": 4, "t": 4, "up": false },
+        "cue": "Quantas partes você marcou? E em quantas partes o total foi dividido?",
         "ask": "Qual escrita também representa 25% do total?",
         "proof": ["O total inteiro, ou 1.", "Um quarto, ou 0,25.", "Metade, ou 0,50."]
       }
@@ -361,6 +363,7 @@
         "bounds": [[0, 1], [0, 1]],
         "example": [["flip", 0], ["flip", 1], ["flip", 0]],
         "visual": { "a": 30, "d": 2, "t": 15, "up": true },
+        "cue": "Os 50% do aumento foram calculados sobre qual preço?",
         "ask": "Por que o preço não voltou aos R$ 60?",
         "proof": [
           "Os 50% de aumento foram calculados sobre R$ 30.",
@@ -407,7 +410,8 @@
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
         "opts": [40, 480, 400],
         "visual": { "a": 400, "tax": 10, "gain": 40, "period": 3, "comp": false, "prev": 480 },
-        "ask": "O capital inicial era R$ 400. Se cada rodada acrescenta R$ 40, quanto entra em três rodadas?",
+        "cue": "Some um ganho para cada rodada. São três rodadas.",
+        "ask": "Cada rodada acrescenta R$ 40. Quanto entra só de juros em três rodadas?",
         "proof": [
           "R$ 520 só de juros.",
           "R$ 40 de juros no total.",
@@ -453,7 +457,8 @@
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
         "opts": [200, 242, 20],
         "visual": { "a": 200, "tax": 10, "gain": 20, "period": 3, "comp": true, "prev": 242 },
-        "ask": "Se o ganho da primeira rodada saísse da conta, o que mudaria?",
+        "cue": "A base é o dinheiro que ficou na conta. Com a retirada, fica mais ou menos?",
+        "ask": "E se o ganho da primeira rodada tivesse saído da conta? O que mudaria?",
         "proof": [
           "O próximo ganho seria maior.",
           "A próxima base seria menor.",
@@ -496,11 +501,12 @@
         "bounds": [[0, 6]],
         "example": [["inc", 0, 1], ["inc", 0, 1], ["inc", 0, -1]],
         "visual": { "a": 5, "b": 12, "c": 10, "p": 64 },
-        "ask": "Imagine uma parcela de R$ 12. Dela, R$ 2 são juros. Quanto reduz a dívida original?",
+        "cue": "Tire os juros da parcela. O resto paga a dívida.",
+        "ask": "Agora olhe uma parcela por dentro: dos R$ 12, R$ 2 são juros. Quanto diminui a dívida?",
         "proof": [
-          "R$ 10 pagam parte da dívida.",
-          "R$ 12 reduzem a dívida original.",
-          "Só R$ 2 reduzem a dívida original."
+          "R$ 10, o que sobra sem os juros.",
+          "R$ 12, a parcela inteira.",
+          "R$ 2, só os juros."
         ]
       }
     ]
@@ -512,7 +518,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Separe as notícias sobre preços.",
+        "q": "O jornal falou dos preços do mês. Foi alta geral ou de um só produto?",
         "h": "Inflação é a alta geral dos preços ao longo do tempo. Um item sozinho não conta a história.",
         "goal": "Escolha uma ficha e toque onde ela combina.",
         "init": [-1],
@@ -527,7 +533,7 @@
       },
       {
         "kind": "link",
-        "q": "Separe as notícias sobre preços.",
+        "q": "Chegaram mais duas notícias sobre preços. Qual ficha explica cada uma?",
         "h": "Inflação é a alta geral dos preços ao longo do tempo. Um item sozinho não conta a história.",
         "goal": "Organize dois bilhetes. Use as pistas das fichas.",
         "init": [-1, -1],
@@ -552,9 +558,10 @@
         "visual": {
           "goods": [["bread", "Pão", 4, 6], ["juice", "Suco", 5, 7], ["apple", "Maçã", 3, 2]]
         },
-        "ask": "Os preços em geral subiram e a mesada ficou igual. O que tende a acontecer?",
+        "cue": "Os R$ 12 de antes ainda pagam a cesta inteira?",
+        "ask": "A cesta foi para R$ 15. E se a mesada continuar em R$ 12? O que acontece?",
         "proof": [
-          "A mesma mesada compra mais.",
+          "A mesada compra mais do que antes.",
           "Todos os produtos subiram exatamente igual.",
           "A mesma mesada compra menos."
         ]
@@ -568,7 +575,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Monte o painel de juros do jornal.",
+        "q": "A meta dos juros mudou. Descubra quem decidiu.",
         "h": "O Copom faz parte do Banco Central. Ele decide a meta da Selic, a taxa básica de juros da economia.",
         "goal": "Escolha uma ficha e toque onde ela combina.",
         "init": [-1],
@@ -583,7 +590,7 @@
       },
       {
         "kind": "link",
-        "q": "Monte o painel de juros do jornal.",
+        "q": "Agora descubra onde o Copom trabalha e qual taxa ele muda.",
         "h": "O Copom faz parte do Banco Central. Ele decide a meta da Selic, a taxa básica de juros da economia.",
         "goal": "Organize dois bilhetes. Use as pistas das fichas.",
         "init": [-1, -1],
@@ -599,9 +606,9 @@
       },
       {
         "kind": "link",
-        "q": "Monte o painel de juros do jornal.",
+        "q": "Agora são três pistas. Quem é quem na decisão dos juros?",
         "h": "O Copom faz parte do Banco Central. Ele decide a meta da Selic, a taxa básica de juros da economia.",
-        "goal": "Agora resolva os três casos. Depois, explique sua escolha.",
+        "goal": "Resolva os três casos. Depois, explique sua escolha.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "example": [["pick", 0], ["place", 0], ["place", 0]],
@@ -616,10 +623,11 @@
           "A instituição responsável pela política monetária."
         ],
         "ids": [1, 2, 0],
-        "ask": "A meta da Selic subiu. O que podemos concluir?",
+        "cue": "A Selic é a taxa básica. Que outros juros ela costuma puxar?",
+        "ask": "E se a meta da Selic subir? O que podemos concluir?",
         "proof": [
           "O IPCA e o CDI passam a valer o mesmo.",
-          "Pode influenciar empréstimos. Cada banco tem suas condições.",
+          "Os empréstimos podem ficar mais caros. Cada banco decide o seu.",
           "Todos os preços sobem na mesma hora."
         ]
       }
@@ -632,7 +640,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Organize as contas da cidade neste ano.",
+        "q": "A vila fez a conta do que produziu neste ano. Em qual ficha fica o pão?",
         "h": "O PIB soma o valor dos bens e serviços finais produzidos no lugar e no período. Contar insumos de novo duplica valores.",
         "goal": "Escolha uma ficha e toque onde ela combina.",
         "init": [-1],
@@ -647,7 +655,7 @@
       },
       {
         "kind": "link",
-        "q": "Organize as contas da cidade neste ano.",
+        "q": "A farinha e a bicicleta usada não entram de novo na conta. Por quê, em cada caso?",
         "h": "O PIB soma o valor dos bens e serviços finais produzidos no lugar e no período. Contar insumos de novo duplica valores.",
         "goal": "Organize dois bilhetes. Use as pistas das fichas.",
         "init": [-1, -1],
@@ -677,7 +685,8 @@
             ["shop", "Corte de cabelo", 15]
           ]
         },
-        "ask": "O PIB da cidade cresceu. Isso prova que cada família ficou mais rica?",
+        "cue": "O PIB soma o que foi produzido. Ele conta quem recebeu o dinheiro?",
+        "ask": "E se o PIB da vila crescer? Isso prova que cada família ficou mais rica?",
         "proof": [
           "Não. Falta saber como a renda foi distribuída.",
           "Sim. Todas receberam a mesma parte.",
@@ -720,11 +729,12 @@
         "bounds": [[0, 12], [0, 12]],
         "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
         "visual": { "total": 12, "spend": 4, "save": 6 },
-        "ask": "O passeio é amanhã. Uma oferta promete ganho maior, mas bloqueia o valor por um mês. Serve para a meta?",
+        "cue": "Em que dia você vai precisar do dinheiro?",
+        "ask": "E se uma oferta pagasse mais, mas prendesse o dinheiro por um mês? O passeio é amanhã. Ela serve?",
         "proof": [
-          "Sim. Um ganho maior sempre resolve.",
-          "Sim. O bloqueio some quando tenho uma meta.",
-          "Não. É preciso ter o dinheiro amanhã."
+          "Serve. Um ganho maior sempre resolve.",
+          "Serve. O bloqueio some quando há uma meta.",
+          "Não serve. O dinheiro é para amanhã."
         ]
       }
     ]
@@ -732,11 +742,11 @@
   {
     "title": "A hora do resgate",
     "img": "clock",
-    "scenes": ["paper", "Compromisso", "clock", "Dia de pagar"],
+    "scenes": ["paper", "Plano Lua · dia 2", "clock", "Viagem · dia 3"],
     "rounds": [
       {
         "kind": "link",
-        "q": "Encontre a pista que responde a cada dúvida.",
+        "q": "A viagem é amanhã. Que pista mostra se o dinheiro chega a tempo?",
         "h": "Liquidez é conseguir usar o dinheiro no prazo e nas condições necessárias. Um ganho possível também pode vir com risco.",
         "goal": "Escolha uma ficha e toque onde ela combina.",
         "init": [-1],
@@ -751,7 +761,7 @@
       },
       {
         "kind": "link",
-        "q": "Encontre a pista que responde a cada dúvida.",
+        "q": "Quanto rendeu? E pode render menos? Ligue cada dúvida à pista certa.",
         "h": "Liquidez é conseguir usar o dinheiro no prazo e nas condições necessárias. Um ganho possível também pode vir com risco.",
         "goal": "Organize dois bilhetes. Use as pistas das fichas.",
         "init": [-1, -1],
@@ -774,12 +784,12 @@
         "bounds": [[0, 3], [-1, 1]],
         "example": [["see", 1], ["see", 2]],
         "visual": { "deadline": 3, "rows": [["Plano Sol", 4, 5], ["Plano Lua", 2, 3]] },
-        "cue": "Crédito é confiar que alguém vai pagar. O que pode dar errado?",
-        "ask": "Qual situação mostra risco de crédito?",
+        "cue": "A data está certa. O problema agora é quem tem de pagar.",
+        "ask": "O plano Lua libera a tempo. E se quem ficou com o dinheiro não pagar? Que nome tem isso?",
         "proof": [
-          "A retirada leva mais dias do que preciso.",
-          "Quem pegou o empréstimo pode não pagar.",
-          "O preço de uma ação mudou no mercado."
+          "É atraso: o dinheiro só chega em outro dia.",
+          "É risco de crédito: quem deve pode não pagar.",
+          "Não há risco: a data garante o pagamento."
         ]
       }
     ]
@@ -791,7 +801,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Reconstrua o combinado de cada aplicação.",
+        "q": "O cartão diz 6% ao ano até o vencimento. Que regra é essa?",
         "h": "Na renda fixa, a regra é acertada no início. Se ela segue um índice, o valor final ainda pode variar.",
         "goal": "Escolha uma ficha e toque onde ela combina.",
         "init": [-1],
@@ -806,7 +816,7 @@
       },
       {
         "kind": "link",
-        "q": "Reconstrua o combinado de cada aplicação.",
+        "q": "Agora são duas regras. Veja em cada uma o que já está fixo e o que ainda muda.",
         "h": "Na renda fixa, a regra é acertada no início. Se ela segue um índice, o valor final ainda pode variar.",
         "goal": "Organize dois bilhetes. Use as pistas das fichas.",
         "init": [-1, -1],
@@ -817,14 +827,14 @@
           ["dial", "Pós-fixada", "Segue uma referência que varia."],
           ["basket", "Híbrida", "Uma parte fixa e outra variável."]
         ],
-        "facts": ["Inflação mais uma taxa fixa.", "Rende 100% do CDI."],
+        "facts": ["Inflação mais uma taxa fixa.", "Rende 100% do CDI, a taxa entre os bancos."],
         "ids": [1, 0, 2]
       },
       {
         "kind": "link",
-        "q": "Reconstrua o combinado de cada aplicação.",
+        "q": "Três aplicações, três regras. Descubra qual é a de cada uma.",
         "h": "Na renda fixa, a regra é acertada no início. Se ela segue um índice, o valor final ainda pode variar.",
-        "goal": "Agora resolva os três casos. Depois, explique sua escolha.",
+        "goal": "Resolva os três casos. Depois, explique sua escolha.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "example": [["pick", 0], ["place", 0], ["place", 0]],
@@ -839,11 +849,12 @@
           "O ganho acompanha uma taxa que pode mudar."
         ],
         "ids": [0, 2, 1],
-        "ask": "O título promete inflação mais uma taxa fixa. Como ler a regra?",
+        "cue": "Os 3% já são conhecidos. E a inflação dos próximos anos?",
+        "ask": "Olhe o título de IPCA mais 3%. Dá para saber hoje quantos reais ele vai pagar no fim?",
         "proof": [
-          "É híbrida. Uma parte varia e a outra é fixa.",
-          "O ganho final já é conhecido em reais.",
-          "Não existe nenhum risco porque há uma regra."
+          "Não. A inflação ainda vai mudar.",
+          "Sim. Os 3% já dizem tudo.",
+          "Sim. Toda renda fixa paga o mesmo valor."
         ]
       }
     ]
@@ -855,7 +866,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Encontre o termômetro certo para a pesquisa.",
+        "q": "A pesquisa olhou a comida e o transporte das famílias. Que índice é esse?",
         "h": "IPCA e IGP-M medem preços de formas diferentes. O CDI é uma referência de juros.",
         "goal": "Escolha uma ficha e toque onde ela combina.",
         "init": [-1],
@@ -870,7 +881,7 @@
       },
       {
         "kind": "link",
-        "q": "Encontre o termômetro certo para a pesquisa.",
+        "q": "Agora há uma pesquisa de obras e uma taxa entre bancos. Qual é a sigla de cada uma?",
         "h": "IPCA e IGP-M medem preços de formas diferentes. O CDI é uma referência de juros.",
         "goal": "Organize dois bilhetes. Use as pistas das fichas.",
         "init": [-1, -1],
@@ -891,11 +902,12 @@
         "kind": "rate",
         "q": "Uma aplicação acompanha 80% do CDI. Use 10% como taxa de referência neste exemplo.",
         "h": "Quando a referência é 10%, cada décimo dela vale um ponto percentual. É uma aproximação para aprender.",
-        "goal": "Cada bloco vale um décimo da referência. Monte a parte indicada.",
+        "goal": "Monte a parte indicada. Cada bloco vale um décimo da referência.",
         "init": [0],
         "bounds": [[0, 10]],
         "example": [["inc", 0, 1], ["inc", 0, 1], ["inc", 0, -1]],
-        "ask": "Se o CDI for 10%, quanto é 90% dessa taxa em uma conta aproximada?",
+        "cue": "Cada bloco vale 1%. Com 90% do CDI, quantos blocos são?",
+        "ask": "E se a aplicação pagasse 90% do CDI, com o mesmo CDI de 10%? Quanto seria?",
         "proof": ["Exatamente 90% de ganho.", "Sempre 10%, sem olhar o contrato.", "Cerca de 9%."]
       }
     ]
@@ -907,7 +919,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Separe a decisão, o produto e o objetivo.",
+        "q": "Debinha separou parte do presente. Que nome tem essa ação?",
         "h": "Poupar é guardar para outro momento. A caderneta de poupança é uma das opções para guardar dinheiro.",
         "goal": "Escolha uma ficha e toque onde ela combina.",
         "init": [-1],
@@ -917,12 +929,12 @@
           ["pig", "Poupar", "Ação de separar recursos."],
           ["bank", "Poupança", "Produto com regras de rendimento."]
         ],
-        "facts": ["Lia reservou parte do presente."],
+        "facts": ["Debinha reservou parte do presente."],
         "ids": [1, 0]
       },
       {
         "kind": "link",
-        "q": "Separe a decisão, o produto e o objetivo.",
+        "q": "Qual é o motivo de guardar? E qual é o jeito de guardar no banco?",
         "h": "Poupar é guardar para outro momento. A caderneta de poupança é uma das opções para guardar dinheiro.",
         "goal": "Organize dois bilhetes. Use as pistas das fichas.",
         "init": [-1, -1],
@@ -945,10 +957,11 @@
         "bounds": [[0, 12], [0, 12]],
         "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
         "visual": { "total": 12, "spend": 4, "save": 6 },
-        "ask": "Todo dinheiro que guardo em casa rende como a poupança?",
+        "cue": "Quem paga o rendimento da caderneta é o banco. E no cofrinho, quem pagaria?",
+        "ask": "E se as moedas guardadas ficassem no cofrinho, e não na caderneta? Elas renderiam?",
         "proof": [
           "Sim. Toda moeda ganha juros em casa.",
-          "Não. A caderneta tem regras de rendimento próprias.",
+          "Não. Elas ficam guardadas, mas não rendem.",
           "Sim. Guardar e aplicar são sempre iguais."
         ]
       }
@@ -961,7 +974,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Descubra quem deve devolver o dinheiro.",
+        "q": "A família comprou um título federal. Quem deve devolver o dinheiro?",
         "h": "Num título público federal, você empresta ao governo federal. O Tesouro Nacional assume a dívida.",
         "goal": "Escolha uma ficha e toque onde ela combina.",
         "init": [-1],
@@ -976,7 +989,7 @@
       },
       {
         "kind": "link",
-        "q": "Descubra quem deve devolver o dinheiro.",
+        "q": "Um banco e uma fábrica pegaram dinheiro emprestado. Quem deve o quê?",
         "h": "Num título público federal, você empresta ao governo federal. O Tesouro Nacional assume a dívida.",
         "goal": "Organize dois bilhetes. Use as pistas das fichas.",
         "init": [-1, -1],
@@ -984,31 +997,32 @@
         "example": [["pick", 0], ["place", 0], ["place", 0]],
         "rows": [
           ["treasury", "Tesouro Nacional", "Emite títulos públicos federais."],
-          ["bank", "Banco", "Pode emitir um CDB."],
-          ["factory", "Empresa", "Pode emitir uma debênture."]
+          ["bank", "Banco", "A dívida dele pode ser um CDB."],
+          ["factory", "Empresa", "A dívida dela pode ser uma debênture."]
         ],
-        "facts": ["Lia escolheu um CDB do Banco Sol.", "Uma fábrica emitiu uma debênture."],
+        "facts": ["Helena comprou um CDB do Banco Sol.", "Uma fábrica emitiu uma debênture."],
         "ids": [1, 2, 0]
       },
       {
         "kind": "link",
-        "q": "Descubra quem deve devolver o dinheiro.",
+        "q": "Agora são três dívidas. Descubra quem tem de pagar cada uma.",
         "h": "Para cada caso, procure quem emitiu a dívida.",
-        "goal": "Agora resolva os três casos. Depois, explique sua escolha.",
+        "goal": "Resolva os três casos. Depois, explique sua escolha.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "example": [["pick", 0], ["place", 0], ["place", 0]],
         "rows": [
           ["treasury", "Tesouro Nacional", "Emite títulos públicos federais."],
-          ["bank", "Banco", "Pode emitir um CDB."],
-          ["factory", "Empresa", "Pode emitir uma debênture."]
+          ["bank", "Banco", "A dívida dele pode ser um CDB."],
+          ["factory", "Empresa", "A dívida dela pode ser uma debênture."]
         ],
         "facts": [
           "Uma dívida do governo federal.",
-          "O emissor de um certificado de depósito bancário.",
-          "A loja emitiu uma dívida para financiar a fábrica."
+          "O dono da dívida de um certificado de depósito bancário.",
+          "Uma loja pegou dinheiro emprestado com muitas pessoas."
         ],
         "ids": [2, 1, 0],
+        "cue": "Vender o título não é pegar emprestado. De quem é a dívida?",
         "ask": "Um banco vendeu um título público federal à família. Quem deve pagar o título?",
         "proof": [
           "O Tesouro Nacional, de acordo com as regras do título.",
@@ -1021,11 +1035,11 @@
   {
     "title": "O caminho do CDB",
     "img": "bank",
-    "scenes": ["people", "Cooperativa", "paper", "RDC"],
+    "scenes": ["people", "Cooperativa", "wallet", "Dinheiro guardado"],
     "rounds": [
       {
         "kind": "link",
-        "q": "Siga o caminho do dinheiro de um CDB.",
+        "q": "Helena comprou um CDB. Quem promete devolver o dinheiro com juros?",
         "h": "O CDB representa um empréstimo a um banco. Quem vende o título pode apenas aproximar as duas partes.",
         "goal": "Escolha uma ficha e toque onde ela combina.",
         "init": [-1],
@@ -1040,7 +1054,7 @@
       },
       {
         "kind": "link",
-        "q": "Siga o caminho do dinheiro de um CDB.",
+        "q": "Agora descubra o papel de Helena e o do aplicativo.",
         "h": "O CDB representa um empréstimo a um banco. Quem vende o título pode apenas aproximar as duas partes.",
         "goal": "Organize dois bilhetes. Use as pistas das fichas.",
         "init": [-1, -1],
@@ -1056,9 +1070,9 @@
       },
       {
         "kind": "link",
-        "q": "Siga o caminho do dinheiro de um CDB.",
+        "q": "Três pistas do CDB de Helena. Quem ligou, quem emprestou e quem ficou com a dívida?",
         "h": "O CDB representa um empréstimo a um banco. Quem vende o título pode apenas aproximar as duas partes.",
-        "goal": "Agora resolva os três casos. Depois, explique sua escolha.",
+        "goal": "Resolva os três casos. Depois, explique sua escolha.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "example": [["pick", 0], ["place", 0], ["place", 0]],
@@ -1073,12 +1087,12 @@
           "Criou o CDB e ficou com a dívida."
         ],
         "ids": [0, 1, 2],
-        "cue": "RDC quer dizer recibo de depósito cooperativo. O que a pessoa fez com o dinheiro?",
-        "ask": "Uma cooperativa emitiu um RDC. A pessoa virou dona de uma parte do banco?",
+        "cue": "Quem recebe o depósito fica com a dívida. Quem recebeu agora?",
+        "ask": "E se Helena tivesse guardado o dinheiro em uma cooperativa, e não no banco? Quem teria de devolver?",
         "proof": [
-          "Sim. Todo recibo é uma ação.",
-          "Sim. Todo produto é uma dívida de banco.",
-          "Não. É um depósito na cooperativa."
+          "O banco que fez o CDB.",
+          "O aplicativo da corretora.",
+          "A cooperativa que recebeu o dinheiro."
         ]
       }
     ]
@@ -1090,7 +1104,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Investigue se existe proteção do FGC.",
+        "q": "O FGC só protege algumas aplicações. O que esta dúvida ajuda a conferir?",
         "h": "O Fundo Garantidor de Créditos cobre certos produtos de instituições associadas, dentro de limites e condições.",
         "goal": "Escolha uma ficha e toque onde ela combina.",
         "init": [-1],
@@ -1105,7 +1119,7 @@
       },
       {
         "kind": "link",
-        "q": "Investigue se existe proteção do FGC.",
+        "q": "Agora há duas dúvidas sobre o FGC. O que cada uma ajuda a conferir?",
         "h": "O Fundo Garantidor de Créditos cobre certos produtos de instituições associadas, dentro de limites e condições.",
         "goal": "Organize dois bilhetes. Use as pistas das fichas.",
         "init": [-1, -1],
@@ -1135,7 +1149,8 @@
             ["bank", "Banco emissor"]
           ]
         },
-        "ask": "Uma aplicação tem proteção. Isso elimina todos os riscos?",
+        "cue": "Você marcou o total no grupo. Para que ele serve, se tudo fosse coberto?",
+        "ask": "E se a aplicação tiver a proteção do FGC? Todos os riscos somem?",
         "proof": [
           "Sim. Qualquer quantia fica coberta.",
           "Não. Há limites e condições para receber.",
@@ -1151,7 +1166,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Descubra o papel de cada pessoa na padaria.",
+        "q": "Helena comprou uma ação da padaria. O que ela passou a ser?",
         "h": "Comprar uma ação é virar sócio de uma pequena parte da empresa. Emprestar dá direito a receber conforme o acordo.",
         "goal": "Escolha uma ficha e toque onde ela combina.",
         "init": [-1],
@@ -1161,12 +1176,12 @@
           ["share", "Sócio", "Dono de uma parte."],
           ["paper", "Credor", "Tem uma dívida a receber."]
         ],
-        "facts": ["Lia comprou uma ação da padaria."],
+        "facts": ["Helena comprou uma ação da padaria."],
         "ids": [0, 1]
       },
       {
         "kind": "link",
-        "q": "Descubra o papel de cada pessoa na padaria.",
+        "q": "Dedé comprou pão. Júlio emprestou dinheiro para o forno. Qual é o papel de cada um?",
         "h": "Comprar uma ação é virar sócio de uma pequena parte da empresa. Emprestar dá direito a receber conforme o acordo.",
         "goal": "Organize dois bilhetes. Use as pistas das fichas.",
         "init": [-1, -1],
@@ -1177,13 +1192,13 @@
           ["paper", "Credor", "Tem uma dívida a receber."],
           ["bread", "Cliente", "Paga por um produto."]
         ],
-        "facts": ["João comprou pão para o lanche.", "Leo emprestou para comprar o forno."],
+        "facts": ["Dedé comprou pão para o lanche.", "Júlio emprestou para comprar o forno."],
         "ids": [1, 0, 2]
       },
       {
         "kind": "result",
         "q": "Uma ação da padaria custou R$ 30. Abra os dois finais e registre o menor resultado.",
-        "h": "O sócio participa da variação do preço. Some a distribuição à venda, desconte o custo e o preço pago.",
+        "h": "Dividendo é a parte do lucro paga aos sócios. Some a venda e o dividendo. Depois, tire a compra e os custos.",
         "goal": "Veja os dois preços de venda. Use + ou − para anotar o ganho ou a perda.",
         "init": [0, 0],
         "bounds": [[0, 3], [-12, 12]],
@@ -1202,7 +1217,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Complete o guia da bolsa brasileira.",
+        "q": "Helena quer comprar uma ação. Descubra onde as ações são negociadas.",
         "h": "A B3 organiza negociações. O Ibovespa é um índice que acompanha uma carteira de ações. Um fundo reúne recursos de investidores.",
         "goal": "Escolha uma ficha e toque onde ela combina.",
         "init": [-1],
@@ -1217,7 +1232,7 @@
       },
       {
         "kind": "link",
-        "q": "Complete o guia da bolsa brasileira.",
+        "q": "Qual ficha é um número do jornal? E qual é um grupo de pessoas investindo?",
         "h": "A B3 organiza negociações. O Ibovespa é um índice que acompanha uma carteira de ações. Um fundo reúne recursos de investidores.",
         "goal": "Organize dois bilhetes. Use as pistas das fichas.",
         "init": [-1, -1],
@@ -1236,9 +1251,9 @@
       },
       {
         "kind": "link",
-        "q": "Complete o guia da bolsa brasileira.",
+        "q": "Uma ficha organiza, outra reúne dinheiro e outra só mede. Qual é qual?",
         "h": "A B3 organiza negociações. O Ibovespa é um índice que acompanha uma carteira de ações. Um fundo reúne recursos de investidores.",
-        "goal": "Agora resolva os três casos. Depois, explique sua escolha.",
+        "goal": "Resolva os três casos. Depois, explique sua escolha.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "example": [["pick", 0], ["place", 0], ["place", 0]],
@@ -1253,11 +1268,12 @@
           "Acompanha um grupo de ações da bolsa brasileira."
         ],
         "ids": [2, 0, 1],
-        "ask": "Um fundo tenta acompanhar o Ibovespa. Quem é a carteira em que se investe?",
+        "cue": "Um índice é um número. Dá para guardar dinheiro em um número?",
+        "ask": "Um fundo tenta acompanhar o Ibovespa. Quem investe nele coloca o dinheiro onde?",
         "proof": [
-          "O índice. Ele recebe diretamente o dinheiro.",
-          "A bolsa. Toda negociação compra uma parte da B3.",
-          "O fundo. O índice serve de referência."
+          "No índice. Ele recebe o dinheiro.",
+          "Na bolsa. Toda negociação compra uma parte da B3.",
+          "No fundo. O índice só serve de referência."
         ]
       }
     ]
@@ -1265,11 +1281,11 @@
   {
     "title": "Oferta ou cilada?",
     "img": "phone",
-    "scenes": ["book", "R$ 12 + R$ 4", "calendar", "4 vezes de R$ 5"],
+    "scenes": ["phone", "Código por mensagem", "shield", "Sua conta"],
     "rounds": [
       {
         "kind": "link",
-        "q": "Investigue o anúncio antes de comprar.",
+        "q": "O livro custa R$ 12. Que custo a mais aparece no anúncio?",
         "h": "Some entrega e cobranças repetidas. Pare diante da pressão e procure um adulto. Nunca compartilhe senhas.",
         "goal": "Escolha uma ficha e toque onde ela combina.",
         "init": [-1],
@@ -1284,7 +1300,7 @@
       },
       {
         "kind": "link",
-        "q": "Investigue o anúncio antes de comprar.",
+        "q": "Chegaram mais duas mensagens. Qual ficha combina com cada uma?",
         "h": "Some entrega e cobranças repetidas. Pare diante da pressão e procure um adulto. Nunca compartilhe senhas.",
         "goal": "Organize dois bilhetes. Use as pistas das fichas.",
         "init": [-1, -1],
@@ -1314,12 +1330,12 @@
             ["phone", "Fechar o link"]
           ]
         },
-        "cue": "No primeiro livro, some a entrega. No segundo, conte os 4 pagamentos.",
-        "ask": "Um livro custa R$ 12 mais R$ 4 de entrega. Outro custa R$ 5 por mês durante 4 meses. Qual custa menos?",
+        "cue": "Para que serve esse código? O que alguém faz com ele?",
+        "ask": "E se o anúncio pedisse só o código que chegou por mensagem?",
         "proof": [
-          "Empatam, porque a entrega é grátis nos dois.",
-          "O primeiro. São R$ 16 contra R$ 20.",
-          "O segundo, pois R$ 5 é menor que R$ 12."
+          "Passar. Código não é senha.",
+          "Não passar. O código também abre a conta.",
+          "Passar só se o desconto for grande."
         ]
       }
     ]
@@ -1327,7 +1343,7 @@
   {
     "title": "A pergunta da vez",
     "img": "pencil",
-    "scenes": ["pencil", "Pergunta", "account", "Minha resposta"],
+    "scenes": ["pencil", "Nova pergunta", "account", "Caixa de hoje"],
     "rounds": [
       {
         "kind": "ledger",
@@ -1367,12 +1383,12 @@
             [5, "Venda de ontem", "clock"]
           ]
         },
-        "cue": "Que dados a pergunta pediu? Veja se você usou só esses.",
-        "ask": "Terminou e sobrou tempo. Como conferir a resposta?",
+        "cue": "Gasto é dinheiro que sai. Quais recibos têm o sinal de menos?",
+        "ask": "E se a pergunta fosse só quanto a turma gastou hoje? O que marcar?",
         "proof": [
-          "Reler o pedido e refazer a conta só com os dados de hoje.",
-          "Trocar a resposta sem olhar os dados.",
-          "Usar todos os números, mesmo os de ontem."
+          "Só os copos e as frutas.",
+          "A venda de sucos também.",
+          "Todos os recibos, até o de ontem."
         ]
       }
     ]
@@ -1384,14 +1400,14 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Encaminhe cada assunto à instituição certa.",
-        "h": "A CVM supervisiona o mercado de valores mobiliários. O Banco Central supervisiona bancos. A bolsa organiza negociações.",
+        "q": "Uma empresa vai vender ações ao público. Quem fiscaliza essa venda?",
+        "h": "A CVM fiscaliza o mercado de ações e de fundos. O Banco Central fiscaliza os bancos. A bolsa organiza as negociações.",
         "goal": "Escolha uma ficha e toque onde ela combina.",
         "init": [-1],
         "bounds": [[-1, 1]],
         "example": [["pick", 0], ["place", 0], ["place", 0]],
         "rows": [
-          ["shield", "CVM", "Comissão de Valores Mobiliários."],
+          ["shield", "CVM", "Fiscaliza o mercado de ações e de fundos."],
           ["bank", "Banco Central", "Supervisão de bancos."]
         ],
         "facts": ["Quem fiscaliza ofertas públicas de ações?"],
@@ -1399,14 +1415,14 @@
       },
       {
         "kind": "link",
-        "q": "Encaminhe cada assunto à instituição certa.",
-        "h": "A CVM supervisiona o mercado de valores mobiliários. O Banco Central supervisiona bancos. A bolsa organiza negociações.",
+        "q": "Uma dúvida é sobre a bolsa. A outra é sobre os bancos. Quem cuida de cada uma?",
+        "h": "A CVM fiscaliza o mercado de ações e de fundos. O Banco Central fiscaliza os bancos. A bolsa organiza as negociações.",
         "goal": "Organize dois bilhetes. Use as pistas das fichas.",
         "init": [-1, -1],
         "bounds": [[-1, 2], [-1, 2]],
         "example": [["pick", 0], ["place", 0], ["place", 0]],
         "rows": [
-          ["shield", "CVM", "Comissão de Valores Mobiliários."],
+          ["shield", "CVM", "Fiscaliza o mercado de ações e de fundos."],
           ["bank", "Banco Central", "Supervisão de bancos."],
           ["market", "B3", "Opera a bolsa brasileira."]
         ],
@@ -1415,14 +1431,14 @@
       },
       {
         "kind": "link",
-        "q": "Encaminhe cada assunto à instituição certa.",
+        "q": "Três assuntos, três instituições. Quem cuida de cada um?",
         "h": "Para cada caso, leia qual é a atividade. Depois procure quem cuida dela.",
-        "goal": "Agora resolva os três casos. Depois, explique sua escolha.",
+        "goal": "Resolva os três casos. Depois, explique sua escolha.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "example": [["pick", 0], ["place", 0], ["place", 0]],
         "rows": [
-          ["shield", "CVM", "Comissão de Valores Mobiliários."],
+          ["shield", "CVM", "Fiscaliza o mercado de ações e de fundos."],
           ["bank", "Banco Central", "Supervisão de bancos."],
           ["market", "B3", "Opera a bolsa brasileira."]
         ],
@@ -1432,11 +1448,12 @@
           "Quem supervisiona fundos de investimento?"
         ],
         "ids": [0, 1, 2],
-        "ask": "Uma oferta pública de ações apareceu num banco. Quem supervisiona a oferta de ações?",
+        "cue": "Olhe o assunto, e não o lugar. O que está sendo vendido?",
+        "ask": "E se as ações fossem oferecidas dentro de um banco? Quem fiscalizaria essa venda?",
         "proof": [
-          "Apenas o banco que exibiu a oferta.",
+          "Só o banco que mostrou a oferta.",
           "A B3, por ser um índice.",
-          "A CVM, pelo tipo de operação."
+          "A CVM, porque o assunto são ações."
         ]
       }
     ]
@@ -1448,26 +1465,29 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Decifre as referências sem decorar as letras.",
-        "h": "Leia a função da referência. A TR é a Taxa Referencial, usada em regras como a da poupança.",
+        "q": "A regra da aplicação cita a Taxa Referencial. Qual é a sigla?",
+        "h": "CDI é a taxa entre os bancos. IPCA é a inflação das famílias. TR é a Taxa Referencial, usada na conta da poupança.",
         "goal": "Escolha uma ficha e toque onde ela combina.",
         "init": [-1],
         "bounds": [[-1, 1]],
         "example": [["pick", 0], ["place", 0], ["place", 0]],
-        "rows": [["paper", "TR", "Taxa Referencial."], ["bank", "CDI", "Referência de juros."]],
+        "rows": [
+          ["paper", "TR", "Entra na conta da poupança."],
+          ["bank", "CDI", "Referência de juros."]
+        ],
         "facts": ["A regra cita a Taxa Referencial."],
         "ids": [1, 0]
       },
       {
         "kind": "link",
-        "q": "Decifre as referências sem decorar as letras.",
-        "h": "Leia a função da referência. A TR é a Taxa Referencial, usada em regras como a da poupança.",
+        "q": "Uma regra olha os juros entre os bancos. A outra olha os preços. Qual é a sigla de cada uma?",
+        "h": "CDI é a taxa entre os bancos. IPCA é a inflação das famílias. TR é a Taxa Referencial, usada na conta da poupança.",
         "goal": "Organize dois bilhetes. Use as pistas das fichas.",
         "init": [-1, -1],
         "bounds": [[-1, 2], [-1, 2]],
         "example": [["pick", 0], ["place", 0], ["place", 0]],
         "rows": [
-          ["paper", "TR", "Taxa Referencial."],
+          ["paper", "TR", "Entra na conta da poupança."],
           ["bank", "CDI", "Referência de juros."],
           ["basket", "IPCA", "Inflação ao consumidor."]
         ],
@@ -1479,27 +1499,28 @@
       },
       {
         "kind": "link",
-        "q": "Decifre as referências sem decorar as letras.",
-        "h": "Leia a função da referência. A TR é a Taxa Referencial, usada em regras como a da poupança.",
-        "goal": "Agora resolva os três casos. Depois, explique sua escolha.",
+        "q": "Agora são três regras. Que sigla cada uma acompanha?",
+        "h": "CDI é a taxa entre os bancos. IPCA é a inflação das famílias. TR é a Taxa Referencial, usada na conta da poupança.",
+        "goal": "Resolva os três casos. Depois, explique sua escolha.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "example": [["pick", 0], ["place", 0], ["place", 0]],
         "rows": [
-          ["paper", "TR", "Taxa Referencial."],
+          ["paper", "TR", "Entra na conta da poupança."],
           ["bank", "CDI", "Referência de juros."],
           ["basket", "IPCA", "Inflação ao consumidor."]
         ],
         "facts": [
           "A aplicação rende 90% da taxa entre bancos.",
           "A correção segue a inflação oficial do Brasil.",
-          "A parcela básica de remuneração da poupança."
+          "A poupança rende 0,5% ao mês mais esta taxa."
         ],
         "ids": [1, 0, 2],
-        "ask": "A regra cita a TR. Posso trocar a sigla por IPCA?",
+        "cue": "O que o IPCA mede? E a TR, entra em qual conta?",
+        "ask": "E se alguém trocar TR por IPCA na regra da aplicação? Dá no mesmo?",
         "proof": [
           "Sim. Qualquer taxa serve.",
-          "Não. Cada referência tem uma função.",
+          "Não. Cada sigla mede uma coisa.",
           "Sim. As duas medem a mesma cesta."
         ]
       }
@@ -1512,7 +1533,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "O depósito faz aniversário no dia 12 de cada mês.",
+        "q": "O depósito faz aniversário no dia 12 de cada mês. O dinheiro saiu no dia 10. O rendimento já tinha chegado?",
         "h": "Na poupança, retirar antes do aniversário pode deixar a parte retirada sem o rendimento daquele ciclo. Considere dias úteis.",
         "goal": "Escolha uma ficha e toque onde ela combina.",
         "init": [-1],
@@ -1527,7 +1548,7 @@
       },
       {
         "kind": "link",
-        "q": "O depósito faz aniversário no dia 12 de cada mês.",
+        "q": "O depósito faz aniversário no dia 12 de cada mês. O que os dias 12 e 15 mostram?",
         "h": "Na poupança, retirar antes do aniversário pode deixar a parte retirada sem o rendimento daquele ciclo. Considere dias úteis.",
         "goal": "Organize dois bilhetes. Use as pistas das fichas.",
         "init": [-1, -1],
@@ -1553,9 +1574,10 @@
         "bounds": [[10, 15]],
         "example": [["inc", 0, 1], ["inc", 0, 1], ["inc", 0, -1]],
         "visual": { "lo": 10, "max": 15, "age": false },
-        "ask": "Se retirar tudo no dia 10, o rendimento do ciclo que termina no dia 12 está garantido?",
+        "cue": "No dia 10, o mês do depósito já estava completo?",
+        "ask": "E se todo o dinheiro saísse no dia 10? O rendimento do dia 12 ainda viria?",
         "proof": [
-          "Não. Faltou completar o ciclo.",
+          "Não. Faltou completar o mês.",
           "Sim. Retirar é o mesmo que receber juros.",
           "Sim. A data só muda o extrato."
         ]
@@ -1569,7 +1591,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Associe cada título à sua regra de rendimento.",
+        "q": "Um título do Tesouro segue a Selic. Descubra qual é.",
         "h": "Leia o combinado para o vencimento. Vender antes pode mudar o resultado.",
         "goal": "Escolha uma ficha e toque onde ela combina.",
         "init": [-1],
@@ -1584,7 +1606,7 @@
       },
       {
         "kind": "link",
-        "q": "Associe cada título à sua regra de rendimento.",
+        "q": "Um título combina 8% ao ano. O outro segue os preços. Qual é qual?",
         "h": "Leia o combinado para o vencimento. Vender antes pode mudar o resultado.",
         "goal": "Organize dois bilhetes. Use as pistas das fichas.",
         "init": [-1, -1],
@@ -1600,9 +1622,9 @@
       },
       {
         "kind": "link",
-        "q": "Associe cada título à sua regra de rendimento.",
+        "q": "Em qual título a taxa já é conhecida? E o que os outros dois seguem?",
         "h": "Leia o combinado de cada título. O que fica definido e o que pode variar?",
-        "goal": "Agora resolva os três casos. Depois, explique sua escolha.",
+        "goal": "Resolva os três casos. Depois, explique sua escolha.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "example": [["pick", 0], ["place", 0], ["place", 0]],
@@ -1617,7 +1639,8 @@
           "A taxa é conhecida desde a compra."
         ],
         "ids": [2, 0, 1],
-        "ask": "Se vender antes do vencimento, recebo sempre o valor previsto para o fim?",
+        "cue": "O combinado vale para o fim. Antes disso, o preço fica parado?",
+        "ask": "E se a pessoa vender o título antes do vencimento? Ela recebe o valor combinado para o fim?",
         "proof": [
           "Sim. Todo título tem preço parado.",
           "Sim. A taxa de juros nunca muda.",
@@ -1633,7 +1656,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Organize o calendário de pagamentos do Tesouro.",
+        "q": "Uma pessoa quer uma renda para estudar por 60 meses. Qual título combina?",
         "h": "A partir da data de conversão, Educa+ paga renda mensal por 5 anos e RendA+ por 20. Antes disso há uma fase de acumulação.",
         "goal": "Escolha uma ficha e toque onde ela combina.",
         "init": [-1],
@@ -1648,7 +1671,7 @@
       },
       {
         "kind": "link",
-        "q": "Organize o calendário de pagamentos do Tesouro.",
+        "q": "Um plano paga por 240 meses. O outro ainda nem começou a pagar. Qual ficha é de cada um?",
         "h": "A partir da data de conversão, Educa+ paga renda mensal por 5 anos e RendA+ por 20. Antes disso há uma fase de acumulação.",
         "goal": "Organize dois bilhetes. Use as pistas das fichas.",
         "init": [-1, -1],
@@ -1674,6 +1697,7 @@
         "bounds": [[0, 20]],
         "example": [["inc", 0, 1], ["inc", 0, 1], ["inc", 0, -1]],
         "visual": { "lo": 0, "max": 20, "age": true },
+        "cue": "O Educa+ paga por 5 anos. Quanto tempo já passou?",
         "ask": "A renda do Educa+ começa hoje. Depois de um ano, quanto tempo de pagamentos ainda falta?",
         "proof": ["Mais cinco anos completos.", "Quatro anos.", "Dezenove anos."]
       }
@@ -1686,7 +1710,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Descubra o que consultar antes de usar o dinheiro.",
+        "q": "O dinheiro está no Tesouro Reserva. Que regra você consulta?",
         "h": "Resgatar é pedir o dinheiro de volta. Tesouro Reserva e Tesouro Selic podem ter horários e prazos diferentes.",
         "goal": "Escolha uma ficha e toque onde ela combina.",
         "init": [-1],
@@ -1701,7 +1725,7 @@
       },
       {
         "kind": "link",
-        "q": "Descubra o que consultar antes de usar o dinheiro.",
+        "q": "Agora há duas dúvidas. Que regra responde a cada uma?",
         "h": "Resgatar é pedir o dinheiro de volta. Tesouro Reserva e Tesouro Selic podem ter horários e prazos diferentes.",
         "goal": "Organize dois bilhetes. Use as pistas das fichas.",
         "init": [-1, -1],
@@ -1727,11 +1751,12 @@
         "bounds": [[0, 3], [-1, 1]],
         "example": [["see", 1], ["see", 2]],
         "visual": { "deadline": 2, "rows": [["Regra A", 2, 2], ["Regra B", 4, 3]] },
-        "ask": "O horário de resgate do Reserva mudou. Posso usar esse horário para o Selic?",
+        "cue": "As duas regras que você abriu eram iguais?",
+        "ask": "E se só o horário do Tesouro Reserva mudasse? Ele valeria para o Tesouro Selic?",
         "proof": [
-          "Preciso conferir a regra atual do Selic.",
+          "Não. É preciso ver a regra do Selic.",
           "Sim. Os horários são sempre iguais.",
-          "Sim. O nome Tesouro basta."
+          "Sim. Os dois têm Tesouro no nome."
         ]
       }
     ]
@@ -1743,7 +1768,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Siga a ligação das letras de crédito.",
+        "q": "Este dinheiro ajuda a comprar casas. É LCI ou LCA?",
         "h": "LCI e LCA são títulos emitidos por instituições financeiras. O setor ligado ao crédito é diferente.",
         "goal": "Escolha uma ficha e toque onde ela combina.",
         "init": [-1],
@@ -1758,7 +1783,7 @@
       },
       {
         "kind": "link",
-        "q": "Siga a ligação das letras de crédito.",
+        "q": "Agora descubra quem emite as letras e qual delas ajuda o campo.",
         "h": "LCI e LCA são títulos emitidos por instituições financeiras. O setor ligado ao crédito é diferente.",
         "goal": "Organize dois bilhetes. Use as pistas das fichas.",
         "init": [-1, -1],
@@ -1774,9 +1799,9 @@
       },
       {
         "kind": "link",
-        "q": "Siga a ligação das letras de crédito.",
+        "q": "Quem paga, quem ajuda o campo e quem ajuda a construir casas? Ligue as três pistas.",
         "h": "LCI e LCA são títulos emitidos por instituições financeiras. O setor ligado ao crédito é diferente.",
-        "goal": "Agora resolva os três casos. Depois, explique sua escolha.",
+        "goal": "Resolva os três casos. Depois, explique sua escolha.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "example": [["pick", 0], ["place", 0], ["place", 0]],
@@ -1791,11 +1816,12 @@
           "Crédito ligado à construção de casas."
         ],
         "ids": [0, 1, 2],
-        "ask": "Comprar uma LCI torna a pessoa dona de uma casa?",
+        "cue": "Quem compra a LCI empresta dinheiro ou compra um imóvel?",
+        "ask": "E se a pessoa comprar uma LCI? Ela vira dona de uma casa?",
         "proof": [
           "Sim. Uma letra vale uma casa.",
           "Sim. A pessoa recebe o aluguel do imóvel.",
-          "Não. É um título ligado ao crédito imobiliário."
+          "Não. Ela emprestou dinheiro ao emissor."
         ]
       }
     ]
@@ -1807,8 +1833,8 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Separe os recibos e identifique a proteção.",
-        "h": "Neste exemplo, o RDC é da cooperativa e o RDB é do banco. O FGCoop protege depósitos elegíveis em cooperativas associadas, com limites.",
+        "q": "O recibo veio da cooperativa. Qual é a sigla?",
+        "h": "O RDC é da cooperativa e o RDB é do banco. O FGCoop protege os depósitos das cooperativas associadas, até um limite.",
         "goal": "Escolha uma ficha e toque onde ela combina.",
         "init": [-1],
         "bounds": [[-1, 1]],
@@ -1822,8 +1848,8 @@
       },
       {
         "kind": "link",
-        "q": "Separe os recibos e identifique a proteção.",
-        "h": "Neste exemplo, o RDC é da cooperativa e o RDB é do banco. O FGCoop protege depósitos elegíveis em cooperativas associadas, com limites.",
+        "q": "Agora há um recibo do banco e uma proteção da cooperativa. Qual é a sigla de cada um?",
+        "h": "O RDC é da cooperativa e o RDB é do banco. O FGCoop protege os depósitos das cooperativas associadas, até um limite.",
         "goal": "Organize dois bilhetes. Use as pistas das fichas.",
         "init": [-1, -1],
         "bounds": [[-1, 2], [-1, 2]],
@@ -1833,17 +1859,14 @@
           ["bank", "RDB", "Aqui, depósito no banco."],
           ["shield", "FGCoop", "Fundo garantidor do cooperativismo."]
         ],
-        "facts": [
-          "Recibo de depósito bancário.",
-          "Proteção para depósitos elegíveis da cooperativa."
-        ],
+        "facts": ["Recibo de depósito bancário.", "Proteção para os depósitos da cooperativa."],
         "ids": [0, 1, 2]
       },
       {
         "kind": "link",
-        "q": "Separe os recibos e identifique a proteção.",
+        "q": "Três pistas misturam banco e cooperativa. Qual ficha é de cada uma?",
         "h": "Neste exemplo, o RDC é da cooperativa e o RDB é do banco. Cada fundo garantidor tem regras próprias.",
-        "goal": "Agora resolva os três casos. Depois, explique sua escolha.",
+        "goal": "Resolva os três casos. Depois, explique sua escolha.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "example": [["pick", 0], ["place", 0], ["place", 0]],
@@ -1858,11 +1881,12 @@
           "Recibo emitido pela cooperativa do bairro."
         ],
         "ids": [1, 0, 2],
+        "cue": "Uma proteção responde a duas perguntas: cobre o quê? Até quanto?",
         "ask": "A cooperativa é associada ao FGCoop. Como verificar a proteção?",
         "proof": [
           "Confiar que qualquer valor está coberto.",
-          "Ver se o depósito é elegível e está nos limites.",
-          "Aplicar automaticamente o FGC de um banco."
+          "Ver se o tipo de depósito é coberto e se o valor cabe no limite.",
+          "Usar as regras do FGC dos bancos."
         ]
       }
     ]
@@ -1874,14 +1898,14 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "A mesma loja de investimentos vende produtos diferentes.",
+        "q": "O aplicativo vende um CDB. Ele pode ter a proteção do FGC?",
         "h": "O aplicativo é só um canal. A proteção do FGC depende do produto, do emissor e dos limites.",
         "goal": "Escolha uma ficha e toque onde ela combina.",
         "init": [-1],
         "bounds": [[-1, 1]],
         "example": [["pick", 0], ["place", 0], ["place", 0]],
         "rows": [
-          ["shield", "Pode ter FGC", "Produto elegível em banco associado."],
+          ["shield", "Pode ter FGC", "Depósito em banco associado."],
           ["share", "Sem FGC", "Participação em empresa ou fundo."]
         ],
         "facts": ["CDB de banco associado, dentro do limite."],
@@ -1889,14 +1913,14 @@
       },
       {
         "kind": "link",
-        "q": "A mesma loja de investimentos vende produtos diferentes.",
+        "q": "Agora veja uma ação e uma oferta sem detalhes. Elas têm a proteção do FGC?",
         "h": "O aplicativo é só um canal. A proteção do FGC depende do produto, do emissor e dos limites.",
         "goal": "Organize dois bilhetes. Use as pistas das fichas.",
         "init": [-1, -1],
         "bounds": [[-1, 2], [-1, 2]],
         "example": [["pick", 0], ["place", 0], ["place", 0]],
         "rows": [
-          ["shield", "Pode ter FGC", "Produto elegível em banco associado."],
+          ["shield", "Pode ter FGC", "Depósito em banco associado."],
           ["share", "Sem FGC", "Participação em empresa ou fundo."],
           ["phone", "Faltam dados", "O canal sozinho não resolve."]
         ],
@@ -1919,11 +1943,12 @@
             ["bank", "RDB do Banco Lua"]
           ]
         },
-        "ask": "Duas ofertas estão no mesmo aplicativo. As duas têm FGC?",
+        "cue": "No mesmo aplicativo, você viu produtos com e sem proteção. O que mudava?",
+        "ask": "E se aparecessem mais duas ofertas nesse aplicativo? As duas teriam FGC?",
         "proof": [
-          "Só dá para saber conferindo produto, emissor e limites.",
+          "Só dá para saber conferindo produto, emissor e limite.",
           "Sim. A tela é a mesma.",
-          "Sim. O logotipo do aplicativo garante."
+          "Sim. A marca do aplicativo garante."
         ]
       }
     ]
@@ -1935,7 +1960,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Encontre o fundo ligado a cada setor.",
+        "q": "Este fundo tem prédios para alugar. É FII ou Fiagro?",
         "h": "FII e Fiagro são fundos. Suas cotas podem variar de preço e o rendimento não é garantido.",
         "goal": "Escolha uma ficha e toque onde ela combina.",
         "init": [-1],
@@ -1950,7 +1975,7 @@
       },
       {
         "kind": "link",
-        "q": "Encontre o fundo ligado a cada setor.",
+        "q": "Este fundo é ligado à safra. E quem compra uma parte dele, como se chama?",
         "h": "FII e Fiagro são fundos. Suas cotas podem variar de preço e o rendimento não é garantido.",
         "goal": "Organize dois bilhetes. Use as pistas das fichas.",
         "init": [-1, -1],
@@ -1966,9 +1991,9 @@
       },
       {
         "kind": "link",
-        "q": "Encontre o fundo ligado a cada setor.",
+        "q": "Uma pista é da cidade, outra é do campo e outra é de quem participa. Qual ficha é de cada uma?",
         "h": "FII e Fiagro são fundos de setores diferentes. O cotista tem uma parte do fundo.",
-        "goal": "Agora resolva os três casos. Depois, explique sua escolha.",
+        "goal": "Resolva os três casos. Depois, explique sua escolha.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "example": [["pick", 0], ["place", 0], ["place", 0]],
@@ -1983,11 +2008,12 @@
           "Fundo ligado à produção agrícola."
         ],
         "ids": [2, 0, 1],
-        "ask": "Um FII recebeu aluguel. Isso garante que a cota suba?",
+        "cue": "A cota é comprada e vendida todo dia. O aluguel decide esse preço sozinho?",
+        "ask": "E se o FII receber todos os aluguéis do mês? O preço da cota sobe com certeza?",
         "proof": [
           "Sim. Aluguel impede qualquer queda.",
-          "Sim. Fundo é igual a depósito bancário.",
-          "Não. O preço da cota pode variar."
+          "Sim. Fundo é igual a depósito no banco.",
+          "Não. O preço da cota pode subir ou cair."
         ]
       }
     ]
@@ -1995,11 +2021,11 @@
   {
     "title": "Uma janela para a bolsa",
     "img": "globe",
-    "scenes": ["basket", "Carteira de ativos", "graph", "Índice"],
+    "scenes": ["basket", "ETF", "graph", "Índice em queda"],
     "rounds": [
       {
         "kind": "link",
-        "q": "Abra as fichas da bolsa e siga o que elas representam.",
+        "q": "Este fundo tenta acompanhar o Ibovespa. É ETF ou BDR?",
         "h": "O ETF busca acompanhar um índice. Um BDR é um certificado negociado no Brasil que representa um ativo do exterior.",
         "goal": "Escolha uma ficha e toque onde ela combina.",
         "init": [-1],
@@ -2014,7 +2040,7 @@
       },
       {
         "kind": "link",
-        "q": "Abra as fichas da bolsa e siga o que elas representam.",
+        "q": "Agora descubra o que o fundo segue e qual papel representa uma ação de fora.",
         "h": "O ETF busca acompanhar um índice. Um BDR é um certificado negociado no Brasil que representa um ativo do exterior.",
         "goal": "Organize dois bilhetes. Use as pistas das fichas.",
         "init": [-1, -1],
@@ -2033,9 +2059,9 @@
       },
       {
         "kind": "link",
-        "q": "Abra as fichas da bolsa e siga o que elas representam.",
-        "h": "Para cada caso, separe o que é fundo, o que é certificado e o que é medida.",
-        "goal": "Agora resolva os três casos. Depois, explique sua escolha.",
+        "q": "Um é fundo, outro é certificado e outro é só uma medida. Qual é qual?",
+        "h": "O certificado representa um ativo de fora. O fundo reúne dinheiro. A medida só acompanha.",
+        "goal": "Resolva os três casos. Depois, explique sua escolha.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "example": [["pick", 0], ["place", 0], ["place", 0]],
@@ -2050,11 +2076,12 @@
           "O indicador usado para comparar a carteira."
         ],
         "ids": [1, 2, 0],
-        "ask": "Qual produto busca acompanhar uma carteira medida por um índice?",
+        "cue": "O que o ETF tenta fazer em relação ao índice?",
+        "ask": "E se o índice cair? O que tende a acontecer com o ETF que o acompanha?",
         "proof": [
-          "O próprio índice, que recebe depósitos.",
-          "O ETF, que é um fundo.",
-          "O BDR, porque é um índice."
+          "Nada. O preço do fundo fica parado.",
+          "Ele tende a cair junto.",
+          "Ele sobe para compensar."
         ]
       }
     ]
@@ -2067,7 +2094,7 @@
       {
         "kind": "result",
         "q": "Uma ação custou R$ 20. Compare os dois finais. Registre o maior resultado em reais.",
-        "h": "Compare venda e compra. Depois, acrescente o que a empresa distribuiu aos sócios e retire os custos.",
+        "h": "Comece pela venda. Some o dividendo, que é a parte do lucro paga aos sócios. Depois, tire a compra e os custos.",
         "goal": "Veja os dois preços de venda. Use + ou − para anotar o ganho ou a perda.",
         "init": [0, 0],
         "bounds": [[0, 3], [-12, 12]],
@@ -2077,7 +2104,7 @@
       {
         "kind": "result",
         "q": "Uma ação custou R$ 30. Compare os dois finais. Registre o menor resultado em reais.",
-        "h": "Compare venda e compra. Depois, acrescente o que a empresa distribuiu aos sócios e retire os custos.",
+        "h": "Comece pela venda. Some o dividendo, que é a parte do lucro paga aos sócios. Depois, tire a compra e os custos.",
         "goal": "Veja os dois preços de venda. Use + ou − para anotar o ganho ou a perda.",
         "init": [0, 0],
         "bounds": [[0, 3], [-12, 12]],
@@ -2087,13 +2114,14 @@
       {
         "kind": "result",
         "q": "Uma ação custou R$ 40. Compare os dois finais. Registre o menor resultado em reais.",
-        "h": "Compare venda e compra. Depois, acrescente o que a empresa distribuiu aos sócios e retire os custos.",
+        "h": "Comece pela venda. Some o dividendo, que é a parte do lucro paga aos sócios. Depois, tire a compra e os custos.",
         "goal": "Veja os dois preços de venda. Use + ou − para anotar o ganho ou a perda.",
         "init": [0, 0],
         "bounds": [[0, 3], [-12, 12]],
         "example": [["see", 1], ["see", 2]],
         "visual": { "a": 40, "low": 36, "high": 44, "div": 5, "fee": 2 },
-        "ask": "Se o custo subisse mais R$ 1, com o resto igual, o que mudaria?",
+        "cue": "O custo sai do resultado. Com mais custo, sobra mais ou menos?",
+        "ask": "E se o custo subisse mais R$ 1, com o resto igual? O que mudaria?",
         "proof": [
           "O resultado pioraria R$ 1.",
           "O resultado melhoraria R$ 1.",
@@ -2109,7 +2137,7 @@
     "rounds": [
       {
         "kind": "split",
-        "q": "Use 3 peças e guarde 2. Quantas ficam livres?",
+        "q": "Das 8 moedas, use 3 e guarde 2. Veja quantas sobram livres.",
         "h": "O que você usa e o que guarda saem do mesmo total. Use o botão de menos para devolver uma peça.",
         "goal": "Arraste as moedas ou use os botões de mais e menos.",
         "init": [0, 0],
@@ -2119,7 +2147,7 @@
       },
       {
         "kind": "split",
-        "q": "Use 4 peças e guarde 2. Quantas ficam livres?",
+        "q": "Das 10 moedas, use 4 e guarde 2. Veja quantas sobram livres.",
         "h": "O que você usa e o que guarda saem do mesmo total. Use o botão de menos para devolver uma peça.",
         "goal": "Arraste as moedas ou use os botões de mais e menos.",
         "init": [0, 0],
@@ -2129,18 +2157,19 @@
       },
       {
         "kind": "split",
-        "q": "Use 5 peças e guarde 4. Quantas ficam livres?",
+        "q": "Das 12 moedas, use 5 e guarde 4. Veja quantas sobram livres.",
         "h": "O que você usa e o que guarda saem do mesmo total. Use o botão de menos para devolver uma peça.",
         "goal": "Arraste as moedas ou use os botões de mais e menos.",
         "init": [0, 0],
         "bounds": [[0, 12], [0, 12]],
         "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
         "visual": { "total": 12, "spend": 5, "save": 4 },
-        "ask": "Posso pagar o lanche com uma peça e ainda contá-la como guardada?",
+        "cue": "A moeda do lanche já saiu. Ela ainda está no cofrinho?",
+        "ask": "E se a mesma moeda pagasse o lanche e ficasse guardada? Dá para contar duas vezes?",
         "proof": [
           "Sim. Basta marcar dois destinos.",
-          "Sim. Guardar duplica a peça.",
-          "Não. Ela já saiu do disponível."
+          "Sim. Guardar cria outra moeda.",
+          "Não. Ela já foi usada no lanche."
         ]
       }
     ]
@@ -2182,11 +2211,12 @@
         "example": [["inc", 0, 1], ["inc", 0, 1], ["inc", 0, -1]],
         "opts": [400, 480, 40],
         "visual": { "a": 400, "tax": 10, "gain": 40, "period": 3, "comp": false, "prev": 480 },
-        "ask": "No lugar dos juros simples, a regra passa a ser composta. Qual valor entra na segunda rodada?",
+        "cue": "Na composta, os juros ficam na conta. Quanto havia no fim da primeira rodada?",
+        "ask": "E se a conta simples virasse composta? Qual seria a base da segunda rodada?",
         "proof": [
-          "Sempre o valor inicial, sem o ganho.",
-          "O saldo com os juros da primeira rodada.",
-          "Somente os juros da primeira rodada."
+          "Só os R$ 100 do começo.",
+          "Os R$ 110, já com os juros da primeira rodada.",
+          "Só os R$ 10 de juros."
         ]
       }
     ]
@@ -2225,6 +2255,7 @@
         "bounds": [[0, 15]],
         "example": [["inc", 0, 1], ["inc", 0, 1], ["inc", 0, -1]],
         "visual": { "a": 120, "b": 12 },
+        "cue": "O dinheiro foi de R$ 100 para R$ 120. E o preço do livro, de quanto para quanto?",
         "ask": "Por que R$ 120 compraram a mesma quantidade que R$ 100 antes?",
         "proof": [
           "O preço e o dinheiro aumentaram na mesma proporção.",
@@ -2312,7 +2343,8 @@
         "bounds": [[0, 7], [0, 7], [-1, 1]],
         "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
         "visual": { "need": 2, "offers": [[2, 18, 0], [1, 11, 2]], "fruit": "book" },
-        "ask": "Se fosse apenas um livro com entrega grátis, qual loja teria menor gasto?",
+        "cue": "Na loja A, dá para comprar um livro só?",
+        "ask": "E se fosse só um livro, com entrega grátis? Qual loja cobraria menos?",
         "proof": [
           "A. O preço por livro sempre decide.",
           "B. Um livro sai por R$ 11.",
@@ -2329,7 +2361,7 @@
       {
         "kind": "result",
         "q": "Uma ação custou R$ 50. Compare os dois finais. Registre o maior resultado em reais.",
-        "h": "Compare venda e compra. Depois, acrescente o que a empresa distribuiu aos sócios e retire os custos.",
+        "h": "Comece pela venda. Some o dividendo, que é a parte do lucro paga aos sócios. Depois, tire a compra e os custos.",
         "goal": "Veja os dois preços de venda. Use + ou − para anotar o ganho ou a perda.",
         "init": [0, 0],
         "bounds": [[0, 3], [-12, 12]],
@@ -2339,7 +2371,7 @@
       {
         "kind": "result",
         "q": "Uma ação custou R$ 60. Compare os dois finais. Registre o menor resultado em reais.",
-        "h": "Compare venda e compra. Depois, acrescente o que a empresa distribuiu aos sócios e retire os custos.",
+        "h": "Comece pela venda. Some o dividendo, que é a parte do lucro paga aos sócios. Depois, tire a compra e os custos.",
         "goal": "Veja os dois preços de venda. Use + ou − para anotar o ganho ou a perda.",
         "init": [0, 0],
         "bounds": [[0, 3], [-12, 12]],
@@ -2349,17 +2381,18 @@
       {
         "kind": "result",
         "q": "Uma ação custou R$ 80. Compare os dois finais. Registre o menor resultado em reais.",
-        "h": "Compare venda e compra. Depois, acrescente o que a empresa distribuiu aos sócios e retire os custos.",
+        "h": "Comece pela venda. Some o dividendo, que é a parte do lucro paga aos sócios. Depois, tire a compra e os custos.",
         "goal": "Veja os dois preços de venda. Use + ou − para anotar o ganho ou a perda.",
         "init": [0, 0],
         "bounds": [[0, 3], [-12, 12]],
         "example": [["see", 1], ["see", 2]],
         "visual": { "a": 80, "low": 73, "high": 87, "div": 3, "fee": 1 },
-        "ask": "Se a empresa fosse pagar uma dívida combinada, seria igual a ter uma ação?",
+        "cue": "Quem empresta combina uma devolução. Quem compra uma ação também combina?",
+        "ask": "E se você tivesse emprestado os R$ 80 à empresa, e não comprado a ação? O que mudaria?",
         "proof": [
-          "Não. A dívida tem condições de pagamento e a ação pode variar.",
-          "Sim. Toda ação promete uma devolução fixa.",
-          "Sim. Uma alta garante todas as próximas."
+          "A empresa teria de devolver o combinado. A ação pode subir ou cair.",
+          "Nada. Toda ação promete devolver o valor pago.",
+          "Nada. Uma alta garante todas as próximas."
         ]
       }
     ]

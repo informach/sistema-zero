@@ -47,8 +47,6 @@ const CONTAS: Record<string, Record<number, string[]>> = {
     35: ['segunda'],
   },
   'arquiteto avancado': {
-    // o preço final do desafio: 80 menos 10%
-    28: ['72'],
     // "na segunda consulta"
     32: ['segunda'],
   },
@@ -57,40 +55,36 @@ const CONTAS: Record<string, Record<number, string[]>> = {
     14: ['240', '300', '38,4', '48'],
     // dia 60 mais 1 ou 7 dias
     16: ['1', '61', '67', '7'],
-    // outro mês possível, e a duração do RendA+
-    20: ['240', 'abril'],
+    // a duração do RendA+
+    20: ['240'],
     // 100% do CDI, no contrato de partida
     30: ['100%'],
     // fatores com duas inflações possíveis
-    32: ['1,03', '1,04', '1,06', '4%', '6%', '7,12%', '9,18%'],
+    32: ['1,04', '1,06', '4%', '6%', '7,12%', '9,18%'],
     // "a segunda posição"
     35: ['segunda'],
     // limite livre possível e o que passa dele
     37: ['20', '40'],
   },
   'visionario avancado': {
-    // o corte legal da poupança nova
-    19: ['8,5%'],
     // "na segunda consulta"
     32: ['segunda'],
   },
   'realizador intermediario': {
     // exemplo de cesta, escrito como exemplo
     13: ['0,5%', '800', '804'],
-    // 15% de cada total do caso
-    14: ['75', '96'],
-    // dia 120 mais 1 ou 5 dias
-    16: ['1', '121', '125'],
+    // 15% de um dos totais do caso
+    14: ['75'],
+    // dia 120 mais 1 dia
+    16: ['1', '121'],
     // 100% do CDI, no contrato de partida
     30: ['100%'],
     // um dia depois do aniversário
     31: ['16'],
-    // fatores com duas inflações possíveis
-    32: ['1,02', '1,05', '1,07'],
+    // o fator de uma das inflações possíveis
+    32: ['1,05'],
   },
   'realizador avancado': {
-    // o corte legal da poupança nova
-    19: ['8,5%'],
     // "na segunda consulta"
     32: ['segunda'],
   },

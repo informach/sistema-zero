@@ -4,6 +4,7 @@ import { investigationLab, investigationModel, investigationSpeech } from './inv
 const cash = M
 const num = (x) => x.toLocaleString('pt-BR', { maximumFractionDigits: 2 })
 const sum = (s) => s.reduce((v, x) => v + x, 0)
+const contaUnidades = (x) => num(x) + (x === 1 ? ' unidade' : ' unidades')
 
 // Os painéis calculam o efeito da montagem. O servidor confere a solução da revisão.
 export function inventorModel(scene, r, investigating = false) {
@@ -38,7 +39,7 @@ export function inventorModel(scene, r, investigating = false) {
             : unit === 'R$'
               ? M(val)
               : num(val) +
-                ' ' +
+                (unit.startsWith('%') ? '' : ' ') +
                 (val === 1 ? (unit === 'meses' ? 'mês' : unit.replace(/s$/, '')) : unit)
       }
       m.calc = (s) =>
@@ -324,6 +325,7 @@ section[data-theme="2"] {
 #library .journal #clearTest{font-size:14px}
 #play:has(.stock) .stock button:hover{border-color:var(--berry)}
 @media(min-width:741px) and (max-width:900px) and (orientation:portrait){
+.instrument{width:100%}
 #play #inside:has(.robotBox),#play #inside:has(.gainChart){gap:7px}
 #play #inside:has(.robotBox) .side,#play #inside:has(.gainChart) .side{gap:7px}
 #play #inside:has(.robotBox) .reminder,#play #inside:has(.gainChart) .reminder{font-size:15px;padding-block:5px}
@@ -367,7 +369,7 @@ section[data-theme="2"] {
 #play .scaleRail{position:relative;width:100%;height:55px}
 #play .scaleRail .blocks{height:32px;padding:0 12px;gap:4px}
 #play .scaleRail .blocks i{height:100%;border-radius:6px}
-#adjust{position:absolute;bottom:-10px;left:0;height:46px;width:100%;padding:0;margin:0;cursor:ew-resize;background:transparent;appearance:none;accent-color:var(--berry);touch-action:pan-y;border:none}
+#adjust{position:absolute;bottom:-10px;left:0;height:46px;width:100%;max-width:none;min-width:0;padding:0;margin:0;cursor:ew-resize;background:transparent;appearance:none;accent-color:var(--berry);touch-action:pan-y;border:none}
 #adjust::-webkit-slider-runnable-track{height:7px;background:var(--edge);border-radius:10px}
 #adjust::-moz-range-track{height:7px;background:var(--edge);border-radius:10px}
 #adjust::-webkit-slider-thumb{appearance:none;width:27px;height:27px;margin-top:-10px;border-radius:50%;background:var(--berry);border:3px solid white;box-shadow:0 0 0 2px var(--dark)}
@@ -520,7 +522,11 @@ export function detail(S, m) {
       return [x, y]
         .map(
           (value, i) =>
-            (i ? 'B' : 'A') + ' · ' + value * v.offers[i][0] + ' un. por ' + M(v.cost(i, value)),
+            (i ? 'B' : 'A') +
+            ' · ' +
+            contaUnidades(value * v.offers[i][0]) +
+            ' por ' +
+            M(v.cost(i, value)),
         )
         .join(' / ')
     case 'compare':
@@ -941,7 +947,7 @@ export function inventorBoard({
     }
     case 'basket':
     case 'ledger':
-      h = `<div class="receipts">${v.arr.map(([val, name, img], i) => btn('flip:' + i, pic(img) + '<span>' + name + '<strong>' + (val < 0 ? '−' : '+') + ' R$ ' + Math.abs(val) + '</strong></span>' + (S[i] ? ico('CircleCheck') : ico('Plus')), bg(S[i]), pr(S[i]))).join('')}</div>`
+      h = `<div class="receipts">${v.arr.map(([val, name, img], i) => btn('flip:' + i, pic(img) + '<span>' + name + '<strong>' + (val < 0 ? '−' : '+') + ' R$ ' + Math.abs(val).toLocaleString('pt-BR') + '</strong></span>' + (S[i] ? ico('CircleCheck') : ico('Plus')), bg(S[i]), pr(S[i]))).join('')}</div>`
       if (m.kind === 'basket')
         c =
           '<div class="first">Decisão de compra</div><div class="move">' +
@@ -998,12 +1004,12 @@ export function inventorBoard({
     case 'result':
       h = `<div class="duo">${[v.low, v.high].map((p, i) => btn('see:' + (1 << i), pic(i ? 'plant' : 'graph') + '<strong>Final ' + (i ? 'B' : 'A') + '</strong><span>' + (x & (1 << i) ? 'Venda · ' + cash(p) : 'Ver preço') + '</span>', 'boxy ' + (x & (1 << i) ? 'chosen' : ''))).join('')}</div>${steps(1, y, 'resultado', -12, 12, y === 0 ? 'R$ 0' : (y > 0 ? 'Ganho ' : 'Perda ') + cash(Math.abs(y)))}`
       c =
-        '<div class="first">Distribuição · ' +
+        '<div class="first">Dividendo · ' +
         cash(v.div) +
         '<br>Custos · ' +
         cash(v.fee) +
         '</div>' +
-        (x === 3 ? '<small>Venda − compra + distribuição − custos</small>' : '')
+        (x === 3 ? '<small>Venda + dividendo − compra − custos</small>' : '')
       break
   }
   if (m.kind === 'link' && phase !== 'work')

@@ -525,9 +525,7 @@ export function drift(old, recent, tip, m, n) {
       '.'
     )
   if (m.kind === 'result')
-    return (
-      'O valor da distribuição permaneceu em ' + M(v.div) + '. Quanto você recuperou com a venda A?'
-    )
+    return 'O dividendo continuou em ' + M(v.div) + '. Quanto você recuperou com a venda A?'
   return tip
 }
 export function flightOfTrade(a, i, j, m, root) {

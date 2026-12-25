@@ -19,6 +19,13 @@ import { FALAS_DOS_CASOS_PROPRIOS } from '../../../../../packages/core/src/activ
 import { INTERACTIVE_CRITERION_RULE_REF } from '../../../../../packages/core/src/activity-library/criteria'
 import { ActivityManifestSchema } from '../../../../../packages/core/src/activity-manifests'
 
+// O que o Zappy diz na segunda pergunta de qualquer jogo. O resumo com ✓ sai da mesa da criança.
+const FALAS_DA_SEGUNDA_PERGUNTA = [
+  'Falta escolher uma resposta.',
+  'Essa resposta você já testou. Escolha outra.',
+  'Sobrou uma resposta. Leia por que ela combina com o caso.',
+]
+
 for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
   const advanced = tier === 'avancado'
   const intermediate = tier !== 'basico'
@@ -56,13 +63,7 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
     }
     for (const line of [
       'Escolha uma atividade no mapa. Cada uma tem três estrelas. Você pode começar por qualquer uma.',
-      advanced
-        ? 'Você conferiu o caso. Agora, o que muda?'
-        : 'A montagem deu certo! Agora escolha a explicação.',
-      advanced
-        ? 'Confira sua escolha com os dados do caso.'
-        : 'Confira se a explicação combina com as duas pistas.',
-      'Escolha uma explicação antes de conferir.',
+      ...FALAS_DA_SEGUNDA_PERGUNTA,
     ])
       lines.add(line)
   } else
@@ -74,7 +75,7 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
       'No exemplo, avance as duas contas e compare os ganhos.',
       'No exemplo, acompanhe os dias depois do crédito.',
       'No exemplo, pratique marcar e desmarcar opções.',
-      'A montagem deu certo! Agora escolha a explicação.',
+      ...FALAS_DA_SEGUNDA_PERGUNTA,
       'Primeiro pagamento certo. Agora use outra combinação de peças.',
     ])
       lines.add(line)
@@ -137,7 +138,7 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
                 lines.add(line)
               if ('ask' in scene && scene.ask && scene.proof)
                 for (const text of [scene.ask, ...scene.proof]) lines.add(text)
-              if ('cue' in scene && scene.cue) lines.add(scene.cue)
+              if ('cue' in scene && scene.cue) lines.add(scene.cue).add('Ainda não. ' + scene.cue)
               if ('rows' in scene && scene.rows && scene.facts) {
                 for (const text of scene.facts) lines.add(text)
                 for (const [, title, desc] of scene.rows) lines.add(title + '. ' + desc)

@@ -41,17 +41,7 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
     throw new Error('Faltam missões no mapa.')
   const ns = 'informach.educacao-financeira'
   const lines = new Set<string>()
-  if (advanced) {
-    for (const line of [
-      'Use o resultado da simulação para decidir.',
-      'Agora, teste sua conclusão com uma mudança.',
-      'Você usou o resultado para decidir.',
-    ])
-      lines.add(line)
-  } else if (!mid) for (const line of Object.values(demos).flat()) lines.add(line)
-  else
-    for (const line of ['Mudou uma condição. O que acontece agora?', 'Você conferiu o que mudou.'])
-      lines.add(line)
+  if (tier === 'basico') for (const line of Object.values(demos).flat()) lines.add(line)
   for (const game of scenes) {
     for (const word of game.words) lines.add(word)
     for (const scene of game.rounds) {
@@ -59,7 +49,7 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
       for (const t of scene.speech) lines.add(t)
       if ('forecast' in scene && scene.forecast) for (const t of scene.forecast) lines.add(t)
       if ('evidence' in scene && scene.evidence) lines.add(scene.evidence)
-      if ('cue' in scene && scene.cue) lines.add(scene.cue)
+      if ('cue' in scene && scene.cue) lines.add(scene.cue).add('Ainda não. ' + scene.cue)
       if (mid && 'readings' in scene.visual && scene.visual.readings)
         for (const line of scene.visual.readings.flat()) lines.add(line)
     }
@@ -68,10 +58,9 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
   for (const t of FALAS_DOS_CASOS_PROPRIOS) lines.add(t)
   for (const t of [
     'Escolha uma atividade no mapa. Cada uma tem três estrelas. Você pode começar por qualquer uma.',
-    'Dados conferidos. Qual conclusão combina com eles?',
-    'Escolha uma explicação antes de conferir.',
-    'Confira sua escolha com os dados do caso.',
-    'Você usou evidências para justificar sua decisão.',
+    'Falta escolher uma resposta.',
+    'Essa resposta você já testou. Escolha outra.',
+    'Sobrou uma resposta. Leia por que ela combina com o caso.',
   ])
     lines.add(t)
   const activities = games.map(({ key, title, source: original, rounds }, i) => {

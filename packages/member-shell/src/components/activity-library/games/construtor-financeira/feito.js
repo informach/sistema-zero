@@ -6,7 +6,6 @@ import { M } from './intermediario'
 const conta = (n, um, varios) => n + ' ' + (n === 1 ? um : varios)
 export const emLista = (itens) =>
   itens.length < 2 ? itens.join('') : itens.slice(0, -1).join(', ') + ' e ' + itens.at(-1)
-const NUMEROS = ['nenhum', 'um', 'dois', 'três', 'quatro']
 
 function pecas([moedas, dois, cinco]) {
   return emLista(
@@ -16,6 +15,7 @@ function pecas([moedas, dois, cinco]) {
     ].filter(Boolean),
   )
 }
+const fecha = (frase) => (/[.!?]$/.test(frase) ? frase : frase + '.')
 const compra = ([unidades, preco, entrega], pacotes) => pacotes * preco + (unidades ? entrega : 0)
 
 export function feito({ m, n, S, first }) {
@@ -48,14 +48,18 @@ export function feito({ m, n, S, first }) {
     case 'audit':
       return 'Você marcou: ' + emLista(v.facts.filter((_, i) => S[i]).map((t) => t[1])) + '.'
     case 'ledger': {
-      const valores = v.arr.filter((_, i) => S[i]).map((t) => t[0])
+      const valores = v.arr.filter((_, i) => S[i]).map((t) => t[0]),
+        total = valores.reduce((soma, t) => soma + t, 0)
       return (
         'Você marcou ' +
         conta(valores.length, 'recibo', 'recibos') +
         ': ' +
-        valores.map((t, i) => (t < 0 ? '− ' : i ? '+ ' : '') + Math.abs(t)).join(' ') +
+        valores
+          .map((t, i) => (t < 0 ? '− ' : i ? '+ ' : '') + Math.abs(t).toLocaleString('pt-BR'))
+          .join(' ') +
         ' = ' +
-        M(valores.reduce((soma, t) => soma + t, 0)) +
+        (total < 0 ? '−' : '') +
+        M(Math.abs(total)) +
         '.'
       )
     }
@@ -183,13 +187,22 @@ export function feito({ m, n, S, first }) {
     case 'minimum':
       return 'O menor saldo foi ' + M(v.balances[x]) + '.'
     case 'link':
-      return 'Você ligou os ' + NUMEROS[m.facts.length] + ' bilhetes às fichas.'
-    case 'review':
-      return 'Você marcou as duas frases do relatório.'
+      return 'Você ligou os bilhetes às fichas ' + emLista(S.map((i) => m.rows[i][1])) + '.'
+    case 'review': {
+      // As próprias frases marcadas: a segunda pergunta usa o que elas dizem.
+      const frases = v.items.filter((_, i) => S[i]).join(' ')
+      return frases.length <= 100 ? frases : 'Você marcou as frases que o caso prova.'
+    }
     case 'compare': {
       const valores = v.values(S)
       return v.rows
-        .map(([nome], i) => nome.replace(/\.$/, '') + ': ' + v.show(valores[i], i) + '.')
+        .map(([nome], i) => {
+          const texto = v.show(valores[i], i),
+            quadro = nome.replace(/\.$/, '')
+          return fecha(
+            texto.endsWith(' ' + quadro.toLowerCase()) ? 'São ' + texto : quadro + ': ' + texto,
+          )
+        })
         .join(' ')
     }
     default:
