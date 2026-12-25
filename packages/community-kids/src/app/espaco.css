@@ -22,11 +22,6 @@
     border-radius: 50%;
     object-fit: cover;
   }
-  .kz-eu__personagem > span {
-    width: 9rem;
-    height: 9rem;
-    box-shadow: 0 0 0 6px #fff;
-  }
   .kz-eu__nome {
     display: flex;
     flex-direction: column;
@@ -97,20 +92,27 @@
       align-items: flex-start;
     }
   }
-  @media (width >= 64rem) {
+  /* As três colunas só cabem ao lado do menu a partir de 1280px. */
+  @media (width >= 80rem) {
     .kz-eu {
-      grid-template-columns: 14rem minmax(0, 1fr) 19rem;
+      grid-template-columns:
+        clamp(11.5rem, 41vw - 21.3rem, 15.625rem) minmax(0, 1fr)
+        clamp(19rem, 23.6vw, 21.25rem);
     }
     .kz-eu__personagem {
-      min-height: 17rem;
+      min-height: clamp(17rem, 28vw, calc(var(--fx-vao) * 14));
     }
     .kz-eu__nome {
-      padding-inline: calc(var(--fx-vao) * 0.9);
+      padding-inline: calc(var(--fx-vao) * 0.75);
     }
     .kz-eu__quarto {
       flex-direction: column;
       grid-column: auto;
       gap: calc(var(--fx-vao) * 0.5);
+      padding-inline: calc(var(--fx-vao) * 0.25);
+    }
+    .kz-eu__quarto > img {
+      max-width: min(86%, calc(var(--fx-vao) * 11));
     }
   }
   :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"]) {
@@ -123,7 +125,7 @@
         min-height: 16.5rem;
       }
     }
-    @media (width >= 64rem) {
+    @media (width >= 80rem) {
       .kz-eu {
         grid-template-columns: 12.5rem minmax(0, 1fr) 18.75rem;
       }
@@ -141,20 +143,23 @@
   }
   .kz-eu-faisca__alto {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     align-items: center;
-    gap: calc(var(--fx-vao) * 0.9);
+    gap: calc(var(--fx-vao) * 0.6);
+    text-align: center;
   }
-  .kz-eu-faisca__alto > span {
-    width: 11.875rem;
-    height: 11.875rem;
+  .kz-eu-faisca__rosto {
+    flex: none;
+    width: 9.5rem;
+    height: 9.5rem;
+    margin: 8px;
+    border-radius: 50%;
     box-shadow:
-      0 0 0 6px #fff,
-      0 var(--fx-relevo) 0 6px var(--kz-degrau);
+      0 0 0 8px #fff,
+      0 calc(var(--fx-relevo) + 4px) 0 8px var(--kz-degrau);
   }
   .kz-eu-faisca__alto > div {
     display: flex;
-    flex: 1 1 16rem;
     flex-direction: column;
     gap: calc(var(--fx-vao) * 0.5);
     min-width: 0;
@@ -166,7 +171,7 @@
     overflow-wrap: anywhere;
   }
   .kz-eu-faisca .kz-acoes {
-    justify-content: flex-start;
+    justify-content: center;
     margin: 0;
   }
   .kz-eu-faisca .kz-selo,
@@ -190,12 +195,48 @@
     color: var(--kz-amarelo);
   }
   .kz-eu-faisca__botoes {
-    display: grid;
+    display: flex;
+    flex-wrap: wrap;
     gap: calc(var(--fx-vao) * 0.5);
   }
-  @media (width >= 40rem) {
-    .kz-eu-faisca__botoes {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* No tablet cada botão ocupa o que o nome dele pede, e nenhum quebra em duas linhas. */
+  .kz-eu-faisca__botoes > .kz-botao {
+    flex: 1 1 auto;
+    padding-inline: calc(var(--fx-vao) * 0.5);
+    white-space: nowrap;
+  }
+  @media (width < 40rem) {
+    .kz-eu-faisca__botoes > .kz-botao {
+      width: 100%;
+    }
+    .kz-eu-faisca__conta {
+      padding-inline: 0.9em;
+      font-size: var(--fx-texto);
+    }
+  }
+  @media (width >= 80rem) {
+    .kz-eu-faisca {
+      padding: calc(var(--fx-vao) * 1.2);
+    }
+    .kz-eu-faisca__alto {
+      flex-direction: row;
+      gap: var(--fx-vao);
+      text-align: start;
+    }
+    .kz-eu-faisca__rosto {
+      width: 11.875rem;
+      height: 11.875rem;
+    }
+    .kz-eu-faisca .kz-acoes {
+      justify-content: flex-start;
+    }
+    .kz-eu-faisca .kz-selo,
+    .kz-eu-faisca__conta {
+      min-height: calc(var(--fx-toque) * 0.95);
+      font-size: calc(var(--fx-letra) * 1.12);
+    }
+    .kz-eu-faisca__botoes > .kz-botao {
+      flex-basis: 0;
     }
   }
 
@@ -207,6 +248,10 @@
     margin: 0;
     padding: calc(var(--fx-vao) * 0.7);
     list-style: none;
+  }
+  /* Com as letras da Faísca, o nome da faixa pede uma coluna mais larga. */
+  [data-band="faisca"] .kz-numeros-grandes {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
   }
   .kz-numeros-grandes > li {
     display: flex;
@@ -222,7 +267,7 @@
     flex-direction: column;
     min-width: 0;
   }
-  @media (40rem <= width < 64rem) {
+  @media (40rem <= width < 80rem) {
     ul.kz-numeros-grandes {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -250,11 +295,24 @@
   .kz-medalhas,
   .kz-adesivos {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.5rem), 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: calc(var(--fx-vao) * 0.7) calc(var(--fx-vao) * 0.4);
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+  @media (width >= 64rem) {
+    .kz-medalhas {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .kz-adesivos {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+  @media (width < 40rem) {
+    .kz-medalhas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   .kz-medalhas > li,
   .kz-adesivos > li {
@@ -652,34 +710,34 @@
     width: calc(var(--fx-ladrilho) * 1.4);
     height: calc(var(--fx-ladrilho) * 1.4);
   }
-  .kz-certificado-proximo {
+  .kz-chamada {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: calc(var(--fx-vao) * 0.6);
     padding: calc(var(--fx-vao) * 0.6);
   }
-  .kz-certificado-proximo > img:not(.kz-familia) {
+  .kz-chamada > img:not(.kz-familia) {
     width: 9.375rem;
     aspect-ratio: 5 / 3;
     border-radius: calc(var(--fx-raio) * 0.8);
     object-fit: cover;
   }
-  .kz-certificado-proximo > .kz-familia {
+  .kz-chamada > .kz-familia {
     width: auto;
     height: 9.375rem;
   }
-  .kz-certificado-proximo > :is(div, h2) {
+  .kz-chamada > :is(div, h2) {
     flex: 1 1 12.5rem;
     min-width: 0;
   }
-  .kz-certificado-proximo :is(h2, p) {
+  .kz-chamada :is(h2, p) {
     margin: 0;
     overflow-wrap: anywhere;
   }
   @media (width < 40rem) {
-    .kz-certificado-proximo > .kz-botao {
-      width: 100%;
+    .kz-chamada > .kz-botao {
+      flex: 1 1 auto;
     }
   }
   /* Na Faísca não há capa: a medalha grande e o nome bastam. */

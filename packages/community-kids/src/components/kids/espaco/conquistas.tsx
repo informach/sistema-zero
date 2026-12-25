@@ -50,7 +50,7 @@ export function AcabouDeGanhar({ medalhas, comDias }: { medalhas: Medalhas; comD
       ouvir={frases(faixa, 'Acabou de ganhar', ...ganhas.slice(0, 3).map(({ nome }) => nome))}
       ver={{ href: '/perfil/conquistas', nome: 'Ver todas' }}
     >
-      <Grade colunas={3} className="[&>:nth-child(n+3)]:max-lg:hidden">
+      <Grade colunas={3} className="[&>:nth-child(n+3)]:max-xl:hidden">
         {ganhas.slice(0, 3).map(({ slug, icone, cor, nome, frase }) => (
           <Linha key={slug} icone={icone} cor={cor} nome={nome} frase={frase} />
         ))}

@@ -180,7 +180,7 @@ function ProtetorEViagem({
   aoGuardar?: () => void
 }) {
   return (
-    <div className="grid items-start gap-[calc(var(--fx-vao)*0.8)] md:grid-cols-2">
+    <div className="grid items-start gap-[calc(var(--fx-vao)*0.8)] md:grid-cols-2 lg:max-xl:grid-cols-1">
       <Cartao como="section" aria-labelledby="protetor-de-dias" className="kz-dias-parte">
         <div className="kz-linha">
           <Ladrilho icone={Shield} cor="azul" />

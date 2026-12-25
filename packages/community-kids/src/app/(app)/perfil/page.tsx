@@ -1,5 +1,5 @@
 import { parentShowsStreak } from '@sistemazero/core/parent-controls'
-import { Botao, desde, Grade, Porta, Recado } from '@sistemazero/member-shell/components/kids'
+import { desde, Grade, Porta } from '@sistemazero/member-shell/components/kids'
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
 import { learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { paletteValueOf } from '@sistemazero/member-shell/lib/palette-cookie'
@@ -11,7 +11,7 @@ import { cookies } from 'next/headers'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { Suspense } from 'react'
-import { Adesivos, cursosDasTrilhas } from '@/components/kids/espaco/adesivos'
+import { Adesivos, cursosDasTrilhas, PrimeiroAdesivo } from '@/components/kids/espaco/adesivos'
 import {
   AcabouDeGanhar,
   ConquistasNaFaisca,
@@ -139,18 +139,7 @@ export default async function MeuEspacoPage() {
             })),
           )}
         />
-        {cursos.length && !cursos.some((curso) => curso.done) ? (
-          <Recado
-            pose="happy"
-            titulo="Faça uma aula e ganhe um adesivo!"
-            ouvir={['Faça uma aula e ganhe um adesivo!']}
-            acoes={
-              <Botao como={Link} href="/trilhas" prefetch={false} papel="seguir">
-                Vamos!
-              </Botao>
-            }
-          />
-        ) : null}
+        {cursos.length && !cursos.some((curso) => curso.done) ? <PrimeiroAdesivo /> : null}
         <Adesivos cursos={cursos} />
         {gamification ? <ConquistasNaFaisca medalhas={medalhas} comDias={comDias} /> : null}
         {trilhas ? <MinhasFaixas faixas={minhasFaixas(trilhas, catalogo)} /> : null}
