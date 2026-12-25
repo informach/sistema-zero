@@ -27,7 +27,12 @@ publications.register(manifest, {
   ...(author ? { profileId: author, accountId: author } : {}),
 })
 
+// MP-24: o relógio deste nó atrás do dos outros (como réplicas em máquinas diferentes), dentro do
+// desvio que o nó tolera para ficar pronto. Só muda o relógio das decisões de posse e prazo.
+const clockOffsetMs = Number(process.env.MP_TEST_CLOCK_OFFSET_MS ?? '0')
+if (!Number.isSafeInteger(clockOffsetMs)) throw new Error('MP_TEST_CLOCK_OFFSET_MS inválido')
 const app = createApplication(env, {
+  ...(clockOffsetMs ? { clock: () => new Date(Date.now() + clockOffsetMs) } : {}),
   origins: publications,
   artifacts,
   kernel: { maxProcesses: 2 },

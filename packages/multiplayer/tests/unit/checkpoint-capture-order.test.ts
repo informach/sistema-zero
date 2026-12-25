@@ -109,3 +109,57 @@ test('captura periódica que falha não inventa checkpoint obrigatório', async 
   expect(events).toEqual([])
   expect(writer.pendingSince).toBeNull()
 })
+
+test('drenagem (MP-24): settle espera o checkpoint periódico em voo, e nada é registrado depois da soltura', async () => {
+  // Staging, 25/12: o envio do checkpoint periódico ao R2 corre fora da fila do diário; a drenagem
+  // soltou a posse com ele em voo e o registro dele veio depois (`room.checkpoint_failed`,
+  // RoomRefusal), deixando o objeto órfão no R2.
+  const events: string[] = []
+  const uploading = Promise.withResolvers<void>()
+  const uploadStarted = Promise.withResolvers<void>()
+  const objects = new Map<string, Uint8Array>()
+  const writer = new RoomJournalWriter({
+    roomId: 'b0000000-0000-4000-8000-000000000002',
+    generation: 1,
+    rulesHash: 'a'.repeat(64),
+    kernelHash: 'b'.repeat(64),
+    durableSeq: 0,
+    now: () => 1234,
+    cipher: new JournalCipher(parseJournalKeys(journalRing('k-test'))),
+    blobs: {
+      async put(key, value) {
+        uploadStarted.resolve()
+        await uploading.promise
+        objects.set(key, value)
+      },
+      async get(key) {
+        return objects.get(key) ?? null
+      },
+      async delete(key) {
+        objects.delete(key)
+      },
+    },
+    store: {
+      async appendJournal() {
+        events.push('journal')
+      },
+      async recordCheckpoint() {
+        events.push('checkpoint')
+      },
+    },
+  })
+  const periodic = writer.checkpoint(async () => captured)
+  await uploadStarted.promise
+  // A drenagem: espera o periódico, e só então solta a posse.
+  const released = writer.settle().then(() => {
+    events.push('release')
+  })
+  await Bun.sleep(5)
+  expect(events).toEqual([])
+  uploading.resolve()
+  await Promise.all([periodic, released])
+  expect(events).toEqual(['checkpoint', 'release'])
+  // Sem periódico em voo, settle não espera nada (e não começa outro).
+  await writer.settle()
+  expect(events).toEqual(['checkpoint', 'release'])
+})

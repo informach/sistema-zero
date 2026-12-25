@@ -29,6 +29,21 @@ export class DrainRefusal extends Error {
   }
 }
 
+/**
+ * O par recusou a retomada pedida pela drenagem: o status HTTP e o código do contrato vão ao log
+ * (`node.drain_handoff_failed`). Na staging (25/12) o log só dizia `Error`, e a causa (o par
+ * achava a posse ainda viva) teve de ser deduzida.
+ */
+export class HandOffRefused extends Error {
+  constructor(
+    readonly status: number,
+    readonly code: string | null,
+  ) {
+    super(`O nó não retomou a sala (${status}${code ? ` ${code}` : ''}).`)
+    this.name = 'HandOffRefused'
+  }
+}
+
 export interface DrainNodeDeps {
   nodeId: string
   /** Para de aceitar salas e admissões e anuncia `draining` (o registro tira o nó das escolhas). */
@@ -158,7 +173,11 @@ export class NodeDrainService {
           } catch (error) {
             log('node.drain_handoff_failed', {
               roomId: room.roomId,
+              node: peer.node,
               name: error instanceof Error ? error.name : 'unknown',
+              ...(error instanceof HandOffRefused
+                ? { status: error.status, code: error.code }
+                : {}),
             })
           }
         }
