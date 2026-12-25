@@ -69,11 +69,6 @@ export function schoolActivityMeta(activity: SchoolStudentActivityView): string 
   return parts.join(' · ')
 }
 
-/** A primeira letra do apelido, para o círculo (o tablet não mostra foto). */
-export function nicknameInitial(nickname: string): string {
-  return [...nickname.trim()][0]?.toLocaleUpperCase('pt-BR') ?? '?'
-}
-
 /** O recado de cada resposta da borda e do Auth, sempre em texto para a criança. */
 /**
  * Revisão do C2: a aula da Jornada trancada pela sequência no tablet (423). O Members tira a trava
