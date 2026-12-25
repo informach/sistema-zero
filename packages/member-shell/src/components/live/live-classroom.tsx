@@ -24,6 +24,7 @@ import type {
 import { liveRoomIsOnsite } from '../../lib/live/onsite'
 import { teacherSectionControl } from '../../lib/live/sections'
 import { EsperaDaFaixa } from '../estados/estados-da-faixa'
+import { DeNovo } from './de-novo'
 import { LiveContentPlanNotice } from './live-content-plan-notice'
 import { LiveLearnerRoom } from './live-learner-room'
 import { LegacyCohortNotice } from './live-legacy-notice'
@@ -460,13 +461,7 @@ export function LiveClassroom({
             </Button>
           ) : null}
           {!room ? (
-            <Button
-              variant="outline"
-              className="mt-2"
-              onClick={() => setRefresh((value) => value + 1)}
-            >
-              Tentar novamente
-            </Button>
+            <DeNovo className="mt-2" onClick={() => setRefresh((value) => value + 1)} />
           ) : null}
         </div>
       ) : null}

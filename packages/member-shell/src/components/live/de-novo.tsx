@@ -3,7 +3,7 @@
 import { Button } from '@sistemazero/ui'
 import { Botao, usePecasDoKids } from '../kids'
 
-/** Tentar a gravação de novo, na peça de cada comunidade. */
+/** O botão de repetir o que não veio, na peça de cada comunidade. */
 export function DeNovo({ onClick, className }: { onClick(): void; className?: string }) {
   if (usePecasDoKids())
     return (
@@ -13,7 +13,7 @@ export function DeNovo({ onClick, className }: { onClick(): void; className?: st
     )
   return (
     <Button className={className} variant="outline" onClick={onClick}>
-      Tentar novamente
+      Tentar de novo
     </Button>
   )
 }
