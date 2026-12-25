@@ -62,6 +62,14 @@ export const MULTIPLAYER_ERRORS = {
     guardian: 'O jogo está preservado, mas o acesso atual do autor não permite hospedá-lo.',
     operator: 'A política efetiva de hospedagem não autoriza uma nova execução.',
   },
+  EXTENSION_LOCKED: {
+    httpStatus: 403,
+    child:
+      'Este jogo usa ferramentas que você ainda vai ganhar nas aventuras. Ele continua guardado e vai abrir quando você ganhar essas ferramentas.',
+    guardian:
+      'O jogo usa uma ferramenta do Estúdio que a criança ainda não conquistou nos cursos. O projeto continua guardado.',
+    operator: 'O projeto declara uma extensão que a regra do editor ainda não libera para o autor.',
+  },
   ACCESS_ENDED: {
     httpStatus: 410,
     child: 'O tempo de acesso deste jogo terminou. Seu projeto continua guardado.',

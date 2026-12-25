@@ -384,6 +384,16 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   ⚠️ A entrada de controle aceita também devolve resultado (`outcomes`, sem `operationId`): o tick
   com entrada espera o diário. Só o tick sem nada (o mundo andando sozinho) vai antes, e é esse que
   o prefixo de 5 s segura (`tests/integration/durable-prefix.test.ts`).
+- **O tick numa grade fixa (prova da staging de 25/12/2026).** O tick da sala roda no
+  `startFixedRateTicker` (`fixed-rate-ticker.ts`): cada disparo mira o próximo ponto de
+  início + k × 33,3 ms, então o atraso de um disparo encurta a espera do seguinte; atrasado um
+  período inteiro, os pontos perdidos ficam para trás (nunca rajada). Nunca volte ao `setInterval`
+  no tick: ele soma ao período o atraso de cada disparo, e com os ~4 ms de atraso por disparo da
+  staging (`mp_event_loop_lag_ms`) a sala andava a 27,8 Hz. Antes da MP-58 (diário síncrono, cada
+  tick com efeito esperando o R2) andava a 7,5 Hz. Prova: `tests/integration/room-tick-rate.test.ts`
+  (servidor, kernel e banco reais, laço de eventos ocupado, duas pessoas: 30 Hz e o controle em
+  poucos ticks; com o diário de 100 ms também). O ritmo real sai de `mp_tick_step_ms_count` (passos
+  por segundo com a sala aberta). Recibo: `docs/qa/multiplayer/RITMO-E-TRAVA-20261225.md`.
 - **A vez em tempo real não para na queda (MP-23).** Os lotes e checkpoints guardam `created_at`
   no relógio do serviço; a retomada mede o tempo fora do ar a partir do ponto durável mais novo
   (`JournalRows.durableAt`) e, antes de reabrir, anda a rodada de turnos com quadros vazios no

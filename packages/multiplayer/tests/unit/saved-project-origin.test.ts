@@ -116,6 +116,8 @@ describe('origem "projeto salvo": a cópia selada, conferida e compilada no serv
     })
     expect(result.room.ownershipReceiptHash).toBeNull()
     expect(result.room.manifest.kernelHash).toBe(COMMITTED_KERNEL_HASH)
+    // As extensões vêm da cópia conferida (a regra de abrir confere se o autor já as ganhou).
+    expect(result.room.extensions).toEqual(['game-2d', 'multiplayer'])
     // As regras só ficam quando a sala nasce (o serviço confirma a reserva depois da transação).
     result.room.hold?.commit(now())
     const rules = await s.artifacts.rules({

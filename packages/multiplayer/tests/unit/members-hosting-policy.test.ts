@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { multiplayerErrorView } from '@sistemazero/core/multiplayer'
 import {
   HOSTING_DECISIONS_PATH,
   HOSTING_DECISIONS_TOKEN_HEADER,
@@ -175,6 +176,30 @@ describe('abertura pela regra do editor', () => {
       purpose: 'host',
       author: { accountId: ACCOUNT, profileId: PROFILE, audience: 'kids' },
       edge: null,
+    })
+  })
+
+  test('prova da staging (25/12/2026): manda as extensões do projeto e a recusa vira EXTENSION_LOCKED', async () => {
+    const { policy, seen } = policyWith(() => json({ allowed: false, reason: 'extension_locked' }))
+    expect(
+      await policy.authorizeRoom({
+        actor: child,
+        origin: saved,
+        language: 'javascript',
+        extensions: ['game-2d', 'multiplayer'],
+        now: NOW,
+      }),
+    ).toEqual({ allowed: false, reason: 'EXTENSION_LOCKED' })
+    expect(seen[0]?.body).toMatchObject({
+      purpose: 'host',
+      extensions: ['game-2d', 'multiplayer'],
+    })
+    // A frase da criança é a do editor ("ainda vai ganhar"), na linguagem do Kids.
+    expect(multiplayerErrorView('EXTENSION_LOCKED', 'child')).toEqual({
+      code: 'EXTENSION_LOCKED',
+      httpStatus: 403,
+      message:
+        'Este jogo usa ferramentas que você ainda vai ganhar nas aventuras. Ele continua guardado e vai abrir quando você ganhar essas ferramentas.',
     })
   })
 
