@@ -1393,6 +1393,9 @@
   [data-pinta-theme] .pin-pixel-ajustes {
     display: contents;
   }
+  [data-pinta-theme] .pin-faisca-centro > .pin-medida {
+    display: none;
+  }
   [data-pinta-theme] .pin-faisca-quadros--em-pe,
   [data-pinta-theme] .pin-faisca-quadros--em-pe > .pin-faisca-quadros__lista {
     flex-direction: row;
@@ -2115,10 +2118,24 @@
   font-weight: 900;
   font-variant-numeric: tabular-nums;
 }
-[data-pinta-theme] .pin-inventor-dimensao {
-  padding: 8px 12px;
-  background: #fff;
-  box-shadow: 0 0 0 2px var(--pfx-linha);
+[data-pinta-theme] .pin-medida {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--sz-ink-muted);
+  font-size: var(--fx-apoio);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+[data-pinta-theme] .pin-medida > svg {
+  width: 1em;
+  height: 1em;
+}
+[data-pinta-theme] .pin-faisca-centro > .pin-medida {
+  grid-area: 1 / 1 / 2 / -1;
+  place-self: center end;
+  pointer-events: none;
 }
 [data-pinta-theme] .pin-inventor-chip:is([data-estado="hipotese"], [data-estado="aberta"]) {
   background: #fff3c4;

@@ -114,7 +114,6 @@ export const ARQUITETO_COPY = {
   misturarFeito: 'Formas misturadas. Desfazer (Ctrl+Z) volta.',
   // Barra do palco.
   guiasEmTercos: 'Guias em terços',
-  tamanhoDoQuadro: 'Tamanho do quadro',
   dimensao: (w: number, h: number) => `${w} × ${h}`,
   testarNoJogo: 'Testar as duas no jogo',
   // Cores do projeto.

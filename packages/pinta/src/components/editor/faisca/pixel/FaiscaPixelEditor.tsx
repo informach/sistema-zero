@@ -87,6 +87,7 @@ import {
 import { useToast } from '../../../ui/Toast'
 import { BarraDoPinta } from '../../BarraDoPinta'
 import { useEditor, useEditorStores, useSession } from '../../editorContext'
+import { MedidaDoQuadro } from '../../MedidaDoQuadro'
 import { PixelCanvas, type PixelSelectionControl, type PixelSelectionKind } from '../../PixelCanvas'
 import { TelaDoPinta } from '../../TelaDoPinta'
 import { useStudioResync } from '../../useStudioResync'
@@ -969,6 +970,9 @@ function CascaDoPixel({
       </Instrumentos>
       <div className="pin-faisca-centro">
         <div className="pin-faisca-opcoes">{carta}</div>
+        {desenho && faixaChega(band, 'explorador') ? (
+          <MedidaDoQuadro width={desenho.width} height={desenho.height} />
+        ) : null}
         {estudo ? (
           <div className="pin-arquiteto-estudo" role="status">
             <span>{A.estudoFaixa(estudo.titulo)}</span>

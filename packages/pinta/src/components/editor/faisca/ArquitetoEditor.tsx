@@ -46,6 +46,7 @@ import { useToast } from '../../ui/Toast'
 import { BarraDoPinta } from '../BarraDoPinta'
 import { CoresDoDesenho } from '../CoresDoDesenho'
 import { useEditor, useEditorStores, useSession } from '../editorContext'
+import { MedidaDoQuadro } from '../MedidaDoQuadro'
 import { TECLAS_DO_PINTA, TelaDoPinta } from '../TelaDoPinta'
 import { useStudioResync } from '../useStudioResync'
 import { useVectorEditor } from '../vector/VectorEditorScope'
@@ -919,10 +920,7 @@ function ArquitetoTela({
               <Ajuste escolhido={tercos} onClick={() => setTercos(!tercos)}>
                 {A.guiasEmTercos}
               </Ajuste>
-              <span className="pin-inventor-chip pin-inventor-dimensao" title={A.tamanhoDoQuadro}>
-                <span className="sr-only">{A.tamanhoDoQuadro}: </span>
-                {A.dimensao(quadro.width, quadro.height)}
-              </span>
+              <MedidaDoQuadro {...quadro} />
             </>
           ) : null}
           {tarefa === 'comparar' && versaoA ? (
