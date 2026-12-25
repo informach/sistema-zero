@@ -55,7 +55,7 @@ export function Controles({
         <p
           role="status"
           aria-live="polite"
-          className={`mx-auto mb-2 w-fit rounded-full px-4 py-1.5 text-center font-bold text-sm shadow ${turn ? 'bg-[var(--aviso-tint,#fde68a)] text-[var(--aviso-texto,#1f2937)]' : 'bg-card text-foreground'}`}
+          className={`mx-auto mb-2 w-fit rounded-full px-4 py-1.5 text-center font-bold text-sm shadow ${turn ? 'bg-(--sz-kids-amarelo) text-(--sz-kids-tinta)' : 'bg-card text-foreground'}`}
         >
           {media.local.screen ? `${who ?? 'Quem conduz a turma'} está vendo esta aba. ` : ''}
           {helpNote ? `${helpNote} ` : ''}

@@ -62,6 +62,9 @@ describe('Famílias e prateleira', () => {
     const minha = html(<PecaDaLoja nome="Chapéu" figura={<i />} estado="Usando" escolhida />)
     expect(minha).toContain('aria-label="Chapéu, Usando"')
     expect(minha).toContain('aria-pressed="true"')
+    const textura = html(<PecaDaLoja nome="Madeira" figura={<i />} onClick={nada} />)
+    expect(textura).toContain('aria-label="Madeira"')
+    expect(textura).not.toContain('kz-peca__estado')
     expect(html(<Prateleira colunas={3}>{null}</Prateleira>)).toStartWith('<ul')
   })
 

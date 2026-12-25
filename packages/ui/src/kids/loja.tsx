@@ -123,27 +123,30 @@ export function PecaDaLoja({
   /** O nome fica só para o leitor de tela: no personagem, até o Explorador. */
   semNome?: boolean
   figura: ReactNode
-  /** "Usando", "É seu", "No quarto". */
-  estado: string
+  /** "Usando", "É seu", "No quarto". Sem ele (uma textura), só o nome. */
+  estado?: string
   /** Só da peça que a pessoa ainda não tem. */
   preco?: number | null
   escolhida?: boolean
 } & Omit<ComponentPropsWithoutRef<'button'>, 'children' | 'aria-label' | 'aria-pressed'>) {
   const custa = typeof preco === 'number'
+  const falado = custa ? `custa ${preco} moedas` : estado
   return (
     <li>
       <button
         type="button"
         {...resto}
         aria-pressed={escolhida}
-        aria-label={`${nome}, ${custa ? `custa ${preco} moedas` : estado}`}
+        aria-label={falado ? `${nome}, ${falado}` : nome}
         className={clsx('kz-carta kz-escolha kz-em-pe kz-peca', className)}
       >
         <span className="kz-peca__figura" aria-hidden>
           {figura}
         </span>
         {semNome ? null : <span className="kz-peca__nome">{nome}</span>}
-        <span className="kz-peca__estado">{custa ? <Moedas quantas={preco} /> : estado}</span>
+        {falado ? (
+          <span className="kz-peca__estado">{custa ? <Moedas quantas={preco} /> : estado}</span>
+        ) : null}
       </button>
     </li>
   )

@@ -60,6 +60,9 @@ export interface StageModel {
 }
 export const StageContext = createContext<StageModel | null>(null)
 
+/** O escuro atrás da transmissão: o do menu do app ou, onde ele não existe, o da paleta. */
+export const FUNDO_DO_PALCO = 'bg-[var(--menu,var(--topo,var(--sz-community-menu)))]'
+
 /**
  * A gravação só é carregada quando há gravação (depois do encontro): o player do Vimeo e o MP4 não
  * pesam na entrada da sala, e o lugar dela já está reservado em 16:9.
@@ -71,7 +74,7 @@ const LiveRecordingStage = dynamic(
     loading: () => (
       <section
         aria-label="Gravação"
-        className="aspect-video w-full rounded-[1.5rem] bg-[var(--menu,var(--topo,#1e293b))]"
+        className={`aspect-video w-full rounded-[1.5rem] ${FUNDO_DO_PALCO}`}
       />
     ),
   },

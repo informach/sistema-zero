@@ -20,7 +20,7 @@ export function Marcado({ room, teacherName }: { room: LiveRoomView; teacherName
   return (
     <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
       <div className="flex flex-col gap-5">
-        <section className="bg-(--topo) text-(--sz-community-on-action,#fff) flex flex-col justify-between gap-6 rounded-[1.75rem] p-7 md:p-9">
+        <section className="bg-(--topo) text-(--sz-community-on-action) flex flex-col justify-between gap-6 rounded-[1.75rem] p-7 md:p-9">
           <div>
             <p className="inline-flex items-center gap-2 font-extrabold text-sm uppercase tracking-wide opacity-90">
               <CalendarDays className="size-4" aria-hidden />
@@ -182,7 +182,7 @@ function DeviceChecklist() {
       {check ? (
         <p
           role="status"
-          className={`flex items-center gap-2 rounded-2xl p-3 font-extrabold ${missing.length ? 'bg-muted' : 'bg-[var(--sucesso-tint,#dcf0e4)]'}`}
+          className={`flex items-center gap-2 rounded-2xl p-3 font-extrabold ${missing.length ? 'bg-muted' : 'bg-(--sz-kids-menta-bg)'}`}
         >
           <CheckCircle2 className="size-5 shrink-0" aria-hidden />
           {missing.length
@@ -208,7 +208,7 @@ function ChecklistItem({
   return (
     <li className="flex items-start gap-3">
       <span
-        className={`grid size-9 shrink-0 place-items-center rounded-xl ${done ? 'bg-[var(--sucesso-tint,#dcf0e4)] text-[var(--pen-sucesso,#0b7a54)]' : 'bg-primary/10 text-primary'}`}
+        className={`grid size-9 shrink-0 place-items-center rounded-xl ${done ? 'bg-(--sz-kids-menta-bg) text-(--sz-community-green)' : 'bg-primary/10 text-primary'}`}
       >
         {done ? <Check className="size-5" aria-hidden /> : icon}
       </span>

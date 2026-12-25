@@ -29,7 +29,7 @@ function StatusPill({ tone, children }: { tone: 'live' | 'calm' | 'warn'; childr
   const styles = {
     live: 'bg-destructive text-white',
     calm: 'border bg-card text-foreground',
-    warn: 'bg-[var(--aviso-tint,#fde68a)] text-[var(--aviso-texto,#1f2937)]',
+    warn: 'bg-(--sz-kids-amarelo) text-(--sz-kids-tinta)',
   }
   return (
     <span
@@ -124,7 +124,7 @@ function ClassPartMarker({
         {sections.map((section, index) => (
           <span
             key={section.id}
-            className={`h-2 w-4 rounded-full ${index < at ? 'bg-[var(--pen-sucesso,#0b7a54)]' : index === at ? 'bg-primary' : 'bg-border'}`}
+            className={`h-2 w-4 rounded-full ${index < at ? 'bg-(--sz-community-green)' : index === at ? 'bg-primary' : 'bg-border'}`}
           />
         ))}
       </span>

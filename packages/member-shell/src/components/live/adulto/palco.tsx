@@ -3,7 +3,7 @@ import { type ReactNode, useState } from 'react'
 import { devicesPassed } from '../../../lib/live/device-check'
 import { useDeviceCheck } from '../live-journey'
 import { LivePreflight } from '../live-preflight'
-import { Gravacao, LiveStage, type StageModel } from '../live-stage'
+import { FUNDO_DO_PALCO, Gravacao, LiveStage, type StageModel } from '../live-stage'
 import { DoorNotes } from './antes'
 
 /** O lugar da transmissão em 16:9 desde o primeiro quadro (nada pula quando ela conecta). */
@@ -19,7 +19,7 @@ function StageBox({
   return (
     <section
       aria-label={label}
-      className={`grid ${compact ? 'min-h-0' : 'aspect-video'} w-full place-items-center overflow-hidden rounded-[1.5rem] bg-[var(--menu,var(--topo,#1e293b))] ${compact ? 'p-4' : 'p-6'} text-center text-white shadow-lg`}
+      className={`grid ${compact ? 'min-h-0' : 'aspect-video'} w-full place-items-center overflow-hidden rounded-[1.5rem] ${FUNDO_DO_PALCO} ${compact ? 'p-4' : 'p-6'} text-center text-white shadow-lg`}
     >
       {children}
     </section>
@@ -32,7 +32,7 @@ export function Palco({ model }: { model: StageModel }) {
     return (
       <LiveStage
         model={model}
-        moldura="rounded-[1.5rem] bg-[var(--menu,var(--topo,#1e293b))] shadow-lg"
+        moldura={`rounded-[1.5rem] ${FUNDO_DO_PALCO} shadow-lg`}
         vazio={(frase) => (
           <div className="space-y-3">
             <Inicial nome={model.teacherName} />

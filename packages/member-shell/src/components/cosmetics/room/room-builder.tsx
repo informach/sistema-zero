@@ -51,13 +51,13 @@ function CenaDoKids({ quarto, grade }: { quarto: MoradaRoomEditor; grade: boolea
  * comunidade adulta entra por `room-builder-adult`.
  */
 export function RoomBuilder({
-  faixa = faixaDaMesa(),
+  faixa: faixaDaPagina,
   voltar = 'Voltar para Meu espaço',
   onSair,
   onAula,
   trophyHints,
 }: {
-  faixa?: AgeBand
+  faixa?: AgeBand | null
   voltar?: string
   onSair: () => void
   /** Vai para as aulas quando faltam moedas. Dentro do jogo não há para onde ir. */
@@ -65,6 +65,7 @@ export function RoomBuilder({
   /** Como conquistar cada troféu, na voz do app. */
   trophyHints?: Readonly<Record<string, string>>
 }) {
+  const faixa = faixaDaMesa(faixaDaPagina)
   const quarto = useMoradaRoom()
   const comGrade = faixa !== 'faisca' && faixa !== 'explorador'
   return (

@@ -85,8 +85,8 @@ export function LiveRoomClient({
 }: {
   sessionId: string
   initialRoom?: LiveRoomView | null
-  /** Sem ela, a da moldura. */
-  faixa?: AgeBand
+  /** Sem ela, a da moldura e, na falta das duas, a do meio, como nas outras páginas. */
+  faixa?: AgeBand | null
   /** O personagem que a turma vê com a câmera desligada. */
   avatarPhotoUrl?: string | null
 } & Viewer) {
@@ -108,7 +108,7 @@ export function LiveRoomClient({
     [viewerId, viewerWatermark, lessonDraftsEnabled, voiceInput, helpRequests, initialLesson],
   )
   const daMoldura = useFaixa()
-  const faixa = daSessao ?? daMoldura
+  const faixa = daSessao ?? daMoldura ?? 'construtor'
   const options = useMemo(
     () => ({
       // Só o Inventor manda a pergunta para quem conduz sem a turma ver.
